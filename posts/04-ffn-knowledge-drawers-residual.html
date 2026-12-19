@@ -1,4 +1,4 @@
-<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>04｜FFN 知识抽屉、残差流与逐层抽象 — MoFan</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>MoFan · PhysMat Lab</a></div><div class='tag'>0 KB LUT Optics · GPU Roofline · White-Box LLM Probes · Deterministic Dev Tools</div><nav class='nav'><a href='../index.html'>Home / 首页</a><a href='../verify.html'>Verify</a><a href='../rss.xml'>RSS</a></nav></header><article><h1>04｜FFN 知识抽屉、残差流与逐层抽象</h1>
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>04｜FFN 知识抽屉、残差流与逐层抽象 — PhysMat Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>PhysMat Lab</a></div><div class='tag'>0 KB LUT Optics · GPU Roofline · White-Box LLM Probes · Deterministic AI Dev Tools</div><nav class='nav'><a href='../index.html'>Home / 首页</a><a href='../portal.html'>4K Portal</a><a href='../enterprise.html'>Enterprise</a><a href='../verify.html'>Verify</a><a href='../rss.xml'>RSS</a></nav></header><article><h1>04｜FFN 知识抽屉、残差流与逐层抽象</h1>
 <hr/>
 <h2>一、Attention vs FFN：谁改得多？如何合力？</h2>
 <p>每一层的残差流更新是严格对称的两次加法：</p>
@@ -52,4 +52,4 @@
 <ul>
 <li><strong>身份变形记</strong>：第 0 层位置 $t$ 代表<strong>当前输入词 $X_t$</strong>（如 <code>&quot;床前明月&quot;</code> 末尾的 <code>&quot;月&quot;</code>）；经过 32 层高维罗盘偏转（锁定古诗句式 $\rightarrow$ 锁定《静夜思》 $\rightarrow$ 压低非平声字），第 32 层位置 $t$ 已彻底蜕变为<strong>下一个预测词 $X_{t+1}$ 的特征画像</strong>（即 <code>&quot;光&quot;</code> 的特征）。</li>
 <li><strong>联合模具校准</strong>：出口词表矩阵 $W_U$ 从训练第 1 天起就与 1–32 层联合训练。反向传播一边雕刻流水线，一边校准 15 万个接收靶心；正因为全流程在同一个坐标系里做 <code>+</code> 法增量修改，第 20 层就能通过 Logit Lens 看到 <code>&quot;光&quot;</code> 提前浮出水面。</li>
-</ul></article><footer>© 2026 MoFan · PhysMat Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>
+</ul></article><footer>© 2026 PhysMat Lab · Contact: hello@physmatlab.com</footer></div></body></html>

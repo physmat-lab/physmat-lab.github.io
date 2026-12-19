@@ -1,0 +1,206 @@
+{
+  "items": [
+    {
+      "slug": "camp-01-aesthetic-compression",
+      "scheduled_date": "2026-12-20",
+      "tweets": [
+        "Most image compression benchmarks chase average PSNR—and silently wreck compositional focus.\n\nWe built an MIT probe tracking two hard invariants:\n1) Strict 8-bit lossless (< 1/255 max error)\n2) Spatial saliency & focus retention\n\nPareto frontier ↓",
+        "1/ Why L-inf (< 1/255 = 0.00392) matters more than average RMSE: a single blown-out rim highlight ruins a frame even when PSNR says 42 dB. Locking max_abs_err below 1 LSB guarantees visual indistinguishability on 8-bit displays.",
+        "2/ At the same time, tracking spatial gradient concentration tells you when aggressive frequency pruning starts flattening focal composition—long before naive pixel averages notice.",
+        "3/ We open-sourced the exact benchmark probe (`aesthetic-compress-probe`, MIT) so anyone can drop in their own rendered frame or photograph and plot the dark-mode Pareto frontier in 1 second.",
+        "GitHub repo + empirical write-up linked in the reply below (keeping links out of tweet #1)."
+      ],
+      "reply_with_link": "MIT probe & full write-up: https://physmatlab.com (repo: aesthetic-compress-probe)?utm_source=x&utm_campaign=camp-01-aesthetic-compression",
+      "image_rel": "assets/aesthetic_pareto.png"
+    },
+    {
+      "slug": "13-massive-activations-attention-sink",
+      "scheduled_date": "2026-12-21",
+      "tweets": [
+        "[白盒解剖 #13] 13｜巨型激活与注意力汇点：L3 建桶与 L31 拆弹物理闭环\n\n在 Qwen2.5-3B 实测中，只要把观察位置切到整句话的第 0 个词（#0），无论开头是什么词（法国的首都是、张伟的首都是、糖果的首都是），全层模长图都会立刻出现两根远超其余所有层的擎天巨柱——L3 与 L31 双塔：\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
+        "1/ 在 Qwen2.5-3B 实测中，只要把观察位置切到整句话的第 0 个词（#0），无论开头是什么词（法国的首都是、张伟的首都是、糖果的首都是），全层模长图都会立刻出现两根远超其余所有层的擎天巨柱——L3 与 L31 双塔：",
+        "2/ L2 仍为正常语义：以 #0「法国」 为例，L2 激活的 #8477（联邦 / Government）与 #10332（city / ville）语义清晰、分布均匀；",
+        "3/ L3 瞬间核爆建峰：紧接着在 L3，单个神经元 #3189 激活值狂飙至 3728、单兵贡献高达 2713.37（占整层 11,008 个抽屉总绝对贡献的 87.4%；连同 #2895 占 4.0%，Top-10 合计独占 92.9%），投影词全为无意义乱码（视 / 错误 / 刘 / osti）；",
+        "4/ L31 等量反向拆弹：走到 L31，固定班子 #7496 与 #7783/#7793 联手砸出方向完全相反的巨型负脉冲（法国：#7496 = -2066.7、#7783 = -1087.0；糖果：#7496 = -2004.1、#7793 = -1056.6，前两名合占 70.5%、Top-10 占 75.1%）。鼠标悬停实测：L31 FFN 砸出 3291.989 的巨额增量后，走出本层的残差总模长不增反暴跌至 165.70...",
+        "5/ 可视化探针相对柱高的定义是 本层 FFN 输出模长 ÷ 走出本层后的残差总模长：",
+        "完整实测报告、图表与开源探测脚本已放到 PhysMat Lab 技术站（链接见下方自评，避免主贴限流）。"
+      ],
+      "reply_with_link": "完整开源探针与原文实测归档：https://physmatlab.com/posts/13-massive-activations-attention-sink.html?utm_source=x&utm_campaign=13-massive-activations-attention-sink",
+      "image_rel": "assets/sink_xray_demo.png"
+    },
+    {
+      "slug": "camp-03-code-ratchet-ai",
+      "scheduled_date": "2026-12-22",
+      "tweets": [
+        "The sneakiest bug when shipping with AI coding agents is silent regression:\n- `assert True` / `assert 1 == 1` fake tests\n- `except: pass` hiding crashes\n- Circular imports\n- Quietly deleted tests\n\nSo I built `code-ratchet` (zero deps, pure Python AST) ↓",
+        "1/ One command locks your clean baseline into `ratchet_hwm.json`:\n`code-ratchet . --init`\n\nEvery future PR or agent edit runs:\n`code-ratchet . --check`",
+        "2/ Metrics can ONLY improve or hold steady. If an agent adds a single circular import (Tarjan SCC), drops 1 real test, or sneaks in a trivial assertion, CI halts immediately.",
+        "3/ Pair it with `ai-err-slim` (another zero-dep CLI that compresses 40-line C++/Python tracebacks by ~90% before feeding them back to your coding agent).",
+        "Both tools are MIT open-source—links in the reply below."
+      ],
+      "reply_with_link": "MIT repos (code-ratchet + ai-err-slim): https://physmatlab.com?utm_source=x&utm_campaign=camp-03-code-ratchet-ai",
+      "image_rel": "assets/sink_xray_demo.png"
+    },
+    {
+      "slug": "15-retrieval-heads-hydra-576-profiling",
+      "scheduled_date": "2026-12-23",
+      "tweets": [
+        "[白盒解剖 #15] 15｜检索头、水螅备份效应与 576 头自动化体检谱系\n\n对比 Qwen2.5-3B 扫出的前 10 名榜单，两类专职头的核心主力高度重合：\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
+        "1/ 对比 Qwen2.5-3B 扫出的前 10 名榜单，两类专职头的核心主力高度重合：",
+        "2/ 归纳头前 10：L21H1、L21H3、L21H7、L21H4、L32H15、L33H7、L26H5……",
+        "3/ 检索头前 10：L21H1、L21H4、L8H3、L26H5、L21H3、L32H8、L21H5……",
+        "4/ 前 5 名检索头中有 3 个本身就是归纳头前 4 名（L21H1、L21H4、L21H3）。二者的本质差异不是“有无逻辑关系”，而是射程与抗噪能力：归纳头是只要前文出现重复前缀就能触发的底层复制引擎；检索头是归纳头里的长距离特种兵（外加 L8H3、L32H8、L29H8 等跨长文定位专员），专治中间灌满几百上千字废话的“大海捞针”。",
+        "5/ 以 小王的房间号是 3712。今天天气很好，大家去公园散步，吃了午饭又看了电影。请问小王的房间号是 为探针，对比“短海”与“深海”的切除结果：",
+        "完整实测报告、图表与开源探测脚本已放到 PhysMat Lab 技术站（链接见下方自评，避免主贴限流）。"
+      ],
+      "reply_with_link": "完整开源探针与原文实测归档：https://physmatlab.com/posts/15-retrieval-heads-hydra-576-profiling.html?utm_source=x&utm_campaign=15-retrieval-heads-hydra-576-profiling",
+      "image_rel": "assets/sink_xray_demo.png"
+    },
+    {
+      "slug": "camp-02-zero-lut-optics",
+      "scheduled_date": "2026-12-24",
+      "tweets": [
+        "Real-time skin & rough-surface shading forces an ugly trade-off:\n- Multi-D LUT textures eating VRAM bandwidth\n- Or low-spp Monte Carlo swimming in noise\n\nWhat happens when you hit 0 KB LUT + <1/255 energy conservation on one laptop GPU? ↓",
+        "1/ Classic single-scatter microfacet models lose up to ~69% energy at high roughness (the 'dark rough metal' bug). Proper multiple-scattering compensation keeps white-furnace energy near 99.6%+.",
+        "2/ For thin-tissue subsurface scattering (ears, nose bridge under strong backlight), zero-noise analytic shading keeps ~1/3 the frame cost of typical real-time random-walk SSS with zero temporal ghosting.",
+        "3/ Key hardware lesson on a single laptop RTX 4090 (500 GB/s sustained VRAM BW): once you stop fetching 2D/4D LUT textures, your shading kernel stays inside registers and escapes the memory wall.",
+        "Benchmark methodology, empirical laptop GPU roofline probe, and visual comparisons in the reply below."
+      ],
+      "reply_with_link": "Empirical roofline probe & optics notes: https://physmatlab.com (repo: gpu-roofline-probe)?utm_source=x&utm_campaign=camp-02-zero-lut-optics",
+      "image_rel": "assets/siggraph_dragon_pbrt4.jpg"
+    },
+    {
+      "slug": "07-gpu-vram-bandwidth-bf16",
+      "scheduled_date": "2026-12-25",
+      "tweets": [
+        "[白盒解剖 #07] 07｜GPU 硬件、显存带宽与 BF16 浮点精度\n\n大模型每层核心计算都是大规模矩阵乘法，规则固定、几乎没有 if/else 分支依赖。\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
+        "1/ 大模型每层核心计算都是大规模矩阵乘法，规则固定、几乎没有 if/else 分支依赖。",
+        "2/ 以 Qwen2.5-3B（隐层 2048D）输入 6 个词（6 × 2048）乘以 W_Q（2048 × 2048）为例，单步需执行 6 × 2048 × 2048 \\approx \\mathbf{2516\\text{ 万次}} 乘加运算：",
+        "3/ CPU（如 24 核 i9 = 少量全能教授）：芯片约 80% 面积用于分支预测、乱序执行与大缓存，擅长做 BPE 查表、正则切分等复杂逻辑；但算术单元少，面对千万次矩阵乘加只能排队循环。",
+        "4/ GPU + CUDA（海量极简核心 + 专用矩阵电路）：砍掉复杂逻辑控制电路，铺开上万个极简算术核心。矩阵乘法 C = A × B 中每个输出元素数学上 100% 互不依赖，CUDA 把大矩阵切成成千上万个固定尺寸小方块（Tile，如 16 × 16），分发给并行核心同时拍平。",
+        "5/ 轻步兵 vs 重炮连：单个 CUDA Core 体积小，每时钟周期算 1 次普通乘加（负责 Softmax、残差加法、RMSNorm 等杂活）；单个 Tensor Core 内部集成几十组乘加电路，1 个周期直接拍完整个小矩阵块（64～256 次乘加），扛起大模型 90%+ 矩阵算力。",
+        "完整实测报告、图表与开源探测脚本已放到 PhysMat Lab 技术站（链接见下方自评，避免主贴限流）。"
+      ],
+      "reply_with_link": "完整开源探针与原文实测归档：https://physmatlab.com/posts/07-gpu-vram-bandwidth-bf16.html?utm_source=x&utm_campaign=07-gpu-vram-bandwidth-bf16",
+      "image_rel": "assets/sink_xray_demo.png"
+    },
+    {
+      "slug": "camp-04-llm-brain-surgery",
+      "scheduled_date": "2026-12-26",
+      "tweets": [
+        "Inside Qwen2.5-3B, Token #0 triggers a wild mechanism:\n- Layer 3: ONE neuron fires a `2713` norm beacon (87.4% of the layer)\n- Layers 4–30 dump idle Softmax weight onto it\n- Layer 31: two neurons fire an exact negative pulse to erase it ↓",
+        "1/ Proof it's an exact cancellation: divide `||FFN|| / ||Residual||`. At L3 the ratio is ~1.0 (both numerator & denominator jump to ~2700). At L31 the residual collapses back to ~165, making L31 shoot up to ~19.9x!",
+        "2/ Move just ONE token right (Token #1) and the dual tower drops to ZERO instantly—a sharp RoPE phase shift + SwiGLU MOSFET-like cutoff.",
+        "3/ We open-sourced `llm-sink-xray` (MIT) so you can run live hooks on any HuggingFace CausalLM—or run `--demo` in 1 second to inspect the two-panel X-Ray chart.",
+        "Full 15-part empirical white-box archive + MIT probe linked in reply below."
+      ],
+      "reply_with_link": "White-box archive & llm-sink-xray: https://physmatlab.com/posts/13-massive-activations-attention-sink.html?utm_source=x&utm_campaign=camp-04-llm-brain-surgery",
+      "image_rel": "assets/sink_xray_demo.png"
+    },
+    {
+      "slug": "10-tug-of-war-knowledge-circuits",
+      "scheduled_date": "2026-12-27",
+      "tweets": [
+        "[白盒解剖 #10] 10｜拔河仪、知识抽屉与深层电路实证（Qwen2.5-3B）\n\nAttention 与 FFN 并非各算各的，而是交替迭代 36 轮：第 1 层 Attention 只能拼装原始字面 → 第 1 层 FFN 混入第一波联想 → 第 2 层 Attention 搬运上一层刚加工出的新语义 → 第 2 层 FFN 匹配更深抽屉……\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
+        "1/ Attention 与 FFN 并非各算各的，而是交替迭代 36 轮：第 1 层 Attention 只能拼装原始字面 → 第 1 层 FFN 混入第一波联想 → 第 2 层 Attention 搬运上一层刚加工出的新语义 → 第 2 层 FFN 匹配更深抽屉……",
+        "2/ 一条极短指令（如 \"请推导 1+2×3 并写出步骤\"）能从庞大参数库里连出几十步推理，靠的是两把钥匙：",
+        "3/ 1. 单趟之内：多词交集关死 99% 无关抽屉。单独一个 \"1\" 或 \"推导\" 都宽泛无边；但经前十几层 Attention 将 [推导] + [1+2×3] + [写出步骤] 揉入同一条 2048D 向量后，撞击 W_{gate} × W_{up} 双因子阀门，只有同时命中三条件的交集抽屉（四则混合运算优先级）亮起，其余全被 SiLU 压近 0。",
+        "4/ 2. 跨趟接力：写外置草稿纸 + 自己读自己。模型绝非一趟想完 20 步，第 1 趟只需算出起手第 1 步（\"第一步：先算乘法 2×3 =\"）贴回输入末尾；吐出 \"6\" 后，下一趟 Attention 回头读到自己刚写下的 \"2×3 = 6\"，顺势唤醒下一组抽屉（\"第二步：再算 1 + 6 = 7\"）。",
+        "5/ 在本地 Qwen2.5-3B 上分别实测背诗、百科与纯语境检索三类完全不同的句子，可一眼剥离出全模型通用骨架：",
+        "完整实测报告、图表与开源探测脚本已放到 PhysMat Lab 技术站（链接见下方自评，避免主贴限流）。"
+      ],
+      "reply_with_link": "完整开源探针与原文实测归档：https://physmatlab.com/posts/10-tug-of-war-knowledge-circuits.html?utm_source=x&utm_campaign=10-tug-of-war-knowledge-circuits",
+      "image_rel": "assets/sink_xray_demo.png"
+    },
+    {
+      "slug": "11-decoding-phenomenology-hallucination",
+      "scheduled_date": "2026-12-28",
+      "tweets": [
+        "[白盒解剖 #11] 11｜解码现象学：格式先验、分词盲区、幻觉链条与上下文拔河\n\n大模型内部没有叫“对话模式”的物理开关。日常聊天软件只是在喂进第 0 层前，由代码自动套上 Chat Template（对话模板）：\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
+        "1/ 大模型内部没有叫“对话模式”的物理开关。日常聊天软件只是在喂进第 0 层前，由代码自动套上 Chat Template（对话模板）：",
+        "2/ 床前明月光，疑是地上霜。这首诗的作者是？<|im_end|>",
+        "3/ 指令微调（SFT）版见过数百万条以 <|im_start|>assistant 开头的问答，检测到该暗号即激活“直接作答”子空间；",
+        "4/ 可视化探针运行的 Qwen2.5-3B 是基座模型（Base）+ 裸文本模式，它把输入当成网上撕下的半页纸续写（若想让基座版干净直答，需用真实换行配合 问题：…\\n答案： 或 1-shot 示范；手打字面 \\n 会被拆成 \\ 和 n 两字符）。",
+        "5/ BPE 把高频组合打包成新 Token，同时保留单字符 Token，造成多条词表路径对应同一文本。",
+        "完整实测报告、图表与开源探测脚本已放到 PhysMat Lab 技术站（链接见下方自评，避免主贴限流）。"
+      ],
+      "reply_with_link": "完整开源探针与原文实测归档：https://physmatlab.com/posts/11-decoding-phenomenology-hallucination.html?utm_source=x&utm_campaign=11-decoding-phenomenology-hallucination",
+      "image_rel": "assets/sink_xray_demo.png"
+    },
+    {
+      "slug": "12-polysemantic-drawers-entropy-brakes",
+      "scheduled_date": "2026-12-29",
+      "tweets": [
+        "[白盒解剖 #12] 12｜FFN 多义抽屉、相对推力与顶层熵调节刹车片\n\n在 Qwen2.5-3B 中，每层 FFN 有 11,008 个神经元（抽屉），36 层合计仅约 40 万 个，却要压缩人类世界的成百上千万个概念。梯度下降被迫演化出多义性（Polysemanticity / Superposition，一屉多用）：把日常极少同时出现的不相关概念\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
+        "1/ 在 Qwen2.5-3B 中，每层 FFN 有 11,008 个神经元（抽屉），36 层合计仅约 40 万 个，却要压缩人类世界的成百上千万个概念。梯度下降被迫演化出多义性（Polysemanticity / Superposition，一屉多用）：把日常极少同时出现的不相关概念挤进同一个抽屉共享空间，再靠上下文中其他抽屉的组合来消歧。学术界训练 SAE（稀疏自编码器） 的核心任务，就是把这种混装抽屉拆回几十万个更干净的单义特...",
+        "2/ 此外，在可视化探针查看 L1（第 1 层） 抽屉时（如 #33 投影出 SPORT / gesch / 要做到 / 要看，#952 投影出 //--- / _Carbon / 地球上 / 悲观），看着格外杂乱还有一层原因：L1 离顶楼词表矩阵 W_U 隔着 35 层，存放的是底层词法草稿，尚未对齐出口词表坐标系，强行投影只能得到擦边乱码；切到 L31–L35 高橙柱，抽屉投影词就会明显聚拢成清晰的语义或格式词。",
+        "3/ 训练期（无人工规划）：开训前权重全是随机噪声，没有工程师指定“哪个抽屉存体育”。反向传播把 L36 的预测误差倒灌回去，只要某些特征共用一个抽屉不打架且能压低 Loss，就会自发住在一起。",
+        "4/ 推理期（完全确定）：权重冻结后，每个抽屉门口有一把由 W_{\\text{gate}} 与 W_{\\text{up}} 构成的特征锁。残差流向量撞上去算点积，匹配度高就以精确比例弹开，毫无随机性。",
+        "5/ 绝不能设成全 0、全 1 或高度对称的规律数：所有抽屉梯度完全同步，最终 11,008 个抽屉会塌缩成等效 1 个抽屉（对称性锁死），模型直接训废。随机初始化的根本使命是打破对称性并把初始方差控制在防爆炸/防消失的合理区间。",
+        "完整实测报告、图表与开源探测脚本已放到 PhysMat Lab 技术站（链接见下方自评，避免主贴限流）。"
+      ],
+      "reply_with_link": "完整开源探针与原文实测归档：https://physmatlab.com/posts/12-polysemantic-drawers-entropy-brakes.html?utm_source=x&utm_campaign=12-polysemantic-drawers-entropy-brakes",
+      "image_rel": "assets/sink_xray_demo.png"
+    },
+    {
+      "slug": "14-head-surgery-nll-induction-matrix",
+      "scheduled_date": "2026-12-30",
+      "tweets": [
+        "[白盒解剖 #14] 14｜多头外科手术、NLL 指标与两层归纳电路的矩阵原理\n\n36 × 16 手术矩阵：覆盖全模型 576 个独立查询头。Qwen2.5-3B 采用 GQA（16 Q 共用 2 KV，H0–H7 与 H8–H15 各共用 1 组 KV），左键切除（×）不是删 KV 缓存（那会误杀同组 8 头），而是精准清零该 Q 头写入残差流的那一路输出；\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
+        "1/ 36 × 16 手术矩阵：覆盖全模型 576 个独立查询头。Qwen2.5-3B 采用 GQA（16 Q 共用 2 KV，H0–H7 与 H8–H15 各共用 1 组 KV），左键切除（×）不是删 KV 缓存（那会误杀同组 8 头），而是精准清零该 Q 头写入残差流的那一路输出；右键放大（×2）将该头写入向量乘 2，用于反向因果验证。",
+        "2/ 在 暗号是：青蛙7392。请重复一遍暗号：青蛙 中，右侧监护仪同时出现 下一个词：7 (94.1%) 与 平均 NLL：4.6718，二者算的不是同一个位置：",
+        "3/ 单步预测 7 的 NLL 仅 -\\ln(0.941) \\approx \\mathbf{0.061}；而 平均 NLL 算的是整段输入 Prompt 自身的平均交叉熵损失。因为前半段包含完全无法事先猜中的随机暗号（青蛙、7392），模型首遍读入时分配给它们的概率极低（单步 NLL 飙至 5～10+），短句平均值立刻被拉高到 4.6718（对应困惑度 \\text{PPL} = e^{4.6718} \\approx 106.9）。",
+        "4/ 熵 vs NLL：熵 H = -\\sum P_i \\ln P_i 衡量模型自己拿不拿得准（分布散不散）；NLL -\\ln P(\\text{真实词}) 衡量猜没猜中真实答案——哪怕极度自信（熵极小），只要自信地猜错，NLL 照样爆炸。",
+        "5/ 反直觉实证（手术后 NLL 反降）：切头后目标词 7 从 94.1% 暴跌至 60.6%，但 平均 NLL 反而从 4.6718 降至 4.2387。原因是切头让模型在前半段原本“过度自信猜错随机暗号”的地方分布变平缓，减小了极端惩罚。因此做定点手术时，目标词概率与续写变化才是主探针，平均 NLL 仅用来监控全局语言能力是否彻底脑震荡（如飙升至 10～20+）。",
+        "完整实测报告、图表与开源探测脚本已放到 PhysMat Lab 技术站（链接见下方自评，避免主贴限流）。"
+      ],
+      "reply_with_link": "完整开源探针与原文实测归档：https://physmatlab.com/posts/14-head-surgery-nll-induction-matrix.html?utm_source=x&utm_campaign=14-head-surgery-nll-induction-matrix",
+      "image_rel": "assets/sink_xray_demo.png"
+    },
+    {
+      "slug": "05-autoregressive-kv-cache-probes",
+      "scheduled_date": "2026-12-31",
+      "tweets": [
+        "[白盒解剖 #05] 05｜自回归推理、KV Cache 与白盒探针\n\n1. 领进门向量：每个词带着当前 1 × 4096 向量 X 进入本层。\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
+        "1/ 1. 领进门向量：每个词带着当前 1 × 4096 向量 X 进入本层。",
+        "2/ 2. 开圆桌会议（Attention）：乘 W_Q, W_K, W_V 拆成 32 头并行算 Q\\cdot K 百分比、搬运 V，拼接后过 W_O 搅拌成 1 × 4096 上下文情报。",
+        "3/ 3. 第一次残差叠加：上下文情报 + 回原向量 X。",
+        "4/ 4. 翻百科全书（FFN）：同时乘 W_{up} 和 W_{gate}（升维到 14,336 调光过滤），再乘 W_{down} 压回 4096 得知识补充包。",
+        "5/ 5. 第二次残差叠加，送进下一层：知识包 + 回向量，坐电梯进下一层重复 1～5 步。",
+        "完整实测报告、图表与开源探测脚本已放到 PhysMat Lab 技术站（链接见下方自评，避免主贴限流）。"
+      ],
+      "reply_with_link": "完整开源探针与原文实测归档：https://physmatlab.com/posts/05-autoregressive-kv-cache-probes.html?utm_source=x&utm_campaign=05-autoregressive-kv-cache-probes",
+      "image_rel": "assets/sink_xray_demo.png"
+    },
+    {
+      "slug": "06-moe-routing-engineering",
+      "scheduled_date": "2027-01-01",
+      "tweets": [
+        "[白盒解剖 #06] 06｜MoE（混合专家）架构与工程选型\n\n传统稠密模型（Dense）的 FFN（如 14,336 个抽屉）每次算 1 个词全都要乘一遍，哪怕 99% 抽屉算出来是 0 也白白耗算力。Sparse MoE（如 Qwen3-MoE、DeepSeek-V3/R1） 把一个巨型 FFN 切分为比如 64 个或 128 个微型 F\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
+        "1/ 传统稠密模型（Dense）的 FFN（如 14,336 个抽屉）每次算 1 个词全都要乘一遍，哪怕 99% 抽屉算出来是 0 也白白耗算力。Sparse MoE（如 Qwen3-MoE、DeepSeek-V3/R1） 把一个巨型 FFN 切分为比如 64 个或 128 个微型 FFN（专家 Expert）——每个专家内部仍是完整的 W_{gate}^{(e)}, W_{up}^{(e)}, W_{down}^{(e)} 三件套...",
+        "2/ 路由器本身只是一层极轻量的矩阵乘法（如 4096 × 64 小矩阵，64 列代表各专家的擅长领域标签），与专家一起靠端到端反向传播训练出来：",
+        "3/ 1. 打分：4096D 残差向量与路由器 64 列做点积，算出亲和度（如 3号(古诗词): 8.9分, 19号(韵律): 7.4分, 42号(Python): -3.2分）。",
+        "4/ 2. 掐尖选 Top-K：只挑分数最高的 Top-8（或 Top-2） 个专家，其余 56 个直接判零跳过不算。",
+        "5/ 3. 加权合并：仅调出选中的 8 个专家计算，按路由器给出的百分比权重加和注射回残差流。",
+        "完整实测报告、图表与开源探测脚本已放到 PhysMat Lab 技术站（链接见下方自评，避免主贴限流）。"
+      ],
+      "reply_with_link": "完整开源探针与原文实测归档：https://physmatlab.com/posts/06-moe-routing-engineering.html?utm_source=x&utm_campaign=06-moe-routing-engineering",
+      "image_rel": "assets/sink_xray_demo.png"
+    },
+    {
+      "slug": "09-residual-geometry-shannon-entropy",
+      "scheduled_date": "2027-01-02",
+      "tweets": [
+        "[白盒解剖 #09] 09｜残差流几何、香农熵与白盒透视原理\n\n在单个位置上，输入词向量（Embedding）与中间层残差流的尺寸完全相同（都是 1 × 2048），但信息容量天壤之别——关键在于区分容器尺寸与状态自由度（信息熵）：\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
+        "1/ 在单个位置上，输入词向量（Embedding）与中间层残差流的尺寸完全相同（都是 1 × 2048），但信息容量天壤之别——关键在于区分容器尺寸与状态自由度（信息熵）：",
+        "2/ 一个离散词（Token ID）仅约 17.2 bit：词表约 15 万词，15 万选 1 的信息量恒为 \\log_2(150000) \\approx \\mathbf{17.2\\text{ bit}}。查表换成 2048 维向量并未增加任何信息量，只是把离散编号映射到空间里死板的 15 万个定点。",
+        "3/ 中间层残差流（连续向量）的超大自由度：从第 1 层起，经 Attention 叠加上下文、FFN 叠加知识补丁，向量不再局限于 15 万定点，而是可落在 2048 维连续空间任意坐标（BF16 原始位宽 2048 × 16 = 32,768\\text{ bit}）。借助正交性与叠加态（Superposition），它能同时装下成百上千条互不打架的内部状态（括号嵌套、主语单复数、前文地名指针、人类字典里根本无对应单字的复合过渡态...",
+        "4/ 整趟推理的信息漏斗：入口 17 bit 查表定点 → 中间层在 2048D 连续空间展开高维思维草稿 → 第 36 层出口被迫重新坍缩为 17 bit 单字吐出。",
+        "5/ 当模型算出人类词表里找不到单字对应的复杂概念时，只能先吐出起手词（如 \"换句话说…\"），再靠自回归多趟循环把高维概念“展开翻译”成一整段话。前沿的连续隐空间推理（Latent Reasoning）正是试图跳过每步强行坍缩，让顶楼连续向量先在内部多循环思考几轮。",
+        "完整实测报告、图表与开源探测脚本已放到 PhysMat Lab 技术站（链接见下方自评，避免主贴限流）。"
+      ],
+      "reply_with_link": "完整开源探针与原文实测归档：https://physmatlab.com/posts/09-residual-geometry-shannon-entropy.html?utm_source=x&utm_campaign=09-residual-geometry-shannon-entropy",
+      "image_rel": "assets/sink_xray_demo.png"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/>
+<meta name='viewport' content='width=device-width,initial-scale=1'/>
+<title>Enterprise &amp; Engine IP Licensing — PhysMat Lab</title>
+<link rel='stylesheet' href='style.css'/><script>
+(function(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = localStorage.getItem('pml_lang');
+  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : 'en');
+  document.documentElement.setAttribute('data-lang', lang);
+  window.togglePmlLang = function(){
+    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    document.documentElement.setAttribute('data-lang', cur);
+    localStorage.setItem('pml_lang', cur);
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
+  });
+})();
+</script><script>
+(function(){
+  var sp = new URLSearchParams(location.search);
+  var utm = {
+    utm_source: sp.get('utm_source') || sessionStorage.getItem('pml_utm_src') || 'direct',
+    utm_medium: sp.get('utm_medium') || sessionStorage.getItem('pml_utm_med') || '',
+    utm_campaign: sp.get('utm_campaign') || sessionStorage.getItem('pml_utm_camp') || ''
+  };
+  sessionStorage.setItem('pml_utm_src', utm.utm_source);
+  sessionStorage.setItem('pml_utm_med', utm.utm_medium);
+  sessionStorage.setItem('pml_utm_camp', utm.utm_campaign);
+  window.pmlGetUtm = function(){ return utm; };
+  window.pmlTrack = function(ev, meta){
+    try{
+      fetch('https://api.physmatlab.com/v1/track', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({event: ev, page: location.pathname, utm_source: utm.utm_source, utm_medium: utm.utm_medium, utm_campaign: utm.utm_campaign, meta: meta || {}})
+      }).catch(function(){});
+    }catch(e){}
+  };
+  window.pmlTrack('page_view');
+})();
+</script></head><body><div class='wrap'>
+<header><div class='topbar'>
+  <div class='brand'><a href='index.html'>PhysMat Lab · Enterprise Licensing</a></div>
+  <button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()'>中文</button>
+</div>
+<div class='tag'>0 KB LUT 4D Analytic Subsurface Optics · Formal Mathematical Bounds · Clean-Room Timestamped IP</div>
+<nav class='nav'>
+  <a href='index.html'><span class='i18n-en'>Home</span><span class='i18n-zh'>首页</span></a>
+  <a href='portal.html'><span class='i18n-en'>4K Portal</span><span class='i18n-zh'>4K 自助算图</span></a>
+  <a href='enterprise.html'><span class='i18n-en'>Enterprise B2B</span><span class='i18n-zh'>企业与大厂授权</span></a>
+  <a href='verify.html'><span class='i18n-en'>Verify License</span><span class='i18n-zh'>授权码验真</span></a>
+</nav></header>
+<section class='hero-kpis'>
+  <div class='kpi'><div class='num'>0 KB LUT</div><div class='lbl'><span class='i18n-en'>Zero Texture Fetches vs 4 MB 4D LUT / 2-Pass SSSS</span><span class='i18n-zh'>零查表显存，替代传统 4 MB LUT 与多通道屏幕空间模糊</span></div></div>
+  <div class='kpi'><div class='num'>&lt; 1/255</div><div class='lbl'><span class='i18n-en'>Max Analytic Error with Formal Singularity-Free Proof</span><span class='i18n-zh'>全域严格无奇点、能量守恒与 8-bit 感知无损误差证明</span></div></div>
+  <div class='kpi'><div class='num'>0.147 ms</div><div class='lbl'><span class='i18n-en'>1080p Real-Time Head Eval (3.04× vs 12-spp RW)</span><span class='i18n-zh'>单卡实时评价仅 0.147 ms，零噪点无时间拖影</span></div></div>
+  <div class='kpi'><div class='num'>Clean-Room</div><div class='lbl'><span class='i18n-en'>Dual-Anchored Timestamped IP · Patent-Pending Ready</span><span class='i18n-zh'>干净室独立原创双锚时间戳存证，保留全球专利申请权</span></div></div>
+</section>
+<section>
+  <h2><span class='i18n-en'>Four-Stage Enterprise Evaluation & IP Acquisition Protocol</span><span class='i18n-zh'>四级企业评估与核心 IP 授权/买断交付协议</span></h2>
+  <div class='table-wrap'><table>
+    <thead><tr>
+      <th><span class='i18n-en'>Tier</span><span class='i18n-zh'>合作档位</span></th>
+      <th><span class='i18n-en'>Target Buyer</span><span class='i18n-zh'>适用对象</span></th>
+      <th><span class='i18n-en'>Deliverables</span><span class='i18n-zh'>标准交付物</span></th>
+      <th><span class='i18n-en'>IP & NDA Boundary</span><span class='i18n-zh'>保密与权属边界</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td><strong>L0 · Public Proof</strong></td><td><span class='i18n-en'>Initial Technical Review</span><span class='i18n-zh'>初谈破冰（零 NDA）</span></td><td><span class='i18n-en'>4K60 head-to-head video benchmarks (PBRT-v4, Cycles, UE5) + public C API contract header.</span><span class='i18n-zh'>零系数 4K60 权威基准对比片 + 公开输入输出契约头文件。</span></td><td><span class='i18n-en'>Zero coefficients or source exposed.</span><span class='i18n-zh'>不暴露任何系数与源码。</span></td></tr>
+      <tr><td><strong>L1 · Controlled PoC</strong></td><td><span class='i18n-en'>Engine / Rendering Directors</span><span class='i18n-zh'>图形总监 / 引擎团队评估</span></td><td><span class='i18n-en'>Live controlled benchmark on your 3D assets OR time-locked binary SDK with customer Canary trace.</span><span class='i18n-zh'>受控实时跑测贵司模型，或签发带客户专属 Canary 水印的限时黑盒评估包。</span></td><td><span class='i18n-en'>Mutual Evaluation NDA required.</span><span class='i18n-zh'>需签双向技术评估 NDA。</span></td></tr>
+      <tr><td><strong>L2 · Studio License</strong></td><td><span class='i18n-en'>Game / VFX / Digital Human Studios</span><span class='i18n-zh'>游戏/影视/数字人工作室正式集成</span></td><td><span class='i18n-en'>Production HLSL/GLSL/CUDA/Metal/Cycles source + mathematical spec + automated QA suite + clean-room provenance.</span><span class='i18n-zh'>目标平台生产级着色器源码 + 数学规格白皮书 + 一键验收单测包 + 权属证明。</span></td><td><span class='i18n-en'>Non-exclusive per-title or studio-wide license ($2k–$20k).</span><span class='i18n-zh'>非排他项目或工作室商用授权（$2k–$20k）。</span></td></tr>
+      <tr><td><strong>L3 · Strategic Buyout</strong></td><td><span class='i18n-en'>Engine / GPU / AAA Giants</span><span class='i18n-zh'>引擎巨头 / 芯片大厂 / 头部 3A 厂商</span></td><td><span class='i18n-en'>Exclusive worldwide rights + global patent filing rights assignment + optional custom refractive-index synthesis pipeline.</span><span class='i18n-zh'>全球独占买断权 + 专利申请权转让 + 可选定制任意材质折射率合成工厂。</span></td><td><span class='i18n-en'>Milestone escrow & counsel-reviewed IP transfer ($50k+).</span><span class='i18n-zh'>里程碑分段付款与专业知产过户（$50k+）。</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class='verify-box'>
+  <h2 style='margin-top:0'><span class='i18n-en'>Request Mutual NDA & Controlled Technical Evaluation</span><span class='i18n-zh'>一键发起企业 NDA 与受控技术评估</span></h2>
+  <form class='stack-form' onsubmit='return submitEnterprise(event)'>
+    <label><span class='i18n-en'>Work Email</span><span class='i18n-zh'>企业工作邮箱</span></label>
+    <input id='ent-email' type='email' placeholder='director@studio.com' required/>
+    <label><span class='i18n-en'>Studio / Company Name</span><span class='i18n-zh'>公司 / 工作室名称</span></label>
+    <input id='ent-company' placeholder='e.g. Horizon Interactive / Cloud Render Inc.' required/>
+    <label><span class='i18n-en'>Target Engine / Stack</span><span class='i18n-zh'>目标引擎 / 技术栈</span></label>
+    <select id='ent-engine'>
+      <option value='UE5 / HLSL'>Unreal Engine 5 (HLSL / MetaHuman)</option>
+      <option value='Unity / HDRP'>Unity HDRP / URP</option>
+      <option value='Blender / Cycles'>Blender Cycles / Offline VFX</option>
+      <option value='Custom C++ / Vulkan / OptiX'>Custom C++ / Vulkan / CUDA / OptiX Engine</option>
+      <option value='AI 3D / Digital Human'>AI 3D / Neural Rendering / Digital Human</option>
+    </select>
+    <label><span class='i18n-en'>Evaluation Scope / Target Material</span><span class='i18n-zh'>评估目标或定制需求（可选）</span></label>
+    <textarea id='ent-use' class='sb-area' rows='3' placeholder='e.g. Mobile/PC real-time skin SSS replacement, or custom refractive index (jade/wax/foliage)...'></textarea>
+    <button type='submit' class='btn-gold'><span class='i18n-en'>Request Evaluation Kit & NDA →</span><span class='i18n-zh'>提交并自动获取评估指南与 NDA 流程 →</span></button>
+  </form>
+  <div id='ent-out' class='verify-out'></div>
+</section>
+<script>
+async function submitEnterprise(ev){
+  ev.preventDefault();
+  var out = document.getElementById('ent-out');
+  out.style.display = 'block';
+  out.textContent = 'Logging confidential evaluation request...';
+  try{
+    var r = await fetch('https://api.physmatlab.com/v1/enterprise/inquiry', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        work_email: document.getElementById('ent-email').value.trim(),
+        company: document.getElementById('ent-company').value.trim(),
+        target_engine: document.getElementById('ent-engine').value,
+        use_case: document.getElementById('ent-use').value.trim()
+      })
+    });
+    var d = await r.json();
+    out.textContent = d.ok ? ('Logged (' + d.inquiry_id + '). Evaluation protocol & NDA instructions emailed. Direct desk: licensing@physmatlab.com') : ('Error: ' + (d.error || r.status));
+  }catch(e){
+    out.textContent = 'Direct Licensing Desk: licensing@physmatlab.com (include your target engine for same-day NDA & benchmark scheduling).';
+  }
+  if(window.pmlTrack) window.pmlTrack('enterprise_inquiry');
+  return false;
+}
+</script>
+<footer>© 2026 PhysMat Lab · <a href='index.html'>Home</a> · <a href='terms.html'>Terms</a> · Licensing: <a href='mailto:licensing@physmatlab.com'>licensing@physmatlab.com</a></footer>
+</div></body></html>

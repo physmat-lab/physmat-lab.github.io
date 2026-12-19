@@ -1,4 +1,4 @@
-<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>07｜GPU 硬件、显存带宽与 BF16 浮点精度 — MoFan</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>MoFan · PhysMat Lab</a></div><div class='tag'>0 KB LUT Optics · GPU Roofline · White-Box LLM Probes · Deterministic Dev Tools</div><nav class='nav'><a href='../index.html'>Home / 首页</a><a href='../verify.html'>Verify</a><a href='../rss.xml'>RSS</a></nav></header><article><h1>07｜GPU 硬件、显存带宽与 BF16 浮点精度</h1>
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>07｜GPU 硬件、显存带宽与 BF16 浮点精度 — PhysMat Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>PhysMat Lab</a></div><div class='tag'>0 KB LUT Optics · GPU Roofline · White-Box LLM Probes · Deterministic AI Dev Tools</div><nav class='nav'><a href='../index.html'>Home / 首页</a><a href='../portal.html'>4K Portal</a><a href='../enterprise.html'>Enterprise</a><a href='../verify.html'>Verify</a><a href='../rss.xml'>RSS</a></nav></header><article><h1>07｜GPU 硬件、显存带宽与 BF16 浮点精度</h1>
 <hr/>
 <h2>一、CPU vs GPU：矩阵乘法为何必须用显卡分块并行？</h2>
 <p>大模型每层核心计算都是大规模矩阵乘法，规则固定、几乎没有 <code>if/else</code> 分支依赖。</p>
@@ -72,4 +72,4 @@
 <ul>
 <li><strong>概念理解力取决于维度数（2048D / 4096D），而非单轴小数精度</strong>：每根轴 <code>0.2%</code> 刻度误差，在 2048 维空间合成后的总箭头夹角偏差不足 <strong></strong><code>0.1°</code><strong>，绝不指歪；且每层支路入口都有 </strong><code>RMSNorm</code> 拉齐尺度，不会越算越炸。</li>
 <li><strong>双管齐下提速 </strong><code>2～4 倍</code><strong>：权重显存从 </strong><code>12 GB</code> 砍半至 <code>6 GB</code>（<strong>搬运快 2 倍</strong>），同时 Tensor Core 对 <code>bfloat16</code> 的硬件矩阵吞吐本身是 <code>float32</code> 的 <strong>2～4 倍</strong>。</li>
-</ul></article><footer>© 2026 MoFan · PhysMat Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>
+</ul></article><footer>© 2026 PhysMat Lab · Contact: hello@physmatlab.com</footer></div></body></html>

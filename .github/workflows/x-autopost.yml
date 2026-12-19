@@ -1,0 +1,33 @@
+name: Serverless X Scheduled Distribution (Zero Local PC Dependency)
+on:
+  schedule:
+    # Runs once daily at 14:15 UTC (22:15 Beijing / 10:15 US East)
+    - cron: '15 14 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish_next_thread:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dispatch Next Verified Thread via Official X OAuth 1.0a API
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: |
+          python3 .github/scripts/serverless_x_dispatch.py --queue x_queue/queue.json --ledger x_queue/posted_ledger.json --site-root . --live
+      - name: Commit Updated Idempotency Ledger
+        run: |
+          git config user.name "PhysMat Lab Bot"
+          git config user.email "hello@physmatlab.com"
+          git add x_queue/posted_ledger.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(x): update serverless dispatch ledger"
+            git push
+          fi

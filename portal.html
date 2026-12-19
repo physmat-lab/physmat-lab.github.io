@@ -1,0 +1,109 @@
+<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/>
+<meta name='viewport' content='width=device-width,initial-scale=1'/>
+<title>4K Self-Service Portal — PhysMat Lab</title>
+<link rel='stylesheet' href='style.css'/><script>
+(function(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = localStorage.getItem('pml_lang');
+  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : 'en');
+  document.documentElement.setAttribute('data-lang', lang);
+  window.togglePmlLang = function(){
+    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    document.documentElement.setAttribute('data-lang', cur);
+    localStorage.setItem('pml_lang', cur);
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
+  });
+})();
+</script><script>
+(function(){
+  var sp = new URLSearchParams(location.search);
+  var utm = {
+    utm_source: sp.get('utm_source') || sessionStorage.getItem('pml_utm_src') || 'direct',
+    utm_medium: sp.get('utm_medium') || sessionStorage.getItem('pml_utm_med') || '',
+    utm_campaign: sp.get('utm_campaign') || sessionStorage.getItem('pml_utm_camp') || ''
+  };
+  sessionStorage.setItem('pml_utm_src', utm.utm_source);
+  sessionStorage.setItem('pml_utm_med', utm.utm_medium);
+  sessionStorage.setItem('pml_utm_camp', utm.utm_campaign);
+  window.pmlGetUtm = function(){ return utm; };
+  window.pmlTrack = function(ev, meta){
+    try{
+      fetch('https://api.physmatlab.com/v1/track', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({event: ev, page: location.pathname, utm_source: utm.utm_source, utm_medium: utm.utm_medium, utm_campaign: utm.utm_campaign, meta: meta || {}})
+      }).catch(function(){});
+    }catch(e){}
+  };
+  window.pmlTrack('page_view');
+})();
+</script></head><body><div class='wrap'>
+<header><div class='topbar'>
+  <div class='brand'><a href='index.html'>PhysMat Lab</a></div>
+  <button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()'>中文</button>
+</div>
+<div class='tag'>Zero-Email 4K PBR+SSS Automated Cloud Portal · R2 Direct Upload · Signed Delivery</div>
+<nav class='nav'>
+  <a href='index.html'><span class='i18n-en'>Home</span><span class='i18n-zh'>首页</span></a>
+  <a href='portal.html'><span class='i18n-en'>4K Portal</span><span class='i18n-zh'>4K 自助算图</span></a>
+  <a href='enterprise.html'><span class='i18n-en'>Enterprise B2B</span><span class='i18n-zh'>企业与大厂授权</span></a>
+  <a href='verify.html'><span class='i18n-en'>Verify License</span><span class='i18n-zh'>授权码验真</span></a>
+  <a href='terms.html'><span class='i18n-en'>Terms</span><span class='i18n-zh'>条款</span></a>
+</nav></header>
+<div class='verify-box'>
+  <h1 style='margin:0 0 0.5rem;font-size:1.55rem'><span class='i18n-en'>Submit Photos / 3D Assets for Automated 4K PBR+SSS Extraction</span><span class='i18n-zh'>自助提交素材：全自动 4K 5 通道 PBR+SSS 贴图出图</span></h1>
+  <p style='color:var(--muted);margin:0 0 1rem'><span class='i18n-en'>Enter your 20-credit voucher (PML-CRD-...) and upload PNG/JPG/EXR/ZIP (max 25 MB). Our GPU worker automatically processes, QA-checks, scrubs EXIF metadata, and emails your signed 7-day download link.</span><span class='i18n-zh'>输入您的 20 额度凭证号（PML-CRD-...）并直接上传素材（支持 PNG/JPG/EXR/ZIP，≤25 MB）。后台 GPU 流水线全自动运算、质检、零元数据脱敏并邮件直发 7 天有效加密下载链。</span></p>
+  <form id='portal-form' class='stack-form' onsubmit='return submitPortalAsset(event)'>
+    <label><span class='i18n-en'>Credit Voucher ID</span><span class='i18n-zh'>额度凭证号</span></label>
+    <input id='p-code' placeholder='PML-CRD-2026-XXXXXXXXXXXX' required/>
+    <label><span class='i18n-en'>Delivery Email (optional if already linked to order)</span><span class='i18n-zh'>接收成品直链的邮箱（若下单已留可不填）</span></label>
+    <input id='p-email' type='email' placeholder='you@studio.com'/>
+    <label><span class='i18n-en'>Asset File (.png, .jpg, .webp, .exr, .zip — max 25 MB)</span><span class='i18n-zh'>素材文件（PNG/JPG/WEBP/EXR/ZIP，最大 25 MB）</span></label>
+    <input id='p-file' type='file' accept='.png,.jpg,.jpeg,.webp,.exr,.zip' required/>
+    <label><span class='i18n-en'>Notes (optional: target engine / material type)</span><span class='i18n-zh'>备注（可选：目标引擎如 Blender/UE5 或材质类型）</span></label>
+    <input id='p-note' placeholder='e.g. Jade statue texture for Blender 4.2 Cycles'/>
+    <div class='cta-row' style='border-top:none;padding-top:0'>
+      <button type='submit' class='btn-gold'><span class='i18n-en'>Upload & Queue GPU Job →</span><span class='i18n-zh'>上传并自动排队算图 →</span></button>
+      <a href='https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy' target='_blank'><span class='i18n-en'>Need Credits? Buy 20 Pack ($19) →</span><span class='i18n-zh'>还没有额度？国际购 20 额度 ($19) →</span></a>
+      <a href='https://ifdian.net/a/physmatlab' target='_blank'><span class='i18n-en'>CN Alipay (¥99) →</span><span class='i18n-zh'>国内爱发电 (¥99) →</span></a>
+    </div>
+  </form>
+  <div id='portal-out' class='verify-out'></div>
+</div>
+<script>
+(function(){
+  var c = new URLSearchParams(location.search).get('code');
+  if(c) document.getElementById('p-code').value = c.trim().toUpperCase();
+})();
+async function submitPortalAsset(ev){
+  ev.preventDefault();
+  var out = document.getElementById('portal-out');
+  var fInput = document.getElementById('p-file');
+  var file = fInput.files && fInput.files[0];
+  if(!file){ out.style.display='block'; out.textContent='Please choose a file first.'; return false; }
+  if(file.size > 25 * 1024 * 1024){ out.style.display='block'; out.textContent='File exceeds 25 MB limit.'; return false; }
+  out.style.display = 'block';
+  out.textContent = 'Uploading securely to R2 queue...';
+  var fd = new FormData();
+  fd.append('voucher_code', document.getElementById('p-code').value.trim().toUpperCase());
+  fd.append('buyer_email', document.getElementById('p-email').value.trim());
+  fd.append('note', document.getElementById('p-note').value.trim());
+  fd.append('file', file);
+  try{
+    var r = await fetch('https://api.physmatlab.com/v1/portal/submit', { method: 'POST', body: fd });
+    var d = await r.json();
+    out.textContent = JSON.stringify(d, null, 2);
+  }catch(e){
+    out.textContent = 'Cloud R2 endpoint is activating. Fallback: email your voucher ID and asset to hello@physmatlab.com.';
+  }
+  if(window.pmlTrack) window.pmlTrack('portal_submit');
+  return false;
+}
+</script>
+<footer>© 2026 PhysMat Lab · <a href='index.html'>Home</a> · <a href='verify.html'>Verify</a> · Support: <a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer>
+</div></body></html>
