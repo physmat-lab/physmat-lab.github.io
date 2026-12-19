@@ -1,4 +1,22 @@
-<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>08｜Pre-Norm 残差主干道、GQA 与真机权重全解剖 — PhysMat Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>PhysMat Lab</a></div><div class='tag'>0 KB LUT Optics · GPU Roofline · White-Box LLM Probes · Deterministic AI Dev Tools</div><nav class='nav'><a href='../index.html'>Home / 首页</a><a href='../portal.html'>4K Portal</a><a href='../enterprise.html'>Enterprise</a><a href='../verify.html'>Verify</a><a href='../rss.xml'>RSS</a></nav></header><article><h1>08｜Pre-Norm 残差主干道、GQA 与真机权重全解剖</h1>
+<!doctype html><html lang='zh-CN' data-lang='zh'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>08｜Pre-Norm 残差主干道、GQA 与真机权重全解剖 — PhysMat Lab</title><link rel='stylesheet' href='../style.css'/><script>
+(function(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = localStorage.getItem('pml_lang');
+  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : 'en');
+  document.documentElement.setAttribute('data-lang', lang);
+  window.togglePmlLang = function(){
+    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    document.documentElement.setAttribute('data-lang', cur);
+    localStorage.setItem('pml_lang', cur);
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
+  });
+})();
+</script><script defer src='../cinema_motion.js'></script></head><body><div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='../index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a><span class='live-pill'><span class='live-dot' aria-hidden='true'></span>7×24 Serverless Live</span></div><nav class='nav-links' aria-label='Primary'><a href='../index.html#hero-visuals' class='nav-link'><span class='i18n-en'>4K Proof</span><span class='i18n-zh'>4K 实证</span></a><a href='../index.html#live-sandbox' class='nav-link'><span class='i18n-en'>10s Lab</span><span class='i18n-zh'>10 秒实验室</span></a><a href='../portal.html' class='nav-link'><span class='i18n-en'>4K Portal</span><span class='i18n-zh'>4K 门户</span></a><a href='../enterprise.html' class='nav-link'><span class='i18n-en'>Enterprise B2B</span><span class='i18n-zh'>企业授权</span></a><a href='../verify.html' class='nav-link'><span class='i18n-en'>Verify</span><span class='i18n-zh'>授权验真</span></a><a href='../terms.html' class='nav-link'><span class='i18n-en'>Terms</span><span class='i18n-zh'>条款</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header><main class='wrap page-main'><div class='article-wrap'><div class='article-meta'><span class='pill'>White-Box Note #08</span><span class='pill pill-ok'>~12 min read</span><a href='../index.html#archive' class='pill'>← Back to All Notes</a></div><article><h1>08｜Pre-Norm 残差主干道、GQA 与真机权重全解剖</h1>
 <hr/>
 <h2>一、Pre-Norm（前置归一化）与单层精确执行顺序</h2>
 <p><strong>残差主干道（Residual Stream）</strong>就是贯穿 0 楼到 36 楼的那条 <code>2048D</code> 向量本身。现代大模型（含 <code>Qwen2.5-3B</code>）统一采用 <strong>Pre-Norm</strong> 结构：<strong>主干道本身永远只做纯粹加法（</strong><code>+=</code>），绝不对主干道本身做归一化<strong>；归一化仅加在进入 Attention 与 FFN 的支路副本入口处：</strong></p>
@@ -77,4 +95,4 @@
 <ul>
 <li><strong>近距最强 vs 远距抵消</strong>：因因果掩码只能后词看前词，<code>&quot;举头&quot;</code>（<code>头</code> 看 <code>举</code>）与 <code>&quot;头举&quot;</code>（<code>举</code> 看 <code>头</code>）发问主体与旋转差（$+1\theta$ vs $-1\theta$）均不同；隔 3 词快指针转 <code>172°</code> 直接反号，近距分辨极强；隔百千词后快指针角度凌乱、$\cos$ 正负抵消趋零，自动把远距舞台让给几乎未动的慢指针。</li>
 <li><strong>RoPE 粒度边界与 BPE 分词雪崩</strong>：RoPE 只按 <strong>Token 序号（</strong><code>#0, #1…</code>）<strong> 旋转，</strong>对合体整词内部“零位置分辨力”<strong>（如 </strong><code>「什么意思」</code>、<code>_strawberry</code> 各占 1 个 Token，模型完全看不见内部字序）。若错打一字（<code>&quot;什么亿思&quot;</code>），词表查无此整词即刻触发<strong>分词雪崩</strong>——劈成 <code>[&quot;什么&quot;, &quot;亿&quot;, &quot;思&quot;]</code> 3 个 ID，不仅初始向量全变，后续所有词的 RoPE 序号也整体后移 2 格。</li>
-</ul></article><footer>© 2026 PhysMat Lab · Contact: hello@physmatlab.com</footer></div></body></html>
+</ul></article><nav class='post-pager' aria-label='Note Pagination'><a class='btn-glass' href='07-gpu-vram-bandwidth-bf16.html'>← #07 07｜GPU 硬件、显存带宽与 BF16 浮点精度</a><a class='btn-glass' href='09-residual-geometry-shannon-entropy.html'>#09 09｜残差流几何、香农熵与白盒透视原理 →</a></nav><footer class='site-footer'>© 2026 PhysMat Lab · <a href='../index.html'>Home</a> · <a href='../portal.html'>4K Portal</a> · <a href='../enterprise.html'>Enterprise B2B</a> · <a href='../verify.html'>Verify</a> · Contact: <a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer></div></main></body></html>

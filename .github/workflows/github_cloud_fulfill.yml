@@ -1,0 +1,40 @@
+name: Serverless 7x24 PBR+SSS Fulfillment Worker (Zero PC Dependency)
+on:
+  repository_dispatch:
+    types: [physmat_render_job]
+  schedule:
+    # Safety fallback sweep every 15 minutes even if instant dispatch was missed
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: physmat-cloud-fulfill
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  fulfill_pending_jobs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Serverless Image Processing Dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pillow numpy
+      - name: Process Pending R2 PBR+SSS Jobs (Single Stateless Pass)
+        env:
+          API_BASE: ${{ vars.API_BASE || 'https://api.physmatlab.com' }}
+          WORKER_PULL_TOKEN: ${{ secrets.WORKER_PULL_TOKEN }}
+          VERIFY_HMAC_SECRET: ${{ secrets.VERIFY_HMAC_SECRET }}
+        run: |
+          SCRIPT=".github/scripts/serverless_pbr_worker.py"
+          if [ ! -f "$SCRIPT" ]; then
+            SCRIPT="cloud_worker/serverless_pbr_worker.py"
+          fi
+          python3 "$SCRIPT" --once

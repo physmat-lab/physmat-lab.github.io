@@ -1,0 +1,1145 @@
+/* PhysMat Lab Browser 5-Channel PBR+SSS Studio — Zero Native Dependencies, Zero Regex */
+(function () {
+  "use strict";
+  var API_BASE = "https://api.physmatlab.com";
+
+  /* =========================================================================
+   * 1. Pure Native IEEE-802.3 CRC32 + Uncompressed Store ZIP Builder (~65 LOC)
+   * ========================================================================= */
+  var CRC_TABLE = new Uint32Array(256);
+  for (var ci = 0; ci < 256; ci++) {
+    var cv = ci;
+    for (var cj = 0; cj < 8; cj++) {
+      cv = (cv & 1) ? (0xEDB88320 ^ (cv >>> 1)) : (cv >>> 1);
+    }
+    CRC_TABLE[ci] = cv >>> 0;
+  }
+
+  function crc32(bytes) {
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) {
+      crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function encodeUtf8(str) {
+    if (typeof TextEncoder !== "undefined") {
+      return new TextEncoder().encode(str);
+    }
+    var arr = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) arr[i] = str.charCodeAt(i) & 0xFF;
+    return arr;
+  }
+
+  function buildZipBlob(entries) {
+    var localParts = [];
+    var centralParts = [];
+    var offset = 0;
+
+    for (var i = 0; i < entries.length; i++) {
+      var nameBytes = encodeUtf8(entries[i].name);
+      var data = entries[i].data;
+      var sum = crc32(data);
+      var size = data.length;
+
+      var lfh = new ArrayBuffer(30 + nameBytes.length);
+      var lv = new DataView(lfh);
+      lv.setUint32(0, 0x04034B50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, 0, true);
+      lv.setUint16(12, 0x5821, true);
+      lv.setUint32(14, sum, true);
+      lv.setUint32(18, size, true);
+      lv.setUint32(22, size, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      new Uint8Array(lfh, 30).set(nameBytes);
+      localParts.push(new Uint8Array(lfh));
+      localParts.push(data);
+
+      var cdh = new ArrayBuffer(46 + nameBytes.length);
+      var dv = new DataView(cdh);
+      dv.setUint32(0, 0x02014B50, true);
+      dv.setUint16(4, 20, true);
+      dv.setUint16(6, 20, true);
+      dv.setUint16(8, 0x0800, true);
+      dv.setUint16(10, 0, true);
+      dv.setUint16(12, 0, true);
+      dv.setUint16(14, 0x5821, true);
+      dv.setUint32(16, sum, true);
+      dv.setUint32(20, size, true);
+      dv.setUint32(24, size, true);
+      dv.setUint16(28, nameBytes.length, true);
+      dv.setUint16(30, 0, true);
+      dv.setUint16(32, 0, true);
+      dv.setUint16(34, 0, true);
+      dv.setUint16(36, 0, true);
+      dv.setUint32(38, 0, true);
+      dv.setUint32(42, offset, true);
+      new Uint8Array(cdh, 46).set(nameBytes);
+      centralParts.push(new Uint8Array(cdh));
+
+      offset += 30 + nameBytes.length + size;
+    }
+
+    var centralSize = 0;
+    for (var k = 0; k < centralParts.length; k++) centralSize += centralParts[k].length;
+
+    var eocd = new ArrayBuffer(22);
+    var ev = new DataView(eocd);
+    ev.setUint32(0, 0x06054B50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    var parts = localParts.concat(centralParts, [new Uint8Array(eocd)]);
+    return new Blob(parts, { type: "application/zip" });
+  }
+
+  /* =========================================================================
+   * 2. Deterministic Procedural Physical Material Swatches (0s Instant Boot)
+   * ========================================================================= */
+  var PRESETS = {
+    jade: {
+      en: "Imperial Jadeite",
+      zh: "帝国冰种翡翠",
+      sssRadius: 0.78,
+      ior: 1.66,
+      roughness: 0.24,
+      normalStrength: 1.85,
+      metallicBias: 0.0,
+      scatterTint: [0.16, 0.88, 0.44]
+    },
+    blood_orange: {
+      en: "Blood Orange Pulp",
+      zh: "血橙半透明果肉",
+      sssRadius: 0.92,
+      ior: 1.35,
+      roughness: 0.34,
+      normalStrength: 2.35,
+      metallicBias: 0.0,
+      scatterTint: [1.0, 0.24, 0.08]
+    },
+    anodized_metal: {
+      en: "Brushed Anodized Metal",
+      zh: "拉丝阳极氧化钛金",
+      sssRadius: 0.06,
+      ior: 2.15,
+      roughness: 0.26,
+      normalStrength: 1.45,
+      metallicBias: 0.86,
+      scatterTint: [0.90, 0.76, 0.52]
+    }
+  };
+
+  function hash2d(ix, iy) {
+    var n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
+    return n - Math.floor(n);
+  }
+
+  function valueNoise(x, y) {
+    var ix = Math.floor(x);
+    var iy = Math.floor(y);
+    var fx = x - ix;
+    var fy = y - iy;
+    var ux = fx * fx * (3 - 2 * fx);
+    var uy = fy * fy * (3 - 2 * fy);
+    var a = hash2d(ix, iy);
+    var b = hash2d(ix + 1, iy);
+    var c = hash2d(ix, iy + 1);
+    var d = hash2d(ix + 1, iy + 1);
+    return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+  }
+
+  function fbm(x, y) {
+    var sum = 0;
+    var amp = 0.52;
+    var freq = 1;
+    for (var o = 0; o < 4; o++) {
+      sum += amp * valueNoise(x * freq, y * freq);
+      freq *= 2.04;
+      amp *= 0.5;
+    }
+    return sum;
+  }
+
+  function clamp01(v) {
+    return v < 0 ? 0 : (v > 1 ? 1 : v);
+  }
+
+  function generateProceduralSwatch(presetKey, size) {
+    var buf = new Uint8ClampedArray(size * size * 4);
+    for (var y = 0; y < size; y++) {
+      var v = y / size;
+      for (var x = 0; x < size; x++) {
+        var u = x / size;
+        var idx = (y * size + x) * 4;
+        var r = 0.5;
+        var g = 0.5;
+        var b = 0.5;
+
+        if (presetKey === "jade") {
+          var warp = fbm(u * 5.0, v * 5.0);
+          var vein = Math.pow(1.0 - Math.abs(Math.sin((u * 7.5 + v * 3.5 + warp * 2.8) * Math.PI)), 5.0);
+          var crystal = fbm(u * 14.0 + warp, v * 14.0 - warp);
+          r = 0.08 + crystal * 0.14 + vein * 0.42;
+          g = 0.36 + crystal * 0.28 + vein * 0.34;
+          b = 0.22 + crystal * 0.18 + vein * 0.28;
+        } else if (presetKey === "blood_orange") {
+          var dx = u - 0.5;
+          var dy = v - 0.5;
+          var rad = Math.sqrt(dx * dx + dy * dy);
+          var ang = Math.atan2(dy, dx);
+          var seg = Math.abs(Math.sin(ang * 5.0));
+          var membrane = seg < 0.075 ? 1.0 : 0.0;
+          var cell = fbm(u * 26.0 + Math.cos(ang) * 2.0, v * 26.0 + Math.sin(ang) * 2.0);
+          var rind = rad > 0.44 ? clamp01((rad - 0.44) * 14.0) : 0.0;
+          r = 0.72 + cell * 0.25 + membrane * 0.22 + rind * 0.18;
+          g = 0.14 + cell * 0.17 + membrane * 0.68 + rind * 0.28;
+          b = 0.06 + cell * 0.06 + membrane * 0.62;
+        } else {
+          var streak = fbm(u * 3.5, v * 52.0);
+          var micro = valueNoise(u * 18.0, v * 110.0);
+          var band = 0.5 + 0.5 * Math.sin(u * 6.28318 + streak * 0.9);
+          var tone = 0.58 + streak * 0.20 + micro * 0.08 + band * 0.08;
+          r = tone * 0.96;
+          g = tone * 0.84;
+          b = tone * 0.65;
+        }
+
+        buf[idx] = Math.round(clamp01(r) * 255);
+        buf[idx + 1] = Math.round(clamp01(g) * 255);
+        buf[idx + 2] = Math.round(clamp01(b) * 255);
+        buf[idx + 3] = 255;
+      }
+    }
+    return { width: size, height: size, data: buf };
+  }
+
+  /* =========================================================================
+   * 3. Separable O(N) Box Blur & 5-Channel PBR+SSS Inversion Kernel
+   * ========================================================================= */
+  function boxBlurChannel(src, w, h, radius) {
+    var tmp = new Float32Array(w * h);
+    var dst = new Float32Array(w * h);
+    var r = Math.max(1, Math.min(radius, Math.floor(Math.min(w, h) * 0.25)));
+    var inv = 1.0 / (2 * r + 1);
+
+    for (var y = 0; y < h; y++) {
+      var row = y * w;
+      var acc = 0;
+      for (var k = -r; k <= r; k++) {
+        var cx = k < 0 ? 0 : (k >= w ? w - 1 : k);
+        acc += src[row + cx];
+      }
+      for (var x = 0; x < w; x++) {
+        tmp[row + x] = acc * inv;
+        var subIdx = x - r < 0 ? 0 : x - r;
+        var addIdx = x + r + 1 >= w ? w - 1 : x + r + 1;
+        acc += src[row + addIdx] - src[row + subIdx];
+      }
+    }
+
+    for (var x2 = 0; x2 < w; x2++) {
+      var acc2 = 0;
+      for (var k2 = -r; k2 <= r; k2++) {
+        var cy = k2 < 0 ? 0 : (k2 >= h ? h - 1 : k2);
+        acc2 += tmp[cy * w + x2];
+      }
+      for (var y2 = 0; y2 < h; y2++) {
+        dst[y2 * w + x2] = acc2 * inv;
+        var subY = y2 - r < 0 ? 0 : y2 - r;
+        var addY = y2 + r + 1 >= h ? h - 1 : y2 + r + 1;
+        acc2 += tmp[addY * w + x2] - tmp[subY * w + x2];
+      }
+    }
+    return dst;
+  }
+
+  function extractFiveChannelMaps(srcImg, params) {
+    var w = srcImg.width;
+    var h = srcImg.height;
+    var pixels = srcImg.data;
+    var count = w * h;
+
+    var lum = new Float32Array(count);
+    var lumSq = new Float32Array(count);
+    var sat = new Float32Array(count);
+    var meanLum = 0;
+
+    for (var i = 0; i < count; i++) {
+      var p = i * 4;
+      var r = pixels[p] / 255;
+      var g = pixels[p + 1] / 255;
+      var b = pixels[p + 2] / 255;
+      var y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      var hi = Math.max(r, g, b);
+      var lo = Math.min(r, g, b);
+      lum[i] = y;
+      lumSq[i] = y * y;
+      sat[i] = hi > 1e-4 ? (hi - lo) / hi : 0;
+      meanLum += y;
+    }
+    meanLum /= Math.max(count, 1);
+
+    var blurSmall = boxBlurChannel(lum, w, h, Math.max(2, Math.round(w * 0.012)));
+    var blurMid = boxBlurChannel(lum, w, h, Math.max(5, Math.round(w * 0.035)));
+    var blurLarge = boxBlurChannel(lum, w, h, Math.max(10, Math.round(w * 0.09)));
+    var blurSq = boxBlurChannel(lumSq, w, h, Math.max(3, Math.round(w * 0.02)));
+
+    var albedo = new Uint8ClampedArray(count * 4);
+    var normal = new Uint8ClampedArray(count * 4);
+    var roughness = new Uint8ClampedArray(count * 4);
+    var metallic = new Uint8ClampedArray(count * 4);
+    var thickness = new Uint8ClampedArray(count * 4);
+
+    var nStrength = params.normalStrength || 2.0;
+    var roughBias = params.roughness || 0.28;
+    var sssScale = params.sssRadius || 0.75;
+    var metalPrior = params.metallicBias || 0.0;
+
+    for (var y0 = 0; y0 < h; y0++) {
+      var ym = y0 > 0 ? y0 - 1 : 0;
+      var yp = y0 + 1 < h ? y0 + 1 : h - 1;
+      for (var x0 = 0; x0 < w; x0++) {
+        var xm = x0 > 0 ? x0 - 1 : 0;
+        var xp = x0 + 1 < w ? x0 + 1 : w - 1;
+        var idx = y0 * w + x0;
+        var p4 = idx * 4;
+
+        /* 1. Albedo: remove low-frequency shading gradient + specular highlights */
+        var illum = Math.max(0.18, blurLarge[idx]);
+        var balance = Math.min(1.45, Math.max(0.65, meanLum / illum));
+        var rawR = pixels[p4] / 255;
+        var rawG = pixels[p4 + 1] / 255;
+        var rawB = pixels[p4 + 2] / 255;
+        var specSuppress = lum[idx] > 0.88 ? (0.88 / Math.max(lum[idx], 0.88)) : 1.0;
+        albedo[p4] = Math.round(clamp01(rawR * (0.45 + 0.55 * balance) * specSuppress) * 255);
+        albedo[p4 + 1] = Math.round(clamp01(rawG * (0.45 + 0.55 * balance) * specSuppress) * 255);
+        albedo[p4 + 2] = Math.round(clamp01(rawB * (0.45 + 0.55 * balance) * specSuppress) * 255);
+        albedo[p4 + 3] = 255;
+
+        /* 2. Normal: Multi-scale Sobel tangent-space normal */
+        var tl = lum[ym * w + xm];
+        var tc = lum[ym * w + x0];
+        var tr = lum[ym * w + xp];
+        var ml = lum[y0 * w + xm];
+        var mr = lum[y0 * w + xp];
+        var bl = lum[yp * w + xm];
+        var bc = lum[yp * w + x0];
+        var br = lum[yp * w + xp];
+        var gxFine = (tr + 2 * mr + br) - (tl + 2 * ml + bl);
+        var gyFine = (bl + 2 * bc + br) - (tl + 2 * tc + tr);
+        var gxMid = blurSmall[y0 * w + xp] - blurSmall[y0 * w + xm];
+        var gyMid = blurSmall[yp * w + x0] - blurSmall[ym * w + x0];
+        var nx = -(gxFine * 0.65 + gxMid * 1.35) * nStrength;
+        var ny = -(gyFine * 0.65 + gyMid * 1.35) * nStrength;
+        var nz = 1.0;
+        var invLen = 1.0 / Math.sqrt(nx * nx + ny * ny + nz * nz);
+        normal[p4] = Math.round(clamp01(nx * invLen * 0.5 + 0.5) * 255);
+        normal[p4 + 1] = Math.round(clamp01(ny * invLen * 0.5 + 0.5) * 255);
+        normal[p4 + 2] = Math.round(clamp01(nz * invLen * 0.5 + 0.5) * 255);
+        normal[p4 + 3] = 255;
+
+        /* 3. Roughness: Local variance + high-frequency micro-detail */
+        var variance = Math.max(0, blurSq[idx] - blurMid[idx] * blurMid[idx]);
+        var microVar = Math.sqrt(variance) * 2.4 + Math.abs(lum[idx] - blurSmall[idx]) * 1.1;
+        var rVal = clamp01(roughBias * 0.72 + microVar * 0.58);
+        var rByte = Math.round(rVal * 255);
+        roughness[p4] = rByte;
+        roughness[p4 + 1] = rByte;
+        roughness[p4 + 2] = rByte;
+        roughness[p4 + 3] = 255;
+
+        /* 4. Metallic: Luminance specular response + low-to-mid chroma conductor cue */
+        var condCue = clamp01((lum[idx] - 0.42) * 1.6) * (1.0 - sat[idx] * 0.55);
+        var mVal = clamp01(metalPrior * 0.78 + condCue * (metalPrior > 0.2 ? 0.35 : 0.28));
+        var mByte = Math.round(mVal * 255);
+        metallic[p4] = mByte;
+        metallic[p4 + 1] = mByte;
+        metallic[p4 + 2] = mByte;
+        metallic[p4 + 3] = 255;
+
+        /* 5. SSS Thickness: Multi-scale optical transmittance inversion */
+        var multiScale = blurSmall[idx] * 0.35 + blurMid[idx] * 0.40 + blurLarge[idx] * 0.25;
+        var edgeThin = clamp01(1.0 - Math.abs(lum[idx] - blurLarge[idx]) * 1.8);
+        var tVal = clamp01((multiScale * 0.85 + edgeThin * 0.25) * (0.35 + sssScale * 0.85) * (1.0 - mVal * 0.88));
+        var tByte = Math.round(tVal * 255);
+        thickness[p4] = tByte;
+        thickness[p4 + 1] = tByte;
+        thickness[p4 + 2] = tByte;
+        thickness[p4 + 3] = 255;
+      }
+    }
+
+    return {
+      width: w,
+      height: h,
+      albedo: albedo,
+      normal: normal,
+      roughness: roughness,
+      metallic: metallic,
+      sss_thickness: thickness
+    };
+  }
+
+  /* =========================================================================
+   * 4. Real-Time 3D Sphere Renderer (GGX + Schlick Fresnel + 4D Analytic SSS)
+   * ========================================================================= */
+  function acesAgxTone(x) {
+    var v = Math.max(0, x);
+    var num = v * (2.51 * v + 0.03);
+    var den = v * (2.43 * v + 0.59) + 0.14;
+    return Math.pow(clamp01(num / den), 1.0 / 2.2);
+  }
+
+  function renderMaterialSphere(canvas, maps, state) {
+    var t0 = performance.now();
+    var ctx = canvas.getContext("2d");
+    if (!ctx || !maps) return 0;
+    var W = canvas.width;
+    var H = canvas.height;
+    var img = ctx.createImageData(W, H);
+    var out = img.data;
+
+    var az = (state.lightAz * Math.PI) / 180;
+    var el = (state.lightEl * Math.PI) / 180;
+    var lx = Math.cos(el) * Math.sin(az);
+    var ly = Math.sin(el);
+    var lz = Math.cos(el) * Math.cos(az);
+
+    /* Rim cool fill light */
+    var rlx = -0.62;
+    var rly = 0.42;
+    var rlz = -0.66;
+
+    var ior = state.ior;
+    var f0Dielectric = Math.pow((ior - 1.0) / (ior + 1.0), 2.0);
+    var sssRad = state.sssRadius;
+    var tint = state.scatterTint || [0.95, 0.36, 0.18];
+    var mw = maps.width;
+    var mh = maps.height;
+    var radPx = Math.min(W, H) * 0.43;
+    var cx = W * 0.5;
+    var cy = H * 0.5;
+    var mode = state.renderMode;
+
+    for (var y = 0; y < H; y++) {
+      var nySphere = -(y - cy) / radPx;
+      for (var x = 0; x < W; x++) {
+        var nxSphere = (x - cx) / radPx;
+        var r2 = nxSphere * nxSphere + nySphere * nySphere;
+        var p4 = (y * W + x) * 4;
+
+        var bgDist = Math.sqrt(r2);
+        var halo = Math.exp(-Math.max(0, bgDist - 0.96) * 4.5) * (0.07 + sssRad * 0.05);
+        var bgR = clamp01(0.032 + halo * tint[0]);
+        var bgG = clamp01(0.036 + halo * tint[1]);
+        var bgB = clamp01(0.052 + halo * tint[2]);
+        var edgePx = (1.0 - bgDist) * radPx;
+
+        if (edgePx <= -0.75) {
+          /* Soft darkroom radial backdrop */
+          out[p4] = Math.round(bgR * 255);
+          out[p4 + 1] = Math.round(bgG * 255);
+          out[p4 + 2] = Math.round(bgB * 255);
+          out[p4 + 3] = 255;
+          continue;
+        }
+        var cov = clamp01((edgePx + 0.75) / 1.5);
+        cov = cov * cov * (3.0 - 2.0 * cov);
+
+        var clampedR2 = r2 > 0.9999 ? 0.9999 : r2;
+        var invNorm = r2 > 0.9999 ? (1.0 / Math.sqrt(r2)) : 1.0;
+        var sx = nxSphere * invNorm;
+        var sy = nySphere * invNorm;
+        var nzSphere = Math.sqrt(Math.max(0, 1.0 - clampedR2));
+        var u = 0.5 + Math.atan2(sx, nzSphere) / (2.0 * Math.PI);
+        var v = 0.5 - Math.asin(Math.max(-1, Math.min(1, sy))) / Math.PI;
+        var fx = u * mw - 0.5;
+        var fy = v * mh - 0.5;
+        var x0 = Math.floor(fx);
+        var y0 = Math.floor(fy);
+        var txF = fx - x0;
+        var tyF = fy - y0;
+        var x0w = ((x0 % mw) + mw) % mw;
+        var x1w = (x0w + 1) % mw;
+        var y0w = ((y0 % mh) + mh) % mh;
+        var y1w = (y0w + 1) % mh;
+        var mp00 = (y0w * mw + x0w) * 4;
+        var mp10 = (y0w * mw + x1w) * 4;
+        var mp01 = (y1w * mw + x0w) * 4;
+        var mp11 = (y1w * mw + x1w) * 4;
+        var w00 = (1.0 - txF) * (1.0 - tyF);
+        var w10 = txF * (1.0 - tyF);
+        var w01 = (1.0 - txF) * tyF;
+        var w11 = txF * tyF;
+
+        var albR = Math.pow((maps.albedo[mp00] * w00 + maps.albedo[mp10] * w10 + maps.albedo[mp01] * w01 + maps.albedo[mp11] * w11) / 255, 2.2);
+        var albG = Math.pow((maps.albedo[mp00 + 1] * w00 + maps.albedo[mp10 + 1] * w10 + maps.albedo[mp01 + 1] * w01 + maps.albedo[mp11 + 1] * w11) / 255, 2.2);
+        var albB = Math.pow((maps.albedo[mp00 + 2] * w00 + maps.albedo[mp10 + 2] * w10 + maps.albedo[mp01 + 2] * w01 + maps.albedo[mp11 + 2] * w11) / 255, 2.2);
+        var tnx = ((maps.normal[mp00] * w00 + maps.normal[mp10] * w10 + maps.normal[mp01] * w01 + maps.normal[mp11] * w11) / 255) * 2.0 - 1.0;
+        var tny = ((maps.normal[mp00 + 1] * w00 + maps.normal[mp10 + 1] * w10 + maps.normal[mp01 + 1] * w01 + maps.normal[mp11 + 1] * w11) / 255) * 2.0 - 1.0;
+        var tnz = ((maps.normal[mp00 + 2] * w00 + maps.normal[mp10 + 2] * w10 + maps.normal[mp01 + 2] * w01 + maps.normal[mp11 + 2] * w11) / 255) * 2.0 - 1.0;
+        var rough = Math.max(0.06, (maps.roughness[mp00] * w00 + maps.roughness[mp10] * w10 + maps.roughness[mp01] * w01 + maps.roughness[mp11] * w11) / 255);
+        var metal = (maps.metallic[mp00] * w00 + maps.metallic[mp10] * w10 + maps.metallic[mp01] * w01 + maps.metallic[mp11] * w11) / 255;
+        var thick = (maps.sss_thickness[mp00] * w00 + maps.sss_thickness[mp10] * w10 + maps.sss_thickness[mp01] * w01 + maps.sss_thickness[mp11] * w11) / 255;
+
+        /* Tangent basis on unit sphere */
+        var tanLen = Math.sqrt(sx * sx + nzSphere * nzSphere) + 1e-6;
+        var txX = nzSphere / tanLen;
+        var txZ = -sx / tanLen;
+        var bxX = -sy * txZ;
+        var bxY = tanLen;
+        var bxZ = sy * txX;
+
+        var nx = txX * tnx + bxX * tny + sx * tnz;
+        var ny = bxY * tny + sy * tnz;
+        var nz = txZ * tnx + bxZ * tny + nzSphere * tnz;
+        var nInv = 1.0 / Math.sqrt(nx * nx + ny * ny + nz * nz + 1e-8);
+        nx *= nInv;
+        ny *= nInv;
+        nz *= nInv;
+
+        var usePhong = (mode === "phong") || (mode === "split" && x < cx);
+        var colR = 0;
+        var colG = 0;
+        var colB = 0;
+
+        if (usePhong) {
+          /* Standard Plastic Blinn-Phong baseline */
+          var ndlP = Math.max(0, nx * lx + ny * ly + nz * lz);
+          var hxP = lx;
+          var hyP = ly;
+          var hzP = lz + 1.0;
+          var hInvP = 1.0 / Math.sqrt(hxP * hxP + hyP * hyP + hzP * hzP + 1e-8);
+          var ndhP = Math.max(0, (nx * hxP + ny * hyP + nz * hzP) * hInvP);
+          var specP = Math.pow(ndhP, 26.0) * 0.28;
+          colR = albR * (0.08 + ndlP * 0.92) + specP;
+          colG = albG * (0.08 + ndlP * 0.92) + specP;
+          colB = albB * (0.08 + ndlP * 0.92) + specP;
+        } else {
+          /* 0 KB Analytic 4D-SSS + GGX Microfacet + Schlick Fresnel */
+          var ndlRaw = nx * lx + ny * ly + nz * lz;
+          var ndl = Math.max(0, ndlRaw);
+          var ndv = Math.max(0.001, nz);
+          var hx = lx;
+          var hy = ly;
+          var hz = lz + 1.0;
+          var hInv = 1.0 / Math.sqrt(hx * hx + hy * hy + hz * hz + 1e-8);
+          hx *= hInv;
+          hy *= hInv;
+          hz *= hInv;
+          var ndh = Math.max(0, nx * hx + ny * hy + nz * hz);
+          var vdh = Math.max(0, hz);
+
+          var alpha = rough * rough;
+          var a2 = alpha * alpha;
+          var denomD = ndh * ndh * (a2 - 1.0) + 1.0;
+          var D = a2 / (Math.PI * denomD * denomD + 1e-6);
+          var kG = ((rough + 1.0) * (rough + 1.0)) / 8.0;
+          var G = (ndv / (ndv * (1.0 - kG) + kG)) * (ndl / (ndl * (1.0 - kG) + kG + 1e-6));
+
+          var fres = Math.pow(1.0 - vdh, 5.0);
+          var f0R = f0Dielectric * (1.0 - metal) + albR * metal;
+          var f0G = f0Dielectric * (1.0 - metal) + albG * metal;
+          var f0B = f0Dielectric * (1.0 - metal) + albB * metal;
+          var FR = f0R + (1.0 - f0R) * fres;
+          var FG = f0G + (1.0 - f0G) * fres;
+          var FB = f0B + (1.0 - f0B) * fres;
+          var specScale = (D * G) / Math.max(4.0 * ndv * ndl + 0.08, 0.08);
+
+          /* Analytic wrapped subsurface diffusion + Beer-Lambert backlit transmission */
+          var wrap = 0.45 * sssRad * (1.0 - metal);
+          var wrapDiff = Math.max(0, (ndlRaw + wrap) / (1.0 + wrap));
+          var scatterBand = Math.exp(-Math.pow((ndlRaw + 0.12) / Math.max(0.18, sssRad * 0.72), 2.0)) * sssRad * thick * (1.0 - metal);
+
+          var backX = -lx + nx * 0.45;
+          var backY = -ly + ny * 0.45;
+          var backZ = -lz + nz * 0.45;
+          var backDot = Math.max(0, backZ / Math.sqrt(backX * backX + backY * backY + backZ * backZ + 1e-6));
+          var backlit = Math.pow(backDot, 2.8) * (0.25 + 1.15 * thick) * sssRad * (1.0 - metal);
+          var grazingThin = Math.pow(1.0 - ndv, 2.2) * thick * sssRad * (1.0 - metal) * 0.45;
+
+          /* Subtle cool rim & darkroom ambient */
+          var rimNdl = Math.max(0, nx * rlx + ny * rly + nz * rlz);
+          var rimFres = Math.pow(1.0 - ndv, 3.0) * (0.14 + rimNdl * 0.25);
+
+          var kd = (1.0 - metal) * 0.92;
+          colR = albR * (0.055 + kd * wrapDiff * 0.95) + (scatterBand * 0.55 + backlit * 0.95 + grazingThin) * tint[0] + FR * specScale * ndl * 1.15 + rimFres * 0.42;
+          colG = albG * (0.055 + kd * wrapDiff * 0.95) + (scatterBand * 0.55 + backlit * 0.95 + grazingThin) * tint[1] + FG * specScale * ndl * 1.15 + rimFres * 0.62;
+          colB = albB * (0.055 + kd * wrapDiff * 0.95) + (scatterBand * 0.55 + backlit * 0.95 + grazingThin) * tint[2] + FB * specScale * ndl * 1.15 + rimFres * 0.72;
+        }
+
+        if (mode === "split" && Math.abs(x - cx) < 1.2) {
+          out[p4] = Math.round((229 * cov + bgR * 255 * (1.0 - cov)));
+          out[p4 + 1] = Math.round((193 * cov + bgG * 255 * (1.0 - cov)));
+          out[p4 + 2] = Math.round((133 * cov + bgB * 255 * (1.0 - cov)));
+          out[p4 + 3] = 255;
+        } else {
+          var sr = acesAgxTone(colR);
+          var sg = acesAgxTone(colG);
+          var sb = acesAgxTone(colB);
+          out[p4] = Math.round((sr * cov + bgR * (1.0 - cov)) * 255);
+          out[p4 + 1] = Math.round((sg * cov + bgG * (1.0 - cov)) * 255);
+          out[p4 + 2] = Math.round((sb * cov + bgB * (1.0 - cov)) * 255);
+          out[p4 + 3] = 255;
+        }
+      }
+    }
+
+    ctx.putImageData(img, 0, 0);
+    return performance.now() - t0;
+  }
+
+  /* =========================================================================
+   * 5. Export Pipelines: Free 512px Preview ZIP + Paid 4K Zero-EXIF ZIP
+   * ========================================================================= */
+  function validateVoucherCode(raw) {
+    var code = (raw || "").trim().toUpperCase();
+    var parts = code.split("-");
+    if (parts.length !== 4) return "";
+    if (parts[0] !== "PML" || parts[1] !== "CRD") return "";
+    if (parts[2].length !== 4 || parts[3].length !== 12) return "";
+    return code;
+  }
+
+  function mapToPngBytes(channelData, srcW, srcH, targetSize, watermarkText) {
+    return new Promise(function (resolve) {
+      var srcCv = document.createElement("canvas");
+      srcCv.width = srcW;
+      srcCv.height = srcH;
+      var sctx = srcCv.getContext("2d");
+      sctx.putImageData(new ImageData(new Uint8ClampedArray(channelData), srcW, srcH), 0, 0);
+
+      var dstCv = document.createElement("canvas");
+      dstCv.width = targetSize;
+      dstCv.height = targetSize;
+      var dctx = dstCv.getContext("2d");
+      dctx.imageSmoothingEnabled = true;
+      dctx.imageSmoothingQuality = "high";
+      dctx.drawImage(srcCv, 0, 0, targetSize, targetSize);
+
+      if (watermarkText) {
+        dctx.fillStyle = "rgba(8, 9, 13, 0.56)";
+        dctx.fillRect(10, targetSize - 34, 248, 24);
+        dctx.fillStyle = "#E5C185";
+        dctx.font = "600 11px Consolas, monospace";
+        dctx.fillText(watermarkText, 18, targetSize - 18);
+      }
+
+      dstCv.toBlob(function (blob) {
+        if (!blob) {
+          resolve(new Uint8Array(0));
+          return;
+        }
+        blob.arrayBuffer().then(function (ab) {
+          resolve(new Uint8Array(ab));
+        });
+      }, "image/png");
+    });
+  }
+
+  function triggerDownload(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function yieldFrame() {
+    return new Promise(function (resolve) { window.setTimeout(resolve, 16); });
+  }
+
+  function simpleHexTrace(seed) {
+    var h1 = crc32(encodeUtf8(seed + ":a")).toString(16);
+    var h2 = crc32(encodeUtf8(seed + ":b")).toString(16);
+    while (h1.length < 8) h1 = "0" + h1;
+    while (h2.length < 8) h2 = "0" + h2;
+    return (h1 + h2).toUpperCase();
+  }
+
+  /* =========================================================================
+   * 6. Studio Shell Mounting & Interactive Binding
+   * ========================================================================= */
+  function buildDefaultStudioMarkup() {
+    return (
+      "<div class='studio-shell'>" +
+        "<div class='studio-panel'>" +
+          "<div class='studio-section-lbl'>" +
+            "<span class='i18n-en'>01 · Material Swatch (0s Instant Boot)</span>" +
+            "<span class='i18n-zh'>01 · 内置物理样片（0 秒即刻渲染）</span>" +
+          "</div>" +
+          "<div class='studio-presets' data-studio='presets'>" +
+            "<button type='button' class='studio-chip is-active' data-preset='jade'><span class='i18n-en'>Imperial Jade</span><span class='i18n-zh'>冰种翡翠</span></button>" +
+            "<button type='button' class='studio-chip' data-preset='blood_orange'><span class='i18n-en'>Blood Orange</span><span class='i18n-zh'>血橙果肉</span></button>" +
+            "<button type='button' class='studio-chip' data-preset='anodized_metal'><span class='i18n-en'>Anodized Metal</span><span class='i18n-zh'>拉丝钛金</span></button>" +
+          "</div>" +
+          "<div class='studio-dropzone' data-studio='dropzone'>" +
+            "<strong><span class='i18n-en'>Drop PNG / JPG / WEBP or Click to Load</span><span class='i18n-zh'>拖拽或点击载入本地 PNG / JPG / WEBP 图片</span></strong>" +
+            "<span><span class='i18n-en'>100% local in-browser compute · Private textures never leave your device</span><span class='i18n-zh'>100% 浏览器本地实时算图 · 原图绝不上传服务器</span></span>" +
+            "<input type='file' accept='image/png,image/jpeg,image/webp' data-studio='file' style='display:none'/>" +
+          "</div>" +
+          "<div class='studio-section-lbl'>" +
+            "<span class='i18n-en'>02 · Optical &amp; Subsurface Physics</span>" +
+            "<span class='i18n-zh'>02 · 光源与次表面物理参数</span>" +
+          "</div>" +
+          "<div class='studio-sliders'>" +
+            "<div class='studio-slider-row'><div class='studio-slider-head'><span>SSS Radius</span><output data-val='sssRadius'>0.78</output></div><input type='range' min='0' max='1' step='0.01' value='0.78' data-param='sssRadius'/></div>" +
+            "<div class='studio-slider-row'><div class='studio-slider-head'><span>Refractive Index (IOR)</span><output data-val='ior'>1.66</output></div><input type='range' min='1.10' max='2.40' step='0.01' value='1.66' data-param='ior'/></div>" +
+            "<div class='studio-slider-row'><div class='studio-slider-head'><span>Micro Roughness</span><output data-val='roughness'>0.24</output></div><input type='range' min='0.06' max='0.92' step='0.01' value='0.24' data-param='roughness'/></div>" +
+            "<div class='studio-slider-row'><div class='studio-slider-head'><span>Normal Relief</span><output data-val='normalStrength'>1.85</output></div><input type='range' min='0.4' max='4.0' step='0.05' value='1.85' data-param='normalStrength'/></div>" +
+            "<div class='studio-slider-row'><div class='studio-slider-head'><span>Light Azimuth</span><output data-val='lightAz'>38°</output></div><input type='range' min='-180' max='180' step='1' value='38' data-param='lightAz'/></div>" +
+          "</div>" +
+        "</div>" +
+        "<div class='studio-panel studio-viewport'>" +
+          "<div class='studio-sphere-wrap'>" +
+            "<div class='studio-hud'>" +
+              "<span class='studio-hud-pill' data-studio='hud-mode'>0 KB 4D-SSS Analytic</span>" +
+              "<span class='studio-hud-pill' data-studio='hud-perf'>Drag sphere to orbit light</span>" +
+            "</div>" +
+            "<canvas class='studio-sphere-canvas' width='340' height='340' data-studio='sphere'></canvas>" +
+          "</div>" +
+          "<div class='studio-mode-bar' data-studio='modes'>" +
+            "<button type='button' class='studio-chip is-active' data-mode='sss4d'><span class='i18n-en'>0 KB 4D-SSS Analytic</span><span class='i18n-zh'>0 KB 4D-SSS 解析模型</span></button>" +
+            "<button type='button' class='studio-chip' data-mode='split'><span class='i18n-en'>Split: Phong | 4D-SSS</span><span class='i18n-zh'>同球分屏：塑料 Phong | 4D-SSS</span></button>" +
+            "<button type='button' class='studio-chip' data-mode='phong'><span class='i18n-en'>Standard Phong (Plastic)</span><span class='i18n-zh'>传统塑料 Phong</span></button>" +
+          "</div>" +
+          "<div class='studio-maps-grid'>" +
+            "<div class='studio-map-card' data-map='albedo'><canvas width='128' height='128'></canvas><span>ALBEDO</span></div>" +
+            "<div class='studio-map-card' data-map='normal'><canvas width='128' height='128'></canvas><span>NORMAL</span></div>" +
+            "<div class='studio-map-card' data-map='roughness'><canvas width='128' height='128'></canvas><span>ROUGHNESS</span></div>" +
+            "<div class='studio-map-card' data-map='metallic'><canvas width='128' height='128'></canvas><span>METALLIC</span></div>" +
+            "<div class='studio-map-card' data-map='sss_thickness'><canvas width='128' height='128'></canvas><span>SSS THICK</span></div>" +
+          "</div>" +
+          "<div class='studio-export-bar'>" +
+            "<div class='studio-export-row'>" +
+              "<button type='button' class='btn-ghost' data-studio='export-free'><span class='i18n-en'>Free 512px 5-Map ZIP</span><span class='i18n-zh'>免费导出 512px 预览包</span></button>" +
+              "<input type='text' data-studio='voucher' placeholder='PML-CRD-2026-XXXXXXXXXXXX' autocomplete='off'/>" +
+              "<button type='button' class='btn-gold' data-studio='export-4k'><span class='i18n-en'>Instant 4K Zero-EXIF ZIP</span><span class='i18n-zh'>核销 1 额度 · 瞬时 4K 导出</span></button>" +
+            "</div>" +
+            "<label class='studio-check-lbl'><input type='checkbox' data-studio='instant-4k' checked/>" +
+              "<span class='i18n-en'>Browser-side instant 4K export (redeems 1 credit at API, zero local GPU queue)</span>" +
+              "<span class='i18n-zh'>启用浏览器端瞬时 4K 导出（原子核销 1 额度，0 秒本地打包无 EXIF 5 通道 + Canary 证书）</span>" +
+            "</label>" +
+            "<div class='studio-status' data-studio='status'>Ready · 5-channel PBR+SSS engine active (0 KB LUT · 100% browser compute).</div>" +
+          "</div>" +
+        "</div>" +
+      "</div>"
+    );
+  }
+
+  function mountStudio(root) {
+    if (!root.querySelector("[data-studio='sphere']")) {
+      root.innerHTML = buildDefaultStudioMarkup();
+    }
+
+    var state = {
+      preset: "jade",
+      customImage: null,
+      sourceLabel: "Imperial Jadeite",
+      sssRadius: PRESETS.jade.sssRadius,
+      ior: PRESETS.jade.ior,
+      roughness: PRESETS.jade.roughness,
+      normalStrength: PRESETS.jade.normalStrength,
+      metallicBias: PRESETS.jade.metallicBias,
+      scatterTint: PRESETS.jade.scatterTint,
+      lightAz: 38,
+      lightEl: 26,
+      renderMode: "sss4d"
+    };
+
+    var sphereCv = root.querySelector("[data-studio='sphere']");
+    var hudMode = root.querySelector("[data-studio='hud-mode']");
+    var hudPerf = root.querySelector("[data-studio='hud-perf']");
+    var statusEl = root.querySelector("[data-studio='status']");
+    var voucherIn = root.querySelector("[data-studio='voucher']");
+    var instant4kCb = root.querySelector("[data-studio='instant-4k']");
+    var dropzone = root.querySelector("[data-studio='dropzone']");
+    var fileIn = root.querySelector("[data-studio='file']");
+
+    /* Auto-fill voucher from query param ?code= */
+    try {
+      var qCode = new URLSearchParams(window.location.search).get("code");
+      if (qCode && voucherIn) voucherIn.value = qCode.trim().toUpperCase();
+    } catch (e) {}
+
+    var currentSource = null;
+    var currentMaps = null;
+
+    function setStatus(msg) {
+      if (statusEl) statusEl.textContent = msg;
+    }
+
+    function drawChannelThumbs() {
+      if (!currentMaps) return;
+      var keys = ["albedo", "normal", "roughness", "metallic", "sss_thickness"];
+      for (var i = 0; i < keys.length; i++) {
+        var card = root.querySelector("[data-map='" + keys[i] + "']");
+        if (!card) continue;
+        var cv = card.querySelector("canvas");
+        if (!cv) continue;
+        var tmp = document.createElement("canvas");
+        tmp.width = currentMaps.width;
+        tmp.height = currentMaps.height;
+        tmp.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(currentMaps[keys[i]]), currentMaps.width, currentMaps.height), 0, 0);
+        var ctx = cv.getContext("2d");
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(tmp, 0, 0, cv.width, cv.height);
+      }
+    }
+
+    function refreshSphereOnly() {
+      var ms = renderMaterialSphere(sphereCv, currentMaps, state);
+      var f0 = Math.pow((state.ior - 1) / (state.ior + 1), 2);
+      if (hudMode) {
+        var mLbl = state.renderMode === "phong" ? "Standard Phong (Plastic)" : (state.renderMode === "split" ? "Split: Phong | 4D-SSS" : "0 KB 4D-SSS Analytic");
+        hudMode.textContent = mLbl + " · F0=" + (f0 * 100).toFixed(1) + "%";
+      }
+      if (hudPerf) {
+        hudPerf.textContent = ms.toFixed(1) + " ms · L(" + Math.round(state.lightAz) + "°, " + Math.round(state.lightEl) + "°)";
+      }
+    }
+
+    function recomputeMaps(size) {
+      var workSize = size || 256;
+      if (state.customImage) {
+        var cv = document.createElement("canvas");
+        cv.width = workSize;
+        cv.height = workSize;
+        var c2 = cv.getContext("2d");
+        c2.drawImage(state.customImage, 0, 0, workSize, workSize);
+        currentSource = c2.getImageData(0, 0, workSize, workSize);
+      } else {
+        currentSource = generateProceduralSwatch(state.preset, workSize);
+      }
+      currentMaps = extractFiveChannelMaps(currentSource, state);
+      drawChannelThumbs();
+      refreshSphereOnly();
+    }
+
+    function syncSlidersToState() {
+      var sliders = root.querySelectorAll("[data-param]");
+      for (var i = 0; i < sliders.length; i++) {
+        var key = sliders[i].getAttribute("data-param");
+        if (typeof state[key] === "number") {
+          sliders[i].value = String(state[key]);
+          var out = root.querySelector("[data-val='" + key + "']");
+          if (out) out.textContent = key === "lightAz" ? (Math.round(state[key]) + "°") : state[key].toFixed(2);
+        }
+      }
+    }
+
+    /* Preset buttons */
+    var presetBtns = root.querySelectorAll("[data-preset]");
+    for (var i = 0; i < presetBtns.length; i++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-preset");
+          var cfg = PRESETS[key];
+          if (!cfg) return;
+          state.preset = key;
+          state.customImage = null;
+          state.sourceLabel = cfg.en;
+          state.sssRadius = cfg.sssRadius;
+          state.ior = cfg.ior;
+          state.roughness = cfg.roughness;
+          state.normalStrength = cfg.normalStrength;
+          state.metallicBias = cfg.metallicBias;
+          state.scatterTint = cfg.scatterTint;
+          for (var j = 0; j < presetBtns.length; j++) {
+            presetBtns[j].classList.toggle("is-active", presetBtns[j] === btn);
+          }
+          syncSlidersToState();
+          recomputeMaps(256);
+          setStatus("Switched preset -> " + cfg.en + " (5 channels updated in browser).");
+        });
+      })(presetBtns[i]);
+    }
+
+    /* Render mode buttons */
+    var modeBtns = root.querySelectorAll("[data-mode]");
+    for (var m = 0; m < modeBtns.length; m++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          state.renderMode = btn.getAttribute("data-mode") || "sss4d";
+          for (var k = 0; k < modeBtns.length; k++) {
+            modeBtns[k].classList.toggle("is-active", modeBtns[k] === btn);
+          }
+          refreshSphereOnly();
+        });
+      })(modeBtns[m]);
+    }
+
+    /* Sliders */
+    var sliders = root.querySelectorAll("[data-param]");
+    for (var s = 0; s < sliders.length; s++) {
+      (function (sl) {
+        sl.addEventListener("input", function () {
+          var key = sl.getAttribute("data-param");
+          var v = parseFloat(sl.value);
+          if (isNaN(v)) return;
+          state[key] = v;
+          var out = root.querySelector("[data-val='" + key + "']");
+          if (out) out.textContent = key === "lightAz" ? (Math.round(v) + "°") : v.toFixed(2);
+          if (key === "lightAz" || key === "ior") {
+            refreshSphereOnly();
+          } else {
+            recomputeMaps(256);
+          }
+        });
+      })(sliders[s]);
+    }
+
+    /* Drag sphere to orbit directional light */
+    var orbiting = false;
+    var lastX = 0;
+    var lastY = 0;
+    sphereCv.addEventListener("pointerdown", function (ev) {
+      orbiting = true;
+      lastX = ev.clientX;
+      lastY = ev.clientY;
+      if (sphereCv.setPointerCapture) sphereCv.setPointerCapture(ev.pointerId);
+    });
+    sphereCv.addEventListener("pointermove", function (ev) {
+      if (!orbiting) return;
+      state.lightAz = ((state.lightAz + (ev.clientX - lastX) * 0.85 + 540) % 360) - 180;
+      state.lightEl = Math.max(-75, Math.min(75, state.lightEl - (ev.clientY - lastY) * 0.65));
+      lastX = ev.clientX;
+      lastY = ev.clientY;
+      syncSlidersToState();
+      refreshSphereOnly();
+    });
+    sphereCv.addEventListener("pointerup", function () { orbiting = false; });
+    sphereCv.addEventListener("pointercancel", function () { orbiting = false; });
+
+    /* Click channel thumbnail -> open Darkroom Lightbox */
+    var mapCards = root.querySelectorAll(".studio-map-card");
+    for (var mc = 0; mc < mapCards.length; mc++) {
+      (function (card) {
+        card.addEventListener("click", function () {
+          var mapName = card.getAttribute("data-map") || "albedo";
+          if (!currentMaps || !currentMaps[mapName]) return;
+          var fullCv = document.createElement("canvas");
+          fullCv.width = currentMaps.width;
+          fullCv.height = currentMaps.height;
+          fullCv.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(currentMaps[mapName]), currentMaps.width, currentMaps.height), 0, 0);
+          if (window.pmlOpenLightbox) {
+            window.pmlOpenLightbox(fullCv.toDataURL("image/png"), state.sourceLabel + " · " + mapName.toUpperCase() + " (" + currentMaps.width + "px preview)");
+          }
+        });
+      })(mapCards[mc]);
+    }
+
+    /* Local drag-and-drop / file picker (100% browser private) */
+    function loadUserImageFile(file) {
+      if (!file) return;
+      var objUrl = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(objUrl);
+        state.customImage = img;
+        state.sourceLabel = file.name || "Custom Texture";
+        state.metallicBias = 0.08;
+        state.scatterTint = [0.92, 0.42, 0.24];
+        for (var j = 0; j < presetBtns.length; j++) presetBtns[j].classList.remove("is-active");
+        recomputeMaps(256);
+        setStatus("Loaded local texture \"" + state.sourceLabel + "\" (" + img.naturalWidth + "x" + img.naturalHeight + ") — computed 5 PBR+SSS channels locally.");
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(objUrl);
+        setStatus("Failed to decode image file. Please choose a valid PNG, JPG, or WEBP.");
+      };
+      img.src = objUrl;
+    }
+
+    if (dropzone && fileIn) {
+      dropzone.addEventListener("click", function () { fileIn.click(); });
+      fileIn.addEventListener("change", function () {
+        if (fileIn.files && fileIn.files[0]) loadUserImageFile(fileIn.files[0]);
+      });
+      dropzone.addEventListener("dragover", function (ev) {
+        ev.preventDefault();
+        dropzone.classList.add("is-dragover");
+      });
+      dropzone.addEventListener("dragleave", function () { dropzone.classList.remove("is-dragover"); });
+      dropzone.addEventListener("drop", function (ev) {
+        ev.preventDefault();
+        dropzone.classList.remove("is-dragover");
+        if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]) {
+          loadUserImageFile(ev.dataTransfer.files[0]);
+        }
+      });
+    }
+
+    /* Export Free 512px Preview ZIP */
+    var freeBtn = root.querySelector("[data-studio='export-free']");
+    if (freeBtn) {
+      freeBtn.addEventListener("click", async function () {
+        freeBtn.disabled = true;
+        try {
+          setStatus("Synthesizing 512px 5-channel preview maps in browser...");
+          await yieldFrame();
+          var src512 = null;
+          if (state.customImage) {
+            var cv = document.createElement("canvas");
+            cv.width = 512;
+            cv.height = 512;
+            var ctx = cv.getContext("2d");
+            ctx.drawImage(state.customImage, 0, 0, 512, 512);
+            src512 = ctx.getImageData(0, 0, 512, 512);
+          } else {
+            src512 = generateProceduralSwatch(state.preset, 512);
+          }
+          var maps512 = extractFiveChannelMaps(src512, state);
+          var names = ["albedo", "normal", "roughness", "metallic", "sss_thickness"];
+          var zipEntries = [];
+          for (var i = 0; i < names.length; i++) {
+            setStatus("Encoding " + names[i] + ".png (" + (i + 1) + "/5)...");
+            await yieldFrame();
+            var bytes = await mapToPngBytes(maps512[names[i]], 512, 512, 512, "PHYSMAT LAB PREVIEW 512PX");
+            zipEntries.push({ name: names[i] + ".png", data: bytes });
+          }
+          var readme = "PhysMat Lab 5-Channel PBR+SSS Preview Pack (512px)\nSource: " + state.sourceLabel + "\nZero-EXIF browser synthesis.\nUpgrade to 4K watermark-free export with a PML-CRD voucher.\n";
+          zipEntries.push({ name: "README.txt", data: encodeUtf8(readme) });
+          var zipBlob = buildZipBlob(zipEntries);
+          triggerDownload(zipBlob, "physmat_preview_512_pbr_sss.zip");
+          setStatus("Done! Downloaded physmat_preview_512_pbr_sss.zip (" + Math.round(zipBlob.size / 1024) + " KB, 5 PNG maps).");
+        } finally {
+          freeBtn.disabled = false;
+        }
+      });
+    }
+
+    /* Export Paid 4K Zero-EXIF ZIP (Atomic Credit Redeem + Canary Certificate) */
+    var export4kBtn = root.querySelector("[data-studio='export-4k']");
+    if (export4kBtn) {
+      export4kBtn.addEventListener("click", async function () {
+        if (instant4kCb && !instant4kCb.checked) {
+          setStatus("Browser instant 4K export is unchecked. Check the box to run instant local 4K synthesis.");
+          return;
+        }
+        var rawCode = voucherIn ? voucherIn.value : "";
+        var code = validateVoucherCode(rawCode);
+        if (!code) {
+          setStatus("Invalid voucher format. Expected PML-CRD-<YEAR>-<12-HEX> (or use Free 512px Preview ZIP).");
+          return;
+        }
+        export4kBtn.disabled = true;
+        try {
+          setStatus("Verifying & redeeming 1 credit at " + API_BASE + "/v1/credits/redeem ...");
+          var redeemData = null;
+          try {
+            var resp = await fetch(API_BASE + "/v1/credits/redeem", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                voucher_code: code,
+                mode: "browser_4k_pbr_sss",
+                material: state.sourceLabel
+              })
+            });
+            redeemData = await resp.json();
+            if (!resp.ok || !redeemData || !redeemData.ok) {
+              setStatus("Credit redemption declined: " + ((redeemData && redeemData.error) || ("HTTP " + resp.status)) + ".");
+              return;
+            }
+          } catch (netErr) {
+            setStatus("Offline/local demo detected (" + API_BASE + "/v1/credits/redeem unreachable). Use Free 512px Preview ZIP offline, or redeem a live PML-CRD voucher when online.");
+            return;
+          }
+
+          /* High-resolution 1024 base inversion + crisp 4096x4096 zero-EXIF PNG synthesis */
+          setStatus("Credit redeemed (remaining: " + String(redeemData.remaining_credits) + "). Synthesizing 4096x4096 5-channel PBR+SSS...");
+          await yieldFrame();
+          var baseRes = 1024;
+          var srcHi = null;
+          if (state.customImage) {
+            var cvHi = document.createElement("canvas");
+            cvHi.width = baseRes;
+            cvHi.height = baseRes;
+            var ctxHi = cvHi.getContext("2d");
+            ctxHi.drawImage(state.customImage, 0, 0, baseRes, baseRes);
+            srcHi = ctxHi.getImageData(0, 0, baseRes, baseRes);
+          } else {
+            srcHi = generateProceduralSwatch(state.preset, baseRes);
+          }
+          var mapsHi = extractFiveChannelMaps(srcHi, state);
+          var names4k = ["albedo", "normal", "roughness", "metallic", "sss_thickness"];
+          var zipEntries = [];
+          for (var j = 0; j < names4k.length; j++) {
+            setStatus("Packing 4K zero-EXIF " + names4k[j] + ".png (" + (j + 1) + "/5)...");
+            await yieldFrame();
+            var png4k = await mapToPngBytes(mapsHi[names4k[j]], baseRes, baseRes, 4096, "");
+            zipEntries.push({ name: names4k[j] + ".png", data: png4k });
+          }
+
+          var nowIso = new Date().toISOString();
+          var canaryId = redeemData.canary_id || ("CNY-" + simpleHexTrace(code + "|" + nowIso));
+          var certObj = {
+            product: "PhysMat Lab 4K 5-Channel PBR+SSS Pack",
+            resolution: "4096x4096",
+            zero_exif: true,
+            channels: names4k,
+            voucher_tail: code.slice(-6),
+            redeem_id: redeemData.redeem_id || canaryId,
+            canary_trace: canaryId,
+            issued_at_utc: nowIso,
+            optical_params: {
+              ior: state.ior,
+              sss_radius: state.sssRadius,
+              roughness: state.roughness,
+              normal_strength: state.normalStrength
+            }
+          };
+          zipEntries.push({
+            name: "canary_certificate.json",
+            data: encodeUtf8(JSON.stringify(certObj, null, 2) + "\n")
+          });
+
+          setStatus("Finalizing 4K ZIP archive...");
+          await yieldFrame();
+          var zip4k = buildZipBlob(zipEntries);
+          var fname = "physmat_4k_pbr_sss_" + canaryId.toLowerCase() + ".zip";
+          triggerDownload(zip4k, fname);
+          setStatus("Delivered " + fname + " (" + (zip4k.size / (1024 * 1024)).toFixed(2) + " MB · 4096x4096 · Zero EXIF · Canary " + canaryId + ").");
+        } finally {
+          export4kBtn.disabled = false;
+        }
+      });
+    }
+
+    syncSlidersToState();
+    recomputeMaps(256);
+  }
+
+  function bootStudio() {
+    var roots = document.querySelectorAll("#pbr-studio-root, [data-pbr-studio]");
+    for (var i = 0; i < roots.length; i++) mountStudio(roots[i]);
+  }
+
+  window.PhysMatPbrStudio = {
+    mount: mountStudio,
+    presets: PRESETS,
+    buildZipBlob: buildZipBlob
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootStudio);
+  } else {
+    bootStudio();
+  }
+
+})();
+

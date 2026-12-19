@@ -1,0 +1,39 @@
+name: Serverless 7x24 Cloud Autopilot & Commercial Radar
+on:
+  schedule:
+    # Runs every 6 hours around the clock with zero local PC dependency
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cloud_autopilot_probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run 7x24 HTTPS Probes, Cockpit Telemetry & Bounty Radar
+        env:
+          SITE_BASE: ${{ vars.SITE_BASE || 'https://physmatlab.com' }}
+          API_BASE: ${{ vars.API_BASE || 'https://api.physmatlab.com' }}
+          WORKER_PULL_TOKEN: ${{ secrets.WORKER_PULL_TOKEN }}
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SCRIPT=".github/scripts/serverless_autopilot.py"
+          if [ ! -f "$SCRIPT" ]; then
+            SCRIPT="cloud_worker/serverless_autopilot.py"
+          fi
+          python3 "$SCRIPT" --output cloud_health_snapshot.json
+      - name: Upload Desensitized Cloud Health Snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-health-snapshot
+          path: cloud_health_snapshot.json
+          retention-days: 14
