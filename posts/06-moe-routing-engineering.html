@@ -1,0 +1,48 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>06｜MoE（混合专家）架构与工程选型 — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>06｜MoE（混合专家）架构与工程选型</h1>
+<hr/>
+<h2>一、Sparse MoE 核心思想：解耦“脑容量”与“单次算力”</h2>
+<p>传统稠密模型（Dense）的 FFN（如 14,336 个抽屉）每次算 1 个词全都要乘一遍，哪怕 99% 抽屉算出来是 <code>0</code> 也白白耗算力。<strong>Sparse MoE（如 Qwen3-MoE、DeepSeek-V3/R1）</strong> 把一个巨型 FFN 切分为比如 <strong>64 个或 128 个微型 FFN（专家 Expert）</strong>——每个专家内部仍是完整的 $W_{gate}^{(e)}, W_{up}^{(e)}, W_{down}^{(e)}$ 三件套，只是尺寸变小（如每个专家 512 个抽屉）。</p>
+<h3>路由器（Router）决策三步曲</h3>
+<p>路由器本身只是一层极轻量的矩阵乘法（如 <code>4096 × 64</code> 小矩阵，64 列代表各专家的擅长领域标签），与专家一起靠端到端反向传播训练出来：</p>
+<p>1. <strong>打分</strong>：4096D 残差向量与路由器 64 列做点积，算出亲和度（如 <code>3号(古诗词): 8.9分</code>, <code>19号(韵律): 7.4分</code>, <code>42号(Python): -3.2分</code>）。</p>
+<p>2. <strong>掐尖选 Top-K</strong>：只挑分数最高的 <strong>Top-8（或 Top-2）</strong> 个专家，其余 56 个直接判零跳过不算。</p>
+<p>3. <strong>加权合并</strong>：仅调出选中的 8 个专家计算，按路由器给出的百分比权重加和注射回残差流。</p>
+<h3>经济账（以 <code>Qwen3-30B-A3B</code> 为例）</h3>
+<ul>
+<li><strong>总抽屉数暴涨（30B 总参数）</strong>：每层切出 128 个专家，拥有 300 亿参数的庞大百科容量；</li>
+<li><strong>单次激活数暴跌（A3B = 每次仅激活 3B）</strong>：只算 Top-8 专家，花着 <strong>3B 小模型的电费和算力速度</strong>，享受 <strong>30B 大模型的知识储备</strong>。</li>
+</ul>
+<hr/>
+<h2>二、细粒度切分、共享专家与立体拓扑</h2>
+<p>1. <strong>为何切 64/128 个细粒度专家，而不只切 2 个？（对比 Mixtral 8x7B）</strong></p>
+<ul>
+<li>只切 2 个大专家，每个专家依然是臃肿“万金油”，且路由器一旦看走眼选错那 1 个，容错率为零直接崩盘。</li>
+<li>切细成 64 个专家每次选 Top-8，组合数高达 $C_{64}^{8} \approx \mathbf{44\text{ 亿种}}$，可像乐高一样灵活拼出专属团队（如“古诗意象 + 五言格律 + 唐代背景”）。</li>
+</ul>
+<p>2. <strong>常驻共享专家（Shared Experts）兜底</strong></p>
+<ul>
+<li>若全靠路由，“主谓宾语法、常用汉字、标点”会被迫在 64 个专家里各自重复背 64 遍。因此每层专门划出 <strong>1～2 个常驻共享专家，100% 强制参与计算</strong>包揽通用语言基础，彻底解放路由专家专攻高精尖冷门领域。</li>
+</ul>
+<p>3. <strong>横纵交织的立体作战地图（每层专家与路由器完全独立！）</strong></p>
+<ul>
+<li>第 1 层有第 1 层的路由器 $W_r^{(1)}$ 和 64 个专家，第 15 层有另一套完全不相干的 64 个专家（32 层共 2048 个独立微型专家）。</li>
+<li><strong>横轴（同层领域隔离）</strong>：共享专家兜底通用语法，路由专家分领域专攻；</li>
+<li><strong>纵轴（同领域跨层逐级抽象）</strong>：第 2 层 Python 专家管 <code>def</code>/<code>import</code>/缩进括号；第 15 层管变量作用域与循环异常结构；第 28 层管“前面申请了锁但异常分支没释放”的高阶逻辑漏洞——每层路由器相当于<strong>逐级升级的分诊台护士</strong>。</li>
+</ul>
+<hr/>
+<h2>三、两个反直觉事实：为何“全开所有专家”反而更差？</h2>
+<p>1. <strong>对已训好的 MoE 强行全开 64 个专家，输出立刻变乱码</strong>：训练时残差流每次只接收 8 个专家的增量；强行全开 64 个会使注入信号总模长瞬间膨胀 8 倍，直接冲垮 RMSNorm 和词表投影。</p>
+<p>2. <strong>同算力下从头按“全开（Dense）”训练，精度也打不过稀疏 MoE</strong>：全开意味着写 Python 时古诗词抽屉也跟着输出微小噪声；稀疏路由把无关抽屉物理切断（乘 <code>0</code>），<strong>消除了跨领域知识干扰噪声</strong>，在知识与逻辑密集任务上更纯粹、更准。</p>
+<hr/>
+<h2>四、经验定律与小模型（及微调基座）选型铁律</h2>
+<h3>1. <code>64 选 8</code> / <code>128 选 8</code> 背后有两把尺子</h3>
+<ul>
+<li><strong>Scaling Laws 网格实验</strong>：在总参数和激活参数锁死的前提下对比 <code>8选1</code>、<code>16选2</code>、<code>64选8</code>、<code>256选32</code>，曲线呈倒 U 型——太粗内部打架，太细（<code>1024选128</code>）路由开销暴增且单专家失去锐度，<code>64～256</code> 选 <code>6～8</code> 刚好落在 Loss 最低谷底。</li>
+<li><strong>GPU 硬件矩阵对齐</strong>：NVIDIA Tensor Core 要求矩阵尺寸是 <strong></strong><code>8 / 16 / 64</code> 的整数倍<strong>才能跑满流水线；且多卡专家并行（EP）时，8 张卡配 64 或 128 个专家刚好均匀分摊，不出现单卡闲死或累死。</strong></li>
+</ul>
+<h3>2. 为什么稠密模型（Dense）没有灭绝？10B 以下必须选 Dense！</h3>
+<ul>
+<li><strong>MoE 省的是计算量（FLOPs），但显存占用（VRAM）一分钱没少花</strong>：<code>30B-A3B</code> 仍需把全部 30B 权重塞进显存（BF16 占 60GB，4-bit 也要 18GB+），且本地低并发（<code>batch_size = 1</code>）时吐字速度卡在<strong>显存带宽</strong>而非算力，MoE 东跳西跳读权重碎片的优势只有在高并发时才体现。</li>
+<li><strong>小规模后训练（SFT / RLVR）稳定性</strong>：<code>10B</code> 以下切分专家会导致单专家发育不全；且在垂直小数据集上做 LoRA SFT + GRPO 微调时，Dense 模型梯度极其稳健，而 MoE 极易发生<strong>路由坍缩（Router Collapse）</strong>——路由器偷懒把所有任务全塞给 2 个专家，其余 62 个废掉导致灾难性遗忘。</li>
+<li><strong>工程铁律</strong>：<code>10B</code> 以下小模型（如 <code>Qwen3.5-4B / 9B</code>）一律用 <strong>Dense</strong>；<code>30B</code> 到万亿级云端基座才上 <strong>MoE</strong>。</li>
+</ul></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>

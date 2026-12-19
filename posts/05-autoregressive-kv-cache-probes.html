@@ -1,0 +1,49 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>05｜自回归推理、KV Cache 与白盒探针 — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>05｜自回归推理、KV Cache 与白盒探针</h1>
+<hr/>
+<h2>一、单层 5 步固定流水线（第 1 层到第 32 层通用）</h2>
+<p>1. <strong>领进门向量</strong>：每个词带着当前 <code>1 × 4096</code> 向量 $X$ 进入本层。</p>
+<p>2. <strong>开圆桌会议（Attention）</strong>：乘 $W_Q, W_K, W_V$ 拆成 32 头并行算 $Q\cdot K$ 百分比、搬运 $V$，拼接后过 $W_O$ 搅拌成 <code>1 × 4096</code> 上下文情报。</p>
+<p>3. <strong>第一次残差叠加</strong>：上下文情报 <code>+</code> 回原向量 $X$。</p>
+<p>4. <strong>翻百科全书（FFN）</strong>：同时乘 $W_{up}$ 和 $W_{gate}$（升维到 <code>14,336</code> 调光过滤），再乘 $W_{down}$ 压回 <code>4096</code> 得知识补充包。</p>
+<p>5. <strong>第二次残差叠加，送进下一层</strong>：知识包 <code>+</code> 回向量，坐电梯进下一层重复 1～5 步。</p>
+<hr/>
+<h2>二、一楼出口概率表：投影、Softmax 与解码规则</h2>
+<ul>
+<li><strong>进门 vs 出门</strong>：进门是查词表抽第 $i$ 行（ID $\rightarrow$ 向量）；出门是拿 32 楼 <code>1 × 4096</code> 向量乘以词表转置矩阵（<code>4096 × 150,000</code>），等价于同时与 15 万个词算内积，得到原始打分单 <strong>Logits</strong>（如 <code>{&quot;目&quot;: 9.4, &quot;里&quot;: 4.1, &quot;香蕉&quot;: -3.8}</code>），再套 <strong>Softmax</strong>（取 $e^x$ 拉大差距并归一化为总和 <code>100%</code>）。</li>
+<li><strong>两种解码场景</strong>：</li>
+<li><strong>严谨任务（写代码/数学，</strong><code>Temperature = 0</code>）<strong>：</strong>贪心解码 <code>argmax</code><strong> 严格选概率第一名。若真出现小数点后第 8 位仍绝对相等的极端平局，</strong><code>argmax</code> 死规定按词表数组从前到后扫描，<strong>谁的 Token ID 编号更小就选谁</strong>。</li>
+<li><strong>日常聊天写作（</strong><code>Temperature ≈ 0.7</code> + Top-P）<strong>：把前几名放进转盘按概率比例</strong>随机掷骰子抽签<strong>，避免复读机。</strong></li>
+</ul>
+<hr/>
+<h2>三、自回归循环：为何只看最后一行？KV Cache 如何省算力？</h2>
+<h3>1. “挤牙膏”式自回归循环与训练/推理本质差异</h3>
+<p>单次走完 32 层楼只猜出紧跟在后的<strong>1 个词</strong>（输入 5 词输出 <code>5 × 4096</code> 矩阵，靠外层“吐出 1 词 $\rightarrow$ 拼回末尾 $\rightarrow$ 重跑”写出几百字，直到吐出 <code>&lt;|endoftext|&gt;</code> 停止符）。</p>
+<p><strong>为什么前 4 行都不要了，只看第 5 行？</strong></p>
+<ul>
+<li>前 4 行并没有白算，它们在每层同步生成自己的 $K$ 和 $V$ 当第 5 行的“情报提供者”。</li>
+<li>因下三角因果掩码锁死视野，位置 1（<code>&quot;请&quot;</code>）顶楼预测第 2 词、位置 2（<code>&quot;请 解释&quot;</code>）预测第 3 词……只有最后第 5 行真正看全前文并指向未知的第 6 词。</li>
+<li><strong>推理 vs 训练的差异</strong>（以 <code>&quot;床 前 明 月 光&quot;</code> 为例）：</li>
+<li><strong>【推理】</strong>：前 4 个词是已知前提，顶楼预测直接丢弃，只需把它们 1～32 层的 $(K, V)$ 留给后续查询；</li>
+<li><strong>【训练】</strong>：前 4 个词的顶楼输出一个都不浪费——位置 1 对答案 <code>&quot;前&quot;</code>、位置 2 对 <code>&quot;明&quot;</code>、位置 3 对 <code>&quot;月&quot;</code>、位置 4 对 <code>&quot;光&quot;</code>、位置 5 对 <code>&quot;，&quot;</code>，<strong>一次前向并行批改 5 道完形填空</strong>并同时反向更新权重。</li>
+</ul>
+<h3>2. 逐层 KV Cache（按楼层分格的立体仓库）</h3>
+<p>大模型本身是<strong>无状态（Stateless）纯函数</strong>，算完一轮临时向量全销毁。但因为有因果掩码，第 1～5 个老词永远看不见后面新增的第 6 个词，所以它们在<strong>每一层进门时的 $X$、以及算出的 $K^{(l)}, V^{(l)}$ 跟上一轮 100% 一模一样</strong>。</p>
+<ul>
+<li><strong>立体仓库结构</strong>：<code>总层数 × 已生成词数 × 维度</code>。第 1 层存 $K^{(1)}, V^{(1)}$，第 2 层存变身后的 $X^{(2)}$ 算出的 $K^{(2)}, V^{(2)}$……</li>
+<li>新加入的第 6 个词独自从 1 楼爬到 32 楼，在每一层只去查<strong>对应楼层缓存</strong>里的老词 $K^{(l)}, V^{(l)}$，提速数十倍且数学结果与全量重算严格等价。</li>
+</ul>
+<hr/>
+<h2>四、反向传播算力账与 Loss 曲线规律</h2>
+<ul>
+<li><strong>为什么算力没指数级爆炸？</strong> 采用“前向存底稿 + 反向一趟扫”：前向传播把每层中间激活值 $X$ 死死存进显存（<strong>1 份算力，因此训练极吃显存</strong>；显存不够时可用 Activation Checkpointing 丢掉部分底稿临时重算，用算力换显存）；反向传播从 32 层往 1 层倒推一趟直接调底稿算梯度（<strong>约 2 份算力</strong>）。一次完整训练步严格约为 <strong>3 倍前向计算量</strong>。</li>
+<li><strong>Loss 先陡降后长尾</strong>：前期前几千步先学会“的后面接名词”、“<code>def</code> 后接函数名”等浅层表层统计规律，Loss 断崖暴跌；几十万步后只能靠啃“前面 <code>acquire</code> 后面必须 <code>release</code>”等跨距硬逻辑，深层权重慢速演化。</li>
+</ul>
+<hr/>
+<h2>五、三种白盒探针手段（Mechanistic Interpretability）</h2>
+<p>1. <strong>Logit Lens（楼层透视 / B 超切片）</strong>：<strong>只看不动</strong>，把第 20 层等中间层的残差流直接乘以出口词表 $W_U$，观测正确答案何时浮出水面。</p>
+<p>2. <strong>消融手术（Ablation / 切除实验）</strong>：<strong>动手破坏</strong>（Hook 把某层某头输出乘 <code>0</code>），通过“切掉谁、哪项能力瘫痪”反推专职头。</p>
+<ul>
+<li><strong>浅层砍头（如第 1–2 层拼字头）</strong>：<strong>全盘雪崩</strong>（级联效应，下游 30 层全基于乱码推理）；</li>
+<li><strong>深层砍头（如第 20–30 层）</strong>：砍掉<strong>高专职头</strong>（如 Induction Head 归纳头 / Retrieval Head 检索头）会立刻丧失格式模仿或大海捞针能力，但日常闲聊正常；砍掉<strong>冗余协作头</strong>（叠加态 Superposition 备份）仅准确率微降（如 92% $\rightarrow$ 87%）。</li>
+</ul>
+<p>3. <strong>Activation Patching（激活嫁接 / 替换）</strong>：运行句子 A 时把第 10 层位置 7 的 4096D 数字强行复制替换进句子 B 对应位置，观察句子 B 是否立刻改口续写句子 A 的下文，以此锁定因果信息流。</p></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>

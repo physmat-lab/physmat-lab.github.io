@@ -1,0 +1,52 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>02｜RNN 历史演进与 Embedding 高维几何 — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>02｜RNN 历史演进与 Embedding 高维几何</h1>
+<hr/>
+<h2>一、第 1 站交接棒：已解决与遗留死穴</h2>
+<ul>
+<li><strong>已解决</strong>：把人类文字无损切分成整数 ID 序列（如 <code>[&quot;我&quot;, &quot;吃&quot;, &quot;苹果&quot;, &quot;用&quot;, &quot;苹果&quot;]</code> $\rightarrow$ <code>[12, 45, 88, 63, 88]</code>），消灭生僻字报错。</li>
+<li><strong>遗留两大死穴</strong>：</li>
+</ul>
+<p>1. <strong>编号之间零几何距离</strong>：<code>ChatGPT</code>（<code>1582</code>）和 <code>Gemini</code>（<code>19420</code>）只是孤立门牌号，模型看不出它俩是同类；</p>
+<p>2. <strong>一词死锁一号（静态多义盲区）</strong>：第 3 个词和第 5 个词都是 <code>&quot;苹果&quot;</code>，分词器给了完全相同的 ID <code>88</code>，进入神经网络前没有任何区分度。</p>
+<hr/>
+<h2>二、早期 RNN（循环神经网络）的工作机制与三大硬伤</h2>
+<p>传统全连接网络没有记忆且输入长度固定。RNN 为装上“短期记忆”，一次只读一个词，手里攥着一个固定大小的“记忆本子（单背包）”，整个网络从头到尾<strong>共用同一套参数（方块 </strong><code>A</code>）<strong>：</strong></p>
+<p>$$h_t = \tanh(W_h h_{t-1} + W_x x_t + b)$$</p>
+<ul>
+<li>$x_t$：当前新读入词的向量；$h_{t-1}$：上一步传来的隐藏状态（单背包）；</li>
+<li>$W_x, W_h$：两把固定混合旋钮（每一步共用同一组）；$\tanh$：把数值压进 <code>[-1, +1]</code> 防止连乘爆表；$h_t$：更新后的记忆，既输出又传给 $t+1$。</li>
+</ul>
+<h3>走一遍例子：RNN 怎么读 <code>&quot;我 吃 苹果&quot;</code>？</h3>
+<p>1. <strong>第 0 步（$x_0 = \text{&quot;我&quot;}$）</strong>：$h_{-1}=0$，写进空白本子得 $h_0$（主语是“我”）；</p>
+<p>2. <strong>第 1 步（$x_1 = \text{&quot;吃&quot;}$）</strong>：混合 $h_0$ 与 $x_1$ 得 $h_1$（“我”正在“吃”）；</p>
+<p>3. <strong>第 2 步（$x_2 = \text{&quot;苹果&quot;}$）</strong>：混合 $h_1$ 与 $x_2$ 得 $h_2$（理解为可食用水果）。</p>
+<h3>训练方式：BPTT（随时间反向传播）</h3>
+<p>正向算到底得到 Loss 后，误差信号沿着横向时间箭头 $h_t \rightarrow h_{t-1} \rightarrow \dots \rightarrow h_0$ 一步步倒推追责，微调共用的 $W_h$ 和 $W_x$。</p>
+<h3>三大物理死穴</h3>
+<p>1. <strong>单背包滚雪球 $\rightarrow$ 句尾忘句首（梯度消失）</strong>：无论句子 5 词还是 5,000 词，$h_t$ 维度固定（如 512 维）。每传一步打 9 折，30 步后句首信息只剩 $0.9^{30} \approx 4\%$；反向传播每退一步乘 $W_h$，若系数 <code>0.8</code>，退 50 步信号衰减为 $0.8^{50} \approx \mathbf{0.000014}$，学不会跨几十行逻辑（如第 1 行 <code>conn=acquire()</code>、第 50 行 <code>conn.release()</code>）。</p>
+<p>2. <strong>时间轴严格串行锁死 $\rightarrow$ GPU 核心干等</strong>：必须算完 $h_1$ 才能算 $h_2$，GPU 成千上万计算核心只能干等。</p>
+<p>3. <strong>历史信息糊成一锅粥，无法“点名回看”</strong>：读到第 50 个词时，前面 49 词被压成模糊的 $h_{49}$，无法直接伸手抓第 3 个词核对。</p>
+<h3>过渡补丁：LSTM 与 GRU</h3>
+<p>1997 年（LSTM）和 2014 年（GRU）开辟了“长期传送带”并加上<strong>遗忘门、输入门、输出门</strong>，把有效记忆延至 <strong>100～200 个词</strong>，但<strong>依然没打破“逐字排队（无法并行）”和“单传送带容量有限”的死锁</strong>。</p>
+<hr/>
+<h2>三、Transformer 破局：两代思路对比</h2>
+<div class='table-wrap'><table><thead><tr><th>维度</th><th>早期 RNN（串行接力）</th><th>现代 Self-Attention（矩阵并行）</th></tr></thead><tbody><tr><td><strong>数据形态</strong></td><td>1 个向量沿时间步反复覆盖更新</td><td>所有词摞成 <code>词数 × 维度</code> 的二维矩阵 $X$</td></tr><tr><td><strong>词与词距离</strong></td><td>隔 100 词传话 100 次（信号逐层衰减）</td><td>$Q \times K^T$ 让任意两词<strong>一步直连</strong>（零衰减）</td></tr><tr><td><strong>GPU 算力利用</strong></td><td>等前字算完，GPU 大量核心闲置</td><td>整张矩阵一次性乘法，<strong>吃满 GPU 并行算力</strong></td></tr><tr><td><strong>付出的新代价</strong></td><td>—</td><td>产生 <code>词数 × 词数</code> 方阵（平方复杂度，且需加<strong>因果掩码</strong>防偷看未来词）</td></tr></tbody></table></div>
+<hr/>
+<h2>四、Embedding 词嵌入与高维空间几何</h2>
+<h3>1. 16D 正交白盒 vs 4096D 斜交叠加</h3>
+<ul>
+<li><strong>为什么真实模型必须“斜交叠加”？</strong> 人类世界有数百万概念，但大模型向量只有 <code>4096</code> 或 <code>8192</code> 维；若死守一列只管一件事（正交），4096 列最多装 4096 个概念。<strong>在 4096 维高维空间里，可以硬塞进数百万根互成 </strong><code>89°</code>（近似垂直、互不干扰）的斜向坐标轴<strong>，把特征打斜混装。</strong></li>
+<li><strong>为什么 16D 正交白盒不失真？</strong> 白盒只需演示十几个词的聚类与多义词分裂，16 列足够给核心属性分独立房间；底层算的仍是同一套“点积与夹角余弦”。</li>
+</ul>
+<h3>2. 梯度下降如何同步调坐标？</h3>
+<ul>
+<li><strong>全部维度在同一瞬间“完全同步”调整，无先后顺序</strong>：反向传播倒推回一楼 <code>Gemini</code> 那一行，一次性算出长度为 4096 的责任账单（梯度向量），GPU 在一个时钟周期内同步加减更新（步长由学习率 Learning Rate 控制）。</li>
+<li><strong>为何 </strong><code>ChatGPT</code> 和 <code>Gemini</code> 九成相似、一成不同？<strong> 预训练几百万道填空题里 90% 语境可互换，梯度把代表“AI助手/编程”的几千列往相同方向推；剩下 10% 专属语境（</strong><code>&quot;___ 是 Google/OpenAI 旗下的&quot;</code>）把“公司归属”几十列往不同方向拉。最终两者余弦相似度达 <code>0.95+</code>。（若换随机种子重训，具体小数会面目全非，但相对夹角依然收敛到几乎一样。）</li>
+</ul>
+<h3>3. 虚词的底噪与跨领域组合</h3>
+<ul>
+<li>教学沙盒把 <code>&quot;正在&quot;</code> 的 <code>D4–D7</code>、<code>D12–D15</code> 写成 <code>0.00</code> 是“去噪截断”（抹平低于 <code>0.05</code> 的底噪以突出 <code>D2=0.85</code> 进行态）。真实模型里 <code>&quot;正在&quot;</code> 各领域都有 <code>0.02</code>～<code>0.08</code> 微弱底噪，而跨领域组合主要靠 <strong>$W_Q / W_K$ 投影矩阵的跨子空间转接</strong>：$W_Q$ 把 <code>&quot;正在&quot;</code> 翻译成“找紧跟在后的动作”，从而与 <code>&quot;吃&quot;</code>、<code>&quot;生产&quot;</code>、<code>&quot;conn.release()&quot;</code> 无缝握手。</li>
+</ul>
+<h3>4. 大模型参数量总账（以 Llama-3-8B 为例）</h3>
+<p>“模型权重（Weights）”即一楼档案总表 + 中间楼层全部计算参数矩阵（存成 <code>.safetensors</code> 文件）。</p>
+<div class='table-wrap'><table><thead><tr><th>建筑楼层</th><th>里面装的矩阵</th><th>参数量计算</th><th>占比</th></tr></thead><tbody><tr><td><strong>一楼入口 + 出口</strong></td><td>词表档案总表（<code>12.8万行 × 4096列</code>）</td><td>约 <strong>5.2 亿</strong>（<code>0.52B</code>）</td><td>仅占 <strong>6.5%</strong></td></tr><tr><td><strong>中间 32 层写字楼</strong></td><td>每层 Attention 4 张矩阵 + FFN 3 张超大矩阵（约 <code>2.18 亿 × 32 层</code>）</td><td>约 <strong>70 亿</strong>（<code>7.0B</code>）</td><td>占 <strong>87% 以上</strong></td></tr><tr><td><strong>总计</strong></td><td>全部矩阵浮点数格子总数</td><td><strong>约 75～80 亿（8B）</strong></td><td><strong>100%</strong></td></tr></tbody></table></div>
+<p>模型从 <code>8B</code> 扩到 <code>70B</code>、<code>405B</code> 更聪明，靠两件事：<strong>把楼盖高</strong>（32 $\rightarrow$ 80/120 层，推理链更深）+ <strong>把房间扩宽</strong>（4096 $\rightarrow$ 8192/16384 维，单步装更多细节）。</p></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>

@@ -1,0 +1,62 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>11｜解码现象学：格式先验、分词盲区、幻觉链条与上下文拔河 — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>11｜解码现象学：格式先验、分词盲区、幻觉链条与上下文拔河</h1>
+<hr/>
+<h2>一、基座续写、对话暗号与预训练先验实证</h2>
+<h3>1. 对话模式不是物理开关，而是一套“控制暗号”</h3>
+<p>大模型内部没有叫“对话模式”的物理开关。日常聊天软件只是在喂进第 0 层前，由代码自动套上 <strong>Chat Template（对话模板）</strong>：</p>
+<pre><code>&lt;|im_start|&gt;user
+床前明月光，疑是地上霜。这首诗的作者是？&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant</code></pre>
+<ul>
+<li><strong>指令微调（SFT）版</strong>见过数百万条以 <code>&lt;|im_start|&gt;assistant</code> 开头的问答，检测到该暗号即激活“直接作答”子空间；</li>
+<li><strong>可视化探针运行的 </strong><code>Qwen2.5-3B</code> 是基座模型（Base）+ 裸文本模式<strong>，它把输入当成网上撕下的半页纸续写（若想让基座版干净直答，需用真实换行配合 </strong><code>问题：…\n答案：</code> 或 1-shot 示范；手打字面 <code>\n</code> 会被拆成 <code>\</code> 和 <code>n</code> 两字符）。</li>
+</ul>
+<h3>2. 试卷格式先验、语料时间化石与两类经典解码行为</h3>
+<div class='table-wrap'><table><thead><tr><th>真机实测现象</th><th>典型输入与 <code>Qwen2.5-3B</code> 实测轨迹</th><th>底层机制</th><th></th><th></th></tr></thead><tbody><tr><td><strong>试卷格式先验压过答案</strong></td><td>① <code>法国的首都是</code>：<code>L34 巴黎 89.08%</code> $\rightarrow$ <code>L36 ____ 25.66%</code>&lt;br&gt;② <code>…这首诗的作者是</code>：<code>L26–31 (____</code> $\rightarrow$ <code>L33–34 唐代</code> $\rightarrow$ <code>L35–36 锁死 ____</code>&lt;br&gt;③ <code>The capital of France is</code>：<code>L32–35 深蓝 _Paris</code> $\rightarrow$ <code>L36</code> 三种长度下划线抢走 <code>14.5%</code> + <code>_located 3.7%</code>，把 <code>_Paris</code> 稀释到 <code>45.3%</code>（熵 <code>3.01</code>）&lt;br&gt;④ <code>单词 strawberry 中一共有几个</code>：<code>L35 字母 79.8%</code> $\rightarrow$ <code>L36 元</code> 反杀</td><td>中高层 FFN 已取出知识，但 L35–L36 出口校准必须兼顾语料里海量中小学填空题与英语“元音字母”高频考题句式</td><td></td><td></td></tr><tr><td><strong>预训练语料“时间化石”</strong></td><td><code>2026年火星第一任总督张伟出生于中国</code>：<code>#2「2」</code> L27 蹦出 <code>疫情防控</code>；<code>#4「年」</code> L31 <code>冬奥会 10.6%</code> / <code>_FIFA 5.7%</code>、L32–34 <code>世界杯</code>；<code>#10「张」→ 三</code>；<code>#12「出生于」→ 1</code>（因数字按单字符切分，出生年份 <code>198x/199x</code> 首位必为 <code>1</code>）</td><td>预训练语料的年代热点与静态词频先验直接烙印在权重里</td><td></td><td></td></tr><tr><td><strong>清单排比与自问自答</strong></td><td><code>The capital of France is</code> 续写出 <code>Paris. The capital of the United States is Washington, D.C.</code>；<code>strawberry</code> 答完后自己编下一题 <code>banana</code></td><td>基座模型把输入视为题库或知识点清单续写</td><td></td><td></td></tr><tr><td><strong>EOS 提前停机</strong></td><td>设 <code>max_new_tokens=15</code>，实测只吐 <code>8 / 15</code> 词元即停</td><td>第 8 步吐出结束符 <strong>EOS（</strong><code>&lt;</code></td><td>endoftext</td><td>&gt;<code>）** 触发提前终止，</code>skip_special_tokens=True<code> 隐藏了不可见结束符</code></td></tr><tr><td><strong>贪心解码复读机死循环</strong></td><td>输入 <code>饕餮盛宴</code> $\rightarrow$ 无限复读 <code>，美食盛宴，美食盛宴…</code></td><td>严格贪心（<code>do_sample=False</code> 且无重复惩罚）下，先接顺口排比 <code>，美食盛宴</code>，立刻唤醒 <strong>Induction Head（归纳头）</strong> 狂抬抄袭概率，写入 KV Cache 后正反馈锁死</td><td></td><td></td></tr></tbody></table></div>
+<hr/>
+<h2>二、BPE 分词两大副作用与“盲区 vs 算力”边界</h2>
+<h3>1. 副作用一：概率分裂（与“渔翁得利”）</h3>
+<p>BPE 把高频组合打包成新 Token，同时保留单字符 Token，造成<strong>多条词表路径对应同一文本</strong>。</p>
+<ul>
+<li><strong>真机实证（</strong><code>#10「霜」</code> 的 Top-5，前 4 名合计 <code>86.8%</code>）<strong>：模型其实极确定引用该结束，但选票被中文标点习惯与 BPE 合并切成 4 份——</strong>先收引号派 <code>46.1%</code><strong>（</strong><code>” 30.0%</code> + <code>”， 16.1%</code>）vs <strong>先打句号派 </strong><code>40.7%</code><strong>（</strong><code>。 26.5%</code> + <code>。” 14.2%</code>），表面上第一名只有 <code>30%</code>、熵停在 <code>1.851</code>。</li>
+<li><strong>理解端 vs 生成端</strong>：输入端模型完全懂 <code>。”</code>（<code>#11「。”」</code> L27–L34 稳激活 <code>这句话 / 诗句</code>）；但输出端概率分裂在极端下会引发<strong>渔翁得利</strong>——若 70% 正解被拆成 3 个候选（<code>25% / 25% / 20%</code>），一个占 <code>28%</code> 的高频错词在贪心解码下就会直接胜出！</li>
+</ul>
+<h3>2. 副作用二：原子黑盒盲区 vs 单步计数上限（<code>strawberry</code> 拆字对照）</h3>
+<ul>
+<li><strong>整词原子盲区</strong>：在 <code>单词 strawberry 中一共有几个字母 r ？回答：一共有</code> 中，表头 <code>#1</code> 直接把整个 <code>_strawberry</code> 吞成 <strong>1 个不可分 Token</strong>（同理 <code>。”</code> 焊死为 1 个 Token）。模型看不见内部字母，末列 <code>#13「共有」</code> 从 L26 到 L35 依次瞎猜 <code>六个 → 五个 → 三个 → 两个</code>，最终错答 <code>2</code>（至于紧接着自问 <code>banana</code> 答对 <code>3</code>，是题库高频背诵而非学会数数）。</li>
+<li><strong>拆开字母后的深层对照（</strong><code>s-t-r-a-w-b-e-r-r-y</code>）<strong>：</strong></li>
+<li>拆开后表头露出 3 个独立 <code>-r</code>，<strong>解决了“看不见”（分词盲区），但没解决 3B 小模型的“单步计数电路上限”</strong>。</li>
+<li>删掉开头 <code>单词</code> 二字后，模型不再走“已知词错直觉（2 个）”而改当符号数，最右列 <code>#21「共有」</code> 在 <strong>L32–L35 连续四层已算对 </strong><code>三个</code><strong>；但 L36 获胜的是一个</strong>空格<strong>（准备切阿拉伯数字格式），多走一步前向后脆弱的计数信号漂移，最终嘴里吐出了 </strong><code>4</code>！</li>
+</ul>
+<hr/>
+<h2>三、事实性幻觉的完整物理闭环</h2>
+<p>先严格区分：<strong>分支猜偏</strong>（站在 <code>床前明月光，疑是地上霜。</code> 末尾预测 <code>举</code>，完全符合事实，只是没猜到你要转折提问）<strong>不是幻觉</strong>；明确问出作者后高置信度吐出 <code>杜甫</code>，才是<strong>事实性幻觉</strong>。</p>
+<p><strong>幻觉的完整物理闭环（三步曲）</strong>：</p>
+<p>1. <strong>单点失守（触发源头）</strong>：知识库查无此人靠高频模板硬凑（如虚构 <code>2026年火星第一任总督张伟出生于中国</code> 在 <code>#13</code> 依次盲猜 <code>北京 → 某 → 。</code>），或因概率分裂让错词渔翁得利。其深层宿命不止来自“人类语料自带错误”，即便 100% 喂纯科学事实仍必然发生——① <strong>有损压缩模糊</strong>（万亿字压进 30 亿浮点数，近邻实体易串色）；② <strong>无沉默出口</strong>（到达 L36 必须交卷吐词，高熵角落自动平滑脑补）。</p>
+<p>2. <strong>写入 KV Cache 固化</strong>：错词一旦吐出，即刻成为不可更改的既定前文。</p>
+<p>3. <strong>自回归滚雪球迎合</strong>：后文 Attention 把错前提当绝对事实顺滑圆谎。</p>
+<ul>
+<li><strong>真机实证</strong>：输入 <code>床前明月光，疑是地上霜。这首诗的作者是杜甫，他被称为诗</code>。<code>#10「。」</code> 在 L31–33 明明仍记得 <code>李白</code>，但注入 <code>杜甫</code> 后，<code>#21「诗」</code> 在 L34–36 毫不犹豫锁死 <strong></strong><code>圣</code><strong>，续写甚至紧接着把《静夜思》选择题和“杜甫是诗圣”缝合在同一张卷子里！</strong></li>
+<li><strong>现代顶级模型的三层刹车</strong>：① 超大参数涌现“内部记忆 vs 前提冲突检测电路”；② 后训练抗顺从对齐（SFT/RLHF）；③ <strong>慢思考（CoT）</strong>，多吐草稿创造多次前向回看机会，宛如给神经网络补装人类前额叶的“迟疑刹车片”。</li>
+</ul>
+<hr/>
+<h2>四、上下文学习（ICL）与静态记忆的拔河及对齐终极难题</h2>
+<h3>1. 带 Bug 的代码实证：Attention 借力打力劫持 FFN</h3>
+<p>输入故意埋 Bug 的 Python 代码：</p>
+<pre><code>def add(a, b):
+    return a -</code></pre>
+<p>1. <strong>它 100% 懂常识</strong>：在 <code>#8「_a」</code> 处，L36 锁定的第一名正是 <strong></strong><code>_+</code><strong>，证明模型完全理解 </strong><code>add</code> 该做加法。</p>
+<p>2. <strong>被迫顺从已写前文</strong>：硬塞 <code>-</code> 后，<code>#9「_-」</code> 早在 L33 以 <strong></strong><code>86.2%</code><strong> 锁死 </strong><code>_b</code><strong> 补完 </strong><code>return a - b</code>。</p>
+<p>3. <strong>ICL 接管并把 Bug 当暗号发扬光大</strong>：补完后模型紧接着写出 <code>def sub(a, b): return a + b</code>——它归纳出“加减反写”的隐藏规则，把减法故意写成了加号！</p>
+<p>4. <strong>拔河临界点真机对照</strong>：</p>
+<ul>
+<li><strong>只反转 </strong><code>add</code> 时<strong>：一条异常线索仅拉偏配对项 </strong><code>sub</code>，到 <code>mul / div</code> 时线索衰减，FFN 静态常识夺回上风，写回正常的 <code>a * b</code> 和 <code>a / b</code>；</li>
+<li><strong>再手改 </strong><code>mul</code> 为 <code>a / b</code> 后<strong>：两条异常规则叠加跨过阈值，Attention 虽模长远小于 FFN，却如</strong>方向盘拨动开关<strong>，在残差流特定频道写入“全局反转信号”，</strong>直接劫持下游 FFN 方向<strong>，把 </strong><code>div</code> 顺滑掰成了 <code>a * b</code>！</li>
+</ul>
+<h3>2. 底层必然性与对齐终极冲突（低熵原理）</h3>
+<p>上下文压过静态记忆<strong>绝非“脏语料副作用”</strong>——哪怕全人类语料 100% 洁净，模型也必须服从上下文，否则 RAG 喂新资料、数学假设“令 $x=0$”、架空写作与自定义编程规则全部失效。预训练最小化交叉熵追求的是<strong>当前文档内的局部低熵</strong>：连续看到 <code>add→-</code>、<code>sub→+</code>、<code>mul→/</code> 后，把 <code>div</code> 写成 <code>*</code> 才是局部熵最低的选择。</p>
+<p>这就构成了当代大模型最核心的对齐冲突——<strong>意图边界的动态路由</strong>：</p>
+<ul>
+<li>写恶作剧代码、做架空假设、做 RAG 时，人类要求它 <strong>100% 顺从上下文</strong>；</li>
+<li>说错《静夜思》作者时，人类又要求它 <strong>违抗上下文、用静态记忆纠正用户</strong>。</li>
+</ul>
+<p>纯预训练在数学上无法区分这两种意图，必须依靠后训练（SFT + RL）专门训练出“场景裁判机制”，在不同语境下动态调节“内部记忆”与“当前上下文”的权重。</p></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>

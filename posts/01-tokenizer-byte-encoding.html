@@ -1,0 +1,62 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>01｜分词器（Tokenizer）与 UTF-8 字节底线 — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>01｜分词器（Tokenizer）与 UTF-8 字节底线</h1>
+<hr/>
+<h2>一、原始字节（<code>0</code>～<code>255</code>）与视觉分色</h2>
+<ul>
+<li><strong>严格锁定在 </strong><code>0</code> 到 <code>255</code>（共 256 个整数）<strong>：计算机底层最小信息单位是 </strong>1 个字节（1 Byte = 8 bit）<strong>。</strong></li>
+<li><strong>单字节 vs 多字节视觉分色</strong>（按字节数值是否 $\ge 128$，即十六进制 <code>0x80</code>）：</li>
+<li><strong>白底低亮区（十进制 </strong><code>0</code>～<code>127</code>，<code>0x00</code>～<code>0x7F</code>）<strong>：如 </strong><code>43 68 61 74 47 50 54</code> 对应 <code>ChatGPT</code>，落在基础拉丁字母区（ASCII），<strong>1 个字节 = 1 个完整字符</strong>。</li>
+<li><strong>淡紫色高亮区（$\ge 128$，即 $\ge \text{0x80}$）</strong>：多字节膨胀区，汉字在 UTF-8 下每 <strong>3 个字节才能拼回 1 个汉字</strong>。</li>
+</ul>
+<hr/>
+<h2>二、词表号段分布与 ByteLevel 残缺字节</h2>
+<p>字节值是<strong>硬件物理编码</strong>（上限死锁在 <code>255</code>），而 Token ID 是<strong>词表字典的行号</strong>（现代大模型词表通常有 <strong>10 万～20 万行</strong>），按编号从小到大分为固定号段：</p>
+<div class='table-wrap'><table><thead><tr><th>词表号段（示例）</th><th>所属分区</th><th>编号规律与工程含义</th></tr></thead><tbody><tr><td><strong></strong><code>0</code> ～ <code>255</code><strong>（共 256 个）</strong></td><td><strong>基础字节兜底区</strong></td><td>覆盖全部 256 种单字节，保证任何生僻字或符号都能 100% 无损编码。</td></tr><tr><td><strong></strong><code>256</code> ～ <code>128,000+</code><strong>（占 99%+）</strong></td><td><strong>BPE 高频子词与词组区</strong></td><td><strong>按语料合并先后排队：出现频率越高、越早合并的词，ID 越小；越少见、越晚合并的词，ID 越大。</strong> 例如 <code>Chat</code> 极其高频排在 <code>1582</code>，常用中文双字词 <code>正在</code>（<code>4012</code>）、<code>学习</code>（<code>8831</code>）居中，专有名词 <code>GPT</code> 排在 <code>28910</code>。</td></tr></tbody></table></div>
+<h3>真实词表里的“乱码”：<code>ĠæŃ</code>、<code>£</code>、<code>ĠåŃ</code> 是什么？</h3>
+<p>以输入 <code>&quot;Gemini 正在 学习&quot;</code>（词间带空格）在 Qwen2.5（15.1 万词表）为例：</p>
+<p>1. <strong></strong><code>Gem→#95040 | ini→#6591</code><strong>：</strong><code>&quot;Gemini&quot;</code> 未成整词，被 BPE 切为两个子词。</p>
+<p>2. <strong>半个汉字碎片 + </strong><code>ByteLevel</code> 代号显示<strong>：在 UTF-8 中，</strong><code>&quot;正&quot;</code> 的三字节为 <code>E6 AD A3</code>，<code>&quot;学&quot;</code> 为 <code>E5 AD A6</code>。Qwen2.5 真实词表把 <strong></strong><code>空格 + &quot;正&quot;前两字节</code>（<code>20 E6 AD</code>）<strong> 编成 </strong>ID <code>71928</code><strong>，把 </strong><code>&quot;正&quot;最后一字节</code>（<code>A3</code>）<strong> 单独留成 </strong>ID <code>96</code><strong>；把 </strong><code>空格 + &quot;学&quot;前两字节</code>（<code>20 E5 AD</code>）<strong> 编成 </strong>ID <code>53497</code><strong>。</strong></p>
+<p>3. 单个残缺字节（如 <code>0xA3</code>）无法解码成完整汉字（单解会变 <code></code>），探针 <code>_tok_label()</code> 调用 HuggingFace 分词器的 <code>bytes_to_unicode</code> 映射表，将其转为固定的可见西欧/扩展拉丁字符（<code>ĠæŃ</code> + <code>£</code>）。</p>
+<hr/>
+<h2>三、预分词正则（Pre-tokenization）：先画隔离墙，再做 BPE</h2>
+<h3>1. 为什么要先切一刀？</h3>
+<p>以 <code>&quot;ChatGPT正在学习搭建本地桥&quot;</code> 为例，预分词正则在查字典前先按字符类别劈成两段隔离区：</p>
+<ul>
+<li><strong>第 1 块</strong>：<code>ChatGPT</code>（命中 <code>[A-Za-z]+</code>，连续英文字母区）</li>
+<li><strong>第 2 块</strong>：<code>正在学习搭建本地桥</code>（命中 <code>[\u4e00-\u9fff]+</code>，连续汉字区）</li>
+</ul>
+<p>如果不设隔离墙，BPE 只看“相邻频次”，会把 <code>&quot;ChatGPT&quot;</code> 末尾的 <code>&quot;T&quot;</code> 和 <code>&quot;正在&quot;</code> 开头的 <code>&quot;正&quot;</code> 合并成跨语种怪胎 <strong></strong><code>&quot;T正&quot;</code><strong>，或把数字与汉字合并成 </strong><code>&quot;1个&quot;</code><strong>、代码空格与关键字合并成 </strong><code>&quot; return&quot;</code><strong>。预分词正则只允许</strong>同一类字符内部<strong>做 BPE 合并，</strong>严禁跨边界乱吞<strong>。</strong></p>
+<h3>2. 真实工程里的正则规则</h3>
+<ul>
+<li><strong>英文缩写强制独立</strong>（<code>(?i:&#x27;s|&#x27;t|&#x27;re|&#x27;ve|&#x27;m|&#x27;ll|&#x27;d)</code>）：把 <code>don&#x27;t</code> 劈成 <code>don</code> + <code>&#x27;t</code>，避免为 <code>isn&#x27;t</code>、<code>aren&#x27;t</code> 等造几十个冗余词条。</li>
+<li><strong>允许词首带 1 个前导空格</strong>（<code>[^\r\n\p{L}\p{N}]?\p{L}+</code>）：真实 GPT-4 允许单词前带 1 个空格（如 <code>&quot; York&quot;</code> 为整词），但 <code>&quot;   return&quot;</code> 前面的 3 个缩进空格会被 <code>\s+(?!\S)</code> 单独切出，只留 1 个空格给 <code>&quot; return&quot;</code>——既省英文空格 Token，又保住代码缩进层级。</li>
+<li><strong>数字切分</strong>（<code>\p{N}{1,3}</code> vs <code>\p{N}{1}</code>）：GPT-3 以前不限位数导致 <code>1998</code> 和 <code>1999</code> 是两个词；GPT-4 改为 <code>\p{N}{1,3}</code>（最多 3 位一组）；Llama-3 进一步收紧成 <code>\p{N}{1}</code>（单数位隔离），算术能力大幅提升。</li>
+<li><strong>标点与换行符隔离</strong>（<code>[\r\n]*</code>）：防止句号和后面单词粘成 <code>&quot;.The&quot;</code>，导致句首与句中单词变成不同 ID。</li>
+</ul>
+<h3>3. 内部三步动作（“先画单间 $\rightarrow$ 打散字节 $\rightarrow$ 往回合并”）</h3>
+<p>以 <code>&quot;正在学习计算&quot;</code> 和 <code>&quot;1234&quot;</code> 为例：</p>
+<p>1. <strong>正则画隔离单间</strong>：<code>&quot;正在学习计算&quot;</code> 进同一个汉字房间；<code>&quot;1234&quot;</code> 命中 <code>\d</code> 被关进 <code>[&quot;1&quot;]</code>、<code>[&quot;2&quot;]</code>、<code>[&quot;3&quot;]</code>、<code>[&quot;4&quot;]</code> 四个单人牢房。</p>
+<p>2. <strong>房间内打散成 </strong><code>0–255</code> 单字节<strong>：6 个汉字拆成 18 个单字节积木。</strong></p>
+<p>3. <strong>按词表规则往回合并（跨不出房间门）</strong>：18 字节粘回 <code>&quot;正&quot;</code>、<code>&quot;在&quot;</code> $\rightarrow$ <code>&quot;正在&quot;</code>（<code>4012</code>）、<code>&quot;学习&quot;</code>（<code>8831</code>）、<code>&quot;计算&quot;</code>（<code>9204</code>）。而 <code>&quot;1234&quot;</code> 隔着房间墙，哪怕词表里有 <code>12 + 34 -&gt; 9001</code> 也永远合并不了。</p>
+<h3>4. 代码缩进破坏对照（故障 B 现象）</h3>
+<p>1. <strong></strong><code>4 空格缩进</code>被劈碎<strong>：正常态是整张 </strong><code>···· (4空格) | ID 6004</code> + <code>if | ID 361</code>；故障态裂成 <code>·· (2空格) | ID 6002</code> + <code>·(空格) | ID 32</code> + <code>·if | ID 7402</code>。</p>
+<p>2. <strong></strong><code>8 空格深缩进</code>崩成 3 截<strong>：正常态 </strong><code>········ (8空格) | ID 6008</code> + <code>return | ID 693</code>；故障态变成 <code>···· (4空格)</code> + <code>·· (2空格)</code> + <code>·(空格)</code> + <code>·return | ID 7401</code>。</p>
+<p>3. <strong>同词不同号</strong>：正常态两处 <code>return</code> 同为 <code>ID 693</code>，两处 <code>user</code> 同为 <code>ID 1424</code>；故障态吞进前导空格变成 <code>ID 7401</code>（<code>·return</code>）和 <code>ID 7405</code>（<code>·user</code>），模型眼里顶格与缩进的 <code>return</code> 彻底变成两个词，层级对齐基准消失。</p>
+<hr/>
+<h2>四、生命周期、词表上限与评测标准</h2>
+<ul>
+<li><strong>两阶段生命周期</strong>：</li>
+</ul>
+<p>1. <strong>离线造词表（Build Vocab，训练前跑一次永久冻结）</strong>：语料过正则画单间 $\rightarrow$ 打散成单字节 $\rightarrow$ 统计高频相邻对分配新号（<code>256</code>, <code>257</code>…）至上限 $\rightarrow$ 导出 <strong></strong><code>vocab.json</code>（词条 $\leftrightarrow$ ID 对照表）<strong> 与 </strong><code>merges.txt</code>（合并优先级排名表）<strong>。</strong></p>
+<p>2. <strong>在线推理编码（Encode）</strong>：输入过同一套正则画单间、打散字节 $\rightarrow$ 查 <code>merges.txt</code> 做<strong>贪心合并（Greedy Merging）</strong> $\rightarrow$ 查 <code>vocab.json</code> 输出 ID。</p>
+<ul>
+<li><strong>改词表 = 开新一代重训</strong>：模型一旦预训练，词表即焊死。GPT-4（10 万行 <code>cl100k_base</code>）把 <code>ChatGPT</code> 拆成 <code>[1582, 28910]</code>；GPT-4o 废掉旧表，用新语料重跑 BPE 将词表扩到 20 万行（<code>o200k_base</code>），<code>ChatGPT</code> 才挤进词表变成 1 个整词。</li>
+<li><strong>为何词表不能扩到 200 万？</strong></li>
+<li>模型每跑完一整遍 32 层只能投出 1 个 ID；虽然词表越大压缩越狠、吐字越快，但卡在两处：</li>
+</ul>
+<p>1. <strong>GPU 出入口矩阵爆炸</strong>：<code>词表行数 × 向量维度</code>（如 <code>20万 × 8192</code>），扩到 200 万行会吞掉几十 GB 显存，且每吐 1 字要做 200 万次乘法拖垮推理；</p>
+<p>2. <strong>生僻词条“吃不饱”（欠拟合）</strong>：排在 20 万之后的词在几 TB 语料里仅出现两三次，变成训练不熟的“僵尸 ID”。</p>
+<ul>
+<li><strong>核心定位与评测指标</strong>：</li>
+<li>Tokenizer 是 100% 无损的“物流打包员”（如 <code>&quot;T恤&quot;</code> 拆成 <code>[&quot;T&quot;, &quot;恤&quot;]</code> 不丢信息），唯一底线是不破坏底层结构（数字位值、代码缩进），在“高压缩率”和“结构不破坏”间找平衡。</li>
+<li><strong>词元生育率（Tokens per Word）</strong>：英文等空格语言统一以空格分词数（<code>text.split()</code>）为分母，GPT-4 跑英文维基百科稳定在 <strong></strong><code>1.25</code>～<code>1.33</code> Tokens/Word<strong>。</strong></li>
+</ul></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>

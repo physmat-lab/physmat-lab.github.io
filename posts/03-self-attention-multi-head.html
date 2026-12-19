@@ -1,0 +1,59 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>03｜Self-Attention 自注意力与多头机制（$Q, K, V, W_O$） — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>03｜Self-Attention 自注意力与多头机制（$Q, K, V, W_O$）</h1>
+<hr/>
+<h2>一、为什么非要拆出 $Q, K, V$ 三个矩阵？</h2>
+<p>直接拿一楼向量 $X$ 两两相乘（$X \cdot X^T$）有两个死穴：</p>
+<p>1. <strong>相同词才高分，互补词匹配不上</strong>：语言里真正需要联系的是互补搭配——<code>&quot;吃&quot;</code> 找 <code>&quot;苹果&quot;</code>、<code>&quot;)&quot;</code> 找 <code>&quot;(&quot;</code>、<code>conn.release()</code> 找 <code>conn=acquire()</code>。因此用 $W_Q$ 和 $W_K$ 做“角色翻译”，让不同词在“提问—应答”空间里对齐。</p>
+<p>2. <strong>“检索招牌”与“搬运干货”不是同一回事</strong>：<code>&quot;吃&quot;</code> 吸引 <code>&quot;苹果&quot;</code> 靠的是词性招牌（$K$：及物动词），但 <code>&quot;苹果&quot;</code> 想借走的是食用场景语义（$V$），因此拆出 $W_V$ 专门提纯“可供吸收的语义偏移量”。</p>
+<h3>一句白话定义三者分工</h3>
+<ul>
+<li><strong>$K$（Key = 简历标签 / 检索索引）</strong>：高维压缩的身份档案（如 <code>&quot;红富士&quot;</code>：<code>[名词/修饰语:+0.9, 水果:+0.85, 可食用:+0.8]</code>）。</li>
+<li><strong>$Q$（Query = 寻人启事 / 缺口需求）</strong>：向外发出的匹配过滤网（如 <code>&quot;吃&quot;</code>：<code>[找可食用宾语:+0.95, 最好在右边紧挨着:+0.7]</code>）。</li>
+<li><strong>$V$（Value = 语义修正补丁 $\Delta x$）</strong>：<strong>不是百科全书（百科知识主要存在 FFN 里），而是“一旦选中我，往你身上注射一针什么方向的特征偏移量”</strong>（如从 <code>&quot;红富士&quot;</code> 搬来的 $V$ 往水果方向推 <code>+1.2</code>、往手机方向拉 <code>-1.5</code>）。</li>
+<li><strong>只读广播</strong>：邻居的 $V$ 不会被拿空，就像教室里每人举着白板，别人只是按百分比抄写揉进自己的草稿本。</li>
+</ul>
+<hr/>
+<h2>二、4 步完整计算流程（数值推演：<code>我[0] 吃[1] 苹果[2] 手机[3] 用[4] 苹果[5]</code>）</h2>
+<p><strong>起点</strong>：进 2 楼前，<code>苹果[2]</code> 与 <code>苹果[5]</code> 的向量完全相同（<code>食物维=0.72, 数码维=0.72</code>）。</p>
+<p>1. <strong>第 1 步：投影变出 $Q, K, V$ 三个分身</strong></p>
+<p>6 个词分别乘以 <code>16 × 16</code> 的 $W_Q, W_K, W_V$，各自裂出 $Q, K, V$。经过 $W_V$ 提纯后：<code>&quot;吃&quot;</code> 的 $V_1$ 全是高纯度食物特征（<code>~1.6</code>），<code>&quot;手机&quot;</code> 的 $V_3$ 全是高纯度数码特征（<code>~1.5</code>）。</p>
+<p>2. <strong>第 2 步：$Q$ 碰 $K$ 算匹配分 + 因果掩码 + Softmax</strong></p>
+<p>拿当前词的 $Q$ 与自己及前面词的 $K$ 做点积，除以 $\sqrt{16}=4$，右侧未来词（$j &gt; i$）填 $-\infty$（Softmax 后严格为 <code>0.00</code>），归一化得比例单：</p>
+<ul>
+<li><strong></strong><code>苹果[2]</code><strong>（右侧被掩码封死）：</strong><code>我[0]</code> <code>16.8%</code>，<strong></strong><code>吃[1]</code> <code>47.2%</code><strong>，</strong><code>苹果[2]</code> 自己 <code>36.0%</code>。</li>
+<li><strong></strong><code>苹果[5]</code><strong>（前文全可见）：</strong><code>我/吃/苹果[2]</code> 合计 <code>~12%</code>，<strong></strong><code>手机[3]</code> <code>31.4%</code><strong>，</strong><code>用[4]</code> <code>38.5%</code><strong>（合计近 70%），自己 </strong><code>18.1%</code>。</li>
+</ul>
+<p>3. <strong>第 3 步：按百分比搬运 $V$</strong></p>
+<p>加权求和得“上下文吸收包”：<code>苹果[2]</code> 搬来大量食物 $V_1$；<code>苹果[5]</code> 搬来大量数码 $V$。</p>
+<p>4. <strong>第 4 步：残差叠加完成变身</strong></p>
+<p>原静态向量（如占 <code>19%</code> 底色）+ 上下文吸收包（占 <code>81%</code> 新信息）：</p>
+<ul>
+<li><code>苹果[2]</code> 变成 $X&#x27;_2$：<code>食物维</code> 暴涨到 <strong></strong><code>1.15</code><strong>，</strong><code>数码维</code> 跌到 <strong></strong><code>0.22</code><strong> $\rightarrow$ 定性为</strong>水果<strong>；</strong></li>
+<li><code>苹果[5]</code> 变成 $X&#x27;_5$：<code>数码维</code> 暴涨到 <strong></strong><code>1.21</code><strong>，</strong><code>食物维</code> 跌到 <strong></strong><code>0.18</code><strong> $\rightarrow$ 定性为</strong>iPhone 手机<strong>。</strong></li>
+</ul>
+<h3>为什么必须加下三角因果掩码（$j &gt; i$ 置 $-\infty$）？</h3>
+<p>训练期是整句话一次性并行喂入 Matrices 同时训练所有位置的预测任务。若允许第 1 格 <code>&quot;吃&quot;</code> 偷看第 2 格 <code>&quot;苹果&quot;</code>，懒惰的神经网络就会把权重全调成“无脑复制右边邻居”；且上线推理时右边根本没有未来词。</p>
+<hr/>
+<h2>三、维度共振与负共振（为什么百分比不会出现负数？）</h2>
+<p>1. <strong>全维度一起算</strong>：点积公式把全部维度（如 896 或 4096 维）两两相乘再加总：$\text{总分} = q_0 k_0 + q_1 k_1 + \dots + q_{895} k_{895}$。</p>
+<p>2. <strong>正共振、不共振与负共振</strong>：真实模型坐标有正有负，同号相乘得正分，异号相乘得<strong>负分</strong>（负共振，如肯定句动词头遇到强否定特征主动扣分）。</p>
+<p>3. <strong>Softmax 关卡（$e^x$）</strong>：原始匹配分允许负数（如 <code>-4.5</code> vs <code>+3.2</code>），但 Softmax 先求自然指数：</p>
+<ul>
+<li>正分词：$e^{+3.2} \approx \mathbf{24.53}$</li>
+<li>负分词：$e^{-4.5} \approx \mathbf{0.011}$</li>
+<li>掩码未来词：$e^{-\infty} = \mathbf{0}$</li>
+</ul>
+<p>除以总和后负分词只分到约 <strong></strong><code>0.04%</code>（趋近 <code>0%</code>）<strong>，因此</strong>注意力百分比绝不会是负数<strong>，负共振的作用是把互斥邻居一脚踢出局。</strong></p>
+<hr/>
+<h2>四、多头注意力（Multi-Head）与 $W_O$</h2>
+<ul>
+<li><strong>为什么不能只用 1 个大头？</strong> 1 个头每次只能算出一组 Softmax 权重。当词 <code>&quot;它&quot;</code> 同时需要看左 1 字标点、左 8 字主语 <code>&quot;服务器&quot;</code>、左 200 字系统设定时，单头会让三处权重互相打架稀释。多头注意力从 2017 年开山论文《Attention Is All You Need》第一天起就写死在架构里。</li>
+<li><strong>没人规定每个头管什么，为什么偏偏选 32 头（每头 128 维）？</strong></li>
+<li>分工是预训练“逼”出来的自然涌现（总算力下，不分化职责 Loss 降不下去）。</li>
+<li>把 <code>4096</code> 维切成 <code>32 × 128</code> 还是 <code>128 × 32</code>，总乘法次数相等；但头数过多会剧增 GPU 读写小注意力方阵的显存搬运开销，且单头只剩 32 维太窄易撞车。<strong></strong><code>每头 128 维</code><strong> 是黄金甜点（</strong><code>4096D</code> $\rightarrow$ <code>32 头</code>；<code>8192D</code> $\rightarrow$ <code>64 头</code>）。</li>
+<li><strong>切片拼接与 $W_O$</strong>：进门 <code>1 × 4096</code> 切成 32 份 <code>1 × 128</code> 各自算完后，首尾拼回 <code>1 × 4096</code>，再乘以 <strong>$W_O$（</strong><code>4096 × 4096</code>）<strong> 把 32 桌结论做全维度交叉搅拌融合，输出最终更新量加回原向量。</strong></li>
+</ul>
+<hr/>
+<h2>五、长距离记忆：RoPE 多频旋转时钟</h2>
+<p>教学沙盒用 <code>- 0.72 * |i - j|</code> 模拟近邻优先，但在 1000 字文章里会全扣成负数。只要未超上下文窗口（8K/32K/128K），第 5,000 个词仍会跟前面 0～4,999 个词全部算一遍 $Q \cdot K$。真实模型（Qwen2.5、Llama-3、DeepSeek）用 <strong>RoPE（旋转位置编码）+ 多头分工</strong>：</p>
+<p>1. <strong>快表与慢表</strong>：负责语法的<strong>高频维度</strong>旋转极快，距离一远点积震荡抵消（专注前 3～5 词）；负责长程记忆的<strong>低频维度</strong>旋转极慢（走 10,000 词仅偏转几度），对远距离几乎不衰减。</p>
+<p>2. <strong>语义共振压制 + 检索头（Retrieval Heads）</strong>：若开头“前提条件”与当前问题点积达 <code>+16.0</code>（旁边废话仅 <code>+1.5</code>），经 Softmax 指数放大后，模型以 99% 注意力直接瞬移回几千字前抓回前提；大模型中甚至演化出低频权重极强的专职 <strong>Retrieval Heads</strong> 负责长文“大海捞针”。</p></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>

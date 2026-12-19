@@ -1,0 +1,75 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>07｜GPU 硬件、显存带宽与 BF16 浮点精度 — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>07｜GPU 硬件、显存带宽与 BF16 浮点精度</h1>
+<hr/>
+<h2>一、CPU vs GPU：矩阵乘法为何必须用显卡分块并行？</h2>
+<p>大模型每层核心计算都是大规模矩阵乘法，规则固定、几乎没有 <code>if/else</code> 分支依赖。</p>
+<p>以 <code>Qwen2.5-3B</code>（隐层 <code>2048D</code>）输入 6 个词（<code>6 × 2048</code>）乘以 $W_Q$（<code>2048 × 2048</code>）为例，单步需执行 $6 \times 2048 \times 2048 \approx \mathbf{2516\text{ 万次}}$ 乘加运算：</p>
+<ul>
+<li><strong>CPU（如 24 核 i9 = 少量全能教授）</strong>：芯片约 80% 面积用于分支预测、乱序执行与大缓存，擅长做 BPE 查表、正则切分等复杂逻辑；但算术单元少，面对千万次矩阵乘加只能排队循环。</li>
+<li><strong>GPU + CUDA（海量极简核心 + 专用矩阵电路）</strong>：砍掉复杂逻辑控制电路，铺开上万个极简算术核心。矩阵乘法 $C = A \times B$ 中每个输出元素数学上 100% 互不依赖，CUDA 把大矩阵切成成千上万个固定尺寸小方块（Tile，如 <code>16 × 16</code>），分发给并行核心同时拍平。</li>
+</ul>
+<h3>1. CUDA Core vs Tensor Core 与 SM 计算集群</h3>
+<div class='table-wrap'><table><thead><tr><th>显卡型号</th><th>CUDA Core（通用算术核心）</th><th>Tensor Core（矩阵专用张量核心）</th><th>显存大小</th></tr></thead><tbody><tr><td><strong>RTX 4090 Laptop</strong>（16GB）</td><td><strong>9,728 个</strong>（76 SM × 128）</td><td><strong>304 个</strong>（76 SM × 4）</td><td>16 GB</td></tr><tr><td><strong>RTX 4090 桌面旗舰</strong></td><td><strong>16,384 个</strong>（128 SM × 128）</td><td><strong>512 个</strong>（128 SM × 4）</td><td>24 GB</td></tr><tr><td><strong>RTX 5090 桌面旗舰</strong></td><td><strong>21,760 个</strong></td><td><strong>680 个</strong></td><td>32 GB</td></tr></tbody></table></div>
+<ul>
+<li><strong>轻步兵 vs 重炮连</strong>：单个 <strong>CUDA Core</strong> 体积小，每时钟周期算 1 次普通乘加（负责 Softmax、残差加法、RMSNorm 等杂活）；单个 <strong>Tensor Core</strong> 内部集成几十组乘加电路，1 个周期直接拍完整个小矩阵块（64～256 次乘加），扛起大模型 90%+ 矩阵算力。</li>
+<li><strong>为何打包成 SM（流式多处理器集群）？</strong></li>
+</ul>
+<p>1. <strong>共享极速工作台（L1 / Shared Memory）</strong>：远端显存（VRAM）慢，上万核心直接抢总线会堵死。每个 SM 打包 <code>128 CUDA + 4 Tensor</code> 并共用几百 KB 紧贴核心的片上缓存，数据搬进一次即可反复复用。</p>
+<p>2. <strong>晶圆良率分级（刀法）</strong>：屏蔽有瑕疵的 SM 集群，同一母版即可按 SM 数量等比例切成不同等级显卡（如桌面 128 SM vs 笔记本 76 SM）。</p>
+<ul>
+<li><strong>波次调度与“尾波空转”</strong>：硬件方块尺寸固定（如 <code>16 × 16</code>），更强显卡靠更多核心并行而非放大方块。算 <code>2048 × 2048</code> 矩阵共切出 $(2048 \div 16)^2 = \mathbf{16,384\text{ 块}}$：</li>
+<li>RTX 4090 Laptop（304 个 Tensor Core）：前 <strong>53 轮</strong>满载拍完 $53 \times 304 = 16,112$ 块；第 <strong>54 轮（尾波）</strong>由 272 个核心拍完剩余 272 块，32 个核心短暂空转。</li>
+<li>这也是模型隐藏层与 FFN 维度（如 <code>2048</code>、<code>11008</code>）偏好 <code>128</code> / <code>256</code> 整数倍的原因——尽量减少尾波空转。</li>
+</ul>
+<hr/>
+<h2>二、物理显存全景图与“停机账”（显存带宽瓶颈）</h2>
+<p>计算核心车间内<strong>只有几 MB 极速寄存器，没有 GB 级大仓库</strong>。权重与向量必须经显存总线，从紧挨 GPU 焊死的显存芯片搬进核心才能运算：</p>
+<ul>
+<li><strong>存储速度层级</strong>：固态硬盘 SSD 约 <strong></strong><code>7 GB/s</code><strong> $\rightarrow$ 内存条 DDR5 约 </strong><code>80 GB/s</code><strong> $\rightarrow$ 显卡显存 VRAM </strong><code>576 GB/s</code><strong>（RTX 4090 Laptop 参数：256-bit 位宽 = 32 字节/次 × 18 Gbps 等效频率 = $32 \times 180\text{ 亿} = \mathbf{576\text{ GB/s}}$）。</strong></li>
+</ul>
+<p>加载 <code>Qwen2.5-3B</code>（BF16）后，16 GB 显存划分为三块物理区域：</p>
+<pre><code>┌───────────────────────────────────────────────────────────────────┐
+│                 显卡显存仓库 (VRAM, 16 GB)                         │
+├───────────────────────────────────────────────────────────────────┤
+│ 1. 固定权重区（~6.0 GB，只读焊死）                                 │
+│    30 亿参数 × 2 字节 = 36 层全部 W_Q/K/V/O、FFN、词表与 Norm      │
+│ 2. 逐层 KV Cache 立体仓库（随上下文长度动态膨胀）                  │
+│    第 1～36 层各自存放历史词的 K^(l), V^(l)                        │
+│ 3. 残差流临时工作台（仅几 MB，算完即焚原地覆盖）                   │
+│    当前词的 2048D 向量 + 本层 FFN 临时展开的 11008D 向量           │
+└──────────────────────────┬────────────────────────────────────────┘
+                           │ 576 GB/s 铜线总线搬运
+                           ▼
+      【GPU 算术车间：304 Tensor Core + 9728 CUDA Core（无大仓库）】</code></pre>
+<h3>算一笔“停机账”：Prefill（计算受限）vs Decode（带宽受限）</h3>
+<p>以 RTX 4090 Laptop（算力约 <strong></strong><code>165 TFLOPS</code><strong>，带宽 </strong><code>576 GB/s</code><strong>）跑 </strong><code>6 GB</code> 权重为例：</p>
+<p>1. <strong>逐字吐出阶段（Decode，每步仅算 1 个新词）—— &gt;99% 时间在等货！</strong></p>
+<ul>
+<li>每吐 1 词需把完整 <code>6 GB</code> 权重搬进车间，每个旋钮只做 1 次乘加（共 60 亿次 = <code>0.006 TFLOPs</code>）即丢弃。</li>
+<li><strong>搬运耗时</strong>：$6\text{ GB} \div 576\text{ GB/s} \approx \mathbf{10.4\text{ ms}}$；</li>
+<li><strong>计算耗时</strong>：$0.006\text{ TFLOPs} \div 165\text{ TFLOPS} \approx \mathbf{0.036\text{ ms}}$。</li>
+<li>剩下 <strong></strong><code>10.36 ms</code>（超过 99%）<strong> 核心全部空转等显存搬货。因此 Decode 速度几乎完全由显存带宽决定（RTX 5090 桌面带宽 </strong><code>1,792 GB/s</code> 约快 3 倍）。</li>
+</ul>
+<p>2. <strong>预填充阶段（Prefill，一口气读入 3000 字）—— 核心满载！</strong></p>
+<ul>
+<li>同样只搬一趟 <code>6 GB</code> 权重（<code>10.4 ms</code>），运进车间后同时给 3000 个词复用 3000 遍，Tensor Core 瞬间吃饱。</li>
+</ul>
+<blockquote><strong>本地实测耗时为何每次有 ±20 ms 波动（如 </strong><code>350.2 ms</code> vs <code>370.3 ms</code>）？<strong></strong></blockquote>
+<blockquote>这不是重新加载模型，而是“单次前向 + 36 层 Logit Lens 投影 + CPU-GPU 同步转 JSON + 浏览器渲染”的端到端时间。波动来自：① GPU 突发任务唤醒升频（P-State）；② PyTorch 显存池分配与 Python GC 抖动；③ Windows 桌面合成器（DWM）与 Chrome 主线程资源抢占。</blockquote>
+<hr/>
+<h2>三、浮点数、<code>bfloat16</code> 与银行家舍入</h2>
+<h3>1. 浮点本质：二进制科学计数法</h3>
+<p>定点数焊死小数点，写不下极大数也写不下极小数。浮点数按 $\pm \text{有效尾数} \times 2^{\text{指数}}$ 存储：<strong>指数位决定小数点左右浮动范围（数量级），尾数位决定该区间内的刻度细度</strong>。</p>
+<div class='table-wrap'><table><thead><tr><th>格式</th><th>空间</th><th>内部位分配</th><th>存 <code>0.72</code></th><th>存 <code>24.531847</code></th></tr></thead><tbody><tr><td><strong></strong><code>float32</code><strong>（单精度）</strong></td><td>32 位（4 字节）</td><td><code>1</code> 符号 + <strong></strong><code>8</code> 指数<strong> + </strong><code>23</code> 尾数</td><td><code>0.7200000286…</code></td><td><code>24.5318470001…</code></td></tr><tr><td><strong></strong><code>bfloat16</code><strong>（AI 脑浮点）</strong></td><td>16 位（2 字节）</td><td><code>1</code> 符号 + <strong></strong><code>8</code> 指数（未砍）<strong> + </strong><code>7</code> 尾数</td><td><strong></strong><code>0.71875</code><strong>（差 </strong><code>0.00125</code>）</td><td><strong></strong><code>24.5</code><strong>（约 3 位有效数字）</strong></td></tr></tbody></table></div>
+<ul>
+<li><strong>为何 </strong><code>bfloat16</code> 是 AI 神器？<strong> 完整保留 8 位指数（$10^{-38} \sim 10^{+38}$），训练时极小梯度（$3\times 10^{-8}$）不归零、大激活值（</strong><code>15000.0</code>）不溢出；只砍掉对统计网络冗余的尾数零头。</li>
+<li><strong>7 位尾数（含隐含首位 </strong><code>1</code> 共 8 位）= 把任意 $2^n \sim 2^{n+1}$ 区间切成 128 格<strong>：</strong></li>
+</ul>
+<div class='table-wrap'><table><thead><tr><th>原始十进制数</th><th>指数锁定区间</th><th>单格步长（÷128）</th><th><code>bfloat16</code> 存入刻度</th><th>误差分析</th></tr></thead><tbody><tr><td><strong></strong><code>0.72</code><strong></strong></td><td>$2^{-1} = 0.5 \sim 1.0$</td><td><code>0.00390625</code></td><td><strong></strong><code>0.71875</code><strong>（$0.5 + 56$ 格）</strong></td><td>约 <code>0.17%</code></td></tr><tr><td><strong></strong><code>150</code><strong></strong></td><td>$2^7 = 128 \sim 256$</td><td><code>1</code></td><td><strong></strong><code>150</code><strong>（$128 + 22$ 格）</strong></td><td><strong>零误差</strong></td></tr><tr><td><strong></strong><code>1500</code><strong></strong></td><td>$2^{10} = 1024 \sim 2048$</td><td><code>8</code></td><td><strong></strong><code>1504</code><strong>（$1024 + 60$ 格）</strong></td><td>约 <code>0.26%</code></td></tr></tbody></table></div>
+<ul>
+<li><strong>为何 </strong><code>1500</code> 进到 <code>1504</code> 而非 <code>1496</code>？<strong> 两者距 </strong><code>1500</code> 均为 <code>4</code>（绝对正中间）。IEEE 754 标准规定平局执行<strong>向偶数舍入（Ties to Even / 银行家舍入）</strong>：第 59 格（<code>1496</code>，末位 <code>1</code> 奇） vs 第 60 格（<code>1504</code>，末位 <code>0</code> 偶），硬件自动推向偶数格 <code>1504</code>，防止数百万次累加产生单边系统偏移。</li>
+</ul>
+<h3>2. 精度砍半为何不损理解力，反提速 <code>2～4 倍</code>？</h3>
+<ul>
+<li><strong>概念理解力取决于维度数（2048D / 4096D），而非单轴小数精度</strong>：每根轴 <code>0.2%</code> 刻度误差，在 2048 维空间合成后的总箭头夹角偏差不足 <strong></strong><code>0.1°</code><strong>，绝不指歪；且每层支路入口都有 </strong><code>RMSNorm</code> 拉齐尺度，不会越算越炸。</li>
+<li><strong>双管齐下提速 </strong><code>2～4 倍</code><strong>：权重显存从 </strong><code>12 GB</code> 砍半至 <code>6 GB</code>（<strong>搬运快 2 倍</strong>），同时 Tensor Core 对 <code>bfloat16</code> 的硬件矩阵吞吐本身是 <code>float32</code> 的 <strong>2～4 倍</strong>。</li>
+</ul></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>

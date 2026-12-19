@@ -1,0 +1,54 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>12｜FFN 多义抽屉、相对推力与顶层熵调节刹车片 — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>12｜FFN 多义抽屉、相对推力与顶层熵调节刹车片</h1>
+<hr/>
+<h2>一、多义叠加抽屉、训练涌现与初始化几何</h2>
+<h3>1. 为什么抽屉是“多义大杂烩”，而不是单一概念专柜？</h3>
+<p>在 <code>Qwen2.5-3B</code> 中，每层 FFN 有 <code>11,008</code> 个神经元（抽屉），36 层合计仅约 <code>40 万</code> 个，却要压缩人类世界的成百上千万个概念。梯度下降被迫演化出<strong>多义性（Polysemanticity / Superposition，一屉多用）</strong>：把日常极少同时出现的不相关概念挤进同一个抽屉共享空间，再靠上下文中其他抽屉的组合来消歧。学术界训练 <strong>SAE（稀疏自编码器）</strong> 的核心任务，就是把这种混装抽屉拆回几十万个更干净的单义特征。</p>
+<p>此外，在可视化探针查看 <strong>L1（第 1 层）</strong> 抽屉时（如 <code>#33</code> 投影出 <code>SPORT / gesch / 要做到 / 要看</code>，<code>#952</code> 投影出 <code>//--- / _Carbon / 地球上 / 悲观</code>），看着格外杂乱还有一层原因：<strong>L1 离顶楼词表矩阵 $W_U$ 隔着 35 层</strong>，存放的是底层词法草稿，尚未对齐出口词表坐标系，强行投影只能得到擦边乱码；切到 <strong>L31–L35</strong> 高橙柱，抽屉投影词就会明显聚拢成清晰的语义或格式词。</p>
+<h3>2. 训练期自发涌现 vs 推理期 100% 确定性</h3>
+<ul>
+<li><strong>训练期（无人工规划）</strong>：开训前权重全是随机噪声，没有工程师指定“哪个抽屉存体育”。反向传播把 L36 的预测误差倒灌回去，只要某些特征共用一个抽屉不打架且能压低 Loss，就会自发住在一起。</li>
+<li><strong>推理期（完全确定）</strong>：权重冻结后，每个抽屉门口有一把由 $W_{\text{gate}}$ 与 $W_{\text{up}}$ 构成的特征锁。残差流向量撞上去算点积，匹配度高就以精确比例弹开，毫无随机性。</li>
+</ul>
+<h3>3. 初始化：对称性锁死 vs 表征趋同</h3>
+<ul>
+<li><strong>绝不能设成全 0、全 1 或高度对称的规律数</strong>：所有抽屉梯度完全同步，最终 <code>11,008</code> 个抽屉会塌缩成等效 1 个抽屉（<strong>对称性锁死</strong>），模型直接训废。随机初始化的根本使命是<strong>打破对称性</strong>并把初始方差控制在防爆炸/防消失的合理区间。</li>
+<li><strong>换不同随机种子（只要打破了对称性）</strong>：</li>
+<li>由于<strong>置换对称性</strong>（互换 <code>#10</code> 与 <code>#20</code> 抽屉功能 100% 不变）与<strong>旋转对称性</strong>（2048D 坐标系整体旋转输出不变），两套种子训出的具体权重数字和抽屉编号完全不同；</li>
+<li>但不同概念之间的<strong>相对夹角与几何结构高度趋同</strong>（<strong>表征趋同，Representational Convergence</strong>）——例如“法国 $\rightarrow$ 巴黎”与“日本 $\rightarrow$ 东京”的相对关系是由语料统计规律钉死的。</li>
+</ul>
+<hr/>
+<h2>二、抽屉单兵账本与“相对模长”破除视觉错觉</h2>
+<h3>1. 激活值 <code>a</code>、<code>||W_down||</code> 与贡献值 <code>a · ||W_down||</code></h3>
+<p>抽屉表里的贡献值不是整层 FFN 的总输出（整层总输出是全部 <code>11,008</code> 个向量的矢量和，不同方向会相互抵消），而是<strong>单个抽屉对残差流的单兵注射力度</strong>：</p>
+<ul>
+<li><strong>激活值 </strong><code>a</code><strong>：抽屉拉开倍率（纯标量，正负号决定正向推还是反向拉）；</strong></li>
+<li><strong></strong><code>||W_down||</code><strong>：该抽屉内装载的 2048D 知识向量的固有长度；</strong></li>
+<li><strong>贡献 </strong><code>a · ||W_down||</code><strong>：最终实际写入残差流的带符号向量长度。</strong></li>
+</ul>
+<p>受初始化方差一致、RMSNorm 拉齐尺度与优化器 <strong>Weight Decay（权重衰减“收税”）</strong> 三道整平机约束，绝大多数抽屉的固有长度均匀落在 <strong></strong><code>1.1～1.2</code><strong>（实测 L1 前四名：</strong><code>#33</code> <code>11.9918 ÷ 10.1875 ≈ 1.18</code>、<code>#6171</code> <code>-5.1997 ÷ -4.4688 ≈ 1.16</code>、<code>#7650</code> <code>4.8193 ÷ 4.2812 ≈ 1.13</code>、<code>#952</code> <code>-1.567 ÷ -1.3672 ≈ 1.15</code>），因此贡献值只比激活值略大百分之十几。但模型中依然存在固有长度相差数倍的离群神经元——仅在 L35 前十名里，<code>#9284</code> 固有长度已低至 <code>17.1298 ÷ 28.125 ≈ 0.61</code>、<code>#9624</code> 为 <code>18.8437 ÷ 25 ≈ 0.75</code>，而 <code>#7789</code> 达 <code>13.2465 ÷ 9.8125 ≈ 1.35</code>；全局更存在专门充当注意力锚点或顶层校准器的特异大锤神经元。</p>
+<h3>2. 绝对模长 vs <code>÷ 当层残差模长</code>：抓获 L2–L4 跨词拼装现场</h3>
+<ul>
+<li><strong>绝对模长图呈现“前矮后高”</strong>：因为残差流逐层滚雪球越来越庞大，L31–L36 必须砸出极大绝对模长才能把方向掰准出口词表（兼具洗掉内部草稿与最终投票两项任务）。</li>
+<li><strong>切到 </strong><code>÷ 当层残差模长</code>（相对转向占比）后真相反转<strong>：从 L12 到 L36 每层相对推力十分平稳，反而是 </strong>L1–L6 的相对改写比例最剧烈<strong>。</strong></li>
+<li><strong>真机案发现场（输入 </strong><code>法国的首都是</code>）<strong>：分词器将“首都”劈开，切成了 </strong><code>#0 法国</code>、<code>#1 的</code>、<code>#2 首</code>、<code>#3 都是</code>。观察 <code>#3「都是」</code> 的相对柱状图：<strong>L2、L3、L4 三层的蓝柱（Attention）全程压过橙柱（FFN）</strong>——<code>都是</code> 刚进门以为自己是“全都是”，靠 L2–L4 的 Attention 把左侧 <code>#2「首」</code> 与 <code>#0「法国」</code> 抓过来完成<strong>跨词拼装（Detokenization）</strong>；L5 拼装收尾后，L6 起橙柱瞬间接管全场进入百科检索与语义推理。</li>
+</ul>
+<h3>3. L34 超长虚线 Token 与 L35 坐标对齐铁证</h3>
+<ul>
+<li>在 L34 Attention 投影中出现的极长虚线 <code>_|--------...↵</code> 并非显示 Bug，而是 BPE 对预训练语料中海量代码注释线与 Markdown 表格分隔线贪心合并出的<strong>单个合法 Token</strong>；当 L34 Attention 往“试卷空白横线”方向写入信号时，与该 Token 方向高度重合而被排到榜首。</li>
+<li><strong>中间层 vs 出口层的同层投影对照</strong>：L1 / L23 的 <code>同层 Attention 输出翻成词</code> 多为乱码（<code>typ / 淇 / конкур</code>），因为中间层写入的是与 $W_U$ 正交的内部路由标签；到了 <strong>L35</strong>，坐标系已对齐顶楼词表，实测 <code>同层 Attention 输出</code> 排满 <code>____, ___, ___</code>，<code>同层 FFN 总输出</code> 排满 <code>___, (, 、, [</code>，同时 <code>#9533</code>（<code>Par/_par</code>）、<code>#10268</code>（<code>_Washington/_New</code>）、<code>#9212</code>（<code>_les/Les</code>）虽已搬出法语与首都知识，却仍被做题格式惯性压在第二名（<code>____ 25.7%</code> vs <code>巴黎 17.6%</code>、<code>哪个 9.4%</code>、<code>? 7.3%</code>、<code>( 5.1%</code>）。</li>
+</ul>
+<hr/>
+<h2>三、微创消融实证与顶层「熵调节刹车片」</h2>
+<h3>1. 三类消融手术与为何切 L2–L4 FFN 纹丝不动</h3>
+<p>实验 2 的“切除这 10 个抽屉”并非跳过整层，而是仅把该层 <code>11,008</code> 个 FFN 抽屉里前 10 名的激活值 <code>a</code> 强行置零（<strong>归零消融，Zero Ablation</strong>），同层其余 <code>10,998</code> 个抽屉与 16 个 Attention 头全部照常运行。学术界为防止粗暴置零推入分布外异常区，常进一步升级为 <strong>均值消融（Mean Ablation）</strong> 或 <strong>激活嫁接（Activation Patching）</strong>。</p>
+<p>实测连切 L2、L3、L4 的前 10 个 FFN 抽屉，句尾概率几乎纹丝不动，由两项叠加造成：</p>
+<p>1. <strong>切错部门</strong>：L2–L4 负责拼装的主力是 Attention 蓝柱，FFN 抽屉原本并非主力；</p>
+<p>2. <strong>比例微弱 + 后层补偿</strong>：前层微调确实会沿残差流与 KV 向后传导，但 <code>10 / 11,008</code> 的微弱扰动被后 30 余层吸收抹平（<strong>水螅备份效应，Hydra Effect</strong>）。同时，只看前 10 绝对排名看不出能量集中度（如 <code>#0 法国</code> L2 扁平分散，L3 仅 1 个神经元独占 <code>87.4%</code>），必须结合 <strong></strong><code>Top-10 贡献占比</code><strong> 指标才能区分“单点独奏”还是“群体合唱”。</strong></p>
+<h3>2. 神级实证：切 L36 前 10 抽屉，<code>____</code> 反从 <code>25.7%</code> 暴涨至 <code>86.4%</code></h3>
+<p>对 <code>法国的首都是</code> 分别执行 L35 与 L36 的 Top-10 FFN 抽屉切除，得到截然相反的因果铁证：</p>
+<div class='table-wrap'><table><thead><tr><th>实验条件</th><th><code>____</code>（填空横线）</th><th><code>巴黎</code>（百科答案）</th><th>贪心续写现象</th></tr></thead><tbody><tr><td><strong>原模型（未切）</strong></td><td><code>25.7%</code></td><td><code>17.6%</code></td><td><code>____ A. 巴黎 B. ...</code></td></tr><tr><td><strong>切 L35 前 10 抽屉</strong></td><td><code>19.1%</code>（下降）</td><td><code>13.1%</code>（同步略降）</td><td>第一名未易主，仍吐 <code>____</code> 进 KV Cache 滚出选择题（后段微变为 <code>B. 伦敦</code>）</td></tr><tr><td><strong>切 L36 前 10 抽屉</strong></td><td><strong></strong><code>86.4%</code>（反向暴涨）<strong></strong></td><td><strong></strong><code>2.0%</code>（暴跌）<strong></strong></td><td>分布极端尖峰化，Top-5 几乎全成各长度下划线</td></tr></tbody></table></div>
+<p>这正是大模型顶层自发演化出的 <strong>熵调节神经元（Entropy / Confidence Regulation Neurons，置信度降温刹车片）</strong>，由两重物理机制驱动：</p>
+<p>1. <strong>空白正交撑大模长 = 内置升温校准（核心）</strong>：排第一的 <code>#6279</code> 激活高达 <code>97.5</code>、贡献 <code>48.35</code>，固有长度仅 <code>48.35 ÷ 97.5 ≈ 0.496</code>（正常抽屉的一半）。它指向与 15 万词表几乎垂直的<strong>空白正交方向（Null Space）</strong>——不推任何具体词（因此投影 Top-8 只能强行抓出 <code>...( / 伤 / 功能 / 描述 / 资源配置</code> 等毫不相干的杂牌词充数），唯一目的就是<strong>把残差流总模长撑大</strong>。紧接着经过 <code>Final RMSNorm</code>（整体除以总模长）时，除数变大把所有词的 Logits 等比压扁，效果等同于调高 Softmax Temperature，强行把 <code>86.4%</code> 的过度自信按回 <code>25.7%</code>，给 <code>巴黎</code> 等次优候选留出发声空间。一旦切掉，总模长变小、除数变小，L35 原本极化的第一名经 $e^x$ 瞬间赢家通吃。</p>
+<p>2. <strong>负激活定向压制</strong>：前 10 按绝对贡献排序，混有负激活反向扣减抽屉——例如排第 4 的 <code>#1512</code> 激活值为 <code>-36.25</code>，方向正好对应下划线与标点符号，负号相乘即定向压制下划线；切掉它相当于拆掉反向刹车，横线立刻反扑。</p>
+<h3>3. 跨句复证：全模型通用的「顶层出口校准班子」</h3>
+<p>换用语义完全无关的句子（结尾 <code>所以我</code>），L36 前排激活的竟然仍是<strong>一模一样的同一批熟面孔</strong>：<code>#6279</code>、<code>#1702</code>、<code>#6353</code>、<code>#8296</code>、<code>#770</code>、<code>#1512</code>。切掉这 10 个抽屉后，原本 <code>86.6%</code> 的 <code>带</code> 跌至 <code>60.6%</code>，原本仅 <code>2.0%</code> 的下划线 <code>___</code> 暴涨至 <code>22.3%</code>（连同第 3、4 名长下划线合计 <code>28.4%</code>）——直接反证它们并非语义内容抽屉，而是每句话走到 L36 都会准时打卡的全局校准班子。</p></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>

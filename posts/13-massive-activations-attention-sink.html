@@ -1,0 +1,42 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>13｜巨型激活与注意力汇点：L3 建桶与 L31 拆弹物理闭环 — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>13｜巨型激活与注意力汇点：L3 建桶与 L31 拆弹物理闭环</h1>
+<hr/>
+<h2>一、句首 <code>#0</code> 双塔奇观与终极数学铁证</h2>
+<p>在 <code>Qwen2.5-3B</code> 实测中，只要把观察位置切到整句话的<strong>第 0 个词（</strong><code>#0</code>）<strong>，无论开头是什么词（</strong><code>法国的首都是</code>、<code>张伟的首都是</code>、<code>糖果的首都是</code>），全层模长图都会立刻出现两根远超其余所有层的擎天巨柱——<strong>L3 与 L31 双塔</strong>：</p>
+<ul>
+<li><strong>L2 仍为正常语义</strong>：以 <code>#0「法国」</code> 为例，L2 激活的 <code>#8477</code>（<code>联邦 / Government</code>）与 <code>#10332</code>（<code>city / ville</code>）语义清晰、分布均匀；</li>
+<li><strong>L3 瞬间核爆建峰</strong>：紧接着在 L3，单个神经元 <strong></strong><code>#3189</code><strong> 激活值狂飙至 </strong><code>3728</code><strong>、单兵贡献高达 </strong><code>2713.37</code><strong>（占整层 </strong><code>11,008</code> 个抽屉总绝对贡献的 <strong></strong><code>87.4%</code><strong>；连同 </strong><code>#2895</code> 占 <code>4.0%</code>，Top-10 合计独占 <strong></strong><code>92.9%</code><strong>），投影词全为无意义乱码（</strong><code>视 / 错误 / 刘 / osti</code>）；</li>
+<li><strong>L31 等量反向拆弹</strong>：走到 L31，固定班子 <strong></strong><code>#7496</code><strong> 与 </strong><code>#7783/#7793</code><strong> 联手砸出方向完全相反的巨型负脉冲（</strong><code>法国</code>：<code>#7496 = -2066.7</code>、<code>#7783 = -1087.0</code>；<code>糖果</code>：<code>#7496 = -2004.1</code>、<code>#7793 = -1056.6</code>，前两名合占 <code>70.5%</code>、Top-10 占 <code>75.1%</code>）。鼠标悬停实测：<strong>L31 FFN 砸出 </strong><code>3291.989</code> 的巨额增量后，走出本层的残差总模长不增反暴跌至 <code>165.706</code><strong>——这是正负严格对消的直接物理证据。</strong></li>
+</ul>
+<h3>为什么切换 <code>÷ 当层残差模长</code> 后，L3 巨柱“消失”、只剩 L31 一柱擎天？</h3>
+<p>可视化探针相对柱高的定义是 <strong></strong><code>本层 FFN 输出模长 ÷ 走出本层后的残差总模长</code><strong>：</strong></p>
+<p>1. <strong>L3（建峰）</strong>：进门模长仅几十，L3 砸入 <code>~2700</code> 后，出门总模长也同步涨到 <code>~2700</code>，相对比值 $= 2700 \div 2700 \approx \mathbf{1.0}$；</p>
+<p>2. <strong>L4–L30（扛峰前行）</strong>：每层正常 FFN 输出仅几十，但分母始终顶着 <code>2700</code> 巨峰，比值 $= \text{几十} \div 2700 \approx \mathbf{0.01}$，整整 27 层被压平贴地；</p>
+<p>3. <strong>L31（拆峰）</strong>：反向砸出 <code>~2700～3000</code> 把巨峰精准抵消，出门总模长骤降至正常的 <code>~165～300</code>，相对比值反飙至 <strong></strong><code>2700 ÷ 300 ≈ 9.0</code><strong>（甚至更高）。</strong></p>
+<p>纵轴为迁就 L31 接近 <code>10</code> 倍的超高比值，将 L3 的 <code>1.0</code> 压成极短小柱，视觉上仿佛 L3 消失。<strong>若 L31 不是精准抵消 L3 巨峰，出门分母绝不可能骤降、比值也不可能反超 L3 近十倍</strong>。</p>
+<hr/>
+<h2>二、注意力垃圾桶理论（Attention Sink）</h2>
+<h3>1. Softmax 强买强卖与空头账户对策</h3>
+<p>每个注意力头在分配历史词权重时都必须经过 <strong>Softmax</strong>，它写死了一条霸王条款：<strong>所有历史词分到的权重之和必须严格等于 </strong><code>100%</code>，绝不允许输出 <code>0%</code>（谁都不看）<strong>。</strong></p>
+<p>当某个专职头（例如“找左括号头”）在 <code>糖果的首都是</code> 里根本没找到目标时，它不能躺平输出全 0；若被迫把 <code>100%</code> 随便摊给正文词，就会把无关噪声搬进残差流。于是预训练自发演化出一套钻空子机制：</p>
+<p>1. <strong>唯一公共选址 </strong><code>#0</code><strong>：在因果掩码下，只有位置 </strong><code>#0</code> 是整句话后续每一个词（<code>#1</code> 到第数万个词）100% 都能看见的公共坐标；</p>
+<p>2. <strong>L3 竖磁铁（</strong><code>#3189</code>）<strong>：不管首词是什么，L3 在 </strong><code>#0</code> 头顶打入一根 <code>2700+</code> 脉冲信标，从 L4 到 L30，任何无事可干的注意力头都能把 <code>80%～99%</code> 的强制预算倾倒给 <code>#0</code>；</p>
+<p>3. <strong>L31 拆磁铁（</strong><code>#7496 + #7783</code>）<strong>：位置 </strong><code>#0</code> 自己走到 L36 出口时也要正经预测下一个词（如 <code>糖果 → 的</code>、<code>法国 → 的</code>），若不拆掉巨峰，自身语义会被彻底淹没，因此必须在收口前的 L31 精准减掉。</p>
+<h3>2. 系统硬件开关 vs 正常语义合唱，及因果掩码锁死</h3>
+<ul>
+<li><strong>两类截然不同的能量形态</strong>：<code>#0</code> 的 L3（Top-10 占 <code>92.9%</code>）和 L31（占 <code>75.1%</code>）是<strong>单功能硬件开关</strong>，靠 1～2 个固定神经元垄断全场；而正常位置（如 <code>#3「都是」</code> L36，Top-10 合计仅占 <strong></strong><code>6.3%</code><strong>，单抽屉 </strong><code>0.5%～1.3%</code>）才是真正的<strong>分布式语义合唱</strong>（且这 <code>6.3%</code> 方向高度一致扛着校准任务，其余 <code>93.7%</code> 指向四面八方彼此抵消，故切 <code>6.3%</code> 即可四两拨千斤）。</li>
+<li><strong>不能靠 </strong><code>#0</code> 磁铁大小反推后文有多少头在摸鱼<strong>：受因果掩码限制，</strong><code>#0</code> 经过 L3/L31 时完全看不见后面接了 4 个字还是 1 万字代码，因此无论句子难易，<code>#0</code> 磁铁永远是<strong>固定规格的出厂标配</strong>（就像按国标修好的消防通道宽度不取决于此刻有几人走动）；真正反映“摸鱼比例”的是后续词在 Attention 权重矩阵里倒给 <code>#0</code> 的比例。</li>
+</ul>
+<hr/>
+<h2>三、为什么 <code>#1</code> 断崖消失？两层「隐身」完整闭环</h2>
+<h3>1. 破除错觉：均匀本就是出厂默认态，<code>#1</code> 是用户而非建筑工</h3>
+<p>从 <code>#0</code> 切到 <code>#1</code>（仅多看 1 个左邻居），L3/L31 双塔并非缩水一半（如 <code>1350</code>）或裂成几根小柱，而是瞬间彻底归零、恢复均匀分布（Top-10 占 <code>5%～10%</code>）：</p>
+<p>1. <strong>底座本来就均匀</strong>：在 <code>#0</code> 的 L3 层，脚下几百个普通语义抽屉也一直在均匀干活（占剩余 <code>12.6%</code>），只是被头上 <code>2700</code> 的珠峰压扁；到 <code>#1</code> 只是珠峰撤了，底座立刻浮出水面。</p>
+<p>2. <strong>全句只能有一个垃圾桶</strong>：<code>#0</code> 是建桶的，从 <code>#1</code> 起就已经可以把冗余权重倒进 <code>#0</code> 了（第一个用户）；若 <code>#1</code> 也长出半根磁铁，既破坏自身语义又在正文制造假磁铁干扰后续注意力，会被梯度彻底压死。</p>
+<h3>2. 从“多 1 个词”到“0/1 断崖”的晶体管物理实现</h3>
+<div class='table-wrap'><table><thead><tr><th>物理环节</th><th>在 <code>#0</code> 处</th><th>在 <code>#1</code> 处（仅多 1 个左邻居）</th><th>效果</th></tr></thead><tbody><tr><td><strong>1. RoPE 高频相移</strong>（L1–L2 探测）</td><td>只能看自身，相对距离 $\Delta p = 0$（旋转角 $0^\circ$），注意力 100% 锁死自身</td><td>即使仅分一半注意力给 <code>#0</code>，也吃进 $\Delta p = 1$；RoPE 最快“秒针”维度每步剧烈旋转 $1\text{ rad} \approx \mathbf{57.3^\circ}$</td><td>在高频旋转子空间写出清晰的正负位置标志位</td></tr><tr><td><strong>2. SwiGLU 门控截断</strong>（L3 <code>#3189</code>）</td><td>标志位把 $x \cdot W_{\text{gate}}$ 推成大正数，乘 $x \cdot W_{\text{up}}$ 平方级引爆 <code>~2700</code></td><td>左邻居信号把 $x \cdot W_{\text{gate}}$ 推过 0 点落入负区，$\text{SiLU}(\text{负数}) \approx 0$ 直接关断</td><td>类似 MOSFET 跌破导通电压彻底断电，不存在“开一半”中间态</td></tr></tbody></table></div>
+<p>$$\text{抽屉输出} = \text{SiLU}(x \cdot W_{\text{gate}}) \times (x \cdot W_{\text{up}}) \cdot W_{\text{down}}$$</p>
+<h3>3. 三步严丝合缝的「两层隐身」物理闭环</h3>
+<p>1. <strong>横向位置隐身</strong>：<code>#1</code> 及后续所有位置上，<code>#3189</code> 门控断电归零，彻底掉出榜单；</p>
+<p>2. <strong>Pre-RMSNorm 暴力提纯 + $W_K$ 固定磁铁</strong>：L4–L30 每层 Attention 入口前都有一道 <strong>RMSNorm</strong>（除以向量模长均值）。<code>#0</code> 带着 <code>~2700</code> 巨峰进入 RMSNorm 时，那 1～2 个巨峰维度被提纯为恒定尖峰，而原本幅度仅 <code>1～5</code> 的 2046 个语义维度被分母瞬间压扁上百倍几乎归零！于是<strong>无论首词输入什么，进入 Attention 的 </strong><code>#0</code> 方向都成了绝对恒定的纯色信标<strong>，经 $W_K$ 映射为全模型认得的固定磁铁 $K_0$（配合 Qwen2.5 自带 $Q/K$ Bias 托底，让无活可干的头轻松把 80%～99% 权重倒给 </strong><code>#0</code>）；</p>
+<p>3. <strong>纵向语义隐身（$W_K$ 与 $W_V$ 正交解耦）</strong>：模型把负责搬货的 $W_V$ 训练成与 <code>#3189</code> 巨峰维度<strong>近似正交</strong>——乘 $W_K$ 震天响（狂吸权重），乘 $W_V$ 接近零向量（彻底静音），于是 $0.95 \times V_0 \approx 0$，<strong>账面花完 100% 权重、实际零废话污染正文</strong>；与此同时，<code>#0</code> 原本的词义一直在<strong>未归一化的残差主干道</strong>里安然保留，待 L31 减掉巨峰后完好复出。</p>
+<blockquote><strong>界面排错备忘（别被读错位误导）</strong>：在实验 2 输入 <code>暗号是：青蛙7392。请重复一遍暗号：青蛙</code> 并点选 <code>#6「3」</code> 时，中间抽屉表确实在看 <code>#6「3」</code>，但顶部 <code>末位下一个词：7 (94.1%)</code> 与底部续写 <code>7392。&lt;|endoftext|&gt;</code> 始终盯的是整句末尾 <code>#16「青蛙」</code>，并非在 <code>#6</code> 未卜先知。顺手可证：切除 <code>#6</code> 或句尾 L36 前 10 个 FFN 抽屉，句尾 <code>7</code> 概率仅由 <code>94.1%</code> 变为 <code>94.4%</code>——说明“原样回抄暗号”压根不归 FFN 管，全权由 Attention 里的归纳头负责。</blockquote></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>

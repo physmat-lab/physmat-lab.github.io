@@ -1,0 +1,48 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>09｜残差流几何、香农熵与白盒透视原理 — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>09｜残差流几何、香农熵与白盒透视原理</h1>
+<hr/>
+<h2>一、容量悖论：<code>17 bit</code> 词表漏斗 vs <code>2048D</code> 连续残差流</h2>
+<p>在单个位置上，输入词向量（Embedding）与中间层残差流的尺寸<strong>完全相同（都是 </strong><code>1 × 2048</code>）<strong>，但信息容量天壤之别——关键在于区分</strong>容器尺寸<strong>与</strong>状态自由度（信息熵）<strong>：</strong></p>
+<ul>
+<li><strong>一个离散词（Token ID）仅约 </strong><code>17.2 bit</code><strong>：词表约 15 万词，15 万选 1 的信息量恒为 $\log_2(150000) \approx \mathbf{17.2\text{ bit}}$。查表换成 2048 维向量并未增加任何信息量，只是把离散编号映射到空间里死板的 15 万个定点。</strong></li>
+<li><strong>中间层残差流（连续向量）的超大自由度</strong>：从第 1 层起，经 Attention 叠加上下文、FFN 叠加知识补丁，向量不再局限于 15 万定点，而是可落在 2048 维连续空间任意坐标（BF16 原始位宽 $2048 \times 16 = 32,768\text{ bit}$）。借助<strong>正交性</strong>与<strong>叠加态（Superposition）</strong>，它能同时装下成百上千条互不打架的内部状态（括号嵌套、主语单复数、前文地名指针、人类字典里根本无对应单字的复合过渡态）。</li>
+<li><strong>整趟推理的信息漏斗</strong>：<strong>入口</strong> <code>17 bit</code> 查表定点 $\rightarrow$ <strong>中间层</strong>在 <code>2048D</code> 连续空间展开高维思维草稿 $\rightarrow$ <strong>第 36 层出口</strong>被迫重新坍缩为 <code>17 bit</code> 单字吐出。</li>
+<li>当模型算出人类词表里找不到单字对应的复杂概念时，只能先吐出起手词（如 <code>&quot;换句话说…&quot;</code>），再靠自回归多趟循环把高维概念“展开翻译”成一整段话。前沿的<strong>连续隐空间推理（Latent Reasoning）</strong>正是试图跳过每步强行坍缩，让顶楼连续向量先在内部多循环思考几轮。</li>
+<li><strong>为何不在中间层也加词表预测 Loss？</strong> 学术界试过<strong>深度监督（Deep Supervision）/ 早退（Early Exit）</strong>用于推理加速，但追求最强智能的模型均不采用——给中层加词表 Loss 等于征收“表达税”，逼迫中层把宝贵维度浪费在提前翻译成单字上，严重挤占逻辑规划与多路假设空间，反而拉低最终 L36 智力上限。</li>
+</ul>
+<h3>1. 正交子空间分频道：混在一个向量里为何互不串台？</h3>
+<p>把 <code>2048D</code> 残差流想象成一根<strong>共享光纤 / 无线电频谱</strong>：所有层都往同一向量做 <code>+=</code> 叠加，但各自占用互相垂直的<strong>正交频道</strong>，读端靠投影矩阵当“收音机调谐器”滤波（与关注方向垂直的信号点积为 <code>0</code>，自动静音）：</p>
+<ul>
+<li><strong>Attention 读端</strong>：乘 $W_Q, W_K, W_V$ 只提取自己监听的频道；</li>
+<li><strong>FFN 读端</strong>：乘 $W_{gate}, W_{up}$ 调谐另一批频道，再由 $W_{down}$ 写回下一指定频道；</li>
+<li><strong>叠加共存而非覆盖（红笔 + 蓝笔）</strong>：走到 L35 时，<code>#0「床」</code> 的向量并非擦掉 <code>&quot;床&quot;</code> 改成 <code>&quot;头&quot;</code>，而是：</li>
+</ul>
+<p>$$\text{向量}(\#0, \text{L35}) = \underbrace{\text{原始「床」特征}}_{\text{红笔子空间}} + \text{中间语义} + \underbrace{\text{「头」预测特征}}_{\text{蓝笔子空间}}$$</p>
+<p>后排词在浅中层已把 <code>&quot;床&quot;</code> 搬走；即便高层回看，独立的 $W_K^{(35)}, W_V^{(35)}$ 也可按需只读红笔，绝不看串成 <code>&quot;头&quot;</code>。这套读写频道无人硬编码，全靠万亿 Token 梯度下降自发磨合而成。</p>
+<h3>2. 越靠后的词信息量越大？上下文极限卡在哪？</h3>
+<p>后排词能看见更多前文，但它<strong>不会把整本书塞进最后一个词的 </strong><code>2048D</code> 向量<strong>。长历史存在序列级的 </strong>KV Cache 仓库<strong>里，末位 </strong><code>2048D</code> 向量只是 CPU 的<strong>当前寄存器</strong>，按需通过 Attention 现查现用。长上下文极限来自两处瓶颈：</p>
+<p>1. <strong>单向量寄存器过载</strong>：单步推理若需同时追踪分散在数万字里的几十条复杂约束，2048 维容易顾此失彼；</p>
+<p>2. <strong>注意力稀释（Attention Dilution）</strong>：Softmax 总权重恒为 <code>1</code>，数万无关词哪怕各分走极微噪声权重，合起来也会淹没关键历史线索。</p>
+<hr/>
+<h2>二、白盒透镜的本质：单色滤镜与子空间投影损失</h2>
+<p>训练的交叉熵 Loss <strong>只加在顶楼 L36 出口</strong>，梯度从未要求前 35 层说“人话”。Logit Lens 之所以能在中层偷看到信号，仅因残差连接 <code>h += Δh</code> 沿同一坐标系顺势累加最省力。</p>
+<p>但任何词表透镜（Logit Lens / Tuned Lens）都绕不开<strong>子空间投影损失</strong>：拿顶楼词表 $W_U$ 强行去乘中层残差流，就像戴上只看“蓝笔”的单色滤镜——专门写给下一层 Attention/FFN 看的内部工作草稿与 $W_U$ 近似正交，一投影要么落入零空间归零，要么擦到无关边缘词变成幻影乱码。因此中层透视必须严格区分两类现象：</p>
+<div class='table-wrap'><table><thead><tr><th>现象类型</th><th><code>Qwen2.5-3B</code> 真机实测例证</th><th>物理成因</th></tr></thead><tbody><tr><td><strong>跨语言共享语义</strong>（真实语义）</td><td><code>#0「床」</code> 在 <code>L33</code> 前 4 名：<code>床 41.95%</code>、<code>-bed 15.43%</code>、<code>床垫 12.02%</code>、<code>bedding 3.90%</code></td><td>中英文概念落在同一高维语义区</td></tr><tr><td><strong>投影擦边幻影</strong>（勿过度解读）</td><td><code>#12「头」</code> <code>L20</code> 冒出俄文 <code>реги 58.30%</code>；<code>L15</code> <code>مغرب</code>；<code>L4</code> <code>getManager</code>；<code>L1 Attn</code> 投出 <code>ænd / mastur</code></td><td>内部工作向量未对齐 $W_U$，擦中冷门边缘词</td></tr></tbody></table></div>
+<ul>
+<li><strong>并非 30+ 层才懂语义</strong>：实测 <code>#12「头」</code> 早在 <strong></strong><code>L10</code> 即激活 <code>仰 94.89%</code>、<code>L14</code> 激活 <code>望 50.18%</code><strong>，说明中层（L10–L28）早已在深度理解语义，只是优先存入内部工作子空间继续加工。</strong></li>
+<li><strong>为何收口层必然落在最后 ~15%（36 层为 L30–L36，80 层为 L68–L80）？</strong> 代码里 1～36 层结构完全相同，并无人为分工；只因 $W_U$ 焊死在顶楼、误差从顶楼倒灌，前 85% 楼层需先拼词、跨距检索与翻抽屉，逼近顶楼时梯度压力自然把最后 15% 塑造成“坐标系对齐收口层”。</li>
+</ul>
+<hr/>
+<h2>三、香农熵（疑惑率仪表盘）与残差模长几何真相</h2>
+<h3>1. 香农熵公式与等效候选词数</h3>
+<p>$$H = -\sum_{i=1}^{151665} p_i \ln(p_i)$$</p>
+<p>由两条公理导出：① 越稀罕越惊讶（惊讶度 $= -\ln p_i$，$p=1$ 时惊讶为 <code>0</code>，$p=0.01$ 时惊讶为 <code>4.61</code>）；② 按各自概率加权平均 = 平均疑惑程度。若模型在 $N$ 个词间均等纠结，则 $H = \ln(N)$：</p>
+<div class='table-wrap'><table><thead><tr><th>香农熵 $H$</th><th>等效均匀犹豫词数 $N = e^H$</th><th><code>Qwen2.5-3B</code> 真机实测例证</th></tr></thead><tbody><tr><td><strong></strong><code>0.036</code><strong></strong></td><td>几乎唯一锁定</td><td><code>#8「地上」L36</code>：<code>霜 99.63%</code>（仅剩 0.37% 散落他词）</td></tr><tr><td><strong></strong><code>0.69</code><strong></strong></td><td><strong>2 个词</strong>对半纠结</td><td>二选一分叉口</td></tr><tr><td><strong></strong><code>2.30</code><strong></strong></td><td><strong>10 个词</strong>分散犹豫</td><td>常见多义/标点过渡位</td></tr><tr><td><strong></strong><code>4.61</code><strong></strong></td><td><strong>100 个词</strong>分散</td><td><code>#12「头」L30</code> 熵 <code>4.986</code>（<code>遥 16.36% / 望 11.24%</code>）</td></tr><tr><td><strong></strong><code>9.21</code><strong></strong></td><td><strong>10,000 个词</strong>毫无头绪</td><td><code>#1「前」L34</code>：<code>1.22%</code>，熵 <strong></strong><code>9.153</code><strong></strong></td></tr></tbody></table></div>
+<ul>
+<li><strong>中间层熵为何上下剧烈跳变？</strong> 例如 <code>#12「头」</code> 在 <code>L10</code> 猛冲向 <code>仰 94.89%</code>（熵跌至 <code>0.45</code>），<code>L16～L30</code> 叠加 <code>望/望去/遥/瞭</code> 近义词与工作路由信号后分布重回扁平（熵回升 <code>3.495 → 4.986</code>），到 <code>L32</code> 锁死 <code>望 87.79%</code>（熵骤降至 <code>0.788</code>）。</li>
+<li><strong>工程边界</strong>：模型前向推理时<strong>感知不到熵</strong>，不会自己看着熵停下反问；熵是外部系统算出的仪表盘，广泛用于错别字惊讶度检测（如 <code>&quot;床前明月刚&quot;</code> 交叉熵暴涨）、高风险事实幻觉拦截反问、以及树搜索高熵分叉多路径采样。</li>
+</ul>
+<h3>2. 残差模长为何不等于标量相加，也不等于精度？</h3>
+<ul>
+<li><strong>遵循高维平行四边形法则（可正交、甚至反向扣减）</strong>：<code>L1</code> 输入加 <code>Attn=12.6</code> 与 <code>FFN=20.65</code> 后，出口长度仅 <code>26.61</code>（而非 <code>33.25</code>）。真机甚至多次出现<strong>加完变短</strong>（如 <code>L13</code> 出口 <code>101.27</code> $\rightarrow$ <code>L14</code> 加 <code>Attn 11.87 + FFN 35.23</code> 后反而缩回 <code>98.34</code>，<code>L15</code> 缩到 <code>95.19</code>，<code>L16</code> 缩到 <code>91.95</code>），说明某些层在主动用反向增量“扣掉”不再需要的临时特征。</li>
+<li><strong>模长越大绝不等于越精确（真机证伪）</strong>：在 <code>L36</code> 出口，孤立 <code>#0「床」</code> 残差模长为 <strong></strong><code>466.3</code><strong>，反超 </strong><code>#12「头」</code> 的 <strong></strong><code>418.0</code><strong>；但 </strong><code>#0</code> 第一名概率仅 <strong></strong><code>9.21%</code><strong>，而 </strong><code>#12</code> 高达 <strong></strong><code>97.40%</code><strong>。过完 </strong><code>Final RMSNorm</code> 后，模长被抹平，<strong>唯方向对准词表靶心者胜</strong>。</li>
+</ul></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>

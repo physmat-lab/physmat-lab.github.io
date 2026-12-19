@@ -1,0 +1,55 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>04｜FFN 知识抽屉、残差流与逐层抽象 — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>04｜FFN 知识抽屉、残差流与逐层抽象</h1>
+<hr/>
+<h2>一、Attention vs FFN：谁改得多？如何合力？</h2>
+<p>每一层的残差流更新是严格对称的两次加法：</p>
+<p>$$x_{\text{本层出口}} = x_{\text{本层入口}} + \underbrace{\Delta x_{\text{Attention}}}_{\text{上下文线索补丁}} + \underbrace{\Delta x_{\text{FFN}}}_{\text{内部知识补丁}}$$</p>
+<ul>
+<li><strong>Attention（动态信息路由器）</strong>：只能搬运当前输入框里已有词的线索，绝不可能变出输入框里没有的新知识。在做<strong>复制 / 搬运 / 指代消解</strong>（如代码变量名补全、长文找原词）时，$\Vert\Delta x_{\text{Attention}}\Vert$ 的模长明显更大。</li>
+<li><strong>FFN（静态百科内存条 / Key-Value Memories）</strong>：拿到已经结合前文线索的向量后，撞击内部预训练死记硬背的权重矩阵，调取世界知识。在做<strong>常识联想 / 背诗 / 世界知识推理</strong>（如 <code>&quot;床前明月&quot;</code> $\rightarrow$ <code>&quot;光&quot;</code>，前文里根本没有 <code>&quot;光&quot;</code> 字）时，Attention 先把向量推到“李白月夜诗”区域，紧接着 <strong>$\Delta x_{\text{FFN}}$ 爆发出巨大模长</strong>，掏出 <code>&quot;光&quot;</code> 的特征向量完成临门一脚。</li>
+</ul>
+<hr/>
+<h2>二、SwiGLU 三矩阵流水线：“14,336 个知识抽屉”</h2>
+<p>现代 FFN（SwiGLU 架构）由 $W_{gate}$、$W_{up}$、$W_{down}$ 三张大矩阵组成，采用<strong>“升维加工 $\rightarrow$ 双路过滤 $\rightarrow$ 降维注射”</strong>：</p>
+<p>1. <strong>为什么必须先升维再降维？</strong></p>
+<p>残差传送带宽度固定为 $d_{model} = 4096$ 维，硬塞几百万条知识会严重打架。因此 $W_{up}$ 和 $W_{gate}$（<code>4096 × 14336</code>）先把向量扩宽约 3.5 倍到 <strong>14,336 维“超级中药柜”</strong>；算完后必须经过 $W_{down}$（<code>14336 × 4096</code>）压回 4096 维，才能用 <code>+</code> 号叠回残差传送带。</p>
+<p>2. <strong>$W_{gate}$ + $W_{up}$ = 双因子“抽屉拉手”（算出每个抽屉拉开多少 $c_i$）</strong>：</p>
+<ul>
+<li><strong>$W_{gate}$ 路（智能安检阀门，过 SiLU 激活）</strong>：算出的原始数字可正可负，经过 <strong>SiLU</strong>（$z \cdot \sigma(z)$）：</li>
+<li>原始为负数（条件不匹配）：压扁成接近 <code>0</code>（如 <code>-5</code> $\rightarrow$ <code>-0.03</code>），关死无关知识防止污染残差流；</li>
+<li>原始为正数（条件匹配）：不像 Sigmoid 封顶在 <code>1</code>，而是近似斜线放行（<code>0.8</code> $\rightarrow$ <code>0.55</code>，<code>3.0</code> $\rightarrow$ <code>2.85</code>），保留强弱力度。</li>
+<li><strong>为何不用 ReLU？</strong> 代码实现 SiLU 只需半行公式无任何工程难度，但早期 ReLU 把小于 0 一刀切死成绝对 <code>0</code>，会导致神经元梯度永久归零、抽屉彻底“脑死亡”；SiLU 在 <code>0</code> 附近光滑过渡，保留了微弱梯度通路让神经元随时可复活。</li>
+<li><strong>$W_{up}$ 路（线性候选匹配度）</strong>：不过激活函数，保留正负号与线性幅度。两路逐元素相乘（二次交互），相当于<strong>双因子密码锁</strong>——必须两路同时强共振，第 $i$ 号抽屉（如第 <code>8092</code> 号检测 <code>[李白五言诗 + 明月 + 缺第5字]</code>）才会被拉开。</li>
+</ul>
+<p>3. <strong>$W_{down}$ = 抽屉里真正装的“药材实体”（知识载荷向量 Values）</strong>：</p>
+<ul>
+<li>$W_{down}$ 的每一行/列对应第 $i$ 号抽屉里存放的那条 <strong>4096 维知识补丁向量</strong>（如第 <code>8092</code> 号存 <code>[注入“光”字特征 + 照明语义 + ang韵脚]</code>，第 <code>1024</code> 号存 <code>[Python 语法缩进特征]</code>）。</li>
+<li>按拉开程度抓药汇总：$\Delta x_{\text{FFN}} = c_1 \cdot \text{抽屉}_1 + \dots + c_{14336} \cdot \text{抽屉}_{14336}$，注射回残差流。</li>
+</ul>
+<p>4. <strong>反向传播必须三管齐下</strong>：训练第 1 秒拉手和药材全是随机乱码，猜错 <code>&quot;光&quot;</code> 时，梯度顺着 $W_{down}$ 倒推，同时调高看到 <code>&quot;床前明月&quot;</code> 时 $W_{gate}/W_{up}$ 第 <code>8092</code> 行的共振、微调 $W_{down}$ 第 <code>8092</code> 列指向 <code>&quot;光&quot;</code>，并在遇到 <code>&quot;今天吃苹果&quot;</code> 误触发时把 $W_{gate}$ 往负数方向压（关死阀门）。</p>
+<h3>为什么放大倍数是 2.67 倍或 3.5 倍，而不是早期的 4 倍？</h3>
+<ul>
+<li>早期 GPT-2 / GPT-3 只有 2 张矩阵（无 $W_{gate}$），习惯放大 <strong>4 倍</strong>（<code>4096 → 16384 → 4096</code>），总参数为 $4096 \times 16384 \times 2 = 8 \times 4096^2$。</li>
+<li>升级 SwiGLU 成 3 张矩阵后，为保持总参数量基本不变，把放大倍数调为 $\frac{8}{3} \approx \mathbf{2.67\text{ 倍}}$（如 Qwen2.5、DeepSeek），或稍微多给预算调成 <strong></strong><code>3.5 倍</code><strong>（如 Llama-3-8B，$4096 \times 3.5 = 14336$，刚好是硬件喜欢的 </strong><code>256</code> 整数倍）。</li>
+</ul>
+<hr/>
+<h2>三、残差流（Residual Stream）与逐层抽象</h2>
+<h3>1. 残差流里的原地覆写：第 10 层如何“看到”完整词组？</h3>
+<p>残差流就是贯穿 0 楼到 32 楼的一排固定长度数字数组（如每位置 4096 个浮点数）：</p>
+<ul>
+<li><strong>0 楼进门</strong>：位置 5 是碎片 <code>ĠæŃ</code>，位置 6 是碎片 <code>£</code>，互不相识。</li>
+<li><strong>经过第 1 层</strong>：位置 6 的注意力头抓住位置 5，把 $V$ 用 <code>+</code> 法叠写进位置 6，此时位置 6 的 4096 个数字在数学上变成了 <strong></strong><code>ĠæŃ</code> + <code>£</code> = 完整汉字 <code>&quot;苹&quot;</code><strong>。</strong></li>
+<li><strong>经过第 3 层</strong>：位置 7（<code>&quot;果&quot;</code>）往左抓住位置 6，加法叠写后代表<strong>完整词组 </strong><code>&quot;苹果&quot;</code><strong>。</strong></li>
+<li><strong>到达第 10 层</strong>：$W_Q^{(10)}$ 吃进去的就是完整 <code>&quot;苹果&quot;</code> 向量，可直接去全篇找 <code>&quot;手机&quot;</code> 或 <code>&quot;水果&quot;</code>。</li>
+</ul>
+<h3>2. 分层职责从何而来？</h3>
+<p>每一层都有自己完全独立的 $W_Q, W_K, W_V$，人类并未硬编码“第几层干嘛”，而是<strong>数据流物理因果依赖 + 反向传播贪婪降 Loss</strong> 自发逼出来的：</p>
+<ul>
+<li><strong>浅层（第 1–4 层）</strong>：刚拿到破碎字节，没法做深层逻辑，最快降 Loss 的方式就是先把字节拼成整字、把紧邻动词宾语绑在一起（浅层最先在训练前期成型）。</li>
+<li><strong>中层（第 8–16 层）</strong>：接盘完整词组，做跨句指代消解与多义词分化。</li>
+<li><strong>深层（第 20–32 层）</strong>：在训练后期啃下硬骨头（跨几十行代码逻辑、全局因果归纳），完成最终收口。</li>
+</ul>
+<h3>3. 终极悖论：中间层变成“混合汤”后，32 楼为何还能对上词表？</h3>
+<ul>
+<li><strong>身份变形记</strong>：第 0 层位置 $t$ 代表<strong>当前输入词 $X_t$</strong>（如 <code>&quot;床前明月&quot;</code> 末尾的 <code>&quot;月&quot;</code>）；经过 32 层高维罗盘偏转（锁定古诗句式 $\rightarrow$ 锁定《静夜思》 $\rightarrow$ 压低非平声字），第 32 层位置 $t$ 已彻底蜕变为<strong>下一个预测词 $X_{t+1}$ 的特征画像</strong>（即 <code>&quot;光&quot;</code> 的特征）。</li>
+<li><strong>联合模具校准</strong>：出口词表矩阵 $W_U$ 从训练第 1 天起就与 1–32 层联合训练。反向传播一边雕刻流水线，一边校准 15 万个接收靶心；正因为全流程在同一个坐标系里做 <code>+</code> 法增量修改，第 20 层就能通过 Logit Lens 看到 <code>&quot;光&quot;</code> 提前浮出水面。</li>
+</ul></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>

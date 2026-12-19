@@ -1,0 +1,80 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>08｜Pre-Norm 残差主干道、GQA 与真机权重全解剖 — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>08｜Pre-Norm 残差主干道、GQA 与真机权重全解剖</h1>
+<hr/>
+<h2>一、Pre-Norm（前置归一化）与单层精确执行顺序</h2>
+<p><strong>残差主干道（Residual Stream）</strong>就是贯穿 0 楼到 36 楼的那条 <code>2048D</code> 向量本身。现代大模型（含 <code>Qwen2.5-3B</code>）统一采用 <strong>Pre-Norm</strong> 结构：<strong>主干道本身永远只做纯粹加法（</strong><code>+=</code>），绝不对主干道本身做归一化<strong>；归一化仅加在进入 Attention 与 FFN 的支路副本入口处：</strong></p>
+<pre><code>               【残差主干道 (2048D 向量，贯穿 L0 ~ L36)】
+                                   │
+       ┌───────────────────────────┼───────────────────────────┐
+       │ (主干道原封不动往下传)      │ (复制副本进支路 1)          │
+       │                           ▼                           │
+       │                  [1. RMSNorm 1 (γ)]                   │
+       │                           ▼                           │
+       │        [2. Attention：拆 16 头 → 拼接 → 乘 W_O 搅拌]   │
+       └──────────────────────────(+) ◄── 第一次叠加 (+Δx_Attn)
+                                   │
+       ┌───────────────────────────┼───────────────────────────┐
+       │ (主干道原封不动往下传)      │ (复制副本进支路 2)          │
+       │                           ▼                           │
+       │                  [3. RMSNorm 2 (γ)]                   │
+       │                           ▼                           │
+       │        [4. FFN：W_gate × W_up 升维 11008D → W_down]    │
+       └──────────────────────────(+) ◄── 第二次叠加 (+Δx_FFN)
+                                   ▼
+                             送往下一层</code></pre>
+<ul>
+<li><strong>为何绝不“先加后归”压扁主干道？</strong> 若每层加完都压缩主干道，第 1 层写入的原始字义会被后面 35 层持续稀释；仅归一化“进支路的副本”，才能让 0～36 层特征始终在同一坐标系里累加——这是 <strong>Logit Lens 能在中间层直接透视</strong>的数学前提。</li>
+</ul>
+<h3><code>RMSNorm</code> 两步动作与 <code>Final RMSNorm</code> 硬约束</h3>
+<p>1. <strong>无参数等比缩放</strong>：算出 2048 个坐标的均方根 $\text{RMS} = \sqrt{\frac{1}{2048}\sum_{i=1}^{2048} x_i^2}$，全部除以 $\text{RMS}$。哪怕进门前模长已涨到 <code>50.0</code> 或 <code>418</code>，缩放后平均幅度严格回到 <code>1.0</code>；因所有坐标同除一个正数，<strong>高维箭头指向（语义方向）一毫厘不变</strong>。</p>
+<p>2. <strong>乘可学习缩放系数 </strong><code>γ</code><strong>：逐维乘上训练学出的 2048 维参数向量 </strong><code>γ</code>（存为 <code>norm.weight</code>，用于微调各维度权重；<strong>注意它不是训练超参学习率</strong>，学习率训练完即丢弃）。全模型共 <strong>73 条</strong> <code>γ</code> 向量（每层 2 条 × 36 + 顶楼 1 条），缺失任一条或拿掉归一化，深层网络即刻溢出 <code>NaN</code> 或崩成乱码。</p>
+<p>3. <strong>顶楼 </strong><code>Final RMSNorm</code> 的两条硬约束<strong>：① 防止模长 </strong><code>418</code> 直接乘词表导致 Logits 上百、经 Softmax $e^x$ 溢出或梯度僵死；② 清除不同位置间的模长偏见（如 <code>418</code> vs <code>466</code>），确保出口只按<strong>向量方向</strong>决胜负。</p>
+<hr/>
+<h2>二、词元独立轨道、GQA（16 Q 共用 2 KV）与显存死账</h2>
+<h3>1. 水平跨词（Attention）vs 纵向深加工（FFN）</h3>
+<ul>
+<li><strong>词元是水平独立单位</strong>：输入 6 词就有 6 条平行 <code>2048D</code> 轨道。</li>
+<li><strong>Attention 负责横向交流</strong>：将 <code>2048D</code> 竖刀切 16 段（每头严格 <strong></strong><code>128D</code><strong>：</strong><code>0~127</code> 归 1 号头…<code>1920~2047</code> 归 16 号头），跨词检索后首尾拼回 <code>2048D</code>。</li>
+<li><strong>$W_O$（</strong><code>o_proj.weight</code>，<code>2048 × 2048</code> = 419 万参数）的含金量<strong>：哪怕微型 128D 单头模型也需 $W_O$ 将结果旋转回主干道坐标系；16 头模型里，$W_O$ 更核心地负责把 16 个私有小房间的局部特征翻译对齐、跨头融合与抵消。</strong></li>
+<li><strong>FFN 负责纵向单词深加工</strong>：拿到 <code>RMSNorm 2</code> 后的完整 <code>2048D</code> 向量，<strong>完全不看前后词，也不知道前一步如何切分 16 头</strong>，只管撞击自身 <code>11,008D</code> 知识抽屉。</li>
+</ul>
+<h3>2. MHA（老架构）vs GQA（分组查询注意力）</h3>
+<p>以 <code>Qwen2.5-3B</code>（<code>2048D</code>、<code>16 Q 头</code>、<code>2 KV 头</code>）为例，每层副本进入 Attention 时：</p>
+<ul>
+<li>乘 $W_Q$（<code>2048 × 2048</code>）$\rightarrow$ 输出 <code>2048D</code> $\rightarrow$ 切 <strong>16 份 </strong><code>128D</code><strong>（</strong><code>Q1</code>～<code>Q16</code>）；</li>
+<li>乘 $W_K$（<code>2048 × 256</code>）$\rightarrow$ 输出 <code>256D</code> $\rightarrow$ 切 <strong>2 份 </strong><code>128D</code><strong>（</strong><code>K_A</code>, <code>K_B</code>）；</li>
+<li>乘 $W_V$（<code>2048 × 256</code>）$\rightarrow$ 输出 <code>256D</code> $\rightarrow$ 切 <strong>2 份 </strong><code>128D</code><strong>（</strong><code>V_A</code>, <code>V_B</code>）。</li>
+</ul>
+<p>配对严格满足 <code>128D 对 128D</code>：<strong></strong><code>Q1</code>～<code>Q8</code> 各自独立计算注意力表，但共用 <code>K_A, V_A</code><strong>；</strong><code>Q9</code>～<code>Q16</code> 共用 <code>K_B, V_B</code><strong>。</strong></p>
+<ul>
+<li><strong>显存死账（36 层 × 3000 词 × K/V 两份 × 2 字节 BF16）</strong>：</li>
+<li>传统 MHA（16 个 KV 头 = <code>2048D</code>）：$36 \times 3000 \times 2048 \times 2 \times 2 \approx \mathbf{884\text{ MB}}$（并发或 32K 长文直接撑爆笔记本显存 OOM）；</li>
+<li>GQA（2 个 KV 头 = <code>256D</code>）：压缩为 <strong></strong><code>1/8</code>（仅 <code>110 MB</code>）<strong>，每吐 1 词的 KV 显存搬运量砍掉 </strong><code>87.5%</code><strong>。</strong></li>
+<li><strong>为何 8 个侦探翻同一本 128D 档案不串台？</strong> <code>128D</code> 空间可塞入几十个正交方向。联合训练逼着 <code>K_A</code> 把词性、动宾、韵脚等标签压在不同维度区间；<code>Q1</code> 的矩阵只监听第 <code>1～15</code> 维（其余乘 0），<code>Q2</code> 只监听第 <code>16～30</code> 维——宛如戴不同滤光镜同翻一本书；搬回的混装 <code>V_A</code> 再由各头对应的 $W_O$ 切片按需拆解。</li>
+<li><strong>静态权重 vs 动态缓存</strong>：硬盘/显存固定区存的是 $W_Q/W_K/W_V/W_O$、FFN 矩阵与 <code>RMSNorm γ</code>；<code>KV Cache</code> 动态存每层历史词算出的 <code>256D</code> 的 $K$ 和 $V$；<strong>$Q$ 算完即焚，绝不入库</strong>。</li>
+</ul>
+<hr/>
+<h2>三、真机权重全清单：<code>Qwen2.5-3B</code> 全部 <code>434</code> 个张量</h2>
+<p>实查本地 <code>Qwen2.5-3B</code> 的 <code>model.safetensors.index.json</code>，全模型不多不少共 <strong></strong><code>434</code> 个张量<strong>：</strong></p>
+<ul>
+<li><strong>全局共用（2 个）</strong>：</li>
+</ul>
+<p>1. <code>model.embed_tokens.weight</code>（<code>151,936 × 2048</code> = 3.11 亿参数）：3B 等小模型采用 <strong>Weight Tying（词表复用）</strong>，一楼进门与顶楼出口 <code>lm_head</code> 共用此表以省去 10%+ 显存；7B/72B、Llama-3-8B 等大模型通常拆成两张独立矩阵以换取更高自由度。</p>
+<p>2. <code>model.norm.weight</code>（顶楼 <code>Final RMSNorm</code> 的 <code>γ</code>）。</p>
+<ul>
+<li><strong>36 层写字楼，每层固定 12 个（$36 \times 12 = 432$ 个）</strong>：</li>
+<li><strong>Attention 7 个</strong>：<code>q_proj</code>、<code>k_proj</code>、<code>v_proj</code> 各自拆为 <code>.weight</code>（乘法矩阵 $W$）和 <code>.bias</code>（加法偏置 $b$）共 6 个，外加无 bias 的 <code>o_proj.weight</code>（注意：每项 2 个张量是 $W$ 与 $b$，而非“2 个头”；头数并排切在矩阵宽度 <code>2048</code> / <code>256</code> 内）。</li>
+<li><strong>FFN 3 个</strong>：<code>gate_proj.weight</code>、<code>up_proj.weight</code>、<code>down_proj.weight</code>。</li>
+<li><strong>归一化 2 个</strong>：<code>input_layernorm.weight</code>（<code>RMSNorm 1</code>）、<code>post_attention_layernorm.weight</code>（<code>RMSNorm 2</code>）。</li>
+</ul>
+<hr/>
+<h2>四、RoPE 多频旋转指针：精确转速表与分词粒度边界</h2>
+<p>注意上面 434 个张量中<strong>没有 RoPE</strong>——RoPE <strong>零可训练参数</strong>，是写死在代码里的三角函数旋转，<strong>只旋转 $Q$ 和 $K$，绝不旋转 $V$</strong>（$Q, K$ 负责找人，$V$ 原封不动搬运语义）。训练时梯度自动逼着 $W_Q, W_K$ 把局部搭配写进快指针维度、把远距前提写进慢指针维度。</p>
+<ul>
+<li><strong>指针数量严格等于 </strong><code>headDim ÷ 2</code><strong>（2 个数配 1 根二维表盘指针）：</strong><code>128D → 64 根</code>（<code>Qwen2.5-3B</code> / Llama-3），<code>64D → 32 根</code>，<code>256D → 128 根</code>。</li>
+<li><strong>等比连续减速带</strong>（<code>Qwen2.5-3B</code> 基频 $\text{base} = 1,000,000$）：第 $j$ 根指针每后移 1 Token 旋转 $\theta_j = 1000000^{-2j/128}$（每往后一根转速缩 <code>19.4%</code>，公比 <code>0.8058</code>）：</li>
+</ul>
+<div class='table-wrap'><table><thead><tr><th>指针编号 $j$</th><th>每走 1 Token 旋转角</th><th>转满一圈（360°）所需词数</th><th>主要分工</th></tr></thead><tbody><tr><td><strong></strong><code>j = 0</code><strong>（最快）</strong></td><td><strong></strong><code>57.30°</code><strong>（恒为 1 弧度）</strong></td><td><code>6.3</code> 词</td><td>紧邻 1～5 词绝对语序（与语种无关）</td></tr><tr><td><strong></strong><code>j = 1 / 2</code><strong></strong></td><td><code>46.17°</code> / <code>37.21°</code></td><td><code>7.8</code> / <code>9.7</code> 词</td><td>局部词组与短句搭配</td></tr><tr><td><strong></strong><code>j = 10 / 20</code><strong></strong></td><td><code>6.62°</code> / <code>0.76°</code></td><td><code>54.4</code> / <code>471</code> 词</td><td>跨句与段落级指代</td></tr><tr><td><strong></strong><code>j = 30 / 45</code><strong></strong></td><td><code>0.088°</code> / <code>0.0035°</code></td><td><code>4,080</code> / <code>10.4 万</code> 词</td><td>长文伏笔与前提检索</td></tr><tr><td><strong></strong><code>j = 63</code><strong>（最慢）</strong></td><td><strong></strong><code>0.00007°</code><strong></strong></td><td><code>506 万</code> 词</td><td>超长上下文稳态锚定</td></tr></tbody></table></div>
+<ul>
+<li><strong>近距最强 vs 远距抵消</strong>：因因果掩码只能后词看前词，<code>&quot;举头&quot;</code>（<code>头</code> 看 <code>举</code>）与 <code>&quot;头举&quot;</code>（<code>举</code> 看 <code>头</code>）发问主体与旋转差（$+1\theta$ vs $-1\theta$）均不同；隔 3 词快指针转 <code>172°</code> 直接反号，近距分辨极强；隔百千词后快指针角度凌乱、$\cos$ 正负抵消趋零，自动把远距舞台让给几乎未动的慢指针。</li>
+<li><strong>RoPE 粒度边界与 BPE 分词雪崩</strong>：RoPE 只按 <strong>Token 序号（</strong><code>#0, #1…</code>）<strong> 旋转，</strong>对合体整词内部“零位置分辨力”<strong>（如 </strong><code>「什么意思」</code>、<code>_strawberry</code> 各占 1 个 Token，模型完全看不见内部字序）。若错打一字（<code>&quot;什么亿思&quot;</code>），词表查无此整词即刻触发<strong>分词雪崩</strong>——劈成 <code>[&quot;什么&quot;, &quot;亿&quot;, &quot;思&quot;]</code> 3 个 ID，不仅初始向量全变，后续所有词的 RoPE 序号也整体后移 2 格。</li>
+</ul></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>

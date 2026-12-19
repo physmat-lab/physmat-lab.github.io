@@ -1,0 +1,62 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>14｜多头外科手术、NLL 指标与两层归纳电路的矩阵原理 — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>14｜多头外科手术、NLL 指标与两层归纳电路的矩阵原理</h1>
+<hr/>
+<h2>一、实验 3 多头外科手术台与监护仪指标</h2>
+<h3>1. 手术刀与三类专职头雷达</h3>
+<ul>
+<li><strong>36 × 16 手术矩阵</strong>：覆盖全模型 <code>576</code> 个独立查询头。<code>Qwen2.5-3B</code> 采用 GQA（<code>16 Q</code> 共用 <code>2 KV</code>，<code>H0–H7</code> 与 <code>H8–H15</code> 各共用 1 组 KV），<strong>左键切除（</strong><code>×</code>）<strong>不是删 KV 缓存（那会误杀同组 8 头），而是精准清零该 Q 头写入残差流的那一路输出；</strong>右键放大（<code>×2</code>）<strong>将该头写入向量乘 2，用于反向因果验证。</strong></li>
+<li><strong>三类专职头扫描</strong>：</li>
+</ul>
+<div class='table-wrap'><table><thead><tr><th>扫描按钮</th><th>底层打分算法</th><th>电路角色与 <code>Qwen2.5-3B</code> 实测榜首</th></tr></thead><tbody><tr><td><strong></strong><code>前一词头</code><strong></strong></td><td>统计各位置分配给紧邻前一词（$\Delta p = 1$）的平均注意力权重</td><td><strong>接力第一棒（贴前驱便签）</strong>：把 <code>[A]</code> 写入 <code>[B]</code> 的残差槽位；榜首 <code>L2H1 (0.7946)</code>、<code>L20H11 (0.7515)</code></td></tr><tr><td><strong></strong><code>归纳头</code><strong></strong></td><td>喂入“随机 40 词重复两遍”序列，测第二个 <code>[A]</code> 打在第一个 <code>[A]</code> 后方 <code>[B]</code> 上的注意力</td><td><strong>接力第二棒（照猫画虎主刀）</strong>：主阵地集中在 <code>L21H1 / L21H3 / L21H7 / L21H4</code>、<code>L32H15</code>、<code>L33H7</code>、<code>L26H5</code></td></tr><tr><td><strong></strong><code>检索头 (近似)</code><strong></strong></td><td>长文（<code>391</code> 词元）大海捞针模式下，测头把注意力精准锁定远端线索词的集中度</td><td><strong>长距捞针特种兵</strong>：与归纳头高度重合，外加长距定位专员</td></tr></tbody></table></div>
+<h3>2. 平均 NLL 与「熵」的严格区分</h3>
+<p>在 <code>暗号是：青蛙7392。请重复一遍暗号：青蛙</code> 中，右侧监护仪同时出现 <code>下一个词：7 (94.1%)</code> 与 <code>平均 NLL：4.6718</code>，二者算的<strong>不是同一个位置</strong>：</p>
+<p>$$\text{平均 NLL} = \frac{1}{T-1} \sum_{t=2}^{T} -\ln P(x_t \mid x_{&lt;t})$$</p>
+<ul>
+<li><strong>单步预测 </strong><code>7</code> 的 NLL<strong> 仅 $-\ln(0.941) \approx \mathbf{0.061}$；而 </strong><code>平均 NLL</code> 算的是<strong>整段输入 Prompt 自身</strong>的平均交叉熵损失。因为前半段包含完全无法事先猜中的随机暗号（<code>青蛙</code>、<code>7392</code>），模型首遍读入时分配给它们的概率极低（单步 NLL 飙至 <code>5～10+</code>），短句平均值立刻被拉高到 <code>4.6718</code>（对应困惑度 $\text{PPL} = e^{4.6718} \approx 106.9$）。</li>
+<li><strong>熵 vs NLL</strong>：<strong>熵</strong> $H = -\sum P_i \ln P_i$ 衡量模型自己拿不拿得准（分布散不散）；<strong>NLL</strong> $-\ln P(\text{真实词})$ 衡量猜没猜中真实答案——哪怕极度自信（熵极小），只要自信地猜错，NLL 照样爆炸。</li>
+<li><strong>反直觉实证（手术后 NLL 反降）</strong>：切头后目标词 <code>7</code> 从 <code>94.1%</code> 暴跌至 <code>60.6%</code>，但 <code>平均 NLL</code> 反而从 <code>4.6718</code> <strong>降至 </strong><code>4.2387</code><strong>。原因是切头让模型在前半段原本“过度自信猜错随机暗号”的地方分布变平缓，减小了极端惩罚。因此做定点手术时，</strong>目标词概率与续写变化才是主探针<strong>，平均 NLL 仅用来监控全局语言能力是否彻底脑震荡（如飙升至 10～20+）。</strong></li>
+</ul>
+<hr/>
+<h2>二、两层归纳电路实证：脑干 vs 大脑皮层</h2>
+<h3>1. 切深层归纳头：精准致盲“上下文抄写”，语言常识完好</h3>
+<ul>
+<li><strong>数字串复读对照（</strong><code>只能说1,78299228，说</code>）<strong>：</strong></li>
+<li>手术前续写：<code>成1.78299228，说成1.7829</code>；</li>
+<li>切 8 个归纳头（漏切 <code>L21H7</code> 等主力）时，首词 <code>成</code> 仅由 <code>14.4% → 13.6%</code>（因“说成”属 FFN 高频搭配，不归归纳头管），但续写中段立刻错乱成 <code>成1.78278787878...</code> 死循环；</li>
+<li>补齐 <code>L21H7</code> 精准端掉前 5 名归纳头（<code>L21</code> 四头 + <code>L32H15</code>）后，续写彻底崩成 <code>成是1.781000000000000</code>，数字 <code>1</code> 的概率也由 <code>12.0% → 8.6%</code>。</li>
+<li><strong>水果翻译与错配数字对照（归纳头 vs FFN 拔河）</strong>：</li>
+<li>切前 10 名归纳头后，直接回抄前文原词的拉力消失（<code>苹果 9.0%</code> 掉出前五），FFN 语义联想支路少了竞争对手、经 Softmax 重归一化后被动抬升（<code>pear</code> <code>40.3% → 47.1%</code>、<code>Apple</code> <code>7.0% → 9.3%</code>、<code>apple</code> <code>3.8% → 8.2%</code>）；但<strong>续写暴露内伤</strong>——手术前死锁前文三词循环（<code>香蕉-banana，葡萄-grape，苹果-apple</code>），手术后彻底忘掉前文集合，凭世界知识凭空脑补出前文没出现过的 <code>西瓜-watermelon</code>；</li>
+<li>换成水果配数字（<code>苹果-739，香蕉-284，葡萄-915，苹果-</code>），虽受价目表先验干扰（<code>1</code> 排第一），手术前归纳头仍把 <code>739</code> 的首位 <code>7</code> 顶上第二名（<code>14.6%</code>）；切前 10 名归纳头后 <code>7</code> 彻底蒸发、<code>1</code> 涨至 <code>20.9%</code>，水果集合也失忆编出 <code>梨-1200，桃子-1500</code>。</li>
+</ul>
+<h3>2. 切浅层前一词头：掐断「脑干总线」，全局边界塌方</h3>
+<p>切掉 <code>L1H0</code>、<code>L2H1</code> 等极少数浅层前一词头后，模型甚至会在 <code>7392。</code> 之后丢掉 <code>&lt;|endoftext|&gt;</code> 刹不住车，开始复读 <code>暗号是青蛙7392。请重复一遍暗号：</code>。</p>
+<p>这并非因为前一词头是专门控制 <code>&lt;|endoftext|&gt;</code> 的刹车开关，而是<strong>脑干 vs 大脑皮层</strong>的架构差异：</p>
+<ul>
+<li><strong>浅层前一词头（脑干 / 底层信息总线）</strong>：数量少、冗余低，既负责给归纳电路贴“上一词便签”（第一环断供导致深层查便签全空），又负责向全网传递“上一拍刚吐了什么字、句号是否落地”的局部边界感。杀一两个即全局断供失控，刹不住车只是局部边界感知塌方的连带症状。</li>
+<li><strong>深层归纳头（大脑皮层 / 专项技能模块）</strong>：踩在浅层整理好的信息上干专活，切掉后语言地基和停机判断完好无损，仅丢失“精准回溯照抄”的专项能力。</li>
+</ul>
+<hr/>
+<h2>三、彻底拆透「贴便签 $\rightarrow$ 查便签 $\rightarrow$ 搬本尊」的矩阵机制</h2>
+<h3>1. 为什么必须两层？单层注意力的物理死穴</h3>
+<p>注意力通过 $Q = x W_Q$ 与 $K = x W_K$ 计算匹配度，它<strong>完全不止能匹配“相同词”</strong>，任何在预训练里见过的固定配对（反义词、跨语种翻译、括号配对）单层都能直接匹配。<strong>单层真正的死穴，是无法为临时随机拼凑的搭档 </strong><code>[A][B]</code>（如 <code>青蛙</code> 旁紧挨 <code>铁塔</code>）执行位置指针 <code>+1</code> 偏移<strong>：站在第二个 </strong><code>青蛙</code> 往回扫，只能认出第一个 <code>青蛙</code>，无法把找到的索引手动 <code>+1</code> 去抓毫无语义关联的 <code>铁塔</code>。</p>
+<h3>2. 正交子空间分栏：为什么贴便签不会融成“语义糊糊”？</h3>
+<p>在 <code>2048D</code> 残差流中存在大量互不干扰的正交子空间（类似登记表的不同分列）：</p>
+<ul>
+<li><strong>通道 A（本尊槽位）</strong>：记录当前词是谁（在 <code>铁塔</code> 处存 <code>铁塔</code>）；</li>
+<li><strong>通道 B（前任便签槽位）</strong>：浅层前一词头走到 <code>铁塔</code> 时，把紧邻左侧 <code>青蛙</code> 的特征经 $W_V W_O$ 旋转后精准写入通道 B，完全不碰通道 A。</li>
+</ul>
+<h3>3. 彻底理顺 $W_Q / W_K / W_V$（提取机）与 $Q / K / V$（匹配流程）</h3>
+<p>每个词进入深层归纳头前只是一份原始 <code>2048D</code> 向量 $x$；<strong>$Q, K, V$ 并非天生自带，而是拿 $x$ 分别乘以三个矩阵现加工出来的成品</strong>：</p>
+<p>1. <strong>第一步：各自分工加工成品（提取机）</strong></p>
+<ul>
+<li><strong>$W_K$（名牌打印机，造 $K$）</strong>：吃进 $x_{\text{铁塔}}$，只提取 <strong>B 栏</strong>，给 <code>铁塔</code> 打出胸口名牌 $K_{\text{铁塔}} = \text{「前面是青蛙」}$；</li>
+<li><strong>$W_V$（货物打包机，造 $V$）</strong>：吃进同一份 $x_{\text{铁塔}}$，无视 B 栏、只提取 <strong>A 栏</strong>，把纯正的 <code>铁塔</code> 打成包裹 $V_{\text{铁塔}}$ 存库待取；</li>
+<li><strong>$W_Q$（寻人启事打印机，造 $Q$）</strong>：读到第二个 <code>青蛙</code> 时吃进 $x_{\text{青蛙}}$，只提取 <strong>A 栏</strong>，打出寻人启事 $Q_{\text{青蛙}} = \text{「我要找青蛙」}$。</li>
+</ul>
+<p>2. <strong>第二步：完全回归标准注意力匹配</strong></p>
+<ul>
+<li>第二个 <code>青蛙</code> 举着 $Q_{\text{青蛙}}$ 扫过前面所有词的名牌 $K$（<strong>$K$ 不主动看人，$V$ 绝不参与匹配</strong>）；</li>
+<li>命中 $K_{\text{铁塔}}$（<code>前面是青蛙</code>），注意力权重拉满锁死 <code>铁塔</code> 位置；</li>
+<li>按规矩搬走该位置早已打好包的货物 $V_{\text{铁塔}}$，拆包即为纯正的 <strong></strong><code>铁塔</code><strong>。</strong></li>
+</ul>
+<h3>4. K-组合（K-Composition）与训练相变拐点（Induction Bump）</h3>
+<p>这套精密流水线并非靠专门喂“随机词重复”考题训出来，而是预训练在海量自然文本（重复变量名、人名、排版格式）中自发涌现的：训练前半段模型不会回头抄前文；走到某一窗口，浅层某头的写入矩阵 $W_O$ 与深层某头的名牌打印机 $W_K$ 偶然对齐到同一空闲子空间（<strong>K-组合</strong>），模型对长文后半段的预测 Loss 瞬间出现断崖式下坠（<strong>Induction Bump 相变拐点</strong>），随后梯度疯狂放大并批量孵化出整排专职归纳头。而界面里的“随机 40 词重复两遍”，只是训完后用来排除 FFN 干扰的<strong>体检听诊器</strong>。</p></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>

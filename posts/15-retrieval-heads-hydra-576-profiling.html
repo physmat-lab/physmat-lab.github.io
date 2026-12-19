@@ -1,0 +1,38 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>15｜检索头、水螅备份效应与 576 头自动化体检谱系 — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>15｜检索头、水螅备份效应与 576 头自动化体检谱系</h1>
+<hr/>
+<h2>一、归纳头与检索头：“亲兄弟”的射程与抗噪边界</h2>
+<p>对比 <code>Qwen2.5-3B</code> 扫出的前 10 名榜单，两类专职头的核心主力高度重合：</p>
+<ul>
+<li><strong>归纳头前 10</strong>：<code>L21H1</code>、<code>L21H3</code>、<code>L21H7</code>、<code>L21H4</code>、<code>L32H15</code>、<code>L33H7</code>、<code>L26H5</code>……</li>
+<li><strong>检索头前 10</strong>：<code>L21H1</code>、<code>L21H4</code>、<code>L8H3</code>、<code>L26H5</code>、<code>L21H3</code>、<code>L32H8</code>、<code>L21H5</code>……</li>
+</ul>
+<p>前 5 名检索头中有 3 个本身就是归纳头前 4 名（<code>L21H1</code>、<code>L21H4</code>、<code>L21H3</code>）。二者的本质差异<strong>不是“有无逻辑关系”</strong>，而是<strong>射程与抗噪能力</strong>：归纳头是只要前文出现重复前缀就能触发的底层复制引擎；检索头是归纳头里的<strong>长距离特种兵</strong>（外加 <code>L8H3</code>、<code>L32H8</code>、<code>L29H8</code> 等跨长文定位专员），专治中间灌满几百上千字废话的“大海捞针”。</p>
+<h3>真机对照：短距温柔测试 vs 拉长干扰后的彻底现形</h3>
+<p>以 <code>小王的房间号是 3712。今天天气很好，大家去公园散步，吃了午饭又看了电影。请问小王的房间号是</code> 为探针，对比“短海”与“深海”的切除结果：</p>
+<div class='table-wrap'><table><thead><tr><th>实验条件</th><th>核心指标变化</th><th>续写结果与机制诊断</th></tr></thead><tbody><tr><td><strong>短距（仅 1 句闲话，~25 字）+ 叠加切 7 头</strong></td><td><code>几</code> 从 <code>24.1% → 17.7% → 14.8%</code> 被 <code>：\n</code> 反超</td><td>普通中深层语义头近距一瞟即可捞回 <code>3712</code>，切 7 头仍保住数字但已露内伤：掉进 Base 选择题模板且写出重复选项 <code>A. 3712 B. 3712</code>（停在选项 C 是撞上 <code>续写词数 20</code> 上限，非失去终止能力）</td></tr><tr><td><strong>短距 + 实切 16 头</strong></td><td>平均 NLL <code>3.1462 → 3.1356</code> 几乎无波</td><td>短距残存头仍硬保住 <code>3712</code>，但收尾已崩出无意义乱码 <code>答案：A 在边行商</code></td></tr><tr><td><strong>深海（反复粘贴闲话拉长距离）+ 切前 10 名归纳头</strong></td><td>平均 NLL 诚实上涨 <strong></strong><code>0.5495 → 0.6273</code><strong>；</strong><code>房间</code> <strong></strong><code>73.1% → 64.1%</code><strong>，FFN 常识反扑（</strong><code>生日 4.4%→5.6%</code>、<code>电话 1.6%→2.3%</code>、<code>座位 1.5%</code>）</td><td><strong>手术前</strong>：<code>…小王的房间号是 3712。因此，小王的房间号是 3712。&lt;\</code></td><td>endoftext\</td><td>&gt;<code>&lt;br&gt;**手术后**：**</code>小王的房间号是37。&lt;\</td><td>endoftext\</td><td>&gt;<code>**&lt;br&gt;浅层脑干完好能干脆停机，长距抄写皮层走到 </code>37<code> 断电，后两位 </code>12<code> 凭空蒸发！</code></td></tr></tbody></table></div>
+<blockquote><strong>如何一刀测穿检索头？</strong> 三个控制变量缺一不可：① 把干扰水灌深至 200–400 字以上（屏蔽普通头近距兜底）；② 结尾写实 <code>请问小王的房间号是几号？答案：小王的房间号是</code>（封死 Base 模型出选择题的逃生口，将预测位钉死在数字 <code>3</code>）；③ 清空后一次性切前 10～15 名，并与“随机切 15 个无关头”做对照。</blockquote>
+<hr/>
+<h2>二、水螅效应（Hydra Effect）：备份头为什么砍不死，却会在临界点雪崩？</h2>
+<p>“砍掉前 9 个头几乎纹丝不动，砍穿第 10 个突然断崖雪崩”的现象，在机械可解释性里称为 <strong>水螅效应（Hydra Effect / 自我补偿机制）</strong>。它并非模型未卜先知防手术，而是三大数学事实的必然产物：</p>
+<p>1. <strong>并行竞速招安（无总设计师）</strong>：全网 <code>36×16 = 576</code> 个头随机初始化。在海量语料上，“回抄前文重复模式”是砸低 Loss 最肥的一块肉——反向传播只管按贡献发梯度奖金，凡是碰巧对齐“前一词便签”维度的十几个头都会被同时招安去干同一件事。</p>
+<p>2. <strong></strong><code>128D</code> 窄通道催生软分工<strong>：每个头内部仅 </strong><code>128</code> 维带宽，塞不下所有场景，于是这批头在“都会基础抄写”的前提下自然分化出<strong>软专长</strong>（短距逐字硬抄、长距抗噪捞针、数字/代码/格式对齐）。简单题上高度重叠显得像互相备份，长文难题下才露出分工边界。</p>
+<p>3. <strong>“微跌 $\rightarrow$ 雪崩”的双重非线性放大</strong>：</p>
+<ul>
+<li><strong>Softmax 过饱和</strong>：若 10 个归纳头合力给正确答案 <code>3</code> 加出 $+20$ 的 Logit，过 Softmax 概率为 $99.9999\%$；砍掉 7 个后剩 3 个头仍给 $+6$，概率仍高达 $99.7\%$——<strong>表面纹丝不动，实则安全垫已被削穿</strong>；再多砍两个跌到与 FFN 常识噪声平起平坐（$+1$ vs $+2$），输出瞬间翻车。</li>
+<li><strong>LayerNorm 自动放大 + 抑制头刹车解除</strong>：平时十几个头齐喊同一词容易过自信，下游常伴有负向抑制头踩刹车，且每层 LayerNorm 会拉平总能量；切掉主力头后总信号减弱，LayerNorm 自动调大幸存备份头的音量、下游刹车同步松开，视觉上宛如“备份头瞬间顶班”。</li>
+</ul>
+<hr/>
+<h2>三、发育时间线与 576 头自动化体检（Head Profiling）</h2>
+<h3>1. 彩票效应与“结构工种”分工铁律</h3>
+<ul>
+<li><strong>发育时间线（Developmental Interpretability）</strong>：初始化的微小随机偏差触发<strong>彩票效应 + 马太效应</strong>——最先摸到某类高频规律门把手的几个头先拿到巨额梯度迅速占稳核心生态位；随着训练推进、任务变复杂或单头带宽吃紧，其余空闲头再被陆续招募补位成备份头或细分专员。</li>
+<li><strong>核心分工原则：注意力头按「信息路由工种」分工，不按「百科领域」分工</strong>。美食、医学、历史等<strong>领域知识存在 FFN 里</strong>；注意力头管的是数据怎么搬运对齐，因此只有“代码括号配对头、中英跨语种对齐头、人称代词指代头、数字位数对齐头、长距捞针头、否定词翻转头、重复词<strong>抑制头（Suppression Head）</strong>”，几乎不会有“美食专用归纳头”。搭建反测语料库必须按<strong>任务结构</strong>分类，而非按新闻频道分类。</li>
+</ul>
+<h3>2. 从粗筛到精测：四套 576 头批量体检流水线</h3>
+<p>若用蛮力（10 类语料 × 50 句 × 逐一切除 576 头）需跑约 <code>28.8 万</code> 次前向推理；学术界采用四步加速流水线：</p>
+<div class='table-wrap'><table><thead><tr><th>体检方法</th><th>核心原理（如何省算力）</th><th>优势与局限</th></tr></thead><tbody><tr><td><strong>1. 注意力模式扫描</strong></td><td>1 次前向抓取全部 576 个头的注意力矩阵按规则打分（即实验 3 三个扫描按钮）</td><td><strong>极快</strong>；但只测“看了哪”，无法证明搬运内容真的影响输出（存在伪专职头）</td></tr><tr><td><strong>2. 直接 Logit 归因（DLA）</strong></td><td>1 次前向把每个头的输出直接投影到词表空间，算出各自对正确答案的加分</td><td>1 遍过完所有头，精准量化直接发言权；但漏掉不直接投票的上游供货头（如浅层前一词头）</td></tr><tr><td><strong>3. 归因嫁接（Attribution Patching / EAP）</strong></td><td><strong>只需 1 次前向 + 1 次反向</strong>，用一阶泰勒展开 $\Delta \text{Loss} \approx \text{梯度} \times (0 - \text{头输出})$ 一次性估算切除任意头的伤害</td><td><strong>提速数百倍</strong>，一次反向排完 576 头因果重要度榜，再只对 Top 10～20 做真实切除复核</td></tr><tr><td><strong>4. 大模型自动贴标（Auto-Interp）</strong></td><td>抽取每个头激活/归因最强的 Top-20 文本片段喂给强模型自动总结人话标签</td><td>批量生成可检索功能词典；偶有过度脑补，必须配合切除实验复核</td></tr></tbody></table></div>
+<h3>3. 学术界现成拼图与多义性预防针</h3>
+<ul>
+<li><strong>已有体系</strong>：① <strong>注意力头谱系综述</strong>（Zheng et al. 2024，涵盖负向抄写头 Negative Name Mover、真实性头 Truthful Heads、函数向量头 Function Vector Heads）；② <strong>自动化电路发现框架</strong>（Conmy et al. <strong>ACDC</strong> 与 Syed et al. <strong>EAP</strong>，给定任务数据集自动剪枝出最小骨架电路）；③ <strong>在线组件词典</strong>（<strong>Neuronpedia / Neuroscope</strong>，按编号检索神经元、头与 SAE 特征的最高激活语料）。</li>
+<li><strong>多义性预防针</strong>：给 576 个头做全量普查后，通常只有 <strong></strong><code>15%～30%</code><strong> 的头能贴上干净单一标签（如铁杆归纳/检索头 </strong><code>L21H1</code>）；其余大半个矩阵都利用 <code>128D</code> 内的正交子空间同时兼职多项不冲突副业（如代码里对齐变量、古诗里管平仄）。因此最实用的工程产出不是“1 对 1 固定工牌表”，而是一张 <strong>「任务结构 × 576 头」二维能力热力图矩阵</strong>——横向看单个头兼了哪些职，纵向看某个任务靠哪几个头组团完成。</li>
+</ul></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>

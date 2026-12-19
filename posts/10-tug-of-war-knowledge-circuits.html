@@ -1,0 +1,55 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>10｜拔河仪、知识抽屉与深层电路实证（Qwen2.5-3B） — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>10｜拔河仪、知识抽屉与深层电路实证（Qwen2.5-3B）</h1>
+<hr/>
+<h2>一、Attention 与 FFN 的螺旋接力与全模型三段骨架</h2>
+<h3>1. 36 轮螺旋滚雪球与短指令撬动长推理的两把钥匙</h3>
+<p>Attention 与 FFN 并非各算各的，而是交替迭代 36 轮：第 1 层 Attention 只能拼装原始字面 $\rightarrow$ 第 1 层 FFN 混入第一波联想 $\rightarrow$ 第 2 层 Attention 搬运上一层刚加工出的新语义 $\rightarrow$ 第 2 层 FFN 匹配更深抽屉……</p>
+<p>一条极短指令（如 <code>&quot;请推导 1+2×3 并写出步骤&quot;</code>）能从庞大参数库里连出几十步推理，靠的是<strong>两把钥匙</strong>：</p>
+<p>1. <strong>单趟之内：多词交集关死 99% 无关抽屉</strong>。单独一个 <code>&quot;1&quot;</code> 或 <code>&quot;推导&quot;</code> 都宽泛无边；但经前十几层 Attention 将 <code>[推导] + [1+2×3] + [写出步骤]</code> 揉入同一条 <code>2048D</code> 向量后，撞击 $W_{gate} \times W_{up}$ 双因子阀门，只有同时命中三条件的交集抽屉（四则混合运算优先级）亮起，其余全被 <code>SiLU</code> 压近 <code>0</code>。</p>
+<p>2. <strong>跨趟接力：写外置草稿纸 + 自己读自己</strong>。模型绝非一趟想完 20 步，第 1 趟只需算出起手第 1 步（<code>&quot;第一步：先算乘法 2×3 =&quot;</code>）贴回输入末尾；吐出 <code>&quot;6&quot;</code> 后，下一趟 Attention 回头读到自己刚写下的 <code>&quot;2×3 = 6&quot;</code>，顺势唤醒下一组抽屉（<code>&quot;第二步：再算 1 + 6 = 7&quot;</code>）。</p>
+<h3>2. 三类任务真机对照：全模型通用的三段模长骨架</h3>
+<p>在本地 <code>Qwen2.5-3B</code> 上分别实测背诗、百科与纯语境检索三类完全不同的句子，可一眼剥离出<strong>全模型通用骨架</strong>：</p>
+<div class='table-wrap'><table><thead><tr><th>楼层阶段</th><th><code>《静夜思》举头</code>（背诗）</th><th><code>法国的首都是</code>（百科）</th><th><code>红盒子里…打开了红</code>（纯检索）</th><th>背后的普遍物理规律</th></tr></thead><tbody><tr><td><strong>浅层（L1～L5）</strong></td><td><code>Attn 3~13</code>, <code>FFN 4~21</code></td><td><code>Attn 6~12</code>, <code>FFN 6~19</code></td><td><code>Attn ~14</code>, <code>FFN ~16</code></td><td><strong>低位拼装</strong>：局部字词组合，不需大改方向</td></tr><tr><td><strong>中层（L10～L27）</strong></td><td><code>Attn 9~15</code>, <code>FFN 23~41</code></td><td><code>Attn 9~13</code>, <code>FFN 21~34</code></td><td><code>Attn 11~15</code>, <code>FFN 14~24</code></td><td><strong>平缓加工</strong>：Attn 小幅搬线索，FFN 慢翻语义</td></tr><tr><td><strong>深层（L28～L36）</strong></td><td><code>Attn 23→49</code>, <strong></strong><code>FFN 53→213</code><strong></strong></td><td><code>Attn 10→47</code>, <strong></strong><code>FFN 44→210</code><strong></strong></td><td><code>Attn 32→49</code>, <strong></strong><code>FFN 37→218</code><strong></strong></td><td><strong>集体陡升收口</strong>：Attn 涨 3 倍汇全局，FFN 统统冲到 <code>210+</code></td></tr></tbody></table></div>
+<ul>
+<li><strong>为何无论何种任务，FFN 模长普遍远大于 Attention？</strong></li>
+</ul>
+<p>1. <strong>方向盘（导航仪）vs 发动机</strong>：Attention 只需用极小模长往特定频道打一个精准“前文标记”（如 <code>前面有红盒子</code> / <code>前面有李白</code>），即可唤醒庞大抽屉群；重活全靠占整层 <strong>2/3 以上参数</strong> 的 FFN 来砸。</p>
+<p>2. <strong>顶楼 FFN 必冲 </strong><code>210+</code> 的原因<strong>：最后几层需靠大模长强行洗掉前面留下的工作子空间噪点，把向量干脆推向顶楼词表靶心（如 </strong><code>L32～L34</code> 连续打出 <code>110.9 → 124.2 → 136.7</code> 同向猛推，使残差每层净涨 <code>+51</code>、<code>217.9 → 372.3</code>；到 <code>L36</code> 虽砸出 <code>213.1</code>，总长却仅净涨 <code>+14.1</code> 到 <code>418.0</code>，说明 <code>L36</code> 大量分量正交用于最后精修清洗）。</p>
+<hr/>
+<h2>二、SwiGLU 知识抽屉的双向拉杆与“尖峰 vs 合唱”模式</h2>
+<h3>1. 矩阵分工与负号 <code>act</code> 的真相</h3>
+<p>$$\text{act}_i = \underbrace{\text{SiLU}(W_{\text{gate}}[i] \cdot x)}_{\text{平滑门控开关}} \times \underbrace{(W_{\text{up}}[i] \cdot x)}_{\text{线性双向匹配（可正可负）}}, \qquad \text{score}_i = \text{act}_i \times \Vert W_{\text{down}}[:, i]\Vert$$</p>
+<ul>
+<li><strong></strong><code>W_gate</code> + <code>W_up</code> 是条件触发器<strong>（仅算出标量开启比例 </strong><code>act</code>，不能直接加回残差流）；<strong></strong><code>W_down</code> 才是真正装满 2048D 知识补丁向量的仓库<strong>，最终注射增量是 $\sum \text{act}_i \cdot W_{\text{down}}[:, i]$。</strong></li>
+<li><strong>为何最强抽屉常出现负 </strong><code>act</code>（如 <code>L10 #4490</code> <code>act = -36.5</code>、词汇 <code>仰</code>）？<strong> </strong><code>W_up</code> 不限正负，宛如<strong>双向拉杆</strong>；负 <code>act</code> 相当于将 $W_{\text{down}}$ 该列取反后放大 <code>36.5</code> 倍注射（<code>+36.5 × (-W_down)</code>）。探针源码在投影词汇时已提前乘入 <code>sign</code>，因此界面显示的 <code>仰</code> <strong>就是实际正面注射进残差流的方向</strong>，衡量份额只需看 <strong></strong><code>|score|</code> 绝对值<strong>。</strong></li>
+<li><strong>注意探针“词汇列表”的含义</strong>：面板里 <code>Attn 搬出：诗词 · Rowling · 李白 · Poetry</code> 并非 Attention 搬了 4 个词，而是把那<strong>唯一 1 条</strong> 2048D 增量向量乘以 151,936 行词表，取相似度排名前 8 的词（界面展示前 4 个）做方向示意。<code>L28～L29</code> 正是内容搬运高峰，所以投射极其清晰；到 <code>L32～L36</code> 进入格式/分布微调期，向量不再指向具体实词，投射又变回符号或乱码。</li>
+</ul>
+<h3>2. 尖峰独奏 vs 集体大合唱（<code>L10</code> 真机消融验证）</h3>
+<ul>
+<li><strong></strong><code>L10</code> 尖峰独奏型（<code>22.2x</code> 落差：<code>#1=41.69</code> vs <code>#32=1.88</code>）<strong>：</strong></li>
+<li>在 <code>《静夜思》举头</code> 中，<code>L10</code> 抽屉 <strong></strong><code>#4490</code>（<code>act=-36.5</code>，<code>仰</code>）<strong> 产生极强局部共振，将本层 </strong><code>FFN</code> 拉至 <code>56.14</code>（比百科句 <code>法国的首都是</code> 同层 <code>21.50</code> 翻倍不止），一口气把 <code>仰</code> 推到 <strong></strong><code>94.89%</code><strong>（熵跌至 </strong><code>0.45</code>）。</li>
+<li><strong>真机消融验证</strong>：在 <code>L10</code> 仅切除包含 <code>#4490</code> 在内的 <strong>前 4 个抽屉</strong>（<code>11,008</code> 中切 4 个），顶楼 <code>L36</code> 对 <strong></strong><code>「望」</code> 的概率从 <code>97.40%</code> 暴跌至 <code>52.16%</code><strong>（冒出 </strong><code>____ 14.95%</code>、<code>闻 2.94%</code>）——铁证表明 <code>L10</code> 不是噪声，而是提前将向量锚定到“抬头向上看”语义区的核心底座。</li>
+<li><strong>为何 </strong><code>L11</code> 立刻弹回高熵（<code>4.666</code>）？<strong> 实测残差总长从 </strong><code>L10</code> 的 <code>85.42</code> 缩回 <code>L11</code> 的 <code>84.20</code>（<code>仰</code> 跌回 <code>12.31%</code>），因为模型把过于偏向单字 <code>仰</code> 的向量拉回工作空间，叠加 <code>L13</code> 亮起的 <code>#8823 月亮</code>、<code>#5617 诗人</code> 等全诗线索，待 <code>L31～L33</code> 收口再聚回原文 <strong></strong><code>「望」（98.34%）</code><strong>。</strong></li>
+<li><strong></strong><code>L32</code> 集体大合唱型（<code>2.8x</code> 落差：<code>#1=17.45</code> vs <code>#32=6.24</code>）<strong>：成百上千个抽屉平稳合力推向 </strong><code>「望」</code>，因此单切 <code>L32</code> 前 4 个抽屉几乎切不动最终输出。</li>
+</ul>
+<hr/>
+<h2>三、顶层抑制神经元（语义清洗器）与生僻字投射之谜</h2>
+<p>在 <code>《静夜思》举头</code> 的 <code>L33</code> 中，最强抽屉 <strong></strong><code>#8253</code>（<code>score = -31.85</code>）<strong> 投影到词表却显示 </strong><code>狴 | 靰 | 筢</code><strong> 等毫不相干的生僻字。真机分别切除 </strong><code>L33</code> 与 <code>L36</code> 前 4 抽屉的结果揭示了真相：</p>
+<ul>
+<li><strong>切除 </strong><code>L33</code> 前 4 抽屉（<code>[8253, 10999, 8781, 8413]</code>）<strong>：顶楼 </strong><code>「望」</code> 从 <code>97.40%</code> 跌至 <strong></strong><code>89.29%</code><strong>，同时填空符 </strong><code>____</code> 从 <code>0.66%</code> 反弹至 <strong></strong><code>3.06%</code><strong>（含空格 </strong><code>4.6%</code>）——证明它们在实打实稳住 <code>「望」</code> 并压制 <code>____</code>！</li>
+<li><strong>切除 </strong><code>L36</code> 前 4 抽屉（<code>[6279, 5011, 6276, 10912]</code>）<strong>：顶楼 </strong><code>「望」</code> 从 <code>97.40%</code> 变为 <strong></strong><code>97.44%</code><strong>，纹丝不动。</strong></li>
+</ul>
+<p><strong>背后三层物理机制（学术界称这类神经元为“抑制神经元 / 熵调节神经元 Entropy Neurons”）</strong>：</p>
+<p>1. <strong>反方向抑制干扰项</strong>：高层很多神经元专责压低不想输出的词（如 <code>____</code>、标点、英文）；只把其正方向拿去照词表时，正端恰好擦过词表边缘无人问津的生僻字。</p>
+<p>2. <strong>大合唱抵消个体噪点</strong>：单个 <code>#8253</code> 携带的 <code>狴/靰</code> 偏僻分量，在与几百个合唱抽屉相加时互相抵消，留下的公共合力精准指向 <code>「望」</code> 并压死 <code>____</code>。</p>
+<p>3. <strong>顶楼清道夫</strong>：交叉熵训练目标死逼顶楼“答案逼近 100%、熵逼近 0”，迫使 <code>L33～L36</code> 演化出大批语义清洗器，扫清前 30 层推理留下的脚手架。</p>
+<hr/>
+<h2>四、句首锚点（Attention Sink）与单向因果锁死实证</h2>
+<p>1. <strong>无 </strong><code>&lt;BOS&gt;</code> 时，<code>#0</code> 成为绝对固定函数映射与 Attention Sink<strong>：</strong></p>
+<ul>
+<li><strong>验证破除</strong>：只要在前面加上 <code>静夜思：</code> 或一个左引号 <code>“</code>，<code>#1「床」</code> 立刻脱离锚点身份，在 L36 翻盘锁死 <strong></strong><code>「前」</code><strong>。</strong></li>
+</ul>
+<p>2. <strong>因果掩码永不在句号处清零，且前文严格锁定（Prefix Caching 实证）</strong>：</p>
+<ul>
+<li>在 <code>床前明月光，疑是地上霜。举头望明</code> 中，<code>#10「。」</code> 直接猜出下句开头 <code>举 (46.37%)</code>，<code>#11「举」</code> 从 L30 仍犹豫 <code>杯 (10.89%)</code> 到 L34 借前两句诗锁死 <code>头 (98.52%)</code>；仅在逗号/句号转折处因“继续背诗 vs 停下赏析”出现短暂分叉。</li>
+<li>往句子末尾追加 <code>这首诗的作者是</code> 后，前面 <code>#0</code>～<code>#10</code> 整整 11 列 36 层连小数点末位都<strong>分毫不差</strong>——这就是工程上 <strong>Prefix Caching（前缀 KV Cache 复用）</strong> 成立的直接实证。</li>
+</ul></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>
