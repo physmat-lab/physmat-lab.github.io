@@ -32,6 +32,7 @@
   sessionStorage.setItem('pml_utm_camp', utm.utm_campaign);
   window.pmlGetUtm = function(){ return utm; };
   window.pmlTrack = function(ev, meta){
+    if(location.hostname !== 'physmatlab.com') return;
     try{
       fetch('https://api.physmatlab.com/v1/track', {
         method: 'POST',
@@ -40,7 +41,6 @@
       }).catch(function(){});
     }catch(e){}
   };
-  window.pmlTrack('page_view');
 })();
 </script></head><body><div class='wrap'>
 <header><div class='topbar'>

@@ -41,9 +41,10 @@ h2 { font-size:1.28rem; font-weight:600; letter-spacing:-0.015em; color:var(--in
 .verify-out { margin-top:1rem; padding:0.9rem 1rem; border-radius:8px; background:#0D0D12; border:1px solid var(--border); font-family:Consolas,monospace; font-size:0.88rem; white-space:pre-wrap; display:none; }
 .sandbox-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem; margin:1.1rem 0 2.2rem; }
 .sb-area { width:100%; margin-top:0.75rem; background:#07070A; color:#E4E4E7; border:1px solid var(--border); border-radius:8px; padding:0.65rem 0.8rem; font-family:Consolas,monospace; font-size:0.82rem; resize:vertical; }
-.sb-out { margin-top:0.8rem; display:none; font-size:0.82rem; color:#34D399; }
+.sb-out { margin-top:0.8rem; display:none; font-size:0.82rem; color:#34D399; white-space:pre-wrap; word-break:break-word; }
 .btn-gold { background:var(--accent); color:#09090B; border:none; border-radius:8px; padding:0.55rem 1.05rem; font-weight:700; cursor:pointer; font-size:0.86rem; display:inline-block; }
 .btn-gold:hover { opacity:0.9; text-decoration:none; }
+input[type="file"]::file-selector-button { background:var(--panel-2); color:var(--accent); border:1px solid var(--border-hi); border-radius:6px; padding:0.4rem 0.8rem; margin-right:0.8rem; font-weight:600; cursor:pointer; }
 .video-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:1.1rem; margin:1.1rem 0 1.8rem; }
 .vid-card { background:var(--panel); border:1px solid var(--border-hi); border-radius:14px; overflow:hidden; }
 .vid-card video { width:100%; display:block; background:#050507; }

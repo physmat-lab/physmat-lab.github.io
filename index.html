@@ -29,6 +29,7 @@
   sessionStorage.setItem('pml_utm_camp', utm.utm_campaign);
   window.pmlGetUtm = function(){ return utm; };
   window.pmlTrack = function(ev, meta){
+    if(location.hostname !== 'physmatlab.com') return;
     try{
       fetch('https://api.physmatlab.com/v1/track', {
         method: 'POST',
@@ -37,7 +38,6 @@
       }).catch(function(){});
     }catch(e){}
   };
-  window.pmlTrack('page_view');
 })();
 </script></head><body><div class='wrap'><header><div class='topbar'><div><div class='brand'>PhysMat Lab</div><div class='tag'>0 KB LUT Optics · GPU Roofline · White-Box LLM Probes · Deterministic AI Dev Tools</div></div><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()'>中文</button></div><nav class='nav'><a href='#hero-visuals'><span class='i18n-en'>4K Benchmarks</span><span class='i18n-zh'>4K 实测战绩</span></a><a href='#live-sandbox'><span class='i18n-en'>Live Sandbox</span><span class='i18n-zh'>在线沙盒</span></a><a href='#probes'><span class='i18n-en'>Open-Source</span><span class='i18n-zh'>开源矩阵</span></a><a href='#commercial'><span class='i18n-en'>Commercial</span><span class='i18n-zh'>商业自动化服务</span></a><a href='portal.html'><span class='i18n-en'>4K Portal</span><span class='i18n-zh'>4K 自助上传</span></a><a href='enterprise.html'><span class='i18n-en'>Enterprise B2B</span><span class='i18n-zh'>企业与大厂授权</span></a><a href='verify.html'><span class='i18n-en'>Verify License</span><span class='i18n-zh'>授权验真</span></a><a href='https://github.com/physmat-lab' target='_blank'>GitHub</a><a href='rss.xml'>RSS</a></nav></header><section class='hero-kpis'><div class='kpi'><div class='num'>9.39×</div><div class='lbl'><span class='i18n-en'>Equal-RMSE Speedup in Official PBRT-v4 (0 KB LUT)</span><span class='i18n-zh'>官方 PBRT-v4 等 RMSE 加速比（0 KB 查表）</span></div></div><div class='kpi'><div class='num'>1.42×–1.46×</div><div class='lbl'><span class='i18n-en'>Blender Cycles monster on RTX 4090 Laptop</span><span class='i18n-zh'>官方 Blender Cycles 单卡 4090 实测提速</span></div></div><div class='kpi'><div class='num'>6 / 6 CI</div><div class='lbl'><span class='i18n-en'>MIT / Dual-Licensed Public Repos Verified</span><span class='i18n-zh'>公开研究仓库全绿云端自动验收</span></div></div><div class='kpi'><div class='num'>100% Free</div><div class='lbl'><span class='i18n-en'>15 White-Box LLM Empirical Notes Open</span><span class='i18n-zh'>全 15 篇大模型白盒实证免费开放</span></div></div></section><section id='hero-visuals'><h2><span class='i18n-en'>4K Real-Time Loops & Publication Comparisons</span><span class='i18n-zh'>4K 实拍动态预览与期刊级实测对比</span></h2><div class='video-grid'><div class='vid-card'><video autoplay loop muted playsinline preload='metadata' poster='assets/siggraph_dragon_pbrt4.jpg'><source src='assets/preview_sssdragon_pbrt4.mp4' type='video/mp4'/></video><div class='vid-cap'><strong>PBRT-v4 C++20 Head-to-Head</strong> · <span class='i18n-en'>0 KB 4D Analytic vs VolPath Random Walk (9.39× equal-RMSE, NVIDIA FLIP verified).</span><span class='i18n-zh'>同时间 5 秒实拍对决：0 KB 解析核等画质提速 9.39×（NVIDIA FLIP 验证）。</span></div></div><div class='vid-card'><video autoplay loop muted playsinline preload='metadata' poster='assets/blender_monster_4d.jpg'><source src='assets/preview_monster_cycles_4d.mp4' type='video/mp4'/></video><div class='vid-cap'><strong>Blender Cycles 256-spp CUDA</strong> · <span class='i18n-en'>Single RTX 4090 Laptop: 12.52s -> 8.80s (1.42×–1.46×, zero LUT VRAM).</span><span class='i18n-zh'>单卡笔记本 4090 官方基准提速 1.42×–1.46×，0 KB LUT 零噪点。</span></div></div></div><div class='chart-row'><img src='assets/siggraph_dragon_pbrt4.jpg' alt='Official PBRT-v4 0 KB 4D Analytic vs VolPath Benchmark'/><img src='assets/blender_monster_4d.jpg' alt='Official Blender Cycles 0 KB 4D Analytic Benchmark'/><img src='assets/sink_xray_demo.png' alt='Attention Sink Dual-Tower X-Ray'/><img src='assets/roofline_real.png' alt='Empirical GPU Roofline'/><img src='assets/aesthetic_pareto.png' alt='Aesthetic & Perceptual Compression Pareto'/></div></section>
 <section id='live-sandbox'>
@@ -99,10 +99,13 @@ function runErrSlimDemo(){
   var raw = document.getElementById('sb-err-in').value || '';
   var lines = raw.split('\n');
   var kept = [];
+  var skipNext = false;
   for(var i=0;i<lines.length;i++){
     var l = lines[i].trim();
     if(!l) continue;
-    if(l.indexOf('/vendor/') !== -1 || l.indexOf('site-packages') !== -1) continue;
+    if(l.indexOf('/vendor/') !== -1 || l.indexOf('site-packages') !== -1){ skipNext = true; continue; }
+    if(skipNext && lines[i].startsWith('  ')){ skipNext = false; continue; }
+    skipNext = false;
     var folded = l.split('std::basic_string<char, std::char_traits<char>, std::allocator<char>>').join('std::string');
     kept.push(folded);
   }
