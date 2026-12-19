@@ -1,4 +1,4 @@
-<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>06｜MoE（混合专家）架构与工程选型 — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>06｜MoE（混合专家）架构与工程选型</h1>
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>06｜MoE（混合专家）架构与工程选型 — MoFan</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>MoFan</a></div><div class='tag'>0 KB LUT Optics · GPU Roofline · White-Box LLM Probes · Deterministic Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>06｜MoE（混合专家）架构与工程选型</h1>
 <hr/>
 <h2>一、Sparse MoE 核心思想：解耦“脑容量”与“单次算力”</h2>
 <p>传统稠密模型（Dense）的 FFN（如 14,336 个抽屉）每次算 1 个词全都要乘一遍，哪怕 99% 抽屉算出来是 <code>0</code> 也白白耗算力。<strong>Sparse MoE（如 Qwen3-MoE、DeepSeek-V3/R1）</strong> 把一个巨型 FFN 切分为比如 <strong>64 个或 128 个微型 FFN（专家 Expert）</strong>——每个专家内部仍是完整的 $W_{gate}^{(e)}, W_{up}^{(e)}, W_{down}^{(e)}$ 三件套，只是尺寸变小（如每个专家 512 个抽屉）。</p>
@@ -45,4 +45,4 @@
 <li><strong>MoE 省的是计算量（FLOPs），但显存占用（VRAM）一分钱没少花</strong>：<code>30B-A3B</code> 仍需把全部 30B 权重塞进显存（BF16 占 60GB，4-bit 也要 18GB+），且本地低并发（<code>batch_size = 1</code>）时吐字速度卡在<strong>显存带宽</strong>而非算力，MoE 东跳西跳读权重碎片的优势只有在高并发时才体现。</li>
 <li><strong>小规模后训练（SFT / RLVR）稳定性</strong>：<code>10B</code> 以下切分专家会导致单专家发育不全；且在垂直小数据集上做 LoRA SFT + GRPO 微调时，Dense 模型梯度极其稳健，而 MoE 极易发生<strong>路由坍缩（Router Collapse）</strong>——路由器偷懒把所有任务全塞给 2 个专家，其余 62 个废掉导致灾难性遗忘。</li>
 <li><strong>工程铁律</strong>：<code>10B</code> 以下小模型（如 <code>Qwen3.5-4B / 9B</code>）一律用 <strong>Dense</strong>；<code>30B</code> 到万亿级云端基座才上 <strong>MoE</strong>。</li>
-</ul></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>
+</ul></article><footer>© 2026 MoFan · Contact: fanmo2004@outlook.com</footer></div></body></html>

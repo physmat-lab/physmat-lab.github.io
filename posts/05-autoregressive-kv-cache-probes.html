@@ -1,4 +1,4 @@
-<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>05｜自回归推理、KV Cache 与白盒探针 — SiliconProbe Lab</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>SiliconProbe Lab</a></div><div class='tag'>GPU Roofline · White-Box LLM Mechanistic Probes · Low-Overhead Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>05｜自回归推理、KV Cache 与白盒探针</h1>
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>05｜自回归推理、KV Cache 与白盒探针 — MoFan</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>MoFan</a></div><div class='tag'>0 KB LUT Optics · GPU Roofline · White-Box LLM Probes · Deterministic Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>05｜自回归推理、KV Cache 与白盒探针</h1>
 <hr/>
 <h2>一、单层 5 步固定流水线（第 1 层到第 32 层通用）</h2>
 <p>1. <strong>领进门向量</strong>：每个词带着当前 <code>1 × 4096</code> 向量 $X$ 进入本层。</p>
@@ -46,4 +46,4 @@
 <li><strong>浅层砍头（如第 1–2 层拼字头）</strong>：<strong>全盘雪崩</strong>（级联效应，下游 30 层全基于乱码推理）；</li>
 <li><strong>深层砍头（如第 20–30 层）</strong>：砍掉<strong>高专职头</strong>（如 Induction Head 归纳头 / Retrieval Head 检索头）会立刻丧失格式模仿或大海捞针能力，但日常闲聊正常；砍掉<strong>冗余协作头</strong>（叠加态 Superposition 备份）仅准确率微降（如 92% $\rightarrow$ 87%）。</li>
 </ul>
-<p>3. <strong>Activation Patching（激活嫁接 / 替换）</strong>：运行句子 A 时把第 10 层位置 7 的 4096D 数字强行复制替换进句子 B 对应位置，观察句子 B 是否立刻改口续写句子 A 的下文，以此锁定因果信息流。</p></article><footer>© 2026 SiliconProbe Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>
+<p>3. <strong>Activation Patching（激活嫁接 / 替换）</strong>：运行句子 A 时把第 10 层位置 7 的 4096D 数字强行复制替换进句子 B 对应位置，观察句子 B 是否立刻改口续写句子 A 的下文，以此锁定因果信息流。</p></article><footer>© 2026 MoFan · Contact: fanmo2004@outlook.com</footer></div></body></html>
