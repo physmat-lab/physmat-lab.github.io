@@ -1,0 +1,19 @@
+<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>License &amp; Voucher Verification — MoFan · PhysMat Lab</title><link rel='stylesheet' href='style.css'/><script>
+(function(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = localStorage.getItem('pml_lang');
+  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : 'en');
+  document.documentElement.setAttribute('data-lang', lang);
+  window.togglePmlLang = function(){
+    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    document.documentElement.setAttribute('data-lang', cur);
+    localStorage.setItem('pml_lang', cur);
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
+  });
+})();
+</script></head><body><div class='wrap'><header><div class='topbar'><div class='brand'><a href='index.html'>MoFan · PhysMat Lab</a></div><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()'>中文</button></div><div class='tag'>Public Read-Only Verification Portal · Zero PII Exposed</div><nav class='nav'><a href='index.html'>Home</a><a href='terms.html'>Terms &amp; Refund</a></nav></header><div class='verify-box'><h1 style='margin:0 0 0.5rem;font-size:1.5rem'><span class='i18n-en'>Verify Commercial License or Credit Voucher</span><span class='i18n-zh'>商业授权书 / 4K 渲染额度防伪验真</span></h1><p style='color:var(--muted);margin:0'><span class='i18n-en'>Enter your PML-LIC / PML-CRD / PML-SPR verification ID to check live ledger status (valid, remaining credits, or revoked).</span><span class='i18n-zh'>输入您的防伪编号（如 PML-LIC-2026-XXXXXXXXXXXX）即可在线查询有效状态、剩余额度或吊销记录（绝不暴露买家隐私）。</span></p><form class='verify-form' onsubmit='return runVerify(event)'><input id='code-in' placeholder='PML-LIC-2026-A1B2C3D4E5F6' autocomplete='off' required/><button type='submit'><span class='i18n-en'>Verify Now</span><span class='i18n-zh'>立即核验</span></button></form><div id='verify-out' class='verify-out'></div></div><script>async function runVerify(ev){ev.preventDefault();var code=document.getElementById('code-in').value.trim().toUpperCase();var out=document.getElementById('verify-out');out.style.display='block';var parts=code.split('-');if(parts.length!==4||parts[0]!=='PML'||parts[3].length!==12){out.textContent='INVALID FORMAT: Expected PML-<LIC|CRD|SPR>-<YEAR>-<12-HEX>';return false;}out.textContent='Querying ledger at https://api.physmatlab.com/v1/verify ...';try{var r=await fetch('https://api.physmatlab.com/v1/verify?code='+encodeURIComponent(code));var d=await r.json();out.textContent=JSON.stringify(d,null,2);}catch(e){out.textContent='Format valid ('+code+'). Live cloud ledger endpoint is activating; for instant manual confirmation email fanmo2004@outlook.com.';}return false;}</script><footer>© 2026 MoFan · PhysMat Lab · <a href='index.html'>Back to Home</a> · Support: <a href='mailto:fanmo2004@outlook.com'>fanmo2004@outlook.com</a></footer></div></body></html>

@@ -1,4 +1,4 @@
-<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>01｜分词器（Tokenizer）与 UTF-8 字节底线 — MoFan</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>MoFan</a></div><div class='tag'>0 KB LUT Optics · GPU Roofline · White-Box LLM Probes · Deterministic Dev Tools</div><nav class='nav'><a href='../index.html'>首页</a><a href='../rss.xml'>RSS 订阅</a></nav></header><article><h1>01｜分词器（Tokenizer）与 UTF-8 字节底线</h1>
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>01｜分词器（Tokenizer）与 UTF-8 字节底线 — MoFan</title><link rel='stylesheet' href='../style.css'/></head><body><div class='wrap'><header><div class='brand'><a href='../index.html'>MoFan · PhysMat Lab</a></div><div class='tag'>0 KB LUT Optics · GPU Roofline · White-Box LLM Probes · Deterministic Dev Tools</div><nav class='nav'><a href='../index.html'>Home / 首页</a><a href='../verify.html'>Verify</a><a href='../rss.xml'>RSS</a></nav></header><article><h1>01｜分词器（Tokenizer）与 UTF-8 字节底线</h1>
 <hr/>
 <h2>一、原始字节（<code>0</code>～<code>255</code>）与视觉分色</h2>
 <ul>
@@ -59,4 +59,4 @@
 <li><strong>核心定位与评测指标</strong>：</li>
 <li>Tokenizer 是 100% 无损的“物流打包员”（如 <code>&quot;T恤&quot;</code> 拆成 <code>[&quot;T&quot;, &quot;恤&quot;]</code> 不丢信息），唯一底线是不破坏底层结构（数字位值、代码缩进），在“高压缩率”和“结构不破坏”间找平衡。</li>
 <li><strong>词元生育率（Tokens per Word）</strong>：英文等空格语言统一以空格分词数（<code>text.split()</code>）为分母，GPT-4 跑英文维基百科稳定在 <strong></strong><code>1.25</code>～<code>1.33</code> Tokens/Word<strong>。</strong></li>
-</ul></article><footer>© 2026 MoFan · Contact: fanmo2004@outlook.com</footer></div></body></html>
+</ul></article><footer>© 2026 MoFan · PhysMat Lab · Contact: fanmo2004@outlook.com</footer></div></body></html>

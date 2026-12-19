@@ -1,4 +1,4 @@
-name: Deploy Static Site & RSS
+name: Deploy Static Site & Hygiene Gate
 on:
   push:
     branches: [main]
@@ -8,7 +8,36 @@ permissions:
   pages: write
   id-token: write
 jobs:
+  hygiene_gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static Site Integrity & Path Hygiene Check
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          required = ('index.html', 'verify.html', 'terms.html', 'CNAME', 'rss.xml', 'style.css')
+          missing = [r for r in required if not Path(r).is_file() or Path(r).stat().st_size == 0]
+          if missing:
+            raise SystemExit('MISSING_REQUIRED_FILES: ' + ', '.join(missing))
+          bad_uri = 'file' + ':///'
+          bad_win = 'c:' + '\\users\\'
+          bad_pem = '-----begin ' + 'private key-----'
+          exts = {'.html', '.css', '.js', '.xml', '.json', '.md', '.txt'}
+          hits = []
+          for p in Path('.').rglob('*'):
+            if '.git' in p.parts or '.github' in p.parts or not p.is_file() or p.suffix.lower() not in exts:
+              continue
+            low = p.read_text(encoding='utf-8', errors='ignore').lower()
+            for marker in (bad_uri, bad_win, bad_pem):
+              if marker in low:
+                hits.append(f'{p}:{marker}')
+          if hits:
+            raise SystemExit('HYGIENE_GATE_BLOCKED: ' + ', '.join(hits[:10]))
+          print('HYGIENE_GATE_PASS: all required files valid, 0 path/key leaks')
+          EOF
   deploy:
+    needs: hygiene_gate
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
