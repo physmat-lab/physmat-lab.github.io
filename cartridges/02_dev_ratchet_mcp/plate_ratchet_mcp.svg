@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070a10"/><stop offset="100%" stop-color="#0d1522"/>
+    </linearGradient>
+    <linearGradient id="cy2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4fd1c5"/><stop offset="100%" stop-color="#e5c185"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg2)"/>
+  <g opacity="0.16" stroke="#4fd1c5" stroke-width="1">
+    <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M128 0V360M256 0V360M384 0V360M512 0V360"/>
+  </g>
+  <rect x="34" y="34" width="250" height="292" rx="14" fill="#0b1019" stroke="#233044"/>
+  <text x="52" y="64" fill="#8b9bb4" font-family="Consolas,monospace" font-size="11">RAW TRACEBACK · 142 LINES</text>
+  <g opacity="0.45" fill="#64748b">
+    <rect x="52" y="80" width="204" height="8" rx="4"/>
+    <rect x="52" y="96" width="186" height="8" rx="4"/>
+    <rect x="52" y="112" width="212" height="8" rx="4"/>
+    <rect x="52" y="128" width="174" height="8" rx="4"/>
+    <rect x="52" y="144" width="198" height="8" rx="4"/>
+    <rect x="52" y="160" width="166" height="8" rx="4"/>
+  </g>
+  <rect x="52" y="182" width="214" height="28" rx="6" fill="rgba(229,193,133,0.16)" stroke="#e5c185"/>
+  <text x="62" y="200" fill="#f3d9a8" font-family="Consolas,monospace" font-size="11">src/train.py:88 RuntimeError</text>
+  <g opacity="0.35" fill="#f87171">
+    <rect x="52" y="226" width="214" height="26" rx="6" stroke="#f87171" fill="rgba(248,113,113,0.12)"/>
+  </g>
+  <text x="62" y="243" fill="#fca5a5" font-family="Consolas,monospace" font-size="11">BLOCKED: assert True / bare except</text>
+  <text x="52" y="302" fill="#64748b" font-family="Consolas,monospace" font-size="10">0 REGEX BACKTRACKING · O(N)</text>
+  <path d="M294 180H350" stroke="url(#cy2)" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="354,180 342,172 342,188" fill="#e5c185"/>
+  <rect x="364" y="64" width="242" height="232" rx="16" fill="#0c131d" stroke="#4fd1c5" stroke-opacity="0.6"/>
+  <text x="384" y="96" fill="#4fd1c5" font-family="Consolas,monospace" font-size="11">RATCHETGUARD MCP · PASS</text>
+  <text x="384" y="156" fill="#eef2f7" font-family="Segoe UI,sans-serif" font-size="46" font-weight="700">-91.4%</text>
+  <text x="384" y="182" fill="#9fb0c7" font-family="Consolas,monospace" font-size="12">TOKENS SAVED · 100% RECALL</text>
+  <rect x="384" y="206" width="202" height="10" rx="5" fill="#182334"/>
+  <rect x="384" y="206" width="184" height="10" rx="5" fill="url(#cy2)"/>
+  <text x="384" y="248" fill="#e5c185" font-family="Consolas,monospace" font-size="11">LATENCY &lt; 1.5 ms · 12-TOOL MCP</text>
+  <text x="384" y="272" fill="#8b9bb4" font-family="Consolas,monospace" font-size="10">ai-err-slim-v1 ⊕ code-ratchet-v1</text>
+</svg>

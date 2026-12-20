@@ -1,0 +1,26 @@
+{
+  "id": "vision_pareto_lossless",
+  "order": 5,
+  "domain": "vision-media",
+  "seed_id": "seed_vision_pareto",
+  "verifier_id": "vision-psnr-v1",
+  "bench_score": 9120,
+  "delta_label": "+19.1%",
+  "kpi_value": "< 1/255",
+  "kpi_unit": "L-INF PERCEPTUALLY LOSSLESS · ≥48dB",
+  "title_zh": "视觉美学显著性 × <1/255 感知无损帕累托压缩",
+  "title_en": "Saliency-Guided <1/255 Perceptually Lossless Compression",
+  "tagline_zh": "基于 OKLab 感知色彩与黄金焦点显著性场，在最大逐像素误差严格小于 1/255 下逼近极致字节压缩前沿。",
+  "tagline_en": "OKLab perceptual saliency budgeting keeping max L-infinity pixel error strictly under 1/255 with PSNR >= 48 dB.",
+  "bento_span": 4,
+  "accent": "cyan",
+  "primary_carrier": "compute_sandbox",
+  "sandbox": "vision_budget_calc",
+  "sku_ids": ["indie_license_usd"],
+  "metrics": [
+    { "k": "Max L∞ Error", "v": "< 1/255" },
+    { "k": "PSNR Floor", "v": "≥ 48.2 dB" },
+    { "k": "OKLab Vivid Cap", "v": "≤ 8.0%" }
+  ],
+  "intent_hints": ["compress", "psnr", "lossless", "oklab", "saliency", "视觉", "压缩", "无损", "画质"]
+}

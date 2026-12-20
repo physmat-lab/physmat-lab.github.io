@@ -1,0 +1,27 @@
+{
+  "id": "sci_symplectic_sim",
+  "order": 8,
+  "domain": "sci-sim",
+  "seed_id": "seed_sci_symplectic",
+  "verifier_id": "energy-drift-v1",
+  "bench_score": 9400,
+  "delta_label": "+19.8%",
+  "kpi_value": "< 1e-6",
+  "kpi_unit": "SYMPLECTIC ENERGY DRIFT (CFL STABLE)",
+  "title_zh": "辛哈密顿守恒波动流形与物理方程实时求解",
+  "title_en": "Symplectic Hamiltonian Wave Manifold & Conservative ODE",
+  "tagline_zh": "经典辛几何（Störmer-Verlet）守恒积分 × 二阶解析动力学内核：全站 UI 交互与 3D 液态铬波均由同一套守恒力学方程实时算出。",
+  "tagline_en": "Conservative Störmer-Verlet symplectic & 2nd-order dynamics driving both the 3D liquid-chrome wave manifold and every UI transition.",
+  "bento_span": 4,
+  "accent": "gold",
+  "primary_carrier": "optics_3d",
+  "optics_shape": 2,
+  "sandbox": "symplectic_live_lab",
+  "sku_ids": ["opt_sprint_usd", "gpu_audit_5d_usd"],
+  "metrics": [
+    { "k": "Energy Drift ΔH/H₀", "v": "< 1e-6" },
+    { "k": "Spring Damping ζ", "v": "0.72–0.85" },
+    { "k": "Frame Stability", "v": "60/120/144Hz" }
+  ],
+  "intent_hints": ["ode", "pde", "symplectic", "hamiltonian", "physics", "wave", "物理", "守恒", "方程", "力学", "仿真"]
+}

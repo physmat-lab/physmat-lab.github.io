@@ -1,0 +1,26 @@
+{
+  "id": "llm_whitebox_lab",
+  "order": 4,
+  "domain": "llm-eval",
+  "seed_id": "seed_llm_sink_audit",
+  "verifier_id": "llm-faithfulness-v1",
+  "bench_score": 9190,
+  "delta_label": "+19.8%",
+  "kpi_value": "576 Heads",
+  "kpi_unit": "EMPIRICAL WHITE-BOX X-RAY",
+  "title_zh": "大模型白盒脑外科 15 讲 × 注意力汇点 X 光探针",
+  "title_en": "White-Box LLM Brain Surgery × Attention Sink X-Ray",
+  "tagline_zh": "从 L3 建桶 / L31 拆弹、水螅备份效应到 576 注意力头自动化体检，提供高清暗房图集与可一键复现的 MIT 探针工程包。",
+  "tagline_en": "15 empirical open-weight Transformer dissections covering attention sinks, Hydra backup & 576-head profiling.",
+  "bento_span": 4,
+  "accent": "cyan",
+  "primary_carrier": "compute_sandbox",
+  "sandbox": "llm_sink_xray",
+  "sku_ids": ["playbook_usd"],
+  "metrics": [
+    { "k": "Empirical Lessons", "v": "15 Full" },
+    { "k": "Profiled Heads", "v": "576" },
+    { "k": "MIT Probe Scripts", "v": "5 Kits" }
+  ],
+  "intent_hints": ["llm", "transformer", "sink", "attention", "hydra", "hallucination", "大模型", "白盒", "注意力", "幻觉"]
+}

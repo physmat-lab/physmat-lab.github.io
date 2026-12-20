@@ -1,0 +1,25 @@
+{
+  "id": "data_schema_hygiene",
+  "order": 6,
+  "domain": "data-doc",
+  "seed_id": "seed_data_hygiene",
+  "verifier_id": "schema-clean-v1",
+  "bench_score": 9340,
+  "delta_label": "+20.5%",
+  "kpi_value": "0 Rows Lost",
+  "kpi_unit": "DETERMINISTIC CANONICAL JSON/ETL",
+  "title_zh": "零丢行确定性 Schema 对齐与规范化清洗核",
+  "title_en": "Zero-Drop Deterministic Schema & Canonical JSON Hygiene",
+  "tagline_zh": "在浏览器 0 上传现场规范化杂乱 JSON、键序对齐与重复行审计，确保进入向量库与账本前 100% 结构合规。",
+  "tagline_en": "Client-side canonical key sorting, deduplication & schema compliance with zero dropped valid rows.",
+  "bento_span": 4,
+  "accent": "cyan",
+  "primary_carrier": "compute_sandbox",
+  "sandbox": "json_hygiene_live",
+  "sku_ids": ["ratchet_pro_monthly_usd"],
+  "metrics": [
+    { "k": "Valid Row Drop", "v": "0.0%" },
+    { "k": "Canonical Sort", "v": "SHA-256 Stable" }
+  ],
+  "intent_hints": ["json", "csv", "schema", "etl", "clean", "清洗", "数据", "表格", "去重"]
+}

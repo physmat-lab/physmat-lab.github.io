@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>3D 物理材质实验室与 4K 导出 · PhysMat Lab</title>
+  <meta name="description" content="Three.js WebGL2 实时折射材质实验室 × 本地零上传 5 通道提取与真 4K 跨引擎生产包导出。"/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/wasm/wish_physics3d.wasm" as="fetch" crossorigin="anonymous"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <script defer src="assets/vendor/wish_3d_vendor.min.js"></script>
+  <script defer src="assets/wish_physics_os.js"></script>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/wish_optics_core.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/wish_os_runtime.js"></script>
+</head>
+<body data-page="studio">
+<div id="os-nav-slot"></div>
+<main class="page-pad">
+<section class="container section-tight">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px">
+    <div><div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-orbit"/></svg><span>THREE.JS PBR STUDIO · <span id="wasm-phys-badge">WASM32</span></span></div><h1 class="h2">全 3D 实时物理光学实验室</h1></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" id="st-dl-1k" class="btn btn-secondary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"/></svg><span>免费 1K 预览包</span></button>
+      <button type="button" id="st-dl-4k" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-sparkles"/></svg><span>导出真 4K 生产包</span></button>
+    </div>
+  </div>
+  <div style="position:relative;height:clamp(380px,52vh,520px);border:1px solid var(--hairline);background:radial-gradient(60% 60% at 50% 50%, rgba(16,185,129,0.12), #030305 74%);overflow:hidden">
+    <canvas id="hero-3d-canvas" class="hero-canvas"></canvas>
+    <div class="shape-rail" style="position:absolute;right:16px;bottom:16px;z-index:6">
+      <button type="button" class="shape-btn" data-shape="0">翡翠结</button>
+      <button type="button" class="shape-btn" data-shape="1">棱晶</button>
+      <button type="button" class="shape-btn" data-shape="2">环面</button>
+      <button type="button" class="shape-btn is-on" data-shape="3">标定球</button>
+    </div>
+  </div>
+  <div class="hairline-grid-2" style="margin-top:28px">
+    <div class="hcell">
+      <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-sliders-horizontal"/></svg><span>WASM32 物理折射与透射参数</span></span>
+      <div><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px"><span>折射率 IOR</span><strong id="st-ior-v" class="mono">1.66</strong></div><input id="st-ior" class="os-slider" type="range" min="1.33" max="2.42" step="0.01" value="1.66"/></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px"><span>4D 次表面透射 SSS</span><strong id="st-sss-v" class="mono">0.88</strong></div><input id="st-sss" class="os-slider" type="range" min="0.10" max="0.98" step="0.01" value="0.88"/></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px"><span>GGX 微表面粗糙度</span><strong id="st-rgh-v" class="mono">0.08</strong></div><input id="st-rgh" class="os-slider" type="range" min="0.02" max="0.85" step="0.01" value="0.08"/></div>
+      <div id="st-calc-out" class="os-code" style="padding:11px 14px">450nm 折射率计算中…</div>
+    </div>
+    <div class="hcell">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-upload"/></svg><span>本地零上传五通道提取</span></span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><label class="btn btn-primary btn-sm" style="cursor:pointer"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-upload"/></svg><span>选图贴装</span><input id="st-file" type="file" accept="image/*" style="display:none"/></label><button type="button" class="btn btn-ghost btn-sm" data-sample="jade">翡翠</button><button type="button" class="btn btn-ghost btn-sm" data-sample="marble">大理石</button><button type="button" class="btn btn-ghost btn-sm" data-sample="amber">琥珀</button></div>
+      </div>
+      <div id="st-extract-stat" class="mono" style="font-size:.76rem;color:var(--cyan)">点击样片或上传照片，即时贴装至上方 Three.js 物理材质球</div>
+      <div id="st-ch-grid" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px"></div>
+    </div>
+  </div>
+</section>
+</main>
+<div id="os-footer-slot"></div>
+</body>
+</html>

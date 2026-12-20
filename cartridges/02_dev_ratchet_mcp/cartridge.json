@@ -1,0 +1,27 @@
+{
+  "id": "dev_ratchet_mcp",
+  "order": 2,
+  "domain": "dev-ops",
+  "seed_id": "seed_dev_err_slim",
+  "verifier_id": "ai-err-slim-v1",
+  "bench_score": 9310,
+  "delta_label": "+19.2%",
+  "kpi_value": "-91.4%",
+  "kpi_unit": "TOKENS · 100% ROOT-CAUSE RECALL",
+  "title_zh": "AI 编程防作弊棘轮 × 报错栈 91% 无损压缩",
+  "title_en": "AI Code RatchetGuard × 91% Lossless Traceback Compression",
+  "tagline_zh": "直连 Cursor / Claude Code 远程 /mcp 网关：零正则剥离冗余调用帧，实时拦截 AI 偷写的 assert True 假测试与静默吞错。",
+  "tagline_en": "Hosted remote /mcp gateway for Cursor & Claude Code: deterministic zero-regex stack pruning and AST fake-test blocking.",
+  "bento_span": 5,
+  "accent": "cyan",
+  "primary_carrier": "compute_sandbox",
+  "sandbox": "traceback_and_ratchet",
+  "sku_ids": ["ratchet_pro_monthly_usd"],
+  "metrics": [
+    { "k": "Token Reduction", "v": "-91.4%" },
+    { "k": "Critical Span Recall", "v": "100%" },
+    { "k": "Regex Backtracking", "v": "0" },
+    { "k": "Latency", "v": "< 1.5 ms" }
+  ],
+  "intent_hints": ["error", "traceback", "pytest", "rust", "cursor", "claude", "mcp", "报错", "日志", "测试", "代码", "压缩"]
+}

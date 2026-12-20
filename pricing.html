@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>商业方案与 GPU 算力 ROI · PhysMat Lab</title>
+  <meta name="description" content="7 款透明 SKU 双币种 0 秒履约、GPU 集群屋顶线 ROI 计算器与企业双向 NDA。"/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/wasm/wish_physics3d.wasm" as="fetch" crossorigin="anonymous"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <script defer src="assets/wish_physics_os.js"></script>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/wish_os_runtime.js"></script>
+</head>
+<body data-page="pricing">
+<div id="os-nav-slot"></div>
+<main class="page-pad">
+<section class="container section-tight">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px">
+    <div><div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-credit-card"/></svg><span>7 LIVE SKUS · 14-DAY REFUND</span></div><h1 class="h2">商业方案与即刻履约</h1></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <div class="seg"><button type="button" class="seg-btn is-active" data-cur-switch="CNY">CNY · 爱发电</button><button type="button" class="seg-btn" data-cur-switch="USD">USD · Creem</button></div>
+      <a class="btn btn-secondary btn-sm" href="success.html"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-key-round"/></svg><span>凭码激活</span></a>
+    </div>
+  </div>
+  <div class="seg" style="margin-bottom:24px"><button type="button" class="seg-btn is-active" data-cat="all">全部 7 款</button><button type="button" class="seg-btn" data-cat="optics">3D 光学与 4K</button><button type="button" class="seg-btn" data-cat="dev">AI 工程与白盒</button><button type="button" class="seg-btn" data-cat="enterprise">企业加速与审计</button></div>
+  <div id="pr-sku-grid" class="hairline-grid-3"></div>
+</section>
+<section id="sec-roi" class="container section-tight">
+  <div class="hairline-grid-2">
+    <div class="hcell">
+      <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-gauge"/></svg><span>GPU ROOFLINE ROI</span></span>
+      <h2 class="h3" style="font-size:1.35rem">测算你的 GPU 集群每月闲置算力成本</h2>
+      <div class="seg"><button type="button" class="seg-btn is-active" data-gpu="h100-sxm">H100</button><button type="button" class="seg-btn" data-gpu="b200">B200</button><button type="button" class="seg-btn" data-gpu="a100-80g">A100</button><button type="button" class="seg-btn" data-gpu="rtx-4090">4090</button></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px"><span>集群活跃卡数</span><strong id="roi-cv" class="mono">16 GPUs</strong></div><input id="roi-c" class="os-slider" type="range" min="1" max="128" value="16"/></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px"><span>当前显存带宽利用率</span><strong id="roi-uv" class="mono">24%</strong></div><input id="roi-u" class="os-slider" type="range" min="8" max="62" value="24"/></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)"><div><div class="mono" style="font-size:.68rem;color:var(--gold)">每月估算浪费</div><div id="roi-m" class="sku-price" style="font-size:1.65rem;color:var(--gold-hi);margin-top:4px">$24,259</div></div><div><div class="mono" style="font-size:.68rem;color:var(--cyan)">年化可回收</div><div id="roi-y" class="sku-price" style="font-size:1.65rem;color:var(--cyan);margin-top:4px">$291,108</div></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn btn-primary btn-sm" style="flex:1" data-open-checkout="gpu_audit_5d_usd">预定 5 天深度审计 ($3,500)</button><button type="button" class="btn btn-secondary btn-sm" data-open-checkout="opt_sprint_usd">1 周冲刺 ($1,500)</button></div>
+    </div>
+    <form id="nda-form" class="hcell">
+      <span id="sec-nda" class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-lock"/></svg><span>B2B ENTERPRISE · MUTUAL NDA</span></span>
+      <h2 class="h3" style="font-size:1.35rem">企业级引擎授权与定制优化</h2>
+      <input id="nda-email" class="field" type="email" required placeholder="工作邮箱 (name@company.com)"/>
+      <input id="nda-comp" class="field" type="text" required placeholder="公司或工作室名称"/>
+      <input id="nda-eng" class="field" type="text" placeholder="目标管线（Unreal 5 / Blender / H100 vLLM / 定制）"/>
+      <textarea id="nda-case" class="field" rows="3" placeholder="简述业务需求与时间窗口…"></textarea>
+      <button type="submit" class="btn btn-primary"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span>提交评估并发送双向 NDA</span></button>
+    </form>
+  </div>
+</section>
+</main>
+<div id="os-footer-slot"></div>
+</body>
+</html>

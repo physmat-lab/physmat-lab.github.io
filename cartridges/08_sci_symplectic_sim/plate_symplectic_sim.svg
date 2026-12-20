@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#08080c"/>
+  <text x="38" y="42" fill="#e5c185" font-family="Consolas,monospace" font-size="12">SYMPLECTIC HAMILTONIAN MANIFOLD · ΔH/H₀ &lt; 1e-6 · CFL STABLE</text>
+  <rect x="38" y="66" width="268" height="236" rx="14" fill="#0d111a" stroke="#e5c185" stroke-opacity="0.45"/>
+  <circle cx="172" cy="184" r="78" stroke="#4fd1c5" stroke-width="2.6"/>
+  <path d="M172 106 C228 106 266 146 266 192 C266 244 214 280 156 276 C94 272 58 220 72 158 C84 102 146 72 214 82" stroke="#f87171" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/>
+  <text x="58" y="286" fill="#4fd1c5" font-family="Consolas,monospace" font-size="10">VERLET CLOSED ORBIT vs EULER DRIFT</text>
+  <rect x="326" y="66" width="276" height="236" rx="14" fill="#0e121c" stroke="#253145"/>
+  <text x="346" y="98" fill="#8b9bb4" font-family="Consolas,monospace" font-size="10">10,000-STEP ENERGY INVARIANT</text>
+  <text x="346" y="148" fill="#f3d9a8" font-family="Segoe UI,sans-serif" font-size="40" font-weight="700">&lt; 1e-6</text>
+  <path d="M346 216 H574" stroke="#4fd1c5" stroke-width="2.8"/>
+  <path d="M346 216 Q442 204 574 156" stroke="#f87171" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="346" y="248" fill="#4fd1c5" font-family="Consolas,monospace" font-size="10">SYMPLECTIC: ΔH ≈ 2.1e-7</text>
+  <text x="346" y="270" fill="#fca5a5" font-family="Consolas,monospace" font-size="10">EXPLICIT EULER: DIVERGENT</text>
+</svg>

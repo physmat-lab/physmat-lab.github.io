@@ -1,0 +1,45 @@
+{
+  "id": "optics_4d_sss",
+  "order": 1,
+  "domain": "3d-optics",
+  "seed_id": "seed_3d_jade_sss",
+  "verifier_id": "pbr-energy-v1",
+  "bench_score": 9630,
+  "delta_label": "+24.5%",
+  "kpi_value": "9.39×",
+  "kpi_unit": "PBRT-v4 EQUAL-RMSE · 0 KB LUT",
+  "title_zh": "4D 解析光学与真 4K 跨引擎材质生产",
+  "title_en": "4D Analytic Optics & True 4K Cross-Engine PBR+SSS",
+  "tagline_zh": "单张照片 10 秒直出无水印 4K 五通道 PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x 脚本，附带 SIGGRAPH 玉龙 9.39× 与千万面超跑 4K 实拍实证。",
+  "tagline_en": "Photo to watermark-free 4K 5-channel PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x script in 10s, backed by 9.39x PBRT-v4 & Cycles 4K reels.",
+  "bento_span": 7,
+  "accent": "gold",
+  "primary_carrier": "cinema_reel",
+  "optics_shape": 0,
+  "sandbox": "pbr_5ch_extractor",
+  "cover": "plate_dlss_showdown.jpg",
+  "sku_ids": ["render_pack_usd", "render_sub_monthly_usd", "indie_license_usd"],
+  "video_labels": {
+    "reel_dlss_showdown.mp4": "01 深渊翡翠圣殿 · 109 FPS 4K 宽银幕实拍",
+    "reel_paris_hypercar.mp4": "02 巴黎千万面超跑 · 4K 微表面漆面实拍",
+    "reel_jade_sanctuary.mp4": "03 帝王翡翠圣殿 · 86 FPS 烛光 SSS 实拍",
+    "reel_siggraph_dragon.mp4": "04 SIGGRAPH 玉龙 · PBRT-v4 9.39× 实证",
+    "reel_cycles_monster.mp4": "05 Blender Cycles · 1.46× 超 5090 代差"
+  },
+  "image_labels": {
+    "compare_pbrt4_dragon.jpg": "SIGGRAPH PBRT-v4 9.39× 权威等精度对比",
+    "compare_cycles_monster.jpg": "Blender Cycles 1.46× 超 5090 代差对照板",
+    "plate_dlss_showdown.jpg": "深渊翡翠圣殿 · 109 FPS 4K 解析光场",
+    "plate_paris_hypercar.jpg": "巴黎千万面超跑 · 4K 漆面微表面反射",
+    "plate_jade_sanctuary.jpg": "帝王翡翠圣殿 · 86 FPS 烛光 SSS",
+    "plate_siggraph_dragon.jpg": "SIGGRAPH 玉龙 4D 次表面散射特写",
+    "plate_cycles_monster.jpg": "Cycles 次表面细节对比静帧"
+  },
+  "metrics": [
+    { "k": "PBRT-v4 Equal-RMSE", "v": "9.39×" },
+    { "k": "Blender Cycles", "v": "1.46×" },
+    { "k": "LUT Footprint", "v": "0 KB" },
+    { "k": "White-Furnace Energy", "v": "≤ 1.000" }
+  ],
+  "intent_hints": ["3d", "pbr", "sss", "jade", "shader", "blender", "unreal", "unity", "4k", "玉", "翡翠", "材质", "贴图", "光学", "渲染", ".png", ".jpg"]
+}

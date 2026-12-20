@@ -1,0 +1,26 @@
+{
+  "id": "gpu_roofline_finops",
+  "order": 3,
+  "domain": "compute-opt",
+  "seed_id": "seed_gpu_roofline",
+  "verifier_id": "roofline-v1",
+  "bench_score": 9280,
+  "delta_label": "+20.2%",
+  "kpi_value": "40–60%",
+  "kpi_unit": "RECOVERABLE CLOUD GPU SPEND",
+  "title_zh": "GPU 显存屋顶线体检与集群推理降本 FinOps",
+  "title_en": "GPU Roofline Telemetry & Inference FinOps Audit",
+  "tagline_zh": "针对 H100 / B200 / A100 / 4090 集群：10 秒测出每月白烧的云算力成本，提供 1 周固定加速冲刺与 5 天全栈审计。",
+  "tagline_en": "Empirical memory bandwidth ceiling audit for H100/B200/A100/4090 fleets with 1-week sprint & 5-day FinOps roadmap.",
+  "bento_span": 4,
+  "accent": "gold",
+  "primary_carrier": "compute_sandbox",
+  "sandbox": "gpu_roi_calculator",
+  "sku_ids": ["gpu_audit_5d_usd", "opt_sprint_usd"],
+  "metrics": [
+    { "k": "Cloud Spend Recovery", "v": "40–60%" },
+    { "k": "Target Roofline MFU", "v": "68%+" },
+    { "k": "Audit Credit", "v": "100% Offset" }
+  ],
+  "intent_hints": ["gpu", "h100", "b200", "a100", "4090", "vllm", "fp8", "roofline", "算力", "显存", "带宽", "降本"]
+}

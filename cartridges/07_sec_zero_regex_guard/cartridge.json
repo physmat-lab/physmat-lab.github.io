@@ -1,0 +1,26 @@
+{
+  "id": "sec_zero_regex_guard",
+  "order": 7,
+  "domain": "sec-audit",
+  "seed_id": "seed_sec_leak_guard",
+  "verifier_id": "secret-guard-v1",
+  "bench_score": 9510,
+  "delta_label": "+21.0%",
+  "kpi_value": "100% Recall",
+  "kpi_unit": "ZERO-REGEX LINEAR-TIME LEAK GUARD",
+  "title_zh": "零正则线性时间密钥防漏扫描与加密凭证验真",
+  "title_en": "Zero-Regex Linear-Time Secret Guard & License Verifier",
+  "tagline_zh": "拒绝 ReDoS 回溯风险：本地 0 上传毫秒级截获 API Key / 私钥 / PII 泄漏，并直连 D1 账本公开查验 PML- 商业证书。",
+  "tagline_en": "Linear-time browser scanner catching leaked tokens, private keys & PII with live D1 certificate verification.",
+  "bento_span": 4,
+  "accent": "gold",
+  "primary_carrier": "compute_sandbox",
+  "sandbox": "secret_leak_scanner",
+  "sku_ids": ["ratchet_pro_monthly_usd", "indie_license_usd"],
+  "metrics": [
+    { "k": "Planted Secret Recall", "v": "100%" },
+    { "k": "False Positives", "v": "0" },
+    { "k": "Time Complexity", "v": "O(N) Zero-Regex" }
+  ],
+  "intent_hints": ["secret", "key", "token", "leak", "security", "verify", "pml-", "密钥", "防漏", "安全", "验真"]
+}
