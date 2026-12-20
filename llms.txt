@@ -6,7 +6,8 @@
 - [WishEngine Live 8-Domain Showcase & Open Wish Pool](https://physmatlab.com/wish.html): Post verifiable wishes, crowdfund bounties (+1 pledge), clone verified seed recipes, and earn cross-domain share credits.
 - [Distributed Black-Box Arena](https://physmatlab.com/arena.html): Plug local private algorithms via zero-dep Ed25519 bridge (`blackbox-node-bridge`) with 0 source uploaded and capture marginal recursive royalties.
 - [Orthogonal Composer (50%-Off Compounding Mode)](https://physmatlab.com/compose.html): Compose multi-creator primitives and compound sanitized pipelines back for 50% off + 5% lifetime sponsor rebate.
-- [Independent Browser SHA-256 & Merkle Auditor](https://physmatlab.com/proof.html): Recompute receipt hash chains directly in browser WebCrypto. Machine discovery: `https://physmatlab.com/.well-known/wishengine.json`, live 10-axis audit: `https://api.physmatlab.com/v1/exchange/axes`.
+- [Independent Browser SHA-256 & Merkle Auditor](https://physmatlab.com/proof.html): Recompute receipt hash chains directly in browser WebCrypto. Machine discovery: `https://api.physmatlab.com/.well-known/wishengine.json`, OpenAPI 3.1: `https://api.physmatlab.com/openapi.json`, live 10-axis audit: `https://api.physmatlab.com/v1/exchange/axes`.
+- [Interactive OpenAPI 3.1 Playground & Docs](https://physmatlab.com/docs.html) · [Live 99.9% SLO Status & Atom Feed](https://physmatlab.com/status.html).
 
 ## Primary Solution Hubs
 - [AI Coding Guardrails & Remote MCP Server](https://physmatlab.com/dev/): Stop AI coding agents from faking tests (`code-ratchet`) and compress tracebacks (`ai-err-slim`). Remote MCP endpoint: `https://api.physmatlab.com/mcp` (manifest: `https://api.physmatlab.com/.well-known/mcp.json`, includes `discover_verified_pipelines` and `submit_wish`).

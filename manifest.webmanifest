@@ -1,0 +1,27 @@
+{
+  "name": "WishEngine (许愿机) · PhysMat Lab",
+  "short_name": "WishEngine",
+  "description": "Open Verifiable Orthogonal Primitive Exchange — Local Ed25519 Black-Box Nodes & Browser SHA-256 Proof Verifier.",
+  "start_url": "/wish.html",
+  "display": "standalone",
+  "background_color": "#08090D",
+  "theme_color": "#08090D",
+  "shortcuts": [
+    {
+      "name": "Wish Showcase",
+      "url": "/wish.html"
+    },
+    {
+      "name": "Black-Box Arena",
+      "url": "/arena.html"
+    },
+    {
+      "name": "API Playground",
+      "url": "/docs.html"
+    },
+    {
+      "name": "System Status",
+      "url": "/status.html"
+    }
+  ]
+}
