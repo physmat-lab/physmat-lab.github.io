@@ -18,27 +18,101 @@
     var mask = document.createElement("div"); mask.className = "drawer-mask";
     var panel = document.createElement("aside"); panel.className = "drawer-panel";
     document.body.appendChild(mask); document.body.appendChild(panel);
-    function close() { mask.classList.remove("is-open"); panel.classList.remove("is-open"); }
+    var pollTimer = null, activeQuote = null;
+    function stopPoll() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
+    function close() { stopPoll(); mask.classList.remove("is-open"); panel.classList.remove("is-open"); }
     mask.addEventListener("click", close);
+    function copyTxt(v, btn) { if (navigator.clipboard && v) navigator.clipboard.writeText(v); if (btn) { var old = btn.textContent; btn.textContent = "已复制"; setTimeout(function () { btn.textContent = old; }, 1200); } }
     function renderBody(skuId) {
+      stopPoll(); activeQuote = null;
       var COM = window.WishCommerceOS; if (!COM) return;
       var sku = COM.getSku(skuId || "render_pack_usd"), cur = COM.state.currency || "CNY";
+      var w = COM.state.wallet || {};
+      var rawTitle = String(sku.titleZh || ""), sepIdx = rawTitle.indexOf("· ");
+      var cleanTitle = (sepIdx >= 0 && (rawTitle.indexOf("$") === 0 || rawTitle.indexOf("¥") === 0)) ? rawTitle.slice(sepIdx + 2).trim() : rawTitle;
       var url = cur === "USD" ? sku.creemUrl : sku.afdianUrl;
       var items = (sku.deliverablesZh || []).map(function (d) { return "<li>" + ic("check", "ic-sm") + "<span>" + d + "</span></li>"; }).join("");
+      var payBlock = cur === "USDC"
+        ? ("<div id='dr-usdc-box' style='border:1px solid var(--hairline);padding:14px;display:flex;flex-direction:column;gap:10px;background:rgba(16,185,129,0.04)'>" +
+           "<div style='display:flex;justify-content:space-between;align-items:center'><span class='mono' style='font-size:.72rem;color:var(--cyan)'>BASE MAINNET · NATIVE USDC · 0 FEE</span><span class='mono' style='font-size:.68rem;color:var(--muted)'>实链 2s 自动发码</span></div>" +
+           "<input id='dr-usdc-email' class='field' type='email' placeholder='可选：收码备份邮箱 (name@domain.com)'/>" +
+           "<button type='button' id='dr-usdc-gen' class='btn btn-primary'>" + ic("wallet", "ic-sm") + "<span>生成 Base USDC 专属收款单</span></button>" +
+           "<div id='dr-usdc-stage' style='display:none;flex-direction:column;gap:10px'></div></div>")
+        : ("<a class='btn btn-primary' href='" + url + "' target='_blank' rel='noopener noreferrer'>" + ic("credit-card", "ic-sm") + (cur === "USD" ? "前往 Creem 美元直结" : "前往爱发电极速开通") + ic("arrow-up-right", "ic-sm") + "</a>");
       panel.innerHTML =
         "<div style='display:flex;justify-content:space-between;align-items:center'><span class='pill pill-gold'>" + ic("wallet", "ic-sm") + " 商业收银与 4K 钱包</span><button type='button' id='dr-x' class='icon-btn'>" + ic("x") + "</button></div>" +
-        "<div><h3 class='h3'>" + sku.titleZh + "</h3><div class='sku-price' style='margin-top:8px'>" + COM.formatPrice(sku) + "</div><p style='margin:6px 0 0;font-size:.84rem;color:var(--muted)'>" + sku.descZh + "</p></div>" +
-        "<div class='seg'><button type='button' class='seg-btn" + (cur === "CNY" ? " is-active" : "") + "' data-dc='CNY'>CNY · 爱发电</button><button type='button' class='seg-btn" + (cur === "USD" ? " is-active" : "") + "' data-dc='USD'>USD · Creem</button></div>" +
+        "<div><h3 class='h3'>" + cleanTitle + "</h3><div class='sku-price' style='margin-top:8px'>" + COM.formatPrice(sku) + "</div><p style='margin:6px 0 0;font-size:.84rem;color:var(--muted)'>" + sku.descZh + "</p></div>" +
+        "<div class='seg'><button type='button' class='seg-btn" + (cur === "CNY" ? " is-active" : "") + "' data-dc='CNY'>CNY · 爱发电</button><button type='button' class='seg-btn" + (cur === "USD" ? " is-active" : "") + "' data-dc='USD'>USD · Creem</button><button type='button' class='seg-btn" + (cur === "USDC" ? " is-active" : "") + "' data-dc='USDC'>USDC · Base</button></div>" +
         "<ul class='sku-list'>" + items + "</ul>" +
-        "<a class='btn btn-primary' href='" + url + "' target='_blank' rel='noopener noreferrer'>" + ic("credit-card", "ic-sm") + (cur === "USD" ? "前往 Creem 美元直结" : "前往爱发电极速开通") + ic("arrow-up-right", "ic-sm") + "</a>" +
+        payBlock +
         "<div style='border-top:1px solid var(--hairline);padding-top:16px;display:flex;flex-direction:column;gap:10px'><div class='mono' style='font-size:.72rem;color:var(--muted)'>已有授权码或 4K 额度码？</div>" +
         "<div style='display:flex;gap:8px'><input id='dr-code' class='field mono' placeholder='输入 PML-CRD-… / PML-LIC-…'/><button type='button' id='dr-bind' class='btn btn-secondary btn-sm'>激活</button></div>" +
-        "<div id='dr-msg' class='mono' style='font-size:.74rem;color:var(--cyan)'>" + (COM.state.code ? ("已激活：" + COM.state.code) : "付款回跳 0 秒自动充点 · 14 天退款保障") + "</div></div>";
+        "<div id='dr-msg' class='mono' style='font-size:.74rem;color:var(--cyan)'>" + (w.code ? ("已激活：" + w.code + (w.remaining ? ("（余 " + w.remaining + " 点）") : "")) : "付款回跳或链上确认后 0 秒自动充点 · 14 天退款保障") + "</div></div>";
       var xb = document.getElementById("dr-x"); if (xb) xb.addEventListener("click", close);
       panel.querySelectorAll("[data-dc]").forEach(function (b) { b.addEventListener("click", function () { COM.setCurrency(b.getAttribute("data-dc")); renderBody(sku.id); }); });
+      var gb = document.getElementById("dr-usdc-gen");
+      if (gb && COM.createUsdcQuote) gb.addEventListener("click", function () {
+        var em = (document.getElementById("dr-usdc-email") || {}).value || "";
+        var stg = document.getElementById("dr-usdc-stage");
+        gb.disabled = true; gb.textContent = "正在生成唯一防碰撞报价…";
+        COM.createUsdcQuote(sku.id, em).then(function (q) {
+          gb.disabled = false;
+          if (!q || !q.ok) {
+            gb.textContent = "重新生成 Base USDC 收款单";
+            if (stg) { stg.style.display = "flex"; stg.innerHTML = "<div class='mono' style='font-size:.74rem;color:var(--gold-hi)'>" + (q && q.error === "usdc_treasury_not_configured" ? "云端尚未绑定 Base USDC 收款地址，请先在 Cloudflare Worker 配置 USDC_TREASURY_ADDRESS，或改用 Creem / 爱发电。" : ("报价失败：" + ((q && q.error) || "network_error"))) + "</div>"; }
+            return;
+          }
+          activeQuote = q; gb.style.display = "none";
+          if (!stg) return;
+          stg.style.display = "flex";
+          stg.innerHTML =
+            "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px'><div><div class='mono' style='font-size:.66rem;color:var(--muted)'>精确应付金额（含微差额防碰撞）</div><div class='mono' style='font-size:1.1rem;font-weight:700;color:var(--gold-hi)'>" + q.exact_amount_display + " USDC</div></div><button type='button' id='dr-cp-amt' class='btn btn-secondary btn-sm'>复制金额</button></div>" +
+            "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px'><div style='min-width:0;flex:1'><div class='mono' style='font-size:.66rem;color:var(--muted)'>Base 主网收款地址（仅转原生 USDC）</div><div class='mono' style='font-size:.72rem;word-break:break-all;color:var(--ink)'>" + q.treasury_address + "</div></div><button type='button' id='dr-cp-addr' class='btn btn-secondary btn-sm'>复制地址</button></div>" +
+            "<button type='button' id='dr-usdc-wallet' class='btn btn-primary btn-sm'>" + ic("sparkles", "ic-sm") + "<span>一键连浏览器钱包支付（Base 主网）</span></button>" +
+            "<div id='dr-usdc-stat' class='mono' style='font-size:.72rem;color:var(--cyan)'>自动监听 Base 链入账中（每 4 秒扫链，转账完成无需填哈希自动发码）…</div>" +
+            "<div style='display:flex;gap:6px'><input id='dr-usdc-tx' class='field mono' placeholder='或直接粘贴 Base 交易哈希 0x…'/><button type='button' id='dr-usdc-ver' class='btn btn-secondary btn-sm'>核销</button></div>";
+          function showPaid(res) {
+            stopPoll();
+            var st = document.getElementById("dr-usdc-stat");
+            if (st) st.innerHTML = "✅ 链上确认并已自动解锁：<strong>" + res.auth_code + "</strong>" + (res.basescan_url ? (" · <a style='color:var(--gold-hi)' target='_blank' rel='noopener noreferrer' href='" + res.basescan_url + "'>BaseScan</a>") : "");
+            var dm = document.getElementById("dr-msg");
+            if (dm) dm.textContent = "已激活：" + res.auth_code + (res.credits ? ("（余 " + res.credits.remaining + " 点）") : "");
+          }
+          var cpa = document.getElementById("dr-cp-amt"); if (cpa) cpa.addEventListener("click", function () { copyTxt(q.exact_amount_display, cpa); });
+          var cpd = document.getElementById("dr-cp-addr"); if (cpd) cpd.addEventListener("click", function () { copyTxt(q.treasury_address, cpd); });
+          var wb = document.getElementById("dr-usdc-wallet");
+          if (wb) wb.addEventListener("click", function () {
+            var st = document.getElementById("dr-usdc-stat");
+            if (st) st.textContent = "正在唤起钱包并切换 Base 主网…";
+            COM.payUsdcWithBrowserWallet(q).then(function (wr) {
+              if (!wr || !wr.ok) { if (st) st.textContent = "钱包支付未完成（" + ((wr && wr.error) || "canceled") + "），你仍可手动转精确金额，系统持续自动扫链"; return; }
+              var txInp = document.getElementById("dr-usdc-tx"); if (txInp) txInp.value = wr.tx_hash;
+              if (st) st.textContent = "交易已广播（" + wr.tx_hash.slice(0, 12) + "…），等待 Base 2 秒出块自动核销…";
+              setTimeout(function () { COM.verifyUsdcTx(q.quote_token, wr.tx_hash, em).then(function (vr) { if (vr && vr.ok) showPaid(vr); }); }, 2500);
+            });
+          });
+          var vb = document.getElementById("dr-usdc-ver");
+          if (vb) vb.addEventListener("click", function () {
+            var tx = ((document.getElementById("dr-usdc-tx") || {}).value || "").trim();
+            var st = document.getElementById("dr-usdc-stat");
+            if (!tx) { if (st) st.textContent = "请先粘贴 0x 开头的 Base 交易哈希"; return; }
+            if (st) st.textContent = "正在通过 Base RPC 实链核验…";
+            COM.verifyUsdcTx(q.quote_token, tx, em).then(function (vr) {
+              if (vr && vr.ok) showPaid(vr);
+              else if (st) st.textContent = (vr && vr.pending) ? "交易打包确认中，请 2 秒后再试…" : ("核验未通过：" + ((vr && vr.error) || "verify_failed"));
+            });
+          });
+          pollTimer = setInterval(function () {
+            if (!activeQuote) return;
+            COM.pollUsdcQuote(activeQuote.quote_token, em).then(function (pr) {
+              if (pr && pr.status === "FULFILLED" && pr.ok) showPaid(pr);
+            });
+          }, 4000);
+        });
+      });
       var bb = document.getElementById("dr-bind"); if (bb) bb.addEventListener("click", function () {
         var code = (document.getElementById("dr-code").value || "").trim(); if (!code || !COM.verifyCode) return;
-        COM.verifyCode(code).then(function (r) { var m = document.getElementById("dr-msg"); if (m) m.textContent = r && r.valid ? ("激活成功：余 " + (r.credits_remaining || 0) + " 点") : "未查询到该凭证"; });
+        COM.verifyCode(code).then(function (r) { var m = document.getElementById("dr-msg"); if (m) m.textContent = (r && r.ok) ? ("激活成功：余 " + ((r.data && r.data.credits && r.data.credits.remaining) || 0) + " 点") : "未查询到该凭证"; });
       });
     }
     window.WishOpenCheckout = function (id) { renderBody(id); mask.classList.add("is-open"); panel.classList.add("is-open"); };
@@ -93,7 +167,10 @@
       var lb = document.getElementById("os-lang-btn");
       if (lb) lb.addEventListener("click", function () { var n = document.documentElement.getAttribute("data-lang") === "zh" ? "en" : "zh"; document.documentElement.setAttribute("data-lang", n); localStorage.setItem("wish_lang_vnext", n); });
       var cb = document.getElementById("os-cur-btn");
-      if (cb) cb.addEventListener("click", function () { if (!window.WishCommerceOS) return; var n = window.WishCommerceOS.state.currency === "CNY" ? "USD" : "CNY"; window.WishCommerceOS.setCurrency(n); cb.textContent = n; });
+      if (cb) {
+        if (window.WishCommerceOS) cb.textContent = window.WishCommerceOS.state.currency;
+        cb.addEventListener("click", function () { if (!window.WishCommerceOS) return; var cur = window.WishCommerceOS.state.currency; var n = cur === "CNY" ? "USD" : (cur === "USD" ? "USDC" : "CNY"); window.WishCommerceOS.setCurrency(n); cb.textContent = n; });
+      }
       var kb = document.getElementById("os-cmdk-btn");
       if (kb) kb.addEventListener("click", function () { if (window.WishToggleCmdK) window.WishToggleCmdK(); });
     }

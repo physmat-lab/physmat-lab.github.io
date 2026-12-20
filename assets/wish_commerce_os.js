@@ -292,7 +292,8 @@
   }
 
   function setCurrency(cur) {
-    STATE.currency = cur === "CNY" ? "CNY" : "USD";
+    var clean = String(cur || "").toUpperCase();
+    STATE.currency = clean === "CNY" ? "CNY" : (clean === "USDC" ? "USDC" : "USD");
     try { localStorage.setItem("wish_currency", STATE.currency); } catch (_) {}
     document.documentElement.setAttribute("data-currency", STATE.currency);
     notify();
@@ -307,7 +308,13 @@
 
   function formatPrice(sku, cur) {
     var c = cur || STATE.currency;
-    return c === "CNY" ? sku.priceCnyLabel : sku.priceUsdLabel;
+    if (c === "CNY") return sku.priceCnyLabel;
+    if (c === "USDC") {
+      var n = Number(sku.priceUsd || 0);
+      var suffix = String(sku.priceUsdLabel || "").indexOf("/mo") >= 0 ? " USDC/mo" : " USDC";
+      return n.toLocaleString("en-US") + suffix;
+    }
+    return sku.priceUsdLabel;
   }
 
   /* Crypto & Zero-Login Ed25519 (.aid) */
@@ -422,6 +429,130 @@
     }
     window.open(url, "_blank", "noopener,noreferrer");
     return url;
+  }
+
+  /* Base Mainnet Native USDC Autonomous Checkout (Zero Private Key · On-Chain RPC Verify) */
+  async function fetchUsdcConfig() {
+    try {
+      var r = await fetch(API_BASE + "/v1/usdc/config");
+      return await r.json();
+    } catch (e) {
+      return { ok: false, configured: false, error: String(e) };
+    }
+  }
+
+  async function createUsdcQuote(skuId, buyerEmail) {
+    var sku = getSku(skuId);
+    trackEvent("click_checkout", { sku: sku.id, currency: "USDC", price_usd: sku.priceUsd });
+    try {
+      var r = await fetch(API_BASE + "/v1/usdc/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sku_id: sku.id, buyer_email: String(buyerEmail || "").trim() })
+      });
+      var d = await r.json();
+      d._httpStatus = r.status;
+      return d;
+    } catch (e) {
+      return { ok: false, error: String(e) };
+    }
+  }
+
+  function applyUsdcFulfillment(d) {
+    if (d && d.ok && d.auth_code) {
+      saveWallet({
+        code: d.auth_code,
+        tier: d.product_slot || "render_pack",
+        status: "ACTIVE",
+        remaining: d.credits ? Number(d.credits.remaining) : 0,
+        total: d.credits ? Number(d.credits.total) : 0,
+        issuedAt: new Date().toISOString()
+      });
+      if (window.WishPhysicsOS && window.WishPhysicsOS.pushToast) {
+        window.WishPhysicsOS.pushToast("Base USDC 实链核销成功 · 已自动解锁凭证 " + d.auth_code, "gold");
+      }
+    }
+    return d;
+  }
+
+  async function verifyUsdcTx(quoteToken, txHash, buyerEmail) {
+    try {
+      var r = await fetch(API_BASE + "/v1/usdc/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          quote_token: String(quoteToken || "").trim(),
+          tx_hash: String(txHash || "").trim(),
+          buyer_email: String(buyerEmail || "").trim()
+        })
+      });
+      var d = await r.json();
+      d._httpStatus = r.status;
+      return applyUsdcFulfillment(d);
+    } catch (e) {
+      return { ok: false, error: String(e) };
+    }
+  }
+
+  async function pollUsdcQuote(quoteToken, buyerEmail) {
+    try {
+      var r = await fetch(API_BASE + "/v1/usdc/poll", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          quote_token: String(quoteToken || "").trim(),
+          buyer_email: String(buyerEmail || "").trim()
+        })
+      });
+      var d = await r.json();
+      d._httpStatus = r.status;
+      if (d && d.status === "FULFILLED") return applyUsdcFulfillment(d);
+      return d;
+    } catch (e) {
+      return { ok: false, error: String(e) };
+    }
+  }
+
+  async function payUsdcWithBrowserWallet(quote) {
+    if (!window.ethereum || typeof window.ethereum.request !== "function") {
+      return { ok: false, error: "no_browser_wallet_detected" };
+    }
+    try {
+      var accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+      var from = Array.isArray(accounts) && accounts[0] ? accounts[0] : "";
+      if (!from) return { ok: false, error: "wallet_account_denied" };
+      var chainHex = quote.chain_hex || "0x2105";
+      try {
+        await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: chainHex }] });
+      } catch (swErr) {
+        if (swErr && (swErr.code === 4902 || String(swErr.message || "").indexOf("4902") >= 0)) {
+          await window.ethereum.request({
+            method: "wallet_addEthereumChain",
+            params: [{
+              chainId: chainHex,
+              chainName: "Base",
+              nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+              rpcUrls: ["https://mainnet.base.org"],
+              blockExplorerUrls: ["https://basescan.org"]
+            }]
+          });
+        } else {
+          return { ok: false, error: "switch_to_base_rejected" };
+        }
+      }
+      var txHash = await window.ethereum.request({
+        method: "eth_sendTransaction",
+        params: [{
+          from: from,
+          to: quote.usdc_contract,
+          value: "0x0",
+          data: quote.erc20_transfer_data
+        }]
+      });
+      return { ok: true, tx_hash: String(txHash || "") };
+    } catch (e) {
+      return { ok: false, error: String((e && e.message) || e) };
+    }
   }
 
   /* Verify Voucher / License Code against Live Edge API (/v1/verify) */
@@ -753,7 +884,13 @@
     getSku: getSku,
     formatPrice: formatPrice,
     launchCheckout: launchCheckout,
+    fetchUsdcConfig: fetchUsdcConfig,
+    createUsdcQuote: createUsdcQuote,
+    verifyUsdcTx: verifyUsdcTx,
+    pollUsdcQuote: pollUsdcQuote,
+    payUsdcWithBrowserWallet: payUsdcWithBrowserWallet,
     verifyCode: verifyCode,
+    callMcp: invokeTool,
     resolveMagicToken: resolveMagicToken,
     redeemCreditFor4K: redeemCreditFor4K,
     subscribeLead: subscribeLead,

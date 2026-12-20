@@ -89,14 +89,15 @@
     }
 
     var topIds = ["render_pack_usd", "render_sub_monthly_usd", "indie_license_usd"];
-    function drawTop() { renderSkuCells(byId("home-sku-grid"), topIds.map(function (id) { return COM.getSku(id); }), "render_pack_usd"); }
+    function drawTop() {
+      document.querySelectorAll("[data-cur-switch]").forEach(function (x) { x.classList.toggle("is-active", x.getAttribute("data-cur-switch") === COM.state.currency); });
+      var cb = byId("os-cur-btn"); if (cb) cb.textContent = COM.state.currency;
+      renderSkuCells(byId("home-sku-grid"), topIds.map(function (id) { return COM.getSku(id); }), "render_pack_usd");
+    }
     drawTop();
+    COM.subscribe(function () { drawTop(); });
     document.querySelectorAll("[data-cur-switch]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        COM.setCurrency(b.getAttribute("data-cur-switch"));
-        document.querySelectorAll("[data-cur-switch]").forEach(function (x) { x.classList.toggle("is-active", x === b); });
-        drawTop();
-      });
+      b.addEventListener("click", function () { COM.setCurrency(b.getAttribute("data-cur-switch")); });
     });
     var cp = byId("home-copy-mcp");
     if (cp) cp.addEventListener("click", function () { if (navigator.clipboard) navigator.clipboard.writeText("https://api.physmatlab.com/mcp"); if (PHY) PHY.pushToast("已复制 MCP 端点：https://api.physmatlab.com/mcp"); });
@@ -142,7 +143,8 @@
     var fInp = byId("st-file"); if (fInp) fInp.addEventListener("change", function () { var f = fInp.files && fInp.files[0]; if (!f) return; var im = new Image(); im.onload = function () { runExtract(im, f.name); }; im.src = URL.createObjectURL(f); });
     function dlPack(res) {
       if (!OPT) return; var src = activeImg || OPT.createSampleMaterialCanvas("jade");
-      if (res >= 4096 && (!COM.state.code || (COM.state.credits || 0) <= 0)) { if (window.WishOpenCheckout) window.WishOpenCheckout("render_pack_usd"); return; }
+      var w = COM.state.wallet || {};
+      if (res >= 4096 && (!w.code || (w.remaining || 0) <= 0)) { if (window.WishOpenCheckout) window.WishOpenCheckout("render_pack_usd"); return; }
       OPT.buildMaterialZipPack(src, activeName, res, null, function (p, lbl) { if (byId("st-extract-stat")) byId("st-extract-stat").textContent = p + "% · " + lbl; }).then(function (pack) {
         var a = document.createElement("a"); a.href = URL.createObjectURL(pack.blob); a.download = pack.filename; a.click();
       });
@@ -153,10 +155,15 @@
 
   function initPricing(COM, PHY) {
     var cat = "all";
-    function draw() { renderSkuCells(byId("pr-sku-grid"), COM.CATALOG.filter(function (s) { return cat === "all" || s.category === cat; }), "render_pack_usd"); }
+    function draw() {
+      document.querySelectorAll("[data-cur-switch]").forEach(function (x) { x.classList.toggle("is-active", x.getAttribute("data-cur-switch") === COM.state.currency); });
+      var cb = byId("os-cur-btn"); if (cb) cb.textContent = COM.state.currency;
+      renderSkuCells(byId("pr-sku-grid"), COM.CATALOG.filter(function (s) { return cat === "all" || s.category === cat; }), "render_pack_usd");
+    }
     draw();
+    COM.subscribe(function () { draw(); });
     document.querySelectorAll("[data-cat]").forEach(function (b) { b.addEventListener("click", function () { cat = b.getAttribute("data-cat"); document.querySelectorAll("[data-cat]").forEach(function (x) { x.classList.toggle("is-active", x === b); }); draw(); }); });
-    document.querySelectorAll("[data-cur-switch]").forEach(function (b) { b.addEventListener("click", function () { COM.setCurrency(b.getAttribute("data-cur-switch")); document.querySelectorAll("[data-cur-switch]").forEach(function (x) { x.classList.toggle("is-active", x === b); }); draw(); }); });
+    document.querySelectorAll("[data-cur-switch]").forEach(function (b) { b.addEventListener("click", function () { COM.setCurrency(b.getAttribute("data-cur-switch")); }); });
     var gk = "h100-sxm", RATES = { "h100-sxm": 3.25, "b200": 5.4, "a100-80g": 1.95, "rtx-4090": 0.55 };
     function calc() {
       var cnt = Number((byId("roi-c") || {}).value || 16), util = Number((byId("roi-u") || {}).value || 24);
