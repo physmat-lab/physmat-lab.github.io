@@ -51,7 +51,7 @@
       btn.type = "button";
       btn.className = "cmdk-trigger";
       btn.setAttribute("aria-label", "Open Command Palette");
-      btn.innerHTML = "<span>Search</span><span class='cmdk-kbd'>⌘K</span>";
+      btn.innerHTML = "<span class='i18n-en'>Search</span><span class='i18n-zh'>搜索</span><span class='cmdk-kbd'>⌘K</span>";
       btn.addEventListener("click", openCmdk);
       actions.prepend(btn);
 

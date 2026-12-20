@@ -447,9 +447,9 @@
     var tint = state.scatterTint || [0.95, 0.36, 0.18];
     var mw = maps.width;
     var mh = maps.height;
-    var radPx = Math.min(W, H) * 0.43;
+    var radPx = Math.min(W, H) * 0.40;
     var cx = W * 0.5;
-    var cy = H * 0.5;
+    var cy = H * 0.46;
     var mode = state.renderMode;
 
     for (var y = 0; y < H; y++) {
@@ -460,10 +460,17 @@
         var p4 = (y * W + x) * 4;
 
         var bgDist = Math.sqrt(r2);
-        var halo = Math.exp(-Math.max(0, bgDist - 0.96) * 4.5) * (0.07 + sssRad * 0.05);
-        var bgR = clamp01(0.032 + halo * tint[0]);
-        var bgG = clamp01(0.036 + halo * tint[1]);
-        var bgB = clamp01(0.052 + halo * tint[2]);
+        var gradY = clamp01(y / H);
+        var stageLift = Math.exp(-bgDist * bgDist * 0.55) * 0.032;
+        var halo = Math.exp(-Math.max(0, bgDist - 0.96) * 5.2) * (0.045 + sssRad * 0.04);
+        /* Soft studio contact shadow resting beneath the sphere */
+        var shDx = (x - cx) / (radPx * 0.92);
+        var shDy = (y - (cy + radPx * 1.06)) / (radPx * 0.18);
+        var contactShadow = 1.0 - 0.72 * Math.exp(-(shDx * shDx + shDy * shDy) * 1.85);
+        var floorGrad = gradY > 0.68 ? ((gradY - 0.68) * 0.045) : 0.0;
+        var bgR = clamp01((0.024 + stageLift + floorGrad + halo * tint[0]) * contactShadow);
+        var bgG = clamp01((0.026 + stageLift + floorGrad + halo * tint[1]) * contactShadow);
+        var bgB = clamp01((0.036 + stageLift * 1.15 + floorGrad + halo * tint[2]) * contactShadow);
         var edgePx = (1.0 - bgDist) * radPx;
 
         if (edgePx <= -0.75) {
@@ -589,14 +596,26 @@
           var backlit = Math.pow(backDot, 2.8) * (0.25 + 1.15 * thick) * sssRad * (1.0 - metal);
           var grazingThin = Math.pow(1.0 - ndv, 2.2) * thick * sssRad * (1.0 - metal) * 0.45;
 
+          /* Studio Softbox IBL Environment Reflection (overhead key strip + cool side fill + dark floor bounce) */
+          var refX = 2.0 * ndv * nx;
+          var refY = 2.0 * ndv * ny;
+          var refZ = 2.0 * ndv * nz - 1.0;
+          var envSharp = clamp01(1.0 - rough * 0.88);
+          var softboxTop = Math.exp(-Math.pow((refY - 0.62) / (0.14 + rough * 0.32), 2.0)) * Math.exp(-Math.pow((refX - 0.22) / (0.36 + rough * 0.45), 2.0));
+          var softboxSide = Math.exp(-Math.pow((refX + 0.72) / (0.22 + rough * 0.38), 2.0)) * Math.exp(-Math.pow((refY - 0.18) / (0.34 + rough * 0.35), 2.0));
+          var iblR = (0.045 + softboxTop * 0.85 * envSharp + softboxSide * 0.24 * envSharp);
+          var iblG = (0.050 + softboxTop * 0.80 * envSharp + softboxSide * 0.32 * envSharp);
+          var iblB = (0.062 + softboxTop * 0.72 * envSharp + softboxSide * 0.46 * envSharp);
+          var envWeight = 0.22 + 0.58 * envSharp;
+
           /* Subtle cool rim & darkroom ambient */
           var rimNdl = Math.max(0, nx * rlx + ny * rly + nz * rlz);
-          var rimFres = Math.pow(1.0 - ndv, 3.0) * (0.14 + rimNdl * 0.25);
+          var rimFres = Math.pow(1.0 - ndv, 3.2) * (0.12 + rimNdl * 0.24);
 
-          var kd = (1.0 - metal) * 0.92;
-          colR = albR * (0.055 + kd * wrapDiff * 0.95) + (scatterBand * 0.55 + backlit * 0.95 + grazingThin) * tint[0] + FR * specScale * ndl * 1.15 + rimFres * 0.42;
-          colG = albG * (0.055 + kd * wrapDiff * 0.95) + (scatterBand * 0.55 + backlit * 0.95 + grazingThin) * tint[1] + FG * specScale * ndl * 1.15 + rimFres * 0.62;
-          colB = albB * (0.055 + kd * wrapDiff * 0.95) + (scatterBand * 0.55 + backlit * 0.95 + grazingThin) * tint[2] + FB * specScale * ndl * 1.15 + rimFres * 0.72;
+          var kd = (1.0 - metal) * 0.90;
+          colR = albR * (0.045 + kd * wrapDiff * 0.92) + (scatterBand * 0.52 + backlit * 0.90 + grazingThin) * tint[0] + FR * (specScale * ndl * 1.12 + iblR * envWeight) + rimFres * 0.36;
+          colG = albG * (0.045 + kd * wrapDiff * 0.92) + (scatterBand * 0.52 + backlit * 0.90 + grazingThin) * tint[1] + FG * (specScale * ndl * 1.12 + iblG * envWeight) + rimFres * 0.52;
+          colB = albB * (0.045 + kd * wrapDiff * 0.92) + (scatterBand * 0.52 + backlit * 0.90 + grazingThin) * tint[2] + FB * (specScale * ndl * 1.12 + iblB * envWeight) + rimFres * 0.64;
         }
 
         if (mode === "split" && Math.abs(x - cx) < 1.2) {
@@ -717,52 +736,52 @@
             "<span class='i18n-zh'>02 · 光源与次表面物理参数</span>" +
           "</div>" +
           "<div class='studio-sliders'>" +
-            "<div class='studio-slider-row'><div class='studio-slider-head'><span>SSS Radius</span><output data-val='sssRadius'>0.78</output></div><input type='range' min='0' max='1' step='0.01' value='0.78' data-param='sssRadius'/></div>" +
-            "<div class='studio-slider-row'><div class='studio-slider-head'><span>Refractive Index (IOR)</span><output data-val='ior'>1.66</output></div><input type='range' min='1.10' max='2.40' step='0.01' value='1.66' data-param='ior'/></div>" +
-            "<div class='studio-slider-row'><div class='studio-slider-head'><span>Micro Roughness</span><output data-val='roughness'>0.24</output></div><input type='range' min='0.06' max='0.92' step='0.01' value='0.24' data-param='roughness'/></div>" +
-            "<div class='studio-slider-row'><div class='studio-slider-head'><span>Normal Relief</span><output data-val='normalStrength'>1.85</output></div><input type='range' min='0.4' max='4.0' step='0.05' value='1.85' data-param='normalStrength'/></div>" +
-            "<div class='studio-slider-row'><div class='studio-slider-head'><span>Light Azimuth</span><output data-val='lightAz'>38°</output></div><input type='range' min='-180' max='180' step='1' value='38' data-param='lightAz'/></div>" +
+            "<div class='studio-slider-row'><div class='studio-slider-head'><span><span class='i18n-en'>Subsurface Radius</span><span class='i18n-zh'>次表面散射半径</span></span><output data-val='sssRadius'>0.78</output></div><input type='range' min='0' max='1' step='0.01' value='0.78' data-param='sssRadius'/></div>" +
+            "<div class='studio-slider-row'><div class='studio-slider-head'><span><span class='i18n-en'>Refractive Index (IOR)</span><span class='i18n-zh'>折射率 (IOR)</span></span><output data-val='ior'>1.66</output></div><input type='range' min='1.10' max='2.40' step='0.01' value='1.66' data-param='ior'/></div>" +
+            "<div class='studio-slider-row'><div class='studio-slider-head'><span><span class='i18n-en'>Micro Roughness</span><span class='i18n-zh'>微表面粗糙度</span></span><output data-val='roughness'>0.24</output></div><input type='range' min='0.06' max='0.92' step='0.01' value='0.24' data-param='roughness'/></div>" +
+            "<div class='studio-slider-row'><div class='studio-slider-head'><span><span class='i18n-en'>Normal Relief</span><span class='i18n-zh'>法线凹凸深度</span></span><output data-val='normalStrength'>1.85</output></div><input type='range' min='0.4' max='4.0' step='0.05' value='1.85' data-param='normalStrength'/></div>" +
+            "<div class='studio-slider-row'><div class='studio-slider-head'><span><span class='i18n-en'>Light Azimuth</span><span class='i18n-zh'>主光方位角</span></span><output data-val='lightAz'>38°</output></div><input type='range' min='-180' max='180' step='1' value='38' data-param='lightAz'/></div>" +
           "</div>" +
         "</div>" +
         "<div class='studio-panel studio-viewport'>" +
           "<div class='studio-sphere-wrap'>" +
             "<div class='studio-hud'>" +
-              "<span class='studio-hud-pill' data-studio='hud-mode'>0 KB 4D-SSS Analytic</span>" +
-              "<span class='studio-hud-pill' data-studio='hud-perf'>Drag sphere to orbit light</span>" +
+              "<span class='studio-hud-pill' data-studio='hud-mode'>4D-SSS</span>" +
+              "<span class='studio-hud-pill' data-studio='hud-perf'>38°, 26°</span>" +
             "</div>" +
-            "<canvas class='studio-sphere-canvas' width='340' height='340' data-studio='sphere'></canvas>" +
+            "<canvas class='studio-sphere-canvas' width='380' height='380' data-studio='sphere'></canvas>" +
           "</div>" +
           "<div class='studio-mode-bar' data-studio='modes'>" +
-            "<button type='button' class='studio-chip is-active' data-mode='sss4d'><span class='i18n-en'>0 KB 4D-SSS Analytic</span><span class='i18n-zh'>0 KB 4D-SSS 解析模型</span></button>" +
-            "<button type='button' class='studio-chip' data-mode='split'><span class='i18n-en'>Split: Phong | 4D-SSS</span><span class='i18n-zh'>同球分屏：塑料 Phong | 4D-SSS</span></button>" +
-            "<button type='button' class='studio-chip' data-mode='phong'><span class='i18n-en'>Standard Phong (Plastic)</span><span class='i18n-zh'>传统塑料 Phong</span></button>" +
+            "<button type='button' class='studio-chip is-active' data-mode='sss4d'><span class='i18n-en'>4D Analytic SSS</span><span class='i18n-zh'>4D 解析次表面</span></button>" +
+            "<button type='button' class='studio-chip' data-mode='split'><span class='i18n-en'>Split Compare</span><span class='i18n-zh'>同球分屏对比</span></button>" +
+            "<button type='button' class='studio-chip' data-mode='phong'><span class='i18n-en'>Baseline Plastic</span><span class='i18n-zh'>传统塑料基线</span></button>" +
           "</div>" +
           "<div class='studio-maps-grid'>" +
-            "<div class='studio-map-card' data-map='albedo'><canvas width='128' height='128'></canvas><span>ALBEDO</span></div>" +
-            "<div class='studio-map-card' data-map='normal'><canvas width='128' height='128'></canvas><span>NORMAL</span></div>" +
-            "<div class='studio-map-card' data-map='roughness'><canvas width='128' height='128'></canvas><span>ROUGHNESS</span></div>" +
-            "<div class='studio-map-card' data-map='metallic'><canvas width='128' height='128'></canvas><span>METALLIC</span></div>" +
-            "<div class='studio-map-card' data-map='sss_thickness'><canvas width='128' height='128'></canvas><span>SSS THICK</span></div>" +
+            "<div class='studio-map-card' data-map='albedo'><canvas width='128' height='128'></canvas><span><span class='i18n-en'>Albedo</span><span class='i18n-zh'>反照率</span></span></div>" +
+            "<div class='studio-map-card' data-map='normal'><canvas width='128' height='128'></canvas><span><span class='i18n-en'>Normal</span><span class='i18n-zh'>切线法线</span></span></div>" +
+            "<div class='studio-map-card' data-map='roughness'><canvas width='128' height='128'></canvas><span><span class='i18n-en'>Roughness</span><span class='i18n-zh'>粗糙度</span></span></div>" +
+            "<div class='studio-map-card' data-map='metallic'><canvas width='128' height='128'></canvas><span><span class='i18n-en'>Metallic</span><span class='i18n-zh'>金属度</span></span></div>" +
+            "<div class='studio-map-card' data-map='sss_thickness'><canvas width='128' height='128'></canvas><span><span class='i18n-en'>Thickness</span><span class='i18n-zh'>透光厚度</span></span></div>" +
           "</div>" +
           "<div class='studio-export-bar'>" +
-            "<div class='studio-session-banner' data-studio='session-banner' style='display:none;margin-bottom:0.6rem;padding:0.55rem 0.8rem;border-radius:10px;background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.42);color:#D1FAE5;font-family:var(--font-mono);font-size:0.8rem;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap'></div>" +
+            "<div class='studio-session-banner' data-studio='session-banner' style='display:none;margin-bottom:0.6rem;padding:0.55rem 0.8rem;border-radius:8px;background:rgba(52,211,153,0.10);border:1px solid rgba(52,211,153,0.32);color:#D1FAE5;font-family:var(--font-mono);font-size:0.8rem;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap'></div>" +
             "<div class='studio-export-row'>" +
-              "<button type='button' class='btn-ghost' data-studio='export-free'><span class='i18n-en'>Free 512px Preview ZIP (7 Maps)</span><span class='i18n-zh'>免费下载 512px 预览包（含 UE5/Unity）</span></button>" +
+              "<button type='button' class='btn-ghost' data-studio='export-free'><span class='i18n-en'>Download 512px Preview</span><span class='i18n-zh'>免费下载 512px 预览包</span></button>" +
               "<input type='text' data-studio='voucher' placeholder='PML-CRD-2026-XXXXXXXXXXXX' autocomplete='off'/>" +
-              "<button type='button' class='btn-gold' data-studio='export-4k'><span class='i18n-en'>Export True 4K Production Pack</span><span class='i18n-zh'>一键导出真 4K 生产包（含 Blender 脚本）</span></button>" +
+              "<button type='button' class='btn-gold' data-studio='export-4k'><span class='i18n-en'>Export True 4K Pack</span><span class='i18n-zh'>导出真 4K 生产包</span></button>" +
             "</div>" +
-            "<div style='display:flex;align-items:center;justify-content:space-between;gap:0.6rem;flex-wrap:wrap;margin-top:0.55rem;padding-top:0.55rem;border-top:1px solid rgba(255,255,255,0.08);font-size:0.8rem;color:var(--muted)'>" +
-              "<span><span class='i18n-en'>No code yet? Instant auto-activation after checkout (zero manual pasting):</span><span class='i18n-zh'>还没有额度？付款完成自动跳转激活（免手贴码，14天无忧退款）：</span></span>" +
+            "<div style='display:flex;align-items:center;justify-content:space-between;gap:0.6rem;flex-wrap:wrap;margin-top:0.55rem;padding-top:0.55rem;border-top:1px solid rgba(255,255,255,0.07);font-size:0.8rem;color:var(--muted)'>" +
+              "<span><span class='i18n-en'>Need 4K credits? Auto-unlocks immediately after checkout (14-day refund):</span><span class='i18n-zh'>需要 4K 导出额度？付款后免手贴码自动激活，享 14 天退款保障：</span></span>" +
               "<span style='display:inline-flex;gap:0.5rem;flex-wrap:wrap'>" +
-                "<a class='chip-btn' href='https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy' target='_blank' rel='noopener' onclick=\"window.pmlTrack&&pmlTrack('click_checkout',{slot:'studio_4k_pack'})\"><span class='i18n-en'>Unlock 20× 4K ($19) ↗</span><span class='i18n-zh'>国际购 20 次真 4K ($19) ↗</span></a>" +
-                "<a class='chip-btn' href='https://ifdian.net/a/physmatlab' target='_blank' rel='noopener' onclick=\"window.pmlTrack&&pmlTrack('click_checkout',{slot:'studio_afdian_cn'})\"><span class='i18n-en'>CN Alipay (¥99) ↗</span><span class='i18n-zh'>国内爱发电 (¥99) ↗</span></a>" +
+                "<a class='chip-btn' href='https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy' target='_blank' rel='noopener' onclick=\"window.pmlTrack&&pmlTrack('click_checkout',{slot:'studio_4k_pack'})\"><span class='i18n-en'>20× 4K Pack ($19) ↗</span><span class='i18n-zh'>国际 20 次 ($19) ↗</span></a>" +
+                "<a class='chip-btn' href='https://ifdian.net/a/physmatlab' target='_blank' rel='noopener' onclick=\"window.pmlTrack&&pmlTrack('click_checkout',{slot:'studio_afdian_cn'})\"><span class='i18n-en'>China Afdian (¥99) ↗</span><span class='i18n-zh'>国内爱发电 (¥99) ↗</span></a>" +
               "</span>" +
             "</div>" +
             "<label class='studio-check-lbl'><input type='checkbox' data-studio='instant-4k' checked/>" +
-              "<span class='i18n-en'>Browser-side instant 4K synthesis (native Dichromatic + Scharr + UE5 ORM + Unity MaskMap + Blender 4.x script)</span>" +
-              "<span class='i18n-zh'>启用浏览器瞬时真 4K 合成（双色物理去影 + Scharr 法线 + UE5 ORM + Unity MaskMap + Blender 4.x 一键建球脚本）</span>" +
+              "<span class='i18n-en'>Include Unreal ORM, Unity MaskMap &amp; Blender 4.x auto-import script</span>" +
+              "<span class='i18n-zh'>同步打包 Unreal ORM、Unity MaskMap 与 Blender 4.x 一键建球脚本</span>" +
             "</label>" +
-            "<div class='studio-status' data-studio='status'>Ready · Physics-grounded 5-channel PBR+SSS + UE5/Unity/Blender engine active (100% private in browser).</div>" +
+            "<div class='studio-status' data-studio='status'><span class='i18n-en'>Ready · Drag the sphere to adjust light or drop any photo above.</span><span class='i18n-zh'>就绪 · 拖动球体可实时打光，或将任意照片拖入左侧区域。</span></div>" +
           "</div>" +
         "</div>" +
       "</div>"
