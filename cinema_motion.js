@@ -434,7 +434,7 @@
   }
 
   function initKpiCounters() {
-    var nums = document.querySelectorAll(".kpi .num");
+    var nums = document.querySelectorAll(".kpi .num, .fact-num");
     if (!nums.length) return;
     if (reducedMotion || !("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function (entries) {
@@ -574,12 +574,53 @@
     }
   }
 
+  /* 9c. Tactile 2nd-Order Press-Release Elastic Bounce ODE (Apple/Linear Tactile Feel) */
+  function initElasticPressSpring() {
+    if (reducedMotion) return;
+    var targets = document.querySelectorAll(".btn-gold, .btn-glass, .btn-ghost, .reel-tab, .portal-tab, .chip-btn");
+    for (var i = 0; i < targets.length; i++) {
+      (function (el) {
+        var sp = new Spring1D(1.0, 320, 17, 1);
+        var raf = 0;
+        var prev = 0;
+        function tick(ts) {
+          if (!prev) prev = ts;
+          var dt = Math.min(0.032, Math.max(0.004, (ts - prev) / 1000));
+          prev = ts;
+          var sc = sp.step(dt);
+          el.style.scale = sc.toFixed(4);
+          if (sp.isSettled(0.0012)) {
+            if (Math.abs(sp.target - 1.0) < 0.001) el.style.scale = "";
+            raf = 0;
+            prev = 0;
+            return;
+          }
+          raf = window.requestAnimationFrame(tick);
+        }
+        el.addEventListener("pointerdown", function () {
+          sp.setTarget(0.955);
+          if (!raf) raf = window.requestAnimationFrame(tick);
+        }, { passive: true });
+        function release() {
+          sp.setTarget(1.0);
+          sp.v += 0.36;
+          if (!raf) raf = window.requestAnimationFrame(tick);
+        }
+        el.addEventListener("pointerup", release, { passive: true });
+        el.addEventListener("pointerleave", function () {
+          if (sp.target < 0.99) release();
+        }, { passive: true });
+      })(targets[i]);
+    }
+  }
+
   function boot() {
     initLang();
     initScrollProgress();
     initRevealObserver();
     initMagneticAndSpotlight();
     initSpring3DTilt();
+    initElasticPressSpring();
     initBeforeAfterStages();
     initCausticsCanvas();
     initKpiCounters();
