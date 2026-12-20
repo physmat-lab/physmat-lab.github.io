@@ -531,11 +531,55 @@
     recalc();
   }
 
+  /* 9b. 2nd-Order Spring ODE Subtle 3D Spatial Tilt (Max ±3deg, Zero Dizzy, Reduced-Motion Safe) */
+  function initSpring3DTilt() {
+    if (reducedMotion || window.matchMedia("(hover: none)").matches) return;
+    var cards = document.querySelectorAll(".gallery-card, .sci-card, .tier-col, .quiet-panel");
+    for (var i = 0; i < cards.length; i++) {
+      (function (el) {
+        var spRx = new Spring1D(0, 155, 22, 1);
+        var spRy = new Spring1D(0, 155, 22, 1);
+        var raf = 0;
+        var prev = 0;
+        function step(ts) {
+          if (!prev) prev = ts;
+          var dt = Math.min(0.032, Math.max(0.004, (ts - prev) / 1000));
+          prev = ts;
+          var rx = spRx.step(dt);
+          var ry = spRy.step(dt);
+          el.style.transform = "perspective(1000px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+          if (spRx.isSettled(0.02) && spRy.isSettled(0.02)) {
+            if (Math.abs(spRx.target) < 0.01 && Math.abs(spRy.target) < 0.01) el.style.transform = "";
+            raf = 0;
+            prev = 0;
+            return;
+          }
+          raf = window.requestAnimationFrame(step);
+        }
+        el.addEventListener("pointermove", function (ev) {
+          var r = el.getBoundingClientRect();
+          if (r.width < 40 || r.height < 40) return;
+          var nx = (ev.clientX - r.left) / r.width - 0.5;
+          var ny = (ev.clientY - r.top) / r.height - 0.5;
+          spRx.setTarget(-ny * 5.6);
+          spRy.setTarget(nx * 5.6);
+          if (!raf) raf = window.requestAnimationFrame(step);
+        });
+        el.addEventListener("pointerleave", function () {
+          spRx.setTarget(0);
+          spRy.setTarget(0);
+          if (!raf) raf = window.requestAnimationFrame(step);
+        });
+      })(cards[i]);
+    }
+  }
+
   function boot() {
     initLang();
     initScrollProgress();
     initRevealObserver();
     initMagneticAndSpotlight();
+    initSpring3DTilt();
     initBeforeAfterStages();
     initCausticsCanvas();
     initKpiCounters();

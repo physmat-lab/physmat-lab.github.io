@@ -755,6 +755,9 @@
             "<button type='button' class='studio-chip is-active' data-mode='sss4d'><span class='i18n-en'>4D Analytic SSS</span><span class='i18n-zh'>4D 解析次表面</span></button>" +
             "<button type='button' class='studio-chip' data-mode='split'><span class='i18n-en'>Split Compare</span><span class='i18n-zh'>同球分屏对比</span></button>" +
             "<button type='button' class='studio-chip' data-mode='phong'><span class='i18n-en'>Baseline Plastic</span><span class='i18n-zh'>传统塑料基线</span></button>" +
+            "<button type='button' class='studio-chip is-active' data-shape='3'><span class='i18n-en'>Sphere</span><span class='i18n-zh'>球体</span></button>" +
+            "<button type='button' class='studio-chip' data-shape='0'><span class='i18n-en'>Jade Ring</span><span class='i18n-zh'>玉环</span></button>" +
+            "<button type='button' class='studio-chip' data-shape='4'><span class='i18n-en'>Cloth</span><span class='i18n-zh'>布料</span></button>" +
           "</div>" +
           "<div class='studio-maps-grid'>" +
             "<div class='studio-map-card' data-map='albedo'><canvas width='128' height='128'></canvas><span><span class='i18n-en'>Albedo</span><span class='i18n-zh'>反照率</span></span></div>" +
@@ -767,6 +770,7 @@
             "<div class='studio-session-banner' data-studio='session-banner' style='display:none;margin-bottom:0.6rem;padding:0.55rem 0.8rem;border-radius:8px;background:rgba(52,211,153,0.10);border:1px solid rgba(52,211,153,0.32);color:#D1FAE5;font-family:var(--font-mono);font-size:0.8rem;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap'></div>" +
             "<div class='studio-export-row'>" +
               "<button type='button' class='btn-ghost' data-studio='export-free'><span class='i18n-en'>Download 512px Preview</span><span class='i18n-zh'>免费下载 512px 预览包</span></button>" +
+              "<button type='button' class='btn-ghost' data-studio='export-sheet'><span class='i18n-en'>1080p Lookdev Sheet</span><span class='i18n-zh'>导出 1080p 对比展板</span></button>" +
               "<input type='text' data-studio='voucher' placeholder='PML-CRD-2026-XXXXXXXXXXXX' autocomplete='off'/>" +
               "<button type='button' class='btn-gold' data-studio='export-4k'><span class='i18n-en'>Export True 4K Pack</span><span class='i18n-zh'>导出真 4K 生产包</span></button>" +
             "</div>" +
@@ -805,10 +809,24 @@
       scatterTint: PRESETS.jade.scatterTint,
       lightAz: 38,
       lightEl: 26,
-      renderMode: "sss4d"
+      renderMode: "sss4d",
+      shapeIdx: 3,
+      orbitX: 0.25,
+      orbitY: 0.14,
+      orbitVelX: 0.0,
+      orbitVelY: 0.0,
+      zoom: 1.0
     };
 
     var sphereCv = root.querySelector("[data-studio='sphere']");
+    var gpuStage = (window.PhysMat3D && window.PhysMat3D.createStage) ? window.PhysMat3D.createStage(sphereCv, { maxDpr: 1.5 }) : null;
+    var studioVisible = true;
+    if (gpuStage && "IntersectionObserver" in window) {
+      var stIo = new IntersectionObserver(function (entries) {
+        studioVisible = entries[0] ? entries[0].isIntersecting : true;
+      }, { threshold: 0.04 });
+      stIo.observe(sphereCv);
+    }
     var hudMode = root.querySelector("[data-studio='hud-mode']");
     var hudPerf = root.querySelector("[data-studio='hud-perf']");
     var statusEl = root.querySelector("[data-studio='status']");
@@ -889,8 +907,52 @@
       }
     }
 
-    function refreshSphereOnly() {
-      var ms = renderMaterialSphere(sphereCv, currentMaps, state);
+    function uploadCurrentMapsToGpu() {
+      if (!gpuStage || !currentMaps) return;
+      var w = currentMaps.width;
+      var h = currentMaps.height;
+      var n = w * h;
+      var albRough = new Uint8ClampedArray(n * 4);
+      var nrmThk = new Uint8ClampedArray(n * 4);
+      for (var i = 0; i < n; i++) {
+        var o = i * 4;
+        albRough[o] = currentMaps.albedo[o];
+        albRough[o + 1] = currentMaps.albedo[o + 1];
+        albRough[o + 2] = currentMaps.albedo[o + 2];
+        albRough[o + 3] = currentMaps.roughness[o];
+        nrmThk[o] = currentMaps.normal[o];
+        nrmThk[o + 1] = currentMaps.normal[o + 1];
+        nrmThk[o + 2] = currentMaps.normal[o + 2];
+        nrmThk[o + 3] = currentMaps.sss_thickness[o];
+      }
+      gpuStage.uploadMaps({ width: w, height: h, data: albRough }, { width: w, height: h, data: nrmThk });
+    }
+
+    function refreshSphereOnly(timeSec) {
+      var ms = 0;
+      if (gpuStage) {
+        var spSplit = state.renderMode === "phong" ? 1.0 : (state.renderMode === "split" ? 0.5 : 0.0);
+        var azRad = (state.lightAz * Math.PI) / 180;
+        var elRad = (state.lightEl * Math.PI) / 180;
+        ms = gpuStage.render({
+          timeSec: timeSec !== undefined ? timeSec : (performance.now() / 1000),
+          split: spSplit,
+          orbitX: state.orbitX,
+          orbitY: state.orbitY,
+          lightX: Math.sin(azRad) * Math.cos(elRad),
+          lightY: Math.sin(elRad),
+          shape: state.shapeIdx,
+          zoom: state.zoom,
+          sss: state.sssRadius,
+          ior: state.ior,
+          roughBias: state.roughness,
+          nrmStr: state.normalStrength,
+          metalBias: state.metallicBias,
+          tint: state.scatterTint
+        });
+      } else {
+        ms = renderMaterialSphere(sphereCv, currentMaps, state);
+      }
       var f0 = Math.pow((state.ior - 1) / (state.ior + 1), 2);
       if (hudMode) {
         var isZhHud = document.documentElement.getAttribute("data-lang") === "zh";
@@ -899,7 +961,8 @@
           : (state.renderMode === "split"
             ? (isZhHud ? "同球分屏对比" : "Split Compare")
             : (isZhHud ? "4D 解析次表面" : "4D Analytic SSS"));
-        hudMode.textContent = mLbl + " · F0=" + (f0 * 100).toFixed(1) + "%";
+        var engTag = gpuStage ? "WebGL2 · " : "";
+        hudMode.textContent = engTag + mLbl + " · F0=" + (f0 * 100).toFixed(1) + "%";
       }
       if (hudPerf) {
         hudPerf.textContent = ms.toFixed(1) + " ms · L(" + Math.round(state.lightAz) + "°, " + Math.round(state.lightEl) + "°)";
@@ -920,7 +983,26 @@
       }
       currentMaps = extractFiveChannelMaps(currentSource, state);
       drawChannelThumbs();
+      uploadCurrentMapsToGpu();
       refreshSphereOnly();
+    }
+
+    if (gpuStage) {
+      var prevGpuTs = 0;
+      function tickGpuStudio(ts) {
+        var dt = prevGpuTs ? Math.min(0.035, Math.max(0.004, (ts - prevGpuTs) / 1000)) : 0.016;
+        prevGpuTs = ts;
+        if (studioVisible && !document.hidden && currentMaps) {
+          state.orbitX += state.orbitVelX * dt;
+          state.orbitY = Math.max(-0.85, Math.min(0.85, state.orbitY + state.orbitVelY * dt));
+          var dmp = Math.exp(-5.4 * dt);
+          state.orbitVelX *= dmp;
+          state.orbitVelY *= dmp;
+          refreshSphereOnly(ts / 1000);
+        }
+        window.requestAnimationFrame(tickGpuStudio);
+      }
+      window.requestAnimationFrame(tickGpuStudio);
     }
 
     function syncSlidersToState() {
@@ -996,7 +1078,21 @@
       })(sliders[s]);
     }
 
-    /* Drag sphere to orbit directional light */
+    /* 3D geometry shape buttons */
+    var shapeBtns = root.querySelectorAll("[data-shape]");
+    for (var sb = 0; sb < shapeBtns.length; sb++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          state.shapeIdx = Number(btn.getAttribute("data-shape")) || 0;
+          for (var k = 0; k < shapeBtns.length; k++) {
+            shapeBtns[k].classList.toggle("is-active", shapeBtns[k] === btn);
+          }
+          refreshSphereOnly();
+        });
+      })(shapeBtns[sb]);
+    }
+
+    /* Drag sphere to orbit 3D geometry + directional light with angular inertia */
     var orbiting = false;
     var lastX = 0;
     var lastY = 0;
@@ -1008,13 +1104,25 @@
     });
     sphereCv.addEventListener("pointermove", function (ev) {
       if (!orbiting) return;
-      state.lightAz = ((state.lightAz + (ev.clientX - lastX) * 0.85 + 540) % 360) - 180;
-      state.lightEl = Math.max(-75, Math.min(75, state.lightEl - (ev.clientY - lastY) * 0.65));
+      var dx = ev.clientX - lastX;
+      var dy = ev.clientY - lastY;
+      state.lightAz = ((state.lightAz + dx * 0.85 + 540) % 360) - 180;
+      state.lightEl = Math.max(-75, Math.min(75, state.lightEl - dy * 0.65));
+      state.orbitX += dx * 0.011;
+      state.orbitY = Math.max(-0.82, Math.min(0.82, state.orbitY + dy * 0.008));
+      state.orbitVelX = dx * 0.14;
+      state.orbitVelY = dy * 0.10;
       lastX = ev.clientX;
       lastY = ev.clientY;
       syncSlidersToState();
       refreshSphereOnly();
     });
+    sphereCv.addEventListener("wheel", function (ev) {
+      if (!gpuStage) return;
+      ev.preventDefault();
+      state.zoom = Math.max(0.78, Math.min(1.38, state.zoom - ev.deltaY * 0.0006));
+      refreshSphereOnly();
+    }, { passive: false });
     sphereCv.addEventListener("pointerup", function () { orbiting = false; });
     sphereCv.addEventListener("pointercancel", function () { orbiting = false; });
 
@@ -1276,6 +1384,75 @@
         } finally {
           export4kBtn.disabled = false;
         }
+      });
+    }
+
+    /* PLG Free 1920x1080 Darkroom Lookdev Sheet Exporter (Viral Social Artifact) */
+    var sheetBtn = root.querySelector("[data-studio='export-sheet']");
+    if (sheetBtn) {
+      sheetBtn.addEventListener("click", function () {
+        if (!currentMaps || !currentSource) return;
+        var outCv = document.createElement("canvas");
+        outCv.width = 1920;
+        outCv.height = 1080;
+        var ctx = outCv.getContext("2d");
+        ctx.fillStyle = "#08090D";
+        ctx.fillRect(0, 0, 1920, 1080);
+        ctx.strokeStyle = "rgba(229, 193, 133, 0.25)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(36, 36, 1848, 1008);
+
+        ctx.fillStyle = "#E5C185";
+        ctx.font = "600 18px Consolas, monospace";
+        ctx.fillText("PHYSMAT LAB  ·  ZERO-LUT 4D OPTICAL LOOKDEV SHEET", 68, 86);
+        ctx.fillStyle = "#F7F6F2";
+        ctx.font = "700 34px Segoe UI, system-ui, sans-serif";
+        ctx.fillText(String(state.sourceLabel || "Material Swatch") + " — 5-Channel PBR+SSS", 68, 132);
+
+        function putBuf(buf, x, y, sz, label) {
+          var tmp = document.createElement("canvas");
+          tmp.width = currentMaps.width;
+          tmp.height = currentMaps.height;
+          tmp.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(buf), currentMaps.width, currentMaps.height), 0, 0);
+          ctx.drawImage(tmp, x, y, sz, sz);
+          ctx.strokeStyle = "rgba(255,255,255,0.14)";
+          ctx.strokeRect(x, y, sz, sz);
+          ctx.fillStyle = "rgba(8,9,13,0.78)";
+          ctx.fillRect(x + 10, y + sz - 34, 152, 24);
+          ctx.fillStyle = "#E5C185";
+          ctx.font = "600 13px Consolas, monospace";
+          ctx.fillText(label, x + 18, y + sz - 17);
+        }
+
+        /* Left: Input Source + Albedo */
+        putBuf(currentSource.data, 68, 174, 380, "INPUT PHOTO");
+        putBuf(currentMaps.albedo, 68, 578, 380, "ALBEDO (DELIGHT)");
+        /* Center: 4 Physics Channels (2x2) */
+        putBuf(currentMaps.normal, 474, 174, 380, "NORMAL (SCHARR)");
+        putBuf(currentMaps.roughness, 876, 174, 380, "ROUGHNESS (GGX)");
+        putBuf(currentMaps.metallic, 474, 578, 380, "METALLIC");
+        putBuf(currentMaps.sss_thickness, 876, 578, 380, "SSS THICKNESS");
+        /* Right: Live 3D Render Stage */
+        refreshSphereOnly();
+        ctx.drawImage(sphereCv, 1284, 174, 568, 568);
+        ctx.strokeStyle = "rgba(229,193,133,0.45)";
+        ctx.strokeRect(1284, 174, 568, 568);
+        ctx.fillStyle = "#D4D5DE";
+        ctx.font = "500 18px Consolas, monospace";
+        ctx.fillText("IOR: " + state.ior.toFixed(2) + "   SSS: " + state.sssRadius.toFixed(2) + "   ROUGH: " + state.roughness.toFixed(2), 1284, 788);
+        ctx.fillStyle = "#9BA0B2";
+        ctx.font = "500 17px Segoe UI, system-ui, sans-serif";
+        ctx.fillText("Unreal ORM · Unity MaskMap · Blender 4.x Auto-Import", 1284, 826);
+        ctx.fillStyle = "#E5C185";
+        ctx.font = "600 19px Consolas, monospace";
+        ctx.fillText("physmatlab.com/portal.html  ·  0 KB LUT Optics", 1284, 944);
+
+        outCv.toBlob(function (blob) {
+          if (!blob) return;
+          triggerDownload(blob, "physmat_lookdev_sheet_1080p.png");
+          setStatus("Exported 1920x1080 Darkroom Lookdev Sheet (PNG) — ready for portfolio or social sharing.");
+          if (window.pmlTrack) window.pmlTrack("export_lookdev_sheet");
+        }, "image/png");
       });
     }
 
