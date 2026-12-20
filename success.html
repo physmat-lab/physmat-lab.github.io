@@ -1,0 +1,190 @@
+<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>Order Confirmed &amp; Instant Auto-Unlock — PhysMat Lab</title><meta name='description' content='Instant cryptographic workspace unlock for PhysMat Lab True 4K PBR+SSS Studio and Commercial Licenses.'/><link rel='stylesheet' href='style.css'/><meta name='theme-color' content='#08090D'/><link rel='manifest' href='manifest.webmanifest'/><meta property='og:type' content='website'/><meta property='og:title' content='Order Confirmed &amp; Instant Auto-Unlock — WishEngine · PhysMat Lab'/><meta property='og:description' content='Instant cryptographic workspace unlock for PhysMat Lab True 4K PBR+SSS Studio and Commercial Licenses.'/><meta property='og:url' content='https://physmatlab.com/success.html'/><meta property='og:image' content='https://physmatlab.com/assets/og-wishengine.png'/><meta property='og:image:width' content='1200'/><meta property='og:image:height' content='630'/><meta name='twitter:card' content='summary_large_image'/><meta name='twitter:title' content='Order Confirmed &amp; Instant Auto-Unlock — WishEngine · PhysMat Lab'/><meta name='twitter:description' content='Instant cryptographic workspace unlock for PhysMat Lab True 4K PBR+SSS Studio and Commercial Licenses.'/><meta name='twitter:image' content='https://physmatlab.com/assets/og-wishengine.png'/><script defer src='enterprise_ui.js'></script><script>
+(function(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = localStorage.getItem('pml_lang');
+  var navLang = ((navigator.language || '') + '').toLowerCase();
+  var autoLang = navLang.indexOf('zh') === 0 ? 'zh' : 'en';
+  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : autoLang);
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+  window.togglePmlLang = function(){
+    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    document.documentElement.setAttribute('data-lang', cur);
+    document.documentElement.setAttribute('lang', cur === 'zh' ? 'zh-CN' : 'en');
+    localStorage.setItem('pml_lang', cur);
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
+  });
+})();
+</script><script>
+(function(){
+  var sp = new URLSearchParams(location.search);
+  var refHost = '';
+  try{ if(document.referrer) refHost = new URL(document.referrer).hostname || ''; }catch(e){}
+  var inferredSrc = (refHost && refHost !== location.hostname) ? ('ref_' + refHost) : 'direct';
+  var utm = {
+    utm_source: sp.get('utm_source') || sessionStorage.getItem('pml_utm_src') || inferredSrc,
+    utm_medium: sp.get('utm_medium') || sessionStorage.getItem('pml_utm_med') || '',
+    utm_campaign: sp.get('utm_campaign') || sessionStorage.getItem('pml_utm_camp') || ''
+  };
+  sessionStorage.setItem('pml_utm_src', utm.utm_source);
+  sessionStorage.setItem('pml_utm_med', utm.utm_medium);
+  sessionStorage.setItem('pml_utm_camp', utm.utm_campaign);
+  window.pmlGetUtm = function(){ return utm; };
+  window.pmlTrack = function(ev, meta){
+    if(location.hostname !== 'physmatlab.com') return;
+    var payload = JSON.stringify({
+      event: ev,
+      page: location.pathname,
+      utm_source: utm.utm_source,
+      utm_medium: utm.utm_medium,
+      utm_campaign: utm.utm_campaign,
+      meta: meta || {}
+    });
+    try{
+      if(ev === 'page_view' && navigator.sendBeacon){
+        var blob = new Blob([payload], {type: 'application/json'});
+        if(navigator.sendBeacon('https://api.physmatlab.com/v1/track', blob)) return;
+      }
+      fetch('https://api.physmatlab.com/v1/track', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: payload,
+        keepalive: true
+      }).catch(function(){});
+    }catch(e){}
+  };
+  if(location.hostname === 'physmatlab.com'){
+    var pvKey = 'pml_pv_' + location.pathname;
+    if(!sessionStorage.getItem(pvKey)){
+      sessionStorage.setItem(pvKey, '1');
+      window.pmlTrack('page_view', {
+        ref_host: refHost,
+        lang: document.documentElement.getAttribute('data-lang') || 'en',
+        vw: window.innerWidth || 0
+      });
+    }
+  }
+})();
+</script><script defer src='cinema_motion.js'></script></head><body><div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a><span class='live-pill'><span class='live-dot' aria-hidden='true'></span>7×24 Serverless Live</span></div><nav class='nav-links' aria-label='Primary'><a href='portal.html' class='nav-link is-active'><span class='i18n-en'>4K Studio</span><span class='i18n-zh'>4K 工作室</span></a><a href='benchmark.html' class='nav-link'><span class='i18n-en'>Benchmarks</span><span class='i18n-zh'>实测基准</span></a><a href='wish.html' class='nav-link'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a><a href='enterprise.html' class='nav-link'><span class='i18n-en'>Enterprise</span><span class='i18n-zh'>企业授权</span></a><a href='docs.html' class='nav-link'><span class='i18n-en'>Docs</span><span class='i18n-zh'>API 文档</span></a><a href='status.html' class='nav-link'><span class='i18n-en'>Status</span><span class='i18n-zh'>状态</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header><main class='wrap page-main'>
+<section class='sub-hero'>
+  <span class='eyebrow'><span class='i18n-en'>INSTANT ZERO-FRICTION ACTIVATION · AUTO-UNLOCKED SESSION</span><span class='i18n-zh'>0 秒免手贴码自动激活 · 订单交付中心</span></span>
+  <h1><span class='i18n-en'>Order Confirmed &amp; Instant Workspace Unlock</span><span class='i18n-zh'>付款成功 · 一键激活真 4K 生产工作台</span></h1>
+  <p class='section-sub'><span class='i18n-en'>Your entitlement is verified against our Cloudflare cryptographic ledger and saved directly to your browser—zero manual voucher copying required.</span><span class='i18n-zh'>系统正在通过 Cloudflare 防伪账本实时核验您的订单权益并自动写入当前浏览器，无需手动复制粘贴任何长凭证码。</span></p>
+</section>
+
+<section class='verify-box'>
+  <div id='suc-card' class='cert-card'>
+    <div class='cert-head'>
+      <strong id='suc-title'><span class='i18n-en'>Checking Your Order Activation Link...</span><span class='i18n-zh'>正在自动核验您的激活链接...</span></strong>
+      <span id='suc-badge' class='cert-badge is-warn'>CHECKING</span>
+    </div>
+    <div id='suc-body' style='color:var(--muted);font-size:0.92rem;line-height:1.65'>
+      <span class='i18n-en'>If you arrived from your confirmation email, your True 4K Studio credits unlock automatically below.</span><span class='i18n-zh'>如果您是从发货邮件点击跳转而来，您的真 4K 工作室额度将在下方自动点亮。</span>
+    </div>
+    <div id='suc-actions' class='cta-row' style='border-top:0;margin-top:0.9rem'>
+      <a id='suc-go-studio' class='btn-gold' href='portal.html'><span class='i18n-en'>Launch True 4K Studio →</span><span class='i18n-zh'>立即进入真 4K 工作室 →</span></a>
+      <a class='btn-glass' href='verify.html'><span class='i18n-en'>Public Ledger Verification</span><span class='i18n-zh'>防伪证书验真</span></a>
+    </div>
+  </div>
+
+  <div style='margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid var(--hairline)'>
+    <strong style='display:block;margin-bottom:0.45rem;color:var(--ink)'><span class='i18n-en'>Have a PML-CRD / PML-LIC Voucher Code? Activate It Here</span><span class='i18n-zh'>已有 PML-CRD / PML-LIC 凭证码？在此一键绑定到本浏览器</span></strong>
+    <form class='verify-form' onsubmit='return manualActivateCode(event)'>
+      <input id='suc-manual-code' placeholder='PML-CRD-2026-XXXXXXXXXXXX' autocomplete='off' required/>
+      <button type='submit' class='btn-gold'><span class='i18n-en'>Activate &amp; Unlock Studio →</span><span class='i18n-zh'>激活并解锁工作室 →</span></button>
+    </form>
+    <p style='margin:0.65rem 0 0;font-size:0.82rem;color:var(--muted)'><span class='i18n-en'>Receipts and magic unlock links arrive within seconds from hello@physmatlab.com. Need billing or invoice help? Email hello@physmatlab.com anytime (14-day refund guarantee).</span><span class='i18n-zh'>付款后数秒内 hello@physmatlab.com 会发送附带一键解锁链的正规收据邮件。如需开票或售后支持，随时联系 hello@physmatlab.com（14 天无忧退款）。</span></p>
+  </div>
+</section>
+
+<script>
+function escSuc(s){ return String(s || '').split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;'); }
+function renderActivated(info, sessionTok){
+  var ttl = document.getElementById('suc-title');
+  var bdg = document.getElementById('suc-badge');
+  var body = document.getElementById('suc-body');
+  var go = document.getElementById('suc-go-studio');
+  var code = String(info.voucher_code || info.code || '').toUpperCase();
+  if(code){ try{ localStorage.setItem('pml_active_voucher', code); }catch(e){} }
+  var tier = info.product_tier || info.product_slot || 'commercial_pack';
+  var tot = Number((info.credits && info.credits.total) || info.credits_total || 0);
+  var rem = Number((info.credits && info.credits.remaining) || info.credits_remaining || 0);
+  var pct = tot > 0 ? Math.max(0, Math.min(100, Math.round(rem / tot * 100))) : 100;
+  ttl.textContent = 'Workspace Unlocked · Ready for True 4K Production';
+  bdg.className = 'cert-badge is-ok';
+  bdg.textContent = 'ACTIVE';
+  body.innerHTML =
+    "<div class='cert-grid'>" +
+    "<div class='cert-kv'><span>Active Key</span><code>" + escSuc(code || 'VERIFIED') + "</code></div>" +
+    "<div class='cert-kv'><span>Product Tier</span><strong>" + escSuc(tier) + "</strong></div>" +
+    (tot > 0 ? ("<div class='cert-kv'><span>True 4K Credits</span><strong>" + rem + " / " + tot + " remaining</strong><div class='cert-bar-track'><div class='cert-bar-fill' style='width:" + pct + "%'></div></div></div>") : "") +
+    "</div>";
+  if(go){
+    go.href = sessionTok ? ('portal.html?session=' + encodeURIComponent(sessionTok)) : ('portal.html?code=' + encodeURIComponent(code));
+  }
+  if(window.pmlTrack) window.pmlTrack('session_unlocked', { slot: tier });
+}
+async function activateByCode(code){
+  var ttl = document.getElementById('suc-title');
+  var bdg = document.getElementById('suc-badge');
+  var body = document.getElementById('suc-body');
+  try{
+    var r = await fetch('https://api.physmatlab.com/v1/verify?code=' + encodeURIComponent(code));
+    var d = await r.json();
+    if(d && d.valid && d.status === 'ACTIVE'){
+      renderActivated(d, '');
+      return;
+    }
+    ttl.textContent = 'Key Verification Notice';
+    bdg.className = 'cert-badge is-warn';
+    bdg.textContent = (d && d.status) ? String(d.status) : 'NOT FOUND';
+    body.textContent = 'Could not verify key ' + code + '. Double-check your receipt email or contact hello@physmatlab.com.';
+  }catch(e){
+    ttl.textContent = 'Offline Verification Fallback';
+    bdg.className = 'cert-badge is-warn';
+    bdg.textContent = 'RETRY';
+    body.textContent = 'Unable to reach https://api.physmatlab.com. Your key is safe — retry in a moment or email hello@physmatlab.com.';
+  }
+}
+function manualActivateCode(ev){
+  ev.preventDefault();
+  var val = (document.getElementById('suc-manual-code').value || '').trim().toUpperCase();
+  if(val) activateByCode(val);
+  return false;
+}
+(async function(){
+  var sp = new URLSearchParams(location.search);
+  var sess = sp.get('session') || '';
+  var code = (sp.get('code') || '').trim().toUpperCase();
+  if(sess){
+    try{
+      var r = await fetch('https://api.physmatlab.com/v1/session/resolve?token=' + encodeURIComponent(sess));
+      var d = await r.json();
+      if(d && d.ok){
+        renderActivated(d, sess);
+        return;
+      }
+    }catch(e){}
+  }
+  if(code){
+    await activateByCode(code);
+    return;
+  }
+  var saved = '';
+  try{ saved = localStorage.getItem('pml_active_voucher') || ''; }catch(e){}
+  if(saved){
+    await activateByCode(saved);
+    return;
+  }
+  document.getElementById('suc-title').textContent = 'Thank You! Check Your Inbox for Instant Unlock';
+  document.getElementById('suc-badge').className = 'cert-badge is-ok';
+  document.getElementById('suc-badge').textContent = 'CHECK EMAIL';
+  document.getElementById('suc-body').textContent = 'Within 3 seconds of checkout, hello@physmatlab.com sends your one-click auto-unlock link and tax invoice. You can also paste your PML-CRD key below anytime.';
+})();
+</script>
+<footer class='site-footer'>© 2026 PhysMat Lab · <a href='index.html'>Home</a> · <a href='portal.html'>4K Studio</a> · <a href='benchmark.html'>Benchmarks</a> · <a href='wish.html'>WishEngine</a> · <a href='enterprise.html'>Enterprise NDA</a> · <a href='verify.html'>Verify</a> · <a href='terms.html'>Terms</a> · Contact: <a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer></main></body></html>

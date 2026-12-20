@@ -9,11 +9,15 @@
 (function(){
   var q = new URLSearchParams(location.search).get('lang');
   var saved = localStorage.getItem('pml_lang');
-  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : 'en');
+  var navLang = ((navigator.language || '') + '').toLowerCase();
+  var autoLang = navLang.indexOf('zh') === 0 ? 'zh' : 'en';
+  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : autoLang);
   document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
   window.togglePmlLang = function(){
     var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
     document.documentElement.setAttribute('data-lang', cur);
+    document.documentElement.setAttribute('lang', cur === 'zh' ? 'zh-CN' : 'en');
     localStorage.setItem('pml_lang', cur);
     var btn = document.getElementById('lang-btn');
     if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
@@ -26,8 +30,11 @@
 </script><script>
 (function(){
   var sp = new URLSearchParams(location.search);
+  var refHost = '';
+  try{ if(document.referrer) refHost = new URL(document.referrer).hostname || ''; }catch(e){}
+  var inferredSrc = (refHost && refHost !== location.hostname) ? ('ref_' + refHost) : 'direct';
   var utm = {
-    utm_source: sp.get('utm_source') || sessionStorage.getItem('pml_utm_src') || 'direct',
+    utm_source: sp.get('utm_source') || sessionStorage.getItem('pml_utm_src') || inferredSrc,
     utm_medium: sp.get('utm_medium') || sessionStorage.getItem('pml_utm_med') || '',
     utm_campaign: sp.get('utm_campaign') || sessionStorage.getItem('pml_utm_camp') || ''
   };
@@ -37,27 +44,44 @@
   window.pmlGetUtm = function(){ return utm; };
   window.pmlTrack = function(ev, meta){
     if(location.hostname !== 'physmatlab.com') return;
+    var payload = JSON.stringify({
+      event: ev,
+      page: location.pathname,
+      utm_source: utm.utm_source,
+      utm_medium: utm.utm_medium,
+      utm_campaign: utm.utm_campaign,
+      meta: meta || {}
+    });
     try{
+      if(ev === 'page_view' && navigator.sendBeacon){
+        var blob = new Blob([payload], {type: 'application/json'});
+        if(navigator.sendBeacon('https://api.physmatlab.com/v1/track', blob)) return;
+      }
       fetch('https://api.physmatlab.com/v1/track', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({
-          event: ev,
-          page: location.pathname,
-          utm_source: utm.utm_source,
-          utm_medium: utm.utm_medium,
-          utm_campaign: utm.utm_campaign,
-          meta: meta || {}
-        })
+        body: payload,
+        keepalive: true
       }).catch(function(){});
     }catch(e){}
   };
+  if(location.hostname === 'physmatlab.com'){
+    var pvKey = 'pml_pv_' + location.pathname;
+    if(!sessionStorage.getItem(pvKey)){
+      sessionStorage.setItem(pvKey, '1');
+      window.pmlTrack('page_view', {
+        ref_host: refHost,
+        lang: document.documentElement.getAttribute('data-lang') || 'en',
+        vw: window.innerWidth || 0
+      });
+    }
+  }
 })();
 </script>
 <script defer src='cinema_motion.js'></script>
 <script defer src='enterprise_ui.js'></script>
 </head><body>
-<div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a><span class='live-pill'><span class='live-dot' aria-hidden='true'></span>7×24 Serverless Live</span></div><nav class='nav-links' aria-label='Primary'><a href='wish.html' class='nav-link'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机画布</span></a><a href='portal.html' class='nav-link'><span class='i18n-en'>4K Optics</span><span class='i18n-zh'>4K 光学</span></a><a href='docs.html' class='nav-link'><span class='i18n-en'>Protocol</span><span class='i18n-zh'>协议 · AI</span></a><a href='status.html' class='nav-link'><span class='i18n-en'>Status</span><span class='i18n-zh'>状态</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header>
+<div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a><span class='live-pill'><span class='live-dot' aria-hidden='true'></span>7×24 Serverless Live</span></div><nav class='nav-links' aria-label='Primary'><a href='portal.html' class='nav-link'><span class='i18n-en'>4K Studio</span><span class='i18n-zh'>4K 工作室</span></a><a href='benchmark.html' class='nav-link'><span class='i18n-en'>Benchmarks</span><span class='i18n-zh'>实测基准</span></a><a href='wish.html' class='nav-link'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a><a href='enterprise.html' class='nav-link is-active'><span class='i18n-en'>Enterprise</span><span class='i18n-zh'>企业授权</span></a><a href='docs.html' class='nav-link'><span class='i18n-en'>Docs</span><span class='i18n-zh'>API 文档</span></a><a href='status.html' class='nav-link'><span class='i18n-en'>Status</span><span class='i18n-zh'>状态</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header>
 <main class='wrap page-main'>
   <section class='sub-hero'>
     <span class='eyebrow'><span class='i18n-en'>CLEAN-ROOM DUAL-ANCHORED IP · FORMAL SINGULARITY-FREE BOUNDS</span><span class='i18n-zh'>干净室双锚时间戳存证 · 全域无奇点解析光学 IP</span></span>
@@ -177,6 +201,13 @@
         <option value='Custom C++ / Vulkan / OptiX'>Custom C++ / Vulkan / CUDA / OptiX Engine</option>
         <option value='AI 3D / Digital Human'>AI 3D / Neural Rendering / Digital Human</option>
       </select>
+      <label for='ent-slot'><span class='i18n-en'>Optional 15-Min Live Technical Walkthrough Preference</span><span class='i18n-zh'>可选：预约 15 分钟技术演示 / 架构沟通时段</span></label>
+      <select id='ent-slot'>
+        <option value='Async Mutual NDA + Benchmark First'>Async Mutual NDA + Controlled Asset Benchmark First (Fastest)</option>
+        <option value='15-min Walkthrough · Asia/Pacific Morning (UTC+8 09:00-12:00)'>15-min Live Demo · Asia/Pacific (UTC+8 09:00–12:00)</option>
+        <option value='15-min Walkthrough · Europe / US East (UTC 13:00-16:00)'>15-min Live Demo · Europe / US East (UTC 13:00–16:00)</option>
+        <option value='15-min Walkthrough · US West (UTC 16:00-19:00)'>15-min Live Demo · US West (UTC 16:00–19:00)</option>
+      </select>
       <label for='ent-use'><span class='i18n-en'>Evaluation Scope / Target Material (auto-synced with ROI calculator)</span><span class='i18n-zh'>评估目标或定制需求（可与上方 ROI 测算工况一键联动）</span></label>
       <textarea id='ent-use' class='sb-area' rows='3' placeholder='e.g. Mobile/PC real-time skin SSS replacement, or custom refractive index (jade/wax/foliage)...'></textarea>
       <button type='submit' class='btn-gold btn-magnetic' data-magnetic='true'><span class='i18n-en'>Request Evaluation Kit &amp; Mutual NDA →</span><span class='i18n-zh'>提交并自动获取评估指南与 NDA 流程 →</span></button>
@@ -248,6 +279,8 @@ async function submitEnterprise(ev){
   out.style.display = 'block';
   out.textContent = 'Logging confidential evaluation request...';
   try{
+    var slotPref = (document.getElementById('ent-slot') && document.getElementById('ent-slot').value) || '';
+    var rawUse = document.getElementById('ent-use').value.trim() || PML_ROI_SUMMARY;
     var r = await fetch('https://api.physmatlab.com/v1/enterprise/inquiry', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
@@ -255,11 +288,21 @@ async function submitEnterprise(ev){
         work_email: document.getElementById('ent-email').value.trim(),
         company: document.getElementById('ent-company').value.trim(),
         target_engine: document.getElementById('ent-engine').value,
-        use_case: document.getElementById('ent-use').value.trim() || PML_ROI_SUMMARY
+        use_case: (slotPref ? ('[Call Pref: ' + slotPref + '] ') : '') + rawUse
       })
     });
     var d = await r.json();
-    out.textContent = d.ok ? ('Logged (' + d.inquiry_id + '). Evaluation protocol & Mutual NDA instructions emailed. Direct desk: licensing@physmatlab.com') : ('Error: ' + (d.error || r.status));
+    if(d && d.ok){
+      out.innerHTML =
+        "<div class='cert-card'><div class='cert-head'><strong>Confidential Evaluation Logged</strong>" +
+        "<span class='cert-badge is-ok'>MUTUAL NDA READY</span></div>" +
+        "<div class='cert-grid'>" +
+        "<div class='cert-kv'><span>Reference ID</span><code>" + String(d.inquiry_id || '').split('<').join('&lt;') + "</code></div>" +
+        "<div class='cert-kv'><span>Next Step</span><strong>Mutual NDA &amp; L1 PoC guide dispatched via licensing@physmatlab.com</strong></div>" +
+        "</div></div>";
+    }else{
+      out.textContent = 'Error: ' + (d.error || r.status);
+    }
   }catch(e){
     out.textContent = 'Direct Licensing Desk: licensing@physmatlab.com (include your target engine for same-day Mutual NDA & benchmark scheduling).';
   }

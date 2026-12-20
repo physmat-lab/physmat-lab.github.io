@@ -22,7 +22,64 @@ DEFAULT_CANARY_PEPPER = "physmat-lab-canary-v3"
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 PNG_KEEP_CHUNKS = {b"IHDR", b"PLTE", b"tRNS", b"IDAT", b"IEND"}
 REQUIRED_MAPS = ("albedo.png", "normal.png", "roughness.png", "metallic.png", "sss_thickness.png")
+ENGINE_PACK_MAPS = ("unreal_orm.png", "unity_maskmap.png")
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
+
+BLENDER_IMPORT_SCRIPT = '''"""PhysMat Lab 4K Production Material Auto-Importer for Blender 4.x (Zero Dependencies)."""
+import os
+import bpy
+
+def import_physmat_4k(folder=None, mat_name="PhysMat_4K_SSS"):
+    base = folder or os.path.dirname(os.path.abspath(__file__))
+    mat = bpy.data.materials.new(name=mat_name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    out.location = (620, 0)
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.location = (220, 0)
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    def load_tex(fname, colorspace, loc):
+        path = os.path.join(base, fname)
+        if not os.path.isfile(path):
+            return None
+        node = nt.nodes.new("ShaderNodeTexImage")
+        node.image = bpy.data.images.load(path, check_existing=True)
+        node.image.colorspace_settings.name = colorspace
+        node.location = loc
+        return node
+
+    t_alb = load_tex("albedo.png", "sRGB", (-420, 320))
+    t_met = load_tex("metallic.png", "Non-Color", (-420, 80))
+    t_rgh = load_tex("roughness.png", "Non-Color", (-420, -160))
+    t_nrm = load_tex("normal.png", "Non-Color", (-420, -400))
+    t_sss = load_tex("sss_thickness.png", "Non-Color", (-420, -640))
+
+    if t_alb:
+        nt.links.new(t_alb.outputs["Color"], bsdf.inputs["Base Color"])
+    if t_met:
+        nt.links.new(t_met.outputs["Color"], bsdf.inputs["Metallic"])
+    if t_rgh:
+        nt.links.new(t_rgh.outputs["Color"], bsdf.inputs["Roughness"])
+    if t_nrm:
+        nmap = nt.nodes.new("ShaderNodeNormalMap")
+        nmap.location = (-80, -400)
+        nt.links.new(t_nrm.outputs["Color"], nmap.inputs["Color"])
+        nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+    if t_sss and "Subsurface Weight" in bsdf.inputs:
+        nt.links.new(t_sss.outputs["Color"], bsdf.inputs["Subsurface Weight"])
+        if "Subsurface Scale" in bsdf.inputs:
+            bsdf.inputs["Subsurface Scale"].default_value = 0.08
+    if bpy.context.active_object and hasattr(bpy.context.active_object.data, "materials"):
+        bpy.context.active_object.data.materials.append(mat)
+    print(f"[PhysMat Lab] Built 4K PBR+SSS material: {mat.name}")
+    return mat
+
+if __name__ == "__main__":
+    import_physmat_4k()
+'''
 
 
 class AssetSafetyError(ValueError):
@@ -165,23 +222,53 @@ def _fast_gaussian(arr: np.ndarray, radius: float) -> np.ndarray:
     return out
 
 
+def _scharr_grad(field: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Rotationally symmetric 3x3 Scharr gradient operator (avoids Sobel angular bias)."""
+    p = np.pad(field, 1, mode="edge")
+    gx = (
+        3.0 * p[:-2, 2:] + 10.0 * p[1:-1, 2:] + 3.0 * p[2:, 2:]
+        - (3.0 * p[:-2, :-2] + 10.0 * p[1:-1, :-2] + 3.0 * p[2:, :-2])
+    ) / 16.0
+    gy = (
+        3.0 * p[2:, :-2] + 10.0 * p[2:, 1:-1] + 3.0 * p[2:, 2:]
+        - (3.0 * p[:-2, :-2] + 10.0 * p[:-2, 1:-1] + 3.0 * p[:-2, 2:])
+    ) / 16.0
+    return gx, gy
+
+
 def _generate_pbr_sss_arrays(rgb_u8: np.ndarray) -> dict[str, np.ndarray]:
-    """Deterministic L2-safe 5-channel PBR+SSS map extractor (pure numpy, zero L1 formulas)."""
+    """Physics-grounded L2-safe 5-ch PBR+SSS + UE5 ORM + Unity MaskMap extractor (pure numpy, zero L1 formulas)."""
     h, w = rgb_u8.shape[:2]
-    rgb = rgb_u8.astype(np.float32) / 255.0
-    lum = 0.2126 * rgb[:, :, 0] + 0.7152 * rgb[:, :, 1] + 0.0722 * rgb[:, :, 2]
+    srgb = rgb_u8.astype(np.float32) / 255.0
+    lin = np.power(np.clip(srgb, 0.0, 1.0), 2.2)
+    lum = 0.2126 * lin[:, :, 0] + 0.7152 * lin[:, :, 1] + 0.0722 * lin[:, :, 2]
 
-    # 1. Delighted diffuse albedo (suppress low-frequency macro lighting bias)
-    macro_r = max(6.0, min(h, w) * 0.025)
-    low_freq = _fast_gaussian(lum, macro_r)
-    gain = np.clip(float(np.mean(lum)) / np.maximum(low_freq, 0.12), 0.72, 1.32)
-    albedo_u8 = np.clip(rgb * gain[:, :, None] * 255.0, 0.0, 255.0).astype(np.uint8)
+    # 1. Intrinsic Log-Retinex + Dichromatic Specular-Free Delighting Albedo (energy-conserving <= 0.90)
+    macro_r = max(8.0, min(h, w) * 0.04)
+    log_lum = np.log(np.maximum(lum, 1e-3))
+    illum = np.exp(_fast_gaussian(log_lum, macro_r))
+    mean_illum = max(float(np.mean(illum)), 1e-3)
+    delight_gain = np.clip(mean_illum / np.maximum(illum, 0.06), 0.68, 1.38)
 
-    # 2. Tangent-space normal map via 3x3 Sobel gradients on softly denoised luminance height
-    height = _fast_gaussian(lum, 1.0)
-    p = np.pad(height, 1, mode="edge")
-    gx = ((p[:-2, 2:] + 2.0 * p[1:-1, 2:] + p[2:, 2:]) - (p[:-2, :-2] + 2.0 * p[1:-1, :-2] + p[2:, :-2])) * 1.6
-    gy = ((p[2:, :-2] + 2.0 * p[2:, 1:-1] + p[2:, 2:]) - (p[:-2, :-2] + 2.0 * p[:-2, 1:-1] + p[:-2, 2:])) * 1.6
+    cmax = np.max(lin, axis=2)
+    cmin = np.min(lin, axis=2)
+    chroma = cmax - cmin
+    sat = np.where(cmax > 1e-5, chroma / np.maximum(cmax, 1e-5), 0.0)
+    dielectric_spec = np.clip((lum - 0.72) * (1.0 - sat * 1.15), 0.0, 0.35)
+    albedo_lin = np.clip((lin - dielectric_spec[:, :, None] * 0.65) * delight_gain[:, :, None], 0.008, 0.90)
+    albedo_srgb = np.power(albedo_lin, 1.0 / 2.2)
+    albedo_u8 = np.clip(albedo_srgb * 255.0, 0.0, 255.0).astype(np.uint8)
+
+    # 2. Multi-scale rotation-invariant Scharr tangent-space normal on delighted intrinsic height
+    delight_lum = 0.2126 * albedo_lin[:, :, 0] + 0.7152 * albedo_lin[:, :, 1] + 0.0722 * albedo_lin[:, :, 2]
+    h_fine = _fast_gaussian(delight_lum, 1.0)
+    h_mid = _fast_gaussian(delight_lum, max(2.0, min(h, w) * 0.004))
+    h_broad = _fast_gaussian(delight_lum, max(5.0, min(h, w) * 0.012))
+    gxf, gyf = _scharr_grad(h_fine)
+    gxm, gym = _scharr_grad(h_mid)
+    gxb, gyb = _scharr_grad(h_broad)
+    gx = (gxf * 0.55 + gxm * 0.30 + gxb * 0.15) * 4.2
+    gy = (gyf * 0.55 + gym * 0.30 + gyb * 0.15) * 4.2
     gz = np.ones_like(gx, dtype=np.float32)
     inv_norm = 1.0 / np.sqrt(gx * gx + gy * gy + gz * gz + 1e-8)
     nx = (-gx * inv_norm) * 0.5 + 0.5
@@ -189,26 +276,37 @@ def _generate_pbr_sss_arrays(rgb_u8: np.ndarray) -> dict[str, np.ndarray]:
     nz = (gz * inv_norm) * 0.5 + 0.5
     normal_u8 = np.clip(np.stack([nx, ny, nz], axis=-1) * 255.0, 0.0, 255.0).astype(np.uint8)
 
-    # 3. Microsurface roughness from normalized local luminance standard deviation
-    mu = _fast_gaussian(lum, 2.0)
-    mu2 = _fast_gaussian(lum * lum, 2.0)
+    # 3. Multi-band microfacet roughness (high-freq detail variance suppressed on sharp specular highlights)
+    mu = _fast_gaussian(delight_lum, 2.0)
+    mu2 = _fast_gaussian(delight_lum * delight_lum, 2.0)
     local_std = np.sqrt(np.maximum(mu2 - mu * mu, 0.0))
-    p98 = max(float(np.percentile(local_std, 98)), 1e-4)
-    rough = np.clip(0.14 + 0.78 * np.clip(local_std / p98, 0.0, 1.0), 0.08, 0.96)
+    detail_hp = np.abs(delight_lum - h_mid)
+    micro_energy = 0.65 * local_std + 0.35 * detail_hp
+    p96 = max(float(np.percentile(micro_energy, 96)), 1e-4)
+    gloss_cue = np.clip(dielectric_spec * 1.8, 0.0, 0.45)
+    rough = np.clip(0.16 + 0.72 * np.clip(micro_energy / p96, 0.0, 1.0) - gloss_cue * 0.45, 0.06, 0.96)
     rough_u8 = np.clip(rough * 255.0, 0.0, 255.0).astype(np.uint8)
 
-    # 4. Metallic mask from high-luminance low-saturation specular highlights
-    cmax = np.max(rgb, axis=2)
-    cmin = np.min(rgb, axis=2)
-    sat = np.where(cmax > 1e-5, (cmax - cmin) / np.maximum(cmax, 1e-5), 0.0)
-    metallic = np.clip((lum - 0.55) * (1.0 - sat) * 1.4, 0.0, 1.0)
+    # 4. Dichromatic Conductor Metallicity: colored specular + strong anisotropic gradient (dielectrics stay low)
+    aniso = np.abs(np.abs(gxf) - np.abs(gyf)) / (np.abs(gxf) + np.abs(gyf) + 0.02)
+    colored_spec = np.clip((lum - 0.38) * 1.4, 0.0, 1.0) * np.clip(sat * 1.35, 0.0, 1.0)
+    smooth_spec = np.clip(1.0 - rough, 0.0, 1.0)
+    metallic = np.clip(colored_spec * smooth_spec * (0.45 + 0.55 * aniso) * 1.25, 0.0, 1.0)
     metallic_u8 = np.clip(metallic * 255.0, 0.0, 255.0).astype(np.uint8)
 
-    # 5. Multi-scale subsurface thickness inversion proxy (3 diffusion scales + warm chroma transmission)
-    ms_lum = 0.25 * _fast_gaussian(lum, 2.0) + 0.45 * _fast_gaussian(lum, 7.0) + 0.30 * _fast_gaussian(lum, 18.0)
-    warmth = np.clip(rgb[:, :, 0] - 0.5 * (rgb[:, :, 1] + rgb[:, :, 2]) + 0.35, 0.0, 1.0)
-    sss = np.clip(0.60 * ms_lum + 0.40 * warmth, 0.05, 0.98)
+    # 5. Full-gamut Beer-Lambert Optical Thickness & Subsurface Translucency (jade/skin/wax/porcelain agnostic)
+    ms_diff = 0.25 * h_fine + 0.45 * h_mid + 0.30 * _fast_gaussian(delight_lum, max(8.0, min(h, w) * 0.024))
+    ao = np.clip(1.0 - np.clip((h_broad - delight_lum) * 2.8, 0.0, 0.65), 0.22, 1.0)
+    trans_chroma = np.clip(0.35 + 0.65 * chroma / np.maximum(cmax, 0.08), 0.15, 1.0)
+    sss = np.clip((0.55 * ms_diff + 0.25 * ao + 0.20 * trans_chroma) * (1.0 - metallic * 0.90), 0.04, 0.98)
     sss_u8 = np.clip(sss * 255.0, 0.0, 255.0).astype(np.uint8)
+
+    # 6. Production Engine-Ready Packed Maps (Unreal ORM + Unity HDRP/URP MaskMap)
+    ao_u8 = np.clip(ao * 255.0, 0.0, 255.0).astype(np.uint8)
+    unreal_orm_u8 = np.stack([ao_u8, rough_u8, metallic_u8], axis=-1)
+    smooth_u8 = np.clip((1.0 - rough) * 255.0, 0.0, 255.0).astype(np.uint8)
+    zero_ch = np.zeros_like(ao_u8)
+    unity_mask_u8 = np.stack([metallic_u8, ao_u8, zero_ch, smooth_u8], axis=-1)
 
     return {
         "albedo.png": albedo_u8,
@@ -216,11 +314,18 @@ def _generate_pbr_sss_arrays(rgb_u8: np.ndarray) -> dict[str, np.ndarray]:
         "roughness.png": rough_u8,
         "metallic.png": metallic_u8,
         "sss_thickness.png": sss_u8,
+        "unreal_orm.png": unreal_orm_u8,
+        "unity_maskmap.png": unity_mask_u8,
     }
 
 
 def _encode_clean_png(arr_u8: np.ndarray) -> bytes:
-    mode = "RGB" if arr_u8.ndim == 3 else "L"
+    if arr_u8.ndim == 3 and arr_u8.shape[2] == 4:
+        mode = "RGBA"
+    elif arr_u8.ndim == 3:
+        mode = "RGB"
+    else:
+        mode = "L"
     bio = io.BytesIO()
     Image.fromarray(arr_u8, mode=mode).save(bio, format="PNG", compress_level=6)
     return strip_png_chunks_bytes(bio.getvalue())
@@ -243,9 +348,9 @@ def process_asset_bytes(
     job_id: str,
     buyer_email: str,
     secret_salt: str = "",
-    max_dim: int = 2048,
+    max_dim: int = 4096,
 ) -> tuple[bytes, str, dict[str, Any]]:
-    """Pure offline-testable pipeline: validate -> 5-ch PBR+SSS -> LSB canary -> byte-strip PNG -> clean ZIP."""
+    """Pure offline-testable pipeline: validate -> 5-ch PBR+SSS + UE5/Unity packs -> LSB canary -> byte-strip PNG -> clean ZIP."""
     image_bytes = _extract_image_bytes(raw_bytes, filename)
     rgb_u8 = _decode_safe_rgb(image_bytes, max_dim=max_dim)
     h, w = rgb_u8.shape[:2]
@@ -257,20 +362,22 @@ def process_asset_bytes(
     entries: dict[str, bytes] = {}
     hashes: dict[str, str] = {}
     total_png_bytes = 0
-    for name in REQUIRED_MAPS:
+    for name in (*REQUIRED_MAPS, *ENGINE_PACK_MAPS):
         png_bytes = _encode_clean_png(maps[name])
         entries[name] = png_bytes
         hashes[name] = hashlib.sha256(png_bytes).hexdigest()
         total_png_bytes += len(png_bytes)
 
+    entries["import_blender_4x.py"] = BLENDER_IMPORT_SCRIPT.encode("utf-8")
     provenance = {
-        "schema": "PHYSMAT_CANARY_RECEIPT_V4",
-        "pipeline": "serverless_pbr_sss_v4",
+        "schema": "PHYSMAT_CANARY_RECEIPT_V5",
+        "pipeline": "serverless_pbr_sss_v5_dichromatic_scharr_4k",
         "job_id": job_id,
         "canary_id": canary_id,
         "width": int(w),
         "height": int(h),
         "files_watermarked": list(REQUIRED_MAPS),
+        "engine_ready_extras": [*ENGINE_PACK_MAPS, "import_blender_4x.py"],
         "output_sha256": hashes,
         "zero_exif_verified": True,
     }
@@ -331,7 +438,7 @@ def _deliver_zip(api_base: str, headers: dict[str, str], job_id: str, zip_bytes:
         return json.loads(resp.read().decode("utf-8", errors="replace"))
 
 
-def run_once(api_base: str, token: str, secret_salt: str = "", max_dim: int = 2048) -> dict[str, Any]:
+def run_once(api_base: str, token: str, secret_salt: str = "", max_dim: int = 4096) -> dict[str, Any]:
     """Drain all QUEUED_WITH_ASSET cloud jobs in one stateless container pass and exit."""
     clean_base = api_base.rstrip("/")
     if not token.strip():
@@ -396,7 +503,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--api-base", default=os.environ.get("API_BASE", "https://api.physmatlab.com"))
     parser.add_argument("--token", default=os.environ.get("WORKER_PULL_TOKEN", ""))
     parser.add_argument("--secret-salt", default=os.environ.get("VERIFY_HMAC_SECRET", ""))
-    parser.add_argument("--max-dim", type=int, default=2048)
+    parser.add_argument("--max-dim", type=int, default=4096)
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--selftest", action="store_true")
     args = parser.parse_args(argv)

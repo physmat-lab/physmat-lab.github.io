@@ -422,6 +422,10 @@ var capNote = STATE.voucherCap ? (" · Capability Voucher: " + STATE.voucherCap)
 byId("ws-ir-title").textContent = "[" + intent.domain_id + "] " + intent.title;
 byId("ws-ir-badge").textContent = "Referee: " + intent.verifier_id + " · " + aid.handle + capNote;
 byId("ws-ir-spec").textContent = intent.spec_summary;
+var upg = byId("ws-ir-upgrade");
+if (upg) {
+upg.href = intent.domain_id === "dev-ops" ? "dev/index.html" : (intent.domain_id === "compute-opt" ? "gpu/index.html" : "portal.html");
+}
 box.classList.add("is-open");
 }
 }
@@ -686,9 +690,13 @@ var savedTheme = localStorage.getItem("wish_theme_v6");
 if (savedTheme === "ivory" || savedTheme === "obsidian") {
 document.documentElement.setAttribute("data-theme", savedTheme);
 }
-var savedLang = localStorage.getItem("pml_lang");
-if (savedLang === "en" || savedLang === "zh") {
-document.documentElement.setAttribute("data-lang", savedLang);
+var qL = new URLSearchParams(location.search).get("lang");
+var sL = localStorage.getItem("pml_lang");
+var iL = (qL === "en" || qL === "zh") ? qL : ((sL === "en" || sL === "zh") ? sL : (((navigator.language || "").toLowerCase().indexOf("zh") === 0) ? "zh" : "en"));
+document.documentElement.setAttribute("data-lang", iL);
+if (IS_LIVE && !sessionStorage.getItem("pml_pvw")) {
+sessionStorage.setItem("pml_pvw", "1");
+fetch(API_BASE + "/v1/track", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event: "page_view", page: location.pathname, utm_source: new URLSearchParams(location.search).get("utm_source") || "direct", meta: { lang: iL } }), keepalive: true }).catch(function () {});
 }
 var cap = WM.readCapability();
 if (cap.lens) STATE.lens = cap.lens;

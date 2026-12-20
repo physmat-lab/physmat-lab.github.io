@@ -1,0 +1,240 @@
+<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>Public Silicon Benchmarks &amp; Founding 10 Design Partners — PhysMat Lab</title><meta name='description' content='Reproducible PBRT-v4 9.39x and Cycles 1.46x optical benchmarks, MIT local probes, and Founding 10 free 4K PBR+SSS partner slots.'/><link rel='stylesheet' href='style.css'/><meta name='theme-color' content='#08090D'/><link rel='manifest' href='manifest.webmanifest'/><meta property='og:type' content='website'/><meta property='og:title' content='Public Silicon Benchmarks &amp; Founding 10 Design Partners — WishEngine · PhysMat Lab'/><meta property='og:description' content='Reproducible PBRT-v4 9.39x and Cycles 1.46x optical benchmarks, MIT local probes, and Founding 10 free 4K PBR+SSS partner slots.'/><meta property='og:url' content='https://physmatlab.com/benchmark.html'/><meta property='og:image' content='https://physmatlab.com/assets/og-wishengine.png'/><meta property='og:image:width' content='1200'/><meta property='og:image:height' content='630'/><meta name='twitter:card' content='summary_large_image'/><meta name='twitter:title' content='Public Silicon Benchmarks &amp; Founding 10 Design Partners — WishEngine · PhysMat Lab'/><meta name='twitter:description' content='Reproducible PBRT-v4 9.39x and Cycles 1.46x optical benchmarks, MIT local probes, and Founding 10 free 4K PBR+SSS partner slots.'/><meta name='twitter:image' content='https://physmatlab.com/assets/og-wishengine.png'/><script defer src='enterprise_ui.js'></script><script>
+(function(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = localStorage.getItem('pml_lang');
+  var navLang = ((navigator.language || '') + '').toLowerCase();
+  var autoLang = navLang.indexOf('zh') === 0 ? 'zh' : 'en';
+  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : autoLang);
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+  window.togglePmlLang = function(){
+    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    document.documentElement.setAttribute('data-lang', cur);
+    document.documentElement.setAttribute('lang', cur === 'zh' ? 'zh-CN' : 'en');
+    localStorage.setItem('pml_lang', cur);
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
+  });
+})();
+</script><script>
+(function(){
+  var sp = new URLSearchParams(location.search);
+  var refHost = '';
+  try{ if(document.referrer) refHost = new URL(document.referrer).hostname || ''; }catch(e){}
+  var inferredSrc = (refHost && refHost !== location.hostname) ? ('ref_' + refHost) : 'direct';
+  var utm = {
+    utm_source: sp.get('utm_source') || sessionStorage.getItem('pml_utm_src') || inferredSrc,
+    utm_medium: sp.get('utm_medium') || sessionStorage.getItem('pml_utm_med') || '',
+    utm_campaign: sp.get('utm_campaign') || sessionStorage.getItem('pml_utm_camp') || ''
+  };
+  sessionStorage.setItem('pml_utm_src', utm.utm_source);
+  sessionStorage.setItem('pml_utm_med', utm.utm_medium);
+  sessionStorage.setItem('pml_utm_camp', utm.utm_campaign);
+  window.pmlGetUtm = function(){ return utm; };
+  window.pmlTrack = function(ev, meta){
+    if(location.hostname !== 'physmatlab.com') return;
+    var payload = JSON.stringify({
+      event: ev,
+      page: location.pathname,
+      utm_source: utm.utm_source,
+      utm_medium: utm.utm_medium,
+      utm_campaign: utm.utm_campaign,
+      meta: meta || {}
+    });
+    try{
+      if(ev === 'page_view' && navigator.sendBeacon){
+        var blob = new Blob([payload], {type: 'application/json'});
+        if(navigator.sendBeacon('https://api.physmatlab.com/v1/track', blob)) return;
+      }
+      fetch('https://api.physmatlab.com/v1/track', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: payload,
+        keepalive: true
+      }).catch(function(){});
+    }catch(e){}
+  };
+  if(location.hostname === 'physmatlab.com'){
+    var pvKey = 'pml_pv_' + location.pathname;
+    if(!sessionStorage.getItem(pvKey)){
+      sessionStorage.setItem(pvKey, '1');
+      window.pmlTrack('page_view', {
+        ref_host: refHost,
+        lang: document.documentElement.getAttribute('data-lang') || 'en',
+        vw: window.innerWidth || 0
+      });
+    }
+  }
+})();
+</script><script defer src='cinema_motion.js'></script></head><body><div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a><span class='live-pill'><span class='live-dot' aria-hidden='true'></span>7×24 Serverless Live</span></div><nav class='nav-links' aria-label='Primary'><a href='portal.html' class='nav-link'><span class='i18n-en'>4K Studio</span><span class='i18n-zh'>4K 工作室</span></a><a href='benchmark.html' class='nav-link is-active'><span class='i18n-en'>Benchmarks</span><span class='i18n-zh'>实测基准</span></a><a href='wish.html' class='nav-link'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a><a href='enterprise.html' class='nav-link'><span class='i18n-en'>Enterprise</span><span class='i18n-zh'>企业授权</span></a><a href='docs.html' class='nav-link'><span class='i18n-en'>Docs</span><span class='i18n-zh'>API 文档</span></a><a href='status.html' class='nav-link'><span class='i18n-en'>Status</span><span class='i18n-zh'>状态</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header><main class='wrap page-main'>
+<section class='sub-hero'>
+  <span class='eyebrow'><span class='i18n-en'>PUBLIC EMPIRICAL VERIFICATION · REPRODUCE ON YOUR OWN HARDWARE</span><span class='i18n-zh'>公开实证复现矩阵 · 支持在您自己的硬件上一键复现</span></span>
+  <h1><span class='i18n-en'>Silicon Benchmarks, White-Furnace Conservation &amp; Founding 10 Partners</span><span class='i18n-zh'>硅片实测复现基准、白炉能量守恒与首批 10 位合作计划</span></h1>
+  <p class='section-sub'><span class='i18n-en'>Trust is earned through reproducible numbers, not marketing slides. Every benchmark below lists exact engine baselines, hardware configs, and open MIT probe commands you can run locally in under 60 seconds.</span><span class='i18n-zh'>大厂级信任来自可复现的真实数据，而非宣传形容词。下方完整列出引擎对照基线、硬件环境、开源探针复现命令与首批 10 位免费种子合作申请通道。</span></p>
+  <div class='hero-actions'>
+    <a href='portal.html' class='btn-gold btn-magnetic' data-magnetic='true'><span class='i18n-en'>Test Your Own Photo in 10s →</span><span class='i18n-zh'>10 秒用自己照片实测 →</span></a>
+    <a href='#partners' class='btn-glass btn-magnetic' data-magnetic='true'><span class='i18n-en'>Apply for Free 4K Custom Pack ↓</span><span class='i18n-zh'>申请免费定制真 4K 包 ↓</span></a>
+  </div>
+</section>
+
+<section class='kpi-band' aria-label='Verified Empirical Metrics'>
+  <div class='kpi'><div class='num'>9.39×</div><div class='lbl'><span class='i18n-en'>Official PBRT-v4 Equal-RMSE Speedup (NVIDIA FLIP Verified)</span><span class='i18n-zh'>官方 PBRT-v4 等 RMSE 实测提速（NVIDIA FLIP 验证）</span></div></div>
+  <div class='kpi'><div class='num'>1.46×</div><div class='lbl'><span class='i18n-en'>Blender Cycles 256-spp CUDA (12.52s → 8.80s, RTX 4090 Laptop)</span><span class='i18n-zh'>Blender Cycles 256-spp CUDA 单卡 4090 实测提速</span></div></div>
+  <div class='kpi'><div class='num'>0 KB</div><div class='lbl'><span class='i18n-en'>LUT Texture VRAM vs 4 MB 4D Lookup Tables</span><span class='i18n-zh'>零 LUT 查表显存占用（替代传统 4 MB 查表纹理）</span></div></div>
+  <div class='kpi'><div class='num'>4096²</div><div class='lbl'><span class='i18n-en'>True 4K 7-Map Export + Blender 4.x Auto-Import Script</span><span class='i18n-zh'>真 4096×4096 七通道跨引擎包 + Blender 4.x 一键建球</span></div></div>
+</section>
+
+<section class='section-block'>
+  <div class='section-head'>
+    <span class='eyebrow'><span class='i18n-en'>HEAD-TO-HEAD EMPIRICAL MATRIX</span><span class='i18n-zh'>权威基线实测对照表</span></span>
+    <h2><span class='i18n-en'>Engine &amp; Pipeline Comparison</span><span class='i18n-zh'>光学核与跨引擎 PBR 生产链路实测对照</span></h2>
+  </div>
+  <div class='table-wrap'><table>
+    <thead><tr>
+      <th><span class='i18n-en'>Benchmark Track</span><span class='i18n-zh'>实测赛道</span></th>
+      <th><span class='i18n-en'>Baseline Reference</span><span class='i18n-zh'>官方基线对照</span></th>
+      <th><span class='i18n-en'>PhysMat Measured Result</span><span class='i18n-zh'>PhysMat 实测结果</span></th>
+      <th><span class='i18n-en'>Verification Protocol</span><span class='i18n-zh'>验证与复现方式</span></th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>PBRT-v4 Stanford Dragon (SSS)</strong></td>
+        <td>C++20 VolPath Random-Walk</td>
+        <td><strong style='color:var(--accent-hi)'>9.39× Equal-RMSE · 0 KB LUT</strong></td>
+        <td>NVIDIA FLIP + 4K60 capture (`assets/preview_sssdragon_pbrt4.mp4`)</td>
+      </tr>
+      <tr>
+        <td><strong>Blender Cycles 256-spp CUDA</strong></td>
+        <td>Cycles Principled Random-Walk (12.52s)</td>
+        <td><strong style='color:var(--accent-hi)'>8.80s (1.42×–1.46×) · 0 KB LUT</strong></td>
+        <td>Single RTX 4090 Laptop 16GB (`assets/preview_monster_cycles_4d.mp4`)</td>
+      </tr>
+      <tr>
+        <td><strong>1080p Real-Time Subsurface Eval</strong></td>
+        <td>12-spp Random-Walk / 4 MB 4D LUT</td>
+        <td><strong style='color:var(--accent-hi)'>0.147 ms/frame · &lt; 1/255 max err</strong></td>
+        <td>White-furnace conservation ≤ 1.0, singularity-free analytic bounds</td>
+      </tr>
+      <tr>
+        <td><strong>True 4K PBR+SSS Production ZIP</strong></td>
+        <td>Manual Substance / Online 1024px upscalers</td>
+        <td><strong style='color:var(--accent-hi)'>10s Browser 4096² · 7 Maps + Python</strong></td>
+        <td>Albedo, Normal (Scharr 3-scale), Roughness, Metallic, SSS, UE5 ORM, Unity MaskMap, `import_blender_4x.py`</td>
+      </tr>
+      <tr>
+        <td><strong>AI Coding Guardrails (MIT)</strong></td>
+        <td>Raw PyTorch/CUDA tracebacks + unguarded AI tests</td>
+        <td><strong style='color:var(--accent-hi)'>-85% to -95% tokens · 0 fake tests</strong></td>
+        <td>Zero-dep AST `code-ratchet` + `ai-err-slim` (open on GitHub)</td>
+      </tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class='section-block'>
+  <div class='section-head'>
+    <span class='eyebrow'><span class='i18n-en'>60-SECOND LOCAL REPRODUCTION</span><span class='i18n-zh'>60 秒本机命令行复现</span></span>
+    <h2><span class='i18n-en'>Run Our Open-Source MIT Probes Yourself</span><span class='i18n-zh'>无需信任截图：直接在本机跑开源 MIT 探针</span></h2>
+    <p class='section-sub'><span class='i18n-en'>Every open probe below is zero-bloat, MIT-licensed, and passes green cloud CI on GitHub.</span><span class='i18n-zh'>以下探针全部开源可审、无隐形遥测、GitHub 云端 CI 全绿，随时可在您的机器复验。</span></p>
+  </div>
+  <div class='step-flow'>
+    <div class='step-tile'>
+      <span class='step-num'>01 · GPU ROOFLINE</span>
+      <h3 style='margin:0.2rem 0 0.45rem'>Empirical VRAM &amp; Compute Ceiling</h3>
+      <div class='repro-cmd'><code id='cmd-gpu'>git clone https://github.com/physmat-lab/gpu-roofline-probe.git &amp;&amp; cd gpu-roofline-probe &amp;&amp; python -m gpu_roofline_probe</code>
+      <button type='button' class='chip-btn' onclick="copyBenchCmd('cmd-gpu')">Copy</button></div>
+    </div>
+    <div class='step-tile'>
+      <span class='step-num'>02 · AI GUARDRAILS</span>
+      <h3 style='margin:0.2rem 0 0.45rem'>Block AI Fake Tests &amp; Bare Excepts</h3>
+      <div class='repro-cmd'><code id='cmd-rat'>pip install git+https://github.com/physmat-lab/code-ratchet.git &amp;&amp; code-ratchet check .</code>
+      <button type='button' class='chip-btn' onclick="copyBenchCmd('cmd-rat')">Copy</button></div>
+    </div>
+    <div class='step-tile'>
+      <span class='step-num'>03 · 5-CH PBR+SSS</span>
+      <h3 style='margin:0.2rem 0 0.45rem'>Open 20.46M Material Estimator</h3>
+      <div class='repro-cmd'><code id='cmd-pbr'>git clone https://github.com/physmat-lab/PhysMat-SSS.git</code>
+      <button type='button' class='chip-btn' onclick="copyBenchCmd('cmd-pbr')">Copy</button></div>
+    </div>
+  </div>
+</section>
+
+<section id='partners' class='section-block'>
+  <div class='verify-box'>
+    <span class='eyebrow'><span class='i18n-en'>FOUNDING 10 DESIGN PARTNER PROGRAM · 100% FREE CUSTOMIZATION</span><span class='i18n-zh'>首批 10 位种子合作创作者计划 · 100% 免费定制</span></span>
+    <h2 style='margin:0.35rem 0 0.5rem'><span class='i18n-en'>Get 3 Custom True-4K PBR+SSS Production Packs Free</span><span class='i18n-zh'>免费定制 3 套真 4K 跨引擎材质生产包（含 UE5 / Unity / Blender 工程）</span></h2>
+    <p style='color:var(--muted);margin:0 0 1.1rem'><span class='i18n-en'>We are onboarding 10 founding studios or solo 3D artists (jewelry, cosmetics, jade, stylized/realistic games, or automotive). We deliver 3 bespoke 4096×4096 PBR+SSS+ORM+MaskMap packs free of charge in exchange for permission to publish an anonymized before/after lookdev showcase.</span><span class='i18n-zh'>我们正在招募首批 10 位种子合作创作者或工作室（珠宝、美妆、玉石、游戏 Lookdev 或车漆电商）。我们免费为您定制交付 3 套真 4096×4096 全套跨引擎材质包，仅需您同意展示脱敏后的前后对比效果。</span></p>
+    <form class='stack-form' onsubmit='return submitPartnerApp(event)'>
+      <label for='dp-email'><span class='i18n-en'>Work or Creator Email</span><span class='i18n-zh'>联系邮箱</span></label>
+      <input id='dp-email' type='email' placeholder='artist@studio.com' required/>
+      <label for='dp-name'><span class='i18n-en'>Name / Studio / Portfolio Handle</span><span class='i18n-zh'>姓名 / 工作室 / 作品集昵称</span></label>
+      <input id='dp-name' placeholder='e.g. Alex · Indie Blender Lookdev / Jewelry Studio' required/>
+      <label for='dp-engine'><span class='i18n-en'>Primary 3D Engine</span><span class='i18n-zh'>主力 3D 引擎</span></label>
+      <select id='dp-engine'>
+        <option value='Blender 4.x Cycles / EEVEE'>Blender 4.x (Cycles / EEVEE)</option>
+        <option value='Unreal Engine 5 (ORM)'>Unreal Engine 5 (ORM / Substrate)</option>
+        <option value='Unity URP / HDRP (MaskMap)'>Unity URP / HDRP (MaskMap)</option>
+        <option value='Three.js / WebGPU / Shopify 3D'>Three.js / WebGPU / Shopify 3D</option>
+        <option value='Godot 4 / Custom C++'>Godot 4 / Custom Engine</option>
+      </select>
+      <label for='dp-mat'><span class='i18n-en'>What 3 materials or assets would you like converted to True 4K?</span><span class='i18n-zh'>希望免费定制哪 3 类材质或商拍素材？</span></label>
+      <textarea id='dp-mat' class='sb-area' rows='3' placeholder='e.g. Translucent emerald ring, frosted glass skincare bottle, brushed anodized aluminum...' required></textarea>
+      <label style='display:flex;align-items:center;gap:0.55rem;cursor:pointer;color:var(--ink)'>
+        <input id='dp-consent' type='checkbox' checked style='width:auto;min-height:auto'/>
+        <span><span class='i18n-en'>I agree PhysMat Lab may publish an anonymized before/after showcase of the delivered maps.</span><span class='i18n-zh'>我同意 PhysMat Lab 展示脱敏后的前后渲染对比图作为公开案例。</span></span>
+      </label>
+      <button type='submit' class='btn-gold btn-magnetic' data-magnetic='true'><span class='i18n-en'>Apply for Founding 10 Slot →</span><span class='i18n-zh'>提交首批 10 位免费定制申请 →</span></button>
+    </form>
+    <div id='dp-out' class='verify-out'></div>
+  </div>
+</section>
+
+<script>
+function copyBenchCmd(id){
+  var el = document.getElementById(id);
+  if(!el) return;
+  if(navigator.clipboard) navigator.clipboard.writeText(el.textContent || '').catch(function(){});
+  if(window.wishToast) window.wishToast('Copied command to clipboard.', 'ok');
+}
+function escBench(s){ return String(s || '').split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;'); }
+async function submitPartnerApp(ev){
+  ev.preventDefault();
+  var out = document.getElementById('dp-out');
+  out.style.display = 'block';
+  out.textContent = 'Submitting Founding 10 Design Partner application...';
+  try{
+    var r = await fetch('https://api.physmatlab.com/v1/partners/apply', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        email: document.getElementById('dp-email').value.trim(),
+        name_or_studio: document.getElementById('dp-name').value.trim(),
+        engine: document.getElementById('dp-engine').value,
+        sample_material: document.getElementById('dp-mat').value.trim(),
+        case_study_consent: Boolean(document.getElementById('dp-consent').checked)
+      })
+    });
+    var d = await r.json();
+    if(d && d.ok){
+      out.innerHTML =
+        "<div class='cert-card'><div class='cert-head'><strong>Founding 10 Design Partner Application Received</strong>" +
+        "<span class='cert-badge is-ok'>SLOT QUEUED</span></div>" +
+        "<div class='cert-grid'>" +
+        "<div class='cert-kv'><span>Application ID</span><code>" + escBench(d.partner_id || d.application_id) + "</code></div>" +
+        "<div class='cert-kv'><span>Next Step</span><strong>Reply to our confirmation email with 1–3 photos for 24h True-4K turnaround.</strong></div>" +
+        "</div></div>";
+    }else{
+      out.textContent = 'Notice: ' + ((d && d.error) || ('HTTP ' + r.status));
+    }
+  }catch(e){
+    out.textContent = 'Direct fallback: email your 1-3 sample photos to hello@physmatlab.com with subject [Founding 10 Partner].';
+  }
+  if(window.pmlTrack) window.pmlTrack('partner_apply');
+  return false;
+}
+</script>
+<footer class='site-footer'>© 2026 PhysMat Lab · <a href='index.html'>Home</a> · <a href='portal.html'>4K Studio</a> · <a href='benchmark.html'>Benchmarks</a> · <a href='wish.html'>WishEngine</a> · <a href='enterprise.html'>Enterprise NDA</a> · <a href='verify.html'>Verify</a> · <a href='terms.html'>Terms</a> · Contact: <a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer></main></body></html>

@@ -9,21 +9,22 @@
   var PRE = rootPrefix();
 
   var ITEMS = [
-    { title: "WishEngine Showcase & Open Wish Pool / 许愿机展示墙与许愿池", tag: "PAGE", href: PRE + "wish.html" },
-    { title: "Black-Box Arena (Ed25519 Leaderboard) / 分布式黑盒打榜擂台", tag: "PAGE", href: PRE + "arena.html" },
-    { title: "Orthogonal Composer (50% Compounding) / 正交拼装与 5 折反哺", tag: "PAGE", href: PRE + "compose.html" },
-    { title: "Independent Browser SHA-256 Proof Verifier / 浏览器独立验真账本", tag: "PAGE", href: PRE + "proof.html" },
+    { title: "True 4K PBR+SSS Studio (UE5 ORM + Unity MaskMap + Blender) / 真 4K 材质工作室", tag: "STUDIO", href: PRE + "portal.html" },
+    { title: "Public Silicon Benchmarks & Founding 10 Free Partner Program / 公开复现基准与种子合作", tag: "PROOF", href: PRE + "benchmark.html" },
+    { title: "WishEngine Interactive Optical Studio / 许愿机 3D 光学实验室", tag: "PAGE", href: PRE + "wish.html" },
+    { title: "Order Confirmed & Instant Workspace Unlock / 付款自动解锁工作台", tag: "UNLOCK", href: PRE + "success.html" },
+    { title: "Enterprise Mutual NDA & ROI Estimator / 企业 NDA 授权与算力测算", tag: "B2B", href: PRE + "enterprise.html" },
     { title: "Interactive API Playground & OpenAPI 3.1 Docs / 交互式 API 演练场", tag: "DOCS", href: PRE + "docs.html" },
     { title: "Live System Status & 99.9% SLO Telemetry / 实时系统状态监控页", tag: "SLO", href: PRE + "status.html" },
-    { title: "4K PBR+SSS Self-Service Portal / 4K 材质渲染门户", tag: "PAGE", href: PRE + "portal.html" },
+    { title: "Black-Box Arena (Ed25519 Leaderboard) / 分布式黑盒打榜擂台", tag: "PAGE", href: PRE + "arena.html" },
+    { title: "Independent Browser SHA-256 Proof Verifier / 浏览器独立验真账本", tag: "PAGE", href: PRE + "proof.html" },
     { title: "AI Dev Guardrails & Remote MCP Hub / 开发护栏与远程 MCP", tag: "HUB", href: PRE + "dev/index.html" },
     { title: "36 Free Browser Engineering Micro-Tools / 36 个免费浏览器工具", tag: "TOOLS", href: PRE + "tools/index.html" },
     { title: "Toggle Language (EN / 中文) / 一键切换中英文", tag: "ACTION", run: function () { if (window.togglePmlLang) window.togglePmlLang(); } },
     { title: "Copy Remote MCP Endpoint URL (" + API + "/mcp)", tag: "COPY", copy: API + "/mcp" },
     { title: "Copy OpenAPI 3.1 Spec URL (" + API + "/openapi.json)", tag: "COPY", copy: API + "/openapi.json" },
-    { title: "Copy pip install wishengine-core CLI command", tag: "COPY", copy: "pip install git+https://github.com/physmat-lab/wishengine-core.git" },
-    { title: "Open GitHub: wishengine-core (MIT Open Base)", tag: "GITHUB", href: "https://github.com/physmat-lab/wishengine-core", ext: true },
-    { title: "Open GitHub: blackbox-node-bridge (Ed25519 Local CLI)", tag: "GITHUB", href: "https://github.com/physmat-lab/blackbox-node-bridge", ext: true }
+    { title: "Open GitHub: PhysMat-SSS (20.46M 5-Channel PBR+SSS)", tag: "GITHUB", href: "https://github.com/physmat-lab/PhysMat-SSS", ext: true },
+    { title: "Open GitHub: wishengine-core (MIT Open Base)", tag: "GITHUB", href: "https://github.com/physmat-lab/wishengine-core", ext: true }
   ];
 
   window.wishToast = function (msg, kind) {
