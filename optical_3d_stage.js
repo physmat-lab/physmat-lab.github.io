@@ -83,7 +83,7 @@ var FRAG_SRC = [
 "",
 "float sdLookdevSphere(vec3 p) {",
 "  vec3 q = toObj(p);",
-"  return length(q) - 0.94;",
+"  return length(q) - 0.84;",
 "}",
 "",
 "float sdDrapedCloth(vec3 p) {",
@@ -680,9 +680,10 @@ spreadVel += f * dt;
 spread += spreadVel * dt;
 tiltX += (tiltTx - tiltX) * Math.min(1.0, dt * 7.0);
 tiltZ += (tiltTz - tiltZ) * Math.min(1.0, dt * 7.0);
-var gap = 24 + spread * 34;
+var gap = 22 + spread * 32;
 for (var k = 0; k < layers.length; k++) {
 var z = (2 - k) * gap + (k === activeIdx ? 12 : 0);
+layers[k].style.zIndex = String(10 - k);
 layers[k].style.transform =
 "translate(-50%, -50%) rotateX(" + tiltX.toFixed(2) + "deg) rotateZ(" + tiltZ.toFixed(2) + "deg) translateZ(" + z.toFixed(1) + "px)";
 }
