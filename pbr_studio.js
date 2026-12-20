@@ -893,7 +893,12 @@
       var ms = renderMaterialSphere(sphereCv, currentMaps, state);
       var f0 = Math.pow((state.ior - 1) / (state.ior + 1), 2);
       if (hudMode) {
-        var mLbl = state.renderMode === "phong" ? "Standard Phong (Plastic)" : (state.renderMode === "split" ? "Split: Phong | 4D-SSS" : "0 KB 4D-SSS Analytic");
+        var isZhHud = document.documentElement.getAttribute("data-lang") === "zh";
+        var mLbl = state.renderMode === "phong"
+          ? (isZhHud ? "传统塑料基线" : "Baseline Plastic")
+          : (state.renderMode === "split"
+            ? (isZhHud ? "同球分屏对比" : "Split Compare")
+            : (isZhHud ? "4D 解析次表面" : "4D Analytic SSS"));
         hudMode.textContent = mLbl + " · F0=" + (f0 * 100).toFixed(1) + "%";
       }
       if (hudPerf) {
