@@ -414,7 +414,7 @@
     var parsed = parseLeadingNumber(el.textContent || "");
     if (!parsed || reducedMotion) return;
 
-    var sp = new Spring1D(0, 120, 18, 1);
+    var sp = new Spring1D(0, 120, 22, 1);
     sp.setTarget(parsed.value);
     var prev = 0;
 
@@ -422,7 +422,7 @@
       if (!prev) prev = ts;
       var dt = (ts - prev) / 1000;
       prev = ts;
-      var cur = Math.max(0, sp.step(dt));
+      var cur = Math.min(parsed.value, Math.max(0, sp.step(dt)));
       if (sp.isSettled(0.004 * Math.max(1, parsed.value))) {
         el.textContent = parsed.original;
         return;

@@ -181,10 +181,15 @@ function manualActivateCode(ev){
     await activateByCode(saved);
     return;
   }
-  document.getElementById('suc-title').textContent = 'Thank You! Check Your Inbox for Instant Unlock';
+  var isZh = document.documentElement.getAttribute('data-lang') === 'zh';
+  document.getElementById('suc-title').textContent = isZh
+    ? '感谢下单！请查收邮件内的一键免贴码解锁链接'
+    : 'Thank You! Check Your Inbox for Instant Unlock';
   document.getElementById('suc-badge').className = 'cert-badge is-ok';
-  document.getElementById('suc-badge').textContent = 'CHECK EMAIL';
-  document.getElementById('suc-body').textContent = 'Within 3 seconds of checkout, hello@physmatlab.com sends your one-click auto-unlock link and tax invoice. You can also paste your PML-CRD key below anytime.';
+  document.getElementById('suc-badge').textContent = isZh ? '请查收邮件' : 'CHECK EMAIL';
+  document.getElementById('suc-body').textContent = isZh
+    ? '付款后 3 秒内，hello@physmatlab.com 将自动发送附带一键免贴码激活链接的收据与税务 Invoice。您也可以随时在下方粘贴 PML-CRD 凭证直接解锁。'
+    : 'Within 3 seconds of checkout, hello@physmatlab.com sends your one-click auto-unlock link and tax invoice. You can also paste your PML-CRD key below anytime.';
 })();
 </script>
 <footer class='site-footer'>© 2026 PhysMat Lab · <a href='index.html'>Home</a> · <a href='portal.html'>4K Studio</a> · <a href='benchmark.html'>Benchmarks</a> · <a href='wish.html'>WishEngine</a> · <a href='enterprise.html'>Enterprise NDA</a> · <a href='verify.html'>Verify</a> · <a href='terms.html'>Terms</a> · Contact: <a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer></main></body></html>
