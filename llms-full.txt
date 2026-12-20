@@ -1,0 +1,20 @@
+# PhysMat Lab × WishEngine (许愿机) V6.0 — Complete AI-First Integration Spec
+
+> Two-Way Mirror Paradigm: Zero-Login Optical Canvas (https://physmatlab.com/wish.html) x Symmetric 12-Tool AI Bus (https://api.physmatlab.com/mcp)
+
+## Zero-Login Ed25519 (.aid) Request Signing
+Attach 3 headers to authenticate cryptographically without signup/OAuth/passwords:
+- `X-Wish-PubKey`: 64-hex raw Ed25519 public key
+- `X-Wish-Ts`: Unix ms timestamp (within +/-300s)
+- `X-Wish-Sig`: 128-hex Ed25519 signature over `AID_V1|<METHOD>|<PATH>|<TS_MS>|<SHA256_BODY>`
+
+## 12 Symmetric Remote MCP & Browser WebMCP Tools
+1. `resolve_wish_intent`  2. `submit_wish`  3. `list_wishes`  4. `pledge_wish`  5. `fulfill_wish`  6. `discover_verified_pipelines`
+7. `run_verified_pipeline`  8. `inspect_proof_ledger`  9. `compress_traceback`  10. `audit_code_ratchet`  11. `estimate_gpu_roofline`  12. `verify_license_status`
+
+## Machine Endpoints
+- Remote MCP (Streamable HTTP JSON-RPC 2.0): https://api.physmatlab.com/mcp
+- Browser WebMCP Canvas: https://physmatlab.com/wish.html (`window.__WISHENGINE_WEBMCP__` + `navigator.modelContext`)
+- Intent Classifier: POST https://api.physmatlab.com/v1/exchange/intent
+- OpenAPI 3.1: https://api.physmatlab.com/openapi.json
+- Agent Card: https://physmatlab.com/.well-known/agent-card.json

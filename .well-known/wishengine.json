@@ -1,5 +1,6 @@
 {
-  "schema": "WISHENGINE_DISCOVERY_V5_5",
+  "schema": "WISHENGINE_DISCOVERY_V6_0",
+  "paradigm": "Two-Way Mirror: Zero-Login Optical Canvas (Human) x Symmetric 12-Tool AI Bus",
   "name": "WishEngine (许愿机)",
   "philosophy": "Creators are Users — Wish, Fulfill & Compound via Open Verifiable Orthogonal Primitives",
   "showcase_url": "https://physmatlab.com/wish.html",
@@ -8,6 +9,9 @@
   "proof_verifier_url": "https://physmatlab.com/proof.html",
   "api_base": "https://api.physmatlab.com",
   "mcp_endpoint": "https://api.physmatlab.com/mcp",
+  "agent_card_url": "https://physmatlab.com/.well-known/agent-card.json",
+  "llms_full_url": "https://physmatlab.com/llms-full.txt",
+  "zero_login_auth": "Ed25519-AID-V1 (X-Wish-PubKey, X-Wish-Ts, X-Wish-Sig)",
   "axes_audit_url": "https://api.physmatlab.com/v1/exchange/axes",
   "merkle_audit_url": "https://api.physmatlab.com/v1/exchange/merkle",
   "open_core_repo": "https://github.com/physmat-lab/wishengine-core",

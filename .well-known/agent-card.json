@@ -1,0 +1,36 @@
+{
+  "schema": "AGENT_CARD_V1",
+  "name": "WishEngine (许愿机) · PhysMat Lab",
+  "version": "6.0.0",
+  "paradigm": "Two-Way Mirror (Zero-Login Optical Canvas x Symmetric AI Protocol Plane)",
+  "url": "https://physmatlab.com/wish.html",
+  "documentationUrl": "https://physmatlab.com/llms-full.txt",
+  "authentication": {
+    "schemes": [
+      "none",
+      "Ed25519-AID-V1",
+      "x402-voucher"
+    ],
+    "aid_headers": [
+      "X-Wish-PubKey",
+      "X-Wish-Ts",
+      "X-Wish-Sig"
+    ],
+    "aid_canonical_message": "AID_V1|<METHOD>|<PATH>|<TS_MS>|<SHA256_BODY>"
+  },
+  "capabilities": {
+    "mcp_streamable_http": true,
+    "webmcp_browser_parity": true,
+    "idempotency_key": true,
+    "x402_microsettlement": true,
+    "ed25519_zero_upload_nodes": true,
+    "browser_sha256_merkle_audit": true
+  },
+  "endpoints": {
+    "mcp": "https://api.physmatlab.com/mcp",
+    "openapi": "https://api.physmatlab.com/openapi.json",
+    "intent_router": "https://api.physmatlab.com/v1/exchange/intent",
+    "llms_full_txt": "https://physmatlab.com/llms-full.txt",
+    "status": "https://api.physmatlab.com/v1/status"
+  }
+}
