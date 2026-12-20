@@ -110,12 +110,69 @@
 
 <section class='section-block' style='margin-top:2rem'>
   <div class='section-head'>
+    <span class='eyebrow'><span class='i18n-en'>AXIS 6 · OPEN WISH POOL &amp; CROWDFUNDED BOUNTIES</span><span class='i18n-zh'>第 6 轴 · 公开许愿池与多人跟愿众筹</span></span>
+    <h2><span class='i18n-en'>Drop a New Verifiable Wish — Or Back Someone Else’s (+1 Crowdfund)</span><span class='i18n-zh'>许下一个新愿望，或给别人的愿望 +1 联合众筹加赏</span></h2>
+  </div>
+  <div class='card'>
+    <div class='field-row'>
+      <select id='nw-domain' class='w-input'>
+        <option value='dev-ops'>dev-ops · AI Coding Guardrails</option>
+        <option value='3d-optics'>3d-optics · 3D Material &amp; Optics</option>
+        <option value='compute-opt'>compute-opt · GPU FinOps &amp; Kernels</option>
+        <option value='llm-eval'>llm-eval · LLM &amp; RAG Faithfulness</option>
+        <option value='vision-media'>vision-media · Lossless Vision</option>
+        <option value='data-doc'>data-doc · Deterministic Data Hygiene</option>
+        <option value='sec-audit'>sec-audit · DevSecOps Leak Guard</option>
+        <option value='sci-sim'>sci-sim · Conservative Sci Solvers</option>
+      </select>
+      <input id='nw-handle' class='w-input' placeholder='Your Handle (e.g. alice_dev)'/>
+      <input id='nw-pledge' class='w-input' type='number' min='0' max='5000' value='10' placeholder='Pledge USD (0 = free wish)'/>
+    </div>
+    <div class='field-row'>
+      <input id='nw-title' class='w-input' placeholder='Wish Title (e.g. Rust borrow-checker traceback slimmer with 100% error span recall)'/>
+      <input id='nw-spec' class='w-input' placeholder='Objective White-Box Acceptance Criteria (e.g. >=70% token reduction, 0 missed errors)'/>
+    </div>
+    <div class='cta-row'>
+      <button type='button' class='btn-gold' onclick='submitOpenWish()'><span class='i18n-en'>Post Wish to Public Pool →</span><span class='i18n-zh'>公开发布到许愿池 →</span></button>
+      <button type='button' class='btn-glass' onclick='loadOpenWishes()'><span class='i18n-en'>Refresh Live Wish Pool</span><span class='i18n-zh'>刷新线上实时愿望单</span></button>
+    </div>
+    <div id='nw-out' class='ok-box' style='display:none'></div>
+    <div id='wish-pool-list' class='wish-grid' style='margin-top:1rem'></div>
+  </div>
+</section>
+
+<section class='section-block' style='margin-top:2rem'>
+  <div class='section-head'>
     <span class='eyebrow'><span class='i18n-en'>UNIVERSAL SHOWCASE GALLERY · 8 GOLDEN GITHUB DOMAINS</span><span class='i18n-zh'>跨领域统一成品展示墙 · 8 大 GITHUB 黄金领域免费种子已点火</span></span>
     <h2><span class='i18n-en'>Live Verified Seed Wishes — Clone, Verify, or Beat the Baseline</span><span class='i18n-zh'>8 域开源种子实跑战报：一键复刻、独立验真或直接打擂抢单</span></h2>
   </div>
   <div class='domain-tabs'><button type='button' class='dtab is-on' onclick="filterWishDomain('all', this)"><span class='i18n-en'>All 8 Domains</span><span class='i18n-zh'>全部 8 域</span></button><button type='button' class='dtab' onclick="filterWishDomain('dev-ops', this)"><span class='i18n-en'>AI Dev Guardrails</span><span class='i18n-zh'>AI 编程护栏</span></button><button type='button' class='dtab' onclick="filterWishDomain('3d-optics', this)"><span class='i18n-en'>3D Optics & PBR</span><span class='i18n-zh'>3D 材质光学</span></button><button type='button' class='dtab' onclick="filterWishDomain('compute-opt', this)"><span class='i18n-en'>GPU FinOps</span><span class='i18n-zh'>GPU 算力降本</span></button><button type='button' class='dtab' onclick="filterWishDomain('llm-eval', this)"><span class='i18n-en'>LLM & RAG Audit</span><span class='i18n-zh'>大模型审计</span></button><button type='button' class='dtab' onclick="filterWishDomain('vision-media', this)"><span class='i18n-en'>Vision Lossless</span><span class='i18n-zh'>视觉无损压缩</span></button><button type='button' class='dtab' onclick="filterWishDomain('data-doc', this)"><span class='i18n-en'>Data Schema</span><span class='i18n-zh'>确定性清洗</span></button><button type='button' class='dtab' onclick="filterWishDomain('sec-audit', this)"><span class='i18n-en'>DevSecOps Leak</span><span class='i18n-zh'>安全防泄漏</span></button><button type='button' class='dtab' onclick="filterWishDomain('sci-sim', this)"><span class='i18n-en'>Conservative Sci</span><span class='i18n-zh'>守恒物理数值</span></button></div>
   <div id='wish-toast' class='ok-box' style='display:none'></div>
   <div id='wish-cards' class='wish-grid'><article class='wish-card' data-domain='dev-ops'><div><div class='wish-meta'><span class='pill'>dev-ops</span><span class='wish-score'>9120/10k · +19.2% Margin</span></div><h3 style='margin:.65rem 0 .4rem;font-size:1.02rem'>Compress CUDA/PyTorch tracebacks &gt;60% while keeping 100% critical errors</h3><p style='margin:0 0 .6rem;color:#A1A1AA;font-size:.83rem'>Seed: <code>seed_dev_err_slim</code> · Referee: <code>ai-err-slim-v1</code></p><div class='hash-box'>Metrics: {&quot;compression_pct&quot;: 66.2, &quot;critical_recall&quot;: 1}<br/>SHA-256: 5743542b1e33dc7b7c46e074429a3ca6…</div></div><div class='cta-row' style='margin-top:.2rem'><a class='btn-gold' href='compose.html?domain=dev-ops&amp;seed=seed_dev_err_slim'><span class='i18n-en'>Clone & Run</span><span class='i18n-zh'>一键复刻试跑</span></a><a class='btn-glass' href='proof.html?id=rcpt_seed_01_dev_ops'><span class='i18n-en'>Verify Proof</span><span class='i18n-zh'>独立验真</span></a><button type='button' class='chip-btn' onclick="copyShareLink('rcpt_seed_01_dev_ops','SH-5743542B1E')"><span class='i18n-en'>Share +3 Credits</span><span class='i18n-zh'>分享领额度</span></button></div></article><article class='wish-card' data-domain='3d-optics'><div><div class='wish-meta'><span class='pill'>3d-optics</span><span class='wish-score'>9630/10k · +20.3% Margin</span></div><h3 style='margin:.65rem 0 .4rem;font-size:1.02rem'>Generate white-furnace energy-conserving 5-channel PBR+SSS jade maps</h3><p style='margin:0 0 .6rem;color:#A1A1AA;font-size:.83rem'>Seed: <code>seed_3d_jade_sss</code> · Referee: <code>pbr-energy-v1</code></p><div class='hash-box'>Metrics: {&quot;energy_sum&quot;: 0.56, &quot;normal_len_err&quot;: 0.0018, &quot;speedup_x&quot;: 9.39}<br/>SHA-256: 6adc5a3b3b191149107c466fd6973186…</div></div><div class='cta-row' style='margin-top:.2rem'><a class='btn-gold' href='compose.html?domain=3d-optics&amp;seed=seed_3d_jade_sss'><span class='i18n-en'>Clone & Run</span><span class='i18n-zh'>一键复刻试跑</span></a><a class='btn-glass' href='proof.html?id=rcpt_seed_02_3d_optics'><span class='i18n-en'>Verify Proof</span><span class='i18n-zh'>独立验真</span></a><button type='button' class='chip-btn' onclick="copyShareLink('rcpt_seed_02_3d_optics','SH-6ADC5A3B3B')"><span class='i18n-en'>Share +3 Credits</span><span class='i18n-zh'>分享领额度</span></button></div></article><article class='wish-card' data-domain='compute-opt'><div><div class='wish-meta'><span class='pill'>compute-opt</span><span class='wish-score'>9420/10k · +20.2% Margin</span></div><h3 style='margin:.65rem 0 .4rem;font-size:1.02rem'>Audit 8x H100 memory bandwidth ceiling and FP8 cloud waste</h3><p style='margin:0 0 .6rem;color:#A1A1AA;font-size:.83rem'>Seed: <code>seed_gpu_roofline</code> · Referee: <code>roofline-v1</code></p><div class='hash-box'>Metrics: {&quot;bandwidth_efficiency_pct&quot;: 86.6, &quot;recoverable_pct&quot;: 58}<br/>SHA-256: 562081c3d56d067ee844c529effd3f82…</div></div><div class='cta-row' style='margin-top:.2rem'><a class='btn-gold' href='compose.html?domain=compute-opt&amp;seed=seed_gpu_roofline'><span class='i18n-en'>Clone & Run</span><span class='i18n-zh'>一键复刻试跑</span></a><a class='btn-glass' href='proof.html?id=rcpt_seed_03_compute_opt'><span class='i18n-en'>Verify Proof</span><span class='i18n-zh'>独立验真</span></a><button type='button' class='chip-btn' onclick="copyShareLink('rcpt_seed_03_compute_opt','SH-562081C3D5')"><span class='i18n-en'>Share +3 Credits</span><span class='i18n-zh'>分享领额度</span></button></div></article><article class='wish-card' data-domain='llm-eval'><div><div class='wish-meta'><span class='pill'>llm-eval</span><span class='wish-score'>9280/10k · +19.8% Margin</span></div><h3 style='margin:.65rem 0 .4rem;font-size:1.02rem'>Audit RAG citations for 100% faithfulness and zero hallucinated claims</h3><p style='margin:0 0 .6rem;color:#A1A1AA;font-size:.83rem'>Seed: <code>seed_llm_sink_audit</code> · Referee: <code>llm-faithfulness-v1</code></p><div class='hash-box'>Metrics: {&quot;faithfulness_pct&quot;: 100, &quot;hallucinated_claims&quot;: 0}<br/>SHA-256: 2e4a2755002e732abec311039781deef…</div></div><div class='cta-row' style='margin-top:.2rem'><a class='btn-gold' href='compose.html?domain=llm-eval&amp;seed=seed_llm_sink_audit'><span class='i18n-en'>Clone & Run</span><span class='i18n-zh'>一键复刻试跑</span></a><a class='btn-glass' href='proof.html?id=rcpt_seed_04_llm_eval'><span class='i18n-en'>Verify Proof</span><span class='i18n-zh'>独立验真</span></a><button type='button' class='chip-btn' onclick="copyShareLink('rcpt_seed_04_llm_eval','SH-2E4A275500')"><span class='i18n-en'>Share +3 Credits</span><span class='i18n-zh'>分享领额度</span></button></div></article><article class='wish-card' data-domain='vision-media'><div><div class='wish-meta'><span class='pill'>vision-media</span><span class='wish-score'>9410/10k · +19.1% Margin</span></div><h3 style='margin:.65rem 0 .4rem;font-size:1.02rem'>Compress 4K visual assets keeping 8-bit max error &lt; 1/255</h3><p style='margin:0 0 .6rem;color:#A1A1AA;font-size:.83rem'>Seed: <code>seed_vision_pareto</code> · Referee: <code>vision-psnr-v1</code></p><div class='hash-box'>Metrics: {&quot;max_l_inf_err&quot;: 0.0031, &quot;psnr_db&quot;: 51.4, &quot;size_reduction_pct&quot;: 68.5}<br/>SHA-256: d0a3ea035c30cd895668a57fe1656aea…</div></div><div class='cta-row' style='margin-top:.2rem'><a class='btn-gold' href='compose.html?domain=vision-media&amp;seed=seed_vision_pareto'><span class='i18n-en'>Clone & Run</span><span class='i18n-zh'>一键复刻试跑</span></a><a class='btn-glass' href='proof.html?id=rcpt_seed_05_vision_media'><span class='i18n-en'>Verify Proof</span><span class='i18n-zh'>独立验真</span></a><button type='button' class='chip-btn' onclick="copyShareLink('rcpt_seed_05_vision_media','SH-D0A3EA035C')"><span class='i18n-en'>Share +3 Credits</span><span class='i18n-zh'>分享领额度</span></button></div></article><article class='wish-card' data-domain='data-doc'><div><div class='wish-meta'><span class='pill'>data-doc</span><span class='wish-score'>9150/10k · +20.5% Margin</span></div><h3 style='margin:.65rem 0 .4rem;font-size:1.02rem'>Normalize dirty JSON/CSV feeds with 0 dropped rows &amp; 100% schema pass</h3><p style='margin:0 0 .6rem;color:#A1A1AA;font-size:.83rem'>Seed: <code>seed_data_hygiene</code> · Referee: <code>schema-clean-v1</code></p><div class='hash-box'>Metrics: {&quot;valid_rows&quot;: 10000, &quot;dropped_rows&quot;: 0, &quot;schema_compliance_pct&quot;: 100}<br/>SHA-256: 4ca3ccad4c1796e5605ad7aec413a095…</div></div><div class='cta-row' style='margin-top:.2rem'><a class='btn-gold' href='compose.html?domain=data-doc&amp;seed=seed_data_hygiene'><span class='i18n-en'>Clone & Run</span><span class='i18n-zh'>一键复刻试跑</span></a><a class='btn-glass' href='proof.html?id=rcpt_seed_06_data_doc'><span class='i18n-en'>Verify Proof</span><span class='i18n-zh'>独立验真</span></a><button type='button' class='chip-btn' onclick="copyShareLink('rcpt_seed_06_data_doc','SH-4CA3CCAD4C')"><span class='i18n-en'>Share +3 Credits</span><span class='i18n-zh'>分享领额度</span></button></div></article><article class='wish-card' data-domain='sec-audit'><div><div class='wish-meta'><span class='pill'>sec-audit</span><span class='wish-score'>9500/10k · +21.0% Margin</span></div><h3 style='margin:.65rem 0 .4rem;font-size:1.02rem'>Intercept API keys and private keys pre-push with zero false positives</h3><p style='margin:0 0 .6rem;color:#A1A1AA;font-size:.83rem'>Seed: <code>seed_sec_leak_guard</code> · Referee: <code>secret-guard-v1</code></p><div class='hash-box'>Metrics: {&quot;leak_recall_pct&quot;: 100, &quot;false_positives&quot;: 0, &quot;scan_ms&quot;: 4.2}<br/>SHA-256: e344916e5a3e064a5bfb1e71a87bc320…</div></div><div class='cta-row' style='margin-top:.2rem'><a class='btn-gold' href='compose.html?domain=sec-audit&amp;seed=seed_sec_leak_guard'><span class='i18n-en'>Clone & Run</span><span class='i18n-zh'>一键复刻试跑</span></a><a class='btn-glass' href='proof.html?id=rcpt_seed_07_sec_audit'><span class='i18n-en'>Verify Proof</span><span class='i18n-zh'>独立验真</span></a><button type='button' class='chip-btn' onclick="copyShareLink('rcpt_seed_07_sec_audit','SH-E344916E5A')"><span class='i18n-en'>Share +3 Credits</span><span class='i18n-zh'>分享领额度</span></button></div></article><article class='wish-card' data-domain='sci-sim'><div><div class='wish-meta'><span class='pill'>sci-sim</span><span class='wish-score'>9580/10k · +19.8% Margin</span></div><h3 style='margin:.65rem 0 .4rem;font-size:1.02rem'>Run 10,000-step symplectic integrator with &lt;1e-6 Hamiltonian energy drift</h3><p style='margin:0 0 .6rem;color:#A1A1AA;font-size:.83rem'>Seed: <code>seed_sci_symplectic</code> · Referee: <code>energy-drift-v1</code></p><div class='hash-box'>Metrics: {&quot;energy_drift_ppb&quot;: 210, &quot;cfl_stable&quot;: true, &quot;speedup_x&quot;: 12.4}<br/>SHA-256: 1be2fbfa501bc45441c51802d9a74eed…</div></div><div class='cta-row' style='margin-top:.2rem'><a class='btn-gold' href='compose.html?domain=sci-sim&amp;seed=seed_sci_symplectic'><span class='i18n-en'>Clone & Run</span><span class='i18n-zh'>一键复刻试跑</span></a><a class='btn-glass' href='proof.html?id=rcpt_seed_08_sci_sim'><span class='i18n-en'>Verify Proof</span><span class='i18n-zh'>独立验真</span></a><button type='button' class='chip-btn' onclick="copyShareLink('rcpt_seed_08_sci_sim','SH-1BE2FBFA50')"><span class='i18n-en'>Share +3 Credits</span><span class='i18n-zh'>分享领额度</span></button></div></article></div>
+</section>
+
+<section class='section-block' style='margin-top:2.2rem'>
+  <div class='card'>
+    <span class='eyebrow'><span class='i18n-en'>WISHENGINE COMPLETE 10-AXIS ORTHOGONAL ARCHITECTURE</span><span class='i18n-zh'>许愿机完整 10 轴正交闭环自检矩阵（零短板）</span></span>
+    <h3 style='margin:.2rem 0 .8rem'><span class='i18n-en'>All 10 System Axes Verified Live</span><span class='i18n-zh'>十条正交架构轴全部实装在线运行</span></h3>
+    <div class='table-wrap'>
+      <table class='wish-table'>
+        <thead><tr><th>Axis</th><th>Capability</th><th>Mechanism</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><code>A1</code></td><td>Open Primitive Contract Base</td><td>MIT <code>wishengine-core</code> + 17 single-source tables</td><td class='wish-score'>LIVE</td></tr>
+          <tr><td><code>A2</code></td><td>Distributed Local Black-Box Trust</td><td>Pure RFC 8032 Ed25519 bridge · 0 creator source uploaded</td><td class='wish-score'>LIVE</td></tr>
+          <tr><td><code>A3</code></td><td>Marginal Recursive Royalties</td><td>Anti-Sybil real-order marginal delta + 50% compounding tree</td><td class='wish-score'>LIVE</td></tr>
+          <tr><td><code>A4</code></td><td>Cross-Domain Universal Growth OS</td><td>8 domains · share +3 credits · referral &amp; SVG badges</td><td class='wish-score'>LIVE</td></tr>
+          <tr><td><code>A5</code></td><td>AI Agent Remote MCP &amp; x402</td><td>6 JSON-RPC tools incl. <code>discover_verified_pipelines</code> &amp; <code>submit_wish</code></td><td class='wish-score'>LIVE</td></tr>
+          <tr><td><code>A6</code></td><td>Open Wish Pool &amp; Crowdfund Bounties</td><td>Post wish -> +1 crowd-pledge -> verified fulfill -> compound</td><td class='wish-score'>LIVE</td></tr>
+          <tr><td><code>A7</code></td><td>Autonomous 7x24 Wish Radar</td><td>6h serverless GitHub public demand ingestion cron</td><td class='wish-score'>LIVE</td></tr>
+          <tr><td><code>A8</code></td><td>Live Remote Black-Box Chaining &amp; Escrow</td><td>Ed25519 remote invoke + failover + atomic payout escrow</td><td class='wish-score'>LIVE</td></tr>
+          <tr><td><code>A9</code></td><td>Zero-Login Distribution Flywheel</td><td><code>llms.txt</code> + <code>sitemap.xml</code> + <code>/.well-known/wishengine.json</code> + IndexNow + 7 repos</td><td class='wish-score'>LIVE</td></tr>
+          <tr><td><code>A10</code></td><td>SLA Governance &amp; Browser Merkle Audit</td><td>Fraud Proof slashing + in-browser SHA-256 chain verifier</td><td class='wish-score'>LIVE</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
 <section class='section-block' style='margin-top:2.4rem'>
@@ -150,5 +207,58 @@ function copyShareLink(rid, shareCode) {
   box.style.display = 'block';
   box.textContent = 'Share link ready (' + shareCode + '): ' + url + ' — Share with a friend to unlock +3 cross-domain credits for both wallets!';
 }
+async function submitOpenWish() {
+  var box = document.getElementById('nw-out');
+  box.style.display = 'block';
+  var payload = {
+    domain_id: document.getElementById('nw-domain').value,
+    wisher_handle: document.getElementById('nw-handle').value.trim() || 'guest_wisher',
+    pledge_cents: Math.round((Number(document.getElementById('nw-pledge').value) || 0) * 100),
+    title: document.getElementById('nw-title').value.trim(),
+    spec_summary: document.getElementById('nw-spec').value.trim()
+  };
+  if (payload.title.length < 6 || payload.spec_summary.length < 10) {
+    box.textContent = 'Please provide a clear title (>=6 chars) and objective white-box acceptance criteria (>=10 chars).';
+    return;
+  }
+  if (location.hostname !== 'physmatlab.com' && location.hostname !== 'physmat-lab.github.io') {
+    box.textContent = 'LOCAL PREVIEW VALIDATED · Ready to POST to ' + WISH_API + '/v1/exchange/wishes: ' + payload.title;
+    return;
+  }
+  try {
+    var r = await fetch(WISH_API + '/v1/exchange/wishes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    var d = await r.json();
+    box.textContent = d.ok ? ('WISH LIVE! ID=' + d.wish_id + ' | Status=' + d.status + ' | Pledged=$' + ((d.pledged_cents || 0) / 100).toFixed(2)) : ('Rejected: ' + (d.error || r.status));
+    if (d.ok) loadOpenWishes();
+  } catch (e) {
+    box.textContent = 'Submit error: ' + String(e);
+  }
+}
+async function pledgeWish(wid) {
+  var backer = (document.getElementById('nw-handle').value || '').trim() || ('backer_' + Math.random().toString(16).slice(2, 6));
+  var box = document.getElementById('nw-out');
+  box.style.display = 'block';
+  try {
+    var r = await fetch(WISH_API + '/v1/exchange/wishes/pledge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ wish_id: wid, backer_handle: backer, pledge_cents: 500 }) });
+    var d = await r.json();
+    box.textContent = d.ok ? ('+1 CROWD-PLEDGED $5 on ' + wid + '! Total=$' + (d.pledged_cents / 100).toFixed(2) + ' (' + d.backers_count + ' backers)') : ('Notice: ' + (d.error || r.status));
+    if (d.ok) loadOpenWishes();
+  } catch (e) {
+    box.textContent = 'Pledge error: ' + String(e);
+  }
+}
+async function loadOpenWishes() {
+  if (location.hostname !== 'physmatlab.com' && location.hostname !== 'physmat-lab.github.io') return;
+  try {
+    var r = await fetch(WISH_API + '/v1/exchange/wishes');
+    var d = await r.json();
+    if (!d || !d.ok || !Array.isArray(d.wishes)) return;
+    var wrap = document.getElementById('wish-pool-list');
+    wrap.innerHTML = d.wishes.slice(0, 6).map(function(w){
+      return '<article class="wish-card"><div><div class="wish-meta"><span class="pill">' + w.domain_id + '</span><span class="wish-score">$' + ((w.pledged_cents || 0) / 100).toFixed(2) + ' · ' + w.backers_count + ' backer(s)</span></div><h3 style="margin:.55rem 0 .35rem;font-size:.98rem">' + w.title + '</h3><p style="margin:0;color:#A1A1AA;font-size:.82rem">' + w.spec_summary + '</p></div><div class="cta-row"><button type="button" class="chip-btn" data-wid="' + w.wish_id + '" onclick="pledgeWish(this.dataset.wid)">+1 Back ($5)</button><a class="chip-btn" href="arena.html">Fulfill &amp; Earn</a></div></article>';
+    }).join('');
+  } catch (e) {}
+}
+loadOpenWishes();
 </script>
 <footer class='site-footer'>© 2026 WishEngine (许愿机) · PhysMat Lab · <a href='wish.html'>WishEngine</a> · <a href='arena.html'>Arena</a> · <a href='compose.html'>Compose</a> · <a href='proof.html'>Proof Ledger</a> · <a href='index.html'>Home</a> · Contact: <a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer></main></body></html>

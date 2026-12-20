@@ -1,14 +1,22 @@
-# PhysMat Lab
+# PhysMat Lab × WishEngine (许愿机)
 
-> 0 KB LUT Optics · GPU Roofline · White-Box LLM Probes · Deterministic AI Dev Tools
+> 0 KB LUT Optics · GPU Roofline · White-Box LLM Probes · Deterministic AI Dev Tools · Open Verifiable Orthogonal Primitive Exchange
+
+## WishEngine (许愿机) — Creators Are Users
+- [WishEngine Live 8-Domain Showcase & Open Wish Pool](https://physmatlab.com/wish.html): Post verifiable wishes, crowdfund bounties (+1 pledge), clone verified seed recipes, and earn cross-domain share credits.
+- [Distributed Black-Box Arena](https://physmatlab.com/arena.html): Plug local private algorithms via zero-dep Ed25519 bridge (`blackbox-node-bridge`) with 0 source uploaded and capture marginal recursive royalties.
+- [Orthogonal Composer (50%-Off Compounding Mode)](https://physmatlab.com/compose.html): Compose multi-creator primitives and compound sanitized pipelines back for 50% off + 5% lifetime sponsor rebate.
+- [Independent Browser SHA-256 & Merkle Auditor](https://physmatlab.com/proof.html): Recompute receipt hash chains directly in browser WebCrypto. Machine discovery: `https://physmatlab.com/.well-known/wishengine.json`, live 10-axis audit: `https://api.physmatlab.com/v1/exchange/axes`.
 
 ## Primary Solution Hubs
-- [AI Coding Guardrails & Remote MCP Server](https://physmatlab.com/dev/): Stop AI coding agents from faking tests (`code-ratchet`) and compress tracebacks (`ai-err-slim`). Remote MCP endpoint: `https://api.physmatlab.com/mcp` (manifest: `https://api.physmatlab.com/.well-known/mcp.json`).
+- [AI Coding Guardrails & Remote MCP Server](https://physmatlab.com/dev/): Stop AI coding agents from faking tests (`code-ratchet`) and compress tracebacks (`ai-err-slim`). Remote MCP endpoint: `https://api.physmatlab.com/mcp` (manifest: `https://api.physmatlab.com/.well-known/mcp.json`, includes `discover_verified_pipelines` and `submit_wish`).
 - [3D Commercial Optics & Cross-Engine PBR Studio](https://physmatlab.com/3d/): 0 KB LUT analytic subsurface optics (9.39x equal-RMSE in PBRT-v4, 1.46x in Blender Cycles), Blender 4.x ORM/MaskMap/Normal packer, and 4K extraction studio.
 - [GPU Roofline & AI Inference Cost-Reduction](https://physmatlab.com/gpu/): Empirical VRAM bandwidth profiler (`gpu-roofline-probe`), cloud GPU waste calculator, and fixed-scope 5-day optimization audits ($3,500).
 - [36 Free Browser Micro-Tools](https://physmatlab.com/tools/): Client-side GPU roofline calculators, DirectX/OpenGL normal flippers, ORM/MaskMap packers, and traceback compressors.
 
 ## Open-Source MIT Repositories
+- https://github.com/physmat-lab/wishengine-core
+- https://github.com/physmat-lab/blackbox-node-bridge
 - https://github.com/physmat-lab/code-ratchet
 - https://github.com/physmat-lab/ai-err-slim
 - https://github.com/physmat-lab/gpu-roofline-probe

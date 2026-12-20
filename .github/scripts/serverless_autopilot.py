@@ -21,6 +21,15 @@ CORE_SITE_PATHS = (
     "/terms.html",
 )
 
+WISHENGINE_SITE_PATHS = (
+    "/wish.html",
+    "/arena.html",
+    "/compose.html",
+    "/proof.html",
+)
+
+INDEXNOW_KEY = "wishengineindexnow2026physmatlab"
+
 RADAR_QUERIES = (
     "label:bounty state:open (cuda OR vulkan OR shader OR webgpu)",
     "label:bounty state:open (kernel OR roofline OR compiler OR llm)",
@@ -285,6 +294,80 @@ def send_mobile_webhook(webhook_url: str, title: str, message: str) -> dict[str,
         return {"sent": False, "note": type(exc).__name__}
 
 
+def _classify_radar_domain(title: str) -> str:
+    low = title.lower()
+    if any(k in low for k in ("shader", "pbr", "blender", "vulkan", "webgpu", "optics", "sss")):
+        return "3d-optics"
+    if any(k in low for k in ("cuda", "gpu", "kernel", "roofline", "triton", "vram")):
+        return "compute-opt"
+    if any(k in low for k in ("llm", "rag", "attention", "transformer")):
+        return "llm-eval"
+    if any(k in low for k in ("secret", "security", "leak", "cve")):
+        return "sec-audit"
+    return "dev-ops"
+
+
+def sync_radar_wishes_to_edge(api_base: str, opportunities: list[dict[str, Any]], dry_run: bool = False) -> dict[str, Any]:
+    """Axis 7: Convert public GitHub bounty demand into idempotent open wishes on api.physmatlab.com."""
+    if dry_run or not opportunities:
+        return {"synced": 0, "dry_run": dry_run}
+    clean_api = api_base.rstrip("/")
+    synced = 0
+    for item in opportunities[:4]:
+        title = str(item.get("title") or "").strip()[:120]
+        repo = str(item.get("repo") or "").strip()
+        if len(title) < 6:
+            continue
+        domain_id = _classify_radar_domain(f"{title} {repo}")
+        payload = json.dumps({
+            "domain_id": domain_id,
+            "title": f"[Radar] {title}",
+            "spec_summary": f"Auto-discovered open engineering wish from public repo {repo or 'github'} — open for verifiable local black-box fulfillment.",
+            "wisher_handle": "wishengine_radar",
+            "source_kind": "github_radar",
+            "pledge_cents": 0,
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            f"{clean_api}/v1/exchange/wishes",
+            data=payload,
+            headers={"Content-Type": "application/json", "User-Agent": "WishEngine-Autopilot/5.5"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                if int(resp.status) in (200, 201):
+                    synced += 1
+        except Exception:  # noqa: BLE001
+            continue
+    return {"synced": synced, "dry_run": False}
+
+
+def ping_indexnow_zero_login(site_base: str, dry_run: bool = False) -> dict[str, Any]:
+    """Axis 9: Zero-login open SEO push to IndexNow (Bing/Yandex/partner search engines)."""
+    if dry_run:
+        return {"pushed": False, "note": "dry_run"}
+    clean = site_base.rstrip("/")
+    host = clean.split("://", 1)[-1].split("/", 1)[0]
+    urls = [f"{clean}{p}" for p in ("/", *WISHENGINE_SITE_PATHS, "/dev/index.html", "/3d/index.html", "/gpu/index.html")]
+    body = json.dumps({
+        "host": host,
+        "key": INDEXNOW_KEY,
+        "keyLocation": f"{clean}/{INDEXNOW_KEY}.txt",
+        "urlList": urls,
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.indexnow.org/indexnow",
+        data=body,
+        headers={"Content-Type": "application/json", "User-Agent": "WishEngine-Autopilot/5.5"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return {"pushed": 200 <= int(resp.status) < 300, "status": int(resp.status), "urls": len(urls)}
+    except Exception as exc:  # noqa: BLE001
+        return {"pushed": False, "note": type(exc).__name__}
+
+
 def run_autopilot(
     site_base: str,
     api_base: str,
@@ -300,6 +383,8 @@ def run_autopilot(
     probes = probe_site_and_api(site_base, api_base)
     cockpit = fetch_cockpit_telemetry(api_base, worker_token)
     radar = {"skipped": True, "opportunities_count": 0, "opportunities": []} if skip_radar else scan_public_bounty_radar(github_token)
+    radar_sync = {"synced": 0, "skipped": True} if skip_radar else sync_radar_wishes_to_edge(api_base, radar.get("opportunities") or [], dry_run=dry_run)
+    indexnow_res = ping_indexnow_zero_login(site_base, dry_run=dry_run)
     decision = evaluate_health_and_alerts(probes, cockpit, now_utc=now_utc, force_report=force_report)
 
     notify_res: dict[str, Any] = {"sent": False, "note": "not_triggered"}
@@ -323,6 +408,8 @@ def run_autopilot(
             "cloud_autonomy": cockpit.get("cloud_autonomy", {}) if cockpit.get("available") else {},
         },
         "bounty_radar": radar,
+        "wish_radar_sync": radar_sync,
+        "indexnow_push": indexnow_res,
         "notification": notify_res,
     }
     if output_path is not None:

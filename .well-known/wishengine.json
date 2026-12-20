@@ -1,0 +1,15 @@
+{
+  "schema": "WISHENGINE_DISCOVERY_V5_5",
+  "name": "WishEngine (许愿机)",
+  "philosophy": "Creators are Users — Wish, Fulfill & Compound via Open Verifiable Orthogonal Primitives",
+  "showcase_url": "https://physmatlab.com/wish.html",
+  "arena_url": "https://physmatlab.com/arena.html",
+  "composer_url": "https://physmatlab.com/compose.html",
+  "proof_verifier_url": "https://physmatlab.com/proof.html",
+  "api_base": "https://api.physmatlab.com",
+  "mcp_endpoint": "https://api.physmatlab.com/mcp",
+  "axes_audit_url": "https://api.physmatlab.com/v1/exchange/axes",
+  "merkle_audit_url": "https://api.physmatlab.com/v1/exchange/merkle",
+  "open_core_repo": "https://github.com/physmat-lab/wishengine-core",
+  "local_bridge_repo": "https://github.com/physmat-lab/blackbox-node-bridge"
+}
