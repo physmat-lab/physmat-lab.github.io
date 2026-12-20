@@ -1,0 +1,185 @@
+<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>Proof Ledger · Independent Browser Cryptographic Verifier — WishEngine · PhysMat Lab</title><meta name='description' content='Recompute WishEngine SHA-256 receipt chain &amp; Merkle root locally in your browser and claim cross-domain share credits.'/><link rel='stylesheet' href='style.css'/><style>
+.wish-hero{background:linear-gradient(135deg,rgba(229,193,133,0.12),rgba(17,17,20,0.92));border:1px solid rgba(229,193,133,0.28);border-radius:18px;padding:2rem 2.2rem;margin-bottom:1.8rem}
+.wish-hero h1{margin:.35rem 0 .7rem;font-size:clamp(1.9rem,3.4vw,2.75rem);line-height:1.14}
+.wish-sub{color:#D4D4DC;font-size:1rem;line-height:1.68;max-width:780px;margin:0 0 1.2rem}
+.wish-pills{display:flex;gap:.55rem;flex-wrap:wrap;margin:1rem 0}
+.domain-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0 1.4rem}
+.dtab{background:#18181B;color:#D4D4D8;border:1px solid #27272A;border-radius:999px;padding:.42rem .88rem;font-size:.82rem;cursor:pointer;transition:all 200ms}
+.dtab.is-on,.dtab:hover{background:rgba(229,193,133,0.16);color:#F3D9AB;border-color:#E5C185}
+.wish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.15rem}
+.wish-card{background:#111114;border:1px solid #27272A;border-radius:14px;padding:1.25rem;display:flex;flex-direction:column;justify-content:space-between;gap:.85rem}
+.wish-card:hover{border-color:rgba(229,193,133,0.52)}
+.wish-meta{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.78rem;color:#A1A1AA}
+.wish-score{color:#4ADE80;font-family:var(--font-mono);font-weight:700}
+.hash-box{background:#09090B;border:1px solid #27272A;border-radius:8px;padding:.55rem .72rem;font-family:var(--font-mono);font-size:.74rem;color:#A1A1AA;word-break:break-all}
+.growth-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.6rem 0}
+.growth-box{background:#111114;border:1px solid #27272A;border-radius:14px;padding:1.1rem 1.2rem}
+.growth-box h3{margin:0 0 .45rem;font-size:1rem;color:#E5C185}
+.growth-box p{margin:0;font-size:.88rem;color:#D4D4D8;line-height:1.58}
+.wish-table{width:100%;border-collapse:collapse;font-size:.86rem}
+.wish-table th,.wish-table td{padding:.68rem .75rem;border-bottom:1px solid #27272A;text-align:left}
+.wish-table th{color:#E5C185;font-weight:600}
+.split-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#18181B;margin:.7rem 0}
+.field-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.85rem;margin:.9rem 0}
+.w-input{width:100%;box-sizing:border-box;background:#18181B;border:1px solid #27272A;color:#F4F4F5;padding:.62rem .8rem;border-radius:8px;font-size:.88rem}
+.ok-box{background:rgba(52,211,153,0.09);border:1px solid rgba(52,211,153,0.38);color:#D1FAE5;border-radius:10px;padding:.85rem 1rem;font-size:.86rem;margin-top:.85rem}
+</style><script>
+(function(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = localStorage.getItem('pml_lang');
+  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : 'en');
+  document.documentElement.setAttribute('data-lang', lang);
+  window.togglePmlLang = function(){
+    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    document.documentElement.setAttribute('data-lang', cur);
+    localStorage.setItem('pml_lang', cur);
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
+  });
+})();
+</script><script>
+(function(){
+  var sp = new URLSearchParams(location.search);
+  var utm = {
+    utm_source: sp.get('utm_source') || sessionStorage.getItem('pml_utm_src') || 'direct',
+    utm_medium: sp.get('utm_medium') || sessionStorage.getItem('pml_utm_med') || '',
+    utm_campaign: sp.get('utm_campaign') || sessionStorage.getItem('pml_utm_camp') || ''
+  };
+  sessionStorage.setItem('pml_utm_src', utm.utm_source);
+  sessionStorage.setItem('pml_utm_med', utm.utm_medium);
+  sessionStorage.setItem('pml_utm_camp', utm.utm_campaign);
+  window.pmlGetUtm = function(){ return utm; };
+  window.pmlTrack = function(ev, meta){
+    if(location.hostname !== 'physmatlab.com') return;
+    try{
+      fetch('https://api.physmatlab.com/v1/track', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          event: ev,
+          page: location.pathname,
+          utm_source: utm.utm_source,
+          utm_medium: utm.utm_medium,
+          utm_campaign: utm.utm_campaign,
+          meta: meta || {}
+        })
+      }).catch(function(){});
+    }catch(e){}
+  };
+})();
+</script><script defer src='cinema_motion.js'></script></head><body><div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a><span class='live-pill'><span class='live-dot' aria-hidden='true'></span>7×24 Serverless Live</span></div><nav class='nav-links' aria-label='Primary'><a href='wish.html' class='nav-link'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a><a href='arena.html' class='nav-link'><span class='i18n-en'>Arena</span><span class='i18n-zh'>打榜擂台</span></a><a href='compose.html' class='nav-link'><span class='i18n-en'>Compose</span><span class='i18n-zh'>正交拼装</span></a><a href='dev/index.html' class='nav-link'><span class='i18n-en'>Dev / MCP</span><span class='i18n-zh'>开发与 MCP</span></a><a href='3d/index.html' class='nav-link'><span class='i18n-en'>3D / PBR</span><span class='i18n-zh'>3D 与光学</span></a><a href='gpu/index.html' class='nav-link'><span class='i18n-en'>GPU Audit</span><span class='i18n-zh'>GPU 降本</span></a><a href='portal.html' class='nav-link'><span class='i18n-en'>4K Portal</span><span class='i18n-zh'>4K 门户</span></a><a href='proof.html' class='nav-link is-active'><span class='i18n-en'>Verify</span><span class='i18n-zh'>验真账本</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header><main class='wrap page-main'>
+<section class='wish-hero'>
+  <span class='eyebrow'><span class='i18n-en'>INDEPENDENT BROWSER CRYPTOGRAPHIC VERIFIER · ZERO TRUST IN OWNER</span><span class='i18n-zh'>浏览器端独立密码学验真 · 无需相信站长人品</span></span>
+  <h1><span class='i18n-en'>Verify Proof Receipt Chain &amp; Claim Cross-Domain Share Credits</span><span class='i18n-zh'>亲手在浏览器里复核 SHA-256 防篡改战报链 · 领取分享优惠额度</span></h1>
+  <p class='wish-sub'><span class='i18n-en'>Every WishEngine receipt links to the previous SHA-256 hash and rolls up into a public Merkle root. Click below to recompute all hashes locally in your browser using native WebCrypto.</span><span class='i18n-zh'>许愿机的每一张战报都链接上一条 SHA-256 哈希并汇聚成公开 Merkle 根。点击下方按钮，直接用你浏览器本地原生 WebCrypto 逐条重算哈希——哪怕站长改一个字节也会当场红灯暴露！</span></p>
+</section>
+
+<section class='card'>
+  <div class='cta-row'>
+    <button type='button' class='btn-gold' onclick='verifyLocalChain()'><span class='i18n-en'>Recompute All 8 Seed Hashes &amp; Merkle Root in Browser</span><span class='i18n-zh'>在浏览器原地独立重算 8 条战报哈希与 Merkle 根</span></button>
+    <button type='button' class='btn-glass' onclick='loadLiveMerkle()'><span class='i18n-en'>Fetch Live Edge Merkle Root</span><span class='i18n-zh'>拉取线上实时 Merkle 快照</span></button>
+  </div>
+  <div id='proof-verify-out' class='ok-box' style='display:none'></div>
+  <pre id='proof-json' class='sb-out' style='display:block;margin-top:1rem'></pre>
+</section>
+
+<section class='card' style='margin-top:1.5rem'>
+  <h3 style='margin-top:0;color:#E5C185'><span class='i18n-en'>Cross-Domain Share-to-Unlock Coupon Claim (+3 Credits Each)</span><span class='i18n-zh'>跨领域分享优惠领取（双方钱包各立得 +3 通用额度）</span></h3>
+  <div class='field-row'>
+    <input id='sc-code' class='w-input' placeholder='Share Code (e.g. SH-XXXXXXXXXX)'/>
+    <input id='sc-sharer' class='w-input' placeholder='Sharer Handle (e.g. alice_dev)'/>
+    <input id='sc-visitor' class='w-input' placeholder='Your Handle (e.g. bob_user)'/>
+  </div>
+  <button type='button' class='btn-gold' onclick='claimShareCredits()'><span class='i18n-en'>Claim +3 Universal Credits</span><span class='i18n-zh'>验证试跑并领取双方 +3 通用额度</span></button>
+  <div id='sc-out' class='ok-box' style='display:none'></div>
+</section>
+
+<script>
+var PROOF_API = 'https://api.physmatlab.com';
+var SEED_REPORT = {"brand": "WishEngine (许愿机)", "domains_covered": 8, "all_passed": true, "merkle_root": "8371ce924a5b966e989ac4097bca3cb565cc27472aed8dd978e79d8fdebaed2f", "avg_bench_score": 9386, "avg_margin_gain_bps": 1999, "receipts": [{"receipt_id": "rcpt_seed_01_dev_ops", "pipeline_id": "pipe_seed_dev_err_slim", "domain_id": "dev-ops", "verifier_id": "ai-err-slim-v1", "input_sha256": "2d36d63ed70287b5a4ffcd9af9cbdf2d50355683634a0143a04bcbc1870bd239", "output_sha256": "665b29e84af3ffbac3e616d6b69d5f724223258db1cdbfb18fa70c96760a42b1", "verdict": "PASS", "metrics": {"compression_pct": 66.2, "critical_recall": 1}, "seed_id": "seed_dev_err_slim", "wish": "Compress CUDA/PyTorch tracebacks >60% while keeping 100% critical errors", "bench_score": 9120, "baseline_delta_bps": 1920, "prev_receipt_hash": "GENESIS", "receipt_hash": "5743542b1e33dc7b7c46e074429a3ca647ac4024288b104550c33aa8e9696078", "share_code": "SH-5743542B1E"}, {"receipt_id": "rcpt_seed_02_3d_optics", "pipeline_id": "pipe_seed_3d_jade_sss", "domain_id": "3d-optics", "verifier_id": "pbr-energy-v1", "input_sha256": "2481355e195c798a534ade496a2ca1e5f7b09aa0e25ecc5305bdb28c05e4ac7a", "output_sha256": "c15c718e8159d741d9419dcdec04fee29b97d931a3d6def099b74955454b2287", "verdict": "PASS", "metrics": {"energy_sum": 0.56, "normal_len_err": 0.0018, "speedup_x": 9.39}, "seed_id": "seed_3d_jade_sss", "wish": "Generate white-furnace energy-conserving 5-channel PBR+SSS jade maps", "bench_score": 9630, "baseline_delta_bps": 2030, "prev_receipt_hash": "5743542b1e33dc7b7c46e074429a3ca647ac4024288b104550c33aa8e9696078", "receipt_hash": "6adc5a3b3b191149107c466fd697318648d2e25552c5989e6c1270d4f1bb80fc", "share_code": "SH-6ADC5A3B3B"}, {"receipt_id": "rcpt_seed_03_compute_opt", "pipeline_id": "pipe_seed_gpu_roofline", "domain_id": "compute-opt", "verifier_id": "roofline-v1", "input_sha256": "42fc2dbb49adeb486644ace0a7cfc6765b95137ff488fbbecdeac715d0521ff0", "output_sha256": "78d700b93d835a883e33fd22278959da1216969312e255ccc81dc46f243d4f7d", "verdict": "PASS", "metrics": {"bandwidth_efficiency_pct": 86.6, "recoverable_pct": 58}, "seed_id": "seed_gpu_roofline", "wish": "Audit 8x H100 memory bandwidth ceiling and FP8 cloud waste", "bench_score": 9420, "baseline_delta_bps": 2020, "prev_receipt_hash": "6adc5a3b3b191149107c466fd697318648d2e25552c5989e6c1270d4f1bb80fc", "receipt_hash": "562081c3d56d067ee844c529effd3f82ca9cf83ccb3e7c7f21a6220d34cee5e7", "share_code": "SH-562081C3D5"}, {"receipt_id": "rcpt_seed_04_llm_eval", "pipeline_id": "pipe_seed_llm_sink_audit", "domain_id": "llm-eval", "verifier_id": "llm-faithfulness-v1", "input_sha256": "0aba34e8db01f76d989445550c5a40817f8efd3036551b5d0dcd57cfd737434c", "output_sha256": "95dd4bc236a8e233c096f8a25a9cf7208939c444fdf042914f88c3414756884f", "verdict": "PASS", "metrics": {"faithfulness_pct": 100, "hallucinated_claims": 0}, "seed_id": "seed_llm_sink_audit", "wish": "Audit RAG citations for 100% faithfulness and zero hallucinated claims", "bench_score": 9280, "baseline_delta_bps": 1980, "prev_receipt_hash": "562081c3d56d067ee844c529effd3f82ca9cf83ccb3e7c7f21a6220d34cee5e7", "receipt_hash": "2e4a2755002e732abec311039781deef629ddcd6ac8e8f4a488fb7b301e97c0e", "share_code": "SH-2E4A275500"}, {"receipt_id": "rcpt_seed_05_vision_media", "pipeline_id": "pipe_seed_vision_pareto", "domain_id": "vision-media", "verifier_id": "vision-psnr-v1", "input_sha256": "5549c5bd86d6442cfffcb06e2a4a3a1b18fc0a5bb3e9b655bab1636dd6215a30", "output_sha256": "c13587adacfcff54b96aa0155953498d872f91385b595b2c1342990ba9c404c2", "verdict": "PASS", "metrics": {"max_l_inf_err": 0.0031, "psnr_db": 51.4, "size_reduction_pct": 68.5}, "seed_id": "seed_vision_pareto", "wish": "Compress 4K visual assets keeping 8-bit max error < 1/255", "bench_score": 9410, "baseline_delta_bps": 1910, "prev_receipt_hash": "2e4a2755002e732abec311039781deef629ddcd6ac8e8f4a488fb7b301e97c0e", "receipt_hash": "d0a3ea035c30cd895668a57fe1656aea2f19cdfb43c42320c39a5b067697c1ab", "share_code": "SH-D0A3EA035C"}, {"receipt_id": "rcpt_seed_06_data_doc", "pipeline_id": "pipe_seed_data_hygiene", "domain_id": "data-doc", "verifier_id": "schema-clean-v1", "input_sha256": "36ed5506aa0767a000aaeac360ddc475495b773e25aedd50b9eb01e7a4cd2f10", "output_sha256": "6e8b226d8320457e354b3ea73556bbed56bc0be76993952d46eeb9a191f5dcf4", "verdict": "PASS", "metrics": {"valid_rows": 10000, "dropped_rows": 0, "schema_compliance_pct": 100}, "seed_id": "seed_data_hygiene", "wish": "Normalize dirty JSON/CSV feeds with 0 dropped rows & 100% schema pass", "bench_score": 9150, "baseline_delta_bps": 2050, "prev_receipt_hash": "d0a3ea035c30cd895668a57fe1656aea2f19cdfb43c42320c39a5b067697c1ab", "receipt_hash": "4ca3ccad4c1796e5605ad7aec413a0959319d0235aada8298d496fd9d6abab04", "share_code": "SH-4CA3CCAD4C"}, {"receipt_id": "rcpt_seed_07_sec_audit", "pipeline_id": "pipe_seed_sec_leak_guard", "domain_id": "sec-audit", "verifier_id": "secret-guard-v1", "input_sha256": "ea8500b650a8ca5ac685bb4694a20a795ff1c1e20c6e60c0737d7d6829b22688", "output_sha256": "ebf6f4578dd5731a08501ac9ce7afff3c7d186cf592aaad951bf26611047b836", "verdict": "PASS", "metrics": {"leak_recall_pct": 100, "false_positives": 0, "scan_ms": 4.2}, "seed_id": "seed_sec_leak_guard", "wish": "Intercept API keys and private keys pre-push with zero false positives", "bench_score": 9500, "baseline_delta_bps": 2100, "prev_receipt_hash": "4ca3ccad4c1796e5605ad7aec413a0959319d0235aada8298d496fd9d6abab04", "receipt_hash": "e344916e5a3e064a5bfb1e71a87bc32098ec90d28380fe0f30a81b03db1cbfb4", "share_code": "SH-E344916E5A"}, {"receipt_id": "rcpt_seed_08_sci_sim", "pipeline_id": "pipe_seed_sci_symplectic", "domain_id": "sci-sim", "verifier_id": "energy-drift-v1", "input_sha256": "595d2aaab4336eb17a7d541f42415da41bbd14c3cc3d241ea4a14258c9988966", "output_sha256": "4f1b8be9d9c91f2d78f412cd97052edb5322f41db3f2a0ee2c3148adec84990d", "verdict": "PASS", "metrics": {"energy_drift_ppb": 210, "cfl_stable": true, "speedup_x": 12.4}, "seed_id": "seed_sci_symplectic", "wish": "Run 10,000-step symplectic integrator with <1e-6 Hamiltonian energy drift", "bench_score": 9580, "baseline_delta_bps": 1980, "prev_receipt_hash": "e344916e5a3e064a5bfb1e71a87bc32098ec90d28380fe0f30a81b03db1cbfb4", "receipt_hash": "1be2fbfa501bc45441c51802d9a74eed0b742be681b4b56f1b9507ec20e45322", "share_code": "SH-1BE2FBFA50"}]};
+document.getElementById('proof-json').textContent = JSON.stringify({
+  brand: SEED_REPORT.brand,
+  domains_covered: SEED_REPORT.domains_covered,
+  expected_merkle_root: SEED_REPORT.merkle_root,
+  sample_receipt: SEED_REPORT.receipts[0]
+}, null, 2);
+(function(){
+  var sp = new URLSearchParams(location.search);
+  var sc = sp.get('share');
+  if (sc) document.getElementById('sc-code').value = sc;
+})();
+
+function canon(v) {
+  if (v === null || typeof v !== 'object') return JSON.stringify(v);
+  if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+  return '{' + Object.keys(v).sort().map(function(k){ return JSON.stringify(k) + ':' + canon(v[k]); }).join(',') + '}';
+}
+async function sha256(str) {
+  var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, '0'); }).join('');
+}
+async function verifyLocalChain() {
+  var prev = 'GENESIS';
+  var hashes = [];
+  for (var i = 0; i < SEED_REPORT.receipts.length; i++) {
+    var r = SEED_REPORT.receipts[i];
+    var p = { receipt_id: r.receipt_id, pipeline_id: r.pipeline_id, domain_id: r.domain_id, verifier_id: r.verifier_id, input_sha256: r.input_sha256, output_sha256: r.output_sha256, verdict: r.verdict, metrics: r.metrics };
+    var h = await sha256('PROOF_V5|' + prev + '|' + canon(p));
+    if (h !== r.receipt_hash) {
+      document.getElementById('proof-verify-out').style.display = 'block';
+      document.getElementById('proof-verify-out').textContent = 'TAMPER DETECTED at ' + r.receipt_id;
+      return;
+    }
+    prev = h;
+    hashes.push(h);
+  }
+  var lvl = hashes.slice();
+  while (lvl.length > 1) {
+    var nxt = [];
+    for (var j = 0; j < lvl.length; j += 2) {
+      nxt.push(await sha256('NODE|' + lvl[j] + '|' + (j + 1 < lvl.length ? lvl[j + 1] : lvl[j])));
+    }
+    lvl = nxt;
+  }
+  var ok = lvl[0] === SEED_REPORT.merkle_root;
+  var box = document.getElementById('proof-verify-out');
+  box.style.display = 'block';
+  box.textContent = (ok ? 'PASS · 8/8 RECEIPTS BIT-EXACT VERIFIED IN BROWSER! Merkle Root = ' : 'MISMATCH: ') + lvl[0];
+}
+async function loadLiveMerkle() {
+  var box = document.getElementById('proof-verify-out');
+  box.style.display = 'block';
+  try {
+    var r = await fetch(PROOF_API + '/v1/exchange/merkle');
+    var d = await r.json();
+    box.textContent = 'LIVE EDGE LEDGER · Receipts: ' + d.receipt_count + ' · Proof Merkle: ' + d.proof_merkle_root + ' · Royalty Ledger Merkle: ' + d.ledger_merkle_root;
+  } catch (e) {
+    box.textContent = 'Edge offline preview mode — local browser verifier above works 100% offline.';
+  }
+}
+async function claimShareCredits() {
+  var box = document.getElementById('sc-out');
+  box.style.display = 'block';
+  var payload = {
+    share_code: document.getElementById('sc-code').value.trim(),
+    sharer_handle: document.getElementById('sc-sharer').value.trim(),
+    visitor_handle: document.getElementById('sc-visitor').value.trim()
+  };
+  try {
+    var r = await fetch(PROOF_API + '/v1/growth/share-claim', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    var d = await r.json();
+    box.textContent = JSON.stringify(d, null, 2);
+  } catch (e) {
+    box.textContent = 'Network unreachable in local preview; endpoint ready at POST ' + PROOF_API + '/v1/growth/share-claim';
+  }
+}
+</script>
+<footer class='site-footer'>© 2026 WishEngine (许愿机) · PhysMat Lab · <a href='wish.html'>WishEngine</a> · <a href='arena.html'>Arena</a> · <a href='compose.html'>Compose</a> · <a href='proof.html'>Proof Ledger</a> · <a href='index.html'>Home</a> · Contact: <a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer></main></body></html>

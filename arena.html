@@ -1,0 +1,119 @@
+<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>Black-Box Arena · Distributed Trust Leaderboard — WishEngine · PhysMat Lab</title><meta name='description' content='Join WishEngine without uploading source code. Beat open baselines locally via Ed25519 bridge and capture marginal-gain royalties.'/><link rel='stylesheet' href='style.css'/><style>
+.wish-hero{background:linear-gradient(135deg,rgba(229,193,133,0.12),rgba(17,17,20,0.92));border:1px solid rgba(229,193,133,0.28);border-radius:18px;padding:2rem 2.2rem;margin-bottom:1.8rem}
+.wish-hero h1{margin:.35rem 0 .7rem;font-size:clamp(1.9rem,3.4vw,2.75rem);line-height:1.14}
+.wish-sub{color:#D4D4DC;font-size:1rem;line-height:1.68;max-width:780px;margin:0 0 1.2rem}
+.wish-pills{display:flex;gap:.55rem;flex-wrap:wrap;margin:1rem 0}
+.domain-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0 1.4rem}
+.dtab{background:#18181B;color:#D4D4D8;border:1px solid #27272A;border-radius:999px;padding:.42rem .88rem;font-size:.82rem;cursor:pointer;transition:all 200ms}
+.dtab.is-on,.dtab:hover{background:rgba(229,193,133,0.16);color:#F3D9AB;border-color:#E5C185}
+.wish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.15rem}
+.wish-card{background:#111114;border:1px solid #27272A;border-radius:14px;padding:1.25rem;display:flex;flex-direction:column;justify-content:space-between;gap:.85rem}
+.wish-card:hover{border-color:rgba(229,193,133,0.52)}
+.wish-meta{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.78rem;color:#A1A1AA}
+.wish-score{color:#4ADE80;font-family:var(--font-mono);font-weight:700}
+.hash-box{background:#09090B;border:1px solid #27272A;border-radius:8px;padding:.55rem .72rem;font-family:var(--font-mono);font-size:.74rem;color:#A1A1AA;word-break:break-all}
+.growth-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.6rem 0}
+.growth-box{background:#111114;border:1px solid #27272A;border-radius:14px;padding:1.1rem 1.2rem}
+.growth-box h3{margin:0 0 .45rem;font-size:1rem;color:#E5C185}
+.growth-box p{margin:0;font-size:.88rem;color:#D4D4D8;line-height:1.58}
+.wish-table{width:100%;border-collapse:collapse;font-size:.86rem}
+.wish-table th,.wish-table td{padding:.68rem .75rem;border-bottom:1px solid #27272A;text-align:left}
+.wish-table th{color:#E5C185;font-weight:600}
+.split-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#18181B;margin:.7rem 0}
+.field-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.85rem;margin:.9rem 0}
+.w-input{width:100%;box-sizing:border-box;background:#18181B;border:1px solid #27272A;color:#F4F4F5;padding:.62rem .8rem;border-radius:8px;font-size:.88rem}
+.ok-box{background:rgba(52,211,153,0.09);border:1px solid rgba(52,211,153,0.38);color:#D1FAE5;border-radius:10px;padding:.85rem 1rem;font-size:.86rem;margin-top:.85rem}
+</style><script>
+(function(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = localStorage.getItem('pml_lang');
+  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : 'en');
+  document.documentElement.setAttribute('data-lang', lang);
+  window.togglePmlLang = function(){
+    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    document.documentElement.setAttribute('data-lang', cur);
+    localStorage.setItem('pml_lang', cur);
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
+  });
+})();
+</script><script>
+(function(){
+  var sp = new URLSearchParams(location.search);
+  var utm = {
+    utm_source: sp.get('utm_source') || sessionStorage.getItem('pml_utm_src') || 'direct',
+    utm_medium: sp.get('utm_medium') || sessionStorage.getItem('pml_utm_med') || '',
+    utm_campaign: sp.get('utm_campaign') || sessionStorage.getItem('pml_utm_camp') || ''
+  };
+  sessionStorage.setItem('pml_utm_src', utm.utm_source);
+  sessionStorage.setItem('pml_utm_med', utm.utm_medium);
+  sessionStorage.setItem('pml_utm_camp', utm.utm_campaign);
+  window.pmlGetUtm = function(){ return utm; };
+  window.pmlTrack = function(ev, meta){
+    if(location.hostname !== 'physmatlab.com') return;
+    try{
+      fetch('https://api.physmatlab.com/v1/track', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          event: ev,
+          page: location.pathname,
+          utm_source: utm.utm_source,
+          utm_medium: utm.utm_medium,
+          utm_campaign: utm.utm_campaign,
+          meta: meta || {}
+        })
+      }).catch(function(){});
+    }catch(e){}
+  };
+})();
+</script><script defer src='cinema_motion.js'></script></head><body><div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a><span class='live-pill'><span class='live-dot' aria-hidden='true'></span>7×24 Serverless Live</span></div><nav class='nav-links' aria-label='Primary'><a href='wish.html' class='nav-link'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a><a href='arena.html' class='nav-link is-active'><span class='i18n-en'>Arena</span><span class='i18n-zh'>打榜擂台</span></a><a href='compose.html' class='nav-link'><span class='i18n-en'>Compose</span><span class='i18n-zh'>正交拼装</span></a><a href='dev/index.html' class='nav-link'><span class='i18n-en'>Dev / MCP</span><span class='i18n-zh'>开发与 MCP</span></a><a href='3d/index.html' class='nav-link'><span class='i18n-en'>3D / PBR</span><span class='i18n-zh'>3D 与光学</span></a><a href='gpu/index.html' class='nav-link'><span class='i18n-en'>GPU Audit</span><span class='i18n-zh'>GPU 降本</span></a><a href='portal.html' class='nav-link'><span class='i18n-en'>4K Portal</span><span class='i18n-zh'>4K 门户</span></a><a href='proof.html' class='nav-link'><span class='i18n-en'>Verify</span><span class='i18n-zh'>验真账本</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header><main class='wrap page-main'>
+<section class='wish-hero'>
+  <span class='eyebrow'><span class='i18n-en'>DISTRIBUTED TRUST ARENA · ZERO SOURCE CODE UPLOADED</span><span class='i18n-zh'>分布式信任打榜擂台 · 源码永不出本地硬盘</span></span>
+  <h1><span class='i18n-en'>Beat Any Open Baseline Locally &amp; Capture Marginal Royalties</span><span class='i18n-zh'>5 分钟接入本地黑盒打赢开源擂主，自动接管边际分润</span></h1>
+  <p class='wish-sub'><span class='i18n-en'>Your algorithm stays on your own machine behind an Ed25519-signed endpoint. Open-source white-box referees score every candidate deterministically. Any falsified output signed by a node can be slashed via Fraud Proof.</span><span class='i18n-zh'>你的核心算法与权重 100% 留在本地，仅通过 Ed25519 签名端点对外响应。开源白盒裁判公平打分；任何恶意造假一旦被社区见证人抓包提交数学证据（Fraud Proof），系统立刻熔断清零。</span></p>
+</section>
+
+<section class='card'>
+  <h2 style='margin-top:0'><span class='i18n-en'>8-Domain Live Open Leaderboard &amp; Bounty Slots</span><span class='i18n-zh'>8 大黄金领域实时守擂榜与悬赏插槽</span></h2>
+  <div class='table-wrap'>
+    <table class='wish-table'>
+      <thead><tr><th>Rank</th><th>Domain</th><th>Active Primitive</th><th>White-Box Referee</th><th>Score</th><th>Margin Delta</th><th>Action</th></tr></thead>
+      <tbody id='arena-body'><tr><td>#1</td><td><code>dev-ops</code></td><td><strong>seed_dev_err_slim</strong></td><td><code>ai-err-slim-v1</code></td><td class='wish-score'>9120/10k</td><td>+19.2%</td><td><a class='chip-btn' href='compose.html?domain=dev-ops&amp;seed=seed_dev_err_slim'><span class='i18n-en'>Use / Challenge</span><span class='i18n-zh'>选用 / 打擂</span></a></td></tr><tr><td>#2</td><td><code>3d-optics</code></td><td><strong>seed_3d_jade_sss</strong></td><td><code>pbr-energy-v1</code></td><td class='wish-score'>9630/10k</td><td>+20.3%</td><td><a class='chip-btn' href='compose.html?domain=3d-optics&amp;seed=seed_3d_jade_sss'><span class='i18n-en'>Use / Challenge</span><span class='i18n-zh'>选用 / 打擂</span></a></td></tr><tr><td>#3</td><td><code>compute-opt</code></td><td><strong>seed_gpu_roofline</strong></td><td><code>roofline-v1</code></td><td class='wish-score'>9420/10k</td><td>+20.2%</td><td><a class='chip-btn' href='compose.html?domain=compute-opt&amp;seed=seed_gpu_roofline'><span class='i18n-en'>Use / Challenge</span><span class='i18n-zh'>选用 / 打擂</span></a></td></tr><tr><td>#4</td><td><code>llm-eval</code></td><td><strong>seed_llm_sink_audit</strong></td><td><code>llm-faithfulness-v1</code></td><td class='wish-score'>9280/10k</td><td>+19.8%</td><td><a class='chip-btn' href='compose.html?domain=llm-eval&amp;seed=seed_llm_sink_audit'><span class='i18n-en'>Use / Challenge</span><span class='i18n-zh'>选用 / 打擂</span></a></td></tr><tr><td>#5</td><td><code>vision-media</code></td><td><strong>seed_vision_pareto</strong></td><td><code>vision-psnr-v1</code></td><td class='wish-score'>9410/10k</td><td>+19.1%</td><td><a class='chip-btn' href='compose.html?domain=vision-media&amp;seed=seed_vision_pareto'><span class='i18n-en'>Use / Challenge</span><span class='i18n-zh'>选用 / 打擂</span></a></td></tr><tr><td>#6</td><td><code>data-doc</code></td><td><strong>seed_data_hygiene</strong></td><td><code>schema-clean-v1</code></td><td class='wish-score'>9150/10k</td><td>+20.5%</td><td><a class='chip-btn' href='compose.html?domain=data-doc&amp;seed=seed_data_hygiene'><span class='i18n-en'>Use / Challenge</span><span class='i18n-zh'>选用 / 打擂</span></a></td></tr><tr><td>#7</td><td><code>sec-audit</code></td><td><strong>seed_sec_leak_guard</strong></td><td><code>secret-guard-v1</code></td><td class='wish-score'>9500/10k</td><td>+21.0%</td><td><a class='chip-btn' href='compose.html?domain=sec-audit&amp;seed=seed_sec_leak_guard'><span class='i18n-en'>Use / Challenge</span><span class='i18n-zh'>选用 / 打擂</span></a></td></tr><tr><td>#8</td><td><code>sci-sim</code></td><td><strong>seed_sci_symplectic</strong></td><td><code>energy-drift-v1</code></td><td class='wish-score'>9580/10k</td><td>+19.8%</td><td><a class='chip-btn' href='compose.html?domain=sci-sim&amp;seed=seed_sci_symplectic'><span class='i18n-en'>Use / Challenge</span><span class='i18n-zh'>选用 / 打擂</span></a></td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class='growth-strip' style='margin-top:1.6rem'>
+  <div class='growth-box'>
+    <h3><span class='i18n-en'>Step 1 · Generate Local Ed25519 Key</span><span class='i18n-zh'>第 1 步 · 本地生成 Ed25519 密钥</span></h3>
+    <pre class='sb-out' style='display:block'>python -m blackbox_node_bridge.cli init-key --out ./node_key.json</pre>
+  </div>
+  <div class='growth-box'>
+    <h3><span class='i18n-en'>Step 2 · Run White-Box Referee Locally</span><span class='i18n-zh'>第 2 步 · 本地跑开源白盒裁判测分</span></h3>
+    <pre class='sb-out' style='display:block'>python -m blackbox_node_bridge.cli bench --example optics_jade</pre>
+  </div>
+  <div class='growth-box'>
+    <h3><span class='i18n-en'>Step 3 · Register Contract &amp; Embed SVG Badge</span><span class='i18n-zh'>第 3 步 · 签名上榜并贴 GitHub 徽章</span></h3>
+    <pre class='sb-out' style='display:block'>python -m blackbox_node_bridge.cli sign-register --key ./node_key.json --creator you --example optics_jade</pre>
+  </div>
+</section>
+
+<script>
+if (location.hostname === 'physmatlab.com' || location.hostname === 'physmat-lab.github.io') {
+  fetch('https://api.physmatlab.com/v1/exchange/arena').then(function(r){ return r.json(); }).then(function(data){
+    if (!data || !data.ok || !Array.isArray(data.leaderboard) || data.leaderboard.length === 0) return;
+    var tbody = document.getElementById('arena-body');
+    data.leaderboard.forEach(function(n, idx){
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>LIVE-' + (idx + 1) + '</td><td><code>' + n.domain_id + '</code></td><td><strong>' + n.node_id + '</strong> (' + n.creator_handle + ')</td><td><code>' + n.slot_key + '</code></td><td class="wish-score">' + n.bench_score + '/10k</td><td>+' + (n.baseline_delta_bps / 100).toFixed(1) + '%</td><td><a class="chip-btn" href="compose.html?domain=' + encodeURIComponent(n.domain_id) + '">Use Live</a></td>';
+      tbody.prepend(tr);
+    });
+  }).catch(function(){});
+}
+</script>
+<footer class='site-footer'>© 2026 WishEngine (许愿机) · PhysMat Lab · <a href='wish.html'>WishEngine</a> · <a href='arena.html'>Arena</a> · <a href='compose.html'>Compose</a> · <a href='proof.html'>Proof Ledger</a> · <a href='index.html'>Home</a> · Contact: <a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer></main></body></html>

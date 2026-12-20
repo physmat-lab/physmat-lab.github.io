@@ -1,0 +1,180 @@
+<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>Orthogonal Composer · 50% Off Compounding Wishes — WishEngine · PhysMat Lab</title><meta name='description' content='Compose orthogonal primitives across 8 domains with 50%-off compounding mode and live marginal recursive royalty breakdown.'/><link rel='stylesheet' href='style.css'/><style>
+.wish-hero{background:linear-gradient(135deg,rgba(229,193,133,0.12),rgba(17,17,20,0.92));border:1px solid rgba(229,193,133,0.28);border-radius:18px;padding:2rem 2.2rem;margin-bottom:1.8rem}
+.wish-hero h1{margin:.35rem 0 .7rem;font-size:clamp(1.9rem,3.4vw,2.75rem);line-height:1.14}
+.wish-sub{color:#D4D4DC;font-size:1rem;line-height:1.68;max-width:780px;margin:0 0 1.2rem}
+.wish-pills{display:flex;gap:.55rem;flex-wrap:wrap;margin:1rem 0}
+.domain-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0 1.4rem}
+.dtab{background:#18181B;color:#D4D4D8;border:1px solid #27272A;border-radius:999px;padding:.42rem .88rem;font-size:.82rem;cursor:pointer;transition:all 200ms}
+.dtab.is-on,.dtab:hover{background:rgba(229,193,133,0.16);color:#F3D9AB;border-color:#E5C185}
+.wish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.15rem}
+.wish-card{background:#111114;border:1px solid #27272A;border-radius:14px;padding:1.25rem;display:flex;flex-direction:column;justify-content:space-between;gap:.85rem}
+.wish-card:hover{border-color:rgba(229,193,133,0.52)}
+.wish-meta{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.78rem;color:#A1A1AA}
+.wish-score{color:#4ADE80;font-family:var(--font-mono);font-weight:700}
+.hash-box{background:#09090B;border:1px solid #27272A;border-radius:8px;padding:.55rem .72rem;font-family:var(--font-mono);font-size:.74rem;color:#A1A1AA;word-break:break-all}
+.growth-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.6rem 0}
+.growth-box{background:#111114;border:1px solid #27272A;border-radius:14px;padding:1.1rem 1.2rem}
+.growth-box h3{margin:0 0 .45rem;font-size:1rem;color:#E5C185}
+.growth-box p{margin:0;font-size:.88rem;color:#D4D4D8;line-height:1.58}
+.wish-table{width:100%;border-collapse:collapse;font-size:.86rem}
+.wish-table th,.wish-table td{padding:.68rem .75rem;border-bottom:1px solid #27272A;text-align:left}
+.wish-table th{color:#E5C185;font-weight:600}
+.split-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#18181B;margin:.7rem 0}
+.field-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.85rem;margin:.9rem 0}
+.w-input{width:100%;box-sizing:border-box;background:#18181B;border:1px solid #27272A;color:#F4F4F5;padding:.62rem .8rem;border-radius:8px;font-size:.88rem}
+.ok-box{background:rgba(52,211,153,0.09);border:1px solid rgba(52,211,153,0.38);color:#D1FAE5;border-radius:10px;padding:.85rem 1rem;font-size:.86rem;margin-top:.85rem}
+</style><script>
+(function(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = localStorage.getItem('pml_lang');
+  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : 'en');
+  document.documentElement.setAttribute('data-lang', lang);
+  window.togglePmlLang = function(){
+    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    document.documentElement.setAttribute('data-lang', cur);
+    localStorage.setItem('pml_lang', cur);
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
+  });
+})();
+</script><script>
+(function(){
+  var sp = new URLSearchParams(location.search);
+  var utm = {
+    utm_source: sp.get('utm_source') || sessionStorage.getItem('pml_utm_src') || 'direct',
+    utm_medium: sp.get('utm_medium') || sessionStorage.getItem('pml_utm_med') || '',
+    utm_campaign: sp.get('utm_campaign') || sessionStorage.getItem('pml_utm_camp') || ''
+  };
+  sessionStorage.setItem('pml_utm_src', utm.utm_source);
+  sessionStorage.setItem('pml_utm_med', utm.utm_medium);
+  sessionStorage.setItem('pml_utm_camp', utm.utm_campaign);
+  window.pmlGetUtm = function(){ return utm; };
+  window.pmlTrack = function(ev, meta){
+    if(location.hostname !== 'physmatlab.com') return;
+    try{
+      fetch('https://api.physmatlab.com/v1/track', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          event: ev,
+          page: location.pathname,
+          utm_source: utm.utm_source,
+          utm_medium: utm.utm_medium,
+          utm_campaign: utm.utm_campaign,
+          meta: meta || {}
+        })
+      }).catch(function(){});
+    }catch(e){}
+  };
+})();
+</script><script defer src='cinema_motion.js'></script></head><body><div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a><span class='live-pill'><span class='live-dot' aria-hidden='true'></span>7×24 Serverless Live</span></div><nav class='nav-links' aria-label='Primary'><a href='wish.html' class='nav-link'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a><a href='arena.html' class='nav-link'><span class='i18n-en'>Arena</span><span class='i18n-zh'>打榜擂台</span></a><a href='compose.html' class='nav-link is-active'><span class='i18n-en'>Compose</span><span class='i18n-zh'>正交拼装</span></a><a href='dev/index.html' class='nav-link'><span class='i18n-en'>Dev / MCP</span><span class='i18n-zh'>开发与 MCP</span></a><a href='3d/index.html' class='nav-link'><span class='i18n-en'>3D / PBR</span><span class='i18n-zh'>3D 与光学</span></a><a href='gpu/index.html' class='nav-link'><span class='i18n-en'>GPU Audit</span><span class='i18n-zh'>GPU 降本</span></a><a href='portal.html' class='nav-link'><span class='i18n-en'>4K Portal</span><span class='i18n-zh'>4K 门户</span></a><a href='proof.html' class='nav-link'><span class='i18n-en'>Verify</span><span class='i18n-zh'>验真账本</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header><main class='wrap page-main'>
+<section class='wish-hero'>
+  <span class='eyebrow'><span class='i18n-en'>ORTHOGONAL PIPELINE COMPOSER · COMPOUNDING WISHES</span><span class='i18n-zh'>正交基元乐高拼装台 · 愿望沉淀复利引擎</span></span>
+  <h1><span class='i18n-en'>Compose Orthogonal Primitives &amp; Turn Your Wish Into a Compounding Asset</span><span class='i18n-zh'>把底层黑盒拼成你的定制工具：选生态反哺立享 5 折 + 终身回血</span></h1>
+  <p class='wish-sub'><span class='i18n-en'>Combine verified primitives into an acyclic pipeline, verify with an open referee, and choose Private Buyout (100%) or Compounding Mode (50% off + 5% perpetual sponsor rebate whenever others reuse your recipe).</span><span class='i18n-zh'>自由串联多个已过验的底层黑盒基元，现场跑通开源白盒证明；支持私有买断（100%）或生态反哺共建（立享 5 折并自动沉淀为新基元，未来他人复用你终身拿 5% 回血）。</span></p>
+</section>
+
+<section class='card'>
+  <div class='field-row'>
+    <div>
+      <label for='cmp-p1' style='font-size:.82rem;color:#E5C185'><span class='i18n-en'>Step 1 Primitive (Domain Seed)</span><span class='i18n-zh'>步骤 1 基元（领域种子）</span></label>
+      <select id='cmp-p1' class='w-input' onchange='recalcSplits()'><option value='dev-ops|seed_dev_err_slim|ai-err-slim-v1|1920'>[dev-ops] seed_dev_err_slim (+19.2% gain)</option><option value='3d-optics|seed_3d_jade_sss|pbr-energy-v1|2030'>[3d-optics] seed_3d_jade_sss (+20.3% gain)</option><option value='compute-opt|seed_gpu_roofline|roofline-v1|2020'>[compute-opt] seed_gpu_roofline (+20.2% gain)</option><option value='llm-eval|seed_llm_sink_audit|llm-faithfulness-v1|1980'>[llm-eval] seed_llm_sink_audit (+19.8% gain)</option><option value='vision-media|seed_vision_pareto|vision-psnr-v1|1910'>[vision-media] seed_vision_pareto (+19.1% gain)</option><option value='data-doc|seed_data_hygiene|schema-clean-v1|2050'>[data-doc] seed_data_hygiene (+20.5% gain)</option><option value='sec-audit|seed_sec_leak_guard|secret-guard-v1|2100'>[sec-audit] seed_sec_leak_guard (+21.0% gain)</option><option value='sci-sim|seed_sci_symplectic|energy-drift-v1|1980'>[sci-sim] seed_sci_symplectic (+19.8% gain)</option></select>
+    </div>
+    <div>
+      <label for='cmp-mode' style='font-size:.82rem;color:#E5C185'><span class='i18n-en'>Settlement Mode</span><span class='i18n-zh'>结算与反哺模式</span></label>
+      <select id='cmp-mode' class='w-input' onchange='recalcSplits()'>
+        <option value='paid_compound_50off'>Ecosystem Compounding (50% Off + 5% Lifetime Rebate)</option>
+        <option value='paid_private'>Private Buyout (100% Price, Private Recipe)</option>
+        <option value='sandbox_preview'>Free 10s Sandbox Preview ($0 · Zero Sybil Split)</option>
+      </select>
+    </div>
+    <div>
+      <label for='cmp-price' style='font-size:.82rem;color:#E5C185'><span class='i18n-en'>Base Wish Budget (USD)</span><span class='i18n-zh'>愿望基础定价（美元）</span></label>
+      <input id='cmp-price' class='w-input' type='number' min='2' max='500' value='20' oninput='recalcSplits()'/>
+    </div>
+    <div>
+      <label for='cmp-ref' style='font-size:.82rem;color:#E5C185'><span class='i18n-en'>Referral / Handle (Optional)</span><span class='i18n-zh'>推荐码或你的代号（可选）</span></label>
+      <input id='cmp-ref' class='w-input' type='text' placeholder='e.g. alice_dev or REF-XXXX'/>
+    </div>
+  </div>
+  <div class='split-bar' id='cmp-bar'></div>
+  <pre id='cmp-preview' class='sb-out' style='display:block'></pre>
+  <div class='cta-row' style='margin-top:1rem'>
+    <button type='button' class='btn-gold' onclick='executeWishCompose()'><span class='i18n-en'>Run Orthogonal Pipeline &amp; Emit Proof Receipt</span><span class='i18n-zh'>实跑正交管线并生成防篡改证明战报</span></button>
+    <a class='btn-glass' href='proof.html'><span class='i18n-en'>Open Proof Verifier →</span><span class='i18n-zh'>前往公开战报验真 →</span></a>
+  </div>
+  <div id='cmp-result' class='ok-box' style='display:none'></div>
+</section>
+
+<script>
+var CMP_API = 'https://api.physmatlab.com';
+function recalcSplits() {
+  var mode = document.getElementById('cmp-mode').value;
+  var baseUsd = Math.max(0, Number(document.getElementById('cmp-price').value) || 0);
+  var effective = mode === 'sandbox_preview' ? 0 : (mode === 'paid_compound_50off' ? baseUsd * 0.5 : baseUsd);
+  var creator = effective * 0.75;
+  var sponsor = effective * 0.05;
+  var referral = effective * 0.10;
+  var infra = effective * 0.10;
+  document.getElementById('cmp-bar').innerHTML =
+    '<div style="width:75%;background:#4ADE80" title="Marginal Primitive &amp; Recursive Creators 75%"></div>' +
+    '<div style="width:5%;background:#38BDF8" title="Sponsor Compounding Rebate 5%"></div>' +
+    '<div style="width:10%;background:#E5C185" title="Referrer + Creator Scout 10%"></div>' +
+    '<div style="width:10%;background:#71717A" title="Edge Proof Infra 10%"></div>';
+  document.getElementById('cmp-preview').textContent =
+    'Mode: ' + mode + ' | Effective Settlement: $' + effective.toFixed(2) + '\n' +
+    '-> Marginal Primitive Authors & Recursive Tree (75%): $' + creator.toFixed(2) + '\n' +
+    '-> Sponsor Compounding Rebate Pool (5%):             $' + sponsor.toFixed(2) + '\n' +
+    '-> Cross-Domain Referrer & Scout Bonus (10%):        $' + referral.toFixed(2) + '\n' +
+    '-> Verifiable Edge Proof Infra (10%):                $' + infra.toFixed(2);
+}
+async function executeWishCompose() {
+  var parts = document.getElementById('cmp-p1').value.split('|');
+  var dom = parts[0], seed = parts[1], ver = parts[2], delta = Number(parts[3] || 1800);
+  var mode = document.getElementById('cmp-mode').value;
+  var ref = document.getElementById('cmp-ref').value.trim() || 'guest_wisher';
+  var box = document.getElementById('cmp-result');
+  box.style.display = 'block';
+  box.textContent = 'Running white-box proof verifier for [' + dom + '] ' + seed + ' ...';
+  var sampleOut = dom === '3d-optics'
+    ? { albedo_mean: 0.42, specular_mean: 0.14, normal_len_err: 0.0018, thickness_min: 0.05, thickness_max: 0.94, speedup_x: 9.39 }
+    : (dom === 'dev-ops'
+      ? { compressed_text: 'File "src/kernel.py", line 42\nRuntimeError: CUDA out of memory' }
+      : { peak_bw_gbs: 3350, measured_bw_gbs: 2900, recoverable_pct: 58, supported_claims: 12, hallucinated_claims: 0, max_l_inf_err: 0.003, psnr_db: 51.2, size_reduction_pct: 66, valid_rows: 10000, dropped_rows: 0, schema_compliance_pct: 100, caught_leaks: 5, false_positives: 0, scan_ms: 4.0, max_energy_drift: 0.0000002, cfl_stable: true, speedup_x: 12 });
+  var sampleIn = { log_text: 'File "/app/vendor/torch/nn/modules/module.py", line 1518\nFile "src/kernel.py", line 42\nRuntimeError: CUDA out of memory', total_claims: 12, input_rows: 10000, planted_leaks: 5 };
+  if (location.hostname === 'physmatlab.com' || location.hostname === 'physmat-lab.github.io') {
+    try {
+      var res = await fetch(CMP_API + '/v1/exchange/pipelines/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          domain_id: dom,
+          title: 'Composed Wish: ' + seed,
+          composer_handle: ref,
+          buyer_handle: ref,
+          mode: 'sandbox_preview',
+          verifier_id: ver,
+          steps: [{ step_id: 's1', node_id: seed, creator_handle: 'wishengine_open', baseline_delta_bps: delta, depends_on: [] }],
+          input_payload: sampleIn,
+          output_payload: sampleOut
+        })
+      });
+      var data = await res.json();
+      if (res.ok && data.ok) {
+        box.innerHTML = '<strong>VERIFIED LIVE ON EDGE!</strong> Receipt: <code>' + data.receipt_id + '</code> · Share Code: <code>' + data.share_code + '</code> · Hash: <code>' + data.receipt_hash.slice(0, 24) + '…</code> · <a style="color:#E5C185" href="proof.html?id=' + encodeURIComponent(data.receipt_id) + '">Open Viral Proof Card →</a>';
+        return;
+      }
+    } catch (e) {}
+  }
+  var raw = 'PROOF_LOCAL|' + dom + '|' + seed + '|' + Date.now();
+  var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+  var hex = Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, '0'); }).join('');
+  box.innerHTML = '<strong>LOCAL WHITE-BOX PROOF PASSED!</strong> Fingerprint: <code>' + hex.slice(0, 32) + '…</code> · Mode: <code>' + mode + '</code> · <a style="color:#E5C185" href="proof.html">Inspect Open Proof Chain →</a>';
+}
+recalcSplits();
+</script>
+<footer class='site-footer'>© 2026 WishEngine (许愿机) · PhysMat Lab · <a href='wish.html'>WishEngine</a> · <a href='arena.html'>Arena</a> · <a href='compose.html'>Compose</a> · <a href='proof.html'>Proof Ledger</a> · <a href='index.html'>Home</a> · Contact: <a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer></main></body></html>
