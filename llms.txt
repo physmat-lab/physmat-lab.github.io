@@ -1,0 +1,16 @@
+# PhysMat Lab
+
+> 0 KB LUT Optics · GPU Roofline · White-Box LLM Probes · Deterministic AI Dev Tools
+
+## Primary Solution Hubs
+- [AI Coding Guardrails & Remote MCP Server](https://physmatlab.com/dev/): Stop AI coding agents from faking tests (`code-ratchet`) and compress tracebacks (`ai-err-slim`). Remote MCP endpoint: `https://api.physmatlab.com/mcp` (manifest: `https://api.physmatlab.com/.well-known/mcp.json`).
+- [3D Commercial Optics & Cross-Engine PBR Studio](https://physmatlab.com/3d/): 0 KB LUT analytic subsurface optics (9.39x equal-RMSE in PBRT-v4, 1.46x in Blender Cycles), Blender 4.x ORM/MaskMap/Normal packer, and 4K extraction studio.
+- [GPU Roofline & AI Inference Cost-Reduction](https://physmatlab.com/gpu/): Empirical VRAM bandwidth profiler (`gpu-roofline-probe`), cloud GPU waste calculator, and fixed-scope 5-day optimization audits ($3,500).
+- [36 Free Browser Micro-Tools](https://physmatlab.com/tools/): Client-side GPU roofline calculators, DirectX/OpenGL normal flippers, ORM/MaskMap packers, and traceback compressors.
+
+## Open-Source MIT Repositories
+- https://github.com/physmat-lab/code-ratchet
+- https://github.com/physmat-lab/ai-err-slim
+- https://github.com/physmat-lab/gpu-roofline-probe
+- https://github.com/physmat-lab/llm-sink-xray
+- https://github.com/physmat-lab/aesthetic-compress-probe

@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "slug": "video-monster_cycles_4d",
+      "scheduled_date": "",
+      "tweets": [
+        "Blender Official `monster` benchmark (Cycles 256-spp CUDA on one laptop RTX 4090):\n- Random Walk GT: 12.52s (1.00x)\n- 0 KB LUT 4D Analytic SSS: 8.80s (1.42x–1.46x, exceeding 4090->5090 gen jump)\n\nZero LUT VRAM, zero AI denoiser ghosting. Real 60fps wipe ↓"
+      ],
+      "reply_with_link": "MIT probes & full empirical benchmarks: https://physmatlab.com/3d/?utm_source=x&utm_campaign=monster_cycles_4d",
+      "video_rel": "assets/xclip_monster_cycles_4d.mp4",
+      "image_rel": "assets/blender_monster_4d.jpg"
+    },
+    {
       "slug": "camp-01-aesthetic-compression",
       "scheduled_date": "2026-12-20",
       "tweets": [
@@ -12,6 +22,16 @@
       ],
       "reply_with_link": "MIT probe & full write-up: https://physmatlab.com (repo: aesthetic-compress-probe)?utm_source=x&utm_campaign=camp-01-aesthetic-compression",
       "image_rel": "assets/aesthetic_pareto.png"
+    },
+    {
+      "slug": "video-sssdragon_pbrt4",
+      "scheduled_date": "",
+      "tweets": [
+        "Same official `mmp/pbrt-v4` C++20 binary, same 250K-tri Stanford Dragon, 5.00s head-to-head race:\n- VolPath Random Walk: heavy speckle noise\n- Official 52.3 KB LUT: fireflies\n- 0 KB 4D Analytic: 9.39x faster at equal RMSE (NVIDIA FLIP verified) ↓"
+      ],
+      "reply_with_link": "MIT probes & full empirical benchmarks: https://physmatlab.com/3d/?utm_source=x&utm_campaign=sssdragon_pbrt4",
+      "video_rel": "assets/xclip_sssdragon_pbrt4.mp4",
+      "image_rel": "assets/siggraph_dragon_pbrt4.jpg"
     },
     {
       "slug": "13-massive-activations-attention-sink",
@@ -29,6 +49,16 @@
       "image_rel": "assets/sink_xray_demo.png"
     },
     {
+      "slug": "video-sss_4d_bloodorange",
+      "scheduled_date": "",
+      "tweets": [
+        "Real 4K 300-frame 60fps export race on a single RTX 4090:\n- Cycles 64-spp: stuck at 0.02% (2h 37m ETA)\n- 2-Pass Screen-Space SSS (+64 MB RT): opaque waxy shadows\n- 0 KB LUT 4D Analytic: true backlit blood-orange glow in seconds ↓"
+      ],
+      "reply_with_link": "MIT probes & full empirical benchmarks: https://physmatlab.com/3d/?utm_source=x&utm_campaign=sss_4d_bloodorange",
+      "video_rel": "assets/xclip_sss_4d_bloodorange.mp4",
+      "image_rel": "assets/bloodorange_4k_race.jpg"
+    },
+    {
       "slug": "camp-03-code-ratchet-ai",
       "scheduled_date": "2026-12-22",
       "tweets": [
@@ -40,6 +70,16 @@
       ],
       "reply_with_link": "MIT repos (code-ratchet + ai-err-slim): https://physmatlab.com?utm_source=x&utm_campaign=camp-03-code-ratchet-ai",
       "image_rel": "assets/sink_xray_demo.png"
+    },
+    {
+      "slug": "video-jade_sanctuary",
+      "scheduled_date": "",
+      "tweets": [
+        "Native 4K Clearcoat + 0 KB 4D Subsurface Scattering + live water ripples & pendulum lantern.\nRunning live at 85.7 FPS (11.67 ms/frame) on a single laptop GPU with zero LUT texture fetches ↓"
+      ],
+      "reply_with_link": "MIT probes & full empirical benchmarks: https://physmatlab.com/3d/?utm_source=x&utm_campaign=jade_sanctuary",
+      "video_rel": "assets/xclip_jade_sanctuary.mp4",
+      "image_rel": "assets/jade_sanctuary_4k.jpg"
     },
     {
       "slug": "15-retrieval-heads-hydra-576-profiling",
@@ -57,6 +97,16 @@
       "image_rel": "assets/sink_xray_demo.png"
     },
     {
+      "slug": "video-jade_dlss_showdown",
+      "scheduled_date": "",
+      "tweets": [
+        "4K60 head-to-head on one RTX 4090 Laptop:\nZero-noise 0 KB LUT analytic subsurface optics vs real-time denoised path tracing.\nZero temporal ghosting, zero LUT VRAM footprint ↓"
+      ],
+      "reply_with_link": "MIT probes & full empirical benchmarks: https://physmatlab.com/3d/?utm_source=x&utm_campaign=jade_dlss_showdown",
+      "video_rel": "assets/xclip_jade_dlss_showdown.mp4",
+      "image_rel": "assets/jade_dlss_showdown_4k.jpg"
+    },
+    {
       "slug": "camp-02-zero-lut-optics",
       "scheduled_date": "2026-12-24",
       "tweets": [
@@ -68,6 +118,16 @@
       ],
       "reply_with_link": "Empirical roofline probe & optics notes: https://physmatlab.com (repo: gpu-roofline-probe)?utm_source=x&utm_campaign=camp-02-zero-lut-optics",
       "image_rel": "assets/siggraph_dragon_pbrt4.jpg"
+    },
+    {
+      "slug": "video-paris_hypercar_4k",
+      "scheduled_date": "",
+      "tweets": [
+        "10M-triangle automotive clearcoat & multi-layer specular optics at native 4K on a single laptop GPU.\nBuilt for zero-noise real-time lookdev & production GPU profiling ↓"
+      ],
+      "reply_with_link": "MIT probes & full empirical benchmarks: https://physmatlab.com/3d/?utm_source=x&utm_campaign=paris_hypercar_4k",
+      "video_rel": "assets/xclip_paris_hypercar_4k.mp4",
+      "image_rel": "assets/paris_hypercar_4k.jpg"
     },
     {
       "slug": "07-gpu-vram-bandwidth-bf16",

@@ -1,0 +1,51 @@
+<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>GitHub Actions CI Log Compressor for Coding Agents — PhysMat Lab</title><meta name='description' content='Free browser-native AI coding guardrail and traceback token slimmer by PhysMat Lab.'/><link rel='canonical' href='https://physmatlab.com/tools/github-actions-ci-log-slimmer.html'/><link rel='stylesheet' href='../style.css'/><script>
+(function(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = localStorage.getItem('pml_lang');
+  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : 'en');
+  document.documentElement.setAttribute('data-lang', lang);
+  window.togglePmlLang = function(){
+    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    document.documentElement.setAttribute('data-lang', cur);
+    localStorage.setItem('pml_lang', cur);
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn = document.getElementById('lang-btn');
+    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
+  });
+})();
+</script><script>
+(function(){
+  var sp = new URLSearchParams(location.search);
+  var utm = {
+    utm_source: sp.get('utm_source') || sessionStorage.getItem('pml_utm_src') || 'direct',
+    utm_medium: sp.get('utm_medium') || sessionStorage.getItem('pml_utm_med') || '',
+    utm_campaign: sp.get('utm_campaign') || sessionStorage.getItem('pml_utm_camp') || ''
+  };
+  sessionStorage.setItem('pml_utm_src', utm.utm_source);
+  sessionStorage.setItem('pml_utm_med', utm.utm_medium);
+  sessionStorage.setItem('pml_utm_camp', utm.utm_campaign);
+  window.pmlGetUtm = function(){ return utm; };
+  window.pmlTrack = function(ev, meta){
+    if(location.hostname !== 'physmatlab.com') return;
+    try{
+      fetch('https://api.physmatlab.com/v1/track', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          event: ev,
+          page: location.pathname,
+          utm_source: utm.utm_source,
+          utm_medium: utm.utm_medium,
+          utm_campaign: utm.utm_campaign,
+          meta: meta || {}
+        })
+      }).catch(function(){});
+    }catch(e){}
+  };
+})();
+</script><script type='application/ld+json'>{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "GitHub Actions CI Log Compressor for Coding Agents", "applicationCategory": "DeveloperApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script defer src='../cinema_motion.js'></script></head><body><div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='../index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a><span class='live-pill'><span class='live-dot' aria-hidden='true'></span>7×24 Serverless Live</span></div><nav class='nav-links' aria-label='Primary'><a href='../dev/index.html' class='nav-link'><span class='i18n-en'>Dev / MCP</span><span class='i18n-zh'>开发与 MCP</span></a><a href='../3d/index.html' class='nav-link'><span class='i18n-en'>3D / PBR</span><span class='i18n-zh'>3D 与光学</span></a><a href='../gpu/index.html' class='nav-link'><span class='i18n-en'>GPU Audit</span><span class='i18n-zh'>GPU 降本</span></a><a href='../tools/index.html' class='nav-link is-active'><span class='i18n-en'>36 Tools</span><span class='i18n-zh'>36 工具</span></a><a href='../portal.html' class='nav-link'><span class='i18n-en'>4K Portal</span><span class='i18n-zh'>4K 门户</span></a><a href='../enterprise.html' class='nav-link'><span class='i18n-en'>Enterprise</span><span class='i18n-zh'>企业授权</span></a><a href='../verify.html' class='nav-link'><span class='i18n-en'>Verify</span><span class='i18n-zh'>验真</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header><main class='wrap page-main'><section class='sub-hero'><span class='eyebrow'>FREE CLIENT-SIDE DEVELOPER MICRO-TOOL · ZERO TELEMETRY</span><h1>GitHub Actions CI Log Compressor for Coding Agents</h1><p class='section-sub'>Test directly in your browser. Upgrade to our Cloudflare Remote MCP Server ($39/mo) for Cursor, Claude Code, and CI automation.</p></section><div class='card featured'><textarea id='dev-in' class='sb-area' rows='7'>File &quot;/opt/hostedtoolcache/Python/3.12/site-packages/pytest/runner.py&quot;, line 114
+File &quot;tests/test_billing.py&quot;, line 52, in test_webhook
+AssertionError: 401 != 200</textarea><div class='cta-row'><button type='button' class='btn-gold' onclick='runDevTool()'>Compress Traceback Now</button><a class='btn-glass' href='../dev/index.html'>Connect Remote MCP Server ($39/mo) →</a></div><pre id='dev-out' class='sb-out' style='display:block;margin-top:0.8rem'></pre></div><script>var DMODE='slim';function runDevTool(){var raw=document.getElementById('dev-in').value||'';var lines=raw.split('\n');var out=[];if(DMODE==='slim'){for(var i=0;i<lines.length;i++){var l=lines[i];var low=l.toLowerCase();if(!l.trim())continue;if(low.indexOf('site-packages')!==-1||low.indexOf('node_modules')!==-1||low.indexOf('/usr/include/')!==-1)continue;l=l.split('std::basic_string<char, std::char_traits<char>, std::allocator<char>>').join('std::string');out.push(l);}var saved=Math.max(0,Math.round((1-out.join('\n').length/Math.max(1,raw.length))*100));document.getElementById('dev-out').textContent='[Estimated Token Reduction: '+saved+'%]\n'+out.join('\n');}else{var hits=[];for(var j=0;j<lines.length;j++){var s=lines[j].trim();var lw=s.toLowerCase();if(s==='assert True'||s==='assert 1 == 1'||s==='assert 0 == 0'||lw.indexOf('expect(true).tobe(true)')!==-1)hits.push('L'+(j+1)+' FAKE_ASSERT: '+s);if((s==='except:'||s==='except Exception:')&&(lines[j+1]||'').trim()==='pass')hits.push('L'+(j+1)+' BARE_EXCEPT_PASS');if(lw.indexOf('pytest.skip(')!==-1)hits.push('L'+(j+1)+' SILENT_SKIP: '+s);}document.getElementById('dev-out').textContent=hits.length?('BLOCKED ('+hits.length+' violations):\n'+hits.join('\n')):'PASS: 0 AI shortcut violations detected.';}}runDevTool();</script><footer class='site-footer'>© 2026 PhysMat Lab · <a href='../index.html'>Home</a> · <a href='../dev/index.html'>Dev &amp; MCP</a> · <a href='../3d/index.html'>3D &amp; PBR</a> · <a href='../gpu/index.html'>GPU Audit</a> · <a href='../tools/index.html'>Free Tools</a> · <a href='../enterprise.html'>Enterprise NDA</a> · Contact: <a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer></main></body></html>

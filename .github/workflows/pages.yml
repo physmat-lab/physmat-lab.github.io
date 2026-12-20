@@ -16,7 +16,7 @@ jobs:
         run: |
           python3 - <<'EOF'
           from pathlib import Path
-          required = ('index.html', 'portal.html', 'enterprise.html', 'verify.html', 'terms.html', 'CNAME', 'rss.xml', 'style.css', 'cinema_motion.js', 'pbr_studio.js')
+          required = ('index.html', 'portal.html', 'enterprise.html', 'verify.html', 'terms.html', 'dev/index.html', '3d/index.html', 'gpu/index.html', 'tools/index.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'CNAME', 'rss.xml', 'style.css', 'cinema_motion.js', 'pbr_studio.js')
           missing = [r for r in required if not Path(r).is_file() or Path(r).stat().st_size == 0]
           if missing:
             raise SystemExit('MISSING_REQUIRED_FILES: ' + ', '.join(missing))
