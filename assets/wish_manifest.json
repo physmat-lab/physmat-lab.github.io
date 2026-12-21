@@ -1,11 +1,11 @@
 {
   "schema": "WISHOS_CARTRIDGE_MANIFEST_V2",
-  "compiled_at_utc": "2026-12-21T20:41:56.488Z",
+  "compiled_at_utc": "2026-12-21T21:15:33.691Z",
   "primitives_count": 8,
   "orthogonal_recipes_count": 5,
   "total_videos": 5,
-  "total_images": 14,
-  "merkle_root": "1090afe28c2935cad783000da2d87bc9a207b5f25ef7e0dfef7d9f22d70181af",
+  "total_images": 16,
+  "merkle_root": "b931bab86fcb8de8641464a36dd108286751942486d39e4d1d47ba5cedcb2210",
   "ssot": {
     "api_base": "https://api.physmatlab.com",
     "site_base": "https://physmatlab.com",
@@ -581,6 +581,20 @@
           "url": "cartridges/01_optics_4d_sss/plate_cycles_monster.jpg",
           "bytes": 100628,
           "labelZh": "Cycles 次表面细节对比静帧"
+        },
+        {
+          "name": "233e4cfabb3adb553da5ebe291a10a86.jpg",
+          "title": "233e4cfabb3adb553da5ebe291a10a86",
+          "url": "cartridges/01_optics_4d_sss/233e4cfabb3adb553da5ebe291a10a86.jpg",
+          "bytes": 358000,
+          "labelZh": "233e4cfabb3adb553da5ebe291a10a86"
+        },
+        {
+          "name": "897d369499c5b07cd57aa79d3adba747.jpg",
+          "title": "897d369499c5b07cd57aa79d3adba747",
+          "url": "cartridges/01_optics_4d_sss/897d369499c5b07cd57aa79d3adba747.jpg",
+          "bytes": 449120,
+          "labelZh": "897d369499c5b07cd57aa79d3adba747"
         }
       ],
       "shaders": [],
@@ -624,7 +638,7 @@
         ".png",
         ".jpg"
       ],
-      "signature_sha": "aff0ac232a1daddd"
+      "signature_sha": "d6ceab536ca1e50c"
     },
     {
       "id": "dev_ratchet_mcp",

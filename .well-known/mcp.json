@@ -1,0 +1,88 @@
+{
+  "schema": "PHYSMAT_MCP_MANIFEST_V2",
+  "name": "physmat-lab-mcp",
+  "version": "2.0.0",
+  "protocol_version": "2025-03-26",
+  "transport": "streamable-http-jsonrpc",
+  "endpoint": "https://api.physmatlab.com/mcp",
+  "docs_url": "https://physmatlab.com/wish.html#protocol",
+  "agent_card_url": "https://api.physmatlab.com/.well-known/agent-card.json",
+  "llms_full_url": "https://api.physmatlab.com/llms-full.txt",
+  "webmcp_parity": true,
+  "aid_zero_login_auth": true,
+  "pricing": {
+    "free_tier": "Zero-login open wish pool, intent router, verified pipeline preview, proof ledger audit, single-call diagnostics & roofline calculator",
+    "pro_monthly_usd": 39,
+    "studio_license_usd": 199,
+    "x402_enabled": true,
+    "x402_usdc_base": {
+      "configured": true,
+      "network": "base",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "micro_call_usd": 0.05,
+      "pro_monthly_usd": 39,
+      "pay_to": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a"
+    },
+    "checkout_url": "https://www.creem.io/product/prod_13SJREJAhR1w0W10VQ8pOM"
+  },
+  "auth": {
+    "zero_login_aid": "X-Wish-PubKey + X-Wish-Ts + X-Wish-Sig (Ed25519)",
+    "header": "Authorization: Bearer <PML-PRO-KEY>",
+    "alt_header": "X-API-Key: <PML-PRO-KEY>",
+    "x402_header": "X-PAYMENT: <x402-base64-or-base-tx-hash>"
+  },
+  "tools": [
+    {
+      "name": "compress_traceback",
+      "description": "Strip noisy vendor stack frames and verbose C++/STL/CUDA/PyTorch templates before feeding logs to AI coding agents (up to ~90% token savings). Free for single logs; Pro license unlocks batch mode."
+    },
+    {
+      "name": "audit_code_ratchet",
+      "description": "Deterministic static guardrail catching AI coding agent shortcuts (assert True, assert 1 == 1, bare except:pass, silent skips). Free single-snippet scan; Pro tier unlocks multi-file repo audit & strict rules."
+    },
+    {
+      "name": "estimate_gpu_roofline",
+      "description": "Calculate empirical GPU memory bandwidth wall, FP16 ridge point, and estimated monthly cloud inference spend waste for common NVIDIA GPUs."
+    },
+    {
+      "name": "verify_license_status",
+      "description": "Read-only cryptographic check of a PhysMat Lab license, Pro MCP key, or 4K credit voucher (zero PII exposed)."
+    },
+    {
+      "name": "discover_verified_pipelines",
+      "description": "Discover cross-domain orthogonal black-box pipelines (dev-ops, 3d-optics, compute-opt) backed by open-source white-box verifiers and marginal royalty settlement."
+    },
+    {
+      "name": "submit_wish",
+      "description": "Post a verifiable open wish into the WishEngine public wish pool (auto-infers domain & white-box acceptance spec when omitted; honors zero-login Ed25519 .aid identity)."
+    },
+    {
+      "name": "resolve_wish_intent",
+      "description": "Zero-form deterministic intent classifier: maps natural-language wishes or dropped filenames into a domain cartridge, white-box verifier ID, and matched orthogonal pipeline."
+    },
+    {
+      "name": "list_wishes",
+      "description": "Query open and crowdfunded wishes in the WishEngine public pool sorted by bounty and backers."
+    },
+    {
+      "name": "pledge_wish",
+      "description": "Crowd-back (+1 pledge) an existing open wish idempotently per backer or verified Ed25519 .aid identity."
+    },
+    {
+      "name": "fulfill_wish",
+      "description": "Link a verified PASS proof receipt to fulfill and compound an open wish."
+    },
+    {
+      "name": "run_verified_pipeline",
+      "description": "Run an orthogonal black-box DAG through its open white-box verifier in free sandbox_preview mode and emit a SHA-256 hash-chained proof receipt."
+    },
+    {
+      "name": "inspect_proof_ledger",
+      "description": "Inspect a specific proof receipt (+ pipeline DAG & royalty splits) or fetch global SHA-256 proof & royalty Merkle roots."
+    },
+    {
+      "name": "verify_deliverable_guardrail",
+      "description": "Standardized automated verification & compliance guardrail API for AI workflows and pre-release contract gates (modes: code_integrity, solidity_math_guard, prediction_clause_mirror, data_physics_guard). Emits a SHA-256 verifiable proof receipt."
+    }
+  ]
+}
