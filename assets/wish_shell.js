@@ -264,7 +264,123 @@
         hb.addEventListener("click", function () { probeFooterHealth(hb); });
       }
     }
-    mountDrawer(); mountCmdK();
+    mountDrawer();
+    mountCmdK();
+    mountProofReels();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountShell); else mountShell();
+
+  function mountProofReels() {
+    var stages = document.querySelectorAll("[data-proof-reel]");
+    if (!stages.length) return;
+    function zoomPlate(src) {
+      if (!src) return;
+      var lb = document.getElementById("os-lb");
+      if (!lb) {
+        lb = document.createElement("div");
+        lb.id = "os-lb";
+        lb.className = "os-lightbox";
+        lb.innerHTML = "<img id='os-lb-img' alt='4K Proof Plate'/>";
+        lb.addEventListener("click", function () {
+          lb.classList.remove("is-open");
+        });
+        document.body.appendChild(lb);
+      }
+      var im = document.getElementById("os-lb-img");
+      if (im) im.src = src;
+      lb.classList.add("is-open");
+    }
+    stages.forEach(function (stage) {
+      var vid = stage.querySelector("video");
+      var fb = stage.querySelector(".proof-reel-fallback");
+      var fbImg = fb ? fb.querySelector("img") : null;
+      var badge = stage.querySelector("[data-reel-mode-badge]");
+      var card = stage.closest ? stage.closest(".proof-reel-card") : stage.parentElement;
+      var tabs = card ? card.querySelectorAll("[data-reel-tab]") : [];
+      var videoBroken = false;
+      function markTab(modeVal) {
+        tabs.forEach(function (t) {
+          t.classList.toggle("is-on", t.getAttribute("data-reel-tab") === modeVal);
+        });
+      }
+      function showFallback(plateSrc, tabKey) {
+        if (fbImg && plateSrc) fbImg.src = plateSrc;
+        if (vid) vid.style.display = "none";
+        if (fb) fb.hidden = false;
+        if (badge) {
+          badge.textContent = videoBroken
+            ? "4K STATIC PROOF · MP4 STANDBY"
+            : "4K STATIC COMPARISON · CLICK TO ZOOM";
+        }
+        if (tabKey) markTab(tabKey);
+      }
+      function showVideo() {
+        if (videoBroken) {
+          showFallback(null, stage.getAttribute("data-default-plate-tab") || "plate-ue5");
+          if (window.WishPhysicsOS && window.WishPhysicsOS.pushToast) {
+            window.WishPhysicsOS.pushToast("15s MP4 就绪后自动切入视频，当前展示 4K 高清对照板");
+          }
+          return;
+        }
+        if (vid) vid.style.display = "block";
+        if (fb) fb.hidden = true;
+        if (badge) badge.textContent = "15S 4K REAL-TIME PROOF REEL";
+        markTab("video");
+        if (vid && vid.play) {
+          try {
+            var p = vid.play();
+            if (p && p.catch) p.catch(function () {});
+          } catch (_) {}
+        }
+      }
+      function onVideoFail() {
+        videoBroken = true;
+        showFallback(null, stage.getAttribute("data-default-plate-tab") || "plate-ue5");
+      }
+      if (vid) {
+        vid.addEventListener("error", onVideoFail);
+        vid.querySelectorAll("source").forEach(function (s) {
+          s.addEventListener("error", onVideoFail);
+        });
+        vid.addEventListener("loadeddata", function () {
+          videoBroken = false;
+          showVideo();
+        });
+        vid.addEventListener("canplay", function () {
+          videoBroken = false;
+          if (fb && !fb.hidden) showVideo();
+        });
+        if (vid.error || vid.networkState === 3) {
+          onVideoFail();
+        } else if (vid.readyState >= 2) {
+          showVideo();
+        } else {
+          setTimeout(function () {
+            if (vid.readyState === 0 && (vid.error || vid.networkState === 3)) {
+              onVideoFail();
+            }
+          }, 1600);
+        }
+      }
+      if (fbImg) {
+        fbImg.addEventListener("click", function () {
+          zoomPlate(fbImg.src);
+        });
+      }
+      tabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-reel-tab");
+          if (key === "video") {
+            showVideo();
+          } else {
+            showFallback(btn.getAttribute("data-reel-plate"), key);
+          }
+        });
+      });
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountShell);
+  } else {
+    mountShell();
+  }
 })();

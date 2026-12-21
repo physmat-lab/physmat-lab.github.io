@@ -1,6 +1,6 @@
 {
   "schema": "WISHOS_CARTRIDGE_MANIFEST_V2",
-  "compiled_at_utc": "2026-12-21T15:17:58.966Z",
+  "compiled_at_utc": "2026-12-21T15:56:42.345Z",
   "primitives_count": 8,
   "orthogonal_recipes_count": 5,
   "total_videos": 5,
@@ -13,6 +13,8 @@
     "licensing_email": "licensing@physmatlab.com",
     "github_org": "physmat-lab",
     "cloudflare_analytics_token": "",
+    "google_site_verification": "",
+    "bing_site_verification": "",
     "afdian_url": "https://ifdian.net/a/physmatlab",
     "afdian_plan_urls": {
       "render_pack_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=render_pack",
@@ -368,6 +370,10 @@
       {
         "name": "verify_license_status",
         "desc": "Cryptographic read-only status check of PML license / credit voucher."
+      },
+      {
+        "name": "verify_deliverable_guardrail",
+        "desc": "Deterministic verification & compliance guardrail for AI code, Solidity math, prediction clauses & physics data."
       }
     ],
     "gpu_specs": {

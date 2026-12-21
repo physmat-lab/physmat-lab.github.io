@@ -1,0 +1,25 @@
+{
+  "schema": "PHYSMAT_SHOWCASE_MANIFEST_V1",
+  "generated_at_utc": "2026-12-21T15:53:24Z",
+  "video_file": "physmat_15s_compare.mp4",
+  "poster_file": "physmat_15s_poster.png",
+  "codec": "h264",
+  "pixel_format": "yuv420p",
+  "faststart": true,
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "duration_sec": 15,
+  "video_bytes": 830916,
+  "video_sha256": "6f81f5475a840add11f0f920700b2217e18f35ee5be524092c7009f4b36230f1",
+  "poster_bytes": 2110880,
+  "poster_sha256": "6bc015e95e9943fe85a1bfca7e5553a81b3f1ca377421d637cdaff4e41ed392b",
+  "source_image_count": 5,
+  "source_images": [
+    "11_pt_ab_2spp_rw64_vs_4dsss_4k.png",
+    "05_ue5_M4_4DAnalytic_hero_4k.png",
+    "18_authority_cycles_256spp_ab_4k.png",
+    "quad_s0_v0_imperial_jade_sanctuary.png",
+    "quad_s1_v0_subdermal_bio_vasculature.png"
+  ]
+}
