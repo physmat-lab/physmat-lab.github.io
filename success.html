@@ -5,21 +5,24 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>付款成功 · 0 秒自动激活与交付中心 · PhysMat WishEngine</title>
   <meta name="description" content="Creem 付款回跳自动解锁 4K 额度与商业授权，支持国内爱发电 PML- 凭证码 3 秒实时核验激活。"/>
-  <meta name="theme-color" content="#06070a"/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
   <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
   <script defer src="assets/wish_optics_core.js"></script>
   <script defer src="assets/wish_physics_os.js"></script>
   <script defer src="assets/wish_commerce_os.js"></script>
   <script defer src="assets/wish_shell.js"></script>
 </head>
-<body data-page="store">
+<body data-page="portal">
   <div id="os-nav-slot"></div>
 
-  <div class="os-page-root">
-    <main class="container" style="padding-top:48px;padding-bottom:84px;max-width:860px">
-      <div class="fx-card fx-glass-lens" style="padding:clamp(28px,4vw,44px);border-color:var(--hairline-hi)">
-        <div class="eyebrow"><span class="os-live-dot"></span><span class="t-zh">0 秒自动履约交付中心</span><span class="t-en">INSTANT AUTO-FULFILLMENT CENTER</span></div>
+  <main class="page-pad">
+    <section class="container section-tight" style="max-width:860px">
+      <div class="status-card" style="padding:clamp(26px,4vw,42px)">
+        <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-key-round"/></svg><span class="t-zh">0 秒自动履约交付中心</span><span class="t-en">INSTANT AUTO-FULFILLMENT CENTER</span></div>
         <h1 class="h2" id="suc-title" style="font-size:clamp(1.7rem,3.2vw,2.45rem)">
           <span class="t-zh">激活你的 4K 额度、商业授权或工程包</span>
           <span class="t-en">Unlock Your 4K Credits, License or Kit</span>
@@ -40,22 +43,22 @@
 
         <!-- MANUAL CODE UNLOCK FORM -->
         <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
-          <input id="suc-code-inp" class="field field-mono" style="flex:1;min-width:220px" placeholder="输入 PML-CRD-… / PML-LIC-… / PML-PRO-… / PML-PBK-…"/>
-          <button type="button" id="suc-verify-btn" class="btn btn-gold" data-magnetic="0.2"><span class="btn-inner"><span class="t-zh">3 秒核验并解锁 →</span><span class="t-en">Verify &amp; Unlock →</span></span></button>
+          <input id="suc-code-inp" class="field mono" style="flex:1;min-width:220px" placeholder="输入 PML-CRD-… / PML-LIC-… / PML-PRO-… / PML-PBK-…"/>
+          <button type="button" id="suc-verify-btn" class="btn btn-primary"><span class="t-zh">3 秒核验并解锁 →</span><span class="t-en">Verify &amp; Unlock →</span></button>
         </div>
 
         <pre id="suc-receipt-pre" class="os-code" style="margin-top:18px;display:none;white-space:pre-wrap"></pre>
 
-        <div class="cta-row is-left" style="margin-top:24px">
-          <a href="studio.html" class="btn btn-gold" data-magnetic="0.22"><span class="btn-inner"><span class="t-zh">进入 3D 材质工作台导出真 4K 生产包 →</span><span class="t-en">Open 3D Studio (4K Export) →</span></span></a>
-          <a href="pricing.html#sec-flagship" class="btn btn-glass" data-magnetic="0.18"><span class="btn-inner"><span class="t-zh">查看 4D SSS 商业套件与 B2B 定制</span><span class="t-en">View 4D SSS Pack &amp; B2B Data</span></span></a>
-          <button type="button" id="suc-dl-cert" class="btn btn-ghost" style="display:none"><span class="t-zh">↓ 下载加密防伪证书 (.json)</span><span class="t-en">↓ Download Receipt (.json)</span></button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+          <a href="studio.html" class="btn btn-primary btn-sm"><span class="t-zh">进入 3D 工坊导出真 4K →</span><span class="t-en">Open 3D Studio (4K) →</span></a>
+          <a href="portal.html" class="btn btn-secondary btn-sm"><span class="t-zh">进入客户订单与下载门户</span><span class="t-en">Open Customer Portal</span></a>
+          <a href="verify.html" class="btn btn-ghost btn-sm"><span class="t-zh">防伪证书在线核验</span><span class="t-en">Verify License</span></a>
+          <button type="button" id="suc-dl-cert" class="btn btn-ghost btn-sm" style="display:none"><span class="t-zh">↓ 下载防伪回执 (.json)</span><span class="t-en">↓ Download Receipt (.json)</span></button>
         </div>
       </div>
-    </main>
-
-    <div id="os-footer-slot"></div>
-  </div>
+    </section>
+  </main>
+  <div id="os-footer-slot"></div>
 
   <script>
     document.addEventListener("DOMContentLoaded", async function () {

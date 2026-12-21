@@ -6,6 +6,13 @@
   function ic(name, cls) { return "<svg class='ic " + (cls || "") + "' aria-hidden='true'><use href='#ic-" + name + "'/></svg>"; }
   var PRIM_ICONS = { "3d-optics": "gem", "dev-ops": "code", "compute-opt": "cpu", "llm-eval": "eye", "vision-media": "sparkles", "data-doc": "layers", "sec-audit": "shield-check", "sci-sim": "waves" };
   function cleanSkuTitle(t) { var s = String(t || ""), sep = s.indexOf("· "); return (sep >= 0 && (s.indexOf("$") === 0 || s.indexOf("¥") === 0)) ? s.slice(sep + 2).trim() : s; }
+  function stripLeadingDigits(s) {
+    var str = String(s || ""), i = 0;
+    while (i < str.length && str.charCodeAt(i) >= 48 && str.charCodeAt(i) <= 57) i++;
+    while (i < str.length && str.charCodeAt(i) === 32) i++;
+    return str.slice(i);
+  }
+  function bi(zh, en) { return "<span class='t-zh'>" + esc(zh) + "</span><span class='t-en'>" + esc(en) + "</span>"; }
 
   function ensureLightbox() {
     var lb = byId("os-lb");
@@ -22,14 +29,18 @@
     var COM = window.WishCommerceOS; if (!host || !COM) return;
     host.innerHTML = list.map(function (s) {
       var isFeat = s.id === featuredId;
-      var items = (s.deliverablesZh || []).slice(0, 4).map(function (d) { return "<li>" + ic("check", "ic-sm") + "<span>" + esc(d) + "</span></li>"; }).join("");
+      var delZh = (s.deliverablesZh || []).slice(0, 4);
+      var delEn = (s.deliverablesEn || []).slice(0, 4);
+      var items = delZh.map(function (d, idx) {
+        return "<li>" + ic("check", "ic-sm") + "<span>" + bi(d, delEn[idx] || d) + "</span></li>";
+      }).join("");
       return "<article class='hcell" + (isFeat ? " hcell-feat" : "") + "'>" +
-        "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px'><span class='pill" + (isFeat ? " pill-gold" : "") + "'>" + esc(s.badgeZh || "PRO") + "</span><span class='mono' style='font-size:.7rem;color:var(--muted)'>" + esc(s.billingZh || "") + "</span></div>" +
-        "<h3 class='h3'>" + esc(cleanSkuTitle(s.titleZh)) + "</h3>" +
+        "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px'><span class='pill" + (isFeat ? " pill-gold" : "") + "'>" + bi(s.badgeZh || "PRO", s.badgeEn || "PRO") + "</span><span class='mono' style='font-size:.7rem;color:var(--muted)'>" + bi(s.billingZh || "", s.billingEn || "") + "</span></div>" +
+        "<h3 class='h3'>" + bi(cleanSkuTitle(s.titleZh), cleanSkuTitle(s.titleEn || s.titleZh)) + "</h3>" +
         "<div class='sku-price'>" + esc(COM.formatPrice(s)) + "</div>" +
-        "<p style='margin:0;font-size:.84rem;color:var(--muted)'>" + esc(s.descZh) + "</p>" +
+        "<p style='margin:0;font-size:.84rem;color:var(--muted)'>" + bi(s.descZh, s.descEn || s.descZh) + "</p>" +
         "<ul class='sku-list'>" + items + "</ul>" +
-        "<button type='button' class='btn " + (isFeat ? "btn-primary" : "btn-secondary") + "' style='margin-top:auto' data-open-checkout='" + s.id + "'><span>立即解锁</span>" + ic("arrow-right", "ic-sm") + "</button></article>";
+        "<button type='button' class='btn " + (isFeat ? "btn-primary" : "btn-secondary") + "' style='margin-top:auto' data-open-checkout='" + s.id + "'>" + bi("立即解锁", "Unlock Now") + ic("arrow-right", "ic-sm") + "</button></article>";
     }).join("");
   }
 
@@ -74,7 +85,7 @@
     }
     if (reelStrip && orderedVids.length) {
       reelStrip.innerHTML = orderedVids.map(function (v, idx) {
-        var shortName = (v.labelZh || v.name).replace(/^\d+\s+/, "").split(" · ")[0];
+        var shortName = stripLeadingDigits(v.labelZh || v.name).split(" · ")[0];
         return "<button type='button' class='reel-tab" + (idx === 0 ? " is-on" : "") + "' data-ridx='" + idx + "'><span class='reel-tab-num'>0" + (idx + 1) + " / 4K</span><span class='reel-tab-name'>" + esc(shortName) + "</span></button>";
       }).join("");
       reelStrip.querySelectorAll("[data-ridx]").forEach(function (b) { b.addEventListener("click", function () { setReel(Number(b.getAttribute("data-ridx")) || 0); }); });
@@ -180,12 +191,14 @@
     COM.subscribe(function () { draw(); });
     document.querySelectorAll("[data-cat]").forEach(function (b) { b.addEventListener("click", function () { cat = b.getAttribute("data-cat"); document.querySelectorAll("[data-cat]").forEach(function (x) { x.classList.toggle("is-active", x === b); }); draw(); }); });
     document.querySelectorAll("[data-cur-switch]").forEach(function (b) { b.addEventListener("click", function () { COM.setCurrency(b.getAttribute("data-cur-switch")); }); });
-    var gk = "h100-sxm", RATES = { "h100-sxm": 3.25, "b200": 5.4, "a100-80g": 1.95, "rtx-4090": 0.55 };
+    var gk = "h100-sxm";
     function calc() {
       var cnt = Number((byId("roi-c") || {}).value || 16), util = Number((byId("roi-u") || {}).value || 24);
       if (byId("roi-cv")) byId("roi-cv").textContent = cnt + " GPUs"; if (byId("roi-uv")) byId("roi-uv").textContent = util + "%";
-      var w = Math.max(0, Math.round(cnt * (RATES[gk] || 3.25) * 720 * Math.max(0, (68 - util) / 68)));
-      if (byId("roi-m")) byId("roi-m").textContent = "$" + w.toLocaleString(); if (byId("roi-y")) byId("roi-y").textContent = "$" + (w * 12).toLocaleString();
+      var spec = (COM.GPU_SPECS && COM.GPU_SPECS[gk]) || { cloud_hr_usd: 2.99 };
+      var rate = Number(spec.cloud_hr_usd || 2.99);
+      var w = Math.max(0, Math.round(cnt * rate * 720 * Math.max(0, (68 - util) / 68)));
+      if (byId("roi-m")) byId("roi-m").textContent = "$" + w.toLocaleString("en-US"); if (byId("roi-y")) byId("roi-y").textContent = "$" + (w * 12).toLocaleString("en-US");
     }
     document.querySelectorAll("[data-gpu]").forEach(function (b) { b.addEventListener("click", function () { gk = b.getAttribute("data-gpu"); document.querySelectorAll("[data-gpu]").forEach(function (x) { x.classList.toggle("is-active", x === b); }); calc(); }); });
     ["roi-c", "roi-u"].forEach(function (id) { var el = byId(id); if (el) el.addEventListener("input", calc); }); calc();
@@ -202,13 +215,32 @@
         var em = byId("nda-email"); if (em) setTimeout(function () { em.focus(); }, 280);
       });
     });
-    var form = byId("nda-form"); if (form) form.addEventListener("submit", function (e) { e.preventDefault(); if (COM.submitEnterpriseInquiry) COM.submitEnterpriseInquiry({ work_email: byId("nda-email").value, company: byId("nda-comp").value, target_engine: byId("nda-eng").value, use_case: byId("nda-case").value }).then(function () { if (PHY) PHY.pushToast("需求已提交，商业 Invoice / 双向 NDA 将发送至您的工作邮箱"); }); });
+    var form = byId("nda-form"); if (form) form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!COM.submitEnterpriseInquiry) return;
+      COM.submitEnterpriseInquiry({
+        work_email: byId("nda-email").value,
+        company: byId("nda-comp").value,
+        target_engine: byId("nda-eng").value,
+        use_case: byId("nda-case").value
+      }).then(function (r) {
+        if (r && r.ok) {
+          if (PHY) PHY.pushToast("需求已记录（工单 " + (r.inquiry_id || "ENT") + "），24h 内发回 Invoice / 双向 NDA");
+        } else {
+          if (PHY) PHY.pushToast("提交失败：" + ((r && r.error) || "请改用 licensing@physmatlab.com"));
+        }
+      });
+    });
   }
 
   function initArena(MF, COM, PHY) {
     var tb = byId("ar-rows");
     if (tb) tb.innerHTML = MF.primitives.map(function (p, i) { return "<tr><td class='mono'>0" + (i + 1) + "</td><td><span class='pill'>" + esc(p.domain) + "</span></td><td><strong>" + esc(p.title_zh) + "</strong></td><td class='mono' style='color:var(--cyan)'>" + esc(p.verifier_id) + "</td><td class='mono'>" + p.bench_score + "</td><td class='mono' style='color:var(--gold-hi)'>" + esc(p.delta_label) + "</td></tr>"; }).join("");
-    if (PHY) PHY.mountHeartbeatRail(byId("ar-hb"), 60);
+    if (PHY && PHY.mountLiveHealthProbe) {
+      var probeCtl = PHY.mountLiveHealthProbe(byId("ar-hb"), { statusEl: byId("ar-hb-badge"), metaEl: byId("ar-hb-meta") });
+      var rpBtn = byId("ar-hb-retry");
+      if (rpBtn && probeCtl) rpBtn.addEventListener("click", function () { probeCtl.reprobe(); });
+    }
     var selA = byId("ar-a"), selB = byId("ar-b");
     if (selA && selB) {
       var opts = MF.primitives.map(function (p) { return "<option value='" + p.id + "'>" + esc(p.domain + " · " + p.title_zh) + "</option>"; }).join("");

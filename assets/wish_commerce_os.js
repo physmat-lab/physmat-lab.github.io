@@ -11,6 +11,55 @@
   var API_BASE = SSOT.api_base || "https://api.physmatlab.com";
   var AFDIAN_URL = SSOT.afdian_url || "https://ifdian.net/a/physmatlab";
 
+  /* 3 Flagship Offers (Single-Source from config/catalog_ssot.json) */
+  var FALLBACK_FLAGSHIP_OFFERS = [
+    {
+      id: "sss_4d_studio_standard",
+      pillar: "ace_1_shader_pack",
+      badge_zh: "王牌标品 · 独立/技术美术",
+      badge_en: "FLAGSHIP 01 · STANDARD LICENSE",
+      price_usd: 149,
+      price_display: "$149",
+      cn_price_display: "¥1,080",
+      channel: "Fab.com (88% Share) / Superhive / Direct Invoice",
+      en_title: "PhysMat 4D Analytic SSS Studio Pack — Standard ($149)",
+      zh_title: "PhysMat 4D Analytic SSS 商业套件 · Standard 标准版 ($149)",
+      en_desc: "0 KB LUT 5-engine shader source (UE5 HLSL, Unity URP/HDRP, Blender Cycles OSL, Vulkan GLSL, WebGL2), 10 native UE5.9 .uasset materials, 12 calibrated optical presets, 18 true 4K unbiased plates & 6 synchronized 4-modality previews.",
+      zh_desc: "0 KB 查表 5 引擎零依赖源码（UE5.9 HLSL / Unity / Blender OSL / Vulkan / WebGL2）+ 10 个原生 UE5.9 .uasset 材质库 + 12 组光学预设 + 18 张 4K 无偏对照板 + 6 张 4 模态预览图。4K 55.9 FPS、0.00 ms SSSS Pass。",
+      metrics: ["0 KB LUT", "0.00 ms SSSS Pass", "55.9 FPS @ 4K", "9.39× PBRT-v4"]
+    },
+    {
+      id: "sss_4d_studio_pro",
+      pillar: "ace_1_shader_pack",
+      badge_zh: "王牌标品 · 工作室/VFX/AI 团队",
+      badge_en: "FLAGSHIP 01 · PROFESSIONAL LICENSE",
+      price_usd: 349,
+      price_display: "$349",
+      cn_price_display: "¥2,499",
+      channel: "Fab.com (88% Share) / Direct Studio Invoice",
+      en_title: "PhysMat 4D Analytic SSS Studio Pack — Professional ($349)",
+      zh_title: "PhysMat 4D Analytic SSS 商业套件 · Professional 商业版 ($349)",
+      en_desc: "Full studio commercial production rights for game studios, VFX pipelines, digital humans, automotive/jewelry lookdev, and robotics simulation teams. Includes official commercial invoice and priority shader integration support.",
+      zh_desc: "面向商业游戏工作室、VFX 管线、数字人/珠宝/汽车 Lookdev 与仿真团队的商业生产授权，含完整 5 引擎源码、UE5.9 材质库、4K 基准板、正规税务 Invoice 与优先集成支持。",
+      metrics: ["Commercial Studio Rights", "5-Engine Source", "10 UE5.9 .uassets", "18 True 4K Plates"]
+    },
+    {
+      id: "four_modality_custom_pipeline",
+      pillar: "ace_2_physical_ai_data",
+      badge_zh: "王牌 B2B · 具身智能与世界模型",
+      badge_en: "FLAGSHIP 02 · B2B CUSTOM PIPELINE",
+      price_usd: 2500,
+      price_display: "$2,500+",
+      cn_price_display: "¥18,000 起",
+      channel: "Mutual NDA / Enterprise Contract",
+      en_title: "4-Modality Physical Sensor Synthetic Data Pipeline ($2,500+)",
+      zh_title: "4 模态物理守恒合成数据定制管线 ($2,500+ 起)",
+      en_desc: "Pixel-registered Visible RGB (4D-SSS) + 8–14 um Planck LWIR (256K–585K) + Beer-Lambert Chemical + Fresnel Stokes Polarization (0 passivity violations across 6.29M px), scaled to custom camera rigs, depth/normal/optical-flow, and million-frame Physical AI training.",
+      zh_desc: "像素级严格配准的 Visible RGB + 8–14 μm Planck LWIR 热辐射 + Beer-Lambert 化学浓度 + Fresnel Stokes 偏振（629 万像素 0 守恒违背），免费试 HuggingFace 50K 标定样本，支持定制机位、深度/法线/光流与百万帧具身智能/世界模型数据交付。",
+      metrics: ["6.29M px 0 Violations", "8–14 μm Planck LWIR", "Stokes DoLP/AoLP", "50K Free HF Grid"]
+    }
+  ];
+
   /* 7 Verified Live Commercial SKUs (Single-Source from config/catalog_ssot.json via wish_manifest.js) */
   var FALLBACK_CATALOG = [
     {
@@ -25,14 +74,15 @@
       billingZh: "一次性买断 · 20 次真 4K",
       billingEn: "One-time · 20 True 4K Exports",
       credits: 20,
-      titleZh: "真 4K 跨引擎材质生产包（20 点）",
-      titleEn: "True 4K PBR+SSS Production Pack (20 Credits)",
-      descZh: "无水印 4096×4096 五通道 PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x 一键建球脚本。付款回跳 0 秒自动充点。",
-      descEn: "Watermark-free 4096×4096 5-channel PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x auto-import script. Instant auto-unlock.",
+      seats: 1,
+      titleZh: "$19 低门槛体验款（国内 ¥99）· 真 4K 跨引擎材质导出包（20 次）",
+      titleEn: "$19 Entry Pack · True 4K Cross-Engine PBR+SSS (20 Exports)",
+      descZh: "低门槛体验 PhysMat 物理光学质量：20 次无水印真 4096×4096 五通道 PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x 一键建球脚本。付款回跳 0 秒自动充点。",
+      descEn: "Low-friction way to test PhysMat optical quality in your own scene: 20 watermark-free 4096x4096 5-channel PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x auto-import script. Instant auto-unlock.",
       deliverablesZh: ["真 4K 无水印 5 通道贴图", "Unreal ORM + Unity MaskMap", "Blender 4.x 自动建球脚本", "加密防伪回执 + 14 天退款保障"],
       deliverablesEn: ["True 4K watermark-free 5 channels", "Unreal ORM + Unity MaskMap", "Blender 4.x auto-import script", "Crypto receipt + 14-day refund"],
       creemUrl: "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-      afdianUrl: AFDIAN_URL
+      afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=render_pack"
     },
     {
       id: "render_sub_monthly_usd",
@@ -46,14 +96,15 @@
       billingZh: "按月订阅 · 60 次真 4K / 月",
       billingEn: "Monthly · 60 True 4K Exports / mo",
       credits: 60,
-      titleZh: "PhysMat 4K 电商与 Lookdev 工作室月卡",
-      titleEn: "4K E-Commerce & Lookdev Studio (60/mo)",
-      descZh: "专为珠宝、美妆、汽车与 3D 电商团队打造，支持浏览器零上传直出与 7×24 云端 R2 队列。",
-      descEn: "Built for jewelry, cosmetics, automotive & 3D commerce teams needing high-volume browser + 7×24 R2 cloud extraction.",
-      deliverablesZh: ["每月 60 次真 4K 生产导出", "零 EXIF 脱敏与商用授权", "优先 7×24 云端渲染队列", "随时取消 · 14 天无忧退款"],
-      deliverablesEn: ["60 True 4K exports every month", "Zero-EXIF commercial rights", "Priority 7×24 R2 cloud queue", "Cancel anytime · 14-day refund"],
+      seats: 1,
+      titleZh: "$49/月 工作室月卡 · 每月 60 次真 4K 生产导出",
+      titleEn: "$49/mo Studio · 60 True 4K Exports / Month",
+      descZh: "面向珠宝、美妆、汽车与 3D 电商团队的高频生产月卡，支持浏览器瞬时直出与 7×24 云端 R2 队列。",
+      descEn: "Built for jewelry, cosmetics, automotive lookdev, and 3D e-commerce teams needing high-volume browser + 7x24 R2 cloud 4K extraction.",
+      deliverablesZh: ["每月 60 次真 4K 生产导出", "零 EXIF 脱敏与商用授权", "优先 7×24 云端 R2 队列", "随时取消 · 14 天无忧退款"],
+      deliverablesEn: ["60 True 4K exports every month", "Zero-EXIF commercial rights", "Priority 7x24 R2 cloud queue", "Cancel anytime · 14-day refund"],
       creemUrl: "https://www.creem.io/product/prod_1IWWK1WJi6HfDJApOtAfmt",
-      afdianUrl: AFDIAN_URL
+      afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=render_sub_monthly"
     },
     {
       id: "indie_license_usd",
@@ -66,15 +117,16 @@
       priceCnyLabel: "¥999",
       billingZh: "一次性永久买断 · ≤5 席位",
       billingEn: "Perpetual License · Up to 5 Seats",
-      credits: 200,
-      titleZh: "独立工作室永久商用授权 + Blender 插件",
-      titleEn: "Indie Studio Commercial License + Add-on",
-      descZh: "一次性买断 ≤5 席位商业生产权，含 Blender 4.x 插件、防伪合规证书与正规税务 Invoice。",
-      descEn: "Perpetual commercial rights for up to 5 seats, Blender 4.x PBR/ORM/MaskMap add-on, verifiable certificate & tax invoice.",
-      deliverablesZh: ["≤5 席位永久商业生产许可", "Blender 4.x 跨引擎插件原包", "在线防伪合规证书（/verify）", "正规税务 Invoice 票据"],
-      deliverablesEn: ["≤5 seats perpetual commercial rights", "Blender 4.x cross-engine add-on", "Online cryptographic certificate", "Official tax invoice included"],
+      credits: 0,
+      seats: 5,
+      titleZh: "$199 工作室永久买断（≤5 席位）· 商用授权 + Blender 跨引擎插件",
+      titleEn: "$199 Studio Perpetual · ≤5 Seats Commercial License + 4D SSS & Blender Add-on",
+      descZh: "官网即刻秒结 ≤5 席位永久商用生产权，包含 PhysMat 4D SSS 授权、Blender 4.x 跨引擎 PBR/ORM/MaskMap 插件、在线防伪证书与正规税务 Invoice。",
+      descEn: "Instant online perpetual commercial checkout (≤5 seats) with PhysMat 4D SSS rights, Cross-Engine PBR/ORM/MaskMap Blender 4.x add-on, cryptographic compliance certificate & official tax invoice.",
+      deliverablesZh: ["≤5 席位永久商业生产许可", "PhysMat 4D SSS + Blender 4.x 插件", "在线防伪合规证书（verify.html）", "正规税务 Invoice 票据"],
+      deliverablesEn: ["≤5 seats perpetual commercial rights", "PhysMat 4D SSS + Blender 4.x add-on", "Online verification certificate", "Official tax invoice included"],
       creemUrl: "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v",
-      afdianUrl: AFDIAN_URL
+      afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=indie_license"
     },
     {
       id: "ratchet_pro_monthly_usd",
@@ -88,14 +140,15 @@
       billingZh: "按月订阅 · 无限远程 MCP",
       billingEn: "Monthly · Unlimited Remote MCP",
       credits: 0,
-      titleZh: "RatchetGuard Pro · 远程 MCP 与 AI 防作弊门禁",
-      titleEn: "RatchetGuard Pro + Remote MCP Gateway",
-      descZh: "直连 Cursor / Claude Code：批量报错压缩省 90% Token、多文件拦截 AI 假测试（assert True）、私有仓 CI 棘轮。",
-      descEn: "Connect Cursor / Claude Code: batch traceback compression (-90% tokens), multi-file AI fake-test catching & private CI guardrails.",
+      seats: 1,
+      titleZh: "$39/月 RatchetGuard Pro · 远程 MCP 与 AI 编程防假测试门禁",
+      titleEn: "$39/mo RatchetGuard Pro · Hosted Remote MCP + CI Guardrails",
+      descZh: "面向 Cursor / Claude Code 工程团队：批量报错 Token 压缩、多文件 AI 假测试拦截与私有仓库 CI 门禁。",
+      descEn: "Batch traceback token compression (20 logs/call), multi-file AI fake-test auditing (25 files/call), and private-repo CI ratchets.",
       deliverablesZh: ["无限次远程 /mcp 协议调用", "20 日志批量无损报错压缩", "25 文件 AI 假测试静态审计", "私有仓 GitHub Action 门禁"],
       deliverablesEn: ["Unlimited Remote /mcp calls", "Batch 20-log traceback compression", "Multi-file AI fake-test audit", "Private-repo GitHub Action gate"],
       creemUrl: "https://www.creem.io/product/prod_13SJREJAhR1w0W10VQ8pOM",
-      afdianUrl: AFDIAN_URL
+      afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=ratchet_pro_monthly"
     },
     {
       id: "playbook_usd",
@@ -109,14 +162,15 @@
       billingZh: "一次性买断 · 永久更新",
       billingEn: "One-time · Permanent Kit",
       credits: 0,
-      titleZh: "大模型白盒脑外科 15 讲离线包 + MIT 探针套件",
-      titleEn: "White-Box LLM Surgery Playbook + Probes Kit",
-      descZh: "15 课开源 Transformer 实证剖析（注意力汇点、水螅备份、576 头体检）精排版 + 高清暗房遥测图集 + 一键复现脚本。",
-      descEn: "15 empirical white-box Transformer dissection lessons, high-res darkroom telemetry plates & turnkey MIT probe scripts.",
+      seats: 1,
+      titleZh: "$29 离线复现工程包 · 15 讲精排版 + 高清暗房图集 + 一键脚本",
+      titleEn: "$29 Offline Kit · White-Box LLM Repro Bundle + High-Res Plates",
+      descZh: "全 15 篇网页版永久免费阅读；本可选支持包提供离线精排合集、高清无损暗房图集与一键复现工程脚本。",
+      descEn: "All 15 notes stay 100% free to read online. This optional $29 supporter kit packs offline formatted editions, high-res darkroom figures, and turnkey reproduction scripts.",
       deliverablesZh: ["完整 15 讲精排版离线工程包", "RTX 4090 实测高清暗房图集", "3 套 MIT 开源探针复现脚本", "即刻发码下载 ZIP 成品包"],
       deliverablesEn: ["15 formatted offline lessons", "High-res RTX 4090 darkroom plates", "3 MIT probe reproduction scripts", "Instant ZIP delivery after checkout"],
       creemUrl: "https://www.creem.io/product/prod_45JWOjiT2mEezRHFtbxUi6",
-      afdianUrl: AFDIAN_URL
+      afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=playbook_usd"
     },
     {
       id: "opt_sprint_usd",
@@ -130,14 +184,15 @@
       billingZh: "1 周固定范围 · 交付标准 PR",
       billingEn: "1-Week Fixed Scope · Clean PRs",
       credits: 0,
-      titleZh: "1 周 Shader / CUDA / AI 推理加速冲刺",
-      titleEn: "1-Week Kernel / Shader Optimization Sprint",
-      descZh: "固定 1 周底层瓶颈攻坚：直出干净标准 PR、单元测试与可复现的 GPU 屋顶线提速实测报告。",
-      descEn: "Fixed-scope 1-week profiling & kernel acceleration sprint delivering clean PRs, unit tests & empirical roofline proof.",
-      deliverablesZh: ["全链路性能剖析与瓶颈定位", "干净无依赖标准 PR 交付", "回归测试与实测提速对照", "双向 NDA 保密协议保障"],
-      deliverablesEn: ["End-to-end bottleneck profiling", "Clean zero-bloat PR delivery", "Unit tests + roofline proof", "Mutual NDA included"],
+      seats: 0,
+      titleZh: "$1,500 · 1 周固定范围 Shader / 物理渲染 / GPU 屋顶线加速冲刺",
+      titleEn: "$1,500 · 1-Week Fixed-Scope Shader / Physical AI / GPU Acceleration Sprint",
+      descZh: "固定 1 周底层性能冲刺：支持 UE5/Unity 4D SSS 深度接入或 CUDA/推理瓶颈攻坚，直出干净标准 PR、回归测试与实测 GPU 屋顶线提速验证。",
+      descEn: "1-week fixed-scope UE5/Unity/CUDA shader integration, custom 4D SSS tuning, or GPU kernel bottleneck elimination delivering clean PRs, regression tests, and empirical GPU roofline verification.",
+      deliverablesZh: ["UE5/Unity 4D SSS 或 CUDA 瓶颈定位", "干净无依赖标准 PR 交付", "回归测试与实测屋顶线对照", "双向 NDA 保密协议保障"],
+      deliverablesEn: ["UE5/Unity 4D SSS or CUDA profiling", "Clean zero-bloat PR delivery", "Regression tests + roofline proof", "Mutual NDA included"],
       creemUrl: "https://www.creem.io/product/prod_1fRBMJt97VctVZnbL7hR8D",
-      afdianUrl: AFDIAN_URL
+      afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=opt_sprint"
     },
     {
       id: "gpu_audit_5d_usd",
@@ -151,19 +206,32 @@
       billingZh: "5 天深度集群审计 · 100% 抵扣",
       billingEn: "5-Day Fleet Audit · 100% Credited",
       credits: 0,
-      titleZh: "5 天生产级 GPU 集群屋顶线与推理降本审计",
-      titleEn: "5-Day GPU Fleet Roofline & FinOps Audit",
-      descZh: "覆盖 CUDA / Vulkan / vLLM / Diffusion 全栈体检，交付 KV-Cache 与 FP8/INT4 量化降本路线图，瞄准 40–60% 算力回收。",
-      descEn: "Full-stack Nsight & roofline audit with prioritized FP8/INT4 & KV-cache cost-reduction roadmap targeting 40-60% cloud spend recovery.",
-      deliverablesZh: ["生产集群显存带宽与屋顶线实测", "40–60% 云算力浪费回收路线图", "审计费 100% 抵扣后续冲刺", "高层架构评审 + 双向 NDA"],
-      deliverablesEn: ["Empirical fleet bandwidth telemetry", "40-60% cloud GPU recovery roadmap", "100% credited toward sprint", "Executive review + Mutual NDA"],
+      seats: 0,
+      titleZh: "$3,500 · 5 天生产级 GPU 集群屋顶线与物理仿真降本深度审计",
+      titleEn: "$3,500 · 5-Day Production GPU Fleet Roofline & Physical AI Pipeline Audit",
+      descZh: "全栈 Nsight/屋顶线体检、多模态合成数据吞吐与 FP8/INT4 量化降本路线图，瞄准 40%–60% 云算力浪费回收（100% 抵扣后续定制签约）。",
+      descEn: "Full-stack Nsight/roofline telemetry, synthetic data throughput & KV-cache/FP8 quantization roadmap targeting 40-60% cloud GPU spend recovery (100% credited toward enterprise integration).",
+      deliverablesZh: ["生产集群显存带宽与屋顶线实测", "40%–60% 云算力浪费回收路线图", "审计费 100% 抵扣后续定制签约", "高层架构评审 + 双向 NDA"],
+      deliverablesEn: ["Empirical fleet bandwidth telemetry", "40–60% cloud GPU recovery roadmap", "100% credited toward integration", "Executive review + Mutual NDA"],
       creemUrl: "https://www.creem.io/product/prod_6sZ3iR80OO0Kd3JeU3ZylI",
-      afdianUrl: AFDIAN_URL
+      afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=gpu_audit_5d"
     }
   ];
 
-  var CATALOG = (Array.isArray(SSOT.catalog) && SSOT.catalog.length) ? SSOT.catalog : FALLBACK_CATALOG;
-  var FLAGSHIP_OFFERS = Array.isArray(SSOT.flagship_offers) ? SSOT.flagship_offers : [];
+  var CATALOG = (Array.isArray(SSOT.catalog) && SSOT.catalog.length)
+    ? SSOT.catalog.map(function (item) {
+        var fb = null;
+        for (var i = 0; i < FALLBACK_CATALOG.length; i++) {
+          if (FALLBACK_CATALOG[i].id === item.id || FALLBACK_CATALOG[i].slot === item.slot) { fb = FALLBACK_CATALOG[i]; break; }
+        }
+        return fb ? Object.assign({}, fb, item, {
+          deliverablesZh: (item.deliverablesZh && item.deliverablesZh.length) ? item.deliverablesZh : fb.deliverablesZh,
+          deliverablesEn: (item.deliverablesEn && item.deliverablesEn.length) ? item.deliverablesEn : fb.deliverablesEn,
+          seats: item.seats || fb.seats || 0
+        }) : item;
+      })
+    : FALLBACK_CATALOG;
+  var FLAGSHIP_OFFERS = (Array.isArray(SSOT.flagship_offers) && SSOT.flagship_offers.length) ? SSOT.flagship_offers : FALLBACK_FLAGSHIP_OFFERS;
 
   var FALLBACK_TOOLS = [
     { name: "resolve_wish_intent", desc: "Classify free text or dropped file into domain, white-box verifier & orthogonal DAG." },
@@ -307,6 +375,53 @@
     return CATALOG[0];
   }
 
+  function resolveSkuMeta(slotOrId) {
+    var key = String(slotOrId || "").trim().toLowerCase();
+    for (var i = 0; i < CATALOG.length; i++) {
+      var c = CATALOG[i];
+      if (c.id.toLowerCase() === key || String(c.slot || "").toLowerCase() === key) {
+        return {
+          id: c.id,
+          slot: c.slot,
+          titleZh: c.titleZh,
+          titleEn: c.titleEn,
+          seats: c.seats || (c.slot === "indie_license" ? 5 : 1),
+          credits: c.credits || 0,
+          priceUsdLabel: c.priceUsdLabel,
+          priceCnyLabel: c.priceCnyLabel
+        };
+      }
+    }
+    for (var j = 0; j < FLAGSHIP_OFFERS.length; j++) {
+      var f = FLAGSHIP_OFFERS[j];
+      if (String(f.id || "").toLowerCase() === key) {
+        return {
+          id: f.id,
+          slot: f.id,
+          titleZh: f.zh_title || f.en_title || f.id,
+          titleEn: f.en_title || f.zh_title || f.id,
+          seats: f.id === "sss_4d_studio_pro" ? 10 : (f.id === "sss_4d_studio_standard" ? 1 : 0),
+          credits: 0,
+          priceUsdLabel: f.price_display || "",
+          priceCnyLabel: f.cn_price_display || ""
+        };
+      }
+    }
+    if (key === "ratchet_pro") return resolveSkuMeta("ratchet_pro_monthly");
+    if (key === "gpu_audit") return resolveSkuMeta("gpu_audit_5d");
+    if (key === "opt_sprint_deposit") return resolveSkuMeta("opt_sprint");
+    return {
+      id: key || "custom",
+      slot: key || "custom",
+      titleZh: slotOrId || "PhysMat 商业授权",
+      titleEn: slotOrId || "PhysMat Commercial License",
+      seats: 1,
+      credits: 0,
+      priceUsdLabel: "",
+      priceCnyLabel: ""
+    };
+  }
+
   function formatPrice(sku, cur) {
     var c = cur || STATE.currency;
     if (c === "CNY") return sku.priceCnyLabel;
@@ -394,16 +509,62 @@
     return { "X-Wish-PubKey": STATE.aid.pubkeyHex, "X-Wish-Ts": ts, "X-Wish-Sig": toHex(sig) };
   }
 
-  /* Live Funnel Telemetry (Non-Blocking POST /v1/track) */
+  /* First-Party Attribution Helper (delegates to assets/attribution.js with safe fallback) */
+  function getAttribution() {
+    if (window.WishAttribution && typeof window.WishAttribution.get === "function") {
+      return window.WishAttribution.get();
+    }
+    try {
+      var raw = sessionStorage.getItem("physmat_utm_v1");
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") return parsed;
+      }
+    } catch (_) {}
+    var qs = new URLSearchParams(location.search || "");
+    var ref = (qs.get("ref") || "").trim();
+    var obj = {
+      utm_source: (qs.get("utm_source") || "").trim() || (ref ? "ref" : "direct"),
+      utm_medium: (qs.get("utm_medium") || "").trim(),
+      utm_campaign: (qs.get("utm_campaign") || "").trim(),
+      ref: ref,
+      landing_page: location.pathname || "/"
+    };
+    try { sessionStorage.setItem("physmat_utm_v1", JSON.stringify(obj)); } catch (_) {}
+    return obj;
+  }
+
+  function decorateCheckoutUrl(rawUrl, extraMeta) {
+    if (window.WishAttribution && typeof window.WishAttribution.decorateCheckoutUrl === "function") {
+      return window.WishAttribution.decorateCheckoutUrl(rawUrl, extraMeta);
+    }
+    try {
+      var u = new URL(rawUrl, location.href);
+      var a = getAttribution();
+      if (a.utm_source && !u.searchParams.get("utm_source")) u.searchParams.set("utm_source", a.utm_source);
+      if (a.utm_medium && !u.searchParams.get("utm_medium")) u.searchParams.set("utm_medium", a.utm_medium);
+      if (a.utm_campaign && !u.searchParams.get("utm_campaign")) u.searchParams.set("utm_campaign", a.utm_campaign);
+      if (a.ref && !u.searchParams.get("ref")) u.searchParams.set("ref", a.ref);
+      return u.toString();
+    } catch (_) {
+      return rawUrl;
+    }
+  }
+
+  /* Live Funnel Telemetry (Non-Blocking POST /v1/track with First-Party UTM) */
   function trackEvent(eventName, meta) {
-    var qs = new URLSearchParams(location.search);
+    var attr = getAttribution();
+    var mergedMeta = Object.assign({ currency: STATE.currency }, meta || {});
+    if (attr.ref && !mergedMeta.ref) mergedMeta.ref = attr.ref;
+    if (attr.landing_page && !mergedMeta.landing_page) mergedMeta.landing_page = attr.landing_page;
     var payload = JSON.stringify({
       event: eventName,
       page: location.pathname,
-      utm_source: qs.get("utm_source") || "direct",
-      utm_medium: qs.get("utm_medium") || "",
-      utm_campaign: qs.get("utm_campaign") || "",
-      meta: meta || { currency: STATE.currency }
+      utm_source: attr.utm_source || "direct",
+      utm_medium: attr.utm_medium || "",
+      utm_campaign: attr.utm_campaign || "",
+      ref: attr.ref || "",
+      meta: mergedMeta
     });
     fetch(API_BASE + "/v1/track", {
       method: "POST",
@@ -413,14 +574,15 @@
     }).catch(function () {});
   }
 
-  /* Open Real Checkout (USD Creem or CNY Afdian) + Telemetry */
+  /* Open Real Checkout (USD Creem or CNY Afdian) + First-Party Attribution Propagation */
   function launchCheckout(skuId, forceCurrency) {
     var sku = getSku(skuId);
     var cur = forceCurrency || STATE.currency;
-    var url = cur === "CNY" ? sku.afdianUrl : sku.creemUrl;
+    var rawUrl = cur === "CNY" ? sku.afdianUrl : sku.creemUrl;
+    var url = decorateCheckoutUrl(rawUrl, { sku: sku.id, channel: cur });
     trackEvent("click_checkout", { sku: sku.id, currency: cur, price_usd: sku.priceUsd });
     if (window.WishPhysicsOS) {
-      window.WishPhysicsOS.broadcastRipple(0, 0, 1.15);
+      if (typeof window.WishPhysicsOS.broadcastRipple === "function") window.WishPhysicsOS.broadcastRipple(0, 0, 1.15);
       window.WishPhysicsOS.pushToast(
         cur === "CNY"
           ? ("已打开国内爱发电通道（" + sku.titleZh + " · " + sku.priceCnyLabel + "），备注邮箱即可自动发码解锁")
@@ -641,12 +803,139 @@
     }
   }
 
+  /* Customer Portal Order & Delivery Lookup (POST /v1/portal/lookup + /v1/session/resolve + /v1/verify fallback) */
+  function normalizePortalPayload(raw, sourceLabel) {
+    if (!raw || typeof raw !== "object") {
+      return { ok: false, source: sourceLabel, orders: [], downloads: [], wallet: null, error: "empty_response" };
+    }
+    var orders = [];
+    if (Array.isArray(raw.orders)) {
+      orders = raw.orders.slice();
+    } else if (raw.order && typeof raw.order === "object") {
+      orders = [raw.order];
+    } else if (raw.code || raw.voucher_code || raw.auth_code || raw.order_id) {
+      orders = [{
+        order_id: raw.order_id || raw.code || raw.voucher_code || raw.auth_code,
+        auth_code: raw.auth_code || raw.code || raw.voucher_code || "",
+        product_slot: raw.product_slot || raw.product_tier || "render_pack",
+        status: raw.status || (raw.valid === false ? "REVOKED" : "ACTIVE"),
+        channel: raw.channel || "edge",
+        amount_display: raw.amount_display || "",
+        issued_at_utc: raw.issued_at_utc || raw.created_at_utc || "",
+        credits: raw.credits || null,
+        seats: raw.seats || null,
+        download_url: raw.download_url || raw.r2_signed_url || "",
+        downloads: Array.isArray(raw.downloads) ? raw.downloads : []
+      }];
+    }
+    var downloads = Array.isArray(raw.downloads) ? raw.downloads.slice() : [];
+    if (Array.isArray(raw.jobs)) {
+      for (var i = 0; i < raw.jobs.length; i++) {
+        var jb = raw.jobs[i];
+        if (jb && (jb.download_url || jb.r2_signed_url || jb.job_id)) {
+          downloads.push({
+            job_id: jb.job_id || "",
+            filename: jb.filename || jb.asset_filename || (jb.job_id ? ("physmat_" + jb.job_id + "_4k.zip") : "physmat_4k_pack.zip"),
+            status: jb.status || "COMPLETED",
+            download_url: jb.download_url || jb.r2_signed_url || "",
+            expires_at_utc: jb.expires_at_utc || "",
+            summary: jb.result_summary || jb.summary || ""
+          });
+        }
+      }
+    }
+    var wallet = raw.wallet || raw.credits || null;
+    if (!wallet && orders.length && orders[0].credits) wallet = orders[0].credits;
+    var primary = orders[0] || null;
+    if (primary && primary.auth_code && String(primary.status || "").indexOf("REVOKED") < 0) {
+      saveWallet({
+        code: primary.auth_code,
+        tier: primary.product_slot || "render_pack",
+        status: primary.status || "ACTIVE",
+        remaining: wallet ? Number(wallet.remaining || wallet.remaining_credits || 0) : 0,
+        total: wallet ? Number(wallet.total || wallet.total_credits || 0) : 0,
+        issuedAt: primary.issued_at_utc || ""
+      });
+    }
+    return {
+      ok: Boolean(raw.ok !== false && raw.valid !== false && (orders.length > 0 || downloads.length > 0)),
+      source: sourceLabel,
+      orders: orders,
+      downloads: downloads,
+      wallet: wallet,
+      refund_policy_days: Number(raw.refund_policy_days || SSOT.refund_policy_days || 14),
+      raw: raw,
+      error: raw.error || (raw.valid === false ? (raw.status || "NOT_FOUND") : "")
+    };
+  }
+
+  async function lookupPortalOrders(params) {
+    var p = params || {};
+    var token = String(p.token || p.session || "").trim();
+    var code = String(p.code || p.auth_code || "").trim().toUpperCase();
+    var orderId = String(p.order_id || "").trim();
+    var email = String(p.email || p.buyer_email || "").trim().toLowerCase();
+
+    var lookupBody = {};
+    if (token) lookupBody.token = token;
+    if (code) { lookupBody.code = code; lookupBody.auth_code = code; }
+    if (orderId) lookupBody.order_id = orderId;
+    if (email) { lookupBody.email = email; lookupBody.buyer_email = email; }
+
+    var lookupErr = "";
+    var lookupStatus = 0;
+    try {
+      var res = await fetch(API_BASE + "/v1/portal/lookup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(lookupBody)
+      });
+      lookupStatus = res.status;
+      var text = await res.text();
+      var data = null;
+      try { data = JSON.parse(text); } catch (_) { data = null; }
+      if (res.ok && data && data.ok !== false) {
+        return normalizePortalPayload(data, "portal_lookup");
+      }
+      if (res.status !== 404 && res.status !== 405 && res.status !== 501) {
+        lookupErr = (data && (data.error || data.status)) || ("http_" + res.status);
+        if (!token && !code) {
+          return { ok: false, source: "portal_lookup", http_status: res.status, orders: [], downloads: [], wallet: null, error: lookupErr, raw: data };
+        }
+      } else {
+        lookupErr = (data && data.error) || ("endpoint_unavailable_http_" + res.status);
+      }
+    } catch (e) {
+      lookupErr = "network_error:" + String((e && e.message) || e);
+    }
+
+    if (token) {
+      var sr = await resolveMagicToken(token);
+      if (sr && sr.ok && sr.data) return normalizePortalPayload(sr.data, "session_resolve");
+      return { ok: false, source: "session_resolve", http_status: lookupStatus, orders: [], downloads: [], wallet: null, error: (sr && sr.error) || lookupErr || "invalid_token" };
+    }
+    if (code) {
+      var vr = await verifyCode(code);
+      if (vr && vr.ok && vr.data) return normalizePortalPayload(vr.data, "verify_fallback");
+      return { ok: false, source: "verify_fallback", http_status: lookupStatus, orders: [], downloads: [], wallet: null, error: (vr && vr.error) || lookupErr || "NOT_FOUND", raw: vr && vr.data };
+    }
+    return { ok: false, source: "portal_lookup", http_status: lookupStatus, orders: [], downloads: [], wallet: null, error: lookupErr || "lookup_failed" };
+  }
+
   /* Live Lead Magnet Subscribe (POST /v1/leads/subscribe) */
   async function subscribeLead(email, source) {
+    var attr = getAttribution();
     var r = await fetch(API_BASE + "/v1/leads/subscribe", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: String(email || "").trim(), source: source || "vnext_checkout_drawer" })
+      body: JSON.stringify({
+        email: String(email || "").trim(),
+        source: source || "vnext_checkout_drawer",
+        utm_source: attr.utm_source || "direct",
+        utm_medium: attr.utm_medium || "",
+        utm_campaign: attr.utm_campaign || "organic",
+        ref: attr.ref || ""
+      })
     });
     return await r.json();
   }
@@ -654,17 +943,39 @@
   /* Live B2B Enterprise NDA & High-Ticket Audit Inquiry (POST /v1/enterprise/inquiry) */
   async function submitEnterpriseInquiry(payload) {
     var p = payload || {};
-    var r = await fetch(API_BASE + "/v1/enterprise/inquiry", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        work_email: p.work_email || p.email || "",
-        company: p.company || "",
-        target_engine: p.target_engine || p.engine || "4D Analytic SSS / 4-Modality Physical AI Data",
-        use_case: p.use_case || ""
-      })
-    });
-    return await r.json();
+    var attr = getAttribution();
+    var extraTags = [];
+    if (p.track) extraTags.push("Track=" + p.track);
+    if (p.budget_range) extraTags.push("Budget=" + p.budget_range);
+    if (p.seat_or_volume) extraTags.push("Scale=" + p.seat_or_volume);
+    if (p.need_nda) extraTags.push("MutualNDA=Yes");
+    if (p.need_invoice) extraTags.push("CorporateInvoice=Yes");
+    if (attr.utm_source && attr.utm_source !== "direct") extraTags.push("UTM=" + attr.utm_source + (attr.utm_campaign ? ("/" + attr.utm_campaign) : ""));
+    if (attr.ref) extraTags.push("Ref=" + attr.ref);
+    var rawUseCase = String(p.use_case || "").trim();
+    var composedUseCase = extraTags.length ? ("[" + extraTags.join(" | ") + "] " + rawUseCase).slice(0, 600) : rawUseCase.slice(0, 600);
+    trackEvent("enterprise_inquiry_submit", { track: p.track || p.target_engine || "enterprise" });
+    try {
+      var r = await fetch(API_BASE + "/v1/enterprise/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          work_email: String(p.work_email || p.email || "").trim(),
+          company: String(p.company || "").trim(),
+          target_engine: String(p.target_engine || p.engine || "4D Analytic SSS / 4-Modality Physical AI Data").trim().slice(0, 60),
+          use_case: composedUseCase,
+          utm_source: attr.utm_source || "direct",
+          utm_medium: attr.utm_medium || "",
+          utm_campaign: attr.utm_campaign || "",
+          ref: attr.ref || ""
+        })
+      });
+      var d = await r.json();
+      d._httpStatus = r.status;
+      return d;
+    } catch (e) {
+      return { ok: false, error: "network_error:" + String((e && e.message) || e) };
+    }
   }
 
   /* Live Founding Design Partner Application (POST /v1/partners/apply) */
@@ -842,11 +1153,52 @@
     return await res.json();
   }
 
-  async function fetchLiveHealth() {
+  async function fetchLiveHealth(timeoutMs) {
     var t0 = performance.now();
-    var r = await fetch(API_BASE + "/health");
-    var d = await r.json();
-    return Object.assign({ latency_ms: Math.round(performance.now() - t0) }, d);
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = null;
+    if (ctrl) {
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, Number(timeoutMs || 5500));
+    }
+    try {
+      var opts = { method: "GET", cache: "no-store" };
+      if (ctrl) opts.signal = ctrl.signal;
+      var r = await fetch(API_BASE + "/health", opts);
+      if (timer) clearTimeout(timer);
+      var latency = Math.max(1, Math.round(performance.now() - t0));
+      var d = null;
+      try { d = await r.json(); } catch (_) { d = null; }
+      if (r.ok && d && d.ok !== false) {
+        var degraded = latency > 1500;
+        return Object.assign({
+          ok: true,
+          status: degraded ? "degraded" : "online",
+          http_status: r.status,
+          latency_ms: latency,
+          checked_at_utc: new Date().toISOString()
+        }, d);
+      }
+      return {
+        ok: false,
+        status: "degraded",
+        http_status: r.status,
+        latency_ms: latency,
+        error: (d && d.error) || ("HTTP " + r.status),
+        checked_at_utc: new Date().toISOString()
+      };
+    } catch (e) {
+      if (timer) clearTimeout(timer);
+      var errLatency = Math.max(1, Math.round(performance.now() - t0));
+      var isAbort = Boolean(e && e.name === "AbortError");
+      return {
+        ok: false,
+        status: "offline",
+        http_status: 0,
+        latency_ms: errLatency,
+        error: isAbort ? "timeout" : String((e && e.message) || "network_error"),
+        checked_at_utc: new Date().toISOString()
+      };
+    }
   }
 
   /* Auto-Boot .aid + WASM32 + Capability Fragment / Session Token Check */
@@ -885,7 +1237,10 @@
     subscribe: subscribe,
     setCurrency: setCurrency,
     getSku: getSku,
+    resolveSkuMeta: resolveSkuMeta,
     formatPrice: formatPrice,
+    getAttribution: getAttribution,
+    decorateCheckoutUrl: decorateCheckoutUrl,
     launchCheckout: launchCheckout,
     fetchUsdcConfig: fetchUsdcConfig,
     createUsdcQuote: createUsdcQuote,
@@ -895,6 +1250,7 @@
     verifyCode: verifyCode,
     callMcp: invokeTool,
     resolveMagicToken: resolveMagicToken,
+    lookupPortalOrders: lookupPortalOrders,
     redeemCreditFor4K: redeemCreditFor4K,
     subscribeLead: subscribeLead,
     submitEnterpriseInquiry: submitEnterpriseInquiry,

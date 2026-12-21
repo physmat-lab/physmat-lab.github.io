@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
   <script defer src="assets/wish_physics_os.js"></script>
   <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
   <script defer src="assets/wish_commerce_os.js"></script>
   <script defer src="assets/wish_shell.js"></script>
   <script defer src="assets/wish_os_runtime.js"></script>
@@ -27,7 +28,17 @@
   </div>
   <div style="padding:18px 0;margin-bottom:28px;border-bottom:1px solid var(--hairline)"><div id="ar-ortho-t" class="h3"></div><div id="ar-ortho-v" class="mono" style="font-size:.76rem;color:var(--cyan);margin-top:4px"></div></div>
   <div class="table-wrap" style="margin-bottom:36px"><table class="data-tbl"><thead><tr><th>#</th><th>领域</th><th>种子基元</th><th>公开裁判</th><th>基准分</th><th>提升</th></tr></thead><tbody id="ar-rows"></tbody></table></div>
-  <div style="margin-bottom:36px"><div class="mono" style="font-size:.72rem;color:var(--muted);margin-bottom:8px">60-DAY EDGE TELEMETRY · api.physmatlab.com</div><div id="ar-hb" class="hb-rail"></div></div>
+  <div style="margin-bottom:36px;padding:18px 20px;border:1px solid var(--hairline);background:var(--surface)">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="mono" style="font-size:.72rem;color:var(--muted)">LIVE EDGE HEALTH PROBE · GET /health · api.physmatlab.com</span>
+        <span id="ar-hb-badge" class="pill pill-muted"><span class="live-dot is-probing"></span> Probing…</span>
+      </div>
+      <button type="button" id="ar-hb-retry" class="btn btn-ghost btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-refresh-cw"/></svg><span class="t-zh">重测延迟</span><span class="t-en">Re-probe</span></button>
+    </div>
+    <div id="ar-hb" class="hb-rail"></div>
+    <div id="ar-hb-meta" class="mono" style="font-size:.72rem;color:var(--muted);margin-top:8px">正在向 https://api.physmatlab.com/health 发起实时探测…</div>
+  </div>
   <div class="hairline-grid-2">
     <div id="sec-mcp" class="hcell">
       <div style="display:flex;justify-content:space-between;align-items:center"><span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-terminal"/></svg><span>12-TOOL MCP SANDBOX</span></span><span class="mono" style="font-size:.72rem;color:var(--muted)">POST /mcp</span></div>
@@ -35,7 +46,7 @@
       <pre id="ar-mcp-out" class="os-code" style="min-height:160px;white-space:pre-wrap">选择任意对称 MCP 工具并点击「执行」在线试跑。</pre>
     </div>
     <div id="sec-verify" class="hcell">
-      <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span>CRYPTO LICENSE VERIFIER</span></span>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span>CRYPTO LICENSE VERIFIER</span></span><a class="mono" style="font-size:.72rem;color:var(--gold-hi)" href="verify.html">独立防伪页 →</a></div>
       <div style="display:flex;gap:8px"><input id="ar-ver-inp" class="field mono" style="flex:1" placeholder="输入 PML-CRD-… / PML-LIC-…"/><button type="button" id="ar-ver-btn" class="btn btn-secondary btn-sm">验真</button></div>
       <pre id="ar-ver-out" class="os-code" style="min-height:160px;white-space:pre-wrap">{ "endpoint": "GET https://api.physmatlab.com/v1/verify?code=PML-...", "status": "READY" }</pre>
     </div>

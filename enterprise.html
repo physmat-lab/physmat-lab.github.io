@@ -1,313 +1,237 @@
-<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/>
-<meta name='viewport' content='width=device-width,initial-scale=1'/>
-<title>Enterprise &amp; Engine IP Licensing — PhysMat Lab</title>
-<meta name='theme-color' content='#08090D'/><link rel='manifest' href='manifest.webmanifest'/>
-<meta property='og:image' content='https://physmatlab.com/assets/og-wishengine.png'/>
-<meta name='twitter:card' content='summary_large_image'/>
-<link rel='stylesheet' href='style.css'/>
-<script>
-(function(){
-  var q = new URLSearchParams(location.search).get('lang');
-  var saved = localStorage.getItem('pml_lang');
-  var navLang = ((navigator.language || '') + '').toLowerCase();
-  var autoLang = navLang.indexOf('zh') === 0 ? 'zh' : 'en';
-  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : autoLang);
-  document.documentElement.setAttribute('data-lang', lang);
-  document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
-  window.togglePmlLang = function(){
-    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
-    document.documentElement.setAttribute('data-lang', cur);
-    document.documentElement.setAttribute('lang', cur === 'zh' ? 'zh-CN' : 'en');
-    localStorage.setItem('pml_lang', cur);
-    var btn = document.getElementById('lang-btn');
-    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
-  };
-  document.addEventListener('DOMContentLoaded', function(){
-    var btn = document.getElementById('lang-btn');
-    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
-  });
-})();
-</script><script>
-(function(){
-  var sp = new URLSearchParams(location.search);
-  var refHost = '';
-  try{ if(document.referrer) refHost = new URL(document.referrer).hostname || ''; }catch(e){}
-  var inferredSrc = (refHost && refHost !== location.hostname) ? ('ref_' + refHost) : 'direct';
-  var utm = {
-    utm_source: sp.get('utm_source') || sessionStorage.getItem('pml_utm_src') || inferredSrc,
-    utm_medium: sp.get('utm_medium') || sessionStorage.getItem('pml_utm_med') || '',
-    utm_campaign: sp.get('utm_campaign') || sessionStorage.getItem('pml_utm_camp') || ''
-  };
-  sessionStorage.setItem('pml_utm_src', utm.utm_source);
-  sessionStorage.setItem('pml_utm_med', utm.utm_medium);
-  sessionStorage.setItem('pml_utm_camp', utm.utm_campaign);
-  window.pmlGetUtm = function(){ return utm; };
-  window.pmlTrack = function(ev, meta){
-    if(location.hostname !== 'physmatlab.com') return;
-    var payload = JSON.stringify({
-      event: ev,
-      page: location.pathname,
-      utm_source: utm.utm_source,
-      utm_medium: utm.utm_medium,
-      utm_campaign: utm.utm_campaign,
-      meta: meta || {}
-    });
-    try{
-      if(ev === 'page_view' && navigator.sendBeacon){
-        var blob = new Blob([payload], {type: 'application/json'});
-        if(navigator.sendBeacon('https://api.physmatlab.com/v1/track', blob)) return;
-      }
-      fetch('https://api.physmatlab.com/v1/track', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: payload,
-        keepalive: true
-      }).catch(function(){});
-    }catch(e){}
-  };
-  if(location.hostname === 'physmatlab.com'){
-    var pvKey = 'pml_pv_' + location.pathname;
-    if(!sessionStorage.getItem(pvKey)){
-      sessionStorage.setItem(pvKey, '1');
-      window.pmlTrack('page_view', {
-        ref_host: refHost,
-        lang: document.documentElement.getAttribute('data-lang') || 'en',
-        vw: window.innerWidth || 0
-      });
-    }
-  }
-})();
-</script>
-<script defer src='cinema_motion.js'></script>
-<script defer src='enterprise_ui.js'></script>
-</head><body>
-<div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a></div><nav class='nav-links' aria-label='Primary'><a href='portal.html' class='nav-link'><span class='i18n-en'>Studio</span><span class='i18n-zh'>工作室</span></a><a href='benchmark.html' class='nav-link'><span class='i18n-en'>Benchmarks</span><span class='i18n-zh'>实测基准</span></a><a href='enterprise.html' class='nav-link is-active'><span class='i18n-en'>Licensing</span><span class='i18n-zh'>商业授权</span></a><a href='wish.html' class='nav-link'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header>
-<main class='wrap page-main'>
-  <section class='sub-hero'>
-    <span class='eyebrow'><span class='i18n-en'>CLEAN-ROOM DUAL-ANCHORED IP · FORMAL SINGULARITY-FREE BOUNDS</span><span class='i18n-zh'>干净室双锚时间戳存证 · 全域无奇点解析光学 IP</span></span>
-    <h1><span class='i18n-en'>0 KB LUT 4D Analytic Optics for Engines, VFX &amp; Silicon</span><span class='i18n-zh'>面向游戏引擎、影视视效与芯片厂商的 0 KB LUT 4D 解析光学</span></h1>
-    <p class='section-sub'><span class='i18n-en'>Eliminate multi-megabyte 4D LUT fetches and Monte Carlo noise simultaneously. Calculate your annual GPU compute savings below and launch a Mutual NDA controlled benchmark.</span><span class='i18n-zh'>彻底消除数 MB 级 4D 查表纹理抓取与蒙特卡洛噪点。立即在下方测算年度渲染算力节省，一键发起双向 Mutual NDA 受控实测。</span></p>
-  </section>
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>企业定制 · $2,500+ 四模态合成数据管线 × Studio 批量授权 &amp; GPU 审计 · PhysMat Lab</title>
+  <meta name="description" content="PhysMat Lab B2B 企业通道：① $2,500+ 4 模态物理守恒合成数据定制（RGB + 8–14 μm Planck LWIR + 化学 + Stokes 偏振，629 万像素 0 违背）；② Studio 商业批量授权、$3,500 5 天 GPU 屋顶线审计与对公 Invoice / 双向 NDA。"/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <script defer src="assets/wish_physics_os.js"></script>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/wish_portal_pages.js"></script>
+</head>
+<body data-page="enterprise">
+<div id="os-nav-slot"></div>
 
-  <section class='fact-band' aria-label='Empirical Highlights'>
-    <div class='fact-cell'><div class='fact-num'>0 KB</div><div class='fact-lbl'><span class='i18n-en'>LUT texture footprint</span><span class='i18n-zh'>查表显存占用（替代 4 MB LUT）</span></div></div>
-    <div class='fact-cell'><div class='fact-num'>&lt; 1/255</div><div class='fact-lbl'><span class='i18n-en'>Analytic error bound</span><span class='i18n-zh'>全域无奇点 8-bit 感知误差上界</span></div></div>
-    <div class='fact-cell'><div class='fact-num'>0.147 ms</div><div class='fact-lbl'><span class='i18n-en'>1080p real-time eval</span><span class='i18n-zh'>1080p 单卡实时评价耗时</span></div></div>
-    <div class='fact-cell'><div class='fact-num'>9.39×</div><div class='fact-lbl'><span class='i18n-en'>Official PBRT-v4 speedup</span><span class='i18n-zh'>官方 PBRT-v4 等误差实测提速</span></div></div>
-  </section>
-
-  <section id='roi-section' class='roi-calc card featured reveal'>
-    <div class='roi-header'>
-      <div>
-        <span class='eyebrow'><span class='i18n-en'>INTERACTIVE B2B ROI &amp; VRAM ESTIMATOR</span><span class='i18n-zh'>实时交互式渲染算力节省 &amp; 显存释放测算器</span></span>
-        <h2 style='margin:0.35rem 0 0.25rem'><span class='i18n-en'>Compute Savings &amp; Zero-LUT Bandwidth Calculator</span><span class='i18n-zh'>年度渲染算力成本节省与 LUT 显存归零测算</span></h2>
+<main class="page-pad">
+  <section class="container section-tight">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:32px">
+      <div style="max-width:740px">
+        <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-building"/></svg><span>ENTERPRISE B2B · PHYSICAL AI DATA · STUDIO LICENSING · MUTUAL NDA</span></div>
+        <h1 class="h2"><span class="t-zh">四模态物理数据定制与企业商业采购</span><span class="t-en">4-Modality Physical AI Data &amp; Studio Procurement</span></h1>
+        <p class="lead" style="margin-top:12px">
+          <span class="t-zh">面向具身智能、世界模型、机器人仿真、游戏/VFX 工作室与 GPU 算力团队。全程支持双向评估 NDA、正规对公税务 Invoice 与 24 小时工程团队 SLA 响应。</span>
+          <span class="t-en">Purpose-built for embodied AI, world models, robotics simulation, game/VFX studios, and GPU infrastructure teams. Backed by Mutual NDA, corporate tax invoicing, and a 24-hour engineering SLA.</span>
+        </p>
       </div>
-      <div class='roi-presets' role='group' aria-label='Workload Presets'>
-        <button type='button' class='chip-btn is-active' id='roi-pre-cycles' onclick='setRoiPreset(1.46, 12, 5000, 16, "Blender / Cycles")'>Cycles 1.46×</button>
-        <button type='button' class='chip-btn' id='roi-pre-rt' onclick='setRoiPreset(3.04, 2, 20000, 8, "UE5 / HLSL")'>Real-Time 3.04×</button>
-        <button type='button' class='chip-btn' id='roi-pre-pbrt' onclick='setRoiPreset(9.39, 30, 4000, 32, "Custom C++ / Vulkan / OptiX")'>PBRT-v4 9.39×</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary btn-sm" href="#sec-inquiry"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-lock"/></svg><span class="t-zh">直达企业询单 / NDA</span><span class="t-en">Request NDA / Quote</span></a>
+        <a class="btn btn-secondary btn-sm" href="pricing.html"><span class="t-zh">对比全部 10 款方案</span><span class="t-en">Compare All 10 SKUs</span></a>
       </div>
     </div>
 
-    <div class='roi-grid'>
-      <div class='roi-controls'>
-        <div class='slider-field'>
-          <div class='slider-meta'>
-            <label for='roi-frames'><span class='i18n-en'>Rendered Frames / Month (per GPU)</span><span class='i18n-zh'>单 GPU 月度渲染帧数</span></label>
-            <strong id='roi-frames-val'>5,000</strong>
+    <!-- TWO ENTERPRISE CHANNELS -->
+    <div class="hairline-grid-2" style="margin-bottom:44px">
+      <!-- CHANNEL 1: 4-MODALITY DATA PIPELINE ($2,500+) -->
+      <article class="hcell hcell-feat">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="pill pill-cyan"><span class="t-zh">企业通道 ① · 旗舰 2 号</span><span class="t-en">CHANNEL 01 · FLAGSHIP 02</span></span>
+          <span class="mono" style="font-size:.7rem;color:var(--muted)">MUTUAL NDA · CUSTOM PIPELINE</span>
+        </div>
+        <h2 class="h3" style="font-size:1.4rem">4-Modality Physical Sensor Synthetic Data Pipeline</h2>
+        <div class="sku-price" style="font-size:1.95rem">$2,500+ <span style="font-size:.82rem;color:var(--muted);font-weight:400"><span class="t-zh">定制管线签约（¥18,000 起）</span><span class="t-en">Custom B2B Pipeline</span></span></div>
+
+        <div id="ent-quad-box" class="ace-media"><img id="ent-quad-img" src="assets/showcase/quad_thermal_valve.png" alt="4-Modality Synchronized Physical Sensor Data (RGB + LWIR + Chemical + Stokes)" loading="lazy"/></div>
+        <div class="ace-media-bar">
+          <div class="ace-tabs">
+            <button type="button" class="ace-tab is-on" data-ent-plate="assets/showcase/quad_thermal_valve.png">工业热阀 585K</button>
+            <button type="button" class="ace-tab" data-ent-plate="assets/showcase/quad_jade_4mod.png">帝王翡翠 294K</button>
+            <button type="button" class="ace-tab" data-ent-plate="assets/showcase/quad_bio_4mod.png">皮下血管 310K</button>
           </div>
-          <input id='roi-frames' type='range' min='500' max='50000' step='500' value='5000' oninput='updateRoi()'/>
+          <span class="mono" style="font-size:.68rem;color:var(--muted)"><span class="t-zh">点击放大四象限配准</span><span class="t-en">Click to zoom</span></span>
         </div>
 
-        <div class='slider-field'>
-          <div class='slider-meta'>
-            <label for='roi-nodes'><span class='i18n-en'>Active GPU Nodes / Artist Seats</span><span class='i18n-zh'>活跃 GPU 节点 / 工作站数</span></label>
-            <strong id='roi-nodes-val'>16 GPUs</strong>
-          </div>
-          <input id='roi-nodes' type='range' min='1' max='256' step='1' value='16' oninput='updateRoi()'/>
+        <div class="kpi-strip">
+          <div class="kpi-cell"><strong>629 万 px</strong><span class="t-zh">Stokes 无源性 0 违背</span><span class="t-en">0 Passivity Violations</span></div>
+          <div class="kpi-cell"><strong>8–14 μm</strong><span class="t-zh">Planck LWIR 256K–585K</span><span class="t-en">Planck LWIR 256–585K</span></div>
+          <div class="kpi-cell"><strong>50,000 行</strong><span class="t-zh">HuggingFace 免费试</span><span class="t-en">Free HF Calibration</span></div>
         </div>
 
-        <div class='slider-field'>
-          <div class='slider-meta'>
-            <label for='roi-sec'><span class='i18n-en'>Baseline Render Time / Frame</span><span class='i18n-zh'>单帧基线渲染耗时</span></label>
-            <strong id='roi-sec-val'>12.0 s</strong>
-          </div>
-          <input id='roi-sec' type='range' min='0.5' max='120' step='0.5' value='12' oninput='updateRoi()'/>
+        <ul class="sku-list">
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>Visible RGB (4D-SSS) + 8–14 μm Planck LWIR + Beer-Lambert 化学 + Fresnel Stokes 偏振</strong>，严格像素级配准。</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span class="t-zh">100% FP64 有限值与守恒门禁审计（0 NaN/Inf、白炉半球积分 ≤ 1.000、Stokes DoLP/AoLP 零违背）。</span><span class="t-en">100% FP64 conservation gate (0 NaN/Inf, white-furnace ≤ 1.000, zero Stokes violations).</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span class="t-zh">支持百万帧定制机位、深度/法线/光流真值、工业高温场景及私有 Parquet / WebDataset 交付。</span><span class="t-en">Scales to million-frame custom camera rigs, depth/normal/optical-flow, and private Parquet / WebDataset delivery.</span></li>
+        </ul>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1" data-select-track="four_modality"><span class="t-zh">定制 $2,500+ 四模态数据管线</span><span class="t-en">Configure $2,500+ Pipeline</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+          <a class="btn btn-secondary btn-sm" href="https://huggingface.co/datasets/physmat-lab/physmat-4dsss-4modality-physics-v1" target="_blank" rel="noopener noreferrer"><span class="t-zh">免费试 50K 样本</span><span class="t-en">Try 50K HF Grid</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
+        </div>
+      </article>
+
+      <!-- CHANNEL 2: STUDIO BULK LICENSE & 5-DAY GPU ROOFLINE AUDIT ($3,500) -->
+      <article class="hcell">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="pill pill-gold"><span class="t-zh">企业通道 ② · 授权与算力降本</span><span class="t-en">CHANNEL 02 · STUDIO &amp; GPU AUDIT</span></span>
+          <span class="mono" style="font-size:.7rem;color:var(--muted)">INVOICE · WIRE · CREEM · BASE USDC</span>
+        </div>
+        <h2 class="h3" style="font-size:1.4rem"><span class="t-zh">Studio 商业批量授权 &amp; 5 天 GPU 屋顶线深度审计</span><span class="t-en">Studio Commercial Licensing &amp; 5-Day GPU Roofline Audit</span></h2>
+        <div class="sku-price" style="font-size:1.95rem">$3,500 <span style="font-size:.82rem;color:var(--muted);font-weight:400"><span class="t-zh">5 天深度审计 · 4D SSS 套件 $149/$349 起</span><span class="t-en">5-Day Audit · 4D SSS from $149/$349</span></span></div>
+
+        <div class="table-wrap">
+          <table class="data-tbl">
+            <thead><tr><th><span class="t-zh">企业方案</span><span class="t-en">Enterprise Offer</span></th><th><span class="t-zh">标准报价</span><span class="t-en">Pricing</span></th><th><span class="t-zh">核心交付与保障</span><span class="t-en">Deliverables</span></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>4D Analytic SSS Studio Pack</strong></td>
+                <td class="mono" style="color:var(--gold-hi)">$149 / $349+</td>
+                <td style="color:var(--ink-2)">5 引擎零查表源码 + 10 UE5.9 .uasset + 批量席位 Invoice</td>
+              </tr>
+              <tr>
+                <td><strong>1-Week Shader / CUDA Sprint</strong></td>
+                <td class="mono">$1,500</td>
+                <td style="color:var(--ink-2)">1 周固定范围加速冲刺 · 干净标准 PR + 回归测试</td>
+              </tr>
+              <tr class="row-win">
+                <td><strong>5-Day GPU Fleet Roofline Audit</strong></td>
+                <td class="mono" style="color:var(--cyan)"><strong>$3,500</strong></td>
+                <td>Nsight / 显存屋顶线全栈体检 · 40%–60% 算力回收 · 100% 抵扣</td>
+              </tr>
+              <tr>
+                <td><strong>Studio Perpetual (≤5 Seats)</strong></td>
+                <td class="mono">$199 (¥999)</td>
+                <td style="color:var(--ink-2)">即刻秒结永久商用许可 + Blender 插件 + 公开防伪证书</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        <div class='slider-field'>
-          <div class='slider-meta'>
-            <label for='roi-rate'><span class='i18n-en'>Effective Cloud / Studio GPU Rate</span><span class='i18n-zh'>等效云 GPU 单价（USD / GPU·hr）</span></label>
-            <strong id='roi-rate-val'>$1.80 / hr</strong>
-          </div>
-          <input id='roi-rate' type='range' min='0.4' max='6.0' step='0.1' value='1.8' oninput='updateRoi()'/>
-        </div>
-      </div>
+        <ul class="sku-list">
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span class="t-zh"><strong>正规企业采购闭环</strong>：支持对公商业 Invoice、采购单 PO#、双向评估 NDA 与公开授权码核验（<code class="mono">verify.html</code>）。</span><span class="t-en"><strong>Procurement ready</strong>: Corporate tax invoices, PO#, Mutual NDA, and public verification via <code class="mono">verify.html</code>.</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span class="t-zh"><strong>5 天 GPU 屋顶线审计 100% 抵扣</strong>：审计报告含 KV-Cache / FP8 量化与合成数据吞吐路线图，签约后续集成全额抵扣。</span><span class="t-en"><strong>100% credited GPU audit</strong>: Full Nsight/roofline telemetry + FP8/KV-cache savings roadmap credited toward integration.</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span class="t-zh"><strong>24 小时工程团队直连</strong>：无中间销售层，由底层图形/物理/GPU 工程师直接对接技术规格。</span><span class="t-en"><strong>Direct engineering access</strong>: 24h SLA response directly from rendering &amp; GPU roofline engineers.</span></li>
+        </ul>
 
-      <div class='roi-outputs'>
-        <div class='roi-stat roi-stat-hi'>
-          <span class='roi-stat-lbl'><span class='i18n-en'>Est. Annual GPU Compute Saved</span><span class='i18n-zh'>预计年度渲染算力节省金额</span></span>
-          <div class='roi-stat-val' id='roi-out-usd'>$1,815 / yr</div>
-          <span class='roi-stat-sub' id='roi-out-speed'>At 1.46× empirical speedup · 0 KB LUT</span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1" data-select-track="gpu_audit"><span class="t-zh">申请 $3,500 审计 / 对公 Invoice</span><span class="t-en">Request $3,500 Audit / Invoice</span></button>
+          <button type="button" class="btn btn-secondary btn-sm" data-select-track="sss_4d_studio"><span class="t-zh">Studio 批量授权</span><span class="t-en">Studio Bulk License</span></button>
+          <button type="button" class="btn btn-ghost btn-sm" data-open-checkout="gpu_audit_5d_usd"><span class="t-zh">在线秒结 $3,500</span><span class="t-en">Instant $3,500</span></button>
         </div>
-        <div class='roi-stat-row'>
-          <div class='roi-stat'>
-            <span class='roi-stat-lbl'><span class='i18n-en'>GPU Hours Reclaimed / Year</span><span class='i18n-zh'>年释放 GPU 算力机时</span></span>
-            <div class='roi-stat-val' id='roi-out-hrs'>1,008 hrs</div>
-          </div>
-          <div class='roi-stat'>
-            <span class='roi-stat-lbl'><span class='i18n-en'>LUT VRAM Eliminated</span><span class='i18n-zh'>跨节点 LUT 显存归零释放</span></span>
-            <div class='roi-stat-val' id='roi-out-vram'>64 MB -&gt; 0 KB</div>
-          </div>
-        </div>
-        <button type='button' class='btn-gold btn-magnetic' data-magnetic='true' onclick='syncRoiToForm()'>
-          <span class='i18n-en'>Attach Estimate to Mutual NDA Form ↓</span><span class='i18n-zh'>将当前测算工况一键同步至 NDA 评估单 ↓</span>
-        </button>
-      </div>
+      </article>
     </div>
-  </section>
 
-  <section class='section-block'>
-    <h2><span class='i18n-en'>Four-Stage Enterprise Evaluation &amp; IP Acquisition Protocol</span><span class='i18n-zh'>四级企业评估与核心 IP 授权/买断交付协议</span></h2>
-    <div class='table-wrap'><table>
-      <thead><tr>
-        <th><span class='i18n-en'>Tier</span><span class='i18n-zh'>合作档位</span></th>
-        <th><span class='i18n-en'>Target Buyer</span><span class='i18n-zh'>适用对象</span></th>
-        <th><span class='i18n-en'>Deliverables</span><span class='i18n-zh'>标准交付物</span></th>
-        <th><span class='i18n-en'>IP &amp; NDA Boundary</span><span class='i18n-zh'>保密与权属边界</span></th>
-      </tr></thead>
-      <tbody>
-        <tr><td><strong>L0 · Public Proof</strong></td><td><span class='i18n-en'>Initial Technical Review</span><span class='i18n-zh'>初谈破冰（零 NDA）</span></td><td><span class='i18n-en'>4K60 head-to-head video benchmarks (PBRT-v4, Cycles, UE5) + public C API contract header.</span><span class='i18n-zh'>零系数 4K60 权威基准对比片 + 公开输入输出契约头文件。</span></td><td><span class='i18n-en'>Zero coefficients or source exposed.</span><span class='i18n-zh'>不暴露任何系数与源码。</span></td></tr>
-        <tr><td><strong>L1 · Controlled PoC</strong></td><td><span class='i18n-en'>Engine / Rendering Directors</span><span class='i18n-zh'>图形总监 / 引擎团队评估</span></td><td><span class='i18n-en'>Live controlled benchmark on your 3D assets OR time-locked binary SDK with customer Canary trace.</span><span class='i18n-zh'>受控实时跑测贵司模型，或签发带客户专属 Canary 水印的限时黑盒评估包。</span></td><td><span class='i18n-en'>Mutual NDA required.</span><span class='i18n-zh'>需签双向技术评估 Mutual NDA。</span></td></tr>
-        <tr><td><strong>L2 · Studio License</strong></td><td><span class='i18n-en'>Game / VFX / Digital Human Studios</span><span class='i18n-zh'>游戏/影视/数字人工作室正式集成</span></td><td><span class='i18n-en'>Production HLSL/GLSL/CUDA/Metal/Cycles source + mathematical spec + automated QA suite + clean-room provenance.</span><span class='i18n-zh'>目标平台生产级着色器源码 + 数学规格白皮书 + 一键验收单测包 + 权属证明。</span></td><td><span class='i18n-en'>Non-exclusive per-title or studio-wide license ($2k–$20k).</span><span class='i18n-zh'>非排他项目或工作室商用授权（$2k–$20k）。</span></td></tr>
-        <tr><td><strong>L3 · Engine OEM / Buyout</strong></td><td><span class='i18n-en'>Engine / GPU / AAA Giants</span><span class='i18n-zh'>引擎巨头 / 芯片大厂 / 头部 3A 厂商</span></td><td><span class='i18n-en'>Exclusive worldwide rights + global patent filing rights assignment + optional custom refractive-index synthesis pipeline.</span><span class='i18n-zh'>全球独占买断权 + 专利申请权转让 + 可选定制任意材质折射率合成工厂。</span></td><td><span class='i18n-en'>Milestone escrow &amp; counsel-reviewed IP transfer ($50k+).</span><span class='i18n-zh'>里程碑分段付款与专业知产过户（$50k+）。</span></td></tr>
-      </tbody>
-    </table></div>
-  </section>
+    <!-- INTERACTIVE ENTERPRISE INQUIRY FORM -->
+    <section id="sec-inquiry" class="hairline-grid-2">
+      <div class="hcell">
+        <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-lock"/></svg><span>3-STEP ENTERPRISE EVALUATION PROTOCOL</span></span>
+        <h2 class="h3" style="font-size:1.35rem"><span class="t-zh">清晰、可审计的 3 步企业交付流程</span><span class="t-en">Clean 3-Step Enterprise Delivery Protocol</span></h2>
+        <div class="step-list" style="margin-top:8px">
+          <div class="step-row is-active" style="cursor:default">
+            <h3 class="h3">01 · 24h 需求建档与双向 NDA 签署</h3>
+            <p><span class="t-zh">提交右侧表单即刻生成工单号并同步邮件回执，24 小时内发回 Mutual NDA 草案与对公商业 Invoice 选项。</span><span class="t-en">Immediate ticket ID and email receipt upon submission; Mutual NDA draft and invoice terms delivered within 24h.</span></p>
+          </div>
+          <div class="step-row is-active" style="cursor:default">
+            <h3 class="h3">02 · 样本基准验证与可控 PoC 验收</h3>
+            <p><span class="t-zh">基于您的真实机位/引擎/GPU 集群目标运行可复现基准，附带 FP64 守恒审计或 Nsight 屋顶线实测报告。</span><span class="t-en">Reproducible benchmark on your camera rig, engine, or GPU fleet with FP64 conservation or Nsight roofline telemetry.</span></p>
+          </div>
+          <div class="step-row is-active" style="cursor:default">
+            <h3 class="h3">03 · 私有 R2 / 源码交付与长期合规证书</h3>
+            <p><span class="t-zh">通过私有加密链接交付完整资产与源码，签发可在线防伪核验的商业授权证书（<code class="mono">PML-LIC / PML-AUD</code>）。</span><span class="t-en">Private encrypted artifact delivery plus online-verifiable commercial certificate (<code class="mono">PML-LIC / PML-AUD</code>).</span></p>
+          </div>
+        </div>
+        <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--hairline);display:flex;flex-direction:column;gap:8px">
+          <div class="mono" style="font-size:.72rem;color:var(--muted)">DIRECT ENTERPRISE DESK</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:.86rem">
+            <a href="mailto:licensing@physmatlab.com" style="color:var(--gold-hi)">licensing@physmatlab.com</a>
+            <span style="color:var(--muted)">·</span>
+            <a href="mailto:hello@physmatlab.com" style="color:var(--ink-2)">hello@physmatlab.com</a>
+          </div>
+        </div>
+      </div>
 
-  <section id='ent-nda-form' class='verify-box'>
-    <span class='eyebrow'><span class='i18n-en'>DIRECT ENGINEERING LICENSING DESK</span><span class='i18n-zh'>技术授权与 NDA 评估直通通道</span></span>
-    <h2 style='margin:0.35rem 0 0.6rem'><span class='i18n-en'>Request Mutual NDA &amp; Controlled Technical Evaluation</span><span class='i18n-zh'>一键发起企业 Mutual NDA 与受控技术评估</span></h2>
-    <form class='stack-form' onsubmit='return submitEnterprise(event)'>
-      <label for='ent-email'><span class='i18n-en'>Work Email</span><span class='i18n-zh'>企业工作邮箱</span></label>
-      <input id='ent-email' type='email' placeholder='director@studio.com' required/>
-      <label for='ent-company'><span class='i18n-en'>Studio / Company Name</span><span class='i18n-zh'>公司 / 工作室名称</span></label>
-      <input id='ent-company' placeholder='e.g. Horizon Interactive / Cloud Render Inc.' required/>
-      <label for='ent-engine'><span class='i18n-en'>Target Engine / Stack</span><span class='i18n-zh'>目标引擎 / 技术栈</span></label>
-      <select id='ent-engine'>
-        <option value='UE5 / HLSL'>Unreal Engine 5 (HLSL / MetaHuman)</option>
-        <option value='Unity / HDRP'>Unity HDRP / URP</option>
-        <option value='Blender / Cycles'>Blender Cycles / Offline VFX</option>
-        <option value='Custom C++ / Vulkan / OptiX'>Custom C++ / Vulkan / CUDA / OptiX Engine</option>
-        <option value='AI 3D / Digital Human'>AI 3D / Neural Rendering / Digital Human</option>
-      </select>
-      <label for='ent-slot'><span class='i18n-en'>Optional 15-Min Live Technical Walkthrough Preference</span><span class='i18n-zh'>可选：预约 15 分钟技术演示 / 架构沟通时段</span></label>
-      <select id='ent-slot'>
-        <option value='Async Mutual NDA + Benchmark First'>Async Mutual NDA + Controlled Asset Benchmark First (Fastest)</option>
-        <option value='15-min Walkthrough · Asia/Pacific Morning (UTC+8 09:00-12:00)'>15-min Live Demo · Asia/Pacific (UTC+8 09:00–12:00)</option>
-        <option value='15-min Walkthrough · Europe / US East (UTC 13:00-16:00)'>15-min Live Demo · Europe / US East (UTC 13:00–16:00)</option>
-        <option value='15-min Walkthrough · US West (UTC 16:00-19:00)'>15-min Live Demo · US West (UTC 16:00–19:00)</option>
-      </select>
-      <label for='ent-use'><span class='i18n-en'>Evaluation Scope / Target Material (auto-synced with ROI calculator)</span><span class='i18n-zh'>评估目标或定制需求（可与上方 ROI 测算工况一键联动）</span></label>
-      <textarea id='ent-use' class='sb-area' rows='3' placeholder='e.g. Mobile/PC real-time skin SSS replacement, or custom refractive index (jade/wax/foliage)...'></textarea>
-      <button type='submit' class='btn-gold btn-magnetic' data-magnetic='true'><span class='i18n-en'>Request Evaluation Kit &amp; Mutual NDA →</span><span class='i18n-zh'>提交并自动获取评估指南与 NDA 流程 →</span></button>
-    </form>
-    <div id='ent-out' class='verify-out'></div>
-  </section>
+      <div class="hcell">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span>POST /V1/ENTERPRISE/INQUIRY · 24H SLA</span></span>
+          <span id="ent-attr-badge" class="mono" style="font-size:.66rem;color:var(--muted)">1P Attribution: direct</span>
+        </div>
+        <h2 class="h3" style="font-size:1.35rem"><span class="t-zh">提交企业定制、对公 Invoice 或 NDA 询单</span><span class="t-en">Submit Custom Data, Invoice, or Mutual NDA Inquiry</span></h2>
 
-  <footer class='site-footer'><span>© 2026 PhysMat Lab</span><a href='portal.html'><span class='i18n-en'>Studio</span><span class='i18n-zh'>工作室</span></a><a href='benchmark.html'><span class='i18n-en'>Benchmarks</span><span class='i18n-zh'>实测基准</span></a><a href='wish.html'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a><a href='enterprise.html'><span class='i18n-en'>Licensing</span><span class='i18n-zh'>商业授权</span></a><a href='dev/index.html'><span class='i18n-en'>Dev &amp; MCP</span><span class='i18n-zh'>开发与 MCP</span></a><a href='docs.html'><span class='i18n-en'>API Docs</span><span class='i18n-zh'>接口文档</span></a><a href='status.html'><span class='i18n-en'>Status</span><span class='i18n-zh'>运行状态</span></a><a href='verify.html'><span class='i18n-en'>Verify</span><span class='i18n-zh'>防伪验真</span></a><a href='terms.html'><span class='i18n-en'>Terms &amp; Refund</span><span class='i18n-zh'>条款与退款</span></a><a href='https://github.com/physmat-lab' target='_blank' rel='noopener'>GitHub</a><a href='mailto:licensing@physmatlab.com'>licensing@physmatlab.com</a></footer>
+        <!-- SUCCESS 24H SLA TICKET CONFIRMATION CARD -->
+        <div id="ent-ticket-card" class="status-card is-ok" style="display:none"></div>
+
+        <!-- ERROR FALLBACK BOX -->
+        <div id="ent-error-box" class="notice-strip is-danger" style="display:none"></div>
+
+        <form id="ent-inquiry-form" style="display:flex;flex-direction:column;gap:14px">
+          <div>
+            <label class="field-label" for="ent-track"><span class="t-zh">企业合作通道</span><span class="t-en">ENTERPRISE TRACK</span></label>
+            <select id="ent-track" class="field">
+              <option value="four_modality">4 模态物理守恒合成数据定制管线（$2,500+ 起）</option>
+              <option value="gpu_audit">5 天 GPU 集群屋顶线深度审计（$3,500 · 100% 抵扣）</option>
+              <option value="sss_4d_studio">4D Analytic SSS Studio 商业批量授权（$149 / $349 / 多席位）</option>
+              <option value="opt_sprint">1 周 Shader / CUDA 固定范围加速冲刺（$1,500）</option>
+            </select>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="ent-email"><span class="t-zh">工作邮箱 *</span><span class="t-en">WORK EMAIL *</span></label>
+              <input id="ent-email" class="field" type="email" required placeholder="name@company.com"/>
+            </div>
+            <div>
+              <label class="field-label" for="ent-company"><span class="t-zh">公司 / 工作室 / 实验室 *</span><span class="t-en">COMPANY / LAB *</span></label>
+              <input id="ent-company" class="field" type="text" required placeholder="Studio / Robotics Lab Name"/>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="ent-engine"><span class="t-zh">目标引擎 / 传感器模态</span><span class="t-en">TARGET ENGINE / MODALITIES</span></label>
+              <input id="ent-engine" class="field" type="text" placeholder="UE5.9 / RGB+LWIR+Stokes / H100"/>
+            </div>
+            <div>
+              <label class="field-label" for="ent-budget"><span class="t-zh">预计预算区间</span><span class="t-en">ESTIMATED BUDGET</span></label>
+              <select id="ent-budget" class="field">
+                <option value="$349 – $2,500">$349 – $2,500（Studio 授权 / 冲刺）</option>
+                <option value="$2,500 – $10,000" selected>$2,500 – $10,000（四模态定制管线）</option>
+                <option value="$3,500 Fixed Audit">$3,500（5 天 GPU 屋顶线审计）</option>
+                <option value="$10,000+">$10,000+（百万帧数据 / 企业买断）</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="ent-scale"><span class="t-zh">预期规模（帧数 / 席位数 / GPU 卡数）</span><span class="t-en">TARGET SCALE (FRAMES / SEATS / GPUS)</span></label>
+            <input id="ent-scale" class="field" type="text" placeholder="例如：500K 同步四模态帧 · 12 席位 UE5 团队 · 32× H100"/>
+          </div>
+
+          <div>
+            <label class="field-label" for="ent-case"><span class="t-zh">项目需求与交付时间窗口</span><span class="t-en">PROJECT SPEC &amp; TIMELINE</span></label>
+            <textarea id="ent-case" class="field" rows="3" placeholder="简述温谱/偏振传感器配置、目标引擎版本、期望交付日期或采购合规要求…"></textarea>
+          </div>
+
+          <div style="display:flex;gap:20px;flex-wrap:wrap">
+            <label class="check-row"><input id="ent-nda" type="checkbox" checked/><span><span class="t-zh">需要双向评估 NDA</span><span class="t-en">Require Mutual NDA</span></span></label>
+            <label class="check-row"><input id="ent-invoice" type="checkbox" checked/><span><span class="t-zh">需要正规对公税务 Invoice</span><span class="t-en">Require Corporate Tax Invoice</span></span></label>
+          </div>
+
+          <button type="submit" id="ent-submit-btn" class="btn btn-primary">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg>
+            <span class="t-zh">提交企业询单并获取 24h SLA 工单号</span>
+            <span class="t-en">Submit Inquiry &amp; Get 24h SLA Ticket</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </section>
 </main>
-<script>
-var PML_ROI_SPEEDUP = 1.46;
-var PML_ROI_SUMMARY = '';
-function setRoiPreset(speedup, sec, frames, nodes, engineVal){
-  PML_ROI_SPEEDUP = speedup;
-  document.getElementById('roi-sec').value = String(sec);
-  document.getElementById('roi-frames').value = String(frames);
-  document.getElementById('roi-nodes').value = String(nodes);
-  var sel = document.getElementById('ent-engine');
-  if(sel && engineVal) sel.value = engineVal;
-  var ids = ['roi-pre-cycles', 'roi-pre-rt', 'roi-pre-pbrt'];
-  for(var i=0;i<ids.length;i++){
-    var b = document.getElementById(ids[i]);
-    if(b) b.classList.remove('is-active');
-  }
-  var activeId = speedup > 5 ? 'roi-pre-pbrt' : (speedup > 2 ? 'roi-pre-rt' : 'roi-pre-cycles');
-  var ab = document.getElementById(activeId);
-  if(ab) ab.classList.add('is-active');
-  updateRoi();
-}
-function updateRoi(){
-  var frames = Number(document.getElementById('roi-frames').value || 5000);
-  var nodes = Number(document.getElementById('roi-nodes').value || 16);
-  var sec = Number(document.getElementById('roi-sec').value || 12);
-  var rate = Number(document.getElementById('roi-rate').value || 1.8);
-  var annualBaseHours = (frames * nodes * 12 * sec) / 3600;
-  var savedHours = annualBaseHours * (1 - 1 / PML_ROI_SPEEDUP);
-  var savedUsd = savedHours * rate;
-  var lutElimMb = nodes * 4;
-  document.getElementById('roi-frames-val').textContent = frames.toLocaleString();
-  document.getElementById('roi-nodes-val').textContent = nodes + ' GPUs';
-  document.getElementById('roi-sec-val').textContent = sec.toFixed(1) + ' s';
-  document.getElementById('roi-rate-val').textContent = '$' + rate.toFixed(2) + ' / hr';
-  document.getElementById('roi-out-usd').textContent = '$' + Math.round(savedUsd).toLocaleString() + ' / yr';
-  document.getElementById('roi-out-hrs').textContent = Math.round(savedHours).toLocaleString() + ' hrs';
-  document.getElementById('roi-out-vram').textContent = lutElimMb + ' MB -> 0 KB';
-  document.getElementById('roi-out-speed').textContent = 'At ' + PML_ROI_SPEEDUP.toFixed(2) + 'x empirical speedup · 0 KB LUT';
-  PML_ROI_SUMMARY = '[ROI Profile] ' + frames.toLocaleString() + ' frames/mo/GPU, ' + nodes + ' GPUs, ' + sec.toFixed(1) + 's/frame @ ' + PML_ROI_SPEEDUP.toFixed(2) + 'x -> Est. $' + Math.round(savedUsd).toLocaleString() + '/yr saved, ' + lutElimMb + ' MB LUT VRAM -> 0 KB.';
-}
-function syncRoiToForm(){
-  updateRoi();
-  var box = document.getElementById('ent-use');
-  if(box){
-    var cur = box.value.trim();
-    if(cur.indexOf('[ROI Profile]') === 0){
-      var nl = cur.indexOf('\n');
-      box.value = nl === -1 ? PML_ROI_SUMMARY : (PML_ROI_SUMMARY + cur.slice(nl));
-    }else{
-      box.value = cur ? (PML_ROI_SUMMARY + '\n' + cur) : PML_ROI_SUMMARY;
-    }
-  }
-  var target = document.getElementById('ent-nda-form');
-  if(target) target.scrollIntoView({behavior: 'smooth', block: 'start'});
-  if(window.pmlTrack) window.pmlTrack('roi_sync_nda', {speedup: PML_ROI_SPEEDUP});
-}
-updateRoi();
-async function submitEnterprise(ev){
-  ev.preventDefault();
-  var out = document.getElementById('ent-out');
-  out.style.display = 'block';
-  out.textContent = 'Logging confidential evaluation request...';
-  try{
-    var slotPref = (document.getElementById('ent-slot') && document.getElementById('ent-slot').value) || '';
-    var rawUse = document.getElementById('ent-use').value.trim() || PML_ROI_SUMMARY;
-    var r = await fetch('https://api.physmatlab.com/v1/enterprise/inquiry', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        work_email: document.getElementById('ent-email').value.trim(),
-        company: document.getElementById('ent-company').value.trim(),
-        target_engine: document.getElementById('ent-engine').value,
-        use_case: (slotPref ? ('[Call Pref: ' + slotPref + '] ') : '') + rawUse
-      })
-    });
-    var d = await r.json();
-    if(d && d.ok){
-      out.innerHTML =
-        "<div class='cert-card'><div class='cert-head'><strong>Confidential Evaluation Logged</strong>" +
-        "<span class='cert-badge is-ok'>MUTUAL NDA READY</span></div>" +
-        "<div class='cert-grid'>" +
-        "<div class='cert-kv'><span>Reference ID</span><code>" + String(d.inquiry_id || '').split('<').join('&lt;') + "</code></div>" +
-        "<div class='cert-kv'><span>Next Step</span><strong>Mutual NDA &amp; L1 PoC guide dispatched via licensing@physmatlab.com</strong></div>" +
-        "</div></div>";
-    }else{
-      out.textContent = 'Error: ' + (d.error || r.status);
-    }
-  }catch(e){
-    out.textContent = 'Direct Licensing Desk: licensing@physmatlab.com (include your target engine for same-day Mutual NDA & benchmark scheduling).';
-  }
-  if(window.pmlTrack) window.pmlTrack('enterprise_inquiry');
-  return false;
-}
-</script>
-</body></html>
+
+<div id="os-footer-slot"></div>
+</body>
+</html>

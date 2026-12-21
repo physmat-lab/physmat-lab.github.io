@@ -1,231 +1,138 @@
-<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/>
-<meta name='viewport' content='width=device-width,initial-scale=1'/>
-<title>4K Dual-Mode Fulfillment Portal — PhysMat Lab</title>
-<meta name='theme-color' content='#08090D'/><link rel='manifest' href='manifest.webmanifest'/>
-<meta property='og:image' content='https://physmatlab.com/assets/og-wishengine.png'/>
-<meta name='twitter:card' content='summary_large_image'/>
-<link rel='stylesheet' href='style.css'/>
-<script>
-(function(){
-  var q = new URLSearchParams(location.search).get('lang');
-  var saved = localStorage.getItem('pml_lang');
-  var navLang = ((navigator.language || '') + '').toLowerCase();
-  var autoLang = navLang.indexOf('zh') === 0 ? 'zh' : 'en';
-  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : autoLang);
-  document.documentElement.setAttribute('data-lang', lang);
-  document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
-  window.togglePmlLang = function(){
-    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
-    document.documentElement.setAttribute('data-lang', cur);
-    document.documentElement.setAttribute('lang', cur === 'zh' ? 'zh-CN' : 'en');
-    localStorage.setItem('pml_lang', cur);
-    var btn = document.getElementById('lang-btn');
-    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
-  };
-  document.addEventListener('DOMContentLoaded', function(){
-    var btn = document.getElementById('lang-btn');
-    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
-  });
-})();
-</script><script>
-(function(){
-  var sp = new URLSearchParams(location.search);
-  var refHost = '';
-  try{ if(document.referrer) refHost = new URL(document.referrer).hostname || ''; }catch(e){}
-  var inferredSrc = (refHost && refHost !== location.hostname) ? ('ref_' + refHost) : 'direct';
-  var utm = {
-    utm_source: sp.get('utm_source') || sessionStorage.getItem('pml_utm_src') || inferredSrc,
-    utm_medium: sp.get('utm_medium') || sessionStorage.getItem('pml_utm_med') || '',
-    utm_campaign: sp.get('utm_campaign') || sessionStorage.getItem('pml_utm_camp') || ''
-  };
-  sessionStorage.setItem('pml_utm_src', utm.utm_source);
-  sessionStorage.setItem('pml_utm_med', utm.utm_medium);
-  sessionStorage.setItem('pml_utm_camp', utm.utm_campaign);
-  window.pmlGetUtm = function(){ return utm; };
-  window.pmlTrack = function(ev, meta){
-    if(location.hostname !== 'physmatlab.com') return;
-    var payload = JSON.stringify({
-      event: ev,
-      page: location.pathname,
-      utm_source: utm.utm_source,
-      utm_medium: utm.utm_medium,
-      utm_campaign: utm.utm_campaign,
-      meta: meta || {}
-    });
-    try{
-      if(ev === 'page_view' && navigator.sendBeacon){
-        var blob = new Blob([payload], {type: 'application/json'});
-        if(navigator.sendBeacon('https://api.physmatlab.com/v1/track', blob)) return;
-      }
-      fetch('https://api.physmatlab.com/v1/track', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: payload,
-        keepalive: true
-      }).catch(function(){});
-    }catch(e){}
-  };
-  if(location.hostname === 'physmatlab.com'){
-    var pvKey = 'pml_pv_' + location.pathname;
-    if(!sessionStorage.getItem(pvKey)){
-      sessionStorage.setItem(pvKey, '1');
-      window.pmlTrack('page_view', {
-        ref_host: refHost,
-        lang: document.documentElement.getAttribute('data-lang') || 'en',
-        vw: window.innerWidth || 0
-      });
-    }
-  }
-})();
-</script>
-<script defer src='cinema_motion.js'></script>
-<script defer src='optical_3d_stage.js'></script>
-<script defer src='enterprise_ui.js'></script>
-<script defer src='pbr_studio.js'></script>
-</head><body>
-<div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a></div><nav class='nav-links' aria-label='Primary'><a href='portal.html' class='nav-link is-active'><span class='i18n-en'>Studio</span><span class='i18n-zh'>工作室</span></a><a href='benchmark.html' class='nav-link'><span class='i18n-en'>Benchmarks</span><span class='i18n-zh'>实测基准</span></a><a href='enterprise.html' class='nav-link'><span class='i18n-en'>Licensing</span><span class='i18n-zh'>商业授权</span></a><a href='wish.html' class='nav-link'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header>
-<main class='wrap page-main'>
-  <section class='sub-hero'>
-    <span class='eyebrow'><span class='i18n-en'>PHYSMAT STUDIO · TRUE 4K PRODUCTION WORKSPACE</span><span class='i18n-zh'>PHYSMAT STUDIO · 真 4K 跨引擎材质工作台</span></span>
-    <h1><span class='i18n-en'>4K PBR+SSS Material Studio</span><span class='i18n-zh'>真 4K PBR+SSS 物理材质工作室</span></h1>
-    <p class='section-sub'><span class='i18n-en'>Generate watermark-free 4096×4096 5-channel PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x import scripts instantaneously in your browser, or queue EXR/ZIP archives for cloud processing with your PML-CRD key.</span><span class='i18n-zh'>直接拖入照片，在浏览器本地 0 秒导出无水印真 4096×4096 五通道 PBR+SSS、Unreal ORM、Unity MaskMap 与 Blender 4.x 自动建球脚本；大尺寸 EXR/ZIP 也可凭 PML-CRD 凭证提交云端队列。</span></p>
-    <div class='portal-tabs' role='tablist' aria-label='Fulfillment Mode'>
-      <button type='button' id='tab-mode-a' class='portal-tab is-active' role='tab' aria-selected='true' onclick='switchPortalMode("a")'>
-        <span class='tab-kicker'><span class='i18n-en'>LOCAL BROWSER · INSTANT</span><span class='i18n-zh'>浏览器本地 · 即时导出</span></span>
-        <strong><span class='i18n-en'>Instant True 4K Studio</span><span class='i18n-zh'>浏览器真 4K 工作室</span></strong>
-        <span class='tab-desc'><span class='i18n-en'>Private local compute · 7 maps + Blender 4.x script</span><span class='i18n-zh'>原图不离本机 · 7 张 4K 贴图 + Blender 脚本</span></span>
-      </button>
-      <button type='button' id='tab-mode-b' class='portal-tab' role='tab' aria-selected='false' onclick='switchPortalMode("b")'>
-        <span class='tab-kicker'><span class='i18n-en'>CLOUD QUEUE · UP TO 25 MB</span><span class='i18n-zh'>云端队列 · 最大 25 MB</span></span>
-        <strong><span class='i18n-en'>EXR / ZIP Cloud Queue</span><span class='i18n-zh'>EXR / ZIP 云端异步队列</span></strong>
-        <span class='tab-desc'><span class='i18n-en'>Submit multi-asset archives for automated email delivery</span><span class='i18n-zh'>上传大体积素材包，算完质检后邮件送达直链</span></span>
-      </button>
-    </div>
-  </section>
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>客户订单与交付门户 · 4K 额度与 R2 签名下载 · PhysMat Lab</title>
+  <meta name="description" content="PhysMat Lab 客户自助门户：凭会话令牌或订单号 + 购买邮箱实时查询订单授权状态、4K 剩余额度、R2 一键签名下载与 14 天无忧退款指引。"/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <script defer src="assets/wish_physics_os.js"></script>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/wish_portal_pages.js"></script>
+</head>
+<body data-page="portal">
+<div id="os-nav-slot"></div>
 
-  <section id='pane-mode-a' class='portal-pane is-active'>
-    <div class='studio-frame studio-clean'>
-      <div class='studio-head'>
-        <div>
-          <h2 style='margin:0 0 0.35rem'><span class='i18n-en'>Browser True 4K Workspace</span><span class='i18n-zh'>浏览器真 4K 工作台</span></h2>
-          <p style='margin:0;color:var(--muted)'><span class='i18n-en'>Checkout emails include an auto-unlock link so you never need to copy a key manually. Drag the sphere to inspect subsurface scattering before exporting.</span><span class='i18n-zh'>付款后邮件内含一键自动激活链，免手贴长凭证码；导出前可直接拖动 3D 球体实时检验透光与高光细节。</span></p>
-        </div>
-        <div class='studio-head-cta'>
-          <a href='assets/samples/physmat_jade_cross_engine_sample.zip' download class='btn-glass btn-magnetic' onclick="window.pmlTrack&&pmlTrack('download_free_sample')"><span class='i18n-en'>Free Sample ZIP ↓</span><span class='i18n-zh'>免费下载样包验货 ↓</span></a>
-          <a href='https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy' target='_blank' rel='noopener' class='btn-gold'><span class='i18n-en'>Buy 20 Credits ($19) →</span><span class='i18n-zh'>国际 20 次 ($19) →</span></a>
-          <a href='https://ifdian.net/a/physmatlab' target='_blank' rel='noopener' class='btn-glass'><span class='i18n-en'>China Afdian (¥99) →</span><span class='i18n-zh'>国内爱发电 (¥99) →</span></a>
-        </div>
+<main class="page-pad">
+  <section class="container section-tight">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px">
+      <div>
+        <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"/></svg><span>CUSTOMER ORDER &amp; DELIVERY PORTAL · R2 SIGNED FULFILLMENT</span></div>
+        <h1 class="h2"><span class="t-zh">客户订单与交付门户</span><span class="t-en">Customer Order &amp; Delivery Portal</span></h1>
+        <p class="lead" style="margin-top:10px;max-width:680px">
+          <span class="t-zh">点击发货邮件链接自动解锁，或通过「订单号 + 购买邮箱」随时找回授权码、核对 4K 剩余额度并获取 R2 签名成品下载。</span>
+          <span class="t-en">Auto-loads from your receipt email magic token, or look up your orders, 4K credit balance, and R2 signed downloads anytime via Order ID + Email.</span>
+        </p>
       </div>
-      <div id='pbr-studio-root' class='pbr-studio-mount' data-api-base='https://api.physmatlab.com' data-mode='portal'>
-        <div class='studio-boot'><span class='i18n-en'>Loading True 4K Studio...</span><span class='i18n-zh'>正在启动真 4K 物理工作台...</span></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span id="pt-api-health" class="pill pill-muted"><span class="live-dot is-probing"></span> Probing api.physmatlab.com…</span>
+        <a class="btn btn-secondary btn-sm" href="verify.html"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span class="t-zh">授权防伪验真</span><span class="t-en">Verify License</span></a>
       </div>
     </div>
-  </section>
 
-  <section id='pane-mode-b' class='portal-pane'>
-    <div class='verify-box'>
-      <h2 style='margin:0 0 0.45rem;font-size:1.38rem'><span class='i18n-en'>Submit EXR / ZIP Archive to Cloud Queue</span><span class='i18n-zh'>提交 EXR / ZIP 素材包至云端队列</span></h2>
-      <p style='color:var(--muted);margin:0 0 1.1rem'><span class='i18n-en'>Enter your PML-CRD voucher and upload PNG, JPG, WEBP, EXR, or ZIP (max 25 MB). Completed 4K bundles arrive via signed 7-day email link.</span><span class='i18n-zh'>输入您的 PML-CRD 凭证并上传 PNG、JPG、WEBP、EXR 或 ZIP（≤25 MB），云端完成后自动发送 7 天签名下载链。</span></p>
-      <form id='portal-form' class='stack-form' onsubmit='return submitPortalAsset(event)'>
-        <label for='p-code'><span class='i18n-en'>Credit Voucher ID</span><span class='i18n-zh'>额度凭证号（PML-CRD-...）</span></label>
-        <input id='p-code' placeholder='PML-CRD-2026-XXXXXXXXXXXX' required/>
-        <label for='p-email'><span class='i18n-en'>Delivery Email (optional if already linked to order)</span><span class='i18n-zh'>接收成品直链的邮箱（若下单已留可不填）</span></label>
-        <input id='p-email' type='email' placeholder='you@studio.com'/>
-        <label for='p-file'><span class='i18n-en'>Asset File (.png, .jpg, .webp, .exr, .zip — max 25 MB)</span><span class='i18n-zh'>素材文件（PNG/JPG/WEBP/EXR/ZIP，最大 25 MB）</span></label>
-        <input id='p-file' type='file' accept='.png,.jpg,.jpeg,.webp,.exr,.zip' required/>
-        <label for='p-note'><span class='i18n-en'>Notes (optional: target engine / material type)</span><span class='i18n-zh'>备注（可选：目标引擎如 Blender/UE5 或材质类型）</span></label>
-        <input id='p-note' placeholder='e.g. Jade statue texture for Blender 4.2 Cycles'/>
-        <div class='cta-row' style='border-top:none;padding-top:0.3rem'>
-          <button type='submit' class='btn-gold btn-magnetic' data-magnetic='true'><span class='i18n-en'>Upload & Queue Cloud Job →</span><span class='i18n-zh'>上传并自动进入云端队列 →</span></button>
-          <a href='https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy' target='_blank' rel='noopener'><span class='i18n-en'>Need Credits? Buy 20 Pack ($19) →</span><span class='i18n-zh'>还没有额度？国际购 20 额度 ($19) →</span></a>
-          <a href='https://ifdian.net/a/physmatlab' target='_blank' rel='noopener'><span class='i18n-en'>CN Alipay (¥99) →</span><span class='i18n-zh'>国内爱发电 (¥99) →</span></a>
+    <!-- LOCAL WALLET QUICK-RESUME HINT -->
+    <div id="pt-local-wallet-hint" class="notice-strip" style="display:none;margin-bottom:18px"></div>
+
+    <!-- DUAL-MODE LOOKUP CONSOLE -->
+    <div class="status-card" style="margin-bottom:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="seg" role="tablist" aria-label="Lookup Mode">
+          <button type="button" id="pt-tab-order" class="seg-btn is-active"><span class="t-zh">订单号 + 购买邮箱</span><span class="t-en">Order ID + Email</span></button>
+          <button type="button" id="pt-tab-token" class="seg-btn"><span class="t-zh">会话令牌 / PML 授权码</span><span class="t-en">Magic Token / PML Code</span></button>
+        </div>
+        <button type="button" id="pt-open-demo-btn" class="btn btn-ghost btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-eye"/></svg><span class="t-zh">预览交付样式</span><span class="t-en">Preview Layout</span></button>
+      </div>
+
+      <form id="pt-form-order" style="margin:0">
+        <div id="pt-panel-order" class="form-grid-3-act">
+          <div>
+            <label class="field-label" for="pt-order-id"><span class="t-zh">订单号（Creem / 爱发电 / USDC）</span><span class="t-en">ORDER ID</span></label>
+            <input id="pt-order-id" class="field mono" type="text" required placeholder="例如 ord_... 或 2026..."/>
+          </div>
+          <div>
+            <label class="field-label" for="pt-email"><span class="t-zh">下单邮箱</span><span class="t-en">BUYER EMAIL</span></label>
+            <input id="pt-email" class="field" type="email" required placeholder="buyer@company.com"/>
+          </div>
+          <button type="submit" id="pt-btn-order" class="btn btn-primary"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-search"/></svg><span class="t-zh">查询订单与下载</span><span class="t-en">Look Up Order</span></button>
         </div>
       </form>
-      <div id='portal-out' class='verify-out'></div>
+
+      <form id="pt-form-token" style="margin:0">
+        <div id="pt-panel-token" class="form-grid-2-act" style="display:none">
+          <div>
+            <label class="field-label" for="pt-token-inp"><span class="t-zh">邮件魔法令牌 (?token=...) 或 PML 授权码</span><span class="t-en">MAGIC SESSION TOKEN OR PML- CODE</span></label>
+            <input id="pt-token-inp" class="field mono" type="text" required placeholder="v1.xxx.xxx.xxx 或 PML-CRD-... / PML-LIC-..."/>
+          </div>
+          <button type="submit" id="pt-btn-token" class="btn btn-primary"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-key-round"/></svg><span class="t-zh">解析会话与凭证</span><span class="t-en">Resolve Token</span></button>
+        </div>
+      </form>
+
+      <div class="mono" style="font-size:.7rem;color:var(--muted)">
+        ENDPOINT: POST https://api.physmatlab.com/v1/portal/lookup · FALLBACK: GET /v1/session/resolve &amp; /v1/verify · ZERO PASSWORD REQUIRED
+      </div>
+    </div>
+
+    <!-- ERROR / OFFLINE GRACEFUL NOTICE -->
+    <div id="pt-notice" class="notice-strip" style="display:none;margin-bottom:24px"></div>
+
+    <!-- LIVE RESULTS SECTION -->
+    <div id="pt-results" style="display:none">
+      <div id="pt-demo-banner" class="notice-strip is-warn" style="display:none;margin-bottom:18px">
+        <div><strong><span class="t-zh">DEMO PREVIEW · 仅本地结构预览</span><span class="t-en">DEMO PREVIEW · SAMPLE LAYOUT ONLY</span></strong> — <span class="t-zh">以下为界面形态示例，非真实账本记录。输入您的真实订单号与邮箱即可拉取实链与 R2 签名下载。</span><span class="t-en">Illustrative layout only, not a real ledger record. Enter your real Order ID &amp; Email above to fetch live data.</span></div>
+      </div>
+
+      <div class="kpi-strip-4" style="margin-bottom:24px">
+        <div class="kpi-cell"><strong id="pt-kpi-count">0</strong><span class="t-zh">已匹配订单数</span><span class="t-en">Matched Orders</span></div>
+        <div class="kpi-cell"><div id="pt-kpi-status" style="margin-bottom:2px">—</div><span class="t-zh">主授权状态</span><span class="t-en">License Status</span></div>
+        <div class="kpi-cell"><strong id="pt-kpi-credits" style="color:var(--cyan)">—</strong><span class="t-zh">4K 剩余额度</span><span class="t-en">4K Credits Left</span></div>
+        <div class="kpi-cell"><strong id="pt-kpi-refund">14 Days</strong><span class="t-zh">无忧退款保障期</span><span class="t-en">Refund Guarantee</span></div>
+      </div>
+
+      <h2 class="h3" style="margin-bottom:14px"><span class="t-zh">订单与商业授权明细</span><span class="t-en">Orders &amp; License Entitlements</span></h2>
+      <div id="pt-orders-host"></div>
+
+      <h2 class="h3" style="margin:28px 0 14px"><span class="t-zh">R2 云端签名成品下载</span><span class="t-en">R2 Signed Artifact Downloads</span></h2>
+      <div id="pt-downloads-host"></div>
+    </div>
+
+    <!-- 14-DAY REFUND & SUPPORT SLA GUIDE -->
+    <div class="hairline-grid-2" style="margin-top:36px">
+      <article class="hcell">
+        <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span>14-DAY NO-QUESTIONS REFUND POLICY</span></span>
+        <h2 class="h3" style="font-size:1.2rem"><span class="t-zh">14 天无忧退款与自动吊销机制</span><span class="t-en">14-Day Refund &amp; Automatic Revocation</span></h2>
+        <ul class="sku-list">
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span class="t-zh">所有标品 4K 导出包、月卡与商业授权均享 <strong>14 天无忧退款</strong>保障。</span><span class="t-en">All 4K packs, subscriptions, and licenses include a <strong>14-day refund</strong> window.</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span class="t-zh">Creem 美元单与爱发电人民币单均按原支付渠道原路退回；退款完成后边缘账本自动将凭证标记为 <code class="mono">REVOKED</code>。</span><span class="t-en">Refunds return to the original Creem / Afdian rail and automatically mark the code <code class="mono">REVOKED</code>.</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span class="t-zh">需要正规税务 Invoice 抬头修改或补充采购单号（PO#）？直接发邮件即可 24h 内重开。</span><span class="t-en">Need updated tax invoice details or a PO#? Email us for a reissued invoice within 24h.</span></li>
+        </ul>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+          <a id="pt-refund-mailto" class="btn btn-secondary btn-sm" href="mailto:hello@physmatlab.com?subject=%5BPhysMat%20Lab%20Support%5D%20Order%20%2F%20Refund%20Request"><span class="t-zh">发起 14 天退款 / 售后工单</span><span class="t-en">Open Refund / Support Ticket</span></a>
+          <a class="btn btn-ghost btn-sm" href="success.html"><span class="t-zh">前往凭码激活页</span><span class="t-en">Activation Page</span></a>
+        </div>
+      </article>
+      <article class="hcell">
+        <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-orbit"/></svg><span>INSTANT 4K WORKFLOW &amp; UPGRADES</span></span>
+        <h2 class="h3" style="font-size:1.2rem"><span class="t-zh">下一步：零上传 4K 导出或升级企业定制</span><span class="t-en">Next Steps: 4K Studio or Enterprise Upgrade</span></h2>
+        <ul class="sku-list">
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span class="t-zh">通过本门户加载凭证后，全站浏览器钱包自动同步，进 3D 工坊即可扣除额度直出无水印真 4K ZIP。</span><span class="t-en">Loaded vouchers auto-sync with your browser wallet for immediate zero-upload 4K ZIP exports in 3D Studio.</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span class="t-zh">甲方采购、法务或外部审计方需核验授权合法性？请直接发送公开防伪验真页链接。</span><span class="t-en">Procurement or compliance audit? Share your public verification link on <code class="mono">verify.html</code>.</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span class="t-zh">需要 UE5.9 多席位 Studio 批量授权、4 模态合成数据（$2,500+）或 GPU 屋顶线审计（$3,500）？</span><span class="t-en">Need multi-seat studio rights, 4-modality synthetic data ($2,500+), or GPU audit ($3,500)?</span></li>
+        </ul>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+          <a class="btn btn-primary btn-sm" href="studio.html"><span class="t-zh">进入 3D 工坊导出真 4K →</span><span class="t-en">Launch 3D Studio →</span></a>
+          <a class="btn btn-ghost btn-sm" href="enterprise.html"><span class="t-zh">企业定制与对公 Invoice</span><span class="t-en">Enterprise &amp; Invoice</span></a>
+        </div>
+      </article>
     </div>
   </section>
-
-  <footer class='site-footer'><span>© 2026 PhysMat Lab</span><a href='portal.html'><span class='i18n-en'>Studio</span><span class='i18n-zh'>工作室</span></a><a href='benchmark.html'><span class='i18n-en'>Benchmarks</span><span class='i18n-zh'>实测基准</span></a><a href='wish.html'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a><a href='enterprise.html'><span class='i18n-en'>Licensing</span><span class='i18n-zh'>商业授权</span></a><a href='dev/index.html'><span class='i18n-en'>Dev &amp; MCP</span><span class='i18n-zh'>开发与 MCP</span></a><a href='docs.html'><span class='i18n-en'>API Docs</span><span class='i18n-zh'>接口文档</span></a><a href='status.html'><span class='i18n-en'>Status</span><span class='i18n-zh'>运行状态</span></a><a href='verify.html'><span class='i18n-en'>Verify</span><span class='i18n-zh'>防伪验真</span></a><a href='terms.html'><span class='i18n-en'>Terms &amp; Refund</span><span class='i18n-zh'>条款与退款</span></a><a href='https://github.com/physmat-lab' target='_blank' rel='noopener'>GitHub</a><a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer>
 </main>
-<script>
-function switchPortalMode(mode){
-  var aTab = document.getElementById('tab-mode-a');
-  var bTab = document.getElementById('tab-mode-b');
-  var aPane = document.getElementById('pane-mode-a');
-  var bPane = document.getElementById('pane-mode-b');
-  var isA = mode !== 'b';
-  aTab.classList.toggle('is-active', isA);
-  bTab.classList.toggle('is-active', !isA);
-  aTab.setAttribute('aria-selected', isA ? 'true' : 'false');
-  bTab.setAttribute('aria-selected', !isA ? 'true' : 'false');
-  aPane.classList.toggle('is-active', isA);
-  bPane.classList.toggle('is-active', !isA);
-}
-(function(){
-  var sp = new URLSearchParams(location.search);
-  var c = sp.get('code') || localStorage.getItem('pml_active_voucher') || '';
-  var sess = sp.get('session') || '';
-  if(c){
-    var clean = c.trim().toUpperCase();
-    var pCode = document.getElementById('p-code');
-    if(pCode) pCode.value = clean;
-    var root = document.getElementById('pbr-studio-root');
-    if(root) root.setAttribute('data-voucher', clean);
-  }
-  if(sess){
-    fetch('https://api.physmatlab.com/v1/session/resolve?token=' + encodeURIComponent(sess))
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        var vc = d && (d.voucher_code || d.code);
-        if(d && d.ok && vc){
-          var clean = String(vc).toUpperCase();
-          var pCode = document.getElementById('p-code');
-          if(pCode) pCode.value = clean;
-          localStorage.setItem('pml_active_voucher', clean);
-        }
-      }).catch(function(){});
-  }
-  if(sp.get('mode') === 'cloud') switchPortalMode('b');
-})();
-function escPortal(s){ return String(s || '').split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;'); }
-async function submitPortalAsset(ev){
-  ev.preventDefault();
-  var out = document.getElementById('portal-out');
-  var fInput = document.getElementById('p-file');
-  var file = fInput.files && fInput.files[0];
-  if(!file){ out.style.display='block'; out.textContent='Please choose a file first.'; return false; }
-  if(file.size > 25 * 1024 * 1024){ out.style.display='block'; out.textContent='File exceeds 25 MB limit.'; return false; }
-  out.style.display = 'block';
-  out.textContent = 'Uploading securely to 7x24 Cloudflare R2 serverless queue...';
-  var fd = new FormData();
-  fd.append('voucher_code', document.getElementById('p-code').value.trim().toUpperCase());
-  fd.append('buyer_email', document.getElementById('p-email').value.trim());
-  fd.append('note', document.getElementById('p-note').value.trim());
-  fd.append('file', file);
-  try{
-    var r = await fetch('https://api.physmatlab.com/v1/portal/submit', { method: 'POST', body: fd });
-    var d = await r.json();
-    if(d && d.ok){
-      out.innerHTML =
-        "<div class='cert-card'><div class='cert-head'><strong>Cloud 4K Job Queued · 7×24 R2 Serverless</strong>" +
-        "<span class='cert-badge is-ok'>QUEUED</span></div>" +
-        "<div class='cert-grid'>" +
-        "<div class='cert-kv'><span>Job ID</span><code>" + escPortal(d.job_id) + "</code></div>" +
-        "<div class='cert-kv'><span>Voucher</span><code>" + escPortal(d.voucher_code) + "</code></div>" +
-        "<div class='cert-kv'><span>Remaining Credits</span><strong>" + escPortal(d.remaining_credits) + "</strong></div>" +
-        "<div class='cert-kv'><span>Delivery</span><strong>7-day signed ZIP emailed upon QA pass</strong></div>" +
-        "</div><details class='cert-details'><summary>Raw API Receipt</summary><pre>" + escPortal(JSON.stringify(d, null, 2)) + "</pre></details></div>";
-    }else{
-      out.innerHTML =
-        "<div class='cert-card'><div class='cert-head'><strong>Upload Check Notice</strong>" +
-        "<span class='cert-badge is-warn'>ACTION NEEDED</span></div>" +
-        "<p style='margin:.45rem 0;color:var(--muted)'>" + escPortal((d && d.error) || ('HTTP ' + r.status)) + "</p></div>";
-    }
-  }catch(e){
-    out.textContent = 'Cloud R2 endpoint is activating. Fallback: email your voucher ID and asset to hello@physmatlab.com.';
-  }
-  if(window.pmlTrack) window.pmlTrack('portal_submit');
-  return false;
-}
-</script>
-</body></html>
+
+<div id="os-footer-slot"></div>
+</body>
+</html>

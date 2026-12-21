@@ -1,6 +1,6 @@
 {
   "schema": "WISHOS_CARTRIDGE_MANIFEST_V2",
-  "compiled_at_utc": "2026-12-21T12:50:40.281Z",
+  "compiled_at_utc": "2026-12-21T15:17:58.966Z",
   "primitives_count": 8,
   "orthogonal_recipes_count": 5,
   "total_videos": 5,
@@ -9,6 +9,10 @@
   "ssot": {
     "api_base": "https://api.physmatlab.com",
     "site_base": "https://physmatlab.com",
+    "contact_email": "hello@physmatlab.com",
+    "licensing_email": "licensing@physmatlab.com",
+    "github_org": "physmat-lab",
+    "cloudflare_analytics_token": "",
     "afdian_url": "https://ifdian.net/a/physmatlab",
     "afdian_plan_urls": {
       "render_pack_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=render_pack",
@@ -103,10 +107,23 @@
         "billingZh": "一次性买断 · 20 次真 4K",
         "billingEn": "One-time · 20 True 4K Exports",
         "credits": 20,
+        "seats": 0,
         "titleZh": "$19 低门槛体验款（国内 ¥99）· 真 4K 跨引擎材质导出包（20 次）",
         "titleEn": "$19 Entry Pack · True 4K Cross-Engine PBR+SSS (20 Exports)",
         "descZh": "低门槛体验 PhysMat 物理光学质量：20 次无水印真 4096×4096 五通道 PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x 一键建球脚本。付款回跳 0 秒自动充点。",
         "descEn": "Low-friction way to test PhysMat optical quality in your own scene: 20 watermark-free 4096x4096 5-channel PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x auto-import script. Instant auto-unlock.",
+        "deliverablesZh": [
+          "真 4K 无水印 5 通道贴图",
+          "Unreal ORM + Unity MaskMap",
+          "Blender 4.x 自动建球脚本",
+          "加密防伪回执 + 14 天退款保障"
+        ],
+        "deliverablesEn": [
+          "True 4K watermark-free 5 channels",
+          "Unreal ORM + Unity MaskMap",
+          "Blender 4.x auto-import script",
+          "Crypto receipt + 14-day refund"
+        ],
         "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
         "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=render_pack"
       },
@@ -122,10 +139,23 @@
         "billingZh": "按月订阅 · 60 次真 4K / 月",
         "billingEn": "Monthly · 60 True 4K Exports / mo",
         "credits": 60,
+        "seats": 0,
         "titleZh": "$49/月 工作室月卡 · 每月 60 次真 4K 生产导出",
         "titleEn": "$49/mo Studio · 60 True 4K Exports / Month",
         "descZh": "面向珠宝、美妆、汽车与 3D 电商团队的高频生产月卡，支持浏览器瞬时直出与 7×24 云端 R2 队列。",
         "descEn": "Built for jewelry, cosmetics, automotive lookdev, and 3D e-commerce teams needing high-volume browser + 7x24 R2 cloud 4K extraction.",
+        "deliverablesZh": [
+          "每月 60 次真 4K 生产导出",
+          "零 EXIF 脱敏与商用授权",
+          "优先 7×24 云端 R2 队列",
+          "随时取消 · 14 天无忧退款"
+        ],
+        "deliverablesEn": [
+          "60 True 4K exports every month",
+          "Zero-EXIF commercial rights",
+          "Priority 7x24 R2 cloud queue",
+          "Cancel anytime · 14-day refund"
+        ],
         "creemUrl": "https://www.creem.io/product/prod_1IWWK1WJi6HfDJApOtAfmt",
         "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=render_sub_monthly"
       },
@@ -141,10 +171,23 @@
         "billingZh": "一次性永久买断 · ≤5 席位",
         "billingEn": "Perpetual License · Up to 5 Seats",
         "credits": 0,
+        "seats": 5,
         "titleZh": "$199 工作室永久买断（≤5 席位）· 商用授权 + Blender 跨引擎插件",
         "titleEn": "$199 Studio Perpetual · ≤5 Seats Commercial License + 4D SSS & Blender Add-on",
         "descZh": "官网即刻秒结 ≤5 席位永久商用生产权，包含 PhysMat 4D SSS 授权、Blender 4.x 跨引擎 PBR/ORM/MaskMap 插件、在线防伪证书与正规税务 Invoice。",
         "descEn": "Instant online perpetual commercial checkout (≤5 seats) with PhysMat 4D SSS rights, Cross-Engine PBR/ORM/MaskMap Blender 4.x add-on, cryptographic compliance certificate & official tax invoice.",
+        "deliverablesZh": [
+          "≤5 席位永久商业生产许可",
+          "PhysMat 4D SSS + Blender 4.x 插件",
+          "在线防伪合规证书（verify.html）",
+          "正规税务 Invoice 票据"
+        ],
+        "deliverablesEn": [
+          "≤5 seats perpetual commercial rights",
+          "PhysMat 4D SSS + Blender 4.x add-on",
+          "Online verification certificate",
+          "Official tax invoice included"
+        ],
         "creemUrl": "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v",
         "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=indie_license"
       },
@@ -160,10 +203,23 @@
         "billingZh": "按月订阅 · 无限远程 MCP",
         "billingEn": "Monthly · Unlimited Remote MCP",
         "credits": 0,
+        "seats": 0,
         "titleZh": "$39/月 RatchetGuard Pro · 远程 MCP 与 AI 编程防假测试门禁",
         "titleEn": "$39/mo RatchetGuard Pro · Hosted Remote MCP + CI Guardrails",
         "descZh": "面向 Cursor / Claude Code 工程团队：批量报错 Token 压缩、多文件 AI 假测试拦截与私有仓库 CI 门禁。",
         "descEn": "Batch traceback token compression (20 logs/call), multi-file AI fake-test auditing (25 files/call), and private-repo CI ratchets.",
+        "deliverablesZh": [
+          "无限次远程 /mcp 协议调用",
+          "20 日志批量无损报错压缩",
+          "25 文件 AI 假测试静态审计",
+          "私有仓 GitHub Action 门禁"
+        ],
+        "deliverablesEn": [
+          "Unlimited Remote /mcp calls",
+          "Batch 20-log traceback compression",
+          "Multi-file AI fake-test audit",
+          "Private-repo GitHub Action gate"
+        ],
         "creemUrl": "https://www.creem.io/product/prod_13SJREJAhR1w0W10VQ8pOM",
         "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=ratchet_pro_monthly"
       },
@@ -179,10 +235,23 @@
         "billingZh": "一次性买断 · 永久更新",
         "billingEn": "One-time · Permanent Kit",
         "credits": 0,
+        "seats": 0,
         "titleZh": "$29 离线复现工程包 · 15 讲精排版 + 高清暗房图集 + 一键脚本",
         "titleEn": "$29 Offline Kit · White-Box LLM Repro Bundle + High-Res Plates",
         "descZh": "全 15 篇网页版永久免费阅读；本可选支持包提供离线精排合集、高清无损暗房图集与一键复现工程脚本。",
         "descEn": "All 15 notes stay 100% free to read online. This optional $29 supporter kit packs offline formatted editions, high-res darkroom figures, and turnkey reproduction scripts.",
+        "deliverablesZh": [
+          "完整 15 讲精排版离线工程包",
+          "RTX 4090 实测高清暗房图集",
+          "3 套 MIT 开源探针复现脚本",
+          "即刻发码下载 ZIP 成品包"
+        ],
+        "deliverablesEn": [
+          "15 formatted offline lessons",
+          "High-res RTX 4090 darkroom plates",
+          "3 MIT probe reproduction scripts",
+          "Instant ZIP delivery after checkout"
+        ],
         "creemUrl": "https://www.creem.io/product/prod_45JWOjiT2mEezRHFtbxUi6",
         "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=playbook_usd"
       },
@@ -198,10 +267,23 @@
         "billingZh": "1 周固定范围 · 交付标准 PR",
         "billingEn": "1-Week Fixed Scope · Clean PRs",
         "credits": 0,
+        "seats": 0,
         "titleZh": "$1,500 · 1 周固定范围 Shader / 物理渲染 / GPU 屋顶线加速冲刺",
         "titleEn": "$1,500 · 1-Week Fixed-Scope Shader / Physical AI / GPU Acceleration Sprint",
         "descZh": "固定 1 周底层性能冲刺：支持 UE5/Unity 4D SSS 深度接入或 CUDA/推理瓶颈攻坚，直出干净标准 PR、回归测试与实测 GPU 屋顶线提速验证。",
         "descEn": "1-week fixed-scope UE5/Unity/CUDA shader integration, custom 4D SSS tuning, or GPU kernel bottleneck elimination delivering clean PRs, regression tests, and empirical GPU roofline verification.",
+        "deliverablesZh": [
+          "UE5/Unity 4D SSS 或 CUDA 瓶颈定位",
+          "干净无依赖标准 PR 交付",
+          "回归测试与实测屋顶线对照",
+          "双向 NDA 保密协议保障"
+        ],
+        "deliverablesEn": [
+          "UE5/Unity 4D SSS or CUDA profiling",
+          "Clean zero-bloat PR delivery",
+          "Regression tests + roofline proof",
+          "Mutual NDA included"
+        ],
         "creemUrl": "https://www.creem.io/product/prod_1fRBMJt97VctVZnbL7hR8D",
         "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=opt_sprint"
       },
@@ -217,10 +299,23 @@
         "billingZh": "5 天深度集群审计 · 100% 抵扣",
         "billingEn": "5-Day Fleet Audit · 100% Credited",
         "credits": 0,
+        "seats": 0,
         "titleZh": "$3,500 · 5 天生产级 GPU 集群屋顶线与物理仿真降本深度审计",
         "titleEn": "$3,500 · 5-Day Production GPU Fleet Roofline & Physical AI Pipeline Audit",
         "descZh": "全栈 Nsight/屋顶线体检、多模态合成数据吞吐与 FP8/INT4 量化降本路线图，瞄准 40%–60% 云算力浪费回收（100% 抵扣后续定制签约）。",
         "descEn": "Full-stack Nsight/roofline telemetry, synthetic data throughput & KV-cache/FP8 quantization roadmap targeting 40-60% cloud GPU spend recovery (100% credited toward enterprise integration).",
+        "deliverablesZh": [
+          "生产集群显存带宽与屋顶线实测",
+          "40%–60% 云算力浪费回收路线图",
+          "审计费 100% 抵扣后续定制签约",
+          "高层架构评审 + 双向 NDA"
+        ],
+        "deliverablesEn": [
+          "Empirical fleet bandwidth telemetry",
+          "40–60% cloud GPU recovery roadmap",
+          "100% credited toward integration",
+          "Executive review + Mutual NDA"
+        ],
         "creemUrl": "https://www.creem.io/product/prod_6sZ3iR80OO0Kd3JeU3ZylI",
         "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=gpu_audit_5d"
       }
@@ -337,8 +432,8 @@
       {
         "name": "pricing_wasm.wasm",
         "url": "assets/wasm/pricing_wasm.wasm",
-        "bytes": 760,
-        "sha256": "26fd4d8e99608ab88baaa2a5c8bca354416053cee87e2bf1a9cd01e5a242fdec"
+        "bytes": 1241,
+        "sha256": "f8b2dfdcaace5b16af1a4562adad79c39e1843d8fe264188ee6f4c2447009265"
       },
       {
         "name": "wish_evolved_kernels.wasm",

@@ -1,23 +1,89 @@
-<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>License &amp; Voucher Verification — PhysMat Lab</title><meta name='theme-color' content='#08090D'/><link rel='manifest' href='manifest.webmanifest'/><meta property='og:image' content='https://physmatlab.com/assets/og-wishengine.png'/><meta name='twitter:card' content='summary_large_image'/><link rel='stylesheet' href='style.css'/><script>
-(function(){
-  var q = new URLSearchParams(location.search).get('lang');
-  var saved = localStorage.getItem('pml_lang');
-  var navLang = ((navigator.language || '') + '').toLowerCase();
-  var autoLang = navLang.indexOf('zh') === 0 ? 'zh' : 'en';
-  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : autoLang);
-  document.documentElement.setAttribute('data-lang', lang);
-  document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
-  window.togglePmlLang = function(){
-    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
-    document.documentElement.setAttribute('data-lang', cur);
-    document.documentElement.setAttribute('lang', cur === 'zh' ? 'zh-CN' : 'en');
-    localStorage.setItem('pml_lang', cur);
-    var btn = document.getElementById('lang-btn');
-    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
-  };
-  document.addEventListener('DOMContentLoaded', function(){
-    var btn = document.getElementById('lang-btn');
-    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
-  });
-})();
-</script><script defer src='cinema_motion.js'></script><script defer src='enterprise_ui.js'></script></head><body><div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a></div><nav class='nav-links' aria-label='Primary'><a href='portal.html' class='nav-link'><span class='i18n-en'>Studio</span><span class='i18n-zh'>工作室</span></a><a href='benchmark.html' class='nav-link'><span class='i18n-en'>Benchmarks</span><span class='i18n-zh'>实测基准</span></a><a href='enterprise.html' class='nav-link'><span class='i18n-en'>Licensing</span><span class='i18n-zh'>商业授权</span></a><a href='wish.html' class='nav-link'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header><main class='wrap page-main'><section class='sub-hero'><span class='eyebrow'><span class='i18n-en'>PUBLIC READ-ONLY CRYPTOGRAPHIC LEDGER · ZERO PII EXPOSED</span><span class='i18n-zh'>公开只读防伪账本 · 绝不暴露买家隐私</span></span><h1><span class='i18n-en'>Verify Commercial License or Credit Voucher</span><span class='i18n-zh'>商业授权书 / 4K 渲染额度防伪验真</span></h1><p class='section-sub'><span class='i18n-en'>Enter your PML-LIC / PML-CRD / PML-SPR verification ID to check live status, remaining 4K credits, or revocation records.</span><span class='i18n-zh'>输入您的防伪编号（PML-LIC / PML-CRD / PML-SPR）即可在线核验实时有效状态、剩余 4K 额度或吊销记录。</span></p></section><div class='verify-box'><p style='margin:0 0 0.85rem;font-size:0.84rem;color:var(--muted)'><span class='i18n-en'>Supports studio licenses (PML-LIC), 4K export credits (PML-CRD), and sprint contracts (PML-SPR).</span><span class='i18n-zh'>支持核验工作室授权（PML-LIC）、真 4K 导出额度（PML-CRD）与工程冲刺合约（PML-SPR）。</span></p><form class='verify-form' onsubmit='return runVerify(event)'><input id='code-in' placeholder='PML-LIC-2026-A1B2C3D4E5F6' autocomplete='off' required/><button type='submit' class='btn-gold'><span class='i18n-en'>Verify Now</span><span class='i18n-zh'>立即核验</span></button></form><div id='verify-out' class='verify-out'></div></div><script>function escV(s){return String(s||'').split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;');}async function runVerify(ev){ev.preventDefault();var code=document.getElementById('code-in').value.trim().toUpperCase();var out=document.getElementById('verify-out');out.style.display='block';var parts=code.split('-');if(parts.length!==4||parts[0]!=='PML'||parts[3].length!==12){out.innerHTML="<div class='cert-card'><div class='cert-head'><strong>Format Check Failed</strong><span class='cert-badge is-warn'>INVALID FORMAT</span></div><p style='margin:.4rem 0;color:var(--muted)'>Expected PML-&lt;LIC|CRD|SPR&gt;-&lt;YEAR&gt;-&lt;12-HEX&gt;</p></div>";return false;}out.textContent='Querying public cryptographic ledger at https://api.physmatlab.com/v1/verify ...';try{var r=await fetch('https://api.physmatlab.com/v1/verify?code='+encodeURIComponent(code));var d=await r.json();var ok=Boolean(d&&d.valid&&d.status==='ACTIVE');var bCls=ok?'is-ok':(d&&d.status==='REVOKED'?'is-err':'is-warn');var bTxt=ok?'VERIFIED ACTIVE':(d&&d.status?String(d.status):'NOT FOUND');var tot=Number((d&&d.credits&&d.credits.total)||(d&&d.credits_total)||0);var rem=Number((d&&d.credits&&d.credits.remaining)||(d&&d.credits_remaining)||0);var pct=tot>0?Math.max(0,Math.min(100,Math.round(rem/tot*100))):0;var crHtml=tot>0?("<div class='cert-kv'><span>4K Credits Remaining</span><strong>"+rem+" / "+tot+"</strong><div class='cert-bar-track'><div class='cert-bar-fill' style='width:"+pct+"%'></div></div></div>"):'';var actHtml=(ok&&code.indexOf('PML-CRD-')===0)?("<div class='cta-row' style='border-top:0;margin-top:.8rem'><a class='btn-gold' href='portal.html?code="+encodeURIComponent(code)+"'>Open Unlocked 4K Studio →</a></div>"):'';out.innerHTML="<div class='cert-card'><div class='cert-head'><strong>PhysMat Lab Public Ledger Certificate</strong><span class='cert-badge "+bCls+"'>"+escV(bTxt)+"</span></div>"+"<div class='cert-grid'>"+"<div class='cert-kv'><span>Verification ID</span><code>"+escV(code)+"</code></div>"+"<div class='cert-kv'><span>Product Tier</span><strong>"+escV((d&&(d.product_tier||d.product_slot))||'—')+"</strong></div>"+"<div class='cert-kv'><span>Issued At (UTC)</span><code>"+escV((d&&(d.issued_at_utc||d.issued_at))||'—')+"</code></div>"+crHtml+"</div>"+actHtml+"<details class='cert-details'><summary>Inspect Raw Cryptographic Receipt (JSON)</summary><pre>"+escV(JSON.stringify(d,null,2))+"</pre></details></div>";}catch(e){out.textContent='Format valid ('+code+'). Live cloud ledger endpoint is activating; for instant manual confirmation email hello@physmatlab.com.';}return false;}(function(){var sp=new URLSearchParams(location.search);var c=sp.get('code');if(c){var el=document.getElementById('code-in');if(el){el.value=c.trim().toUpperCase();runVerify({preventDefault:function(){}});}}})();</script><footer class='site-footer'><span>© 2026 PhysMat Lab</span><a href='portal.html'><span class='i18n-en'>Studio</span><span class='i18n-zh'>工作室</span></a><a href='benchmark.html'><span class='i18n-en'>Benchmarks</span><span class='i18n-zh'>实测基准</span></a><a href='wish.html'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a><a href='enterprise.html'><span class='i18n-en'>Licensing</span><span class='i18n-zh'>商业授权</span></a><a href='dev/index.html'><span class='i18n-en'>Dev &amp; MCP</span><span class='i18n-zh'>开发与 MCP</span></a><a href='docs.html'><span class='i18n-en'>API Docs</span><span class='i18n-zh'>接口文档</span></a><a href='status.html'><span class='i18n-en'>Status</span><span class='i18n-zh'>运行状态</span></a><a href='verify.html'><span class='i18n-en'>Verify</span><span class='i18n-zh'>防伪验真</span></a><a href='terms.html'><span class='i18n-en'>Terms &amp; Refund</span><span class='i18n-zh'>条款与退款</span></a><a href='https://github.com/physmat-lab' target='_blank' rel='noopener'>GitHub</a><a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer></main></body></html>
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>授权码在线防伪核验 · PhysMat Lab License Verifier</title>
+  <meta name="description" content="PhysMat Lab 公开只读授权码防伪核验页：实时查验 PML- 商业授权真伪、有效/退款撤销状态、授权 SKU、席位数、签发时间与防伪核验戳。"/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <script defer src="assets/wish_physics_os.js"></script>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/wish_portal_pages.js"></script>
+</head>
+<body data-page="verify">
+<div id="os-nav-slot"></div>
+
+<main class="page-pad">
+  <section class="container section-tight" style="max-width:960px">
+    <div style="margin-bottom:28px">
+      <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span>PUBLIC CRYPTOGRAPHIC LICENSE REGISTRY · GET /V1/VERIFY</span></div>
+      <h1 class="h2"><span class="t-zh">授权码在线防伪核验</span><span class="t-en">Online Commercial License Verification</span></h1>
+      <p class="lead" style="margin-top:10px;max-width:700px">
+        <span class="t-zh">面向客户、工作室法务与甲方审计方的公开只读验真入口。实时查询边缘账本，校验授权真伪、SKU 权益、席位数、签发时间及是否因退款吊销。</span>
+        <span class="t-en">Public read-only verification against the live PhysMat edge ledger. Check authenticity, SKU scope, seat allocation, issue timestamp, and revocation status in real time.</span>
+      </p>
+    </div>
+
+    <!-- VERIFICATION INPUT CONSOLE -->
+    <form id="vf-form" class="status-card" style="margin-bottom:24px">
+      <label class="field-label" for="vf-code-inp"><span class="t-zh">输入 PML- 商业授权码或 4K 凭证码（支持 ?code= 自动回填）</span><span class="t-en">ENTER PML- LICENSE OR VOUCHER CODE (?code= AUTO-FILL SUPPORTED)</span></label>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <input id="vf-code-inp" class="field mono" style="flex:1;min-width:240px;font-size:1rem;letter-spacing:.03em" type="text" required placeholder="PML-LIC-XXXX-XXXX / PML-CRD-XXXX-XXXX / PML-PRO-..."/>
+        <button type="submit" id="vf-submit-btn" class="btn btn-primary"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span class="t-zh">立即防伪核验</span><span class="t-en">Verify Now</span></button>
+      </div>
+      <div class="mono" style="font-size:.7rem;color:var(--muted)">
+        READ-ONLY · ZERO PII EXPOSED · ENDPOINT: GET https://api.physmatlab.com/v1/verify?code=PML-...
+      </div>
+    </form>
+
+    <!-- RESULT STATUS CARD -->
+    <div id="vf-result-card" class="status-card" style="display:none;margin-bottom:20px"></div>
+
+    <!-- RAW PROOF JSON -->
+    <pre id="vf-raw-pre" class="os-code" style="display:none;margin-bottom:28px;white-space:pre-wrap"></pre>
+
+    <!-- PREFIX SPEC & CLI AUDIT -->
+    <div class="hairline-grid-2" style="margin-top:28px">
+      <div class="hcell">
+        <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-file-check"/></svg><span>CODE PREFIX SPECIFICATION</span></span>
+        <h2 class="h3"><span class="t-zh">授权码前缀与权益对照</span><span class="t-en">License Prefix Reference</span></h2>
+        <div class="table-wrap">
+          <table class="data-tbl">
+            <thead><tr><th>Prefix</th><th><span class="t-zh">对应方案</span><span class="t-en">Product Tier</span></th><th><span class="t-zh">默认席位/额度</span><span class="t-en">Scope</span></th></tr></thead>
+            <tbody>
+              <tr><td class="mono" style="color:var(--gold-hi)">PML-LIC-</td><td>Studio Commercial License</td><td class="mono">≤5 Seats</td></tr>
+              <tr><td class="mono" style="color:var(--cyan)">PML-CRD-</td><td>True 4K PBR+SSS Pack / Monthly</td><td class="mono">20 / 60 Credits</td></tr>
+              <tr><td class="mono">PML-PRO-</td><td>RatchetGuard Pro + Remote MCP</td><td class="mono">Hosted /mcp</td></tr>
+              <tr><td class="mono">PML-PBK-</td><td>White-Box LLM Offline Repro Kit</td><td class="mono">Offline ZIP</td></tr>
+              <tr><td class="mono">PML-SPR-</td><td>1-Week Optimization Sprint ($1,500)</td><td class="mono">Fixed Scope</td></tr>
+              <tr><td class="mono">PML-AUD-</td><td>5-Day GPU Roofline Audit ($3,500)</td><td class="mono">Enterprise Audit</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="hcell">
+        <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-terminal"/></svg><span>CI / PROCUREMENT CLI AUDIT</span></span>
+        <h2 class="h3"><span class="t-zh">命令行自动化核验（零密钥只读）</span><span class="t-en">Automated CLI / CI Verification</span></h2>
+        <p style="margin:0;font-size:.84rem;color:var(--muted)">
+          <span class="t-zh">采购系统或 CI 流水线可直接调用公开只读接口，验证商业授权在当前时间点是否处于 <code class="mono">ACTIVE</code> 有效状态且未被退款吊销。</span>
+          <span class="t-en">Procurement or CI pipelines can call the public read-only endpoint directly to verify <code class="mono">valid: true</code> and <code class="mono">status: "ACTIVE"</code>.</span>
+        </p>
+        <pre id="vf-curl-cmd" class="os-code" style="white-space:pre-wrap">curl -s "https://api.physmatlab.com/v1/verify?code=PML-LIC-XXXX-XXXX"</pre>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+          <a class="btn btn-secondary btn-sm" href="portal.html"><span class="t-zh">前往订单与交付门户</span><span class="t-en">Customer Order Portal</span></a>
+          <a class="btn btn-ghost btn-sm" href="enterprise.html"><span class="t-zh">申请企业批量授权 / Invoice</span><span class="t-en">Enterprise Licensing</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="os-footer-slot"></div>
+</body>
+</html>

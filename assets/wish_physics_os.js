@@ -433,16 +433,116 @@
     var el = document.createElement("div"); el.className = "toast-item"; el.textContent = msg; host.appendChild(el);
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2600);
   }
-  function mountHeartbeatRail(el, n) {
-    if (!el) return; var cnt = n || 60, h = "";
-    for (var i = 0; i < cnt; i++) h += "<span class='hb-bar' title='Day -" + (cnt - i) + " · 99.98% Uptime'></span>";
-    el.innerHTML = h;
+  function setButtonState(btn, state, label) {
+    if (!btn) return;
+    if (!btn.getAttribute("data-orig-label")) btn.setAttribute("data-orig-label", btn.textContent || "");
+    if (state === "loading") {
+      btn.disabled = true;
+      if (label) btn.textContent = label;
+    } else if (state === "done") {
+      btn.disabled = false;
+      if (label) btn.textContent = label;
+    } else {
+      btn.disabled = false;
+      var orig = btn.getAttribute("data-orig-label");
+      if (orig) btn.textContent = orig;
+    }
+  }
+  function readHealthSamples() {
+    try {
+      var raw = sessionStorage.getItem("physmat_health_samples_v1");
+      if (raw) {
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr.slice(-24);
+      }
+    } catch (_) {}
+    return [];
+  }
+  function saveHealthSample(sample) {
+    var arr = readHealthSamples();
+    arr.push(sample);
+    var trimmed = arr.slice(-24);
+    try { sessionStorage.setItem("physmat_health_samples_v1", JSON.stringify(trimmed)); } catch (_) {}
+    return trimmed;
+  }
+  function mountLiveHealthProbe(el, opts) {
+    if (!el) return;
+    var cfg = opts || {};
+    var statusEl = cfg.statusEl || null;
+    var metaEl = cfg.metaEl || null;
+    var com = window.WishCommerceOS;
+    var apiBase = (com && com.API_BASE) || "https://api.physmatlab.com";
+
+    function paintBars(samples) {
+      if (!samples.length) {
+        el.innerHTML = "<span class='hb-bar is-pending' title='Probing " + apiBase + "/health...'></span>";
+        return;
+      }
+      var html = "";
+      for (var i = 0; i < samples.length; i++) {
+        var s = samples[i];
+        var cls = s.status === "online" ? "" : (s.status === "degraded" ? " is-degraded" : " is-offline");
+        var hPx = s.status === "offline" ? 12 : Math.max(14, Math.min(34, Math.round(34 - Math.min(s.latency_ms || 0, 1200) / 60)));
+        var tip = (s.checked_at_utc || "") + " · " + String(s.status || "unknown").toUpperCase() + " · " + (s.latency_ms || 0) + " ms";
+        html += "<span class='hb-bar" + cls + "' style='height:" + hPx + "px' title='" + tip.split("'").join("") + "'></span>";
+      }
+      el.innerHTML = html;
+    }
+
+    async function runProbe() {
+      if (statusEl) statusEl.innerHTML = "<span class='live-dot is-probing'></span> Probing " + apiBase + "/health…";
+      paintBars(readHealthSamples());
+      var res = null;
+      if (com && typeof com.fetchLiveHealth === "function") {
+        res = await com.fetchLiveHealth(5500);
+      } else {
+        var t0 = performance.now();
+        try {
+          var r = await fetch(apiBase + "/health", { cache: "no-store" });
+          var d = await r.json();
+          var ms = Math.max(1, Math.round(performance.now() - t0));
+          res = Object.assign({ ok: Boolean(r.ok && d && d.ok !== false), status: r.ok ? (ms > 1500 ? "degraded" : "online") : "degraded", latency_ms: ms, http_status: r.status, checked_at_utc: new Date().toISOString() }, d || {});
+        } catch (err) {
+          res = { ok: false, status: "offline", latency_ms: Math.max(1, Math.round(performance.now() - t0)), http_status: 0, error: String((err && err.message) || "network_error"), checked_at_utc: new Date().toISOString() };
+        }
+      }
+      var samples = saveHealthSample({
+        status: res.status || (res.ok ? "online" : "offline"),
+        latency_ms: res.latency_ms || 0,
+        http_status: res.http_status || 0,
+        checked_at_utc: res.checked_at_utc || new Date().toISOString()
+      });
+      paintBars(samples);
+      if (statusEl) {
+        if (res.ok && res.status === "online") {
+          statusEl.className = "pill pill-cyan";
+          statusEl.innerHTML = "<span class='live-dot'></span> API Online · " + res.latency_ms + " ms" + (res.version ? (" · v" + res.version) : "");
+        } else if (res.ok || res.status === "degraded") {
+          statusEl.className = "pill pill-gold";
+          statusEl.innerHTML = "<span class='live-dot is-degraded'></span> API Degraded · " + res.latency_ms + " ms";
+        } else {
+          statusEl.className = "pill pill-danger";
+          statusEl.innerHTML = "<span class='live-dot is-offline'></span> API Offline / Degraded (" + (res.error || "unreachable") + ")";
+        }
+      }
+      if (metaEl) {
+        metaEl.textContent = res.ok
+          ? ("GET " + apiBase + "/health -> HTTP " + (res.http_status || 200) + " · " + res.latency_ms + " ms · " + samples.length + " live sample(s) this session · protocol " + (res.protocol_version || res.version || "live"))
+          : ("GET " + apiBase + "/health -> OFFLINE / DEGRADED (" + (res.error || "unreachable") + ") · " + res.latency_ms + " ms · " + samples.length + " probe(s)");
+      }
+      return res;
+    }
+
+    runProbe();
+    return { reprobe: runProbe };
   }
 
   window.WishPhysicsOS = {
     mountThreeUniverse: mountThreeOpticalUniverse,
     mountThreeStack: mountThreeExplodedStack,
-    mountHeartbeatRail: mountHeartbeatRail,
+    mountHeartbeatRail: mountLiveHealthProbe,
+    mountLiveHealthProbe: mountLiveHealthProbe,
+    setButtonState: setButtonState,
     pushToast: pushToast,
     refreshTheme: function () { if (HERO_CTRL) HERO_CTRL.refreshTheme(); },
     getWasm: function () { return WASM; }
