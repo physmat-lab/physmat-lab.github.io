@@ -5,7 +5,7 @@
   var BRAND_SVG = "<svg viewBox='0 0 28 28' width='20' height='20' fill='none' aria-hidden='true'><path d='M14 2L25.5 14L14 26L2.5 14L14 2Z' stroke='currentColor' stroke-width='1.7'/><path d='M14 8L20 14L14 20L8 14L14 8Z' stroke='currentColor' stroke-width='1.2' opacity='0.55'/><circle cx='14' cy='14' r='2' fill='currentColor'/></svg>";
   function ic(name, cls) { return "<svg class='ic " + (cls || "") + "' aria-hidden='true'><use href='#ic-" + name + "'/></svg>"; }
   function bi(zh, en) { return "<span class='t-zh'>" + zh + "</span><span class='t-en'>" + en + "</span>"; }
-  var NAV = [{ id: "home", href: "index.html", zh: "概览", en: "Overview" }, { id: "studio", href: "studio.html", zh: "3D 工作台", en: "3D Studio" }, { id: "pricing", href: "pricing.html", zh: "商业方案", en: "Pricing" }, { id: "arena", href: "arena.html", zh: "协议与擂台", en: "Arena" }];
+  var NAV = [{ id: "home", href: "index.html", zh: "核心王牌", en: "Flagships" }, { id: "studio", href: "studio.html", zh: "3D 工坊 ($19)", en: "3D Studio" }, { id: "pricing", href: "pricing.html", zh: "商业授权与定制", en: "Pricing & B2B" }, { id: "arena", href: "arena.html", zh: "底座与 MCP", en: "Arena & MCP" }];
 
   function applyPrefs() {
     var t = localStorage.getItem("wish_theme_vnext") || "obsidian";
@@ -127,10 +127,10 @@
     mask.innerHTML = "<div class='cmdk-box'><div class='cmdk-head'>" + ic("search") + "<input id='cmdk-inp' placeholder='跳转 3D 工作台、4K 方案、MCP 沙盒…'/><button type='button' id='cmdk-x' class='icon-btn'>" + ic("x", "ic-sm") + "</button></div><div id='cmdk-list' class='cmdk-list'></div></div>";
     document.body.appendChild(mask);
     var ACTS = [
-      { l: "旗舰概览 · 全 3D 光学宇宙", h: "index.html", i: "sparkles" },
-      { l: "3D 物理材质实验室与 4K 导出", h: "studio.html", i: "orbit" },
-      { l: "7 款商业方案与 GPU 算力算盘", h: "pricing.html", i: "credit-card" },
-      { l: "8 基元正交工坊与 12 工具 MCP", h: "arena.html", i: "terminal" }
+      { l: "核心王牌 · 4D Analytic SSS × 4 模态物理数据", h: "index.html#sec-flagship", i: "gem" },
+      { l: "商业授权 ($149/$349) 与 B2B 定制 ($2,500+)", h: "pricing.html#sec-flagship", i: "credit-card" },
+      { l: "3D 物理材质工坊（$19 体验款 · 4K 导出）", h: "studio.html", i: "orbit" },
+      { l: "底座与 12 工具 MCP 沙盒", h: "arena.html", i: "terminal" }
     ];
     function render(q) {
       var box = document.getElementById("cmdk-list"); if (!box) return;
@@ -156,7 +156,7 @@
     if (nh) {
       var links = NAV.map(function (it) { return "<a class='nav-link" + (it.id === pid ? " is-active" : "") + "' href='" + it.href + "'>" + bi(it.zh, it.en) + "</a>"; }).join("");
       var isIv = document.documentElement.getAttribute("data-theme") === "ivory";
-      nh.innerHTML = "<header class='nav-bar'><div class='nav-inner'><a class='nav-brand' href='index.html'>" + BRAND_SVG + "<span>PhysMat Lab</span></a><nav class='nav-links'>" + links + "</nav><div class='nav-actions'><button type='button' id='os-cur-btn' class='icon-btn hide-xs'>CNY</button><button type='button' id='os-lang-btn' class='icon-btn hide-xs' title='中/EN'>" + ic("globe", "ic-sm") + "</button><button type='button' id='os-theme-btn' class='icon-btn' title='明暗主题'>" + ic(isIv ? "moon" : "sun", "ic-sm") + "</button><button type='button' id='os-cmdk-btn' class='icon-btn hide-xs' title='⌘K'>" + ic("command", "ic-sm") + "</button><button type='button' class='btn btn-primary btn-sm' data-open-checkout='render_pack_usd'>" + bi("获取 4K", "Get 4K") + "</button></div></div></header>";
+      nh.innerHTML = "<header class='nav-bar'><div class='nav-inner'><a class='nav-brand' href='index.html'>" + BRAND_SVG + "<span>PhysMat Lab</span></a><nav class='nav-links'>" + links + "</nav><div class='nav-actions'><button type='button' id='os-cur-btn' class='icon-btn hide-xs'>CNY</button><button type='button' id='os-lang-btn' class='icon-btn hide-xs' title='中/EN'>" + ic("globe", "ic-sm") + "</button><button type='button' id='os-theme-btn' class='icon-btn' title='明暗主题'>" + ic(isIv ? "moon" : "sun", "ic-sm") + "</button><button type='button' id='os-cmdk-btn' class='icon-btn hide-xs' title='⌘K'>" + ic("command", "ic-sm") + "</button><a class='btn btn-primary btn-sm' href='pricing.html#sec-flagship'>" + bi("方案与买断", "Buy / B2B") + "</a></div></div></header>";
       var tb = document.getElementById("os-theme-btn");
       if (tb) tb.addEventListener("click", function () {
         var next = document.documentElement.getAttribute("data-theme") === "ivory" ? "obsidian" : "ivory";
@@ -176,7 +176,7 @@
     }
     var ft = document.getElementById("os-footer-slot");
     if (ft) {
-      ft.innerHTML = "<footer class='site-footer'><div class='container'><div class='footer-grid'><div><div class='nav-brand'>" + BRAND_SVG + "<span>PhysMat Lab</span></div><p style='margin:12px 0 14px;font-size:.84rem;color:var(--muted);max-width:290px'>0 KB 查表物理光学、真 4K 跨引擎材质生产与 12 项对称 MCP 协议引擎。</p><div class='pill pill-cyan'><span class='live-dot'></span> Edge Online · api.physmatlab.com</div></div><div class='footer-col'><h4>产品</h4><a href='index.html'>旗舰概览</a><a href='studio.html'>3D 物理工作台</a><a href='pricing.html'>商业方案与算盘</a><a href='arena.html'>协议与擂台</a></div><div class='footer-col'><h4>开发者</h4><a href='arena.html#sec-mcp'>12 项对称 MCP</a><a href='arena.html#sec-verify'>PML 证书公开验真</a><a href='success.html'>已付款凭码激活</a><a href='https://github.com/physmat-lab' target='_blank' rel='noopener noreferrer'>GitHub 开源探针</a></div><div class='footer-col'><h4>联系</h4><a href='pricing.html#sec-nda'>企业授权与双向 NDA</a><a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a><a href='mailto:licensing@physmatlab.com'>licensing@physmatlab.com</a></div></div></div></footer>";
+      ft.innerHTML = "<footer class='site-footer'><div class='container'><div class='footer-grid'><div><div class='nav-brand'>" + BRAND_SVG + "<span>PhysMat Lab</span></div><p style='margin:12px 0 14px;font-size:.84rem;color:var(--muted);max-width:290px'>0 KB 查表 4D Analytic SSS 5 引擎商业套件 × 物理守恒 4 模态传感器合成数据。</p><div class='pill pill-cyan'><span class='live-dot'></span> Edge Online · api.physmatlab.com</div></div><div class='footer-col'><h4>核心商业线</h4><a href='index.html#sec-flagship'>4D Analytic SSS 商业套件</a><a href='index.html#sec-b2b-data'>4 模态物理 AI 数据</a><a href='studio.html'>$19 体验 · 3D 材质工坊</a><a href='pricing.html'>商业授权与 GPU 算盘</a></div><div class='footer-col'><h4>开放样本与协议</h4><a href='https://huggingface.co/datasets/fanmo2004222/physmat-4dsss-4modality-physics-v1' target='_blank' rel='noopener noreferrer'>HuggingFace 50K 标定集</a><a href='https://huggingface.co/spaces/fanmo2004222/physmat-sss-pbr-studio' target='_blank' rel='noopener noreferrer'>免费在线 Gradio 演示</a><a href='arena.html#sec-mcp'>12 项对称 MCP 沙盒</a><a href='success.html'>已付款凭码激活</a></div><div class='footer-col'><h4>商业联系</h4><a href='pricing.html#sec-nda'>商业授权单与双向 NDA</a><a href='mailto:licensing@physmatlab.com'>licensing@physmatlab.com</a><a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a><a href='https://github.com/physmat-lab' target='_blank' rel='noopener noreferrer'>GitHub 开源探针</a></div></div></div></footer>";
     }
     mountDrawer(); mountCmdK();
   }

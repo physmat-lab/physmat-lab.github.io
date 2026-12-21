@@ -163,6 +163,7 @@
   ];
 
   var CATALOG = (Array.isArray(SSOT.catalog) && SSOT.catalog.length) ? SSOT.catalog : FALLBACK_CATALOG;
+  var FLAGSHIP_OFFERS = Array.isArray(SSOT.flagship_offers) ? SSOT.flagship_offers : [];
 
   var FALLBACK_TOOLS = [
     { name: "resolve_wish_intent", desc: "Classify free text or dropped file into domain, white-box verifier & orthogonal DAG." },
@@ -652,14 +653,15 @@
 
   /* Live B2B Enterprise NDA & High-Ticket Audit Inquiry (POST /v1/enterprise/inquiry) */
   async function submitEnterpriseInquiry(payload) {
+    var p = payload || {};
     var r = await fetch(API_BASE + "/v1/enterprise/inquiry", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        work_email: payload.work_email,
-        company: payload.company,
-        target_engine: payload.target_engine || "Custom GPU / Shader / LLM",
-        use_case: payload.use_case
+        work_email: p.work_email || p.email || "",
+        company: p.company || "",
+        target_engine: p.target_engine || p.engine || "4D Analytic SSS / 4-Modality Physical AI Data",
+        use_case: p.use_case || ""
       })
     });
     return await r.json();
@@ -870,6 +872,7 @@
   window.WishCommerceOS = {
     API_BASE: API_BASE,
     CATALOG: CATALOG,
+    FLAGSHIP_OFFERS: FLAGSHIP_OFFERS,
     TOOLS: SYMMETRIC_TOOLS,
     GPU_SPECS: GPU_SPECS,
     wasm: {

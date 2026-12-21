@@ -44,6 +44,22 @@
       });
     });
 
+    /* Act I.5: Flagship Ace Plate Switchers & Click-to-Zoom Lightbox */
+    document.querySelectorAll("[data-ace-target]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var tid = btn.getAttribute("data-ace-target"), src = btn.getAttribute("data-ace-src");
+        var img = byId(tid); if (img && src) img.src = src;
+        var grp = btn.parentElement;
+        if (grp) grp.querySelectorAll("[data-ace-target]").forEach(function (x) { x.classList.toggle("is-on", x === btn); });
+      });
+    });
+    document.querySelectorAll("[data-zoom-el]").forEach(function (box) {
+      box.addEventListener("click", function () {
+        var img = byId(box.getAttribute("data-zoom-el"));
+        if (img && img.src) openLb(img.src);
+      });
+    });
+
     /* Act II: Full-Width 4K Cinema Reel Selector (Default: Imperial Jade Sanctuary 86 FPS) */
     var vids = (prim0 && prim0.videos) || [];
     var orderedVids = vids.slice();
@@ -79,20 +95,20 @@
     /* Act III: True Three.js 3D Physical 5-Channel Glass Stack */
     if (PHY && PHY.mountThreeStack) PHY.mountThreeStack(byId("three-stack-canvas"));
 
-    /* Act IV: Linear 1px Hairline 8-Primitive Grid */
-    var mg = byId("home-prim-grid");
-    if (mg) {
-      mg.innerHTML = MF.primitives.map(function (p) {
+    /* Compact Demoted 8-Primitive Strip (Links to arena.html without diluting flagship focus) */
+    var mc = byId("home-prim-compact");
+    if (mc) {
+      mc.innerHTML = MF.primitives.map(function (p) {
         var dest = p.domain === "3d-optics" ? "studio.html" : (p.domain === "compute-opt" ? "pricing.html#sec-roi" : "arena.html");
-        return "<a class='hcell' href='" + dest + "'><div style='display:flex;justify-content:space-between;align-items:center;color:var(--ink-2)'>" + ic(PRIM_ICONS[p.domain] || "box", "ic-lg") + "<span class='mono' style='font-size:.76rem;color:var(--gold-hi)'>" + esc(p.kpi_value) + "</span></div><div class='h3'>" + esc(p.title_zh) + "</div><p style='margin:0;font-size:.82rem;color:var(--muted)'>" + esc(p.tagline_zh.slice(0, 50)) + "…</p><div class='mono' style='margin-top:auto;font-size:.72rem;color:var(--ink-2);display:flex;align-items:center;gap:6px'><span>进入</span>" + ic("arrow-right", "ic-sm") + "</div></a>";
+        return "<a class='prim-chip' href='" + dest + "'>" + ic(PRIM_ICONS[p.domain] || "box", "ic-sm") + "<span>" + esc(p.title_zh) + "</span><span class='mono' style='color:var(--gold-hi)'>" + esc(p.kpi_value) + "</span></a>";
       }).join("");
     }
 
-    var topIds = ["render_pack_usd", "render_sub_monthly_usd", "indie_license_usd"];
+    var topIds = ["render_pack_usd", "indie_license_usd", "opt_sprint_usd"];
     function drawTop() {
       document.querySelectorAll("[data-cur-switch]").forEach(function (x) { x.classList.toggle("is-active", x.getAttribute("data-cur-switch") === COM.state.currency); });
       var cb = byId("os-cur-btn"); if (cb) cb.textContent = COM.state.currency;
-      renderSkuCells(byId("home-sku-grid"), topIds.map(function (id) { return COM.getSku(id); }), "render_pack_usd");
+      renderSkuCells(byId("home-sku-grid"), topIds.map(function (id) { return COM.getSku(id); }), "indie_license_usd");
     }
     drawTop();
     COM.subscribe(function () { drawTop(); });
@@ -173,7 +189,20 @@
     }
     document.querySelectorAll("[data-gpu]").forEach(function (b) { b.addEventListener("click", function () { gk = b.getAttribute("data-gpu"); document.querySelectorAll("[data-gpu]").forEach(function (x) { x.classList.toggle("is-active", x === b); }); calc(); }); });
     ["roi-c", "roi-u"].forEach(function (id) { var el = byId(id); if (el) el.addEventListener("input", calc); }); calc();
-    var form = byId("nda-form"); if (form) form.addEventListener("submit", function (e) { e.preventDefault(); if (COM.submitEnterpriseInquiry) COM.submitEnterpriseInquiry({ email: byId("nda-email").value, company: byId("nda-comp").value, engine: byId("nda-eng").value, use_case: byId("nda-case").value }).then(function () { if (PHY) PHY.pushToast("评估请求已提交，双向 NDA 已发送"); }); });
+    var planParam = new URLSearchParams(location.search).get("plan");
+    var engInp = byId("nda-eng");
+    if (engInp && planParam) {
+      if (planParam === "sss_4d_studio") engInp.value = "PhysMat 4D Analytic SSS Studio Pack ($149 Standard / $349 Pro)";
+      else if (planParam === "four_modality_b2b") engInp.value = "4-Modality Physical Sensor Synthetic Data Pipeline ($2,500+)";
+    }
+    document.querySelectorAll("[data-prefill-nda]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (engInp) engInp.value = btn.getAttribute("data-prefill-nda") || "";
+        var sec = byId("sec-nda"); if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth", block: "center" });
+        var em = byId("nda-email"); if (em) setTimeout(function () { em.focus(); }, 280);
+      });
+    });
+    var form = byId("nda-form"); if (form) form.addEventListener("submit", function (e) { e.preventDefault(); if (COM.submitEnterpriseInquiry) COM.submitEnterpriseInquiry({ work_email: byId("nda-email").value, company: byId("nda-comp").value, target_engine: byId("nda-eng").value, use_case: byId("nda-case").value }).then(function () { if (PHY) PHY.pushToast("需求已提交，商业 Invoice / 双向 NDA 将发送至您的工作邮箱"); }); });
   }
 
   function initArena(MF, COM, PHY) {

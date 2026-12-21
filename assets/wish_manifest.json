@@ -1,6 +1,6 @@
 {
   "schema": "WISHOS_CARTRIDGE_MANIFEST_V2",
-  "compiled_at_utc": "2026-12-21T07:59:15.806Z",
+  "compiled_at_utc": "2026-12-21T12:50:40.281Z",
   "primitives_count": 8,
   "orthogonal_recipes_count": 5,
   "total_videos": 5,
@@ -21,6 +21,75 @@
     },
     "refund_policy_days": 14,
     "protocol_version": "6.2.0",
+    "hero_positioning": {
+      "product_name": "PhysMat Lab",
+      "en_headline": "0 KB Analytic 4D SSS Shaders & Conservation-Exact 4-Modality Physical AI Data.",
+      "zh_headline": "0 KB 查表 4D Analytic SSS 商业套件 × 物理守恒 4 模态 AI 传感器数据",
+      "en_sub": "Two unmatched commercial pillars: (1) 5-Engine Zero-LUT 4D Analytic SSS Studio Pack ($149 Standard / $349 Pro — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass, 9.39x PBRT-v4); (2) Synchronized 4-Modality Physical Sensor Data (RGB + 8–14 um Planck LWIR + Beer-Lambert Chemical + Stokes Polarization, 6.29M px with 0 conservation violations, 50K free HuggingFace grid / $2,500+ custom B2B pipelines).",
+      "zh_sub": "两大全球稀缺高客单王牌：① 5 引擎零查表 4D Analytic SSS 商业套件（$149 Standard / $349 Pro，UE5.9 .uasset + Unity + Blender OSL + Vulkan + WebGL2，4K 55.9 FPS / 0.00 ms SSSS Pass / 9.39× PBRT-v4）；② 物理守恒 4 模态传感器合成数据（Visible RGB + 8–14 μm Planck LWIR + Beer-Lambert 化学 + Stokes 偏振，629 万像素 0 守恒违背，HuggingFace 50K 免费试 + $2,500+ 企业定制）。"
+    },
+    "flagship_offers": [
+      {
+        "id": "sss_4d_studio_standard",
+        "pillar": "ace_1_shader_pack",
+        "badge_zh": "王牌标品 · 独立/技术美术",
+        "badge_en": "FLAGSHIP 01 · STANDARD LICENSE",
+        "price_usd": 149,
+        "price_display": "$149",
+        "cn_price_display": "¥1,080",
+        "channel": "Fab.com (88% Share) / Superhive / Direct Invoice",
+        "en_title": "PhysMat 4D Analytic SSS Studio Pack — Standard ($149)",
+        "zh_title": "PhysMat 4D Analytic SSS 商业套件 · Standard 标准版 ($149)",
+        "en_desc": "0 KB LUT 5-engine shader source (UE5 HLSL, Unity URP/HDRP, Blender Cycles OSL, Vulkan GLSL, WebGL2), 10 native UE5.9 .uasset materials, 12 calibrated optical presets, 18 true 4K unbiased plates & 6 synchronized 4-modality previews.",
+        "zh_desc": "0 KB 查表 5 引擎零依赖源码（UE5.9 HLSL / Unity / Blender OSL / Vulkan / WebGL2）+ 10 个原生 UE5.9 .uasset 材质库 + 12 组光学预设 + 18 张 4K 无偏对照板 + 6 张 4 模态预览图。4K 55.9 FPS、0.00 ms SSSS Pass。",
+        "metrics": [
+          "0 KB LUT",
+          "0.00 ms SSSS Pass",
+          "55.9 FPS @ 4K",
+          "9.39× PBRT-v4"
+        ]
+      },
+      {
+        "id": "sss_4d_studio_pro",
+        "pillar": "ace_1_shader_pack",
+        "badge_zh": "王牌标品 · 工作室/VFX/AI 团队",
+        "badge_en": "FLAGSHIP 01 · PROFESSIONAL LICENSE",
+        "price_usd": 349,
+        "price_display": "$349",
+        "cn_price_display": "¥2,499",
+        "channel": "Fab.com (88% Share) / Direct Studio Invoice",
+        "en_title": "PhysMat 4D Analytic SSS Studio Pack — Professional ($349)",
+        "zh_title": "PhysMat 4D Analytic SSS 商业套件 · Professional 商业版 ($349)",
+        "en_desc": "Full studio commercial production rights for game studios, VFX pipelines, digital humans, automotive/jewelry lookdev, and robotics simulation teams. Includes official commercial invoice and priority shader integration support.",
+        "zh_desc": "面向商业游戏工作室、VFX 管线、数字人/珠宝/汽车 Lookdev 与仿真团队的商业生产授权，含完整 5 引擎源码、UE5.9 材质库、4K 基准板、正规税务 Invoice 与优先集成支持。",
+        "metrics": [
+          "Commercial Studio Rights",
+          "5-Engine Source",
+          "10 UE5.9 .uassets",
+          "18 True 4K Plates"
+        ]
+      },
+      {
+        "id": "four_modality_custom_pipeline",
+        "pillar": "ace_2_physical_ai_data",
+        "badge_zh": "王牌 B2B · 具身智能与世界模型",
+        "badge_en": "FLAGSHIP 02 · B2B CUSTOM PIPELINE",
+        "price_usd": 2500,
+        "price_display": "$2,500+",
+        "cn_price_display": "¥18,000 起",
+        "channel": "Mutual NDA / Enterprise Contract",
+        "en_title": "4-Modality Physical Sensor Synthetic Data Pipeline ($2,500+)",
+        "zh_title": "4 模态物理守恒合成数据定制管线 ($2,500+ 起)",
+        "en_desc": "Pixel-registered Visible RGB (4D-SSS) + 8–14 um Planck LWIR (256K–585K) + Beer-Lambert Chemical + Fresnel Stokes Polarization (0 passivity violations across 6.29M px), scaled to custom camera rigs, depth/normal/optical-flow, and million-frame Physical AI training.",
+        "zh_desc": "像素级严格配准的 Visible RGB + 8–14 μm Planck LWIR 热辐射 + Beer-Lambert 化学浓度 + Fresnel Stokes 偏振（629 万像素 0 守恒违背），免费试 HuggingFace 50K 标定样本，支持定制机位、深度/法线/光流与百万帧具身智能/世界模型数据交付。",
+        "metrics": [
+          "6.29M px 0 Violations",
+          "8–14 μm Planck LWIR",
+          "Stokes DoLP/AoLP",
+          "50K Free HF Grid"
+        ]
+      }
+    ],
     "catalog": [
       {
         "id": "render_pack_usd",
@@ -34,10 +103,10 @@
         "billingZh": "一次性买断 · 20 次真 4K",
         "billingEn": "One-time · 20 True 4K Exports",
         "credits": 20,
-        "titleZh": "$19 散包（国内 ¥99）· 真 4K 跨引擎材质生产包（20 次）",
-        "titleEn": "$19 Pack · True 4K Production PBR+SSS (20 Exports)",
-        "descZh": "无水印真 4096×4096 五通道 PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x 一键建球脚本。付款回跳 0 秒自动激活额度，免手贴码。",
-        "descEn": "Watermark-free 4096x4096 5-channel PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x auto-import script. Auto-unlocks instantly after checkout (no manual code pasting).",
+        "titleZh": "$19 低门槛体验款（国内 ¥99）· 真 4K 跨引擎材质导出包（20 次）",
+        "titleEn": "$19 Entry Pack · True 4K Cross-Engine PBR+SSS (20 Exports)",
+        "descZh": "低门槛体验 PhysMat 物理光学质量：20 次无水印真 4096×4096 五通道 PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x 一键建球脚本。付款回跳 0 秒自动充点。",
+        "descEn": "Low-friction way to test PhysMat optical quality in your own scene: 20 watermark-free 4096x4096 5-channel PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x auto-import script. Instant auto-unlock.",
         "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
         "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=render_pack"
       },
@@ -72,10 +141,10 @@
         "billingZh": "一次性永久买断 · ≤5 席位",
         "billingEn": "Perpetual License · Up to 5 Seats",
         "credits": 0,
-        "titleZh": "$199 工作室永久买断（≤5 席位）· 商用授权与 Blender 插件",
-        "titleEn": "$199 Studio Perpetual · ≤5 Seats Commercial License + Blender Add-on",
-        "descZh": "一次性买断 ≤5 席位商用生产权，包含 PhysMat-SSS、Blender 4.x 跨引擎 PBR/ORM/MaskMap 插件、在线防伪证书与正规税务 Invoice。",
-        "descEn": "Perpetual commercial production rights for PhysMat-SSS, Cross-Engine PBR/ORM/MaskMap Blender 4.x add-on, cryptographic compliance certificate & official tax invoice.",
+        "titleZh": "$199 工作室永久买断（≤5 席位）· 商用授权 + Blender 跨引擎插件",
+        "titleEn": "$199 Studio Perpetual · ≤5 Seats Commercial License + 4D SSS & Blender Add-on",
+        "descZh": "官网即刻秒结 ≤5 席位永久商用生产权，包含 PhysMat 4D SSS 授权、Blender 4.x 跨引擎 PBR/ORM/MaskMap 插件、在线防伪证书与正规税务 Invoice。",
+        "descEn": "Instant online perpetual commercial checkout (≤5 seats) with PhysMat 4D SSS rights, Cross-Engine PBR/ORM/MaskMap Blender 4.x add-on, cryptographic compliance certificate & official tax invoice.",
         "creemUrl": "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v",
         "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=indie_license"
       },
@@ -129,10 +198,10 @@
         "billingZh": "1 周固定范围 · 交付标准 PR",
         "billingEn": "1-Week Fixed Scope · Clean PRs",
         "credits": 0,
-        "titleZh": "$1,500 · 1 周固定范围 Shader / CUDA / 推理加速冲刺",
-        "titleEn": "$1,500 · 1-Week Fixed-Scope Kernel / Shader Optimization Sprint",
-        "descZh": "固定 1 周底层性能冲刺：直接交付干净标准 PR、回归测试与实测 GPU 屋顶线提速验证。",
-        "descEn": "1-week fixed-scope profiling & bottleneck elimination delivering clean PRs, regression tests, and empirical GPU roofline verification.",
+        "titleZh": "$1,500 · 1 周固定范围 Shader / 物理渲染 / GPU 屋顶线加速冲刺",
+        "titleEn": "$1,500 · 1-Week Fixed-Scope Shader / Physical AI / GPU Acceleration Sprint",
+        "descZh": "固定 1 周底层性能冲刺：支持 UE5/Unity 4D SSS 深度接入或 CUDA/推理瓶颈攻坚，直出干净标准 PR、回归测试与实测 GPU 屋顶线提速验证。",
+        "descEn": "1-week fixed-scope UE5/Unity/CUDA shader integration, custom 4D SSS tuning, or GPU kernel bottleneck elimination delivering clean PRs, regression tests, and empirical GPU roofline verification.",
         "creemUrl": "https://www.creem.io/product/prod_1fRBMJt97VctVZnbL7hR8D",
         "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=opt_sprint"
       },
@@ -148,10 +217,10 @@
         "billingZh": "5 天深度集群审计 · 100% 抵扣",
         "billingEn": "5-Day Fleet Audit · 100% Credited",
         "credits": 0,
-        "titleZh": "$3,500 · 5 天生产级 GPU 集群屋顶线与推理降本深度审计",
-        "titleEn": "$3,500 · 5-Day Production GPU Fleet Roofline & FinOps Audit",
-        "descZh": "全栈 Nsight/屋顶线体检、KV-Cache 与 FP8/INT4 量化降本路线图，瞄准 40%–60% 云算力浪费回收。",
-        "descEn": "Full-stack Nsight/roofline telemetry, KV-cache & FP8/INT4 quantization roadmap targeting 40-60% cloud GPU spend recovery (100% credited toward enterprise integration).",
+        "titleZh": "$3,500 · 5 天生产级 GPU 集群屋顶线与物理仿真降本深度审计",
+        "titleEn": "$3,500 · 5-Day Production GPU Fleet Roofline & Physical AI Pipeline Audit",
+        "descZh": "全栈 Nsight/屋顶线体检、多模态合成数据吞吐与 FP8/INT4 量化降本路线图，瞄准 40%–60% 云算力浪费回收（100% 抵扣后续定制签约）。",
+        "descEn": "Full-stack Nsight/roofline telemetry, synthetic data throughput & KV-cache/FP8 quantization roadmap targeting 40-60% cloud GPU spend recovery (100% credited toward enterprise integration).",
         "creemUrl": "https://www.creem.io/product/prod_6sZ3iR80OO0Kd3JeU3ZylI",
         "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=gpu_audit_5d"
       }
