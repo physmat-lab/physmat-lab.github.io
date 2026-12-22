@@ -5,6 +5,7 @@
 
 ## Core Public Storefront & Verification Routes
 - [Homepage & Flagship Commercial Aces](https://physmatlab.com/): Full overview of 4D Analytic SSS Studio Pack, 4-Modality Physical Sensor Data, and UE5.9 4K ProfileGPU telemetry.
+- [Zero-Login MCP & AI Coding Guardrails Hub](https://physmatlab.com/mcp.html): Dedicated developer landing page with 1-click Cursor/Claude Code MCP JSON config, live in-browser POST /mcp sandbox, PyPI CLIs, 4 WASM32 Apify Actors & $39/mo RatchetGuard Pro checkout.
 - [3D Optical Studio](https://physmatlab.com/studio.html): Zero-upload browser WebGL2 + WASM32 5-channel PBR+SSS material studio (free 1K preview / true 4K export).
 - [Commercial Pricing & GPU Roofline ROI](https://physmatlab.com/pricing.html): Complete 10-SKU commercial matrix, 15s 4K optical & 4-modality proof reel, Early Adopter Verification & GPU cluster waste calculator.
 - [Enterprise Custom Data, Studio Licensing & Mutual NDA](https://physmatlab.com/enterprise.html): $2,500+ custom 4-modality physical AI data pipelines, $3,500 5-day GPU roofline audits, corporate tax invoicing & 24h SLA ticketing.
@@ -25,7 +26,7 @@
 10. **$3,500 · 5-Day Production GPU Fleet Roofline & Physical AI Pipeline Audit** — $3,500 / 按方案签约 (5-Day Fleet Audit · 100% Credited) | Full-stack Nsight/roofline telemetry, synthetic data throughput & KV-cache/FP8 quantization roadmap targeting 40-60% cloud GPU spend recovery (100% credited toward enterprise integration). ([Checkout](https://physmatlab.com/enterprise.html))
 
 ## Free Open Physical AI Dataset (HuggingFace 50K Sample)
-- [physmat-4dsss-4modality-physics-v1](https://huggingface.co/datasets/physmat-lab/physmat-4dsss-4modality-physics-v1): Free open verification dataset containing 24 scenes (96 pixel-registered 4-modality frames: Visible RGB + 8–14 um Planck LWIR 256K–585K + Beer-Lambert Chemical + Fresnel Stokes Polarization) plus a 50,000-row 4D SSS calibration grid (0 conservation violations across 6.29M pixels, 0 NaN/Inf).
+- [physmat-4dsss-4modality-physics-v1](https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0): Free open verification dataset containing 24 scenes (96 pixel-registered 4-modality frames: Visible RGB + 8–14 um Planck LWIR 256K–585K + Beer-Lambert Chemical + Fresnel Stokes Polarization) plus a 50,000-row 4D SSS calibration grid (0 conservation violations across 6.29M pixels, 0 NaN/Inf).
 
 ## Remote MCP Endpoint & 13 Symmetric Tools
 - Streamable HTTP JSON-RPC 2.0 Endpoint: https://api.physmatlab.com/mcp

@@ -9,18 +9,38 @@
   var NAV = [
     { id: "home", href: "index.html", zh: "核心王牌", en: "Flagships" },
     { id: "studio", href: "studio.html", zh: "3D 工坊", en: "3D Studio" },
+    { id: "mcp", href: "mcp.html", zh: "MCP 护栏", en: "MCP & Guardrails" },
     { id: "pricing", href: "pricing.html", zh: "商业方案", en: "Pricing" },
     { id: "enterprise", href: "enterprise.html", zh: "企业定制", en: "Enterprise" },
     { id: "portal", href: "portal.html", zh: "订单门户", en: "Portal" },
-    { id: "verify", href: "verify.html", zh: "授权验真", en: "Verify" },
-    { id: "arena", href: "arena.html", zh: "底座与 MCP", en: "Arena" }
+    { id: "verify", href: "verify.html", zh: "授权验真", en: "Verify" }
   ];
+
+  function isEn() {
+    return document.documentElement.getAttribute("data-lang") !== "zh";
+  }
+
+  function syncLangInputs() {
+    var en = isEn();
+    document.querySelectorAll("[data-ph-en],[data-ph-zh]").forEach(function (el) {
+      var v = en ? (el.getAttribute("data-ph-en") || el.getAttribute("data-ph-zh")) : (el.getAttribute("data-ph-zh") || el.getAttribute("data-ph-en"));
+      if (v) el.setAttribute("placeholder", v);
+    });
+    document.querySelectorAll("option[data-en][data-zh]").forEach(function (opt) {
+      opt.textContent = en ? opt.getAttribute("data-en") : opt.getAttribute("data-zh");
+    });
+  }
 
   function applyPrefs() {
     var t = localStorage.getItem("wish_theme_vnext") || "obsidian";
     document.documentElement.setAttribute("data-theme", t === "ivory" ? "ivory" : "obsidian");
     var qL = new URLSearchParams(location.search).get("lang"), sL = localStorage.getItem("wish_lang_vnext");
-    document.documentElement.setAttribute("data-lang", (qL === "en" || qL === "zh") ? qL : ((sL === "en" || sL === "zh") ? sL : "zh"));
+    var navLang = ((navigator.language || (navigator.languages && navigator.languages[0]) || "") + "").toLowerCase();
+    var autoLang = navLang.indexOf("zh") === 0 ? "zh" : "en";
+    var finalLang = (qL === "en" || qL === "zh") ? qL : ((sL === "en" || sL === "zh") ? sL : autoLang);
+    document.documentElement.setAttribute("data-lang", finalLang);
+    document.documentElement.setAttribute("lang", finalLang === "zh" ? "zh-CN" : "en");
+    syncLangInputs();
   }
 
   function mountDrawer() {
@@ -31,73 +51,78 @@
     function stopPoll() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
     function close() { stopPoll(); mask.classList.remove("is-open"); panel.classList.remove("is-open"); }
     mask.addEventListener("click", close);
-    function copyTxt(v, btn) { if (navigator.clipboard && v) navigator.clipboard.writeText(v); if (btn) { var old = btn.textContent; btn.textContent = "已复制"; setTimeout(function () { btn.textContent = old; }, 1200); } }
+    var lastSkuId = "render_pack_usd";
+    function copyTxt(v, btn) { if (navigator.clipboard && v) navigator.clipboard.writeText(v); if (btn) { var old = btn.textContent; btn.textContent = isEn() ? "Copied" : "已复制"; setTimeout(function () { btn.textContent = old; }, 1200); } }
     function renderBody(skuId) {
       stopPoll(); activeQuote = null;
+      lastSkuId = skuId || lastSkuId || "render_pack_usd";
       var COM = window.WishCommerceOS; if (!COM) return;
-      var sku = COM.getSku(skuId || "render_pack_usd"), cur = COM.state.currency || "CNY";
+      var en = isEn();
+      var sku = COM.getSku(lastSkuId), cur = COM.state.currency || (en ? "USD" : "CNY");
       var w = COM.state.wallet || {};
-      var rawTitle = String(sku.titleZh || ""), sepIdx = rawTitle.indexOf("· ");
+      var rawTitle = String((en ? sku.titleEn : sku.titleZh) || sku.titleEn || sku.titleZh || ""), sepIdx = rawTitle.indexOf("· ");
       var cleanTitle = (sepIdx >= 0 && (rawTitle.indexOf("$") === 0 || rawTitle.indexOf("¥") === 0)) ? rawTitle.slice(sepIdx + 2).trim() : rawTitle;
+      var skuDesc = String((en ? sku.descEn : sku.descZh) || sku.descEn || sku.descZh || "");
       var rawUrl = cur === "USD" ? sku.creemUrl : sku.afdianUrl;
       var url = COM.decorateCheckoutUrl ? COM.decorateCheckoutUrl(rawUrl, { sku: sku.id, channel: cur }) : rawUrl;
-      var items = (sku.deliverablesZh || []).map(function (d) { return "<li>" + ic("check", "ic-sm") + "<span>" + d + "</span></li>"; }).join("");
+      var deliv = (en ? (sku.deliverablesEn || sku.deliverablesZh) : (sku.deliverablesZh || sku.deliverablesEn)) || [];
+      var items = deliv.map(function (d) { return "<li>" + ic("check", "ic-sm") + "<span>" + d + "</span></li>"; }).join("");
       var payBlock = cur === "USDC"
         ? ("<div id='dr-usdc-box' style='border:1px solid var(--hairline);padding:14px;display:flex;flex-direction:column;gap:10px;background:rgba(16,185,129,0.04)'>" +
-           "<div style='display:flex;justify-content:space-between;align-items:center'><span class='mono' style='font-size:.72rem;color:var(--cyan)'>BASE MAINNET · NATIVE USDC · 0 FEE</span><span class='mono' style='font-size:.68rem;color:var(--muted)'>实链 2s 自动发码</span></div>" +
-           "<input id='dr-usdc-email' class='field' type='email' placeholder='可选：收码备份邮箱 (name@domain.com)'/>" +
-           "<button type='button' id='dr-usdc-gen' class='btn btn-primary'>" + ic("wallet", "ic-sm") + "<span>生成 Base USDC 专属收款单</span></button>" +
+           "<div style='display:flex;justify-content:space-between;align-items:center'><span class='mono' style='font-size:.72rem;color:var(--cyan)'>BASE MAINNET · NATIVE USDC · 0 FEE</span><span class='mono' style='font-size:.68rem;color:var(--muted)'>" + (en ? "2s auto-unlock" : "实链 2s 自动发码") + "</span></div>" +
+           "<input id='dr-usdc-email' class='field' type='email' placeholder='" + (en ? "Optional receipt email (name@domain.com)" : "可选：收码备份邮箱 (name@domain.com)") + "'/>" +
+           "<button type='button' id='dr-usdc-gen' class='btn btn-primary'>" + ic("wallet", "ic-sm") + "<span>" + (en ? "Generate Base USDC Invoice" : "生成 Base USDC 专属收款单") + "</span></button>" +
            "<div id='dr-usdc-stage' style='display:none;flex-direction:column;gap:10px'></div></div>")
-        : ("<a class='btn btn-primary' data-checkout-link='1' data-checkout-sku='" + sku.id + "' data-checkout-currency='" + cur + "' href='" + url + "' target='_blank' rel='noopener noreferrer'>" + ic("credit-card", "ic-sm") + (cur === "USD" ? "前往 Creem 美元直结" : "前往爱发电极速开通") + ic("arrow-up-right", "ic-sm") + "</a>");
+        : ("<a class='btn btn-primary' data-checkout-link='1' data-checkout-sku='" + sku.id + "' data-checkout-currency='" + cur + "' href='" + url + "' target='_blank' rel='noopener noreferrer'>" + ic("credit-card", "ic-sm") + (cur === "USD" ? (en ? "Instant Checkout via Creem (USD)" : "前往 Creem 美元直结") : (en ? "Checkout via Afdian (CNY)" : "前往爱发电极速开通")) + ic("arrow-up-right", "ic-sm") + "</a>");
       panel.innerHTML =
-        "<div style='display:flex;justify-content:space-between;align-items:center'><span class='pill pill-gold'>" + ic("wallet", "ic-sm") + " 商业收银与 4K 钱包</span><button type='button' id='dr-x' class='icon-btn'>" + ic("x") + "</button></div>" +
-        "<div><h3 class='h3'>" + cleanTitle + "</h3><div class='sku-price' style='margin-top:8px'>" + COM.formatPrice(sku) + "</div><p style='margin:6px 0 0;font-size:.84rem;color:var(--muted)'>" + sku.descZh + "</p></div>" +
-        "<div class='seg'><button type='button' class='seg-btn" + (cur === "CNY" ? " is-active" : "") + "' data-dc='CNY'>CNY · 爱发电</button><button type='button' class='seg-btn" + (cur === "USD" ? " is-active" : "") + "' data-dc='USD'>USD · Creem</button><button type='button' class='seg-btn" + (cur === "USDC" ? " is-active" : "") + "' data-dc='USDC'>USDC · Base</button></div>" +
+        "<div style='display:flex;justify-content:space-between;align-items:center'><span class='pill pill-gold'>" + ic("wallet", "ic-sm") + (en ? " Instant Checkout &amp; License Wallet" : " 商业收银与 4K 钱包") + "</span><button type='button' id='dr-x' class='icon-btn'>" + ic("x") + "</button></div>" +
+        "<div><h3 class='h3'>" + cleanTitle + "</h3><div class='sku-price' style='margin-top:8px'>" + COM.formatPrice(sku) + "</div><p style='margin:6px 0 0;font-size:.84rem;color:var(--muted)'>" + skuDesc + "</p></div>" +
+        "<div class='seg'><button type='button' class='seg-btn" + (cur === "USD" ? " is-active" : "") + "' data-dc='USD'>USD · Creem</button><button type='button' class='seg-btn" + (cur === "CNY" ? " is-active" : "") + "' data-dc='CNY'>CNY · " + (en ? "Afdian" : "爱发电") + "</button><button type='button' class='seg-btn" + (cur === "USDC" ? " is-active" : "") + "' data-dc='USDC'>USDC · Base</button></div>" +
         "<ul class='sku-list'>" + items + "</ul>" +
         payBlock +
-        "<div style='border-top:1px solid var(--hairline);padding-top:16px;display:flex;flex-direction:column;gap:10px'><div class='mono' style='font-size:.72rem;color:var(--muted)'>已有授权码或 4K 额度码？</div>" +
-        "<div style='display:flex;gap:8px'><input id='dr-code' class='field mono' placeholder='输入 PML-CRD-… / PML-LIC-…'/><button type='button' id='dr-bind' class='btn btn-secondary btn-sm'>激活</button></div>" +
-        "<div id='dr-msg' class='mono' style='font-size:.74rem;color:var(--cyan)'>" + (w.code ? ("已激活：" + w.code + (w.remaining ? ("（余 " + w.remaining + " 点）") : "")) : "付款回跳或链上确认后 0 秒自动充点 · 14 天退款保障") + "</div></div>";
+        "<div style='border-top:1px solid var(--hairline);padding-top:16px;display:flex;flex-direction:column;gap:10px'><div class='mono' style='font-size:.72rem;color:var(--muted)'>" + (en ? "Already have a PML license or credit code?" : "已有授权码或 4K 额度码？") + "</div>" +
+        "<div style='display:flex;gap:8px'><input id='dr-code' class='field mono' placeholder='" + (en ? "Enter PML-CRD-… / PML-LIC-…" : "输入 PML-CRD-… / PML-LIC-…") + "'/><button type='button' id='dr-bind' class='btn btn-secondary btn-sm'>" + (en ? "Activate" : "激活") + "</button></div>" +
+        "<div id='dr-msg' class='mono' style='font-size:.74rem;color:var(--cyan)'>" + (w.code ? ((en ? "Active: " : "已激活：") + w.code + (w.remaining ? (en ? (" (" + w.remaining + " credits left)") : ("（余 " + w.remaining + " 点）")) : "")) : (en ? "Zero-delay fulfillment via Creem / Base USDC · 14-day refund guarantee" : "付款回跳或链上确认后 0 秒自动充点 · 14 天退款保障")) + "</div></div>";
       var xb = document.getElementById("dr-x"); if (xb) xb.addEventListener("click", close);
       panel.querySelectorAll("[data-dc]").forEach(function (b) { b.addEventListener("click", function () { COM.setCurrency(b.getAttribute("data-dc")); renderBody(sku.id); }); });
       var gb = document.getElementById("dr-usdc-gen");
       if (gb && COM.createUsdcQuote) gb.addEventListener("click", function () {
         var em = (document.getElementById("dr-usdc-email") || {}).value || "";
         var stg = document.getElementById("dr-usdc-stage");
-        gb.disabled = true; gb.textContent = "正在生成唯一防碰撞报价…";
+        gb.disabled = true; gb.textContent = en ? "Generating unique Base USDC quote…" : "正在生成唯一防碰撞报价…";
         COM.createUsdcQuote(sku.id, em).then(function (q) {
           gb.disabled = false;
           if (!q || !q.ok) {
-            gb.textContent = "重新生成 Base USDC 收款单";
-            if (stg) { stg.style.display = "flex"; stg.innerHTML = "<div class='mono' style='font-size:.74rem;color:var(--gold-hi)'>" + (q && q.error === "usdc_treasury_not_configured" ? "云端尚未绑定 Base USDC 收款地址，请先在 Cloudflare Worker 配置 USDC_TREASURY_ADDRESS，或改用 Creem / 爱发电。" : ("报价失败：" + ((q && q.error) || "network_error"))) + "</div>"; }
+            gb.textContent = en ? "Retry Base USDC Invoice" : "重新生成 Base USDC 收款单";
+            if (stg) { stg.style.display = "flex"; stg.innerHTML = "<div class='mono' style='font-size:.74rem;color:var(--gold-hi)'>" + (q && q.error === "usdc_treasury_not_configured" ? (en ? "USDC treasury address not bound yet. Please use Creem USD checkout." : "云端尚未绑定 Base USDC 收款地址，请先在 Cloudflare Worker 配置 USDC_TREASURY_ADDRESS，或改用 Creem / 爱发电。") : ((en ? "Quote failed: " : "报价失败：") + ((q && q.error) || "network_error"))) + "</div>"; }
             return;
           }
           activeQuote = q; gb.style.display = "none";
           if (!stg) return;
           stg.style.display = "flex";
           stg.innerHTML =
-            "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px'><div><div class='mono' style='font-size:.66rem;color:var(--muted)'>精确应付金额（含微差额防碰撞）</div><div class='mono' style='font-size:1.1rem;font-weight:700;color:var(--gold-hi)'>" + q.exact_amount_display + " USDC</div></div><button type='button' id='dr-cp-amt' class='btn btn-secondary btn-sm'>复制金额</button></div>" +
-            "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px'><div style='min-width:0;flex:1'><div class='mono' style='font-size:.66rem;color:var(--muted)'>Base 主网收款地址（仅转原生 USDC）</div><div class='mono' style='font-size:.72rem;word-break:break-all;color:var(--ink)'>" + q.treasury_address + "</div></div><button type='button' id='dr-cp-addr' class='btn btn-secondary btn-sm'>复制地址</button></div>" +
-            "<button type='button' id='dr-usdc-wallet' class='btn btn-primary btn-sm'>" + ic("sparkles", "ic-sm") + "<span>一键连浏览器钱包支付（Base 主网）</span></button>" +
-            "<div id='dr-usdc-stat' class='mono' style='font-size:.72rem;color:var(--cyan)'>自动监听 Base 链入账中（每 4 秒扫链，转账完成无需填哈希自动发码）…</div>" +
-            "<div style='display:flex;gap:6px'><input id='dr-usdc-tx' class='field mono' placeholder='或直接粘贴 Base 交易哈希 0x…'/><button type='button' id='dr-usdc-ver' class='btn btn-secondary btn-sm'>核销</button></div>";
+            "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px'><div><div class='mono' style='font-size:.66rem;color:var(--muted)'>" + (en ? "Exact amount due (collision-proof)" : "精确应付金额（含微差额防碰撞）") + "</div><div class='mono' style='font-size:1.1rem;font-weight:700;color:var(--gold-hi)'>" + q.exact_amount_display + " USDC</div></div><button type='button' id='dr-cp-amt' class='btn btn-secondary btn-sm'>" + (en ? "Copy" : "复制金额") + "</button></div>" +
+            "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px'><div style='min-width:0;flex:1'><div class='mono' style='font-size:.66rem;color:var(--muted)'>" + (en ? "Base Mainnet USDC Treasury Address" : "Base 主网收款地址（仅转原生 USDC）") + "</div><div class='mono' style='font-size:.72rem;word-break:break-all;color:var(--ink)'>" + q.treasury_address + "</div></div><button type='button' id='dr-cp-addr' class='btn btn-secondary btn-sm'>" + (en ? "Copy" : "复制地址") + "</button></div>" +
+            "<button type='button' id='dr-usdc-wallet' class='btn btn-primary btn-sm'>" + ic("sparkles", "ic-sm") + "<span>" + (en ? "Pay with Browser Wallet (Base Mainnet)" : "一键连浏览器钱包支付（Base 主网）") + "</span></button>" +
+            "<div id='dr-usdc-stat' class='mono' style='font-size:.72rem;color:var(--cyan)'>" + (en ? "Polling Base chain every 4s for automatic license issuance…" : "自动监听 Base 链入账中（每 4 秒扫链，转账完成无需填哈希自动发码）…") + "</div>" +
+            "<div style='display:flex;gap:6px'><input id='dr-usdc-tx' class='field mono' placeholder='" + (en ? "Or paste Base tx hash 0x…" : "或直接粘贴 Base 交易哈希 0x…") + "'/><button type='button' id='dr-usdc-ver' class='btn btn-secondary btn-sm'>" + (en ? "Verify" : "核销") + "</button></div>";
           function showPaid(res) {
             stopPoll();
             var st = document.getElementById("dr-usdc-stat");
-            if (st) st.innerHTML = "✅ 链上确认并已自动解锁：<strong>" + res.auth_code + "</strong>" + (res.basescan_url ? (" · <a style='color:var(--gold-hi)' target='_blank' rel='noopener noreferrer' href='" + res.basescan_url + "'>BaseScan</a>") : "");
+            if (st) st.innerHTML = (en ? "Confirmed &amp; unlocked: <strong>" : "✅ 链上确认并已自动解锁：<strong>") + res.auth_code + "</strong>" + (res.basescan_url ? (" · <a style='color:var(--gold-hi)' target='_blank' rel='noopener noreferrer' href='" + res.basescan_url + "'>BaseScan</a>") : "");
             var dm = document.getElementById("dr-msg");
-            if (dm) dm.textContent = "已激活：" + res.auth_code + (res.credits ? ("（余 " + res.credits.remaining + " 点）") : "");
+            if (dm) dm.textContent = (en ? "Active: " : "已激活：") + res.auth_code + (res.credits ? (en ? (" (" + res.credits.remaining + " credits)") : ("（余 " + res.credits.remaining + " 点）")) : "");
           }
           var cpa = document.getElementById("dr-cp-amt"); if (cpa) cpa.addEventListener("click", function () { copyTxt(q.exact_amount_display, cpa); });
           var cpd = document.getElementById("dr-cp-addr"); if (cpd) cpd.addEventListener("click", function () { copyTxt(q.treasury_address, cpd); });
           var wb = document.getElementById("dr-usdc-wallet");
           if (wb) wb.addEventListener("click", function () {
             var st = document.getElementById("dr-usdc-stat");
-            if (st) st.textContent = "正在唤起钱包并切换 Base 主网…";
+            if (st) st.textContent = en ? "Opening browser wallet on Base Mainnet…" : "正在唤起钱包并切换 Base 主网…";
             COM.payUsdcWithBrowserWallet(q).then(function (wr) {
-              if (!wr || !wr.ok) { if (st) st.textContent = "钱包支付未完成（" + ((wr && wr.error) || "canceled") + "），你仍可手动转精确金额，系统持续自动扫链"; return; }
+              if (!wr || !wr.ok) { if (st) st.textContent = (en ? "Wallet checkout canceled (" : "钱包支付未完成（") + ((wr && wr.error) || "canceled") + (en ? "). Manual USDC transfer is still monitored." : "），你仍可手动转精确金额，系统持续自动扫链"); return; }
               var txInp = document.getElementById("dr-usdc-tx"); if (txInp) txInp.value = wr.tx_hash;
-              if (st) st.textContent = "交易已广播（" + wr.tx_hash.slice(0, 12) + "…），等待 Base 2 秒出块自动核销…";
+              if (st) st.textContent = (en ? "Broadcasted (" : "交易已广播（") + wr.tx_hash.slice(0, 12) + (en ? "…), waiting for 2s Base block…" : "…），等待 Base 2 秒出块自动核销…");
               setTimeout(function () { COM.verifyUsdcTx(q.quote_token, wr.tx_hash, em).then(function (vr) { if (vr && vr.ok) showPaid(vr); }); }, 2500);
             });
           });
@@ -105,11 +130,11 @@
           if (vb) vb.addEventListener("click", function () {
             var tx = ((document.getElementById("dr-usdc-tx") || {}).value || "").trim();
             var st = document.getElementById("dr-usdc-stat");
-            if (!tx) { if (st) st.textContent = "请先粘贴 0x 开头的 Base 交易哈希"; return; }
-            if (st) st.textContent = "正在通过 Base RPC 实链核验…";
+            if (!tx) { if (st) st.textContent = en ? "Paste a 0x Base tx hash first." : "请先粘贴 0x 开头的 Base 交易哈希"; return; }
+            if (st) st.textContent = en ? "Verifying on Base RPC…" : "正在通过 Base RPC 实链核验…";
             COM.verifyUsdcTx(q.quote_token, tx, em).then(function (vr) {
               if (vr && vr.ok) showPaid(vr);
-              else if (st) st.textContent = (vr && vr.pending) ? "交易打包确认中，请 2 秒后再试…" : ("核验未通过：" + ((vr && vr.error) || "verify_failed"));
+              else if (st) st.textContent = (vr && vr.pending) ? (en ? "Block confirmation pending, retry in 2s…" : "交易打包确认中，请 2 秒后再试…") : ((en ? "Verification failed: " : "核验未通过：") + ((vr && vr.error) || "verify_failed"));
             });
           });
           pollTimer = setInterval(function () {
@@ -122,10 +147,11 @@
       });
       var bb = document.getElementById("dr-bind"); if (bb) bb.addEventListener("click", function () {
         var code = (document.getElementById("dr-code").value || "").trim(); if (!code || !COM.verifyCode) return;
-        COM.verifyCode(code).then(function (r) { var m = document.getElementById("dr-msg"); if (m) m.textContent = (r && r.ok) ? ("激活成功：余 " + ((r.data && r.data.credits && r.data.credits.remaining) || 0) + " 点") : "未查询到该凭证"; });
+        COM.verifyCode(code).then(function (r) { var m = document.getElementById("dr-msg"); if (m) m.textContent = (r && r.ok) ? ((en ? "Activated: " : "激活成功：余 ") + ((r.data && r.data.credits && r.data.credits.remaining) || 0) + (en ? " credits" : " 点")) : (en ? "Code not found" : "未查询到该凭证"); });
       });
     }
     window.WishOpenCheckout = function (id) { renderBody(id); mask.classList.add("is-open"); panel.classList.add("is-open"); };
+    window.addEventListener("wish-lang-change", function () { if (panel.classList.contains("is-open")) renderBody(lastSkuId); });
     document.addEventListener("click", function (e) {
       var t = e.target && e.target.closest ? e.target.closest("[data-open-checkout]") : null;
       if (t) { e.preventDefault(); window.WishOpenCheckout(t.getAttribute("data-open-checkout")); }
@@ -137,21 +163,26 @@
     mask.innerHTML = "<div class='cmdk-box'><div class='cmdk-head'>" + ic("search") + "<input id='cmdk-inp' placeholder='跳转 3D 工作台、4K 方案、MCP 沙盒…'/><button type='button' id='cmdk-x' class='icon-btn'>" + ic("x", "ic-sm") + "</button></div><div id='cmdk-list' class='cmdk-list'></div></div>";
     document.body.appendChild(mask);
     var ACTS = [
-      { l: "核心王牌 · 4D Analytic SSS × 4 模态物理数据", h: "index.html#sec-flagship", i: "gem" },
-      { l: "商业授权 ($149/$349) 与 GPU 屋顶线算盘", h: "pricing.html#sec-flagship", i: "credit-card" },
-      { l: "企业定制 · $2,500+ 4 模态数据 / $3,500 GPU 审计 / NDA", h: "enterprise.html", i: "building" },
-      { l: "客户订单与交付门户 · 4K 额度与 R2 签名下载", h: "portal.html", i: "download" },
-      { l: "授权码在线防伪核验 · PML 证书查验", h: "verify.html", i: "shield-check" },
-      { l: "3D 物理材质工坊（$19 体验款 · 4K 导出）", h: "studio.html", i: "orbit" },
-      { l: "底座与 12 工具 MCP 沙盒", h: "arena.html", i: "terminal" }
+      { lZh: "核心王牌 · 4D Analytic SSS × 4 模态物理数据", lEn: "Flagships · 4D Analytic SSS & 4-Modality Data", h: "index.html#sec-flagship", i: "gem" },
+      { lZh: "MCP 护栏 · AI 编程防假测试 / GPU 屋顶线 / Apify", lEn: "MCP & AI Coding Guardrails · Zero-Login Gateway", h: "mcp.html", i: "terminal" },
+      { lZh: "商业授权与 GPU 屋顶线算盘", lEn: "Pricing, Instant Studio Checkout & GPU ROI", h: "pricing.html#sec-flagship", i: "credit-card" },
+      { lZh: "企业定制 · $2,500+ 4 模态数据 / $3,500 GPU 审计 / NDA", lEn: "Enterprise · $2,500+ Data Pipeline / $3,500 GPU Audit", h: "enterprise.html", i: "building" },
+      { lZh: "客户订单与交付门户 · 4K 额度与 R2 签名下载", lEn: "Customer Order Portal · Signed R2 Downloads", h: "portal.html", i: "download" },
+      { lZh: "授权码在线防伪核验 · PML 证书查验", lEn: "Public License Verification · PML Certificates", h: "verify.html", i: "shield-check" },
+      { lZh: "3D 物理材质工坊（$19 体验款 · 4K 导出）", lEn: "3D Optical Studio ($19 Entry · 4K PBR+SSS)", h: "studio.html", i: "orbit" },
+      { lZh: "白盒擂台与底座沙盒", lEn: "White-Box Arena & Primitive Sandbox", h: "arena.html", i: "activity" }
     ];
     function render(q) {
       var box = document.getElementById("cmdk-list"); if (!box) return;
+      var en = isEn();
       var kw = (q || "").toLowerCase();
-      box.innerHTML = ACTS.filter(function (a) { return !kw || a.l.toLowerCase().indexOf(kw) >= 0; }).map(function (a, k) {
-        return "<button type='button' class='cmdk-item' data-ck='" + k + "'><span style='display:flex;align-items:center;gap:10px'>" + ic(a.i) + "<span>" + a.l + "</span></span>" + ic("arrow-right", "ic-sm") + "</button>";
+      var inpEl = document.getElementById("cmdk-inp");
+      if (inpEl) inpEl.placeholder = en ? "Jump to MCP Guardrails, 4D SSS Pricing, 3D Studio…" : "跳转 MCP 护栏、3D 工作台、商业方案…";
+      var filtered = ACTS.filter(function (a) { return !kw || (a.lEn + " " + a.lZh).toLowerCase().indexOf(kw) >= 0; });
+      box.innerHTML = filtered.map(function (a) {
+        return "<button type='button' class='cmdk-item' data-ck-href='" + a.h + "'><span style='display:flex;align-items:center;gap:10px'>" + ic(a.i) + "<span>" + (en ? a.lEn : a.lZh) + "</span></span>" + ic("arrow-right", "ic-sm") + "</button>";
       }).join("");
-      box.querySelectorAll("[data-ck]").forEach(function (b) { b.addEventListener("click", function () { location.href = ACTS[Number(b.getAttribute("data-ck"))].h; }); });
+      box.querySelectorAll("[data-ck-href]").forEach(function (b) { b.addEventListener("click", function () { location.href = b.getAttribute("data-ck-href"); }); });
     }
     function toggle() { if (mask.classList.toggle("is-open")) { render(""); var inp = document.getElementById("cmdk-inp"); if (inp) { inp.value = ""; inp.focus(); } } }
     mask.addEventListener("click", function (e) { if (e.target === mask) mask.classList.remove("is-open"); });
@@ -208,8 +239,8 @@
         "<a class='nav-brand' href='index.html'>" + BRAND_SVG + "<span>PhysMat Lab</span></a>" +
         "<nav class='nav-links' aria-label='Primary Navigation'>" + links + "</nav>" +
         "<div class='nav-actions'>" +
-        "<button type='button' id='os-cur-btn' class='icon-btn hide-xs'>CNY</button>" +
-        "<button type='button' id='os-lang-btn' class='icon-btn hide-xs' title='中/EN'>" + ic("globe", "ic-sm") + "</button>" +
+        "<button type='button' id='os-cur-btn' class='icon-btn hide-xs'>" + (isEn() ? "USD" : "CNY") + "</button>" +
+        "<button type='button' id='os-lang-btn' class='icon-btn hide-xs' title='Switch EN / 中文'>" + ic("globe", "ic-sm") + "<span id='os-lang-lbl'>" + (isEn() ? "EN" : "中") + "</span></button>" +
         "<button type='button' id='os-theme-btn' class='icon-btn' title='明暗主题'>" + ic(isIv ? "moon" : "sun", "ic-sm") + "</button>" +
         "<button type='button' id='os-cmdk-btn' class='icon-btn hide-xs' title='⌘K'>" + ic("command", "ic-sm") + "</button>" +
         "<button type='button' id='os-mob-btn' class='icon-btn nav-mobile-btn' aria-label='Menu'>" + ic("menu", "ic-sm") + "</button>" +
@@ -224,11 +255,22 @@
         if (window.WishPhysicsOS) window.WishPhysicsOS.refreshTheme();
       });
       var lb = document.getElementById("os-lang-btn");
-      if (lb) lb.addEventListener("click", function () { var n = document.documentElement.getAttribute("data-lang") === "zh" ? "en" : "zh"; document.documentElement.setAttribute("data-lang", n); localStorage.setItem("wish_lang_vnext", n); });
+      if (lb) lb.addEventListener("click", function () {
+        var n = document.documentElement.getAttribute("data-lang") === "zh" ? "en" : "zh";
+        document.documentElement.setAttribute("data-lang", n);
+        document.documentElement.setAttribute("lang", n === "zh" ? "zh-CN" : "en");
+        localStorage.setItem("wish_lang_vnext", n);
+        var lbl = document.getElementById("os-lang-lbl"); if (lbl) lbl.textContent = n === "zh" ? "中" : "EN";
+        if (window.WishCommerceOS && !localStorage.getItem("wish_currency_manual")) {
+          window.WishCommerceOS.setCurrency(n === "zh" ? "CNY" : "USD");
+        }
+        syncLangInputs();
+        window.dispatchEvent(new CustomEvent("wish-lang-change", { detail: { lang: n } }));
+      });
       var cb = document.getElementById("os-cur-btn");
       if (cb) {
         if (window.WishCommerceOS) cb.textContent = window.WishCommerceOS.state.currency;
-        cb.addEventListener("click", function () { if (!window.WishCommerceOS) return; var cur = window.WishCommerceOS.state.currency; var n = cur === "CNY" ? "USD" : (cur === "USD" ? "USDC" : "CNY"); window.WishCommerceOS.setCurrency(n); cb.textContent = n; });
+        cb.addEventListener("click", function () { if (!window.WishCommerceOS) return; var cur = window.WishCommerceOS.state.currency; var n = cur === "USD" ? "CNY" : (cur === "CNY" ? "USDC" : "USD"); try { localStorage.setItem("wish_currency_manual", "1"); } catch (_) {} window.WishCommerceOS.setCurrency(n); cb.textContent = n; });
       }
       var kb = document.getElementById("os-cmdk-btn");
       if (kb) kb.addEventListener("click", function () { if (window.WishToggleCmdK) window.WishToggleCmdK(); });
@@ -247,13 +289,13 @@
         "<a href='enterprise.html'>" + bi("企业定制 · 4 模态数据与 GPU 审计", "Enterprise · 4-Modality & GPU Audit") + "</a>" +
         "<a href='studio.html'>" + bi("$19 体验 · 3D 材质工坊", "$19 Entry · 3D Optical Studio") + "</a>" +
         "<a href='pricing.html'>" + bi("商业方案与 GPU 算盘", "Pricing & GPU Roofline ROI") + "</a></div>" +
-        "<div class='footer-col'><h4>" + bi("客户交付与核验", "Customer & Verification") + "</h4>" +
+        "<div class='footer-col'><h4>" + bi("客户交付与核验", "Customer & MCP") + "</h4>" +
+        "<a href='mcp.html'>" + bi("MCP 与 AI 编程护栏网关", "MCP & AI Coding Guardrails") + "</a>" +
         "<a href='portal.html'>" + bi("客户订单与交付门户 (Portal)", "Customer Order Portal") + "</a>" +
         "<a href='verify.html'>" + bi("授权码在线防伪核验 (Verify)", "License Verification") + "</a>" +
-        "<a href='success.html'>" + bi("付款回跳与凭码激活", "Instant Activation Center") + "</a>" +
-        "<a href='arena.html#sec-mcp'>" + bi("12 项对称 MCP 沙盒", "12-Tool Symmetric MCP Sandbox") + "</a></div>" +
+        "<a href='arena.html#sec-mcp'>" + bi("白盒擂台与协议沙盒", "White-Box Arena & Sandbox") + "</a></div>" +
         "<div class='footer-col'><h4>" + bi("开放样本与联系", "Open Data & Contact") + "</h4>" +
-        "<a href='https://huggingface.co/datasets/physmat-lab/physmat-4dsss-4modality-physics-v1' target='_blank' rel='noopener noreferrer'>" + bi("HuggingFace 50K 标定集", "HuggingFace 50K Dataset") + "</a>" +
+        "<a href='https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0' target='_blank' rel='noopener noreferrer'>" + bi("50K 四模态免费标定集 (GitHub)", "50K 4-Modality Dataset (Free)") + "</a>" +
         "<a href='https://github.com/physmat-lab' target='_blank' rel='noopener noreferrer'>" + bi("GitHub 官方组织 (physmat-lab)", "GitHub (physmat-lab)") + "</a>" +
         "<a href='mailto:licensing@physmatlab.com'>licensing@physmatlab.com</a>" +
         "<a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></div>" +

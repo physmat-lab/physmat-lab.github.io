@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>RatchetGuard MCP &amp; AI Coding Guardrails — Zero-Login Streamable HTTP MCP · PhysMat Lab</title>
+  <meta name="description" content="Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 13 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails &amp; 4 zero-browser WASM32 Apify Actors."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="canonical" href="https://physmatlab.com/mcp.html"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <script defer src="assets/wish_physics_os.js"></script>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+</head>
+<body data-page="mcp">
+<div id="os-nav-slot"></div>
+
+<main class="page-pad">
+  <section class="container section-tight">
+    <div style="max-width:860px;margin-bottom:32px">
+      <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-terminal"/></svg><span>STREAMABLE HTTP MCP (2025-03-26) · ZERO-LOGIN FREE TIER · WASM32 EDGE</span></div>
+      <h1 class="h2" style="font-size:clamp(2rem,4vw,3.1rem);line-height:1.08">
+        <span class="t-en">Stop AI Coding Agents from Faking Tests &amp; Burning Context.</span>
+        <span class="t-zh">拦截 AI 编程假测试、压缩 90% 报错堆栈与审计 GPU 浪费。</span>
+      </h1>
+      <p class="lead" style="margin-top:14px">
+        <span class="t-en">Connect Cursor, Claude Code, Windsurf, or GitHub Actions to <code class="mono" style="color:var(--cyan)">https://api.physmatlab.com/mcp</code> in 15 seconds. Free single-call diagnostics with zero login, backed by 1 KB stripped WebAssembly kernels.</span>
+        <span class="t-zh">15 秒将 Cursor、Claude Code、Windsurf 或 GitHub Actions 接入 <code class="mono" style="color:var(--cyan)">https://api.physmatlab.com/mcp</code>。单次调用免登录免费，底层由 1 KB 无依赖 WebAssembly 确定性核驱动。</span>
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+        <button type="button" id="mcp-copy-url" class="btn btn-primary"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy MCP Endpoint</span><span class="t-zh">复制 MCP 端点</span></button>
+        <button type="button" class="btn btn-secondary" data-open-checkout="ratchet_pro_monthly_usd"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-credit-card"/></svg><span class="t-en">Upgrade Pro ($39/mo · Creem / USDC)</span><span class="t-zh">开通 Pro ($39/月 · Creem / 爱发电)</span></button>
+        <a class="btn btn-ghost" href="#mcp-live-try"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-play"/></svg><span class="t-en">Run Live Tool Below</span><span class="t-zh">免登录在线试跑</span></a>
+        <a class="btn btn-ghost" href="https://github.com/physmat-lab/code-ratchet" target="_blank" rel="noopener noreferrer"><svg class="ic ic-sm" aria-hidden="true"><use href="#brand-github"/></svg><span>code-ratchet (MIT)</span></a>
+      </div>
+    </div>
+
+    <div class="kpi-strip" style="margin-bottom:40px">
+      <div class="kpi-cell"><strong>13 Tools</strong><span><span class="t-en">Streamable HTTP JSON-RPC 2.0</span><span class="t-zh">标准 Streamable HTTP 协议</span></span></div>
+      <div class="kpi-cell"><strong>~90%</strong><span><span class="t-en">Traceback Token Reduction</span><span class="t-zh">报错日志 Token 压缩率</span></span></div>
+      <div class="kpi-cell"><strong>0 Login</strong><span><span class="t-en">Free Single-Call Tier</span><span class="t-zh">单次诊断免注册直接调</span></span></div>
+      <div class="kpi-cell"><strong>$0.05</strong><span><span class="t-en">x402 Base USDC Micro-Calls</span><span class="t-zh">HTTP 402 按次微支付</span></span></div>
+    </div>
+
+    <!-- QUICK SETUP (#protocol anchor preserved for inbound links from wish.html#protocol) -->
+    <div id="protocol" class="hairline-grid-2" style="margin-bottom:40px">
+      <article class="hcell hcell-feat">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="pill pill-cyan">01 · CURSOR / CLAUDE CODE / WINDSURF</span>
+          <button type="button" id="mcp-copy-json" class="btn btn-secondary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy JSON</span><span class="t-zh">复制配置</span></button>
+        </div>
+        <h2 class="h3" style="font-size:1.25rem"><span class="t-en">Drop into <code class="mono">.mcp.json</code> (Zero API Key for Free Tier)</span><span class="t-zh">粘贴进 <code class="mono">.mcp.json</code>（免费档零密钥直连）</span></h2>
+        <pre id="mcp-cfg-pre" class="os-code" style="margin:0;white-space:pre-wrap">{
+  "mcpServers": {
+    "physmat-guardrails": {
+      "type": "streamable-http",
+      "url": "https://api.physmatlab.com/mcp"
+    }
+  }
+}</pre>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:4px">
+          <a href="https://api.physmatlab.com/.well-known/mcp.json" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">/.well-known/mcp.json</a>
+          <span>·</span>
+          <a href="https://api.physmatlab.com/openapi.json" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">/openapi.json</a>
+          <span>·</span>
+          <a href="https://api.physmatlab.com/.well-known/agent-card.json" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">/agent-card.json</a>
+        </div>
+      </article>
+
+      <article class="hcell">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="pill pill-gold">02 · LOCAL CLI &amp; GITHUB ACTIONS CI</span>
+          <span class="mono" style="font-size:.7rem;color:var(--muted)">PYPI · ZERO DEPS · MIT</span>
+        </div>
+        <h2 class="h3" style="font-size:1.25rem"><span class="t-en">Install Open-Source Probes or Add PR Gate</span><span class="t-zh">本地安装开源探针或接入 GitHub PR 门禁</span></h2>
+        <pre class="os-code" style="margin:0;white-space:pre-wrap"># 1. Block AI fake tests &amp; complexity blowups (PyPI)
+pip install code-ratchet
+code-ratchet check .
+
+# 2. Audit NVIDIA GPU memory bandwidth &amp; cloud waste
+pip install gpu-roofline-probe
+
+# 3. GitHub Actions CI Guardrail (Python + Solidity + Physics)
+- uses: physmat-lab/mirror-guardrail-action@v1.0.0</pre>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+          <a class="btn btn-secondary btn-sm" href="https://github.com/physmat-lab/mirror-guardrail-action" target="_blank" rel="noopener noreferrer"><span>mirror-guardrail-action</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/physmat-lab/gpu-roofline-probe" target="_blank" rel="noopener noreferrer"><span>gpu-roofline-probe</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
+        </div>
+      </article>
+    </div>
+
+    <!-- LIVE INTERACTIVE MCP SANDBOX -->
+    <section id="mcp-live-try" class="hcell" style="margin-bottom:44px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-play"/></svg><span>LIVE EDGE SANDBOX · POST HTTPS://API.PHYSMATLAB.COM/MCP</span></span>
+          <h2 class="h3" style="font-size:1.32rem"><span class="t-en">Test Real Production MCP Tools Right in Your Browser</span><span class="t-zh">在浏览器里直接实测线上生产级 MCP 工具</span></h2>
+        </div>
+        <div class="seg">
+          <button type="button" class="seg-btn is-active" data-preset="ratchet">audit_code_ratchet</button>
+          <button type="button" class="seg-btn" data-preset="traceback">compress_traceback</button>
+          <button type="button" class="seg-btn" data-preset="roofline">estimate_gpu_roofline</button>
+          <button type="button" class="seg-btn" data-preset="guardrail">verify_deliverable_guardrail</button>
+        </div>
+      </div>
+      <div class="hairline-grid-2" style="margin-top:12px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <label class="field-label" for="mcp-args-in"><span class="t-en">JSON-RPC TOOL ARGUMENTS</span><span class="t-zh">JSON-RPC 工具入参</span></label>
+          <textarea id="mcp-args-in" class="field mono" rows="10" style="font-size:.78rem"></textarea>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <button type="button" id="mcp-run-live" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-play"/></svg><span class="t-en">Execute Live POST /mcp</span><span class="t-zh">发送实时 POST /mcp</span></button>
+            <span id="mcp-run-meta" class="mono" style="font-size:.72rem;color:var(--muted)">Ready · Zero login required</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <label class="field-label"><span class="t-en">LIVE RESPONSE FROM API.PHYSMATLAB.COM</span><span class="t-zh">来自 API.PHYSMATLAB.COM 的真实返回</span></label>
+          <pre id="mcp-live-out" class="os-code" style="margin:0;min-height:228px;max-height:360px;overflow:auto;white-space:pre-wrap">Click "Execute Live POST /mcp" to invoke the live Cloudflare Edge MCP gateway.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 ZERO-BROWSER WASM32 APIFY ACTORS -->
+    <div style="margin-bottom:44px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px">
+        <div>
+          <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg><span>128 MB RAM · ZERO HEADLESS BROWSER · PAY PER EVENT</span></span>
+          <h2 class="h2" style="font-size:clamp(1.4rem,2.4vw,2rem)"><span class="t-en">4 Live WASM32 Apify MCP Actors &amp; RapidAPI Edge</span><span class="t-zh">4 款已上架 Apify 零浏览器 WASM32 Actor 与 RapidAPI</span></h2>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="https://fast-intel-edge.physmatlab.workers.dev/openapi.json" target="_blank" rel="noopener noreferrer"><span>Edge OpenAPI 3.1</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
+      </div>
+      <div class="hairline-grid-4">
+        <article class="hcell">
+          <span class="pill pill-gold">VERIFIER MCP</span>
+          <h3 class="h3" style="font-size:1.05rem">Mirror Guardrail Verifier</h3>
+          <p style="margin:0;font-size:.82rem;color:var(--muted)"><span class="t-en">Detects AI fake assertions, Solidity div-before-mul &amp; tx.origin hazards, cross-venue clause conflicts, and Stokes passivity violations in 128 MB RAM.</span><span class="t-zh">128 MB 内存极速审计 AI 假测试、Solidity 精度截断与数据物理守恒违背。</span></p>
+          <a class="btn btn-secondary btn-sm" style="margin-top:auto" href="https://console.apify.com/actors/UKANmDwsHANrvm0Yf" target="_blank" rel="noopener noreferrer"><span>Open on Apify</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
+        </article>
+        <article class="hcell">
+          <span class="pill pill-cyan">QUANT MCP</span>
+          <h3 class="h3" style="font-size:1.05rem">Polymarket × Deribit Odds</h3>
+          <p style="margin:0;font-size:.82rem;color:var(--muted)"><span class="t-en">Compares live Polymarket BTC/ETH contracts against Deribit options IV surfaces (European &amp; one-touch barriers) in &lt;2s.</span><span class="t-zh">2 秒内将 Polymarket 加密盘口与 Deribit 期权隐含波动率曲面实时对标。</span></p>
+          <a class="btn btn-secondary btn-sm" style="margin-top:auto" href="https://apify.com/grounded_nominee/polymarket-deribit-odds-mcp" target="_blank" rel="noopener noreferrer"><span>Open on Apify</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
+        </article>
+        <article class="hcell">
+          <span class="pill">LEAD INTEL MCP</span>
+          <h3 class="h3" style="font-size:1.05rem">Ultra-Fast Contact &amp; JSON-LD</h3>
+          <p style="margin:0;font-size:.82rem;color:var(--muted)"><span class="t-en">Single-pass O(N) byte scanner parses 500 KB HTML in &lt;6 ms to extract emails, social links, JSON-LD, and clean LLM Markdown.</span><span class="t-zh">零浏览器单遍字节扫描器，&lt;6 ms 解析 500 KB 网页提取邮箱、JSON-LD 与 Markdown。</span></p>
+          <a class="btn btn-secondary btn-sm" style="margin-top:auto" href="https://apify.com/grounded_nominee/ultra-fast-contact-intel" target="_blank" rel="noopener noreferrer"><span>Open on Apify</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
+        </article>
+        <article class="hcell">
+          <span class="pill">SEO + GEO MCP</span>
+          <h3 class="h3" style="font-size:1.05rem">Zero-Browser SEO &amp; GEO Audit</h3>
+          <p style="margin:0;font-size:.82rem;color:var(--muted)"><span class="t-en">Dual 0–100 Technical SEO &amp; AI Search / LLM-Readiness (GEO) batch auditor running at 20× lower memory cost than Playwright.</span><span class="t-zh">双维度 0–100 技术 SEO 与大模型检索友好度（GEO）批量体检核。</span></p>
+          <a class="btn btn-secondary btn-sm" style="margin-top:auto" href="https://apify.com/grounded_nominee/zero-browser-seo-llm-audit-mcp" target="_blank" rel="noopener noreferrer"><span>Open on Apify</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
+        </article>
+      </div>
+    </div>
+
+    <!-- DEVELOPER PRICING TIERS -->
+    <div class="hairline-grid-3">
+      <article class="hcell">
+        <span class="pill">FREE · ZERO LOGIN</span>
+        <h3 class="h3">Single-Call Diagnostics</h3>
+        <div class="sku-price">$0</div>
+        <p style="margin:0;font-size:.84rem;color:var(--muted)"><span class="t-en">Start auditing immediately with no account, no credit card, and full MIT local CLI packages on PyPI.</span><span class="t-zh">免登录零绑卡直接调用单次工具，配合 PyPI 全套 MIT 开源命令行工具。</span></p>
+        <ul class="sku-list">
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>All 13 MCP tools (single-file / single-log)</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>MIT PyPI CLIs (`code-ratchet`, `gpu-roofline-probe`)</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Public GitHub Action (`mirror-guardrail-action`)</span></li>
+        </ul>
+        <a class="btn btn-secondary" style="margin-top:auto" href="#protocol"><span class="t-en">Connect Free Now</span><span class="t-zh">立即免费接入</span></a>
+      </article>
+
+      <article class="hcell hcell-feat">
+        <span class="pill pill-gold">PRO · INSTANT UNLOCK</span>
+        <h3 class="h3">RatchetGuard Pro</h3>
+        <div class="sku-price">$39/mo <span style="font-size:.78rem;color:var(--muted);font-weight:400">(¥199/季)</span></div>
+        <p style="margin:0;font-size:.84rem;color:var(--muted)"><span class="t-en">Built for Cursor, Claude Code, and CI teams running batch audits and multi-file regression gates.</span><span class="t-zh">面向 Cursor / Claude Code 与 CI 团队：批量日志压缩、多文件假测试拦截与私有仓门禁。</span></p>
+        <ul class="sku-list">
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Unlimited hosted Streamable HTTP `/mcp` calls</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Batch 20-log traceback compression &amp; 25-file audit</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Bearer `PML-PRO` key issued in 0s (14-day refund)</span></li>
+        </ul>
+        <button type="button" class="btn btn-primary" style="margin-top:auto" data-open-checkout="ratchet_pro_monthly_usd"><span class="t-en">Unlock Pro ($39/mo)</span><span class="t-zh">立即开通 Pro ($39/月)</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+      </article>
+
+      <article class="hcell">
+        <span class="pill pill-cyan">AGENT PAY-PER-CALL · X402</span>
+        <h3 class="h3">Autonomous HTTP 402 &amp; Sprints</h3>
+        <div class="sku-price">$0.05 <span style="font-size:.78rem;color:var(--muted);font-weight:400">/ call · Base USDC</span></div>
+        <p style="margin:0;font-size:.84rem;color:var(--muted)"><span class="t-en">Let autonomous agents pay per batch call via HTTP 402 `x402` on Base Mainnet, or book a fixed-scope GPU/CI sprint.</span><span class="t-zh">支持自治代理通过 Base 主网 HTTP 402 `x402` 按次付费，或直接预定 1 周底层性能冲刺。</span></p>
+        <ul class="sku-list">
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>HTTP 402 `X-PAYMENT` Base Mainnet USDC rail</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>1-Week GPU / CI / Shader Sprint ($1,500)</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>5-Day GPU Fleet Roofline Audit ($3,500)</span></li>
+        </ul>
+        <button type="button" class="btn btn-secondary" style="margin-top:auto" data-open-checkout="opt_sprint_usd"><span class="t-en">Book 1-Week Sprint ($1,500)</span><span class="t-zh">预定 1 周加速冲刺 ($1,500)</span></button>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div id="os-footer-slot"></div>
+<script>
+(function () {
+  "use strict";
+  var PRESETS = {
+    ratchet: {
+      tool: "audit_code_ratchet",
+      args: {
+        filename: "tests/test_checkout.py",
+        code: "def test_payment_flow():\n    try:\n        charge_card(100)\n    except Exception:\n        pass\n    assert True\n"
+      }
+    },
+    traceback: {
+      tool: "compress_traceback",
+      args: {
+        log_text: "Traceback (most recent call last):\n  File \"/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1518, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/app/src/train_step.py\", line 84, in forward\n    loss = criterion(logits, targets)\nRuntimeError: CUDA out of memory. Tried to allocate 2.40 GiB\n"
+      }
+    },
+    roofline: {
+      tool: "estimate_gpu_roofline",
+      args: {
+        gpu_model: "h100-sxm",
+        num_gpus: 16,
+        measured_bw_util_pct: 22
+      }
+    },
+    guardrail: {
+      tool: "verify_deliverable_guardrail",
+      args: {
+        mode: "solidity_math_guard",
+        payload: "function calcFee(uint256 amt, uint256 bps) external pure returns (uint256) { return (amt / 10000) * bps; }"
+      }
+    }
+  };
+  var activeKey = "ratchet";
+  function loadPreset(k) {
+    activeKey = PRESETS[k] ? k : "ratchet";
+    var p = PRESETS[activeKey];
+    var ta = document.getElementById("mcp-args-in");
+    if (ta) ta.value = JSON.stringify(p.args, null, 2);
+    document.querySelectorAll("[data-preset]").forEach(function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-preset") === activeKey);
+    });
+  }
+  function toast(en, zh) {
+    var isEn = document.documentElement.getAttribute("data-lang") !== "zh";
+    if (window.WishPhysicsOS && window.WishPhysicsOS.pushToast) {
+      window.WishPhysicsOS.pushToast(isEn ? en : zh);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    loadPreset("ratchet");
+    document.querySelectorAll("[data-preset]").forEach(function (b) {
+      b.addEventListener("click", function () { loadPreset(b.getAttribute("data-preset")); });
+    });
+    var cpUrl = document.getElementById("mcp-copy-url");
+    if (cpUrl) cpUrl.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText("https://api.physmatlab.com/mcp");
+      toast("Copied https://api.physmatlab.com/mcp", "已复制 MCP 端点 https://api.physmatlab.com/mcp");
+    });
+    var cpJson = document.getElementById("mcp-copy-json");
+    if (cpJson) cpJson.addEventListener("click", function () {
+      var pre = document.getElementById("mcp-cfg-pre");
+      if (navigator.clipboard && pre) navigator.clipboard.writeText(pre.textContent || "");
+      toast("Copied .mcp.json snippet", "已复制 .mcp.json 接入配置");
+    });
+    var runBtn = document.getElementById("mcp-run-live");
+    if (runBtn) runBtn.addEventListener("click", function () {
+      var ta = document.getElementById("mcp-args-in");
+      var out = document.getElementById("mcp-live-out");
+      var meta = document.getElementById("mcp-run-meta");
+      var toolName = PRESETS[activeKey].tool;
+      var parsedArgs = {};
+      try { parsedArgs = JSON.parse((ta && ta.value) || "{}"); } catch (err) {
+        if (out) out.textContent = "Invalid JSON arguments: " + String(err);
+        return;
+      }
+      var t0 = performance.now();
+      runBtn.disabled = true;
+      if (meta) meta.textContent = "Calling POST https://api.physmatlab.com/mcp (" + toolName + ")…";
+      fetch("https://api.physmatlab.com/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: Date.now(), method: "tools/call", params: { name: toolName, arguments: parsedArgs } })
+      }).then(function (r) {
+        return r.text().then(function (txt) { return { status: r.status, text: txt }; });
+      }).then(function (res) {
+        var ms = Math.max(1, Math.round(performance.now() - t0));
+        if (meta) meta.textContent = "HTTP " + res.status + " · " + ms + " ms · " + toolName;
+        try {
+          if (out) out.textContent = JSON.stringify(JSON.parse(res.text), null, 2);
+        } catch (_) {
+          if (out) out.textContent = res.text;
+        }
+      }).catch(function (err) {
+        if (meta) meta.textContent = "Network error";
+        if (out) out.textContent = String(err);
+      }).finally(function () {
+        runBtn.disabled = false;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -79,14 +79,15 @@
     function setReel(idx) {
       if (!reelBox || !orderedVids.length) return;
       var v = orderedVids[idx % orderedVids.length];
-      reelBox.innerHTML = "<video id='cinema-vid' autoplay muted loop playsinline preload='metadata' poster='" + esc(v.poster) + "'><source src='" + esc(v.url) + "' type='video/mp4'/></video><div class='cinema-grad'></div><div class='cinema-caption'><span class='kicker'>" + ic("play", "ic-sm") + " REAL-TIME 4K PATH TRACING · 0 KB LUT</span><h3>" + esc(v.labelZh) + "</h3><p>" + esc(prim0.tagline_zh) + "</p></div>";
+      reelBox.innerHTML = "<video id='cinema-vid' autoplay muted loop playsinline preload='metadata' poster='" + esc(v.poster) + "'><source src='" + esc(v.url) + "' type='video/mp4'/></video><div class='cinema-grad'></div><div class='cinema-caption'><span class='kicker'>" + ic("play", "ic-sm") + " REAL-TIME 4K PATH TRACING · 0 KB LUT</span><h3>" + bi(v.labelZh || v.name, v.labelEn || v.name) + "</h3><p>" + bi(prim0.tagline_zh || "", prim0.tagline_en || prim0.tagline_zh || "") + "</p></div>";
       var vid = byId("cinema-vid"); if (vid && vid.play) { try { vid.play().catch(function () {}); } catch (_) {} }
       if (reelStrip) reelStrip.querySelectorAll(".reel-tab").forEach(function (b, k) { b.classList.toggle("is-on", k === idx); });
     }
     if (reelStrip && orderedVids.length) {
       reelStrip.innerHTML = orderedVids.map(function (v, idx) {
-        var shortName = stripLeadingDigits(v.labelZh || v.name).split(" · ")[0];
-        return "<button type='button' class='reel-tab" + (idx === 0 ? " is-on" : "") + "' data-ridx='" + idx + "'><span class='reel-tab-num'>0" + (idx + 1) + " / 4K</span><span class='reel-tab-name'>" + esc(shortName) + "</span></button>";
+        var shortNameZh = stripLeadingDigits(v.labelZh || v.name).split(" · ")[0];
+        var shortNameEn = stripLeadingDigits(v.labelEn || v.name).split(" · ")[0];
+        return "<button type='button' class='reel-tab" + (idx === 0 ? " is-on" : "") + "' data-ridx='" + idx + "'><span class='reel-tab-num'>0" + (idx + 1) + " / 4K</span><span class='reel-tab-name'>" + bi(shortNameZh, shortNameEn) + "</span></button>";
       }).join("");
       reelStrip.querySelectorAll("[data-ridx]").forEach(function (b) { b.addEventListener("click", function () { setReel(Number(b.getAttribute("data-ridx")) || 0); }); });
       setReel(0);
@@ -98,7 +99,7 @@
       var picks = ["plate_paris_hypercar.jpg", "plate_siggraph_dragon.jpg", "plate_dlss_showdown.jpg", "compare_cycles_monster.jpg"];
       var found = picks.map(function (fn) { return prim0.images.find(function (im) { return im.name === fn; }); }).filter(Boolean);
       pGrid.innerHTML = found.map(function (im) {
-        return "<div class='plate-tile' data-zoom='" + esc(im.url) + "'><div class='plate-img-box'><img src='" + esc(im.url) + "' alt='" + esc(im.labelZh) + "' loading='lazy'/></div><div class='plate-overlay'><div><div style='font-size:.88rem;font-weight:540;color:var(--ink)'>" + esc(im.labelZh) + "</div><div class='mono' style='font-size:.68rem;color:var(--muted);margin-top:2px'>SILICON VERIFIED · 点击原图放大</div></div>" + ic("maximize-2", "ic-sm") + "</div></div>";
+        return "<div class='plate-tile' data-zoom='" + esc(im.url) + "'><div class='plate-img-box'><img src='" + esc(im.url) + "' alt='" + esc(im.labelEn || im.labelZh) + "' loading='lazy'/></div><div class='plate-overlay'><div><div style='font-size:.88rem;font-weight:540;color:var(--ink)'>" + bi(im.labelZh, im.labelEn || im.labelZh) + "</div><div class='mono' style='font-size:.68rem;color:var(--muted);margin-top:2px'>" + bi("SILICON VERIFIED · 点击原图放大", "SILICON VERIFIED · CLICK TO ZOOM") + "</div></div>" + ic("maximize-2", "ic-sm") + "</div></div>";
       }).join("");
       pGrid.querySelectorAll("[data-zoom]").forEach(function (el) { el.addEventListener("click", function () { openLb(el.getAttribute("data-zoom")); }); });
     }
@@ -110,8 +111,8 @@
     var mc = byId("home-prim-compact");
     if (mc) {
       mc.innerHTML = MF.primitives.map(function (p) {
-        var dest = p.domain === "3d-optics" ? "studio.html" : (p.domain === "compute-opt" ? "pricing.html#sec-roi" : "arena.html");
-        return "<a class='prim-chip' href='" + dest + "'>" + ic(PRIM_ICONS[p.domain] || "box", "ic-sm") + "<span>" + esc(p.title_zh) + "</span><span class='mono' style='color:var(--gold-hi)'>" + esc(p.kpi_value) + "</span></a>";
+        var dest = p.domain === "3d-optics" ? "studio.html" : (p.domain === "dev-ops" ? "mcp.html" : (p.domain === "compute-opt" ? "pricing.html#sec-roi" : "arena.html"));
+        return "<a class='prim-chip' href='" + dest + "'>" + ic(PRIM_ICONS[p.domain] || "box", "ic-sm") + "<span>" + bi(p.title_zh, p.title_en || p.domain) + "</span><span class='mono' style='color:var(--gold-hi)'>" + esc(p.kpi_value) + "</span></a>";
       }).join("");
     }
 
@@ -127,7 +128,11 @@
       b.addEventListener("click", function () { COM.setCurrency(b.getAttribute("data-cur-switch")); });
     });
     var cp = byId("home-copy-mcp");
-    if (cp) cp.addEventListener("click", function () { if (navigator.clipboard) navigator.clipboard.writeText("https://api.physmatlab.com/mcp"); if (PHY) PHY.pushToast("已复制 MCP 端点：https://api.physmatlab.com/mcp"); });
+    if (cp) cp.addEventListener("click", function () {
+      var en = document.documentElement.getAttribute("data-lang") !== "zh";
+      if (navigator.clipboard) navigator.clipboard.writeText("https://api.physmatlab.com/mcp");
+      if (PHY) PHY.pushToast(en ? "Copied MCP endpoint: https://api.physmatlab.com/mcp" : "已复制 MCP 端点：https://api.physmatlab.com/mcp");
+    });
   }
 
   function initStudio(MF, COM, PHY, OPT) {
@@ -224,10 +229,11 @@
         target_engine: byId("nda-eng").value,
         use_case: byId("nda-case").value
       }).then(function (r) {
+        var en = document.documentElement.getAttribute("data-lang") !== "zh";
         if (r && r.ok) {
-          if (PHY) PHY.pushToast("需求已记录（工单 " + (r.inquiry_id || "ENT") + "），24h 内发回 Invoice / 双向 NDA");
+          if (PHY) PHY.pushToast(en ? ("Inquiry logged (Ticket " + (r.inquiry_id || "ENT") + "). Invoice / Mutual NDA within 24h.") : ("需求已记录（工单 " + (r.inquiry_id || "ENT") + "），24h 内发回 Invoice / 双向 NDA"));
         } else {
-          if (PHY) PHY.pushToast("提交失败：" + ((r && r.error) || "请改用 licensing@physmatlab.com"));
+          if (PHY) PHY.pushToast((en ? "Submission failed: " : "提交失败：") + ((r && r.error) || "licensing@physmatlab.com"));
         }
       });
     });
