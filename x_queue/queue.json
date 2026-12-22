@@ -2,7 +2,7 @@
   "items": [
     {
       "slug": "camp-01-aesthetic-compression",
-      "scheduled_date": "2026-12-22",
+      "scheduled_date": "2026-12-23",
       "tweets": [
         "Most image compression benchmarks chase average PSNR—and silently wreck compositional focus.\n\nWe built an MIT probe tracking two hard invariants:\n1) Strict 8-bit lossless (< 1/255 max error)\n2) Spatial saliency & focus retention\n\nPareto frontier ↓",
         "1/ Why L-inf (< 1/255 = 0.00392) matters more than average RMSE: a single blown-out rim highlight ruins a frame even when PSNR says 42 dB. Locking max_abs_err below 1 LSB guarantees visual indistinguishability on 8-bit displays.",
@@ -15,7 +15,7 @@
     },
     {
       "slug": "13-massive-activations-attention-sink",
-      "scheduled_date": "2026-12-23",
+      "scheduled_date": "2026-12-24",
       "tweets": [
         "[白盒解剖 #13] 13｜巨型激活与注意力汇点：L3 建桶与 L31 拆弹物理闭环\n\n在 Qwen2.5-3B 实测中，只要把观察位置切到整句话的第 0 个词（#0），无论开头是什么词（法国的首都是、张伟的首都是、糖果的首都是），全层模长图都会立刻出现两根远超其余所有层的擎天巨柱——L3 与 L31 双塔：\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
         "1/ 在 Qwen2.5-3B 实测中，只要把观察位置切到整句话的第 0 个词（#0），无论开头是什么词（法国的首都是、张伟的首都是、糖果的首都是），全层模长图都会立刻出现两根远超其余所有层的擎天巨柱——L3 与 L31 双塔：",
@@ -30,7 +30,7 @@
     },
     {
       "slug": "camp-03-code-ratchet-ai",
-      "scheduled_date": "2026-12-24",
+      "scheduled_date": "2026-12-25",
       "tweets": [
         "The sneakiest bug when shipping with AI coding agents is silent regression:\n- `assert True` / `assert 1 == 1` fake tests\n- `except: pass` hiding crashes\n- Circular imports\n- Quietly deleted tests\n\nSo I built `code-ratchet` (zero deps, pure Python AST) ↓",
         "1/ One command locks your clean baseline into `ratchet_hwm.json`:\n`code-ratchet . --init`\n\nEvery future PR or agent edit runs:\n`code-ratchet . --check`",
@@ -43,7 +43,7 @@
     },
     {
       "slug": "15-retrieval-heads-hydra-576-profiling",
-      "scheduled_date": "2026-12-25",
+      "scheduled_date": "2026-12-26",
       "tweets": [
         "[白盒解剖 #15] 15｜检索头、水螅备份效应与 576 头自动化体检谱系\n\n对比 Qwen2.5-3B 扫出的前 10 名榜单，两类专职头的核心主力高度重合：\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
         "1/ 对比 Qwen2.5-3B 扫出的前 10 名榜单，两类专职头的核心主力高度重合：",
@@ -58,7 +58,7 @@
     },
     {
       "slug": "camp-02-zero-lut-optics",
-      "scheduled_date": "2026-12-26",
+      "scheduled_date": "2026-12-27",
       "tweets": [
         "Real-time skin & rough-surface shading forces an ugly trade-off:\n- Multi-D LUT textures eating VRAM bandwidth\n- Or low-spp Monte Carlo swimming in noise\n\nWhat happens when you hit 0 KB LUT + <1/255 energy conservation on one laptop GPU? ↓",
         "1/ Classic single-scatter microfacet models lose up to ~69% energy at high roughness (the 'dark rough metal' bug). Proper multiple-scattering compensation keeps white-furnace energy near 99.6%+.",
@@ -71,7 +71,7 @@
     },
     {
       "slug": "07-gpu-vram-bandwidth-bf16",
-      "scheduled_date": "2026-12-27",
+      "scheduled_date": "2026-12-28",
       "tweets": [
         "[白盒解剖 #07] 07｜GPU 硬件、显存带宽与 BF16 浮点精度\n\n大模型每层核心计算都是大规模矩阵乘法，规则固定、几乎没有 if/else 分支依赖。\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
         "1/ 大模型每层核心计算都是大规模矩阵乘法，规则固定、几乎没有 if/else 分支依赖。",
@@ -86,7 +86,7 @@
     },
     {
       "slug": "camp-04-llm-brain-surgery",
-      "scheduled_date": "2026-12-28",
+      "scheduled_date": "2026-12-29",
       "tweets": [
         "Inside Qwen2.5-3B, Token #0 triggers a wild mechanism:\n- Layer 3: ONE neuron fires a `2713` norm beacon (87.4% of the layer)\n- Layers 4–30 dump idle Softmax weight onto it\n- Layer 31: two neurons fire an exact negative pulse to erase it ↓",
         "1/ Proof it's an exact cancellation: divide `||FFN|| / ||Residual||`. At L3 the ratio is ~1.0 (both numerator & denominator jump to ~2700). At L31 the residual collapses back to ~165, making L31 shoot up to ~19.9x!",
@@ -99,7 +99,7 @@
     },
     {
       "slug": "10-tug-of-war-knowledge-circuits",
-      "scheduled_date": "2026-12-29",
+      "scheduled_date": "2026-12-30",
       "tweets": [
         "[白盒解剖 #10] 10｜拔河仪、知识抽屉与深层电路实证（Qwen2.5-3B）\n\nAttention 与 FFN 并非各算各的，而是交替迭代 36 轮：第 1 层 Attention 只能拼装原始字面 → 第 1 层 FFN 混入第一波联想 → 第 2 层 Attention 搬运上一层刚加工出的新语义 → 第 2 层 FFN 匹配更深抽屉……\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
         "1/ Attention 与 FFN 并非各算各的，而是交替迭代 36 轮：第 1 层 Attention 只能拼装原始字面 → 第 1 层 FFN 混入第一波联想 → 第 2 层 Attention 搬运上一层刚加工出的新语义 → 第 2 层 FFN 匹配更深抽屉……",
@@ -114,7 +114,7 @@
     },
     {
       "slug": "11-decoding-phenomenology-hallucination",
-      "scheduled_date": "2026-12-30",
+      "scheduled_date": "2026-12-31",
       "tweets": [
         "[白盒解剖 #11] 11｜解码现象学：格式先验、分词盲区、幻觉链条与上下文拔河\n\n大模型内部没有叫“对话模式”的物理开关。日常聊天软件只是在喂进第 0 层前，由代码自动套上 Chat Template（对话模板）：\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
         "1/ 大模型内部没有叫“对话模式”的物理开关。日常聊天软件只是在喂进第 0 层前，由代码自动套上 Chat Template（对话模板）：",
@@ -129,7 +129,7 @@
     },
     {
       "slug": "12-polysemantic-drawers-entropy-brakes",
-      "scheduled_date": "2026-12-31",
+      "scheduled_date": "2027-01-01",
       "tweets": [
         "[白盒解剖 #12] 12｜FFN 多义抽屉、相对推力与顶层熵调节刹车片\n\n在 Qwen2.5-3B 中，每层 FFN 有 11,008 个神经元（抽屉），36 层合计仅约 40 万 个，却要压缩人类世界的成百上千万个概念。梯度下降被迫演化出多义性（Polysemanticity / Superposition，一屉多用）：把日常极少同时出现的不相关概念\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
         "1/ 在 Qwen2.5-3B 中，每层 FFN 有 11,008 个神经元（抽屉），36 层合计仅约 40 万 个，却要压缩人类世界的成百上千万个概念。梯度下降被迫演化出多义性（Polysemanticity / Superposition，一屉多用）：把日常极少同时出现的不相关概念挤进同一个抽屉共享空间，再靠上下文中其他抽屉的组合来消歧。学术界训练 SAE（稀疏自编码器） 的核心任务，就是把这种混装抽屉拆回几十万个更干净的单义特...",
@@ -144,7 +144,7 @@
     },
     {
       "slug": "14-head-surgery-nll-induction-matrix",
-      "scheduled_date": "2027-01-01",
+      "scheduled_date": "2027-01-02",
       "tweets": [
         "[白盒解剖 #14] 14｜多头外科手术、NLL 指标与两层归纳电路的矩阵原理\n\n36 × 16 手术矩阵：覆盖全模型 576 个独立查询头。Qwen2.5-3B 采用 GQA（16 Q 共用 2 KV，H0–H7 与 H8–H15 各共用 1 组 KV），左键切除（×）不是删 KV 缓存（那会误杀同组 8 头），而是精准清零该 Q 头写入残差流的那一路输出；\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
         "1/ 36 × 16 手术矩阵：覆盖全模型 576 个独立查询头。Qwen2.5-3B 采用 GQA（16 Q 共用 2 KV，H0–H7 与 H8–H15 各共用 1 组 KV），左键切除（×）不是删 KV 缓存（那会误杀同组 8 头），而是精准清零该 Q 头写入残差流的那一路输出；右键放大（×2）将该头写入向量乘 2，用于反向因果验证。",
@@ -159,7 +159,7 @@
     },
     {
       "slug": "05-autoregressive-kv-cache-probes",
-      "scheduled_date": "2027-01-02",
+      "scheduled_date": "2027-01-03",
       "tweets": [
         "[白盒解剖 #05] 05｜自回归推理、KV Cache 与白盒探针\n\n1. 领进门向量：每个词带着当前 1 × 4096 向量 X 进入本层。\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
         "1/ 1. 领进门向量：每个词带着当前 1 × 4096 向量 X 进入本层。",
@@ -174,7 +174,7 @@
     },
     {
       "slug": "06-moe-routing-engineering",
-      "scheduled_date": "2027-01-03",
+      "scheduled_date": "2027-01-04",
       "tweets": [
         "[白盒解剖 #06] 06｜MoE（混合专家）架构与工程选型\n\n传统稠密模型（Dense）的 FFN（如 14,336 个抽屉）每次算 1 个词全都要乘一遍，哪怕 99% 抽屉算出来是 0 也白白耗算力。Sparse MoE（如 Qwen3-MoE、DeepSeek-V3/R1） 把一个巨型 FFN 切分为比如 64 个或 128 个微型 F\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
         "1/ 传统稠密模型（Dense）的 FFN（如 14,336 个抽屉）每次算 1 个词全都要乘一遍，哪怕 99% 抽屉算出来是 0 也白白耗算力。Sparse MoE（如 Qwen3-MoE、DeepSeek-V3/R1） 把一个巨型 FFN 切分为比如 64 个或 128 个微型 FFN（专家 Expert）——每个专家内部仍是完整的 W_{gate}^{(e)}, W_{up}^{(e)}, W_{down}^{(e)} 三件套...",
@@ -189,7 +189,7 @@
     },
     {
       "slug": "09-residual-geometry-shannon-entropy",
-      "scheduled_date": "2027-01-04",
+      "scheduled_date": "2027-01-05",
       "tweets": [
         "[白盒解剖 #09] 09｜残差流几何、香农熵与白盒透视原理\n\n在单个位置上，输入词向量（Embedding）与中间层残差流的尺寸完全相同（都是 1 × 2048），但信息容量天壤之别——关键在于区分容器尺寸与状态自由度（信息熵）：\n\n用开源小模型实测拆开内部电路，下面是核心数据结论（附可视化图）↓",
         "1/ 在单个位置上，输入词向量（Embedding）与中间层残差流的尺寸完全相同（都是 1 × 2048），但信息容量天壤之别——关键在于区分容器尺寸与状态自由度（信息熵）：",
