@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN" data-lang="zh" data-theme="obsidian">
+<html lang="en" data-lang="en" data-theme="obsidian">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>白盒擂台与 12 工具 MCP 沙盒 · PhysMat Lab</title>
-  <meta name="description" content="8 大基元白盒裁判天梯、正交组合、12 项对称 MCP 沙盒与 PML 证书验真。"/>
+  <title>White-Box Arena &amp; 12-Tool MCP Sandbox · PhysMat Lab</title>
+  <meta name="description" content="8 verified physics and engineering primitives, live edge latency probe, 12-tool symmetric MCP sandbox &amp; PML license verifier."/>
   <meta name="theme-color" content="#000000"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/wasm/wish_physics3d.wasm" as="fetch" crossorigin="anonymous"/>
@@ -21,13 +21,13 @@
 <div id="os-nav-slot"></div>
 <main class="page-pad">
 <section class="container section-tight">
-  <div class="sec-head" style="margin-bottom:32px"><div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-activity"/></svg><span>OPEN WHITE-BOX ARENA × 12-TOOL MCP</span></div><h1 class="h2">白盒擂台、正交组合与 MCP 协议</h1></div>
+  <div class="sec-head" style="margin-bottom:32px"><div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-activity"/></svg><span>OPEN WHITE-BOX ARENA × 12-TOOL MCP</span></div><h1 class="h2"><span class="t-zh">白盒擂台、正交组合与 MCP 协议</span><span class="t-en">White-Box Arena &amp; Symmetric MCP Sandbox</span></h1></div>
   <div class="hairline-grid-2" style="margin-bottom:36px">
     <div class="hcell"><span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-layers"/></svg><span>PRIMITIVE A</span></span><select id="ar-a" class="field mono"></select></div>
     <div class="hcell"><span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-layers"/></svg><span>PRIMITIVE B</span></span><select id="ar-b" class="field mono"></select></div>
   </div>
   <div style="padding:18px 0;margin-bottom:28px;border-bottom:1px solid var(--hairline)"><div id="ar-ortho-t" class="h3"></div><div id="ar-ortho-v" class="mono" style="font-size:.76rem;color:var(--cyan);margin-top:4px"></div></div>
-  <div class="table-wrap" style="margin-bottom:36px"><table class="data-tbl"><thead><tr><th>#</th><th>领域</th><th>种子基元</th><th>公开裁判</th><th>基准分</th><th>提升</th></tr></thead><tbody id="ar-rows"></tbody></table></div>
+  <div class="table-wrap" style="margin-bottom:36px"><table class="data-tbl"><thead><tr><th>#</th><th><span class="t-zh">领域</span><span class="t-en">Domain</span></th><th><span class="t-zh">种子基元</span><span class="t-en">Primitive</span></th><th><span class="t-zh">公开裁判</span><span class="t-en">Verifier</span></th><th><span class="t-zh">基准分</span><span class="t-en">Score</span></th><th><span class="t-zh">提升</span><span class="t-en">Delta</span></th></tr></thead><tbody id="ar-rows"></tbody></table></div>
   <div style="margin-bottom:36px;padding:18px 20px;border:1px solid var(--hairline);background:var(--surface)">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -42,12 +42,12 @@
   <div class="hairline-grid-2">
     <div id="sec-mcp" class="hcell">
       <div style="display:flex;justify-content:space-between;align-items:center"><span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-terminal"/></svg><span>12-TOOL MCP SANDBOX</span></span><span class="mono" style="font-size:.72rem;color:var(--muted)">POST /mcp</span></div>
-      <div style="display:flex;gap:8px"><select id="ar-mcp-sel" class="field mono" style="flex:1"></select><button type="button" id="ar-mcp-run" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-play"/></svg><span>执行</span></button></div>
-      <pre id="ar-mcp-out" class="os-code" style="min-height:160px;white-space:pre-wrap">选择任意对称 MCP 工具并点击「执行」在线试跑。</pre>
+      <div style="display:flex;gap:8px"><select id="ar-mcp-sel" class="field mono" style="flex:1"></select><button type="button" id="ar-mcp-run" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-play"/></svg><span class="t-zh">执行</span><span class="t-en">Run</span></button></div>
+      <pre id="ar-mcp-out" class="os-code" style="min-height:160px;white-space:pre-wrap">Select any symmetric MCP tool and click Run to invoke POST /mcp live.</pre>
     </div>
     <div id="sec-verify" class="hcell">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span>CRYPTO LICENSE VERIFIER</span></span><a class="mono" style="font-size:.72rem;color:var(--gold-hi)" href="verify.html">独立防伪页 →</a></div>
-      <div style="display:flex;gap:8px"><input id="ar-ver-inp" class="field mono" style="flex:1" placeholder="输入 PML-CRD-… / PML-LIC-…"/><button type="button" id="ar-ver-btn" class="btn btn-secondary btn-sm">验真</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span>CRYPTO LICENSE VERIFIER</span></span><a class="mono" style="font-size:.72rem;color:var(--gold-hi)" href="verify.html"><span class="t-zh">独立防伪页 →</span><span class="t-en">Full Verifier →</span></a></div>
+      <div style="display:flex;gap:8px"><input id="ar-ver-inp" class="field mono" style="flex:1" placeholder="Enter PML-CRD-… / PML-LIC-…" data-ph-en="Enter PML-CRD-… / PML-LIC-…" data-ph-zh="输入 PML-CRD-… / PML-LIC-…"/><button type="button" id="ar-ver-btn" class="btn btn-secondary btn-sm"><span class="t-zh">验真</span><span class="t-en">Verify</span></button></div>
       <pre id="ar-ver-out" class="os-code" style="min-height:160px;white-space:pre-wrap">{ "endpoint": "GET https://api.physmatlab.com/v1/verify?code=PML-...", "status": "READY" }</pre>
     </div>
   </div>

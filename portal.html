@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN" data-lang="zh" data-theme="obsidian">
+<html lang="en" data-lang="en" data-theme="obsidian">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>客户订单与交付门户 · 4K 额度与 R2 签名下载 · PhysMat Lab</title>
-  <meta name="description" content="PhysMat Lab 客户自助门户：凭会话令牌或订单号 + 购买邮箱实时查询订单授权状态、4K 剩余额度、R2 一键签名下载与 14 天无忧退款指引。"/>
+  <title>Customer Order &amp; Delivery Portal — R2 Signed Downloads &amp; 4K Credits · PhysMat Lab</title>
+  <meta name="description" content="Self-serve PhysMat Lab portal: look up orders via Magic Token or Order ID + Email, check 4K credit balance, download signed R2 artifacts &amp; review 14-day refund eligibility."/>
   <meta name="theme-color" content="#000000"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
@@ -53,7 +53,7 @@
         <div id="pt-panel-order" class="form-grid-3-act">
           <div>
             <label class="field-label" for="pt-order-id"><span class="t-zh">订单号（Creem / 爱发电 / USDC）</span><span class="t-en">ORDER ID</span></label>
-            <input id="pt-order-id" class="field mono" type="text" required placeholder="例如 ord_... 或 2026..."/>
+            <input id="pt-order-id" class="field mono" type="text" required placeholder="e.g., ord_... or 2026..." data-ph-en="e.g., ord_... or 2026..." data-ph-zh="例如 ord_... 或 2026..."/>
           </div>
           <div>
             <label class="field-label" for="pt-email"><span class="t-zh">下单邮箱</span><span class="t-en">BUYER EMAIL</span></label>
@@ -67,7 +67,7 @@
         <div id="pt-panel-token" class="form-grid-2-act" style="display:none">
           <div>
             <label class="field-label" for="pt-token-inp"><span class="t-zh">邮件魔法令牌 (?token=...) 或 PML 授权码</span><span class="t-en">MAGIC SESSION TOKEN OR PML- CODE</span></label>
-            <input id="pt-token-inp" class="field mono" type="text" required placeholder="v1.xxx.xxx.xxx 或 PML-CRD-... / PML-LIC-..."/>
+            <input id="pt-token-inp" class="field mono" type="text" required placeholder="v1.xxx.xxx.xxx or PML-CRD-... / PML-LIC-..." data-ph-en="v1.xxx.xxx.xxx or PML-CRD-... / PML-LIC-..." data-ph-zh="v1.xxx.xxx.xxx 或 PML-CRD-... / PML-LIC-..."/>
           </div>
           <button type="submit" id="pt-btn-token" class="btn btn-primary"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-key-round"/></svg><span class="t-zh">解析会话与凭证</span><span class="t-en">Resolve Token</span></button>
         </div>

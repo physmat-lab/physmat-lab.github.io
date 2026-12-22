@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN" data-lang="zh" data-theme="obsidian">
+<html lang="en" data-lang="en" data-theme="obsidian">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>付款成功 · 0 秒自动激活与交付中心 · PhysMat WishEngine</title>
-  <meta name="description" content="Creem 付款回跳自动解锁 4K 额度与商业授权，支持国内爱发电 PML- 凭证码 3 秒实时核验激活。"/>
+  <title>Instant Activation &amp; Fulfillment Center · PhysMat Lab</title>
+  <meta name="description" content="Automatic Creem magic-token activation and instant PML- license / 4K credit voucher verification."/>
   <meta name="theme-color" content="#000000"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
@@ -36,14 +36,14 @@
         <div id="suc-wallet-box" style="margin-top:24px;padding:18px 20px;border-radius:16px;background:var(--bg-deep);border:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
           <div>
             <div class="mono" style="font-size:.7rem;color:var(--muted)">CURRENT ACTIVATION STATUS</div>
-            <div id="suc-status-val" style="font-size:1.08rem;font-weight:680;margin-top:4px;color:var(--ink)">等待核验凭证码或回跳令牌…</div>
+            <div id="suc-status-val" style="font-size:1.08rem;font-weight:680;margin-top:4px;color:var(--ink)"><span class="t-en">Waiting for magic session token or PML- license code…</span><span class="t-zh">等待核验凭证码或回跳令牌…</span></div>
           </div>
           <span id="suc-credits-pill" class="pill pill-gold">Credits: 0</span>
         </div>
 
         <!-- MANUAL CODE UNLOCK FORM -->
         <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
-          <input id="suc-code-inp" class="field mono" style="flex:1;min-width:220px" placeholder="输入 PML-CRD-… / PML-LIC-… / PML-PRO-… / PML-PBK-…"/>
+          <input id="suc-code-inp" class="field mono" style="flex:1;min-width:220px" placeholder="Paste PML-CRD-… / PML-LIC-… / PML-PRO-…" data-ph-en="Paste PML-CRD-… / PML-LIC-… / PML-PRO-…" data-ph-zh="输入 PML-CRD-… / PML-LIC-… / PML-PRO-… / PML-PBK-…"/>
           <button type="button" id="suc-verify-btn" class="btn btn-primary"><span class="t-zh">3 秒核验并解锁 →</span><span class="t-en">Verify &amp; Unlock →</span></button>
         </div>
 
