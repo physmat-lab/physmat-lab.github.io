@@ -6,54 +6,54 @@
     <atom:link href="https://physmatlab.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Official releases, 4D Analytic SSS benchmarks, 4-modality physics datasets, and zero-login MCP tools from PhysMat Lab.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 08:50:22 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 14:49:09 GMT</lastBuildDate>
     <item>
       <title>PhysMat 4D Analytic SSS Studio Pack &amp; 5-Channel WebGL2 Studio</title>
       <link>https://physmatlab.com/studio.html</link>
       <guid isPermaLink="false">https://physmatlab.com/studio.html#2026-12-23</guid>
-      <pubDate>Wed, 23 Dec 2026 08:50:22 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 14:49:09 GMT</pubDate>
       <description>0 KB LUT closed-form 4D Analytic SSS running at 55.9 FPS @ 4K in UE5.9 (0.00 ms SSSS pass, 9.39x PBRT-v4) with zero-upload browser studio.</description>
     </item>
     <item>
       <title>PhysMat Lab RatchetGuard &amp; Verification Streamable HTTP MCP</title>
       <link>https://physmatlab.com/mcp.html#protocol</link>
       <guid isPermaLink="false">https://physmatlab.com/mcp.html#2026-12-23</guid>
-      <pubDate>Wed, 23 Dec 2026 08:50:22 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 14:49:09 GMT</pubDate>
       <description>Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 13 deterministic verification, traceback compression, and GPU roofline tools.</description>
     </item>
     <item>
       <title>4-Modality Conservation-Verified Physical Sensor Synthetic Data</title>
       <link>https://physmatlab.com/enterprise.html</link>
       <guid isPermaLink="false">https://physmatlab.com/enterprise.html#2026-12-23</guid>
-      <pubDate>Wed, 23 Dec 2026 08:50:22 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 14:49:09 GMT</pubDate>
       <description>Pixel-registered Visible RGB + 8-14 um Planck LWIR + Beer-Lambert Chemical + Fresnel Stokes Polarization (0 violations across 6.29M px).</description>
     </item>
     <item>
       <title>Why We Replaced Headless Playwright with 1 KB WASM32 Kernels for MCP &amp; Apify Actors (128 MB RAM, &lt;6 ms HTML Parse)</title>
       <link>https://physmatlab.com/mcp.html</link>
       <guid isPermaLink="false">physmat:post-mcp-zero-browser-wasm-suite</guid>
-      <pubDate>Wed, 23 Dec 2026 08:50:22 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 14:49:09 GMT</pubDate>
       <description>Most MCP web-extraction and auditing tools spin up a full headless Chromium instance just to pull contact emails, JSON-LD blocks, SEO signals, or prediction-market probabilities. That burns 1–2 GB of RAM per container and adds 3–8 seconds of cold-start latency. We moved the scoring and parsing core into stripped WebAssembly (`wasm32`) kernels running inside 128 MB containers and Cloudflare Workers — zero headless bro</description>
     </item>
     <item>
       <title>Stopping AI Coding Agents from Faking Tests &amp; Auditing GPU Inference Waste: Open-Source PyPI + GitHub Action</title>
       <link>https://github.com/physmat-lab/mirror-guardrail-action</link>
       <guid isPermaLink="false">physmat:post-mirror-guardrail-action-gpu-roofline</guid>
-      <pubDate>Wed, 23 Dec 2026 08:50:22 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 14:49:09 GMT</pubDate>
       <description>When autonomous coding agents get stuck on a failing test, two silent failure modes show up repeatedly in real repos: (1) weakening assertions or swallowing exceptions (`except Exception: pass`) to turn CI green, and (2) shipping unprofiled inference loops that sit far below hardware roofline. We packaged our deterministic checks into lightweight open-source tools (zero heavy dependencies) and a CI GitHub Action: 1. </description>
     </item>
     <item>
       <title>Why Unit Tests with vm.prank Hide Missing ERC-20 Production Approvals — And How Deterministic CI Guardrails Catch Them</title>
       <link>https://github.com/physmat-lab/mirror-guardrail-action</link>
       <guid isPermaLink="false">physmat:evergreen-erc20-vm-prank-guardrail</guid>
-      <pubDate>Wed, 23 Dec 2026 08:50:22 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 14:49:09 GMT</pubDate>
       <description>Green Foundry suites can still fail catastrophically on mainnet when test harnesses rely on `vm.prank` paired with pre-funded fixtures or unlimited mock approvals. ### The Silent Failure Pattern In multi-contract routers, bridge adapters, and asset converters, an integration test often sets up state by approving a spender once in `setUp()` or impersonating a privileged holder via `vm.prank`. That shortcut hides three</description>
     </item>
     <item>
       <title>ERC-4626 Virtual Offset Pitfalls: Why Short-Circuiting supply == 0 Breaks Conservation Invariants</title>
       <link>https://physmatlab.com/mcp.html</link>
       <guid isPermaLink="false">physmat:evergreen-erc4626-virtual-offset-invariants</guid>
-      <pubDate>Wed, 23 Dec 2026 08:50:22 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 14:49:09 GMT</pubDate>
       <description>Adding virtual shares and virtual assets (`+ 1` and `+ 10 ** offset`) is the standard defense against ERC-4626 first-depositor inflation attacks. Yet a recurring implementation bug undermines the entire proof: short-circuiting `if (totalSupply == 0) return assets;` inside one conversion path while keeping virtual offsets in another. ### Why the Conservation Invariant Breaks When `convertToShares` or `previewDeposit` </description>
     </item>
   </channel>
