@@ -109,35 +109,55 @@
       var wallet = res.wallet || null;
       var primary = orders[0] || {};
       var pStatus = normalizeStatus(primary.status || (orders.length ? "ACTIVE" : "GUEST"));
-      var rem = wallet ? Number(wallet.remaining !== undefined ? wallet.remaining : (wallet.remaining_credits || 0)) : 0;
-      var tot = wallet ? Number(wallet.total !== undefined ? wallet.total : (wallet.total_credits || rem)) : 0;
+      var topCreditsRem = res.credits_remaining !== undefined ? Number(res.credits_remaining || 0) : 0;
+      var rem = wallet ? Number(wallet.remaining !== undefined ? wallet.remaining : (wallet.remaining_credits || 0)) : topCreditsRem;
+      var tot = wallet ? Number(wallet.total !== undefined ? wallet.total : (wallet.total_credits || rem)) : rem;
       var refundDays = Number(res.refund_policy_days || 14);
+
+      function formatOrderAmount(ord) {
+        if (ord.amount_display) return String(ord.amount_display);
+        var cents = Number(ord.amount_cents);
+        if (!isFinite(cents) || cents <= 0) return "";
+        var cur = String(ord.currency || "USD").toUpperCase();
+        var amt = (cents / 100).toFixed(2);
+        if (cur === "USD" || cur === "USDC") return "$" + amt + (cur === "USDC" ? " USDC" : "");
+        if (cur === "CNY" || cur === "RMB") return "¥" + amt;
+        return cur + " " + amt;
+      }
 
       if (byId("pt-kpi-count")) byId("pt-kpi-count").textContent = String(orders.length);
       if (byId("pt-kpi-status")) byId("pt-kpi-status").innerHTML = statusBadgeHtml(pStatus);
       if (byId("pt-kpi-credits")) byId("pt-kpi-credits").textContent = tot > 0 ? (rem + " / " + tot) : (rem > 0 ? String(rem) : "—");
       if (byId("pt-kpi-refund")) byId("pt-kpi-refund").textContent = refundDays + " Days";
 
-      if (refundMailLink && (primary.order_id || primary.auth_code)) {
-        var subj = "[PhysMat Lab Refund / Ticket] " + (primary.order_id || primary.auth_code);
+      var primaryRef = primary.order_id || primary.auth_code || primary.license_code || "";
+      if (refundMailLink && primaryRef) {
+        var subj = "[PhysMat Lab Refund / Ticket] " + primaryRef;
         refundMailLink.href = "mailto:hello@physmatlab.com?subject=" + encodeURIComponent(subj);
       }
 
       orderListHost.innerHTML = orders.map(function (ord) {
-        var slot = ord.product_slot || ord.product_tier || "render_pack";
+        var slot = ord.product_slot || ord.sku || ord.product_tier || "render_pack";
         var meta = COM.resolveSkuMeta ? COM.resolveSkuMeta(slot) : { titleZh: slot, titleEn: slot, seats: 1 };
-        var code = ord.auth_code || ord.code || ord.voucher_code || "";
+        var code = ord.auth_code || ord.license_code || ord.code || ord.voucher_code || "";
         var ordId = ord.order_id || code || "—";
         var st = normalizeStatus(ord.status || "ACTIVE");
         var cr = ord.credits || wallet;
-        var crLabel = cr && (cr.total || cr.remaining || cr.total_credits || cr.remaining_credits)
-          ? (Number(cr.remaining !== undefined ? cr.remaining : (cr.remaining_credits || 0)) + " / " + Number(cr.total !== undefined ? cr.total : (cr.total_credits || 0)))
-          : "—";
+        var crLabel = "—";
+        if (cr && (cr.total || cr.remaining || cr.total_credits || cr.remaining_credits)) {
+          crLabel = Number(cr.remaining !== undefined ? cr.remaining : (cr.remaining_credits || 0)) + " / " + Number(cr.total !== undefined ? cr.total : (cr.total_credits || 0));
+        } else if (ord.credits_remaining !== undefined && Number(ord.credits_remaining) > 0) {
+          crLabel = String(Number(ord.credits_remaining));
+        } else if ((slot === "render_pack" || slot === "render_pack_usd" || slot === "render_sub_monthly") && topCreditsRem > 0) {
+          crLabel = String(topCreditsRem);
+        }
+        var issuedAt = ord.issued_at_utc || ord.created_at_utc || ord.created_at || "";
+        var amtDisp = formatOrderAmount(ord);
         var dlUrl = ord.download_url || ord.r2_signed_url || "";
         var actionHtml = "";
         if (dlUrl) {
           actionHtml += "<a class='btn btn-primary btn-sm' href='" + esc(dlUrl) + "' target='_blank' rel='noopener noreferrer'>" + ic("download", "ic-sm") + "<span>" + bi("R2 一键签名下载 (.zip)", "R2 Signed Download (.zip)") + "</span></a>";
-        } else if (slot === "render_pack" || slot === "render_sub_monthly") {
+        } else if (slot === "render_pack" || slot === "render_pack_usd" || slot === "render_sub_monthly") {
           actionHtml += "<a class='btn btn-primary btn-sm' href='studio.html'>" + ic("orbit", "ic-sm") + "<span>" + bi("进入 3D 工坊直出真 4K", "Open 3D Studio (4K)") + "</span></a>";
         }
         if (code) {
@@ -151,9 +171,9 @@
           statusBadgeHtml(st) + "</div>" +
           "<div class='meta-kv-grid'>" +
           "<div class='meta-kv'><span class='meta-kv-k'>" + bi("授权码 / 凭证号", "LICENSE / VOUCHER CODE") + "</span><span class='meta-kv-v mono' style='color:var(--gold-hi)'>" + esc(code || "—") + "</span></div>" +
-          "<div class='meta-kv'><span class='meta-kv-k'>" + bi("签发时间", "ISSUED AT") + "</span><span class='meta-kv-v mono'>" + esc(fmtUtc(ord.issued_at_utc || ord.created_at_utc)) + "</span></div>" +
+          "<div class='meta-kv'><span class='meta-kv-k'>" + bi("签发时间", "ISSUED AT") + "</span><span class='meta-kv-v mono'>" + esc(fmtUtc(issuedAt)) + "</span></div>" +
           "<div class='meta-kv'><span class='meta-kv-k'>" + bi("4K 剩余额度", "4K CREDITS REMAINING") + "</span><span class='meta-kv-v mono' style='color:var(--cyan)'>" + esc(crLabel) + "</span></div>" +
-          "<div class='meta-kv'><span class='meta-kv-k'>" + bi("授权席位 / 金额", "SEATS / AMOUNT") + "</span><span class='meta-kv-v mono'>" + esc((ord.seats || meta.seats || 1) + " Seat(s)" + (ord.amount_display ? (" · " + ord.amount_display) : "")) + "</span></div>" +
+          "<div class='meta-kv'><span class='meta-kv-k'>" + bi("授权席位 / 金额", "SEATS / AMOUNT") + "</span><span class='meta-kv-v mono'>" + esc((ord.seats || meta.seats || 1) + " Seat(s)" + (amtDisp ? (" · " + amtDisp) : "")) + "</span></div>" +
           "</div>" +
           "<div style='display:flex;gap:10px;flex-wrap:wrap;margin-top:4px'>" + actionHtml + "</div>" +
           "</article>";

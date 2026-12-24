@@ -1,80 +1,20 @@
-<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>AI Coding Guardrails &amp; Remote MCP Server — PhysMat Lab</title><meta name='description' content='Block AI coding agents from faking tests and slash traceback token waste with PhysMat Lab MIT CLIs and Remote MCP Gateway.'/><link rel='canonical' href='https://physmatlab.com/dev/index.html'/><link rel='stylesheet' href='../style.css'/><meta name='theme-color' content='#08090D'/><link rel='manifest' href='../manifest.webmanifest'/><meta property='og:type' content='website'/><meta property='og:title' content='AI Coding Guardrails &amp; Remote MCP Server — WishEngine · PhysMat Lab'/><meta property='og:description' content='Block AI coding agents from faking tests and slash traceback token waste with PhysMat Lab MIT CLIs and Remote MCP Gateway.'/><meta property='og:url' content='https://physmatlab.com/dev/index.html'/><meta property='og:image' content='https://physmatlab.com/assets/og-wishengine.png'/><meta property='og:image:width' content='1200'/><meta property='og:image:height' content='630'/><meta name='twitter:card' content='summary_large_image'/><meta name='twitter:title' content='AI Coding Guardrails &amp; Remote MCP Server — WishEngine · PhysMat Lab'/><meta name='twitter:description' content='Block AI coding agents from faking tests and slash traceback token waste with PhysMat Lab MIT CLIs and Remote MCP Gateway.'/><meta name='twitter:image' content='https://physmatlab.com/assets/og-wishengine.png'/><script defer src='../enterprise_ui.js'></script><script>
-(function(){
-  var q = new URLSearchParams(location.search).get('lang');
-  var saved = localStorage.getItem('pml_lang');
-  var navLang = ((navigator.language || '') + '').toLowerCase();
-  var autoLang = navLang.indexOf('zh') === 0 ? 'zh' : 'en';
-  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : autoLang);
-  document.documentElement.setAttribute('data-lang', lang);
-  document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
-  window.togglePmlLang = function(){
-    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
-    document.documentElement.setAttribute('data-lang', cur);
-    document.documentElement.setAttribute('lang', cur === 'zh' ? 'zh-CN' : 'en');
-    localStorage.setItem('pml_lang', cur);
-    var btn = document.getElementById('lang-btn');
-    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
-  };
-  document.addEventListener('DOMContentLoaded', function(){
-    var btn = document.getElementById('lang-btn');
-    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
-  });
-})();
-</script><script>
-(function(){
-  var sp = new URLSearchParams(location.search);
-  var refHost = '';
-  try{ if(document.referrer) refHost = new URL(document.referrer).hostname || ''; }catch(e){}
-  var inferredSrc = (refHost && refHost !== location.hostname) ? ('ref_' + refHost) : 'direct';
-  var utm = {
-    utm_source: sp.get('utm_source') || sessionStorage.getItem('pml_utm_src') || inferredSrc,
-    utm_medium: sp.get('utm_medium') || sessionStorage.getItem('pml_utm_med') || '',
-    utm_campaign: sp.get('utm_campaign') || sessionStorage.getItem('pml_utm_camp') || ''
-  };
-  sessionStorage.setItem('pml_utm_src', utm.utm_source);
-  sessionStorage.setItem('pml_utm_med', utm.utm_medium);
-  sessionStorage.setItem('pml_utm_camp', utm.utm_campaign);
-  window.pmlGetUtm = function(){ return utm; };
-  window.pmlTrack = function(ev, meta){
-    if(location.hostname !== 'physmatlab.com') return;
-    var payload = JSON.stringify({
-      event: ev,
-      page: location.pathname,
-      utm_source: utm.utm_source,
-      utm_medium: utm.utm_medium,
-      utm_campaign: utm.utm_campaign,
-      meta: meta || {}
-    });
-    try{
-      if(ev === 'page_view' && navigator.sendBeacon){
-        var blob = new Blob([payload], {type: 'application/json'});
-        if(navigator.sendBeacon('https://api.physmatlab.com/v1/track', blob)) return;
-      }
-      fetch('https://api.physmatlab.com/v1/track', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: payload,
-        keepalive: true
-      }).catch(function(){});
-    }catch(e){}
-  };
-  if(location.hostname === 'physmatlab.com'){
-    var pvKey = 'pml_pv_' + location.pathname;
-    if(!sessionStorage.getItem(pvKey)){
-      sessionStorage.setItem(pvKey, '1');
-      window.pmlTrack('page_view', {
-        ref_host: refHost,
-        lang: document.documentElement.getAttribute('data-lang') || 'en',
-        vw: window.innerWidth || 0
-      });
-    }
-  }
-})();
-</script><script type='application/ld+json'>{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PhysMat RatchetGuard & Remote MCP Gateway", "applicationCategory": "DeveloperApplication", "operatingSystem": "Cross-Platform", "offers": {"@type": "Offer", "price": "39", "priceCurrency": "USD"}}</script><script defer src='../cinema_motion.js'></script></head><body><div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='../index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a></div><nav class='nav-links' aria-label='Primary'><a href='../portal.html' class='nav-link'><span class='i18n-en'>Studio</span><span class='i18n-zh'>工作室</span></a><a href='../benchmark.html' class='nav-link'><span class='i18n-en'>Benchmarks</span><span class='i18n-zh'>实测基准</span></a><a href='../enterprise.html' class='nav-link'><span class='i18n-en'>Licensing</span><span class='i18n-zh'>商业授权</span></a><a href='../wish.html' class='nav-link'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header><main class='wrap page-main'><section class='sub-hero'><span class='eyebrow'>AI ENGINEERING GUARDRAILS · HOSTED REMOTE MCP SERVER</span><h1>Stop AI Coding Agents from Faking Tests &amp; Burning Context Tokens</h1><p class='section-sub'>Zero-dependency Python AST monotonic ratchets (<code>code-ratchet</code>), ~90% traceback compression (<code>ai-err-slim</code>), and a 7×24 Cloudflare Remote MCP Gateway with x402 &amp; Creem Pro entitlements.</p><div class='hero-actions'><a class='btn-gold btn-magnetic' data-magnetic='true' href='https://www.creem.io/product/prod_13SJREJAhR1w0W10VQ8pOM' target='_blank' rel='noopener'>Upgrade RatchetGuard Pro ($39/mo) →</a><a class='btn-glass' href='#mcp-config'>Copy Cursor / Claude MCP Config ↓</a></div></section><section id='mcp-config' class='card featured'><h2>Drop-In Remote MCP Configuration (Streamable HTTP JSON-RPC 2.0)</h2><p>Discovery manifest: <code>https://api.physmatlab.com/.well-known/mcp.json</code> · Endpoint: <code>https://api.physmatlab.com/mcp</code></p><pre><code>{
-  "mcpServers": {
-    "physmat-lab": {
-      "url": "https://api.physmatlab.com/mcp",
-      "headers": { "Authorization": "Bearer PML-PRO-YOUR-KEY" }
-    }
-  }
-}</code></pre></section><section id='pricing' class='section-block'><h2>Transparent Developer &amp; Team Tiers</h2><div class='grid'><div class='card'><h3>$0 · MIT Open-Source CLI + Free MCP</h3><p>Single-file <code>code-ratchet</code>, single-log <code>compress_traceback</code>, and public-repo GitHub Action forever free.</p><div class='cta-row'><a href='https://github.com/physmat-lab/code-ratchet' target='_blank' rel='noopener'>GitHub CLI ↗</a></div></div><div class='card featured'><h3>$39/mo · RatchetGuard Pro + Remote MCP</h3><p>Unlimited batch traceback compression (up to 20 logs/call), multi-file strict AI fake-test auditing (25 files/call), private repo CI gates, and instant API key email.</p><div class='cta-row'><a href='https://www.creem.io/product/prod_13SJREJAhR1w0W10VQ8pOM' target='_blank' rel='noopener'>Subscribe Pro ($39/mo) →</a><a href='https://ifdian.net/a/physmatlab' target='_blank' rel='noopener'>国内爱发电 →</a></div></div><div class='card'><h3>$199 · Studio Perpetual (≤5 Seats)</h3><p>One-time commercial production license with verifiable cryptographic certificate and MoR tax invoice.</p><div class='cta-row'><a href='https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v' target='_blank' rel='noopener'>Buy Perpetual ($199) →</a></div></div></div></section><section class='section-block'><h2>Free Browser Dev Micro-Tools</h2><ul class='post-grid'><li><a href='../tools/cuda-oom-traceback-compressor.html'>Free CUDA OOM &amp; PyTorch Traceback Token Compressor →</a></li><li><a href='../tools/cpp-stl-template-error-slimmer.html'>Free C++ STL Template Error Slimmer for Cursor &amp; Claude Code →</a></li><li><a href='../tools/pytorch-stacktrace-token-reducer.html'>PyTorch Vendor Frame Stripper &amp; AI Context Token Saver →</a></li><li><a href='../tools/rust-borrow-checker-log-slimmer.html'>Rust Cargo &amp; Borrow Checker Log Compressor for AI Agents →</a></li><li><a href='../tools/nextjs-webpack-stack-compressor.html'>Next.js &amp; Node_Modules Stack Trace Compressor for AI Coding →</a></li><li><a href='../tools/github-actions-ci-log-slimmer.html'>GitHub Actions CI Log Compressor for Coding Agents →</a></li></ul></section><footer class='site-footer'>© 2026 PhysMat Lab · <a href='../index.html'>Home</a> · <a href='../dev/index.html'>Dev &amp; MCP</a> · <a href='../3d/index.html'>3D &amp; PBR</a> · <a href='../gpu/index.html'>GPU Audit</a> · <a href='../tools/index.html'>Free Tools</a> · <a href='../enterprise.html'>Enterprise NDA</a> · Contact: <a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Redirecting to PhysMat Lab MCP &amp; Developer Guardrails…</title>
+  <link rel="canonical" href="https://physmatlab.com/mcp.html"/>
+  <meta http-equiv="refresh" content="0;url=/mcp.html"/>
+  <script>
+    (function () {
+      var hash = window.location.hash || "";
+      var target = hash === "#pricing" ? "/pricing.html#sec-pricing" : ("/mcp.html" + (window.location.search || "") + hash);
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body style="background:#08090D;color:#F4F4F5;font-family:Segoe UI,system-ui,sans-serif;padding:40px">
+  <p>Redirecting to <a style="color:#5EEAD4" href="/mcp.html">PhysMat Lab MCP Guardrails Hub</a>…</p>
+</body>
+</html>

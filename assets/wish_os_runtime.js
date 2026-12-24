@@ -186,11 +186,16 @@
   }
 
   function initPricing(COM, PHY) {
-    var cat = "all";
+    var cat = "core";
     function draw() {
       document.querySelectorAll("[data-cur-switch]").forEach(function (x) { x.classList.toggle("is-active", x.getAttribute("data-cur-switch") === COM.state.currency); });
       var cb = byId("os-cur-btn"); if (cb) cb.textContent = COM.state.currency;
-      renderSkuCells(byId("pr-sku-grid"), COM.CATALOG.filter(function (s) { return cat === "all" || s.category === cat; }), "render_pack_usd");
+      var filtered = COM.CATALOG.filter(function (s) {
+        if (cat === "all") return true;
+        if (cat === "core") return s.category === "optics" || s.category === "enterprise";
+        return s.category === cat;
+      });
+      renderSkuCells(byId("pr-sku-grid"), filtered, "indie_license_usd");
     }
     draw();
     COM.subscribe(function () { draw(); });
@@ -210,7 +215,7 @@
     var planParam = new URLSearchParams(location.search).get("plan");
     var engInp = byId("nda-eng");
     if (engInp && planParam) {
-      if (planParam === "sss_4d_studio") engInp.value = "PhysMat 4D Analytic SSS Studio Pack ($149 Standard / $349 Pro)";
+      if (planParam === "sss_4d_studio") engInp.value = "PhysMat 4D Analytic SSS Studio Pack — Enterprise Unlimited Seats ($1,500+)";
       else if (planParam === "four_modality_b2b") engInp.value = "4-Modality Physical Sensor Synthetic Data Pipeline ($2,500+)";
     }
     document.querySelectorAll("[data-prefill-nda]").forEach(function (btn) {
