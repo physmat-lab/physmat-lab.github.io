@@ -1,7 +1,7 @@
 # PhysMat Lab — 0 KB LUT 4D Analytic SSS × 4-Modality Physical AI Data × MCP & GPU FinOps
 
 > 0 KB Analytic 4D SSS Shaders & Conservation-Exact 4-Modality Physical AI Data.
-> Two unmatched commercial pillars: (1) 5-Engine Zero-LUT 4D Analytic SSS Studio Pack ($149 Standard / $349 Pro — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass, 9.39x PBRT-v4); (2) Synchronized 4-Modality Physical Sensor Data (RGB + 8–14 um Planck LWIR + Beer-Lambert Chemical + Stokes Polarization, 6.29M px with 0 conservation violations, 50K free HuggingFace grid / $2,500+ custom B2B pipelines).
+> Two unmatched commercial pillars: (1) 5-Engine Zero-LUT 4D Analytic SSS Studio Pack ($199 Perpetual ≤5 Seats · instant 139 MB 5-engine ZIP — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass, 9.39x PBRT-v4); (2) Synchronized 4-Modality Physical Sensor Data (RGB + 8–14 um Planck LWIR + Beer-Lambert Chemical + Stokes Polarization, 6.29M px with 0 conservation violations, 50K free GitHub Release Parquet / $2,500+ custom B2B pipelines).
 
 ## Core Public Storefront & Verification Routes
 - [Homepage & Flagship Commercial Aces](https://physmatlab.com/): Full overview of 4D Analytic SSS Studio Pack, 4-Modality Physical Sensor Data, and UE5.9 4K ProfileGPU telemetry.
@@ -11,15 +11,16 @@
 - [Enterprise Custom Data, Studio Licensing & Mutual NDA](https://physmatlab.com/enterprise.html): $2,500+ custom 4-modality physical AI data pipelines, $3,500 5-day GPU roofline audits, corporate tax invoicing & 24h SLA ticketing.
 - [Customer Order & Delivery Portal](https://physmatlab.com/portal.html): Self-serve lookup by Order ID + Email or Magic Session Token for license recovery, 4K credit balance, and 7-day R2 signed downloads.
 - [Public Cryptographic License Verification](https://physmatlab.com/verify.html): Read-only public ledger check (`GET https://api.physmatlab.com/v1/verify?code=PML-...`) verifying authenticity, seats, and revocation status.
-- [White-Box Arena & 12-Tool MCP Sandbox](https://physmatlab.com/arena.html): Interactive 8-primitive verifier table, live edge health probe, and symmetric MCP tool runner.
+- [White-Box Arena & 13-Tool MCP Sandbox](https://physmatlab.com/arena.html): Interactive 8-primitive verifier table, live edge health probe, and symmetric MCP tool runner.
+- [QED Live 5-Radar x402 Signal Mesh](https://api.physmatlab.com/qed/): Cryptographically pre-committed live orderflow tomography, $1M slippage capacity, cross-venue funding traps, sports maker spreads & deep-water ZK/VM bounty directory (Base Mainnet USDC via PayAI x402).
 
 ## Complete Commercial Catalog (10 SKUs · Creem USD / Afdian CNY / Base USDC / Invoice)
-1. **PhysMat 4D Analytic SSS Studio Pack — Standard ($149)** — $149 (¥1,080) | Channel: Fab.com (88% Share) / Superhive / Direct Invoice | 0 KB LUT 5-engine shader source (UE5 HLSL, Unity URP/HDRP, Blender Cycles OSL, Vulkan GLSL, WebGL2), 10 native UE5.9 .uasset materials, 12 calibrated optical presets, 18 true 4K unbiased plates & 6 synchronized 4-modality previews. ([Details](https://physmatlab.com/pricing.html#sec-flagship))
-2. **PhysMat 4D Analytic SSS Studio Pack — Professional ($349)** — $349 (¥2,499) | Channel: Fab.com (88% Share) / Direct Studio Invoice | Full studio commercial production rights for game studios, VFX pipelines, digital humans, automotive/jewelry lookdev, and robotics simulation teams. Includes official commercial invoice and priority shader integration support. ([Details](https://physmatlab.com/pricing.html#sec-flagship))
-3. **4-Modality Physical Sensor Synthetic Data Pipeline ($2,500+)** — $2,500+ (¥18,000 起) | Channel: Mutual NDA / Enterprise Contract | Pixel-registered Visible RGB (4D-SSS) + 8–14 um Planck LWIR (256K–585K) + Beer-Lambert Chemical + Fresnel Stokes Polarization (0 passivity violations across 6.29M px), scaled to custom camera rigs, depth/normal/optical-flow, and million-frame Physical AI training. ([Details](https://physmatlab.com/enterprise.html?track=four_modality))
+1. **PhysMat 4D Analytic SSS Studio Pack — Perpetual ($199, ≤5 Seats)** — $199 (¥999) | Channel: Instant Creem USD / Afdian CNY / Base USDC -> Direct R2 139 MB ZIP | Complete 139 MB 5-engine zero-LUT pack (UE5.9 HLSL + 10 native .uassets, Unity URP/HDRP, Blender Cycles OSL + 4.x add-on, Vulkan GLSL, WebGL2), 12 calibrated optical presets & 18 true 4K unbiased plates. Instant R2 signed ZIP + verifiable certificate + tax invoice. ([Details](https://physmatlab.com/pricing.html#sec-flagship))
+2. **Studio-Wide Unlimited Seats + 1-Week Engine Integration Sprint ($1,500+)** — $1,500+ (¥10,800 起) | Channel: 1-Week Fixed Integration Sprint / Enterprise Invoice & Mutual NDA | Unlimited studio commercial production seats for game studios, VFX houses, digital human and automotive lookdev teams, paired with 1-week custom UE5/Unity/CUDA integration & roofline proof. ([Details](https://physmatlab.com/pricing.html#sec-flagship))
+3. **4-Modality Physical Sensor Synthetic Data Pipeline ($2,500+)** — $2,500+ (¥18,000 起) | Channel: Mutual NDA / Enterprise Contract | Pixel-registered Visible RGB (4D-SSS) + 8–14 um Planck LWIR (256K–585K) + Beer-Lambert Chemical + Fresnel Stokes Polarization (0 passivity violations across 6.29M px), with a free 50K GitHub Release sample and million-frame custom B2B scaling. ([Details](https://physmatlab.com/enterprise.html?track=four_modality))
 4. **$19 Entry Pack · True 4K Cross-Engine PBR+SSS (20 Exports)** — $19 / ¥99 (One-time · 20 True 4K Exports) | Low-friction way to test PhysMat optical quality in your own scene: 20 watermark-free 4096x4096 5-channel PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x auto-import script. Instant auto-unlock. ([Checkout](https://physmatlab.com/pricing.html))
 5. **$49/mo Studio · 60 True 4K Exports / Month** — $49/mo / ¥299/月 (Monthly · 60 True 4K Exports / mo) | Built for jewelry, cosmetics, automotive lookdev, and 3D e-commerce teams needing high-volume browser + 7x24 R2 cloud 4K extraction. ([Checkout](https://physmatlab.com/pricing.html))
-6. **$199 Studio Perpetual · ≤5 Seats Commercial License + 4D SSS & Blender Add-on** — $199 / ¥999 (Perpetual License · Up to 5 Seats) | Instant online perpetual commercial checkout (≤5 seats) with PhysMat 4D SSS rights, Cross-Engine PBR/ORM/MaskMap Blender 4.x add-on, cryptographic compliance certificate & official tax invoice. ([Checkout](https://physmatlab.com/pricing.html))
+6. **$199 Studio Perpetual · ≤5 Seats Full 5-Engine 4D SSS Pack (139 MB Instant ZIP)** — $199 / ¥999 (Perpetual License · Up to 5 Seats) | Instant online perpetual commercial checkout (≤5 seats): direct R2 download of the full 139 MB 5-engine 4D SSS Studio Pack (UE5.9 .uassets, Unity, Blender OSL + 4.x add-on, Vulkan, WebGL2, 18 4K plates), verifiable certificate & tax invoice. ([Checkout](https://physmatlab.com/pricing.html))
 7. **$39/mo RatchetGuard Pro · Hosted Remote MCP + CI Guardrails** — $39/mo / ¥199/季 (Monthly · Unlimited Remote MCP) | Batch traceback token compression (20 logs/call), multi-file AI fake-test auditing (25 files/call), and private-repo CI ratchets. ([Checkout](https://physmatlab.com/pricing.html))
 8. **$29 Offline Kit · White-Box LLM Repro Bundle + High-Res Plates** — $29 / ¥99 (One-time · Permanent Kit) | All 15 notes stay 100% free to read online. This optional $29 supporter kit packs offline formatted editions, high-res darkroom figures, and turnkey reproduction scripts. ([Checkout](https://physmatlab.com/pricing.html))
 9. **$1,500 · 1-Week Fixed-Scope Shader / Physical AI / GPU Acceleration Sprint** — $1,500 / ¥499 定金 (1-Week Fixed Scope · Clean PRs) | 1-week fixed-scope UE5/Unity/CUDA shader integration, custom 4D SSS tuning, or GPU kernel bottleneck elimination delivering clean PRs, regression tests, and empirical GPU roofline verification. ([Checkout](https://physmatlab.com/enterprise.html))
@@ -28,9 +29,16 @@
 ## Free Open Physical AI Dataset (HuggingFace 50K Sample)
 - [physmat-4dsss-4modality-physics-v1](https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0): Free open verification dataset containing 24 scenes (96 pixel-registered 4-modality frames: Visible RGB + 8–14 um Planck LWIR 256K–585K + Beer-Lambert Chemical + Fresnel Stokes Polarization) plus a 50,000-row 4D SSS calibration grid (0 conservation violations across 6.29M pixels, 0 NaN/Inf).
 
+## Official x402 v1 Base Mainnet USDC Signal Mesh (PayAI Facilitator)
+- x402 Bazaar Discovery Manifest: https://api.physmatlab.com/.well-known/x402.json
+- Live QED Telemetry Dashboard & Free Cryptographic Verifier: https://api.physmatlab.com/qed/ | https://api.physmatlab.com/qed/v1/qed/verify | https://api.physmatlab.com/qed/v1/rfq/open
+- 5 Free Delayed Sanitized Samples (HTTP 200): https://api.physmatlab.com/qed/v1/sample/tomo | /sample/magnet | /sample/funding | /sample/sports | /sample/security
+- 5 Paid Live Feeds (HTTP 402 Base Mainnet USDC): /qed/v1/tomo/regime ($0.05) | /qed/v1/flow/magnet ($0.10) | /qed/v1/funding/safe ($0.05) | /qed/v1/sports/maker ($0.05) | /qed/v1/security/deep ($0.25)
+
 ## Remote MCP Endpoint & 13 Symmetric Tools
 - Streamable HTTP JSON-RPC 2.0 Endpoint: https://api.physmatlab.com/mcp
 - MCP Discovery Manifest: https://api.physmatlab.com/.well-known/mcp.json
+- x402 Bazaar Manifest: https://api.physmatlab.com/.well-known/x402.json
 - OpenAPI 3.1 Specification: https://api.physmatlab.com/openapi.json
 - Agent Card: https://physmatlab.com/.well-known/agent-card.json
 - `resolve_wish_intent`: Classify free text or dropped file into domain, white-box verifier & orthogonal DAG.
@@ -55,6 +63,7 @@
 
 ## Open-Source MIT Repositories & Verification Tools
 - https://github.com/physmat-lab (Official Organization)
+- https://github.com/physmat-lab/qed-verify (Zero-dependency QED cryptographic pre-commit verifier, toxic-flow shield & Base x402 Pareto RFQ bot adapter)
 - https://github.com/physmat-lab/code-ratchet (Zero-dependency AST code ratchet & AI fake-test guardrail)
 - https://github.com/physmat-lab/ai-err-slim (Deterministic traceback token compressor)
 - https://github.com/physmat-lab/gpu-roofline-probe (Empirical VRAM bandwidth roofline profiler)
