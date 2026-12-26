@@ -50,8 +50,12 @@
     <div id="protocol" class="hairline-grid-2" style="margin-bottom:40px">
       <article class="hcell hcell-feat">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="pill pill-cyan">01 · CURSOR / CLAUDE CODE / WINDSURF</span>
-          <button type="button" id="mcp-copy-json" class="btn btn-secondary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy JSON</span><span class="t-zh">复制配置</span></button>
+          <span class="pill pill-cyan">01 · CURSOR / CLAUDE CODE / WINDSURF / VS CODE</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <a id="mcp-install-cursor" class="btn btn-primary btn-sm" href="cursor://anysphere.cursor-deeplink/mcp/install?name=physmat-guardrails&amp;config=eyJ1cmwiOiJodHRwczovL2FwaS5waHlzbWF0bGFiLmNvbS9tY3AifQ=="><span class="t-en">1-Click Cursor</span><span class="t-zh">一键装 Cursor</span></a>
+            <a id="mcp-install-vscode" class="btn btn-secondary btn-sm" href="vscode:mcp/install?%7B%22name%22%3A%22physmat-guardrails%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.physmatlab.com%2Fmcp%22%7D"><span class="t-en">1-Click VS Code</span><span class="t-zh">一键装 VS Code</span></a>
+            <button type="button" id="mcp-copy-json" class="btn btn-secondary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy JSON</span><span class="t-zh">复制配置</span></button>
+          </div>
         </div>
         <h2 class="h3" style="font-size:1.25rem"><span class="t-en">Drop into <code class="mono">.mcp.json</code> (Zero API Key for Free Tier)</span><span class="t-zh">粘贴进 <code class="mono">.mcp.json</code>（免费档零密钥直连）</span></h2>
         <pre id="mcp-cfg-pre" class="os-code" style="margin:0;white-space:pre-wrap">{
@@ -159,6 +163,28 @@ pip install gpu-roofline-probe
         <button type="submit" id="mcp-lead-btn" class="btn btn-secondary btn-sm"><span class="t-en">Send Starter Kit</span><span class="t-zh">免费发送到邮箱</span></button>
         <span id="mcp-lead-status" class="mono" style="font-size:.72rem;color:var(--muted)"></span>
       </form>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--hairline)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">30-SECOND AGENT CLIENT (11 LIVE BASE USDC X402 ROUTES · $0.05–$0.25/CALL):</span><span class="t-zh">30 秒机器人接入范例（11 路官方 Base USDC x402 端点 · $0.05–$0.25/次）：</span></span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="seg-btn is-active" data-x402-lang="curl">curl</button>
+            <button type="button" class="seg-btn" data-x402-lang="py">Python</button>
+            <button type="button" class="seg-btn" data-x402-lang="node">Node.js</button>
+            <button type="button" id="x402-copy-sdk" class="btn btn-secondary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy Snippet</span><span class="t-zh">复制代码</span></button>
+          </div>
+        </div>
+        <pre id="x402-sdk-pre" class="os-code" style="margin:0;font-size:.75rem;white-space:pre-wrap"># 1. Discover all 11 live Base Mainnet USDC routes (5 QED + 4 WASM Edge + 2 MCP)
+curl -sS https://api.physmatlab.com/.well-known/x402.json | jq '.accepts[].resource'
+
+# 2. Probe exact HTTP 402 payment requirements (zero signup)
+curl -i https://api.physmatlab.com/qed/v1/tomo/regime
+curl -i https://fast-intel-edge.physmatlab.workers.dev/v1/poly-deribit
+
+# 3. Call with PayAI EIP-3009 X-PAYMENT header (or Base tx_hash on /mcp)
+curl -sS -H "X-PAYMENT: &lt;base64-eip3009-payload&gt;" https://api.physmatlab.com/qed/v1/tomo/regime</pre>
+      </div>
     </section>
 
     <!-- 4 ZERO-BROWSER WASM32 APIFY ACTORS -->
@@ -198,6 +224,18 @@ pip install gpu-roofline-probe
       </div>
     </div>
 
+    <!-- VERIFIED TRUST & ROI PROOF BAR -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 18px;margin-bottom:20px;border:1px solid var(--hairline);border-radius:12px;background:rgba(255,255,255,.02)">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <a class="pill pill-cyan" href="https://glama.ai/mcp/connectors/io.github.physmat-lab/physmat-lab-mcp" target="_blank" rel="noopener noreferrer">Glama Verified · 100% Uptime</a>
+        <span class="pill">Official MCP Registry Live</span>
+        <span class="pill">7 MIT PyPI CLIs (v0.1.2)</span>
+        <span class="pill pill-gold">PayAI Official x402 Mainnet</span>
+        <span class="pill">14-Day No-Questions Refund</span>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="whitepaper.html"><span class="t-en">Download 1-Page Executive PDF →</span><span class="t-zh">查看 1 页实测决策白皮书 (PDF) →</span></a>
+    </div>
+
     <!-- DEVELOPER PRICING TIERS -->
     <div class="hairline-grid-3">
       <article class="hcell">
@@ -217,7 +255,7 @@ pip install gpu-roofline-probe
         <span class="pill pill-gold">PRO · INSTANT UNLOCK</span>
         <h3 class="h3">RatchetGuard Pro</h3>
         <div class="sku-price">$39/mo <span style="font-size:.78rem;color:var(--muted);font-weight:400">(¥199/季)</span></div>
-        <p style="margin:0;font-size:.84rem;color:var(--muted)"><span class="t-en">Built for Cursor, Claude Code, and CI teams running batch audits and multi-file regression gates.</span><span class="t-zh">面向 Cursor / Claude Code 与 CI 团队：批量日志压缩、多文件假测试拦截与私有仓门禁。</span></p>
+        <p style="margin:0;font-size:.84rem;color:var(--muted)"><span class="t-en">Built for Cursor, Claude Code, and CI teams. <strong>ROI:</strong> compressing 100 failed tracebacks/day saves ~180K wasted LLM tokens/day (~$90–$270/mo in API bills) — pays for itself in 4 days.</span><span class="t-zh">面向 Cursor / Claude Code 与 CI 团队。<strong>回本算账：</strong>每天压缩 100 条报错堆栈可省约 18 万无效 Token（月省约 $90–$270 API 账单），4 天回本。</span></p>
         <ul class="sku-list">
           <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Unlimited hosted Streamable HTTP <code class="mono">/mcp</code> calls</span></li>
           <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Batch 20-log traceback compression &amp; 25-file audit</span></li>
@@ -236,7 +274,10 @@ pip install gpu-roofline-probe
           <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>1-Week GPU / CI / Shader Sprint ($1,500)</span></li>
           <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>5-Day GPU Fleet Roofline Audit ($3,500)</span></li>
         </ul>
-        <button type="button" class="btn btn-secondary" style="margin-top:auto" data-open-checkout="opt_sprint_usd"><span class="t-en">Book 1-Week Sprint ($1,500)</span><span class="t-zh">预定 1 周加速冲刺 ($1,500)</span></button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
+          <button type="button" class="btn btn-secondary" style="flex:1" data-open-checkout="opt_sprint_usd"><span class="t-en">Book 1-Week Sprint ($1,500)</span><span class="t-zh">预定 1 周冲刺 ($1,500)</span></button>
+          <a class="btn btn-ghost" href="whitepaper.html"><span class="t-en">1-Page PDF</span><span class="t-zh">1 页白皮书</span></a>
+        </div>
       </article>
     </div>
   </section>
@@ -328,6 +369,34 @@ pip install gpu-roofline-probe
       if (navigator.clipboard && pre) navigator.clipboard.writeText(pre.textContent || "");
       trackMcpEvent("mcp_copy_json", {});
       toast("Copied .mcp.json snippet", "已复制 .mcp.json 接入配置");
+    });
+    var instCur = document.getElementById("mcp-install-cursor");
+    if (instCur) instCur.addEventListener("click", function () {
+      trackMcpEvent("mcp_install_deeplink", { ide: "cursor" });
+    });
+    var instVsc = document.getElementById("mcp-install-vscode");
+    if (instVsc) instVsc.addEventListener("click", function () {
+      trackMcpEvent("mcp_install_deeplink", { ide: "vscode" });
+    });
+    var X402_SNIPPETS = {
+      curl: "# 1. Discover all 11 live Base Mainnet USDC routes (5 QED + 4 WASM Edge + 2 MCP)\ncurl -sS https://api.physmatlab.com/.well-known/x402.json | jq '.accepts[].resource'\n\n# 2. Probe exact HTTP 402 payment requirements (zero signup)\ncurl -i https://api.physmatlab.com/qed/v1/tomo/regime\ncurl -i https://fast-intel-edge.physmatlab.workers.dev/v1/poly-deribit\n\n# 3. Call with PayAI EIP-3009 X-PAYMENT header (or Base tx_hash on /mcp)\ncurl -sS -H \"X-PAYMENT: <base64-eip3009-payload>\" https://api.physmatlab.com/qed/v1/tomo/regime",
+      py: "# pip install x402 httpx eth-account\nimport os, httpx\nfrom eth_account import Account\nfrom x402.clients.httpx import x402HttpxClient\n\nacct = Account.from_key(os.environ['BASE_WALLET_PRIVATE_KEY'])\nwith x402HttpxClient(account=acct) as client:\n    # Automatically handles HTTP 402 -> PayAI Base USDC ($0.05) -> 200 JSON\n    regime = client.get('https://api.physmatlab.com/qed/v1/tomo/regime').json()\n    odds   = client.get('https://fast-intel-edge.physmatlab.workers.dev/v1/poly-deribit').json()\n    print(regime, odds)",
+      node: "// npm install x402-fetch viem\nimport { wrapFetchWithPayment } from 'x402-fetch';\nimport { createWalletClient, http } from 'viem';\nimport { base } from 'viem/chains';\nimport { privateKeyToAccount } from 'viem/accounts';\n\nconst wallet = createWalletClient({ account: privateKeyToAccount(process.env.BASE_PK), chain: base, transport: http() });\nconst payFetch = wrapFetchWithPayment(fetch, wallet);\nconst res = await payFetch('https://api.physmatlab.com/qed/v1/tomo/regime');\nconsole.log(await res.json());"
+    };
+    document.querySelectorAll("[data-x402-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var lang = btn.getAttribute("data-x402-lang") || "curl";
+        document.querySelectorAll("[data-x402-lang]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        var pre = document.getElementById("x402-sdk-pre");
+        if (pre && X402_SNIPPETS[lang]) pre.textContent = X402_SNIPPETS[lang];
+      });
+    });
+    var cpSdk = document.getElementById("x402-copy-sdk");
+    if (cpSdk) cpSdk.addEventListener("click", function () {
+      var pre = document.getElementById("x402-sdk-pre");
+      if (navigator.clipboard && pre) navigator.clipboard.writeText(pre.textContent || "");
+      trackMcpEvent("x402_copy_sdk", {});
+      toast("Copied x402 client snippet", "已复制 30 秒 x402 客户端接入代码");
     });
     var runBtn = document.getElementById("mcp-run-live");
     if (runBtn) runBtn.addEventListener("click", function () {
