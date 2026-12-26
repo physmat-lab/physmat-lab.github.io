@@ -115,9 +115,15 @@ while strictly preserving white-furnace energy conservation (
 
 ).
 
-Test It on Your Own GPU in 3 Minutes
+$0 Free Trial First — Then Ship Across 5 Engines in 3 Minutes
 
-The complete 139 MB 5-engine package (10 native UE5.9
+0 元免费试一下，验真后再部署至五大引擎
+
+Start with a
+
+$0 Free Trial
+
+: inspect real-time shading locally in our 1K browser WebGL2 optics studio (zero server GPU burn) or download the free 50K CC-BY-NC-4.0 non-commercial calibration grid. Ready for production? The complete 139 MB 5-engine package (10 native UE5.9
 
 .uassets
 
@@ -127,7 +133,23 @@ Fab.com
 
 and direct R2 checkout ($199 perpetual ≤5 seats, 0% royalty, 14-day refund).
 
+支持
+
+0 元免费试一下
+
+：直接在浏览器本地 1K 光学工坊零算力损耗试调参数，或下载 50K CC-BY-NC-4.0 非商用标定表本地验真。上线商用可秒提 139 MB 五引擎完整包（含 10 个 UE5.9 原生
+
+.uasset
+
+、Unity URP/HDRP、Blender Cycles OSL + 4.x 插件、Vulkan GLSL、WebGL2 与 18 张真 4K 对照板，$199 永久买断 ≤5 席，0% 版税，14 天可退）。
+
+$0 Free Trial · 1K Local Browser Studio
+
+0 元免费试一下 · 1K 本地工坊
+
 Buy 5-Engine Pack ($199 · Instant ZIP)
+
+买断五引擎包 ($199 · 秒发 ZIP)
 
 5-Min Engine Quickstart
 

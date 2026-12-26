@@ -1,6 +1,6 @@
 # Executive Technical Whitepaper (1-Page PDF) — 4D Analytic SSS, 4-Modality Data & x402 MCP · PhysMat Lab
 > Canonical URL: https://physmatlab.com/whitepaper.html
-> Summary: Printable 1-page verifiable engineering whitepaper for CTOs & Technical Directors: 0 KB LUT 4D Analytic SSS (55.9 FPS @ 4K), 6.29M px 4-Modality Physical AI sensor data (0 Stokes violations), and 13-Tool Zero-Login MCP + 11-Route Base USDC x402 Mesh.
+> Summary: Printable 1-page verifiable engineering whitepaper for CTOs & Technical Directors: 0 KB LUT 4D Analytic SSS (55.9 FPS @ 4K), 6.29M px 4-Modality Physical AI sensor data (0 physical conservation violations across RGB + thermal + spectral + polarization), and 13-Tool Zero-Login MCP + 11-Route Base USDC x402 Mesh.
 PHYSMAT LAB · EXECUTIVE TECHNICAL BRIEF (V2026.12 · ZERO-HYPE VERIFIABLE METRICS)
 
 Deterministic Optical Physics, 4-Modality Physical AI Data & Zero-Login x402 MCP Infrastructure
@@ -15,13 +15,17 @@ Print / Save as PDF
 
 一键打印 / 存为 PDF
 
+$0 Free Trial · 1K Local Studio
+
+0 元免费试一下 · 1K 本地工坊
+
+$0 QED Live Shield Preview
+
+0 元 QED 护盾公开预览
+
 Book 30-Min Call (.ics)
 
 预约 30 分钟评估 (.ics)
-
-Pro-Forma Invoice PDF
-
-10 秒生成报价单
 
 Instant $199 Studio Pack
 
@@ -71,17 +75,17 @@ PILLAR 02 · PHYSICAL AI & EMBODIED SENSORS
 
 Pixel-registered
 
-Visible RGB + 8–14 μm Planck LWIR (256K–585K) + Beer-Lambert Chemical + Fresnel Stokes Polarization
+Visible RGB + 8–14 μm Calibrated Thermal LWIR (256K–585K) + 3-Channel Spectral Chemistry + Polarization
 
-. Passed 100% FP64 finiteness & passivity gate (0 NaN/Inf, 0 Stokes violations). Free 50K audit sample live on GitHub & HuggingFace.
+. Passed 100% FP64 finiteness & physical conservation gate (6.29M px, 0 NaN/Inf, 0 physical conservation violations). $0 Free Trial 50K CC-BY-NC-4.0 non-commercial audit sample live on GitHub & HuggingFace.
 
 像素级严格配准
 
-可见光 RGB + 8–14 μm 普朗克长波红外（256K–585K）+ 化学吸收 + Stokes 偏振
+可见光 RGB + 8–14 μm 辐射标定长波红外（256K–585K）+ 光谱化学 + 偏振场
 
-，100% 通过 FP64 有限值与无源守恒验真（0 违背）。GitHub 与 HuggingFace 均开放 50K 免费样本先验后买。
+，100% 通过 FP64 有限值与物理守恒验真（629 万像素 0 违背）。GitHub 与 HuggingFace 均开放 0 元免费试用的 50K CC-BY-NC-4.0 非商用样本先验后买。
 
-Free 50K Parquet (0% broker cut): github.com/physmat-lab/physmat-4modality-50k-dataset · Custom Runs: $2,500+
+$0 Free Trial 50K Parquet (CC-BY-NC-4.0): github.com/physmat-lab/physmat-4modality-50k-dataset · Custom Runs: $2,500+
 
 PILLAR 03 · AUTONOMOUS AGENT & DEVOPS INFRASTRUCTURE
 
@@ -193,7 +197,7 @@ Creem / Corporate Invoice + NDA (24h SLA)
 
 $2,500+ custom
 
-Million-frame RGB + LWIR + Chemical + Stokes polarization synthetic data, 0 violations
+Million-frame RGB + calibrated thermal LWIR + spectral + polarization synthetic data, 0 violations
 
 Mutual NDA + Corporate Invoice (licensing@physmatlab.com)
 

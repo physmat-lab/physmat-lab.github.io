@@ -37,7 +37,7 @@ Conservation Audit
 
 6.29M px
 
-0 Stokes / Energy Violations
+0 Energy / Polarization Violations
 
 UE5.9 4K SSSS Pass
 
@@ -57,6 +57,16 @@ NDA + PO#
 
 Tax Invoice · 24h SLA
 
+$0 FREE AUDIT FIRST
+
+CC-BY-NC-4.0 (Non-Commercial Audit)
+
+Download the 50K 4-modality sample free on GitHub Releases to verify 0 violations across 6.29M pixels locally — then sign a $2,500+ custom commercial pipeline under Mutual NDA.
+
+$0 Download 50K Sample
+
+Scope $2,500+ Commercial →
+
 PIXEL-REGISTERED SENSOR INSPECTOR
 
 FP64 Audited · 0 Violations
@@ -73,7 +83,7 @@ UE5.9 200% Skin SSS Crop
 
 TOP-LEFT
 
-Visible RGB (4D-SSS)
+Visible RGB (0 KB 4D SSS)
 
 Hide Guide
 
@@ -95,33 +105,33 @@ Industrial Thermal Valve (585K)
 
 256K–585K LWIR
 
-High-gradient metallic valve manifold with pixel-locked RGB, 8–14 μm Planck LWIR radiance, Beer-Lambert vapor absorption, and Fresnel Stokes DoLP/AoLP polarization.
+High-contrast metallic valve manifold delivering 4-modality pixel-registered sensor data: Visible RGB, 8–14 μm LWIR thermal, spectral vapor signatures, and polarization channels.
 
-Visible RGB (4D-SSS)
+Visible RGB (0 KB 4D SSS)
 
-Albedo ≤ 1.000
+0 Energy Gain
 
-R_d(r, g, η, α) ∈ [0, 1]
+0 KB LUT · 0.00 ms SSSS Pass · 55.9 FPS @ 4K
 
-Closed-form analytic subsurface transport + microfacet GGX energy conservation. White-furnace hemispherical integral strictly ≤ 1.000.
+Single-pass real-time optical output verified at 9.39× PBRT-v4 and 1.46× Blender Cycles speedups with zero energy-gain artifacts.
 
-8–14 μm Planck LWIR
+8–14 μm Thermal LWIR
 
 256K–585K
 
-L(T) = ∫ ε(λ)·B(λ, T) dλ
+256K–585K Radiometric LWIR · 0 NaN/Inf
 
-Beer-Lambert Chemical
+Spectral & Chemical Modality
 
-Optical Depth
+Pixel-Locked
 
-T(λ) = exp(-σ_a(λ)·c·ℓ)
+Pixel-Registered Spectral Output · FP64 Audited
 
-Fresnel Stokes Polarization
+Polarization (DoLP / AoLP)
 
 0 / 6.29M px
 
-S₁² + S₂² + S₃² ≤ S₀²
+6.29M px Audited · 0 Energy / Polarization Violations
 
 02 ·
 
@@ -141,9 +151,9 @@ $2,500+
 
 100% credited to annual DaaS · 0% broker cut
 
-Pixel-registered Visible RGB + 8–14 μm Planck LWIR (256K–585K) + Beer-Lambert Chemical + Fresnel Stokes DoLP/AoLP
+4-Modality Pixel-Registered Sensor Data (RGB + 8–14 μm LWIR 256K–585K + Spectral + Polarization)
 
-100% FP64 conservation audit gate: 0 NaN/Inf, white-furnace ≤ 1.000, 0 / 6.29M px passivity violations
+100% FP64 conservation audit gate: 0 NaN/Inf, 6.29M px 0 Energy/Polarization violations
 
 Custom camera rigs, depth/normal/optical-flow ground truth & private Parquet / WebDataset delivery
 
@@ -205,11 +215,11 @@ SCOPE CONFIGURATOR
 
 selected
 
-4-Modality Sensor (RGB + LWIR + Chem + Stokes)
+4-Modality Sensor (RGB + LWIR + Spectral + Polarization)
 
 Data
 
-UE5.9 / Unity 0 KB Analytic 4D SSS Integration
+UE5.9 / Unity 0 KB 4D SSS Integration
 
 Rendering
 
@@ -270,13 +280,3 @@ Work Email *
 Company / Studio / Lab *
 
 Target Engine / Sensor Rig / GPU Fleet
-
-Project Spec & Delivery Window
-
-Submit Inquiry (24h SLA)
-
-Direct mailto Backup
-
-Products
-
-4D Analytic SSS Pack

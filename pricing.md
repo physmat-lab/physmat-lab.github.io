@@ -27,13 +27,41 @@ Transparent Pricing · 0% Royalty
 
 Predictable Pricing. Instant Fulfillment.
 
-Start at $19 for True 4K exports, lock in the $199 5-Engine Perpetual Pack, or commission $2,500+ Physical AI pipelines.
+Verify free at $0 with zero login, then upgrade cleanly to $19 True 4K, the $199 5-Engine Perpetual Pack, or $2,500+ B2B pipelines.
 
 USD · Creem
 
 CNY · Afdian
 
 USDC · Base
+
+Free Trial · Zero Risk
+
+NO LOGIN
+
+Free Trial (Verify First)
+
+$0
+
+free forever · local
+
+Client-side compute & public samples at zero server cost — verify quality before upgrading to commercial tiers.
+
+Local WebGL2+WASM32 Optical Studio (1K preview, 0 cloud GPU)
+
+50K 4-modality sample (CC-BY-NC-4.0 research/audit only, non-commercial)
+
+QED Shield public preview (GREEN/AMBER/RED; exact stream via x402)
+
+13 zero-login MCP guardrails & MIT 1KB WASM kernels
+
+Launch Free 1K Studio
+
+50K ↗
+
+QED
+
+13 MCP
 
 4K Entry Pack
 
@@ -43,7 +71,7 @@ True 4K Entry Pack
 
 $19
 
-one-time · 20 exports
+one-time · 20 clean 4K
 
 Zero-upload browser extraction: 20 watermark-free 4096×4096 5-channel PBR+SSS sets with Unreal ORM, Unity MaskMap, and Blender 4.x import script.
 
@@ -55,13 +83,13 @@ Turnkey Blender 4.x material setup script
 
 Instant auto-unlock on return + 14-day refund
 
-Buy Entry Pack ($19)
+Unlock 4K ($19)
 
-Recommended · Perpetual ≤5 Seats
+Recommended · ≤5 Seats
 
-139 MB ZIP
+139 MB
 
-5-Engine 4D Analytic SSS Pack
+5-Engine Perpetual Pack
 
 $199
 
@@ -77,9 +105,9 @@ Verified 55.9 FPS @ 4K · 0.00 ms SSSS pass in UE5.9
 
 14-day all-rail refund guarantee
 
-Instant Checkout · $199
+Buy Now · $199
 
-UE5.9 · Unity · Blender OSL · Vulkan · WebGL2
+UE5.9 .uasset · Unity · Blender · Vulkan
 
 Enterprise B2B
 
@@ -91,19 +119,19 @@ $2,500+
 
 custom B2B scope
 
-Pixel-registered Visible RGB + 8–14 μm Planck LWIR + Beer-Lambert chemical + Fresnel Stokes polarization (6.29M px, 0 violations) scaled to custom B2B pipelines.
+4-Modality Pixel-Registered Sensor Data (RGB + 8–14 μm LWIR + Spectral + Polarization; 6.29M px, 0 energy/polarization violations) scaled to custom B2B pipelines.
 
-Audit 50K GitHub Release Parquet sample free first
+Audit 50K GitHub Release Parquet sample free first (CC-BY-NC-4.0)
 
-100% FP64 finiteness & 0 Stokes passivity violations
+100% FP64 finiteness & 0 energy/polarization violations
 
 Custom rigs, depth/normal/flow ground truth & LWIR
 
 Corporate invoice, Mutual NDA & 24h engineering SLA
 
-Book B2B Eval & Pro-Forma
+Book B2B Pro-Forma
 
-Or book $1,500 1-Week Sprint directly ->
+Or $1,500 1-Week Sprint ->
 
 Empirical ROI Calculator
 
@@ -252,31 +280,3 @@ Zero-upload browser extraction: 20 watermark-free 4096×4096 5-channel PBR+SSS s
 20 watermark-free 4096×4096 5-channel PBR+SSS maps
 
 Auto-packed Unreal ORM + Unity MaskMap
-
-Turnkey Blender 4.x material setup script
-
-Instant auto-unlock on return + 14-day refund
-
-Checkout $19
-
-ENTERPRISE · 4-MODALITY DATA
-
-4-Modality Physical Sensor Synthetic Data
-
-$2,500+
-
-STUDIO MONTHLY
-
-Studio Monthly · 60 True 4K Exports
-
-$49/mo
-
-ONE-TIME MCP STARTER
-
-RatchetGuard MCP Starter (200 Calls)
-
-$9
-
-AI DEV GUARDRAILS
-
-RatchetGuard Pro Hosted MCP + CI

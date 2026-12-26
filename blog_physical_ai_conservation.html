@@ -4,7 +4,7 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real — 4-Modality Conservation Audit · PhysMat Lab</title>
-  <meta name="description" content="How pseudo-color thermal renders and energy-violating diffusion videos break embodied AI and world models, and how PhysMat verifies 6.29M pixels across Visible RGB, 8-14 um Planck LWIR, Beer-Lambert chemistry &amp; Stokes polarization with 0 violations."/>
+  <meta name="description" content="How pseudo-color thermal renders and energy-violating diffusion videos break embodied AI and world models, and how PhysMat verifies 6.29M pixels across RGB + calibrated 8-14 um thermal LWIR + spectral chemistry + polarization with 0 physical conservation violations."/>
   <meta name="theme-color" content="#000000"/>
   <link rel="canonical" href="https://physmatlab.com/blog_physical_ai_conservation.html"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
@@ -21,16 +21,16 @@
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
   <meta property="og:title" content="Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real — 4-Modality Conservation Audit · PhysMat Lab"/>
-  <meta property="og:description" content="How pseudo-color thermal renders and energy-violating diffusion videos break embodied AI and world models, and how PhysMat verifies 6.29M pixels across Visible RGB, 8-14 um Planck LWIR, Beer-Lambert chemistry &amp; Stokes polarization with 0 violations."/>
+  <meta property="og:description" content="How pseudo-color thermal renders and energy-violating diffusion videos break embodied AI and world models, and how PhysMat verifies 6.29M pixels across RGB + calibrated 8-14 um thermal LWIR + spectral chemistry + polarization with 0 physical conservation violations."/>
   <meta property="og:url" content="https://physmatlab.com/blog_physical_ai_conservation.html"/>
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real — 4-Modality Conservation Audit · PhysMat Lab"/>
-  <meta name="twitter:description" content="How pseudo-color thermal renders and energy-violating diffusion videos break embodied AI and world models, and how PhysMat verifies 6.29M pixels across Visible RGB, 8-14 um Planck LWIR, Beer-Lambert chemistry &amp; Stokes polarization with 0 violations."/>
+  <meta name="twitter:description" content="How pseudo-color thermal renders and energy-violating diffusion videos break embodied AI and world models, and how PhysMat verifies 6.29M pixels across RGB + calibrated 8-14 um thermal LWIR + spectral chemistry + polarization with 0 physical conservation violations."/>
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real — 4-Modality Conservation Audit · PhysMat Lab","description":"How pseudo-color thermal renders and energy-violating diffusion videos break embodied AI and world models, and how PhysMat verifies 6.29M pixels across Visible RGB, 8-14 um Planck LWIR, Beer-Lambert chemistry & Stokes polarization with 0 violations.","url":"https://physmatlab.com/blog_physical_ai_conservation.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real — 4-Modality Conservation Audit · PhysMat Lab","description":"How pseudo-color thermal renders and energy-violating diffusion videos break embodied AI and world models, and how PhysMat verifies 6.29M pixels across RGB + calibrated 8-14 um thermal LWIR + spectral chemistry + polarization with 0 physical conservation violations.","url":"https://physmatlab.com/blog_physical_ai_conservation.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
   <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
@@ -48,25 +48,26 @@
 
     <div class="hcell" style="margin-bottom:24px">
       <img src="assets/showcase/quad_thermal_valve.png" alt="4-Modality Industrial Thermal Valve 585K Synchronized Quad" style="width:100%;display:block;border:1px solid var(--hairline)"/>
-      <span class="mono" style="font-size:.74rem;color:var(--muted)">Pixel-Registered 4-Modality Industrial Thermal Valve (585K): Visible RGB (4D-SSS) + 8–14 μm Planck LWIR + Beer-Lambert Chemical + Fresnel Stokes Polarization.</span>
+      <span class="mono" style="font-size:.74rem;color:var(--muted)">Pixel-Registered 4-Modality Industrial Thermal Valve (585K): Visible RGB (0 KB 4D Analytic Shader) + 8–14 μm Calibrated Thermal LWIR + Spectral Chemistry + Polarization.</span>
     </div>
 
     <section class="hcell" style="margin-bottom:24px">
       <h2 class="h3" style="font-size:1.3rem">1. Four Physical Invariants Every Perception Dataset Must Pass</h2>
       <ul class="sku-list">
-        <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>Stokes Passivity (<code>Q² + U² + V² ≤ I²</code>)</strong>: Any pixel violating Stokes norm creates physically impossible polarization states that poison glare/transparent-object detectors.</span></li>
-        <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>8–14 μm Planck Spectral Radiance</strong>: Real LWIR bolometers integrate band-limited blackbody emission scaled by emissivity — never arbitrary rainbow colormaps.</span></li>
-        <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>Beer-Lambert Spectral Attenuation</strong>: Translucent media (tissue, fluids, polymers, jade) must obey exponential optical depth decay.</span></li>
-        <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>White-Furnace Energy Conservation (<code>≤ 1.000</code>, 0 NaN/Inf)</strong>: Surfaces cannot reflect more total energy than they receive.</span></li>
+        <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>Polarization Passivity (0 Violations / 6.29M px)</strong>: Every pixel preserves strict physical polarization bounds (DoLP/AoLP) so transparent-object and glare detectors never ingest non-physical artifacts.</span></li>
+        <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>8–14 μm Radiometrically Calibrated Thermal LWIR (256K–585K)</strong>: Real LWIR bolometers capture band-limited thermal radiance coupled to true surface temperature and emissivity — never arbitrary rainbow colormaps.</span></li>
+        <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>Calibrated 3-Channel Spectral Optical Depth</strong>: Translucent media (tissue, fluids, polymers, jade) maintain physically consistent spectral attenuation and concentration coupling across all views.</span></li>
+        <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>White-Furnace Energy Conservation (<code>≤ 1.000</code>, 0 NaN/Inf)</strong>: Surfaces never reflect more total energy than they receive, backed by machine-checked FP64 finiteness across all 6.29M pixels.</span></li>
       </ul>
     </section>
 
     <section class="hcell hcell-feat">
-      <h2 class="h3" style="font-size:1.25rem">Audit 50,000 Open Rows Free or Run a 72-Hour Hybrid Data PoC</h2>
-      <p style="margin:0;font-size:.86rem;color:var(--ink-2)">Download our free 24-scene (96-frame) 4-modality dataset + 50,000-row calibration grid (<strong>6.29M pixels, 0 violations</strong>) and run our 2.1 KB MIT <code>physdata-lint</code> WASM32 auditor locally before booking a custom B2B pipeline.</p>
+      <h2 class="h3" style="font-size:1.25rem"><span class="t-en">$0 Free Trial: Audit 50,000 Open Rows Locally or Book a 72-Hour Hybrid Data PoC</span><span class="t-zh">0 元免费试一下：先验 50K 开源样本，再启动 72 小时企业数据 PoC</span></h2>
+      <p style="margin:0;font-size:.86rem;color:var(--ink-2)"><span class="t-en">Start with a <strong>$0 Free Trial</strong> (zero cloud compute cost, CC-BY-NC-4.0 non-commercial evaluation): download our 24-scene (96-frame) 4-modality dataset + 50,000-row calibration grid (<strong>6.29M pixels, 0 physical conservation violations across RGB + thermal + spectral + polarization</strong>), test shading in the 1K local browser studio, and run our 2.1 KB MIT <code>physdata-lint</code> WASM32 auditor locally before booking a custom B2B pipeline.</span><span class="t-zh">支持<strong>0 元免费试一下</strong>（零云端算力损耗，CC-BY-NC-4.0 非商用评估）：直接下载 24 场景（96 帧）4 模态数据集与 50,000 行标定网格（<strong>629 万像素跨四模态物理守恒 0 违背</strong>），在本地运行 2.1 KB MIT <code>physdata-lint</code> 验真后再预约定制管线。</span></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-primary btn-sm" href="enterprise.html?track=four_modality">Book 72h Hybrid Data PoC ($2,500+)</a>
-        <a class="btn btn-secondary btn-sm" href="https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Download Free 50K Parquet ↗</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">$0 Free Trial · 50K Parquet ↗</a>
+        <a class="btn btn-secondary btn-sm" href="studio.html">$0 1K Local Browser Studio</a>
+        <a class="btn btn-secondary btn-sm" href="enterprise.html?track=four_modality">Book 72h Hybrid Data PoC ($2,500+)</a>
         <a class="btn btn-ghost btn-sm" href="tools.html">Run 2.1 KB physdata-lint</a>
       </div>
     </section>

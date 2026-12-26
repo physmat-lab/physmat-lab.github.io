@@ -45,7 +45,7 @@ Optics
 
 8 min read
 
-Replacing UE5.9&#x27;s +64 MB SSSS Pass with a 0 KB Closed-Form 4D Analytic SSS Node
+Replacing UE5.9&#x27;s +64 MB SSSS Pass with a 0 KB LUT 4D SSS Node
 
 Full RTX 4090 4K ProfileGPU breakdown (55.9 FPS · 0.00 ms SSSS pass), 200% backlit ear/face inspection, plus 9.39× PBRT-v4 & 1.46× Blender Cycles parity.
 
@@ -61,7 +61,7 @@ Physical AI
 
 Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real — Auditing 4 Modalities
 
-Examining 8–14 μm Planck thermal radiance, Beer-Lambert chemistry, and Fresnel Stokes passivity across 6.29M pixels with 0 conservation violations.
+Examining 4-modality pixel-registered sensor data (RGB + LWIR + Spectral + Polarization) across 6.29M pixels with 0 energy/polarization violations.
 
 .md mirror
 
@@ -101,9 +101,9 @@ Quant
 
 Live Telemetry
 
-QED V3 Continuous-Gradient Engine: Blind-Commit Ledger & HTTP 402 Toxic-Flow Shield
+PhysMat QED Live Shield: BTC-Anchored Commit-Reveal Ledger & HTTP 402 Protection
 
-Inspect 3,700+ BTC+ETH blind-commit reveal rounds, Lighter #787405 real-money proof, and 12 live Base Mainnet USDC x402 metered agent feeds.
+Inspect 4,376+ BTC-anchored blind-commit reveal rounds, audited 2Y Sharpe 4.22 / 4Y 6.79% MaxDD proof, and $0 public shield preview API.
 
 physmatlab.com
 
@@ -129,7 +129,7 @@ Products
 
 Pricing & Catalog
 
-QED Live & x402
+QED Live Shield & x402
 
 4-Modality Physical AI
 

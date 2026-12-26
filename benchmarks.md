@@ -93,7 +93,7 @@ Client interactive chart hydrating…
 
 Physical AI Conservation Audit Score
 
-6.29M px Audited · 0 Stokes / Planck / Energy Violations
+6.29M px Audited · 0 Energy / Polarization Violations
 
 100.0 / 100
 
@@ -141,7 +141,7 @@ Measured Delta
 
 #1
 
-PhysMat 4D Analytic SSS (Closed-Form)
+PhysMat 4D SSS (0 KB LUT)
 
 0 KB LUT (-64 MB vs SSSS)
 
@@ -213,7 +213,7 @@ UE5.9 Real-Time Random-Walk (64 spp)
 
 LEADERBOARD 02 · PHYSICAL AI CONSERVATION
 
-6.29M-Pixel Audit: RGB + 8–14 μm Planck LWIR + Chemical + Stokes
+6.29M-Pixel Audit: 4-Modality Sensor Data (RGB + LWIR + Spectral + Polarization)
 
 Audit 50K Open Sample
 
@@ -223,9 +223,9 @@ Dataset Paradigm
 
 Pixel-Locked Modalities
 
-Stokes / Energy
+Energy / Polarization
 
-8–14 μm Planck
+8–14 μm LWIR
 
 Score
 
@@ -233,7 +233,7 @@ Score
 
 PhysMat 4-Modality Physical Sensor v1
 
-RGB + LWIR + Beer-Lambert Chem + Stokes DoLP/AoLP
+RGB + LWIR + Spectral + Polarization
 
 0 / 6,291,456 px
 
@@ -249,7 +249,7 @@ RGB + False-Color LUT
 
 No Polarization
 
-Non-Planck Heuristic
+False-Color Heuristic
 
 48.0
 

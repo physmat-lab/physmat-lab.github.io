@@ -25,13 +25,21 @@ $199 Studio Pack
 
 Zero-LUT Optics. Exact Physical AI.
 
-Closed-form 0 KB 4D Analytic SSS across five engines, paired with 6.29M-pixel conservation-verified Physical AI data.
+0 KB LUT real-time 4D SSS across five engines, paired with 6.29M-pixel conservation-verified 4-modality sensor data.
 
 $199 Studio Pack
 
 ->
 
-Explore QED Live
+Explore QED Live Shield
+
+Want to verify first? Try $0 free:
+
+1K Local Studio
+
+50K Calibration Sample
+
+QED Public Shield →
 
 Jade Sanctuary 4K
 
@@ -67,11 +75,11 @@ Every pillar is backed by silicon measurements, FP64 conservation proofs, or ver
 
 4-Modality Physical AI
 
-Pixel-registered RGB, Planck LWIR, chemistry, and Stokes data with zero violations.
+Pixel-registered RGB, LWIR, spectral, and polarization sensor data with 0 violations across 6.29M px.
 
-QED V3 Live Continuous Field
+PhysMat QED Live Shield
 
-Sharpe
+2Y Sharpe
 
 4.22
 
@@ -79,7 +87,7 @@ Sharpe
 
 Public Repos
 
-Blind-commit live ledger and Base USDC x402 endpoints built for autonomous agents.
+Real-time toxic-flow shield, BTC-anchored ledger, and Base USDC x402 feeds with $0 public preview.
 
 Silicon Verification
 
@@ -105,19 +113,19 @@ Full ProfileGPU Benchmarks ->
 
 0 KB LUT Basepass
 
-Closed-form 4D analytic kernel evaluates inline inside the basepass, eliminating +64 MB SSSS targets and 1.73 ms passes.
+0 KB LUT single-pass basepass evaluation, eliminating UE5.9 +64 MB SSSS render targets and 1.73 ms passes.
 
 6.29M px Conservation
 
-Pixel-registered RGB, Planck LWIR, Beer-Lambert chemistry, and Fresnel Stokes polarization with zero passivity violations.
+4-Modality Pixel-Registered Sensor Data (RGB + LWIR + Spectral + Polarization) with 6.29M px and 0 energy/polarization violations.
 
 9.39× PBRT-v4 & 1.46× Cycles
 
-Unified analytic model spanning offline and real-time engines: UE5.9 .uassets, Unity, Blender OSL, Vulkan, and WebGL2.
+Unified five-engine optical delivery spanning UE5.9 .uassets, Unity, Blender OSL, Vulkan, and WebGL2.
 
-QED V3/V24 Zero-Lookahead
+PhysMat QED Live Shield
 
-Blind-commit reveal public ledger paired with HTTP 402 Base Mainnet USDC routes for autonomous agent execution.
+BTC-anchored SHA-256 commit-reveal ledger paired with $0 public preview and HTTP 402 Base USDC routes.
 
 1 KB WASM32 MCP
 
@@ -133,7 +141,9 @@ $199 Studio Pack
 
 ->
 
-View Full Pricing
+Try $0 Free First
+
+View 4-tier ladder & full 11-SKU pricing ->
 
 Products
 
@@ -141,7 +151,7 @@ Products
 
 Pricing & Catalog
 
-QED Live & x402
+QED Live Shield & x402
 
 4-Modality Physical AI
 

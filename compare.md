@@ -87,6 +87,10 @@ N/A
 
 2.07×–3.25×
 
+$0 Free Trial · 1K Local Browser Studio
+
+0 元免费试一下 · 1K 本地工坊
+
 Buy 5-Engine Pack ($199 · Instant ZIP)
 
 秒结五引擎完整包 ($199)
@@ -109,7 +113,7 @@ Game-Engine Pseudo-IR / Colorized LUT
 
 Generative Video / Diffusion Simulators
 
-8–14 μm Planck Thermal Radiance
+8–14 μm Calibrated Thermal LWIR
 
 Exact Radiometric 256K–585K
 
@@ -117,9 +121,9 @@ Artistic False-Color Mapping
 
 Hallucinated / Uncalibrated
 
-Fresnel Stokes Polarization (DoLP/AoLP)
+Calibrated Polarization (DoLP/AoLP)
 
-0 Violations across 6.29M px
+0 Physical Violations across 6.29M px
 
 Not Modeled
 
@@ -139,13 +143,17 @@ Heavy Engine Cluster Required
 
 Cloud API / IP Leakage Risk
 
+$0 Free Trial · 50K Parquet (CC-BY-NC) ↗
+
+0 元免费试一下 · 50K 非商用样本 ↗
+
 Request 72h Hybrid Data PoC ($2,500+)
 
 预约 72h 混合数据 PoC ($2,500+)
 
-Download 50K Free Parquet ↗
+$0 QED Live Shield Preview
 
-下载 50K 免费样本 ↗
+0 元 QED 护盾公开预览
 
 COMPARISON 03 · PHYSMAT DEVTOOLS · AI AGENT INFRASTRUCTURE
 
