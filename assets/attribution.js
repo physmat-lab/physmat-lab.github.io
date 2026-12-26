@@ -6,8 +6,98 @@
   "use strict";
 
   var STORAGE_KEY = "physmat_utm_v1";
+  var SESSION_SLOT = "physmat_sid_v1";
   var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "ref"];
   var CHECKOUT_HOSTS = ["creem.io", "www.creem.io", "ifdian.net", "www.ifdian.net"];
+  var behaviorQueue = [];
+  var scrollMarks = {};
+  var clickWindow = { target: "", times: [] };
+
+  function getSessionId() {
+    try {
+      var s = sessionStorage.getItem(SESSION_SLOT);
+      if (s && s.length >= 8) return s;
+      var gen = "s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+      sessionStorage.setItem(SESSION_SLOT, gen);
+      return gen;
+    } catch (_) {
+      return "s_anon";
+    }
+  }
+
+  function apiOrigin() {
+    var ssot = (window.__WISHOS_MANIFEST__ && window.__WISHOS_MANIFEST__.ssot) || {};
+    return String(ssot.api_base || "https://api.physmatlab.com").replace(/\/+$/, "");
+  }
+
+  function recordBehavior(kind, target, extra) {
+    if (location.protocol !== "https:" && location.protocol !== "http:") return;
+    behaviorQueue.push({
+      kind: cleanVal(kind, 40),
+      target: cleanVal(target, 96),
+      page: cleanVal(location.pathname || "/", 96),
+      t_ms: Math.round(performance.now ? performance.now() : 0),
+      meta: extra && typeof extra === "object" ? extra : {}
+    });
+    if (behaviorQueue.length >= 8) flushBehaviorQueue();
+  }
+
+  function flushBehaviorQueue() {
+    if (!behaviorQueue.length) return;
+    if (location.protocol !== "https:" && location.protocol !== "http:") { behaviorQueue = []; return; }
+    var attr = getAttribution();
+    var batch = behaviorQueue.splice(0, 24);
+    var body = JSON.stringify({
+      sid: getSessionId(),
+      page: cleanVal(location.pathname || "/", 96),
+      lang: document.documentElement.getAttribute("data-lang") || "en",
+      viewport: String(window.innerWidth || 0) + "x" + String(window.innerHeight || 0),
+      utm_source: attr.utm_source || "direct",
+      utm_campaign: attr.utm_campaign || "",
+      events: batch
+    });
+    var url = apiOrigin() + "/v1/telemetry/batch";
+    if (navigator.sendBeacon) {
+      try {
+        var blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
+        if (navigator.sendBeacon(url, blob)) return;
+      } catch (_) {}
+    }
+    fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true }).catch(function () {});
+  }
+
+  function bindSovereignSessionRecorder() {
+    recordBehavior("page_view", document.body ? (document.body.getAttribute("data-page") || location.pathname) : location.pathname, { ref: document.referrer ? cleanVal(document.referrer, 120) : "" });
+    window.addEventListener("scroll", function () {
+      var doc = document.documentElement;
+      var maxScroll = Math.max(1, (doc.scrollHeight || 1) - (window.innerHeight || 1));
+      var pct = Math.min(100, Math.round(((window.scrollY || 0) / maxScroll) * 100));
+      [25, 50, 75, 100].forEach(function (m) {
+        if (pct >= m && !scrollMarks[m]) {
+          scrollMarks[m] = true;
+          recordBehavior("scroll_" + m, location.pathname, { pct: m });
+        }
+      });
+    }, { passive: true });
+    document.addEventListener("click", function (e) {
+      var el = e.target && e.target.closest ? e.target.closest("a,button,[data-open-checkout]") : e.target;
+      if (!el) return;
+      var tag = el.id || el.getAttribute("data-open-checkout") || (el.tagName + ":" + cleanVal(el.textContent || "", 28));
+      var now = Date.now();
+      if (clickWindow.target !== tag) { clickWindow = { target: tag, times: [now] }; }
+      else {
+        clickWindow.times = clickWindow.times.filter(function (ts) { return now - ts <= 750; });
+        clickWindow.times.push(now);
+        if (clickWindow.times.length === 3) {
+          recordBehavior("rage_click", tag, { clicks: 3 });
+          flushBehaviorQueue();
+        }
+      }
+    }, true);
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flushBehaviorQueue(); });
+    window.addEventListener("pagehide", flushBehaviorQueue);
+    setInterval(flushBehaviorQueue, 15000);
+  }
 
   function cleanVal(raw, maxLen) {
     var s = String(raw || "").trim();
@@ -181,6 +271,9 @@
     STORAGE_KEY: STORAGE_KEY,
     capture: captureAttribution,
     get: getAttribution,
+    getSessionId: getSessionId,
+    recordBehavior: recordBehavior,
+    flushBehaviorQueue: flushBehaviorQueue,
     decorateCheckoutUrl: decorateCheckoutUrl,
     injectCloudflareAnalytics: injectCloudflareAnalytics,
     injectSiteVerifications: injectSiteVerifications,
@@ -190,12 +283,14 @@
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       bindCheckoutLinkPropagation();
+      bindSovereignSessionRecorder();
       injectSiteVerifications();
       injectCloudflareAnalytics();
       injectPostHogReplay();
     });
   } else {
     bindCheckoutLinkPropagation();
+    bindSovereignSessionRecorder();
     injectSiteVerifications();
     injectCloudflareAnalytics();
     injectPostHogReplay();

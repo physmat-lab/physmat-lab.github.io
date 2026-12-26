@@ -36,9 +36,11 @@
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <input id="vf-code-inp" class="field mono" style="flex:1;min-width:240px;font-size:1rem;letter-spacing:.03em" type="text" required placeholder="PML-LIC-XXXX-XXXX / PML-CRD-XXXX-XXXX / PML-PRO-..."/>
         <button type="submit" id="vf-submit-btn" class="btn btn-primary"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span class="t-zh">立即防伪核验</span><span class="t-en">Verify Now</span></button>
+        <button type="button" id="vf-sample-btn" class="btn btn-ghost btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-eye"/></svg><span class="t-zh">预览有效证书样式</span><span class="t-en">Preview Sample Cert</span></button>
       </div>
-      <div class="mono" style="font-size:.7rem;color:var(--muted)">
-        READ-ONLY · ZERO PII EXPOSED · ENDPOINT: GET https://api.physmatlab.com/v1/verify?code=PML-...
+      <div class="mono" style="font-size:.72rem;color:var(--muted)">
+        <span class="t-en">Public read-only ledger · Zero PII exposed · Instant procurement &amp; publisher audit</span>
+        <span class="t-zh">公开只读防伪账本 · 零客户隐私泄露 · 供发行商与法务即时核验</span>
       </div>
     </form>
 
@@ -85,5 +87,34 @@
 </main>
 
 <div id="os-footer-slot"></div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("vf-sample-btn");
+  var card = document.getElementById("vf-result-card");
+  var pre = document.getElementById("vf-raw-pre");
+  if (btn && card) {
+    btn.addEventListener("click", function () {
+      var sample = {
+        ok: true,
+        valid: true,
+        sample_preview: true,
+        code: "PML-LIC-SAMPLE-2026",
+        status: "ACTIVE",
+        product_slot: "indie_license",
+        seats: 5,
+        eula: "https://physmatlab.com/eula.html",
+        issued_at_utc: "2026-12-26T00:00:00Z"
+      };
+      card.style.display = "flex";
+      card.className = "status-card is-ok";
+      card.innerHTML =
+        "<div style='display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap'><span class='pill pill-cyan'>ACTIVE · SAMPLE CERTIFICATE PREVIEW</span><span class='mono' style='font-size:.72rem;color:var(--gold-hi)'>NOT A REAL LICENSE</span></div>" +
+        "<h2 class='h3' style='font-size:1.25rem'>PhysMat 4D Analytic SSS Studio Perpetual (≤5 Seats)</h2>" +
+        "<div class='meta-kv-grid'><div class='meta-kv'><span class='meta-kv-k'>CERTIFICATE CODE</span><span class='meta-kv-v mono' style='color:var(--gold-hi)'>PML-LIC-SAMPLE-2026</span></div><div class='meta-kv'><span class='meta-kv-k'>COMMERCIAL RIGHTS</span><span class='meta-kv-v'>Royalty-Free Production (≤5 Seats)</span></div></div>";
+      if (pre) { pre.style.display = "block"; pre.textContent = JSON.stringify(sample, null, 2); }
+    });
+  }
+});
+</script>
 </body>
 </html>

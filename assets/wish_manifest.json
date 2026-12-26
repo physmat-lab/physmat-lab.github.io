@@ -1,6 +1,6 @@
 {
   "schema": "WISHOS_CARTRIDGE_MANIFEST_V2",
-  "compiled_at_utc": "2026-12-23T14:49:09.214Z",
+  "compiled_at_utc": "2026-12-26T12:47:57.174Z",
   "primitives_count": 8,
   "orthogonal_recipes_count": 5,
   "total_videos": 5,
@@ -13,6 +13,9 @@
     "licensing_email": "licensing@physmatlab.com",
     "github_org": "physmat-lab",
     "cloudflare_analytics_token": "",
+    "posthog_project_key": "",
+    "posthog_host": "https://us.i.posthog.com",
+    "cal_com_url": "",
     "google_site_verification": "",
     "bing_site_verification": "",
     "afdian_url": "https://ifdian.net/a/physmatlab",
@@ -20,6 +23,7 @@
       "render_pack_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=render_pack",
       "render_sub_monthly_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=render_sub_monthly",
       "indie_license_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=indie_license",
+      "ratchet_starter_9_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=ratchet_starter_9",
       "ratchet_pro_monthly_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=ratchet_pro_monthly",
       "playbook_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=playbook_usd",
       "opt_sprint_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=opt_sprint",
@@ -31,54 +35,54 @@
       "product_name": "PhysMat Lab",
       "en_headline": "0 KB Analytic 4D SSS Shaders & Conservation-Exact 4-Modality Physical AI Data.",
       "zh_headline": "0 KB 查表 4D Analytic SSS 商业套件 × 物理守恒 4 模态 AI 传感器数据",
-      "en_sub": "Two unmatched commercial pillars: (1) 5-Engine Zero-LUT 4D Analytic SSS Studio Pack ($149 Standard / $349 Pro — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass, 9.39x PBRT-v4); (2) Synchronized 4-Modality Physical Sensor Data (RGB + 8–14 um Planck LWIR + Beer-Lambert Chemical + Stokes Polarization, 6.29M px with 0 conservation violations, 50K free HuggingFace grid / $2,500+ custom B2B pipelines).",
-      "zh_sub": "两大全球稀缺高客单王牌：① 5 引擎零查表 4D Analytic SSS 商业套件（$149 Standard / $349 Pro，UE5.9 .uasset + Unity + Blender OSL + Vulkan + WebGL2，4K 55.9 FPS / 0.00 ms SSSS Pass / 9.39× PBRT-v4）；② 物理守恒 4 模态传感器合成数据（Visible RGB + 8–14 μm Planck LWIR + Beer-Lambert 化学 + Stokes 偏振，629 万像素 0 守恒违背，HuggingFace 50K 免费试 + $2,500+ 企业定制）。"
+      "en_sub": "Two unmatched commercial pillars: (1) 5-Engine Zero-LUT 4D Analytic SSS Studio Pack ($199 Perpetual ≤5 Seats · instant 139 MB 5-engine ZIP — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass, 9.39x PBRT-v4); (2) Synchronized 4-Modality Physical Sensor Data (RGB + 8–14 um Planck LWIR + Beer-Lambert Chemical + Stokes Polarization, 6.29M px with 0 conservation violations, 50K free GitHub Release Parquet / $2,500+ custom B2B pipelines).",
+      "zh_sub": "两大全球稀缺高客单王牌：① 5 引擎零查表 4D Analytic SSS 商业套件（$199 永久买断 ≤5 席 · R2 秒下 139 MB 完整五引擎包，UE5.9 .uasset + Unity + Blender OSL + Vulkan + WebGL2，4K 55.9 FPS / 0.00 ms SSSS Pass / 9.39× PBRT-v4）；② 物理守恒 4 模态传感器合成数据（Visible RGB + 8–14 μm Planck LWIR + Beer-Lambert 化学 + Stokes 偏振，629 万像素 0 守恒违背，GitHub Release 50K 免费试 + $2,500+ 企业定制）。"
     },
     "flagship_offers": [
       {
-        "id": "sss_4d_studio_standard",
+        "id": "sss_4d_studio_perpetual",
         "pillar": "ace_1_shader_pack",
-        "badge_zh": "王牌标品 · 独立/技术美术",
-        "badge_en": "FLAGSHIP 01 · STANDARD LICENSE",
-        "price_usd": 149,
-        "price_display": "$149",
-        "cn_price_display": "¥1,080",
-        "channel": "Fab.com (88% Share) / Superhive / Direct Invoice",
-        "en_title": "PhysMat 4D Analytic SSS Studio Pack — Standard ($149)",
-        "zh_title": "PhysMat 4D Analytic SSS 商业套件 · Standard 标准版 ($149)",
-        "en_desc": "0 KB LUT 5-engine shader source (UE5 HLSL, Unity URP/HDRP, Blender Cycles OSL, Vulkan GLSL, WebGL2), 10 native UE5.9 .uasset materials, 12 calibrated optical presets, 18 true 4K unbiased plates & 6 synchronized 4-modality previews.",
-        "zh_desc": "0 KB 查表 5 引擎零依赖源码（UE5.9 HLSL / Unity / Blender OSL / Vulkan / WebGL2）+ 10 个原生 UE5.9 .uasset 材质库 + 12 组光学预设 + 18 张 4K 无偏对照板 + 6 张 4 模态预览图。4K 55.9 FPS、0.00 ms SSSS Pass。",
+        "badge_zh": "王牌 01 · 官网秒结永久买断 (≤5 席)",
+        "badge_en": "FLAGSHIP 01 · STUDIO PERPETUAL (≤5 SEATS)",
+        "price_usd": 199,
+        "price_display": "$199",
+        "cn_price_display": "¥999",
+        "channel": "Instant Creem USD / Afdian CNY / Base USDC -> Direct R2 139 MB ZIP",
+        "en_title": "PhysMat 4D Analytic SSS Studio Pack — Perpetual ($199, ≤5 Seats)",
+        "zh_title": "PhysMat 4D Analytic SSS 商业套件 · 永久买断版 ($199 · ≤5 席位)",
+        "en_desc": "Complete 139 MB 5-engine zero-LUT pack (UE5.9 HLSL + 10 native .uassets, Unity URP/HDRP, Blender Cycles OSL + 4.x add-on, Vulkan GLSL, WebGL2), 12 calibrated optical presets & 18 true 4K unbiased plates. Instant R2 signed ZIP + verifiable certificate + tax invoice.",
+        "zh_desc": "完整 139 MB 五引擎零查表成品包（UE5.9 HLSL + 10 个原生 .uasset、Unity URP/HDRP、Blender Cycles OSL + 4.x 插件、Vulkan GLSL、WebGL2）+ 12 组光学预设 + 18 张 4K 无偏对照板。付款 0 秒直出 R2 签名下载、防伪证书与税务 Invoice。",
         "metrics": [
           "0 KB LUT",
           "0.00 ms SSSS Pass",
           "55.9 FPS @ 4K",
-          "9.39× PBRT-v4"
+          "139 MB Instant ZIP"
         ]
       },
       {
-        "id": "sss_4d_studio_pro",
+        "id": "sss_4d_enterprise_unlimited",
         "pillar": "ace_1_shader_pack",
-        "badge_zh": "王牌标品 · 工作室/VFX/AI 团队",
-        "badge_en": "FLAGSHIP 01 · PROFESSIONAL LICENSE",
-        "price_usd": 349,
-        "price_display": "$349",
-        "cn_price_display": "¥2,499",
-        "channel": "Fab.com (88% Share) / Direct Studio Invoice",
-        "en_title": "PhysMat 4D Analytic SSS Studio Pack — Professional ($349)",
-        "zh_title": "PhysMat 4D Analytic SSS 商业套件 · Professional 商业版 ($349)",
-        "en_desc": "Full studio commercial production rights for game studios, VFX pipelines, digital humans, automotive/jewelry lookdev, and robotics simulation teams. Includes official commercial invoice and priority shader integration support.",
-        "zh_desc": "面向商业游戏工作室、VFX 管线、数字人/珠宝/汽车 Lookdev 与仿真团队的商业生产授权，含完整 5 引擎源码、UE5.9 材质库、4K 基准板、正规税务 Invoice 与优先集成支持。",
+        "badge_zh": "企业多席位 · >5 席 / 深度集成",
+        "badge_en": "ENTERPRISE · >5 SEATS / CUSTOM SPRINT",
+        "price_usd": 1500,
+        "price_display": "$1,500+",
+        "cn_price_display": "¥10,800 起",
+        "channel": "1-Week Fixed Integration Sprint / Enterprise Invoice & Mutual NDA",
+        "en_title": "Studio-Wide Unlimited Seats + 1-Week Engine Integration Sprint ($1,500+)",
+        "zh_title": "全工作室无限席位授权 + 1 周深度管线集成冲刺 ($1,500+)",
+        "en_desc": "Unlimited studio commercial production seats for game studios, VFX houses, digital human and automotive lookdev teams, paired with 1-week custom UE5/Unity/CUDA integration & roofline proof.",
+        "zh_desc": "面向中大型游戏/VFX/数字人与汽车仿真团队的全工作室无限席位商用权，含 1 周固定范围 UE5/Unity/CUDA 定制集成、干净标准 PR 与双向 NDA。",
         "metrics": [
-          "Commercial Studio Rights",
+          "Unlimited Seats",
           "5-Engine Source",
-          "10 UE5.9 .uassets",
-          "18 True 4K Plates"
+          "1-Week Clean PR",
+          "Mutual NDA"
         ]
       },
       {
         "id": "four_modality_custom_pipeline",
         "pillar": "ace_2_physical_ai_data",
-        "badge_zh": "王牌 B2B · 具身智能与世界模型",
+        "badge_zh": "王牌 02 · 具身智能与世界模型",
         "badge_en": "FLAGSHIP 02 · B2B CUSTOM PIPELINE",
         "price_usd": 2500,
         "price_display": "$2,500+",
@@ -86,13 +90,13 @@
         "channel": "Mutual NDA / Enterprise Contract",
         "en_title": "4-Modality Physical Sensor Synthetic Data Pipeline ($2,500+)",
         "zh_title": "4 模态物理守恒合成数据定制管线 ($2,500+ 起)",
-        "en_desc": "Pixel-registered Visible RGB (4D-SSS) + 8–14 um Planck LWIR (256K–585K) + Beer-Lambert Chemical + Fresnel Stokes Polarization (0 passivity violations across 6.29M px), scaled to custom camera rigs, depth/normal/optical-flow, and million-frame Physical AI training.",
-        "zh_desc": "像素级严格配准的 Visible RGB + 8–14 μm Planck LWIR 热辐射 + Beer-Lambert 化学浓度 + Fresnel Stokes 偏振（629 万像素 0 守恒违背），免费试 HuggingFace 50K 标定样本，支持定制机位、深度/法线/光流与百万帧具身智能/世界模型数据交付。",
+        "en_desc": "Pixel-registered Visible RGB (4D-SSS) + 8–14 um Planck LWIR (256K–585K) + Beer-Lambert Chemical + Fresnel Stokes Polarization (0 passivity violations across 6.29M px), with a free 50K GitHub Release sample and million-frame custom B2B scaling.",
+        "zh_desc": "像素级严格配准的 Visible RGB + 8–14 μm Planck LWIR 热辐射 + Beer-Lambert 化学浓度 + Fresnel Stokes 偏振（629 万像素 0 守恒违背），GitHub Release 开放 50K 免费标定样本，支持定制机位、深度/法线/光流与百万帧具身智能/世界模型数据交付。",
         "metrics": [
           "6.29M px 0 Violations",
           "8–14 μm Planck LWIR",
           "Stokes DoLP/AoLP",
-          "50K Free HF Grid"
+          "50K Free Parquet"
         ]
       }
     ],
@@ -174,10 +178,10 @@
         "billingEn": "Perpetual License · Up to 5 Seats",
         "credits": 0,
         "seats": 5,
-        "titleZh": "$199 工作室永久买断（≤5 席位）· 商用授权 + Blender 跨引擎插件",
-        "titleEn": "$199 Studio Perpetual · ≤5 Seats Commercial License + 4D SSS & Blender Add-on",
-        "descZh": "官网即刻秒结 ≤5 席位永久商用生产权，包含 PhysMat 4D SSS 授权、Blender 4.x 跨引擎 PBR/ORM/MaskMap 插件、在线防伪证书与正规税务 Invoice。",
-        "descEn": "Instant online perpetual commercial checkout (≤5 seats) with PhysMat 4D SSS rights, Cross-Engine PBR/ORM/MaskMap Blender 4.x add-on, cryptographic compliance certificate & official tax invoice.",
+        "titleZh": "$199 工作室永久买断（≤5 席位）· 完整 139 MB 五引擎 4D SSS 成品包",
+        "titleEn": "$199 Studio Perpetual · ≤5 Seats Full 5-Engine 4D SSS Pack (139 MB Instant ZIP)",
+        "descZh": "官网即刻秒结 ≤5 席位永久商用权：付款 0 秒直出 R2 签名下载完整 139 MB 五引擎 4D SSS 套件（UE5.9 .uasset + Unity + Blender OSL/插件 + Vulkan + WebGL2 + 18 张 4K 对照板）、在线防伪证书与税务 Invoice。",
+        "descEn": "Instant online perpetual commercial checkout (≤5 seats): direct R2 download of the full 139 MB 5-engine 4D SSS Studio Pack (UE5.9 .uassets, Unity, Blender OSL + 4.x add-on, Vulkan, WebGL2, 18 4K plates), verifiable certificate & tax invoice.",
         "deliverablesZh": [
           "≤5 席位永久商业生产许可",
           "PhysMat 4D SSS + Blender 4.x 插件",
@@ -194,6 +198,38 @@
         "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=indie_license"
       },
       {
+        "id": "ratchet_starter_9_usd",
+        "slot": "ratchet_starter_9",
+        "badgeZh": "零订阅门槛 · 一次性",
+        "badgeEn": "NO SUBSCRIPTION · ONE-TIME",
+        "category": "dev",
+        "priceUsd": 9,
+        "priceUsdLabel": "$9",
+        "priceCnyLabel": "¥49",
+        "billingZh": "一次性买断 · 200 次 Pro 批量调用",
+        "billingEn": "One-time · 200 Pro Batch MCP Calls",
+        "credits": 200,
+        "seats": 1,
+        "titleZh": "$9 一次性不续费体验包（国内 ¥49）· 200 次 Pro MCP 批量调用",
+        "titleEn": "$9 One-Time Starter · 200 Pro Batch MCP Calls (No Subscription)",
+        "descZh": "不想绑月费订阅？一次性买断 200 次远程 Pro MCP 批量压缩与多文件假测试门禁调用，付款 0 秒发 PML-PRO Key，支持国际卡 / 爱发电 / Base USDC。",
+        "descEn": "Zero recurring subscription: one-time 200 Pro batch MCP calls (20-log traceback compression + 25-file fake-test audit). Instant PML-PRO Bearer key in 0s via Creem, Afdian, or Base USDC.",
+        "deliverablesZh": [
+          "一次性买断 · 永不自动续费",
+          "200 次远程 Pro MCP 批量调用",
+          "0 秒发放 PML-PRO Bearer Key",
+          "14 天无忧退款保障"
+        ],
+        "deliverablesEn": [
+          "One-time payment · zero subscription",
+          "200 hosted Pro batch MCP calls",
+          "Instant PML-PRO Bearer key in 0s",
+          "14-day no-questions refund"
+        ],
+        "creemUrl": "https://www.creem.io/product/prod_4GXBFfJ33qAP6Dsi6jTsuZ",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=ratchet_starter_9"
+      },
+      {
         "id": "ratchet_pro_monthly_usd",
         "slot": "ratchet_pro_monthly",
         "badgeZh": "AI 工程团队提效",
@@ -201,7 +237,7 @@
         "category": "dev",
         "priceUsd": 39,
         "priceUsdLabel": "$39/mo",
-        "priceCnyLabel": "¥199/季",
+        "priceCnyLabel": "¥279/月",
         "billingZh": "按月订阅 · 无限远程 MCP",
         "billingEn": "Monthly · Unlimited Remote MCP",
         "credits": 0,
@@ -265,7 +301,7 @@
         "category": "enterprise",
         "priceUsd": 1500,
         "priceUsdLabel": "$1,500",
-        "priceCnyLabel": "¥499 定金",
+        "priceCnyLabel": "¥10,800 (可付 ¥499 定金)",
         "billingZh": "1 周固定范围 · 交付标准 PR",
         "billingEn": "1-Week Fixed Scope · Clean PRs",
         "credits": 0,
@@ -450,8 +486,8 @@
       {
         "name": "wish_physics3d.wasm",
         "url": "assets/wasm/wish_physics3d.wasm",
-        "bytes": 2710,
-        "sha256": "b497bb2ba74c7bfd7b647d42273d65fe8a8c534bf0044e90a9ab5eaaadba5159"
+        "bytes": 2699,
+        "sha256": "d6639730468a4d18f8b12976f8909c1673de4f09eaa58529610dbb1991c6d910"
       }
     ]
   },
@@ -497,7 +533,8 @@
           "url": "cartridges/01_optics_4d_sss/reel_dlss_showdown.mp4",
           "bytes": 4651954,
           "poster": "cartridges/01_optics_4d_sss/plate_dlss_showdown.jpg",
-          "labelZh": "01 深渊翡翠圣殿 · 109 FPS 4K 宽银幕实拍"
+          "labelZh": "01 深渊翡翠圣殿 · 109 FPS 4K 宽银幕实拍",
+          "labelEn": "01 Abyssal Jade Sanctuary · 109 FPS 4K Widescreen"
         },
         {
           "name": "reel_paris_hypercar.mp4",
@@ -505,7 +542,8 @@
           "url": "cartridges/01_optics_4d_sss/reel_paris_hypercar.mp4",
           "bytes": 1031123,
           "poster": "cartridges/01_optics_4d_sss/plate_paris_hypercar.jpg",
-          "labelZh": "02 巴黎千万面超跑 · 4K 微表面漆面实拍"
+          "labelZh": "02 巴黎千万面超跑 · 4K 微表面漆面实拍",
+          "labelEn": "02 Paris Hypercar · 4K Microfacet Paint"
         },
         {
           "name": "reel_jade_sanctuary.mp4",
@@ -513,7 +551,8 @@
           "url": "cartridges/01_optics_4d_sss/reel_jade_sanctuary.mp4",
           "bytes": 4253156,
           "poster": "cartridges/01_optics_4d_sss/plate_jade_sanctuary.jpg",
-          "labelZh": "03 帝王翡翠圣殿 · 86 FPS 烛光 SSS 实拍"
+          "labelZh": "03 帝王翡翠圣殿 · 86 FPS 烛光 SSS 实拍",
+          "labelEn": "03 Imperial Jade Sanctuary · 86 FPS Candlelit SSS"
         },
         {
           "name": "reel_siggraph_dragon.mp4",
@@ -521,7 +560,8 @@
           "url": "cartridges/01_optics_4d_sss/reel_siggraph_dragon.mp4",
           "bytes": 399602,
           "poster": "cartridges/01_optics_4d_sss/plate_siggraph_dragon.jpg",
-          "labelZh": "04 SIGGRAPH 玉龙 · PBRT-v4 9.39× 实证"
+          "labelZh": "04 SIGGRAPH 玉龙 · PBRT-v4 9.39× 实证",
+          "labelEn": "04 SIGGRAPH Jade Dragon · 9.39x PBRT-v4"
         },
         {
           "name": "reel_cycles_monster.mp4",
@@ -529,7 +569,8 @@
           "url": "cartridges/01_optics_4d_sss/reel_cycles_monster.mp4",
           "bytes": 247910,
           "poster": "cartridges/01_optics_4d_sss/plate_cycles_monster.jpg",
-          "labelZh": "05 Blender Cycles · 1.46× 超 5090 代差"
+          "labelZh": "05 Blender Cycles · 1.46× 超 5090 代差",
+          "labelEn": "05 Blender Cycles · 1.46x Speedup"
         }
       ],
       "images": [
@@ -538,63 +579,72 @@
           "title": "compare pbrt4 dragon",
           "url": "cartridges/01_optics_4d_sss/compare_pbrt4_dragon.jpg",
           "bytes": 420680,
-          "labelZh": "SIGGRAPH PBRT-v4 9.39× 权威等精度对比"
+          "labelZh": "SIGGRAPH PBRT-v4 9.39× 权威等精度对比",
+          "labelEn": "SIGGRAPH PBRT-v4 9.39x Equal-RMSE Benchmark"
         },
         {
           "name": "compare_cycles_monster.jpg",
           "title": "compare cycles monster",
           "url": "cartridges/01_optics_4d_sss/compare_cycles_monster.jpg",
           "bytes": 312618,
-          "labelZh": "Blender Cycles 1.46× 超 5090 代差对照板"
+          "labelZh": "Blender Cycles 1.46× 超 5090 代差对照板",
+          "labelEn": "Blender Cycles 1.46x Unbiased Reference Plate"
         },
         {
           "name": "plate_dlss_showdown.jpg",
           "title": "plate dlss showdown",
           "url": "cartridges/01_optics_4d_sss/plate_dlss_showdown.jpg",
           "bytes": 162629,
-          "labelZh": "深渊翡翠圣殿 · 109 FPS 4K 解析光场"
+          "labelZh": "深渊翡翠圣殿 · 109 FPS 4K 解析光场",
+          "labelEn": "Abyssal Jade Sanctuary · 109 FPS 4K Analytic Lightfield"
         },
         {
           "name": "plate_paris_hypercar.jpg",
           "title": "plate paris hypercar",
           "url": "cartridges/01_optics_4d_sss/plate_paris_hypercar.jpg",
           "bytes": 229313,
-          "labelZh": "巴黎千万面超跑 · 4K 漆面微表面反射"
+          "labelZh": "巴黎千万面超跑 · 4K 漆面微表面反射",
+          "labelEn": "Paris Hypercar · 4K Microfacet Specular Plate"
         },
         {
           "name": "plate_jade_sanctuary.jpg",
           "title": "plate jade sanctuary",
           "url": "cartridges/01_optics_4d_sss/plate_jade_sanctuary.jpg",
           "bytes": 61324,
-          "labelZh": "帝王翡翠圣殿 · 86 FPS 烛光 SSS"
+          "labelZh": "帝王翡翠圣殿 · 86 FPS 烛光 SSS",
+          "labelEn": "Imperial Jade Sanctuary · 86 FPS Candlelit SSS"
         },
         {
           "name": "plate_siggraph_dragon.jpg",
           "title": "plate siggraph dragon",
           "url": "cartridges/01_optics_4d_sss/plate_siggraph_dragon.jpg",
           "bytes": 291196,
-          "labelZh": "SIGGRAPH 玉龙 4D 次表面散射特写"
+          "labelZh": "SIGGRAPH 玉龙 4D 次表面散射特写",
+          "labelEn": "SIGGRAPH Jade Dragon · 4D Subsurface Close-Up"
         },
         {
           "name": "plate_cycles_monster.jpg",
           "title": "plate cycles monster",
           "url": "cartridges/01_optics_4d_sss/plate_cycles_monster.jpg",
           "bytes": 100628,
-          "labelZh": "Cycles 次表面细节对比静帧"
+          "labelZh": "Cycles 次表面细节对比静帧",
+          "labelEn": "Blender Cycles Subsurface Comparison Frame"
         },
         {
           "name": "233e4cfabb3adb553da5ebe291a10a86.jpg",
           "title": "233e4cfabb3adb553da5ebe291a10a86",
           "url": "cartridges/01_optics_4d_sss/233e4cfabb3adb553da5ebe291a10a86.jpg",
           "bytes": 358000,
-          "labelZh": "233e4cfabb3adb553da5ebe291a10a86"
+          "labelZh": "233e4cfabb3adb553da5ebe291a10a86",
+          "labelEn": "233e4cfabb3adb553da5ebe291a10a86"
         },
         {
           "name": "897d369499c5b07cd57aa79d3adba747.jpg",
           "title": "897d369499c5b07cd57aa79d3adba747",
           "url": "cartridges/01_optics_4d_sss/897d369499c5b07cd57aa79d3adba747.jpg",
           "bytes": 449120,
-          "labelZh": "897d369499c5b07cd57aa79d3adba747"
+          "labelZh": "897d369499c5b07cd57aa79d3adba747",
+          "labelEn": "897d369499c5b07cd57aa79d3adba747"
         }
       ],
       "shaders": [],
@@ -677,7 +727,8 @@
           "title": "plate ratchet mcp",
           "url": "cartridges/02_dev_ratchet_mcp/plate_ratchet_mcp.svg",
           "bytes": 2930,
-          "labelZh": "plate ratchet mcp"
+          "labelZh": "plate ratchet mcp",
+          "labelEn": "plate ratchet mcp"
         }
       ],
       "shaders": [],
@@ -756,7 +807,8 @@
           "title": "plate gpu roofline",
           "url": "cartridges/03_gpu_roofline_finops/plate_gpu_roofline.svg",
           "bytes": 1992,
-          "labelZh": "plate gpu roofline"
+          "labelZh": "plate gpu roofline",
+          "labelEn": "plate gpu roofline"
         }
       ],
       "shaders": [],
@@ -830,7 +882,8 @@
           "title": "plate llm whitebox",
           "url": "cartridges/04_llm_whitebox_lab/plate_llm_whitebox.svg",
           "bytes": 4588,
-          "labelZh": "plate llm whitebox"
+          "labelZh": "plate llm whitebox",
+          "labelEn": "plate llm whitebox"
         }
       ],
       "shaders": [],
@@ -902,7 +955,8 @@
           "title": "plate vision pareto",
           "url": "cartridges/05_vision_pareto_lossless/plate_vision_pareto.svg",
           "bytes": 1781,
-          "labelZh": "plate vision pareto"
+          "labelZh": "plate vision pareto",
+          "labelEn": "plate vision pareto"
         }
       ],
       "shaders": [],
@@ -973,7 +1027,8 @@
           "title": "plate schema hygiene",
           "url": "cartridges/06_data_schema_hygiene/plate_schema_hygiene.svg",
           "bytes": 1815,
-          "labelZh": "plate schema hygiene"
+          "labelZh": "plate schema hygiene",
+          "labelEn": "plate schema hygiene"
         }
       ],
       "shaders": [],
@@ -1041,7 +1096,8 @@
           "title": "plate sec guard",
           "url": "cartridges/07_sec_zero_regex_guard/plate_sec_guard.svg",
           "bytes": 1307,
-          "labelZh": "plate sec guard"
+          "labelZh": "plate sec guard",
+          "labelEn": "plate sec guard"
         }
       ],
       "shaders": [],
@@ -1116,7 +1172,8 @@
           "title": "plate symplectic sim",
           "url": "cartridges/08_sci_symplectic_sim/plate_symplectic_sim.svg",
           "bytes": 1529,
-          "labelZh": "plate symplectic sim"
+          "labelZh": "plate symplectic sim",
+          "labelEn": "plate symplectic sim"
         }
       ],
       "shaders": [],

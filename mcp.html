@@ -50,14 +50,19 @@
     <div id="protocol" class="hairline-grid-2" style="margin-bottom:40px">
       <article class="hcell hcell-feat">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="pill pill-cyan">01 · CURSOR / CLAUDE CODE / WINDSURF / VS CODE</span>
+          <span class="pill pill-cyan">01 · CURSOR · VS CODE · CLAUDE CODE · CLAUDE DESKTOP</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <a id="mcp-install-cursor" class="btn btn-primary btn-sm" href="cursor://anysphere.cursor-deeplink/mcp/install?name=physmat-guardrails&amp;config=eyJ1cmwiOiJodHRwczovL2FwaS5waHlzbWF0bGFiLmNvbS9tY3AifQ=="><span class="t-en">1-Click Cursor</span><span class="t-zh">一键装 Cursor</span></a>
             <a id="mcp-install-vscode" class="btn btn-secondary btn-sm" href="vscode:mcp/install?%7B%22name%22%3A%22physmat-guardrails%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.physmatlab.com%2Fmcp%22%7D"><span class="t-en">1-Click VS Code</span><span class="t-zh">一键装 VS Code</span></a>
-            <button type="button" id="mcp-copy-json" class="btn btn-secondary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy JSON</span><span class="t-zh">复制配置</span></button>
+            <button type="button" id="mcp-copy-json" class="btn btn-secondary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy Config</span><span class="t-zh">复制配置</span></button>
           </div>
         </div>
-        <h2 class="h3" style="font-size:1.25rem"><span class="t-en">Drop into <code class="mono">.mcp.json</code> (Zero API Key for Free Tier)</span><span class="t-zh">粘贴进 <code class="mono">.mcp.json</code>（免费档零密钥直连）</span></h2>
+        <div class="seg" style="margin:6px 0">
+          <button type="button" class="seg-btn is-active" data-mcp-client="cursor">.mcp.json (Cursor/Windsurf)</button>
+          <button type="button" class="seg-btn" data-mcp-client="claude_code">Claude Code CLI</button>
+          <button type="button" class="seg-btn" data-mcp-client="claude_desktop">Claude Desktop</button>
+        </div>
+        <h2 class="h3" style="font-size:1.18rem"><span class="t-en">Zero-Login Quick Connect (Free Tier Needs No API Key)</span><span class="t-zh">15 秒免注册直连（免费档无需 API Key）</span></h2>
         <pre id="mcp-cfg-pre" class="os-code" style="margin:0;white-space:pre-wrap">{
   "mcpServers": {
     "physmat-guardrails": {
@@ -130,6 +135,12 @@ pip install gpu-roofline-probe
         </div>
       </div>
     </section>
+
+    <!-- TRACK B SEPARATOR: AUTONOMOUS AGENT X402 EDGE FEEDS -->
+    <div style="margin:12px 0 18px;padding-top:20px;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg><span>TRACK B · AUTONOMOUS AGENT ECONOMY (PAY-PER-CALL X402 &amp; WASM32 APIFY ACTORS)</span></div>
+      <span class="mono" style="font-size:.72rem;color:var(--muted)"><span class="t-en">Separate M2M track · Does not affect Studio/B2B Licensing</span><span class="t-zh">独立自治代理按次结算通道 · 与 3D/B2B 商业授权隔离</span></span>
+    </div>
 
     <!-- LIVE QED 5-RADAR X402 BASE MAINNET USDC SIGNAL MESH -->
     <section id="x402-qed" class="hcell hcell-feat" style="margin-bottom:44px">
@@ -256,7 +267,7 @@ curl -sS -H "X-PAYMENT: &lt;base64-eip3009-payload&gt;" https://api.physmatlab.c
       <article class="hcell hcell-feat">
         <span class="pill pill-gold">PRO · INSTANT UNLOCK</span>
         <h3 class="h3">RatchetGuard Pro</h3>
-        <div class="sku-price">$39/mo <span style="font-size:.78rem;color:var(--muted);font-weight:400">(¥199/季)</span></div>
+        <div class="sku-price">$39/mo <span style="font-size:.78rem;color:var(--muted);font-weight:400">(¥279/mo)</span></div>
         <p style="margin:0;font-size:.84rem;color:var(--muted)"><span class="t-en">Built for Cursor, Claude Code, and CI teams. <strong>ROI:</strong> compressing 100 failed tracebacks/day saves ~180K wasted LLM tokens/day (~$90–$270/mo in API bills) — pays for itself in 4 days.</span><span class="t-zh">面向 Cursor / Claude Code 与 CI 团队。<strong>回本算账：</strong>每天压缩 100 条报错堆栈可省约 18 万无效 Token（月省约 $90–$270 API 账单），4 天回本。</span></p>
         <ul class="sku-list">
           <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Unlimited hosted Streamable HTTP <code class="mono">/mcp</code> calls</span></li>
@@ -341,24 +352,42 @@ curl -sS -H "X-PAYMENT: &lt;base64-eip3009-payload&gt;" https://api.physmatlab.c
   function trackMcpEvent(eventName, meta) {
     try {
       var attr = (window.WishAttribution && window.WishAttribution.get) ? window.WishAttribution.get() : {};
+      var payload = JSON.stringify({
+        event: eventName,
+        utm_source: attr.utm_source || "direct",
+        utm_medium: attr.utm_medium || "",
+        utm_campaign: attr.utm_campaign || "",
+        ref: attr.ref || "",
+        page: location.pathname || "/mcp.html",
+        meta: meta || {}
+      });
+      if (navigator.sendBeacon) {
+        try { if (navigator.sendBeacon("https://api.physmatlab.com/v1/track", new Blob([payload], { type: "text/plain;charset=UTF-8" }))) return; } catch (_) {}
+      }
       fetch("https://api.physmatlab.com/v1/track", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          event: eventName,
-          utm_source: attr.utm_source || "direct",
-          utm_medium: attr.utm_medium || "",
-          utm_campaign: attr.utm_campaign || "",
-          ref: attr.ref || "",
-          page: location.pathname || "/mcp.html",
-          meta: meta || {}
-        })
+        body: payload,
+        keepalive: true
       }).catch(function () {});
     } catch (_) {}
   }
   document.addEventListener("DOMContentLoaded", function () {
     loadPreset("ratchet");
     trackMcpEvent("mcp_page_view", { hash: location.hash || "" });
+    var MCP_CLIENT_CFGS = {
+      cursor: '{\n  "mcpServers": {\n    "physmat-guardrails": {\n      "type": "streamable-http",\n      "url": "https://api.physmatlab.com/mcp"\n    }\n  }\n}',
+      claude_code: '# 1-line Claude Code CLI install (zero API key for free tier)\nclaude mcp add --transport http physmat-guardrails https://api.physmatlab.com/mcp\n\n# Optional Pro Bearer key ($9 Starter or $39/mo Pro)\n# claude mcp add --transport http physmat-guardrails https://api.physmatlab.com/mcp --header "Authorization: Bearer PML-PRO-..."',
+      claude_desktop: '// claude_desktop_config.json (via mcp-remote bridge)\n{\n  "mcpServers": {\n    "physmat-guardrails": {\n      "command": "npx",\n      "args": ["-y", "mcp-remote", "https://api.physmatlab.com/mcp"]\n    }\n  }\n}'
+    };
+    document.querySelectorAll("[data-mcp-client]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var k = btn.getAttribute("data-mcp-client") || "cursor";
+        document.querySelectorAll("[data-mcp-client]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        var pre = document.getElementById("mcp-cfg-pre");
+        if (pre && MCP_CLIENT_CFGS[k]) pre.textContent = MCP_CLIENT_CFGS[k];
+      });
+    });
     document.querySelectorAll("[data-preset]").forEach(function (b) {
       b.addEventListener("click", function () { loadPreset(b.getAttribute("data-preset")); });
     });

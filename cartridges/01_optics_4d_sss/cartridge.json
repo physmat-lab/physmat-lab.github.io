@@ -26,6 +26,13 @@
     "reel_siggraph_dragon.mp4": "04 SIGGRAPH 玉龙 · PBRT-v4 9.39× 实证",
     "reel_cycles_monster.mp4": "05 Blender Cycles · 1.46× 超 5090 代差"
   },
+  "video_labels_en": {
+    "reel_dlss_showdown.mp4": "01 Abyssal Jade Sanctuary · 109 FPS 4K Widescreen",
+    "reel_paris_hypercar.mp4": "02 Paris Hypercar · 4K Microfacet Paint",
+    "reel_jade_sanctuary.mp4": "03 Imperial Jade Sanctuary · 86 FPS Candlelit SSS",
+    "reel_siggraph_dragon.mp4": "04 SIGGRAPH Jade Dragon · 9.39x PBRT-v4",
+    "reel_cycles_monster.mp4": "05 Blender Cycles · 1.46x Speedup"
+  },
   "image_labels": {
     "compare_pbrt4_dragon.jpg": "SIGGRAPH PBRT-v4 9.39× 权威等精度对比",
     "compare_cycles_monster.jpg": "Blender Cycles 1.46× 超 5090 代差对照板",
@@ -34,6 +41,15 @@
     "plate_jade_sanctuary.jpg": "帝王翡翠圣殿 · 86 FPS 烛光 SSS",
     "plate_siggraph_dragon.jpg": "SIGGRAPH 玉龙 4D 次表面散射特写",
     "plate_cycles_monster.jpg": "Cycles 次表面细节对比静帧"
+  },
+  "image_labels_en": {
+    "compare_pbrt4_dragon.jpg": "SIGGRAPH PBRT-v4 9.39x Equal-RMSE Benchmark",
+    "compare_cycles_monster.jpg": "Blender Cycles 1.46x Unbiased Reference Plate",
+    "plate_dlss_showdown.jpg": "Abyssal Jade Sanctuary · 109 FPS 4K Analytic Lightfield",
+    "plate_paris_hypercar.jpg": "Paris Hypercar · 4K Microfacet Specular Plate",
+    "plate_jade_sanctuary.jpg": "Imperial Jade Sanctuary · 86 FPS Candlelit SSS",
+    "plate_siggraph_dragon.jpg": "SIGGRAPH Jade Dragon · 4D Subsurface Close-Up",
+    "plate_cycles_monster.jpg": "Blender Cycles Subsurface Comparison Frame"
   },
   "metrics": [
     { "k": "PBRT-v4 Equal-RMSE", "v": "9.39×" },

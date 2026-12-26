@@ -136,7 +136,7 @@
       category: "dev",
       priceUsd: 39,
       priceUsdLabel: "$39/mo",
-      priceCnyLabel: "¥199/季",
+      priceCnyLabel: "¥279/月",
       billingZh: "按月订阅 · 无限远程 MCP",
       billingEn: "Monthly · Unlimited Remote MCP",
       credits: 0,
@@ -202,7 +202,7 @@
       category: "enterprise",
       priceUsd: 1500,
       priceUsdLabel: "$1,500",
-      priceCnyLabel: "¥499 定金",
+      priceCnyLabel: "¥10,800 (可付 ¥499 定金)",
       billingZh: "1 周固定范围 · 交付标准 PR",
       billingEn: "1-Week Fixed Scope · Clean PRs",
       credits: 0,
@@ -240,19 +240,28 @@
     }
   ];
 
-  var CATALOG = (Array.isArray(SSOT.catalog) && SSOT.catalog.length)
-    ? SSOT.catalog.map(function (item) {
-        var fb = null;
-        for (var i = 0; i < FALLBACK_CATALOG.length; i++) {
-          if (FALLBACK_CATALOG[i].id === item.id || FALLBACK_CATALOG[i].slot === item.slot) { fb = FALLBACK_CATALOG[i]; break; }
-        }
-        return fb ? Object.assign({}, fb, item, {
-          deliverablesZh: (item.deliverablesZh && item.deliverablesZh.length) ? item.deliverablesZh : fb.deliverablesZh,
-          deliverablesEn: (item.deliverablesEn && item.deliverablesEn.length) ? item.deliverablesEn : fb.deliverablesEn,
-          seats: item.seats || fb.seats || 0
-        }) : item;
-      })
-    : FALLBACK_CATALOG;
+  var CATALOG = (function () {
+    if (!Array.isArray(SSOT.catalog) || !SSOT.catalog.length) return FALLBACK_CATALOG;
+    var seen = {};
+    var merged = SSOT.catalog.map(function (item) {
+      var fb = null;
+      for (var i = 0; i < FALLBACK_CATALOG.length; i++) {
+        if (FALLBACK_CATALOG[i].id === item.id || FALLBACK_CATALOG[i].slot === item.slot) { fb = FALLBACK_CATALOG[i]; break; }
+      }
+      seen[item.id] = true;
+      if (item.slot) seen[item.slot] = true;
+      return fb ? Object.assign({}, fb, item, {
+        deliverablesZh: (item.deliverablesZh && item.deliverablesZh.length) ? item.deliverablesZh : fb.deliverablesZh,
+        deliverablesEn: (item.deliverablesEn && item.deliverablesEn.length) ? item.deliverablesEn : fb.deliverablesEn,
+        seats: item.seats || fb.seats || 0
+      }) : item;
+    });
+    for (var j = 0; j < FALLBACK_CATALOG.length; j++) {
+      var f = FALLBACK_CATALOG[j];
+      if (!seen[f.id] && !seen[f.slot]) merged.push(f);
+    }
+    return merged;
+  })();
   var FLAGSHIP_OFFERS = (Array.isArray(SSOT.flagship_offers) && SSOT.flagship_offers.length) ? SSOT.flagship_offers : FALLBACK_FLAGSHIP_OFFERS;
 
   var FALLBACK_TOOLS = [
@@ -588,6 +597,15 @@
       ref: attr.ref || "",
       meta: mergedMeta
     });
+    if (window.WishAttribution && typeof window.WishAttribution.recordBehavior === "function") {
+      window.WishAttribution.recordBehavior(eventName, location.pathname, mergedMeta);
+    }
+    if (navigator.sendBeacon) {
+      try {
+        var blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
+        if (navigator.sendBeacon(API_BASE + "/v1/track", blob)) return;
+      } catch (_) {}
+    }
     fetch(API_BASE + "/v1/track", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

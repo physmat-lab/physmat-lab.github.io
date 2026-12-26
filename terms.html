@@ -1,23 +1,68 @@
-<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>Terms, Refund Policy &amp; Privacy — PhysMat Lab</title><meta name='theme-color' content='#08090D'/><link rel='manifest' href='manifest.webmanifest'/><meta property='og:image' content='https://physmatlab.com/assets/og-wishengine.png'/><meta name='twitter:card' content='summary_large_image'/><link rel='stylesheet' href='style.css'/><script>
-(function(){
-  var q = new URLSearchParams(location.search).get('lang');
-  var saved = localStorage.getItem('pml_lang');
-  var navLang = ((navigator.language || '') + '').toLowerCase();
-  var autoLang = navLang.indexOf('zh') === 0 ? 'zh' : 'en';
-  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : autoLang);
-  document.documentElement.setAttribute('data-lang', lang);
-  document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
-  window.togglePmlLang = function(){
-    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
-    document.documentElement.setAttribute('data-lang', cur);
-    document.documentElement.setAttribute('lang', cur === 'zh' ? 'zh-CN' : 'en');
-    localStorage.setItem('pml_lang', cur);
-    var btn = document.getElementById('lang-btn');
-    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
-  };
-  document.addEventListener('DOMContentLoaded', function(){
-    var btn = document.getElementById('lang-btn');
-    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
-  });
-})();
-</script><script defer src='cinema_motion.js'></script><script defer src='enterprise_ui.js'></script></head><body><div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a></div><nav class='nav-links' aria-label='Primary'><a href='portal.html' class='nav-link'><span class='i18n-en'>Studio</span><span class='i18n-zh'>工作室</span></a><a href='benchmark.html' class='nav-link'><span class='i18n-en'>Benchmarks</span><span class='i18n-zh'>实测基准</span></a><a href='enterprise.html' class='nav-link'><span class='i18n-en'>Licensing</span><span class='i18n-zh'>商业授权</span></a><a href='wish.html' class='nav-link'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header><main class='wrap page-main'><div class='article-wrap'><div style='display:flex;gap:1.1rem;flex-wrap:wrap;margin-bottom:1.2rem;font-size:0.86rem'><a href='#terms'><span class='i18n-en'>Terms of Service</span><span class='i18n-zh'>服务条款</span></a><a href='#refund'><span class='i18n-en'>14-Day Refund Policy</span><span class='i18n-zh'>14 天退款政策</span></a><a href='#privacy'><span class='i18n-en'>Privacy Notice</span><span class='i18n-zh'>隐私说明</span></a></div><article><h1 id='terms'>Terms of Service</h1><p>Digital asset delivery packs, commercial software licenses, and fixed-scope optimization sprints offered by <strong>PhysMat Lab</strong> are processed securely via our authorized Merchant of Record (Creem) for international payments and Afdian for domestic CNY payments.</p><ul><li><strong>True 4K PBR+SSS Material Studio Pack ($19 · 20 Exports) &amp; Monthly Studio ($49/mo · 60 Exports)</strong>: Dual-mode credits redeemable in our 0-second Browser Instant 4K Studio (outputting 4096×4096 5-channel PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x auto-import script) or 7×24 Cloudflare R2 serverless queue. Checkout emails a magic auto-unlock link so you never need to paste voucher codes manually.</li><li><strong>PhysMat-SSS Studio Perpetual Commercial License ($199 · ≤5 Seats)</strong>: One-time commercial production rights, Blender 4.x Cross-Engine PBR/ORM/MaskMap add-on, verifiable cryptographic certificate, and official tax invoice.</li><li><strong>RatchetGuard Pro Hosted Remote MCP ($39/mo)</strong>: Batch traceback token compression, multi-file AI fake-test auditing, and private-repo CI ratchets.</li><li><strong>White-Box LLM Offline Repro Kit ($29 optional)</strong>: All 15 research notes remain 100% free online; this optional supporter bundle provides offline formatted editions, high-res figures, and turnkey scripts.</li><li><strong>1-Week Fixed-Scope Optimization Sprint ($1,500) &amp; 5-Day Production GPU Fleet Roofline Audit ($3,500)</strong>: Fixed-scope shader, CUDA, Vulkan, or vLLM/TensorRT bottleneck audits and acceleration sprints delivering clean PRs, tests, and empirical GPU roofline verification.</li><li><strong>Open-Source Research &amp; Tools</strong>: All white-box research notes, public benchmarks, and MIT probe repositories are completely free and open on GitHub.</li></ul><h2 id='refund'>14-Day Refund Policy</h2><p>If a digital delivery or commercial license does not match its documented scope or has a technical delivery issue, you may request a full refund within <strong>14 days of purchase</strong>. Upon refund, the corresponding license verification ID is automatically revoked in our public ledger.</p><p>To request a refund or billing support, email <a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a> with your order receipt ID. Approved refunds are processed back to the original payment method within 5–10 business days.</p><h2 id='privacy'>Privacy Notice</h2><p>This static documentation site does not use third-party ad trackers or invasive cookies. Payment details, billing addresses, and tax invoices are processed securely by our Merchant of Record; we only retain order confirmation metadata needed to issue license keys, track render credits, and provide support.</p><p>Support &amp; Licensing Contact: <a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></p></article><footer class='site-footer'><span>© 2026 PhysMat Lab</span><a href='portal.html'><span class='i18n-en'>Studio</span><span class='i18n-zh'>工作室</span></a><a href='benchmark.html'><span class='i18n-en'>Benchmarks</span><span class='i18n-zh'>实测基准</span></a><a href='wish.html'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a><a href='enterprise.html'><span class='i18n-en'>Licensing</span><span class='i18n-zh'>商业授权</span></a><a href='dev/index.html'><span class='i18n-en'>Dev &amp; MCP</span><span class='i18n-zh'>开发与 MCP</span></a><a href='docs.html'><span class='i18n-en'>API Docs</span><span class='i18n-zh'>接口文档</span></a><a href='status.html'><span class='i18n-en'>Status</span><span class='i18n-zh'>运行状态</span></a><a href='verify.html'><span class='i18n-en'>Verify</span><span class='i18n-zh'>防伪验真</span></a><a href='terms.html'><span class='i18n-en'>Terms &amp; Refund</span><span class='i18n-zh'>条款与退款</span></a><a href='https://github.com/physmat-lab' target='_blank' rel='noopener'>GitHub</a><a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer></div></main></body></html>
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Terms of Service &amp; 14-Day Refund Policy — PhysMat Lab</title>
+  <meta name="description" content="PhysMat Lab Terms of Service, 14-Day No-Questions Refund Policy across Creem USD, Afdian CNY, and Base Mainnet USDC, plus x402 API metering terms."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="canonical" href="https://physmatlab.com/terms.html"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <script defer src="assets/wish_physics_os.js"></script>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+</head>
+<body data-page="legal">
+<div id="os-nav-slot"></div>
+<main class="page-pad">
+  <section class="container section-tight" style="max-width:900px">
+    <div style="margin-bottom:28px">
+      <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-file-check"/></svg><span>LEGAL &amp; PROCUREMENT · EFFECTIVE DECEMBER 2026</span></div>
+      <h1 class="h2"><span class="t-en">Terms of Service &amp; 14-Day Refund Policy</span><span class="t-zh">服务条款与全通道 14 天无忧退款政策</span></h1>
+      <p class="lead"><span class="t-en">Clear, procurement-friendly terms governing PhysMat Lab digital software packs, hosted MCP APIs, synthetic sensor datasets, and fixed-scope engineering sprints.</span><span class="t-zh">面向个人创作者、工作室与企业采购团队的透明服务与退款条款，覆盖数字源码包、托管 MCP 接口、物理合成数据与定制冲刺服务。</span></p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <article class="status-card is-ok">
+        <span class="pill pill-cyan">01 · 14-DAY NO-QUESTIONS REFUND GUARANTEE</span>
+        <h2 class="h3"><span class="t-en">Refund Coverage Across All Three Payment Rails</span><span class="t-zh">覆盖三大支付通道的 14 天退款保障</span></h2>
+        <ul class="sku-list">
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>Creem USD (Card / Apple Pay / Tax MoR):</strong> <span class="t-en">Full refund within 14 calendar days of purchase to your original payment method. Creem acts as Merchant of Record for VAT/GST invoicing.</span><span class="t-zh">购买后 14 个自然日内全额原路退回；海外增值税/消费税税务发票由 Creem MoR 统一签发。</span></span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>Afdian CNY (Alipay / WeChat Pay):</strong> <span class="t-en">Full refund within 14 calendar days via original domestic channel upon request with your Order ID.</span><span class="t-zh">凭订单号在 14 个自然日内通过原支付渠道全额退回。</span></span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>Base Mainnet USDC (Direct Settlement):</strong> <span class="t-en">Eligible standard packs ($9, $19, $29, $39, $49, $199) are refundable in native Base USDC to the originating sender address within 14 calendar days. Email <code class="mono">hello@physmatlab.com</code> with your Order ID &amp; Base tx hash.</span><span class="t-zh">标准标品（$9/$19/$29/$39/$49/$199）在 14 天内支持原路退回 Base 主网 USDC 至原付款地址；发送订单号与交易哈希至 <code class="mono">hello@physmatlab.com</code> 即可 24 小时内处理。</span></span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>Automatic Ledger Revocation:</strong> <span class="t-en">Upon refund settlement, the corresponding <code class="mono">PML-</code> code is automatically marked <code class="mono">REVOKED_REFUNDED</code> on <code class="mono">/verify.html</code> and R2 download access is disabled.</span><span class="t-zh">退款完成后，对应 <code class="mono">PML-</code> 授权码将在公开核验账本自动标记为 <code class="mono">REVOKED_REFUNDED</code> 并停用 R2 下载链接。</span></span></li>
+        </ul>
+      </article>
+
+      <article class="status-card">
+        <span class="pill">02 · X402 MICRO-CALLS &amp; ENTERPRISE CONTRACTS</span>
+        <h2 class="h3"><span class="t-en">Pay-Per-Call APIs &amp; Custom B2B Services</span><span class="t-zh">按次微支付 API 与企业定制协议</span></h2>
+        <p style="margin:0;font-size:.86rem;color:var(--ink-2)">
+          <span class="t-en">Autonomous HTTP 402 (<code class="mono">x402</code>) micro-calls ($0.05–$0.25 USDC/call) settle atomically upon HTTP 200 payload delivery and are final once the requested data payload has been delivered (failed/5xx calls are never settled). Custom enterprise datasets ($2,500+), 1-Week Sprints ($1,500), and 5-Day GPU Audits ($3,500) are governed by the executed Statement of Work (SOW) and Mutual NDA.</span>
+          <span class="t-zh">HTTP 402（<code class="mono">x402</code>）按次微支付（$0.05–$0.25 USDC/次）在返回 HTTP 200 数据后即刻履约完成（服务端异常不会扣款）。企业定制合成数据（$2,500+）、1 周冲刺（$1,500）与 5 天 GPU 屋顶线审计（$3,500）以双方签署的工作说明书（SOW）与双向 NDA 为准。</span>
+        </p>
+      </article>
+
+      <article class="status-card">
+        <span class="pill">03 · SUPPORT SLA &amp; DISPUTE RESOLUTION</span>
+        <h2 class="h3"><span class="t-en">Direct Engineering Support</span><span class="t-zh">工程团队直接售后支持</span></h2>
+        <p style="margin:0;font-size:.86rem;color:var(--ink-2)">
+          <span class="t-en">All commercial buyers receive direct engineering support via <a href="mailto:hello@physmatlab.com" style="color:var(--cyan)">hello@physmatlab.com</a> (24-hour business-day SLA). Enterprise licensing, custom PO#, Mutual NDA, and bulk invoicing are handled via <a href="mailto:licensing@physmatlab.com" style="color:var(--gold-hi)">licensing@physmatlab.com</a>.</span>
+          <span class="t-zh">所有付费客户均享有 24 小时工作日工程直连响应（<a href="mailto:hello@physmatlab.com" style="color:var(--cyan)">hello@physmatlab.com</a>）；企业授权、对公 PO#、双向 NDA 与批量采购请直连 <a href="mailto:licensing@physmatlab.com" style="color:var(--gold-hi)">licensing@physmatlab.com</a>。</span>
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+          <a class="btn btn-secondary btn-sm" href="eula.html"><span class="t-en">Read Commercial EULA</span><span class="t-zh">查看商用授权 EULA</span></a>
+          <a class="btn btn-secondary btn-sm" href="privacy.html"><span class="t-en">Read Privacy Policy</span><span class="t-zh">查看隐私政策</span></a>
+          <a class="btn btn-ghost btn-sm" href="portal.html"><span class="t-en">Open Customer Portal</span><span class="t-zh">返回订单门户</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<div id="os-footer-slot"></div>
+</body>
+</html>

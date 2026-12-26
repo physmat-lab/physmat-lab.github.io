@@ -343,6 +343,157 @@
         runLookup({ code: COM.state.wallet.code }, byId("pt-btn-token"));
       });
     }
+
+    /* Sovereign Instant B2B 30-Min Engineering Scheduler (Replaces Cal.com Zero-Redirect) */
+    var calHost = byId("cal-slots-host");
+    var calTzBadge = byId("cal-tz-badge");
+    var calSlotVal = byId("cal-slot-val");
+    var calForm = byId("cal-book-form");
+    var calMsg = byId("cal-book-msg");
+    var calCard = byId("cal-booked-card");
+    var userTz = "UTC";
+    try { userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (_) {}
+    if (calTzBadge) calTzBadge.textContent = "TZ: " + userTz;
+
+    function fmtSlotLocal(iso) {
+      try {
+        var d = new Date(iso);
+        return d.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+      } catch (_) {
+        return String(iso).slice(0, 16).replace("T", " ") + " UTC";
+      }
+    }
+
+    function downloadIcsFile(filename, content) {
+      var blob = new Blob([content], { type: "text/calendar;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename || "physmat_eval.ics";
+      a.click();
+    }
+
+    if (calHost) {
+      var apiOrigin = (COM && COM.API_BASE) || "https://api.physmatlab.com";
+      fetch(apiOrigin + "/v1/enterprise/slots")
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          var list = (data && Array.isArray(data.slots)) ? data.slots.slice(0, 9) : [];
+          if (!list.length) {
+            calHost.innerHTML = "<div class='mono' style='font-size:.74rem;color:var(--muted)'>All near-term slots booked — email licensing@physmatlab.com</div>";
+            return;
+          }
+          var firstAvail = "";
+          calHost.innerHTML = list.map(function (s) {
+            if (!firstAvail && s.available) firstAvail = s.slot_utc;
+            return "<button type='button' class='cal-slot-btn" + (s.slot_utc === firstAvail ? " is-on" : "") + "' data-cal-slot='" + esc(s.slot_utc) + "'" + (s.available ? "" : " disabled") + ">" +
+              "<div><strong>" + esc(fmtSlotLocal(s.slot_utc)) + "</strong></div>" +
+              "<div style='font-size:.64rem;color:var(--muted)'>" + (s.available ? "30 min · Open" : "Booked") + "</div></button>";
+          }).join("");
+          if (calSlotVal && firstAvail) calSlotVal.value = firstAvail;
+          calHost.querySelectorAll("[data-cal-slot]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              calHost.querySelectorAll("[data-cal-slot]").forEach(function (x) { x.classList.toggle("is-on", x === btn); });
+              if (calSlotVal) calSlotVal.value = btn.getAttribute("data-cal-slot") || "";
+            });
+          });
+        })
+        .catch(function () {
+          calHost.innerHTML = "<div class='mono' style='font-size:.74rem;color:var(--muted)'>Direct scheduling standby — submit inquiry below or email licensing@physmatlab.com</div>";
+        });
+    }
+
+    if (calForm) {
+      calForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var slotIso = (calSlotVal && calSlotVal.value) || "";
+        var email = ((byId("cal-email") || {}).value || "").trim();
+        var company = ((byId("cal-company") || {}).value || "").trim();
+        if (!slotIso || !email || !company) {
+          if (calMsg) calMsg.textContent = "Select a slot & enter work email + company.";
+          return;
+        }
+        var btn = byId("cal-book-btn");
+        if (btn) btn.disabled = true;
+        if (calMsg) calMsg.textContent = "Locking slot on edge ledger…";
+        try {
+          var apiOrigin = (COM && COM.API_BASE) || "https://api.physmatlab.com";
+          var resp = await fetch(apiOrigin + "/v1/enterprise/book", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              slot_utc: slotIso,
+              timezone: userTz,
+              work_email: email,
+              company: company,
+              track: (trackSel && trackSel.options[trackSel.selectedIndex]) ? trackSel.options[trackSel.selectedIndex].text : "Enterprise Evaluation",
+              utm: attr
+            })
+          });
+          var data = await resp.json();
+          if (btn) btn.disabled = false;
+          if (data && data.ok) {
+            calForm.style.display = "none";
+            if (calCard) {
+              calCard.style.display = "flex";
+              calCard.innerHTML =
+                "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap'><span class='pill pill-cyan'>" + ic("circle-check", "ic-sm") + " CONFIRMED</span><span class='mono' style='font-size:.72rem;color:var(--gold-hi)'>" + esc(data.booking_id) + "</span></div>" +
+                "<div style='font-size:.86rem'><strong>" + esc(fmtSlotLocal(data.slot_utc)) + "</strong> (" + esc(userTz) + ") · " + esc(company) + "</div>" +
+                "<div style='display:flex;gap:8px;flex-wrap:wrap'><button type='button' id='cal-dl-ics' class='btn btn-primary btn-sm'>" + ic("download", "ic-sm") + "<span>" + bi("下载 .ics 日历邀请", "Download .ics Invite") + "</span></button></div>";
+              var dlBtn = byId("cal-dl-ics");
+              if (dlBtn) dlBtn.addEventListener("click", function () { downloadIcsFile(data.ics_filename, data.ics_content); });
+              downloadIcsFile(data.ics_filename, data.ics_content);
+            }
+            if (window.WishAttribution && window.WishAttribution.recordBehavior) window.WishAttribution.recordBehavior("booking_confirm", data.booking_id, { slot: data.slot_utc });
+          } else {
+            if (calMsg) calMsg.textContent = (data && data.error === "slot_already_booked") ? "Slot just taken — please pick another." : ("Booking failed: " + ((data && data.error) || "retry"));
+          }
+        } catch (_) {
+          if (btn) btn.disabled = false;
+          if (calMsg) calMsg.textContent = "Network error — please email licensing@physmatlab.com";
+        }
+      });
+    }
+
+    /* Instant Self-Serve Corporate Pro-Forma Invoice PDF Generator */
+    var pfForm = byId("pf-form");
+    var PF_CATALOG = {
+      sss_199: { name: "PhysMat 4D Analytic SSS Studio Pack — Perpetual License (<=5 Seats, 139 MB 5-Engine Source + 10 UE5.9 .uassets)", usd: "$199.00", rail: "Creem USD Card / Base Mainnet USDC / Wire" },
+      sprint_1500: { name: "PhysMat Studio-Wide Unlimited Seats + 1-Week Fixed-Scope Engine/CUDA Integration Sprint", usd: "$1,500.00", rail: "Creem USD / Corporate Wire / Base USDC" },
+      data_2500: { name: "PhysMat 4-Modality Physical Sensor Synthetic Data Custom Pipeline (RGB + Planck LWIR + Chemical + Stokes)", usd: "$2,500.00", rail: "Corporate Wire / Mutual NDA SOW / Base USDC" },
+      audit_3500: { name: "PhysMat 5-Day Production GPU Fleet Roofline & FinOps Audit (100% Credited Toward Integration)", usd: "$3,500.00", rail: "Creem USD / Corporate Wire / Base USDC" },
+      mcp_pro_468: { name: "RatchetGuard Pro Hosted Remote MCP & CI Guardrails (12-Month Team Prepaid)", usd: "$468.00", rail: "Creem USD / Corporate Wire / Base USDC" }
+    };
+    if (pfForm) {
+      pfForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var skuKey = (byId("pf-sku") || {}).value || "sss_199";
+        var item = PF_CATALOG[skuKey] || PF_CATALOG.sss_199;
+        var comp = ((byId("pf-company") || {}).value || "").trim();
+        var tax = ((byId("pf-tax") || {}).value || "").trim() || "N/A";
+        var em = ((byId("pf-email") || {}).value || "").trim();
+        var invNo = "PML-PF-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+        var issueDate = new Date().toISOString().slice(0, 10);
+        if (window.WishAttribution && window.WishAttribution.recordBehavior) window.WishAttribution.recordBehavior("invoice_pdf", skuKey, { company: comp.slice(0, 48) });
+        var win = window.open("", "_blank", "width=840,height=920");
+        if (!win) { if (PHY && PHY.pushToast) PHY.pushToast("Allow popups to open printable Pro-Forma Invoice."); return; }
+        win.document.write(
+          "<!doctype html><html><head><meta charset='utf-8'/><title>Pro-Forma Invoice " + esc(invNo) + " — PhysMat Lab</title>" +
+          "<style>body{font-family:-apple-system,Segoe UI,sans-serif;color:#111;max-width:760px;margin:32px auto;padding:24px;line-height:1.5} .row{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #111;padding-bottom:14px;margin-bottom:22px} table{width:100%;border-collapse:collapse;margin:20px 0} th,td{border:1px solid #d4d4d8;padding:10px;text-align:left;font-size:13px} th{background:#f4f4f5} .mono{font-family:ui-monospace,Consolas,monospace} .btn{padding:8px 16px;background:#111;color:#fff;border:0;border-radius:6px;cursor:pointer} @media print{.no-print{display:none}}</style></head><body>" +
+          "<div class='no-print' style='margin-bottom:16px;text-align:right'><button class='btn' onclick='window.print()'>Print / Save as PDF</button></div>" +
+          "<div class='row'><div><h1 style='margin:0;font-size:22px'>PRO-FORMA INVOICE / QUOTE</h1><div class='mono' style='font-size:12px;color:#555;margin-top:4px'>Vendor: PhysMat Lab (https://physmatlab.com)<br/>Licensing Desk: licensing@physmatlab.com</div></div>" +
+          "<div class='mono' style='text-align:right;font-size:12px'><strong>Quote #:</strong> " + esc(invNo) + "<br/><strong>Date:</strong> " + esc(issueDate) + "<br/><strong>Valid:</strong> 30 Days</div></div>" +
+          "<div style='margin-bottom:18px;font-size:13px'><strong>Bill To:</strong> " + esc(comp) + "<br/><strong>Procurement Email:</strong> " + esc(em) + "<br/><strong>VAT / Tax ID / PO#:</strong> " + esc(tax) + "</div>" +
+          "<table><thead><tr><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total (USD)</th></tr></thead><tbody>" +
+          "<tr><td>" + esc(item.name) + "</td><td class='mono'>1</td><td class='mono'>" + esc(item.usd) + "</td><td class='mono'><strong>" + esc(item.usd) + "</strong></td></tr></tbody></table>" +
+          "<div style='font-size:12px;color:#333;background:#f8fafc;border:1px solid #e2e8f0;padding:14px'><strong>Commercial Terms &amp; Fulfillment:</strong><br/>" +
+          "• Payment Rails: " + esc(item.rail) + " (Instant Checkout at https://physmatlab.com/pricing.html)<br/>" +
+          "• License Rights: 100% Royalty-Free Commercial EULA (https://physmatlab.com/eula.html) + Online Certificate Verification (https://physmatlab.com/verify.html)<br/>" +
+          "• Refund Guarantee: 14-Day No-Questions Refund Policy (https://physmatlab.com/terms.html)<br/>" +
+          "• Mutual NDA &amp; Wire Instructions: Reply with Quote # " + esc(invNo) + " to licensing@physmatlab.com (24h SLA).</div></body></html>"
+        );
+        win.document.close();
+      });
+    }
   }
 
   /* ==========================================================================
@@ -546,13 +697,13 @@
         scale: "16–128 GPUs (H100 / B200 / A100)"
       },
       sss_4d_studio: {
-        engine: "PhysMat 4D SSS Studio Pack ($149/$349 / Multi-Seat)",
-        budget: "$349 – $2,500",
+        engine: "PhysMat 4D SSS Studio Pack ($199 ≤5 Seats / $1,500+ Unlimited)",
+        budget: "$199 – $2,500",
         scale: "UE5.9 / Unity / Blender · Studio Seats"
       },
       opt_sprint: {
         engine: "1-Week Shader / CUDA Acceleration Sprint ($1,500)",
-        budget: "$1,500 Fixed Sprint",
+        budget: "$199 – $2,500",
         scale: "1-Week Fixed Scope PR + Roofline Proof"
       }
     };
@@ -667,6 +818,157 @@
               "<a class='btn btn-secondary btn-sm' href='" + esc(mailHref) + "'>" + bi("改用邮件一键发送（保留已填内容）", "Send via Email Fallback") + "</a>";
           }
         }
+      });
+    }
+
+    /* Sovereign Instant B2B 30-Min Engineering Scheduler (Replaces Cal.com Zero-Redirect) */
+    var calHost = byId("cal-slots-host");
+    var calTzBadge = byId("cal-tz-badge");
+    var calSlotVal = byId("cal-slot-val");
+    var calForm = byId("cal-book-form");
+    var calMsg = byId("cal-book-msg");
+    var calCard = byId("cal-booked-card");
+    var userTz = "UTC";
+    try { userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (_) {}
+    if (calTzBadge) calTzBadge.textContent = "TZ: " + userTz;
+
+    function fmtSlotLocal(iso) {
+      try {
+        var d = new Date(iso);
+        return d.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+      } catch (_) {
+        return String(iso).slice(0, 16).replace("T", " ") + " UTC";
+      }
+    }
+
+    function downloadIcsFile(filename, content) {
+      var blob = new Blob([content], { type: "text/calendar;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename || "physmat_eval.ics";
+      a.click();
+    }
+
+    if (calHost) {
+      var apiOrigin = (COM && COM.API_BASE) || "https://api.physmatlab.com";
+      fetch(apiOrigin + "/v1/enterprise/slots")
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          var list = (data && Array.isArray(data.slots)) ? data.slots.slice(0, 9) : [];
+          if (!list.length) {
+            calHost.innerHTML = "<div class='mono' style='font-size:.74rem;color:var(--muted)'>All near-term slots booked — email licensing@physmatlab.com</div>";
+            return;
+          }
+          var firstAvail = "";
+          calHost.innerHTML = list.map(function (s) {
+            if (!firstAvail && s.available) firstAvail = s.slot_utc;
+            return "<button type='button' class='cal-slot-btn" + (s.slot_utc === firstAvail ? " is-on" : "") + "' data-cal-slot='" + esc(s.slot_utc) + "'" + (s.available ? "" : " disabled") + ">" +
+              "<div><strong>" + esc(fmtSlotLocal(s.slot_utc)) + "</strong></div>" +
+              "<div style='font-size:.64rem;color:var(--muted)'>" + (s.available ? "30 min · Open" : "Booked") + "</div></button>";
+          }).join("");
+          if (calSlotVal && firstAvail) calSlotVal.value = firstAvail;
+          calHost.querySelectorAll("[data-cal-slot]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              calHost.querySelectorAll("[data-cal-slot]").forEach(function (x) { x.classList.toggle("is-on", x === btn); });
+              if (calSlotVal) calSlotVal.value = btn.getAttribute("data-cal-slot") || "";
+            });
+          });
+        })
+        .catch(function () {
+          calHost.innerHTML = "<div class='mono' style='font-size:.74rem;color:var(--muted)'>Direct scheduling standby — submit inquiry below or email licensing@physmatlab.com</div>";
+        });
+    }
+
+    if (calForm) {
+      calForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var slotIso = (calSlotVal && calSlotVal.value) || "";
+        var email = ((byId("cal-email") || {}).value || "").trim();
+        var company = ((byId("cal-company") || {}).value || "").trim();
+        if (!slotIso || !email || !company) {
+          if (calMsg) calMsg.textContent = "Select a slot & enter work email + company.";
+          return;
+        }
+        var btn = byId("cal-book-btn");
+        if (btn) btn.disabled = true;
+        if (calMsg) calMsg.textContent = "Locking slot on edge ledger…";
+        try {
+          var apiOrigin = (COM && COM.API_BASE) || "https://api.physmatlab.com";
+          var resp = await fetch(apiOrigin + "/v1/enterprise/book", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              slot_utc: slotIso,
+              timezone: userTz,
+              work_email: email,
+              company: company,
+              track: (trackSel && trackSel.options[trackSel.selectedIndex]) ? trackSel.options[trackSel.selectedIndex].text : "Enterprise Evaluation",
+              utm: attr
+            })
+          });
+          var data = await resp.json();
+          if (btn) btn.disabled = false;
+          if (data && data.ok) {
+            calForm.style.display = "none";
+            if (calCard) {
+              calCard.style.display = "flex";
+              calCard.innerHTML =
+                "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap'><span class='pill pill-cyan'>" + ic("circle-check", "ic-sm") + " CONFIRMED</span><span class='mono' style='font-size:.72rem;color:var(--gold-hi)'>" + esc(data.booking_id) + "</span></div>" +
+                "<div style='font-size:.86rem'><strong>" + esc(fmtSlotLocal(data.slot_utc)) + "</strong> (" + esc(userTz) + ") · " + esc(company) + "</div>" +
+                "<div style='display:flex;gap:8px;flex-wrap:wrap'><button type='button' id='cal-dl-ics' class='btn btn-primary btn-sm'>" + ic("download", "ic-sm") + "<span>" + bi("下载 .ics 日历邀请", "Download .ics Invite") + "</span></button></div>";
+              var dlBtn = byId("cal-dl-ics");
+              if (dlBtn) dlBtn.addEventListener("click", function () { downloadIcsFile(data.ics_filename, data.ics_content); });
+              downloadIcsFile(data.ics_filename, data.ics_content);
+            }
+            if (window.WishAttribution && window.WishAttribution.recordBehavior) window.WishAttribution.recordBehavior("booking_confirm", data.booking_id, { slot: data.slot_utc });
+          } else {
+            if (calMsg) calMsg.textContent = (data && data.error === "slot_already_booked") ? "Slot just taken — please pick another." : ("Booking failed: " + ((data && data.error) || "retry"));
+          }
+        } catch (_) {
+          if (btn) btn.disabled = false;
+          if (calMsg) calMsg.textContent = "Network error — please email licensing@physmatlab.com";
+        }
+      });
+    }
+
+    /* Instant Self-Serve Corporate Pro-Forma Invoice PDF Generator */
+    var pfForm = byId("pf-form");
+    var PF_CATALOG = {
+      sss_199: { name: "PhysMat 4D Analytic SSS Studio Pack — Perpetual License (<=5 Seats, 139 MB 5-Engine Source + 10 UE5.9 .uassets)", usd: "$199.00", rail: "Creem USD Card / Base Mainnet USDC / Wire" },
+      sprint_1500: { name: "PhysMat Studio-Wide Unlimited Seats + 1-Week Fixed-Scope Engine/CUDA Integration Sprint", usd: "$1,500.00", rail: "Creem USD / Corporate Wire / Base USDC" },
+      data_2500: { name: "PhysMat 4-Modality Physical Sensor Synthetic Data Custom Pipeline (RGB + Planck LWIR + Chemical + Stokes)", usd: "$2,500.00", rail: "Corporate Wire / Mutual NDA SOW / Base USDC" },
+      audit_3500: { name: "PhysMat 5-Day Production GPU Fleet Roofline & FinOps Audit (100% Credited Toward Integration)", usd: "$3,500.00", rail: "Creem USD / Corporate Wire / Base USDC" },
+      mcp_pro_468: { name: "RatchetGuard Pro Hosted Remote MCP & CI Guardrails (12-Month Team Prepaid)", usd: "$468.00", rail: "Creem USD / Corporate Wire / Base USDC" }
+    };
+    if (pfForm) {
+      pfForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var skuKey = (byId("pf-sku") || {}).value || "sss_199";
+        var item = PF_CATALOG[skuKey] || PF_CATALOG.sss_199;
+        var comp = ((byId("pf-company") || {}).value || "").trim();
+        var tax = ((byId("pf-tax") || {}).value || "").trim() || "N/A";
+        var em = ((byId("pf-email") || {}).value || "").trim();
+        var invNo = "PML-PF-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+        var issueDate = new Date().toISOString().slice(0, 10);
+        if (window.WishAttribution && window.WishAttribution.recordBehavior) window.WishAttribution.recordBehavior("invoice_pdf", skuKey, { company: comp.slice(0, 48) });
+        var win = window.open("", "_blank", "width=840,height=920");
+        if (!win) { if (PHY && PHY.pushToast) PHY.pushToast("Allow popups to open printable Pro-Forma Invoice."); return; }
+        win.document.write(
+          "<!doctype html><html><head><meta charset='utf-8'/><title>Pro-Forma Invoice " + esc(invNo) + " — PhysMat Lab</title>" +
+          "<style>body{font-family:-apple-system,Segoe UI,sans-serif;color:#111;max-width:760px;margin:32px auto;padding:24px;line-height:1.5} .row{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #111;padding-bottom:14px;margin-bottom:22px} table{width:100%;border-collapse:collapse;margin:20px 0} th,td{border:1px solid #d4d4d8;padding:10px;text-align:left;font-size:13px} th{background:#f4f4f5} .mono{font-family:ui-monospace,Consolas,monospace} .btn{padding:8px 16px;background:#111;color:#fff;border:0;border-radius:6px;cursor:pointer} @media print{.no-print{display:none}}</style></head><body>" +
+          "<div class='no-print' style='margin-bottom:16px;text-align:right'><button class='btn' onclick='window.print()'>Print / Save as PDF</button></div>" +
+          "<div class='row'><div><h1 style='margin:0;font-size:22px'>PRO-FORMA INVOICE / QUOTE</h1><div class='mono' style='font-size:12px;color:#555;margin-top:4px'>Vendor: PhysMat Lab (https://physmatlab.com)<br/>Licensing Desk: licensing@physmatlab.com</div></div>" +
+          "<div class='mono' style='text-align:right;font-size:12px'><strong>Quote #:</strong> " + esc(invNo) + "<br/><strong>Date:</strong> " + esc(issueDate) + "<br/><strong>Valid:</strong> 30 Days</div></div>" +
+          "<div style='margin-bottom:18px;font-size:13px'><strong>Bill To:</strong> " + esc(comp) + "<br/><strong>Procurement Email:</strong> " + esc(em) + "<br/><strong>VAT / Tax ID / PO#:</strong> " + esc(tax) + "</div>" +
+          "<table><thead><tr><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total (USD)</th></tr></thead><tbody>" +
+          "<tr><td>" + esc(item.name) + "</td><td class='mono'>1</td><td class='mono'>" + esc(item.usd) + "</td><td class='mono'><strong>" + esc(item.usd) + "</strong></td></tr></tbody></table>" +
+          "<div style='font-size:12px;color:#333;background:#f8fafc;border:1px solid #e2e8f0;padding:14px'><strong>Commercial Terms &amp; Fulfillment:</strong><br/>" +
+          "• Payment Rails: " + esc(item.rail) + " (Instant Checkout at https://physmatlab.com/pricing.html)<br/>" +
+          "• License Rights: 100% Royalty-Free Commercial EULA (https://physmatlab.com/eula.html) + Online Certificate Verification (https://physmatlab.com/verify.html)<br/>" +
+          "• Refund Guarantee: 14-Day No-Questions Refund Policy (https://physmatlab.com/terms.html)<br/>" +
+          "• Mutual NDA &amp; Wire Instructions: Reply with Quote # " + esc(invNo) + " to licensing@physmatlab.com (24h SLA).</div></body></html>"
+        );
+        win.document.close();
       });
     }
   }
