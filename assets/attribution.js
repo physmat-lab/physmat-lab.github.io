@@ -119,6 +119,24 @@
     return injected;
   }
 
+  function injectPostHogReplay() {
+    if (location.protocol !== "https:" && location.protocol !== "http:") return false;
+    var ssot = (window.__WISHOS_MANIFEST__ && window.__WISHOS_MANIFEST__.ssot) || {};
+    var phKey = cleanVal(window.__PHYSMAT_POSTHOG_KEY__ || ssot.posthog_project_key || "", 128);
+    var phHost = cleanVal(window.__PHYSMAT_POSTHOG_HOST__ || ssot.posthog_host || "https://us.i.posthog.com", 128);
+    if (!phKey || window.posthog) return false;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = phHost + "/static/array.js";
+    s.onload = function () {
+      if (window.posthog && typeof window.posthog.init === "function") {
+        window.posthog.init(phKey, { api_host: phHost, person_profiles: "identified_only", capture_pageview: true, capture_pageleave: true });
+      }
+    };
+    document.head.appendChild(s);
+    return true;
+  }
+
   function injectCloudflareAnalytics() {
     if (location.protocol !== "https:" && location.protocol !== "http:") return false;
     var ssot = (window.__WISHOS_MANIFEST__ && window.__WISHOS_MANIFEST__.ssot) || {};
@@ -174,10 +192,12 @@
       bindCheckoutLinkPropagation();
       injectSiteVerifications();
       injectCloudflareAnalytics();
+      injectPostHogReplay();
     });
   } else {
     bindCheckoutLinkPropagation();
     injectSiteVerifications();
     injectCloudflareAnalytics();
+    injectPostHogReplay();
   }
 })();
