@@ -1,0 +1,387 @@
+/* ============================================================================
+ * PhysMat Lab — Tier-1 Linear × Stripe × Paradigm Aesthetic & OSS Viz Layer
+ * Powered by self-hosted Geist, Lucide, Highlight.js, TradingView LWC & ECharts
+ * Supports both Obsidian (Dark) and Ivory (Light) themes with 0 CLS
+ * ============================================================================ */
+
+:root {
+  --t1-grid-line: rgba(255, 255, 255, 0.036);
+  --t1-spot-color: rgba(94, 234, 212, 0.13);
+  --t1-spot-gold: rgba(229, 193, 133, 0.14);
+  --t1-card-bg: linear-gradient(180deg, rgba(17, 19, 25, 0.88) 0%, rgba(9, 10, 14, 0.94) 100%);
+  --t1-code-bg: #07080c;
+  --t1-code-bar: rgba(255, 255, 255, 0.03);
+  --t1-hljs-ink: #e4e4e7;
+  --t1-hljs-muted: #71717a;
+  --t1-hljs-kw: #c084fc;
+  --t1-hljs-str: #5eead4;
+  --t1-hljs-num: #fbbf24;
+  --t1-hljs-attr: #7dd3fc;
+  --t1-hljs-fn: #93c5fd;
+  --t1-hljs-lit: #f472b6;
+}
+
+html[data-theme="ivory"] {
+  --t1-grid-line: rgba(15, 15, 16, 0.045);
+  --t1-spot-color: rgba(15, 118, 110, 0.10);
+  --t1-spot-gold: rgba(154, 52, 18, 0.09);
+  --t1-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 245, 240, 0.96) 100%);
+  --t1-code-bg: #f6f5f0;
+  --t1-code-bar: rgba(15, 15, 16, 0.035);
+  --t1-hljs-ink: #18181b;
+  --t1-hljs-muted: #71717a;
+  --t1-hljs-kw: #7c3aed;
+  --t1-hljs-str: #0f766e;
+  --t1-hljs-num: #b45309;
+  --t1-hljs-attr: #0369a1;
+  --t1-hljs-fn: #1d4ed8;
+  --t1-hljs-lit: #be185d;
+}
+
+/* Architectural Hairline Grid Backdrop on Sub-page Heroes */
+.page-pad {
+  position: relative;
+}
+.page-pad::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--t1-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--t1-grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 48% at 50% 0%, #000 18%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 48% at 50% 0%, #000 18%, transparent 80%);
+}
+
+/* Top ambient radial spotlight */
+.page-pad::after {
+  content: "";
+  position: fixed;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1100px, 100vw);
+  height: 440px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 20%, rgba(var(--cyan-rgb), 0.10) 0%, rgba(var(--gold-rgb), 0.04) 42%, transparent 74%);
+}
+
+/* Linear / Raycast Mouse-Tracking Spotlight Surface Elevation */
+.hcell,
+.kpi-cell,
+.t1-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 220ms var(--ease), transform 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+
+.hcell::after,
+.t1-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms var(--ease);
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--t1-spot-color),
+    transparent 65%
+  );
+  z-index: 0;
+}
+
+.hcell.hcell-feat::after,
+.t1-card.t1-card-gold::after {
+  background: radial-gradient(
+    460px circle at var(--mx, 50%) var(--my, 50%),
+    var(--t1-spot-gold),
+    transparent 68%
+  );
+}
+
+.hcell:hover::after,
+.t1-card:hover::after {
+  opacity: 1;
+}
+
+.hcell > *,
+.t1-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hcell:hover,
+.t1-card:hover {
+  border-color: var(--hairline-hi);
+}
+
+/* Crisp Tabular Numerals on All KPI Metrics */
+.kpi-cell strong,
+.sku-price,
+.t1-num,
+td.mono,
+th.num,
+td.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-cell {
+  background: var(--t1-card-bg);
+}
+
+.kpi-cell strong {
+  letter-spacing: -0.025em;
+}
+
+/* Live Status Pulse Dot */
+.t1-live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+  animation: t1-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  vertical-align: middle;
+}
+@keyframes t1-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Institutional Chart Container (TradingView LWC & Apache ECharts) */
+.t1-chart-panel {
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--t1-card-bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.t1-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--t1-code-bar);
+}
+.t1-chart-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.t1-chart-sub {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+.t1-chart-host {
+  width: 100%;
+  height: 280px;
+  min-height: 240px;
+  position: relative;
+}
+.t1-chart-host.t1-chart-sm {
+  height: 230px;
+  min-height: 210px;
+}
+.t1-chart-host.t1-chart-lg {
+  height: 340px;
+  min-height: 300px;
+}
+
+/* Institutional Code Chrome + Highlight.js Token Theme */
+.os-code {
+  background: var(--t1-code-bg) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 10px !important;
+  color: var(--t1-hljs-ink);
+  font-family: var(--font-mono);
+  line-height: 1.58;
+  tab-size: 2;
+}
+.os-code .hljs-keyword,
+.os-code .hljs-selector-tag,
+.os-code .hljs-meta { color: var(--t1-hljs-kw); }
+.os-code .hljs-string,
+.os-code .hljs-regexp { color: var(--t1-hljs-str); }
+.os-code .hljs-number,
+.os-code .hljs-symbol { color: var(--t1-hljs-num); }
+.os-code .hljs-attr,
+.os-code .hljs-attribute,
+.os-code .hljs-variable,
+.os-code .hljs-property { color: var(--t1-hljs-attr); }
+.os-code .hljs-title,
+.os-code .hljs-built_in,
+.os-code .hljs-function { color: var(--t1-hljs-fn); }
+.os-code .hljs-literal,
+.os-code .hljs-type { color: var(--t1-hljs-lit); }
+.os-code .hljs-comment { color: var(--t1-hljs-muted); font-style: italic; }
+
+/* Code block floating copy button */
+.t1-code-wrap {
+  position: relative;
+}
+.t1-copy-chip {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid var(--hairline-hi);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: opacity 160ms, background 160ms, color 160ms, border-color 160ms;
+}
+.t1-copy-chip:hover {
+  opacity: 1;
+  color: var(--ink);
+  background: var(--elevated);
+  border-color: rgba(var(--cyan-rgb), 0.45);
+}
+
+/* Swatch Quick-Pick Pills for PixelACES Lab */
+.t1-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.t1-swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: border-color 160ms, transform 160ms;
+}
+.t1-swatch-btn:hover {
+  border-color: var(--hairline-hi);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+.t1-swatch-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: inline-block;
+}
+
+/* Lucide icon alignment */
+svg.lucide {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  vertical-align: -0.18em;
+}
+.ic-xs svg.lucide,
+svg.lucide.ic-sm {
+  width: 13.5px;
+  height: 13.5px;
+}
+
+/* Table institutional polish */
+.os-table tbody tr {
+  transition: background 150ms var(--ease);
+}
+.os-table tbody tr:hover {
+  background: rgba(var(--cyan-rgb), 0.045);
+}
+.os-table tbody tr.row-win {
+  background: rgba(var(--cyan-rgb), 0.06);
+}
+
+/* Subtle pill & button elevation */
+.btn-primary {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 8px 24px -8px rgba(var(--cyan-rgb), 0.25);
+}
+html[data-theme="ivory"] .btn-primary {
+  box-shadow: 0 6px 18px -6px rgba(15, 15, 16, 0.28);
+}
+
+/* A/B Comparison Slider Polish */
+.ab-knob {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Live QED Alpha Strip inside Agent Hub */
+.t1-split-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+}
+@media (max-width: 960px) {
+  .t1-split-2 {
+    grid-template-columns: 1fr;
+  }
+  .t1-chart-host {
+    height: 240px;
+  }
+}
+
+/* Sonner-Style Glass Toast */
+.t1-toast-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.t1-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(12, 14, 19, 0.94);
+  border: 1px solid rgba(var(--cyan-rgb), 0.35);
+  color: #f4f4f5;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+  animation: t1-toast-in 220ms var(--ease);
+}
+html[data-theme="ivory"] .t1-toast {
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f0f10;
+  border-color: rgba(15, 118, 110, 0.35);
+}
+@keyframes t1-toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

@@ -10,12 +10,17 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_tier1_ui.css"/>
+  <script defer src="assets/vendor/echarts.min.js"></script>
+  <script defer src="assets/vendor/hljs.min.js"></script>
+  <script defer src="assets/vendor/lucide.min.js"></script>
   <script defer src="assets/wish_physics_os.js"></script>
   <script defer src="assets/wish_manifest.js"></script>
   <script defer src="assets/attribution.js"></script>
   <script defer src="assets/wish_commerce_os.js"></script>
   <script defer src="assets/wish_shell.js"></script>
   <script defer src="assets/wish_tools_lab.js"></script>
+  <script defer src="assets/wish_tier1_enhancer.js"></script>
 </head>
 <body data-page="tools">
 <div id="os-nav-slot"></div>
@@ -90,6 +95,14 @@
           <div class="mono" style="font-size:.72rem;color:var(--muted)"><span class="t-en">MCP tool: <code style="color:var(--cyan)">compute_quant_greeks_dd</code> · Native RTX 4090 CUDA backend: 1,485.5 Melem/s (166.5× NumPy)</span><span class="t-zh">云端 MCP 工具：<code style="color:var(--cyan)">compute_quant_greeks_dd</code> · 商业原生 CUDA 核实测 1,485.5 Melem/s（166.5× NumPy）</span></div>
         </div>
       </div>
+
+      <div class="t1-chart-panel" style="margin-top:16px">
+        <div class="t1-chart-head">
+          <div class="t1-chart-title"><i data-lucide="line-chart"></i><span>APACHE ECHARTS · LIVE BLACK-SCHOLES CALL/PUT PAYOFF &amp; DELTA SURFACE</span></div>
+          <span id="chart-quant-meta" class="t1-chart-sub">Reactive to Spot / Strike / Vol / Tau inputs</span>
+        </div>
+        <div id="chart-quant-curve" class="t1-chart-host t1-chart-sm"></div>
+      </div>
     </section>
 
     <!-- LAB 02: RED OCEAN CRUSHER — PIXEL ACES + OKLAB + APCA + GGX -->
@@ -113,6 +126,13 @@
             <label class="field-label">Foreground Color<input id="p-fg" class="field mono" type="color" value="#f5f5f7" style="height:42px;padding:4px"/></label>
             <label class="field-label">Background Color<input id="p-bg" class="field mono" type="color" value="#0a0c10" style="height:42px;padding:4px"/></label>
           </div>
+          <div class="t1-swatch-row">
+            <span class="mono" style="font-size:.68rem;color:var(--muted)">PRESETS:</span>
+            <button type="button" class="t1-swatch-btn" data-swatch-fg="#f5f5f7" data-swatch-bg="#050609"><span class="t1-swatch-dot" style="background:#f5f5f7"></span>Linear Dark</button>
+            <button type="button" class="t1-swatch-btn" data-swatch-fg="#5eead4" data-swatch-bg="#070a10"><span class="t1-swatch-dot" style="background:#5eead4"></span>Terminal Cyan</button>
+            <button type="button" class="t1-swatch-btn" data-swatch-fg="#0f0f10" data-swatch-bg="#fafaf8"><span class="t1-swatch-dot" style="background:#0f0f10"></span>Ivory Editorial</button>
+            <button type="button" class="t1-swatch-btn" data-swatch-fg="#fbbf24" data-swatch-bg="#18120a"><span class="t1-swatch-dot" style="background:#fbbf24"></span>Amber Gold</button>
+          </div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
             <label class="field-label">HDR Exposure<input id="p-exp" class="field mono" type="number" step="0.1" min="0.1" max="10" value="1.5"/></label>
             <label class="field-label">GGX Roughness<input id="p-rough" class="field mono" type="number" step="0.05" min="0.05" max="1.0" value="0.45"/></label>
@@ -131,6 +151,14 @@
           <pre id="p-aces-out" class="os-code" style="margin:0;min-height:178px;white-space:pre-wrap">Loading pixel_aces_wasm.wasm…</pre>
           <div class="mono" style="font-size:.72rem;color:var(--muted)"><span class="t-en">MCP tool: <code style="color:var(--cyan)">audit_color_aces_apca</code> · Native GPU ACES Pro backend: 0.669 ms @ 1080p (1,495 FPS)</span><span class="t-zh">云端 MCP 工具：<code style="color:var(--cyan)">audit_color_aces_apca</code> · 商业原生 GPU ACES 实测 1080p 仅 0.669 ms（1,495 FPS）</span></div>
         </div>
+      </div>
+
+      <div class="t1-chart-panel" style="margin-top:16px">
+        <div class="t1-chart-head">
+          <div class="t1-chart-title"><i data-lucide="palette"></i><span>APACHE ECHARTS · FILAMENT ACES RRT+ODT VS REINHARD TONE RESPONSE</span></div>
+          <span id="chart-aces-meta" class="t1-chart-sub">Exposure 1.5 EV · 99.65% White-Furnace Exact</span>
+        </div>
+        <div id="chart-aces-curve" class="t1-chart-host t1-chart-sm"></div>
       </div>
     </section>
 
@@ -192,6 +220,14 @@
           <button type="button" class="seg-btn" data-radar-filter="QUEUED">Queued Wave 2–3</button>
         </div>
         <span id="radar-meta-line" class="mono" style="font-size:.72rem;color:var(--muted)">Loading live telemetry from api.physmatlab.com/v1/factory/radar…</span>
+      </div>
+
+      <div class="t1-chart-panel" style="margin-bottom:16px">
+        <div class="t1-chart-head">
+          <div class="t1-chart-title"><span class="t1-live-dot"></span><span>APACHE ECHARTS · 12-DOMAIN ORTHOGONAL OPPORTUNITY QUADRANT (LIVE PROBES)</span></div>
+          <span class="t1-chart-sub">Hover any node for live npm / HN counts &amp; commercial anchor</span>
+        </div>
+        <div id="chart-radar-quadrant" class="t1-chart-host t1-chart-sm"></div>
       </div>
 
       <div class="table-wrap">

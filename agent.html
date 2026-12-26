@@ -10,11 +10,16 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_tier1_ui.css"/>
+  <script defer src="assets/vendor/lightweight-charts.min.js"></script>
+  <script defer src="assets/vendor/hljs.min.js"></script>
+  <script defer src="assets/vendor/lucide.min.js"></script>
   <script defer src="assets/wish_physics_os.js"></script>
   <script defer src="assets/wish_manifest.js"></script>
   <script defer src="assets/attribution.js"></script>
   <script defer src="assets/wish_commerce_os.js"></script>
   <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/wish_tier1_enhancer.js"></script>
 </head>
 <body data-page="agent">
 <div id="os-nav-slot"></div>
@@ -39,12 +44,47 @@
       </div>
     </div>
 
-    <div class="kpi-strip" style="margin-bottom:36px;grid-template-columns:repeat(4,1fr)">
-      <div class="kpi-cell"><strong>11 Routes</strong><span>Base Mainnet USDC x402 v1</span></div>
-      <div class="kpi-cell"><strong>5 Samples</strong><span>Free Delayed Feeds (HTTP 200)</span></div>
-      <div class="kpi-cell"><strong>128 MB</strong><span>4 Zero-Browser WASM32 Actors</span></div>
-      <div class="kpi-cell"><strong>&lt; 6 ms</strong><span>500 KB HTML O(N) Parse Speed</span></div>
+    <div class="kpi-strip" style="margin-bottom:28px;grid-template-columns:repeat(4,1fr)">
+      <div class="kpi-cell"><strong id="ag-btc-hr">61.3% (+0.26 bp)</strong><span><span class="t-en">BTC Realized Blind-Commit Alpha</span><span class="t-zh">BTC 实盘盲锁揭晓胜率</span></span></div>
+      <div class="kpi-cell"><strong id="ag-eth-hr">59.6% (+0.28 bp)</strong><span><span class="t-en">ETH Realized Blind-Commit Alpha</span><span class="t-zh">ETH 实盘盲锁揭晓胜率</span></span></div>
+      <div class="kpi-cell"><strong id="ag-lighter">Lighter #787405</strong><span><span class="t-en">Live Real-Money 0bp Magnet Proof</span><span class="t-zh">实盘 0bp Post-Only 磁铁账户</span></span></div>
+      <div class="kpi-cell"><strong id="ag-rounds">3,700+ Rounds</strong><span><span class="t-en">BTC+ETH Timechain Pre-Commits</span><span class="t-zh">BTC+ETH 双主网盲锁轮次</span></span></div>
     </div>
+
+    <!-- CENTERPIECE: TRADINGVIEW LIGHTWEIGHT CHARTS LIVE BTC-ANCHORED ALPHA + 20 FREE CALLS -->
+    <section class="t1-split-2" style="margin-bottom:34px">
+      <div class="t1-chart-panel">
+        <div class="t1-chart-head">
+          <div>
+            <div class="t1-chart-title"><span class="t1-live-dot"></span><span>TRADINGVIEW LIVE LEDGER · BTC &amp; ETH CUMULATIVE ALPHA</span></div>
+            <div class="t1-chart-sub"><span class="t-en">Streamed live from /qed/v1/track-record (100% BTC-anchored SHA-256 commit-reveal)</span><span class="t-zh">直连 /qed/v1/track-record 真实台账绘制（零模拟曲线）</span></div>
+          </div>
+          <div class="seg">
+            <button type="button" class="seg-btn is-active" data-agent-series="raw">Raw (bp)</button>
+            <button type="button" class="seg-btn" data-agent-series="net">Net $10k (bp)</button>
+          </div>
+        </div>
+        <div id="chart-agent-qed-alpha" class="t1-chart-host"></div>
+      </div>
+
+      <article class="hcell hcell-feat" style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="pill pill-cyan"><i data-lucide="unlock"></i><span>20 FREE REAL-TIME CALLS</span></span>
+          <a class="btn btn-ghost btn-sm" href="https://api.physmatlab.com/qed/" target="_blank" rel="noopener noreferrer"><span>Open Full Quant Terminal</span><i data-lucide="arrow-up-right"></i></a>
+        </div>
+        <h2 class="h3" style="font-size:1.18rem;margin:0"><span class="t-en">Zero-Trust Bot Trial &amp; $39/mo Pro Key</span><span class="t-zh">活跃钱包免签白嫖 20 次实盘信号 · $39/月极速 Key</span></h2>
+        <p style="margin:0;font-size:.82rem;color:var(--muted)"><span class="t-en">Verify real-time toxic-flow &amp; volume-clock magnet signals with an active EVM wallet (&ge;3 Base txs or &ge;0.001 Base ETH) before spending $0.05 USDC or activating a $39/mo zero-signing Pro Key.</span><span class="t-zh">任意活跃 EVM 钱包（Base &ge;3 笔交易或余额 &ge;0.001 ETH）一键领取 20 次免费实时调用，验证有效后再按次 $0.05 或 $39/月无签名 Pro Key。</span></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="ag-trial-wallet" class="field mono" style="flex:1;min-width:170px" placeholder="0xYourActiveBaseOrEthWallet…"/>
+          <button type="button" id="ag-trial-btn" class="btn btn-primary btn-sm"><i data-lucide="zap"></i><span class="t-en">Claim 20 Free</span><span class="t-zh">领 20 次免费</span></button>
+        </div>
+        <pre id="ag-trial-out" class="os-code" data-hljs="json" style="margin:0;font-size:.73rem;min-height:110px;max-height:150px;overflow:auto">// Paste an active 0x address to unlock X-Trial-Token instantly.</pre>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
+          <a class="btn btn-secondary btn-sm" href="https://github.com/physmat-lab/qed-trading-bot-quickstart" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2"></i><span>Bot Quickstart SDK (MIT)</span></a>
+          <a class="btn btn-ghost btn-sm" href="https://api.physmatlab.com/qed/v1/track-record" target="_blank" rel="noopener noreferrer"><span>Raw Track Record JSON</span></a>
+        </div>
+      </article>
+    </section>
 
     <!-- LIVE QED 5-RADAR X402 BASE MAINNET USDC SIGNAL MESH -->
     <section id="x402-qed" class="hcell hcell-feat" style="margin-bottom:40px">

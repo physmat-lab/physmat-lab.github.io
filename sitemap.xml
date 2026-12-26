@@ -2,19 +2,78 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://physmatlab.com/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://physmatlab.com/index.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://physmatlab.com/agent.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://physmatlab.com/tools.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://physmatlab.com/mcp.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
   <url><loc>https://physmatlab.com/pricing.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
   <url><loc>https://physmatlab.com/enterprise.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://physmatlab.com/studio.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.92</priority></url>
-  <url><loc>https://physmatlab.com/mcp.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.92</priority></url>
-  <url><loc>https://physmatlab.com/agent.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
-  <url><loc>https://physmatlab.com/tools.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.92</priority></url>
-  <url><loc>https://physmatlab.com/docs.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://physmatlab.com/docs.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.92</priority></url>
   <url><loc>https://physmatlab.com/whitepaper.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
-  <url><loc>https://physmatlab.com/status.html</loc><lastmod>2026-12-26</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>
+  <url><loc>https://physmatlab.com/studio.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
   <url><loc>https://physmatlab.com/portal.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://physmatlab.com/verify.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://physmatlab.com/eula.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://physmatlab.com/terms.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://physmatlab.com/privacy.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://physmatlab.com/arena.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/arena.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://physmatlab.com/3d/index.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://physmatlab.com/benchmark.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/compose.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/dev/index.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://physmatlab.com/eula.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/gpu/index.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://physmatlab.com/posts/01-tokenizer-byte-encoding.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/posts/02-rnn-to-embedding-geometry.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/posts/03-self-attention-multi-head.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/posts/04-ffn-knowledge-drawers-residual.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/posts/05-autoregressive-kv-cache-probes.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/posts/06-moe-routing-engineering.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/posts/07-gpu-vram-bandwidth-bf16.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/posts/08-prenorm-residual-gqa-weights.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/posts/09-residual-geometry-shannon-entropy.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/posts/10-tug-of-war-knowledge-circuits.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/posts/11-decoding-phenomenology-hallucination.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/posts/12-polysemantic-drawers-entropy-brakes.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/posts/13-massive-activations-attention-sink.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/posts/14-head-surgery-nll-induction-matrix.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/posts/15-retrieval-heads-hydra-576-profiling.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://physmatlab.com/privacy.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/proof.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/status.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/terms.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/a100-vs-h100-memory-bandwidth.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/ai-coding-token-budget-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/ai-startup-gpu-utilization-waste-audit.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/automotive-clearcoat-pbr-preview.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/b200-vs-h100-decode-ceiling.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/blender-to-unreal-orm-packer.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/comfyui-serverless-runpod-cost-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/cosmetics-glass-pbr-preview.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/cpp-stl-template-error-slimmer.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/cuda-oom-traceback-compressor.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/cuda-shared-memory-vs-dram-bandwidth.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/cursor-claude-code-ci-ratchet.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/cycles-sss-noise-vs-zero-lut-guide.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/directx-to-opengl-normal-flipper.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/github-actions-ci-log-slimmer.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/godot-4-orm-pbr-texture-packer.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/h100-vs-l40s-llm-inference-cost.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/index.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://physmatlab.com/tools/jest-vitest-fake-assertion-checker.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/jewelry-jade-sss-lookdev-preview.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/l40s-vs-rtx-4090-diffusion-rendering.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/mcp-coding-agent-guardrail-tester.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/nextjs-webpack-stack-compressor.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/opengl-to-directx-normal-converter.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/pbrt-v4-subsurface-benchmark-explorer.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/python-ai-fake-test-detector.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/python-bare-except-pass-scanner.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/pytorch-stacktrace-token-reducer.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/rtx-4090-laptop-vs-desktop-roofline.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/rtx-4090-vs-5090-roofline.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/rust-borrow-checker-log-slimmer.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/sglang-int4-awq-roofline-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/shopify-3d-glb-texture-prep.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/threejs-webgpu-pbr-channel-preview.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/triton-kernel-fusion-cost-estimator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/unity-urp-hdrp-maskmap-packer.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/tools/vllm-fp8-vs-fp16-vram-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://physmatlab.com/wish.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
 </urlset>

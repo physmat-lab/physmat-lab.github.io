@@ -4,44 +4,58 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Interactive API &amp; x402 Reference (Scalar) — PhysMat Lab</title>
-  <meta name="description" content="Official Stripe-grade interactive OpenAPI 3.1 playground powered by Scalar for PhysMat Lab Global Edge API (api.physmatlab.com) and Fast Intel Dual-Rail WASM32 x402 Edge Hub."/>
-  <meta name="theme-color" content="#09090b"/>
+  <meta name="description" content="Official Stripe-grade interactive OpenAPI 3.1 playground powered by Scalar for PhysMat Lab Global Edge API (api.physmatlab.com), QED Sovereign Alpha x402 Gateway, and Fast Intel Dual-Rail WASM32 Edge Hub."/>
+  <meta name="theme-color" content="#050609"/>
   <link rel="canonical" href="https://physmatlab.com/docs.html"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <script defer src="assets/vendor/lucide.min.js"></script>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #09090b; color: #f4f4f5; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; }
+    body { margin: 0; background: #050609; color: #f4f5f8; font-family: var(--font-sans); }
     .top-bar {
       position: sticky; top: 0; z-index: 999;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 10px 18px; background: rgba(9,9,11,0.94); border-bottom: 1px solid #27272a; backdrop-filter: blur(8px);
+      padding: 10px 22px; background: rgba(5, 6, 9, 0.88);
+      border-bottom: 1px solid rgba(255,255,255,0.085);
+      backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; color: #f4f4f5; text-decoration: none; }
-    .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid #3f3f46; color: #22d3ee; font-family: ui-monospace, SFMono-Regular, monospace; }
-    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.92rem; color: #f4f5f8; text-decoration: none; letter-spacing: -0.02em; }
+    .brand-dot { width: 7px; height: 7px; border-radius: 999px; background: #34d399; box-shadow: 0 0 10px rgba(52,211,153,0.7); }
+    .badge { font-size: 0.7rem; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(94,234,212,0.35); background: rgba(94,234,212,0.08); color: #5eead4; font-family: var(--font-mono); }
+    .controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .seg-docs { display: inline-flex; gap: 4px; padding: 3px; border-radius: 9px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); }
     .tab-btn {
-      cursor: pointer; border: 1px solid #3f3f46; background: #18181b; color: #d4d4d8;
-      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      cursor: pointer; border: 0; background: transparent; color: #9ca3af;
+      padding: 5px 11px; border-radius: 6px; font-size: 0.74rem; font-weight: 550; font-family: var(--font-mono);
+      transition: background 150ms, color 150ms;
     }
-    .tab-btn.is-active { background: #22d3ee; color: #09090b; border-color: #22d3ee; }
-    .nav-link { font-size: 12px; color: #a1a1aa; text-decoration: none; padding: 5px 8px; border-radius: 6px; }
-    .nav-link:hover { color: #f4f4f5; background: #18181b; }
-    #scalar-mount { min-height: calc(100vh - 54px); }
+    .tab-btn:hover { color: #f4f5f8; }
+    .tab-btn.is-active { background: #171b27; color: #5eead4; box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset; }
+    .nav-link { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; color: #b8bcc8; text-decoration: none; padding: 5px 9px; border-radius: 7px; border: 1px solid transparent; transition: background 150ms, color 150ms, border-color 150ms; }
+    .nav-link:hover { color: #f4f5f8; background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.10); }
+    .nav-link-hi { color: #5eead4; border-color: rgba(94,234,212,0.3); background: rgba(94,234,212,0.07); }
+    #scalar-mount { min-height: calc(100vh - 56px); }
+    svg.lucide { width: 14px; height: 14px; }
   </style>
 </head>
 <body>
   <header class="top-bar">
     <a class="brand" href="index.html">
+      <span class="brand-dot"></span>
       <span>PhysMat Lab</span>
-      <span class="badge">OPENAPI 3.1 · SCALAR LIVE PLAYGROUND</span>
+      <span class="badge">OPENAPI 3.1 · SCALAR PLAYGROUND</span>
     </a>
     <div class="controls">
-      <button type="button" class="tab-btn is-active" data-spec="main">Main API &amp; MCP (api.physmatlab.com)</button>
-      <button type="button" class="tab-btn" data-spec="edge2">Fast Intel Dual-Rail x402 Edge</button>
-      <a class="nav-link" href="https://api.physmatlab.com/.well-known/x402.json" target="_blank" rel="noopener noreferrer">x402 Bazaar JSON</a>
-      <a class="nav-link" href="llms-install.md">llms-install.md</a>
+      <div class="seg-docs">
+        <button type="button" class="tab-btn is-active" data-spec="main">Main API &amp; MCP</button>
+        <button type="button" class="tab-btn" data-spec="qed">QED x402 Quant</button>
+        <button type="button" class="tab-btn" data-spec="edge2">Fast Intel WASM Edge</button>
+      </div>
+      <a class="nav-link nav-link-hi" href="https://api.physmatlab.com/qed/" target="_blank" rel="noopener noreferrer"><i data-lucide="activity"></i><span>QED Terminal</span></a>
+      <a class="nav-link" href="agent.html">Agent x402</a>
+      <a class="nav-link" href="tools.html">WASM Labs</a>
       <a class="nav-link" href="mcp.html">MCP Hub</a>
-      <a class="nav-link" href="whitepaper.html">1-Page PDF</a>
       <a class="nav-link" href="pricing.html">Pricing</a>
     </div>
   </header>
@@ -54,9 +68,9 @@
       "use strict";
       var SPECS = {
         main: "https://api.physmatlab.com/openapi.json",
+        qed: "https://api.physmatlab.com/qed/openapi.json",
         edge2: "https://fast-intel-edge.physmatlab.workers.dev/openapi.json"
       };
-      var instance = null;
       function mountSpec(key) {
         var url = SPECS[key] || SPECS.main;
         document.querySelectorAll("[data-spec]").forEach(function (b) {
@@ -66,9 +80,9 @@
         if (!host) return;
         host.innerHTML = "";
         if (window.Scalar && typeof window.Scalar.createApiReference === "function") {
-          instance = window.Scalar.createApiReference("#scalar-mount", {
+          window.Scalar.createApiReference("#scalar-mount", {
             url: url,
-            theme: "purple",
+            theme: "deepSpace",
             darkMode: true,
             defaultHttpClient: { targetKey: "shell", clientKey: "curl" }
           });
@@ -79,8 +93,12 @@
           mountSpec(btn.getAttribute("data-spec") || "main");
         });
       });
-      var initial = (location.hash === "#edge2" || location.search.indexOf("spec=edge2") >= 0) ? "edge2" : "main";
+      var initial = (location.hash === "#edge2" || location.search.indexOf("spec=edge2") >= 0) ? "edge2"
+        : ((location.hash === "#qed" || location.search.indexOf("spec=qed") >= 0) ? "qed" : "main");
       mountSpec(initial);
+      document.addEventListener("DOMContentLoaded", function () {
+        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+      });
     })();
   </script>
 </body>

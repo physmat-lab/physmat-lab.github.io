@@ -9,11 +9,12 @@
   var NAV = [
     { id: "home", href: "index.html", zh: "核心王牌", en: "Flagships" },
     { id: "studio", href: "studio.html", zh: "3D 工坊", en: "3D Studio" },
-    { id: "mcp", href: "mcp.html", zh: "MCP 护栏", en: "MCP & Guardrails" },
+    { id: "tools", href: "tools.html", zh: "WASM 实验室", en: "WASM Labs" },
+    { id: "mcp", href: "mcp.html", zh: "MCP 护栏", en: "MCP" },
+    { id: "agent", href: "agent.html", zh: "QED 量化", en: "QED x402" },
     { id: "pricing", href: "pricing.html", zh: "商业方案", en: "Pricing" },
     { id: "enterprise", href: "enterprise.html", zh: "企业定制", en: "Enterprise" },
-    { id: "portal", href: "portal.html", zh: "订单门户", en: "Portal" },
-    { id: "verify", href: "verify.html", zh: "授权验真", en: "Verify" }
+    { id: "portal", href: "portal.html", zh: "订单门户", en: "Portal" }
   ];
 
   function isEn() {
