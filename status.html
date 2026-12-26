@@ -1,133 +1,133 @@
-<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>Live System Status &amp; 99.9% SLO Telemetry — WishEngine · PhysMat Lab</title><meta name='description' content='Real-time Cloudflare Edge status, D1 ledger latency, 10-axis health, and Atom activity stream for WishEngine.'/><link rel='stylesheet' href='style.css'/><meta name='theme-color' content='#08090D'/><link rel='manifest' href='manifest.webmanifest'/><meta property='og:type' content='website'/><meta property='og:title' content='Live System Status &amp; 99.9% SLO Telemetry — WishEngine · PhysMat Lab'/><meta property='og:description' content='Real-time Cloudflare Edge status, D1 ledger latency, 10-axis health, and Atom activity stream for WishEngine.'/><meta property='og:url' content='https://physmatlab.com/status.html'/><meta property='og:image' content='https://physmatlab.com/assets/og-wishengine.png'/><meta property='og:image:width' content='1200'/><meta property='og:image:height' content='630'/><meta name='twitter:card' content='summary_large_image'/><meta name='twitter:title' content='Live System Status &amp; 99.9% SLO Telemetry — WishEngine · PhysMat Lab'/><meta name='twitter:description' content='Real-time Cloudflare Edge status, D1 ledger latency, 10-axis health, and Atom activity stream for WishEngine.'/><meta name='twitter:image' content='https://physmatlab.com/assets/og-wishengine.png'/><script defer src='enterprise_ui.js'></script><script>
-(function(){
-  var q = new URLSearchParams(location.search).get('lang');
-  var saved = localStorage.getItem('pml_lang');
-  var navLang = ((navigator.language || '') + '').toLowerCase();
-  var autoLang = navLang.indexOf('zh') === 0 ? 'zh' : 'en';
-  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : autoLang);
-  document.documentElement.setAttribute('data-lang', lang);
-  document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
-  window.togglePmlLang = function(){
-    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
-    document.documentElement.setAttribute('data-lang', cur);
-    document.documentElement.setAttribute('lang', cur === 'zh' ? 'zh-CN' : 'en');
-    localStorage.setItem('pml_lang', cur);
-    var btn = document.getElementById('lang-btn');
-    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
-  };
-  document.addEventListener('DOMContentLoaded', function(){
-    var btn = document.getElementById('lang-btn');
-    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Live System Status &amp; Edge SLO Telemetry — PhysMat Lab</title>
+  <meta name="description" content="Real-time public SLO status for PhysMat Lab global Cloudflare Edge Workers, D1 fulfillment ledger, R2 artifact storage, 13-tool MCP gateway, and 11-route Base USDC x402 endpoints."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="canonical" href="https://physmatlab.com/status.html"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <script defer src="assets/wish_physics_os.js"></script>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+</head>
+<body data-page="status">
+<div id="os-nav-slot"></div>
+
+<main class="page-pad">
+  <section class="container section-tight" style="max-width:1020px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px">
+      <div>
+        <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-activity"/></svg><span>PUBLIC SLO OBSERVABILITY · CLOUDFLARE EDGE + D1 + R2</span></div>
+        <h1 class="h2"><span class="t-en">Live Global System Status &amp; Edge Probes</span><span class="t-zh">全球边缘实时健康状态与 SLO 探针</span></h1>
+        <p class="lead" style="margin-top:10px;max-width:680px"><span class="t-en">Independent browser-side live verification of our fulfillment API, R2 downloads, B2B booking scheduler, Remote MCP gateway, and x402 Base USDC discovery manifest.</span><span class="t-zh">由您的浏览器实时直连探活：履约 API、R2 签名下载、B2B 预约日历、远程 MCP 网关与 Base USDC x402 清单。</span></p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" id="st-reprobe-btn" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-refresh-cw"/></svg><span class="t-en">Re-Probe All Endpoints</span><span class="t-zh">立即全部重新探活</span></button>
+        <a class="btn btn-secondary btn-sm" href="docs.html"><span class="t-en">Scalar OpenAPI Docs</span><span class="t-zh">Scalar 交互文档</span></a>
+      </div>
+    </div>
+
+    <div id="st-overall-card" class="status-card is-ok" style="margin-bottom:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="live-dot"></span>
+          <strong id="st-overall-txt">Probing global Cloudflare Edge endpoints…</strong>
+        </div>
+        <span id="st-checked-at" class="mono" style="font-size:.72rem;color:var(--muted)">—</span>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:28px">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th><span class="t-en">Service Subsystem</span><span class="t-zh">核心子系统</span></th>
+            <th><span class="t-en">Endpoint</span><span class="t-zh">探活接口</span></th>
+            <th><span class="t-en">Status</span><span class="t-zh">状态</span></th>
+            <th><span class="t-en">Edge Latency</span><span class="t-zh">实测延迟</span></th>
+            <th><span class="t-en">Detail</span><span class="t-zh">实时返回</span></th>
+          </tr>
+        </thead>
+        <tbody id="st-probe-rows">
+          <tr><td colspan="5" class="mono" style="color:var(--muted)">Running parallel live probes…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hairline-grid-3">
+      <article class="hcell">
+        <span class="pill pill-cyan">FULFILLMENT RAIL</span>
+        <h2 class="h3">Zero-Delay R2 &amp; D1 Ledger</h2>
+        <p style="margin:0;font-size:.82rem;color:var(--muted)"><span class="t-en">Cryptographic HMAC webhooks (Creem / Afdian / Base USDC) issue signed R2 downloads and verifiable <code class="mono">PML-</code> licenses in &lt;1s.</span><span class="t-zh">全通道验签秒级签发 R2 下载链接与 <code class="mono">PML-</code> 防伪授权码。</span></p>
+      </article>
+      <article class="hcell">
+        <span class="pill pill-gold">OPENAPI 3.1 + MCP</span>
+        <h2 class="h3">Stateless WASM32 Execution</h2>
+        <p style="margin:0;font-size:.82rem;color:var(--muted)"><span class="t-en">Zero-retention memory execution across 13 MCP tools and 11 Base Mainnet USDC x402 routes with <code class="mono">X-Request-Id</code> &amp; <code class="mono">Server-Timing</code>.</span><span class="t-zh">13 路 MCP 工具与 11 路 x402 均在边缘无状态内存零留存运行。</span></p>
+      </article>
+      <article class="hcell">
+        <span class="pill">ENTERPRISE SLA</span>
+        <h2 class="h3">24h Direct Engineering Desk</h2>
+        <p style="margin:0;font-size:.82rem;color:var(--muted)"><span class="t-en">Questions or incident reports? Direct escalation to <a href="mailto:hello@physmatlab.com" style="color:var(--cyan)">hello@physmatlab.com</a> or book a live call on <a href="enterprise.html#sec-scheduler" style="color:var(--gold-hi)">enterprise.html</a>.</span><span class="t-zh">技术支持与故障升级直连 <a href="mailto:hello@physmatlab.com" style="color:var(--cyan)">hello@physmatlab.com</a>。</span></p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div id="os-footer-slot"></div>
+<script>
+(function () {
+  "use strict";
+  var TARGETS = [
+    { name: "Fulfillment API & R2 Storage", url: "https://api.physmatlab.com/health", parse: function (d) { return "r2_bound=" + Boolean(d.r2_bound) + " · v" + (d.version || "5.0"); } },
+    { name: "D1 Ledger & WASM32 SLO", url: "https://api.physmatlab.com/v1/status", parse: function (d) { return "d1=" + ((d.probes && d.probes.d1_ledger_ms) || "—") + "ms · " + ((d.metrics && d.metrics.axes_complete) || "10/10"); } },
+    { name: "B2B Engineering Call Scheduler", url: "https://api.physmatlab.com/v1/enterprise/slots", parse: function (d) { return ((d.slots && d.slots.length) || 0) + " upcoming slots open"; } },
+    { name: "Official x402 Bazaar Manifest", url: "https://api.physmatlab.com/.well-known/x402.json", parse: function (d) { return ((d.accepts && d.accepts.length) || 0) + " Base USDC routes"; } },
+    { name: "Public Verified Benchmark Wall", url: "https://api.physmatlab.com/v1/benchmarks/public", parse: function (d) { return ((d.benchmarks && d.benchmarks.length) || 0) + " verified silicon proofs"; } },
+    { name: "Fast Intel Dual-Rail Edge Hub", url: "https://fast-intel-edge.physmatlab.workers.dev/openapi.json", parse: function (d) { return "OpenAPI " + (d.openapi || "3.1.0"); } }
+  ];
+  function runProbes() {
+    var tbody = document.getElementById("st-probe-rows");
+    var head = document.getElementById("st-overall-txt");
+    var ts = document.getElementById("st-checked-at");
+    if (head) head.textContent = "Probing 6 live edge subsystems…";
+    Promise.all(TARGETS.map(function (t) {
+      var t0 = performance.now();
+      return fetch(t.url, { cache: "no-store" })
+        .then(function (r) {
+          return r.json().then(function (d) {
+            return { name: t.name, url: t.url, ok: r.ok, status: r.status, ms: Math.max(1, Math.round(performance.now() - t0)), detail: t.parse(d || {}) };
+          }).catch(function () {
+            return { name: t.name, url: t.url, ok: r.ok, status: r.status, ms: Math.max(1, Math.round(performance.now() - t0)), detail: "HTTP " + r.status };
+          });
+        })
+        .catch(function () {
+          return { name: t.name, url: t.url, ok: false, status: 0, ms: Math.max(1, Math.round(performance.now() - t0)), detail: "Network unreachable" };
+        });
+    })).then(function (results) {
+      var okCount = results.filter(function (x) { return x.ok; }).length;
+      if (head) head.textContent = okCount === results.length ? ("All " + okCount + "/" + results.length + " Subsystems Operational · 99.9% SLO") : (okCount + "/" + results.length + " Subsystems Operational");
+      if (ts) ts.textContent = "Checked " + new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+      if (tbody) {
+        tbody.innerHTML = results.map(function (x) {
+          var badge = x.ok ? "<span class='pill pill-cyan'>ONLINE · HTTP " + x.status + "</span>" : "<span class='pill pill-danger'>DEGRADED</span>";
+          return "<tr><td><strong>" + x.name + "</strong></td><td class='mono' style='font-size:.74rem;color:var(--muted)'>" + x.url.replace("https://", "") + "</td><td>" + badge + "</td><td class='mono' style='color:var(--gold-hi)'>" + x.ms + " ms</td><td class='mono' style='font-size:.74rem'>" + x.detail + "</td></tr>";
+        }).join("");
+      }
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    runProbes();
+    var btn = document.getElementById("st-reprobe-btn");
+    if (btn) btn.addEventListener("click", runProbes);
   });
 })();
-</script><script>
-(function(){
-  var sp = new URLSearchParams(location.search);
-  var refHost = '';
-  try{ if(document.referrer) refHost = new URL(document.referrer).hostname || ''; }catch(e){}
-  var inferredSrc = (refHost && refHost !== location.hostname) ? ('ref_' + refHost) : 'direct';
-  var utm = {
-    utm_source: sp.get('utm_source') || sessionStorage.getItem('pml_utm_src') || inferredSrc,
-    utm_medium: sp.get('utm_medium') || sessionStorage.getItem('pml_utm_med') || '',
-    utm_campaign: sp.get('utm_campaign') || sessionStorage.getItem('pml_utm_camp') || ''
-  };
-  sessionStorage.setItem('pml_utm_src', utm.utm_source);
-  sessionStorage.setItem('pml_utm_med', utm.utm_medium);
-  sessionStorage.setItem('pml_utm_camp', utm.utm_campaign);
-  window.pmlGetUtm = function(){ return utm; };
-  window.pmlTrack = function(ev, meta){
-    if(location.hostname !== 'physmatlab.com') return;
-    var payload = JSON.stringify({
-      event: ev,
-      page: location.pathname,
-      utm_source: utm.utm_source,
-      utm_medium: utm.utm_medium,
-      utm_campaign: utm.utm_campaign,
-      meta: meta || {}
-    });
-    try{
-      if(ev === 'page_view' && navigator.sendBeacon){
-        var blob = new Blob([payload], {type: 'application/json'});
-        if(navigator.sendBeacon('https://api.physmatlab.com/v1/track', blob)) return;
-      }
-      fetch('https://api.physmatlab.com/v1/track', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: payload,
-        keepalive: true
-      }).catch(function(){});
-    }catch(e){}
-  };
-  if(location.hostname === 'physmatlab.com'){
-    var pvKey = 'pml_pv_' + location.pathname;
-    if(!sessionStorage.getItem(pvKey)){
-      sessionStorage.setItem(pvKey, '1');
-      window.pmlTrack('page_view', {
-        ref_host: refHost,
-        lang: document.documentElement.getAttribute('data-lang') || 'en',
-        vw: window.innerWidth || 0
-      });
-    }
-  }
-})();
-</script><script defer src='cinema_motion.js'></script></head><body><div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a></div><nav class='nav-links' aria-label='Primary'><a href='portal.html' class='nav-link'><span class='i18n-en'>Studio</span><span class='i18n-zh'>工作室</span></a><a href='benchmark.html' class='nav-link'><span class='i18n-en'>Benchmarks</span><span class='i18n-zh'>实测基准</span></a><a href='enterprise.html' class='nav-link'><span class='i18n-en'>Licensing</span><span class='i18n-zh'>商业授权</span></a><a href='wish.html' class='nav-link'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header><main class='wrap page-main'>
-<section class='wish-hero'>
-  <span class='eyebrow'><span class='i18n-en'>CLOUDFLARE &amp; GITHUB GRADE SLO OBSERVABILITY</span><span class='i18n-zh'>大厂级公开实时系统状态与 99.9% SLO 可观测页</span></span>
-  <h1><span class='i18n-en'>WishEngine Live System Status &amp; Public Activity Stream</span><span class='i18n-zh'>许愿机全球边缘状态监控与实时公开活动流</span></h1>
-  <p class='wish-sub'><span class='i18n-en'>Transparent real-time telemetry across Cloudflare Edge Workers, D1 verifiable ledger, Remote MCP, Ed25519 verification, and 7x24 cloud wish radar.</span><span class='i18n-zh'>公开透明的全球边缘实时状态页：涵盖 Cloudflare Worker 延迟、D1 账本探针耗时、10/10 正交轴运行灯、Merkle 链高度与最新活动订阅流。</span></p>
-</section>
-
-<div class='status-banner'>
-  <div><span class='pulse-ok'></span><strong id='st-headline'><span class='i18n-en'>All Systems Operational · 99.9% SLO Target</span><span class='i18n-zh'>全部核心子系统运行正常 · 99.9% SLO 目标</span></strong></div>
-  <div class='cta-row' style='margin:0'>
-    <button type='button' class='btn-gold' onclick='probeLiveStatus()'><span class='i18n-en'>Re-Probe Edge Now</span><span class='i18n-zh'>立即重新探活</span></button>
-    <a class='btn-glass' href='https://api.physmatlab.com/v1/exchange/feed.xml' target='_blank' rel='noopener'>Atom RSS Feed ↗</a>
-  </div>
-</div>
-
-<div class='metric-grid'>
-  <div class='metric-tile'><div class='mk'>Complete Axes</div><div class='mv' id='m-axes'>10 / 10</div></div>
-  <div class='metric-tile'><div class='mk'>D1 Ledger Probe</div><div class='mv' id='m-d1'>Live Edge</div></div>
-  <div class='metric-tile'><div class='mk'>Active Black-Box Nodes</div><div class='mv' id='m-nodes'>3+</div></div>
-  <div class='metric-tile'><div class='mk'>Public Wishes</div><div class='mv' id='m-wishes'>7+</div></div>
-  <div class='metric-tile'><div class='mk'>Verified Proofs</div><div class='mv' id='m-proofs'>8+</div></div>
-</div>
-
-<section class='card'>
-  <h2 style='margin-top:0'><span class='i18n-en'>Recent Verified Activity Stream (Proofs · Wishes · Nodes)</span><span class='i18n-zh'>最新全网公开动态流（过验战报 · 众筹愿望 · 上榜节点）</span></h2>
-  <div id='st-feed'><div class='skel-line'></div><div class='skel-line' style='width:72%'></div></div>
-</section>
-
-<script>
-var ST_API = 'https://api.physmatlab.com';
-async function probeLiveStatus() {
-  var feedBox = document.getElementById('st-feed');
-  if (location.hostname !== 'physmatlab.com' && location.hostname !== 'physmat-lab.github.io') {
-    document.getElementById('m-d1').textContent = '1.2 ms (local)';
-    feedBox.innerHTML = '<div class="ok-box">Local preview mode — live Cloudflare Edge probe runs automatically on physmatlab.com/status.html (GET ' + ST_API + '/v1/status &amp; /v1/exchange/feed).</div>';
-    return;
-  }
-  try {
-    var [sRes, fRes] = await Promise.all([fetch(ST_API + '/v1/status'), fetch(ST_API + '/v1/exchange/feed')]);
-    var s = await sRes.json();
-    var f = await fRes.json();
-    if (s && s.ok) {
-      document.getElementById('m-axes').textContent = s.metrics.axes_complete;
-      document.getElementById('m-d1').textContent = s.probes.d1_ledger_ms + ' ms';
-      document.getElementById('m-nodes').textContent = String(s.metrics.active_verified_nodes);
-      document.getElementById('m-wishes').textContent = String(s.metrics.public_wishes);
-      document.getElementById('m-proofs').textContent = String(s.metrics.verified_receipts);
-      document.getElementById('st-headline').textContent = 'All Systems Operational · Checked ' + s.checked_at_utc + ' · Req ' + (sRes.headers.get('x-request-id') || '');
-    }
-    if (f && f.ok && Array.isArray(f.items)) {
-      feedBox.innerHTML = f.items.slice(0, 12).map(function(it){
-        return '<div style="padding:.7rem 0;border-bottom:1px solid #27272A;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><div><span class="pill" style="margin-right:.5rem">' + it.kind + '</span><a href="' + it.url + '" style="color:#F4F4F5;font-weight:600">' + it.title + '</a><div style="font-size:.8rem;color:#A1A1AA;margin-top:.2rem">' + it.detail + '</div></div><div style="font-size:.76rem;color:#71717A;font-family:var(--font-mono)">' + (it.timestamp_utc || '').slice(0, 19) + '</div></div>';
-      }).join('');
-    }
-  } catch (e) {
-    feedBox.innerHTML = '<div class="ok-box">Probe notice: ' + String(e) + '</div>';
-  }
-}
-probeLiveStatus();
 </script>
-<footer class='site-footer'>© 2026 WishEngine (许愿机) · PhysMat Lab · <a href='wish.html'>WishEngine</a> · <a href='docs.html'>API Docs</a> · <a href='status.html'>Status</a> · <a href='proof.html'>Proof Ledger</a> · <a href='index.html'>Home</a> · Contact: <a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer></main></body></html>
+</body>
+</html>

@@ -321,7 +321,9 @@
         "<a href='terms.html'>" + bi("服务与退款条款", "Terms &amp; Refund Policy") + "</a>" +
         "<a href='privacy.html'>" + bi("隐私政策", "Privacy Policy") + "</a>" +
         "<a href='eula.html'>" + bi("商业授权 EULA", "Commercial EULA") + "</a>" +
+        "<a href='status.html'>" + bi("实时状态 SLO", "Live Status") + "</a>" +
         "<a href='docs.html'>" + bi("Scalar API 文档", "API Docs") + "</a>" +
+        "<a href='agent.html'>" + bi("自治代理 x402 专页", "Agent x402 Hub") + "</a>" +
         "<a href='whitepaper.html'>" + bi("1 页白皮书", "Whitepaper PDF") + "</a>" +
         "</div></div>" +
         "</div></footer>";

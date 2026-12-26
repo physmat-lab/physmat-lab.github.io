@@ -25,12 +25,12 @@
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px">
     <div><div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-gem"/></svg><span>FLAGSHIP COMMERCIAL ACES · ZERO-LUT SSS &amp; PHYSICAL AI DATA</span></div><h1 class="h2"><span class="t-zh">两大核心高客单王牌</span><span class="t-en">Two Flagship Commercial Pillars</span></h1></div>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <a class="btn btn-secondary btn-sm" href="mcp.html#x402-qed"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg><span class="t-zh">$0.05 x402 信号网</span><span class="t-en">$0.05 x402 Feeds</span></a>
+      <a class="btn btn-secondary btn-sm" href="enterprise.html#sec-scheduler"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-clock"/></svg><span class="t-zh">预约 30 分钟评估</span><span class="t-en">Book 30-Min Call</span></a>
+      <a class="btn btn-secondary btn-sm" href="enterprise.html#sec-proforma"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-file-check"/></svg><span class="t-zh">自助报价单 PDF</span><span class="t-en">Pro-Forma PDF</span></a>
       <a class="btn btn-secondary btn-sm" href="whitepaper.html"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"/></svg><span class="t-zh">1 页白皮书 (PDF)</span><span class="t-en">1-Page Whitepaper</span></a>
       <a class="btn btn-secondary btn-sm" href="mcp.html"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-terminal"/></svg><span class="t-zh">MCP 护栏专属页</span><span class="t-en">MCP Guardrails Hub</span></a>
       <a class="btn btn-secondary btn-sm" href="portal.html"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"/></svg><span class="t-zh">订单与交付门户</span><span class="t-en">Order Portal</span></a>
-      <a class="btn btn-secondary btn-sm" href="verify.html"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span class="t-zh">授权防伪验真</span><span class="t-en">Verify License</span></a>
-      <a class="btn btn-ghost btn-sm" href="enterprise.html"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-lock"/></svg><span class="t-zh">企业定制与 NDA</span><span class="t-en">Enterprise &amp; NDA</span></a>
+      <a class="btn btn-ghost btn-sm" href="eula.html"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span class="t-zh">商用 EULA</span><span class="t-en">Commercial EULA</span></a>
     </div>
   </div>
   <div class="hairline-grid-2">
@@ -155,8 +155,34 @@
       <button type="button" class="btn btn-primary btn-sm" style="margin-top:auto" data-prefill-nda="Technical Early Access（首批 10 席 · 真实引擎评测置换免费 Studio Perpetual $199 授权）"><span class="t-zh">申请评测换免费授权</span><span class="t-en">Apply for Free Review Seat</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
     </article>
   </div>
+  <!-- LIVE VERIFIED HARDWARE BENCHMARK WALL & FOUNDING 10 SUBMISSION -->
+  <div id="bench-proof-wall" class="hairline-grid-2" style="margin-top:24px">
+    <div class="hcell">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="pill pill-cyan">REPRODUCIBLE SILICON PROOF WALL · LIVE D1 LEDGER</span>
+        <span id="bench-wall-count" class="mono" style="font-size:.7rem;color:var(--muted)">Loading verified runs…</span>
+      </div>
+      <div id="bench-wall-list" style="display:flex;flex-direction:column;gap:10px;margin-top:4px"></div>
+    </div>
+    <form id="bench-submit-form" class="hcell">
+      <span class="pill pill-gold">FOUNDING 10 · SUBMIT BENCHMARK FOR FREE $199 LICENSE</span>
+      <h3 class="h3" style="font-size:1.15rem"><span class="t-zh">提交真实引擎/GPU 压测报告，免单置换 Studio Perpetual ($199)</span><span class="t-en">Submit Real Engine / GPU Benchmark -> Claim Free $199 License</span></h3>
+      <div class="form-grid-2">
+        <input id="bm-name" class="field" type="text" required placeholder="Engineer / Studio Handle" data-ph-en="Engineer / Studio Handle" data-ph-zh="工程师称呼 / 工作室名"/>
+        <input id="bm-email" class="field" type="email" required placeholder="Work Email (for PML-LIC delivery)" data-ph-en="Work Email (for PML-LIC delivery)" data-ph-zh="收码邮箱（用于签发 $199 授权）"/>
+      </div>
+      <div class="form-grid-2">
+        <input id="bm-env" class="field" type="text" required placeholder="Target Env (e.g., UE5.9 / Blender 4.3 / H100)" data-ph-en="Target Env (e.g., UE5.9 / Blender 4.3 / H100)" data-ph-zh="测试环境（如 UE5.9 / Blender 4.3 / H100）"/>
+        <input id="bm-metric" class="field" type="text" required placeholder="Measured Result (e.g., 58 FPS @ 4K, 0ms SSSS)" data-ph-en="Measured Result (e.g., 58 FPS @ 4K, 0ms SSSS)" data-ph-zh="实测数据（如 4K 58 FPS / 带宽提速 2.1×）"/>
+      </div>
+      <input id="bm-url" class="field" type="url" placeholder="Public Report / GitHub Gist / Post URL (Optional)" data-ph-en="Public Report / GitHub Gist / Post URL (Optional)" data-ph-zh="公开评测链接 / GitHub Gist（选填）"/>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button type="submit" id="bm-submit-btn" class="btn btn-primary btn-sm"><span class="t-zh">提交真实评测换 $199 授权</span><span class="t-en">Submit Benchmark Proof</span></button>
+        <span id="bm-status" class="mono" style="font-size:.72rem;color:var(--cyan)"></span>
+      </div>
+    </form>
+  </div>
 </section>
-<section id="sec-roi" class="container section-tight">
   <div class="hairline-grid-2">
     <div class="hcell">
       <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-gauge"/></svg><span>GPU ROOFLINE ROI</span></span>
@@ -180,5 +206,64 @@
 </section>
 </main>
 <div id="os-footer-slot"></div>
+<script>
+(function () {
+  "use strict";
+  function esc(s) { return String(s || "").split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;"); }
+  document.addEventListener("DOMContentLoaded", function () {
+    var host = document.getElementById("bench-wall-list");
+    var cnt = document.getElementById("bench-wall-count");
+    var form = document.getElementById("bench-submit-form");
+    var stat = document.getElementById("bm-status");
+    if (host) {
+      fetch("https://api.physmatlab.com/v1/benchmarks/public")
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var list = (d && Array.isArray(d.benchmarks)) ? d.benchmarks : [];
+          if (cnt) cnt.textContent = list.length + " verified hardware records";
+          host.innerHTML = list.map(function (b) {
+            return "<div style='padding:10px 12px;border:1px solid var(--hairline);background:var(--bg-deep)'>" +
+              "<div style='display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap'><strong>" + esc(b.headline) + "</strong><span class='mono' style='font-size:.7rem;color:var(--cyan)'>" + esc(b.environment) + "</span></div>" +
+              "<div style='font-size:.78rem;color:var(--muted);margin-top:4px'>" + esc(b.metric_summary) + " · <span class='mono'>" + esc(b.author_org) + "</span>" + (b.proof_url ? (" · <a href='" + esc(b.proof_url) + "' target='_blank' rel='noopener noreferrer' style='color:var(--gold-hi)'>Verify ↗</a>") : "") + "</div></div>";
+          }).join("");
+        })
+        .catch(function () { if (cnt) cnt.textContent = "Edge ledger standby"; });
+    }
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = document.getElementById("bm-submit-btn");
+        if (btn) btn.disabled = true;
+        if (stat) stat.textContent = "Submitting benchmark record…";
+        fetch("https://api.physmatlab.com/v1/benchmarks/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            author_org: (document.getElementById("bm-name") || {}).value || "",
+            work_email: (document.getElementById("bm-email") || {}).value || "",
+            environment: (document.getElementById("bm-env") || {}).value || "",
+            metric_summary: (document.getElementById("bm-metric") || {}).value || "",
+            proof_url: (document.getElementById("bm-url") || {}).value || ""
+          })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (btn) btn.disabled = false;
+            if (res && res.ok) {
+              if (stat) stat.textContent = "Logged (" + res.benchmark_id + ") — reviewed within 24h for complimentary $199 PML-LIC issuance.";
+              form.reset();
+            } else {
+              if (stat) stat.textContent = "Submission failed: " + ((res && res.error) || "retry");
+            }
+          })
+          .catch(function () {
+            if (btn) btn.disabled = false;
+            if (stat) stat.textContent = "Network error — email licensing@physmatlab.com";
+          });
+      });
+    }
+  });
+})();
+</script>
 </body>
 </html>
