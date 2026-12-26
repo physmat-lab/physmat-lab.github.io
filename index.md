@@ -23,21 +23,69 @@ Search
 
 $199 Studio Pack
 
-0 KB LUT · 4D ANALYTIC SSS · PHYSICAL AI · QED V3
+Zero-LUT Optics. Exact Physical AI.
 
-Zero-LUT Analytic Optics. Exact Physics.
+Closed-form 0 KB 4D Analytic SSS across five engines, paired with 6.29M-pixel conservation-verified Physical AI data.
 
-Closed-form 0 KB LUT 4D Analytic SSS across 5 engines, paired with conservation-verified 4-modality Physical AI sensor data.
+$199 Studio Pack
 
-$199 5-Engine Pack
+->
 
 Explore QED Live
 
-139 MB Instant R2 ZIP
+Jade Sanctuary 4K
 
-0% Royalty EULA
+Paris Hypercar 4K
 
-14-Day All-Rail Refund
+UE5 0KB SSS Before/After
+
+0.00 ms
+
+SSSS Pass
+
+55.9 FPS
+
+@ 4K Steady
+
+9.39×
+
+PBRT-v4 Equal-RMSE
+
+6.29M px
+
+0 Violations
+
+Three Sovereign Pillars
+
+Built from First-Principles Physics
+
+Every pillar is backed by silicon measurements, FP64 conservation proofs, or verifiable public ledgers.
+
+4D Analytic SSS
+
+0 KB LUT perpetual 5-engine pack with noise-free single-pass subsurface scattering.
+
+4-Modality Physical AI
+
+Pixel-registered RGB, Planck LWIR, chemistry, and Stokes data with zero violations.
+
+QED V3 Live Continuous Field
+
+Sharpe
+
+4.22
+
+17
+
+Public Repos
+
+Blind-commit live ledger and Base USDC x402 endpoints built for autonomous agents.
+
+Silicon Verification
+
+Measured on Real Silicon
+
+Drag the UE5.9 optical proof below to inspect pixel-level parity between 0 KB 4D SSS and official SSSS.
 
 PhysMat 0 KB 4D SSS · 0.00 ms
 
@@ -51,193 +99,41 @@ UE5 SSSS · 1.73ms
 
 % · DRAG OR ← / →
 
-Before / After
+RTX 4090 Laptop 16GB · 3840×2160 · 122 Steady Frames
 
-200% Crop
+Full ProfileGPU Benchmarks ->
 
-5-Material Morph
+0 KB LUT Basepass
 
-Full ProfileGPU
+Closed-form 4D analytic kernel evaluates inline inside the basepass, eliminating +64 MB SSSS targets and 1.73 ms passes.
 
-0.00 ms
+6.29M px Conservation
 
-UE5.9 4K SSSS Pass (vs 1.73 ms)
+Pixel-registered RGB, Planck LWIR, Beer-Lambert chemistry, and Fresnel Stokes polarization with zero passivity violations.
 
-55.9 FPS
+9.39× PBRT-v4 & 1.46× Cycles
 
-55.9 FPS @ 4K (RTX 4090 Steady)
+Unified analytic model spanning offline and real-time engines: UE5.9 .uassets, Unity, Blender OSL, Vulkan, and WebGL2.
 
-9.39×
+QED V3/V24 Zero-Lookahead
 
-PBRT-v4 Equal-RMSE (1.46× Cycles)
+Blind-commit reveal public ledger paired with HTTP 402 Base Mainnet USDC routes for autonomous agent execution.
 
-6.29M px
+1 KB WASM32 MCP
 
-0 Conservation Violations
+Zero-import native WASM32 micro-kernels delivering deterministic O(N) parsing without headless browser bloat.
 
-SILICON-VERIFIED COMMERCIAL PILLARS
+14-Day All-Rail Guarantee
 
-Three Verified Commercial Pillars.
+Instant fulfillment across Creem USD, Afdian CNY, and Base USDC with a 14-day all-rail refund guarantee.
 
-Every number is measured on real hardware, audited in FP64, or published to verifiable public ledgers.
+Ship Zero-LUT Optics in Minutes
 
-PILLAR 01 · 5-ENGINE PACK
+$199 Studio Pack
 
-$199 Perpetual · ≤5 Seats
+->
 
-0 KB LUT 4D Analytic SSS Studio Pack
-
-Eliminate +64 MB SSSS render targets and noisy Random-Walk. Instant 139 MB R2 download covering UE5.9 .uassets, Unity, Blender OSL, Vulkan, and WebGL2.
-
-9.39× PBRT-v4 Equal-RMSE
-
-SIGGRAPH Dragon
-
-Jade Sanctuary
-
-Paris Hypercar
-
-4K UNBIASED PLATES
-
-Buy $199 (139 MB ZIP)
-
-1-Page Whitepaper
-
-PILLAR 02 · PHYSICAL AI
-
-$2,500+ / 50K Free
-
-4-Modality Physical Sensor Data
-
-Pixel-registered RGB + 8–14 μm Planck LWIR + Beer-Lambert chemical + Fresnel Stokes polarization (6.29M px, 0 violations).
-
-8–14 μm Planck LWIR · 585K
-
-Thermal Valve 585K
-
-Imperial Jade 294K
-
-Subdermal Bio 310K
-
-Custom B2B
-
-50K Parquet
-
-PILLAR 03 · QED V3 LIVE
-
-VERIFIED SNAPSHOT
-
-QED V3 Continuous-Gradient & x402 Mesh
-
-Blind-commit verifiable track record with HTTP 402 Base Mainnet USDC routes for zero-login autonomous agents.
-
-4.20
-
-Live Sharpe
-
-17
-
-Public Repos
-
-3,700+
-
-Blind Commits
-
-Open QED V3 Live Terminal
-
-RTX 4090 LAPTOP 16GB · 3840×2160 · 122 STEADY FRAMES
-
-UE5.9 4K ProfileGPU Empirical Benchmark
-
-View Full Leaderboards
-
-UE5.9 Render Mode
-
-LUT / RT VRAM
-
-SSSS Pass
-
-Basepass
-
-Avg FPS
-
-1% Low
-
-M0 · UE5 Native Default Lit (No SSS)
-
-0 KB
-
-0.00 ms
-
-0.54 ms
-
-57.3 FPS
-
-46.1 FPS
-
-M1 · UE5 Official Subsurface Profile (SSSS)
-
-+64 MB RT
-
-1.73 ms
-
-0.43 ms
-
-53.2 FPS
-
-43.2 FPS
-
-M2 · Real-Time Random-Walk SSS (12 spp)
-
-0 KB (noisy)
-
-0.00 ms
-
-2.11 ms
-
-54.7 FPS
-
-44.4 FPS
-
-M3 · Real-Time Random-Walk SSS (64 spp)
-
-0 KB (heavy)
-
-0.00 ms
-
-7.43 ms
-
-44.1 FPS
-
-37.1 FPS
-
-M4 · PhysMat 4D Analytic SSS (Zero-LUT)
-
-0 KB
-
-0.00 ms
-
-0.90 ms
-
-55.9 FPS
-
-44.7 FPS
-
-START AT $19 OR UNLOCK FULL 5-ENGINE PACK ($199)
-
-Audit Free in Browser, or Unlock Production Delivery in Seconds.
-
-14-Day All-Rail Refund
-
-Zero-Upload Browser Processing
-
-USD / Afdian CNY / Base USDC
-
-Buy $199 Studio Pack
-
-Start with $19 Pack
-
-All Pricing
+View Full Pricing
 
 Products
 
@@ -280,3 +176,15 @@ Legal & Trust
 Commercial EULA
 
 Privacy Policy
+
+Terms & 14-Day Refund
+
+Order & R2 Portal
+
+GitHub · physmat-lab ↗
+
+PhysMat Lab
+
+© 2026 PhysMat Lab. All rights reserved.
+
+14-Day All-Rail Refund Guarantee · Silicon-Verified Metrics

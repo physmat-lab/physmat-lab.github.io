@@ -23,13 +23,11 @@ Search
 
 $199 Studio Pack
 
-B2B PHYSICAL AI · OEM / STUDIO · MUTUAL NDA
+B2B PHYSICAL AI · MUTUAL NDA
 
-24H ENGINEERING SLA · ZERO BROKER CUT
+Physical AI Data & Engine Licensing
 
-4-Modality Physical AI Data, Studio Licensing & GPU Roofline Engineering.
-
-Built for embodied AI, world models, industrial thermal/polarization robotics, and AAA rendering teams. Start with our free 50K open calibration dataset, buy a $199 perpetual Indie/Studio pack instantly, or scope a Mutual-NDA B2B pipeline directly with the engineers.
+Built for embodied AI, world models, and AAA rendering teams — download the 50K open calibration set, buy $199 perpetual seats, or scope a Mutual-NDA pipeline.
 
 Instant Buy $199 (≤5 Seats)
 
@@ -53,7 +51,7 @@ Hybrid PoC Turnaround
 
 100% Credited to DaaS
 
-Procurement Compliance
+Procurement Ready
 
 NDA + PO#
 
@@ -127,11 +125,11 @@ S₁² + S₂² + S₃² ≤ S₀²
 
 02 ·
 
-THREE ENTERPRISE DELIVERY PATHS
+DELIVERY TRACKS
 
-Transparent B2B Engineering Tiers — Zero Hidden Brokerage
+Direct Engineering Engagement, Zero Brokerage
 
-Self-Serve $199 Indie/Studio Pack
+Select a track to pre-configure the technical inquiry below, or unlock self-serve perpetual seats immediately.
 
 TRACK 01 · PHYSICAL AI DATA
 
@@ -185,11 +183,27 @@ Corporate tax invoice, PO# procurement support & direct 24h SLA engineering chan
 
 Configure This Track
 
-INTERACTIVE SCOPE CONFIGURATOR
+100% PoC Credit to DaaS
 
-Select Technical Deliverables
+Validate FP64 conservation and sensor registration on your exact target geometry before committing to million-frame scale.
 
-Checked items attach automatically to both the POST /v1/leads engineering ticket and the direct mailto backup.
+Air-Gapped Sovereign Binaries
+
+Zero telemetry, zero cloud callbacks, and offline Docker containers engineered for automotive, robotics, and regulated labs.
+
+Direct Core-Engineer SLA
+
+No sales intermediaries or broker markups — receive a Mutual NDA draft and technical review within 24 hours.
+
+03 ·
+
+ENGINEERING DESK
+
+Request Custom Pipeline, Mutual NDA or PO# Invoice
+
+SCOPE CONFIGURATOR
+
+selected
 
 4-Modality Sensor (RGB + LWIR + Chem + Stokes)
 
@@ -217,17 +231,15 @@ Procurement
 
 DIRECT DESK
 
-24h Engineering SLA
+24h SLA
 
 licensing@physmatlab.com
 
 Buy $199 Direct
 
-POST https://api.physmatlab.com/v1/leads
+POST /v1/leads
 
-Request Custom Pipeline, Mutual NDA or Corporate Invoice
-
-Scopes Attached
+api.physmatlab.com
 
 Delivery Path
 
@@ -268,15 +280,3 @@ Direct mailto Backup
 Products
 
 4D Analytic SSS Pack
-
-Pricing & Catalog
-
-QED Live & x402
-
-4-Modality Physical AI
-
-3D Optical Studio
-
-Research & Proof
-
-Public Leaderboards

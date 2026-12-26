@@ -23,11 +23,11 @@ Search
 
 $199 Studio Pack
 
-TRANSPARENT COMMERCIAL PRICING · 0% ROYALTY
+Transparent Pricing · 0% Royalty
 
 Predictable Pricing. Instant Fulfillment.
 
-Start at $19 for True 4K exports, lock in the $199 5-Engine Perpetual Pack, or commission $2,500+ 4-modality Physical AI pipelines.
+Start at $19 for True 4K exports, lock in the $199 5-Engine Perpetual Pack, or commission $2,500+ Physical AI pipelines.
 
 USD · Creem
 
@@ -35,7 +35,7 @@ CNY · Afdian
 
 USDC · Base
 
-4K ENTRY PACK
+4K Entry Pack
 
 ONE-TIME
 
@@ -57,7 +57,7 @@ Instant auto-unlock on return + 14-day refund
 
 Buy Entry Pack ($19)
 
-MOST POPULAR · PERPETUAL ≤5 SEATS
+Recommended · Perpetual ≤5 Seats
 
 139 MB ZIP
 
@@ -81,7 +81,7 @@ Instant Checkout · $199
 
 UE5.9 · Unity · Blender OSL · Vulkan · WebGL2
 
-ENTERPRISE B2B
+Enterprise B2B
 
 MUTUAL NDA
 
@@ -103,9 +103,13 @@ Corporate invoice, Mutual NDA & 24h engineering SLA
 
 Book B2B Eval & Pro-Forma
 
-Or book $1,500 1-Week Sprint directly →
+Or book $1,500 1-Week Sprint directly ->
 
-GPU ROOFLINE & CLOUD ROI CALCULATOR
+Empirical ROI Calculator
+
+Quantify Every Millisecond & GPU Dollar
+
+GPU ROOFLINE & CLOUD ROI
 
 2900
 
@@ -276,7 +280,3 @@ $9
 AI DEV GUARDRAILS
 
 RatchetGuard Pro Hosted MCP + CI
-
-$39/mo
-
-OFFLINE REPRO KIT

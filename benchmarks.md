@@ -23,41 +23,39 @@ Search
 
 $199 Studio Pack
 
-SILICON-VERIFIED PUBLIC LEADERBOARDS
+SILICON BENCHMARKS · RTX 4090
 
-REPRODUCIBLE HARDWARE TELEMETRY
+Silicon-Verified Rendering & Physical AI
 
-Real-Time 4K SSS, Physical AI Conservation & 1 KB WASM32 Leaderboards.
+Every number below is measured on an RTX 4090 Laptop 16GB or audited pixel-by-pixel at FP64 precision across 6.29M pixels — downloadable and reproducible locally.
 
-Every benchmark on this page is measured on physical hardware (RTX 4090 Laptop 16GB) or audited pixel-by-pixel at FP64 precision across 6.29M pixels — zero marketing extrapolation, zero synthetic inflation.
-
-Free 50K Dataset (GitHub)
-
-Full Compare Matrix
+Download 50K Dataset
 
 Reproduce Locally
 
-Public GitHub Repos
+Equal-RMSE Speedup
 
-17
+9.39×
 
-physmat-lab MIT / Open Specs
+PBRT-v4 · 1.46× Cycles
 
-Live MCP Tools
+UE5.9 4K Steady
 
-13
+55.9 FPS
 
-Zero-Browser Edge Guardrails
+0.00 ms SSSS · 0 KB LUT
 
-Live Apify Actors
+FP64 Conservation
 
-128 MB WASM32 Containers
+6.29M px
 
-Verified Silicon Runs
+0 Violations
 
-RTX 4090 / FP64 Conservation
+Zero-Browser Kernel
 
-FILTER ENGINE / DOMAIN:
+1 KB
+
+WASM32 · 128 MB RAM
 
 All Benchmarks
 
@@ -117,11 +115,17 @@ WASM32 vs Playwright
 
 Client interactive chart hydrating…
 
-LEADERBOARD 01 · 4D ANALYTIC SSS RENDERING
+02 ·
 
-4K Real-Time UE5.9, PBRT-v4 Equal-RMSE & Blender Cycles Ladder
+MEASURED TABLES
 
-3840×2160 · RTX 4090 Laptop 16GB · 122 Steady Frames
+4D Analytic SSS & 4-Modality Conservation Ladders
+
+LEADERBOARD 01 · 4D ANALYTIC SSS
+
+UE5.9 4K Steady FPS · PBRT-v4 Equal-RMSE · Blender Cycles
+
+3840×2160 · RTX 4090 16GB · 122 Frames
 
 Rank
 
@@ -207,9 +211,9 @@ UE5.9 Real-Time Random-Walk (64 spp)
 
 37.1 FPS 1% Low
 
-LEADERBOARD 02 · 4-MODALITY PHYSICAL AI CONSERVATION
+LEADERBOARD 02 · PHYSICAL AI CONSERVATION
 
-6.29M-Pixel Audit: Visible RGB + 8–14 μm Planck LWIR + Chemical + Stokes
+6.29M-Pixel Audit: RGB + 8–14 μm Planck LWIR + Chemical + Stokes
 
 Audit 50K Open Sample
 
@@ -261,22 +265,18 @@ Unsupported
 
 22.0
 
-LEADERBOARD 03 · ZERO-BROWSER 1 KB WASM32 KERNELS
+03 ·
 
-1 KB Stripped WASM32 Edge Kernels vs Headless Playwright Containers
+1 KB WASM32 & PROOF
 
-Inspect QED Agent Terminal
+Zero-Browser WASM32 Edge Kernels vs Headless Containers
 
-Stripped Core Binary
+Stripped WebAssembly kernels replace heavy headless browser stacks with sub-6ms structured extraction and 12× lower memory footprint.
 
 1 KB
 
-vs ~320 MB Chromium image
+Stripped Core Binary
 
-Container RAM
+vs ~320 MB Chromium container image.
 
 128 MB
-
-vs 1.5 GB Headless Chrome
-
-DOM / JSON-LD Parse
