@@ -340,11 +340,12 @@ svg.lucide { width: 15px; height: 15px; flex-shrink: 0; vertical-align: -0.18em;
 .q-val {
   margin-top: 8px;
   font-family: var(--q-mono);
-  font-size: 1.42rem;
+  font-size: clamp(1.12rem, 1.38vw, 1.32rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
   color: var(--q-ink);
+  white-space: nowrap;
 }
 .q-val-emerald { color: var(--q-emerald); }
 .q-val-cyan { color: var(--q-cyan); }

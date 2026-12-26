@@ -204,7 +204,7 @@
         },
         legend: {
           top: 4,
-          right: 8,
+          right: 62,
           textStyle: { color: p.muted, fontSize: 11, fontFamily: "Geist Mono, monospace" }
         },
         grid: { left: 46, right: 48, top: 36, bottom: 28 },
@@ -301,7 +301,7 @@
         },
         legend: {
           top: 4,
-          right: 8,
+          right: 62,
           textStyle: { color: p.muted, fontSize: 11, fontFamily: "Geist Mono, monospace" }
         },
         grid: { left: 44, right: 20, top: 36, bottom: 28 },
