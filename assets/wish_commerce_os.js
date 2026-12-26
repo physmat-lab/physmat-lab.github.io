@@ -151,6 +151,28 @@
       afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=ratchet_pro_monthly"
     },
     {
+      id: "ratchet_starter_9_usd",
+      slot: "ratchet_starter_9",
+      badgeZh: "零订阅门槛 · 一次性",
+      badgeEn: "NO SUBSCRIPTION · ONE-TIME",
+      category: "dev",
+      priceUsd: 9,
+      priceUsdLabel: "$9",
+      priceCnyLabel: "¥49",
+      billingZh: "一次性买断 · 200 次 Pro 批量调用",
+      billingEn: "One-time · 200 Pro Batch MCP Calls",
+      credits: 200,
+      seats: 1,
+      titleZh: "$9 一次性不续费体验包（国内 ¥49）· 200 次 Pro MCP 批量调用",
+      titleEn: "$9 One-Time Starter · 200 Pro Batch MCP Calls (No Subscription)",
+      descZh: "不想绑月费订阅？一次性买断 200 次远程 Pro MCP 批量压缩与多文件假测试门禁调用，付款 0 秒发 PML-PRO Key，支持国际卡 / 爱发电 / Base USDC。",
+      descEn: "Zero recurring subscription: one-time 200 Pro batch MCP calls (20-log traceback compression + 25-file fake-test audit). Instant PML-PRO Bearer key in 0s via Creem, Afdian, or Base USDC.",
+      deliverablesZh: ["一次性买断 · 永不自动续费", "200 次远程 Pro MCP 批量调用", "0 秒发放 PML-PRO Bearer Key", "14 天无忧退款保障"],
+      deliverablesEn: ["One-time payment · zero subscription", "200 hosted Pro batch MCP calls", "Instant PML-PRO Bearer key in 0s", "14-day no-questions refund"],
+      creemUrl: "https://www.creem.io/product/prod_4GXBFfJ33qAP6Dsi6jTsuZ",
+      afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=ratchet_starter_9"
+    },
+    {
       id: "playbook_usd",
       slot: "playbook_usd",
       badgeZh: "硬核离线工程包",
