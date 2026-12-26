@@ -33,9 +33,9 @@
       </p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
         <button type="button" id="mcp-copy-url" class="btn btn-primary"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy MCP Endpoint</span><span class="t-zh">复制 MCP 端点</span></button>
-        <button type="button" class="btn btn-secondary" data-open-checkout="ratchet_pro_monthly_usd"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-credit-card"/></svg><span class="t-en">Upgrade Pro ($39/mo · Creem / USDC)</span><span class="t-zh">开通 Pro ($39/月 · Creem / 爱发电)</span></button>
-        <a class="btn btn-ghost" href="#mcp-live-try"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-play"/></svg><span class="t-en">Run Live Tool Below</span><span class="t-zh">免登录在线试跑</span></a>
-        <a class="btn btn-ghost" href="https://github.com/physmat-lab/code-ratchet" target="_blank" rel="noopener noreferrer"><svg class="ic ic-sm" aria-hidden="true"><use href="#brand-github"/></svg><span>code-ratchet (MIT)</span></a>
+        <button type="button" class="btn btn-secondary" data-open-checkout="ratchet_starter_9_usd"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg><span class="t-en">$9 One-Time Starter (200 Calls · No Sub)</span><span class="t-zh">$9 一次性体验 (200次 · 不续费)</span></button>
+        <button type="button" class="btn btn-secondary" data-open-checkout="ratchet_pro_monthly_usd"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-credit-card"/></svg><span class="t-en">Pro ($39/mo)</span><span class="t-zh">Pro 月卡 ($39/月)</span></button>
+        <a class="btn btn-ghost" href="docs.html"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-terminal"/></svg><span class="t-en">Scalar API Docs</span><span class="t-zh">Scalar 交互文档</span></a>
       </div>
     </div>
 
@@ -263,7 +263,10 @@ curl -sS -H "X-PAYMENT: &lt;base64-eip3009-payload&gt;" https://api.physmatlab.c
           <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Batch 20-log traceback compression &amp; 25-file audit</span></li>
           <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Bearer <code class="mono">PML-PRO</code> key issued in 0s (14-day refund)</span></li>
         </ul>
-        <button type="button" class="btn btn-primary" style="margin-top:auto" data-open-checkout="ratchet_pro_monthly_usd"><span class="t-en">Unlock Pro ($39/mo)</span><span class="t-zh">立即开通 Pro ($39/月)</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
+          <button type="button" class="btn btn-primary" style="flex:1" data-open-checkout="ratchet_starter_9_usd"><span class="t-en">Try $9 One-Time (200 Calls)</span><span class="t-zh">$9 一次性试跑 (200次)</span></button>
+          <button type="button" class="btn btn-secondary" data-open-checkout="ratchet_pro_monthly_usd"><span class="t-en">Pro $39/mo</span><span class="t-zh">月卡 $39/月</span></button>
+        </div>
       </article>
 
       <article class="hcell">
