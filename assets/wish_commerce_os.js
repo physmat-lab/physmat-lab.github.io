@@ -14,39 +14,39 @@
   /* 3 Flagship Offers (Single-Source from config/catalog_ssot.json) */
   var FALLBACK_FLAGSHIP_OFFERS = [
     {
-      id: "sss_4d_studio_standard",
+      id: "sss_4d_studio_perpetual",
       pillar: "ace_1_shader_pack",
-      badge_zh: "王牌标品 · 独立/技术美术",
-      badge_en: "FLAGSHIP 01 · STANDARD LICENSE",
-      price_usd: 149,
-      price_display: "$149",
-      cn_price_display: "¥1,080",
-      channel: "Fab.com (88% Share) / Superhive / Direct Invoice",
-      en_title: "PhysMat 4D Analytic SSS Studio Pack — Standard ($149)",
-      zh_title: "PhysMat 4D Analytic SSS 商业套件 · Standard 标准版 ($149)",
-      en_desc: "0 KB LUT 5-engine shader source (UE5 HLSL, Unity URP/HDRP, Blender Cycles OSL, Vulkan GLSL, WebGL2), 10 native UE5.9 .uasset materials, 12 calibrated optical presets, 18 true 4K unbiased plates & 6 synchronized 4-modality previews.",
-      zh_desc: "0 KB 查表 5 引擎零依赖源码（UE5.9 HLSL / Unity / Blender OSL / Vulkan / WebGL2）+ 10 个原生 UE5.9 .uasset 材质库 + 12 组光学预设 + 18 张 4K 无偏对照板 + 6 张 4 模态预览图。4K 55.9 FPS、0.00 ms SSSS Pass。",
-      metrics: ["0 KB LUT", "0.00 ms SSSS Pass", "55.9 FPS @ 4K", "9.39× PBRT-v4"]
+      badge_zh: "王牌 01 · 官网秒结永久买断 (≤5 席)",
+      badge_en: "FLAGSHIP 01 · STUDIO PERPETUAL (≤5 SEATS)",
+      price_usd: 199,
+      price_display: "$199",
+      cn_price_display: "¥999",
+      channel: "Instant Creem USD / Afdian CNY / Base USDC -> Direct R2 139 MB ZIP",
+      en_title: "PhysMat 4D Analytic SSS Studio Pack — Perpetual ($199, ≤5 Seats)",
+      zh_title: "PhysMat 4D Analytic SSS 商业套件 · 永久买断版 ($199 · ≤5 席位)",
+      en_desc: "Complete 139 MB 5-engine zero-LUT pack (UE5.9 HLSL + 10 native .uassets, Unity URP/HDRP, Blender Cycles OSL + 4.x add-on, Vulkan GLSL, WebGL2), 12 calibrated optical presets & 18 true 4K unbiased plates. Instant R2 signed ZIP + verifiable certificate + tax invoice.",
+      zh_desc: "完整 139 MB 五引擎零查表成品包（UE5.9 HLSL + 10 个原生 .uasset、Unity URP/HDRP、Blender Cycles OSL + 4.x 插件、Vulkan GLSL、WebGL2）+ 12 组光学预设 + 18 张 4K 无偏对照板。付款 0 秒直出 R2 签名下载、防伪证书与税务 Invoice。",
+      metrics: ["0 KB LUT", "0.00 ms SSSS Pass", "55.9 FPS @ 4K", "139 MB Instant ZIP"]
     },
     {
-      id: "sss_4d_studio_pro",
+      id: "sss_4d_enterprise_unlimited",
       pillar: "ace_1_shader_pack",
-      badge_zh: "王牌标品 · 工作室/VFX/AI 团队",
-      badge_en: "FLAGSHIP 01 · PROFESSIONAL LICENSE",
-      price_usd: 349,
-      price_display: "$349",
-      cn_price_display: "¥2,499",
-      channel: "Fab.com (88% Share) / Direct Studio Invoice",
-      en_title: "PhysMat 4D Analytic SSS Studio Pack — Professional ($349)",
-      zh_title: "PhysMat 4D Analytic SSS 商业套件 · Professional 商业版 ($349)",
-      en_desc: "Full studio commercial production rights for game studios, VFX pipelines, digital humans, automotive/jewelry lookdev, and robotics simulation teams. Includes official commercial invoice and priority shader integration support.",
-      zh_desc: "面向商业游戏工作室、VFX 管线、数字人/珠宝/汽车 Lookdev 与仿真团队的商业生产授权，含完整 5 引擎源码、UE5.9 材质库、4K 基准板、正规税务 Invoice 与优先集成支持。",
-      metrics: ["Commercial Studio Rights", "5-Engine Source", "10 UE5.9 .uassets", "18 True 4K Plates"]
+      badge_zh: "企业多席位 · >5 席 / 深度集成",
+      badge_en: "ENTERPRISE · >5 SEATS / CUSTOM SPRINT",
+      price_usd: 1500,
+      price_display: "$1,500+",
+      cn_price_display: "¥10,800 起",
+      channel: "1-Week Fixed Integration Sprint / Enterprise Invoice & Mutual NDA",
+      en_title: "Studio-Wide Unlimited Seats + 1-Week Engine Integration Sprint ($1,500+)",
+      zh_title: "全工作室无限席位授权 + 1 周深度管线集成冲刺 ($1,500+)",
+      en_desc: "Unlimited studio commercial production seats for game studios, VFX houses, digital human and automotive lookdev teams, paired with 1-week custom UE5/Unity/CUDA integration & roofline proof.",
+      zh_desc: "面向中大型游戏/VFX/数字人与汽车仿真团队的全工作室无限席位商用权，含 1 周固定范围 UE5/Unity/CUDA 定制集成、干净标准 PR 与双向 NDA。",
+      metrics: ["Unlimited Seats", "5-Engine Source", "1-Week Clean PR", "Mutual NDA"]
     },
     {
       id: "four_modality_custom_pipeline",
       pillar: "ace_2_physical_ai_data",
-      badge_zh: "王牌 B2B · 具身智能与世界模型",
+      badge_zh: "王牌 02 · 具身智能与世界模型",
       badge_en: "FLAGSHIP 02 · B2B CUSTOM PIPELINE",
       price_usd: 2500,
       price_display: "$2,500+",
@@ -54,9 +54,9 @@
       channel: "Mutual NDA / Enterprise Contract",
       en_title: "4-Modality Physical Sensor Synthetic Data Pipeline ($2,500+)",
       zh_title: "4 模态物理守恒合成数据定制管线 ($2,500+ 起)",
-      en_desc: "Pixel-registered Visible RGB (4D-SSS) + 8–14 um Planck LWIR (256K–585K) + Beer-Lambert Chemical + Fresnel Stokes Polarization (0 passivity violations across 6.29M px), scaled to custom camera rigs, depth/normal/optical-flow, and million-frame Physical AI training.",
-      zh_desc: "像素级严格配准的 Visible RGB + 8–14 μm Planck LWIR 热辐射 + Beer-Lambert 化学浓度 + Fresnel Stokes 偏振（629 万像素 0 守恒违背），免费试 HuggingFace 50K 标定样本，支持定制机位、深度/法线/光流与百万帧具身智能/世界模型数据交付。",
-      metrics: ["6.29M px 0 Violations", "8–14 μm Planck LWIR", "Stokes DoLP/AoLP", "50K Free HF Grid"]
+      en_desc: "Pixel-registered Visible RGB (4D-SSS) + 8–14 um Planck LWIR (256K–585K) + Beer-Lambert Chemical + Fresnel Stokes Polarization (0 passivity violations across 6.29M px), with a free 50K GitHub Release sample and million-frame custom B2B scaling.",
+      zh_desc: "像素级严格配准的 Visible RGB + 8–14 μm Planck LWIR 热辐射 + Beer-Lambert 化学浓度 + Fresnel Stokes 偏振（629 万像素 0 守恒违背），GitHub Release 开放 50K 免费标定样本，支持定制机位、深度/法线/光流与百万帧具身智能/世界模型数据交付。",
+      metrics: ["6.29M px 0 Violations", "8–14 μm Planck LWIR", "Stokes DoLP/AoLP", "50K Free Parquet"]
     }
   ];
 
