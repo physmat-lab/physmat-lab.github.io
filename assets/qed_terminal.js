@@ -165,7 +165,7 @@
     LWC_CHART.timeScale().fitContent();
   }
 
-  /* 3. Apache ECharts — 4-Class Bot Tomography & Multi-Venue Slippage Charts */
+  /* 3. Apache ECharts — 4-Class Adversarial Orderflow & Multi-Venue Slippage Charts */
   function initSecondaryCharts(ssr) {
     if (!window.echarts) return;
     var tomoEl = document.getElementById("q-echart-tomo");
@@ -245,7 +245,7 @@
     }
   }
 
-  /* 4. Live Fetch /v1/track-record (Scorecard + Series + Lighter #787405 Legs) */
+  /* 4. Live Fetch /v1/track-record (Scorecard + Series + Cryptographic Live Proof Legs) */
   function loadLiveTrackRecord() {
     fetch(BASE_PATH + "/v1/track-record", { cache: "no-store" })
       .then(function (r) { return r.json(); })
@@ -266,7 +266,7 @@
           var ls = document.getElementById("q-lt-sub");
           if (lm) lm.textContent = "$" + collat.toFixed(2) + " · " + lt.active_positions_count + " Legs";
           var nd = lt.net_delta_usd !== undefined ? ("Net Δ " + (lt.net_delta_usd >= 0 ? "+" : "") + "$" + Number(lt.net_delta_usd).toFixed(2)) : "Delta-Neutral Guard";
-          if (ls) ls.innerHTML = "<span>Lighter #787405</span> " + nd + " &middot; 0bp Maker &middot; Kill $" + kill.toFixed(0);
+          if (ls) ls.innerHTML = "<span>Cryptographic Live Proof</span> " + nd + " &middot; 0bp Maker &middot; Kill $" + kill.toFixed(0);
           var meter = document.getElementById("q-kill-fill");
           if (meter) {
             var pct = Math.max(8, Math.min(100, Math.round(((collat - kill) / 10.0) * 100)));
@@ -365,7 +365,7 @@
       },
       rfq: {
         lang: "bash",
-        code: "# Inspect live V21 Pareto rebalancing RFQ intents (free)\ncurl -sS " + pub + "/v1/rfq/open | jq\n\n# Submit deterministic solver bid (bps spread vs mid)\ncurl -sS -X POST " + pub + "/v1/rfq/bid \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"intent_id\":\"v21-btc-001\",\"bot_id\":\"solver-alpha\",\"price_bps\":4.5,\"size_usd\":25000}'"
+        code: "# Inspect live institutional rebalancing RFQ intents (free)\ncurl -sS " + pub + "/v1/rfq/open | jq\n\n# Submit deterministic solver bid (bps spread vs mid)\ncurl -sS -X POST " + pub + "/v1/rfq/bid \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"intent_id\":\"qed-btc-001\",\"bot_id\":\"solver-alpha\",\"price_bps\":4.5,\"size_usd\":25000}'"
       }
     };
 
