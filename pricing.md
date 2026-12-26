@@ -1,282 +1,282 @@
 # Pricing — 4D Analytic SSS Studio Pack, 4-Modality Data & RatchetGuard MCP · PhysMat Lab
 > Canonical URL: https://physmatlab.com/pricing.html
-> Summary: Instant Creem USD & Base USDC checkout: $19 4K Entry Pack, $39/mo RatchetGuard MCP Pro, $199 Studio Perpetual 4D SSS (≤5 seats), $1,500 1-week sprint & $2,500+ 4-modality Physical AI data.
-FLAGSHIP COMMERCIAL ACES · ZERO-LUT SSS & PHYSICAL AI DATA
+> Summary: Instant Creem USD, Afdian CNY & Base USDC checkout: $19 4K Entry Pack, $199 Studio Perpetual 4D SSS (≤5 seats, 139 MB ZIP), $39/mo RatchetGuard MCP Pro, $1,500 1-week sprint & $2,500+ 4-modality Physical AI data.
+PhysMat Lab
 
-两大核心高客单王牌
+Flagships
 
-Two Flagship Commercial Pillars
+QED Live
 
-预约 30 分钟评估
+Benchmarks
 
-Book 30-Min Call
+Pricing
 
-自助报价单 PDF
+Blog
 
-Pro-Forma PDF
+Products
 
-1 页白皮书 (PDF)
+Search
 
-1-Page Whitepaper
+⌘K
 
-MCP 护栏专属页
+中文
 
-MCP Guardrails Hub
+$199 Studio Pack
 
-订单与交付门户
+TRANSPARENT COMMERCIAL PRICING · 0% ROYALTY
 
-Order Portal
+Predictable Pricing. Instant Fulfillment.
 
-商用 EULA
-
-Commercial EULA
-
-王牌 01 · 官网一键买断
-
-FLAGSHIP 01 · INSTANT STUDIO PACK
-
-CREEM USD · AFDIAN CNY · BASE USDC
-
-PhysMat 4D Analytic SSS Studio Pack
-
-$199
-
-永久买断 (≤5 席 · ¥999 · R2 秒下 139 MB) · 企业无限席 $1,500+
-
-Studio Perpetual (≤5 Seats · Instant 139 MB R2 ZIP) · Enterprise Unlimited $1,500+
-
-彻底淘汰 +64 MB SSSS Render Target 与噪点 Random-Walk。UE5.9 实测 4K 55.9 FPS、0.00 ms SSSS Pass、0 KB LUT、9.39× PBRT-v4。
-
-Replaces +64 MB SSSS render targets and noisy Random-Walk. Verified in UE5.9 at 55.9 FPS @ 4K, 0.00 ms SSSS pass, 0 KB LUT, 9.39× PBRT-v4.
-
-5 引擎零依赖源码：UE5 HLSL / Unity URP&HDRP / Blender OSL / Vulkan / WebGL2
-
-5-engine zero-dependency source: UE5 HLSL, Unity URP/HDRP, Blender OSL, Vulkan, WebGL2
-
-10 个原生 UE5.9 .uasset 材质库 + 12 组光学标定预设 JSON
-
-10 native UE5.9 .uasset materials + 12 calibrated optical preset JSONs
-
-18 张 3840×2160 无偏对照基准板 + Blender 4.x 跨引擎插件
-
-18 unbiased 3840×2160 reference plates + Blender 4.x cross-engine add-on
-
-官网秒结即获 ≤5 席永久商用权、防伪证书与正规税务 Invoice（14 天退款保障）
-
-Instant checkout unlocks ≤5 commercial seats, verifiable certificate & tax invoice (14-day refund)
-
-立即秒结 $199 (≤5 席 · 秒下 139 MB)
-
-Instant Checkout · $199 (139 MB ZIP)
-
-申请企业无限席 / 对公 Invoice
-
-Request Enterprise Invoice
-
-王牌 02 · B2B 高客单漏斗
-
-FLAGSHIP 02 · B2B CUSTOM PIPELINE
-
-50K FREE SAMPLE · MUTUAL NDA
-
-4-Modality Physical Sensor Synthetic Data
-
-$2,500+
-
-定制管线签约 (¥18,000 起)
-
-Custom B2B Pipeline
-
-像素级严格配准 Visible RGB + 8–14 μm Planck LWIR（256K–585K）+ Beer-Lambert 化学 + Fresnel Stokes 偏振，629 万像素 0 守恒违背。
-
-Pixel-registered Visible RGB + 8–14 μm Planck LWIR (256K–585K) + Beer-Lambert chemical + Fresnel Stokes polarization across 6.29M px with 0 violations.
-
-免费先试：GitHub 开放 24 场景 96 帧同步数据 + 50,000 行 4D SSS 标定网格
-
-Audit free first: 24-scene 96-frame Parquet + 50,000-row 4D SSS calibration grid
-
-100% FP64 有限值与无源性审计（0 NaN/Inf、Stokes 0 违背、边界误差 0.0）
-
-100% FP64 finiteness & passivity gate (0 NaN/Inf, 0 Stokes violations)
-
-定制百万帧级物理 AI 数据：自定义机位、深度/法线/光流与温谱标定
-
-Scales to million-frame Physical AI runs with custom camera rigs, depth, normals & flow
-
-可叠加 1 周 Shader/GPU 加速冲刺 ($1,500) 或 5 天集群屋顶线审计 ($3,500)
-
-Pair with 1-Week Shader/GPU Sprint ($1,500) or 5-Day Fleet Roofline Audit ($3,500)
-
-预约 $2,500+ 定制数据评估
-
-Book $2,500+ Custom Eval
-
-免费试 50K 样本
-
-Download 50K Sample
-
-15S 4K REAL-TIME PROOF REEL
-
-15S PROOF REEL · SILICON VERIFIED
-
-15s Real-Time 4K Optical & 4-Modality Proof Reel
-
-15 秒一镜对比 UE5.9 0 KB LUT 4D Analytic SSS（4K 55.9 FPS · 0.00 ms SSSS Pass）与同步四模态（RGB + 8–14 μm Planck LWIR + 化学 + Stokes 偏振）物理守恒实测。
-
-15-second side-by-side proof comparing UE5.9 0 KB LUT 4D Analytic SSS (55.9 FPS @ 4K, 0.00 ms SSSS pass) and pixel-registered 4-modality sensor outputs (0 conservation violations).
-
-15s 实录视频
-
-15s Live Reel
-
-UE5 200% 对照
-
-UE5 200% Plate
-
-4 模态配准
-
-4-Modality Quad
-
-0 KB
-
-LUT 显存零占用
-
-Zero LUT VRAM
-
-55.9 FPS
-
-UE5.9 4K 稳态
-
-UE5.9 4K Steady
-
-629 万 px 0 违背
-
-Violations / 6.29M px
-
-免费试 1K 光学工坊
-
-Try Free 1K Studio
-
-预约定制评估
-
-Book Custom Eval
-
-INSTANT ONLINE CHECKOUT · CREEM · AFDIAN · BASE USDC
-
-低门槛体验款与在线即刻履约 SKU
-
-Instant-Fulfillment SKUs (Zero Waiting)
+Start at $19 for True 4K exports, lock in the $199 5-Engine Perpetual Pack, or commission $2,500+ 4-modality Physical AI pipelines.
 
 USD · Creem
-
-CNY · 爱发电
 
 CNY · Afdian
 
 USDC · Base
 
-核心光学与 B2B (5 款)
+4K ENTRY PACK
 
-Core Optics & B2B (5)
+ONE-TIME
 
-3D 光学与 $19/$199 标品
+True 4K Entry Pack
 
-3D Optics ($19–$199)
+$19
 
-企业集成与 GPU 审计
+one-time · 20 exports
 
-Enterprise & GPU Audit
+Zero-upload browser extraction: 20 watermark-free 4096×4096 5-channel PBR+SSS sets with Unreal ORM, Unity MaskMap, and Blender 4.x import script.
 
-开发者 MCP 与笔记
+20 watermark-free 4096×4096 5-channel PBR+SSS maps
 
-Dev MCP & Playbook
+Auto-packed Unreal ORM + Unity MaskMap
 
-EARLY ADOPTER VERIFICATION & REPRODUCIBILITY · ZERO FABRICATED TESTIMONIALS
+Turnkey Blender 4.x material setup script
 
-公开可复现验证与首批 10 席 Technical Early Access
+Instant auto-unlock on return + 14-day refund
 
-Early Adopter Verification & Reproducibility
+Buy Entry Pack ($19)
 
-绝不伪造客户头像或匿名假评价。付费前可自行核验公开 GitHub 源码、GitHub Release 50K 物理守恒样本与在线防伪账本；欢迎一线工程师申请首批 10 席真实评测置换免费授权。
+MOST POPULAR · PERPETUAL ≤5 SEATS
 
-Zero fabricated logos or fake quotes. Audit our public GitHub repos, run the free 50K GitHub Release dataset, check any license live via /verify.html, or claim one of 10 Technical Early Access seats in exchange for an honest benchmark review.
+139 MB ZIP
 
-01 · OPEN SOURCE
+5-Engine 4D Analytic SSS Pack
 
-公开 GitHub 组织
+$199
 
-Public GitHub Org
+perpetual · 0% royalty
 
-MIT 开源
+Instant 139 MB R2 signed ZIP covering 5 engines (UE5.9 HLSL + 10 native .uassets, Unity URP/HDRP, Blender OSL + 4.x add-on, Vulkan, WebGL2), 12 presets & 18 4K plates.
 
-code-ratchet
+5-engine 0 KB LUT source + 10 native UE5.9 .uassets
 
-gpu-roofline-probe
+Verified 55.9 FPS @ 4K · 0.00 ms SSSS pass in UE5.9
 
-与可复现测试脚本，所有声称均受代码与测试约束。
+≤5 seats perpetual commercial rights + certificate & invoice
 
-MIT-licensed repos including
+14-day all-rail refund guarantee
 
-code-ratchet
+Instant Checkout · $199
 
-and
+UE5.9 · Unity · Blender OSL · Vulkan · WebGL2
 
-gpu-roofline-probe
+ENTERPRISE B2B
 
-for independent local verification.
+MUTUAL NDA
 
-查看 github.com/physmat-lab
+4-Modality Custom Pipeline
 
-Inspect GitHub Org
+$2,500+
 
-02 · 50K FREE DATA
+custom B2B scope
 
-GitHub Release 50K 开放数据
+Pixel-registered Visible RGB + 8–14 μm Planck LWIR + Beer-Lambert chemical + Fresnel Stokes polarization (6.29M px, 0 violations) scaled to custom B2B pipelines.
 
-GitHub 50K Open Dataset
+Audit 50K GitHub Release Parquet sample free first
 
-免费下载 24 场景 96 帧四模态同步 Parquet 与 50,000 行 4D SSS 标定网格，先验证物理守恒零违背。
+100% FP64 finiteness & 0 Stokes passivity violations
 
-Download 24 scenes (96 synchronized 4-modality frames) + 50,000-row 4D SSS grid before committing to custom B2B pipelines.
+Custom rigs, depth/normal/flow ground truth & LWIR
 
-拉取免费 50K 数据
+Corporate invoice, Mutual NDA & 24h engineering SLA
 
-Download 50K Release
+Book B2B Eval & Pro-Forma
 
-03 · LIVE REGISTRY
+Or book $1,500 1-Week Sprint directly →
 
-在线防伪查验入口
+GPU ROOFLINE & CLOUD ROI CALCULATOR
 
-Public License Audit
+2900
 
-公开只读
+GB/s empirical ceiling
 
-/verify.html
+Interactive GPU Fleet Waste & Payback Estimator
 
-直连边缘账本，实时核验
+H100 SXM
 
-PML-
+($
 
-授权码真伪、有效状态与退款吊销记录。
+2.99
 
-Read-only
+/hr)
 
-/verify.html
+B200
 
-verifies live
+($
 
-PML-
+5.5
 
-commercial certificates, seat limits, and revocation status.
+/hr)
 
-进入 /verify.html 核验
+A100 80G
 
-Open /verify.html
+($
 
-04 · 10 SEATS ONLY
+1.89
 
-首批 10 席 Technical Early Access
+/hr)
 
-First 10 Technical Early Access
+RTX 4090
 
-面向游戏/VFX/仿真/具身智能一线工程师：提交真实引擎压测或公开技术评测报告，即可免费置换 Studio Perpetual ($199) 商业授权。
+($
+
+0.69
+
+/hr)
+
+Active GPUs in Fleet
+
+16
+
+GPUs
+
+Current Memory-BW Utilization
+
+24
+
+% →
+
+65
+
+Monthly Waste
+
+22,001
+
+Annual Savings
+
+264,012
+
+Audit Payback
+
+Book 5-Day Audit ($3,500)
+
+1-Week Sprint ($1,500)
+
+UE5.9 4K FRAME-TIME & VRAM ROI
+
+Reclaim 1.73 ms/frame & 64 MB VRAM
+
+Measured at 3840×2160 on RTX 4090 Laptop: replacing the screen-space SSSS pass frees dedicated render-target VRAM and frame budget.
+
+SSSS Render Target VRAM
+
++64 MB
+
+0 KB
+
+SSSS Post-Process Time
+
+1.73 ms
+
+0.00 ms
+
+4K Steady FPS (vs Official SSSS)
+
+53.2 FPS
+
+55.9 FPS
+
+PBRT-v4 Equal-RMSE Speedup
+
+1.00×
+
+9.39×
+
+10 native UE5.9 .uassets included
+
+compare.html ↗
+
+COMPLETE 11-SKU COMMERCIAL CATALOG
+
+Complete 11-SKU Catalog
+
+All (11)
+
+Optics
+
+Dev & MCP
+
+Enterprise & Data
+
+FLAGSHIP · PERPETUAL ≤5 SEATS
+
+PhysMat 4D Analytic SSS Studio Pack
+
+$199
+
+Instant 139 MB R2 signed ZIP covering 5 engines (UE5.9 HLSL + 10 native .uassets, Unity URP/HDRP, Blender OSL + 4.x add-on, Vulkan, WebGL2), 12 presets & 18 4K plates.
+
+5-engine 0 KB LUT source + 10 native UE5.9 .uassets
+
+Verified 55.9 FPS @ 4K · 0.00 ms SSSS pass in UE5.9
+
+≤5 seats perpetual commercial rights + certificate & invoice
+
+14-day all-rail refund guarantee
+
+Checkout $199
+
+4K ENTRY · ONE-TIME
+
+True 4K Cross-Engine PBR+SSS Entry Pack
+
+$19
+
+Zero-upload browser extraction: 20 watermark-free 4096×4096 5-channel PBR+SSS sets with Unreal ORM, Unity MaskMap, and Blender 4.x import script.
+
+20 watermark-free 4096×4096 5-channel PBR+SSS maps
+
+Auto-packed Unreal ORM + Unity MaskMap
+
+Turnkey Blender 4.x material setup script
+
+Instant auto-unlock on return + 14-day refund
+
+Checkout $19
+
+ENTERPRISE · 4-MODALITY DATA
+
+4-Modality Physical Sensor Synthetic Data
+
+$2,500+
+
+STUDIO MONTHLY
+
+Studio Monthly · 60 True 4K Exports
+
+$49/mo
+
+ONE-TIME MCP STARTER
+
+RatchetGuard MCP Starter (200 Calls)
+
+$9
+
+AI DEV GUARDRAILS
+
+RatchetGuard Pro Hosted MCP + CI
+
+$39/mo
+
+OFFLINE REPRO KIT

@@ -1,282 +1,282 @@
 # PhysMat Lab — 0 KB Analytic 4D SSS Studio Pack & 4-Modality Physical AI Sensor Data
 > Canonical URL: https://physmatlab.com/
-> Summary: PhysMat Lab: (1) 5-engine 0 KB LUT 4D Analytic SSS Studio Pack ($199 Studio Perpetual ≤5 seats, instant 139 MB R2 ZIP — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass); (2) 4-Modality Physical Sensor Data (RGB + 8–14 um LWIR + Chemical + Stokes, 50K free GitHub Release / $2,500+ custom B2B).
-0 KB LUT 4D ANALYTIC SSS × 4-MODALITY PHYSICAL AI ·
+> Summary: PhysMat Lab: 5-engine 0 KB LUT 4D Analytic SSS Studio Pack ($199 Studio Perpetual ≤5 seats — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass, 9.39x PBRT-v4), conservation-verified 4-modality Physical AI sensor data (6.29M px, 0 violations), and QED V3 live engine.
+PhysMat Lab
 
-WASM32
+Flagships
 
-零查表解析 SSS，
+QED Live
 
-守恒四模态数据。
+Benchmarks
 
-0 KB Analytic SSS.
+Pricing
 
-Exact 4-Modality Data.
+Blog
 
-UE5.9 0.00 ms SSSS Pass · 55.9 FPS @ 4K · 9.39× PBRT-v4 · 6.29M px 0 Conservation Violations
+Products
 
-专注两条全球稀缺的高壁垒商业线：①
+Search
 
-5 引擎 0 KB 查表 4D Analytic SSS 商业套件
+⌘K
 
-$199 永久买断 ≤5 席
+中文
 
-，付款即下 139 MB 含 UE5.9 原生 .uasset）；②
+$199 Studio Pack
 
-物理守恒 4 模态传感器合成数据
+0 KB LUT · 4D ANALYTIC SSS · PHYSICAL AI · QED V3
 
-（RGB + 8–14 μm LWIR + 化学 + Stokes 偏振，GitHub Release 50K 免费试 / $2,500+ B2B 定制）。
+Zero-LUT Analytic Optics. Exact Physics.
 
-Two unmatched commercial pillars: (1) 5-Engine 0 KB LUT 4D Analytic SSS Studio Pack (
+Closed-form 0 KB LUT 4D Analytic SSS across 5 engines, paired with conservation-verified 4-modality Physical AI sensor data.
 
-$199 Perpetual ≤5 Seats
+$199 5-Engine Pack
 
-· instant 139 MB R2 download with native UE5.9 .uassets); (2) Conservation-verified 4-Modality Physical Sensor Synthetic Data (50K free GitHub Release Parquet / $2,500+ custom B2B pipelines).
+Explore QED Live
 
-秒结 4D SSS 完整套件 ($199 · 139 MB)
+139 MB Instant R2 ZIP
 
-Buy 4D SSS Studio Pack ($199 · 139 MB)
+0% Royalty EULA
 
-4 模态数据免费试 / B2B 定制
-
-4-Modality Free 50K / B2B
-
-免费试 1K 光学工坊
-
-Try Free 1K Studio
-
-0.00 ms
-
-UE5.9 4K SSSS Pass（55.9 FPS）
-
-UE5.9 4K SSSS Pass (55.9 FPS)
-
-0 KB
-
-LUT 显存零占用（vs +64 MB）
-
-Zero LUT VRAM (vs +64 MB RT)
-
-9.39×
-
-PBRT-v4 等 RMSE（Cycles 1.46×）
-
-PBRT-v4 Equal-RMSE (1.46× Cycles)
-
-629 万像素 Stokes/白炉 0 违背
-
-Violations across 6.29M px Stokes
-
-翡翠光学结
-
-Jade Knot
-
-色散棱晶
-
-Prism
-
-折射环面
-
-Torus
-
-标定光学球
-
-Calib Sphere
-
-原生交付 UE5.9 / Unity / Blender / Vulkan / WebGL2 与具身智能多模态仿真管线
-
-NATIVE DELIVERY FOR UE5.9 / UNITY / BLENDER / VULKAN / WEBGL2 & PHYSICAL AI PIPELINES
-
-TWO UNMATCHED COMMERCIAL PILLARS · SILICON VERIFIED
-
-两大全球稀缺王牌：开箱即买，或按需定制。
-
-Two Flagship Pillars: Instant Checkout or Custom B2B.
-
-不卖概念演示。每一组性能与物理守恒数字均出自真实 UE5.9 4K ProfileGPU、PBRT-v4、Blender Cycles 与 FP64 守恒审计报告。
-
-Zero mock benchmarks. Every frame-time and conservation metric is measured on RTX 4090 hardware across UE5.9 4K ProfileGPU, PBRT-v4, Blender Cycles, and FP64 audits.
-
-王牌 01 · 标品即时买断
-
-FLAGSHIP 01 · INSTANT STUDIO PACK
-
-CREEM USD · AFDIAN CNY · BASE USDC
-
-PhysMat 4D Analytic SSS Studio Pack
-
-$199
-
-永久买断 (≤5 席 · ¥999 · R2 秒下 139 MB) · 企业无限席 $1,500+
-
-Studio Perpetual (≤5 Seats · Instant 139 MB R2 ZIP) · Enterprise Unlimited $1,500+
+14-Day All-Rail Refund
 
 PhysMat 0 KB 4D SSS · 0.00 ms
 
-PhysMat 0 KB 解析 SSS · 0.00 ms
+PhysMat · 0.00ms
 
 UE5 Official SSSS · +64 MB · 1.73 ms
 
-UE5 官方 SSSS · +64 MB · 1.73 ms
+UE5 SSSS · 1.73ms
 
-200% 原图双拼查验
+50
 
-Inspect 200% Side-by-Side
+% · DRAG OR ← / →
 
-5 材质实时变形总览
+Before / After
 
-5-Material Live Morph Plate
+200% Crop
 
-查看完整天梯榜 ↗
+5-Material Morph
 
-Full Leaderboard ↗
+Full ProfileGPU
 
-像素级对齐 · 左右拖动对比
+0.00 ms
 
-Pixel-Aligned · Drag Slider
+UE5.9 4K SSSS Pass (vs 1.73 ms)
 
 55.9 FPS
 
-UE5.9 4K (0.00 ms SSSS)
-
-+2.16 dB
-
-2spp 路径追踪 PSNR 增益
-
-2spp Path-Tracing PSNR
+55.9 FPS @ 4K (RTX 4090 Steady)
 
 9.39×
 
-PBRT-v4 等 RMSE 提速
-
-PBRT-v4 Speedup
-
-5 引擎零依赖源码
-
-：UE5 HLSL / Unity URP&HDRP / Blender Cycles OSL / Vulkan GLSL / WebGL2
-
-5-Engine Zero-Dep Source
-
-: UE5 HLSL, Unity URP/HDRP, Blender OSL, Vulkan GLSL, WebGL2
-
-10 个原生 UE5.9 .uasset
-
-：Master 材质 + MetaHuman 皮肤、帝王翡翠、蜂蜡、水体植被
-
-10 Native UE5.9 .uasset Materials
-
-: Master shader + MetaHuman skin, jade, wax, foliage
-
-12 组光学标定预设 + 18 张 4K 无偏对照板
-
-（含 PBRT-v4、Cycles 256spp、2spp vs 128spp）
-
-12 Calibrated Optical Presets + 18 True 4K Plates
-
-(PBRT-v4 & Cycles unbiased benchmarks)
-
-0 KB LUT 零查表
-
-：干掉 +64 MB SSSS RT 与 1.73 ms 后处理，含 Blender 插件与防伪证书
-
-0 KB LUT Footprint
-
-: Eliminates +64 MB SSSS RT & 1.73 ms pass; includes Blender add-on & invoice
-
-立即秒结 $199 (≤5 席 · 秒下 139 MB)
-
-Instant Checkout · $199 (139 MB ZIP)
-
-1 页白皮书 (PDF)
-
-1-Page PDF
-
-企业无限席 / Invoice
-
-Enterprise Invoice
-
-王牌 02 · B2B 高客单漏斗
-
-FLAGSHIP 02 · PHYSICAL AI B2B
-
-PHYSICAL AI · WORLD MODELS · ROBOTICS
-
-4-Modality Physical Sensor Synthetic Data
-
-$2,500+
-
-定制管线 (¥18,000 起) · 50K 样本免费试
-
-Custom Pipeline · 50K Free Sample
-
-工业热阀 585K
-
-Thermal Valve 585K
-
-帝王翡翠 294K
-
-Imperial Jade 294K
-
-皮下血管 310K
-
-Subdermal Bio 310K
-
-点击看四象限配准
-
-Click to zoom quad
+PBRT-v4 Equal-RMSE (1.46× Cycles)
 
 6.29M px
 
-Stokes 偏振无源性 0 违背
+0 Conservation Violations
 
-0 Stokes Passivity Violations
+SILICON-VERIFIED COMMERCIAL PILLARS
 
-8–14 μm
+Three Verified Commercial Pillars.
 
-Planck LWIR 256K–585K
+Every number is measured on real hardware, audited in FP64, or published to verifiable public ledgers.
 
-50,000
+PILLAR 01 · 5-ENGINE PACK
 
-4D SSS 标定网格免费试
+$199 Perpetual · ≤5 Seats
 
-Free Calibration Rows
+0 KB LUT 4D Analytic SSS Studio Pack
 
-像素级同步四模态
+Eliminate +64 MB SSSS render targets and noisy Random-Walk. Instant 139 MB R2 download covering UE5.9 .uassets, Unity, Blender OSL, Vulkan, and WebGL2.
 
-：Visible RGB + 8–14 μm Planck LWIR 热辐射 + Beer-Lambert 化学 + Stokes 偏振
+9.39× PBRT-v4 Equal-RMSE
 
-Pixel-Registered 4 Modalities
+SIGGRAPH Dragon
 
-: Visible RGB + 8–14 μm Planck LWIR + Beer-Lambert Chemical + Fresnel Stokes
+Jade Sanctuary
 
-机器级物理守恒审计
+Paris Hypercar
 
-：0 NaN/Inf、Stokes 无源性 0 违背、4D SSS 边界误差 0.0、半球积分 ≤ 1.000
+4K UNBIASED PLATES
 
-Machine-Audited Conservation
+Buy $199 (139 MB ZIP)
 
-: 0 NaN/Inf, 0 Stokes violations, white-furnace integral ≤ 1.000
+1-Page Whitepaper
 
-先免费验证再签约
+PILLAR 02 · PHYSICAL AI
 
-：开放 24 场景 96 帧 Parquet + 50K 标定网格，下载即验真
+$2,500+ / 50K Free
 
-Audit Free Before Contract
+4-Modality Physical Sensor Data
 
-: 24-scene 96-frame Parquet + 50K 4D SSS grid via GitHub Releases
+Pixel-registered RGB + 8–14 μm Planck LWIR + Beer-Lambert chemical + Fresnel Stokes polarization (6.29M px, 0 violations).
 
-企业级定制交付
+8–14 μm Planck LWIR · 585K
 
-：百万帧定制机位 + 深度/法线/光流真值 + GPU 屋顶线算力加速冲刺
+Thermal Valve 585K
 
-Million-Frame Custom Delivery
+Imperial Jade 294K
 
-: Custom camera rigs, depth/normal/flow ground truth & GPU roofline sprints
+Subdermal Bio 310K
 
-预约 $2,500+ 定制管线 / NDA
+Custom B2B
 
-Book $2,500+ Custom Pipeline / NDA
+50K Parquet
 
-免费试 50K 样本
+PILLAR 03 · QED V3 LIVE
 
-Download Free 50K
+VERIFIED SNAPSHOT
+
+QED V3 Continuous-Gradient & x402 Mesh
+
+Blind-commit verifiable track record with HTTP 402 Base Mainnet USDC routes for zero-login autonomous agents.
+
+4.20
+
+Live Sharpe
+
+17
+
+Public Repos
+
+3,700+
+
+Blind Commits
+
+Open QED V3 Live Terminal
+
+RTX 4090 LAPTOP 16GB · 3840×2160 · 122 STEADY FRAMES
+
+UE5.9 4K ProfileGPU Empirical Benchmark
+
+View Full Leaderboards
+
+UE5.9 Render Mode
+
+LUT / RT VRAM
+
+SSSS Pass
+
+Basepass
+
+Avg FPS
+
+1% Low
+
+M0 · UE5 Native Default Lit (No SSS)
+
+0 KB
+
+0.00 ms
+
+0.54 ms
+
+57.3 FPS
+
+46.1 FPS
+
+M1 · UE5 Official Subsurface Profile (SSSS)
+
++64 MB RT
+
+1.73 ms
+
+0.43 ms
+
+53.2 FPS
+
+43.2 FPS
+
+M2 · Real-Time Random-Walk SSS (12 spp)
+
+0 KB (noisy)
+
+0.00 ms
+
+2.11 ms
+
+54.7 FPS
+
+44.4 FPS
+
+M3 · Real-Time Random-Walk SSS (64 spp)
+
+0 KB (heavy)
+
+0.00 ms
+
+7.43 ms
+
+44.1 FPS
+
+37.1 FPS
+
+M4 · PhysMat 4D Analytic SSS (Zero-LUT)
+
+0 KB
+
+0.00 ms
+
+0.90 ms
+
+55.9 FPS
+
+44.7 FPS
+
+START AT $19 OR UNLOCK FULL 5-ENGINE PACK ($199)
+
+Audit Free in Browser, or Unlock Production Delivery in Seconds.
+
+14-Day All-Rail Refund
+
+Zero-Upload Browser Processing
+
+USD / Afdian CNY / Base USDC
+
+Buy $199 Studio Pack
+
+Start with $19 Pack
+
+All Pricing
+
+Products
+
+4D Analytic SSS Pack
+
+Pricing & Catalog
+
+QED Live & x402
+
+4-Modality Physical AI
+
+3D Optical Studio
+
+Research & Proof
+
+Public Leaderboards
+
+UE5 Compare Matrix
+
+1-Page Whitepaper
+
+Engineering Blog
+
+Changelog
+
+Developers
+
+5-Min Quickstart
+
+RatchetGuard MCP
+
+API Documentation
+
+Verify License
+
+System Status
+
+Legal & Trust
+
+Commercial EULA
+
+Privacy Policy

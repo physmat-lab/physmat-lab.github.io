@@ -8,11 +8,19 @@
   function bi(zh, en) { return "<span class='t-zh'>" + zh + "</span><span class='t-en'>" + en + "</span>"; }
   var NAV = [
     { id: "home", href: "index.html", zh: "核心王牌", en: "Flagships" },
-    { id: "studio", href: "studio.html", zh: "3D 工坊", en: "3D Studio" },
+    { id: "agent", href: "agent.html", zh: "QED 实盘", en: "QED Live" },
     { id: "benchmarks", href: "benchmarks.html", zh: "天梯对比", en: "Benchmarks" },
-    { id: "quickstart", href: "quickstart.html", zh: "快速上手", en: "Quickstart" },
     { id: "pricing", href: "pricing.html", zh: "商业方案", en: "Pricing" },
-    { id: "enterprise", href: "enterprise.html", zh: "企业B2B", en: "Enterprise" }
+    { id: "blog", href: "blog.html", zh: "工程博客", en: "Blog" }
+  ];
+  var MOBILE_EXTRA_NAV = [
+    { id: "studio", href: "studio.html", zh: "3D 光学工坊", en: "3D Studio" },
+    { id: "enterprise", href: "enterprise.html", zh: "企业定制 B2B", en: "Enterprise" },
+    { id: "quickstart", href: "quickstart.html", zh: "5 分钟上手文档", en: "Quickstart" },
+    { id: "compare", href: "compare.html", zh: "深度对比矩阵", en: "Compare Matrix" },
+    { id: "mcp", href: "mcp.html", zh: "DevTools · MCP & WASM", en: "DevTools · MCP & WASM" },
+    { id: "changelog", href: "changelog.html", zh: "更新日志 Changelog", en: "Changelog" },
+    { id: "portal", href: "portal.html", zh: "客户订单与验真门户", en: "Order Portal" }
   ];
 
   function isEn() {
@@ -178,6 +186,7 @@
     document.body.appendChild(mask);
     var ACTS = [
       { lZh: "核心王牌 · 4D Analytic SSS × 4 模态物理数据", lEn: "Flagships · 4D Analytic SSS & 4-Modality Data", h: "index.html#sec-flagship", i: "gem" },
+      { lZh: "QED 实盘 · 比特币加密盲锁预言与量化风控", lEn: "QED Live · Blind-Commit Quant Feed & Risk Shield", h: "agent.html", i: "activity" },
       { lZh: "实测天梯榜 · 物理 AI 守恒榜 & 实时 SSS 帧率榜", lEn: "Public Leaderboards · Physical AI Conservation & SSS FPS", h: "benchmarks.html", i: "gauge" },
       { lZh: "5 分钟上手文档 · 交互导览 & 35% 联盟分销", lEn: "5-Min Quickstart · Interactive Tour & 35% Affiliate", h: "quickstart.html", i: "compass" },
       { lZh: "深度对比矩阵 · 4D SSS vs UE5 SSSS / WASM vs Playwright", lEn: "Compare Matrix · 4D SSS vs SSSS / WASM vs Playwright", h: "compare.html", i: "sliders-horizontal" },
@@ -243,6 +252,12 @@
 
   function mountShell() {
     applyPrefs();
+    if (!document.querySelector('link[href*="wish_design_compiled.css"]')) {
+      var lk = document.createElement("link");
+      lk.rel = "stylesheet";
+      lk.href = "assets/wish_design_compiled.css";
+      document.head.appendChild(lk);
+    }
     var sp = document.createElement("div");
     sp.innerHTML = SPRITE_HTML.replace("</defs>", EXTRA_SPRITE + "</defs>");
     document.body.insertBefore(sp, document.body.firstChild);
@@ -250,22 +265,24 @@
     var nh = document.getElementById("os-nav-slot");
     if (nh) {
       var links = NAV.map(function (it) { return "<a class='nav-link" + (it.id === pid ? " is-active" : "") + "' href='" + it.href + "'>" + bi(it.zh, it.en) + "</a>"; }).join("");
-      var mLinks = NAV.map(function (it) { return "<a class='" + (it.id === pid ? "is-active" : "") + "' href='" + it.href + "'>" + bi(it.zh, it.en) + "</a>"; }).join("");
+      var mLinks = NAV.concat(MOBILE_EXTRA_NAV).map(function (it) { return "<a class='" + (it.id === pid ? "is-active" : "") + "' href='" + it.href + "'>" + bi(it.zh, it.en) + "</a>"; }).join("");
       var isIv = document.documentElement.getAttribute("data-theme") === "ivory";
       nh.innerHTML =
         "<header class='nav-bar'><div class='nav-inner'>" +
         "<a class='nav-brand' href='index.html'>" + BRAND_SVG + "<span>PhysMat Lab</span></a>" +
         "<nav class='nav-links' aria-label='Primary Navigation'>" + links + "</nav>" +
         "<div class='nav-actions'>" +
-        "<a class='subbrand-chip hide-xs" + (pid === "mcp" || pid === "tools" ? " is-active" : "") + "' href='mcp.html' title='PhysMat DevTools · MCP & WASM32'>" + ic("terminal", "ic-sm") + "<span>DevTools</span></a>" +
-        "<button type='button' id='os-cur-btn' class='icon-btn hide-xs'>" + (isEn() ? "USD" : "CNY") + "</button>" +
-        "<button type='button' id='os-lang-btn' class='icon-btn hide-xs' title='Switch EN / 中文'>" + ic("globe", "ic-sm") + "<span id='os-lang-lbl'>" + (isEn() ? "EN" : "中") + "</span></button>" +
-        "<button type='button' id='os-theme-btn' class='icon-btn' title='明暗主题'>" + ic(isIv ? "moon" : "sun", "ic-sm") + "</button>" +
-        "<button type='button' id='os-cmdk-btn' class='icon-btn hide-xs' title='⌘K'>" + ic("command", "ic-sm") + "</button>" +
-        "<button type='button' id='os-mob-btn' class='icon-btn nav-mobile-btn' aria-label='Menu'>" + ic("menu", "ic-sm") + "</button>" +
+        "<button type='button' id='os-cmdk-btn' class='cmdk-trigger hide-xs' title='Command Palette (Ctrl+K)' aria-label='Open Command Palette'><span>" + bi("指令", "Search") + "</span><span class='cmdk-kbd'>⌘K</span></button>" +
+        "<button type='button' id='os-theme-btn' class='icon-btn' title='明暗主题' aria-label='Toggle Theme'>" + ic(isIv ? "moon" : "sun", "ic-sm") + "</button>" +
+        "<button type='button' id='os-lang-btn' class='icon-btn hide-xs' title='Switch EN / 中文' aria-label='Switch Language'>" + ic("globe", "ic-sm") + "<span id='os-lang-lbl'>" + (isEn() ? "EN" : "中") + "</span></button>" +
         "<a class='btn btn-primary btn-sm' href='pricing.html#sec-flagship'>" + bi("立即获取", "Get Pack") + "</a>" +
+        "<button type='button' id='os-mob-btn' class='icon-btn nav-mobile-btn' aria-label='Menu'>" + ic("menu", "ic-sm") + "</button>" +
         "</div></div></header>" +
-        "<nav id='os-mob-panel' class='nav-mobile-panel' aria-label='Mobile Navigation'>" + mLinks + "<a href='mcp.html'>" + bi("DevTools 子品牌 · MCP & WASM", "DevTools · MCP & WASM") + "</a><a href='compare.html'>" + bi("实测对比矩阵", "Compare Matrix") + "</a><a href='changelog.html'>" + bi("更新日志 Changelog", "Changelog") + "</a></nav>";
+        "<nav id='os-mob-panel' class='nav-mobile-panel' aria-label='Mobile Navigation'>" + mLinks +
+        "<div style='display:flex;gap:8px;padding-top:10px;margin-top:6px;border-top:1px solid var(--hairline)'>" +
+        "<button type='button' id='os-mob-lang-btn' class='btn btn-secondary btn-sm' style='flex:1'>" + ic("globe", "ic-sm") + "<span>" + bi("切换 English", "切换中文") + "</span></button>" +
+        "<button type='button' id='os-mob-cmdk-btn' class='btn btn-secondary btn-sm' style='flex:1'>" + ic("search", "ic-sm") + "<span>" + bi("快捷指令 ⌘K", "Command ⌘K") + "</span></button>" +
+        "</div></nav>";
       var tb = document.getElementById("os-theme-btn");
       if (tb) tb.addEventListener("click", function () {
         var next = document.documentElement.getAttribute("data-theme") === "ivory" ? "obsidian" : "ivory";
@@ -273,8 +290,7 @@
         tb.innerHTML = ic(next === "ivory" ? "moon" : "sun", "ic-sm");
         if (window.WishPhysicsOS) window.WishPhysicsOS.refreshTheme();
       });
-      var lb = document.getElementById("os-lang-btn");
-      if (lb) lb.addEventListener("click", function () {
+      function toggleLang() {
         var n = document.documentElement.getAttribute("data-lang") === "zh" ? "en" : "zh";
         document.documentElement.setAttribute("data-lang", n);
         document.documentElement.setAttribute("lang", n === "zh" ? "zh-CN" : "en");
@@ -285,15 +301,16 @@
         }
         syncLangInputs();
         window.dispatchEvent(new CustomEvent("wish-lang-change", { detail: { lang: n } }));
-      });
-      var cb = document.getElementById("os-cur-btn");
-      if (cb) {
-        if (window.WishCommerceOS) cb.textContent = window.WishCommerceOS.state.currency;
-        cb.addEventListener("click", function () { if (!window.WishCommerceOS) return; var cur = window.WishCommerceOS.state.currency; var n = cur === "USD" ? "CNY" : (cur === "CNY" ? "USDC" : "USD"); try { localStorage.setItem("wish_currency_manual", "1"); } catch (_) {} window.WishCommerceOS.setCurrency(n); cb.textContent = n; });
       }
+      var lb = document.getElementById("os-lang-btn");
+      if (lb) lb.addEventListener("click", toggleLang);
+      var mlb = document.getElementById("os-mob-lang-btn");
+      if (mlb) mlb.addEventListener("click", toggleLang);
       var kb = document.getElementById("os-cmdk-btn");
       if (kb) kb.addEventListener("click", function () { if (window.WishToggleCmdK) window.WishToggleCmdK(); });
+      var mkb = document.getElementById("os-mob-cmdk-btn");
       var mb = document.getElementById("os-mob-btn"), mp = document.getElementById("os-mob-panel");
+      if (mkb) mkb.addEventListener("click", function () { if (mp) mp.classList.remove("is-open"); if (window.WishToggleCmdK) window.WishToggleCmdK(); });
       if (mb && mp) mb.addEventListener("click", function () { mp.classList.toggle("is-open"); });
     }
     var ft = document.getElementById("os-footer-slot");

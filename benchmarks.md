@@ -1,79 +1,145 @@
 # Public Leaderboards — Physical AI Conservation & Real-Time SSS Benchmarks · PhysMat Lab
 > Canonical URL: https://physmatlab.com/benchmarks.html
-> Summary: Live silicon-verified leaderboards: (1) Real-Time 4K SSS FPS & VRAM Ladder (UE5.9, PBRT-v4 9.39x, Blender Cycles 1.46x); (2) Physical AI Synthetic Dataset Conservation Leaderboard (Stokes, Planck 8-14um LWIR, White-Furnace).
-PUBLIC LEADERBOARDS · REPRODUCIBLE SILICON PROOF · ZERO MARKETING FLUFF
+> Summary: Silicon-verified leaderboards: Real-Time 4K SSS FPS & VRAM Ladder (UE5.9 55.9 FPS, 0.00 ms SSSS pass, PBRT-v4 9.39x, Blender Cycles 1.46x) & Physical AI Dataset Conservation Leaderboard.
+PhysMat Lab
 
-Real-Time SSS & Physical AI Conservation Leaderboards
+Flagships
 
-实时次表面散射 × 物理 AI 守恒公开天梯榜
+QED Live
 
-Every number below is reproducible on consumer RTX 4090 hardware or verifiable locally via our 2.1 KB MIT
+Benchmarks
 
-physdata-lint
+Pricing
 
-WASM32 auditor. Submit your dataset or engine benchmark to appear on the public ledger and claim a Founding 10 Studio Perpetual license.
+Blog
 
-榜单全部实测数据均可独立复现，物理守恒指标可用 2.1 KB 开源
+Products
 
-physdata-lint
+Search
 
-本地 0 上传校验。欢迎一线团队提交真实引擎/数据集压测结果上榜，并免费置换 Founding 10 永久商业授权。
+⌘K
 
-Submit Run for Free $199 Seat
+中文
 
-提交实测上榜换 $199 授权
+$199 Studio Pack
+
+SILICON-VERIFIED PUBLIC LEADERBOARDS
+
+REPRODUCIBLE HARDWARE TELEMETRY
+
+Real-Time 4K SSS, Physical AI Conservation & 1 KB WASM32 Leaderboards.
+
+Every benchmark on this page is measured on physical hardware (RTX 4090 Laptop 16GB) or audited pixel-by-pixel at FP64 precision across 6.29M pixels — zero marketing extrapolation, zero synthetic inflation.
+
+Free 50K Dataset (GitHub)
 
 Full Compare Matrix
 
-深度对比矩阵
+Reproduce Locally
 
-Engineering Blog
+Public GitHub Repos
 
-工程深度博客
+17
 
-4+
+physmat-lab MIT / Open Specs
 
-Verified Silicon Runs (D1 Live)
+Live MCP Tools
 
-8+
+13
 
-Public MIT Repos (physmat-lab)
+Zero-Browser Edge Guardrails
 
-Live
+Live Apify Actors
 
-50K 4-Modality Release Pulls
+128 MB WASM32 Containers
 
-Fab.com
+Verified Silicon Runs
 
-Marketplace Live · 13 MCP Tools
+RTX 4090 / FP64 Conservation
 
-LEADERBOARD 01 · REAL-TIME 4K SSS & PATH-TRACING EFFICIENCY
+FILTER ENGINE / DOMAIN:
 
-UE5.9 4K ProfileGPU (3840×2160) · PBRT-v4 · Blender Cycles Ladder
+All Benchmarks
 
-UE5.9 4K ProfileGPU · PBRT-v4 · Blender Cycles 综合天梯
+UE5.9 (4K)
 
-Hardware: RTX 4090 Laptop 16GB · 122 Steady Frames
+PBRT-v4
+
+Blender Cycles
+
+Physical AI
+
+UE5.9 4K Steady FPS (3840×2160)
+
+RTX 4090 Laptop 16GB · 0.00 ms SSSS Pass · -64 MB VRAM
+
+55.9 FPS · 0 KB LUT
+
+UE5.9 4K FPS
+
+55.9 FPS
+
+Client interactive chart hydrating…
+
+Offline Path-Tracing Speedup (Equal-RMSE)
+
+9.39× vs PBRT-v4 · 1.46× vs Blender Cycles RW
+
+9.39× MAX
+
+Equal-RMSE Speedup
+
+9.39× / 1.46×
+
+Client interactive chart hydrating…
+
+Physical AI Conservation Audit Score
+
+6.29M px Audited · 0 Stokes / Planck / Energy Violations
+
+100.0 / 100
+
+4-Modality Conservation
+
+100 / 100
+
+Client interactive chart hydrating…
+
+1 KB Stripped WASM32 vs Headless Playwright
+
+128 MB RAM · <6 ms Parse · -91.4% Agent Traceback Tokens
+
+1 KB CORE
+
+WASM32 vs Playwright
+
+128 MB vs 1536 MB
+
+Client interactive chart hydrating…
+
+LEADERBOARD 01 · 4D ANALYTIC SSS RENDERING
+
+4K Real-Time UE5.9, PBRT-v4 Equal-RMSE & Blender Cycles Ladder
+
+3840×2160 · RTX 4090 Laptop 16GB · 122 Steady Frames
 
 Rank
 
-Method / Engine Kernel
+Method / Kernel
 
-LUT / RT VRAM
+LUT / VRAM
 
 SSSS Pass
 
-4K Steady FPS
+4K / Target
 
-Efficiency Index
-
-Equal-Quality Speedup
+Measured Delta
 
 #1
 
 PhysMat 4D Analytic SSS (Closed-Form)
 
-0 KB
+0 KB LUT (-64 MB vs SSSS)
 
 0.00 ms
 
@@ -83,17 +149,41 @@ PhysMat 4D Analytic SSS (Closed-Form)
 
 #2
 
-UE5.9 Native Default Lit (No SSS Baseline)
+PBRT-v4 Equal-RMSE Reference Path Tracer
 
 0 KB
 
-0.00 ms
+Offline CPU/GPU
 
-57.3 FPS
+Equal-RMSE Target
 
-No Subsurface Scattering
+1.00× (PhysMat is 9.39× faster)
 
 #3
+
+Blender Cycles Random-Walk SSS (256 spp)
+
+0 KB
+
+Offline Raymarch
+
+256 spp Reference
+
+1.00× (PhysMat is 1.46× faster)
+
+#4
+
+UE5.9 Built-in Subsurface Profile (SSSS)
+
++64 MB RT
+
+1.73 ms
+
+53.2 FPS
+
+Screen-Space Halo Bleed
+
+#5
 
 UE5.9 Real-Time Random-Walk (12 spp)
 
@@ -103,21 +193,9 @@ UE5.9 Real-Time Random-Walk (12 spp)
 
 54.7 FPS
 
-1.00× (Visible Variance)
+Visible Stochastic Variance
 
-#4
-
-UE5.9 Official Subsurface Profile (SSSS)
-
-+64 MB RT
-
-1.73 ms
-
-53.2 FPS
-
-Screen-Space Blur Halo
-
-#5
+#6
 
 UE5.9 Real-Time Random-Walk (64 spp)
 
@@ -127,124 +205,78 @@ UE5.9 Real-Time Random-Walk (64 spp)
 
 44.1 FPS
 
-1.00× (37.1 FPS 1% Low)
+37.1 FPS 1% Low
 
-APACHE ECHARTS · UE5.9 4K FPS VS FRAME-TIME COST
+LEADERBOARD 02 · 4-MODALITY PHYSICAL AI CONSERVATION
 
-RTX 4090 Laptop · 3840×2160
+6.29M-Pixel Audit: Visible RGB + 8–14 μm Planck LWIR + Chemical + Stokes
 
-PBRT-v4 9.39× Equal-RMSE · Click Zoom
-
-Blender Cycles 1.46× · Click Zoom
-
-LEADERBOARD 02 · PHYSICAL AI SYNTHETIC DATA CONSERVATION ARENA
-
-Multi-Modality Conservation Audit (Stokes + Planck 8–14 μm + White-Furnace)
-
-物理 AI 合成数据多模态守恒天梯（Stokes 偏振 · Planck 热辐射 · 白炉能量）
-
-Audit 50K Open Sample ↗
-
-拉取 50K 样本验真 ↗
+Audit 50K Open Sample
 
 Rank
 
-Dataset / Synthesis Paradigm
+Dataset Paradigm
 
-Modalities (Pixel-Registered)
+Pixel-Locked Modalities
 
-Stokes Passivity Violations
+Stokes / Energy
 
-8–14 μm Planck Band
+8–14 μm Planck
 
-White-Furnace Albedo
-
-Audit Score
+Score
 
 #1
 
-PhysMat 4-Modality Physical Sensor v1 (50K Open + B2B)
+PhysMat 4-Modality Physical Sensor v1
 
-RGB + LWIR + Chem + Stokes
+RGB + LWIR + Beer-Lambert Chem + Stokes DoLP/AoLP
 
 0 / 6,291,456 px
 
-Exact 256K–585K
+256K – 585K Exact
 
-≤ 1.000 (0 NaN)
-
-100.0 / 100
+100.0
 
 #2
 
-Conventional Game-Engine Pseudo-IR Capture
+Game-Engine Pseudo-IR Capture
 
-RGB + LUT False-Color IR
+RGB + False-Color LUT
 
-N/A (No Polarization)
+No Polarization
 
 Non-Planck Heuristic
 
-Unbounded Bloom
-
-48.0 / 100
+48.0
 
 #3
 
-Unconstrained Diffusion / Video-Gen World Rollouts
+Unconstrained Video Diffusion
 
 RGB Only
 
-Violates Energy & Geometry
+>1.0 Energy Gain
 
 Unsupported
 
-> 1.0 Energy Gain
+22.0
 
-22.0 / 100
+LEADERBOARD 03 · ZERO-BROWSER 1 KB WASM32 KERNELS
 
-Want your synthetic dataset audited & listed on this leaderboard? Run
+1 KB Stripped WASM32 Edge Kernels vs Headless Playwright Containers
 
-physdata-lint
+Inspect QED Agent Terminal
 
-locally or request a 72h Hybrid Data PoC.
+Stripped Core Binary
 
-想给你的具身智能/世界模型数据集跑守恒打分并登榜？本地零上传跑
+1 KB
 
-physdata-lint
+vs ~320 MB Chromium image
 
-或预约 72 小时 Hybrid PoC。
-
-Book 72h Hybrid Data PoC
-
-预约 72h 混合数据 PoC
-
-Open 2.1 KB physdata-lint
-
-在线试跑 physdata-lint
-
-LEADERBOARD 03 · PHYSMAT DEVTOOLS · EDGE EXECUTION
-
-Zero-Browser 1–7 KB WASM32 Kernels vs Headless Playwright Containers
-
-零浏览器 1–7 KB WASM32 核 vs 无头 Playwright 容器实测
-
-Open DevTools MCP Hub ↗
-
-前往 DevTools MCP 专页 ↗
+Container RAM
 
 128 MB
 
-Apify Actor RAM (vs 1.5 GB Chrome)
+vs 1.5 GB Headless Chrome
 
-< 6 ms
-
-HTML Contact/JSON-LD/GEO Parse
-
-2.1–7.4 KB
-
-Zero-Import Stripped WASM32
-
--91.4%
-
-AI Agent Traceback Token Burn
+DOM / JSON-LD Parse

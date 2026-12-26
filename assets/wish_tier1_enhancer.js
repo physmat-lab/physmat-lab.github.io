@@ -629,8 +629,9 @@
         var lt = d.live_real_money_magnet_account || {};
         var setT = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
         if (sc.available) {
-          setT("ag-btc-hr", sc.btc.hit_rate_on_move_pct + "% (+" + sc.btc.avg_raw_bp + " bp)");
-          setT("ag-eth-hr", sc.eth.hit_rate_on_move_pct + "% (+" + sc.eth.avg_raw_bp + " bp)");
+          var fmtSigned = function (v) { var n = Number(v) || 0; return (n >= 0 ? "+" : "") + n; };
+          setT("ag-btc-hr", sc.btc.hit_rate_on_move_pct + "% (" + fmtSigned(sc.btc.avg_raw_bp) + " bp)");
+          setT("ag-eth-hr", sc.eth.hit_rate_on_move_pct + "% (" + fmtSigned(sc.eth.avg_raw_bp) + " bp)");
           setT("ag-rounds", (anc.rounds_committed || sc.window_reveal_rounds_scored) + " Rounds · BTC #" + (anc.btc_height || "—"));
         }
         if (lt.live_read_ok) {
@@ -692,6 +693,12 @@
           proofEls.forEach(function (el) {
             var k = el.getAttribute("data-live-proof");
             if (k && d[k] !== undefined && d[k] !== null) {
+              var num = Number(d[k]);
+              if (Number.isFinite(num) && num <= 0) {
+                var hostItem = el.closest ? el.closest("[data-proof-item]") : null;
+                if (hostItem) hostItem.style.display = "none";
+                return;
+              }
               el.textContent = String(d[k]);
             }
           });

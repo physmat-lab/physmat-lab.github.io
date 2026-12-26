@@ -1,293 +1,54 @@
 <!doctype html>
-<html lang="en" data-lang="en" data-theme="obsidian">
+<html lang="zh-CN" data-theme="obsidian" data-lang="zh" class="dark">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Public Leaderboards — Physical AI Conservation &amp; Real-Time SSS Benchmarks · PhysMat Lab</title>
-  <meta name="description" content="Live silicon-verified leaderboards: (1) Real-Time 4K SSS FPS & VRAM Ladder (UE5.9, PBRT-v4 9.39x, Blender Cycles 1.46x); (2) Physical AI Synthetic Dataset Conservation Leaderboard (Stokes, Planck 8-14um LWIR, White-Furnace)."/>
-  <meta name="theme-color" content="#000000"/>
+  <meta name="description" content="Silicon-verified leaderboards: Real-Time 4K SSS FPS &amp; VRAM Ladder (UE5.9 55.9 FPS, 0.00 ms SSSS pass, PBRT-v4 9.39x, Blender Cycles 1.46x) &amp; Physical AI Dataset Conservation Leaderboard."/>
+  <meta name="theme-color" content="#0E0E0E"/>
   <link rel="canonical" href="https://physmatlab.com/benchmarks.html"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
-  <link rel="stylesheet" href="assets/wish_tokens.css"/>
-  <link rel="stylesheet" href="assets/wish_tier1_ui.css"/>
-  <script defer src="assets/vendor/echarts.min.js"></script>
-  <script defer src="assets/vendor/hljs.min.js"></script>
-  <script defer src="assets/vendor/lucide.min.js"></script>
-  <script defer src="assets/wish_physics_os.js"></script>
+  <script>
+    (function(){
+      try{
+        var t=localStorage.getItem("wish_theme_vnext");
+        if(t!=="ivory"&&t!=="obsidian")t="obsidian";
+        var d=document.documentElement;
+        d.setAttribute("data-theme",t);
+        if(t==="obsidian"){d.classList.add("dark");}else{d.classList.remove("dark");}
+        var p=new URLSearchParams(location.search).get("lang");
+        var l=(p==="en"||p==="zh")?p:(localStorage.getItem("wish_lang_vnext")||"zh");
+        if(l!=="en"&&l!=="zh")l="zh";
+        d.setAttribute("data-lang",l);
+        d.lang=l==="en"?"en":"zh-CN";
+      }catch(_){}
+    })();
+  </script>
   <script defer src="assets/wish_manifest.js"></script>
   <script defer src="assets/attribution.js"></script>
   <script defer src="assets/wish_commerce_os.js"></script>
-  <script defer src="assets/wish_shell.js"></script>
-  <script defer src="assets/wish_tier1_enhancer.js"></script>
+  <script type="module" crossorigin src="./assets/flagship/benchmarks-Cj-P6GgK.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-spotlight-card-B6xc7qkK.js">
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-BarChart-BX2rWnct.js">
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-cpu-B4pFePl1.js">
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-download-CzLo8Sr0.js">
+  <link rel="stylesheet" crossorigin href="./assets/flagship/spotlight-card-B1zI1xqd.css">
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
   <meta property="og:title" content="Public Leaderboards — Physical AI Conservation &amp; Real-Time SSS Benchmarks · PhysMat Lab"/>
-  <meta property="og:description" content="Live silicon-verified leaderboards: (1) Real-Time 4K SSS FPS &amp; VRAM Ladder (UE5.9, PBRT-v4 9.39x, Blender Cycles 1.46x); (2) Physical AI Synthetic Dataset Conservation Leaderboard (Stokes, Planck 8-14um LWIR, White-Furnace)."/>
+  <meta property="og:description" content="Silicon-verified leaderboards: Real-Time 4K SSS FPS &amp; VRAM Ladder (UE5.9 55.9 FPS, 0.00 ms SSSS pass, PBRT-v4 9.39x, Blender Cycles 1.46x) &amp; Physical AI Dataset Conservation Leaderboard."/>
   <meta property="og:url" content="https://physmatlab.com/benchmarks.html"/>
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_benchmarks.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Public Leaderboards — Physical AI Conservation &amp; Real-Time SSS Benchmarks · PhysMat Lab"/>
-  <meta name="twitter:description" content="Live silicon-verified leaderboards: (1) Real-Time 4K SSS FPS &amp; VRAM Ladder (UE5.9, PBRT-v4 9.39x, Blender Cycles 1.46x); (2) Physical AI Synthetic Dataset Conservation Leaderboard (Stokes, Planck 8-14um LWIR, White-Furnace)."/>
+  <meta name="twitter:description" content="Silicon-verified leaderboards: Real-Time 4K SSS FPS &amp; VRAM Ladder (UE5.9 55.9 FPS, 0.00 ms SSSS pass, PBRT-v4 9.39x, Blender Cycles 1.46x) &amp; Physical AI Dataset Conservation Leaderboard."/>
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_benchmarks.png"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"Dataset","name":"PhysMat 4-Modality Physical Sensor Synthetic Dataset (50K Open Calibration + Custom B2B)","description":"Live silicon-verified leaderboards: (1) Real-Time 4K SSS FPS & VRAM Ladder (UE5.9, PBRT-v4 9.39x, Blender Cycles 1.46x); (2) Physical AI Synthetic Dataset Conservation Leaderboard (Stokes, Planck 8-14um LWIR, White-Furnace).","url":"https://physmatlab.com/benchmarks.html","image":"https://physmatlab.com/assets/og/og_benchmarks.png","license":"https://physmatlab.com/eula.html","distribution":{"@type":"DataDownload","encodingFormat":"application/vnd.apache.parquet","contentUrl":"https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"Dataset","name":"PhysMat 4-Modality Physical Sensor Synthetic Dataset (50K Open Calibration + Custom B2B)","description":"Silicon-verified leaderboards: Real-Time 4K SSS FPS & VRAM Ladder (UE5.9 55.9 FPS, 0.00 ms SSSS pass, PBRT-v4 9.39x, Blender Cycles 1.46x) & Physical AI Dataset Conservation Leaderboard.","url":"https://physmatlab.com/benchmarks.html","image":"https://physmatlab.com/assets/og/og_benchmarks.png","license":"https://physmatlab.com/eula.html","distribution":{"@type":"DataDownload","encodingFormat":"application/vnd.apache.parquet","contentUrl":"https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0"}}]}</script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
 <body data-page="benchmarks">
-<div id="os-nav-slot"></div>
-
-<main class="page-pad">
-  <section class="container section-tight">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:32px">
-      <div style="max-width:780px">
-        <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-gauge"/></svg><span>PUBLIC LEADERBOARDS · REPRODUCIBLE SILICON PROOF · ZERO MARKETING FLUFF</span></div>
-        <h1 class="h2"><span class="t-en">Real-Time SSS &amp; Physical AI Conservation Leaderboards</span><span class="t-zh">实时次表面散射 × 物理 AI 守恒公开天梯榜</span></h1>
-        <p class="lead" style="margin-top:12px">
-          <span class="t-en">Every number below is reproducible on consumer RTX 4090 hardware or verifiable locally via our 2.1 KB MIT <code class="mono">physdata-lint</code> WASM32 auditor. Submit your dataset or engine benchmark to appear on the public ledger and claim a Founding 10 Studio Perpetual license.</span>
-          <span class="t-zh">榜单全部实测数据均可独立复现，物理守恒指标可用 2.1 KB 开源 <code class="mono">physdata-lint</code> 本地 0 上传校验。欢迎一线团队提交真实引擎/数据集压测结果上榜，并免费置换 Founding 10 永久商业授权。</span>
-        </p>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-primary btn-sm" href="pricing.html#bench-submit-form"><span class="t-en">Submit Run for Free $199 Seat</span><span class="t-zh">提交实测上榜换 $199 授权</span></a>
-        <a class="btn btn-secondary btn-sm" href="compare.html"><span class="t-en">Full Compare Matrix</span><span class="t-zh">深度对比矩阵</span></a>
-        <a class="btn btn-ghost btn-sm" href="blog.html"><span class="t-en">Engineering Blog</span><span class="t-zh">工程深度博客</span></a>
-      </div>
-    </div>
-
-    <!-- LIVE EDGE SOCIAL PROOF BAR (REAL GITHUB + D1 COUNTERS) -->
-    <div class="kpi-strip" style="margin-bottom:28px;grid-template-columns:repeat(4,1fr)">
-      <div class="kpi-cell"><strong data-live-proof="verified_silicon_runs">4+</strong><span>Verified Silicon Runs (D1 Live)</span></div>
-      <div class="kpi-cell"><strong data-live-proof="github_public_repos">8+</strong><span>Public MIT Repos (physmat-lab)</span></div>
-      <div class="kpi-cell"><strong data-live-proof="dataset_50k_downloads">Live</strong><span>50K 4-Modality Release Pulls</span></div>
-      <div class="kpi-cell"><strong>Fab.com</strong><span>Marketplace Live · 13 MCP Tools</span></div>
-    </div>
-
-    <!-- LEADERBOARD 1: REAL-TIME SSS FPS & VRAM LADDER -->
-    <article id="sec-sss-board" class="hcell" style="margin-bottom:32px">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <div>
-          <span class="pill pill-gold">LEADERBOARD 01 · REAL-TIME 4K SSS &amp; PATH-TRACING EFFICIENCY</span>
-          <h2 class="h3" style="font-size:1.38rem;margin-top:10px"><span class="t-en">UE5.9 4K ProfileGPU (3840×2160) · PBRT-v4 · Blender Cycles Ladder</span><span class="t-zh">UE5.9 4K ProfileGPU · PBRT-v4 · Blender Cycles 综合天梯</span></h2>
-        </div>
-        <span class="mono" style="font-size:.74rem;color:var(--muted)">Hardware: RTX 4090 Laptop 16GB · 122 Steady Frames</span>
-      </div>
-
-      <div class="table-wrap">
-        <table class="data-tbl os-table">
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Method / Engine Kernel</th>
-              <th>LUT / RT VRAM</th>
-              <th>SSSS Pass</th>
-              <th>4K Steady FPS</th>
-              <th>Efficiency Index</th>
-              <th>Equal-Quality Speedup</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="row-win">
-              <td><span class="lb-rank lb-rank-1">#1</span></td>
-              <td><strong>PhysMat 4D Analytic SSS (Closed-Form)</strong></td>
-              <td class="mono cmp-win">0 KB</td>
-              <td class="mono cmp-win">0.00 ms</td>
-              <td class="mono cmp-win">55.9 FPS</td>
-              <td><div class="lb-bar-track"><div class="lb-bar-fill" style="width:98%"></div></div></td>
-              <td class="mono cmp-win">9.39× PBRT-v4 · 1.46× Cycles</td>
-            </tr>
-            <tr>
-              <td><span class="lb-rank">#2</span></td>
-              <td>UE5.9 Native Default Lit (No SSS Baseline)</td>
-              <td class="mono">0 KB</td>
-              <td class="mono">0.00 ms</td>
-              <td class="mono">57.3 FPS</td>
-              <td><div class="lb-bar-track"><div class="lb-bar-fill lb-bar-muted" style="width:76%"></div></div></td>
-              <td class="mono" style="color:var(--muted)">No Subsurface Scattering</td>
-            </tr>
-            <tr>
-              <td><span class="lb-rank">#3</span></td>
-              <td>UE5.9 Real-Time Random-Walk (12 spp)</td>
-              <td class="mono">0 KB (Noisy)</td>
-              <td class="mono">0.00 ms</td>
-              <td class="mono">54.7 FPS</td>
-              <td><div class="lb-bar-track"><div class="lb-bar-fill lb-bar-muted" style="width:68%"></div></div></td>
-              <td class="mono">1.00× (Visible Variance)</td>
-            </tr>
-            <tr>
-              <td><span class="lb-rank">#4</span></td>
-              <td>UE5.9 Official Subsurface Profile (SSSS)</td>
-              <td class="mono cmp-warn">+64 MB RT</td>
-              <td class="mono cmp-warn">1.73 ms</td>
-              <td class="mono">53.2 FPS</td>
-              <td><div class="lb-bar-track"><div class="lb-bar-fill lb-bar-muted" style="width:61%"></div></div></td>
-              <td class="mono">Screen-Space Blur Halo</td>
-            </tr>
-            <tr>
-              <td><span class="lb-rank">#5</span></td>
-              <td>UE5.9 Real-Time Random-Walk (64 spp)</td>
-              <td class="mono">0 KB</td>
-              <td class="mono cmp-warn">7.43 ms Base</td>
-              <td class="mono cmp-warn">44.1 FPS</td>
-              <td><div class="lb-bar-track"><div class="lb-bar-fill lb-bar-muted" style="width:44%"></div></div></td>
-              <td class="mono">1.00× (37.1 FPS 1% Low)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="t1-split-2" style="margin-top:12px">
-        <div class="t1-chart-panel">
-          <div class="t1-chart-head">
-            <div class="t1-chart-title"><i data-lucide="activity"></i><span>APACHE ECHARTS · UE5.9 4K FPS VS FRAME-TIME COST</span></div>
-            <span class="t1-chart-sub">RTX 4090 Laptop · 3840×2160</span>
-          </div>
-          <div id="chart-lb-sss" class="t1-chart-host t1-chart-sm"></div>
-        </div>
-        <div class="hairline-grid-2" style="border:1px solid var(--hairline)">
-          <figure class="plate-tile" style="margin:0" data-zoom-src="cartridges/01_optics_4d_sss/compare_pbrt4_dragon.jpg">
-            <div class="plate-img-box"><img src="cartridges/01_optics_4d_sss/compare_pbrt4_dragon.jpg" alt="PBRT-v4 9.39x Equal-RMSE Dragon & Jade Bunny Benchmark" loading="lazy"/></div>
-            <figcaption class="plate-overlay"><span class="mono" style="font-size:.72rem">PBRT-v4 9.39× Equal-RMSE · Click Zoom</span></figcaption>
-          </figure>
-          <figure class="plate-tile" style="margin:0" data-zoom-src="cartridges/01_optics_4d_sss/compare_cycles_monster.jpg">
-            <div class="plate-img-box"><img src="cartridges/01_optics_4d_sss/compare_cycles_monster.jpg" alt="Blender Cycles 256spp 1.46x Speedup Benchmark" loading="lazy"/></div>
-            <figcaption class="plate-overlay"><span class="mono" style="font-size:.72rem">Blender Cycles 1.46× · Click Zoom</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </article>
-
-    <!-- LEADERBOARD 2: PHYSICAL AI SYNTHETIC DATA CONSERVATION LEADERBOARD -->
-    <article id="sec-physai-board" class="hcell hcell-feat" style="margin-bottom:32px">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <div>
-          <span class="pill pill-cyan">LEADERBOARD 02 · PHYSICAL AI SYNTHETIC DATA CONSERVATION ARENA</span>
-          <h2 class="h3" style="font-size:1.38rem;margin-top:10px"><span class="t-en">Multi-Modality Conservation Audit (Stokes + Planck 8–14 μm + White-Furnace)</span><span class="t-zh">物理 AI 合成数据多模态守恒天梯（Stokes 偏振 · Planck 热辐射 · 白炉能量）</span></h2>
-        </div>
-        <a class="btn btn-secondary btn-sm" href="https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><span class="t-en">Audit 50K Open Sample ↗</span><span class="t-zh">拉取 50K 样本验真 ↗</span></a>
-      </div>
-
-      <div class="table-wrap">
-        <table class="data-tbl os-table">
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Dataset / Synthesis Paradigm</th>
-              <th>Modalities (Pixel-Registered)</th>
-              <th>Stokes Passivity Violations</th>
-              <th>8–14 μm Planck Band</th>
-              <th>White-Furnace Albedo</th>
-              <th>Audit Score</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="row-win">
-              <td><span class="lb-rank lb-rank-1">#1</span></td>
-              <td><strong>PhysMat 4-Modality Physical Sensor v1 (50K Open + B2B)</strong></td>
-              <td class="mono cmp-win">RGB + LWIR + Chem + Stokes</td>
-              <td class="mono cmp-win">0 / 6,291,456 px</td>
-              <td class="mono cmp-win">Exact 256K–585K</td>
-              <td class="mono cmp-win">≤ 1.000 (0 NaN)</td>
-              <td class="mono cmp-win">100.0 / 100</td>
-            </tr>
-            <tr>
-              <td><span class="lb-rank">#2</span></td>
-              <td>Conventional Game-Engine Pseudo-IR Capture</td>
-              <td class="mono">RGB + LUT False-Color IR</td>
-              <td class="mono cmp-warn">N/A (No Polarization)</td>
-              <td class="mono cmp-warn">Non-Planck Heuristic</td>
-              <td class="mono">Unbounded Bloom</td>
-              <td class="mono">48.0 / 100</td>
-            </tr>
-            <tr>
-              <td><span class="lb-rank">#3</span></td>
-              <td>Unconstrained Diffusion / Video-Gen World Rollouts</td>
-              <td class="mono">RGB Only</td>
-              <td class="mono cmp-warn">Violates Energy &amp; Geometry</td>
-              <td class="mono cmp-warn">Unsupported</td>
-              <td class="mono cmp-warn">&gt; 1.0 Energy Gain</td>
-              <td class="mono">22.0 / 100</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--hairline)">
-        <div class="mono" style="font-size:.76rem;color:var(--ink-2)">
-          <span class="t-en">Want your synthetic dataset audited &amp; listed on this leaderboard? Run <code style="color:var(--cyan)">physdata-lint</code> locally or request a 72h Hybrid Data PoC.</span>
-          <span class="t-zh">想给你的具身智能/世界模型数据集跑守恒打分并登榜？本地零上传跑 <code style="color:var(--cyan)">physdata-lint</code> 或预约 72 小时 Hybrid PoC。</span>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn btn-primary btn-sm" href="enterprise.html?track=four_modality"><span class="t-en">Book 72h Hybrid Data PoC</span><span class="t-zh">预约 72h 混合数据 PoC</span></a>
-          <a class="btn btn-secondary btn-sm" href="tools.html"><span class="t-en">Open 2.1 KB physdata-lint</span><span class="t-zh">在线试跑 physdata-lint</span></a>
-        </div>
-      </div>
-    </article>
-
-    <!-- LEADERBOARD 3: ZERO-BROWSER WASM32 VS PLAYWRIGHT -->
-    <article class="hcell">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <div>
-          <span class="pill">LEADERBOARD 03 · PHYSMAT DEVTOOLS · EDGE EXECUTION</span>
-          <h2 class="h3" style="font-size:1.28rem;margin-top:8px"><span class="t-en">Zero-Browser 1–7 KB WASM32 Kernels vs Headless Playwright Containers</span><span class="t-zh">零浏览器 1–7 KB WASM32 核 vs 无头 Playwright 容器实测</span></h2>
-        </div>
-        <a class="btn btn-ghost btn-sm" href="mcp.html"><span class="t-en">Open DevTools MCP Hub ↗</span><span class="t-zh">前往 DevTools MCP 专页 ↗</span></a>
-      </div>
-      <div class="kpi-strip" style="grid-template-columns:repeat(4,1fr)">
-        <div class="kpi-cell"><strong>128 MB</strong><span>Apify Actor RAM (vs 1.5 GB Chrome)</span></div>
-        <div class="kpi-cell"><strong>&lt; 6 ms</strong><span>HTML Contact/JSON-LD/GEO Parse</span></div>
-        <div class="kpi-cell"><strong>2.1–7.4 KB</strong><span>Zero-Import Stripped WASM32</span></div>
-        <div class="kpi-cell"><strong>-91.4%</strong><span>AI Agent Traceback Token Burn</span></div>
-      </div>
-    </article>
-  </section>
-</main>
-<div id="os-footer-slot"></div>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  var host = document.getElementById("chart-lb-sss");
-  if (!host || !window.echarts) return;
-  var inst = window.echarts.init(host, null, { renderer: "canvas" });
-  function draw() {
-    var light = document.documentElement.getAttribute("data-theme") === "ivory";
-    var muted = light ? "#66666d" : "#8b92a5";
-    var grid = light ? "rgba(15,15,16,0.08)" : "rgba(255,255,255,0.06)";
-    var cyan = light ? "#0f766e" : "#5eead4";
-    var gold = light ? "#b45309" : "#e5c185";
-    inst.setOption({
-      backgroundColor: "transparent",
-      tooltip: { trigger: "axis" },
-      grid: { left: 48, right: 20, top: 28, bottom: 32 },
-      xAxis: {
-        type: "category",
-        data: ["PhysMat 4D", "RW 12spp", "UE5 SSSS", "RW 64spp"],
-        axisLabel: { color: muted, fontFamily: "Geist Mono, monospace", fontSize: 10 }
-      },
-      yAxis: {
-        type: "value",
-        name: "4K FPS",
-        min: 35,
-        max: 60,
-        nameTextStyle: { color: muted, fontSize: 10 },
-        splitLine: { lineStyle: { color: grid } },
-        axisLabel: { color: muted, fontFamily: "Geist Mono, monospace", fontSize: 10 }
-      },
-      series: [{
-        type: "bar",
-        barWidth: 34,
-        data: [
-          { value: 55.9, itemStyle: { color: cyan, borderRadius: [6, 6, 0, 0] } },
-          { value: 54.7, itemStyle: { color: "#525766", borderRadius: [6, 6, 0, 0] } },
-          { value: 53.2, itemStyle: { color: gold, borderRadius: [6, 6, 0, 0] } },
-          { value: 44.1, itemStyle: { color: "#3f4352", borderRadius: [6, 6, 0, 0] } }
-        ]
-      }]
-    });
-  }
-  draw();
-  window.addEventListener("resize", function () { inst.resize(); });
-  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-});
-</script>
+  <div id="root"><div class="min-h-screen bg-canvas text-ink antialiased selection:bg-prism/30"><header class="fixed inset-x-0 top-0 z-50 h-14 border-b border-hairline bg-[var(--nav-glass)] backdrop-blur-md"><div class="mx-auto flex h-full max-w-[1240px] items-center justify-between gap-3 px-4 sm:px-6"><div class="flex min-w-0 items-center gap-6"><a href="index.html" class="inline-flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-[-0.02em] text-ink transition-opacity hover:opacity-90"><span class="inline-flex h-6 w-6 items-center justify-center rounded-md border border-prism/50 bg-prism/15 text-ink shadow-hairline"><svg viewBox="0 0 20 20" class="h-3.5 w-3.5" fill="none" aria-hidden="true"><path d="M10 2.5L17 15.5H3L10 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M10 7.2L13.6 13.8H6.4L10 7.2Z" fill="#5EEAD4" fill-opacity="0.85"></path></svg></span><span>PhysMat Lab</span></a><nav aria-label="Primary" class="hidden items-center gap-1 lg:flex"><a href="index.html" class="rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap text-muted hover:bg-surface/70 hover:text-ink">Flagships</a><a href="agent.html" class="rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap text-muted hover:bg-surface/70 hover:text-ink">QED Live</a><a href="benchmarks.html" aria-current="page" class="rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap bg-surface-hover text-ink">Benchmarks</a><a href="pricing.html" class="rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap text-muted hover:bg-surface/70 hover:text-ink">Pricing</a><a href="blog.html" class="rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap text-muted hover:bg-surface/70 hover:text-ink">Blog</a><button type="button" class="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-[13px] font-medium text-muted transition-colors hover:bg-surface/70 hover:text-ink cursor-pointer whitespace-nowrap" aria-haspopup="dialog" aria-expanded="false" data-state="closed"><span>Products</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-3.5 w-3.5 transition-transform duration-150" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></nav></div><div class="flex shrink-0 items-center gap-1.5 sm:gap-2"><button type="button" title="Open command palette (⌘K)" aria-label="Search ⌘K" class="hidden h-8 items-center gap-2 rounded-md border border-hairline bg-surface/80 px-2.5 text-xs text-muted transition-colors hover:border-hairline-strong hover:text-ink md:inline-flex cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3.5 w-3.5" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span>Search</span><kbd class="rounded border border-hairline-strong bg-canvas-deep px-1.5 py-0.5 font-mono text-[10px] text-ink-2">⌘K</kbd></button><button type="button" aria-label="Toggle color theme" class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-transparent text-muted transition-colors hover:border-hairline hover:bg-surface hover:text-ink cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun h-4 w-4" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><button type="button" title="切换为中文" aria-label="中文 — 切换为中文" class="inline-flex h-8 items-center justify-center rounded-md border border-transparent px-2 font-mono text-[11px] font-medium text-muted transition-colors hover:border-hairline hover:bg-surface hover:text-ink cursor-pointer">中文</button><button type="button" class="items-center justify-center gap-2 whitespace-nowrap font-medium transition-all duration-150 ease-out select-none cursor-pointer disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prism-hi/70 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas bg-prism text-prism-fg border border-prism-hi/60 shadow-prism hover:bg-prism-hi hover:-translate-y-[1px] h-8 px-3 text-xs rounded-md hidden sm:inline-flex">$199 Studio Pack</button><button type="button" aria-label="Open navigation menu" class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-hairline bg-surface text-ink lg:hidden cursor-pointer" aria-haspopup="dialog" aria-expanded="false" data-state="closed"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-4 w-4" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div></header><main id="main-content" class="min-h-[calc(100vh-3.5rem)] pt-14"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8"><section class="rounded-xl border border-hairline bg-surface p-5 sm:p-7 shadow-card"><div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5"><div class="max-w-3xl"><div class="flex flex-wrap items-center gap-2"><span class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-2.5 py-0.5 sm:text-[11px] font-medium tracking-[0.04em] border sm:whitespace-nowrap transition-colors bg-gold/10 text-gold-hi border-gold/30 font-mono text-[11px]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gauge w-3 h-3 mr-1"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg>SILICON-VERIFIED PUBLIC LEADERBOARDS</span><span class="font-mono text-[11px] text-muted">REPRODUCIBLE HARDWARE TELEMETRY</span></div><h1 class="mt-3 text-2xl sm:text-4xl font-semibold tracking-tight text-ink leading-[1.12]">Real-Time 4K SSS, Physical AI Conservation &amp; 1 KB WASM32 Leaderboards.</h1><p class="mt-3 text-sm sm:text-base text-ink-2 leading-relaxed">Every benchmark on this page is measured on physical hardware (RTX 4090 Laptop 16GB) or audited pixel-by-pixel at FP64 precision across 6.29M pixels — zero marketing extrapolation, zero synthetic inflation.</p></div><div class="flex flex-wrap gap-2.5 shrink-0"><a href="https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-prism text-prism-fg font-mono text-xs font-medium hover:opacity-90 transition-opacity"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download w-3.5 h-3.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg><span>Free 50K Dataset (GitHub)</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="compare.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-hairline bg-canvas text-ink font-mono text-xs hover:border-hairline-strong transition-colors"><span>Full Compare Matrix</span></a><a href="quickstart.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-hairline bg-transparent text-ink-2 font-mono text-xs hover:text-ink transition-colors"><span>Reproduce Locally</span></a></div></div><div class="mt-6 pt-5 border-t border-hairline grid grid-cols-2 lg:grid-cols-4 gap-3 font-mono tabular-nums"><div class="rounded-lg border border-hairline bg-canvas p-3.5"><div class="text-[11px] text-muted uppercase">Public GitHub Repos</div><div class="mt-1 text-2xl font-bold text-cyan-proof">17</div><div class="mt-0.5 text-[11px] text-ink-2 truncate">physmat-lab MIT / Open Specs</div></div><div class="rounded-lg border border-hairline bg-canvas p-3.5"><div class="text-[11px] text-muted uppercase">Live MCP Tools</div><div class="mt-1 text-2xl font-bold text-cyan-proof">13</div><div class="mt-0.5 text-[11px] text-ink-2 truncate">Zero-Browser Edge Guardrails</div></div><div class="rounded-lg border border-hairline bg-canvas p-3.5"><div class="text-[11px] text-muted uppercase">Live Apify Actors</div><div class="mt-1 text-2xl font-bold text-cyan-proof">4</div><div class="mt-0.5 text-[11px] text-ink-2 truncate">128 MB WASM32 Containers</div></div><div class="rounded-lg border border-hairline bg-canvas p-3.5"><div class="text-[11px] text-muted uppercase">Verified Silicon Runs</div><div class="mt-1 text-2xl font-bold text-cyan-proof">4</div><div class="mt-0.5 text-[11px] text-ink-2 truncate">RTX 4090 / FP64 Conservation</div></div></div></section><div class="flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-2 font-mono text-xs text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-filter w-3.5 h-3.5 text-cyan-proof"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg><span>FILTER ENGINE / DOMAIN:</span></div><div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Benchmark Engine Filter"><button type="button" role="tab" aria-selected="true" class="px-3 py-1.5 rounded-lg font-mono text-xs border transition-colors bg-prism text-prism-fg border-prism font-semibold">All Benchmarks</button><button type="button" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-lg font-mono text-xs border transition-colors bg-surface text-ink-2 border-hairline hover:border-hairline-strong hover:text-ink">UE5.9 (4K)</button><button type="button" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-lg font-mono text-xs border transition-colors bg-surface text-ink-2 border-hairline hover:border-hairline-strong hover:text-ink">PBRT-v4</button><button type="button" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-lg font-mono text-xs border transition-colors bg-surface text-ink-2 border-hairline hover:border-hairline-strong hover:text-ink">Blender Cycles</button><button type="button" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-lg font-mono text-xs border transition-colors bg-surface text-ink-2 border-hairline hover:border-hairline-strong hover:text-ink">Physical AI</button></div></div><div style="opacity:1"><div class="grid grid-cols-1 lg:grid-cols-2 gap-4 min-w-0"><div class="rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-card min-w-0"><div class="flex flex-wrap items-center justify-between gap-2 mb-3"><div><div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gauge w-4 h-4 text-cyan-proof"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg><h3 class="text-sm sm:text-base font-semibold text-ink">UE5.9 4K Steady FPS (3840×2160)</h3></div><p class="text-xs text-muted mt-0.5 font-mono">RTX 4090 Laptop 16GB · 0.00 ms SSSS Pass · -64 MB VRAM</p></div><span class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-2.5 py-0.5 sm:text-[11px] font-medium tracking-[0.04em] border sm:whitespace-nowrap transition-colors bg-cyan-proof/10 text-cyan-proof border-cyan-proof/30 font-mono text-[11px]">55.9 FPS · 0 KB LUT</span></div><div class="h-[230px] w-full rounded-lg border border-hairline bg-canvas/60 p-4 flex flex-col justify-between"><div class="flex items-center justify-between text-xs font-mono text-muted"><span>UE5.9 4K FPS</span><span>55.9 FPS</span></div><div class="space-y-3"><div class="h-5 w-[92%] rounded bg-cyan-proof/25 border border-cyan-proof/35"></div><div class="h-5 w-[72%] rounded bg-prism/20 border border-prism/30"></div><div class="h-5 w-[55%] rounded bg-gold/20 border border-gold/30"></div></div><div class="text-[11px] font-mono text-muted">Client interactive chart hydrating…</div></div></div><div class="rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-card min-w-0"><div class="flex flex-wrap items-center justify-between gap-2 mb-3"><div><div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap w-4 h-4 text-gold"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg><h3 class="text-sm sm:text-base font-semibold text-ink">Offline Path-Tracing Speedup (Equal-RMSE)</h3></div><p class="text-xs text-muted mt-0.5 font-mono">9.39× vs PBRT-v4 · 1.46× vs Blender Cycles RW</p></div><span class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-2.5 py-0.5 sm:text-[11px] font-medium tracking-[0.04em] border sm:whitespace-nowrap transition-colors bg-gold/10 text-gold-hi border-gold/30 font-mono text-[11px]">9.39× MAX</span></div><div class="h-[230px] w-full rounded-lg border border-hairline bg-canvas/60 p-4 flex flex-col justify-between"><div class="flex items-center justify-between text-xs font-mono text-muted"><span>Equal-RMSE Speedup</span><span>9.39× / 1.46×</span></div><div class="space-y-3"><div class="h-5 w-[92%] rounded bg-cyan-proof/25 border border-cyan-proof/35"></div><div class="h-5 w-[72%] rounded bg-prism/20 border border-prism/30"></div><div class="h-5 w-[55%] rounded bg-gold/20 border border-gold/30"></div></div><div class="text-[11px] font-mono text-muted">Client interactive chart hydrating…</div></div></div><div class="rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-card min-w-0"><div class="flex flex-wrap items-center justify-between gap-2 mb-3"><div><div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check w-4 h-4 text-cyan-proof"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><h3 class="text-sm sm:text-base font-semibold text-ink">Physical AI Conservation Audit Score</h3></div><p class="text-xs text-muted mt-0.5 font-mono">6.29M px Audited · 0 Stokes / Planck / Energy Violations</p></div><span class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-2.5 py-0.5 sm:text-[11px] font-medium tracking-[0.04em] border sm:whitespace-nowrap transition-colors bg-cyan-proof/10 text-cyan-proof border-cyan-proof/30 font-mono text-[11px]">100.0 / 100</span></div><div class="h-[230px] w-full rounded-lg border border-hairline bg-canvas/60 p-4 flex flex-col justify-between"><div class="flex items-center justify-between text-xs font-mono text-muted"><span>4-Modality Conservation</span><span>100 / 100</span></div><div class="space-y-3"><div class="h-5 w-[92%] rounded bg-cyan-proof/25 border border-cyan-proof/35"></div><div class="h-5 w-[72%] rounded bg-prism/20 border border-prism/30"></div><div class="h-5 w-[55%] rounded bg-gold/20 border border-gold/30"></div></div><div class="text-[11px] font-mono text-muted">Client interactive chart hydrating…</div></div></div><div class="rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-card min-w-0"><div class="flex flex-wrap items-center justify-between gap-2 mb-3"><div><div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cpu w-4 h-4 text-prism-hi"><rect width="16" height="16" x="4" y="4" rx="2"></rect><rect width="6" height="6" x="9" y="9" rx="1"></rect><path d="M15 2v2"></path><path d="M15 20v2"></path><path d="M2 15h2"></path><path d="M2 9h2"></path><path d="M20 15h2"></path><path d="M20 9h2"></path><path d="M9 2v2"></path><path d="M9 20v2"></path></svg><h3 class="text-sm sm:text-base font-semibold text-ink">1 KB Stripped WASM32 vs Headless Playwright</h3></div><p class="text-xs text-muted mt-0.5 font-mono">128 MB RAM · &lt;6 ms Parse · -91.4% Agent Traceback Tokens</p></div><span class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-2.5 py-0.5 sm:text-[11px] font-medium tracking-[0.04em] border sm:whitespace-nowrap transition-colors bg-prism/15 text-ink border-prism/45 font-mono text-[11px]">1 KB CORE</span></div><div class="h-[230px] w-full rounded-lg border border-hairline bg-canvas/60 p-4 flex flex-col justify-between"><div class="flex items-center justify-between text-xs font-mono text-muted"><span>WASM32 vs Playwright</span><span>128 MB vs 1536 MB</span></div><div class="space-y-3"><div class="h-5 w-[92%] rounded bg-cyan-proof/25 border border-cyan-proof/35"></div><div class="h-5 w-[72%] rounded bg-prism/20 border border-prism/30"></div><div class="h-5 w-[55%] rounded bg-gold/20 border border-gold/30"></div></div><div class="text-[11px] font-mono text-muted">Client interactive chart hydrating…</div></div></div></div></div><div class="group relative overflow-hidden rounded-xl border border-hairline bg-surface shadow-card transition-colors duration-200 hover:border-gold/40 p-4 sm:p-6 space-y-4 min-w-0"><div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-80"></div><div aria-hidden="true" class="pointer-events-none absolute inset-0 transition-opacity duration-300" style="opacity:0;background:radial-gradient(380px circle at 0px 0px, var(--spotlight-gold), transparent 68%)"></div><div class="relative z-10 h-full"><div class="flex flex-wrap items-center justify-between gap-3"><div><span class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-2.5 py-0.5 sm:text-[11px] font-medium tracking-[0.04em] border sm:whitespace-nowrap transition-colors bg-gold/10 text-gold-hi border-gold/30 font-mono text-[10px]">LEADERBOARD 01 · 4D ANALYTIC SSS RENDERING</span><h2 class="mt-1.5 text-lg sm:text-xl font-semibold text-ink">4K Real-Time UE5.9, PBRT-v4 Equal-RMSE &amp; Blender Cycles Ladder</h2></div><span class="font-mono text-xs text-muted">3840×2160 · RTX 4090 Laptop 16GB · 122 Steady Frames</span></div><div class="overflow-x-auto rounded-lg border border-hairline"><table class="w-full min-w-[680px] text-left border-collapse font-mono text-xs tabular-nums"><thead><tr class="bg-canvas text-muted border-b border-hairline text-[11px] uppercase"><th class="py-2.5 px-3">Rank</th><th class="py-2.5 px-3">Method / Kernel</th><th class="py-2.5 px-3">LUT / VRAM</th><th class="py-2.5 px-3">SSSS Pass</th><th class="py-2.5 px-3">4K / Target</th><th class="py-2.5 px-3">Measured Delta</th></tr></thead><tbody class="divide-y divide-hairline"><tr class="bg-cyan-proof/10 text-ink"><td class="py-2.5 px-3 font-bold text-gold">#1</td><td class="py-2.5 px-3 font-semibold text-ink">PhysMat 4D Analytic SSS (Closed-Form)</td><td class="py-2.5 px-3 text-cyan-proof font-semibold">0 KB LUT (-64 MB vs SSSS)</td><td class="py-2.5 px-3 text-cyan-proof font-semibold">0.00 ms</td><td class="py-2.5 px-3 text-cyan-proof font-semibold">55.9 FPS</td><td class="py-2.5 px-3 text-gold font-semibold">9.39× PBRT-v4 · 1.46× Cycles</td></tr><tr class="text-ink-2"><td class="py-2.5 px-3 font-bold text-gold">#2</td><td class="py-2.5 px-3 font-semibold text-ink">PBRT-v4 Equal-RMSE Reference Path Tracer</td><td class="py-2.5 px-3">0 KB</td><td class="py-2.5 px-3">Offline CPU/GPU</td><td class="py-2.5 px-3">Equal-RMSE Target</td><td class="py-2.5 px-3 text-muted">1.00× (PhysMat is 9.39× faster)</td></tr><tr class="text-ink-2"><td class="py-2.5 px-3 font-bold text-gold">#3</td><td class="py-2.5 px-3 font-semibold text-ink">Blender Cycles Random-Walk SSS (256 spp)</td><td class="py-2.5 px-3">0 KB</td><td class="py-2.5 px-3">Offline Raymarch</td><td class="py-2.5 px-3">256 spp Reference</td><td class="py-2.5 px-3 text-muted">1.00× (PhysMat is 1.46× faster)</td></tr><tr class="text-ink-2"><td class="py-2.5 px-3 font-bold text-gold">#4</td><td class="py-2.5 px-3 font-semibold text-ink">UE5.9 Built-in Subsurface Profile (SSSS)</td><td class="py-2.5 px-3">+64 MB RT</td><td class="py-2.5 px-3">1.73 ms</td><td class="py-2.5 px-3">53.2 FPS</td><td class="py-2.5 px-3 text-muted">Screen-Space Halo Bleed</td></tr><tr class="text-ink-2"><td class="py-2.5 px-3 font-bold text-gold">#5</td><td class="py-2.5 px-3 font-semibold text-ink">UE5.9 Real-Time Random-Walk (12 spp)</td><td class="py-2.5 px-3">0 KB (Noisy)</td><td class="py-2.5 px-3">0.00 ms</td><td class="py-2.5 px-3">54.7 FPS</td><td class="py-2.5 px-3 text-muted">Visible Stochastic Variance</td></tr><tr class="text-ink-2"><td class="py-2.5 px-3 font-bold text-gold">#6</td><td class="py-2.5 px-3 font-semibold text-ink">UE5.9 Real-Time Random-Walk (64 spp)</td><td class="py-2.5 px-3">0 KB</td><td class="py-2.5 px-3">7.43 ms Base</td><td class="py-2.5 px-3">44.1 FPS</td><td class="py-2.5 px-3 text-muted">37.1 FPS 1% Low</td></tr></tbody></table></div></div></div><div class="group relative overflow-hidden rounded-xl border border-hairline bg-surface shadow-card transition-colors duration-200 hover:border-cyan-proof/40 p-4 sm:p-6 space-y-4 min-w-0"><div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-80"></div><div aria-hidden="true" class="pointer-events-none absolute inset-0 transition-opacity duration-300" style="opacity:0;background:radial-gradient(380px circle at 0px 0px, var(--spotlight-cyan), transparent 68%)"></div><div class="relative z-10 h-full"><div class="flex flex-wrap items-center justify-between gap-3"><div><span class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-2.5 py-0.5 sm:text-[11px] font-medium tracking-[0.04em] border sm:whitespace-nowrap transition-colors bg-cyan-proof/10 text-cyan-proof border-cyan-proof/30 font-mono text-[10px]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check w-3 h-3 mr-1"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>LEADERBOARD 02 · 4-MODALITY PHYSICAL AI CONSERVATION</span><h2 class="mt-1.5 text-lg sm:text-xl font-semibold text-ink">6.29M-Pixel Audit: Visible RGB + 8–14 μm Planck LWIR + Chemical + Stokes</h2></div><a href="https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-xs text-cyan-proof hover:underline"><span>Audit 50K Open Sample</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="overflow-x-auto rounded-lg border border-hairline"><table class="w-full min-w-[680px] text-left border-collapse font-mono text-xs tabular-nums"><thead><tr class="bg-canvas text-muted border-b border-hairline text-[11px] uppercase"><th class="py-2.5 px-3">Rank</th><th class="py-2.5 px-3">Dataset Paradigm</th><th class="py-2.5 px-3">Pixel-Locked Modalities</th><th class="py-2.5 px-3">Stokes / Energy</th><th class="py-2.5 px-3">8–14 μm Planck</th><th class="py-2.5 px-3">Score</th></tr></thead><tbody class="divide-y divide-hairline"><tr class="bg-cyan-proof/10 text-ink"><td class="py-2.5 px-3 font-bold text-gold">#1</td><td class="py-2.5 px-3 font-semibold">PhysMat 4-Modality Physical Sensor v1</td><td class="py-2.5 px-3 text-cyan-proof">RGB + LWIR + Beer-Lambert Chem + Stokes DoLP/AoLP</td><td class="py-2.5 px-3 text-cyan-proof font-semibold">0 / 6,291,456 px</td><td class="py-2.5 px-3 text-cyan-proof">256K – 585K Exact</td><td class="py-2.5 px-3 font-bold text-gold">100.0</td></tr><tr class="text-ink-2"><td class="py-2.5 px-3 font-bold text-muted">#2</td><td class="py-2.5 px-3">Game-Engine Pseudo-IR Capture</td><td class="py-2.5 px-3">RGB + False-Color LUT</td><td class="py-2.5 px-3 text-amber-warn">No Polarization</td><td class="py-2.5 px-3 text-amber-warn">Non-Planck Heuristic</td><td class="py-2.5 px-3">48.0</td></tr><tr class="text-ink-2"><td class="py-2.5 px-3 font-bold text-muted">#3</td><td class="py-2.5 px-3">Unconstrained Video Diffusion</td><td class="py-2.5 px-3">RGB Only</td><td class="py-2.5 px-3 text-rose-danger">&gt;1.0 Energy Gain</td><td class="py-2.5 px-3 text-rose-danger">Unsupported</td><td class="py-2.5 px-3">22.0</td></tr></tbody></table></div></div></div><div class="group relative overflow-hidden rounded-xl border border-hairline bg-surface shadow-card transition-colors duration-200 hover:border-prism/45 p-4 sm:p-6 space-y-4 min-w-0"><div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-80"></div><div aria-hidden="true" class="pointer-events-none absolute inset-0 transition-opacity duration-300" style="opacity:0;background:radial-gradient(380px circle at 0px 0px, var(--spotlight-prism), transparent 68%)"></div><div class="relative z-10 h-full"><div class="flex flex-wrap items-center justify-between gap-3"><div><span class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-2.5 py-0.5 sm:text-[11px] font-medium tracking-[0.04em] border sm:whitespace-nowrap transition-colors bg-prism/15 text-ink border-prism/45 font-mono text-[10px]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cpu w-3 h-3 mr-1"><rect width="16" height="16" x="4" y="4" rx="2"></rect><rect width="6" height="6" x="9" y="9" rx="1"></rect><path d="M15 2v2"></path><path d="M15 20v2"></path><path d="M2 15h2"></path><path d="M2 9h2"></path><path d="M20 15h2"></path><path d="M20 9h2"></path><path d="M9 2v2"></path><path d="M9 20v2"></path></svg>LEADERBOARD 03 · ZERO-BROWSER 1 KB WASM32 KERNELS</span><h2 class="mt-1.5 text-lg sm:text-xl font-semibold text-ink">1 KB Stripped WASM32 Edge Kernels vs Headless Playwright Containers</h2></div><a href="agent.html" class="inline-flex items-center gap-1 font-mono text-xs text-prism-hi hover:underline"><span>Inspect QED Agent Terminal</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono tabular-nums"><div class="rounded-lg border border-hairline bg-canvas p-3.5"><div class="text-[10px] uppercase text-muted">Stripped Core Binary</div><div class="mt-1 text-xl font-bold text-cyan-proof">1 KB</div><div class="text-[11px] text-ink-2">vs ~320 MB Chromium image</div></div><div class="rounded-lg border border-hairline bg-canvas p-3.5"><div class="text-[10px] uppercase text-muted">Container RAM</div><div class="mt-1 text-xl font-bold text-gold">128 MB</div><div class="text-[11px] text-ink-2">vs 1.5 GB Headless Chrome</div></div><div class="rounded-lg border border-hairline bg-canvas p-3.5"><div class="text-[10px] uppercase text-muted">DOM / JSON-LD Parse</div><div class="mt-1 text-xl font-bold text-ink">&lt; 6 ms</div><div class="text-[11px] text-ink-2">Zero browser boot penalty</div></div><div class="rounded-lg border border-hairline bg-canvas p-3.5"><div class="text-[10px] uppercase text-muted">Agent Token Savings</div><div class="mt-1 text-xl font-bold text-prism-hi">-91.4%</div><div class="text-[11px] text-ink-2">Deterministic traceback lint</div></div></div><div class="pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"><div class="flex items-center gap-2 text-xs text-ink-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers w-4 h-4 text-cyan-proof shrink-0"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><span>All artifacts are independently reproducible — download the 50K calibration set or inspect side-by-side renders.</span></div><div class="flex flex-wrap gap-2 shrink-0"><a href="quickstart.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-hairline bg-canvas font-mono text-xs text-ink hover:border-hairline-strong"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal w-3.5 h-3.5 text-cyan-proof"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" x2="20" y1="19" y2="19"></line></svg>quickstart.html</a><a href="compare.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-hairline bg-canvas font-mono text-xs text-ink hover:border-hairline-strong">compare.html</a><a href="enterprise.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-gold text-gold-fg font-mono text-xs font-semibold hover:opacity-90">Book 72h Hybrid PoC →</a></div></div></div></div></div></main><footer class="border-t border-hairline bg-canvas-deep"><div class="mx-auto max-w-[1240px] px-4 py-14 sm:px-6"><div class="grid grid-cols-2 gap-8 md:grid-cols-4"><div><h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted">Products</h3><ul class="mt-4 space-y-2.5 text-sm text-ink-2"><li><a href="index.html" class="transition-colors hover:text-ink">4D Analytic SSS Pack</a></li><li><a href="pricing.html" class="transition-colors hover:text-ink">Pricing &amp; Catalog</a></li><li><a href="agent.html" class="transition-colors hover:text-ink">QED Live &amp; x402</a></li><li><a href="enterprise.html" class="transition-colors hover:text-ink">4-Modality Physical AI</a></li><li><a href="studio.html" class="transition-colors hover:text-ink">3D Optical Studio</a></li></ul></div><div><h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted">Research &amp; Proof</h3><ul class="mt-4 space-y-2.5 text-sm text-ink-2"><li><a href="benchmarks.html" class="transition-colors hover:text-ink">Public Leaderboards</a></li><li><a href="compare.html" class="transition-colors hover:text-ink">UE5 Compare Matrix</a></li><li><a href="whitepaper.html" class="transition-colors hover:text-ink">1-Page Whitepaper</a></li><li><a href="blog.html" class="transition-colors hover:text-ink">Engineering Blog</a></li><li><a href="changelog.html" class="transition-colors hover:text-ink">Changelog</a></li></ul></div><div><h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted">Developers</h3><ul class="mt-4 space-y-2.5 text-sm text-ink-2"><li><a href="quickstart.html" class="transition-colors hover:text-ink">5-Min Quickstart</a></li><li><a href="mcp.html" class="transition-colors hover:text-ink">RatchetGuard MCP</a></li><li><a href="docs.html" class="transition-colors hover:text-ink">API Documentation</a></li><li><a href="verify.html" class="transition-colors hover:text-ink">Verify License</a></li><li><a href="status.html" class="transition-colors hover:text-ink">System Status</a></li></ul></div><div><h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted">Legal &amp; Trust</h3><ul class="mt-4 space-y-2.5 text-sm text-ink-2"><li><a href="eula.html" class="transition-colors hover:text-ink">Commercial EULA</a></li><li><a href="privacy.html" class="transition-colors hover:text-ink">Privacy Policy</a></li><li><a href="terms.html" class="transition-colors hover:text-ink">Terms &amp; 14-Day Refund</a></li><li><a href="portal.html" class="transition-colors hover:text-ink">Order &amp; R2 Portal</a></li><li><a href="https://github.com/physmat-lab" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">GitHub · physmat-lab ↗</a></li></ul></div></div><div class="mt-12 flex flex-col gap-3 border-t border-hairline pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"><div class="flex flex-wrap items-center gap-2.5"><span class="font-medium text-ink-2">PhysMat Lab</span><span>·</span><span>© 2026 PhysMat Lab. All rights reserved.</span></div><div class="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check h-3.5 w-3.5 text-cyan-proof" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><span>14-Day All-Rail Refund Guarantee · Silicon-Verified Metrics</span></div></div></div></footer></div></div>
 </body>
 </html>

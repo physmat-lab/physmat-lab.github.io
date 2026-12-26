@@ -1,0 +1,66 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#132028"/>
+      <stop offset="48%" stop-color="#090B11"/>
+      <stop offset="100%" stop-color="#040508"/>
+    </radialGradient>
+    <radialGradient id="coreHalo" cx="50%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#E5C185" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#040508" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="strokeMain" x1="180" y1="160" x2="844" y2="864" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#E5C185"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+    <linearGradient id="facetTop" x1="512" y1="176" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#E5C185" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="facetRight" x1="512" y1="512" x2="848" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="facetLeft" x1="176" y1="512" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5C185" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep Obsidian Base -->
+  <rect width="1024" height="1024" fill="url(#bgGlow)"/>
+  <circle cx="512" cy="512" r="420" fill="url(#coreHalo)"/>
+
+  <!-- Subtle Optical Calibration Rings -->
+  <circle cx="512" cy="512" r="392" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>
+  <circle cx="512" cy="512" r="340" stroke="rgba(94,234,212,0.09)" stroke-width="1.5" stroke-dasharray="6 14"/>
+
+  <!-- Outer Faceted Diamond Prism (Matches PhysMat Lab Official Favicon Geometry) -->
+  <polygon points="512,168 856,512 512,856 168,512" fill="rgba(255,255,255,0.03)" stroke="url(#strokeMain)" stroke-width="26" stroke-linejoin="round" filter="url(#glow)"/>
+
+  <!-- Internal Refractive Facets -->
+  <polygon points="512,168 696,512 512,512 328,512" fill="url(#facetTop)"/>
+  <polygon points="512,512 856,512 512,856" fill="url(#facetRight)"/>
+  <polygon points="168,512 512,512 512,856" fill="url(#facetLeft)"/>
+
+  <!-- Inner Analytic Diamond Core -->
+  <polygon points="512,304 720,512 512,720 304,512" fill="rgba(10,14,22,0.68)" stroke="url(#strokeMain)" stroke-width="16" stroke-linejoin="round"/>
+
+  <!-- Precision Optical Axes -->
+  <line x1="512" y1="168" x2="512" y2="304" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="4"/>
+  <line x1="512" y1="720" x2="512" y2="856" stroke="#5EEAD4" stroke-opacity="0.75" stroke-width="4"/>
+  <line x1="168" y1="512" x2="304" y2="512" stroke="#E5C185" stroke-opacity="0.70" stroke-width="4"/>
+  <line x1="720" y1="512" x2="856" y2="512" stroke="#5EEAD4" stroke-opacity="0.75" stroke-width="4"/>
+
+  <!-- Central High-Energy Photon Core -->
+  <circle cx="512" cy="512" r="78" fill="#5EEAD4" fill-opacity="0.22" filter="url(#glow)"/>
+  <circle cx="512" cy="512" r="46" fill="#FFFFFF" filter="url(#glow)"/>
+  <circle cx="512" cy="512" r="24" fill="#E5C185"/>
+  <circle cx="512" cy="512" r="12" fill="#FFFFFF"/>
+</svg>

@@ -1,485 +1,61 @@
 <!doctype html>
-<html lang="en" data-lang="en" data-theme="obsidian">
+<html lang="zh-CN" data-theme="obsidian" data-lang="zh" class="dark">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Autonomous Agent x402 Signal Mesh &amp; Zero-Browser WASM32 Actors — PhysMat Edge</title>
-  <meta name="description" content="Machine-to-machine autonomous agent economy hub: 12 live Base Mainnet USDC x402 routes ($0.05-$0.25/call), live QED Toxic-Flow Shield, Multi-Horizon Commit-Reveal Matrix &amp; Public Prediction Arena."/>
-  <meta name="theme-color" content="#000000"/>
+  <title>QED Live &amp; Autonomous Agent x402 Signal Mesh — PhysMat Lab</title>
+  <meta name="description" content="Machine-to-machine autonomous agent economy hub: 12 live Base Mainnet USDC x402 routes ($0.05–$0.25/call), live QED Toxic-Flow Shield, Multi-Horizon Commit-Reveal Matrix &amp; Public Prediction Arena."/>
+  <meta name="theme-color" content="#0E0E0E"/>
   <link rel="canonical" href="https://physmatlab.com/agent.html"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
-  <link rel="stylesheet" href="assets/wish_tokens.css"/>
-  <link rel="stylesheet" href="assets/wish_tier1_ui.css"/>
-  <script defer src="assets/vendor/lightweight-charts.min.js"></script>
-  <script defer src="assets/vendor/hljs.min.js"></script>
-  <script defer src="assets/vendor/lucide.min.js"></script>
-  <script defer src="assets/wish_physics_os.js"></script>
+  <script>
+    (function(){
+      try{
+        var t=localStorage.getItem("wish_theme_vnext");
+        if(t!=="ivory"&&t!=="obsidian")t="obsidian";
+        var d=document.documentElement;
+        d.setAttribute("data-theme",t);
+        if(t==="obsidian"){d.classList.add("dark");}else{d.classList.remove("dark");}
+        var p=new URLSearchParams(location.search).get("lang");
+        var l=(p==="en"||p==="zh")?p:(localStorage.getItem("wish_lang_vnext")||"zh");
+        if(l!=="en"&&l!=="zh")l="zh";
+        d.setAttribute("data-lang",l);
+        d.lang=l==="en"?"en":"zh-CN";
+      }catch(_){}
+    })();
+  </script>
   <script defer src="assets/wish_manifest.js"></script>
   <script defer src="assets/attribution.js"></script>
   <script defer src="assets/wish_commerce_os.js"></script>
-  <script defer src="assets/wish_shell.js"></script>
-  <script defer src="assets/wish_tier1_enhancer.js"></script>
-  <script defer src="assets/qed_terminal_v2.js"></script>
-  <style>
-    .qed-v2-strip{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--hairline);background:var(--t1-code-bar);font-family:var(--font-mono);font-size:.73rem;color:var(--muted)}
-    .qed-selective-note{display:none;padding:14px 16px;border-top:1px solid var(--hairline);background:rgba(var(--gold-rgb),.06);font-size:.8rem;color:var(--ink-2)}
-    .qed-selective-note.is-open{display:block}
-    .qed-table-wrap{overflow-x:auto;border:1px solid var(--hairline);border-radius:10px;background:var(--t1-code-bg)}
-    .qed-matrix-table{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:.76rem}
-    .qed-matrix-table th,.qed-matrix-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--hairline);white-space:nowrap;font-variant-numeric:tabular-nums}
-    .qed-matrix-table th{color:var(--muted);font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;background:var(--t1-code-bar)}
-    .qed-matrix-table tr:last-child td{border-bottom:none}
-    .qed-shield-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
-    @media (max-width:960px){.qed-shield-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media (max-width:560px){.qed-shield-grid{grid-template-columns:1fr}}
-    .qed-shield-card{border:1px solid var(--hairline);border-radius:12px;padding:14px;background:var(--t1-card-bg);display:flex;flex-direction:column;gap:8px;transition:border-color 200ms var(--ease)}
-    .qed-shield-card[data-level="GREEN"]{border-color:rgba(16,185,129,.38)}
-    .qed-shield-card[data-level="AMBER"]{border-color:rgba(245,158,11,.45)}
-    .qed-shield-card[data-level="RED"]{border-color:rgba(244,63,94,.55)}
-    .qed-lvl-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-family:var(--font-mono);font-size:.7rem;font-weight:700;letter-spacing:.06em}
-    .qed-lvl-dot{width:8px;height:8px;border-radius:999px;display:inline-block}
-    .qed-lvl-GREEN{background:rgba(16,185,129,.14);color:#10b981;border:1px solid rgba(16,185,129,.35)}
-    .qed-lvl-GREEN .qed-lvl-dot{background:#10b981;box-shadow:0 0 8px rgba(16,185,129,.7)}
-    .qed-lvl-AMBER{background:rgba(245,158,11,.14);color:#f59e0b;border:1px solid rgba(245,158,11,.4)}
-    .qed-lvl-AMBER .qed-lvl-dot{background:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,.7)}
-    .qed-lvl-RED{background:rgba(244,63,94,.16);color:#fb7185;border:1px solid rgba(244,63,94,.45)}
-    .qed-lvl-RED .qed-lvl-dot{background:#f43f5e;box-shadow:0 0 8px rgba(244,63,94,.8)}
-    .qed-merkle-bar{margin-top:14px;padding:11px 14px;border:1px solid var(--hairline);border-radius:10px;background:var(--t1-code-bg);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--font-mono);font-size:.74rem}
-    .qed-arena-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:16px;margin-top:14px}
-    @media (max-width:960px){.qed-arena-grid{grid-template-columns:1fr}}
-    .qed-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    @media (max-width:560px){.qed-form-grid{grid-template-columns:1fr}}
-    .qed-field-lbl{display:flex;flex-direction:column;gap:5px;font-family:var(--font-mono);font-size:.71rem;color:var(--muted)}
-    .qed-select{height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--hairline-hi);background:var(--surface);color:var(--ink);font-family:var(--font-mono);font-size:.78rem}
-  </style>
+  <script type="module" crossorigin src="./assets/flagship/agent-CJQg4Qz7.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-spotlight-card-B6xc7qkK.js">
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-tabs-DOkSAb63.js">
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-activity-DRNxk6xe.js">
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-BarChart-BX2rWnct.js">
+  <link rel="stylesheet" crossorigin href="./assets/flagship/spotlight-card-B1zI1xqd.css">
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
-  <meta property="og:title" content="Autonomous Agent x402 Signal Mesh &amp; Zero-Browser WASM32 Actors — PhysMat Edge"/>
-  <meta property="og:description" content="Machine-to-machine autonomous agent economy hub: 12 live Base Mainnet USDC x402 routes ($0.05-$0.25/call), live QED Toxic-Flow Shield, Multi-Horizon Commit-Reveal Matrix &amp; Public Prediction Arena."/>
+  <meta property="og:title" content="QED Live &amp; Autonomous Agent x402 Signal Mesh — PhysMat Lab"/>
+  <meta property="og:description" content="Machine-to-machine autonomous agent economy hub: 12 live Base Mainnet USDC x402 routes ($0.05–$0.25/call), live QED Toxic-Flow Shield, Multi-Horizon Commit-Reveal Matrix &amp; Public Prediction Arena."/>
   <meta property="og:url" content="https://physmatlab.com/agent.html"/>
-  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_agent.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Autonomous Agent x402 Signal Mesh &amp; Zero-Browser WASM32 Actors — PhysMat Edge"/>
-  <meta name="twitter:description" content="Machine-to-machine autonomous agent economy hub: 12 live Base Mainnet USDC x402 routes ($0.05-$0.25/call), live QED Toxic-Flow Shield, Multi-Horizon Commit-Reveal Matrix &amp; Public Prediction Arena."/>
-  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Autonomous Agent x402 Signal Mesh & Zero-Browser WASM32 Actors — PhysMat Edge","description":"Machine-to-machine autonomous agent economy hub: 12 live Base Mainnet USDC x402 routes ($0.05-$0.25/call), live QED Toxic-Flow Shield, Multi-Horizon Commit-Reveal Matrix & Public Prediction Arena.","url":"https://physmatlab.com/agent.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <meta name="twitter:title" content="QED Live &amp; Autonomous Agent x402 Signal Mesh — PhysMat Lab"/>
+  <meta name="twitter:description" content="Machine-to-machine autonomous agent economy hub: 12 live Base Mainnet USDC x402 routes ($0.05–$0.25/call), live QED Toxic-Flow Shield, Multi-Horizon Commit-Reveal Matrix &amp; Public Prediction Arena."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_agent.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"QED Live & Autonomous Agent x402 Signal Mesh — PhysMat Lab","description":"Machine-to-machine autonomous agent economy hub: 12 live Base Mainnet USDC x402 routes ($0.05–$0.25/call), live QED Toxic-Flow Shield, Multi-Horizon Commit-Reveal Matrix & Public Prediction Arena.","url":"https://physmatlab.com/agent.html","image":"https://physmatlab.com/assets/og/og_agent.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
 <body data-page="agent">
-<div id="os-nav-slot"></div>
+  <div id="root"><div class="min-h-screen bg-canvas text-ink antialiased selection:bg-prism/30"><header class="fixed inset-x-0 top-0 z-50 h-14 border-b border-hairline bg-[var(--nav-glass)] backdrop-blur-md"><div class="mx-auto flex h-full max-w-[1240px] items-center justify-between gap-3 px-4 sm:px-6"><div class="flex min-w-0 items-center gap-6"><a href="index.html" class="inline-flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-[-0.02em] text-ink transition-opacity hover:opacity-90"><span class="inline-flex h-6 w-6 items-center justify-center rounded-md border border-prism/50 bg-prism/15 text-ink shadow-hairline"><svg viewBox="0 0 20 20" class="h-3.5 w-3.5" fill="none" aria-hidden="true"><path d="M10 2.5L17 15.5H3L10 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M10 7.2L13.6 13.8H6.4L10 7.2Z" fill="#5EEAD4" fill-opacity="0.85"></path></svg></span><span>PhysMat Lab</span></a><nav aria-label="Primary" class="hidden items-center gap-1 lg:flex"><a href="index.html" class="rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap text-muted hover:bg-surface/70 hover:text-ink">Flagships</a><a href="agent.html" aria-current="page" class="rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap bg-surface-hover text-ink">QED Live</a><a href="benchmarks.html" class="rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap text-muted hover:bg-surface/70 hover:text-ink">Benchmarks</a><a href="pricing.html" class="rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap text-muted hover:bg-surface/70 hover:text-ink">Pricing</a><a href="blog.html" class="rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap text-muted hover:bg-surface/70 hover:text-ink">Blog</a><button type="button" class="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-[13px] font-medium text-muted transition-colors hover:bg-surface/70 hover:text-ink cursor-pointer whitespace-nowrap" aria-haspopup="dialog" aria-expanded="false" data-state="closed"><span>Products</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-3.5 w-3.5 transition-transform duration-150" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></nav></div><div class="flex shrink-0 items-center gap-1.5 sm:gap-2"><button type="button" title="Open command palette (⌘K)" aria-label="Search ⌘K" class="hidden h-8 items-center gap-2 rounded-md border border-hairline bg-surface/80 px-2.5 text-xs text-muted transition-colors hover:border-hairline-strong hover:text-ink md:inline-flex cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-3.5 w-3.5" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span>Search</span><kbd class="rounded border border-hairline-strong bg-canvas-deep px-1.5 py-0.5 font-mono text-[10px] text-ink-2">⌘K</kbd></button><button type="button" aria-label="Toggle color theme" class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-transparent text-muted transition-colors hover:border-hairline hover:bg-surface hover:text-ink cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun h-4 w-4" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><button type="button" title="切换为中文" aria-label="中文 — 切换为中文" class="inline-flex h-8 items-center justify-center rounded-md border border-transparent px-2 font-mono text-[11px] font-medium text-muted transition-colors hover:border-hairline hover:bg-surface hover:text-ink cursor-pointer">中文</button><button type="button" class="items-center justify-center gap-2 whitespace-nowrap font-medium transition-all duration-150 ease-out select-none cursor-pointer disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prism-hi/70 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas bg-prism text-prism-fg border border-prism-hi/60 shadow-prism hover:bg-prism-hi hover:-translate-y-[1px] h-8 px-3 text-xs rounded-md hidden sm:inline-flex">$199 Studio Pack</button><button type="button" aria-label="Open navigation menu" class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-hairline bg-surface text-ink lg:hidden cursor-pointer" aria-haspopup="dialog" aria-expanded="false" data-state="closed"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-4 w-4" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div></header><main id="main-content" class="min-h-[calc(100vh-3.5rem)] pt-14"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8"><section aria-label="QED V3 Live Telemetry Bar" class="rounded-xl border border-hairline bg-surface p-4 sm:p-6 shadow-card"><div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-hairline"><div class="flex flex-wrap items-center gap-2 font-mono text-xs"><span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-cyan-proof/40 bg-cyan-proof/10 text-cyan-proof font-semibold"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-proof opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-proof"></span></span>QED_LIVE_DAEMON_V3_CONT_GRADIENT</span><span class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-2.5 py-0.5 sm:text-[11px] font-medium tracking-[0.04em] border sm:whitespace-nowrap transition-colors bg-gold/10 text-gold-hi border-gold/30 font-mono text-[11px]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check w-3 h-3 mr-1"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>Zero-Lookahead Audited (max|dw| = 0.000000)</span><span class="text-[11px] text-muted">AUDITED EMPIRICAL BASELINE</span></div><div class="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums"><span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-ink">BTC SNR<sub>σ</sub>:<!-- --> <strong class="text-cyan-proof">1.84</strong></span><span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-ink">ETH SNR<sub>σ</sub>:<!-- --> <strong class="text-gold">1.62</strong></span><button type="button" class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all duration-150 ease-out select-none cursor-pointer disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prism-hi/70 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas bg-surface text-ink border border-hairline-strong shadow-hairline hover:bg-surface-hover hover:border-muted-2 hover:-translate-y-[1px] h-8 px-3 text-xs rounded-md"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw w-3.5 h-3.5 mr-1.5"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>Sync Live</button></div></div><div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-end"><div class="lg:col-span-8 min-w-0"><p class="font-mono text-xs uppercase tracking-widest text-prism-hi">CONTINUOUS-GRADIENT QUANT TERMINAL · X402 BASE MAINNET USDC · CRYPTOGRAPHIC PROOF</p><h1 class="mt-2 text-2xl sm:text-4xl font-semibold tracking-tight text-ink leading-[1.12]">QED V3 Live Continuous-Gradient Field &amp; Toxic-Flow Maker Shield.</h1><p class="mt-3 text-sm sm:text-base text-ink-2 max-w-3xl leading-relaxed">One smooth dimensionless signal-to-noise field SNR_σ = σ_ema / (s_bp + 0.35) governs directional allocation and Avellaneda-Stoikov maker skew across 50 perpetual venues — zero coin-specific if/else hardcoding, zero future lookahead (max|dw| = 0.000000), and BTC-anchored SHA-256 commit-reveal auditing.</p><div class="mt-4 flex flex-wrap items-center gap-2.5"><a href="https://api.physmatlab.com/.well-known/x402.json" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-prism text-prism-fg font-mono text-xs font-medium hover:opacity-90 transition-opacity"><span>/.well-known/x402.json</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="https://api.physmatlab.com/qed/v1/track-record" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-hairline bg-canvas text-ink font-mono text-xs hover:border-hairline-strong transition-colors"><span>/qed/v1/track-record</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-3.5 h-3.5"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a><a href="benchmarks.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-hairline bg-transparent text-ink-2 font-mono text-xs hover:text-ink transition-colors"><span>Silicon Benchmarks →</span></a></div></div><div class="lg:col-span-4 grid grid-cols-2 gap-2.5 font-mono tabular-nums"><div class="rounded-lg border border-hairline bg-canvas p-3"><div class="text-[10px] uppercase text-muted">BTC Blind-Commit</div><div class="mt-1 text-base font-semibold text-cyan-proof">61.3%</div><div class="text-[11px] text-ink-2">+0.26 bp</div></div><div class="rounded-lg border border-hairline bg-canvas p-3"><div class="text-[10px] uppercase text-muted">ETH Blind-Commit</div><div class="mt-1 text-base font-semibold text-gold">59.6%</div><div class="text-[11px] text-ink-2">+0.28 bp</div></div><div class="rounded-lg border border-hairline bg-canvas p-3"><div class="text-[10px] uppercase text-muted">Maker Shield Gain</div><div class="mt-1 text-base font-semibold text-ink">57%–70%</div><div class="text-[11px] text-cyan-proof">+804~1,068 bp/d</div></div><div class="rounded-lg border border-hairline bg-canvas p-3"><div class="text-[10px] uppercase text-muted">Timechain Anchor</div><div class="mt-1 text-base font-semibold text-ink">4,376+</div><div class="text-[11px] text-muted truncate">SHA-256 Commit</div></div></div></div></section><section aria-label="4-Coin Continuous Gradient Field" class="space-y-4"><div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2"><div><span class="font-mono text-xs uppercase tracking-wider text-cyan-proof">01 · <!-- -->CONTINUOUS GRADIENT FIELD INSPECTOR</span><h2 class="mt-1 text-xl sm:text-2xl font-semibold text-ink tracking-tight">Zero Coin Hardcoding: Smooth SNR_σ Field Across BTC / ETH / SOL / XRP</h2></div><span class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-2.5 py-0.5 sm:text-[11px] font-medium tracking-[0.04em] border sm:whitespace-nowrap transition-colors bg-transparent text-muted border-hairline-strong font-mono text-[11px] self-start sm:self-auto">EMPIRICAL FIELD BASELINE</span></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"><button type="button" class="text-left rounded-xl border p-4 transition-all min-w-0 font-mono tabular-nums bg-surface border-cyan-proof shadow-card-hover ring-1 ring-cyan-proof/40"><div class="flex items-center justify-between gap-2"><span class="text-base font-bold text-ink">BTC<!-- -->-PERP</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-semibold bg-cyan-proof/15 text-cyan-proof border-cyan-proof/40">GREEN</span></div><div class="mt-2.5 grid grid-cols-2 gap-2 text-xs"><div><div class="text-[10px] text-muted">SNR_σ</div><div class="text-sm font-semibold text-cyan-proof">1.84</div></div><div><div class="text-[10px] text-muted">u_dir</div><div class="text-sm font-semibold text-gold">0.84</div></div></div><div class="mt-2.5 pt-2 border-t border-hairline flex items-center justify-between text-[11px] text-muted"><span class="truncate">NORMAL_QUOTE</span><span>σ=<!-- -->1.56<!-- -->bp</span></div></button><button type="button" class="text-left rounded-xl border p-4 transition-all min-w-0 font-mono tabular-nums bg-surface/70 border-hairline hover:border-hairline-strong"><div class="flex items-center justify-between gap-2"><span class="text-base font-bold text-ink">ETH<!-- -->-PERP</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-semibold bg-cyan-proof/15 text-cyan-proof border-cyan-proof/40">GREEN</span></div><div class="mt-2.5 grid grid-cols-2 gap-2 text-xs"><div><div class="text-[10px] text-muted">SNR_σ</div><div class="text-sm font-semibold text-cyan-proof">1.62</div></div><div><div class="text-[10px] text-muted">u_dir</div><div class="text-sm font-semibold text-gold">0.76</div></div></div><div class="mt-2.5 pt-2 border-t border-hairline flex items-center justify-between text-[11px] text-muted"><span class="truncate">NORMAL_QUOTE</span><span>σ=<!-- -->1.54<!-- -->bp</span></div></button><button type="button" class="text-left rounded-xl border p-4 transition-all min-w-0 font-mono tabular-nums bg-surface/70 border-hairline hover:border-hairline-strong"><div class="flex items-center justify-between gap-2"><span class="text-base font-bold text-ink">SOL<!-- -->-PERP</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-semibold bg-amber-warn/15 text-amber-warn border-amber-warn/40">AMBER</span></div><div class="mt-2.5 grid grid-cols-2 gap-2 text-xs"><div><div class="text-[10px] text-muted">SNR_σ</div><div class="text-sm font-semibold text-cyan-proof">0.55</div></div><div><div class="text-[10px] text-muted">u_dir</div><div class="text-sm font-semibold text-gold">0.19</div></div></div><div class="mt-2.5 pt-2 border-t border-hairline flex items-center justify-between text-[11px] text-muted"><span class="truncate">WIDEN_SPREAD_2X</span><span>σ=<!-- -->1.38<!-- -->bp</span></div></button><button type="button" class="text-left rounded-xl border p-4 transition-all min-w-0 font-mono tabular-nums bg-surface/70 border-hairline hover:border-hairline-strong"><div class="flex items-center justify-between gap-2"><span class="text-base font-bold text-ink">XRP<!-- -->-PERP</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-semibold bg-amber-warn/15 text-amber-warn border-amber-warn/40">AMBER</span></div><div class="mt-2.5 grid grid-cols-2 gap-2 text-xs"><div><div class="text-[10px] text-muted">SNR_σ</div><div class="text-sm font-semibold text-cyan-proof">0.37</div></div><div><div class="text-[10px] text-muted">u_dir</div><div class="text-sm font-semibold text-gold">0.11</div></div></div><div class="mt-2.5 pt-2 border-t border-hairline flex items-center justify-between text-[11px] text-muted"><span class="truncate">WIDEN_SPREAD_2X</span><span>σ=<!-- -->1.12<!-- -->bp</span></div></button></div><div class="grid grid-cols-1 lg:grid-cols-12 gap-4" style="opacity:1"><div class="group relative overflow-hidden rounded-xl border border-hairline bg-surface shadow-card transition-colors duration-200 hover:border-cyan-proof/40 lg:col-span-7 p-4 sm:p-5 min-w-0"><div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-80"></div><div aria-hidden="true" class="pointer-events-none absolute inset-0 transition-opacity duration-300" style="opacity:0;background:radial-gradient(380px circle at 0px 0px, var(--spotlight-cyan), transparent 68%)"></div><div class="relative z-10 h-full"><div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline"><div><div class="flex items-center gap-2"><h3 class="font-mono text-base sm:text-lg font-bold text-ink">BTC<!-- -->-PERP · <!-- -->Bitcoin Perp</h3><span class="px-2 py-0.5 rounded-full border font-mono text-[10px] font-semibold bg-cyan-proof/15 text-cyan-proof border-cyan-proof/40">NORMAL_QUOTE</span></div><p class="text-xs text-muted mt-0.5">Deep Liquidity · High SNR Regime</p></div><div class="font-mono text-xs px-2.5 py-1 rounded bg-canvas border border-hairline text-cyan-proof">SNR_σ = σ_ema / (s_bp + 0.35)</div></div><div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono tabular-nums"><div class="rounded-lg border border-hairline bg-canvas p-3"><div class="text-[10px] text-muted uppercase">vol_ema_bp</div><div class="mt-1 text-base font-semibold text-ink">1.56<!-- --> bp</div><div class="text-[10px] text-muted">Causal EMA</div></div><div class="rounded-lg border border-hairline bg-canvas p-3"><div class="text-[10px] text-muted uppercase">s_bp (Spread)</div><div class="mt-1 text-base font-semibold text-ink">0.50<!-- --> bp</div><div class="text-[10px] text-muted">Live Book</div></div><div class="rounded-lg border border-hairline bg-canvas p-3"><div class="text-[10px] text-muted uppercase">u_dir Weight</div><div class="mt-1 text-base font-semibold text-cyan-proof">0.840</div><div class="text-[10px] text-muted">Continuous Pos</div></div><div class="rounded-lg border border-hairline bg-canvas p-3"><div class="text-[10px] text-muted uppercase">AS Skew δ</div><div class="mt-1 text-base font-semibold text-gold">+<!-- -->0.42<!-- --> bp</div><div class="text-[10px] text-muted">Maker Offset</div></div></div><div class="mt-4 space-y-2.5 font-mono text-xs"><div><div class="flex justify-between text-ink-2 mb-1"><span>Dimensionless Signal-to-Noise (SNR_σ)</span><span class="text-cyan-proof font-semibold">1.835</span></div><div class="h-2 w-full rounded-full bg-canvas overflow-hidden border border-hairline"><div class="h-full bg-cyan-proof transition-all duration-300" style="width:83.42245989304813%"></div></div></div><div><div class="flex justify-between text-ink-2 mb-1"><span>Continuous Directional Weight (u_dir)</span><span class="text-gold font-semibold">84.0<!-- -->%</span></div><div class="h-2 w-full rounded-full bg-canvas overflow-hidden border border-hairline"><div class="h-full bg-gold transition-all duration-300" style="width:84%"></div></div></div></div><div class="mt-4 rounded-lg border border-hairline bg-canvas/70 p-3 text-xs leading-relaxed text-ink-2 flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield w-4 h-4 text-cyan-proof shrink-0 mt-0.5"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg><div><p>Tight spread + high causal volatility EMA naturally amplifies continuous allocation (2.6×–4.7× profit capture).</p><p class="mt-1.5 font-mono text-[11px] text-muted">Expected Adverse Move:<!-- --> <strong class="text-ink">0.34<!-- --> bp</strong> ·<!-- --> <!-- -->Toxic Share:<!-- --> <strong class="text-ink">11<!-- -->%</strong></p></div></div></div></div><div class="group relative overflow-hidden rounded-xl border border-hairline bg-surface shadow-card transition-colors duration-200 hover:border-prism/45 lg:col-span-5 p-4 sm:p-5 min-w-0 flex flex-col justify-between"><div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-80"></div><div aria-hidden="true" class="pointer-events-none absolute inset-0 transition-opacity duration-300" style="opacity:0;background:radial-gradient(380px circle at 0px 0px, var(--spotlight-prism), transparent 68%)"></div><div class="relative z-10 h-full"><div><div class="flex items-center justify-between gap-2 pb-3 border-b border-hairline"><span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-prism-hi"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sliders-vertical w-3.5 h-3.5"><line x1="4" x2="4" y1="21" y2="14"></line><line x1="4" x2="4" y1="10" y2="3"></line><line x1="12" x2="12" y1="21" y2="12"></line><line x1="12" x2="12" y1="8" y2="3"></line><line x1="20" x2="20" y1="21" y2="16"></line><line x1="20" x2="20" y1="12" y2="3"></line><line x1="2" x2="6" y1="14" y2="14"></line><line x1="10" x2="14" y1="8" y2="8"></line><line x1="18" x2="22" y1="16" y2="16"></line></svg>CONTINUOUS FIELD SANDBOX</span><span class="font-mono text-[10px] text-muted">Pure Formula Explorer</span></div><div class="mt-4 space-y-4 font-mono text-xs"><div><div class="flex justify-between mb-1.5"><label for="sim-vol-slider" class="text-ink-2">σ_ema (Causal Vol EMA)</label><span class="text-ink font-semibold">1.56<!-- --> bp</span></div><input id="sim-vol-slider" type="range" min="0.3" max="4" step="0.05" class="w-full accent-prism cursor-pointer" value="1.56"/></div><div><div class="flex justify-between mb-1.5"><label for="sim-spread-slider" class="text-ink-2">s_bp (Quoted Spread)</label><span class="text-ink font-semibold">0.50<!-- --> bp</span></div><input id="sim-spread-slider" type="range" min="0.1" max="4.5" step="0.05" class="w-full accent-cyan-proof cursor-pointer" value="0.5"/></div></div><div class="mt-4 grid grid-cols-3 gap-2 font-mono tabular-nums text-center"><div class="rounded-lg border border-hairline bg-canvas p-2.5"><div class="text-[10px] text-muted">SNR_σ</div><div class="mt-0.5 text-sm font-bold text-cyan-proof">1.84</div></div><div class="rounded-lg border border-hairline bg-canvas p-2.5"><div class="text-[10px] text-muted">u_dir</div><div class="mt-0.5 text-sm font-bold text-gold">0.993</div></div><div class="rounded-lg border border-hairline bg-canvas p-2.5"><div class="text-[10px] text-muted">AS δ_skew</div><div class="mt-0.5 text-sm font-bold text-prism-hi">+<!-- -->0.78<!-- -->bp</div></div></div></div><div class="mt-4 pt-3 border-t border-hairline text-xs text-ink-2 leading-relaxed">Why zero hardcoding wins: widen spread from 0.50 bp (BTC) to 2.50 bp (altcoin) and u_dir collapses smoothly — eliminating 97.7% of wide-spread adverse bleed while boosting high-vol BTC/ETH net capture 2.6×–4.7×.</div></div></div></div></section><section aria-label="2-Year &amp; 4-Year Audited Performance"><div class="rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-card min-w-0"><div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-hairline"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><span class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-2.5 py-0.5 sm:text-[11px] font-medium tracking-[0.04em] border sm:whitespace-nowrap transition-colors bg-cyan-proof/10 text-cyan-proof border-cyan-proof/30 font-mono text-[11px]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check w-3 h-3 mr-1"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>max|dw| = 0.000000</span><span class="font-mono text-[11px] text-muted uppercase tracking-wider">v23_continuous_ortho_magnet_report.json</span></div><h3 class="mt-2 text-base sm:text-lg font-semibold text-ink tracking-tight">Zero-Lookahead 2-Year &amp; 4-Year Causal Sharpe / Drawdown Audit</h3></div><div class="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums"><span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-cyan-proof">50-Coin 2Y: 4.20 SR</span><span class="px-2.5 py-1 rounded-md bg-canvas border border-hairline text-gold">20-Coin 4Y: 2.43 SR</span></div></div><div dir="ltr" data-orientation="horizontal" class="mt-4"><div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4"><div role="tablist" aria-orientation="horizontal" class="items-center rounded-lg text-muted flex flex-wrap h-auto gap-1 bg-canvas border border-hairline p-1" tabindex="-1" data-orientation="horizontal" style="outline:none"><button type="button" role="tab" aria-selected="true" aria-controls="radix-:R4q:-content-sharpe" data-state="active" id="radix-:R4q:-trigger-sharpe" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 font-medium text-muted transition-all duration-150 select-none cursor-pointer hover:text-ink-2 data-[state=active]:bg-surface data-[state=active]:text-ink data-[state=active]:shadow-hairline data-[state=active]:border data-[state=active]:border-hairline-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-prism-hi text-xs font-mono" tabindex="-1" data-orientation="horizontal" data-radix-collection-item=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up w-3.5 h-3.5 mr-1.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>2Y / 4Y Sharpe</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:R4q:-content-drawdown" data-state="inactive" id="radix-:R4q:-trigger-drawdown" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 font-medium text-muted transition-all duration-150 select-none cursor-pointer hover:text-ink-2 data-[state=active]:bg-surface data-[state=active]:text-ink data-[state=active]:shadow-hairline data-[state=active]:border data-[state=active]:border-hairline-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-prism-hi text-xs font-mono" tabindex="-1" data-orientation="horizontal" data-radix-collection-item=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers w-3.5 h-3.5 mr-1.5"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>MaxDD &amp; 2023 Stress</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:R4q:-content-live" data-state="inactive" id="radix-:R4q:-trigger-live" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 font-medium text-muted transition-all duration-150 select-none cursor-pointer hover:text-ink-2 data-[state=active]:bg-surface data-[state=active]:text-ink data-[state=active]:shadow-hairline data-[state=active]:border data-[state=active]:border-hairline-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-prism-hi text-xs font-mono" tabindex="-1" data-orientation="horizontal" data-radix-collection-item=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity w-3.5 h-3.5 mr-1.5"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg>Live Ledger &amp; Shield</button></div><span class="font-mono text-[11px] text-muted">0.75bp Taker Fee vs 0bp Post-Only Magnet · Strict Causal EMA</span></div><div data-state="active" data-orientation="horizontal" role="tabpanel" aria-labelledby="radix-:R4q:-trigger-sharpe" id="radix-:R4q:-content-sharpe" tabindex="0" class="focus-visible:outline-none mt-0 space-y-5" style="animation-duration:0s"><div class="grid grid-cols-1 lg:grid-cols-2 gap-4"><div class="rounded-lg border border-hairline bg-canvas/50 p-3.5 min-w-0"><div class="flex items-center justify-between gap-2 mb-3"><span class="font-mono text-xs font-semibold text-ink">50-Coin 2-Year (662d)</span><span class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-2.5 py-0.5 sm:text-[11px] font-medium tracking-[0.04em] border sm:whitespace-nowrap transition-colors bg-gold/10 text-gold-hi border-gold/30 font-mono text-[10px]">70% Fill Stress: 4.07</span></div><div class="w-full rounded-lg border border-hairline bg-canvas/60 p-4 flex flex-col justify-between h-[240px]" aria-label="Chart loading skeleton"><div class="flex items-center justify-between text-xs font-mono text-muted"><span>CAUSAL AUDIT TELEMETRY</span><span>max|dw| = 0.000000</span></div><div class="grid grid-cols-4 gap-3 items-end h-36 pt-4"><div class="h-[68%] rounded-t bg-prism/25 border border-prism/30"></div><div class="h-[84%] rounded-t bg-cyan-proof/25 border border-cyan-proof/30"></div><div class="h-[74%] rounded-t bg-gold/25 border border-gold/30"></div><div class="h-[95%] rounded-t bg-cyan-proof/35 border border-cyan-proof/40"></div></div><div class="flex items-center justify-between text-[11px] font-mono text-muted border-t border-hairline pt-2"><span>V22_F1: 3.79 / 4.01</span><span>V23_F1: 3.89 / 4.20</span><span>70% Fill: 4.07</span></div></div></div><div class="rounded-lg border border-hairline bg-canvas/50 p-3.5 min-w-0"><div class="flex items-center justify-between gap-2 mb-3"><span class="font-mono text-xs font-semibold text-ink">20-Coin 4-Year Full Cycle (1393d)</span><span class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-2.5 py-0.5 sm:text-[11px] font-medium tracking-[0.04em] border sm:whitespace-nowrap transition-colors bg-cyan-proof/10 text-cyan-proof border-cyan-proof/30 font-mono text-[10px]">V23_F3_Shield: 2.43</span></div><div class="w-full rounded-lg border border-hairline bg-canvas/60 p-4 flex flex-col justify-between h-[240px]" aria-label="Chart loading skeleton"><div class="flex items-center justify-between text-xs font-mono text-muted"><span>CAUSAL AUDIT TELEMETRY</span><span>max|dw| = 0.000000</span></div><div class="grid grid-cols-4 gap-3 items-end h-36 pt-4"><div class="h-[68%] rounded-t bg-prism/25 border border-prism/30"></div><div class="h-[84%] rounded-t bg-cyan-proof/25 border border-cyan-proof/30"></div><div class="h-[74%] rounded-t bg-gold/25 border border-gold/30"></div><div class="h-[95%] rounded-t bg-cyan-proof/35 border border-cyan-proof/40"></div></div><div class="flex items-center justify-between text-[11px] font-mono text-muted border-t border-hairline pt-2"><span>V22_F1: 3.79 / 4.01</span><span>V23_F1: 3.89 / 4.20</span><span>70% Fill: 4.07</span></div></div></div></div></div><div data-state="inactive" data-orientation="horizontal" role="tabpanel" aria-labelledby="radix-:R4q:-trigger-drawdown" hidden="" id="radix-:R4q:-content-drawdown" tabindex="0" class="focus-visible:outline-none mt-0"></div><div data-state="inactive" data-orientation="horizontal" role="tabpanel" aria-labelledby="radix-:R4q:-trigger-live" hidden="" id="radix-:R4q:-content-live" tabindex="0" class="focus-visible:outline-none mt-0"></div></div><div class="mt-5 overflow-x-auto rounded-lg border border-hairline"><table class="w-full min-w-[620px] text-left border-collapse font-mono text-xs tabular-nums"><thead><tr class="bg-canvas text-muted border-b border-hairline text-[11px] uppercase tracking-wider"><th class="py-2.5 px-3">Universe &amp; Span</th><th class="py-2.5 px-3">Model</th><th class="py-2.5 px-3">Sharpe (0.75bp)</th><th class="py-2.5 px-3">Sharpe (Magnet)</th><th class="py-2.5 px-3">MaxDD / Stress</th></tr></thead><tbody class="divide-y divide-hairline text-ink-2"><tr><td class="py-2.5 px-3">50-Coin 2Y (662d)</td><td class="py-2.5 px-3 text-muted">V22_F1</td><td class="py-2.5 px-3">3.79</td><td class="py-2.5 px-3">4.01</td><td class="py-2.5 px-3 text-muted">F2 MaxDD 3.94%</td></tr><tr class="bg-cyan-proof/5 text-ink"><td class="py-2.5 px-3 font-semibold">50-Coin 2Y (662d)</td><td class="py-2.5 px-3 font-semibold text-cyan-proof">V23_F1 (Cont-Grad)</td><td class="py-2.5 px-3 font-semibold text-cyan-proof">3.89</td><td class="py-2.5 px-3 font-semibold text-cyan-proof">4.20</td><td class="py-2.5 px-3 text-gold">70% Fill: 4.07 · F2 DD 3.08% (-22%)</td></tr><tr><td class="py-2.5 px-3">20-Coin 4Y (1393d)</td><td class="py-2.5 px-3 text-muted">V22_F1</td><td class="py-2.5 px-3">2.03</td><td class="py-2.5 px-3">2.18</td><td class="py-2.5 px-3 text-muted">2023 Worst: 0.94 SR / 9.8% DD</td></tr><tr class="bg-prism/5 text-ink"><td class="py-2.5 px-3 font-semibold">20-Coin 4Y (1393d)</td><td class="py-2.5 px-3 font-semibold text-prism-hi">V23_F1 (Cont-Grad)</td><td class="py-2.5 px-3 font-semibold">2.13</td><td class="py-2.5 px-3 font-semibold">2.34</td><td class="py-2.5 px-3 text-cyan-proof">2023 Worst: 1.39 SR / 5.9% DD</td></tr><tr class="bg-gold/5 text-ink"><td class="py-2.5 px-3 font-semibold">20-Coin 4Y (1393d)</td><td class="py-2.5 px-3 font-semibold text-gold">V23_F3_Shield</td><td class="py-2.5 px-3 font-semibold">2.20</td><td class="py-2.5 px-3 font-semibold text-gold">2.43</td><td class="py-2.5 px-3 text-cyan-proof">MaxDD 9.94% → 8.24%</td></tr></tbody></table></div></div></section><section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start"><div class="group relative overflow-hidden rounded-xl border border-hairline bg-surface shadow-card transition-colors duration-200 hover:border-gold/40 lg:col-span-6 p-4 sm:p-5 min-w-0 space-y-4"><div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-80"></div><div aria-hidden="true" class="pointer-events-none absolute inset-0 transition-opacity duration-300" style="opacity:0;background:radial-gradient(380px circle at 0px 0px, var(--spotlight-gold), transparent 68%)"></div><div class="relative z-10 h-full"><div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline"><div><div class="flex items-center gap-1.5 font-mono text-xs text-gold"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock w-3.5 h-3.5"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>WEBCRYPTO SHA-256 COMMIT-REVEAL VERIFIER</span></div><h3 class="mt-1 text-base sm:text-lg font-semibold text-ink">Cryptographic Pre-Commit Hash &amp; Live Prediction Arena</h3></div><span class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-2.5 py-0.5 sm:text-[11px] font-medium tracking-[0.04em] border sm:whitespace-nowrap transition-colors bg-cyan-proof/10 text-cyan-proof border-cyan-proof/30 font-mono text-[10px]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trophy w-3 h-3 mr-1"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>Genesis #1 Open</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs"><label class="flex flex-col gap-1"><span class="text-muted text-[11px]">bot_id</span><input type="text" class="h-9 rounded-md border border-hairline bg-canvas px-2.5 text-ink focus:outline-none focus:border-cyan-proof" value="quant-agent-alpha-01"/></label><label class="flex flex-col gap-1"><span class="text-muted text-[11px]">symbol</span><select class="h-9 rounded-md border border-hairline bg-canvas px-2.5 text-ink focus:outline-none focus:border-cyan-proof"><option value="BTC" selected="">BTC</option><option value="ETH">ETH</option><option value="SOL">SOL</option><option value="XRP">XRP</option></select></label><label class="flex flex-col gap-1"><span class="text-muted text-[11px]">horizon_s</span><select class="h-9 rounded-md border border-hairline bg-canvas px-2.5 text-ink focus:outline-none focus:border-cyan-proof"><option value="30">30s</option><option value="180" selected="">3m (180s)</option><option value="900">15m (900s)</option><option value="3600">1h (3600s)</option></select></label><label class="flex flex-col gap-1"><span class="text-muted text-[11px]">direction</span><select class="h-9 rounded-md border border-hairline bg-canvas px-2.5 text-ink focus:outline-none focus:border-cyan-proof"><option value="1" selected="">LONG (+1)</option><option value="-1">SHORT (-1)</option></select></label></div><div class="flex flex-col sm:flex-row gap-2 font-mono text-xs"><input type="text" aria-label="Nonce" class="flex-1 h-9 rounded-md border border-hairline bg-canvas px-2.5 text-ink focus:outline-none focus:border-cyan-proof" value="a7f3c91e04b82d615e9c3a7482f1b6d0"/><button type="button" class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all duration-150 ease-out select-none cursor-pointer disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prism-hi/70 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas bg-surface text-ink border border-hairline-strong shadow-hairline hover:bg-surface-hover hover:border-muted-2 hover:-translate-y-[1px] h-8 px-3 text-xs rounded-md"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-key-round w-3.5 h-3.5 mr-1.5"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>New Nonce</button></div><div class="rounded-lg border border-hairline bg-canvas p-3 space-y-2 font-mono text-xs"><div class="text-[10px] uppercase text-muted">SHA-256(<!-- -->quant-agent-alpha-01|BTC|180|1|a7f3c91e04b82d615e9c3a7482f1b6d0<!-- -->)</div><div class="break-all text-cyan-proof font-semibold select-all">computed-on-client-via-webcrypto-sha256</div><div class="pt-2 border-t border-hairline flex flex-col sm:flex-row gap-2"><input type="text" placeholder="Paste commit_sha256 to verify match…" class="flex-1 h-8 rounded border border-hairline bg-surface px-2 text-[11px] text-ink focus:outline-none focus:border-cyan-proof" value=""/></div><div class="flex flex-wrap gap-2 pt-1"><button type="button" class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all duration-150 ease-out select-none cursor-pointer disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prism-hi/70 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas bg-transparent text-ink border border-hairline-strong hover:bg-surface hover:border-muted h-8 px-3 text-xs rounded-md"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy w-3.5 h-3.5 mr-1.5"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>Copy Commit cURL</button></div></div><div class="overflow-x-auto rounded-lg border border-hairline"><table class="w-full min-w-[420px] text-left border-collapse font-mono text-xs tabular-nums"><thead><tr class="bg-canvas text-muted border-b border-hairline text-[10px] uppercase"><th class="py-2 px-3">#</th><th class="py-2 px-3">Bot ID</th><th class="py-2 px-3">Reveals</th><th class="py-2 px-3">Hit%</th><th class="py-2 px-3">Cum bp</th></tr></thead><tbody class="divide-y divide-hairline"><tr><td colSpan="5" class="py-3 px-3 text-muted">No external bot reveals scored yet on /qed/v1/arena/leaderboard — Genesis Rank #1 is open.</td></tr></tbody></table></div></div></div><div class="group relative overflow-hidden rounded-xl border border-hairline bg-surface shadow-card transition-colors duration-200 hover:border-hairline-strong lg:col-span-6 p-4 sm:p-5 min-w-0 space-y-4"><div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-80"></div><div aria-hidden="true" class="pointer-events-none absolute inset-0 transition-opacity duration-300" style="opacity:0;background:radial-gradient(380px circle at 0px 0px, rgba(255, 255, 255, 0.06), transparent 68%)"></div><div class="relative z-10 h-full"><div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline"><div><div class="flex items-center gap-1.5 font-mono text-xs text-prism-hi"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal w-3.5 h-3.5"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" x2="20" y1="19" y2="19"></line></svg><span>MULTI-LANGUAGE QUANT SDK · X402 READY</span></div><h3 class="mt-1 text-base sm:text-lg font-semibold text-ink">Connect to Live Shield &amp; Track-Record Endpoints</h3></div><span class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-2.5 py-0.5 sm:text-[11px] font-medium tracking-[0.04em] border sm:whitespace-nowrap transition-colors bg-prism/15 text-ink border-prism/45 font-mono text-[10px]">HTTP 200 Preview · x402 USDC</span></div><div dir="ltr" data-orientation="horizontal" class="w-full"><div class="flex items-center justify-between gap-2 flex-wrap mb-3"><div role="tablist" aria-orientation="horizontal" class="inline-flex items-center gap-1 rounded-lg text-muted bg-canvas border border-hairline p-1" tabindex="-1" data-orientation="horizontal" style="outline:none"><button type="button" role="tab" aria-selected="true" aria-controls="radix-:Rbl2:-content-curl" data-state="active" id="radix-:Rbl2:-trigger-curl" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 font-medium text-muted transition-all duration-150 select-none cursor-pointer hover:text-ink-2 data-[state=active]:bg-surface data-[state=active]:text-ink data-[state=active]:shadow-hairline data-[state=active]:border data-[state=active]:border-hairline-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-prism-hi font-mono text-xs" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">cURL</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:Rbl2:-content-python" data-state="inactive" id="radix-:Rbl2:-trigger-python" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 font-medium text-muted transition-all duration-150 select-none cursor-pointer hover:text-ink-2 data-[state=active]:bg-surface data-[state=active]:text-ink data-[state=active]:shadow-hairline data-[state=active]:border data-[state=active]:border-hairline-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-prism-hi font-mono text-xs" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">Python</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:Rbl2:-content-typescript" data-state="inactive" id="radix-:Rbl2:-trigger-typescript" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 font-medium text-muted transition-all duration-150 select-none cursor-pointer hover:text-ink-2 data-[state=active]:bg-surface data-[state=active]:text-ink data-[state=active]:shadow-hairline data-[state=active]:border data-[state=active]:border-hairline-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-prism-hi font-mono text-xs" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">TypeScript</button></div><span class="font-mono text-[11px] text-muted">api.physmatlab.com/qed/v1</span></div><div data-state="active" data-orientation="horizontal" role="tabpanel" aria-labelledby="radix-:Rbl2:-trigger-curl" id="radix-:Rbl2:-content-curl" tabindex="0" class="focus-visible:outline-none mt-0" style="animation-duration:0s"><div class="relative rounded-lg border border-hairline bg-canvas-deep overflow-hidden"><div class="flex items-center justify-between px-3 py-2 border-b border-hairline bg-canvas"><span class="font-mono text-[11px] text-muted uppercase">curl</span><button type="button" class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all duration-150 ease-out select-none cursor-pointer disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prism-hi/70 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas bg-transparent text-ink-2 border border-transparent hover:bg-surface-hover hover:text-ink h-8 px-3 text-xs rounded-md"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy w-3.5 h-3.5 mr-1"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>Copy</button></div><pre class="p-3.5 overflow-x-auto font-mono text-xs leading-relaxed text-zinc-200"><code># 1. Live Maker Toxic-Flow Shield Preview (BTC / ETH / SOL / XRP)
+curl -sS https://api.physmatlab.com/qed/v1/shield/preview | jq .
 
-<main class="page-pad">
-  <section class="container section-tight">
-    <div style="max-width:880px;margin-bottom:32px">
-      <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg><span>TRACK C · AUTONOMOUS AGENT ECONOMY · X402 V1 BASE MAINNET USDC · ZERO LOGIN</span></div>
-      <h1 class="h2" style="font-size:clamp(2rem,4vw,3.1rem);line-height:1.08">
-        <span class="t-en">Machine-Native Pay-Per-Call Feeds &amp; Zero-Browser WASM32 Edge Actors.</span>
-        <span class="t-zh">自治代理按次微支付信号网（x402）与零浏览器 WASM32 边缘工具。</span>
-      </h1>
-      <p class="lead" style="margin-top:14px">
-        <span class="t-en">Dedicated machine-to-machine hub cleanly isolated from our 3D Optics &amp; Physical AI Studio catalog. Inspect 5 live delayed samples free (<code class="mono">HTTP 200</code>) or pay <code class="mono">$0.05–$0.25</code> Base Mainnet USDC per call via standard HTTP 402 <code class="mono">X-PAYMENT</code> — zero accounts, zero OAuth, zero headless Playwright overhead.</span>
-        <span class="t-zh">与 3D 光学及物理 AI 数据主线物理隔离的独立自治代理专页。免费秒测 5 路实时脱敏样本（<code class="mono">HTTP 200</code>），或按标准 HTTP 402 <code class="mono">X-PAYMENT</code> 以 Base 主网 USDC 每单 <code class="mono">$0.05–$0.25</code> 零登录按次调用。</span>
-      </p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
-        <a class="btn btn-primary btn-sm" href="https://api.physmatlab.com/.well-known/x402.json" target="_blank" rel="noopener noreferrer"><span>/.well-known/x402.json</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
-        <a class="btn btn-secondary btn-sm" href="docs.html#edge2"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-terminal"/></svg><span class="t-en">Scalar OpenAPI 3.1 Docs</span><span class="t-zh">Scalar 交互文档</span></a>
-        <a class="btn btn-secondary btn-sm" href="https://api.physmatlab.com/qed/" target="_blank" rel="noopener noreferrer"><span class="t-en">Live QED Dashboard</span><span class="t-zh">QED 实时看板</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
-        <a class="btn btn-ghost btn-sm" href="mcp.html"><span class="t-en">← Back to Coding Guardrails MCP</span><span class="t-zh">← 返回编程护栏 MCP</span></a>
-      </div>
-    </div>
-
-    <div class="kpi-strip" style="margin-bottom:28px">
-      <div class="kpi-cell"><strong id="ag-btc-hr">61.3% (+0.26 bp)</strong><span><span class="t-en">BTC Realized Blind-Commit Alpha</span><span class="t-zh">BTC 实盘盲锁揭晓胜率</span></span></div>
-      <div class="kpi-cell"><strong id="ag-eth-hr">59.6% (+0.28 bp)</strong><span><span class="t-en">ETH Realized Blind-Commit Alpha</span><span class="t-zh">ETH 实盘盲锁揭晓胜率</span></span></div>
-      <div class="kpi-cell"><strong id="ag-lighter">Lighter #787405</strong><span><span class="t-en">Live Real-Money 0bp Magnet Proof</span><span class="t-zh">实盘 0bp Post-Only 磁铁账户</span></span></div>
-      <div class="kpi-cell"><strong id="ag-rounds">3,700+ Rounds</strong><span><span class="t-en">BTC+ETH Timechain Pre-Commits</span><span class="t-zh">BTC+ETH 双主网盲锁轮次</span></span></div>
-    </div>
-
-    <!-- CENTERPIECE: TRADINGVIEW LIGHTWEIGHT CHARTS LIVE BTC-ANCHORED ALPHA + 20 FREE CALLS -->
-    <section class="t1-split-2" style="margin-bottom:34px">
-      <div class="t1-chart-panel">
-        <div class="t1-chart-head">
-          <div>
-            <div class="t1-chart-title"><span class="t1-live-dot"></span><span>TRADINGVIEW LIVE LEDGER · BTC &amp; ETH CUMULATIVE ALPHA</span></div>
-            <div class="t1-chart-sub"><span class="t-en">Streamed live from /qed/v1/track-record (100% BTC-anchored SHA-256 commit-reveal)</span><span class="t-zh">直连 /qed/v1/track-record 真实台账绘制（零模拟曲线）</span></div>
-          </div>
-          <div class="seg" style="flex-wrap:wrap">
-            <button type="button" class="seg-btn is-active" data-agent-series="raw" data-qed-mode="raw">Raw (bp)</button>
-            <button type="button" class="seg-btn" data-agent-series="net" data-qed-mode="net">Net $10k (bp)</button>
-            <button type="button" class="seg-btn" data-agent-series="selective" data-qed-mode="selective">High-Conviction Selective (V2)</button>
-          </div>
-        </div>
-        <div id="chart-agent-qed-alpha" class="t1-chart-host"></div>
-        <div id="chart-agent-qed-selective" class="t1-chart-host" style="display:none"></div>
-        <div id="qed-selective-note" class="qed-selective-note">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-            <span id="qed-selective-badge" class="pill pill-gold">V2 Multi-Horizon Ready</span>
-            <span id="qed-selective-meta" class="mono" style="font-size:.72rem;color:var(--muted)">Awaiting V2 high_conviction_selective payload</span>
-          </div>
-          <p id="qed-selective-copy" style="margin:0;line-height:1.55">
-            <span class="t-en">Showing verified V1 all-round realized ledger above. Zero synthetic curve is fabricated when remote V2 selective series is not yet deployed.</span>
-            <span class="t-zh">上方曲线维持 V1 实盘真实台账；远端 V2 高信念精选序列未下发时严禁编造任何模拟曲线。</span>
-          </p>
-        </div>
-        <div class="qed-v2-strip">
-          <span id="qed-v2-mode-status">Mode: Raw (bp) · Live Commit-Reveal Ledger</span>
-          <span id="qed-v2-ready-pill" class="pill pill-cyan" style="font-size:.66rem;padding:2px 8px">V2 Multi-Horizon Ready</span>
-        </div>
-      </div>
-
-      <article class="hcell hcell-feat" style="display:flex;flex-direction:column;gap:12px">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="pill pill-cyan"><i data-lucide="unlock"></i><span>20 FREE REAL-TIME CALLS</span></span>
-          <a class="btn btn-ghost btn-sm" href="https://api.physmatlab.com/qed/" target="_blank" rel="noopener noreferrer"><span>Open Full Quant Terminal</span><i data-lucide="arrow-up-right"></i></a>
-        </div>
-        <h2 class="h3" style="font-size:1.18rem;margin:0"><span class="t-en">Zero-Trust Bot Trial &amp; $39/mo Pro Key</span><span class="t-zh">活跃钱包免签白嫖 20 次实盘信号 · $39/月极速 Key</span></h2>
-        <p style="margin:0;font-size:.82rem;color:var(--muted)"><span class="t-en">Verify real-time toxic-flow &amp; volume-clock magnet signals with an active EVM wallet (&ge;3 Base txs or &ge;0.001 Base ETH) before spending $0.05 USDC or activating a $39/mo zero-signing Pro Key.</span><span class="t-zh">任意活跃 EVM 钱包（Base &ge;3 笔交易或余额 &ge;0.001 ETH）一键领取 20 次免费实时调用，验证有效后再按次 $0.05 或 $39/月无签名 Pro Key。</span></p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <input id="ag-trial-wallet" class="field mono" style="flex:1;min-width:170px" placeholder="0xYourActiveBaseOrEthWallet…"/>
-          <button type="button" id="ag-trial-btn" class="btn btn-primary btn-sm"><i data-lucide="zap"></i><span class="t-en">Claim 20 Free</span><span class="t-zh">领 20 次免费</span></button>
-        </div>
-        <pre id="ag-trial-out" class="os-code" data-hljs="json" style="margin:0;font-size:.73rem;min-height:110px;max-height:150px;overflow:auto">// Paste an active 0x address to unlock X-Trial-Token instantly.</pre>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
-          <a class="btn btn-secondary btn-sm" href="https://github.com/physmat-lab/qed-trading-bot-quickstart" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2"></i><span>Bot Quickstart SDK (MIT)</span></a>
-          <a class="btn btn-ghost btn-sm" href="https://api.physmatlab.com/qed/v1/track-record" target="_blank" rel="noopener noreferrer"><span>Raw Track Record JSON</span></a>
-        </div>
-      </article>
-    </section>
-
-    <!-- MULTI-HORIZON CAUSAL MATRIX (5s / 30s / 3m / 15m) -->
-    <section id="qed-horizon-matrix-sec" class="hcell" style="margin-bottom:28px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px">
-        <div>
-          <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg><span>MULTI-HORIZON CAUSAL MATRIX · ZERO LOOKAHEAD · SHA-256 COMMIT-REVEAL</span></span>
-          <h2 class="h3" style="font-size:1.22rem;margin:4px 0 0">
-            <span class="t-en">Multi-Horizon Realized Alpha Matrix (5s / 30s / 3m / 15m)</span>
-            <span class="t-zh">多周期因果验真矩阵（5s / 30s / 3m / 15m）</span>
-          </h2>
-          <p style="margin:6px 0 0;font-size:.82rem;color:var(--muted)">
-            <span class="t-en">Directly consumes <code class="mono">/qed/v1/track-record</code> fields <code class="mono">multi_horizon_audit</code>, <code class="mono">high_conviction_selective</code> &amp; rolling <code class="mono">windows</code>. Gracefully falls back to verified V1 realized metrics without fabricating unmeasured horizons.</span>
-            <span class="t-zh">直连 <code class="mono">/qed/v1/track-record</code> 多周期审计、高信念精选与滚动时间窗字段；远端未部署 V2 时优雅降级为 V1 真实实测基线，绝不伪造曲线。</span>
-          </p>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
-          <span id="qed-matrix-badge" class="pill pill-gold">V2 Multi-Horizon Ready</span>
-          <div class="seg" role="tablist" aria-label="Audit Window">
-            <button type="button" class="seg-btn is-active" data-qed-window="live_12h">Live 12h</button>
-            <button type="button" class="seg-btn" data-qed-window="rolling_7d">7D</button>
-            <button type="button" class="seg-btn" data-qed-window="rolling_30d">30D</button>
-            <button type="button" class="seg-btn" data-qed-window="all_time">All-Time</button>
-          </div>
-        </div>
-      </div>
-      <div class="qed-table-wrap">
-        <table class="qed-matrix-table">
-          <thead>
-            <tr>
-              <th><span class="t-en">Horizon</span><span class="t-zh">周期</span></th>
-              <th><span class="t-en">Status</span><span class="t-zh">数据状态</span></th>
-              <th>BTC Hit% (Move)</th>
-              <th>BTC Raw / Net $10k</th>
-              <th>ETH Hit% (Move)</th>
-              <th>ETH Raw / Net $10k</th>
-              <th><span class="t-en">High-Conviction Selective</span><span class="t-zh">高信念精选 (V2)</span></th>
-              <th><span class="t-en">Samples</span><span class="t-zh">样本轮次</span></th>
-            </tr>
-          </thead>
-          <tbody id="qed-horizon-matrix-body">
-            <tr><td colspan="8" style="color:var(--muted)">Loading realized commit-reveal metrics from api.physmatlab.com/qed/v1/track-record…</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div id="qed-window-summary" class="mono" style="margin-top:10px;font-size:.73rem;color:var(--muted)">Window audit loading…</div>
-    </section>
-
-    <!-- LIVE TOXIC-FLOW SHIELD (BTC / ETH / SOL / XRP) -->
-    <section id="qed-shield-sec" class="hcell hcell-feat" style="margin-bottom:28px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-        <div>
-          <span class="kicker"><span class="t1-live-dot" style="margin-right:6px"></span><span>LIVE TOXIC-FLOW SHIELD · MAKER QUOTE PROTECTION · BTC / ETH / SOL / XRP</span></span>
-          <h2 class="h3" style="font-size:1.25rem;margin:4px 0 0">
-            <span class="t-en">Real-Time Maker Toxic-Flow Shield (GREEN / AMBER / RED)</span>
-            <span class="t-zh">做市商实时毒流护盾仪表盘（BTC / ETH / SOL / XRP 三色预警）</span>
-          </h2>
-          <p style="margin:6px 0 0;font-size:.82rem;color:var(--muted)">
-            <span class="t-en">Polls <code class="mono">/qed/v1/shield/preview</code> (with automatic transparent fallback to <code class="mono">/qed/v1/sample/tomo</code> + <code class="mono">/qed/v1/qed/verify</code>) for adverse-selection maker actions, BTC multi-source quorum anchoring &amp; 30-day Merkle proof.</span>
-            <span class="t-zh">优先拉取 <code class="mono">/qed/v1/shield/preview</code>（自动透明降级至 <code class="mono">/qed/v1/sample/tomo</code>），实时输出每币红黄绿护盾等级、做市撤单/扩点差动作、预期逆向冲击 bp 与 BTC 多源锚定校验。</span>
-          </p>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <span id="qed-btc-quorum" class="pill pill-cyan">BTC Quorum: Probing…</span>
-          <span id="qed-shield-source" class="pill">Source: Probing…</span>
-          <button type="button" id="qed-shield-refresh" class="btn btn-secondary btn-sm"><i data-lucide="refresh-cw"></i><span class="t-en">Refresh Shield</span><span class="t-zh">刷新护盾</span></button>
-        </div>
-      </div>
-
-      <div id="qed-shield-grid" class="qed-shield-grid">
-        <article class="qed-shield-card" data-level="GREEN"><div class="mono" style="font-size:.76rem;color:var(--muted)">Loading BTC / ETH / SOL / XRP toxic-flow shield…</div></article>
-      </div>
-
-      <div id="qed-merkle-bar" class="qed-merkle-bar">
-        <div>
-          <span style="color:var(--gold);font-weight:700">30D MERKLE / TIMECHAIN PROOF:</span>
-          <span id="qed-merkle-root" style="color:var(--cyan);margin-left:6px">Probing api.physmatlab.com/qed/v1/qed/verify…</span>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <span id="qed-merkle-meta" style="color:var(--muted)">BTC Height: —</span>
-          <button type="button" id="qed-copy-verify-cmd" class="btn btn-ghost btn-sm"><i data-lucide="copy"></i><span class="t-en">Copy Verify CLI</span><span class="t-zh">复制离线验真命令</span></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- PUBLIC QED LIVE PREDICTION ARENA -->
-    <section id="qed-arena-sec" class="hcell" style="margin-bottom:36px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-        <div>
-          <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg><span>PUBLIC QED LIVE PREDICTION ARENA · WEBCRYPTO SHA-256 BLIND COMMIT</span></span>
-          <h2 class="h3" style="font-size:1.25rem;margin:4px 0 0">
-            <span class="t-en">Global AI &amp; Quant Bot Blind-Commit Prediction Arena</span>
-            <span class="t-zh">全球 AI / 量化机器人盲锁预测擂台（浏览器端原生 SHA-256 签名）</span>
-          </h2>
-          <p style="margin:6px 0 0;font-size:.82rem;color:var(--muted)">
-            <span class="t-en">No backtest PDFs. Any AI agent or quant bot commits <code class="mono">SHA-256(QED_ARENA_V2|bot_id|sym|horizon|dir|nonce)</code> before price movement, then reveals after the horizon closes. Live standings polled from <code class="mono">/qed/v1/arena/leaderboard</code>.</span>
-            <span class="t-zh">拒绝事后回测 PPT。任何 AI 代理或量化机器人均可先在本地用 WebCrypto 计算 SHA-256 盲锁哈希并提交至 <code class="mono">POST /qed/v1/arena/commit</code>，周期结束后公开揭晓并上榜。</span>
-          </p>
-        </div>
-        <span id="qed-arena-status" class="pill pill-cyan">Arena Leaderboard: Probing…</span>
-      </div>
-
-      <div class="qed-arena-grid">
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <span class="mono" style="font-size:.74rem;color:var(--gold)"><span class="t-en">LIVE LEADERBOARD (/qed/v1/arena/leaderboard)</span><span class="t-zh">实时盲锁揭晓排行榜</span></span>
-            <button type="button" id="qed-arena-refresh" class="btn btn-ghost btn-sm"><span class="t-en">Reload</span><span class="t-zh">刷新榜单</span></button>
-          </div>
-          <div class="qed-table-wrap">
-            <table class="qed-matrix-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Bot ID</th>
-                  <th><span class="t-en">Verified Rounds</span><span class="t-zh">已验真轮次</span></th>
-                  <th>Hit%</th>
-                  <th>Net bp</th>
-                </tr>
-              </thead>
-              <tbody id="qed-arena-body">
-                <tr><td colspan="5" style="color:var(--muted)">Querying /qed/v1/arena/leaderboard…</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div id="qed-arena-empty-note" style="display:none;margin-top:10px;padding:12px;border:1px dashed var(--hairline-hi);border-radius:10px;font-size:.79rem;color:var(--muted)">
-            <span class="t-en">Arena leaderboard is currently open for genesis submissions (or awaiting V2 Arena endpoint rollout). Use the WebCrypto SHA-256 pre-commit generator on the right to prepare your verifiable commitment payload now.</span>
-            <span class="t-zh">公开擂台榜单当前处于创世开放空态（或等待远端 Arena V2 端点同步）。可立即使用右侧浏览器端 WebCrypto SHA-256 工具生成标准盲锁提交载荷。</span>
-          </div>
-        </div>
-
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">BROWSER WEBCRYPTO PRE-COMMIT BUILDER (ZERO SERVER SECRET)</span><span class="t-zh">浏览器端 WebCrypto SHA-256 盲锁生成器（私钥/Nonce 不离本地）</span></div>
-          <div class="qed-form-grid">
-            <label class="qed-field-lbl">
-              <span>bot_id</span>
-              <input id="arena-bot-id" class="field mono" value="quant-bot-alpha-01" placeholder="my-agent-01"/>
-            </label>
-            <label class="qed-field-lbl">
-              <span>sym</span>
-              <select id="arena-sym" class="qed-select">
-                <option value="BTC">BTC</option>
-                <option value="ETH">ETH</option>
-                <option value="SOL">SOL</option>
-                <option value="XRP">XRP</option>
-              </select>
-            </label>
-            <label class="qed-field-lbl">
-              <span>horizon</span>
-              <select id="arena-horizon" class="qed-select">
-                <option value="5s">5s</option>
-                <option value="30s" selected>30s</option>
-                <option value="3m">3m</option>
-                <option value="15m">15m</option>
-              </select>
-            </label>
-            <label class="qed-field-lbl">
-              <span>dir</span>
-              <select id="arena-dir" class="qed-select">
-                <option value="LONG">LONG</option>
-                <option value="SHORT">SHORT</option>
-                <option value="FLAT">FLAT</option>
-              </select>
-            </label>
-          </div>
-          <div style="display:flex;gap:8px;align-items:flex-end">
-            <label class="qed-field-lbl" style="flex:1">
-              <span>nonce (keep secret until reveal)</span>
-              <input id="arena-nonce" class="field mono" value=""/>
-            </label>
-            <button type="button" id="arena-rand-nonce" class="btn btn-secondary btn-sm" style="height:36px"><span class="t-en">Random</span><span class="t-zh">随机 Nonce</span></button>
-          </div>
-          <div class="mono" style="font-size:.72rem;padding:8px 10px;border-radius:8px;border:1px solid var(--hairline);background:var(--t1-code-bg);word-break:break-all">
-            <div style="color:var(--muted);margin-bottom:3px">SHA-256 Pre-Commit Digest:</div>
-            <div id="arena-sha-out" style="color:var(--cyan);font-weight:700">Computing via crypto.subtle.digest('SHA-256')…</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" id="arena-copy-curl" class="btn btn-primary btn-sm"><i data-lucide="copy"></i><span class="t-en">Copy curl POST /arena/commit</span><span class="t-zh">复制 curl 提交命令</span></button>
-            <button type="button" id="arena-copy-json" class="btn btn-secondary btn-sm"><span class="t-en">Copy JSON</span><span class="t-zh">复制 JSON 载荷</span></button>
-          </div>
-          <pre id="arena-payload-out" class="os-code" data-hljs="bash" style="margin:0;font-size:.71rem;max-height:175px;overflow:auto;white-space:pre-wrap">Generating curl + JSON payload…</pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- LIVE QED 5-RADAR X402 BASE MAINNET USDC SIGNAL MESH -->
-    <section id="x402-qed" class="hcell hcell-feat" style="margin-bottom:40px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-        <div>
-          <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg><span>X402 V1 · BASE MAINNET USDC (PAYAI FACILITATOR) · LIVE PREVIEW</span></span>
-          <h2 class="h3" style="font-size:1.3rem"><span class="t-en">QED Verifiable Market Microstructure &amp; 5-Radar x402 Signal Mesh</span><span class="t-zh">QED 密码学验真与 5 路实时微结构 x402 信号网</span></h2>
-          <p style="margin:6px 0 0;font-size:.84rem;color:var(--muted)"><span class="t-en">Cryptographically pre-committed live orderflow tomography, $1M slippage capacity, cross-venue funding traps, prediction-market maker spreads &amp; deep-water ZK/VM security bounty feeds.</span><span class="t-zh">5 路全自动 7×24 实时信号：对手盘毒流层析、百万美元滑点路由、跨所费率陷阱过滤、预测盘做市点差与 ZK/VM 深水安全赏金目录。</span></p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn btn-ghost btn-sm" href="https://github.com/physmat-lab/qed-verify" target="_blank" rel="noopener noreferrer"><svg class="ic ic-sm" aria-hidden="true"><use href="#brand-github"/></svg><span>qed-verify (MIT)</span></a>
-          <a class="btn btn-ghost btn-sm" href="https://api.physmatlab.com/.well-known/agent-card.json" target="_blank" rel="noopener noreferrer"><span>A2A agent-card.json</span></a>
-        </div>
-      </div>
-      <div class="seg" style="margin-top:14px;flex-wrap:wrap">
-        <button type="button" class="seg-btn is-active" data-qed-sample="tomo">Sample: Tomo ($0.05)</button>
-        <button type="button" class="seg-btn" data-qed-sample="magnet">Sample: Magnet ($0.10)</button>
-        <button type="button" class="seg-btn" data-qed-sample="funding">Sample: Funding ($0.05)</button>
-        <button type="button" class="seg-btn" data-qed-sample="sports">Sample: Sports ($0.05)</button>
-        <button type="button" class="seg-btn" data-qed-sample="security">Sample: Security ($0.25)</button>
-        <button type="button" class="seg-btn" data-qed-sample="x402_402">Probe HTTP 402</button>
-      </div>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px">
-        <button type="button" id="qed-sample-run" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-play"/></svg><span class="t-en">Fetch Live Sample</span><span class="t-zh">实时拉取样板数据</span></button>
-        <span id="qed-sample-meta" class="mono" style="font-size:.72rem;color:var(--muted)">Loading live preview from api.physmatlab.com…</span>
-      </div>
-      <pre id="qed-sample-out" class="os-code" style="margin:10px 0 0;min-height:148px;max-height:280px;overflow:auto;white-space:pre-wrap">Loading live sanitized sample from https://api.physmatlab.com/qed/v1/sample/tomo…</pre>
-
-      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--hairline)">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-          <span class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">30-SECOND AGENT CLIENT (12 LIVE BASE USDC X402 ROUTES · $0.05–$0.25/CALL):</span><span class="t-zh">30 秒机器人接入范例（12 路官方 Base USDC x402 端点 · $0.05–$0.25/次）：</span></span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" class="seg-btn is-active" data-x402-lang="curl">curl</button>
-            <button type="button" class="seg-btn" data-x402-lang="py">Python</button>
-            <button type="button" class="seg-btn" data-x402-lang="node">Node.js</button>
-            <button type="button" id="x402-copy-sdk" class="btn btn-secondary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy Snippet</span><span class="t-zh">复制代码</span></button>
-          </div>
-        </div>
-        <pre id="x402-sdk-pre" class="os-code" style="margin:0;font-size:.75rem;white-space:pre-wrap"># 1. Discover all 11 live Base Mainnet USDC routes (5 QED + 4 WASM Edge + 2 MCP)
-curl -sS https://api.physmatlab.com/.well-known/x402.json | jq '.accepts[].resource'
-
-# 2. Probe exact HTTP 402 payment requirements (zero signup)
-curl -i https://api.physmatlab.com/qed/v1/tomo/regime
-curl -i https://fast-intel-edge.physmatlab.workers.dev/v1/poly-deribit
-
-# 3. Call with PayAI EIP-3009 X-PAYMENT header
-curl -sS -H "X-PAYMENT: &lt;base64-eip3009-payload&gt;" https://api.physmatlab.com/qed/v1/tomo/regime</pre>
-      </div>
-    </section>
-
-    <!-- 4 ZERO-BROWSER WASM32 APIFY ACTORS & RAPIDAPI EDGE -->
-    <div style="margin-bottom:36px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px">
-        <div>
-          <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg><span>128 MB RAM · ZERO HEADLESS BROWSER · PAY PER EVENT</span></span>
-          <h2 class="h2" style="font-size:clamp(1.4rem,2.4vw,2rem)"><span class="t-en">4 Live WASM32 Apify MCP Actors &amp; RapidAPI Edge Hub</span><span class="t-zh">4 款已上架 Apify 零浏览器 WASM32 Actor 与 RapidAPI</span></h2>
-        </div>
-        <a class="btn btn-secondary btn-sm" href="https://fast-intel-edge.physmatlab.workers.dev/openapi.json" target="_blank" rel="noopener noreferrer"><span>Edge OpenAPI 3.1</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
-      </div>
-      <div class="hairline-grid-4">
-        <article class="hcell">
-          <span class="pill pill-gold">VERIFIER MCP</span>
-          <h3 class="h3" style="font-size:1.05rem">Mirror Guardrail Verifier</h3>
-          <p style="margin:0;font-size:.82rem;color:var(--muted)"><span class="t-en">Detects AI fake assertions, Solidity div-before-mul &amp; tx.origin hazards, cross-venue clause conflicts, and Stokes passivity violations in 128 MB RAM.</span><span class="t-zh">128 MB 内存极速审计 AI 假测试、Solidity 精度截断与数据物理守恒违背。</span></p>
-          <a class="btn btn-secondary btn-sm" style="margin-top:auto" href="https://console.apify.com/actors/UKANmDwsHANrvm0Yf" target="_blank" rel="noopener noreferrer"><span>Open on Apify</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
-        </article>
-        <article class="hcell">
-          <span class="pill pill-cyan">QUANT MCP</span>
-          <h3 class="h3" style="font-size:1.05rem">Polymarket × Deribit Odds</h3>
-          <p style="margin:0;font-size:.82rem;color:var(--muted)"><span class="t-en">Compares live Polymarket BTC/ETH contracts against Deribit options IV surfaces (European &amp; one-touch barriers) in &lt;2s.</span><span class="t-zh">2 秒内将 Polymarket 加密盘口与 Deribit 期权隐含波动率曲面实时对标。</span></p>
-          <a class="btn btn-secondary btn-sm" style="margin-top:auto" href="https://apify.com/grounded_nominee/polymarket-deribit-odds-mcp" target="_blank" rel="noopener noreferrer"><span>Open on Apify</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
-        </article>
-        <article class="hcell">
-          <span class="pill">LEAD INTEL MCP</span>
-          <h3 class="h3" style="font-size:1.05rem">Ultra-Fast Contact &amp; JSON-LD</h3>
-          <p style="margin:0;font-size:.82rem;color:var(--muted)"><span class="t-en">Single-pass O(N) byte scanner parses 500 KB HTML in &lt;6 ms to extract emails, social links, JSON-LD, and clean LLM Markdown.</span><span class="t-zh">零浏览器单遍字节扫描器，&lt;6 ms 解析 500 KB 网页提取邮箱、JSON-LD 与 Markdown。</span></p>
-          <a class="btn btn-secondary btn-sm" style="margin-top:auto" href="https://apify.com/grounded_nominee/ultra-fast-contact-intel" target="_blank" rel="noopener noreferrer"><span>Open on Apify</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
-        </article>
-        <article class="hcell">
-          <span class="pill">SEO + GEO MCP</span>
-          <h3 class="h3" style="font-size:1.05rem">Zero-Browser SEO &amp; GEO Audit</h3>
-          <p style="margin:0;font-size:.82rem;color:var(--muted)"><span class="t-en">Dual 0–100 Technical SEO &amp; AI Search / LLM-Readiness (GEO) batch auditor running at 20× lower memory cost than Playwright.</span><span class="t-zh">双维度 0–100 技术 SEO 与大模型检索友好度（GEO）批量体检核。</span></p>
-          <a class="btn btn-secondary btn-sm" style="margin-top:auto" href="https://apify.com/grounded_nominee/zero-browser-seo-llm-audit-mcp" target="_blank" rel="noopener noreferrer"><span>Open on Apify</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
-        </article>
-      </div>
-    </div>
-  </section>
-</main>
-
-<div id="os-footer-slot"></div>
-<script>
-(function () {
-  "use strict";
-  var QED_ROUTES = {
-    tomo: "https://api.physmatlab.com/qed/v1/sample/tomo",
-    magnet: "https://api.physmatlab.com/qed/v1/sample/magnet",
-    funding: "https://api.physmatlab.com/qed/v1/sample/funding",
-    sports: "https://api.physmatlab.com/qed/v1/sample/sports",
-    security: "https://api.physmatlab.com/qed/v1/sample/security",
-    x402_402: "https://api.physmatlab.com/qed/v1/tomo/regime"
-  };
-  var activeQed = "tomo";
-  var X402_SNIPPETS = {
-    curl: "# 1. Discover all 11 live Base Mainnet USDC routes (5 QED + 4 WASM Edge + 2 MCP)\ncurl -sS https://api.physmatlab.com/.well-known/x402.json | jq '.accepts[].resource'\n\n# 2. Probe exact HTTP 402 payment requirements (zero signup)\ncurl -i https://api.physmatlab.com/qed/v1/tomo/regime\ncurl -i https://fast-intel-edge.physmatlab.workers.dev/v1/poly-deribit\n\n# 3. Call with PayAI EIP-3009 X-PAYMENT header\ncurl -sS -H \"X-PAYMENT: <base64-eip3009-payload>\" https://api.physmatlab.com/qed/v1/tomo/regime",
-    py: "# pip install x402 httpx eth-account\nimport os, httpx\nfrom eth_account import Account\nfrom x402.clients.httpx import x402HttpxClient\n\nacct = Account.from_key(os.environ['BASE_WALLET_PRIVATE_KEY'])\nwith x402HttpxClient(account=acct) as client:\n    regime = client.get('https://api.physmatlab.com/qed/v1/tomo/regime').json()\n    odds   = client.get('https://fast-intel-edge.physmatlab.workers.dev/v1/poly-deribit').json()\n    print(regime, odds)",
-    node: "// npm install x402-fetch viem\nimport { wrapFetchWithPayment } from 'x402-fetch';\nimport { createWalletClient, http } from 'viem';\nimport { base } from 'viem/chains';\nimport { privateKeyToAccount } from 'viem/accounts';\n\nconst wallet = createWalletClient({ account: privateKeyToAccount(process.env.BASE_PK), chain: base, transport: http() });\nconst payFetch = wrapFetchWithPayment(fetch, wallet);\nconst res = await payFetch('https://api.physmatlab.com/qed/v1/tomo/regime');\nconsole.log(await res.json());"
-  };
-  function fetchQedSample() {
-    var out = document.getElementById("qed-sample-out");
-    var meta = document.getElementById("qed-sample-meta");
-    var url = QED_ROUTES[activeQed] || QED_ROUTES.tomo;
-    var t0 = performance.now();
-    if (meta) meta.textContent = "GET " + url + "…";
-    fetch(url).then(function (r) {
-      return r.text().then(function (txt) {
-        var ms = Math.max(1, Math.round(performance.now() - t0));
-        if (meta) meta.textContent = "HTTP " + r.status + " · " + ms + " ms · " + (r.status === 402 ? "Official x402 Challenge" : "Live Delayed Sample");
-        try { if (out) out.textContent = JSON.stringify(JSON.parse(txt), null, 2); }
-        catch (_) { if (out) out.textContent = txt; }
-      });
-    }).catch(function (err) {
-      if (meta) meta.textContent = "Probe error: " + String(err);
-    });
-  }
-  document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll("[data-qed-sample]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        activeQed = b.getAttribute("data-qed-sample") || "tomo";
-        document.querySelectorAll("[data-qed-sample]").forEach(function (x) { x.classList.toggle("is-active", x === b); });
-        fetchQedSample();
-      });
-    });
-    var qBtn = document.getElementById("qed-sample-run");
-    if (qBtn) qBtn.addEventListener("click", fetchQedSample);
-    document.querySelectorAll("[data-x402-lang]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var lang = btn.getAttribute("data-x402-lang") || "curl";
-        document.querySelectorAll("[data-x402-lang]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
-        var pre = document.getElementById("x402-sdk-pre");
-        if (pre && X402_SNIPPETS[lang]) pre.textContent = X402_SNIPPETS[lang];
-      });
-    });
-    var cpSdk = document.getElementById("x402-copy-sdk");
-    if (cpSdk) cpSdk.addEventListener("click", function () {
-      var pre = document.getElementById("x402-sdk-pre");
-      if (navigator.clipboard && pre) navigator.clipboard.writeText(pre.textContent || "");
-      if (window.WishPhysicsOS && window.WishPhysicsOS.pushToast) window.WishPhysicsOS.pushToast("Copied x402 SDK snippet");
-    });
-    fetchQedSample();
-  });
-})();
-</script>
+# 2. BTC-Anchored SHA-256 Commit-Reveal Track Record
+curl -sS https://api.physmatlab.com/qed/v1/track-record | jq &#x27;{
+  anchor: .bitcoin_eth_timechain_anchor,
+  scorecard: .realized_commit_reveal_scorecard
+}&#x27;</code></pre></div></div><div data-state="inactive" data-orientation="horizontal" role="tabpanel" aria-labelledby="radix-:Rbl2:-trigger-python" hidden="" id="radix-:Rbl2:-content-python" tabindex="0" class="focus-visible:outline-none mt-0"></div><div data-state="inactive" data-orientation="horizontal" role="tabpanel" aria-labelledby="radix-:Rbl2:-trigger-typescript" hidden="" id="radix-:Rbl2:-content-typescript" tabindex="0" class="focus-visible:outline-none mt-0"></div></div><div class="rounded-lg border border-hairline bg-canvas/70 p-3.5 space-y-2 text-xs text-ink-2"><div class="flex items-center gap-1.5 font-mono font-semibold text-ink"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap w-3.5 h-3.5 text-gold"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg>Zero-Account Machine Settlement</div><p class="leading-relaxed">Inspect delayed toxic-flow shield and full commit-reveal history free via HTTP 200, or pay $0.05–$0.25 Base Mainnet USDC per real-time call via standard HTTP 402 X-PAYMENT headers. No OAuth, no API-key lock-in.</p><div class="pt-1 flex flex-wrap gap-2"><a href="https://github.com/physmat-lab/qed-trading-bot-quickstart" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-xs text-cyan-proof hover:underline"><span>qed-trading-bot-quickstart (MIT)</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><span class="text-muted">·</span><a href="enterprise.html" class="inline-flex items-center gap-1 font-mono text-xs text-gold hover:underline"><span>Institutional Feeds &amp; On-Prem →</span></a></div></div></div></div></section></div></main><footer class="border-t border-hairline bg-canvas-deep"><div class="mx-auto max-w-[1240px] px-4 py-14 sm:px-6"><div class="grid grid-cols-2 gap-8 md:grid-cols-4"><div><h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted">Products</h3><ul class="mt-4 space-y-2.5 text-sm text-ink-2"><li><a href="index.html" class="transition-colors hover:text-ink">4D Analytic SSS Pack</a></li><li><a href="pricing.html" class="transition-colors hover:text-ink">Pricing &amp; Catalog</a></li><li><a href="agent.html" class="transition-colors hover:text-ink">QED Live &amp; x402</a></li><li><a href="enterprise.html" class="transition-colors hover:text-ink">4-Modality Physical AI</a></li><li><a href="studio.html" class="transition-colors hover:text-ink">3D Optical Studio</a></li></ul></div><div><h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted">Research &amp; Proof</h3><ul class="mt-4 space-y-2.5 text-sm text-ink-2"><li><a href="benchmarks.html" class="transition-colors hover:text-ink">Public Leaderboards</a></li><li><a href="compare.html" class="transition-colors hover:text-ink">UE5 Compare Matrix</a></li><li><a href="whitepaper.html" class="transition-colors hover:text-ink">1-Page Whitepaper</a></li><li><a href="blog.html" class="transition-colors hover:text-ink">Engineering Blog</a></li><li><a href="changelog.html" class="transition-colors hover:text-ink">Changelog</a></li></ul></div><div><h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted">Developers</h3><ul class="mt-4 space-y-2.5 text-sm text-ink-2"><li><a href="quickstart.html" class="transition-colors hover:text-ink">5-Min Quickstart</a></li><li><a href="mcp.html" class="transition-colors hover:text-ink">RatchetGuard MCP</a></li><li><a href="docs.html" class="transition-colors hover:text-ink">API Documentation</a></li><li><a href="verify.html" class="transition-colors hover:text-ink">Verify License</a></li><li><a href="status.html" class="transition-colors hover:text-ink">System Status</a></li></ul></div><div><h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted">Legal &amp; Trust</h3><ul class="mt-4 space-y-2.5 text-sm text-ink-2"><li><a href="eula.html" class="transition-colors hover:text-ink">Commercial EULA</a></li><li><a href="privacy.html" class="transition-colors hover:text-ink">Privacy Policy</a></li><li><a href="terms.html" class="transition-colors hover:text-ink">Terms &amp; 14-Day Refund</a></li><li><a href="portal.html" class="transition-colors hover:text-ink">Order &amp; R2 Portal</a></li><li><a href="https://github.com/physmat-lab" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">GitHub · physmat-lab ↗</a></li></ul></div></div><div class="mt-12 flex flex-col gap-3 border-t border-hairline pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"><div class="flex flex-wrap items-center gap-2.5"><span class="font-medium text-ink-2">PhysMat Lab</span><span>·</span><span>© 2026 PhysMat Lab. All rights reserved.</span></div><div class="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check h-3.5 w-3.5 text-cyan-proof" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><span>14-Day All-Rail Refund Guarantee · Silicon-Verified Metrics</span></div></div></div></footer></div></div>
 </body>
 </html>

@@ -1,282 +1,282 @@
 # Enterprise — $2,500+ 4-Modality Synthetic Data, Studio Licensing & GPU Roofline Audit · PhysMat Lab
 > Canonical URL: https://physmatlab.com/enterprise.html
-> Summary: PhysMat Lab B2B Procurement: $2,500+ conservation-verified 4-modality Physical AI synthetic data, Studio bulk 4D SSS licensing, $3,500 5-day GPU roofline audit, corporate invoices & Mutual NDA.
-ENTERPRISE B2B · PHYSICAL AI DATA · STUDIO LICENSING · MUTUAL NDA
+> Summary: PhysMat Lab B2B Procurement: $2,500+ conservation-verified 4-modality Physical AI synthetic data, Studio unlimited 4D SSS licensing, $3,500 5-day GPU roofline audit, corporate invoices & Mutual NDA.
+PhysMat Lab
 
-四模态物理数据定制与企业商业采购
+Flagships
 
-4-Modality Physical AI Data & Studio Procurement
+QED Live
 
-面向具身智能、世界模型、机器人仿真、游戏/VFX 工作室与 GPU 算力团队。全程支持双向评估 NDA、正规对公税务 Invoice 与 24 小时工程团队 SLA 响应。
-
-Purpose-built for embodied AI, world models, robotics simulation, game/VFX studios, and GPU infrastructure teams. Backed by Mutual NDA, corporate tax invoicing, and a 24-hour engineering SLA.
-
-免跳转直约 30 分钟评估
-
-Book 30-Min Call
-
-10 秒生成对公报价单
-
-Instant Pro-Forma PDF
-
-1 页实测白皮书 (PDF)
-
-1-Page Whitepaper (PDF)
-
-对比全部商业方案
-
-Compare All Plans
-
-15S 4K REAL-TIME PROOF REEL
-
-15S PROOF REEL · ENTERPRISE TECHNICAL EVALUATION
-
-15s Real-Time 4K Optical & 4-Modality Proof Reel
-
-15 秒工程实录：一镜查验 0 KB LUT 4D Analytic SSS（UE5.9 4K 55.9 FPS · 0.00 ms SSSS Pass）与同步四模态传感器配准（Visible RGB + 8–14 μm Planck LWIR + 化学 + Stokes 偏振），支持点击切换 4K 静态对照板。
-
-15-second engineering reel verifying 0 KB LUT 4D Analytic SSS (55.9 FPS @ 4K, 0.00 ms SSSS pass) alongside pixel-registered 4-modality sensor truth (6.29M px, 0 conservation violations).
-
-15s 实录视频
-
-15s Live Reel
-
-4 模态配准
-
-4-Modality Quad
-
-UE5 200% 对照
-
-UE5 200% Plate
-
-6.29M px
-
-0 守恒违背
-
-0 Violations
-
-0.00 ms
-
-UE5 SSSS Pass
-
-24h SLA
-
-双向 NDA 对接
-
-Mutual NDA
-
-预约四模态定制评估
-
-Book 4-Modality Eval
-
-授权验真
-
-Verify
-
-企业通道 ① · 旗舰 2 号
-
-CHANNEL 01 · FLAGSHIP 02
-
-MUTUAL NDA · CUSTOM PIPELINE
-
-4-Modality Physical Sensor Synthetic Data Pipeline
-
-$2,500+
-
-定制管线签约（¥18,000 起）
-
-Custom B2B Pipeline
-
-工业热阀 585K
-
-Thermal Valve 585K
-
-帝王翡翠 294K
-
-Imperial Jade 294K
-
-皮下血管 310K
-
-Subdermal Bio 310K
-
-点击放大四象限配准
-
-Click to zoom
-
-6.29M px
-
-Stokes 无源性 0 违背
-
-0 Passivity Violations
-
-8–14 μm
-
-Planck LWIR 256K–585K
-
-Planck LWIR 256–585K
-
-50,000
-
-免费标定网格
-
-Free Calibration Grid
-
-Visible RGB (4D-SSS) + 8–14 μm Planck LWIR + Beer-Lambert 化学 + Fresnel Stokes 偏振
-
-，严格像素级配准。
-
-Pixel-registered Visible RGB (4D-SSS) + 8–14 μm Planck LWIR + Beer-Lambert Chemical + Fresnel Stokes
-
-polarization.
-
-100% FP64 有限值与守恒门禁审计（0 NaN/Inf、白炉半球积分 ≤ 1.000、Stokes DoLP/AoLP 零违背）。
-
-100% FP64 conservation gate (0 NaN/Inf, white-furnace ≤ 1.000, zero Stokes violations).
-
-支持百万帧定制机位、深度/法线/光流真值、工业高温场景及私有 Parquet / WebDataset 交付。
-
-Scales to million-frame custom camera rigs, depth/normal/optical-flow, and private Parquet / WebDataset delivery.
-
-定制 $2,500+ 四模态数据管线
-
-Configure $2,500+ Pipeline
-
-免费试 50K Parquet (0% 抽成直下)
-
-Free 50K Parquet (Direct)
-
-企业通道 ② · 授权与算力降本
-
-CHANNEL 02 · STUDIO & GPU AUDIT
-
-INVOICE · WIRE · CREEM · BASE USDC
-
-Studio 商业批量授权 & 5 天 GPU 屋顶线深度审计
-
-Studio Commercial Licensing & 5-Day GPU Roofline Audit
-
-$3,500
-
-5 天深度审计 · 4D SSS 永久买断 $199 / 无限席 $1,500+
-
-5-Day Audit · 4D SSS $199 (≤5 Seats) / $1,500+ Unlimited
-
-企业方案
-
-Enterprise Offer
-
-标准报价
+Benchmarks
 
 Pricing
 
-核心交付与保障
+Blog
 
-Deliverables
+Products
 
-4D Analytic SSS Studio Perpetual
+Search
 
-$199 (¥999)
+⌘K
 
-≤5 席永久商用 · 5 引擎零查表源码 + 10 UE5.9 .uasset + R2 秒下 139 MB
+中文
 
-≤5 perpetual seats · 5-engine zero-LUT source + 10 UE5.9 .uassets + 139 MB R2 ZIP
+$199 Studio Pack
 
-Unlimited Studio Seats + 1-Week Sprint
+B2B PHYSICAL AI · OEM / STUDIO · MUTUAL NDA
 
-$1,500+
+24H ENGINEERING SLA · ZERO BROKER CUT
 
-全工作室无限席位 + 1 周固定范围 UE5/Unity/CUDA 加速冲刺 PR
+4-Modality Physical AI Data, Studio Licensing & GPU Roofline Engineering.
 
-Unlimited studio seats + 1-week fixed-scope UE5/Unity/CUDA integration PR
+Built for embodied AI, world models, industrial thermal/polarization robotics, and AAA rendering teams. Start with our free 50K open calibration dataset, buy a $199 perpetual Indie/Studio pack instantly, or scope a Mutual-NDA B2B pipeline directly with the engineers.
 
-5-Day GPU Fleet Roofline Audit
+Instant Buy $199 (≤5 Seats)
 
-$3,500
+Free 50K Parquet
 
-Nsight / 显存屋顶线全栈体检 · 40%–60% 算力回收 · 100% 抵扣
+Conservation Audit
 
-Full-stack Nsight & bandwidth roofline audit · 40–60% recovery · 100% credited
+6.29M px
 
-4-Modality Physical AI Custom Pipeline
+0 Stokes / Energy Violations
+
+UE5.9 4K SSSS Pass
+
+0.00 ms
+
+55.9 FPS · -64 MB VRAM
+
+Hybrid PoC Turnaround
+
+72 Hours
+
+100% Credited to DaaS
+
+Procurement Compliance
+
+NDA + PO#
+
+Tax Invoice · 24h SLA
+
+PIXEL-REGISTERED SENSOR INSPECTOR
+
+FP64 Audited · 0 Violations
+
+Inspect Real 4-Modality Synthetic Twins & UE5.9 200% Optical Proof
+
+Industrial Thermal Valve (585K)
+
+Imperial Jade Dielectric (294K)
+
+Subdermal Bio-Tissue (310K)
+
+UE5.9 200% Skin SSS Crop
+
+TOP-LEFT
+
+Visible RGB (4D-SSS)
+
+Hide Guide
+
+Inspect 200%
+
+Band / Res
+
+256K – 585K
+
+Material / Pass
+
+Metallic + Plume
+
+Conservation
+
+0 / 6.29M px Violations
+
+Industrial Thermal Valve (585K)
+
+256K–585K LWIR
+
+High-gradient metallic valve manifold with pixel-locked RGB, 8–14 μm Planck LWIR radiance, Beer-Lambert vapor absorption, and Fresnel Stokes DoLP/AoLP polarization.
+
+Visible RGB (4D-SSS)
+
+Albedo ≤ 1.000
+
+R_d(r, g, η, α) ∈ [0, 1]
+
+Closed-form analytic subsurface transport + microfacet GGX energy conservation. White-furnace hemispherical integral strictly ≤ 1.000.
+
+8–14 μm Planck LWIR
+
+256K–585K
+
+L(T) = ∫ ε(λ)·B(λ, T) dλ
+
+Beer-Lambert Chemical
+
+Optical Depth
+
+T(λ) = exp(-σ_a(λ)·c·ℓ)
+
+Fresnel Stokes Polarization
+
+0 / 6.29M px
+
+S₁² + S₂² + S₃² ≤ S₀²
+
+02 ·
+
+THREE ENTERPRISE DELIVERY PATHS
+
+Transparent B2B Engineering Tiers — Zero Hidden Brokerage
+
+Self-Serve $199 Indie/Studio Pack
+
+TRACK 01 · PHYSICAL AI DATA
+
+SELECTED
+
+72-Hour Hybrid PoC & Custom 4-Modality Pipeline
 
 $2,500+
 
-像素配准 RGB + LWIR + 化学 + Stokes 百万帧定制（0% 渠道抽成直签）
+100% credited to annual DaaS · 0% broker cut
 
-Pixel-registered RGB + LWIR + Chemical + Stokes million-frame runs (0% broker cut)
+Pixel-registered Visible RGB + 8–14 μm Planck LWIR (256K–585K) + Beer-Lambert Chemical + Fresnel Stokes DoLP/AoLP
 
-正规企业采购闭环
+100% FP64 conservation audit gate: 0 NaN/Inf, white-furnace ≤ 1.000, 0 / 6.29M px passivity violations
 
-：支持对公商业 Invoice、采购单 PO#、双向评估 NDA 与公开授权码核验（
+Custom camera rigs, depth/normal/optical-flow ground truth & private Parquet / WebDataset delivery
 
-verify.html
+Configure This Track
 
-）。
+TRACK 02 · STUDIO & ENGINE
 
-Procurement ready
+Studio-Wide Unlimited Seats + 1-Week Engine Sprint
 
-: Corporate tax invoices, PO#, Mutual NDA, and public verification via
+$1,500+
 
-verify.html
+Or start immediately with $199 Indie/Studio ≤5 Seats
 
-5 天 GPU 屋顶线审计 100% 抵扣
+Unlimited perpetual seats across UE5.9, Unity, Blender Cycles, PBRT-v4 & custom HLSL/GLSL/CUDA shaders
 
-：审计报告含 KV-Cache / FP8 量化与合成数据吞吐路线图，签约后续集成全额抵扣。
+1-week fixed-scope engineering sprint PR targeting 0.00 ms SSSS pass & -64 MB VRAM recovery
 
-100% credited GPU audit
+Royalty-free commercial EULA, OEM/SDK redistribution options & public certificate verification
 
-: Full Nsight/roofline telemetry + FP8/KV-cache savings roadmap credited toward integration.
+Configure This Track
 
-24 小时工程团队直连
+Or Instant Buy $199 Pack
 
-：无中间销售层，由底层图形/物理/GPU 工程师直接对接技术规格。
+TRACK 03 · INFRA & ON-PREM
 
-Direct engineering access
+5-Day GPU Roofline Audit & Air-Gapped On-Prem
 
-: 24h SLA response directly from rendering & GPU roofline engineers.
+$3,500+
 
-申请 $3,500 审计 / 对公 Invoice
+100% credited to integration · Mutual NDA included
 
-Request $3,500 Audit / Invoice
+Full-stack Nsight & memory-bandwidth roofline profiling targeting 40%–60% GPU throughput recovery
 
-Studio 批量授权
+Zero-cloud air-gapped binaries & sovereign offline Docker containers for defense, auto & robotics
 
-Studio Bulk License
+Corporate tax invoice, PO# procurement support & direct 24h SLA engineering channel
 
-在线秒结 $3,500
+Configure This Track
 
-Instant $3,500
+INTERACTIVE SCOPE CONFIGURATOR
 
-72-HOUR HYBRID DATA POC
+Select Technical Deliverables
 
-Prove Sim-to-Real mAP Lift First
+Checked items attach automatically to both the POST /v1/leads engineering ticket and the direct mailto backup.
 
-72 小时混合数据 PoC：先验证模型涨点再签年单
+4-Modality Sensor (RGB + LWIR + Chem + Stokes)
 
-$2,500
+Data
 
-100% credited to annual DaaS
+UE5.9 / Unity 0 KB Analytic 4D SSS Integration
 
-签约年度 DaaS 100% 抵扣
+Rendering
 
-Send us edge cases where your perception model fails (glare, thermal blind spots, transparent objects). We deliver conservation-verified synthetic twins in 72 hours.
+5-Day Nsight GPU Roofline & Bandwidth Audit
 
-把你们感知模型最容易翻车的强反光/红外盲区/透明物体边缘场景交给我们，72 小时交付物理守恒合成双胞胎集实测验证涨点。
+GPU FinOps
 
-Start 72h Hybrid PoC
+Air-Gapped On-Prem / Offline Sovereign Container
 
-启动 72h Hybrid PoC
+Security
 
-OEM / SDK EMBEDDING LICENSE
+Mutual Evaluation NDA (24h Turnaround)
 
-Embed 0 KB 4D SSS Inside Your SaaS
+Legal
 
-OEM / SDK 底层嵌入年费授权
+Corporate Tax Invoice & PO# Procurement
 
-$10k–$50k
+Procurement
 
-/yr
+DIRECT DESK
 
-Built for virtual try-on cosmetics, luxury jewelry 3D e-commerce, digital human engines, and robotics simulators needing native C++/HLSL/WASM32 redistribution rights.
+24h Engineering SLA
 
-面向虚拟试妆 SaaS、珠宝腕表 3D 电商平台、数字人引擎与机器人仿真厂商，提供商业再分发与白标嵌入授权。
+licensing@physmatlab.com
+
+Buy $199 Direct
+
+POST https://api.physmatlab.com/v1/leads
+
+Request Custom Pipeline, Mutual NDA or Corporate Invoice
+
+Scopes Attached
+
+Delivery Path
+
+72-Hour Hybrid PoC & Custom 4-Modality Pipeline
+
+$2,500+
+
+Studio-Wide Unlimited Seats + 1-Week Engine Sprint
+
+$1,500+
+
+5-Day GPU Roofline Audit & Air-Gapped On-Prem
+
+$3,500+
+
+Estimated Budget
+
+$1,500 – $5,000 (Studio Unlimited + Sprint)
+
+$2,500 – $10,000 (72h Hybrid PoC / 4-Modality)
+
+$3,500+ (5-Day GPU Roofline Audit / On-Prem)
+
+$10,000+ (Million-Frame DaaS / OEM SDK)
+
+Work Email *
+
+Company / Studio / Lab *
+
+Target Engine / Sensor Rig / GPU Fleet
+
+Project Spec & Delivery Window
+
+Submit Inquiry (24h SLA)
+
+Direct mailto Backup
+
+Products
+
+4D Analytic SSS Pack
+
+Pricing & Catalog
+
+QED Live & x402
+
+4-Modality Physical AI
+
+3D Optical Studio
+
+Research & Proof
+
+Public Leaderboards
