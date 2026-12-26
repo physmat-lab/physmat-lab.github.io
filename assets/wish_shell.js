@@ -185,6 +185,7 @@
       { lZh: "客户订单与交付门户 · 4K 额度与 R2 签名下载", lEn: "Customer Order Portal · Signed R2 Downloads", h: "portal.html", i: "download" },
       { lZh: "授权码在线防伪核验 · PML 证书查验", lEn: "Public License Verification · PML Certificates", h: "verify.html", i: "shield-check" },
       { lZh: "3D 物理材质工坊（$19 体验款 · 4K 导出）", lEn: "3D Optical Studio ($19 Entry · 4K PBR+SSS)", h: "studio.html", i: "orbit" },
+      { lZh: "开源 WASM32 实验室与全球正交需求雷达（0 上传免费试）", lEn: "Open-Core WASM32 Labs & Live Demand Radar (MIT)", h: "tools.html", i: "cpu" },
       { lZh: "白盒擂台与底座沙盒", lEn: "White-Box Arena & Primitive Sandbox", h: "arena.html", i: "activity" }
     ];
     function render(q) {
@@ -323,6 +324,7 @@
         "<a href='eula.html'>" + bi("商业授权 EULA", "Commercial EULA") + "</a>" +
         "<a href='status.html'>" + bi("实时状态 SLO", "Live Status") + "</a>" +
         "<a href='docs.html'>" + bi("Scalar API 文档", "API Docs") + "</a>" +
+        "<a href='tools.html'>" + bi("WASM32 实验室与需求雷达", "Open-Core WASM32 &amp; Radar") + "</a>" +
         "<a href='agent.html'>" + bi("自治代理 x402 专页", "Agent x402 Hub") + "</a>" +
         "<a href='whitepaper.html'>" + bi("1 页白皮书", "Whitepaper PDF") + "</a>" +
         "</div></div>" +

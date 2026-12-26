@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Open-Core WASM32 Labs &amp; Global Orthogonal Demand Radar — PhysMat Lab</title>
+  <meta name="description" content="Zero-upload, zero-import WebAssembly open-core kernels (MIT) powered by PhysMat Lab: ExactQuant (Black-Scholes Greeks + 106-bit DD variance), PixelACES (ACES RRT+ODT + OKLab + WCAG 3.0 APCA + GGX), PhysData-Lint (Physical AI conservation auditor) &amp; live Global Orthogonal Demand Radar."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="canonical" href="https://physmatlab.com/tools.html"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <script defer src="assets/wish_physics_os.js"></script>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/wish_tools_lab.js"></script>
+</head>
+<body data-page="tools">
+<div id="os-nav-slot"></div>
+
+<main class="page-pad">
+  <section class="container section-tight">
+    <div style="max-width:920px;margin-bottom:32px">
+      <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-cpu"/></svg><span>ZERO-IMPORT WASM32 OPEN-CORE (MIT) · DUAL-OCEAN PRODUCT FACTORY · ZERO UPLOAD</span></div>
+      <h1 class="h2" style="font-size:clamp(2rem,4vw,3.1rem);line-height:1.08">
+        <span class="t-en">Tiny Zero-Import WASM32 Kernels. Free MIT Core, Pro Edge &amp; Native GPU Scale.</span>
+        <span class="t-zh">2–7 KB 零依赖 WASM32 开源核：红海 10× 破壁 × 蓝海零对手抢跑。</span>
+      </h1>
+      <p class="lead" style="margin-top:14px">
+        <span class="t-en">Every tool below runs 100% locally inside your browser using stripped zero-import WebAssembly (<code class="mono">imports === 0</code>) compiled from our verified scientific operator library. Use the MIT repos free forever, or unlock batch MCP / x402 Base USDC and native AVX2/CUDA acceleration.</span>
+        <span class="t-zh">以下全部工具均在您的浏览器本地以 0 外部导入 WebAssembly（<code class="mono">imports === 0</code>）毫秒直算，零上传、零依赖。开源 MIT 仓永久免费使用；大批量任务可一键切换云端 MCP / Base USDC x402 或升级原生 AVX2/CUDA 商业版。</span>
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+        <a class="btn btn-primary btn-sm" href="#lab-quant"><span class="t-en">01 · ExactQuant (DD106)</span><span class="t-zh">01 · 量化 Greeks/DD106</span></a>
+        <a class="btn btn-secondary btn-sm" href="#lab-aces"><span class="t-en">02 · PixelACES + APCA</span><span class="t-zh">02 · ACES 调色 + APCA</span></a>
+        <a class="btn btn-secondary btn-sm" href="#lab-physdata"><span class="t-en">03 · PhysData-Lint (AI)</span><span class="t-zh">03 · 物理 AI 守恒审计</span></a>
+        <a class="btn btn-ghost btn-sm" href="#sec-radar"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-compass"/></svg><span class="t-en">Live Demand Radar (12 Domains)</span><span class="t-zh">全球正交需求雷达 (12 域)</span></a>
+      </div>
+    </div>
+
+    <div class="kpi-strip" style="margin-bottom:36px;grid-template-columns:repeat(4,1fr)">
+      <div class="kpi-cell"><strong>0 Imports</strong><span><span class="t-en">Pure Standalone WASM32</span><span class="t-zh">纯独立零导入 WASM32</span></span></div>
+      <div class="kpi-cell"><strong>2.1–7.4 KB</strong><span><span class="t-en">Zero npm Dependency Tree</span><span class="t-zh">极简体积 · 零依赖树</span></span></div>
+      <div class="kpi-cell"><strong>MIT + Pro</strong><span><span class="t-en">Open-Core + MCP / x402 / CUDA</span><span class="t-zh">免费开源 + 商业满血双轨</span></span></div>
+      <div class="kpi-cell"><strong id="tools-wasm-ready">Loading…</strong><span><span class="t-en">Live Local Browser Engine</span><span class="t-zh">浏览器本地实机核状态</span></span></div>
+    </div>
+
+    <!-- LAB 01: RED OCEAN CRUSHER — EXACT QUANT WASM32 -->
+    <section id="lab-quant" class="hcell hcell-feat" style="margin-bottom:32px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <span class="pill pill-gold">RED OCEAN CRUSHER · 7.2 KB · 0 IMPORTS</span>
+          <h2 class="h3" style="font-size:1.38rem;margin-top:8px"><span class="t-en">01 · ExactQuant WASM32 — Analytic Greeks, Implied Vol &amp; 106-bit DD Variance</span><span class="t-zh">01 · ExactQuant WASM32 — 解析期权 Greeks、隐含波动率与 106-bit 双双精度方差</span></h2>
+          <p style="margin:6px 0 0;font-size:.84rem;color:var(--muted)"><span class="t-en">Replaces bloated JS finance libs with 7.2 KB zero-import WASM32: exact Greeks, &lt;1 μs Newton-Raphson Implied Volatility, 8-pt Gauss-Legendre quadrature &amp; Dekker/Knuth 106-bit Double-Double variance immune to FP64 catastrophic cancellation.</span><span class="t-zh">7.2 KB 零依赖核正面替代臃肿金融库：解析期权 Greeks、微秒级隐含波动率反演、8 点高斯积分，以及彻底消灭 FP64 灾难消去的 106-bit 双双精度方差。</span></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-secondary btn-sm" href="https://github.com/physmat-lab/exact-quant-wasm" target="_blank" rel="noopener noreferrer"><svg class="ic ic-sm" aria-hidden="true"><use href="#brand-github"/></svg><span>MIT Repo</span></a>
+          <button type="button" class="btn btn-primary btn-sm" data-open-checkout="ratchet_starter_9_usd"><span class="t-en">Pro Batch MCP ($9)</span><span class="t-zh">Pro 批算 MCP ($9)</span></button>
+          <button type="button" class="btn btn-ghost btn-sm" data-open-checkout="opt_sprint_usd"><span class="t-en">166.5× CUDA Sprint ($1,500)</span><span class="t-zh">166.5× CUDA 定制 ($1,500)</span></button>
+        </div>
+      </div>
+
+      <div class="hairline-grid-2" style="margin-top:16px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+            <label class="field-label">Spot (S)<input id="q-spot" class="field mono" type="number" step="1" value="100"/></label>
+            <label class="field-label">Strike (K)<input id="q-strike" class="field mono" type="number" step="1" value="100"/></label>
+            <label class="field-label">Rate (r)<input id="q-rate" class="field mono" type="number" step="0.005" value="0.05"/></label>
+            <label class="field-label">Vol (σ)<input id="q-sigma" class="field mono" type="number" step="0.01" value="0.25"/></label>
+            <label class="field-label">Years (τ)<input id="q-tau" class="field mono" type="number" step="0.05" value="1.0"/></label>
+            <label class="field-label">DD Offset (10^k)<input id="q-offset-exp" class="field mono" type="number" min="4" max="11" step="1" value="9"/></label>
+          </div>
+          <div class="kpi-strip" style="grid-template-columns:repeat(3,1fr)">
+            <div class="kpi-cell"><strong id="q-call">—</strong><span>Call Price ($)</span></div>
+            <div class="kpi-cell"><strong id="q-put">—</strong><span>Put Price ($)</span></div>
+            <div class="kpi-cell"><strong id="q-iv">—</strong><span>Round-Trip IV</span></div>
+          </div>
+          <div class="kpi-strip" style="grid-template-columns:repeat(4,1fr)">
+            <div class="kpi-cell"><strong id="q-delta">—</strong><span>Call Delta</span></div>
+            <div class="kpi-cell"><strong id="q-gamma">—</strong><span>Gamma</span></div>
+            <div class="kpi-cell"><strong id="q-vega">—</strong><span>Vega</span></div>
+            <div class="kpi-cell"><strong id="q-theta">—</strong><span>Theta/yr</span></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">LIVE 106-BIT DOUBLE-DOUBLE VS NAIVE IEEE-754 FP64 PROOF</span><span class="t-zh">实时精度铁证：106-bit 双双精度 vs 普通 FP64 灾难消去</span></div>
+          <pre id="q-dd-proof" class="os-code" style="margin:0;min-height:172px;white-space:pre-wrap">Loading exact_quant_wasm.wasm…</pre>
+          <div class="mono" style="font-size:.72rem;color:var(--muted)"><span class="t-en">MCP tool: <code style="color:var(--cyan)">compute_quant_greeks_dd</code> · Native RTX 4090 CUDA backend: 1,485.5 Melem/s (166.5× NumPy)</span><span class="t-zh">云端 MCP 工具：<code style="color:var(--cyan)">compute_quant_greeks_dd</code> · 商业原生 CUDA 核实测 1,485.5 Melem/s（166.5× NumPy）</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB 02: RED OCEAN CRUSHER — PIXEL ACES + OKLAB + APCA + GGX -->
+    <section id="lab-aces" class="hcell" style="margin-bottom:32px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <span class="pill pill-gold">RED OCEAN CRUSHER · 7.4 KB · 0 IMPORTS</span>
+          <h2 class="h3" style="font-size:1.38rem;margin-top:8px"><span class="t-en">02 · PixelACES WASM32 — ACES Filmic RRT+ODT, OKLab, WCAG 3.0 APCA &amp; 0 KB GGX</span><span class="t-zh">02 · PixelACES WASM32 — 电影 ACES 色调、OKLab、APCA 对比度与 0 KB GGX 光学</span></h2>
+          <p style="margin:6px 0 0;font-size:.84rem;color:var(--muted)"><span class="t-en">Unifies Stephen Hill fitted ACES tonemapping, Björn Ottosson OKLab perceptual coordinates, WCAG 3.0 APCA polarity contrast Lc, Dielectric Fresnel &amp; 99.65% white-furnace GGX loss in 7.4 KB.</span><span class="t-zh">7.4 KB 单核融合 Filament 同源 ACES RRT+ODT、OKLab 感知均匀色域、WCAG 3.0 APCA 极性对比度、介电 Fresnel 透射与 99.65% 白炉守恒 GGX。</span></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-secondary btn-sm" href="https://github.com/physmat-lab/pixel-aces-wasm" target="_blank" rel="noopener noreferrer"><svg class="ic ic-sm" aria-hidden="true"><use href="#brand-github"/></svg><span>MIT Repo</span></a>
+          <a class="btn btn-secondary btn-sm" href="studio.html"><span class="t-en">3D 4K Studio ($19)</span><span class="t-zh">3D 4K 工坊 ($19)</span></a>
+          <button type="button" class="btn btn-primary btn-sm" data-open-checkout="indie_license_usd"><span class="t-en">5-Engine 4D SSS Pack ($199)</span><span class="t-zh">5 引擎 4D SSS 套件 ($199)</span></button>
+        </div>
+      </div>
+
+      <div class="hairline-grid-2" style="margin-top:16px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+            <label class="field-label">Foreground Color<input id="p-fg" class="field mono" type="color" value="#f5f5f7" style="height:42px;padding:4px"/></label>
+            <label class="field-label">Background Color<input id="p-bg" class="field mono" type="color" value="#0a0c10" style="height:42px;padding:4px"/></label>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+            <label class="field-label">HDR Exposure<input id="p-exp" class="field mono" type="number" step="0.1" min="0.1" max="10" value="1.5"/></label>
+            <label class="field-label">GGX Roughness<input id="p-rough" class="field mono" type="number" step="0.05" min="0.05" max="1.0" value="0.45"/></label>
+            <label class="field-label">Cos(θ) / IOR=1.5<input id="p-mu" class="field mono" type="number" step="0.05" min="0.05" max="1.0" value="0.50"/></label>
+          </div>
+          <div id="p-preview-box" style="padding:18px;border-radius:10px;border:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;gap:12px">
+            <div>
+              <div style="font-weight:700;font-size:1.05rem">PhysMat Optical Contrast Specimen</div>
+              <div style="font-size:.82rem;opacity:.88">WCAG 3.0 APCA Lc &amp; OKLab Perceptual Legibility Live Check</div>
+            </div>
+            <span id="p-apca-badge" class="pill pill-cyan">Lc —</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">REAL-TIME WASM32 OPTICAL &amp; PERCEPTUAL OUTPUT</span><span class="t-zh">实时 WASM32 光学与色彩感知输出</span></div>
+          <pre id="p-aces-out" class="os-code" style="margin:0;min-height:178px;white-space:pre-wrap">Loading pixel_aces_wasm.wasm…</pre>
+          <div class="mono" style="font-size:.72rem;color:var(--muted)"><span class="t-en">MCP tool: <code style="color:var(--cyan)">audit_color_aces_apca</code> · Native GPU ACES Pro backend: 0.669 ms @ 1080p (1,495 FPS)</span><span class="t-zh">云端 MCP 工具：<code style="color:var(--cyan)">audit_color_aces_apca</code> · 商业原生 GPU ACES 实测 1080p 仅 0.669 ms（1,495 FPS）</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB 03: BLUE OCEAN UNBORN — PHYSDATA-LINT PHYSICAL AI CONSERVATION AUDITOR -->
+    <section id="lab-physdata" class="hcell" style="margin-bottom:40px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <span class="pill pill-cyan">BLUE OCEAN · ZERO COMPETITORS · 2.1 KB · 0 IMPORTS</span>
+          <h2 class="h3" style="font-size:1.38rem;margin-top:8px"><span class="t-en">03 · PhysData-Lint WASM32 — Physical AI Multi-Modality Conservation Auditor</span><span class="t-zh">03 · PhysData-Lint WASM32 — 具身智能/世界模型四模态物理守恒审计器</span></h2>
+          <p style="margin:6px 0 0;font-size:.84rem;color:var(--muted)"><span class="t-en">Audit synthetic RGB + 8–14 μm Planck LWIR + Beer-Lambert Chemical + Stokes Polarization frames in your browser before training breaks sim-to-real physics. Zero data leaves your machine.</span><span class="t-zh">训练前在浏览器本地毫秒审计合成数据的 Stokes 偏振无源性、8–14 μm Planck 热辐射包络、Beer-Lambert 化学衰减与白炉能量守恒，零数据上传。</span></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-secondary btn-sm" href="https://github.com/physmat-lab/physdata-lint" target="_blank" rel="noopener noreferrer"><svg class="ic ic-sm" aria-hidden="true"><use href="#brand-github"/></svg><span>MIT Repo</span></a>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><span class="t-en">Free 50K Clean Data</span><span class="t-zh">免费 50K 干净样本</span></a>
+          <a class="btn btn-primary btn-sm" href="enterprise.html?track=four_modality"><span class="t-en">Custom 4-Modality Pipeline ($2,500+)</span><span class="t-zh">定制四模态数据 ($2,500+)</span></a>
+        </div>
+      </div>
+
+      <div class="hairline-grid-2" style="margin-top:16px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button type="button" id="pd-preset-clean" class="seg-btn is-active"><span class="t-en">Load Clean 4-Modality Batch</span><span class="t-zh">载入 0 违背标定样本</span></button>
+            <button type="button" id="pd-preset-dirty" class="seg-btn"><span class="t-en">Load Corrupted Sim-to-Real Batch</span><span class="t-zh">载入物理违背脏样本</span></button>
+            <button type="button" id="pd-run-btn" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-play"/></svg><span class="t-en">Audit Locally (WASM32)</span><span class="t-zh">本地 WASM32 审计</span></button>
+          </div>
+          <textarea id="pd-json-in" class="field mono" rows="9" style="font-size:.76rem"></textarea>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">CONSERVATION AUDIT SCORECARD</span><span class="t-zh">物理守恒审计报告</span></span>
+            <span id="pd-score-pill" class="pill pill-cyan">Score —</span>
+          </div>
+          <pre id="pd-audit-out" class="os-code" style="margin:0;min-height:192px;white-space:pre-wrap">Loading physdata_lint_wasm.wasm…</pre>
+          <div class="mono" style="font-size:.72rem;color:var(--muted)"><span class="t-en">MCP tool: <code style="color:var(--cyan)">audit_physical_conservation</code> · Reference: 6.29M px with 0 conservation violations</span><span class="t-zh">云端 MCP 工具：<code style="color:var(--cyan)">audit_physical_conservation</code> · 参考标杆：629 万像素 0 守恒违背</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LIVE GLOBAL ORTHOGONAL DEMAND RADAR -->
+    <section id="sec-radar" class="hcell">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div>
+          <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-compass"/></svg><span>LIVE GLOBAL ORTHOGONAL DEMAND RADAR · REALIZED RED OCEAN × UNBORN BLUE OCEAN</span></span>
+          <h2 class="h3" style="font-size:1.38rem"><span class="t-en">Automated Orthogonal Blind-Spot Detector (12 Operator Domains)</span><span class="t-zh">全球正交需求探测仪（已发生红海 × 未发生蓝海 · 12 算子域实时排产）</span></h2>
+          <p style="margin:6px 0 0;font-size:.84rem;color:var(--muted)"><span class="t-en">Live market signals probed from npm Registry, Hacker News Algolia &amp; GitHub Search crossed against our verified operator inventory. Automatically ranks high-crowding Red Oceans where we hold 10×–166× moats alongside zero-competitor unborn Blue Oceans.</span><span class="t-zh">实时抓取 npm Registry、Hacker News 与 GitHub 公开搜索数据，与底层成熟算子库做正交交叉：同时锁定「高需求但缺极简 WASM32 的红海破壁点」与「全球尚无对手的未发生蓝海空白」。</span></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button type="button" id="radar-refresh-btn" class="btn btn-secondary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-refresh-cw"/></svg><span class="t-en">Probe Live Edge Radar</span><span class="t-zh">实时刷新公网雷达</span></button>
+          <a class="btn btn-ghost btn-sm" href="https://api.physmatlab.com/v1/factory/radar" target="_blank" rel="noopener noreferrer"><span>JSON API</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div class="seg" id="radar-filter-bar">
+          <button type="button" class="seg-btn is-active" data-radar-filter="ALL">All (12)</button>
+          <button type="button" class="seg-btn" data-radar-filter="SHIPPED_WAVE_1">Shipped Wave 1 (3)</button>
+          <button type="button" class="seg-btn" data-radar-filter="RED_OCEAN_CRUSHER">Red Ocean Crushers</button>
+          <button type="button" class="seg-btn" data-radar-filter="UNBORN_EMERGING">Unborn / Emerging</button>
+          <button type="button" class="seg-btn" data-radar-filter="QUEUED">Queued Wave 2–3</button>
+        </div>
+        <span id="radar-meta-line" class="mono" style="font-size:.72rem;color:var(--muted)">Loading live telemetry from api.physmatlab.com/v1/factory/radar…</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th><span class="t-en">Domain &amp; Operator Family</span><span class="t-zh">算子域与底层组合</span></th>
+              <th><span class="t-en">Horizon / Ocean</span><span class="t-zh">需求阶段 / 海洋分类</span></th>
+              <th><span class="t-en">Status</span><span class="t-zh">量产状态</span></th>
+              <th><span class="t-en">Priority</span><span class="t-zh">优先分</span></th>
+              <th><span class="t-en">Live Signals (npm / HN / GH)</span><span class="t-zh">实测公网信号 (npm / HN / GH)</span></th>
+              <th><span class="t-en">Commercial Anchor</span><span class="t-zh">商业转化锚点</span></th>
+            </tr>
+          </thead>
+          <tbody id="radar-tbody">
+            <tr><td colspan="6" class="mono" style="color:var(--muted)">Loading live orthogonal demand matrix…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+</main>
+
+<div id="os-footer-slot"></div>
+</body>
+</html>

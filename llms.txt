@@ -2,7 +2,7 @@
 
 > Three cleanly separated commercial tracks powered by one global Cloudflare Edge + D1 + R2 fulfillment engine:
 > 1. **PhysMat Lab (3D Optics, Physical AI & GPU Infra — https://physmatlab.com/)**: 5-Engine 0 KB LUT 4D Analytic SSS Studio Pack ($199 Perpetual ≤5 Seats, instant 139 MB R2 ZIP — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass, 9.39x PBRT-v4), 4-Modality Conservation-Verified Physical Sensor Synthetic Data (6.29M px 0 Stokes violations, 50K free GitHub Parquet / $2,500+ custom B2B), and $3,500 5-Day GPU Fleet Roofline Audits.
-> 2. **RatchetGuard MCP (AI Coding Guardrails & GPU FinOps — https://physmatlab.com/mcp.html)**: Zero-login Streamable HTTP MCP (`https://api.physmatlab.com/mcp`, 13 tools), 7 MIT PyPI packages (`code-ratchet`, `gpu-roofline-probe`, `ai-err-slim`), GitHub Action CI gate, $9 One-Time Starter (200 batch calls, no subscription) & $39/mo Pro.
+> 2. **RatchetGuard MCP (AI Coding Guardrails & GPU FinOps — https://physmatlab.com/mcp.html)**: Zero-login Streamable HTTP MCP (`https://api.physmatlab.com/mcp`, 16 tools including zero-import WASM32 ExactQuant/PixelACES/PhysData-Lint), 7 MIT PyPI packages + 3 MIT zero-import WASM32 open-core repos, GitHub Action CI gate, $9 One-Time Starter (200 batch calls, no subscription) & $39/mo Pro.
 > 3. **Autonomous Agent x402 Edge (Machine-to-Machine Economy — https://physmatlab.com/agent.html)**: 11 live Base Mainnet USDC x402 v1 routes ($0.05–$0.25/call via PayAI), 5 free delayed QED microstructure samples, 4 zero-browser 128 MB WASM32 Apify Actors & RapidAPI Edge Hub.
 
 ## Core Public Storefront, Procurement & Verification Routes
@@ -13,6 +13,7 @@
 - [1-Page Executive Technical Whitepaper (PDF)](https://physmatlab.com/whitepaper.html): Printable CTO/TD evaluation brief with verifiable metrics and zero-login verification commands.
 - [RatchetGuard MCP & AI Coding Guardrails Hub](https://physmatlab.com/mcp.html): 1-click Cursor / VS Code / Claude Code / Claude Desktop setup, live browser `/mcp` sandbox, $9 one-time starter & $39/mo Pro.
 - [Autonomous Agent x402 & WASM32 Actors Hub](https://physmatlab.com/agent.html): Dedicated machine-to-machine pay-per-call hub (11 Base USDC x402 routes, 5 QED samples, 4 Apify Actors, 30s SDK).
+- [Open-Core WASM32 Labs & Live Global Orthogonal Demand Radar](https://physmatlab.com/tools.html): Zero-upload browser sandboxes for ExactQuant (7.2 KB BS Greeks + 106-bit DD variance), PixelACES (7.4 KB ACES RRT+ODT + OKLab + WCAG 3.0 APCA + GGX), PhysData-Lint (2.1 KB Physical AI conservation auditor) & live 12-domain Demand Radar (`GET https://api.physmatlab.com/v1/factory/radar`).
 - [Interactive Scalar OpenAPI 3.1 Playground](https://physmatlab.com/docs.html): Live interactive API docs for `api.physmatlab.com` and `fast-intel-edge.physmatlab.workers.dev`.
 - [Live Global SLO & Edge Status](https://physmatlab.com/status.html): Real-time browser probes across Fulfillment API, D1 ledger, B2B scheduler, x402 Bazaar & Benchmark Wall.
 - [Customer Order Portal](https://physmatlab.com/portal.html) & [Public License Verification](https://physmatlab.com/verify.html): Self-serve R2 signed downloads, 4K credit balances, and public `PML-` certificate checks.
