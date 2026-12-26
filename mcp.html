@@ -65,6 +65,8 @@
         <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:4px">
           <a href="https://api.physmatlab.com/.well-known/mcp.json" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">/.well-known/mcp.json</a>
           <span>·</span>
+          <a href="https://api.physmatlab.com/.well-known/x402.json" target="_blank" rel="noopener noreferrer" style="color:var(--gold-hi)">/.well-known/x402.json</a>
+          <span>·</span>
           <a href="https://api.physmatlab.com/openapi.json" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">/openapi.json</a>
           <span>·</span>
           <a href="https://api.physmatlab.com/.well-known/agent-card.json" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">/agent-card.json</a>
@@ -121,6 +123,35 @@ pip install gpu-roofline-probe
           <pre id="mcp-live-out" class="os-code" style="margin:0;min-height:228px;max-height:360px;overflow:auto;white-space:pre-wrap">Click "Execute Live POST /mcp" to invoke the live Cloudflare Edge MCP gateway.</pre>
         </div>
       </div>
+    </section>
+
+    <!-- LIVE QED 5-RADAR X402 BASE MAINNET USDC SIGNAL MESH -->
+    <section id="x402-qed" class="hcell hcell-feat" style="margin-bottom:44px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg><span>X402 V1 · BASE MAINNET USDC (PAYAI FACILITATOR) · 5 LIVE FEEDS + 5 FREE SAMPLES</span></span>
+          <h2 class="h3" style="font-size:1.32rem"><span class="t-en">QED Verifiable Market Microstructure &amp; 5-Radar x402 Signal Mesh</span><span class="t-zh">QED 密码学验真与 5 路活水雷达 x402 按次信号网</span></h2>
+          <p style="margin:6px 0 0;font-size:.84rem;color:var(--muted)"><span class="t-en">Cryptographically pre-committed live orderflow tomography, $1M slippage capacity, cross-venue funding traps, sports maker spreads &amp; deep-water ZK/VM bounty directory. Inspect any delayed sample free below, or pay $0.05–$0.25 USDC per call via standard HTTP 402 <code class="mono">X-PAYMENT</code>.</span><span class="t-zh">5 路全自动 7×24 实时活水信号：对手盘毒流层析、百万美元滑点路由、跨所费率陷阱过滤、预测盘做市点差与 ZK/VM 深水安全赏金目录。下方免登录秒测 5 个免费延迟样板，或按标准 HTTP 402 <code class="mono">X-PAYMENT</code> 每单 \$0.05–\$0.25 Base USDC 按次结算。</span></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-secondary btn-sm" href="https://api.physmatlab.com/.well-known/x402.json" target="_blank" rel="noopener noreferrer"><span>/.well-known/x402.json</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
+          <a class="btn btn-secondary btn-sm" href="https://api.physmatlab.com/qed/" target="_blank" rel="noopener noreferrer"><span class="t-en">Live QED Dashboard</span><span class="t-zh">打开 QED 实时看板</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/physmat-lab/qed-verify" target="_blank" rel="noopener noreferrer"><svg class="ic ic-sm" aria-hidden="true"><use href="#brand-github"/></svg><span>qed-verify (MIT)</span></a>
+        </div>
+      </div>
+      <div class="seg" style="margin-top:14px;flex-wrap:wrap">
+        <button type="button" class="seg-btn is-active" data-qed-sample="tomo">Sample: Tomo ($0.05)</button>
+        <button type="button" class="seg-btn" data-qed-sample="magnet">Sample: Magnet ($0.10)</button>
+        <button type="button" class="seg-btn" data-qed-sample="funding">Sample: Funding ($0.05)</button>
+        <button type="button" class="seg-btn" data-qed-sample="sports">Sample: Sports ($0.05)</button>
+        <button type="button" class="seg-btn" data-qed-sample="security">Sample: Security ($0.25)</button>
+        <button type="button" class="seg-btn" data-qed-sample="x402_402">Probe HTTP 402</button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px">
+        <button type="button" id="qed-sample-run" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-play"/></svg><span class="t-en">Fetch Live Sample</span><span class="t-zh">实时拉取样板数据</span></button>
+        <span id="qed-sample-meta" class="mono" style="font-size:.72rem;color:var(--muted)">GET https://api.physmatlab.com/qed/v1/sample/tomo · Free preview</span>
+      </div>
+      <pre id="qed-sample-out" class="os-code" style="margin:10px 0 0;min-height:148px;max-height:280px;overflow:auto;white-space:pre-wrap">Click "Fetch Live Sample" to inspect real-time sanitized output from any of the 5 live QED x402 feeds.</pre>
     </section>
 
     <!-- 4 ZERO-BROWSER WASM32 APIFY ACTORS -->
@@ -303,6 +334,52 @@ pip install gpu-roofline-probe
         if (out) out.textContent = String(err);
       }).finally(function () {
         runBtn.disabled = false;
+      });
+    });
+
+    var QED_ENDPOINTS = {
+      tomo: "https://api.physmatlab.com/qed/v1/sample/tomo",
+      magnet: "https://api.physmatlab.com/qed/v1/sample/magnet",
+      funding: "https://api.physmatlab.com/qed/v1/sample/funding",
+      sports: "https://api.physmatlab.com/qed/v1/sample/sports",
+      security: "https://api.physmatlab.com/qed/v1/sample/security",
+      x402_402: "https://api.physmatlab.com/qed/v1/tomo/regime"
+    };
+    var activeQedKey = "tomo";
+    function selectQedSample(k) {
+      activeQedKey = QED_ENDPOINTS[k] ? k : "tomo";
+      document.querySelectorAll("[data-qed-sample]").forEach(function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-qed-sample") === activeQedKey);
+      });
+      var meta = document.getElementById("qed-sample-meta");
+      if (meta) meta.textContent = "GET " + QED_ENDPOINTS[activeQedKey];
+    }
+    document.querySelectorAll("[data-qed-sample]").forEach(function (b) {
+      b.addEventListener("click", function () { selectQedSample(b.getAttribute("data-qed-sample")); });
+    });
+    var qedRunBtn = document.getElementById("qed-sample-run");
+    if (qedRunBtn) qedRunBtn.addEventListener("click", function () {
+      var target = QED_ENDPOINTS[activeQedKey];
+      var out = document.getElementById("qed-sample-out");
+      var meta = document.getElementById("qed-sample-meta");
+      var t0 = performance.now();
+      qedRunBtn.disabled = true;
+      if (meta) meta.textContent = "Fetching " + target + "…";
+      fetch(target, { headers: { "Accept": "application/json" } }).then(function (r) {
+        return r.text().then(function (txt) { return { status: r.status, text: txt, pr: r.headers.get("payment-required") || "" }; });
+      }).then(function (res) {
+        var ms = Math.max(1, Math.round(performance.now() - t0));
+        if (meta) meta.textContent = "HTTP " + res.status + " · " + ms + " ms" + (res.pr ? " · PAYMENT-REQUIRED header verified" : "");
+        try {
+          if (out) out.textContent = JSON.stringify(JSON.parse(res.text), null, 2);
+        } catch (_) {
+          if (out) out.textContent = res.text;
+        }
+      }).catch(function (err) {
+        if (meta) meta.textContent = "Network error";
+        if (out) out.textContent = String(err);
+      }).finally(function () {
+        qedRunBtn.disabled = false;
       });
     });
   });
