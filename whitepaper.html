@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Executive Technical Whitepaper (1-Page PDF) — 4D Analytic SSS, 4-Modality Data &amp; x402 MCP · PhysMat Lab</title>
+  <meta name="description" content="Printable 1-page verifiable engineering whitepaper for CTOs &amp; Technical Directors: 0 KB LUT 4D Analytic SSS (55.9 FPS @ 4K), 6.29M px 4-Modality Physical AI sensor data (0 Stokes violations), and 13-Tool Zero-Login MCP + 11-Route Base USDC x402 Mesh."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="canonical" href="https://physmatlab.com/whitepaper.html"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <script defer src="assets/wish_physics_os.js"></script>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <style>
+    .wp-table { width: 100%; border-collapse: collapse; font-size: .82rem; margin-top: 10px; }
+    .wp-table th, .wp-table td { border-bottom: 1px solid var(--hairline); padding: 9px 10px; text-align: left; vertical-align: top; }
+    .wp-table th { color: var(--muted); font-weight: 600; font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; }
+    @media print {
+      #os-nav-slot, #os-footer-slot, .no-print { display: none !important; }
+      body, main, .hcell, .kpi-cell { background: #fff !important; color: #111 !important; border-color: #d4d4d8 !important; box-shadow: none !important; }
+      .page-pad { padding: 12px 0 !important; }
+      .muted, p, td, th, span, strong, h1, h2, h3, code, a { color: #111 !important; }
+      .pill { border: 1px solid #333 !important; background: #f4f4f5 !important; }
+      pre, code { background: #f4f4f5 !important; border: 1px solid #d4d4d8 !important; }
+    }
+  </style>
+</head>
+<body data-page="whitepaper">
+<div id="os-nav-slot"></div>
+
+<main class="page-pad">
+  <section class="container section-tight" style="max-width:980px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:26px">
+      <div style="max-width:680px">
+        <div class="kicker"><span>PHYSMAT LAB · EXECUTIVE TECHNICAL BRIEF (V2026.12 · ZERO-HYPE VERIFIABLE METRICS)</span></div>
+        <h1 class="h2" style="font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.12">
+          <span class="t-en">Deterministic Optical Physics, 4-Modality Physical AI Data &amp; Zero-Login x402 MCP Infrastructure</span>
+          <span class="t-zh">确定性光学物理核、四模态物理 AI 数据与零登录 x402 MCP 基础设施（1 页决策白皮书）</span>
+        </h1>
+        <p class="lead" style="margin-top:10px;font-size:.94rem">
+          <span class="t-en">Concise procurement &amp; technical evaluation sheet for Engineering Directors, Graphics Leads, Robotics/World-Model Teams, and Autonomous Agent Builders. Every number below is backed by open-source verification scripts or free live endpoints.</span>
+          <span class="t-zh">面向研发总监、图形主程、具身智能/世界模型团队与 AI Agent 架构师的 1 页实测采购白皮书。所有数字均可直接通过开源脚本或免登录公网接口现场复核。</span>
+        </p>
+      </div>
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" id="wp-print-pdf" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"/></svg><span class="t-en">Print / Save as PDF</span><span class="t-zh">一键打印 / 存为 PDF</span></button>
+        <a class="btn btn-secondary btn-sm" href="enterprise.html#sec-inquiry"><span class="t-en">Request NDA / Invoice</span><span class="t-zh">申请 NDA / 对公报价</span></a>
+        <button type="button" class="btn btn-ghost btn-sm" data-open-checkout="indie_license_usd"><span class="t-en">Instant $199 Studio Pack</span><span class="t-zh">秒结 $199 源码包</span></button>
+      </div>
+    </div>
+
+    <div class="kpi-strip" style="margin-bottom:24px;grid-template-columns:repeat(4,1fr)">
+      <div class="kpi-cell"><strong>55.9 FPS</strong><span>UE5.9 4K · 0 KB LUT · 0.00 ms SSSS Pass</span></div>
+      <div class="kpi-cell"><strong>9.39×</strong><span>Equal-RMSE vs Unbiased PBRT-v4</span></div>
+      <div class="kpi-cell"><strong>6.29M px</strong><span>4-Modality Sensor Data · 0 Violations</span></div>
+      <div class="kpi-cell"><strong>11 Routes</strong><span>Live Base USDC x402 + 13-Tool MCP</span></div>
+    </div>
+
+    <div class="hairline-grid-2" style="margin-bottom:24px">
+      <article class="hcell hcell-feat">
+        <span class="pill pill-gold">PILLAR 01 · REAL-TIME GRAPHICS &amp; OPTICS</span>
+        <h2 class="h3" style="font-size:1.18rem">4D Analytic Subsurface Scattering (0 KB LUT)</h2>
+        <p style="margin:0;font-size:.83rem;color:var(--muted)">
+          <span class="t-en">Eliminates +64 MB screen-space SSSS render targets and noisy Random-Walk path tracing. Closed-form analytic kernel ships with zero-dependency source for <strong>UE5 HLSL, Unity URP/HDRP, Blender OSL, Vulkan, and WebGL2</strong>, plus 10 native UE5.9 <code class="mono">.uasset</code> materials &amp; 18 unbiased 4K reference plates.</span>
+          <span class="t-zh">彻底替代 +64 MB SSSS 渲染缓冲与高噪点 Random-Walk。交付 <strong>UE5 HLSL / Unity URP&amp;HDRP / Blender OSL / Vulkan / WebGL2</strong> 五引擎零依赖源码、10 套 UE5.9 原生材质与 18 张 4K 无偏对照板。</span>
+        </p>
+        <div class="mono" style="font-size:.76rem;color:var(--cyan);margin-top:8px">Instant R2 ZIP (139 MB): $199 Studio Perpetual (≤5 seats) · $1,500+ Enterprise Unlimited</div>
+      </article>
+
+      <article class="hcell">
+        <span class="pill pill-cyan">PILLAR 02 · PHYSICAL AI &amp; EMBODIED SENSORS</span>
+        <h2 class="h3" style="font-size:1.18rem">4-Modality Conservation-Verified Synthetic Data</h2>
+        <p style="margin:0;font-size:.83rem;color:var(--muted)">
+          <span class="t-en">Pixel-registered <strong>Visible RGB + 8–14 μm Planck LWIR (256K–585K) + Beer-Lambert Chemical + Fresnel Stokes Polarization</strong>. Passed 100% FP64 finiteness &amp; passivity gate (0 NaN/Inf, 0 Stokes violations). Free 50K audit sample live on GitHub &amp; HuggingFace.</span>
+          <span class="t-zh">像素级严格配准 <strong>可见光 RGB + 8–14 μm 普朗克长波红外（256K–585K）+ 化学吸收 + Stokes 偏振</strong>，100% 通过 FP64 有限值与无源守恒验真（0 违背）。GitHub 与 HuggingFace 均开放 50K 免费样本先验后买。</span>
+        </p>
+        <div class="mono" style="font-size:.76rem;color:var(--gold-hi);margin-top:8px">Free Sample: github.com/physmat-lab/physmat-4modality-50k-dataset · Custom Runs: $2,500+</div>
+      </article>
+    </div>
+
+    <article class="hcell" style="margin-bottom:24px">
+      <span class="pill">PILLAR 03 · AUTONOMOUS AGENT &amp; DEVOPS INFRASTRUCTURE</span>
+      <h2 class="h3" style="font-size:1.18rem">13-Tool Zero-Login MCP + 11-Route Official x402 Base Mainnet USDC Mesh</h2>
+      <p style="margin:0;font-size:.83rem;color:var(--muted)">
+        <span class="t-en">Hosted Streamable HTTP MCP (<code class="mono">https://api.physmatlab.com/mcp</code>, live on Glama at 100% uptime &amp; Official MCP Registry) + dual-rail Cloudflare WASM32 Edge API (<code class="mono">fast-intel-edge.physmatlab.workers.dev</code>) + 7 MIT PyPI packages (<code class="mono">v0.1.2</code>) + 4 zero-browser 128 MB Apify Actors. Agents can inspect 5 live delayed samples free (<code class="mono">HTTP 200</code>) or pay <code class="mono">$0.05–$0.25</code> Base Mainnet USDC per call via PayAI <code class="mono">x402 v1</code>.</span>
+        <span class="t-zh">托管 Streamable HTTP MCP（<code class="mono">https://api.physmatlab.com/mcp</code>，Glama 100% 在线率实测）+ 双轨 WASM32 边缘 API + 7 款 MIT PyPI 工具包（<code class="mono">v0.1.2</code>）+ 4 款 128 MB Apify Actor。支持 5 路实时脱敏样本免费验真与官方 Base 主网 USDC <code class="mono">x402 v1</code> 按次微结算。</span>
+      </p>
+      <pre class="os-code" style="margin:10px 0 0;font-size:.76rem;white-space:pre-wrap"># 30-second independent verification (Zero Login · HTTP 200)
+curl -sS https://api.physmatlab.com/.well-known/x402.json
+curl -sS https://api.physmatlab.com/qed/v1/sample/tomo
+curl -sS https://api.physmatlab.com/qed/v1/qed/verify
+pip install code-ratchet gpu-roofline-probe ai-err-slim</pre>
+    </article>
+
+    <article class="hcell">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 class="h3" style="font-size:1.15rem;margin:0"><span class="t-en">Transparent Procurement &amp; Instant Fulfillment Matrix</span><span class="t-zh">透明采购与 0 秒自动履约价格表</span></h2>
+        <span class="mono" style="font-size:.72rem;color:var(--muted)">CREEM USD · AFDIAN CNY · BASE USDC · MUTUAL NDA · 14-DAY REFUND</span>
+      </div>
+      <table class="wp-table">
+        <thead>
+          <tr>
+            <th>Tier / SKU</th>
+            <th>Price</th>
+            <th>Deliverable &amp; Verification Scope</th>
+            <th>Fulfillment Rail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>x402 Agent Micro-Calls</strong></td>
+            <td class="mono">$0.05–$0.25 / call</td>
+            <td>5 QED verifiable feeds + 4 WASM32 Edge Intel APIs + Pro MCP batch calls</td>
+            <td>HTTP 402 PayAI Base USDC (0s)</td>
+          </tr>
+          <tr>
+            <td><strong>RatchetGuard MCP Pro</strong></td>
+            <td class="mono">$39 / mo (¥199/季)</td>
+            <td>Unlimited hosted `/mcp` calls, 25-file CI fake-test audit, 20-log traceback compression</td>
+            <td>Creem / Afdian / USDC -> Bearer Key (0s)</td>
+          </tr>
+          <tr>
+            <td><strong>4D Analytic SSS Studio Pack</strong></td>
+            <td class="mono">$199 perpetual</td>
+            <td>≤5 seats, 5-engine zero-dep source, 10 UE5.9 .uasset, 18 4K plates (139 MB R2 ZIP)</td>
+            <td>Creem / Afdian / USDC -> Signed R2 ZIP (0s)</td>
+          </tr>
+          <tr>
+            <td><strong>1-Week GPU / Shader Sprint</strong></td>
+            <td class="mono">$1,500 fixed</td>
+            <td>Dedicated kernel/shader migration or CI guardrail integration with verified benchmarks</td>
+            <td>Creem / Corporate Invoice + NDA (24h SLA)</td>
+          </tr>
+          <tr>
+            <td><strong>4-Modality Physical AI Pipeline</strong></td>
+            <td class="mono">$2,500+ custom</td>
+            <td>Million-frame RGB + LWIR + Chemical + Stokes polarization synthetic data, 0 violations</td>
+            <td>Mutual NDA + Corporate Invoice (licensing@physmatlab.com)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:.78rem;color:var(--muted)">
+        <span>Web: <strong>https://physmatlab.com</strong> · API: <strong>https://api.physmatlab.com</strong> · Contact: <strong>licensing@physmatlab.com</strong></span>
+        <span class="mono">SHA-256 Receipt Audit: https://physmatlab.com/verify.html</span>
+      </div>
+    </article>
+  </section>
+</main>
+
+<div id="os-footer-slot"></div>
+<script>
+(function () {
+  "use strict";
+  function trackWp(evName) {
+    try {
+      var attr = (window.WishAttribution && window.WishAttribution.get) ? window.WishAttribution.get() : {};
+      fetch("https://api.physmatlab.com/v1/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: evName,
+          utm_source: attr.utm_source || "direct",
+          utm_medium: attr.utm_medium || "",
+          utm_campaign: attr.utm_campaign || "",
+          page: "/whitepaper.html",
+          meta: {}
+        })
+      }).catch(function () {});
+    } catch (_) {}
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    trackWp("whitepaper_view");
+    var btn = document.getElementById("wp-print-pdf");
+    if (btn) btn.addEventListener("click", function () {
+      trackWp("whitepaper_print_pdf");
+      window.print();
+    });
+  });
+})();
+</script>
+</body>
+</html>
