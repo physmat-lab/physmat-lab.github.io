@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Instant Scoped Customizer &amp; Rapid Fulfillment — PhysMat Lab</title>
+  <meta name="description" content="Configure deterministic scoped custom engineering orders in 30 seconds: 4D Analytic SSS engine packs, 4-Modality Physical AI synthetic datasets, Zero-Import WASM32/CUDA kernels &amp; QED custom orderflow feeds. Instant transparent pricing, URL deep-linking, Pro-Forma spec export &amp; Base USDC / Creem / D1 instant lock-in."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="canonical" href="https://physmatlab.com/custom.html"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_tier1_ui.css"/>
+  <script defer src="assets/vendor/echarts.min.js"></script>
+  <script defer src="assets/vendor/hljs.min.js"></script>
+  <script defer src="assets/vendor/lucide.min.js"></script>
+  <script defer src="assets/wish_physics_os.js"></script>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/wish_customizer.js"></script>
+  <script defer src="assets/wish_tier1_enhancer.js"></script>
+  <style>
+    .cust-layout { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr); gap: 22px; align-items: start; }
+    .cust-sticky { position: sticky; top: 72px; }
+    .cust-pill-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .cust-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 9px;
+      border: 1px solid var(--hairline); background: var(--surface); color: var(--ink-2);
+      font-family: var(--font-mono); font-size: 0.76rem; cursor: pointer; transition: all 160ms var(--ease);
+    }
+    .cust-chip:hover { border-color: var(--hairline-hi); color: var(--ink); }
+    .cust-chip.is-on { background: rgba(var(--cyan-rgb), 0.12); border-color: rgba(var(--cyan-rgb), 0.55); color: var(--cyan); font-weight: 600; }
+    .cust-line-items { list-style: none; margin: 12px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .cust-line-items li { display: flex; justify-content: space-between; gap: 10px; font-size: 0.82rem; border-bottom: 1px dashed var(--hairline); padding-bottom: 6px; }
+    .cust-price-big { font-family: var(--font-mono); font-size: 2.15rem; font-weight: 750; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
+    @media (max-width: 980px) { .cust-layout { grid-template-columns: 1fr; } .cust-sticky { position: static; } }
+  </style>
+</head>
+<body data-page="custom">
+<div id="os-nav-slot"></div>
+
+<main class="page-pad">
+  <section class="container section-tight">
+    <div style="max-width:920px;margin-bottom:28px">
+      <div class="kicker"><i data-lucide="sliders-horizontal"></i><span>INSTANT SCOPED CUSTOMIZER · DETERMINISTIC SLA · STERILE DELIVERY · ZERO SALES-CALL DELAY</span></div>
+      <h1 class="h2" style="font-size:clamp(2rem,4vw,3.05rem);line-height:1.08">
+        <span class="t-en">Configure Verified Custom Deliverables. Instant Quote &amp; Rapid Fulfillment.</span>
+        <span class="t-zh">可控边界内的全自动定制与极速出单引擎。</span>
+      </h1>
+      <p class="lead" style="margin-top:12px">
+        <span class="t-en">Skip 2-week discovery calls. Pick one of our 4 deterministic engineering tracks, dial your exact parameters, share the deep-linked spec URL with procurement, and lock delivery in 30 seconds via Base USDC, Creem card, or formal D1 Invoice Ticket.</span>
+        <span class="t-zh">免去漫长沟通与扯皮：在 4 条我们底层算子 100% 确定性可控的赛道里滑动参数，毫秒生成透明报价、工期 SLA 与脱壳交付清单，支持 URL 一键转发财务、秒结 Base USDC/Creem 或直接锁单进入 24h 极速交付队列。</span>
+      </p>
+    </div>
+
+    <!-- 4 SCOPED TRACK SELECTOR -->
+    <div class="seg" id="cust-track-tabs" style="margin-bottom:22px;flex-wrap:wrap">
+      <button type="button" class="seg-btn is-active" data-ctrack="sss"><i data-lucide="sparkles"></i><span>01 · 4D SSS Custom Pack</span></button>
+      <button type="button" class="seg-btn" data-ctrack="data"><i data-lucide="database"></i><span>02 · 4-Modality Physical AI Data</span></button>
+      <button type="button" class="seg-btn" data-ctrack="wasm"><i data-lucide="cpu"></i><span>03 · Zero-Import WASM / CUDA Kernel</span></button>
+      <button type="button" class="seg-btn" data-ctrack="qed"><i data-lucide="activity"></i><span>04 · QED Quant Feed &amp; Guard</span></button>
+    </div>
+
+    <div class="cust-layout">
+      <!-- LEFT: INTERACTIVE PARAMETER WORKSPACE -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+
+        <!-- TRACK 01: 4D SSS -->
+        <section class="hcell hcell-feat" data-cpanel="sss">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="pill pill-gold">TRACK 01 · REAL-TIME OPTICS · 0 KB LUT</span>
+            <span class="mono" style="font-size:.72rem;color:var(--cyan)">Guaranteed: 0.00 ms SSSS pass · White-Furnace ≤ 1.000</span>
+          </div>
+          <h2 class="h3" style="margin-top:10px"><span class="t-en">Custom 4D Analytic SSS Engine &amp; Material Pack</span><span class="t-zh">4D Analytic SSS 专属引擎与材质定制包</span></h2>
+
+          <div style="margin-top:14px">
+            <div class="mono" style="font-size:.74rem;color:var(--muted)">1. TARGET ENGINES (MULTI-SELECT)</div>
+            <div class="cust-pill-grid" data-multi="sss_engines">
+              <button type="button" class="cust-chip is-on" data-val="UE5.4-5.9" data-add="0">UE5.4–5.9 (.uasset + HLSL)</button>
+              <button type="button" class="cust-chip is-on" data-val="Unity_UPM" data-add="120">Unity URP/HDRP UPM (+$120)</button>
+              <button type="button" class="cust-chip" data-val="Blender_4x" data-add="90">Blender 4.x OSL/Cycles (+$90)</button>
+              <button type="button" class="cust-chip" data-val="Vulkan_GLSL" data-add="150">Vulkan GLSL 460 (+$150)</button>
+              <button type="button" class="cust-chip" data-val="WebGL2" data-add="90">WebGL2 / Three.js (+$90)</button>
+            </div>
+          </div>
+
+          <div style="margin-top:16px">
+            <div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:4px">
+              <span><span class="t-en">Calibrated Optical Material Presets Fitted to Your Lookdev</span><span class="t-zh">按贵司美术需求标定的光学材质预设数</span></span>
+              <strong id="lbl-sss-presets" class="mono" style="color:var(--cyan)">12 Presets</strong>
+            </div>
+            <input id="in-sss-presets" class="os-slider" type="range" min="5" max="40" step="1" value="12"/>
+          </div>
+
+          <div style="margin-top:16px">
+            <div class="mono" style="font-size:.74rem;color:var(--muted)">2. LICENSE &amp; INTEGRATION TIER</div>
+            <div class="cust-pill-grid" data-single="sss_tier">
+              <button type="button" class="cust-chip is-on" data-val="studio_5" data-add="0">Studio Perpetual ≤5 Seats (Base $499)</button>
+              <button type="button" class="cust-chip" data-val="org_unlimited" data-add="750">Unlimited Studio Org (+$750)</button>
+              <button type="button" class="cust-chip" data-val="sprint_integration" data-add="1200">1-Week Engine Integration Sprint (+$1,200)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TRACK 02: 4-MODALITY PHYSICAL AI DATA -->
+        <section class="hcell hcell-feat" data-cpanel="data" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="pill pill-cyan">TRACK 02 · PHYSICAL AI &amp; WORLD MODELS</span>
+            <span class="mono" style="font-size:.72rem;color:var(--cyan)">Signed PhysData-Lint WASM32 Audit · 0 Violations</span>
+          </div>
+          <h2 class="h3" style="margin-top:10px"><span class="t-en">Conservation-Verified 4-Modality Synthetic Sensor Pipeline</span><span class="t-zh">物理守恒四模态合成传感器数据定制管线</span></h2>
+
+          <div style="margin-top:14px">
+            <div class="mono" style="font-size:.74rem;color:var(--muted)">1. PIXEL-REGISTERED SENSOR MODALITIES</div>
+            <div class="cust-pill-grid" data-multi="data_mods">
+              <button type="button" class="cust-chip is-on" data-val="RGB_4DSSS" data-add="0">Visible RGB (4D-SSS + GGX)</button>
+              <button type="button" class="cust-chip is-on" data-val="Planck_LWIR" data-add="400">8–14 μm Planck LWIR Thermal (+$400)</button>
+              <button type="button" class="cust-chip is-on" data-val="BeerLambert_Chem" data-add="350">Beer-Lambert Chemical (+$350)</button>
+              <button type="button" class="cust-chip is-on" data-val="Fresnel_Stokes" data-add="400">Fresnel Stokes Polarization (+$400)</button>
+              <button type="button" class="cust-chip" data-val="Depth_Normals" data-add="300">Metric Depth + Surface Normals (+$300)</button>
+            </div>
+          </div>
+
+          <div style="margin-top:16px">
+            <div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:4px">
+              <span><span class="t-en">Dataset Scale (Pixel-Registered Multi-Modality Frames)</span><span class="t-zh">同步配准多模态帧规模</span></span>
+              <strong id="lbl-data-frames" class="mono" style="color:var(--cyan)">25,000 Frames</strong>
+            </div>
+            <input id="in-data-frames" class="os-slider" type="range" min="10" max="250" step="5" value="25"/>
+          </div>
+
+          <div style="margin-top:16px">
+            <div class="mono" style="font-size:.74rem;color:var(--muted)">2. THERMAL &amp; PHYSICAL REGIME</div>
+            <div class="cust-pill-grid" data-single="data_regime">
+              <button type="button" class="cust-chip is-on" data-val="industrial_thermal" data-add="0">Industrial Thermal 280K–900K</button>
+              <button type="button" class="cust-chip" data-val="bio_medical" data-add="250">Subdermal Bio / Medical 290K–315K (+$250)</button>
+              <button type="button" class="cust-chip" data-val="cryo_outdoor" data-add="250">Cryo / Outdoor Robotics 220K–330K (+$250)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TRACK 03: ZERO-IMPORT WASM32 / CUDA KERNEL -->
+        <section class="hcell hcell-feat" data-cpanel="wasm" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="pill pill-gold">TRACK 03 · DETERMINISTIC COMPUTE KERNELS</span>
+            <span class="mono" style="font-size:.72rem;color:var(--cyan)">Sterile Binary Delivery · Differential Test Suite Included</span>
+          </div>
+          <h2 class="h3" style="margin-top:10px"><span class="t-en">Zero-Import WASM32, Native C-ABI or RTX CUDA Kernel Sprint</span><span class="t-zh">零依赖 WASM32 / 原生 C-ABI / CUDA 166× 算子极速定制</span></h2>
+
+          <div style="margin-top:14px">
+            <div class="mono" style="font-size:.74rem;color:var(--muted)">1. VERIFIED OPERATOR FAMILY</div>
+            <div class="cust-pill-grid" data-single="wasm_domain">
+              <button type="button" class="cust-chip is-on" data-val="ExactQuant_DD106" data-add="0">Quant Greeks &amp; 106-bit DD Math</button>
+              <button type="button" class="cust-chip" data-val="PixelACES_Color" data-add="0">ACES / OKLab / APCA / GGX Optics</button>
+              <button type="button" class="cust-chip" data-val="PhysData_Conservation" data-add="100">Physical Conservation Auditor (+$100)</button>
+              <button type="button" class="cust-chip" data-val="UniV3_Q96_AMM" data-add="200">Zero-Heap UniV3 Q96 / DeFi Math (+$200)</button>
+              <button type="button" class="cust-chip" data-val="GPU_Roofline_Audit" data-add="400">H100/4090 Roofline Kernel Optimization (+$400)</button>
+            </div>
+          </div>
+
+          <div style="margin-top:16px">
+            <div class="mono" style="font-size:.74rem;color:var(--muted)">2. TARGET DELIVERY ARTIFACT (STERILE · ZERO L1 DISCLOSURE)</div>
+            <div class="cust-pill-grid" data-single="wasm_target">
+              <button type="button" class="cust-chip is-on" data-val="wasm32_npm" data-add="0">Zero-Import WASM32 + TS Bindings (Base $399 · 24h)</button>
+              <button type="button" class="cust-chip" data-val="native_avx2" data-add="500">Native AVX2 C-ABI + Node/Python FFI (+$500 · 48h)</button>
+              <button type="button" class="cust-chip" data-val="cuda_sprint" data-add="1100">CUDA SM_89/90 Acceleration Sprint (+$1,100 · 5d)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TRACK 04: QED QUANT FEED -->
+        <section class="hcell hcell-feat" data-cpanel="qed" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="pill pill-cyan">TRACK 04 · VERIFIABLE MARKET MICROSTRUCTURE</span>
+            <span class="mono" style="font-size:.72rem;color:var(--cyan)">BTC-Anchored Commit-Reveal · Live Lighter #787405 Proof</span>
+          </div>
+          <h2 class="h3" style="margin-top:10px"><span class="t-en">QED Orderflow Feed &amp; Toxic-Shield Bot Integration</span><span class="t-zh">QED 实盘毒流风控与专属低延迟交易流定制</span></h2>
+
+          <div style="margin-top:14px">
+            <div class="mono" style="font-size:.74rem;color:var(--muted)">1. EXECUTION VENUES</div>
+            <div class="cust-pill-grid" data-multi="qed_venues">
+              <button type="button" class="cust-chip is-on" data-val="Lighter_0bp" data-add="0">Lighter (0bp Post-Only)</button>
+              <button type="button" class="cust-chip is-on" data-val="Hyperliquid" data-add="0">Hyperliquid Perps</button>
+              <button type="button" class="cust-chip" data-val="Binance_Futures" data-add="150">Binance Futures L2 (+$150)</button>
+              <button type="button" class="cust-chip" data-val="Bybit_Perps" data-add="150">Bybit Perps L2 (+$150)</button>
+            </div>
+          </div>
+
+          <div style="margin-top:16px">
+            <div class="mono" style="font-size:.74rem;color:var(--muted)">2. ACCESS &amp; DEPLOYMENT TIER</div>
+            <div class="cust-pill-grid" data-single="qed_tier">
+              <button type="button" class="cust-chip is-on" data-val="pro_key_39" data-add="0">Self-Serve Pro API Key ($39/mo · &lt;5ms RTT)</button>
+              <button type="button" class="cust-chip" data-val="dedicated_feed" data-add="460">Dedicated Custom Symbol Pool + Webhook ($499/mo)</button>
+              <button type="button" class="cust-chip" data-val="custom_guard_sprint" data-add="1461">Custom Bot Toxic-Shield Integration Sprint ($1,500)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- MACHINE-READABLE SPEC PREVIEW + CONFIDENTIALITY BOUNDARY -->
+        <section class="hcell">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <span class="mono" style="font-size:.74rem;color:var(--cyan)"><i data-lucide="file-code-2"></i><span>DETERMINISTIC SCOPED SPECIFICATION (JSON · SHAREABLE URL)</span></span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" id="cust-copy-url" class="btn btn-secondary btn-sm"><i data-lucide="link-2"></i><span class="t-en">Copy Shareable Quote URL</span><span class="t-zh">复制报价分享链接</span></button>
+              <button type="button" id="cust-copy-json" class="btn btn-ghost btn-sm"><i data-lucide="copy"></i><span>Copy Spec JSON</span></button>
+            </div>
+          </div>
+          <pre id="cust-spec-json" class="os-code" data-hljs="json" style="margin:0;font-size:.74rem;max-height:220px;overflow:auto"></pre>
+          <div class="mono" style="font-size:.72rem;color:var(--muted);margin-top:10px">
+            <i data-lucide="shield-check"></i> <span class="t-en">IP Boundary Guarantee: Deliverables ship as sterile, royalty-free commercial artifacts + verification test suites under Mutual NDA. Core proprietary research infrastructure remains strictly isolated.</span><span class="t-zh">知识产权与安全边界：交付物为 100% 商用免版税脱壳成品与自动化验真套件（支持双向 NDA），核心底层私有研发基础设施严格隔离。</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT: STICKY LIVING SUMMARY + ECHARTS + DUAL-PATH INSTANT CHECKOUT -->
+      <aside class="hcell hcell-feat cust-sticky">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <span class="pill pill-cyan"><span class="t1-live-dot"></span><span>LIVE DETERMINISTIC QUOTE</span></span>
+          <span id="cust-sla-badge" class="pill pill-gold">SLA: 24–48h</span>
+        </div>
+
+        <div style="margin-top:14px">
+          <div id="cust-summary-title" class="h3" style="font-size:1.12rem;margin:0">Custom 4D Analytic SSS Pack</div>
+          <div style="display:flex;align-items:baseline;gap:10px;margin-top:8px">
+            <span id="cust-total-usd" class="cust-price-big">$619</span>
+            <span id="cust-billing-note" class="mono" style="font-size:.76rem;color:var(--muted)">USD one-time · 14-day technical guarantee</span>
+          </div>
+        </div>
+
+        <ul id="cust-line-items" class="cust-line-items"></ul>
+
+        <div class="t1-chart-panel" style="margin:12px 0">
+          <div class="t1-chart-head" style="padding:8px 12px">
+            <span class="t1-chart-title" style="font-size:.7rem"><i data-lucide="bar-chart-3"></i><span>ESTIMATED VALUE BREAKDOWN</span></span>
+          </div>
+          <div id="cust-echart-break" style="width:100%;height:150px"></div>
+        </div>
+
+        <!-- DUAL-PATH INSTANT CHECKOUT OR LOCK-IN ORDER TICKET -->
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--hairline)">
+          <button type="button" id="cust-instant-pay" class="btn btn-primary" style="width:100%">
+            <i data-lucide="zap"></i>
+            <span id="cust-pay-lbl">Instant Checkout (Base USDC / Creem Card)</span>
+          </button>
+
+          <form id="cust-order-form" style="display:flex;flex-direction:column;gap:8px">
+            <div class="mono" style="font-size:.7rem;color:var(--muted)"><span class="t-en">OR LOCK THIS EXACT SPEC INTO OUR 24H RAPID FULFILLMENT QUEUE (D1 TICKET + PRO-FORMA INVOICE):</span><span class="t-zh">或将当前精确配置锁定进 24h 极速交付队列（立即生成云端工单 + 报价单）：</span></div>
+            <input id="cust-email" class="field" type="email" required placeholder="Work email (name@company.com)" data-ph-en="Work email (name@company.com)" data-ph-zh="接收交付与报价单的邮箱 (name@company.com)"/>
+            <input id="cust-org" class="field" type="text" required placeholder="Studio / Fund / Company name" data-ph-en="Studio / Fund / Company name" data-ph-zh="工作室 / 团队 / 公司名称"/>
+            <input id="cust-note" class="field" type="text" placeholder="Optional: target deadline or repo/engine version" data-ph-en="Optional: target deadline or repo/engine version" data-ph-zh="选填：期望交付时间、引擎版本或特殊约束"/>
+            <button type="submit" id="cust-submit-btn" class="btn btn-secondary" style="width:100%"><i data-lucide="file-check"></i><span class="t-en">Lock Spec &amp; Issue Instant Order Ticket</span><span class="t-zh">立即锁定需求并生成云端极速出单编号</span></button>
+          </form>
+          <div id="cust-ticket-status" class="mono" style="font-size:.74rem;color:var(--cyan);white-space:pre-wrap"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div id="os-footer-slot"></div>
+</body>
+</html>
