@@ -1,160 +1,87 @@
-<!doctype html><html lang='en' data-lang='en'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>API Playground &amp; OpenAPI 3.1 Docs — WishEngine · PhysMat Lab</title><meta name='description' content='Interactive OpenAPI 3.1 playground, multi-language SDK snippets, and Remote MCP reference for WishEngine.'/><link rel='stylesheet' href='style.css'/><meta name='theme-color' content='#08090D'/><link rel='manifest' href='manifest.webmanifest'/><meta property='og:type' content='website'/><meta property='og:title' content='API Playground &amp; OpenAPI 3.1 Docs — WishEngine · PhysMat Lab'/><meta property='og:description' content='Interactive OpenAPI 3.1 playground, multi-language SDK snippets, and Remote MCP reference for WishEngine.'/><meta property='og:url' content='https://physmatlab.com/docs.html'/><meta property='og:image' content='https://physmatlab.com/assets/og-wishengine.png'/><meta property='og:image:width' content='1200'/><meta property='og:image:height' content='630'/><meta name='twitter:card' content='summary_large_image'/><meta name='twitter:title' content='API Playground &amp; OpenAPI 3.1 Docs — WishEngine · PhysMat Lab'/><meta name='twitter:description' content='Interactive OpenAPI 3.1 playground, multi-language SDK snippets, and Remote MCP reference for WishEngine.'/><meta name='twitter:image' content='https://physmatlab.com/assets/og-wishengine.png'/><script defer src='enterprise_ui.js'></script><script>
-(function(){
-  var q = new URLSearchParams(location.search).get('lang');
-  var saved = localStorage.getItem('pml_lang');
-  var navLang = ((navigator.language || '') + '').toLowerCase();
-  var autoLang = navLang.indexOf('zh') === 0 ? 'zh' : 'en';
-  var lang = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en' ? saved : autoLang);
-  document.documentElement.setAttribute('data-lang', lang);
-  document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
-  window.togglePmlLang = function(){
-    var cur = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
-    document.documentElement.setAttribute('data-lang', cur);
-    document.documentElement.setAttribute('lang', cur === 'zh' ? 'zh-CN' : 'en');
-    localStorage.setItem('pml_lang', cur);
-    var btn = document.getElementById('lang-btn');
-    if (btn) btn.textContent = cur === 'zh' ? 'EN' : '中文';
-  };
-  document.addEventListener('DOMContentLoaded', function(){
-    var btn = document.getElementById('lang-btn');
-    if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
-  });
-})();
-</script><script>
-(function(){
-  var sp = new URLSearchParams(location.search);
-  var refHost = '';
-  try{ if(document.referrer) refHost = new URL(document.referrer).hostname || ''; }catch(e){}
-  var inferredSrc = (refHost && refHost !== location.hostname) ? ('ref_' + refHost) : 'direct';
-  var utm = {
-    utm_source: sp.get('utm_source') || sessionStorage.getItem('pml_utm_src') || inferredSrc,
-    utm_medium: sp.get('utm_medium') || sessionStorage.getItem('pml_utm_med') || '',
-    utm_campaign: sp.get('utm_campaign') || sessionStorage.getItem('pml_utm_camp') || ''
-  };
-  sessionStorage.setItem('pml_utm_src', utm.utm_source);
-  sessionStorage.setItem('pml_utm_med', utm.utm_medium);
-  sessionStorage.setItem('pml_utm_camp', utm.utm_campaign);
-  window.pmlGetUtm = function(){ return utm; };
-  window.pmlTrack = function(ev, meta){
-    if(location.hostname !== 'physmatlab.com') return;
-    var payload = JSON.stringify({
-      event: ev,
-      page: location.pathname,
-      utm_source: utm.utm_source,
-      utm_medium: utm.utm_medium,
-      utm_campaign: utm.utm_campaign,
-      meta: meta || {}
-    });
-    try{
-      if(ev === 'page_view' && navigator.sendBeacon){
-        var blob = new Blob([payload], {type: 'application/json'});
-        if(navigator.sendBeacon('https://api.physmatlab.com/v1/track', blob)) return;
-      }
-      fetch('https://api.physmatlab.com/v1/track', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: payload,
-        keepalive: true
-      }).catch(function(){});
-    }catch(e){}
-  };
-  if(location.hostname === 'physmatlab.com'){
-    var pvKey = 'pml_pv_' + location.pathname;
-    if(!sessionStorage.getItem(pvKey)){
-      sessionStorage.setItem(pvKey, '1');
-      window.pmlTrack('page_view', {
-        ref_host: refHost,
-        lang: document.documentElement.getAttribute('data-lang') || 'en',
-        vw: window.innerWidth || 0
-      });
+<!doctype html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Interactive API &amp; x402 Reference (Scalar) — PhysMat Lab</title>
+  <meta name="description" content="Official Stripe-grade interactive OpenAPI 3.1 playground powered by Scalar for PhysMat Lab Global Edge API (api.physmatlab.com) and Fast Intel Dual-Rail WASM32 x402 Edge Hub."/>
+  <meta name="theme-color" content="#09090b"/>
+  <link rel="canonical" href="https://physmatlab.com/docs.html"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #09090b; color: #f4f4f5; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; }
+    .top-bar {
+      position: sticky; top: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 10px 18px; background: rgba(9,9,11,0.94); border-bottom: 1px solid #27272a; backdrop-filter: blur(8px);
     }
-  }
-})();
-</script><script defer src='cinema_motion.js'></script></head><body><div class='scroll-progress' aria-hidden='true'></div><canvas id='cinema-bg-canvas' aria-hidden='true'></canvas><header class='topbar-glass glass-nav'><div class='glass-nav-inner'><div class='brand-cluster'><a class='brand-link' href='index.html'><svg class='brand-mark' viewBox='0 0 28 28' width='26' height='26' fill='none' aria-hidden='true'><path d='M14 2L25 14L14 26L3 14L14 2Z' stroke='#E5C185' stroke-width='1.5'/><path d='M14 7L20 14L14 21L8 14L14 7Z' fill='rgba(229,193,133,0.18)' stroke='#E5C185' stroke-width='1.1'/><circle cx='14' cy='14' r='2.1' fill='#E5C185'/></svg><span class='brand-name'>PhysMat Lab</span></a></div><nav class='nav-links' aria-label='Primary'><a href='portal.html' class='nav-link'><span class='i18n-en'>Studio</span><span class='i18n-zh'>工作室</span></a><a href='benchmark.html' class='nav-link'><span class='i18n-en'>Benchmarks</span><span class='i18n-zh'>实测基准</span></a><a href='enterprise.html' class='nav-link'><span class='i18n-en'>Licensing</span><span class='i18n-zh'>商业授权</span></a><a href='wish.html' class='nav-link'><span class='i18n-en'>WishEngine</span><span class='i18n-zh'>许愿机</span></a></nav><div class='nav-actions'><button id='lang-btn' class='lang-btn' type='button' onclick='togglePmlLang()' aria-label='Toggle Language'>EN / 中文</button></div></div></header><main class='wrap page-main'>
-<section class='wish-hero'>
-  <span class='eyebrow'><span class='i18n-en'>STRIPE-GRADE DEVELOPER HUB · OPENAPI 3.1.0 &amp; INTERACTIVE PLAYGROUND</span><span class='i18n-zh'>大厂级开发者中心 · OPENAPI 3.1 契约与实时演练场</span></span>
-  <h1><span class='i18n-en'>Interactive API Playground, Multi-Language SDKs &amp; MCP Reference</span><span class='i18n-zh'>交互式 API 演练场、多语言调用范例与 OpenAPI 3.1 契约</span></h1>
-  <p class='wish-sub'><span class='i18n-en'>Every endpoint ships with X-Request-Id tracing, Server-Timing edge latency telemetry, ETag / 304 conditional caching, X-RateLimit headers, and Stripe-style Idempotency-Key deduplication.</span><span class='i18n-zh'>全站 API 原生标配 X-Request-Id 全链路追踪、Server-Timing 边缘耗时遥测、ETag / 304 零流量缓存、X-RateLimit 限流透明度与 Idempotency-Key 幂等防抖。</span></p>
-  <div class='cta-row'>
-    <a class='btn-gold' href='https://api.physmatlab.com/openapi.json' target='_blank' rel='noopener'><span class='i18n-en'>Download OpenAPI 3.1 JSON ↗</span><span class='i18n-zh'>下载 OpenAPI 3.1 规范 ↗</span></a>
-    <a class='btn-glass' href='https://api.physmatlab.com/.well-known/mcp.json' target='_blank' rel='noopener'><span class='i18n-en'>MCP Manifest ↗</span><span class='i18n-zh'>Remote MCP 清单 ↗</span></a>
-    <a class='btn-glass' href='status.html'><span class='i18n-en'>Live SLO Status →</span><span class='i18n-zh'>查看实时系统状态 →</span></a>
-  </div>
-</section>
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; color: #f4f4f5; text-decoration: none; }
+    .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid #3f3f46; color: #22d3ee; font-family: ui-monospace, SFMono-Regular, monospace; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      cursor: pointer; border: 1px solid #3f3f46; background: #18181b; color: #d4d4d8;
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    }
+    .tab-btn.is-active { background: #22d3ee; color: #09090b; border-color: #22d3ee; }
+    .nav-link { font-size: 12px; color: #a1a1aa; text-decoration: none; padding: 5px 8px; border-radius: 6px; }
+    .nav-link:hover { color: #f4f4f5; background: #18181b; }
+    #scalar-mount { min-height: calc(100vh - 54px); }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="brand" href="index.html">
+      <span>PhysMat Lab</span>
+      <span class="badge">OPENAPI 3.1 · SCALAR LIVE PLAYGROUND</span>
+    </a>
+    <div class="controls">
+      <button type="button" class="tab-btn is-active" data-spec="main">Main API &amp; MCP (api.physmatlab.com)</button>
+      <button type="button" class="tab-btn" data-spec="edge2">Fast Intel Dual-Rail x402 Edge</button>
+      <a class="nav-link" href="https://api.physmatlab.com/.well-known/x402.json" target="_blank" rel="noopener noreferrer">x402 Bazaar JSON</a>
+      <a class="nav-link" href="llms-install.md">llms-install.md</a>
+      <a class="nav-link" href="mcp.html">MCP Hub</a>
+      <a class="nav-link" href="whitepaper.html">1-Page PDF</a>
+      <a class="nav-link" href="pricing.html">Pricing</a>
+    </div>
+  </header>
 
-<section class='card'>
-  <h2 style='margin-top:0'><span class='i18n-en'>Live Edge API Playground (Inspect X-Request-Id &amp; Server-Timing)</span><span class='i18n-zh'>在线真机演练台（实时查看追踪头与边缘耗时）</span></h2>
-  <div class='field-row'>
-    <select id='pg-ep' class='w-input' onchange='renderSnippets()'>
-      <option value='/v1/status'>GET /v1/status — Live SLO &amp; D1 Latency Probe</option>
-      <option value='/v1/exchange/axes'>GET /v1/exchange/axes — Complete 10-Axis Self-Audit</option>
-      <option value='/v1/exchange/domains'>GET /v1/exchange/domains — 8 Golden Domains &amp; Seeds</option>
-      <option value='/v1/exchange/wishes'>GET /v1/exchange/wishes — Live Crowdfunded Wish Pool</option>
-      <option value='/v1/exchange/merkle'>GET /v1/exchange/merkle — Public SHA-256 Merkle Roots</option>
-      <option value='/v1/exchange/feed'>GET /v1/exchange/feed — Unified Activity Stream</option>
-      <option value='/openapi.json'>GET /openapi.json — OpenAPI 3.1.0 Spec</option>
-    </select>
-    <button type='button' id='pg-send-btn' class='btn-gold' onclick='sendLivePlayground()'><span class='i18n-en'>Send Live Request →</span><span class='i18n-zh'>发真实请求试调 →</span></button>
-  </div>
-  <div class='code-tabs'>
-    <button type='button' class='ctab is-on' onclick="setLangTab('curl', this)">cURL</button>
-    <button type='button' class='ctab' onclick="setLangTab('py', this)">Python</button>
-    <button type='button' class='ctab' onclick="setLangTab('js', this)">JavaScript</button>
-    <button type='button' class='ctab' onclick="setLangTab('mcp', this)">MCP JSON-RPC</button>
-    <button type='button' class='ctab' onclick='copySnippet()'><span class='i18n-en'>Copy Code</span><span class='i18n-zh'>一键复制</span></button>
-  </div>
-  <pre id='pg-code' class='sb-out' style='display:block'></pre>
-  <div id='pg-meta' class='ok-box' style='display:none'></div>
-  <pre id='pg-resp' class='sb-out' style='display:none;margin-top:.8rem'></pre>
-</section>
+  <div id="scalar-mount"></div>
 
-<script>
-var PG_API = 'https://api.physmatlab.com';
-var curTab = 'curl';
-function setLangTab(t, btn) {
-  curTab = t;
-  document.querySelectorAll('.ctab').forEach(function(b){ b.classList.remove('is-on'); });
-  if (btn) btn.classList.add('is-on');
-  renderSnippets();
-}
-function renderSnippets() {
-  var ep = document.getElementById('pg-ep').value;
-  var url = PG_API + ep;
-  var txt = '';
-  if (curTab === 'curl') txt = 'curl -i "' + url + '" \\\n  -H "Accept: application/json"';
-  else if (curTab === 'py') txt = 'import urllib.request, json\nwith urllib.request.urlopen("' + url + '") as r:\n    print("Request-Id:", r.headers.get("X-Request-Id"))\n    print(json.loads(r.read()))';
-  else if (curTab === 'js') txt = 'const res = await fetch("' + url + '");\nconsole.log(res.headers.get("x-request-id"), res.headers.get("server-timing"));\nconsole.log(await res.json());';
-  else txt = 'curl -X POST "' + PG_API + '/mcp" -H "Content-Type: application/json" -d \x27{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"discover_verified_pipelines","arguments":{}}}\x27';
-  document.getElementById('pg-code').textContent = txt;
-}
-function copySnippet() {
-  var txt = document.getElementById('pg-code').textContent || '';
-  if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function(){});
-  if (window.wishToast) window.wishToast('Code snippet copied to clipboard.', 'ok');
-}
-async function sendLivePlayground() {
-  var ep = document.getElementById('pg-ep').value;
-  var meta = document.getElementById('pg-meta');
-  var pre = document.getElementById('pg-resp');
-  meta.style.display = 'block';
-  pre.style.display = 'block';
-  if (location.hostname !== 'physmatlab.com' && location.hostname !== 'physmat-lab.github.io') {
-    meta.textContent = 'LOCAL PREVIEW · Endpoint ready at GET ' + PG_API + ep + ' (Open on physmatlab.com for live cross-origin telemetry)';
-    pre.textContent = JSON.stringify({ preview: true, target: PG_API + ep, headers: ["X-Request-Id", "Server-Timing", "ETag", "X-RateLimit-Remaining"] }, null, 2);
-    return;
-  }
-  meta.textContent = 'Sending live request to ' + PG_API + ep + ' ...';
-  var t0 = performance.now();
-  try {
-    var res = await fetch(PG_API + ep);
-    var ms = (performance.now() - t0).toFixed(1);
-    var data = await res.json();
-    meta.textContent = 'HTTP ' + res.status + ' · RTT ' + ms + ' ms · X-Request-Id: ' + (res.headers.get('x-request-id') || '-') + ' · Server-Timing: ' + (res.headers.get('server-timing') || '-') + ' · ETag: ' + (res.headers.get('etag') || '-');
-    pre.textContent = JSON.stringify(data, null, 2).slice(0, 6000);
-  } catch (e) {
-    meta.textContent = 'Request error: ' + String(e);
-  }
-}
-renderSnippets();
-</script>
-<footer class='site-footer'>© 2026 WishEngine (许愿机) · PhysMat Lab · <a href='wish.html'>WishEngine</a> · <a href='docs.html'>API Docs</a> · <a href='status.html'>Status</a> · <a href='proof.html'>Proof Ledger</a> · <a href='index.html'>Home</a> · Contact: <a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></footer></main></body></html>
+  <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+  <script>
+    (function () {
+      "use strict";
+      var SPECS = {
+        main: "https://api.physmatlab.com/openapi.json",
+        edge2: "https://fast-intel-edge.physmatlab.workers.dev/openapi.json"
+      };
+      var instance = null;
+      function mountSpec(key) {
+        var url = SPECS[key] || SPECS.main;
+        document.querySelectorAll("[data-spec]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-spec") === key);
+        });
+        var host = document.getElementById("scalar-mount");
+        if (!host) return;
+        host.innerHTML = "";
+        if (window.Scalar && typeof window.Scalar.createApiReference === "function") {
+          instance = window.Scalar.createApiReference("#scalar-mount", {
+            url: url,
+            theme: "purple",
+            darkMode: true,
+            defaultHttpClient: { targetKey: "shell", clientKey: "curl" }
+          });
+        }
+      }
+      document.querySelectorAll("[data-spec]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          mountSpec(btn.getAttribute("data-spec") || "main");
+        });
+      });
+      var initial = (location.hash === "#edge2" || location.search.indexOf("spec=edge2") >= 0) ? "edge2" : "main";
+      mountSpec(initial);
+    })();
+  </script>
+</body>
+</html>
