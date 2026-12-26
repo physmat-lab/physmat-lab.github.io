@@ -131,7 +131,7 @@ pip install gpu-roofline-probe
         <div>
           <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg><span>X402 V1 · BASE MAINNET USDC (PAYAI FACILITATOR) · 5 LIVE FEEDS + 5 FREE SAMPLES</span></span>
           <h2 class="h3" style="font-size:1.32rem"><span class="t-en">QED Verifiable Market Microstructure &amp; 5-Radar x402 Signal Mesh</span><span class="t-zh">QED 密码学验真与 5 路活水雷达 x402 按次信号网</span></h2>
-          <p style="margin:6px 0 0;font-size:.84rem;color:var(--muted)"><span class="t-en">Cryptographically pre-committed live orderflow tomography, $1M slippage capacity, cross-venue funding traps, sports maker spreads &amp; deep-water ZK/VM bounty directory. Inspect any delayed sample free below, or pay $0.05–$0.25 USDC per call via standard HTTP 402 <code class="mono">X-PAYMENT</code>.</span><span class="t-zh">5 路全自动 7×24 实时活水信号：对手盘毒流层析、百万美元滑点路由、跨所费率陷阱过滤、预测盘做市点差与 ZK/VM 深水安全赏金目录。下方免登录秒测 5 个免费延迟样板，或按标准 HTTP 402 <code class="mono">X-PAYMENT</code> 每单 \$0.05–\$0.25 Base USDC 按次结算。</span></p>
+          <p style="margin:6px 0 0;font-size:.84rem;color:var(--muted)"><span class="t-en">Cryptographically pre-committed live orderflow tomography, $1M slippage capacity, cross-venue funding traps, sports maker spreads &amp; deep-water ZK/VM bounty directory. Inspect any delayed sample free below, or pay $0.05–$0.25 USDC per call via standard HTTP 402 <code class="mono">X-PAYMENT</code>.</span><span class="t-zh">5 路全自动 7×24 实时活水信号：对手盘毒流层析、百万美元滑点路由、跨所费率陷阱过滤、预测盘做市点差与 ZK/VM 深水安全赏金目录。下方免登录秒测 5 个免费延迟样板，或按标准 HTTP 402 <code class="mono">X-PAYMENT</code> 每单 $0.05–$0.25 Base USDC 按次结算。</span></p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn btn-secondary btn-sm" href="https://api.physmatlab.com/.well-known/x402.json" target="_blank" rel="noopener noreferrer"><span>/.well-known/x402.json</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
@@ -149,9 +149,16 @@ pip install gpu-roofline-probe
       </div>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px">
         <button type="button" id="qed-sample-run" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-play"/></svg><span class="t-en">Fetch Live Sample</span><span class="t-zh">实时拉取样板数据</span></button>
-        <span id="qed-sample-meta" class="mono" style="font-size:.72rem;color:var(--muted)">GET https://api.physmatlab.com/qed/v1/sample/tomo · Free preview</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_pro_monthly_usd"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-credit-card"/></svg><span class="t-en">Unlock Pro ($39/mo · Card / USDC)</span><span class="t-zh">开通 Pro ($39/月 · 卡/爱发电/USDC)</span></button>
+        <span id="qed-sample-meta" class="mono" style="font-size:.72rem;color:var(--muted)">Loading live preview from api.physmatlab.com…</span>
       </div>
-      <pre id="qed-sample-out" class="os-code" style="margin:10px 0 0;min-height:148px;max-height:280px;overflow:auto;white-space:pre-wrap">Click "Fetch Live Sample" to inspect real-time sanitized output from any of the 5 live QED x402 feeds.</pre>
+      <pre id="qed-sample-out" class="os-code" style="margin:10px 0 0;min-height:148px;max-height:280px;overflow:auto;white-space:pre-wrap">Loading live sanitized sample from https://api.physmatlab.com/qed/v1/sample/tomo…</pre>
+      <form id="mcp-lead-form" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hairline)">
+        <span class="mono" style="font-size:.76rem;color:var(--gold-hi)"><span class="t-en">FREE STARTER KIT:</span><span class="t-zh">免费接入包：</span></span>
+        <input id="mcp-lead-email" type="email" required placeholder="dev@company.com — get MCP + x402 curl kit &amp; weekly regime alerts" class="field mono" style="flex:1;min-width:240px;padding:8px 12px;font-size:.78rem"/>
+        <button type="submit" id="mcp-lead-btn" class="btn btn-secondary btn-sm"><span class="t-en">Send Starter Kit</span><span class="t-zh">免费发送到邮箱</span></button>
+        <span id="mcp-lead-status" class="mono" style="font-size:.72rem;color:var(--muted)"></span>
+      </form>
     </section>
 
     <!-- 4 ZERO-BROWSER WASM32 APIFY ACTORS -->
@@ -200,8 +207,8 @@ pip install gpu-roofline-probe
         <p style="margin:0;font-size:.84rem;color:var(--muted)"><span class="t-en">Start auditing immediately with no account, no credit card, and full MIT local CLI packages on PyPI.</span><span class="t-zh">免登录零绑卡直接调用单次工具，配合 PyPI 全套 MIT 开源命令行工具。</span></p>
         <ul class="sku-list">
           <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>All 13 MCP tools (single-file / single-log)</span></li>
-          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>MIT PyPI CLIs (`code-ratchet`, `gpu-roofline-probe`)</span></li>
-          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Public GitHub Action (`mirror-guardrail-action`)</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>MIT PyPI CLIs (<code class="mono">code-ratchet</code>, <code class="mono">gpu-roofline-probe</code>)</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Public GitHub Action (<code class="mono">mirror-guardrail-action</code>)</span></li>
         </ul>
         <a class="btn btn-secondary" style="margin-top:auto" href="#protocol"><span class="t-en">Connect Free Now</span><span class="t-zh">立即免费接入</span></a>
       </article>
@@ -212,9 +219,9 @@ pip install gpu-roofline-probe
         <div class="sku-price">$39/mo <span style="font-size:.78rem;color:var(--muted);font-weight:400">(¥199/季)</span></div>
         <p style="margin:0;font-size:.84rem;color:var(--muted)"><span class="t-en">Built for Cursor, Claude Code, and CI teams running batch audits and multi-file regression gates.</span><span class="t-zh">面向 Cursor / Claude Code 与 CI 团队：批量日志压缩、多文件假测试拦截与私有仓门禁。</span></p>
         <ul class="sku-list">
-          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Unlimited hosted Streamable HTTP `/mcp` calls</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Unlimited hosted Streamable HTTP <code class="mono">/mcp</code> calls</span></li>
           <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Batch 20-log traceback compression &amp; 25-file audit</span></li>
-          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Bearer `PML-PRO` key issued in 0s (14-day refund)</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Bearer <code class="mono">PML-PRO</code> key issued in 0s (14-day refund)</span></li>
         </ul>
         <button type="button" class="btn btn-primary" style="margin-top:auto" data-open-checkout="ratchet_pro_monthly_usd"><span class="t-en">Unlock Pro ($39/mo)</span><span class="t-zh">立即开通 Pro ($39/月)</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
       </article>
@@ -223,9 +230,9 @@ pip install gpu-roofline-probe
         <span class="pill pill-cyan">AGENT PAY-PER-CALL · X402</span>
         <h3 class="h3">Autonomous HTTP 402 &amp; Sprints</h3>
         <div class="sku-price">$0.05 <span style="font-size:.78rem;color:var(--muted);font-weight:400">/ call · Base USDC</span></div>
-        <p style="margin:0;font-size:.84rem;color:var(--muted)"><span class="t-en">Let autonomous agents pay per batch call via HTTP 402 `x402` on Base Mainnet, or book a fixed-scope GPU/CI sprint.</span><span class="t-zh">支持自治代理通过 Base 主网 HTTP 402 `x402` 按次付费，或直接预定 1 周底层性能冲刺。</span></p>
+        <p style="margin:0;font-size:.84rem;color:var(--muted)"><span class="t-en">Let autonomous agents pay per batch call via HTTP 402 <code class="mono">x402</code> on Base Mainnet, or book a fixed-scope GPU/CI sprint.</span><span class="t-zh">支持自治代理通过 Base 主网 HTTP 402 <code class="mono">x402</code> 按次付费，或直接预定 1 周底层性能冲刺。</span></p>
         <ul class="sku-list">
-          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>HTTP 402 `X-PAYMENT` Base Mainnet USDC rail</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>HTTP 402 <code class="mono">X-PAYMENT</code> Base Mainnet USDC rail</span></li>
           <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>1-Week GPU / CI / Shader Sprint ($1,500)</span></li>
           <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>5-Day GPU Fleet Roofline Audit ($3,500)</span></li>
         </ul>
@@ -285,20 +292,41 @@ pip install gpu-roofline-probe
       window.WishPhysicsOS.pushToast(isEn ? en : zh);
     }
   }
+  function trackMcpEvent(eventName, meta) {
+    try {
+      var attr = (window.WishAttribution && window.WishAttribution.get) ? window.WishAttribution.get() : {};
+      fetch("https://api.physmatlab.com/v1/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: eventName,
+          utm_source: attr.utm_source || "direct",
+          utm_medium: attr.utm_medium || "",
+          utm_campaign: attr.utm_campaign || "",
+          ref: attr.ref || "",
+          page: location.pathname || "/mcp.html",
+          meta: meta || {}
+        })
+      }).catch(function () {});
+    } catch (_) {}
+  }
   document.addEventListener("DOMContentLoaded", function () {
     loadPreset("ratchet");
+    trackMcpEvent("mcp_page_view", { hash: location.hash || "" });
     document.querySelectorAll("[data-preset]").forEach(function (b) {
       b.addEventListener("click", function () { loadPreset(b.getAttribute("data-preset")); });
     });
     var cpUrl = document.getElementById("mcp-copy-url");
     if (cpUrl) cpUrl.addEventListener("click", function () {
       if (navigator.clipboard) navigator.clipboard.writeText("https://api.physmatlab.com/mcp");
+      trackMcpEvent("mcp_copy_endpoint", {});
       toast("Copied https://api.physmatlab.com/mcp", "已复制 MCP 端点 https://api.physmatlab.com/mcp");
     });
     var cpJson = document.getElementById("mcp-copy-json");
     if (cpJson) cpJson.addEventListener("click", function () {
       var pre = document.getElementById("mcp-cfg-pre");
       if (navigator.clipboard && pre) navigator.clipboard.writeText(pre.textContent || "");
+      trackMcpEvent("mcp_copy_json", {});
       toast("Copied .mcp.json snippet", "已复制 .mcp.json 接入配置");
     });
     var runBtn = document.getElementById("mcp-run-live");
@@ -314,6 +342,7 @@ pip install gpu-roofline-probe
       }
       var t0 = performance.now();
       runBtn.disabled = true;
+      trackMcpEvent("mcp_run_tool", { tool: toolName });
       if (meta) meta.textContent = "Calling POST https://api.physmatlab.com/mcp (" + toolName + ")…";
       fetch("https://api.physmatlab.com/mcp", {
         method: "POST",
@@ -358,12 +387,13 @@ pip install gpu-roofline-probe
       b.addEventListener("click", function () { selectQedSample(b.getAttribute("data-qed-sample")); });
     });
     var qedRunBtn = document.getElementById("qed-sample-run");
-    if (qedRunBtn) qedRunBtn.addEventListener("click", function () {
+    function fetchQedSample(isAuto) {
       var target = QED_ENDPOINTS[activeQedKey];
       var out = document.getElementById("qed-sample-out");
       var meta = document.getElementById("qed-sample-meta");
       var t0 = performance.now();
-      qedRunBtn.disabled = true;
+      if (qedRunBtn) qedRunBtn.disabled = true;
+      if (!isAuto) trackMcpEvent("qed_fetch_sample", { feed: activeQedKey });
       if (meta) meta.textContent = "Fetching " + target + "…";
       fetch(target, { headers: { "Accept": "application/json" } }).then(function (r) {
         return r.text().then(function (txt) { return { status: r.status, text: txt, pr: r.headers.get("payment-required") || "" }; });
@@ -379,7 +409,44 @@ pip install gpu-roofline-probe
         if (meta) meta.textContent = "Network error";
         if (out) out.textContent = String(err);
       }).finally(function () {
-        qedRunBtn.disabled = false;
+        if (qedRunBtn) qedRunBtn.disabled = false;
+      });
+    }
+    if (qedRunBtn) qedRunBtn.addEventListener("click", function () { fetchQedSample(false); });
+    fetchQedSample(true);
+
+    var leadForm = document.getElementById("mcp-lead-form");
+    if (leadForm) leadForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var inp = document.getElementById("mcp-lead-email");
+      var btn = document.getElementById("mcp-lead-btn");
+      var st = document.getElementById("mcp-lead-status");
+      var email = (inp && inp.value || "").trim();
+      if (!email) return;
+      var attr = (window.WishAttribution && window.WishAttribution.get) ? window.WishAttribution.get() : {};
+      if (btn) btn.disabled = true;
+      if (st) st.textContent = "Sending…";
+      fetch("https://api.physmatlab.com/v1/leads/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email,
+          source: "mcp_x402_starter_kit",
+          utm_source: attr.utm_source || "direct",
+          utm_campaign: attr.utm_campaign || "qed_x402_launch"
+        })
+      }).then(function (r) { return r.json(); }).then(function (data) {
+        if (data && data.ok) {
+          trackMcpEvent("lead_subscribe_mcp", { existed: Boolean(data.already_existed) });
+          if (st) st.textContent = "Sent! Check your inbox for the MCP + x402 Starter Kit.";
+          if (inp) inp.value = "";
+        } else {
+          if (st) st.textContent = "Please enter a valid work/dev email.";
+        }
+      }).catch(function () {
+        if (st) st.textContent = "Network error — please retry.";
+      }).finally(function () {
+        if (btn) btn.disabled = false;
       });
     });
   });
