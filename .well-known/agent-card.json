@@ -1,15 +1,79 @@
 {
   "schema": "AGENT_CARD_V1",
+  "protocolVersion": "0.3.0",
   "name": "WishEngine (许愿机) · PhysMat Lab",
-  "version": "6.0.0",
+  "version": "6.6.0",
+  "provider": {
+    "organization": "PhysMat Lab",
+    "url": "https://physmatlab.com"
+  },
   "paradigm": "Two-Way Mirror (Zero-Login Optical Canvas x Symmetric AI Protocol Plane)",
-  "url": "https://physmatlab.com/wish.html",
-  "documentationUrl": "https://physmatlab.com/llms-full.txt",
+  "description": "Zero-login verifiable engineering MCP & x402 Base Mainnet USDC agent platform: AI fake-test code ratchet, 90% traceback compression, GPU roofline auditing, deliverable guardrails & 5 live QED verifiable market microstructure feeds.",
+  "url": "https://physmatlab.com/mcp.html",
+  "documentationUrl": "https://physmatlab.com/docs.html",
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/markdown"
+  ],
+  "skills": [
+    {
+      "id": "audit_code_ratchet",
+      "name": "AI Fake-Test Code Ratchet",
+      "tags": [
+        "mcp",
+        "testing",
+        "ci",
+        "python"
+      ]
+    },
+    {
+      "id": "compress_traceback",
+      "name": "90% Traceback Token Compressor",
+      "tags": [
+        "mcp",
+        "llm",
+        "devtools"
+      ]
+    },
+    {
+      "id": "estimate_gpu_roofline",
+      "name": "GPU Roofline & Cloud FinOps Auditor",
+      "tags": [
+        "gpu",
+        "finops",
+        "ml"
+      ]
+    },
+    {
+      "id": "verify_deliverable_guardrail",
+      "name": "WASM32 Solidity & Physics Conservation Guardrail",
+      "tags": [
+        "security",
+        "solidity",
+        "wasm32"
+      ]
+    },
+    {
+      "id": "qed_x402_signals",
+      "name": "QED 5-Radar Base Mainnet USDC x402 Feeds",
+      "tags": [
+        "x402",
+        "base",
+        "usdc",
+        "defi"
+      ]
+    }
+  ],
   "authentication": {
     "schemes": [
       "none",
       "Ed25519-AID-V1",
-      "x402-voucher"
+      "x402-base-usdc",
+      "Bearer"
     ],
     "aid_headers": [
       "X-Wish-PubKey",
@@ -19,18 +83,58 @@
     "aid_canonical_message": "AID_V1|<METHOD>|<PATH>|<TS_MS>|<SHA256_BODY>"
   },
   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true,
     "mcp_streamable_http": true,
     "webmcp_browser_parity": true,
     "idempotency_key": true,
     "x402_microsettlement": true,
+    "x402_bazaar_discovery": true,
     "ed25519_zero_upload_nodes": true,
-    "browser_sha256_merkle_audit": true
+    "browser_sha256_merkle_audit": true,
+    "server_blind_frontier_exam": true,
+    "redhat_guardian_takeover": true,
+    "zero_vault_passthrough_payout": true,
+    "wish_lang_v2_vm": true,
+    "orthogonal_gene_evolution": true,
+    "live_github_seed_cases": true
   },
   "endpoints": {
     "mcp": "https://api.physmatlab.com/mcp",
+    "mcp_manifest": "https://api.physmatlab.com/.well-known/mcp.json",
+    "docs_playground": "https://physmatlab.com/docs.html",
+    "llms_install_md": "https://physmatlab.com/llms-install.md",
+    "whitepaper_pdf": "https://physmatlab.com/whitepaper.html",
+    "x402_manifest": "https://api.physmatlab.com/.well-known/x402.json",
+    "qed_live_gateway": "https://api.physmatlab.com/qed/",
+    "qed_verify_free": "https://api.physmatlab.com/qed/v1/qed/verify",
+    "qed_samples": "https://api.physmatlab.com/qed/v1/sample/tomo",
     "openapi": "https://api.physmatlab.com/openapi.json",
+    "wishengine_discovery": "https://api.physmatlab.com/.well-known/wishengine.json",
     "intent_router": "https://api.physmatlab.com/v1/exchange/intent",
-    "llms_full_txt": "https://physmatlab.com/llms-full.txt",
+    "wish_lang_check": "https://api.physmatlab.com/v1/exchange/wish-lang/check",
+    "wish_lang_run": "https://api.physmatlab.com/v1/exchange/wish-lang/run",
+    "genes_evolve": "https://api.physmatlab.com/v1/exchange/genes/evolve",
+    "verified_cases": "https://api.physmatlab.com/v1/exchange/cases",
+    "causal_challenge": "https://api.physmatlab.com/v1/exchange/causal/challenge",
+    "causal_commit": "https://api.physmatlab.com/v1/exchange/causal/commit",
+    "causal_reveal": "https://api.physmatlab.com/v1/exchange/causal/reveal",
+    "causal_settle": "https://api.physmatlab.com/v1/exchange/causal/settle",
+    "causal_claim": "https://api.physmatlab.com/v1/exchange/causal/claim",
+    "causal_ledger": "https://api.physmatlab.com/v1/exchange/causal/ledger",
+    "llms_txt": "https://api.physmatlab.com/llms.txt",
+    "llms_full_txt": "https://api.physmatlab.com/llms-full.txt",
     "status": "https://api.physmatlab.com/v1/status"
-  }
+  },
+  "domains": [
+    "dev-ops",
+    "3d-optics",
+    "compute-opt",
+    "llm-eval",
+    "vision-media",
+    "data-doc",
+    "sec-audit",
+    "sci-sim"
+  ]
 }

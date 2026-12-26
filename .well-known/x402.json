@@ -1,0 +1,581 @@
+{
+  "x402Version": 1,
+  "x402BazaarCompatible": true,
+  "provider": "PhysMat Lab · QED Verifiable Signal & MCP Mesh",
+  "facilitator": "https://facilitator.payai.network",
+  "network": "base",
+  "network_caip2": "eip155:8453",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+  "discovery": {
+    "brand_dashboard": "https://api.physmatlab.com/qed/",
+    "docs_playground": "https://physmatlab.com/docs.html",
+    "llms_install_md": "https://physmatlab.com/llms-install.md",
+    "qed_verify_free": "https://api.physmatlab.com/qed/v1/qed/verify",
+    "verified_track_record": "https://api.physmatlab.com/qed/v1/track-record",
+    "toxic_shield_preview": "https://api.physmatlab.com/qed/v1/shield/preview",
+    "toxic_shield_live": "https://api.physmatlab.com/qed/v1/shield/live",
+    "prediction_arena": "https://api.physmatlab.com/qed/v1/arena/leaderboard",
+    "active_wallet_free_trial": "https://api.physmatlab.com/qed/v1/trial/claim?wallet=0xYOUR_EVM_ADDRESS",
+    "active_wallet_trial_rule": "Active EVM wallet (>=3 Base txs or >=5 ETH txs or >=0.001 Base ETH) claims 20 FREE real-time QED calls via X-Trial-Token or ?trial=",
+    "pro_monthly_unlimited_activate": "https://api.physmatlab.com/qed/v1/pro/activate?tx=0xYOUR_BASE_39USDC_TX",
+    "pro_monthly_price_usd": 39,
+    "quickstart_sdk_repo": "https://github.com/physmat-lab/qed-trading-bot-quickstart",
+    "rfq_open_free": "https://api.physmatlab.com/qed/v1/rfq/open",
+    "mcp_endpoint": "https://api.physmatlab.com/mcp",
+    "mcp_manifest": "https://api.physmatlab.com/.well-known/mcp.json",
+    "llms_txt": "https://api.physmatlab.com/llms.txt",
+    "free_samples": [
+      "https://api.physmatlab.com/qed/v1/sample/tomo",
+      "https://api.physmatlab.com/qed/v1/sample/magnet",
+      "https://api.physmatlab.com/qed/v1/sample/funding",
+      "https://api.physmatlab.com/qed/v1/sample/sports",
+      "https://api.physmatlab.com/qed/v1/sample/security"
+    ]
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "50000",
+      "resource": "https://api.physmatlab.com/qed/v1/tomo/regime",
+      "description": "Real-time 4-class adversarial orderflow tomography & toxic-flow regime feed ($0.05 USDC on Base)",
+      "mimeType": "application/json",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "network_caip2": "eip155:8453",
+        "price_usd": 0.05,
+        "facilitator": "https://facilitator.payai.network"
+      },
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET"
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "regime": "MIXED_FLOW",
+                "toxic_share": 0.14,
+                "precommit_sha256": "verified"
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "http"
+                  },
+                  "method": {
+                    "const": "GET"
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ]
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "50000",
+      "resource": "https://api.physmatlab.com/qed/v1/shield/live",
+      "description": "Real-time BTC/ETH/SOL/XRP toxic-flow maker shield with GREEN/AMBER/RED tiers & recommended_maker_action ($0.05 USDC on Base)",
+      "mimeType": "application/json",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "network_caip2": "eip155:8453",
+        "price_usd": 0.05,
+        "facilitator": "https://facilitator.payai.network"
+      },
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET"
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "sym": "BTC",
+                "level": "AMBER",
+                "recommended_maker_action": "WIDEN_SPREAD_2X",
+                "expected_adverse_move_bp": 3.2
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "http"
+                  },
+                  "method": {
+                    "const": "GET"
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ]
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "100000",
+      "resource": "https://api.physmatlab.com/qed/v1/flow/magnet",
+      "description": "Live volume-clock magnet execution routing & $1M depth slippage signal ($0.10 USDC on Base)",
+      "mimeType": "application/json",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "network_caip2": "eip155:8453",
+        "price_usd": 0.1,
+        "facilitator": "https://facilitator.payai.network"
+      },
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET"
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "venue": "multi",
+                "depth_1m_bps": 4.2
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "http"
+                  },
+                  "method": {
+                    "const": "GET"
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ]
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "50000",
+      "resource": "https://api.physmatlab.com/qed/v1/funding/safe",
+      "description": "Cross-venue funding carry radar with basis-decouple trap filtering ($0.05 USDC on Base)",
+      "mimeType": "application/json",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "network_caip2": "eip155:8453",
+        "price_usd": 0.05,
+        "facilitator": "https://facilitator.payai.network"
+      },
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET"
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "items_count": 46,
+                "trap_filtered": true
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "http"
+                  },
+                  "method": {
+                    "const": "GET"
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ]
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "50000",
+      "resource": "https://api.physmatlab.com/qed/v1/sports/maker",
+      "description": "Prediction-market sports maker spread & dynamic taker-fee edge radar ($0.05 USDC on Base)",
+      "mimeType": "application/json",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "network_caip2": "eip155:8453",
+        "price_usd": 0.05,
+        "facilitator": "https://facilitator.payai.network"
+      },
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET"
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "items_count": 109
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "http"
+                  },
+                  "method": {
+                    "const": "GET"
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ]
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "250000",
+      "resource": "https://api.physmatlab.com/qed/v1/security/deep",
+      "description": "Deep-water ZK/VM/Compiler/L1-L2 public security bounty radar ($0.25 USDC on Base)",
+      "mimeType": "application/json",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "network_caip2": "eip155:8453",
+        "price_usd": 0.25,
+        "facilitator": "https://facilitator.payai.network"
+      },
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET"
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "programs_count": 60
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "http"
+                  },
+                  "method": {
+                    "const": "GET"
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ]
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "50000",
+      "resource": "https://api.physmatlab.com/mcp",
+      "description": "PhysMat Lab Remote Pro MCP single metered tool call ($0.05 USDC on Base)",
+      "mimeType": "application/json",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "network_caip2": "eip155:8453",
+        "tier": "mcp_micro_call",
+        "price_usd": 0.05,
+        "facilitator": "https://facilitator.payai.network"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "39000000",
+      "resource": "https://api.physmatlab.com/mcp",
+      "description": "PhysMat Lab RatchetGuard Pro + Unlimited Remote MCP 30-day key ($39.00 USDC on Base)",
+      "mimeType": "application/json",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "network_caip2": "eip155:8453",
+        "tier": "ratchet_pro_monthly",
+        "price_usd": 39,
+        "facilitator": "https://facilitator.payai.network"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "50000",
+      "resource": "https://fast-intel-edge.physmatlab.workers.dev/v1/poly-deribit",
+      "description": "Polymarket x Deribit Implied Probability & Mispricing WASM32 Scanner ($0.05 USDC on Base)",
+      "mimeType": "application/json",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "network_caip2": "eip155:8453",
+        "price_usd": 0.05,
+        "facilitator": "https://facilitator.payai.network"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "50000",
+      "resource": "https://fast-intel-edge.physmatlab.workers.dev/v1/seo-llm-audit",
+      "description": "Zero-Browser Technical SEO & LLM/GEO Readiness 0-100 WASM32 Audit ($0.05 USDC on Base)",
+      "mimeType": "application/json",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "network_caip2": "eip155:8453",
+        "price_usd": 0.05,
+        "facilitator": "https://facilitator.payai.network"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "50000",
+      "resource": "https://fast-intel-edge.physmatlab.workers.dev/v1/contact-intel",
+      "description": "Zero-Browser Contact, Social, JSON-LD & Clean LLM Markdown WASM32 Extractor ($0.05 USDC on Base)",
+      "mimeType": "application/json",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "network_caip2": "eip155:8453",
+        "price_usd": 0.05,
+        "facilitator": "https://facilitator.payai.network"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "50000",
+      "resource": "https://fast-intel-edge.physmatlab.workers.dev/v1/verify-guardrail",
+      "description": "Deterministic Code, Solidity, Prediction-Clause & Physics Conservation WASM32 Guardrail ($0.05 USDC on Base)",
+      "mimeType": "application/json",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "network_caip2": "eip155:8453",
+        "price_usd": 0.05,
+        "facilitator": "https://facilitator.payai.network"
+      }
+    }
+  ]
+}
