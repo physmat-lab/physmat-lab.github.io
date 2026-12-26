@@ -4,7 +4,7 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Autonomous Agent x402 Signal Mesh &amp; Zero-Browser WASM32 Actors — PhysMat Edge</title>
-  <meta name="description" content="Machine-to-machine autonomous agent economy hub: 11 live Base Mainnet USDC x402 routes ($0.05-$0.25/call), 5 free delayed QED microstructure samples, 4 zero-browser 128 MB WASM32 Apify Actors &amp; RapidAPI Edge Hub."/>
+  <meta name="description" content="Machine-to-machine autonomous agent economy hub: 12 live Base Mainnet USDC x402 routes ($0.05-$0.25/call), live QED Toxic-Flow Shield, Multi-Horizon Commit-Reveal Matrix &amp; Public Prediction Arena."/>
   <meta name="theme-color" content="#000000"/>
   <link rel="canonical" href="https://physmatlab.com/agent.html"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
@@ -20,6 +20,52 @@
   <script defer src="assets/wish_commerce_os.js"></script>
   <script defer src="assets/wish_shell.js"></script>
   <script defer src="assets/wish_tier1_enhancer.js"></script>
+  <script defer src="assets/qed_terminal_v2.js"></script>
+  <style>
+    .qed-v2-strip{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--hairline);background:var(--t1-code-bar);font-family:var(--font-mono);font-size:.73rem;color:var(--muted)}
+    .qed-selective-note{display:none;padding:14px 16px;border-top:1px solid var(--hairline);background:rgba(var(--gold-rgb),.06);font-size:.8rem;color:var(--ink-2)}
+    .qed-selective-note.is-open{display:block}
+    .qed-table-wrap{overflow-x:auto;border:1px solid var(--hairline);border-radius:10px;background:var(--t1-code-bg)}
+    .qed-matrix-table{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:.76rem}
+    .qed-matrix-table th,.qed-matrix-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--hairline);white-space:nowrap;font-variant-numeric:tabular-nums}
+    .qed-matrix-table th{color:var(--muted);font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;background:var(--t1-code-bar)}
+    .qed-matrix-table tr:last-child td{border-bottom:none}
+    .qed-shield-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+    @media (max-width:960px){.qed-shield-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:560px){.qed-shield-grid{grid-template-columns:1fr}}
+    .qed-shield-card{border:1px solid var(--hairline);border-radius:12px;padding:14px;background:var(--t1-card-bg);display:flex;flex-direction:column;gap:8px;transition:border-color 200ms var(--ease)}
+    .qed-shield-card[data-level="GREEN"]{border-color:rgba(16,185,129,.38)}
+    .qed-shield-card[data-level="AMBER"]{border-color:rgba(245,158,11,.45)}
+    .qed-shield-card[data-level="RED"]{border-color:rgba(244,63,94,.55)}
+    .qed-lvl-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-family:var(--font-mono);font-size:.7rem;font-weight:700;letter-spacing:.06em}
+    .qed-lvl-dot{width:8px;height:8px;border-radius:999px;display:inline-block}
+    .qed-lvl-GREEN{background:rgba(16,185,129,.14);color:#10b981;border:1px solid rgba(16,185,129,.35)}
+    .qed-lvl-GREEN .qed-lvl-dot{background:#10b981;box-shadow:0 0 8px rgba(16,185,129,.7)}
+    .qed-lvl-AMBER{background:rgba(245,158,11,.14);color:#f59e0b;border:1px solid rgba(245,158,11,.4)}
+    .qed-lvl-AMBER .qed-lvl-dot{background:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,.7)}
+    .qed-lvl-RED{background:rgba(244,63,94,.16);color:#fb7185;border:1px solid rgba(244,63,94,.45)}
+    .qed-lvl-RED .qed-lvl-dot{background:#f43f5e;box-shadow:0 0 8px rgba(244,63,94,.8)}
+    .qed-merkle-bar{margin-top:14px;padding:11px 14px;border:1px solid var(--hairline);border-radius:10px;background:var(--t1-code-bg);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--font-mono);font-size:.74rem}
+    .qed-arena-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:16px;margin-top:14px}
+    @media (max-width:960px){.qed-arena-grid{grid-template-columns:1fr}}
+    .qed-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    @media (max-width:560px){.qed-form-grid{grid-template-columns:1fr}}
+    .qed-field-lbl{display:flex;flex-direction:column;gap:5px;font-family:var(--font-mono);font-size:.71rem;color:var(--muted)}
+    .qed-select{height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--hairline-hi);background:var(--surface);color:var(--ink);font-family:var(--font-mono);font-size:.78rem}
+  </style>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="Autonomous Agent x402 Signal Mesh &amp; Zero-Browser WASM32 Actors — PhysMat Edge"/>
+  <meta property="og:description" content="Machine-to-machine autonomous agent economy hub: 12 live Base Mainnet USDC x402 routes ($0.05-$0.25/call), live QED Toxic-Flow Shield, Multi-Horizon Commit-Reveal Matrix &amp; Public Prediction Arena."/>
+  <meta property="og:url" content="https://physmatlab.com/agent.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Autonomous Agent x402 Signal Mesh &amp; Zero-Browser WASM32 Actors — PhysMat Edge"/>
+  <meta name="twitter:description" content="Machine-to-machine autonomous agent economy hub: 12 live Base Mainnet USDC x402 routes ($0.05-$0.25/call), live QED Toxic-Flow Shield, Multi-Horizon Commit-Reveal Matrix &amp; Public Prediction Arena."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Autonomous Agent x402 Signal Mesh & Zero-Browser WASM32 Actors — PhysMat Edge","description":"Machine-to-machine autonomous agent economy hub: 12 live Base Mainnet USDC x402 routes ($0.05-$0.25/call), live QED Toxic-Flow Shield, Multi-Horizon Commit-Reveal Matrix & Public Prediction Arena.","url":"https://physmatlab.com/agent.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
 </head>
 <body data-page="agent">
 <div id="os-nav-slot"></div>
@@ -44,7 +90,7 @@
       </div>
     </div>
 
-    <div class="kpi-strip" style="margin-bottom:28px;grid-template-columns:repeat(4,1fr)">
+    <div class="kpi-strip" style="margin-bottom:28px">
       <div class="kpi-cell"><strong id="ag-btc-hr">61.3% (+0.26 bp)</strong><span><span class="t-en">BTC Realized Blind-Commit Alpha</span><span class="t-zh">BTC 实盘盲锁揭晓胜率</span></span></div>
       <div class="kpi-cell"><strong id="ag-eth-hr">59.6% (+0.28 bp)</strong><span><span class="t-en">ETH Realized Blind-Commit Alpha</span><span class="t-zh">ETH 实盘盲锁揭晓胜率</span></span></div>
       <div class="kpi-cell"><strong id="ag-lighter">Lighter #787405</strong><span><span class="t-en">Live Real-Money 0bp Magnet Proof</span><span class="t-zh">实盘 0bp Post-Only 磁铁账户</span></span></div>
@@ -59,12 +105,28 @@
             <div class="t1-chart-title"><span class="t1-live-dot"></span><span>TRADINGVIEW LIVE LEDGER · BTC &amp; ETH CUMULATIVE ALPHA</span></div>
             <div class="t1-chart-sub"><span class="t-en">Streamed live from /qed/v1/track-record (100% BTC-anchored SHA-256 commit-reveal)</span><span class="t-zh">直连 /qed/v1/track-record 真实台账绘制（零模拟曲线）</span></div>
           </div>
-          <div class="seg">
-            <button type="button" class="seg-btn is-active" data-agent-series="raw">Raw (bp)</button>
-            <button type="button" class="seg-btn" data-agent-series="net">Net $10k (bp)</button>
+          <div class="seg" style="flex-wrap:wrap">
+            <button type="button" class="seg-btn is-active" data-agent-series="raw" data-qed-mode="raw">Raw (bp)</button>
+            <button type="button" class="seg-btn" data-agent-series="net" data-qed-mode="net">Net $10k (bp)</button>
+            <button type="button" class="seg-btn" data-agent-series="selective" data-qed-mode="selective">High-Conviction Selective (V2)</button>
           </div>
         </div>
         <div id="chart-agent-qed-alpha" class="t1-chart-host"></div>
+        <div id="chart-agent-qed-selective" class="t1-chart-host" style="display:none"></div>
+        <div id="qed-selective-note" class="qed-selective-note">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+            <span id="qed-selective-badge" class="pill pill-gold">V2 Multi-Horizon Ready</span>
+            <span id="qed-selective-meta" class="mono" style="font-size:.72rem;color:var(--muted)">Awaiting V2 high_conviction_selective payload</span>
+          </div>
+          <p id="qed-selective-copy" style="margin:0;line-height:1.55">
+            <span class="t-en">Showing verified V1 all-round realized ledger above. Zero synthetic curve is fabricated when remote V2 selective series is not yet deployed.</span>
+            <span class="t-zh">上方曲线维持 V1 实盘真实台账；远端 V2 高信念精选序列未下发时严禁编造任何模拟曲线。</span>
+          </p>
+        </div>
+        <div class="qed-v2-strip">
+          <span id="qed-v2-mode-status">Mode: Raw (bp) · Live Commit-Reveal Ledger</span>
+          <span id="qed-v2-ready-pill" class="pill pill-cyan" style="font-size:.66rem;padding:2px 8px">V2 Multi-Horizon Ready</span>
+        </div>
       </div>
 
       <article class="hcell hcell-feat" style="display:flex;flex-direction:column;gap:12px">
@@ -84,6 +146,188 @@
           <a class="btn btn-ghost btn-sm" href="https://api.physmatlab.com/qed/v1/track-record" target="_blank" rel="noopener noreferrer"><span>Raw Track Record JSON</span></a>
         </div>
       </article>
+    </section>
+
+    <!-- MULTI-HORIZON CAUSAL MATRIX (5s / 30s / 3m / 15m) -->
+    <section id="qed-horizon-matrix-sec" class="hcell" style="margin-bottom:28px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+        <div>
+          <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg><span>MULTI-HORIZON CAUSAL MATRIX · ZERO LOOKAHEAD · SHA-256 COMMIT-REVEAL</span></span>
+          <h2 class="h3" style="font-size:1.22rem;margin:4px 0 0">
+            <span class="t-en">Multi-Horizon Realized Alpha Matrix (5s / 30s / 3m / 15m)</span>
+            <span class="t-zh">多周期因果验真矩阵（5s / 30s / 3m / 15m）</span>
+          </h2>
+          <p style="margin:6px 0 0;font-size:.82rem;color:var(--muted)">
+            <span class="t-en">Directly consumes <code class="mono">/qed/v1/track-record</code> fields <code class="mono">multi_horizon_audit</code>, <code class="mono">high_conviction_selective</code> &amp; rolling <code class="mono">windows</code>. Gracefully falls back to verified V1 realized metrics without fabricating unmeasured horizons.</span>
+            <span class="t-zh">直连 <code class="mono">/qed/v1/track-record</code> 多周期审计、高信念精选与滚动时间窗字段；远端未部署 V2 时优雅降级为 V1 真实实测基线，绝不伪造曲线。</span>
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+          <span id="qed-matrix-badge" class="pill pill-gold">V2 Multi-Horizon Ready</span>
+          <div class="seg" role="tablist" aria-label="Audit Window">
+            <button type="button" class="seg-btn is-active" data-qed-window="live_12h">Live 12h</button>
+            <button type="button" class="seg-btn" data-qed-window="rolling_7d">7D</button>
+            <button type="button" class="seg-btn" data-qed-window="rolling_30d">30D</button>
+            <button type="button" class="seg-btn" data-qed-window="all_time">All-Time</button>
+          </div>
+        </div>
+      </div>
+      <div class="qed-table-wrap">
+        <table class="qed-matrix-table">
+          <thead>
+            <tr>
+              <th><span class="t-en">Horizon</span><span class="t-zh">周期</span></th>
+              <th><span class="t-en">Status</span><span class="t-zh">数据状态</span></th>
+              <th>BTC Hit% (Move)</th>
+              <th>BTC Raw / Net $10k</th>
+              <th>ETH Hit% (Move)</th>
+              <th>ETH Raw / Net $10k</th>
+              <th><span class="t-en">High-Conviction Selective</span><span class="t-zh">高信念精选 (V2)</span></th>
+              <th><span class="t-en">Samples</span><span class="t-zh">样本轮次</span></th>
+            </tr>
+          </thead>
+          <tbody id="qed-horizon-matrix-body">
+            <tr><td colspan="8" style="color:var(--muted)">Loading realized commit-reveal metrics from api.physmatlab.com/qed/v1/track-record…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="qed-window-summary" class="mono" style="margin-top:10px;font-size:.73rem;color:var(--muted)">Window audit loading…</div>
+    </section>
+
+    <!-- LIVE TOXIC-FLOW SHIELD (BTC / ETH / SOL / XRP) -->
+    <section id="qed-shield-sec" class="hcell hcell-feat" style="margin-bottom:28px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <span class="kicker"><span class="t1-live-dot" style="margin-right:6px"></span><span>LIVE TOXIC-FLOW SHIELD · MAKER QUOTE PROTECTION · BTC / ETH / SOL / XRP</span></span>
+          <h2 class="h3" style="font-size:1.25rem;margin:4px 0 0">
+            <span class="t-en">Real-Time Maker Toxic-Flow Shield (GREEN / AMBER / RED)</span>
+            <span class="t-zh">做市商实时毒流护盾仪表盘（BTC / ETH / SOL / XRP 三色预警）</span>
+          </h2>
+          <p style="margin:6px 0 0;font-size:.82rem;color:var(--muted)">
+            <span class="t-en">Polls <code class="mono">/qed/v1/shield/preview</code> (with automatic transparent fallback to <code class="mono">/qed/v1/sample/tomo</code> + <code class="mono">/qed/v1/qed/verify</code>) for adverse-selection maker actions, BTC multi-source quorum anchoring &amp; 30-day Merkle proof.</span>
+            <span class="t-zh">优先拉取 <code class="mono">/qed/v1/shield/preview</code>（自动透明降级至 <code class="mono">/qed/v1/sample/tomo</code>），实时输出每币红黄绿护盾等级、做市撤单/扩点差动作、预期逆向冲击 bp 与 BTC 多源锚定校验。</span>
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span id="qed-btc-quorum" class="pill pill-cyan">BTC Quorum: Probing…</span>
+          <span id="qed-shield-source" class="pill">Source: Probing…</span>
+          <button type="button" id="qed-shield-refresh" class="btn btn-secondary btn-sm"><i data-lucide="refresh-cw"></i><span class="t-en">Refresh Shield</span><span class="t-zh">刷新护盾</span></button>
+        </div>
+      </div>
+
+      <div id="qed-shield-grid" class="qed-shield-grid">
+        <article class="qed-shield-card" data-level="GREEN"><div class="mono" style="font-size:.76rem;color:var(--muted)">Loading BTC / ETH / SOL / XRP toxic-flow shield…</div></article>
+      </div>
+
+      <div id="qed-merkle-bar" class="qed-merkle-bar">
+        <div>
+          <span style="color:var(--gold);font-weight:700">30D MERKLE / TIMECHAIN PROOF:</span>
+          <span id="qed-merkle-root" style="color:var(--cyan);margin-left:6px">Probing api.physmatlab.com/qed/v1/qed/verify…</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span id="qed-merkle-meta" style="color:var(--muted)">BTC Height: —</span>
+          <button type="button" id="qed-copy-verify-cmd" class="btn btn-ghost btn-sm"><i data-lucide="copy"></i><span class="t-en">Copy Verify CLI</span><span class="t-zh">复制离线验真命令</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLIC QED LIVE PREDICTION ARENA -->
+    <section id="qed-arena-sec" class="hcell" style="margin-bottom:36px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg><span>PUBLIC QED LIVE PREDICTION ARENA · WEBCRYPTO SHA-256 BLIND COMMIT</span></span>
+          <h2 class="h3" style="font-size:1.25rem;margin:4px 0 0">
+            <span class="t-en">Global AI &amp; Quant Bot Blind-Commit Prediction Arena</span>
+            <span class="t-zh">全球 AI / 量化机器人盲锁预测擂台（浏览器端原生 SHA-256 签名）</span>
+          </h2>
+          <p style="margin:6px 0 0;font-size:.82rem;color:var(--muted)">
+            <span class="t-en">No backtest PDFs. Any AI agent or quant bot commits <code class="mono">SHA-256(QED_ARENA_V2|bot_id|sym|horizon|dir|nonce)</code> before price movement, then reveals after the horizon closes. Live standings polled from <code class="mono">/qed/v1/arena/leaderboard</code>.</span>
+            <span class="t-zh">拒绝事后回测 PPT。任何 AI 代理或量化机器人均可先在本地用 WebCrypto 计算 SHA-256 盲锁哈希并提交至 <code class="mono">POST /qed/v1/arena/commit</code>，周期结束后公开揭晓并上榜。</span>
+          </p>
+        </div>
+        <span id="qed-arena-status" class="pill pill-cyan">Arena Leaderboard: Probing…</span>
+      </div>
+
+      <div class="qed-arena-grid">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span class="mono" style="font-size:.74rem;color:var(--gold)"><span class="t-en">LIVE LEADERBOARD (/qed/v1/arena/leaderboard)</span><span class="t-zh">实时盲锁揭晓排行榜</span></span>
+            <button type="button" id="qed-arena-refresh" class="btn btn-ghost btn-sm"><span class="t-en">Reload</span><span class="t-zh">刷新榜单</span></button>
+          </div>
+          <div class="qed-table-wrap">
+            <table class="qed-matrix-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Bot ID</th>
+                  <th><span class="t-en">Verified Rounds</span><span class="t-zh">已验真轮次</span></th>
+                  <th>Hit%</th>
+                  <th>Net bp</th>
+                </tr>
+              </thead>
+              <tbody id="qed-arena-body">
+                <tr><td colspan="5" style="color:var(--muted)">Querying /qed/v1/arena/leaderboard…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="qed-arena-empty-note" style="display:none;margin-top:10px;padding:12px;border:1px dashed var(--hairline-hi);border-radius:10px;font-size:.79rem;color:var(--muted)">
+            <span class="t-en">Arena leaderboard is currently open for genesis submissions (or awaiting V2 Arena endpoint rollout). Use the WebCrypto SHA-256 pre-commit generator on the right to prepare your verifiable commitment payload now.</span>
+            <span class="t-zh">公开擂台榜单当前处于创世开放空态（或等待远端 Arena V2 端点同步）。可立即使用右侧浏览器端 WebCrypto SHA-256 工具生成标准盲锁提交载荷。</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">BROWSER WEBCRYPTO PRE-COMMIT BUILDER (ZERO SERVER SECRET)</span><span class="t-zh">浏览器端 WebCrypto SHA-256 盲锁生成器（私钥/Nonce 不离本地）</span></div>
+          <div class="qed-form-grid">
+            <label class="qed-field-lbl">
+              <span>bot_id</span>
+              <input id="arena-bot-id" class="field mono" value="quant-bot-alpha-01" placeholder="my-agent-01"/>
+            </label>
+            <label class="qed-field-lbl">
+              <span>sym</span>
+              <select id="arena-sym" class="qed-select">
+                <option value="BTC">BTC</option>
+                <option value="ETH">ETH</option>
+                <option value="SOL">SOL</option>
+                <option value="XRP">XRP</option>
+              </select>
+            </label>
+            <label class="qed-field-lbl">
+              <span>horizon</span>
+              <select id="arena-horizon" class="qed-select">
+                <option value="5s">5s</option>
+                <option value="30s" selected>30s</option>
+                <option value="3m">3m</option>
+                <option value="15m">15m</option>
+              </select>
+            </label>
+            <label class="qed-field-lbl">
+              <span>dir</span>
+              <select id="arena-dir" class="qed-select">
+                <option value="LONG">LONG</option>
+                <option value="SHORT">SHORT</option>
+                <option value="FLAT">FLAT</option>
+              </select>
+            </label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-end">
+            <label class="qed-field-lbl" style="flex:1">
+              <span>nonce (keep secret until reveal)</span>
+              <input id="arena-nonce" class="field mono" value=""/>
+            </label>
+            <button type="button" id="arena-rand-nonce" class="btn btn-secondary btn-sm" style="height:36px"><span class="t-en">Random</span><span class="t-zh">随机 Nonce</span></button>
+          </div>
+          <div class="mono" style="font-size:.72rem;padding:8px 10px;border-radius:8px;border:1px solid var(--hairline);background:var(--t1-code-bg);word-break:break-all">
+            <div style="color:var(--muted);margin-bottom:3px">SHA-256 Pre-Commit Digest:</div>
+            <div id="arena-sha-out" style="color:var(--cyan);font-weight:700">Computing via crypto.subtle.digest('SHA-256')…</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" id="arena-copy-curl" class="btn btn-primary btn-sm"><i data-lucide="copy"></i><span class="t-en">Copy curl POST /arena/commit</span><span class="t-zh">复制 curl 提交命令</span></button>
+            <button type="button" id="arena-copy-json" class="btn btn-secondary btn-sm"><span class="t-en">Copy JSON</span><span class="t-zh">复制 JSON 载荷</span></button>
+          </div>
+          <pre id="arena-payload-out" class="os-code" data-hljs="bash" style="margin:0;font-size:.71rem;max-height:175px;overflow:auto;white-space:pre-wrap">Generating curl + JSON payload…</pre>
+        </div>
+      </div>
     </section>
 
     <!-- LIVE QED 5-RADAR X402 BASE MAINNET USDC SIGNAL MESH -->
@@ -115,7 +359,7 @@
 
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--hairline)">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-          <span class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">30-SECOND AGENT CLIENT (11 LIVE BASE USDC X402 ROUTES · $0.05–$0.25/CALL):</span><span class="t-zh">30 秒机器人接入范例（11 路官方 Base USDC x402 端点 · $0.05–$0.25/次）：</span></span>
+          <span class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">30-SECOND AGENT CLIENT (12 LIVE BASE USDC X402 ROUTES · $0.05–$0.25/CALL):</span><span class="t-zh">30 秒机器人接入范例（12 路官方 Base USDC x402 端点 · $0.05–$0.25/次）：</span></span>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button type="button" class="seg-btn is-active" data-x402-lang="curl">curl</button>
             <button type="button" class="seg-btn" data-x402-lang="py">Python</button>

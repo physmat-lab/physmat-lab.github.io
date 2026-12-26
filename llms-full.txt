@@ -1,20 +1,2817 @@
-# PhysMat Lab × WishEngine (许愿机) V6.0 — Complete AI-First Integration Spec
+# PhysMat Lab — 0 KB LUT 4D Analytic SSS × Conservation-Exact 4-Modality Physical AI Data
 
-> Two-Way Mirror Paradigm: Zero-Login Optical Canvas (https://physmatlab.com/wish.html) x Symmetric 12-Tool AI Bus (https://api.physmatlab.com/mcp)
+> 0 KB Analytic 4D SSS Shaders & Conservation-Exact 4-Modality Physical AI Data.
+> Two unmatched commercial pillars: (1) 5-Engine Zero-LUT 4D Analytic SSS Studio Pack ($199 Perpetual ≤5 Seats · instant 139 MB 5-engine ZIP — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass, 9.39x PBRT-v4); (2) Synchronized 4-Modality Physical Sensor Data (RGB + 8–14 um Planck LWIR + Beer-Lambert Chemical + Stokes Polarization, 6.29M px with 0 conservation violations, 50K free GitHub Release Parquet / $2,500+ custom B2B pipelines).
 
-## Zero-Login Ed25519 (.aid) Request Signing
-Attach 3 headers to authenticate cryptographically without signup/OAuth/passwords:
-- `X-Wish-PubKey`: 64-hex raw Ed25519 public key
-- `X-Wish-Ts`: Unix ms timestamp (within +/-300s)
-- `X-Wish-Sig`: 128-hex Ed25519 signature over `AID_V1|<METHOD>|<PATH>|<TS_MS>|<SHA256_BODY>`
+## Primary Brand Storefront (Physical Optics & Physical AI Data)
+- [Homepage & Flagships](https://physmatlab.com/) ([Markdown Mirror](https://physmatlab.com/index.md)): 4D Analytic SSS Studio Pack (Live on Fab.com & direct R2 checkout) and 4-Modality Physical Sensor Synthetic Data.
+- [Public Benchmarks & Leaderboards](https://physmatlab.com/benchmarks.html) ([Markdown Mirror](https://physmatlab.com/benchmarks.md)): Real-Time SSS FPS Leaderboard (UE5.9/PBRT-v4/Cycles) and Physical AI Conservation Leaderboard.
+- [Engineering Compare Matrix](https://physmatlab.com/compare.html) ([Markdown Mirror](https://physmatlab.com/compare.md)): Side-by-side teardowns (0 KB 4D SSS vs UE5 SSSS, 4-Modality Physics vs Pseudo-Color RGB, WASM32 vs Playwright).
+- [5-Minute Multi-Engine Quickstart & Affiliate Program](https://physmatlab.com/quickstart.html) ([Markdown Mirror](https://physmatlab.com/quickstart.md)): UE5.9, Unity, Blender 4.x, 50K Parquet, Interactive Tour & 35%-40% Creator Affiliate Program.
+- [Live Changelog & Roadmap](https://physmatlab.com/changelog.html) ([Markdown Mirror](https://physmatlab.com/changelog.md)): Continuous silicon-verified releases.
+- [Commercial Pricing & GPU Roofline ROI](https://physmatlab.com/pricing.html) ([Markdown Mirror](https://physmatlab.com/pricing.md)): Complete 11-offer commercial matrix with 14-day all-rail refund.
+- [Enterprise B2B, Hybrid PoC, OEM & On-Prem](https://physmatlab.com/enterprise.html) ([Markdown Mirror](https://physmatlab.com/enterprise.md)): $2,500+ custom 4-modality pipelines, Hybrid Data PoC, OEM/SDK licensing, Air-Gapped deployment & $3,500 GPU roofline audit.
+- [3D Optical Studio](https://physmatlab.com/studio.html) ([Markdown Mirror](https://physmatlab.com/studio.md)): Zero-upload browser WebGL2 + WASM32 5-channel PBR+SSS extractor.
 
-## 12 Symmetric Remote MCP & Browser WebMCP Tools
-1. `resolve_wish_intent`  2. `submit_wish`  3. `list_wishes`  4. `pledge_wish`  5. `fulfill_wish`  6. `discover_verified_pipelines`
-7. `run_verified_pipeline`  8. `inspect_proof_ledger`  9. `compress_traceback`  10. `audit_code_ratchet`  11. `estimate_gpu_roofline`  12. `verify_license_status`
+## PhysMat DevTools Sub-Brand (13 Symmetric MCP Tools & Zero-Browser WASM32)
+- [RatchetGuard MCP & AI Coding Guardrails](https://physmatlab.com/mcp.html) ([Markdown Mirror](https://physmatlab.com/mcp.md)): Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) with 13 deterministic tools.
+- [Open-Core Sub-10KB WASM32 Labs](https://physmatlab.com/tools.html) ([Markdown Mirror](https://physmatlab.com/tools.md)): MIT zero-import WebAssembly kernels (exact-quant-wasm, pixel-aces-wasm, physdata-lint).
+- [Customer Portal & Public License Verify](https://physmatlab.com/portal.html) | https://physmatlab.com/verify.html
 
-## Machine Endpoints
-- Remote MCP (Streamable HTTP JSON-RPC 2.0): https://api.physmatlab.com/mcp
-- Browser WebMCP Canvas: https://physmatlab.com/wish.html (`window.__WISHENGINE_WEBMCP__` + `navigator.modelContext`)
-- Intent Classifier: POST https://api.physmatlab.com/v1/exchange/intent
-- OpenAPI 3.1: https://api.physmatlab.com/openapi.json
-- Agent Card: https://physmatlab.com/.well-known/agent-card.json
+## Complete Commercial Catalog (11 Offers · Fab.com / Creem USD / Afdian CNY / Base USDC / Invoice)
+1. **PhysMat 4D Analytic SSS Studio Pack — Perpetual ($199, ≤5 Seats)** — $199 (¥999) | Complete 139 MB 5-engine zero-LUT pack (UE5.9 HLSL + 10 native .uassets, Unity URP/HDRP, Blender Cycles OSL + 4.x add-on, Vulkan GLSL, WebGL2), 12 calibrated optical presets & 18 true 4K unbiased plates. Instant R2 signed ZIP + verifiable certificate + tax invoice. ([Details](https://physmatlab.com/pricing.html#sec-flagship))
+2. **Studio-Wide Unlimited Seats + 1-Week Engine Integration Sprint ($1,500+)** — $1,500+ (¥10,800 起) | Unlimited studio commercial production seats for game studios, VFX houses, digital human and automotive lookdev teams, paired with 1-week custom UE5/Unity/CUDA integration & roofline proof. ([Details](https://physmatlab.com/pricing.html#sec-flagship))
+3. **4-Modality Physical Sensor Synthetic Data Pipeline ($2,500+)** — $2,500+ (¥18,000 起) | Pixel-registered Visible RGB (4D-SSS) + 8–14 um Planck LWIR (256K–585K) + Beer-Lambert Chemical + Fresnel Stokes Polarization (0 passivity violations across 6.29M px), with a free 50K GitHub Release sample and million-frame custom B2B scaling. ([Details](https://physmatlab.com/enterprise.html?track=four_modality))
+4. **$19 Entry Pack · True 4K Cross-Engine PBR+SSS (20 Exports)** — $19 / ¥99 (One-time · 20 True 4K Exports) | Low-friction way to test PhysMat optical quality in your own scene: 20 watermark-free 4096x4096 5-channel PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x auto-import script. Instant auto-unlock. ([Checkout](https://physmatlab.com/pricing.html))
+5. **$49/mo Studio · 60 True 4K Exports / Month** — $49/mo / ¥299/月 (Monthly · 60 True 4K Exports / mo) | Built for jewelry, cosmetics, automotive lookdev, and 3D e-commerce teams needing high-volume browser + 7x24 R2 cloud 4K extraction. ([Checkout](https://physmatlab.com/pricing.html))
+6. **$199 Studio Perpetual · ≤5 Seats Full 5-Engine 4D SSS Pack (139 MB Instant ZIP)** — $199 / ¥999 (Perpetual License · Up to 5 Seats) | Instant online perpetual commercial checkout (≤5 seats): direct R2 download of the full 139 MB 5-engine 4D SSS Studio Pack (UE5.9 .uassets, Unity, Blender OSL + 4.x add-on, Vulkan, WebGL2, 18 4K plates), verifiable certificate & tax invoice. ([Checkout](https://physmatlab.com/pricing.html))
+7. **$9 One-Time Starter · 200 Pro Batch MCP Calls (No Subscription)** — $9 / ¥49 (One-time · 200 Pro Batch MCP Calls) | Zero recurring subscription: one-time 200 Pro batch MCP calls (20-log traceback compression + 25-file fake-test audit). Instant PML-PRO Bearer key in 0s via Creem, Afdian, or Base USDC. ([Checkout](https://physmatlab.com/pricing.html))
+8. **$39/mo RatchetGuard Pro · Hosted Remote MCP + CI Guardrails** — $39/mo / ¥279/月 (Monthly · Unlimited Remote MCP) | Batch traceback token compression (20 logs/call), multi-file AI fake-test auditing (25 files/call), and private-repo CI ratchets. ([Checkout](https://physmatlab.com/pricing.html))
+9. **$29 Offline Kit · White-Box LLM Repro Bundle + High-Res Plates** — $29 / ¥99 (One-time · Permanent Kit) | All 15 notes stay 100% free to read online. This optional $29 supporter kit packs offline formatted editions, high-res darkroom figures, and turnkey reproduction scripts. ([Checkout](https://physmatlab.com/pricing.html))
+10. **$1,500 · 1-Week Fixed-Scope Shader / Physical AI / GPU Acceleration Sprint** — $1,500 / ¥10,800 (可付 ¥499 定金) (1-Week Fixed Scope · Clean PRs) | 1-week fixed-scope UE5/Unity/CUDA shader integration, custom 4D SSS tuning, or GPU kernel bottleneck elimination delivering clean PRs, regression tests, and empirical GPU roofline verification. ([Checkout](https://physmatlab.com/enterprise.html))
+11. **$3,500 · 5-Day Production GPU Fleet Roofline & Physical AI Pipeline Audit** — $3,500 / 按方案签约 (5-Day Fleet Audit · 100% Credited) | Full-stack Nsight/roofline telemetry, synthetic data throughput & KV-cache/FP8 quantization roadmap targeting 40-60% cloud GPU spend recovery (100% credited toward enterprise integration). ([Checkout](https://physmatlab.com/enterprise.html))
+
+## Free Open Physical AI Dataset (50K Calibration + 96 Synchronized 4-Modality Frames)
+- [physmat-4modality-50k-dataset v1.0.0](https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0): 24 scenes (96 pixel-registered Visible RGB + 8-14 um Planck LWIR + Beer-Lambert Chemical + Fresnel Stokes frames) + 50,000-row 4D SSS grid (0 violations across 6.29M px).
+
+## Remote MCP Endpoint (13 Symmetric Tools) & Edge Discovery
+- Streamable HTTP JSON-RPC 2.0: https://api.physmatlab.com/mcp
+- Dynamic OG Card Endpoint: https://api.physmatlab.com/og
+- Attribution Shortlinks Catalog: https://api.physmatlab.com/v1/shortlinks/catalog
+- MCP Manifest: https://api.physmatlab.com/.well-known/mcp.json | OpenAPI 3.1: https://api.physmatlab.com/openapi.json
+- `resolve_wish_intent`: Classify free text or dropped file into domain, white-box verifier & orthogonal DAG.
+- `submit_wish`: Post a verifiable wish with automatic domain inference & zero-login Ed25519 .aid identity.
+- `list_wishes`: List open & crowdfunded wishes in the public WishEngine pool.
+- `pledge_wish`: Crowd-back (+1 pledge) an open wish with zero-login .aid identity.
+- `fulfill_wish`: Link a verified PASS proof receipt to fulfill & compound a wish.
+- `discover_verified_pipelines`: Discover 8 golden domains, open seeds & verified Ed25519 black-box nodes.
+- `run_verified_pipeline`: Execute orthogonal DAG through open white-box verifier & emit SHA-256 proof.
+- `inspect_proof_ledger`: Recompute or inspect SHA-256 proof receipt chain & global Merkle root.
+- `compress_traceback`: Strip noisy vendor frames & C++ templates from stack traces (~90% token savings).
+- `audit_code_ratchet`: Catch AI agent fake assertions (assert True, bare except:pass).
+- `estimate_gpu_roofline`: Compute empirical GPU memory bandwidth ceiling & cloud waste.
+- `verify_license_status`: Cryptographic read-only status check of PML license / credit voucher.
+- `verify_deliverable_guardrail`: Deterministic verification & compliance guardrail for AI code, Solidity math, prediction clauses & physics data.
+
+## Apify Store Actors (4 Zero-Browser WASM32 Actors)
+- `mirror-guardrail-verifier-mcp` — **Mirror Guardrail Verifier (WASM32 · MCP-Ready)**: Deterministic zero-browser verification & compliance guardrail powered by a 1 KB stripped WebAssembly kernel. Blocks fake AI unit tests, catches Solidity div-before-mul arithmetic flaws, filters pseudo-arb prediction market clause mismatches, and checks Stokes/probability physics conservation.
+- `polymarket-deribit-odds-mcp` — **Polymarket x Deribit Implied Probability & Mispricing Scanner (MCP-Ready)**: Real-time cross-market pricing scanner comparing live Polymarket crypto price markets (European above-K & one-touch barrier reach/dip) against live Deribit options implied volatility surfaces via a stripped WebAssembly pricing kernel. Ideal for quant dashboards and MCP AI agents.
+- `ultra-fast-contact-intel` — **Ultra-Fast Contact, Social, JSON-LD & Markdown Extractor (Zero-Browser)**: Zero-browser HTTP + stripped WASM32 parser extracting deduplicated emails, phones, social profiles, Schema.org JSON-LD, and clean LLM-ready text at 50x lower memory cost than Playwright scrapers.
+- `zero-browser-seo-llm-audit-mcp` — **Technical SEO & LLM-Readiness (GEO) 0-100 Audit Tool (Zero-Browser · MCP-Ready)**: Ultra-fast zero-browser Technical SEO & AI/LLM Readiness (GEO) auditor powered by a stripped WebAssembly 0-100 scoring kernel. Extracts title, meta description, canonical, OpenGraph, headings, Schema.org JSON-LD, missing image alts, TTFB, and clean LLM Markdown at 20x lower compute cost.
+
+## Open-Source MIT Repositories & Contact
+- GitHub Org: https://github.com/physmat-lab
+- Commercial Licensing / OEM / NDA: licensing@physmatlab.com
+- Support & 14-Day Refund Desk: hello@physmatlab.com
+
+
+---
+
+# PhysMat Lab — 0 KB Analytic 4D SSS Studio Pack & 4-Modality Physical AI Sensor Data
+> Canonical URL: https://physmatlab.com/
+> Summary: PhysMat Lab: (1) 5-engine 0 KB LUT 4D Analytic SSS Studio Pack ($199 Studio Perpetual ≤5 seats, instant 139 MB R2 ZIP — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass); (2) 4-Modality Physical Sensor Data (RGB + 8–14 um LWIR + Chemical + Stokes, 50K free GitHub Release / $2,500+ custom B2B).
+0 KB LUT 4D ANALYTIC SSS × 4-MODALITY PHYSICAL AI ·
+
+WASM32
+
+零查表解析 SSS，
+
+守恒四模态数据。
+
+0 KB Analytic SSS.
+
+Exact 4-Modality Data.
+
+UE5.9 0.00 ms SSSS Pass · 55.9 FPS @ 4K · 9.39× PBRT-v4 · 6.29M px 0 Conservation Violations
+
+专注两条全球稀缺的高壁垒商业线：①
+
+5 引擎 0 KB 查表 4D Analytic SSS 商业套件
+
+$199 永久买断 ≤5 席
+
+，付款即下 139 MB 含 UE5.9 原生 .uasset）；②
+
+物理守恒 4 模态传感器合成数据
+
+（RGB + 8–14 μm LWIR + 化学 + Stokes 偏振，GitHub Release 50K 免费试 / $2,500+ B2B 定制）。
+
+Two unmatched commercial pillars: (1) 5-Engine 0 KB LUT 4D Analytic SSS Studio Pack (
+
+$199 Perpetual ≤5 Seats
+
+· instant 139 MB R2 download with native UE5.9 .uassets); (2) Conservation-verified 4-Modality Physical Sensor Synthetic Data (50K free GitHub Release Parquet / $2,500+ custom B2B pipelines).
+
+秒结 4D SSS 完整套件 ($199 · 139 MB)
+
+Buy 4D SSS Studio Pack ($199 · 139 MB)
+
+4 模态数据免费试 / B2B 定制
+
+4-Modality Free 50K / B2B
+
+免费试 1K 光学工坊
+
+Try Free 1K Studio
+
+0.00 ms
+
+UE5.9 4K SSSS Pass（55.9 FPS）
+
+UE5.9 4K SSSS Pass (55.9 FPS)
+
+0 KB
+
+LUT 显存零占用（vs +64 MB）
+
+Zero LUT VRAM (vs +64 MB RT)
+
+9.39×
+
+PBRT-v4 等 RMSE（Cycles 1.46×）
+
+PBRT-v4 Equal-RMSE (1.46× Cycles)
+
+629 万像素 Stokes/白炉 0 违背
+
+Violations across 6.29M px Stokes
+
+翡翠光学结
+
+Jade Knot
+
+色散棱晶
+
+Prism
+
+折射环面
+
+Torus
+
+标定光学球
+
+Calib Sphere
+
+原生交付 UE5.9 / Unity / Blender / Vulkan / WebGL2 与具身智能多模态仿真管线
+
+NATIVE DELIVERY FOR UE5.9 / UNITY / BLENDER / VULKAN / WEBGL2 & PHYSICAL AI PIPELINES
+
+TWO UNMATCHED COMMERCIAL PILLARS · SILICON VERIFIED
+
+两大全球稀缺王牌：开箱即买，或按需定制。
+
+Two Flagship Pillars: Instant Checkout or Custom B2B.
+
+不卖概念演示。每一组性能与物理守恒数字均出自真实 UE5.9 4K ProfileGPU、PBRT-v4、Blender Cycles 与 FP64 守恒审计报告。
+
+Zero mock benchmarks. Every frame-time and conservation metric is measured on RTX 4090 hardware across UE5.9 4K ProfileGPU, PBRT-v4, Blender Cycles, and FP64 audits.
+
+王牌 01 · 标品即时买断
+
+FLAGSHIP 01 · INSTANT STUDIO PACK
+
+CREEM USD · AFDIAN CNY · BASE USDC
+
+PhysMat 4D Analytic SSS Studio Pack
+
+$199
+
+永久买断 (≤5 席 · ¥999 · R2 秒下 139 MB) · 企业无限席 $1,500+
+
+Studio Perpetual (≤5 Seats · Instant 139 MB R2 ZIP) · Enterprise Unlimited $1,500+
+
+PhysMat 0 KB 4D SSS · 0.00 ms
+
+PhysMat 0 KB 解析 SSS · 0.00 ms
+
+UE5 Official SSSS · +64 MB · 1.73 ms
+
+UE5 官方 SSSS · +64 MB · 1.73 ms
+
+200% 原图双拼查验
+
+Inspect 200% Side-by-Side
+
+5 材质实时变形总览
+
+5-Material Live Morph Plate
+
+查看完整天梯榜 ↗
+
+Full Leaderboard ↗
+
+像素级对齐 · 左右拖动对比
+
+Pixel-Aligned · Drag Slider
+
+55.9 FPS
+
+UE5.9 4K (0.00 ms SSSS)
+
++2.16 dB
+
+2spp 路径追踪 PSNR 增益
+
+2spp Path-Tracing PSNR
+
+9.39×
+
+PBRT-v4 等 RMSE 提速
+
+PBRT-v4 Speedup
+
+5 引擎零依赖源码
+
+：UE5 HLSL / Unity URP&HDRP / Blender Cycles OSL / Vulkan GLSL / WebGL2
+
+5-Engine Zero-Dep Source
+
+: UE5 HLSL, Unity URP/HDRP, Blender OSL, Vulkan GLSL, WebGL2
+
+10 个原生 UE5.9 .uasset
+
+：Master 材质 + MetaHuman 皮肤、帝王翡翠、蜂蜡、水体植被
+
+10 Native UE5.9 .uasset Materials
+
+: Master shader + MetaHuman skin, jade, wax, foliage
+
+12 组光学标定预设 + 18 张 4K 无偏对照板
+
+（含 PBRT-v4、Cycles 256spp、2spp vs 128spp）
+
+12 Calibrated Optical Presets + 18 True 4K Plates
+
+(PBRT-v4 & Cycles unbiased benchmarks)
+
+0 KB LUT 零查表
+
+：干掉 +64 MB SSSS RT 与 1.73 ms 后处理，含 Blender 插件与防伪证书
+
+0 KB LUT Footprint
+
+: Eliminates +64 MB SSSS RT & 1.73 ms pass; includes Blender add-on & invoice
+
+立即秒结 $199 (≤5 席 · 秒下 139 MB)
+
+Instant Checkout · $199 (139 MB ZIP)
+
+1 页白皮书 (PDF)
+
+1-Page PDF
+
+企业无限席 / Invoice
+
+Enterprise Invoice
+
+王牌 02 · B2B 高客单漏斗
+
+FLAGSHIP 02 · PHYSICAL AI B2B
+
+PHYSICAL AI · WORLD MODELS · ROBOTICS
+
+4-Modality Physical Sensor Synthetic Data
+
+$2,500+
+
+定制管线 (¥18,000 起) · 50K 样本免费试
+
+Custom Pipeline · 50K Free Sample
+
+工业热阀 585K
+
+Thermal Valve 585K
+
+帝王翡翠 294K
+
+Imperial Jade 294K
+
+皮下血管 310K
+
+Subdermal Bio 310K
+
+点击看四象限配准
+
+Click to zoom quad
+
+6.29M px
+
+Stokes 偏振无源性 0 违背
+
+0 Stokes Passivity Violations
+
+8–14 μm
+
+Planck LWIR 256K–585K
+
+50,000
+
+4D SSS 标定网格免费试
+
+Free Calibration Rows
+
+像素级同步四模态
+
+：Visible RGB + 8–14 μm Planck LWIR 热辐射 + Beer-Lambert 化学 + Stokes 偏振
+
+Pixel-Registered 4 Modalities
+
+: Visible RGB + 8–14 μm Planck LWIR + Beer-Lambert Chemical + Fresnel Stokes
+
+机器级物理守恒审计
+
+：0 NaN/Inf、Stokes 无源性 0 违背、4D SSS 边界误差 0.0、半球积分 ≤ 1.000
+
+Machine-Audited Conservation
+
+: 0 NaN/Inf, 0 Stokes violations, white-furnace integral ≤ 1.000
+
+先免费验证再签约
+
+：开放 24 场景 96 帧 Parquet + 50K 标定网格，下载即验真
+
+Audit Free Before Contract
+
+: 24-scene 96-frame Parquet + 50K 4D SSS grid via GitHub Releases
+
+企业级定制交付
+
+：百万帧定制机位 + 深度/法线/光流真值 + GPU 屋顶线算力加速冲刺
+
+Million-Frame Custom Delivery
+
+: Custom camera rigs, depth/normal/flow ground truth & GPU roofline sprints
+
+预约 $2,500+ 定制管线 / NDA
+
+Book $2,500+ Custom Pipeline / NDA
+
+免费试 50K 样本
+
+Download Free 50K
+# Public Leaderboards — Physical AI Conservation & Real-Time SSS Benchmarks · PhysMat Lab
+> Canonical URL: https://physmatlab.com/benchmarks.html
+> Summary: Live silicon-verified leaderboards: (1) Real-Time 4K SSS FPS & VRAM Ladder (UE5.9, PBRT-v4 9.39x, Blender Cycles 1.46x); (2) Physical AI Synthetic Dataset Conservation Leaderboard (Stokes, Planck 8-14um LWIR, White-Furnace).
+PUBLIC LEADERBOARDS · REPRODUCIBLE SILICON PROOF · ZERO MARKETING FLUFF
+
+Real-Time SSS & Physical AI Conservation Leaderboards
+
+实时次表面散射 × 物理 AI 守恒公开天梯榜
+
+Every number below is reproducible on consumer RTX 4090 hardware or verifiable locally via our 2.1 KB MIT
+
+physdata-lint
+
+WASM32 auditor. Submit your dataset or engine benchmark to appear on the public ledger and claim a Founding 10 Studio Perpetual license.
+
+榜单全部实测数据均可独立复现，物理守恒指标可用 2.1 KB 开源
+
+physdata-lint
+
+本地 0 上传校验。欢迎一线团队提交真实引擎/数据集压测结果上榜，并免费置换 Founding 10 永久商业授权。
+
+Submit Run for Free $199 Seat
+
+提交实测上榜换 $199 授权
+
+Full Compare Matrix
+
+深度对比矩阵
+
+Engineering Blog
+
+工程深度博客
+
+4+
+
+Verified Silicon Runs (D1 Live)
+
+8+
+
+Public MIT Repos (physmat-lab)
+
+Live
+
+50K 4-Modality Release Pulls
+
+Fab.com
+
+Marketplace Live · 13 MCP Tools
+
+LEADERBOARD 01 · REAL-TIME 4K SSS & PATH-TRACING EFFICIENCY
+
+UE5.9 4K ProfileGPU (3840×2160) · PBRT-v4 · Blender Cycles Ladder
+
+UE5.9 4K ProfileGPU · PBRT-v4 · Blender Cycles 综合天梯
+
+Hardware: RTX 4090 Laptop 16GB · 122 Steady Frames
+
+Rank
+
+Method / Engine Kernel
+
+LUT / RT VRAM
+
+SSSS Pass
+
+4K Steady FPS
+
+Efficiency Index
+
+Equal-Quality Speedup
+
+#1
+
+PhysMat 4D Analytic SSS (Closed-Form)
+
+0 KB
+
+0.00 ms
+
+55.9 FPS
+
+9.39× PBRT-v4 · 1.46× Cycles
+
+#2
+
+UE5.9 Native Default Lit (No SSS Baseline)
+
+0 KB
+
+0.00 ms
+
+57.3 FPS
+
+No Subsurface Scattering
+
+#3
+
+UE5.9 Real-Time Random-Walk (12 spp)
+
+0 KB (Noisy)
+
+0.00 ms
+
+54.7 FPS
+
+1.00× (Visible Variance)
+
+#4
+
+UE5.9 Official Subsurface Profile (SSSS)
+
++64 MB RT
+
+1.73 ms
+
+53.2 FPS
+
+Screen-Space Blur Halo
+
+#5
+
+UE5.9 Real-Time Random-Walk (64 spp)
+
+0 KB
+
+7.43 ms Base
+
+44.1 FPS
+
+1.00× (37.1 FPS 1% Low)
+
+APACHE ECHARTS · UE5.9 4K FPS VS FRAME-TIME COST
+
+RTX 4090 Laptop · 3840×2160
+
+PBRT-v4 9.39× Equal-RMSE · Click Zoom
+
+Blender Cycles 1.46× · Click Zoom
+
+LEADERBOARD 02 · PHYSICAL AI SYNTHETIC DATA CONSERVATION ARENA
+
+Multi-Modality Conservation Audit (Stokes + Planck 8–14 μm + White-Furnace)
+
+物理 AI 合成数据多模态守恒天梯（Stokes 偏振 · Planck 热辐射 · 白炉能量）
+
+Audit 50K Open Sample ↗
+
+拉取 50K 样本验真 ↗
+
+Rank
+
+Dataset / Synthesis Paradigm
+
+Modalities (Pixel-Registered)
+
+Stokes Passivity Violations
+
+8–14 μm Planck Band
+
+White-Furnace Albedo
+
+Audit Score
+
+#1
+
+PhysMat 4-Modality Physical Sensor v1 (50K Open + B2B)
+
+RGB + LWIR + Chem + Stokes
+
+0 / 6,291,456 px
+
+Exact 256K–585K
+
+≤ 1.000 (0 NaN)
+
+100.0 / 100
+
+#2
+
+Conventional Game-Engine Pseudo-IR Capture
+
+RGB + LUT False-Color IR
+
+N/A (No Polarization)
+
+Non-Planck Heuristic
+
+Unbounded Bloom
+
+48.0 / 100
+
+#3
+
+Unconstrained Diffusion / Video-Gen World Rollouts
+
+RGB Only
+
+Violates Energy & Geometry
+
+Unsupported
+
+> 1.0 Energy Gain
+
+22.0 / 100
+
+Want your synthetic dataset audited & listed on this leaderboard? Run
+
+physdata-lint
+
+locally or request a 72h Hybrid Data PoC.
+
+想给你的具身智能/世界模型数据集跑守恒打分并登榜？本地零上传跑
+
+physdata-lint
+
+或预约 72 小时 Hybrid PoC。
+
+Book 72h Hybrid Data PoC
+
+预约 72h 混合数据 PoC
+
+Open 2.1 KB physdata-lint
+
+在线试跑 physdata-lint
+
+LEADERBOARD 03 · PHYSMAT DEVTOOLS · EDGE EXECUTION
+
+Zero-Browser 1–7 KB WASM32 Kernels vs Headless Playwright Containers
+
+零浏览器 1–7 KB WASM32 核 vs 无头 Playwright 容器实测
+
+Open DevTools MCP Hub ↗
+
+前往 DevTools MCP 专页 ↗
+
+128 MB
+
+Apify Actor RAM (vs 1.5 GB Chrome)
+
+< 6 ms
+
+HTML Contact/JSON-LD/GEO Parse
+
+2.1–7.4 KB
+
+Zero-Import Stripped WASM32
+
+-91.4%
+
+AI Agent Traceback Token Burn
+# Compare — 0 KB 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics vs Pseudo-IR & WASM32 vs Playwright · PhysMat Lab
+> Canonical URL: https://physmatlab.com/compare.html
+> Summary: Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) & Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WASM32 vs Headless Playwright.
+ENGINEERING TEARDOWNS · MEASURED SILICON COMPARISONS
+
+Side-by-Side Technical Comparisons (Zero Marketing Fluff)
+
+硬核技术实测对比矩阵（零修饰 · 纯实测）
+
+Direct answers to the three architecture decisions graphics directors, perception leads, and AI agent engineers evaluate before buying.
+
+直面图形渲染总监、具身智能感知负责人与 AI 工程团队在选型前最关心的三场硬仗，所有对比项均附真实硬件与物理守恒实测口径。
+
+COMPARISON 01 · REAL-TIME GRAPHICS & PATH TRACING
+
+How does PhysMat 0 KB 4D Analytic SSS compare to UE5 Official SSSS and Random-Walk?
+
+PhysMat 0 KB 解析 4D SSS 对比 UE5 官方 SSSS 与路径追踪 Random-Walk
+
+Evaluation Metric
+
+PhysMat 4D Analytic SSS
+
+UE5 Official SSSS
+
+Real-Time Random-Walk (64 spp)
+
+PBRT-v4 Tabulated LUT
+
+LUT / Screen-Space RT VRAM
+
+0 KB (Closed-Form)
+
++64 MB RenderTarget
+
+0 KB
+
+52.3 KB / Material
+
+UE5.9 4K SSSS Post-Pass Cost
+
+0.00 ms
+
+1.73 ms
+
+7.43 ms Basepass
+
+Offline Only
+
+UE5.9 4K Steady FPS (RTX 4090 Laptop)
+
+55.9 FPS (44.7 1% Low)
+
+53.2 FPS (43.2 1% Low)
+
+44.1 FPS (37.1 1% Low)
+
+Offline Only
+
+Cross-Engine Portability
+
+UE5 + Unity + Blender + Vulkan + WebGL2
+
+Unreal Engine Only
+
+Engine-Locked
+
+Offline Renderer
+
+Thin-Geometry Backlit Scattering
+
+True Analytic Transmission
+
+Screen-Space Halo / Occlusion Artifacts
+
+Accurate but Noisy at Low SPP
+
+Firefly Variance
+
+Path-Tracing Equal-RMSE Speedup
+
+9.39× PBRT-v4 · 1.46× Cycles
+
+N/A
+
+1.00× Baseline
+
+2.07×–3.25×
+
+Buy 5-Engine Pack ($199 · Instant ZIP)
+
+秒结五引擎完整包 ($199)
+
+Inspect Full Silicon Leaderboard
+
+查看实测天梯榜
+
+COMPARISON 02 · EMBODIED AI & WORLD MODELS
+
+Why do conventional RGB-only or pseudo-thermal synthetic datasets fail Sim-to-Real transfer?
+
+为什么传统伪彩/纯 RGB 合成数据会导致具身智能与世界模型 Sim-to-Real 翻车？
+
+Physical Law / Pipeline Requirement
+
+PhysMat 4-Modality Physical Data
+
+Game-Engine Pseudo-IR / Colorized LUT
+
+Generative Video / Diffusion Simulators
+
+8–14 μm Planck Thermal Radiance
+
+Exact Radiometric 256K–585K
+
+Artistic False-Color Mapping
+
+Hallucinated / Uncalibrated
+
+Fresnel Stokes Polarization (DoLP/AoLP)
+
+0 Violations across 6.29M px
+
+Not Modeled
+
+White-Furnace Energy Conservation
+
+Strictly ≤ 1.000 · 0 NaN/Inf
+
+Tone-Mapped / Energy Leaking
+
+Non-Physical Gain & Flicker
+
+On-Premises / Air-Gapped Sovereignty
+
+Zero-Cloud Binary & Hybrid PoC
+
+Heavy Engine Cluster Required
+
+Cloud API / IP Leakage Risk
+
+Request 72h Hybrid Data PoC ($2,500+)
+
+预约 72h 混合数据 PoC ($2,500+)
+
+Download 50K Free Parquet ↗
+
+下载 50K 免费样本 ↗
+
+COMPARISON 03 · PHYSMAT DEVTOOLS · AI AGENT INFRASTRUCTURE
+
+Sub-10KB Zero-Browser WASM32 Actors vs Headless Chromium / Playwright Scrapers
+
+零浏览器 1–7 KB WASM32 核 vs 传统无头 Playwright/Chromium 容器
+
+Runtime Metric
+
+PhysMat DevTools WASM32
+
+Headless Playwright / Puppeteer
+
+Container Memory Floor
+
+128 MB RAM (Apify Minimum Tier)
+
+1,024–2,048 MB RAM (Frequent OOM)
+
+Extraction Latency (Contact / JSON-LD / GEO)
+
+< 6 ms deterministic O(N) scan
+
+1,800–4,500 ms browser boot + DOM
+
+Binary Footprint & External Imports
+
+1–7.4 KB · 0 Imports
+
+300–500 MB Chromium + Node deps
+
+Regex ReDoS Attack Surface
+
+Zero Regex · Zero Backtracking
+
+JS Regex / DOM Execution Risk
+
+Try 13-Tool Zero-Login MCP ↗
+
+免登录试跑 13 路 MCP ↗
+
+Open MIT WASM32 Labs ↗
+
+体验 MIT 开源 WASM 核 ↗
+# 5-Minute Quickstart, Interactive Tour & Creator Affiliate Program · PhysMat Lab
+> Canonical URL: https://physmatlab.com/quickstart.html
+> Summary: Drop PhysMat 0 KB 4D Analytic SSS into UE5.9, Unity URP/HDRP, Blender 4.2+, or audit 50K Physical AI Parquet in under 5 minutes. Includes interactive guided tour, 35%-40% creator affiliate program & free .edu research licenses.
+5-MINUTE QUICKSTART · INTERACTIVE GUIDED TOUR · 35%–40% AFFILIATE
+
+From Zero to 4K Zero-LUT SSS in 3 Steps.
+
+5 分钟极速上手：全引擎接入指南与交互式导览
+
+Zero external plugins, zero lookup textures, zero shader-graph guesswork. Pick your engine below, click through the live guided tour, or join our 35%–40% creator affiliate & free
+
+.edu
+
+research programs.
+
+零外置插件、零查表显存、三步直出 4K。下方一键切换 UE5.9 / Unity / Blender / Python 50K 守恒验真与 Cursor MCP，附交互式点击导览与 35%–40% 创作者联盟分成入口。
+
+Interactive Tour
+
+交互式产品导览
+
+Scalar OpenAPI Docs
+
+Scalar API 文档
+
+Changelog v5.0
+
+版本日志 v5.0
+
+INTERACTIVE GUIDED TOUR · CLICK ANY STEP TO INSPECT LIVE WORKFLOW
+
+Zero login · Real silicon outputs
+
+STEP 01 · UNREAL ENGINE 5.9
+
+Drop Native .uasset - 0.00 ms SSSS Pass
+
+拖入原生 .uasset - 干掉 64 MB SSSS Pass
+
+Replace default Subsurface Profile with closed-form 4D Analytic HLSL. Instant +2.7 FPS at 4K with zero LUT VRAM.
+
+一键替换默认 Subsurface Profile，4K 稳跑 55.9 FPS 且省下 64 MB 显存。
+
+STEP 02 · LIVE OPTICAL MORPH
+
+Tune Skin, Jade, Wax & Marble Continuously
+
+一套方程实时平滑变形皮肤/玉石/蜂蜡/石膏
+
+Adjust mean-free-path & albedo live without baking lookup tables. 12 calibrated optical presets included.
+
+无需重烘任何 LUT，直接滑动光学参数实时切换 12 组标定材质。
+
+STEP 03 · 4-MODALITY PHYSICAL AI
+
+Audit 50K Parquet (RGB + LWIR + Chem + Stokes)
+
+免费拉取 50K 四模态物理守恒标定集
+
+Verify 0 conservation violations across 6.29M px before booking a 72h Hybrid Data PoC for your perception model.
+
+下载即用 2.1 KB physdata-lint 验真 629 万像素 0 违背，零风险验证再谈定制。
+
+STEP 04 · INSTANT R2 FULFILLMENT
+
+Checkout via Fab, Creem, Afdian or Base USDC
+
+Fab / Creem / 爱发电 / Base USDC 0 秒自动发包
+
+Receive signed 139 MB 5-engine ZIP, verifiable PML certificate & tax invoice immediately with 14-day refund protection.
+
+付款 0 秒直出 R2 签名下载、防伪证书与正规 Invoice，全通道 14 天无忧退款。
+
+UE5.9 4K · 55.9 FPS · 0.00 ms SSSS · 0 KB LUT
+
+Left: UE5 Official SSSS (+64 MB RT, 1.73 ms). Right: PhysMat 0 KB 4D Analytic SSS with true warm backlit ear/nose scattering.
+
+Get Studio Pack ($199)
+
+秒结商业套件 ($199)
+
+Inspect Full Proof ↗
+
+查看完整实测 ↗
+
+TURNKEY ENGINE RECIPES · COPY-PASTE READY
+
+Engine Integration Quickstarts (UE5.9 / Unity / Blender / 50K Parquet / MCP)
+
+五引擎与数据管线 3 步快速接入代码
+
+UE5.9 HLSL
+
+Unity URP/HDRP
+
+Blender 4.2+
+
+50K Physical AI
+
+Cursor MCP
+
+Copy
+
+# 1. Extract PhysMat_4DSSS_Studio_Pack_v1.zip into YourProject/Content/PhysMat_4DSSS/
+
+# 2. Open Content/PhysMat_4DSSS/M_PhysMat_4DSSS_Master.uasset (or any of 10 presets: Skin, Jade, Wax, Foliage)
+
+# 3. Assign to your MetaHuman or hero mesh — set Material Shading Model = Default Lit (0.00 ms SSSS pass, 0 KB LUT)
+
+# 4. Run console command `profilegpu` at 3840x2160 to verify 0.00 ms SubsurfaceScattering pass & +64 MB VRAM freed
+
+CREATOR PARTNER PROGRAM · 35%–40% RECURRING / PER-SALE REVSHARE
+
+Earn 35%–40% Sharing Real Silicon Benchmarks
+
+全球创作者联盟分销：35%–40% 高额持续分成
+
+Built for UE5 / Blender / Unity YouTubers, Bilibili creators, technical artists, and AI newsletters. Approved partners receive a complimentary Studio Perpetual evaluation copy, 4K B-roll reels, and tracked
+
+api.physmatlab.com/go/
+
+attribution links.
+
+面向 UE5 / Blender / Unity 博主、B站技术 UP 主、小红书视觉创作者与 AI 专栏作者。通过即送 `$199` 完整评估包、4K 无水印素材包与独立归因返佣链接，每成一单直接结算 35%–40%。
+
+Apply for 35%–40% Partner Link
+
+申请 35%–40% 联盟分销与免费评测包
+
+ACADEMIC & UNIVERSITY LAB PROGRAM · FREE .EDU ACCESS
+
+Free Research Access for Universities & PhD Labs
+
+高校与科研实验室免费计划（.edu 学术授权）
+
+Graphics, robotics, and world-model researchers using a verified
+
+.edu
+
+/ institutional email receive free non-commercial access to the 4D Analytic SSS 5-engine reference code and 50K 4-modality physical conservation dataset for reproducible publications.
+
+图形学、机器人感知与世界模型课题组凭高校/科研院所邮箱，可免费获取 4D Analytic SSS 参照源码与 50K 四模态物理守恒数据集用于论文实验与复现对比。
+
+Full 50K 4-modality Parquet (RGB + 8–14 μm LWIR + Chemical + Stokes)
+
+Reproducible PBRT-v4 & Blender Cycles benchmark scenes
+
+BibTeX citation template & public leaderboard listing
+
+Request .edu Research Kit
+
+发邮件申请高校免费包
+
+Pull 50K Direct ↗
+
+直下 50K 样本 ↗
+# Changelog & Engineering Roadmap — Continuous Silicon Releases · PhysMat Lab
+> Canonical URL: https://physmatlab.com/changelog.html
+> Summary: Official PhysMat Lab changelog and public engineering roadmap: v5.0 Fab.com live listing, Public Physical AI & SSS Leaderboards, 5-Min Quickstart, dynamic OG cards, and zero-browser WASM32 releases.
+SHIPPING LOG · VERIFIED RELEASES · PUBLIC ROADMAP
+
+Changelog & Engineering Velocity
+
+版本更新日志与公开路线图
+
+Every milestone below corresponds to live production artifacts verified by automated Zero-Leak, SSOT consistency, and hardware benchmark gates.
+
+每一条更新均对应已上线的真实生产产物与自动化无菌/数值一致性验收门禁。
+
+RSS / Atom Feed
+
+订阅 RSS 动态
+
+Live Edge SLO
+
+边缘实时探活
+
+v5.0 · Omnibus
+
+2026-12-26
+
+LIVE NOW
+
+Fab.com Live · Brand Separation · Public Leaderboards · Omnibus Media & GEO Engine
+
+Fab.com 正式上线 · 双品牌分域解耦 · 公开天梯榜与全自动 GEO/视频流水线
+
+Fab.com Marketplace Live
+
+: PhysMat 4D Analytic SSS Studio Pack live for global Unreal/Unity creators alongside instant Creem/Afdian/Base USDC fulfillment.
+
+Brand Focus & Sub-Brand Architecture
+
+: Primary
+
+physmatlab.com
+
+now 100% focused on Physical Optics & 4-Modality Physical AI; MCP & WASM tools cleanly separated into
+
+PhysMat DevTools
+
+Public Leaderboards & Compare Matrix
+
+: Shipped
+
+/benchmarks.html
+
+/compare.html
+
+, and
+
+/quickstart.html
+
+with interactive guided tour & 35%–40% Creator Affiliate Program.
+
+Automated SEO/GEO & Edge Growth Rails
+
+: Magazine-grade 1200×630 PNG OG cards across all pages, per-page clean
+
+.md
+
+mirrors,
+
+/llms-full.txt
+
+, Schema JSON-LD, edge
+
+/og
+
+& first-party
+
+/go/:slug
+
+attribution shortlinks.
+
+Pixel-Aligned UE5 A/B Slider & 5 Fail-Closed Publish Gates
+
+: Exact pixel-aligned SSSS vs 4D Analytic SSS comparison and compile-time blocking of HTML imbalance, count drift, or privacy leaks.
+
+v4.2 · WASM Core
+
+2026-12-24
+
+SHIPPED
+
+Open-Core Sub-10KB WASM32 Factory (Wave 1) & 4 Zero-Browser Apify Actors
+
+开源 10 KB 内零依赖 WASM32 三件套与 4 个零浏览器 Apify Actor
+
+Released MIT
+
+exact-quant-wasm
+
+(7.2 KB),
+
+pixel-aces-wasm
+
+(7.4 KB) &
+
+physdata-lint
+
+(2.1 KB) with live browser ECharts sandboxes.
+
+Deployed 4 zero-browser 128 MB RAM Apify Actors and 5 public RapidAPI endpoints backed by Cloudflare Edge.
+
+v4.0 · Silicon Proof
+
+2026-12-21
+
+SHIPPED
+
+50K Free 4-Modality Physical Sensor Dataset & 139 MB 5-Engine 4D SSS Pack
+
+50K 四模态物理守恒开放数据集与 139 MB 五引擎 4D SSS 成品包首发
+
+Published 24-scene 96-frame synchronized RGB + 8–14 μm Planck LWIR + Chemical + Stokes dataset (6.29M px · 0 conservation violations) on GitHub Releases.
+
+Verified UE5.9 4K ProfileGPU at 55.9 FPS / 0.00 ms SSSS pass / 0 KB LUT, 9.39× PBRT-v4 & 1.46× Blender Cycles speedups.
+
+Next · Q1 2027
+
+ROADMAP
+
+IN PROGRESS
+
+Upcoming Ecosystem Expansions
+
+即将落地的全生态商业与工具扩张
+
+Blender 4.2+ Official Extensions Platform (
+
+physmat_4d_sss_lite
+
+), Superhive, Unity Asset Store & Gumroad native listings.
+
+Serverless GPU rendering & synthetic data APIs on Fal.ai / Replicate + containerized AWS Marketplace On-Premises edition.
+
+Multi-language 60fps engineering showreels (EN / ZH / JA / KO) & Founding 10 public case study wall.
+# Engineering Blog — Real-Time 4D SSS, Physical AI Conservation & WASM32 Systems · PhysMat Lab
+> Canonical URL: https://physmatlab.com/blog.html
+> Summary: Reproducible engineering deep dives from PhysMat Lab: eliminating UE5.9's 64 MB SSSS render target, conservation-exact 4-modality Physical AI synthetic data, and sub-10KB zero-browser WASM32 kernels.
+ENGINEERING JOURNAL · SILICON-VERIFIED DEEP DIVES · ZERO FLUFF
+
+PhysMat Engineering Blog
+
+硬核工程深度专栏（全实测 · 可复现）
+
+Deep technical breakdowns backed by real RTX 4090 frame-time captures, FP64 conservation logs, and reproducible open-source tooling. Every article also ships a clean
+
+.md
+
+mirror for LLM agents.
+
+每篇均附真实硬件实测数据、物理守恒审计与可复现开源工具，且自动同步输出同名
+
+.md
+
+洁净镜像供 AI 搜索与编程助手直接引用。
+
+REAL-TIME GRAPHICS · 8 MIN READ
+
+Replacing UE5.9's +64 MB SSSS Pass with a 0 KB Closed-Form 4D Analytic SSS Node
+
+在 UE5.9 中干掉 +64 MB SSSS 后处理：0 KB 闭式 4D 解析 SSS 全实测拆解
+
+Full RTX 4090 4K ProfileGPU breakdown (55.9 FPS · 0.00 ms SSSS pass), 200% backlit ear/face comparison, 9.39× PBRT-v4 & 1.46× Blender Cycles parity.
+
+完整 4K ProfileGPU 实测（55.9 FPS · 0.00 ms）、200% 逆光耳廓对比、9.39× PBRT-v4 与 1.46× Blender Cycles 跨引擎验证。
+
+2026-12-26
+
+Read Deep Dive →
+
+阅读全文 →
+
+PHYSICAL AI · 7 MIN READ
+
+Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real — And How to Audit 4 Modalities
+
+为什么伪彩仿真数据会让具身智能 Sim-to-Real 翻车？四模态物理守恒审计指南
+
+Examining 8–14 μm Planck thermal radiance, Beer-Lambert chemistry, and Fresnel Stokes passivity across 6.29M pixels with 0 violations.
+
+深入拆解 8–14 μm Planck 热辐射、Beer-Lambert 化学衰减与 Stokes 偏振无源性（629 万像素 0 违背与 50K 开放数据）。
+
+2026-12-26
+
+Read Deep Dive →
+
+阅读全文 →
+
+DEVTOOLS · WASM32 · 6 MIN READ
+
+Why We Replaced 500 MB Headless Playwright Containers with 2–7 KB Zero-Import WASM32 Kernels
+
+为什么我们用 2–7 KB 零依赖 WASM32 核淘汰了 500 MB 无头 Playwright 容器
+
+Engineering O(N) zero-regex HTML/GEO extraction (<6 ms, 128 MB Apify RAM floor) and deterministic AI coding test guardrails.
+
+揭秘 128 MB 极低内存 Apify Actor、6 ms 零正则 GEO 提取与拦截 AI 编程假测试的确定性工程架构。
+
+2026-12-26
+
+Read Deep Dive →
+
+阅读全文 →
+# Replacing UE5.9's +64 MB SSSS Pass with a 0 KB Closed-Form 4D Analytic SSS Node · PhysMat Lab
+> Canonical URL: https://physmatlab.com/blog_ue5_0kb_sss.html
+> Summary: Complete RTX 4090 4K ProfileGPU teardown showing how PhysMat 0 KB LUT 4D Analytic SSS removes Unreal Engine 5.9's +64 MB SSSS render target and 1.73 ms post-pass while hitting 55.9 FPS @ 4K and 9.39x PBRT-v4 equal-RMSE speedup.
+← BLOG
+
+· REAL-TIME GRAPHICS · 2026-12-26
+
+Replacing UE5.9's +64 MB SSSS Pass with a 0 KB Closed-Form 4D Analytic SSS Node
+
+在 UE5.9 中干掉 +64 MB SSSS 后处理：0 KB 闭式 4D 解析 SSS 全实测拆解
+
+How closed-form radiative transfer removes screen-space blur halos, frees 64 MB of 4K render-target VRAM, runs at 55.9 FPS in UE5.9, and generalizes across Unity, Blender Cycles, Vulkan, and WebGL2.
+
+用闭式解析辐射传输消除屏幕空间模糊光晕、释放 64 MB 4K 显存、在 UE5.9 稳跑 55.9 FPS，并零改方程无缝横跨 Unity / Blender / Vulkan / WebGL2。
+
+200% Backlit Ear/Nose Crop (UE5.9 · 3840×2160 · RTX 4090 Laptop 16GB): Left = Official SSSS (+64 MB RT, 1.73 ms). Right = PhysMat 0 KB 4D Analytic SSS (0.00 ms SSSS pass, 55.9 FPS).
+
+1. Why Screen-Space Subsurface Scattering (SSSS) Hits a Wall at 4K
+
+At 3840×2160, Unreal Engine's default Subsurface Profile allocates additional full-resolution render targets (
+
++64 MB VRAM
+
+) and executes a separable screen-space diffusion pass taking
+
+1.73 ms per frame
+
+on an RTX 4090 Laptop. Worse, because SSSS blurs in screen space, thin backlit geometry such as ears, nostrils, and foliage suffers from depth-discontinuity halos and washes out micro-normal pores. Switching to real-time 64-spp Random-Walk fixes accuracy but explodes the basepass to
+
+7.43 ms
+
+, dragging 4K framerate down to
+
+44.1 FPS (37.1 FPS 1% low)
+
+2. Reproducible UE5.9 4K ProfileGPU Measurements (122 Steady Frames)
+
+Mode (3840×2160)
+
+LUT / RT VRAM
+
+SSSS Pass
+
+Basepass
+
+Avg FPS
+
+1% Low
+
+M0 · UE5 Default Lit (No SSS)
+
+0 KB
+
+0.00 ms
+
+0.54 ms
+
+57.3 FPS
+
+46.1 FPS
+
+M1 · UE5 Official SSSS
+
++64 MB RT
+
+1.73 ms
+
+0.43 ms
+
+53.2 FPS
+
+43.2 FPS
+
+M3 · Real-Time Random-Walk (64 spp)
+
+0 KB
+
+0.00 ms
+
+7.43 ms
+
+44.1 FPS
+
+37.1 FPS
+
+M4 · PhysMat 4D Analytic SSS
+
+0 KB
+
+0.00 ms
+
+0.90 ms
+
+55.9 FPS
+
+44.7 FPS
+
+3. Cross-Engine Ground Truth: 9.39× PBRT-v4 & 1.46× Blender Cycles
+
+Instead of pre-baking 52 KB–64 MB lookup tables per material, PhysMat evaluates a closed-form 4D analytical profile directly in ALU registers (HLSL, GLSL, OSL, WebGL2). In unbiased path tracing against PBRT-v4 volumetric random-walk ground truth (1024 spp), the kernel achieves
+
+9.39× equal-RMSE speedup
+
+and
+
++2.16 dB PSNR
+
+at equal 2spp. In Blender 5.2 Cycles CUDA (256 spp official Monster scene), it delivers
+
+1.46× faster convergence
+
+while strictly preserving white-furnace energy conservation (
+
+≤ 1.000
+
+).
+
+Test It on Your Own GPU in 3 Minutes
+
+The complete 139 MB 5-engine package (10 native UE5.9
+
+.uassets
+
+, Unity URP/HDRP, Blender Cycles OSL + 4.x add-on, Vulkan GLSL, WebGL2, 12 optical presets & 18 true 4K plates) is live on
+
+Fab.com
+
+and direct R2 checkout ($199 perpetual ≤5 seats, 0% royalty, 14-day refund).
+
+Buy 5-Engine Pack ($199 · Instant ZIP)
+
+5-Min Engine Quickstart
+
+Full Public Leaderboards
+# Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real — 4-Modality Conservation Audit · PhysMat Lab
+> Canonical URL: https://physmatlab.com/blog_physical_ai_conservation.html
+> Summary: How pseudo-color thermal renders and energy-violating diffusion videos break embodied AI and world models, and how PhysMat verifies 6.29M pixels across Visible RGB, 8-14 um Planck LWIR, Beer-Lambert chemistry & Stokes polarization with 0 violations.
+← BLOG
+
+· PHYSICAL AI · 2026-12-26
+
+Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real
+
+为什么伪彩仿真数据会让具身智能 Sim-to-Real 翻车？四模态物理守恒审计指南
+
+Perception models trained on uncalibrated RGB-only or heuristic false-color thermal renders hallucinate when deployed on real infrared and polarization sensors.
+
+使用未标定伪彩红外或能量不守恒的视频生成样本训练感知与世界模型，在真实传感器部署时会遭遇灾难性域偏移。
+
+Pixel-Registered 4-Modality Industrial Thermal Valve (585K): Visible RGB (4D-SSS) + 8–14 μm Planck LWIR + Beer-Lambert Chemical + Fresnel Stokes Polarization.
+
+1. Four Physical Invariants Every Perception Dataset Must Pass
+
+Stokes Passivity (
+
+Q² + U² + V² ≤ I²
+
+: Any pixel violating Stokes norm creates physically impossible polarization states that poison glare/transparent-object detectors.
+
+8–14 μm Planck Spectral Radiance
+
+: Real LWIR bolometers integrate band-limited blackbody emission scaled by emissivity — never arbitrary rainbow colormaps.
+
+Beer-Lambert Spectral Attenuation
+
+: Translucent media (tissue, fluids, polymers, jade) must obey exponential optical depth decay.
+
+White-Furnace Energy Conservation (
+
+≤ 1.000
+
+, 0 NaN/Inf)
+
+: Surfaces cannot reflect more total energy than they receive.
+
+Audit 50,000 Open Rows Free or Run a 72-Hour Hybrid Data PoC
+
+Download our free 24-scene (96-frame) 4-modality dataset + 50,000-row calibration grid (
+
+6.29M pixels, 0 violations
+
+) and run our 2.1 KB MIT
+
+physdata-lint
+
+WASM32 auditor locally before booking a custom B2B pipeline.
+
+Book 72h Hybrid Data PoC ($2,500+)
+
+Download Free 50K Parquet ↗
+
+Run 2.1 KB physdata-lint
+# Why We Replaced 500 MB Playwright Containers with 2–7 KB Zero-Import WASM32 Kernels · PhysMat DevTools
+> Canonical URL: https://physmatlab.com/blog_wasm32_vs_playwright.html
+> Summary: How PhysMat DevTools achieves <6 ms deterministic O(N) HTML/GEO extraction inside 128 MB RAM containers and slashes AI coding agent traceback token burn by 91% via 13 zero-login Streamable HTTP MCP tools.
+← BLOG
+
+· PHYSMAT DEVTOOLS · 2026-12-26
+
+Replacing 500 MB Headless Playwright Containers with 2–7 KB WASM32 Kernels
+
+为什么我们用 2–7 KB 零依赖 WASM32 核淘汰了 500 MB 无头 Playwright 容器
+
+Running Chromium for deterministic HTML extraction, GEO audits, or CI guardrails wastes 10x memory and introduces ReDoS latency spikes.
+
+为了做确定性文本提取、SEO/GEO 体检和 CI 校验而拉起 500 MB 无头浏览器，带来 10 倍内存浪费与秒级冷启动延迟。
+
+1. The Hidden Infrastructure Tax of Browser-First Agent Tools
+
+Most Apify Actors and MCP web tools spin up a 300–500 MB headless Chromium process demanding 1–2 GB RAM per container just to extract contacts, JSON-LD, or clean Markdown. By compiling linear O(N) zero-regex byte scanners into stripped
+
+1–7.4 KB WebAssembly kernels
+
+with zero external imports, all four PhysMat Apify Actors run comfortably at the
+
+128 MB RAM floor
+
+with
+
+< 6 ms parse latency
+
+Connect 13 Deterministic MCP Tools in 15 Seconds (Zero Login)
+
+Try our live browser MCP sandbox, install MIT
+
+code-ratchet
+
+gpu-roofline-probe
+
+from PyPI, or import our turnkey n8n workflow template.
+
+Open Zero-Login MCP Hub
+
+Try Open-Core WASM32 Labs
+
+Full Compare Table
+# Open-Core WASM32 Labs & Global Orthogonal Demand Radar — PhysMat Lab
+> Canonical URL: https://physmatlab.com/tools.html
+> Summary: Zero-upload, zero-import WebAssembly open-core kernels (MIT) powered by PhysMat Lab: ExactQuant (Black-Scholes Greeks + 106-bit DD variance), PixelACES (ACES RRT+ODT + OKLab + WCAG 3.0 APCA + GGX), PhysData-Lint (Physical AI conservation auditor) & live Global Orthogonal Demand Radar.
+ZERO-IMPORT WASM32 OPEN-CORE (MIT) · DUAL-OCEAN PRODUCT FACTORY · ZERO UPLOAD
+
+Tiny Zero-Import WASM32 Kernels. Free MIT Core, Pro Edge & Native GPU Scale.
+
+2–7 KB 零依赖 WASM32 开源核：红海 10× 破壁 × 蓝海零对手抢跑。
+
+Every tool below runs 100% locally inside your browser using stripped zero-import WebAssembly (
+
+imports === 0
+
+) compiled from our verified scientific operator library. Use the MIT repos free forever, or unlock batch MCP / x402 Base USDC and native AVX2/CUDA acceleration.
+
+以下全部工具均在您的浏览器本地以 0 外部导入 WebAssembly（
+
+imports === 0
+
+）毫秒直算，零上传、零依赖。开源 MIT 仓永久免费使用；大批量任务可一键切换云端 MCP / Base USDC x402 或升级原生 AVX2/CUDA 商业版。
+
+01 · ExactQuant (DD106)
+
+01 · 量化 Greeks/DD106
+
+02 · PixelACES + APCA
+
+02 · ACES 调色 + APCA
+
+03 · PhysData-Lint (AI)
+
+03 · 物理 AI 守恒审计
+
+Live Demand Radar (12 Domains)
+
+全球正交需求雷达 (12 域)
+
+0 Imports
+
+Pure Standalone WASM32
+
+纯独立零导入 WASM32
+
+2.1–7.4 KB
+
+Zero npm Dependency Tree
+
+极简体积 · 零依赖树
+
+MIT + Pro
+
+Open-Core + MCP / x402 / CUDA
+
+免费开源 + 商业满血双轨
+
+Loading…
+
+Live Local Browser Engine
+
+浏览器本地实机核状态
+
+RED OCEAN CRUSHER · 7.2 KB · 0 IMPORTS
+
+01 · ExactQuant WASM32 — Analytic Greeks, Implied Vol & 106-bit DD Variance
+
+01 · ExactQuant WASM32 — 解析期权 Greeks、隐含波动率与 106-bit 双双精度方差
+
+Replaces bloated JS finance libs with 7.2 KB zero-import WASM32: exact Greeks, <1 μs Newton-Raphson Implied Volatility, 8-pt Gauss-Legendre quadrature & Dekker/Knuth 106-bit Double-Double variance immune to FP64 catastrophic cancellation.
+
+7.2 KB 零依赖核正面替代臃肿金融库：解析期权 Greeks、微秒级隐含波动率反演、8 点高斯积分，以及彻底消灭 FP64 灾难消去的 106-bit 双双精度方差。
+
+MIT Repo
+
+Pro Batch MCP ($9)
+
+Pro 批算 MCP ($9)
+
+166.5× CUDA Sprint ($1,500)
+
+166.5× CUDA 定制 ($1,500)
+
+Spot (S)
+
+Strike (K)
+
+Rate (r)
+
+Vol (σ)
+
+Years (τ)
+
+DD Offset (10^k)
+
+Call Price ($)
+
+Put Price ($)
+
+Round-Trip IV
+
+Call Delta
+
+Gamma
+
+Vega
+
+Theta/yr
+
+LIVE 106-BIT DOUBLE-DOUBLE VS NAIVE IEEE-754 FP64 PROOF
+
+实时精度铁证：106-bit 双双精度 vs 普通 FP64 灾难消去
+
+Loading exact_quant_wasm.wasm…
+
+MCP tool:
+
+compute_quant_greeks_dd
+
+· Native RTX 4090 CUDA backend: 1,485.5 Melem/s (166.5× NumPy)
+
+云端 MCP 工具：
+
+compute_quant_greeks_dd
+
+· 商业原生 CUDA 核实测 1,485.5 Melem/s（166.5× NumPy）
+
+APACHE ECHARTS · LIVE BLACK-SCHOLES CALL/PUT PAYOFF & DELTA SURFACE
+
+Reactive to Spot / Strike / Vol / Tau inputs
+
+RED OCEAN CRUSHER · 7.4 KB · 0 IMPORTS
+
+02 · PixelACES WASM32 — ACES Filmic RRT+ODT, OKLab, WCAG 3.0 APCA & 0 KB GGX
+
+02 · PixelACES WASM32 — 电影 ACES 色调、OKLab、APCA 对比度与 0 KB GGX 光学
+
+Unifies Stephen Hill fitted ACES tonemapping, Björn Ottosson OKLab perceptual coordinates, WCAG 3.0 APCA polarity contrast Lc, Dielectric Fresnel & 99.65% white-furnace GGX loss in 7.4 KB.
+
+7.4 KB 单核融合 Filament 同源 ACES RRT+ODT、OKLab 感知均匀色域、WCAG 3.0 APCA 极性对比度、介电 Fresnel 透射与 99.65% 白炉守恒 GGX。
+
+MIT Repo
+
+3D 4K Studio ($19)
+
+3D 4K 工坊 ($19)
+
+5-Engine 4D SSS Pack ($199)
+
+5 引擎 4D SSS 套件 ($199)
+
+Foreground Color
+
+Background Color
+
+PRESETS:
+
+Linear Dark
+
+Terminal Cyan
+
+Ivory Editorial
+
+Amber Gold
+
+HDR Exposure
+
+GGX Roughness
+
+Cos(θ) / IOR=1.5
+
+PhysMat Optical Contrast Specimen
+
+WCAG 3.0 APCA Lc & OKLab Perceptual Legibility Live Check
+
+Lc —
+
+REAL-TIME WASM32 OPTICAL & PERCEPTUAL OUTPUT
+
+实时 WASM32 光学与色彩感知输出
+
+Loading pixel_aces_wasm.wasm…
+
+MCP tool:
+
+audit_color_aces_apca
+
+· Native GPU ACES Pro backend: 0.669 ms @ 1080p (1,495 FPS)
+
+云端 MCP 工具：
+
+audit_color_aces_apca
+
+· 商业原生 GPU ACES 实测 1080p 仅 0.669 ms（1,495 FPS）
+
+APACHE ECHARTS · FILAMENT ACES RRT+ODT VS REINHARD TONE RESPONSE
+
+Exposure 1.5 EV · 99.65% White-Furnace Exact
+
+BLUE OCEAN · ZERO COMPETITORS · 2.1 KB · 0 IMPORTS
+
+03 · PhysData-Lint WASM32 — Physical AI Multi-Modality Conservation Auditor
+
+03 · PhysData-Lint WASM32 — 具身智能/世界模型四模态物理守恒审计器
+
+Audit synthetic RGB + 8–14 μm Planck LWIR + Beer-Lambert Chemical + Stokes Polarization frames in your browser before training breaks sim-to-real physics. Zero data leaves your machine.
+
+训练前在浏览器本地毫秒审计合成数据的 Stokes 偏振无源性、8–14 μm Planck 热辐射包络、Beer-Lambert 化学衰减与白炉能量守恒，零数据上传。
+
+MIT Repo
+
+Free 50K Clean Data
+
+免费 50K 干净样本
+
+Custom 4-Modality Pipeline ($2,500+)
+
+定制四模态数据 ($2,500+)
+
+Load Clean 4-Modality Batch
+
+载入 0 违背标定样本
+
+Load Corrupted Sim-to-Real Batch
+
+载入物理违背脏样本
+
+Audit Locally (WASM32)
+
+本地 WASM32 审计
+
+CONSERVATION AUDIT SCORECARD
+
+物理守恒审计报告
+
+Score —
+
+Loading physdata_lint_wasm.wasm…
+
+MCP tool:
+
+audit_physical_conservation
+
+· Reference: 6.29M px with 0 conservation violations
+
+云端 MCP 工具：
+
+audit_physical_conservation
+
+· 参考标杆：629 万像素 0 守恒违背
+
+LIVE GLOBAL ORTHOGONAL DEMAND RADAR · REALIZED RED OCEAN × UNBORN BLUE OCEAN
+
+Automated Orthogonal Blind-Spot Detector (12 Operator Domains)
+
+全球正交需求探测仪（已发生红海 × 未发生蓝海 · 12 算子域实时排产）
+
+Live market signals probed from npm Registry, Hacker News Algolia & GitHub Search crossed against our verified operator inventory. Automatically ranks high-crowding Red Oceans where we hold 10×–166× moats alongside zero-competitor unborn Blue Oceans.
+
+实时抓取 npm Registry、Hacker News 与 GitHub 公开搜索数据，与底层成熟算子库做正交交叉：同时锁定「高需求但缺极简 WASM32 的红海破壁点」与「全球尚无对手的未发生蓝海空白」。
+
+Probe Live Edge Radar
+
+实时刷新公网雷达
+
+JSON API
+
+All (12)
+
+Shipped Wave 1 (3)
+
+Red Ocean Crushers
+
+Unborn / Emerging
+
+Queued Wave 2–3
+
+Loading live telemetry from api.physmatlab.com/v1/factory/radar…
+
+APACHE ECHARTS · 12-DOMAIN ORTHOGONAL OPPORTUNITY QUADRANT (LIVE PROBES)
+
+Hover any node for live npm / HN counts & commercial anchor
+
+Domain & Operator Family
+# RatchetGuard MCP & AI Coding Guardrails — Zero-Login Streamable HTTP MCP · PhysMat Lab
+> Canonical URL: https://physmatlab.com/mcp.html
+> Summary: Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 13 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails & 4 zero-browser WASM32 Apify Actors.
+PHYSMAT DEVTOOLS · SUB-BRAND
+
+Dedicated Developer Guardrails, Zero-Browser WASM32 & MCP Track (Separated from PhysMat 3D Optics)
+
+独立开发者工具子站：AI 编程护栏、零浏览器 WASM32 与 MCP 专线（与 3D 光学主站分域解耦）
+
+WASM32 Labs
+
+WASM 实验室
+
+OpenAPI Docs
+
+OpenAPI 文档
+
+← PhysMat 3D Optics
+
+← 返回 3D 光学主站
+
+STREAMABLE HTTP MCP (2025-03-26) · ZERO-LOGIN FREE TIER · WASM32 EDGE
+
+Stop AI Coding Agents from Faking Tests & Burning Context.
+
+拦截 AI 编程假测试、压缩 90% 报错堆栈与审计 GPU 浪费。
+
+Connect Cursor, Claude Code, Windsurf, or GitHub Actions to
+
+https://api.physmatlab.com/mcp
+
+in 15 seconds. Free single-call diagnostics with zero login, backed by 1 KB stripped WebAssembly kernels.
+
+15 秒将 Cursor、Claude Code、Windsurf 或 GitHub Actions 接入
+
+https://api.physmatlab.com/mcp
+
+。单次调用免登录免费，底层由 1 KB 无依赖 WebAssembly 确定性核驱动。
+
+Copy MCP Endpoint
+
+复制 MCP 端点
+
+$9 One-Time Starter (200 Calls · No Sub)
+
+$9 一次性体验 (200次 · 不续费)
+
+Pro ($39/mo)
+
+Pro 月卡 ($39/月)
+
+Scalar API Docs
+
+Scalar 交互文档
+
+13 Tools
+
+Streamable HTTP JSON-RPC 2.0
+
+标准 Streamable HTTP 协议
+
+~90%
+
+Traceback Token Reduction
+
+报错日志 Token 压缩率
+
+0 Login
+
+Free Single-Call Tier
+
+单次诊断免注册直接调
+
+$0.05
+
+x402 Base USDC Micro-Calls
+
+HTTP 402 按次微支付
+
+01 · CURSOR · VS CODE · CLAUDE CODE · CLAUDE DESKTOP
+
+1-Click Cursor
+
+一键装 Cursor
+
+1-Click VS Code
+
+一键装 VS Code
+
+Copy Config
+
+复制配置
+
+.mcp.json (Cursor/Windsurf)
+
+Claude Code CLI
+
+Claude Desktop
+
+Zero-Login Quick Connect (Free Tier Needs No API Key)
+
+15 秒免注册直连（免费档无需 API Key）
+
+"mcpServers": {
+
+"physmat-guardrails": {
+
+"type": "streamable-http",
+
+"url": "https://api.physmatlab.com/mcp"
+
+Scalar API Playground
+
+/llms-install.md
+
+/.well-known/mcp.json
+
+/.well-known/x402.json
+
+/agent-card.json (A2A)
+
+02 · LOCAL CLI & GITHUB ACTIONS CI
+
+PYPI · ZERO DEPS · MIT
+
+Install Open-Source Probes or Add PR Gate
+
+本地安装开源探针或接入 GitHub PR 门禁
+
+# 1. Block AI fake tests & complexity blowups (PyPI)
+
+pip install code-ratchet
+
+code-ratchet check .
+
+# 2. Audit NVIDIA GPU memory bandwidth & cloud waste
+
+pip install gpu-roofline-probe
+
+# 3. GitHub Actions CI Guardrail (Python + Solidity + Physics)
+
+- uses: physmat-lab/mirror-guardrail-action@v1.0.0
+
+mirror-guardrail-action
+
+gpu-roofline-probe
+
+LIVE EDGE SANDBOX · POST HTTPS://API.PHYSMATLAB.COM/MCP
+
+Test Real Production MCP Tools Right in Your Browser
+
+在浏览器里直接实测线上生产级 MCP 工具
+
+audit_code_ratchet
+
+compress_traceback
+
+estimate_gpu_roofline
+
+verify_deliverable_guardrail
+
+JSON-RPC TOOL ARGUMENTS
+
+JSON-RPC 工具入参
+
+Execute Live POST /mcp
+
+发送实时 POST /mcp
+
+Ready · Zero login required
+
+LIVE RESPONSE FROM API.PHYSMATLAB.COM
+
+来自 API.PHYSMATLAB.COM 的真实返回
+
+Click "Execute Live POST /mcp" to invoke the live Cloudflare Edge MCP gateway.
+
+DEVOPS STARTER KIT · ZERO-SPAM ENGINEERING DIGEST
+
+Get the Turnkey Cursor / Claude Code + GitHub Action Guardrail Kit
+
+一键领取 Cursor / Claude Code + GitHub Action 护栏模板包
+
+Open-Core WASM32 Labs & Demand Radar →
+
+WASM32 实验室与需求雷达 →
+
+Autonomous x402 Feeds & Apify Actors →
+
+前往独立自治代理 x402 专页 →
+
+Send Starter Kit
+
+免费发送到邮箱
+
+Glama Verified · 100% Uptime
+
+Official MCP Registry Live
+
+7 MIT PyPI CLIs (v0.1.2)
+
+PayAI Official x402 Mainnet
+
+14-Day No-Questions Refund
+
+Download 1-Page Executive PDF →
+
+查看 1 页实测决策白皮书 (PDF) →
+
+FREE · ZERO LOGIN
+
+Single-Call Diagnostics
+
+$0
+
+Start auditing immediately with no account, no credit card, and full MIT local CLI packages on PyPI.
+
+免登录零绑卡直接调用单次工具，配合 PyPI 全套 MIT 开源命令行工具。
+
+All 13 MCP tools (single-file / single-log)
+
+MIT PyPI CLIs (
+
+code-ratchet
+
+gpu-roofline-probe
+
+Public GitHub Action (
+
+mirror-guardrail-action
+
+Connect Free Now
+
+立即免费接入
+
+PRO · INSTANT UNLOCK
+
+RatchetGuard Pro
+
+$39/mo
+
+(¥279/mo)
+
+Built for Cursor, Claude Code, and CI teams.
+
+ROI:
+
+compressing 100 failed tracebacks/day saves ~180K wasted LLM tokens/day (~$90–$270/mo in API bills) — pays for itself in 4 days.
+
+面向 Cursor / Claude Code 与 CI 团队。
+
+回本算账：
+
+每天压缩 100 条报错堆栈可省约 18 万无效 Token（月省约 $90–$270 API 账单），4 天回本。
+
+Unlimited hosted Streamable HTTP
+
+/mcp
+
+calls
+
+Batch 20-log traceback compression & 25-file audit
+
+Bearer
+
+PML-PRO
+
+key issued in 0s (14-day refund)
+
+Try $9 One-Time (200 Calls)
+
+$9 一次性试跑 (200次)
+
+Pro $39/mo
+
+月卡 $39/月
+
+AGENT PAY-PER-CALL · X402
+
+Autonomous HTTP 402 & Sprints
+
+$0.05
+# 3D Optical Studio — Zero-Upload 5-Channel PBR+SSS & True 4K Export · PhysMat Lab
+> Canonical URL: https://physmatlab.com/studio.html
+> Summary: Real-time WebGL2 + WASM32 4D Analytic SSS material studio. Zero-upload browser 5-channel PBR+SSS extraction with free 1K preview and true 4K Unreal ORM / Unity MaskMap / Blender 4.x export.
+THREE.JS PBR STUDIO ·
+
+WASM32
+
+全 3D 实时物理光学实验室
+
+Real-Time 3D Physical Optical Studio
+
+免费 1K 预览包
+
+Free 1K Preview ZIP
+
+导出真 4K 生产包
+
+Export True 4K Pack
+
+翡翠结
+
+Jade Knot
+
+棱晶
+
+Prism
+
+环面
+
+Torus
+
+标定球
+
+Calib Sphere
+
+WASM32 物理折射与透射参数
+
+WASM32 OPTICAL REFRACTION & SSS PARAMETERS
+
+折射率 IOR
+
+Index of Refraction (IOR)
+
+1.66
+
+4D 次表面透射 SSS
+
+4D Subsurface Transmission (SSS)
+
+0.88
+
+GGX 微表面粗糙度
+
+GGX Microfacet Roughness
+
+0.08
+
+450nm IOR computing…
+
+本地零上传五通道提取
+
+ZERO-UPLOAD 5-CHANNEL EXTRACTION
+
+选图贴装
+
+Load Texture
+
+翡翠
+
+Jade
+
+大理石
+
+Marble
+
+琥珀
+
+Amber
+
+点击样片或上传照片，即时贴装至上方 Three.js 物理材质球
+
+Click a sample or drop any photo to extract 5 PBR+SSS channels locally (zero upload)
+# Pricing — 4D Analytic SSS Studio Pack, 4-Modality Data & RatchetGuard MCP · PhysMat Lab
+> Canonical URL: https://physmatlab.com/pricing.html
+> Summary: Instant Creem USD & Base USDC checkout: $19 4K Entry Pack, $39/mo RatchetGuard MCP Pro, $199 Studio Perpetual 4D SSS (≤5 seats), $1,500 1-week sprint & $2,500+ 4-modality Physical AI data.
+FLAGSHIP COMMERCIAL ACES · ZERO-LUT SSS & PHYSICAL AI DATA
+
+两大核心高客单王牌
+
+Two Flagship Commercial Pillars
+
+预约 30 分钟评估
+
+Book 30-Min Call
+
+自助报价单 PDF
+
+Pro-Forma PDF
+
+1 页白皮书 (PDF)
+
+1-Page Whitepaper
+
+MCP 护栏专属页
+
+MCP Guardrails Hub
+
+订单与交付门户
+
+Order Portal
+
+商用 EULA
+
+Commercial EULA
+
+王牌 01 · 官网一键买断
+
+FLAGSHIP 01 · INSTANT STUDIO PACK
+
+CREEM USD · AFDIAN CNY · BASE USDC
+
+PhysMat 4D Analytic SSS Studio Pack
+
+$199
+
+永久买断 (≤5 席 · ¥999 · R2 秒下 139 MB) · 企业无限席 $1,500+
+
+Studio Perpetual (≤5 Seats · Instant 139 MB R2 ZIP) · Enterprise Unlimited $1,500+
+
+彻底淘汰 +64 MB SSSS Render Target 与噪点 Random-Walk。UE5.9 实测 4K 55.9 FPS、0.00 ms SSSS Pass、0 KB LUT、9.39× PBRT-v4。
+
+Replaces +64 MB SSSS render targets and noisy Random-Walk. Verified in UE5.9 at 55.9 FPS @ 4K, 0.00 ms SSSS pass, 0 KB LUT, 9.39× PBRT-v4.
+
+5 引擎零依赖源码：UE5 HLSL / Unity URP&HDRP / Blender OSL / Vulkan / WebGL2
+
+5-engine zero-dependency source: UE5 HLSL, Unity URP/HDRP, Blender OSL, Vulkan, WebGL2
+
+10 个原生 UE5.9 .uasset 材质库 + 12 组光学标定预设 JSON
+
+10 native UE5.9 .uasset materials + 12 calibrated optical preset JSONs
+
+18 张 3840×2160 无偏对照基准板 + Blender 4.x 跨引擎插件
+
+18 unbiased 3840×2160 reference plates + Blender 4.x cross-engine add-on
+
+官网秒结即获 ≤5 席永久商用权、防伪证书与正规税务 Invoice（14 天退款保障）
+
+Instant checkout unlocks ≤5 commercial seats, verifiable certificate & tax invoice (14-day refund)
+
+立即秒结 $199 (≤5 席 · 秒下 139 MB)
+
+Instant Checkout · $199 (139 MB ZIP)
+
+申请企业无限席 / 对公 Invoice
+
+Request Enterprise Invoice
+
+王牌 02 · B2B 高客单漏斗
+
+FLAGSHIP 02 · B2B CUSTOM PIPELINE
+
+50K FREE SAMPLE · MUTUAL NDA
+
+4-Modality Physical Sensor Synthetic Data
+
+$2,500+
+
+定制管线签约 (¥18,000 起)
+
+Custom B2B Pipeline
+
+像素级严格配准 Visible RGB + 8–14 μm Planck LWIR（256K–585K）+ Beer-Lambert 化学 + Fresnel Stokes 偏振，629 万像素 0 守恒违背。
+
+Pixel-registered Visible RGB + 8–14 μm Planck LWIR (256K–585K) + Beer-Lambert chemical + Fresnel Stokes polarization across 6.29M px with 0 violations.
+
+免费先试：GitHub 开放 24 场景 96 帧同步数据 + 50,000 行 4D SSS 标定网格
+
+Audit free first: 24-scene 96-frame Parquet + 50,000-row 4D SSS calibration grid
+
+100% FP64 有限值与无源性审计（0 NaN/Inf、Stokes 0 违背、边界误差 0.0）
+
+100% FP64 finiteness & passivity gate (0 NaN/Inf, 0 Stokes violations)
+
+定制百万帧级物理 AI 数据：自定义机位、深度/法线/光流与温谱标定
+
+Scales to million-frame Physical AI runs with custom camera rigs, depth, normals & flow
+
+可叠加 1 周 Shader/GPU 加速冲刺 ($1,500) 或 5 天集群屋顶线审计 ($3,500)
+
+Pair with 1-Week Shader/GPU Sprint ($1,500) or 5-Day Fleet Roofline Audit ($3,500)
+
+预约 $2,500+ 定制数据评估
+
+Book $2,500+ Custom Eval
+
+免费试 50K 样本
+
+Download 50K Sample
+
+15S 4K REAL-TIME PROOF REEL
+
+15S PROOF REEL · SILICON VERIFIED
+
+15s Real-Time 4K Optical & 4-Modality Proof Reel
+
+15 秒一镜对比 UE5.9 0 KB LUT 4D Analytic SSS（4K 55.9 FPS · 0.00 ms SSSS Pass）与同步四模态（RGB + 8–14 μm Planck LWIR + 化学 + Stokes 偏振）物理守恒实测。
+
+15-second side-by-side proof comparing UE5.9 0 KB LUT 4D Analytic SSS (55.9 FPS @ 4K, 0.00 ms SSSS pass) and pixel-registered 4-modality sensor outputs (0 conservation violations).
+
+15s 实录视频
+
+15s Live Reel
+
+UE5 200% 对照
+
+UE5 200% Plate
+
+4 模态配准
+
+4-Modality Quad
+
+0 KB
+
+LUT 显存零占用
+
+Zero LUT VRAM
+
+55.9 FPS
+
+UE5.9 4K 稳态
+
+UE5.9 4K Steady
+
+629 万 px 0 违背
+
+Violations / 6.29M px
+
+免费试 1K 光学工坊
+
+Try Free 1K Studio
+
+预约定制评估
+
+Book Custom Eval
+
+INSTANT ONLINE CHECKOUT · CREEM · AFDIAN · BASE USDC
+
+低门槛体验款与在线即刻履约 SKU
+
+Instant-Fulfillment SKUs (Zero Waiting)
+
+USD · Creem
+
+CNY · 爱发电
+
+CNY · Afdian
+
+USDC · Base
+
+核心光学与 B2B (5 款)
+
+Core Optics & B2B (5)
+
+3D 光学与 $19/$199 标品
+
+3D Optics ($19–$199)
+
+企业集成与 GPU 审计
+
+Enterprise & GPU Audit
+
+开发者 MCP 与笔记
+
+Dev MCP & Playbook
+
+EARLY ADOPTER VERIFICATION & REPRODUCIBILITY · ZERO FABRICATED TESTIMONIALS
+
+公开可复现验证与首批 10 席 Technical Early Access
+
+Early Adopter Verification & Reproducibility
+
+绝不伪造客户头像或匿名假评价。付费前可自行核验公开 GitHub 源码、GitHub Release 50K 物理守恒样本与在线防伪账本；欢迎一线工程师申请首批 10 席真实评测置换免费授权。
+
+Zero fabricated logos or fake quotes. Audit our public GitHub repos, run the free 50K GitHub Release dataset, check any license live via /verify.html, or claim one of 10 Technical Early Access seats in exchange for an honest benchmark review.
+
+01 · OPEN SOURCE
+
+公开 GitHub 组织
+
+Public GitHub Org
+
+MIT 开源
+
+code-ratchet
+
+gpu-roofline-probe
+
+与可复现测试脚本，所有声称均受代码与测试约束。
+
+MIT-licensed repos including
+
+code-ratchet
+
+and
+
+gpu-roofline-probe
+
+for independent local verification.
+
+查看 github.com/physmat-lab
+
+Inspect GitHub Org
+
+02 · 50K FREE DATA
+
+GitHub Release 50K 开放数据
+
+GitHub 50K Open Dataset
+
+免费下载 24 场景 96 帧四模态同步 Parquet 与 50,000 行 4D SSS 标定网格，先验证物理守恒零违背。
+
+Download 24 scenes (96 synchronized 4-modality frames) + 50,000-row 4D SSS grid before committing to custom B2B pipelines.
+
+拉取免费 50K 数据
+
+Download 50K Release
+
+03 · LIVE REGISTRY
+
+在线防伪查验入口
+
+Public License Audit
+
+公开只读
+
+/verify.html
+
+直连边缘账本，实时核验
+
+PML-
+
+授权码真伪、有效状态与退款吊销记录。
+
+Read-only
+
+/verify.html
+
+verifies live
+
+PML-
+
+commercial certificates, seat limits, and revocation status.
+
+进入 /verify.html 核验
+
+Open /verify.html
+
+04 · 10 SEATS ONLY
+
+首批 10 席 Technical Early Access
+
+First 10 Technical Early Access
+
+面向游戏/VFX/仿真/具身智能一线工程师：提交真实引擎压测或公开技术评测报告，即可免费置换 Studio Perpetual ($199) 商业授权。
+# Enterprise — $2,500+ 4-Modality Synthetic Data, Studio Licensing & GPU Roofline Audit · PhysMat Lab
+> Canonical URL: https://physmatlab.com/enterprise.html
+> Summary: PhysMat Lab B2B Procurement: $2,500+ conservation-verified 4-modality Physical AI synthetic data, Studio bulk 4D SSS licensing, $3,500 5-day GPU roofline audit, corporate invoices & Mutual NDA.
+ENTERPRISE B2B · PHYSICAL AI DATA · STUDIO LICENSING · MUTUAL NDA
+
+四模态物理数据定制与企业商业采购
+
+4-Modality Physical AI Data & Studio Procurement
+
+面向具身智能、世界模型、机器人仿真、游戏/VFX 工作室与 GPU 算力团队。全程支持双向评估 NDA、正规对公税务 Invoice 与 24 小时工程团队 SLA 响应。
+
+Purpose-built for embodied AI, world models, robotics simulation, game/VFX studios, and GPU infrastructure teams. Backed by Mutual NDA, corporate tax invoicing, and a 24-hour engineering SLA.
+
+免跳转直约 30 分钟评估
+
+Book 30-Min Call
+
+10 秒生成对公报价单
+
+Instant Pro-Forma PDF
+
+1 页实测白皮书 (PDF)
+
+1-Page Whitepaper (PDF)
+
+对比全部商业方案
+
+Compare All Plans
+
+15S 4K REAL-TIME PROOF REEL
+
+15S PROOF REEL · ENTERPRISE TECHNICAL EVALUATION
+
+15s Real-Time 4K Optical & 4-Modality Proof Reel
+
+15 秒工程实录：一镜查验 0 KB LUT 4D Analytic SSS（UE5.9 4K 55.9 FPS · 0.00 ms SSSS Pass）与同步四模态传感器配准（Visible RGB + 8–14 μm Planck LWIR + 化学 + Stokes 偏振），支持点击切换 4K 静态对照板。
+
+15-second engineering reel verifying 0 KB LUT 4D Analytic SSS (55.9 FPS @ 4K, 0.00 ms SSSS pass) alongside pixel-registered 4-modality sensor truth (6.29M px, 0 conservation violations).
+
+15s 实录视频
+
+15s Live Reel
+
+4 模态配准
+
+4-Modality Quad
+
+UE5 200% 对照
+
+UE5 200% Plate
+
+6.29M px
+
+0 守恒违背
+
+0 Violations
+
+0.00 ms
+
+UE5 SSSS Pass
+
+24h SLA
+
+双向 NDA 对接
+
+Mutual NDA
+
+预约四模态定制评估
+
+Book 4-Modality Eval
+
+授权验真
+
+Verify
+
+企业通道 ① · 旗舰 2 号
+
+CHANNEL 01 · FLAGSHIP 02
+
+MUTUAL NDA · CUSTOM PIPELINE
+
+4-Modality Physical Sensor Synthetic Data Pipeline
+
+$2,500+
+
+定制管线签约（¥18,000 起）
+
+Custom B2B Pipeline
+
+工业热阀 585K
+
+Thermal Valve 585K
+
+帝王翡翠 294K
+
+Imperial Jade 294K
+
+皮下血管 310K
+
+Subdermal Bio 310K
+
+点击放大四象限配准
+
+Click to zoom
+
+6.29M px
+
+Stokes 无源性 0 违背
+
+0 Passivity Violations
+
+8–14 μm
+
+Planck LWIR 256K–585K
+
+Planck LWIR 256–585K
+
+50,000
+
+免费标定网格
+
+Free Calibration Grid
+
+Visible RGB (4D-SSS) + 8–14 μm Planck LWIR + Beer-Lambert 化学 + Fresnel Stokes 偏振
+
+，严格像素级配准。
+
+Pixel-registered Visible RGB (4D-SSS) + 8–14 μm Planck LWIR + Beer-Lambert Chemical + Fresnel Stokes
+
+polarization.
+
+100% FP64 有限值与守恒门禁审计（0 NaN/Inf、白炉半球积分 ≤ 1.000、Stokes DoLP/AoLP 零违背）。
+
+100% FP64 conservation gate (0 NaN/Inf, white-furnace ≤ 1.000, zero Stokes violations).
+
+支持百万帧定制机位、深度/法线/光流真值、工业高温场景及私有 Parquet / WebDataset 交付。
+
+Scales to million-frame custom camera rigs, depth/normal/optical-flow, and private Parquet / WebDataset delivery.
+
+定制 $2,500+ 四模态数据管线
+
+Configure $2,500+ Pipeline
+
+免费试 50K Parquet (0% 抽成直下)
+
+Free 50K Parquet (Direct)
+
+企业通道 ② · 授权与算力降本
+
+CHANNEL 02 · STUDIO & GPU AUDIT
+
+INVOICE · WIRE · CREEM · BASE USDC
+
+Studio 商业批量授权 & 5 天 GPU 屋顶线深度审计
+
+Studio Commercial Licensing & 5-Day GPU Roofline Audit
+
+$3,500
+
+5 天深度审计 · 4D SSS 永久买断 $199 / 无限席 $1,500+
+
+5-Day Audit · 4D SSS $199 (≤5 Seats) / $1,500+ Unlimited
+
+企业方案
+
+Enterprise Offer
+
+标准报价
+
+Pricing
+
+核心交付与保障
+
+Deliverables
+
+4D Analytic SSS Studio Perpetual
+
+$199 (¥999)
+
+≤5 席永久商用 · 5 引擎零查表源码 + 10 UE5.9 .uasset + R2 秒下 139 MB
+
+≤5 perpetual seats · 5-engine zero-LUT source + 10 UE5.9 .uassets + 139 MB R2 ZIP
+
+Unlimited Studio Seats + 1-Week Sprint
+
+$1,500+
+
+全工作室无限席位 + 1 周固定范围 UE5/Unity/CUDA 加速冲刺 PR
+
+Unlimited studio seats + 1-week fixed-scope UE5/Unity/CUDA integration PR
+
+5-Day GPU Fleet Roofline Audit
+
+$3,500
+
+Nsight / 显存屋顶线全栈体检 · 40%–60% 算力回收 · 100% 抵扣
+
+Full-stack Nsight & bandwidth roofline audit · 40–60% recovery · 100% credited
+
+4-Modality Physical AI Custom Pipeline
+
+$2,500+
+
+像素配准 RGB + LWIR + 化学 + Stokes 百万帧定制（0% 渠道抽成直签）
+
+Pixel-registered RGB + LWIR + Chemical + Stokes million-frame runs (0% broker cut)
+
+正规企业采购闭环
+
+：支持对公商业 Invoice、采购单 PO#、双向评估 NDA 与公开授权码核验（
+
+verify.html
+
+）。
+
+Procurement ready
+
+: Corporate tax invoices, PO#, Mutual NDA, and public verification via
+
+verify.html
+
+5 天 GPU 屋顶线审计 100% 抵扣
+
+：审计报告含 KV-Cache / FP8 量化与合成数据吞吐路线图，签约后续集成全额抵扣。
+
+100% credited GPU audit
+
+: Full Nsight/roofline telemetry + FP8/KV-cache savings roadmap credited toward integration.
+
+24 小时工程团队直连
+
+：无中间销售层，由底层图形/物理/GPU 工程师直接对接技术规格。
+
+Direct engineering access
+
+: 24h SLA response directly from rendering & GPU roofline engineers.
+
+申请 $3,500 审计 / 对公 Invoice
+
+Request $3,500 Audit / Invoice
+
+Studio 批量授权
+
+Studio Bulk License
+
+在线秒结 $3,500
+
+Instant $3,500
+
+72-HOUR HYBRID DATA POC
+
+Prove Sim-to-Real mAP Lift First
+
+72 小时混合数据 PoC：先验证模型涨点再签年单
+
+$2,500
+
+100% credited to annual DaaS
+
+签约年度 DaaS 100% 抵扣
+
+Send us edge cases where your perception model fails (glare, thermal blind spots, transparent objects). We deliver conservation-verified synthetic twins in 72 hours.
+
+把你们感知模型最容易翻车的强反光/红外盲区/透明物体边缘场景交给我们，72 小时交付物理守恒合成双胞胎集实测验证涨点。
+
+Start 72h Hybrid PoC
+
+启动 72h Hybrid PoC
+
+OEM / SDK EMBEDDING LICENSE
+
+Embed 0 KB 4D SSS Inside Your SaaS
+
+OEM / SDK 底层嵌入年费授权
+
+$10k–$50k
+
+/yr
+
+Built for virtual try-on cosmetics, luxury jewelry 3D e-commerce, digital human engines, and robotics simulators needing native C++/HLSL/WASM32 redistribution rights.
+
+面向虚拟试妆 SaaS、珠宝腕表 3D 电商平台、数字人引擎与机器人仿真厂商，提供商业再分发与白标嵌入授权。
+# Executive Technical Whitepaper (1-Page PDF) — 4D Analytic SSS, 4-Modality Data & x402 MCP · PhysMat Lab
+> Canonical URL: https://physmatlab.com/whitepaper.html
+> Summary: Printable 1-page verifiable engineering whitepaper for CTOs & Technical Directors: 0 KB LUT 4D Analytic SSS (55.9 FPS @ 4K), 6.29M px 4-Modality Physical AI sensor data (0 Stokes violations), and 13-Tool Zero-Login MCP + 11-Route Base USDC x402 Mesh.
+PHYSMAT LAB · EXECUTIVE TECHNICAL BRIEF (V2026.12 · ZERO-HYPE VERIFIABLE METRICS)
+
+Deterministic Optical Physics, 4-Modality Physical AI Data & Zero-Login x402 MCP Infrastructure
+
+确定性光学物理核、四模态物理 AI 数据与零登录 x402 MCP 基础设施（1 页决策白皮书）
+
+Concise procurement & technical evaluation sheet for Engineering Directors, Graphics Leads, Robotics/World-Model Teams, and Autonomous Agent Builders. Every number below is backed by open-source verification scripts or free live endpoints.
+
+面向研发总监、图形主程、具身智能/世界模型团队与 AI Agent 架构师的 1 页实测采购白皮书。所有数字均可直接通过开源脚本或免登录公网接口现场复核。
+
+Print / Save as PDF
+
+一键打印 / 存为 PDF
+
+Book 30-Min Call (.ics)
+
+预约 30 分钟评估 (.ics)
+
+Pro-Forma Invoice PDF
+
+10 秒生成报价单
+
+Instant $199 Studio Pack
+
+秒结 $199 源码包
+
+55.9 FPS
+
+UE5.9 4K · 0 KB LUT · 0.00 ms SSSS Pass
+
+9.39×
+
+Equal-RMSE vs Unbiased PBRT-v4
+
+6.29M px
+
+4-Modality Sensor Data · 0 Violations
+
+11 Routes
+
+Live Base USDC x402 + 13-Tool MCP
+
+PILLAR 01 · REAL-TIME GRAPHICS & OPTICS
+
+4D Analytic Subsurface Scattering (0 KB LUT)
+
+Eliminates +64 MB screen-space SSSS render targets and noisy Random-Walk path tracing. Closed-form analytic kernel ships with zero-dependency source for
+
+UE5 HLSL, Unity URP/HDRP, Blender OSL, Vulkan, and WebGL2
+
+, plus 10 native UE5.9
+
+.uasset
+
+materials & 18 unbiased 4K reference plates.
+
+彻底替代 +64 MB SSSS 渲染缓冲与高噪点 Random-Walk。交付
+
+UE5 HLSL / Unity URP&HDRP / Blender OSL / Vulkan / WebGL2
+
+五引擎零依赖源码、10 套 UE5.9 原生材质与 18 张 4K 无偏对照板。
+
+Instant R2 ZIP (139 MB): $199 Studio Perpetual (≤5 seats) · $1,500+ Enterprise Unlimited
+
+PILLAR 02 · PHYSICAL AI & EMBODIED SENSORS
+
+4-Modality Conservation-Verified Synthetic Data
+
+Pixel-registered
+
+Visible RGB + 8–14 μm Planck LWIR (256K–585K) + Beer-Lambert Chemical + Fresnel Stokes Polarization
+
+. Passed 100% FP64 finiteness & passivity gate (0 NaN/Inf, 0 Stokes violations). Free 50K audit sample live on GitHub & HuggingFace.
+
+像素级严格配准
+
+可见光 RGB + 8–14 μm 普朗克长波红外（256K–585K）+ 化学吸收 + Stokes 偏振
+
+，100% 通过 FP64 有限值与无源守恒验真（0 违背）。GitHub 与 HuggingFace 均开放 50K 免费样本先验后买。
+
+Free 50K Parquet (0% broker cut): github.com/physmat-lab/physmat-4modality-50k-dataset · Custom Runs: $2,500+
+
+PILLAR 03 · AUTONOMOUS AGENT & DEVOPS INFRASTRUCTURE
+
+13-Tool Zero-Login MCP + 11-Route Official x402 Base Mainnet USDC Mesh
+
+Hosted Streamable HTTP MCP (
+
+https://api.physmatlab.com/mcp
+
+, live on Glama at 100% uptime & Official MCP Registry) + dual-rail Cloudflare WASM32 Edge API (
+
+fast-intel-edge.physmatlab.workers.dev
+
+) + 7 MIT PyPI packages (
+
+v0.1.2
+
+) + 4 zero-browser 128 MB Apify Actors. Agents can inspect 5 live delayed samples free (
+
+HTTP 200
+
+) or pay
+
+$0.05–$0.25
+
+Base Mainnet USDC per call via PayAI
+
+x402 v1
+
+托管 Streamable HTTP MCP（
+
+https://api.physmatlab.com/mcp
+
+，Glama 100% 在线率实测）+ 双轨 WASM32 边缘 API + 7 款 MIT PyPI 工具包（
+
+v0.1.2
+
+）+ 4 款 128 MB Apify Actor。支持 5 路实时脱敏样本免费验真与官方 Base 主网 USDC
+
+x402 v1
+
+按次微结算。
+
+# 30-second independent verification (Zero Login · HTTP 200)
+
+curl -sS https://api.physmatlab.com/.well-known/x402.json
+
+curl -sS https://api.physmatlab.com/qed/v1/sample/tomo
+
+curl -sS https://api.physmatlab.com/qed/v1/qed/verify
+
+pip install code-ratchet gpu-roofline-probe ai-err-slim
+
+Transparent Procurement & Instant Fulfillment Matrix
+
+透明采购与 0 秒自动履约价格表
+
+CREEM USD · AFDIAN CNY · BASE USDC · MUTUAL NDA · 14-DAY REFUND
+
+Tier / SKU
+
+Price
+
+Deliverable & Verification Scope
+
+Fulfillment Rail
+
+x402 Agent Micro-Calls
+
+$0.05–$0.25 / call
+
+5 QED verifiable feeds + 4 WASM32 Edge Intel APIs + Pro MCP batch calls
+
+HTTP 402 PayAI Base USDC (0s)
+
+RatchetGuard MCP Starter
+
+$9 one-time (¥49)
+
+200 hosted Pro batch MCP calls (20-log compression + 25-file audit · zero subscription)
+
+Creem / Afdian / USDC - Bearer Key (0s)
+
+RatchetGuard MCP Pro
+
+$39 / mo (¥279/mo)
+
+Unlimited hosted `/mcp` calls, 25-file CI fake-test audit, 20-log traceback compression
+
+Creem / Afdian / USDC - Bearer Key (0s)
+
+4D Analytic SSS Studio Pack
+
+$199 perpetual
+
+≤5 seats, 5-engine zero-dep source, 10 UE5.9 .uasset, 18 4K plates (139 MB R2 ZIP)
+
+Creem / Afdian / USDC - Signed R2 ZIP (0s)
+
+1-Week GPU / Shader Sprint
+
+$1,500 fixed
+
+Dedicated kernel/shader migration or CI guardrail integration with verified benchmarks
+
+Creem / Corporate Invoice + NDA (24h SLA)
+
+4-Modality Physical AI Pipeline
+
+$2,500+ custom
+
+Million-frame RGB + LWIR + Chemical + Stokes polarization synthetic data, 0 violations
+
+Mutual NDA + Corporate Invoice (licensing@physmatlab.com)
+
+Web:
+
+https://physmatlab.com
+
+· API:
+
+https://api.physmatlab.com
+
+· Contact:
+
+licensing@physmatlab.com
+
+SHA-256 Receipt Audit: https://physmatlab.com/verify.html

@@ -9,10 +9,8 @@
   var NAV = [
     { id: "home", href: "index.html", zh: "核心王牌", en: "Flagships" },
     { id: "studio", href: "studio.html", zh: "3D 工坊", en: "3D Studio" },
-    { id: "tools", href: "tools.html", zh: "WASM 实验室", en: "WASM Labs" },
-    { id: "mcp", href: "mcp.html", zh: "MCP 护栏", en: "MCP" },
-    { id: "agent", href: "agent.html", zh: "QED 量化", en: "QED x402" },
-    { id: "custom", href: "custom.html", zh: "极速定制", en: "Custom" },
+    { id: "benchmarks", href: "benchmarks.html", zh: "天梯对比", en: "Benchmarks" },
+    { id: "quickstart", href: "quickstart.html", zh: "快速上手", en: "Quickstart" },
     { id: "pricing", href: "pricing.html", zh: "商业方案", en: "Pricing" },
     { id: "enterprise", href: "enterprise.html", zh: "企业B2B", en: "Enterprise" }
   ];
@@ -180,14 +178,17 @@
     document.body.appendChild(mask);
     var ACTS = [
       { lZh: "核心王牌 · 4D Analytic SSS × 4 模态物理数据", lEn: "Flagships · 4D Analytic SSS & 4-Modality Data", h: "index.html#sec-flagship", i: "gem" },
-      { lZh: "MCP 护栏 · AI 编程防假测试 / GPU 屋顶线 / Apify", lEn: "MCP & AI Coding Guardrails · Zero-Login Gateway", h: "mcp.html", i: "terminal" },
+      { lZh: "实测天梯榜 · 物理 AI 守恒榜 & 实时 SSS 帧率榜", lEn: "Public Leaderboards · Physical AI Conservation & SSS FPS", h: "benchmarks.html", i: "gauge" },
+      { lZh: "5 分钟上手文档 · 交互导览 & 35% 联盟分销", lEn: "5-Min Quickstart · Interactive Tour & 35% Affiliate", h: "quickstart.html", i: "compass" },
+      { lZh: "深度对比矩阵 · 4D SSS vs UE5 SSSS / WASM vs Playwright", lEn: "Compare Matrix · 4D SSS vs SSSS / WASM vs Playwright", h: "compare.html", i: "sliders-horizontal" },
+      { lZh: "工程深度博客 · UE5 0KB SSS / 物理AI守恒 / WASM32", lEn: "Engineering Blog · Deep Technical Teardowns", h: "blog.html", i: "code" },
+      { lZh: "版本更新日志 · Changelog & 路线图", lEn: "Live Changelog & Engineering Roadmap", h: "changelog.html", i: "clock" },
       { lZh: "商业授权与 GPU 屋顶线算盘", lEn: "Pricing, Instant Studio Checkout & GPU ROI", h: "pricing.html#sec-flagship", i: "credit-card" },
-      { lZh: "企业定制 · $2,500+ 4 模态数据 / $3,500 GPU 审计 / NDA", lEn: "Enterprise · $2,500+ Data Pipeline / $3,500 GPU Audit", h: "enterprise.html", i: "building" },
-      { lZh: "客户订单与交付门户 · 4K 额度与 R2 签名下载", lEn: "Customer Order Portal · Signed R2 Downloads", h: "portal.html", i: "download" },
-      { lZh: "授权码在线防伪核验 · PML 证书查验", lEn: "Public License Verification · PML Certificates", h: "verify.html", i: "shield-check" },
+      { lZh: "企业定制 · $2,500+ 4 模态数据 / Hybrid PoC / OEM / 私有化", lEn: "Enterprise · $2,500+ Data / Hybrid PoC / OEM / On-Prem", h: "enterprise.html", i: "building" },
       { lZh: "3D 物理材质工坊（$19 体验款 · 4K 导出）", lEn: "3D Optical Studio ($19 Entry · 4K PBR+SSS)", h: "studio.html", i: "orbit" },
-      { lZh: "开源 WASM32 实验室与全球正交需求雷达（0 上传免费试）", lEn: "Open-Core WASM32 Labs & Live Demand Radar (MIT)", h: "tools.html", i: "cpu" },
-      { lZh: "白盒擂台与底座沙盒", lEn: "White-Box Arena & Primitive Sandbox", h: "arena.html", i: "activity" }
+      { lZh: "DevTools 子品牌 · RatchetGuard MCP & AI 编程护栏", lEn: "DevTools Sub-Brand · RatchetGuard MCP & AI Guardrails", h: "mcp.html", i: "terminal" },
+      { lZh: "开源 WASM32 实验室与需求雷达（0 上传免费试）", lEn: "Open-Core WASM32 Labs & Live Demand Radar (MIT)", h: "tools.html", i: "cpu" },
+      { lZh: "客户订单与防伪验真门户", lEn: "Customer Order Portal & PML License Verify", h: "portal.html", i: "shield-check" }
     ];
     function render(q) {
       var box = document.getElementById("cmdk-list"); if (!box) return;
@@ -256,14 +257,15 @@
         "<a class='nav-brand' href='index.html'>" + BRAND_SVG + "<span>PhysMat Lab</span></a>" +
         "<nav class='nav-links' aria-label='Primary Navigation'>" + links + "</nav>" +
         "<div class='nav-actions'>" +
+        "<a class='subbrand-chip hide-xs" + (pid === "mcp" || pid === "tools" ? " is-active" : "") + "' href='mcp.html' title='PhysMat DevTools · MCP & WASM32'>" + ic("terminal", "ic-sm") + "<span>DevTools</span></a>" +
         "<button type='button' id='os-cur-btn' class='icon-btn hide-xs'>" + (isEn() ? "USD" : "CNY") + "</button>" +
         "<button type='button' id='os-lang-btn' class='icon-btn hide-xs' title='Switch EN / 中文'>" + ic("globe", "ic-sm") + "<span id='os-lang-lbl'>" + (isEn() ? "EN" : "中") + "</span></button>" +
         "<button type='button' id='os-theme-btn' class='icon-btn' title='明暗主题'>" + ic(isIv ? "moon" : "sun", "ic-sm") + "</button>" +
         "<button type='button' id='os-cmdk-btn' class='icon-btn hide-xs' title='⌘K'>" + ic("command", "ic-sm") + "</button>" +
         "<button type='button' id='os-mob-btn' class='icon-btn nav-mobile-btn' aria-label='Menu'>" + ic("menu", "ic-sm") + "</button>" +
-        "<a class='btn btn-primary btn-sm' href='enterprise.html'>" + bi("企业定制", "Enterprise") + "</a>" +
+        "<a class='btn btn-primary btn-sm' href='pricing.html#sec-flagship'>" + bi("立即获取", "Get Pack") + "</a>" +
         "</div></div></header>" +
-        "<nav id='os-mob-panel' class='nav-mobile-panel' aria-label='Mobile Navigation'>" + mLinks + "</nav>";
+        "<nav id='os-mob-panel' class='nav-mobile-panel' aria-label='Mobile Navigation'>" + mLinks + "<a href='mcp.html'>" + bi("DevTools 子品牌 · MCP & WASM", "DevTools · MCP & WASM") + "</a><a href='compare.html'>" + bi("实测对比矩阵", "Compare Matrix") + "</a><a href='changelog.html'>" + bi("更新日志 Changelog", "Changelog") + "</a></nav>";
       var tb = document.getElementById("os-theme-btn");
       if (tb) tb.addEventListener("click", function () {
         var next = document.documentElement.getAttribute("data-theme") === "ivory" ? "obsidian" : "ivory";
@@ -299,37 +301,99 @@
       ft.innerHTML =
         "<footer class='site-footer'><div class='container'><div class='footer-grid'>" +
         "<div><div class='nav-brand'>" + BRAND_SVG + "<span>PhysMat Lab</span></div>" +
-        "<p style='margin:12px 0 14px;font-size:.84rem;color:var(--muted);max-width:290px'>" + bi("0 KB 查表 4D Analytic SSS 5 引擎商业套件 × 物理守恒 4 模态传感器合成数据。", "0 KB LUT 5-Engine 4D Analytic SSS Studio Pack × Conservation-Exact 4-Modality Physical AI Data.") + "</p>" +
-        "<button type='button' id='os-footer-health' class='pill pill-muted' style='background:transparent;cursor:pointer'><span class='live-dot is-probing'></span> Probing api.physmatlab.com…</button></div>" +
-        "<div class='footer-col'><h4>" + bi("核心商业线", "Commercial Pillars") + "</h4>" +
-        "<a href='index.html#sec-flagship'>" + bi("4D Analytic SSS 商业套件", "4D Analytic SSS Studio Pack") + "</a>" +
-        "<a href='enterprise.html'>" + bi("企业定制 · 4 模态数据与 GPU 审计", "Enterprise · 4-Modality & GPU Audit") + "</a>" +
-        "<a href='studio.html'>" + bi("$19 体验 · 3D 材质工坊", "$19 Entry · 3D Optical Studio") + "</a>" +
-        "<a href='pricing.html'>" + bi("商业方案与 GPU 算盘", "Pricing & GPU Roofline ROI") + "</a></div>" +
-        "<div class='footer-col'><h4>" + bi("客户交付与核验", "Customer & MCP") + "</h4>" +
-        "<a href='mcp.html'>" + bi("MCP 与 AI 编程护栏网关", "MCP & AI Coding Guardrails") + "</a>" +
-        "<a href='portal.html'>" + bi("客户订单与交付门户 (Portal)", "Customer Order Portal") + "</a>" +
-        "<a href='verify.html'>" + bi("授权码在线防伪核验 (Verify)", "License Verification") + "</a>" +
-        "<a href='arena.html#sec-mcp'>" + bi("白盒擂台与协议沙盒", "White-Box Arena & Sandbox") + "</a></div>" +
-        "<div class='footer-col'><h4>" + bi("开放样本与联系", "Open Data & Contact") + "</h4>" +
+        "<p style='margin:12px 0 14px;font-size:.84rem;color:var(--muted);max-width:300px'>" + bi("0 KB 查表 4D Analytic SSS 5 引擎商业套件 × 物理守恒 4 模态传感器合成数据。Fab.com 已上线，支持全球工作室直采与企业定制。", "0 KB LUT 5-Engine 4D Analytic SSS Studio Pack × Conservation-Exact 4-Modality Physical AI Data. Live on Fab.com, Creem & Enterprise NDA.") + "</p>" +
+        "<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'><button type='button' id='os-footer-health' class='pill pill-muted' style='background:transparent;cursor:pointer'><span class='live-dot is-probing'></span> Probing api.physmatlab.com…</button><a class='pill pill-cyan' href='changelog.html'>v5.0 Live</a></div></div>" +
+        "<div class='footer-col'><h4>" + bi("核心产品与商店", "Flagships & Stores") + "</h4>" +
+        "<a href='index.html#sec-flagship'>" + bi("4D Analytic SSS 商业套件 ($199)", "4D Analytic SSS Studio Pack ($199)") + "</a>" +
+        "<a href='enterprise.html'>" + bi("企业定制 · 4 模态数据 / OEM / 私有化", "Enterprise · 4-Modality / OEM / On-Prem") + "</a>" +
+        "<a href='studio.html'>" + bi("3D 光学工坊 ($19 体验 / 4K 直出)", "3D Optical Studio ($19 Entry / 4K)") + "</a>" +
+        "<a href='https://www.fab.com' target='_blank' rel='noopener noreferrer'>" + bi("Fab.com 官方商店 (已上线 ↗)", "Fab.com Marketplace (Live ↗)") + "</a>" +
+        "<a href='pricing.html'>" + bi("商业方案与 GPU 屋顶线算盘", "Pricing & GPU Roofline ROI") + "</a></div>" +
+        "<div class='footer-col'><h4>" + bi("实证、文档与对比", "Proof, Docs & Compare") + "</h4>" +
+        "<a href='benchmarks.html'>" + bi("公开天梯榜 · 物理守恒 & SSS 帧率", "Public Leaderboards (Physics & SSS)") + "</a>" +
+        "<a href='compare.html'>" + bi("深度对比矩阵 (vs UE5 SSSS / Playwright)", "Compare Matrix (vs SSSS / Playwright)") + "</a>" +
+        "<a href='blog.html'>" + bi("工程深度博客 (3 篇实测拆解)", "Engineering Blog (Deep Dives)") + "</a>" +
+        "<a href='quickstart.html'>" + bi("5 分钟上手文档与交互导览", "5-Min Quickstart & Guided Tour") + "</a>" +
+        "<a href='changelog.html'>" + bi("版本更新日志 (Changelog)", "Live Changelog & Roadmap") + "</a>" +
+        "<a href='whitepaper.html'>" + bi("1 页实测决策白皮书 (PDF)", "1-Page Executive Whitepaper") + "</a></div>" +
+        "<div class='footer-col'><h4>" + bi("DevTools 子品牌与生态", "DevTools & Ecosystem") + "</h4>" +
+        "<a href='mcp.html'>" + bi("RatchetGuard MCP 护栏 (DevTools)", "RatchetGuard MCP Hub (DevTools)") + "</a>" +
+        "<a href='tools.html'>" + bi("开源 WASM32 实验室 (0 上传)", "Open-Core WASM32 Labs (MIT)") + "</a>" +
+        "<a href='quickstart.html#sec-affiliate'>" + bi("35%–40% 创作者联盟分销计划", "35%–40% Creator Affiliate Program") + "</a>" +
         "<a href='https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0' target='_blank' rel='noopener noreferrer'>" + bi("50K 四模态免费标定集 (GitHub)", "50K 4-Modality Dataset (Free)") + "</a>" +
-        "<a href='https://github.com/physmat-lab' target='_blank' rel='noopener noreferrer'>" + bi("GitHub 官方组织 (physmat-lab)", "GitHub (physmat-lab)") + "</a>" +
-        "<a href='mailto:licensing@physmatlab.com'>licensing@physmatlab.com</a>" +
-        "<a href='mailto:hello@physmatlab.com'>hello@physmatlab.com</a></div>" +
+        "<a href='https://github.com/physmat-lab' target='_blank' rel='noopener noreferrer'>" + bi("GitHub 社区与开源组织 ↗", "GitHub Org & Discussions ↗") + "</a>" +
+        "<button type='button' data-open-crm-desk='footer' class='btn btn-secondary btn-sm' style='margin-top:6px;width:fit-content'>" + bi("直连工程师 / 工单与退款台", "Ask Engineer / Ticket Desk") + "</button>" +
+        "<a href='mailto:licensing@physmatlab.com'>licensing@physmatlab.com</a></div>" +
+        "</div>" +
+        "<div class='footer-capture'>" +
+        "<div class='fc-copy'><span class='kicker'>" + ic("sparkles", "ic-sm") + "<span>" + bi("免费工程资源包 · 零垃圾邮件", "FREE ENGINEERING KIT · ZERO SPAM") + "</span></span>" +
+        "<strong>" + bi("领 UE5.9 4D SSS 基准工程说明 + 50K 物理守恒标定集 + 月度性能榜单", "Get the UE5.9 4D SSS Benchmark Guide + 50K Physical AI Dataset + Monthly Benchmarks") + "</strong></div>" +
+        "<form id='os-global-lead-form' class='fc-form'><input id='os-global-lead-email' type='email' required class='field mono' placeholder='engineer@studio.com' data-ph-en='engineer@studio.com — instant link' data-ph-zh='输入邮箱，立即发 50K 标定集与基准包'/><button type='submit' id='os-global-lead-btn' class='btn btn-primary btn-sm'>" + bi("免费领取", "Send Free Kit") + "</button><span id='os-global-lead-msg' class='mono' style='font-size:.72rem;color:var(--cyan)'></span></form>" +
         "</div>" +
         "<div class='trust-legal-bar'>" +
         "<span>© " + new Date().getFullYear() + " PhysMat Lab · " + bi("100% 商用免版税 EULA · 14 天全通道无忧退款 · 零上传隐私保护", "Royalty-Free Commercial EULA · 14-Day Refund (Card / CNY / Base USDC) · Zero-Upload Privacy") + "</span>" +
         "<div class='trust-legal-links'>" +
-        "<a href='terms.html'>" + bi("服务与退款条款", "Terms &amp; Refund Policy") + "</a>" +
-        "<a href='privacy.html'>" + bi("隐私政策", "Privacy Policy") + "</a>" +
-        "<a href='eula.html'>" + bi("商业授权 EULA", "Commercial EULA") + "</a>" +
+        "<a href='portal.html'>" + bi("订单门户", "Order Portal") + "</a>" +
+        "<a href='verify.html'>" + bi("防伪验真", "Verify License") + "</a>" +
+        "<a href='terms.html'>" + bi("服务与退款条款", "Terms &amp; Refund") + "</a>" +
+        "<a href='privacy.html'>" + bi("隐私政策", "Privacy") + "</a>" +
+        "<a href='eula.html'>" + bi("商业授权 EULA", "EULA") + "</a>" +
         "<a href='status.html'>" + bi("实时状态 SLO", "Live Status") + "</a>" +
         "<a href='docs.html'>" + bi("Scalar API 文档", "API Docs") + "</a>" +
-        "<a href='tools.html'>" + bi("WASM32 实验室与需求雷达", "Open-Core WASM32 &amp; Radar") + "</a>" +
-        "<a href='agent.html'>" + bi("自治代理 x402 专页", "Agent x402 Hub") + "</a>" +
-        "<a href='whitepaper.html'>" + bi("1 页白皮书", "Whitepaper PDF") + "</a>" +
+        "<a href='llms.txt'>" + bi("llms.txt", "llms.txt") + "</a>" +
         "</div></div>" +
         "</div></footer>";
+      var lf = document.getElementById("os-global-lead-form");
+      if (lf) {
+        lf.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var em = ((document.getElementById("os-global-lead-email") || {}).value || "").trim();
+          var btn = document.getElementById("os-global-lead-btn");
+          var msg = document.getElementById("os-global-lead-msg");
+          if (!em) return;
+          if (btn) btn.disabled = true;
+          if (msg) msg.textContent = isEn() ? "Sending…" : "发送中…";
+          var apiBase = (window.WishCommerceOS && window.WishCommerceOS.API_BASE) || "https://api.physmatlab.com";
+          var attr = (window.WishAttribution && window.WishAttribution.get) ? window.WishAttribution.get() : {};
+          fetch(apiBase + "/v1/leads/subscribe", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: em,
+              source: "global_footer_" + pid,
+              utm_source: attr.utm_source || "direct",
+              utm_campaign: attr.utm_campaign || "engineering_kit"
+            })
+          }).then(function (r) { return r.json(); }).then(function (d) {
+            if (btn) btn.disabled = false;
+            if (d && d.ok) {
+              if (msg) msg.textContent = isEn() ? "Sent! Check inbox or pull 50K directly on GitHub." : "已发送！请查收邮箱或直接拉取 50K 标定集。";
+              if (window.PhysMatToast) window.PhysMatToast(isEn() ? "Engineering Kit dispatched" : "免费工程资源包已触发发送");
+            } else {
+              if (msg) msg.textContent = isEn() ? "Logged locally — pull 50K directly on GitHub." : "已登记，可直接前往 GitHub 拉取 50K 数据集。";
+            }
+          }).catch(function () {
+            if (btn) btn.disabled = false;
+            if (msg) msg.textContent = isEn() ? "Network busy — download 50K directly via GitHub link above." : "边缘网络繁忙，可直接点击上方 GitHub 链接下载 50K。";
+          });
+        });
+      }
+      document.addEventListener("click", function (ev) {
+        var zb = ev.target && ev.target.closest ? ev.target.closest("[data-zoom-src]") : null;
+        if (!zb) return;
+        var src = zb.getAttribute("data-zoom-src");
+        if (!src) return;
+        var lb = document.getElementById("os-lb");
+        if (!lb) {
+          lb = document.createElement("div"); lb.id = "os-lb"; lb.className = "os-lightbox";
+          lb.innerHTML = "<img id='os-lb-img' alt='4K Reference Plate'/>";
+          lb.addEventListener("click", function () { lb.classList.remove("is-open"); });
+          document.body.appendChild(lb);
+        }
+        var im = document.getElementById("os-lb-img");
+        if (im) im.src = src;
+        lb.classList.add("is-open");
+      });
       var hb = document.getElementById("os-footer-health");
       if (hb) {
         probeFooterHealth(hb);
@@ -337,8 +401,99 @@
       }
     }
     mountDrawer();
+    mountCrmDesk();
     mountCmdK();
     mountProofReels();
+  }
+
+  function mountCrmDesk() {
+    if (document.getElementById("os-crm-mask")) return;
+    var mask = document.createElement("div");
+    mask.id = "os-crm-mask";
+    mask.className = "cmdk-mask";
+    mask.innerHTML =
+      "<div class='cmdk-box' style='max-width:540px;padding:20px'>" +
+      "<div style='display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px'>" +
+      "<div><div class='mono' style='font-size:.7rem;color:var(--cyan)'>DIRECT ENGINEER DESK · &lt;15 MIN ALERT · ZERO MAILTO</div>" +
+      "<strong style='font-size:1.05rem'>" + bi("直连工程师 / 技术支持与退款工单台", "Ask Engineer · Support & Refund Desk") + "</strong></div>" +
+      "<button type='button' id='os-crm-close' class='icon-btn'>" + ic("x", "ic-sm") + "</button></div>" +
+      "<form id='os-crm-form' style='display:flex;flex-direction:column;gap:10px'>" +
+      "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px'>" +
+      "<input id='os-crm-handle' class='field' required placeholder='Name / GitHub / Studio' data-ph-en='Name / GitHub / Studio' data-ph-zh='称呼 / 工作室 / GitHub'/>" +
+      "<input id='os-crm-email' class='field mono' type='email' required placeholder='work@studio.com' data-ph-en='work@studio.com' data-ph-zh='联系邮箱（用于回复）'/>" +
+      "</div>" +
+      "<select id='os-crm-topic' class='field'>" +
+      "<option value='ue5_sss_integration'>4D Analytic SSS (UE5 / Unity / Blender / Fab)</option>" +
+      "<option value='physical_ai_poc'>4-Modality Physical AI Data / 72h Hybrid PoC</option>" +
+      "<option value='devtools_mcp_qed'>DevTools MCP / QED Quant API / Shield</option>" +
+      "<option value='order_refund_support'>Order Retrieval / 14-Day Refund / Invoice</option>" +
+      "<option value='creator_affiliate'>35%–40% Creator Affiliate / Sponsorship</option>" +
+      "</select>" +
+      "<textarea id='os-crm-msg' class='field' rows='4' required placeholder='Describe your engine, dataset, order ID (PML-...), or question…' data-ph-en='Describe your engine, dataset, order ID (PML-...), or question…' data-ph-zh='请填写你的引擎版本、订单号 (PML-...)、数据集需求或技术问题…'></textarea>" +
+      "<div style='display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap'>" +
+      "<span id='os-crm-status' class='mono' style='font-size:.73rem;color:var(--muted)'>Routed directly to D1 CRM + Engineer Alert</span>" +
+      "<button type='submit' id='os-crm-submit' class='btn btn-primary btn-sm'>" + bi("提交直达工程师", "Send to Engineer") + "</button>" +
+      "</div></form></div>";
+    document.body.appendChild(mask);
+
+    function openCrm(topicVal) {
+      mask.classList.add("is-open");
+      if (topicVal) {
+        var sel = document.getElementById("os-crm-topic");
+        if (sel && Array.from(sel.options).some(function (o) { return o.value === topicVal; })) sel.value = topicVal;
+      }
+      var inp = document.getElementById("os-crm-handle");
+      if (inp) inp.focus();
+    }
+    window.WishOpenCrmDesk = openCrm;
+    mask.addEventListener("click", function (e) { if (e.target === mask) mask.classList.remove("is-open"); });
+    var cb = document.getElementById("os-crm-close");
+    if (cb) cb.addEventListener("click", function () { mask.classList.remove("is-open"); });
+    document.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("[data-open-crm-desk]") : null;
+      if (btn) { e.preventDefault(); openCrm(btn.getAttribute("data-crm-topic") || ""); }
+    });
+    var fm = document.getElementById("os-crm-form");
+    if (fm) {
+      fm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var sub = document.getElementById("os-crm-submit");
+        var st = document.getElementById("os-crm-status");
+        var handle = ((document.getElementById("os-crm-handle") || {}).value || "").trim();
+        var email = ((document.getElementById("os-crm-email") || {}).value || "").trim();
+        var topic = ((document.getElementById("os-crm-topic") || {}).value || "general").trim();
+        var msg = ((document.getElementById("os-crm-msg") || {}).value || "").trim();
+        if (!handle || !msg) return;
+        if (sub) sub.disabled = true;
+        if (st) st.textContent = isEn() ? "Dispatching to D1 CRM…" : "正在提交至云端 CRM 并提醒工程师…";
+        var apiBase = (window.WishCommerceOS && window.WishCommerceOS.API_BASE) || "https://api.physmatlab.com";
+        var attr = (window.WishAttribution && window.WishAttribution.get) ? window.WishAttribution.get() : {};
+        fetch(apiBase + "/v1/crm/inbox", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            platform: "web_desk_" + (document.body.getAttribute("data-page") || "site"),
+            author_handle: handle,
+            contact_email: email,
+            message_text: "[" + topic + "] " + msg,
+            source_url: location.href,
+            utm_campaign: attr.utm_campaign || topic
+          })
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          if (sub) sub.disabled = false;
+          if (d && d.ok) {
+            if (st) st.textContent = (isEn() ? "Logged #" : "已建单 #") + (d.item_id || "CRM") + (isEn() ? " · Engineer alerted." : " · 已推送工程师提醒。");
+            if (window.PhysMatToast) window.PhysMatToast(isEn() ? "Ticket dispatched to engineer" : "工单已直达工程师");
+            fm.reset();
+          } else {
+            if (st) st.textContent = isEn() ? "Fallback: email licensing@physmatlab.com" : "请发送至 licensing@physmatlab.com";
+          }
+        }).catch(function () {
+          if (sub) sub.disabled = false;
+          if (st) st.textContent = isEn() ? "Edge busy — email licensing@physmatlab.com" : "网络繁忙，可直邮 licensing@physmatlab.com";
+        });
+      });
+    }
   }
 
   function mountProofReels() {

@@ -965,19 +965,24 @@
   /* Live Lead Magnet Subscribe (POST /v1/leads/subscribe) */
   async function subscribeLead(email, source) {
     var attr = getAttribution();
-    var r = await fetch(API_BASE + "/v1/leads/subscribe", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: String(email || "").trim(),
-        source: source || "vnext_checkout_drawer",
-        utm_source: attr.utm_source || "direct",
-        utm_medium: attr.utm_medium || "",
-        utm_campaign: attr.utm_campaign || "organic",
-        ref: attr.ref || ""
-      })
-    });
-    return await r.json();
+    try {
+      var r = await fetch(API_BASE + "/v1/leads/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: String(email || "").trim(),
+          source: source || "vnext_checkout_drawer",
+          utm_source: attr.utm_source || "direct",
+          utm_medium: attr.utm_medium || "",
+          utm_campaign: attr.utm_campaign || "organic",
+          ref: attr.ref || ""
+        })
+      });
+      var d = await r.json();
+      return d || { ok: r.ok };
+    } catch (err) {
+      return { ok: false, error: "network_unavailable", detail: String((err && err.message) || err || "") };
+    }
   }
 
   /* Live B2B Enterprise NDA & High-Ticket Audit Inquiry (POST /v1/enterprise/inquiry) */

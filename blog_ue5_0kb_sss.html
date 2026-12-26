@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Replacing UE5.9's +64 MB SSSS Pass with a 0 KB Closed-Form 4D Analytic SSS Node · PhysMat Lab</title>
+  <meta name="description" content="Complete RTX 4090 4K ProfileGPU teardown showing how PhysMat 0 KB LUT 4D Analytic SSS removes Unreal Engine 5.9's +64 MB SSSS render target and 1.73 ms post-pass while hitting 55.9 FPS @ 4K and 9.39x PBRT-v4 equal-RMSE speedup."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="canonical" href="https://physmatlab.com/blog_ue5_0kb_sss.html"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_tier1_ui.css"/>
+  <script defer src="assets/vendor/hljs.min.js"></script>
+  <script defer src="assets/vendor/lucide.min.js"></script>
+  <script defer src="assets/wish_physics_os.js"></script>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/wish_tier1_enhancer.js"></script>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="Replacing UE5.9's +64 MB SSSS Pass with a 0 KB Closed-Form 4D Analytic SSS Node · PhysMat Lab"/>
+  <meta property="og:description" content="Complete RTX 4090 4K ProfileGPU teardown showing how PhysMat 0 KB LUT 4D Analytic SSS removes Unreal Engine 5.9's +64 MB SSSS render target and 1.73 ms post-pass while hitting 55.9 FPS @ 4K and 9.39x PBRT-v4 equal-RMSE speedup."/>
+  <meta property="og:url" content="https://physmatlab.com/blog_ue5_0kb_sss.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Replacing UE5.9's +64 MB SSSS Pass with a 0 KB Closed-Form 4D Analytic SSS Node · PhysMat Lab"/>
+  <meta name="twitter:description" content="Complete RTX 4090 4K ProfileGPU teardown showing how PhysMat 0 KB LUT 4D Analytic SSS removes Unreal Engine 5.9's +64 MB SSSS render target and 1.73 ms post-pass while hitting 55.9 FPS @ 4K and 9.39x PBRT-v4 equal-RMSE speedup."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Replacing UE5.9's +64 MB SSSS Pass with a 0 KB Closed-Form 4D Analytic SSS Node · PhysMat Lab","description":"Complete RTX 4090 4K ProfileGPU teardown showing how PhysMat 0 KB LUT 4D Analytic SSS removes Unreal Engine 5.9's +64 MB SSSS render target and 1.73 ms post-pass while hitting 55.9 FPS @ 4K and 9.39x PBRT-v4 equal-RMSE speedup.","url":"https://physmatlab.com/blog_ue5_0kb_sss.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+</head>
+<body data-page="blog">
+<div id="os-nav-slot"></div>
+
+<main class="page-pad">
+  <article class="container section-tight" style="max-width:920px">
+    <div style="margin-bottom:28px">
+      <div class="kicker"><a href="blog.html" style="color:var(--cyan)">← BLOG</a><span> · REAL-TIME GRAPHICS · 2026-12-26</span></div>
+      <h1 class="h2" style="margin-top:12px"><span class="t-en">Replacing UE5.9's +64 MB SSSS Pass with a 0 KB Closed-Form 4D Analytic SSS Node</span><span class="t-zh">在 UE5.9 中干掉 +64 MB SSSS 后处理：0 KB 闭式 4D 解析 SSS 全实测拆解</span></h1>
+      <p class="lead" style="margin-top:12px"><span class="t-en">How closed-form radiative transfer removes screen-space blur halos, frees 64 MB of 4K render-target VRAM, runs at 55.9 FPS in UE5.9, and generalizes across Unity, Blender Cycles, Vulkan, and WebGL2.</span><span class="t-zh">用闭式解析辐射传输消除屏幕空间模糊光晕、释放 64 MB 4K 显存、在 UE5.9 稳跑 55.9 FPS，并零改方程无缝横跨 Unity / Blender / Vulkan / WebGL2。</span></p>
+    </div>
+
+    <div class="hcell" style="margin-bottom:28px">
+      <img src="assets/showcase/ue5_ear_face_200pct.png" alt="UE5.9 Official SSSS vs 0 KB 4D Analytic SSS 200% Comparison" style="width:100%;display:block;border:1px solid var(--hairline)"/>
+      <span class="mono" style="font-size:.74rem;color:var(--muted)">200% Backlit Ear/Nose Crop (UE5.9 · 3840×2160 · RTX 4090 Laptop 16GB): Left = Official SSSS (+64 MB RT, 1.73 ms). Right = PhysMat 0 KB 4D Analytic SSS (0.00 ms SSSS pass, 55.9 FPS).</span>
+    </div>
+
+    <section class="hcell" style="margin-bottom:24px">
+      <h2 class="h3" style="font-size:1.3rem">1. Why Screen-Space Subsurface Scattering (SSSS) Hits a Wall at 4K</h2>
+      <p style="margin:0;color:var(--ink-2);line-height:1.72">At 3840×2160, Unreal Engine's default Subsurface Profile allocates additional full-resolution render targets (<strong>+64 MB VRAM</strong>) and executes a separable screen-space diffusion pass taking <strong>1.73 ms per frame</strong> on an RTX 4090 Laptop. Worse, because SSSS blurs in screen space, thin backlit geometry such as ears, nostrils, and foliage suffers from depth-discontinuity halos and washes out micro-normal pores. Switching to real-time 64-spp Random-Walk fixes accuracy but explodes the basepass to <strong>7.43 ms</strong>, dragging 4K framerate down to <strong>44.1 FPS (37.1 FPS 1% low)</strong>.</p>
+    </section>
+
+    <section class="hcell" style="margin-bottom:24px">
+      <h2 class="h3" style="font-size:1.3rem">2. Reproducible UE5.9 4K ProfileGPU Measurements (122 Steady Frames)</h2>
+      <div class="table-wrap">
+        <table class="data-tbl os-table">
+          <thead><tr><th>Mode (3840×2160)</th><th>LUT / RT VRAM</th><th>SSSS Pass</th><th>Basepass</th><th>Avg FPS</th><th>1% Low</th></tr></thead>
+          <tbody>
+            <tr><td>M0 · UE5 Default Lit (No SSS)</td><td class="mono">0 KB</td><td class="mono">0.00 ms</td><td class="mono">0.54 ms</td><td class="mono">57.3 FPS</td><td class="mono">46.1 FPS</td></tr>
+            <tr><td>M1 · UE5 Official SSSS</td><td class="mono cmp-warn">+64 MB RT</td><td class="mono cmp-warn">1.73 ms</td><td class="mono">0.43 ms</td><td class="mono">53.2 FPS</td><td class="mono">43.2 FPS</td></tr>
+            <tr><td>M3 · Real-Time Random-Walk (64 spp)</td><td class="mono">0 KB</td><td class="mono">0.00 ms</td><td class="mono cmp-warn">7.43 ms</td><td class="mono cmp-warn">44.1 FPS</td><td class="mono">37.1 FPS</td></tr>
+            <tr class="row-win"><td><strong>M4 · PhysMat 4D Analytic SSS</strong></td><td class="mono cmp-win">0 KB</td><td class="mono cmp-win">0.00 ms</td><td class="mono cmp-win">0.90 ms</td><td class="mono cmp-win">55.9 FPS</td><td class="mono cmp-win">44.7 FPS</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="hcell" style="margin-bottom:24px">
+      <h2 class="h3" style="font-size:1.3rem">3. Cross-Engine Ground Truth: 9.39× PBRT-v4 &amp; 1.46× Blender Cycles</h2>
+      <p style="margin:0;color:var(--ink-2);line-height:1.72">Instead of pre-baking 52 KB–64 MB lookup tables per material, PhysMat evaluates a closed-form 4D analytical profile directly in ALU registers (HLSL, GLSL, OSL, WebGL2). In unbiased path tracing against PBRT-v4 volumetric random-walk ground truth (1024 spp), the kernel achieves <strong>9.39× equal-RMSE speedup</strong> and <strong>+2.16 dB PSNR</strong> at equal 2spp. In Blender 5.2 Cycles CUDA (256 spp official Monster scene), it delivers <strong>1.46× faster convergence</strong> while strictly preserving white-furnace energy conservation (<code>≤ 1.000</code>).</p>
+      <img src="cartridges/01_optics_4d_sss/compare_pbrt4_dragon.jpg" alt="PBRT-v4 9.39x Equal-RMSE Comparison Plate" style="width:100%;display:block;border:1px solid var(--hairline);margin-top:10px"/>
+    </section>
+
+    <section class="hcell hcell-feat">
+      <h2 class="h3" style="font-size:1.25rem">Test It on Your Own GPU in 3 Minutes</h2>
+      <p style="margin:0;font-size:.86rem;color:var(--ink-2)">The complete 139 MB 5-engine package (10 native UE5.9 <code>.uassets</code>, Unity URP/HDRP, Blender Cycles OSL + 4.x add-on, Vulkan GLSL, WebGL2, 12 optical presets &amp; 18 true 4K plates) is live on <strong>Fab.com</strong> and direct R2 checkout ($199 perpetual ≤5 seats, 0% royalty, 14-day refund).</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary btn-sm" data-open-checkout="indie_license_usd">Buy 5-Engine Pack ($199 · Instant ZIP)</button>
+        <a class="btn btn-secondary btn-sm" href="quickstart.html">5-Min Engine Quickstart</a>
+        <a class="btn btn-ghost btn-sm" href="benchmarks.html">Full Public Leaderboards</a>
+      </div>
+    </section>
+  </article>
+</main>
+<div id="os-footer-slot"></div>
+</body>
+</html>

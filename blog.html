@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Engineering Blog — Real-Time 4D SSS, Physical AI Conservation &amp; WASM32 Systems · PhysMat Lab</title>
+  <meta name="description" content="Reproducible engineering deep dives from PhysMat Lab: eliminating UE5.9's 64 MB SSSS render target, conservation-exact 4-modality Physical AI synthetic data, and sub-10KB zero-browser WASM32 kernels."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="canonical" href="https://physmatlab.com/blog.html"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_tier1_ui.css"/>
+  <script defer src="assets/vendor/lucide.min.js"></script>
+  <script defer src="assets/wish_physics_os.js"></script>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/wish_tier1_enhancer.js"></script>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="Engineering Blog — Real-Time 4D SSS, Physical AI Conservation &amp; WASM32 Systems · PhysMat Lab"/>
+  <meta property="og:description" content="Reproducible engineering deep dives from PhysMat Lab: eliminating UE5.9's 64 MB SSSS render target, conservation-exact 4-modality Physical AI synthetic data, and sub-10KB zero-browser WASM32 kernels."/>
+  <meta property="og:url" content="https://physmatlab.com/blog.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Engineering Blog — Real-Time 4D SSS, Physical AI Conservation &amp; WASM32 Systems · PhysMat Lab"/>
+  <meta name="twitter:description" content="Reproducible engineering deep dives from PhysMat Lab: eliminating UE5.9's 64 MB SSSS render target, conservation-exact 4-modality Physical AI synthetic data, and sub-10KB zero-browser WASM32 kernels."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Engineering Blog — Real-Time 4D SSS, Physical AI Conservation & WASM32 Systems · PhysMat Lab","description":"Reproducible engineering deep dives from PhysMat Lab: eliminating UE5.9's 64 MB SSSS render target, conservation-exact 4-modality Physical AI synthetic data, and sub-10KB zero-browser WASM32 kernels.","url":"https://physmatlab.com/blog.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+</head>
+<body data-page="blog">
+<div id="os-nav-slot"></div>
+
+<main class="page-pad">
+  <section class="container section-tight">
+    <div style="max-width:780px;margin-bottom:36px">
+      <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-code"/></svg><span>ENGINEERING JOURNAL · SILICON-VERIFIED DEEP DIVES · ZERO FLUFF</span></div>
+      <h1 class="h2"><span class="t-en">PhysMat Engineering Blog</span><span class="t-zh">硬核工程深度专栏（全实测 · 可复现）</span></h1>
+      <p class="lead" style="margin-top:12px">
+        <span class="t-en">Deep technical breakdowns backed by real RTX 4090 frame-time captures, FP64 conservation logs, and reproducible open-source tooling. Every article also ships a clean <code class="mono">.md</code> mirror for LLM agents.</span>
+        <span class="t-zh">每篇均附真实硬件实测数据、物理守恒审计与可复现开源工具，且自动同步输出同名 <code class="mono">.md</code> 洁净镜像供 AI 搜索与编程助手直接引用。</span>
+      </p>
+    </div>
+
+    <div class="hairline-grid-3">
+      <article class="hcell hcell-feat">
+        <span class="pill pill-gold">REAL-TIME GRAPHICS · 8 MIN READ</span>
+        <h2 class="h3" style="font-size:1.28rem"><a href="blog_ue5_0kb_sss.html"><span class="t-en">Replacing UE5.9's +64 MB SSSS Pass with a 0 KB Closed-Form 4D Analytic SSS Node</span><span class="t-zh">在 UE5.9 中干掉 +64 MB SSSS 后处理：0 KB 闭式 4D 解析 SSS 全实测拆解</span></a></h2>
+        <p style="margin:0;font-size:.84rem;color:var(--muted)"><span class="t-en">Full RTX 4090 4K ProfileGPU breakdown (55.9 FPS · 0.00 ms SSSS pass), 200% backlit ear/face comparison, 9.39× PBRT-v4 &amp; 1.46× Blender Cycles parity.</span><span class="t-zh">完整 4K ProfileGPU 实测（55.9 FPS · 0.00 ms）、200% 逆光耳廓对比、9.39× PBRT-v4 与 1.46× Blender Cycles 跨引擎验证。</span></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid var(--hairline)">
+          <span class="mono" style="font-size:.72rem;color:var(--muted)">2026-12-26</span>
+          <a class="btn btn-primary btn-sm" href="blog_ue5_0kb_sss.html"><span class="t-en">Read Deep Dive →</span><span class="t-zh">阅读全文 →</span></a>
+        </div>
+      </article>
+
+      <article class="hcell">
+        <span class="pill pill-cyan">PHYSICAL AI · 7 MIN READ</span>
+        <h2 class="h3" style="font-size:1.28rem"><a href="blog_physical_ai_conservation.html"><span class="t-en">Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real — And How to Audit 4 Modalities</span><span class="t-zh">为什么伪彩仿真数据会让具身智能 Sim-to-Real 翻车？四模态物理守恒审计指南</span></a></h2>
+        <p style="margin:0;font-size:.84rem;color:var(--muted)"><span class="t-en">Examining 8–14 μm Planck thermal radiance, Beer-Lambert chemistry, and Fresnel Stokes passivity across 6.29M pixels with 0 violations.</span><span class="t-zh">深入拆解 8–14 μm Planck 热辐射、Beer-Lambert 化学衰减与 Stokes 偏振无源性（629 万像素 0 违背与 50K 开放数据）。</span></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid var(--hairline)">
+          <span class="mono" style="font-size:.72rem;color:var(--muted)">2026-12-26</span>
+          <a class="btn btn-secondary btn-sm" href="blog_physical_ai_conservation.html"><span class="t-en">Read Deep Dive →</span><span class="t-zh">阅读全文 →</span></a>
+        </div>
+      </article>
+
+      <article class="hcell">
+        <span class="pill">DEVTOOLS · WASM32 · 6 MIN READ</span>
+        <h2 class="h3" style="font-size:1.28rem"><a href="blog_wasm32_vs_playwright.html"><span class="t-en">Why We Replaced 500 MB Headless Playwright Containers with 2–7 KB Zero-Import WASM32 Kernels</span><span class="t-zh">为什么我们用 2–7 KB 零依赖 WASM32 核淘汰了 500 MB 无头 Playwright 容器</span></a></h2>
+        <p style="margin:0;font-size:.84rem;color:var(--muted)"><span class="t-en">Engineering O(N) zero-regex HTML/GEO extraction (&lt;6 ms, 128 MB Apify RAM floor) and deterministic AI coding test guardrails.</span><span class="t-zh">揭秘 128 MB 极低内存 Apify Actor、6 ms 零正则 GEO 提取与拦截 AI 编程假测试的确定性工程架构。</span></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid var(--hairline)">
+          <span class="mono" style="font-size:.72rem;color:var(--muted)">2026-12-26</span>
+          <a class="btn btn-secondary btn-sm" href="blog_wasm32_vs_playwright.html"><span class="t-en">Read Deep Dive →</span><span class="t-zh">阅读全文 →</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<div id="os-footer-slot"></div>
+</body>
+</html>

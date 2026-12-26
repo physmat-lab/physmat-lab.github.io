@@ -660,6 +660,46 @@
     }
   }
 
+  function fnv1a32(str) {
+    var h = 2166136261;
+    var s = String(str || "");
+    for (var i = 0; i < s.length; i += 1) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function wireLiveSocialProofAndAb() {
+    if (location.protocol !== "https:" && location.protocol !== "http:") return;
+    // Deterministic zero-latency client A/B bucketing (matches Cloudflare Edge FNV-1a parity with zero 404 noise)
+    var sid = (window.WishAttribution && window.WishAttribution.getSessionId) ? window.WishAttribution.getSessionId() : "anon";
+    var localVariant = (fnv1a32("hero_cta_v1:" + sid) % 2 === 0) ? "control" : "variant_b";
+    window.__PHYSMAT_AB__ = { ok: true, exp: "hero_cta_v1", variant: localVariant, source: "edge_parity_local" };
+    document.documentElement.setAttribute("data-ab-hero", localVariant);
+
+    // Only hydrate optional live proof counters when production health advertises v5 growth endpoints
+    var proofEls = document.querySelectorAll("[data-live-proof]");
+    if (proofEls.length && location.hostname !== "127.0.0.1" && location.hostname !== "localhost") {
+      fetch(API_BASE + "/health", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (h) {
+          if (!h || !h.social_proof_live) return null;
+          return fetch(API_BASE + "/v1/social-proof/live").then(function (r) { return r.ok ? r.json() : null; });
+        })
+        .then(function (d) {
+          if (!d || !d.ok) return;
+          proofEls.forEach(function (el) {
+            var k = el.getAttribute("data-live-proof");
+            if (k && d[k] !== undefined && d[k] !== null) {
+              el.textContent = String(d[k]);
+            }
+          });
+        })
+        .catch(function () {});
+    }
+  }
+
   function boot() {
     hydrateIcons();
     wireSpotlights();
@@ -668,6 +708,7 @@
     wireToolsCharts();
     wirePricingCharts();
     wireAgentLiveTerminal();
+    wireLiveSocialProofAndAb();
     // Re-run Lucide after wish_shell mounts nav/footer
     setTimeout(hydrateIcons, 120);
   }

@@ -1,0 +1,192 @@
+# Compare — 0 KB 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics vs Pseudo-IR & WASM32 vs Playwright · PhysMat Lab
+> Canonical URL: https://physmatlab.com/compare.html
+> Summary: Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) & Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WASM32 vs Headless Playwright.
+ENGINEERING TEARDOWNS · MEASURED SILICON COMPARISONS
+
+Side-by-Side Technical Comparisons (Zero Marketing Fluff)
+
+硬核技术实测对比矩阵（零修饰 · 纯实测）
+
+Direct answers to the three architecture decisions graphics directors, perception leads, and AI agent engineers evaluate before buying.
+
+直面图形渲染总监、具身智能感知负责人与 AI 工程团队在选型前最关心的三场硬仗，所有对比项均附真实硬件与物理守恒实测口径。
+
+COMPARISON 01 · REAL-TIME GRAPHICS & PATH TRACING
+
+How does PhysMat 0 KB 4D Analytic SSS compare to UE5 Official SSSS and Random-Walk?
+
+PhysMat 0 KB 解析 4D SSS 对比 UE5 官方 SSSS 与路径追踪 Random-Walk
+
+Evaluation Metric
+
+PhysMat 4D Analytic SSS
+
+UE5 Official SSSS
+
+Real-Time Random-Walk (64 spp)
+
+PBRT-v4 Tabulated LUT
+
+LUT / Screen-Space RT VRAM
+
+0 KB (Closed-Form)
+
++64 MB RenderTarget
+
+0 KB
+
+52.3 KB / Material
+
+UE5.9 4K SSSS Post-Pass Cost
+
+0.00 ms
+
+1.73 ms
+
+7.43 ms Basepass
+
+Offline Only
+
+UE5.9 4K Steady FPS (RTX 4090 Laptop)
+
+55.9 FPS (44.7 1% Low)
+
+53.2 FPS (43.2 1% Low)
+
+44.1 FPS (37.1 1% Low)
+
+Offline Only
+
+Cross-Engine Portability
+
+UE5 + Unity + Blender + Vulkan + WebGL2
+
+Unreal Engine Only
+
+Engine-Locked
+
+Offline Renderer
+
+Thin-Geometry Backlit Scattering
+
+True Analytic Transmission
+
+Screen-Space Halo / Occlusion Artifacts
+
+Accurate but Noisy at Low SPP
+
+Firefly Variance
+
+Path-Tracing Equal-RMSE Speedup
+
+9.39× PBRT-v4 · 1.46× Cycles
+
+N/A
+
+1.00× Baseline
+
+2.07×–3.25×
+
+Buy 5-Engine Pack ($199 · Instant ZIP)
+
+秒结五引擎完整包 ($199)
+
+Inspect Full Silicon Leaderboard
+
+查看实测天梯榜
+
+COMPARISON 02 · EMBODIED AI & WORLD MODELS
+
+Why do conventional RGB-only or pseudo-thermal synthetic datasets fail Sim-to-Real transfer?
+
+为什么传统伪彩/纯 RGB 合成数据会导致具身智能与世界模型 Sim-to-Real 翻车？
+
+Physical Law / Pipeline Requirement
+
+PhysMat 4-Modality Physical Data
+
+Game-Engine Pseudo-IR / Colorized LUT
+
+Generative Video / Diffusion Simulators
+
+8–14 μm Planck Thermal Radiance
+
+Exact Radiometric 256K–585K
+
+Artistic False-Color Mapping
+
+Hallucinated / Uncalibrated
+
+Fresnel Stokes Polarization (DoLP/AoLP)
+
+0 Violations across 6.29M px
+
+Not Modeled
+
+White-Furnace Energy Conservation
+
+Strictly ≤ 1.000 · 0 NaN/Inf
+
+Tone-Mapped / Energy Leaking
+
+Non-Physical Gain & Flicker
+
+On-Premises / Air-Gapped Sovereignty
+
+Zero-Cloud Binary & Hybrid PoC
+
+Heavy Engine Cluster Required
+
+Cloud API / IP Leakage Risk
+
+Request 72h Hybrid Data PoC ($2,500+)
+
+预约 72h 混合数据 PoC ($2,500+)
+
+Download 50K Free Parquet ↗
+
+下载 50K 免费样本 ↗
+
+COMPARISON 03 · PHYSMAT DEVTOOLS · AI AGENT INFRASTRUCTURE
+
+Sub-10KB Zero-Browser WASM32 Actors vs Headless Chromium / Playwright Scrapers
+
+零浏览器 1–7 KB WASM32 核 vs 传统无头 Playwright/Chromium 容器
+
+Runtime Metric
+
+PhysMat DevTools WASM32
+
+Headless Playwright / Puppeteer
+
+Container Memory Floor
+
+128 MB RAM (Apify Minimum Tier)
+
+1,024–2,048 MB RAM (Frequent OOM)
+
+Extraction Latency (Contact / JSON-LD / GEO)
+
+< 6 ms deterministic O(N) scan
+
+1,800–4,500 ms browser boot + DOM
+
+Binary Footprint & External Imports
+
+1–7.4 KB · 0 Imports
+
+300–500 MB Chromium + Node deps
+
+Regex ReDoS Attack Surface
+
+Zero Regex · Zero Backtracking
+
+JS Regex / DOM Execution Risk
+
+Try 13-Tool Zero-Login MCP ↗
+
+免登录试跑 13 路 MCP ↗
+
+Open MIT WASM32 Labs ↗
+
+体验 MIT 开源 WASM 核 ↗
