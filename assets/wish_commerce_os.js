@@ -584,6 +584,10 @@
 
   /* Live Funnel Telemetry (Non-Blocking POST /v1/track with First-Party UTM) */
   function trackEvent(eventName, meta) {
+    var host = String(location.hostname || "").toLowerCase();
+    if (host === "127.0.0.1" || host === "localhost" || (typeof navigator !== "undefined" && navigator.webdriver === true) || String(location.search || "").indexOf("qa_probe=1") >= 0) {
+      return;
+    }
     var attr = getAttribution();
     var mergedMeta = Object.assign({ currency: STATE.currency }, meta || {});
     if (attr.ref && !mergedMeta.ref) mergedMeta.ref = attr.ref;

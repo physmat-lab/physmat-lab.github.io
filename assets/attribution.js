@@ -30,8 +30,17 @@
     return String(ssot.api_base || "https://api.physmatlab.com").replace(/\/+$/, "");
   }
 
+  function isLocalOrSyntheticBrowser() {
+    var h = String(location.hostname || "").toLowerCase();
+    if (h === "127.0.0.1" || h === "localhost") return true;
+    if (typeof navigator !== "undefined" && navigator.webdriver === true) return true;
+    if (String(location.search || "").indexOf("qa_probe=1") >= 0) return true;
+    return false;
+  }
+
   function recordBehavior(kind, target, extra) {
     if (location.protocol !== "https:" && location.protocol !== "http:") return;
+    if (isLocalOrSyntheticBrowser()) return;
     behaviorQueue.push({
       kind: cleanVal(kind, 40),
       target: cleanVal(target, 96),
