@@ -5,6 +5,8 @@ PhysMat Lab
 
 Flagships
 
+ExactSynth EDA
+
 QED Live
 
 Benchmarks
@@ -278,5 +280,3 @@ Stripped WebAssembly kernels replace heavy headless browser stacks with sub-6ms 
 Stripped Core Binary
 
 vs ~320 MB Chromium container image.
-
-128 MB

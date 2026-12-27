@@ -5,6 +5,8 @@ PhysMat Lab
 
 Flagships
 
+ExactSynth EDA
+
 QED Live
 
 Benchmarks
@@ -278,5 +280,3 @@ $2,500 – $10,000 (72h Hybrid PoC / 4-Modality)
 $3,500+ (5-Day GPU Roofline Audit / On-Prem)
 
 $10,000+ (Million-Frame DaaS / OEM SDK)
-
-Work Email *

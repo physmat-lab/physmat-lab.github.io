@@ -75,6 +75,8 @@ PhysMat Lab
 
 Flagships
 
+ExactSynth EDA
+
 QED Live
 
 Benchmarks
@@ -111,6 +113,8 @@ Free PBR Calibrator
 
 50K Calibration Sample
 
+ExactSynth 7nm EDA Sandbox
+
 QED Public Shield →
 
 Jade Sanctuary 4K
@@ -135,31 +139,39 @@ PBRT-v4 Equal-RMSE
 
 0 Violations
 
-Three Sovereign Pillars
+Four Sovereign Pillars
 
 Built from First-Principles Physics
 
-Every pillar is backed by silicon measurements, FP64 conservation proofs, or verifiable public ledgers.
+Every pillar is backed by silicon measurements, OpenROAD/Kepler-Formal UNSAT proofs, or verifiable public ledgers.
 
 4D Analytic SSS
 
+0 KB LUT · 55.9 FPS @ 4K
+
 0 KB LUT perpetual 5-engine pack with noise-free single-pass subsurface scattering.
 
+ExactSynth Silicon EDA
+
+-21.6% Die · -55% 7nm Leak · 4.88 ms
+
+369 KB air-gapped silicon resynth & 7nm ASAP7 Multi-Vt ECO engine (Kepler-Formal UNSAT + 4.3 KB browser WASM32 sandbox).
+
 4-Modality Physical AI
+
+6.29M px · 0 Violations
 
 Pixel-registered RGB, LWIR, spectral, and polarization sensor data with 0 violations across 6.29M px.
 
 PhysMat QED Live Shield
 
-2Y Sharpe
-
-4.22
+BTC-Anchored Live · 100 Free Dev Calls ·
 
 17
 
-Public Repos
+Repos
 
-Real-time toxic-flow shield, BTC-anchored ledger, and Base USDC x402 feeds with $0 public preview.
+Real-time toxic-flow maker shield (Hummingbot/Freqtrade plugins), BTC-anchored ledger, and 100 zero-wallet free dev calls.
 
 Silicon Verification
 
@@ -199,9 +211,9 @@ PhysMat QED Live Shield
 
 BTC-anchored SHA-256 commit-reveal ledger paired with $0 public preview and HTTP 402 Base USDC routes.
 
-1 KB WASM32 MCP
+ExactSynth EDA & 1 KB MCP
 
-Zero-import native WASM32 micro-kernels delivering deterministic O(N) parsing without headless browser bloat.
+369 KB air-gapped silicon resynth & 4.3 KB WASM32 Multi-Vt ECO (-55% 7nm leak in 4.88 ms, Kepler-Formal UNSAT) plus 1 KB remote MCP guardrails.
 
 14-Day All-Rail Guarantee
 
@@ -226,6 +238,8 @@ Send Free Kit
 Products
 
 4D Analytic SSS Pack
+
+ExactSynth Silicon EDA
 
 Pricing & Catalog
 
@@ -284,6 +298,8 @@ PhysMat Lab
 PhysMat Lab
 
 Flagships
+
+ExactSynth EDA
 
 QED Live
 
@@ -558,8 +574,6 @@ Stripped WebAssembly kernels replace heavy headless browser stacks with sub-6ms 
 Stripped Core Binary
 
 vs ~320 MB Chromium container image.
-
-128 MB
 # Compare — 0 KB 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics vs Pseudo-IR & WASM32 vs Playwright · PhysMat Lab
 > Canonical URL: https://physmatlab.com/compare.html
 > Summary: Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) & Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WASM32 vs Headless Playwright.
@@ -1115,6 +1129,8 @@ PhysMat Lab
 
 Flagships
 
+ExactSynth EDA
+
 QED Live
 
 Benchmarks
@@ -1242,6 +1258,8 @@ Send Free Kit
 Products
 
 4D Analytic SSS Pack
+
+ExactSynth Silicon EDA
 
 Pricing & Catalog
 
@@ -2779,6 +2797,8 @@ PhysMat Lab
 
 Flagships
 
+ExactSynth EDA
+
 QED Live
 
 Benchmarks
@@ -3052,14 +3072,14 @@ $19
 Zero-upload browser extraction: 20 watermark-free 4096×4096 5-channel PBR+SSS sets with Unreal ORM, Unity MaskMap, and Blender 4.x import script.
 
 20 watermark-free 4096×4096 5-channel PBR+SSS maps
-
-Auto-packed Unreal ORM + Unity MaskMap
 # Enterprise — $2,500+ 4-Modality Synthetic Data, Studio Licensing & GPU Roofline Audit · PhysMat Lab
 > Canonical URL: https://physmatlab.com/enterprise.html
 > Summary: PhysMat Lab B2B Procurement: $2,500+ conservation-verified 4-modality Physical AI synthetic data, Studio unlimited 4D SSS licensing, $3,500 5-day GPU roofline audit, corporate invoices & Mutual NDA.
 PhysMat Lab
 
 Flagships
+
+ExactSynth EDA
 
 QED Live
 
@@ -3334,8 +3354,6 @@ $2,500 – $10,000 (72h Hybrid PoC / 4-Modality)
 $3,500+ (5-Day GPU Roofline Audit / On-Prem)
 
 $10,000+ (Million-Frame DaaS / OEM SDK)
-
-Work Email *
 # Executive Technical Whitepaper (1-Page PDF) — 4D Analytic SSS, 4-Modality Data & x402 MCP · PhysMat Lab
 > Canonical URL: https://physmatlab.com/whitepaper.html
 > Summary: Printable 1-page verifiable engineering whitepaper for CTOs & Technical Directors: 0 KB LUT 4D Analytic SSS (55.9 FPS @ 4K), 6.29M px 4-Modality Physical AI sensor data (0 physical conservation violations across RGB + thermal + spectral + polarization), and 13-Tool Zero-Login MCP + 11-Route Base USDC x402 Mesh.

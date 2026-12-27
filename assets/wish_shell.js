@@ -8,6 +8,7 @@
   function bi(zh, en) { return "<span class='t-zh'>" + zh + "</span><span class='t-en'>" + en + "</span>"; }
   var NAV = [
     { id: "home", href: "index.html", zh: "核心王牌", en: "Flagships" },
+    { id: "exactsynth", href: "exactsynth.html", zh: "ExactSynth EDA", en: "ExactSynth EDA" },
     { id: "calibrator", href: "calibrator.html", zh: "PBR 体检器", en: "PBR Calibrator" },
     { id: "agent", href: "agent.html", zh: "QED 实盘", en: "QED Live" },
     { id: "benchmarks", href: "benchmarks.html", zh: "天梯对比", en: "Benchmarks" },
@@ -15,6 +16,7 @@
     { id: "blog", href: "blog.html", zh: "工程博客", en: "Blog" }
   ];
   var MOBILE_EXTRA_NAV = [
+    { id: "exactsynth", href: "exactsynth.html", zh: "ExactSynth 芯片 EDA", en: "ExactSynth Silicon EDA" },
     { id: "studio", href: "studio.html", zh: "3D 光学工坊", en: "3D Studio" },
     { id: "enterprise", href: "enterprise.html", zh: "企业定制 B2B", en: "Enterprise" },
     { id: "quickstart", href: "quickstart.html", zh: "5 分钟上手文档", en: "Quickstart" },

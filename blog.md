@@ -5,6 +5,8 @@ PhysMat Lab
 
 Flagships
 
+ExactSynth EDA
+
 QED Live
 
 Benchmarks
@@ -132,6 +134,8 @@ Send Free Kit
 Products
 
 4D Analytic SSS Pack
+
+ExactSynth Silicon EDA
 
 Pricing & Catalog
 

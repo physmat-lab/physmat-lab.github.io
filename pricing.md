@@ -5,6 +5,8 @@ PhysMat Lab
 
 Flagships
 
+ExactSynth EDA
+
 QED Live
 
 Benchmarks
@@ -278,5 +280,3 @@ $19
 Zero-upload browser extraction: 20 watermark-free 4096×4096 5-channel PBR+SSS sets with Unreal ORM, Unity MaskMap, and Blender 4.x import script.
 
 20 watermark-free 4096×4096 5-channel PBR+SSS maps
-
-Auto-packed Unreal ORM + Unity MaskMap

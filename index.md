@@ -5,6 +5,8 @@ PhysMat Lab
 
 Flagships
 
+ExactSynth EDA
+
 QED Live
 
 Benchmarks
@@ -41,6 +43,8 @@ Free PBR Calibrator
 
 50K Calibration Sample
 
+ExactSynth 7nm EDA Sandbox
+
 QED Public Shield →
 
 Jade Sanctuary 4K
@@ -65,31 +69,39 @@ PBRT-v4 Equal-RMSE
 
 0 Violations
 
-Three Sovereign Pillars
+Four Sovereign Pillars
 
 Built from First-Principles Physics
 
-Every pillar is backed by silicon measurements, FP64 conservation proofs, or verifiable public ledgers.
+Every pillar is backed by silicon measurements, OpenROAD/Kepler-Formal UNSAT proofs, or verifiable public ledgers.
 
 4D Analytic SSS
 
+0 KB LUT · 55.9 FPS @ 4K
+
 0 KB LUT perpetual 5-engine pack with noise-free single-pass subsurface scattering.
 
+ExactSynth Silicon EDA
+
+-21.6% Die · -55% 7nm Leak · 4.88 ms
+
+369 KB air-gapped silicon resynth & 7nm ASAP7 Multi-Vt ECO engine (Kepler-Formal UNSAT + 4.3 KB browser WASM32 sandbox).
+
 4-Modality Physical AI
+
+6.29M px · 0 Violations
 
 Pixel-registered RGB, LWIR, spectral, and polarization sensor data with 0 violations across 6.29M px.
 
 PhysMat QED Live Shield
 
-2Y Sharpe
-
-4.22
+BTC-Anchored Live · 100 Free Dev Calls ·
 
 17
 
-Public Repos
+Repos
 
-Real-time toxic-flow shield, BTC-anchored ledger, and Base USDC x402 feeds with $0 public preview.
+Real-time toxic-flow maker shield (Hummingbot/Freqtrade plugins), BTC-anchored ledger, and 100 zero-wallet free dev calls.
 
 Silicon Verification
 
@@ -129,9 +141,9 @@ PhysMat QED Live Shield
 
 BTC-anchored SHA-256 commit-reveal ledger paired with $0 public preview and HTTP 402 Base USDC routes.
 
-1 KB WASM32 MCP
+ExactSynth EDA & 1 KB MCP
 
-Zero-import native WASM32 micro-kernels delivering deterministic O(N) parsing without headless browser bloat.
+369 KB air-gapped silicon resynth & 4.3 KB WASM32 Multi-Vt ECO (-55% 7nm leak in 4.88 ms, Kepler-Formal UNSAT) plus 1 KB remote MCP guardrails.
 
 14-Day All-Rail Guarantee
 
@@ -156,6 +168,8 @@ Send Free Kit
 Products
 
 4D Analytic SSS Pack
+
+ExactSynth Silicon EDA
 
 Pricing & Catalog
 
