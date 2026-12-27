@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Vulkan GLSL &amp; WebGL2 Closed-Form 4D Subsurface Scattering · PhysMat Lab</title>
+  <meta name="description" content="Run physically grounded subsurface scattering in custom Vulkan engines and browser WebGL2 configurators with 0 KB LUT downloads and pure ALU fragment execution."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="canonical" href="https://physmatlab.com/solutions/vulkan-glsl-webgl2-closed-form-sss.html"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="stylesheet" href="../assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="../assets/wish_tier1_ui.css"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="Vulkan GLSL &amp; WebGL2 Closed-Form 4D Subsurface Scattering"/>
+  <meta property="og:description" content="Run physically grounded subsurface scattering in custom Vulkan engines and browser WebGL2 configurators with 0 KB LUT downloads and pure ALU fragment execution."/>
+  <meta property="og:url" content="https://physmatlab.com/solutions/vulkan-glsl-webgl2-closed-form-sss.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Vulkan GLSL &amp; WebGL2 Closed-Form 4D Subsurface Scattering"/>
+  <meta name="twitter:description" content="Run physically grounded subsurface scattering in custom Vulkan engines and browser WebGL2 configurators with 0 KB LUT downloads and pure ALU fragment execution."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Cross-Platform Vulkan GLSL & WebGL2 Closed-Form 4D Subsurface Scattering","description":"Run physically grounded subsurface scattering in custom Vulkan engines and browser WebGL2 configurators with 0 KB LUT downloads and pure ALU fragment execution.","url":"https://physmatlab.com/solutions/vulkan-glsl-webgl2-closed-form-sss.html","datePublished":"2026-12-27","dateModified":"2026-12-27","image":"https://physmatlab.com/assets/og/og_index.png","author":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"},"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does WebGL2 require any server-side GPU rendering?","acceptedAnswer":{"@type":"Answer","text":"No. Everything executes 100% locally in the visitor's browser via WebGL2 and a tiny WebAssembly helper."}},{"@type":"Question","name":"Can we embed it into a commercial SaaS 3D configurator?","acceptedAnswer":{"@type":"Answer","text":"Yes. Up to 5 seats are covered by the $199 perpetual pack, and full OEM/SDK white-label redistribution is available via Enterprise licensing."}},{"@type":"Question","name":"Is the shader free of third-party dependencies?","acceptedAnswer":{"@type":"Answer","text":"Yes. Self-contained GLSL with zero external texture or engine framework dependencies."}}]}]}</script>
+  <link rel="stylesheet" href="../assets/vendor/notyf.min.css"/>
+  <link rel="stylesheet" href="../assets/wish_design_compiled.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
+</head>
+<body data-page="solutions">
+<header style="position:sticky;top:0;z-index:40;background:rgba(5,6,9,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1120px;margin:0 auto;flex-wrap:wrap">
+    <a href="/index.html" style="font-weight:700;letter-spacing:.02em;color:#f4f5f8;text-decoration:none;font-size:.95rem">PHYSMAT LAB <span style="color:#5eead4;font-weight:500">· SOLUTIONS</span></a>
+    <nav style="display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem">
+      <a href="/solutions/index.html" style="color:#5eead4;text-decoration:none">All 20 Guides</a>
+      <a href="/studio.html" style="color:#b8bcc8;text-decoration:none">Optics Studio</a>
+      <a href="/benchmarks.html" style="color:#b8bcc8;text-decoration:none">Benchmarks</a>
+      <a href="/mcp.html" style="color:#b8bcc8;text-decoration:none">16-Tool MCP</a>
+      <a href="/pricing.html" style="color:#b8bcc8;text-decoration:none">Pricing</a>
+      <a href="/enterprise.html" style="color:#f4f5f8;text-decoration:none;font-weight:600">48h B2B Sprint →</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-pad">
+  <article class="container section-tight" style="max-width:920px;margin:0 auto;padding:24px 20px">
+    <div style="margin-bottom:26px">
+      <div class="kicker"><a href="/solutions/index.html" style="color:var(--cyan)">← SOLUTIONS MATRIX</a><span> · REAL-TIME OPTICS · VERIFIED 2026-12-27</span></div>
+      <h1 class="h2" style="margin-top:12px">Cross-Platform Vulkan GLSL &amp; WebGL2 Closed-Form 4D Subsurface Scattering</h1>
+      <p class="lead" style="margin-top:12px">Run physically grounded subsurface scattering in custom Vulkan engines and browser WebGL2 configurators with 0 KB LUT downloads and pure ALU fragment execution.</p>
+    </div>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">1. The Production Bottleneck</h2>
+      <p style="margin:0;color:var(--ink-2);line-height:1.72">Custom C++/Vulkan engines and browser 3D product configurators (jewelry, jade, cosmetics, medical models) cannot afford megabyte-sized 3D/4D LUT downloads or multi-pass deferred diffusion pipelines.</p>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">2. Deterministic PhysMat Engineering Approach</h2>
+      <p style="margin:0;color:var(--ink-2);line-height:1.72">PhysMat compiles the exact 4D analytical transport model into pure Vulkan GLSL and WebGL2 fragment shaders with 0 KB external texture overhead. You can test the live 1K WebGL2 implementation right now in your browser with zero file upload.</p>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">3. Verified Quantitative Comparison</h2>
+      <div class="table-wrap">
+        <table class="data-tbl os-table">
+          <thead><tr><th>Approach</th><th>Footprint</th><th>Latency / Speed</th><th>Production Tradeoff</th></tr></thead>
+          <tbody>
+            <tr><td>Pre-integrated 2D/3D LUT</td><td class="mono">52 KB - 16 MB texture</td><td class="mono">Texture sampler stall</td><td class="mono">Quantization banding</td></tr>
+            <tr class="row-win"><td><strong>PhysMat Vulkan GLSL / WebGL2</strong></td><td class="mono">0 KB LUT</td><td class="mono">Pure ALU registers</td><td class="mono">Smooth continuous 4D control</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">4. WebGL2 / Vulkan GLSL Fragment Integration</h2>
+      <pre style="margin:0;padding:14px 16px;background:#040508;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow-x:auto;font-size:.82rem;color:#cbd5e1"><code class="language-glsl">// Pure ALU closed-form 4D Analytic SSS (0 sampler bindings required)
+vec3 sss = physmat_eval_4d_sss(N, L, V, albedo, meanFreePath, thickness, anisotropy);
+fragColor = vec4(tonemap_aces(sss + specular), 1.0);</code></pre>
+    </section>
+
+    <section class="hcell hcell-feat" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.22rem">Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering</h2>
+      <p style="margin:0 0 14px;font-size:.88rem;color:var(--ink-2)">Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary btn-sm" href="/studio.html">Launch Live WebGL2 Optics Studio</a>
+        <a class="btn btn-secondary btn-sm" href="/pricing.html#sec-flagship">Buy 5-Engine Source Pack ($199)</a>
+        <a class="btn btn-ghost btn-sm" href="/enterprise.html">OEM / SDK Source Licensing</a>
+      </div>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.22rem">Frequently Asked Engineering Questions</h2>
+      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
+        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">Does WebGL2 require any server-side GPU rendering?</h3>
+        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">No. Everything executes 100% locally in the visitor's browser via WebGL2 and a tiny WebAssembly helper.</p>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
+        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">Can we embed it into a commercial SaaS 3D configurator?</h3>
+        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">Yes. Up to 5 seats are covered by the $199 perpetual pack, and full OEM/SDK white-label redistribution is available via Enterprise licensing.</p>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
+        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">Is the shader free of third-party dependencies?</h3>
+        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">Yes. Self-contained GLSL with zero external texture or engine framework dependencies.</p>
+      </div>
+    </section>
+
+    <section class="hcell">
+      <h2 class="h3" style="font-size:1.15rem">Related Engineering Guides</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px">
+        <a href="/solutions/ue5-ssss-silhouette-bleeding-fix.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Real-Time Optics</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Fix UE5.9 SSSS Silhouette Bleeding &amp; Free +64 MB 4K VRAM →</div>
+        </a>
+        <a href="/solutions/ue5-4k-subsurface-scattering-benchmark.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Real-Time Optics</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →</div>
+        </a>
+        <a href="/solutions/unity-hdrp-urp-0kb-sss-shader.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Real-Time Optics</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Unity URP &amp; HDRP 0 KB LUT Subsurface Scattering Shader →</div>
+        </a>
+        <a href="/solutions/physical-ai-4-modality-synthetic-sensor-data.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Physical AI Data</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) →</div>
+        </a>
+        <a href="/solutions/lwir-thermal-polarization-sim-to-real-drift.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Physical AI Data</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Fixing LWIR Thermal &amp; Polarization Sim-to-Real Conservation Drift →</div>
+        </a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer style="border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding:28px 20px;color:#8b92a5;font-size:.8rem">
+  <div class="container" style="max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div>© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="/solutions/index.html" style="color:#5eead4;text-decoration:none">Solutions Hub</a>
+      <a href="/llms.txt" style="color:#8b92a5;text-decoration:none">llms.txt</a>
+      <a href="/enterprise.html" style="color:#8b92a5;text-decoration:none">Enterprise / NDA</a>
+      <a href="mailto:licensing@physmatlab.com" style="color:#8b92a5;text-decoration:none">licensing@physmatlab.com</a>
+    </div>
+  </div>
+</footer>
+  <script defer src="../assets/vendor/lenis.min.js"></script>
+  <script defer src="../assets/vendor/motion.min.js"></script>
+  <script defer src="../assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="../assets/vendor/notyf.min.js"></script>
+  <script defer src="../assets/vendor/instantpage.min.js"></script>
+  <script defer src="../assets/wish_tactile_os.js"></script>
+</body>
+</html>

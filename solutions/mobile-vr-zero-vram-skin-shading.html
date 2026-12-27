@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Mobile &amp; VR Zero-VRAM Skin Shading (0 KB LUT · 0 Extra RT) · PhysMat Lab</title>
+  <meta name="description" content="Save +64 MB of bandwidth-heavy render targets on Quest, Apple Vision Pro, and mobile GPUs with single-pass 0 KB LUT 4D Analytic SSS."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="canonical" href="https://physmatlab.com/solutions/mobile-vr-zero-vram-skin-shading.html"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="stylesheet" href="../assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="../assets/wish_tier1_ui.css"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="Mobile &amp; VR Zero-VRAM Skin Shading (0 KB LUT · 0 Extra RT)"/>
+  <meta property="og:description" content="Save +64 MB of bandwidth-heavy render targets on Quest, Apple Vision Pro, and mobile GPUs with single-pass 0 KB LUT 4D Analytic SSS."/>
+  <meta property="og:url" content="https://physmatlab.com/solutions/mobile-vr-zero-vram-skin-shading.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Mobile &amp; VR Zero-VRAM Skin Shading (0 KB LUT · 0 Extra RT)"/>
+  <meta name="twitter:description" content="Save +64 MB of bandwidth-heavy render targets on Quest, Apple Vision Pro, and mobile GPUs with single-pass 0 KB LUT 4D Analytic SSS."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Mobile & VR Zero-VRAM Skin Shading Without Screen-Space Diffusion Overhead","description":"Save +64 MB of bandwidth-heavy render targets on Quest, Apple Vision Pro, and mobile GPUs with single-pass 0 KB LUT 4D Analytic SSS.","url":"https://physmatlab.com/solutions/mobile-vr-zero-vram-skin-shading.html","datePublished":"2026-12-27","dateModified":"2026-12-27","image":"https://physmatlab.com/assets/og/og_index.png","author":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"},"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is zero extra RT critical for standalone VR?","acceptedAnswer":{"@type":"Answer","text":"Every fullscreen post-process pass flushes on-chip tile memory to DRAM and doubles memory bandwidth consumption per eye."}},{"@type":"Question","name":"Does it require special mesh baking?","acceptedAnswer":{"@type":"Answer","text":"No curvature or thickness LUT baking is mandatory; dynamic vertex/procedural thickness works out of the box."}},{"@type":"Question","name":"Which engines are supported for XR?","acceptedAnswer":{"@type":"Answer","text":"UE5, Unity URP/HDRP, Vulkan GLSL, and WebGL2."}}]}]}</script>
+  <link rel="stylesheet" href="../assets/vendor/notyf.min.css"/>
+  <link rel="stylesheet" href="../assets/wish_design_compiled.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
+</head>
+<body data-page="solutions">
+<header style="position:sticky;top:0;z-index:40;background:rgba(5,6,9,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1120px;margin:0 auto;flex-wrap:wrap">
+    <a href="/index.html" style="font-weight:700;letter-spacing:.02em;color:#f4f5f8;text-decoration:none;font-size:.95rem">PHYSMAT LAB <span style="color:#5eead4;font-weight:500">· SOLUTIONS</span></a>
+    <nav style="display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem">
+      <a href="/solutions/index.html" style="color:#5eead4;text-decoration:none">All 20 Guides</a>
+      <a href="/studio.html" style="color:#b8bcc8;text-decoration:none">Optics Studio</a>
+      <a href="/benchmarks.html" style="color:#b8bcc8;text-decoration:none">Benchmarks</a>
+      <a href="/mcp.html" style="color:#b8bcc8;text-decoration:none">16-Tool MCP</a>
+      <a href="/pricing.html" style="color:#b8bcc8;text-decoration:none">Pricing</a>
+      <a href="/enterprise.html" style="color:#f4f5f8;text-decoration:none;font-weight:600">48h B2B Sprint →</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-pad">
+  <article class="container section-tight" style="max-width:920px;margin:0 auto;padding:24px 20px">
+    <div style="margin-bottom:26px">
+      <div class="kicker"><a href="/solutions/index.html" style="color:var(--cyan)">← SOLUTIONS MATRIX</a><span> · REAL-TIME OPTICS · VERIFIED 2026-12-27</span></div>
+      <h1 class="h2" style="margin-top:12px">Mobile &amp; VR Zero-VRAM Skin Shading Without Screen-Space Diffusion Overhead</h1>
+      <p class="lead" style="margin-top:12px">Save +64 MB of bandwidth-heavy render targets on Quest, Apple Vision Pro, and mobile GPUs with single-pass 0 KB LUT 4D Analytic SSS.</p>
+    </div>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">1. The Production Bottleneck</h2>
+      <p style="margin:0;color:var(--ink-2);line-height:1.72">Tile-based mobile and standalone XR GPUs suffer severe memory-bandwidth penalties when resolving full-resolution G-buffers for multi-pass screen-space subsurface blurring, often forcing studios to drop skin SSS altogether.</p>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">2. Deterministic PhysMat Engineering Approach</h2>
+      <p style="margin:0;color:var(--ink-2);line-height:1.72">Because PhysMat 4D Analytic SSS executes strictly inside fragment ALU registers with 0 KB LUT fetches and zero secondary render targets, characters keep realistic backlit ears and natural skin warmth at native mobile/VR frame budgets.</p>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">3. Verified Quantitative Comparison</h2>
+      <div class="table-wrap">
+        <table class="data-tbl os-table">
+          <thead><tr><th>Approach</th><th>Footprint</th><th>Latency / Speed</th><th>Production Tradeoff</th></tr></thead>
+          <tbody>
+            <tr><td>Screen-Space SSSS</td><td class="mono">+64 MB RT @ 4K</td><td class="mono">Breaks tile residency</td><td class="mono">Heavy thermal throttling</td></tr>
+            <tr><td>Pre-Integrated Skin LUT</td><td class="mono">64 KB - 512 KB</td><td class="mono">Extra texture fetch</td><td class="mono">Fixed curvature baking</td></tr>
+            <tr class="row-win"><td><strong>PhysMat 4D Analytic SSS</strong></td><td class="mono">0 KB / 0 extra RT</td><td class="mono">100% tile-resident ALU</td><td class="mono">Dynamic backlit response</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">4. Tile-Friendly Single-Pass Fragment Flow</h2>
+      <pre style="margin:0;padding:14px 16px;background:#040508;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow-x:auto;font-size:.82rem;color:#cbd5e1"><code class="language-glsl">// No G-buffer resolve · No post-process pass · Zero external LUT sampler
+// Ideal for Quest / VisionOS / iOS / Android UE5 &amp; Unity URP character pipelines
+half3 skinDiffuse = PhysMat4D_HalfPrecision(NdotL, thickness, albedo, scatterRadius);</code></pre>
+    </section>
+
+    <section class="hcell hcell-feat" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.22rem">Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering</h2>
+      <p style="margin:0 0 14px;font-size:.88rem;color:var(--ink-2)">Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary btn-sm" href="/studio.html">Preview in 1K WebGL2 Studio</a>
+        <a class="btn btn-secondary btn-sm" href="/pricing.html#sec-flagship">Buy 5-Engine Pack ($199)</a>
+        <a class="btn btn-ghost btn-sm" href="/enterprise.html">48h Mobile/VR Shader Optimization ($1,500)</a>
+      </div>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.22rem">Frequently Asked Engineering Questions</h2>
+      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
+        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">Why is zero extra RT critical for standalone VR?</h3>
+        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">Every fullscreen post-process pass flushes on-chip tile memory to DRAM and doubles memory bandwidth consumption per eye.</p>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
+        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">Does it require special mesh baking?</h3>
+        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">No curvature or thickness LUT baking is mandatory; dynamic vertex/procedural thickness works out of the box.</p>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
+        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">Which engines are supported for XR?</h3>
+        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">UE5, Unity URP/HDRP, Vulkan GLSL, and WebGL2.</p>
+      </div>
+    </section>
+
+    <section class="hcell">
+      <h2 class="h3" style="font-size:1.15rem">Related Engineering Guides</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px">
+        <a href="/solutions/ue5-ssss-silhouette-bleeding-fix.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Real-Time Optics</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Fix UE5.9 SSSS Silhouette Bleeding &amp; Free +64 MB 4K VRAM →</div>
+        </a>
+        <a href="/solutions/ue5-4k-subsurface-scattering-benchmark.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Real-Time Optics</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →</div>
+        </a>
+        <a href="/solutions/unity-hdrp-urp-0kb-sss-shader.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Real-Time Optics</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Unity URP &amp; HDRP 0 KB LUT Subsurface Scattering Shader →</div>
+        </a>
+        <a href="/solutions/physical-ai-4-modality-synthetic-sensor-data.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Physical AI Data</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) →</div>
+        </a>
+        <a href="/solutions/lwir-thermal-polarization-sim-to-real-drift.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Physical AI Data</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Fixing LWIR Thermal &amp; Polarization Sim-to-Real Conservation Drift →</div>
+        </a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer style="border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding:28px 20px;color:#8b92a5;font-size:.8rem">
+  <div class="container" style="max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div>© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="/solutions/index.html" style="color:#5eead4;text-decoration:none">Solutions Hub</a>
+      <a href="/llms.txt" style="color:#8b92a5;text-decoration:none">llms.txt</a>
+      <a href="/enterprise.html" style="color:#8b92a5;text-decoration:none">Enterprise / NDA</a>
+      <a href="mailto:licensing@physmatlab.com" style="color:#8b92a5;text-decoration:none">licensing@physmatlab.com</a>
+    </div>
+  </div>
+</footer>
+  <script defer src="../assets/vendor/lenis.min.js"></script>
+  <script defer src="../assets/vendor/motion.min.js"></script>
+  <script defer src="../assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="../assets/vendor/notyf.min.js"></script>
+  <script defer src="../assets/vendor/instantpage.min.js"></script>
+  <script defer src="../assets/wish_tactile_os.js"></script>
+</body>
+</html>

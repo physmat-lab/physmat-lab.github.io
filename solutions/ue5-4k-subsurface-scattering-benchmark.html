@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic · PhysMat Lab</title>
+  <meta name="description" content="Reproducible 3840x2160 ProfileGPU comparison across UE5 Default Lit, Official SSSS (+64 MB RT), 64-spp Random-Walk, and PhysMat 0 KB 4D Analytic SSS."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="canonical" href="https://physmatlab.com/solutions/ue5-4k-subsurface-scattering-benchmark.html"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="stylesheet" href="../assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="../assets/wish_tier1_ui.css"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic"/>
+  <meta property="og:description" content="Reproducible 3840x2160 ProfileGPU comparison across UE5 Default Lit, Official SSSS (+64 MB RT), 64-spp Random-Walk, and PhysMat 0 KB 4D Analytic SSS."/>
+  <meta property="og:url" content="https://physmatlab.com/solutions/ue5-4k-subsurface-scattering-benchmark.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic"/>
+  <meta name="twitter:description" content="Reproducible 3840x2160 ProfileGPU comparison across UE5 Default Lit, Official SSSS (+64 MB RT), 64-spp Random-Walk, and PhysMat 0 KB 4D Analytic SSS."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"UE5.9 4K Subsurface Scattering Benchmark (RTX 4090 Laptop · 122 Steady Frames)","description":"Reproducible 3840x2160 ProfileGPU comparison across UE5 Default Lit, Official SSSS (+64 MB RT), 64-spp Random-Walk, and PhysMat 0 KB 4D Analytic SSS.","url":"https://physmatlab.com/solutions/ue5-4k-subsurface-scattering-benchmark.html","datePublished":"2026-12-27","dateModified":"2026-12-27","image":"https://physmatlab.com/assets/og/og_index.png","author":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"},"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How were the 4K ProfileGPU timings measured?","acceptedAnswer":{"@type":"Answer","text":"All four shader modes were captured over 122 steady frames at 3840x2160 with identical lighting, camera angle, and mesh topology."}},{"@type":"Question","name":"How does image quality compare to offline path tracing?","acceptedAnswer":{"@type":"Answer","text":"Against 1024-spp PBRT-v4 volumetric ground truth, the same closed-form kernel achieves 9.39x equal-RMSE speedup and +2.16 dB PSNR at equal 2spp."}},{"@type":"Question","name":"Are 4K comparison plates included?","acceptedAnswer":{"@type":"Answer","text":"Yes. The pack ships with 18 full-resolution 4K comparison plates and 12 optical material presets."}}]}]}</script>
+  <link rel="stylesheet" href="../assets/vendor/notyf.min.css"/>
+  <link rel="stylesheet" href="../assets/wish_design_compiled.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
+</head>
+<body data-page="solutions">
+<header style="position:sticky;top:0;z-index:40;background:rgba(5,6,9,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1120px;margin:0 auto;flex-wrap:wrap">
+    <a href="/index.html" style="font-weight:700;letter-spacing:.02em;color:#f4f5f8;text-decoration:none;font-size:.95rem">PHYSMAT LAB <span style="color:#5eead4;font-weight:500">· SOLUTIONS</span></a>
+    <nav style="display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem">
+      <a href="/solutions/index.html" style="color:#5eead4;text-decoration:none">All 20 Guides</a>
+      <a href="/studio.html" style="color:#b8bcc8;text-decoration:none">Optics Studio</a>
+      <a href="/benchmarks.html" style="color:#b8bcc8;text-decoration:none">Benchmarks</a>
+      <a href="/mcp.html" style="color:#b8bcc8;text-decoration:none">16-Tool MCP</a>
+      <a href="/pricing.html" style="color:#b8bcc8;text-decoration:none">Pricing</a>
+      <a href="/enterprise.html" style="color:#f4f5f8;text-decoration:none;font-weight:600">48h B2B Sprint →</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-pad">
+  <article class="container section-tight" style="max-width:920px;margin:0 auto;padding:24px 20px">
+    <div style="margin-bottom:26px">
+      <div class="kicker"><a href="/solutions/index.html" style="color:var(--cyan)">← SOLUTIONS MATRIX</a><span> · REAL-TIME OPTICS · VERIFIED 2026-12-27</span></div>
+      <h1 class="h2" style="margin-top:12px">UE5.9 4K Subsurface Scattering Benchmark (RTX 4090 Laptop · 122 Steady Frames)</h1>
+      <p class="lead" style="margin-top:12px">Reproducible 3840x2160 ProfileGPU comparison across UE5 Default Lit, Official SSSS (+64 MB RT), 64-spp Random-Walk, and PhysMat 0 KB 4D Analytic SSS.</p>
+    </div>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">1. The Production Bottleneck</h2>
+      <p style="margin:0;color:var(--ink-2);line-height:1.72">Graphics teams comparing real-time skin and translucent shaders rarely have apple-to-apple 4K ProfileGPU captures showing basepass cost, SSSS post-pass cost, VRAM footprint, and 1% low frame pacing on the exact same backlit scene.</p>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">2. Deterministic PhysMat Engineering Approach</h2>
+      <p style="margin:0;color:var(--ink-2);line-height:1.72">We benchmarked all four modes across 122 steady frames at 3840x2160 on an RTX 4090 Laptop (16 GB): PhysMat 4D Analytic SSS hits 55.9 FPS (within 1.4 FPS of Default Lit with no SSS at all) while saving 64 MB VRAM over Official SSSS and beating 64-spp Random-Walk by +11.8 FPS.</p>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">3. Verified Quantitative Comparison</h2>
+      <div class="table-wrap">
+        <table class="data-tbl os-table">
+          <thead><tr><th>Approach</th><th>Memory / LUT</th><th>Pass Cost</th><th>Throughput</th><th>Key Behavior</th></tr></thead>
+          <tbody>
+            <tr><td>M0 · UE5 Default Lit (No SSS)</td><td class="mono">0 KB</td><td class="mono">0.00 ms</td><td class="mono">0.54 ms</td><td class="mono">57.3 FPS / 46.1 1% low</td></tr>
+            <tr><td>M1 · UE5 Official SSSS</td><td class="mono">+64 MB RT</td><td class="mono">1.73 ms</td><td class="mono">0.43 ms</td><td class="mono">53.2 FPS / 43.2 1% low</td></tr>
+            <tr><td>M3 · Random-Walk (64 spp)</td><td class="mono">0 KB</td><td class="mono">0.00 ms</td><td class="mono">7.43 ms</td><td class="mono">44.1 FPS / 37.1 1% low</td></tr>
+            <tr class="row-win"><td><strong>M4 · PhysMat 4D Analytic SSS</strong></td><td class="mono">0 KB</td><td class="mono">0.00 ms</td><td class="mono">0.90 ms</td><td class="mono">55.9 FPS / 44.7 1% low</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">4. Benchmark Reproduction Summary (122 Steady Frames · 3840x2160)</h2>
+      <pre style="margin:0;padding:14px 16px;background:#040508;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow-x:auto;font-size:.82rem;color:#cbd5e1"><code class="language-text">GPU: RTX 4090 Laptop 16GB | Resolution: 3840x2160 | Engine: Unreal Engine 5.9
+Delta vs Official SSSS: -64 MB RT VRAM | -1.73 ms SSSS Pass | +2.7 FPS Avg | +1.5 FPS 1% Low
+Delta vs Random-Walk 64spp: -6.53 ms Basepass | +11.8 FPS Avg | +7.6 FPS 1% Low</code></pre>
+    </section>
+
+    <section class="hcell hcell-feat" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.22rem">Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering</h2>
+      <p style="margin:0 0 14px;font-size:.88rem;color:var(--ink-2)">Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary btn-sm" href="/benchmarks.html">Inspect Full Public Leaderboards</a>
+        <a class="btn btn-secondary btn-sm" href="/pricing.html#sec-flagship">Download 5-Engine Pack ($199)</a>
+        <a class="btn btn-ghost btn-sm" href="/enterprise.html">Book $3,500 GPU Roofline Audit</a>
+      </div>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.22rem">Frequently Asked Engineering Questions</h2>
+      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
+        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">How were the 4K ProfileGPU timings measured?</h3>
+        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">All four shader modes were captured over 122 steady frames at 3840x2160 with identical lighting, camera angle, and mesh topology.</p>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
+        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">How does image quality compare to offline path tracing?</h3>
+        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">Against 1024-spp PBRT-v4 volumetric ground truth, the same closed-form kernel achieves 9.39x equal-RMSE speedup and +2.16 dB PSNR at equal 2spp.</p>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
+        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">Are 4K comparison plates included?</h3>
+        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">Yes. The pack ships with 18 full-resolution 4K comparison plates and 12 optical material presets.</p>
+      </div>
+    </section>
+
+    <section class="hcell">
+      <h2 class="h3" style="font-size:1.15rem">Related Engineering Guides</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px">
+        <a href="/solutions/ue5-ssss-silhouette-bleeding-fix.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Real-Time Optics</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Fix UE5.9 SSSS Silhouette Bleeding &amp; Free +64 MB 4K VRAM →</div>
+        </a>
+        <a href="/solutions/unity-hdrp-urp-0kb-sss-shader.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Real-Time Optics</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Unity URP &amp; HDRP 0 KB LUT Subsurface Scattering Shader →</div>
+        </a>
+        <a href="/solutions/blender-cycles-subsurface-scattering-speedup.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Real-Time Optics</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Speed Up Blender Cycles Subsurface Scattering by 1.46x (0 KB LUT) →</div>
+        </a>
+        <a href="/solutions/physical-ai-4-modality-synthetic-sensor-data.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Physical AI Data</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) →</div>
+        </a>
+        <a href="/solutions/lwir-thermal-polarization-sim-to-real-drift.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Physical AI Data</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Fixing LWIR Thermal &amp; Polarization Sim-to-Real Conservation Drift →</div>
+        </a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer style="border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding:28px 20px;color:#8b92a5;font-size:.8rem">
+  <div class="container" style="max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div>© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="/solutions/index.html" style="color:#5eead4;text-decoration:none">Solutions Hub</a>
+      <a href="/llms.txt" style="color:#8b92a5;text-decoration:none">llms.txt</a>
+      <a href="/enterprise.html" style="color:#8b92a5;text-decoration:none">Enterprise / NDA</a>
+      <a href="mailto:licensing@physmatlab.com" style="color:#8b92a5;text-decoration:none">licensing@physmatlab.com</a>
+    </div>
+  </div>
+</footer>
+  <script defer src="../assets/vendor/lenis.min.js"></script>
+  <script defer src="../assets/vendor/motion.min.js"></script>
+  <script defer src="../assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="../assets/vendor/notyf.min.js"></script>
+  <script defer src="../assets/vendor/instantpage.min.js"></script>
+  <script defer src="../assets/wish_tactile_os.js"></script>
+</body>
+</html>

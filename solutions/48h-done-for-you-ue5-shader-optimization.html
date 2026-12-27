@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>48-Hour Done-For-You UE5/Unity Shader Optimization &amp; GPU Roofline Sprint ($1,500) · PhysMat Lab</title>
+  <meta name="description" content="Skip weeks of shader R&amp;D: fixed-scope 48-hour senior engineering sprint eliminating SSSS VRAM overhead, basepass stalls, and frame-time spikes with reproducible ProfileGPU proofs."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="canonical" href="https://physmatlab.com/solutions/48h-done-for-you-ue5-shader-optimization.html"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="stylesheet" href="../assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="../assets/wish_tier1_ui.css"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="48-Hour Done-For-You UE5/Unity Shader Optimization &amp; GPU Roofline Sprint ($1,500)"/>
+  <meta property="og:description" content="Skip weeks of shader R&amp;D: fixed-scope 48-hour senior engineering sprint eliminating SSSS VRAM overhead, basepass stalls, and frame-time spikes with reproducible ProfileGPU proofs."/>
+  <meta property="og:url" content="https://physmatlab.com/solutions/48h-done-for-you-ue5-shader-optimization.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="48-Hour Done-For-You UE5/Unity Shader Optimization &amp; GPU Roofline Sprint ($1,500)"/>
+  <meta name="twitter:description" content="Skip weeks of shader R&amp;D: fixed-scope 48-hour senior engineering sprint eliminating SSSS VRAM overhead, basepass stalls, and frame-time spikes with reproducible ProfileGPU proofs."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"48-Hour Done-For-You UE5 / Unity Shader & GPU Roofline Optimization ($1,500)","description":"Skip weeks of shader R&D: fixed-scope 48-hour senior engineering sprint eliminating SSSS VRAM overhead, basepass stalls, and frame-time spikes with reproducible ProfileGPU proofs.","url":"https://physmatlab.com/solutions/48h-done-for-you-ue5-shader-optimization.html","datePublished":"2026-12-27","dateModified":"2026-12-27","image":"https://physmatlab.com/assets/og/og_index.png","author":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"},"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do we receive at the end of the 48-hour sprint?","acceptedAnswer":{"@type":"Answer","text":"Production-ready shader/material assets wired into your target engine, before/after ProfileGPU telemetry, VRAM delta report, and team handoff documentation."}},{"@type":"Question","name":"Can you sign our mutual NDA before accessing repository assets?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send NDA requests directly to licensing@physmatlab.com or via the Enterprise portal."}},{"@type":"Question","name":"What if we also need custom CI guardrails or GPU kernel tuning?","acceptedAnswer":{"@type":"Answer","text":"We offer combined $3,500 5-day GPU Roofline Audits covering shader pipelines, CUDA/compute bottlenecks, and deterministic regression gates."}}]}]}</script>
+  <link rel="stylesheet" href="../assets/vendor/notyf.min.css"/>
+  <link rel="stylesheet" href="../assets/wish_design_compiled.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
+</head>
+<body data-page="solutions">
+<header style="position:sticky;top:0;z-index:40;background:rgba(5,6,9,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1120px;margin:0 auto;flex-wrap:wrap">
+    <a href="/index.html" style="font-weight:700;letter-spacing:.02em;color:#f4f5f8;text-decoration:none;font-size:.95rem">PHYSMAT LAB <span style="color:#5eead4;font-weight:500">· SOLUTIONS</span></a>
+    <nav style="display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem">
+      <a href="/solutions/index.html" style="color:#5eead4;text-decoration:none">All 20 Guides</a>
+      <a href="/studio.html" style="color:#b8bcc8;text-decoration:none">Optics Studio</a>
+      <a href="/benchmarks.html" style="color:#b8bcc8;text-decoration:none">Benchmarks</a>
+      <a href="/mcp.html" style="color:#b8bcc8;text-decoration:none">16-Tool MCP</a>
+      <a href="/pricing.html" style="color:#b8bcc8;text-decoration:none">Pricing</a>
+      <a href="/enterprise.html" style="color:#f4f5f8;text-decoration:none;font-weight:600">48h B2B Sprint →</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-pad">
+  <article class="container section-tight" style="max-width:920px;margin:0 auto;padding:24px 20px">
+    <div style="margin-bottom:26px">
+      <div class="kicker"><a href="/solutions/index.html" style="color:var(--cyan)">← SOLUTIONS MATRIX</a><span> · DONE-FOR-YOU B2B · VERIFIED 2026-12-27</span></div>
+      <h1 class="h2" style="margin-top:12px">48-Hour Done-For-You UE5 / Unity Shader &amp; GPU Roofline Optimization ($1,500)</h1>
+      <p class="lead" style="margin-top:12px">Skip weeks of shader R&amp;D: fixed-scope 48-hour senior engineering sprint eliminating SSSS VRAM overhead, basepass stalls, and frame-time spikes with reproducible ProfileGPU proofs.</p>
+    </div>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">1. The Production Bottleneck</h2>
+      <p style="margin:0;color:var(--ink-2);line-height:1.72">Game studios, digital-human teams, and real-time visualization agencies often know their 4K character shaders or post-passes are blowing frame budgets, but lack dedicated radiative-optics and GPU roofline specialists on payroll.</p>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">2. Deterministic PhysMat Engineering Approach</h2>
+      <p style="margin:0;color:var(--ink-2);line-height:1.72">Our fixed-fee $1,500 48-hour Done-For-You Sprint integrates our 0 KB 4D Analytic SSS pass, diagnoses your top GPU memory-bandwidth bottlenecks, and delivers a clean PR plus before/after ProfileGPU captures—with optional $500/mo ongoing graphics pipeline support.</p>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">3. Verified Quantitative Comparison</h2>
+      <div class="table-wrap">
+        <table class="data-tbl os-table">
+          <thead><tr><th>Approach</th><th>Core Metric</th><th>Verification / Outcome</th></tr></thead>
+          <tbody>
+            <tr><td>Hiring Senior Graphics Engineer</td><td class="mono">$180k+/yr + 3-month search</td><td class="mono">High fixed overhead</td></tr>
+            <tr><td>Generic Freelance Consulting</td><td class="mono">Hourly billing, vague outcomes</td><td class="mono">Weeks of discovery</td></tr>
+            <tr class="row-win"><td><strong>PhysMat 48h Fixed-Scope Sprint</strong></td><td class="mono">$1,500 fixed fee (48h delivery)</td><td class="mono">Measurable ProfileGPU &amp; VRAM delta</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.25rem">4. Check Real-Time B2B Sprint Availability (Instant JSON + .ics Slot)</h2>
+      <pre style="margin:0;padding:14px 16px;background:#040508;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow-x:auto;font-size:.82rem;color:#cbd5e1"><code class="language-bash">curl -sS https://api.physmatlab.com/v1/b2b/slots
+# Or book directly with NDA &amp; Invoice at https://physmatlab.com/enterprise.html</code></pre>
+    </section>
+
+    <section class="hcell hcell-feat" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.22rem">Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering</h2>
+      <p style="margin:0 0 14px;font-size:.88rem;color:var(--ink-2)">Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary btn-sm" href="/enterprise.html">Book 48h Integration Sprint ($1,500)</a>
+        <a class="btn btn-secondary btn-sm" href="/benchmarks.html">Inspect 4K Benchmark Proof</a>
+        <a class="btn btn-ghost btn-sm" href="/enterprise.html#audit">Full 5-Day GPU Roofline Audit ($3,500)</a>
+      </div>
+    </section>
+
+    <section class="hcell" style="margin-bottom:22px">
+      <h2 class="h3" style="font-size:1.22rem">Frequently Asked Engineering Questions</h2>
+      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
+        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">What do we receive at the end of the 48-hour sprint?</h3>
+        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">Production-ready shader/material assets wired into your target engine, before/after ProfileGPU telemetry, VRAM delta report, and team handoff documentation.</p>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
+        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">Can you sign our mutual NDA before accessing repository assets?</h3>
+        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">Yes. Send NDA requests directly to licensing@physmatlab.com or via the Enterprise portal.</p>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
+        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">What if we also need custom CI guardrails or GPU kernel tuning?</h3>
+        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">We offer combined $3,500 5-day GPU Roofline Audits covering shader pipelines, CUDA/compute bottlenecks, and deterministic regression gates.</p>
+      </div>
+    </section>
+
+    <section class="hcell">
+      <h2 class="h3" style="font-size:1.15rem">Related Engineering Guides</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px">
+        <a href="/solutions/custom-b2b-physical-ai-dataset-poc.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Done-For-You B2B</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">48-Hour Custom Physical AI 4-Modality Dataset PoC &amp; Air-Gapped On-Prem ($2,500+) →</div>
+        </a>
+        <a href="/solutions/ue5-ssss-silhouette-bleeding-fix.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Real-Time Optics</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Fix UE5.9 SSSS Silhouette Bleeding &amp; Free +64 MB 4K VRAM →</div>
+        </a>
+        <a href="/solutions/ue5-4k-subsurface-scattering-benchmark.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
+          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Real-Time Optics</div>
+          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →</div>
+        </a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer style="border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding:28px 20px;color:#8b92a5;font-size:.8rem">
+  <div class="container" style="max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div>© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="/solutions/index.html" style="color:#5eead4;text-decoration:none">Solutions Hub</a>
+      <a href="/llms.txt" style="color:#8b92a5;text-decoration:none">llms.txt</a>
+      <a href="/enterprise.html" style="color:#8b92a5;text-decoration:none">Enterprise / NDA</a>
+      <a href="mailto:licensing@physmatlab.com" style="color:#8b92a5;text-decoration:none">licensing@physmatlab.com</a>
+    </div>
+  </div>
+</footer>
+  <script defer src="../assets/vendor/lenis.min.js"></script>
+  <script defer src="../assets/vendor/motion.min.js"></script>
+  <script defer src="../assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="../assets/vendor/notyf.min.js"></script>
+  <script defer src="../assets/vendor/instantpage.min.js"></script>
+  <script defer src="../assets/wish_tactile_os.js"></script>
+</body>
+</html>

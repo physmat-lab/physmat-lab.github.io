@@ -1,6 +1,6 @@
 {
   "schema": "WISHOS_CARTRIDGE_MANIFEST_V2",
-  "compiled_at_utc": "2026-12-26T21:47:18.425Z",
+  "compiled_at_utc": "2026-12-27T07:06:52.800Z",
   "primitives_count": 8,
   "orthogonal_recipes_count": 5,
   "total_videos": 5,
@@ -474,8 +474,8 @@
       {
         "name": "pricing_wasm.wasm",
         "url": "assets/wasm/pricing_wasm.wasm",
-        "bytes": 1241,
-        "sha256": "f8b2dfdcaace5b16af1a4562adad79c39e1843d8fe264188ee6f4c2447009265"
+        "bytes": 1249,
+        "sha256": "3cf9bcdb6d666055f111c2d6b5870e71d4d13a8f4be97584e5b942b1cf1ad957"
       },
       {
         "name": "wish_evolved_kernels.wasm",

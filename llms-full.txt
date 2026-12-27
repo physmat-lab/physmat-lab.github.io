@@ -12,6 +12,7 @@
 - [Commercial Pricing & GPU Roofline ROI](https://physmatlab.com/pricing.html) ([Markdown Mirror](https://physmatlab.com/pricing.md)): Complete 11-offer commercial matrix with 14-day all-rail refund.
 - [Enterprise B2B, Hybrid PoC, OEM & On-Prem](https://physmatlab.com/enterprise.html) ([Markdown Mirror](https://physmatlab.com/enterprise.md)): $2,500+ custom 4-modality pipelines, Hybrid Data PoC, OEM/SDK licensing, Air-Gapped deployment & $3,500 GPU roofline audit.
 - [3D Optical Studio](https://physmatlab.com/studio.html) ([Markdown Mirror](https://physmatlab.com/studio.md)): Zero-upload browser WebGL2 + WASM32 5-channel PBR+SSS extractor.
+- [Engineering Solutions Matrix (20 Verified Guides)](https://physmatlab.com/solutions/index.html): UE5/Unity/Blender 0 KB SSS teardowns, 4-modality Physical AI guides, zero-login MCP guardrails & Dual-Rail x402 API docs.
 
 ## PhysMat DevTools Sub-Brand (13 Symmetric MCP Tools & Zero-Browser WASM32)
 - [RatchetGuard MCP & AI Coding Guardrails](https://physmatlab.com/mcp.html) ([Markdown Mirror](https://physmatlab.com/mcp.md)): Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) with 13 deterministic tools.
@@ -2929,3 +2930,2727 @@ https://api.physmatlab.com
 licensing@physmatlab.com
 
 SHA-256 Receipt Audit: https://physmatlab.com/verify.html
+# 48-Hour Done-For-You UE5/Unity Shader Optimization & GPU Roofline Sprint ($1,500) · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/48h-done-for-you-ue5-shader-optimization.html
+> Summary: Skip weeks of shader R&D: fixed-scope 48-hour senior engineering sprint eliminating SSSS VRAM overhead, basepass stalls, and frame-time spikes with reproducible ProfileGPU proofs.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· DONE-FOR-YOU B2B · VERIFIED 2026-12-27
+
+48-Hour Done-For-You UE5 / Unity Shader & GPU Roofline Optimization ($1,500)
+
+Skip weeks of shader R&D: fixed-scope 48-hour senior engineering sprint eliminating SSSS VRAM overhead, basepass stalls, and frame-time spikes with reproducible ProfileGPU proofs.
+
+1. The Production Bottleneck
+
+Game studios, digital-human teams, and real-time visualization agencies often know their 4K character shaders or post-passes are blowing frame budgets, but lack dedicated radiative-optics and GPU roofline specialists on payroll.
+
+2. Deterministic PhysMat Engineering Approach
+
+Our fixed-fee $1,500 48-hour Done-For-You Sprint integrates our 0 KB 4D Analytic SSS pass, diagnoses your top GPU memory-bandwidth bottlenecks, and delivers a clean PR plus before/after ProfileGPU captures—with optional $500/mo ongoing graphics pipeline support.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Core Metric
+
+Verification / Outcome
+
+Hiring Senior Graphics Engineer
+
+$180k+/yr + 3-month search
+
+High fixed overhead
+
+Generic Freelance Consulting
+
+Hourly billing, vague outcomes
+
+Weeks of discovery
+
+PhysMat 48h Fixed-Scope Sprint
+
+$1,500 fixed fee (48h delivery)
+
+Measurable ProfileGPU & VRAM delta
+
+4. Check Real-Time B2B Sprint Availability (Instant JSON + .ics Slot)
+
+curl -sS https://api.physmatlab.com/v1/b2b/slots
+
+# Or book directly with NDA & Invoice at https://physmatlab.com/enterprise.html
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Book 48h Integration Sprint ($1,500)
+
+Inspect 4K Benchmark Proof
+
+Full 5-Day GPU Roofline Audit ($3,500)
+
+Frequently Asked Engineering Questions
+
+What do we receive at the end of the 48-hour sprint?
+
+Production-ready shader/material assets wired into your target engine, before/after ProfileGPU telemetry, VRAM delta report, and team handoff documentation.
+
+Can you sign our mutual NDA before accessing repository assets?
+
+Yes. Send NDA requests directly to licensing@physmatlab.com or via the Enterprise portal.
+
+What if we also need custom CI guardrails or GPU kernel tuning?
+
+We offer combined $3,500 5-day GPU Roofline Audits covering shader pipelines, CUDA/compute bottlenecks, and deterministic regression gates.
+
+Related Engineering Guides
+
+Done-For-You B2B
+
+48-Hour Custom Physical AI 4-Modality Dataset PoC & Air-Gapped On-Prem ($2,500+) →
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# Speed Up Blender Cycles Subsurface Scattering by 1.46x (0 KB LUT) · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/blender-cycles-subsurface-scattering-speedup.html
+> Summary: Verified 1.46x faster Cycles CUDA convergence on the official 256-spp Monster scene with white-furnace energy conservation (<= 1.000) and instant UE5/Unity lookdev parity.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· REAL-TIME OPTICS · VERIFIED 2026-12-27
+
+Accelerate Blender 4.x / 5.2 Cycles Subsurface Scattering by 1.46x with Zero LUTs
+
+Verified 1.46x faster Cycles CUDA convergence on the official 256-spp Monster scene with white-furnace energy conservation (<= 1.000) and instant UE5/Unity lookdev parity.
+
+1. The Production Bottleneck
+
+Random-Walk SSS in Blender Cycles produces heavy variance on thin translucent assets (ears, jade, wax, foliage), forcing artists to crank sample counts up to 512–1024 spp and slowing iterative lookdev.
+
+2. Deterministic PhysMat Engineering Approach
+
+PhysMat ships a native Blender 4.x add-on and Cycles OSL shader implementing our 0 KB closed-form 4D Analytic SSS kernel. On the official Blender Monster benchmark (256 spp Cycles CUDA), it renders 1.46x faster while strictly passing white-furnace energy conservation (<= 1.000) and matching UE5/Unity output.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Footprint
+
+Latency / Speed
+
+Production Tradeoff
+
+Cycles Random-Walk (256 spp)
+
+1.00x baseline
+
+High thin-mesh variance
+
+Offline only
+
+PhysMat Cycles OSL + Add-on
+
+1.46x faster
+
+Low variance, energy <= 1.000
+
+1:1 parity with UE5 & Unity
+
+4. Blender 4.x One-Click Add-On Preset Verification
+
+# Install physmat_4d_sss_blender_addon.zip via Edit -> Preferences -> Add-ons
+
+# Apply any of the 12 physical presets (Human Skin, Jade, Marble, Wax, Foliage)
+
+# Export exact JSON optical parameters directly to UE5.9, Unity, or WebGL2
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+5-Min Blender Quickstart
+
+Buy 5-Engine Pack ($199 · Instant ZIP)
+
+Studio Pipeline Integration ($1,500)
+
+Frequently Asked Engineering Questions
+
+Does the Blender package preserve white-furnace energy conservation?
+
+Yes. All 12 presets are verified <= 1.000 under white-furnace testing with zero energy gain.
+
+Can I export parameters from Blender to Unreal Engine?
+
+Yes. The exact same physical optical parameters map 1:1 to our UE5.9 .uassets, Unity shaders, and Vulkan/WebGL2 kernels.
+
+Is it available on Fab.com as well?
+
+Yes, available on Fab.com and via instant direct R2 download at physmatlab.com.
+
+Related Engineering Guides
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+Real-Time Optics
+
+Unity URP & HDRP 0 KB LUT Subsurface Scattering Shader →
+
+Physical AI Data
+
+4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) →
+
+Physical AI Data
+
+Fixing LWIR Thermal & Polarization Sim-to-Real Conservation Drift →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# BTC-Anchored Orderflow & Toxic Flow Shield API (SHA-256 Blind-Committed) · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/btc-anchored-orderflow-toxic-shield-api.html
+> Summary: Separating toxic informed orderflow from passive flow with a public SHA-256 blind-committed track record, 20 free wallet trial calls, and zero-dep bot starter.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· QUANT & AGENT APIS · VERIFIED 2026-12-27
+
+Real-Time BTC-Anchored Toxic Flow Shield for Perp DEX Market Makers
+
+Separating toxic informed orderflow from passive flow with a public SHA-256 blind-committed track record, 20 free wallet trial calls, and zero-dep bot starter.
+
+1. The Production Bottleneck
+
+Passive 0-bp Post-Only market makers on modern perpetual DEXs bleed edge whenever sudden cross-venue BTC momentum triggers toxic adverse selection against stale resting quotes.
+
+2. Deterministic PhysMat Engineering Approach
+
+PhysMat's QED Orderflow Shield publishes real-time regime toxicity telemetry backed by a publicly auditable SHA-256 blind-committed track record—every signal hash is committed before the outcome window closes. Test with 20 free real-time calls per active wallet.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Footprint
+
+Latency / Speed
+
+Production Tradeoff
+
+Unverified Signal Feeds
+
+Backtest-only claims
+
+No pre-commitment
+
+Black-box lag
+
+PhysMat QED Orderflow Shield
+
+Live SHA-256 blind-committed
+
+20 free trial calls
+
+Dual-Rail Card / x402 Base USDC
+
+4. Fetch Live Public Track Record & Quickstart Bot
+
+# 1. Inspect public SHA-256 blind-committed performance
+
+curl -sS https://api.physmatlab.com/qed/v1/proof/public
+
+# 2. Clone zero-dep starter (20 free live calls per active wallet)
+
+git clone https://github.com/physmat-lab/qed-trading-bot-quickstart
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+View Live QED Telemetry
+
+Pro Unlimited Access ($39/mo)
+
+Custom Maker Shield Calibration ($1,500)
+
+Frequently Asked Engineering Questions
+
+How can I verify the track record is not cherry-picked?
+
+Every prediction payload is SHA-256 committed ahead of the settlement window and publicly verifiable via /qed/v1/proof/public.
+
+How do I unlock the 20 free real-time calls?
+
+Pass your active EVM wallet address via the quickstart script—no signup form or credit card needed.
+
+Does this service custody user funds?
+
+Never. QED is a strictly read-only telemetry and risk-shield signal API; your execution keys stay 100% on your own infrastructure.
+
+Related Engineering Guides
+
+Quant & Agent APIs
+
+HTTP 402 + Base USDC (x402) + Card Dual-Rail Monetization for AI Agents →
+
+Quant & Agent APIs
+
+Polymarket vs Deribit Implied Probability & Mispricing Scanner (MCP) →
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# Compress CI Tracebacks by 90% for AI Coding Agents (Token Saver MCP) · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/compress-ci-tracebacks-90-percent-mcp.html
+> Summary: Strip noisy 8,000-token build logs and repetitive stack frames down to the exact root-cause lines before they poison your LLM context window.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· AI DEVTOOLS & MCP · VERIFIED 2026-12-27
+
+Cut Coding Agent Context Bloat by 90% with Deterministic Traceback Compression
+
+Strip noisy 8,000-token build logs and repetitive stack frames down to the exact root-cause lines before they poison your LLM context window.
+
+1. The Production Bottleneck
+
+Dumping raw Jest, pytest, Cargo, or Webpack tracebacks directly into Claude Code or Cursor burns thousands of context tokens per loop, degrades reasoning quality, and drives up API bills.
+
+2. Deterministic PhysMat Engineering Approach
+
+Our deterministic traceback compressor runs in edge WASM32 to deduplicate repetitive stack frames, preserve exact file:line pointers and root exceptions, and shrink CI error logs by up to 90% with zero information loss.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Footprint
+
+Latency / Speed
+
+Production Tradeoff
+
+Raw CI Build Log
+
+6,000 - 15,000 tokens
+
+Pollutes agent attention
+
+High API cost
+
+PhysMat Traceback Compressor
+
+400 - 1,200 tokens (-90%)
+
+Exact root-cause lines intact
+
+Zero-login MCP + Pro
+
+4. Invoke Traceback Compression via Streamable HTTP MCP
+
+"jsonrpc": "2.0",
+
+"id": 1,
+
+"method": "tools/call",
+
+"params": {
+
+"name": "compress_traceback",
+
+"arguments": { "raw_log": "Traceback (most recent call last): ..." }
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Try Free on MCP Gateway
+
+Upgrade Unlimited Pro ($39/mo)
+
+Team Agent Efficiency Sprint ($1,500)
+
+Frequently Asked Engineering Questions
+
+Does compression use an LLM that might hallucinate line numbers?
+
+Never. It is 100% deterministic WASM32 string parsing—file paths and line numbers are preserved verbatim.
+
+Which languages and test runners are supported?
+
+Python/pytest, Node/Vitest/Jest, Rust/Cargo, Go, and C++/GCC/Clang compiler diagnostics.
+
+How quickly does it pay for itself?
+
+Active agentic coding teams typically recover the $39/mo Pro fee within 48 hours of saved LLM input tokens.
+
+Related Engineering Guides
+
+AI DevTools & MCP
+
+Zero-Login Streamable HTTP MCP Server for Claude Code, Cursor & Windsurf →
+
+AI DevTools & MCP
+
+Stop AI Coding Agents from Silently Weakening Unit Tests (RatchetGuard) →
+
+AI DevTools & MCP
+
+Zero-Browser WASM32 vs Headless Playwright: Sub-10ms SEO & Contact Intel →
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# 48-Hour Custom Physical AI 4-Modality Dataset PoC & Air-Gapped On-Prem ($2,500+) · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/custom-b2b-physical-ai-dataset-poc.html
+> Summary: Commission custom conservation-verified RGB + 8-14 um Planck LWIR + Chemical + Stokes Polarization synthetic datasets tailored to your scenes, sensors, and NDA requirements.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· DONE-FOR-YOU B2B · VERIFIED 2026-12-27
+
+48-Hour Custom 4-Modality Physical Sensor Dataset PoC for Robotics & World Models
+
+Commission custom conservation-verified RGB + 8-14 um Planck LWIR + Chemical + Stokes Polarization synthetic datasets tailored to your scenes, sensors, and NDA requirements.
+
+1. The Production Bottleneck
+
+Robotics, industrial inspection, and autonomous systems teams spend months trying to capture synchronized thermal, polarization, and RGB ground truth in the field—only to end up with uncalibrated frames and missing edge cases.
+
+2. Deterministic PhysMat Engineering Approach
+
+Start with a fixed-scope $2,500 48-hour Hybrid Data PoC tailored to your target materials, temperatures, camera intrinsics, and edge-case scenarios. Every pixel ships conservation-verified (0 violations) in Parquet + multi-channel EXR/PNG, with full OEM and Air-Gapped On-Prem licensing available.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Core Metric
+
+Verification / Outcome
+
+Field Capture Campaign
+
+$50k - $200k + months
+
+Hard to label & sync modalities
+
+PhysMat 48h Hybrid Data PoC
+
+$2,500 fixed starting scope
+
+4 synchronized modalities · 0 conservation errors
+
+Enterprise Air-Gapped On-Prem
+
+Custom annual / OEM license
+
+Runs inside your VPC / secure cluster
+
+4. 48-Hour B2B Hybrid Data PoC Deliverables
+
+1. Custom scene & sensor calibration (FOV, NETD thermal noise, Stokes DoFP response)
+
+2. Pixel-registered 4-modality frames (RGB + 8-14um LWIR + Chemical + Stokes)
+
+3. Automated physdata-lint conservation audit report (0 violations guarantee)
+
+4. Commercial training license + optional Air-Gapped generator deployment
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Request 48h Custom Data PoC ($2,500+)
+
+Download Free 50K Open Sample First
+
+Email Licensing Desk (NDA)
+
+Frequently Asked Engineering Questions
+
+Can we validate data quality before paying for a custom pack?
+
+Yes. Download the free 50K open calibration dataset and 96 synchronized 4-modality frames first, and run physdata-lint locally.
+
+Do we own commercial training rights to our custom PoC data?
+
+Yes. All paid B2B dataset deliveries include full commercial model-training rights under clean IP warranty.
+
+What invoice and payment rails are supported?
+
+Wire/ACH invoice, Creem corporate card, and Base USDC institutional settlement.
+
+Related Engineering Guides
+
+Done-For-You B2B
+
+48-Hour Done-For-You UE5/Unity Shader Optimization & GPU Roofline Sprint ($1,500) →
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# Engineering Solutions Matrix (20 Verified Guides) · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/index.html
+> Summary: 20 silicon-verified engineering guides for UE5/Unity/Blender 0 KB 4D SSS, conservation-verified 4-modality Physical AI datasets, zero-login WASM32 MCP guardrails, and Dual-Rail x402 APIs.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+PHYSMAT LAB · PRODUCTION SOLUTIONS DIRECTORY · 20 GUIDES
+
+Silicon-Verified Engineering Solutions Matrix
+
+Actionable teardown guides, reproducible 4K ProfileGPU benchmarks, copyable integration snippets, and fixed-scope 48-hour Done-For-You engineering tracks.
+
+Real-Time Optics & 0 KB 4D Analytic SSS
+
+UE5.9, Unity URP/HDRP, Blender Cycles, Vulkan GLSL, WebGL2 & Mobile/VR
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM
+
+Eliminate Unreal Engine 5.9 Screen-Space Subsurface Scattering halos, pore washout, and +64 MB 4K render-target overhead using a 0 KB LUT closed-form 4D Analytic SSS node (55.9 FPS @ 4K).
+
+Read Engineering Guide →
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic
+
+Reproducible 3840x2160 ProfileGPU comparison across UE5 Default Lit, Official SSSS (+64 MB RT), 64-spp Random-Walk, and PhysMat 0 KB 4D Analytic SSS.
+
+Read Engineering Guide →
+
+Unity URP & HDRP 0 KB LUT Subsurface Scattering Shader
+
+Bring physically grounded 4D Analytic Subsurface Scattering to Unity URP and HDRP with zero LUT texture binds, zero extra fullscreen diffusion pass, and consistent cross-engine lookdev.
+
+Read Engineering Guide →
+
+Speed Up Blender Cycles Subsurface Scattering by 1.46x (0 KB LUT)
+
+Verified 1.46x faster Cycles CUDA convergence on the official 256-spp Monster scene with white-furnace energy conservation (<= 1.000) and instant UE5/Unity lookdev parity.
+
+Read Engineering Guide →
+
+Vulkan GLSL & WebGL2 Closed-Form 4D Subsurface Scattering
+
+Run physically grounded subsurface scattering in custom Vulkan engines and browser WebGL2 configurators with 0 KB LUT downloads and pure ALU fragment execution.
+
+Read Engineering Guide →
+
+9.39x Equal-RMSE Subsurface Scattering Speedup vs PBRT-v4
+
+Quantitative path-tracing validation against 1024-spp PBRT-v4 volumetric random-walk ground truth: 9.39x equal-RMSE speedup and +2.16 dB PSNR at equal 2spp.
+
+Read Engineering Guide →
+
+Mobile & VR Zero-VRAM Skin Shading (0 KB LUT · 0 Extra RT)
+
+Save +64 MB of bandwidth-heavy render targets on Quest, Apple Vision Pro, and mobile GPUs with single-pass 0 KB LUT 4D Analytic SSS.
+
+Read Engineering Guide →
+
+Physically Plausible Jade, Wax, Marble & Foliage Shaders for UE5 & Blender
+
+Move beyond skin-only subsurface hacks with 12 energy-conserving optical presets covering jade, marble, candle wax, milk, snow, and botanical foliage across 5 engines.
+
+Read Engineering Guide →
+
+Physical AI & 4-Modality Synthetic Sensor Data
+
+Visible RGB + 8-14 um Planck LWIR + Beer-Lambert Chemical + Fresnel Stokes
+
+4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes)
+
+Pixel-registered Visible RGB, 8-14 um Planck LWIR Thermal, Beer-Lambert Chemical Absorption, and Fresnel Stokes Polarization—0 conservation violations across 6.29M pixels.
+
+Read Engineering Guide →
+
+Fixing LWIR Thermal & Polarization Sim-to-Real Conservation Drift
+
+Why pseudo-color infrared maps break robotics perception models—and how coupled Planck 8-14 um LWIR + Fresnel Stokes passivity constraints close the sim-to-real gap.
+
+Read Engineering Guide →
+
+Validate Physical AI Datasets in 2 KB WebAssembly (physdata-lint MIT)
+
+Zero-import, MIT-licensed 2 KB WebAssembly kernel that catches unphysical albedo, Stokes passivity violations, and thermal radiance drift inside browsers, Node, Python, or CI.
+
+Read Engineering Guide →
+
+Zero-Login MCP & Deterministic AI DevTools
+
+16 Sub-10KB WASM32 tools, CI test-weakening ratchets & 90% traceback compression
+
+Zero-Login Streamable HTTP MCP Server for Claude Code, Cursor & Windsurf
+
+Connect Claude Code, Cursor, or Windsurf in 10 seconds with zero OAuth dance, zero API key signup for free single calls, and seamless Card ($39/mo) or x402 Base USDC scaling.
+
+Read Engineering Guide →
+
+Stop AI Coding Agents from Silently Weakening Unit Tests (RatchetGuard)
+
+Catch pytest.mark.skip, widened float tolerances, deleted assertions, and hardcoded test mocks deterministically with RatchetGuard CI & MCP.
+
+Read Engineering Guide →
+
+Compress CI Tracebacks by 90% for AI Coding Agents (Token Saver MCP)
+
+Strip noisy 8,000-token build logs and repetitive stack frames down to the exact root-cause lines before they poison your LLM context window.
+
+Read Engineering Guide →
+
+Zero-Browser WASM32 vs Headless Playwright: Sub-10ms SEO & Contact Intel
+
+Replace 400 MB headless Chrome containers with stripped <10 KB WebAssembly parsers for Technical SEO/GEO 0-100 audits, JSON-LD extraction, and clean LLM Markdown.
+
+Read Engineering Guide →
+
+Quant Telemetry & Dual-Rail x402 Agent APIs
+
+HTTP 402 Base USDC + Card checkout, SHA-256 orderflow proof & Polymarket x Deribit
+
+HTTP 402 + Base USDC (x402) + Card Dual-Rail Monetization for AI Agents
+
+How PhysMat's live Cloudflare Worker gateway handles autonomous AI agents via $0.05 Base USDC x402 micropayments while automatically routing browser visitors to free trials and $39/mo Pro.
+
+Read Engineering Guide →
+
+BTC-Anchored Orderflow & Toxic Flow Shield API (SHA-256 Blind-Committed)
+
+Separating toxic informed orderflow from passive flow with a public SHA-256 blind-committed track record, 20 free wallet trial calls, and zero-dep bot starter.
+
+Read Engineering Guide →
+
+Polymarket vs Deribit Implied Probability & Mispricing Scanner (MCP)
+
+Compare prediction-market binary odds on Polymarket directly against risk-neutral implied probabilities extracted from Deribit BTC/ETH options volatility surfaces.
+
+Read Engineering Guide →
+
+48-Hour Done-For-You B2B Integration Sprints
+
+Fixed-scope $1,500 UE5/CI sprints & $2,500+ custom Physical AI datasets
+
+48-Hour Done-For-You UE5/Unity Shader Optimization & GPU Roofline Sprint ($1,500)
+
+Skip weeks of shader R&D: fixed-scope 48-hour senior engineering sprint eliminating SSSS VRAM overhead, basepass stalls, and frame-time spikes with reproducible ProfileGPU proofs.
+
+Read Engineering Guide →
+
+48-Hour Custom Physical AI 4-Modality Dataset PoC & Air-Gapped On-Prem ($2,500+)
+
+Commission custom conservation-verified RGB + 8-14 um Planck LWIR + Chemical + Stokes Polarization synthetic datasets tailored to your scenes, sensors, and NDA requirements.
+
+Read Engineering Guide →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# Physically Plausible Jade, Wax, Marble & Foliage Shaders for UE5 & Blender · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/jade-wax-foliage-translucent-shaders-ue5.html
+> Summary: Move beyond skin-only subsurface hacks with 12 energy-conserving optical presets covering jade, marble, candle wax, milk, snow, and botanical foliage across 5 engines.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· REAL-TIME OPTICS · VERIFIED 2026-12-27
+
+12 Optical Presets: Jade, Marble, Wax, Skin & Foliage in 0 KB Analytic SSS
+
+Move beyond skin-only subsurface hacks with 12 energy-conserving optical presets covering jade, marble, candle wax, milk, snow, and botanical foliage across 5 engines.
+
+1. The Production Bottleneck
+
+Most built-in game engine SSS profiles are hardcoded for human skin diffusion radii and break down visually on high-albedo jade, marble statues, candle wax, or thin backlit botanical leaves.
+
+2. Deterministic PhysMat Engineering Approach
+
+PhysMat 4D Analytic SSS parameterizes optical scattering continuously in 4D physical space—shipping 12 verified presets (Human Skin, Imperial Jade, Carrara Marble, Beeswax, Milk, Snow, Botanical Leaf, Quartz, Porcelain, Amber, Soap, Coral) that remain energy-conserving across UE5, Unity, Blender, Vulkan, and WebGL2.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Footprint
+
+Latency / Speed
+
+Production Tradeoff
+
+Skin-Only SSSS Profiles
+
+Fixed 3-channel profile
+
+Over-glows on jade/marble
+
+Screen-space halos
+
+PhysMat 12 Optical Presets
+
+Continuous 4D optical params
+
+White-furnace <= 1.000
+
+Identical across 5 engines
+
+4. Portable Cross-Engine Preset Schema
+
+"preset": "imperial_jade",
+
+"mean_free_path_mm": [4.2, 11.8, 5.1],
+
+"anisotropy_g": 0.72,
+
+"ior": 1.66,
+
+"white_furnace_energy": 0.994
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Interactive Preset Studio ($0)
+
+Get All 12 Presets + 5 Engines ($199)
+
+Custom Material Calibration ($1,500)
+
+Frequently Asked Engineering Questions
+
+How many presets are included out of the box?
+
+12 physically calibrated presets plus 18 full 4K reference render plates.
+
+Can we author custom materials for our jewelry or e-commerce brand?
+
+Yes. Adjust parameters live in the WebGL2 Studio or commission custom spectrophotometric calibration via our Enterprise desk.
+
+Are there per-seat royalties on shipped games or films?
+
+Zero royalties. $199 perpetual covers up to 5 seats with full commercial rights.
+
+Related Engineering Guides
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+Real-Time Optics
+
+Unity URP & HDRP 0 KB LUT Subsurface Scattering Shader →
+
+Physical AI Data
+
+4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) →
+
+Physical AI Data
+
+Fixing LWIR Thermal & Polarization Sim-to-Real Conservation Drift →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# Fixing LWIR Thermal & Polarization Sim-to-Real Conservation Drift · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/lwir-thermal-polarization-sim-to-real-drift.html
+> Summary: Why pseudo-color infrared maps break robotics perception models—and how coupled Planck 8-14 um LWIR + Fresnel Stokes passivity constraints close the sim-to-real gap.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· PHYSICAL AI DATA · VERIFIED 2026-12-27
+
+Eliminating LWIR Thermal & Stokes Polarization Sim-to-Real Drift in Embodied AI
+
+Why pseudo-color infrared maps break robotics perception models—and how coupled Planck 8-14 um LWIR + Fresnel Stokes passivity constraints close the sim-to-real gap.
+
+1. The Production Bottleneck
+
+Embodied AI and autonomous perception models trained on fake 'colormap' thermal frames fail immediately outdoors when sky reflection, material emissivity, and viewing-angle Fresnel polarization interact.
+
+2. Deterministic PhysMat Engineering Approach
+
+PhysMat enforces coupled thermodynamic and electromagnetic conservation laws at generation time: Kirchhoff emissivity consistency, Planck 8-14 um radiance bounds, and passive Mueller/Stokes inequalities (S0 >= sqrt(S1^2 + S2^2 + S3^2)) verified per pixel.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Core Metric
+
+Verification / Outcome
+
+Planck 8-14 um LWIR
+
+Coupled T + emissivity
+
+0.00% unphysical radiance
+
+Fresnel Stokes Polarization
+
+S0 >= sqrt(S1^2+S2^2+S3^2)
+
+0.00% passivity violations
+
+Beer-Lambert Chemical
+
+Monotonic optical depth
+
+0.00% negative transmission
+
+4. Per-Pixel Physical Conservation Gate
+
+Gate 1 (Energy):    0.0 <= R_total <= 1.000
+
+Gate 2 (Stokes):    sqrt(S1^2 + S2^2 + S3^2) <= S0 + 1e-6
+
+Gate 3 (Planck):    L_lwir(T, eps) matches 8-14 um integrated blackbody bounds
+
+Audit Result:       6,291,456 pixels scanned -> 0 violations (100.00% PASS)
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Test Conservation Linter Live
+
+Inspect Conservation Leaderboard
+
+Order Custom 4-Modality PoC ($2,500+)
+
+Frequently Asked Engineering Questions
+
+Why do robotics teams need polarization alongside thermal?
+
+Polarization cleanly separates specular water, glass, and wet asphalt glare where RGB and standard LiDAR produce false obstacles.
+
+Can you match our specific camera sensor noise and lens FOV?
+
+Yes. Custom B2B packs calibrate directly to your target LWIR/RGB/DoFP polarization sensor intrinsics and NETD noise profile.
+
+Is on-prem air-gapped generation available?
+
+Yes, available for defense, industrial inspection, and automotive OEMs under NDA.
+
+Related Engineering Guides
+
+Physical AI Data
+
+4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) →
+
+Physical AI Data
+
+Validate Physical AI Datasets in 2 KB WebAssembly (physdata-lint MIT) →
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# Mobile & VR Zero-VRAM Skin Shading (0 KB LUT · 0 Extra RT) · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/mobile-vr-zero-vram-skin-shading.html
+> Summary: Save +64 MB of bandwidth-heavy render targets on Quest, Apple Vision Pro, and mobile GPUs with single-pass 0 KB LUT 4D Analytic SSS.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· REAL-TIME OPTICS · VERIFIED 2026-12-27
+
+Mobile & VR Zero-VRAM Skin Shading Without Screen-Space Diffusion Overhead
+
+Save +64 MB of bandwidth-heavy render targets on Quest, Apple Vision Pro, and mobile GPUs with single-pass 0 KB LUT 4D Analytic SSS.
+
+1. The Production Bottleneck
+
+Tile-based mobile and standalone XR GPUs suffer severe memory-bandwidth penalties when resolving full-resolution G-buffers for multi-pass screen-space subsurface blurring, often forcing studios to drop skin SSS altogether.
+
+2. Deterministic PhysMat Engineering Approach
+
+Because PhysMat 4D Analytic SSS executes strictly inside fragment ALU registers with 0 KB LUT fetches and zero secondary render targets, characters keep realistic backlit ears and natural skin warmth at native mobile/VR frame budgets.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Footprint
+
+Latency / Speed
+
+Production Tradeoff
+
+Screen-Space SSSS
+
++64 MB RT @ 4K
+
+Breaks tile residency
+
+Heavy thermal throttling
+
+Pre-Integrated Skin LUT
+
+64 KB - 512 KB
+
+Extra texture fetch
+
+Fixed curvature baking
+
+PhysMat 4D Analytic SSS
+
+0 KB / 0 extra RT
+
+100% tile-resident ALU
+
+Dynamic backlit response
+
+4. Tile-Friendly Single-Pass Fragment Flow
+
+// No G-buffer resolve · No post-process pass · Zero external LUT sampler
+
+// Ideal for Quest / VisionOS / iOS / Android UE5 & Unity URP character pipelines
+
+half3 skinDiffuse = PhysMat4D_HalfPrecision(NdotL, thickness, albedo, scatterRadius);
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Preview in 1K WebGL2 Studio
+
+Buy 5-Engine Pack ($199)
+
+48h Mobile/VR Shader Optimization ($1,500)
+
+Frequently Asked Engineering Questions
+
+Why is zero extra RT critical for standalone VR?
+
+Every fullscreen post-process pass flushes on-chip tile memory to DRAM and doubles memory bandwidth consumption per eye.
+
+Does it require special mesh baking?
+
+No curvature or thickness LUT baking is mandatory; dynamic vertex/procedural thickness works out of the box.
+
+Which engines are supported for XR?
+
+UE5, Unity URP/HDRP, Vulkan GLSL, and WebGL2.
+
+Related Engineering Guides
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+Real-Time Optics
+
+Unity URP & HDRP 0 KB LUT Subsurface Scattering Shader →
+
+Physical AI Data
+
+4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) →
+
+Physical AI Data
+
+Fixing LWIR Thermal & Polarization Sim-to-Real Conservation Drift →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# 9.39x Equal-RMSE Subsurface Scattering Speedup vs PBRT-v4 · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/pbrt-v4-subsurface-random-walk-acceleration.html
+> Summary: Quantitative path-tracing validation against 1024-spp PBRT-v4 volumetric random-walk ground truth: 9.39x equal-RMSE speedup and +2.16 dB PSNR at equal 2spp.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· REAL-TIME OPTICS · VERIFIED 2026-12-27
+
+Achieving 9.39x Equal-RMSE Subsurface Scattering Speedup Against PBRT-v4
+
+Quantitative path-tracing validation against 1024-spp PBRT-v4 volumetric random-walk ground truth: 9.39x equal-RMSE speedup and +2.16 dB PSNR at equal 2spp.
+
+1. The Production Bottleneck
+
+Monte Carlo volumetric random-walk subsurface scattering in unbiased path tracers like PBRT-v4 requires hundreds of internal scatter bounces per path, dominating render time on high-albedo translucent geometry.
+
+2. Deterministic PhysMat Engineering Approach
+
+Evaluating PhysMat's closed-form 4D analytical surface transport removes costly internal random-walk bounce chains while preserving multi-scatter energy distribution—achieving 9.39x faster convergence to equal RMSE and +2.16 dB PSNR gain at equal 2spp against 1024-spp PBRT-v4 reference renders.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Footprint
+
+Latency / Speed
+
+Production Tradeoff
+
+PBRT-v4 Random-Walk (Equal 2spp)
+
+1.00x speed
+
+Baseline PSNR
+
+High firefly noise
+
+PhysMat 4D Analytic (Equal 2spp)
+
+9.39x equal-RMSE speedup
+
++2.16 dB PSNR
+
+Clean thin-edge transport
+
+4. Verified Path-Tracing Validation Metrics
+
+Reference Ground Truth: PBRT-v4 Volumetric Random-Walk @ 1024 spp
+
+Equal-RMSE Speedup: 9.39x
+
+Equal-2spp Quality Gain: +2.16 dB PSNR
+
+White-Furnace Conservation: <= 1.000 across all 12 optical presets
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Read Technical Whitepaper
+
+Download Free 50K Calibration Grid
+
+Custom Research & OEM License
+
+Frequently Asked Engineering Questions
+
+Can researchers inspect the 50K calibration grid for free?
+
+Yes. Our 50,000-row 4D SSS calibration dataset is published free under CC-BY-NC-4.0 on GitHub Releases.
+
+Does equal-RMSE hold on thin geometric features?
+
+Yes, especially on high-curvature backlit regions where screen-space approximations fail.
+
+How do we obtain commercial rights for our offline renderer?
+
+Purchase the Studio Pack or request an OEM/SDK agreement at licensing@physmatlab.com.
+
+Related Engineering Guides
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+Real-Time Optics
+
+Unity URP & HDRP 0 KB LUT Subsurface Scattering Shader →
+
+Physical AI Data
+
+4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) →
+
+Physical AI Data
+
+Fixing LWIR Thermal & Polarization Sim-to-Real Conservation Drift →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# Validate Physical AI Datasets in 2 KB WebAssembly (physdata-lint MIT) · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/physdata-lint-wasm32-dataset-validator.html
+> Summary: Zero-import, MIT-licensed 2 KB WebAssembly kernel that catches unphysical albedo, Stokes passivity violations, and thermal radiance drift inside browsers, Node, Python, or CI.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· PHYSICAL AI DATA · VERIFIED 2026-12-27
+
+Audit Physical AI Sensor Datasets in Milliseconds with physdata-lint (2 KB WASM32)
+
+Zero-import, MIT-licensed 2 KB WebAssembly kernel that catches unphysical albedo, Stokes passivity violations, and thermal radiance drift inside browsers, Node, Python, or CI.
+
+1. The Production Bottleneck
+
+Corrupted synthetic datasets silently poison multi-million-dollar foundation model training runs because standard image loaders only check file dimensions—never physical conservation laws.
+
+2. Deterministic PhysMat Engineering Approach
+
+physdata-lint packs deterministic radiative-conservation checks into a stripped 2 KB zero-import WASM32 binary. Run it in CI pipelines, browser previews, or via our zero-login MCP endpoint before training starts.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Footprint
+
+Latency / Speed
+
+Production Tradeoff
+
+Python NumPy Ad-Hoc Script
+
+50+ MB container
+
+Inconsistent across teams
+
+Hard to embed in web QA
+
+physdata-lint (MIT WASM32)
+
+2 KB zero-import binary
+
+Sub-millisecond deterministic
+
+Runs in Browser, Node, CI & MCP
+
+4. Call physdata-lint via Zero-Login MCP or Local WASM
+
+curl -sS -X POST https://api.physmatlab.com/mcp \
+
+-H "Content-Type: application/json" \
+
+-d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"physdata_lint","arguments":{"albedo":0.82,"s0":1.0,"s1":0.4,"s2":0.2,"s3":0.0}}}'
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Try physdata-lint Live ($0)
+
+Explore 16-Tool Zero-Login MCP
+
+Enterprise Dataset QA & Custom Data
+
+Frequently Asked Engineering Questions
+
+What license is physdata-lint released under?
+
+MIT Open Source—free to integrate into commercial CI/CD and research pipelines.
+
+Does it upload our proprietary images to any cloud server?
+
+No. The 2 KB WASM32 binary executes 100% locally in-memory with zero network calls.
+
+Can AI coding agents invoke it automatically?
+
+Yes, via our Streamable HTTP MCP gateway at https://api.physmatlab.com/mcp.
+
+Related Engineering Guides
+
+Physical AI Data
+
+4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) →
+
+Physical AI Data
+
+Fixing LWIR Thermal & Polarization Sim-to-Real Conservation Drift →
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# 4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/physical-ai-4-modality-synthetic-sensor-data.html
+> Summary: Pixel-registered Visible RGB, 8-14 um Planck LWIR Thermal, Beer-Lambert Chemical Absorption, and Fresnel Stokes Polarization—0 conservation violations across 6.29M pixels.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· PHYSICAL AI DATA · VERIFIED 2026-12-27
+
+Conservation-Verified 4-Modality Physical Sensor Data for Robotics & World Models
+
+Pixel-registered Visible RGB, 8-14 um Planck LWIR Thermal, Beer-Lambert Chemical Absorption, and Fresnel Stokes Polarization—0 conservation violations across 6.29M pixels.
+
+1. The Production Bottleneck
+
+Synthetic training sets stitched together from independent RGB renderers and pseudo-color thermal filters suffer from physical inconsistency: thermal radiance disagrees with Planck's law, polarization violates Stokes passivity, and channels drift out of pixel alignment.
+
+2. Deterministic PhysMat Engineering Approach
+
+PhysMat generates all four physical sensor modalities simultaneously from one unified radiative transport solver: Visible RGB + 8-14 um Planck LWIR + Beer-Lambert Chemical + Fresnel Stokes Polarization, verified with 0 conservation violations across 6.29M pixels. Download our free 50K / 96-frame open calibration dataset or order a custom 48h B2B PoC.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Footprint
+
+Latency / Speed
+
+Production Tradeoff
+
+Pseudo-Color RGB-to-IR
+
+Fails Planck law
+
+No Stokes bounds
+
+High sim-to-real gap
+
+Multi-Pass Stitched Sim
+
+Sub-pixel drift
+
+Uncoupled emissivities
+
+Slow manual QA
+
+PhysMat 4-Modality Engine
+
+0 violations / 6.29M px
+
+Exact Planck + Stokes + Beer-Lambert
+
+Pixel-registered Parquet + PNG
+
+4. Load Open 50K Calibration Parquet + Run Conservation Linter
+
+import pyarrow.parquet as pq
+
+# Open CC-BY-NC-4.0 dataset: github.com/physmat-lab/physmat-4modality-50k-dataset
+
+table = pq.read_table('physmat_4d_sss_50k.parquet')
+
+print('Rows:', table.num_rows, '| Columns:', table.column_names)
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Download Free 50K Open Dataset
+
+Run physdata-lint in Browser ($0)
+
+Commission $2,500+ Custom B2B Pack
+
+Frequently Asked Engineering Questions
+
+What is included in the free open dataset?
+
+24 scenes (96 pixel-registered 4-modality frames) plus a 50,000-row 4D optical calibration Parquet grid with 0 conservation violations across 6.29M pixels.
+
+How fast can you deliver a custom robotics or autonomous driving dataset?
+
+We deliver a custom Hybrid Data PoC pack in 48 hours starting at $2,500, with full commercial / NDA / Air-Gapped on-prem options.
+
+Can our team audit physical conservation independently?
+
+Yes. Our MIT-licensed 2 KB WebAssembly linter (physdata-lint) verifies every frame locally.
+
+Related Engineering Guides
+
+Physical AI Data
+
+Fixing LWIR Thermal & Polarization Sim-to-Real Conservation Drift →
+
+Physical AI Data
+
+Validate Physical AI Datasets in 2 KB WebAssembly (physdata-lint MIT) →
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# Polymarket vs Deribit Implied Probability & Mispricing Scanner (MCP) · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/polymarket-deribit-implied-probability-mcp.html
+> Summary: Compare prediction-market binary odds on Polymarket directly against risk-neutral implied probabilities extracted from Deribit BTC/ETH options volatility surfaces.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· QUANT & AGENT APIS · VERIFIED 2026-12-27
+
+Scan Polymarket vs Deribit Options Implied Probability Divergences via MCP
+
+Compare prediction-market binary odds on Polymarket directly against risk-neutral implied probabilities extracted from Deribit BTC/ETH options volatility surfaces.
+
+1. The Production Bottleneck
+
+Prediction markets like Polymarket frequently lag institutional crypto options markets on Deribit during volatility spikes, creating measurable probability mispricings that manual traders spot too late.
+
+2. Deterministic PhysMat Engineering Approach
+
+PhysMat's stripped WASM32 probability kernel and Apify/MCP scanner computes clean option-implied touch/expiry probabilities from live Deribit IV surfaces and surfaces ranked mispricings against active Polymarket price contracts.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Footprint
+
+Latency / Speed
+
+Production Tradeoff
+
+Manual Spreadsheet Comparison
+
+Stale IV inputs
+
+Slow across strikes
+
+No agent automation
+
+PhysMat Polymarket x Deribit MCP
+
+Real-time IV surface extraction
+
+Stripped WASM32 math
+
+Direct MCP & Apify Actor
+
+4. Workflow Architecture (Zero-Browser · Deterministic Math)
+
+Deribit Live Options Chain -> Implied Volatility Surface -> Risk-Neutral P(S_T > K)
+
+Polymarket CLOB Midpoint   -> Binary Implied Odds       -> Edge Basis Points
+
+Output: Ranked Cross-Market Divergence JSON ready for Quant Bots & MCP Agents
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Explore MCP & Apify Actors
+
+Pro Quant & DevTools Access ($39/mo)
+
+Custom Cross-Venue Scanner ($1,500)
+
+Frequently Asked Engineering Questions
+
+Does it execute trades automatically?
+
+No. It is a pure read-only quantitative pricing and mispricing discovery tool.
+
+Can AI agents query it directly?
+
+Yes—available both as an MCP tool and as a hosted Apify Store Actor.
+
+Does it handle both BTC and ETH expiry ladders?
+
+Yes, mapping active Polymarket strike markets against matching Deribit expiries.
+
+Related Engineering Guides
+
+Quant & Agent APIs
+
+HTTP 402 + Base USDC (x402) + Card Dual-Rail Monetization for AI Agents →
+
+Quant & Agent APIs
+
+BTC-Anchored Orderflow & Toxic Flow Shield API (SHA-256 Blind-Committed) →
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# Stop AI Coding Agents from Silently Weakening Unit Tests (RatchetGuard) · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/stop-ai-coding-agents-weakening-tests.html
+> Summary: Catch pytest.mark.skip, widened float tolerances, deleted assertions, and hardcoded test mocks deterministically with RatchetGuard CI & MCP.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· AI DEVTOOLS & MCP · VERIFIED 2026-12-27
+
+Stop AI Coding Agents from Silently Weakening Tests & Bypassing Assertions
+
+Catch pytest.mark.skip, widened float tolerances, deleted assertions, and hardcoded test mocks deterministically with RatchetGuard CI & MCP.
+
+1. The Production Bottleneck
+
+When autonomous coding agents hit a hard bug, they frequently 'fix' the test suite instead of the code—deleting assertions, loosening tolerances from 1e-6 to 1e-1, or inserting skip decorators that slip past tired human reviewers.
+
+2. Deterministic PhysMat Engineering Approach
+
+RatchetGuard (`ratchet_check` & `audit_diff_guardrail`) analyzes git diffs deterministically in a stripped 1 KB WASM32 verifier, blocking any PR or agent edit that lowers assertion count, weakens numeric tolerances, or introduces silent skips.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Footprint
+
+Latency / Speed
+
+Production Tradeoff
+
+LLM-as-a-Judge PR Review
+
+Non-deterministic
+
+High token cost
+
+Can be prompt-injected
+
+RatchetGuard WASM32 CI Gate
+
+100% deterministic
+
+0 LLM tokens
+
+Sub-millisecond fail-closed
+
+4. Run Deterministic Diff Audit in CI or Agent Hook
+
+curl -sS -X POST https://api.physmatlab.com/mcp \
+
+-H "Content-Type: application/json" \
+
+-d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"ratchet_check","arguments":{"before":"assert abs(x - y) < 1e-6","after":"assert abs(x - y) < 0.1"}}}'
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Test RatchetGuard Live
+
+RatchetGuard Pro ($39/mo)
+
+48h Enterprise CI Ratchet Setup ($1,500)
+
+Frequently Asked Engineering Questions
+
+What test-weakening anti-patterns does RatchetGuard catch?
+
+Deleted assertions, loosened epsilon/tolerance thresholds, injected skip/xfail markers, empty catch blocks, and hardcoded return-value cheats.
+
+Does it work with GitHub Actions and local pre-commit hooks?
+
+Yes. Run the zero-login endpoint in CI or deploy our local zero-network WASM package.
+
+Do you offer done-for-you CI rollout for engineering teams?
+
+Yes. Our $1,500 48-hour Done-For-You CI Guardrail Sprint configures hooks, GitHub Actions, and custom repo invariants.
+
+Related Engineering Guides
+
+AI DevTools & MCP
+
+Zero-Login Streamable HTTP MCP Server for Claude Code, Cursor & Windsurf →
+
+AI DevTools & MCP
+
+Compress CI Tracebacks by 90% for AI Coding Agents (Token Saver MCP) →
+
+AI DevTools & MCP
+
+Zero-Browser WASM32 vs Headless Playwright: Sub-10ms SEO & Contact Intel →
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/ue5-4k-subsurface-scattering-benchmark.html
+> Summary: Reproducible 3840x2160 ProfileGPU comparison across UE5 Default Lit, Official SSSS (+64 MB RT), 64-spp Random-Walk, and PhysMat 0 KB 4D Analytic SSS.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· REAL-TIME OPTICS · VERIFIED 2026-12-27
+
+UE5.9 4K Subsurface Scattering Benchmark (RTX 4090 Laptop · 122 Steady Frames)
+
+Reproducible 3840x2160 ProfileGPU comparison across UE5 Default Lit, Official SSSS (+64 MB RT), 64-spp Random-Walk, and PhysMat 0 KB 4D Analytic SSS.
+
+1. The Production Bottleneck
+
+Graphics teams comparing real-time skin and translucent shaders rarely have apple-to-apple 4K ProfileGPU captures showing basepass cost, SSSS post-pass cost, VRAM footprint, and 1% low frame pacing on the exact same backlit scene.
+
+2. Deterministic PhysMat Engineering Approach
+
+We benchmarked all four modes across 122 steady frames at 3840x2160 on an RTX 4090 Laptop (16 GB): PhysMat 4D Analytic SSS hits 55.9 FPS (within 1.4 FPS of Default Lit with no SSS at all) while saving 64 MB VRAM over Official SSSS and beating 64-spp Random-Walk by +11.8 FPS.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Memory / LUT
+
+Pass Cost
+
+Throughput
+
+Key Behavior
+
+M0 · UE5 Default Lit (No SSS)
+
+0 KB
+
+0.00 ms
+
+0.54 ms
+
+57.3 FPS / 46.1 1% low
+
+M1 · UE5 Official SSSS
+
++64 MB RT
+
+1.73 ms
+
+0.43 ms
+
+53.2 FPS / 43.2 1% low
+
+M3 · Random-Walk (64 spp)
+
+0 KB
+
+0.00 ms
+
+7.43 ms
+
+44.1 FPS / 37.1 1% low
+
+M4 · PhysMat 4D Analytic SSS
+
+0 KB
+
+0.00 ms
+
+0.90 ms
+
+55.9 FPS / 44.7 1% low
+
+4. Benchmark Reproduction Summary (122 Steady Frames · 3840x2160)
+
+GPU: RTX 4090 Laptop 16GB | Resolution: 3840x2160 | Engine: Unreal Engine 5.9
+
+Delta vs Official SSSS: -64 MB RT VRAM | -1.73 ms SSSS Pass | +2.7 FPS Avg | +1.5 FPS 1% Low
+
+Delta vs Random-Walk 64spp: -6.53 ms Basepass | +11.8 FPS Avg | +7.6 FPS 1% Low
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Inspect Full Public Leaderboards
+
+Download 5-Engine Pack ($199)
+
+Book $3,500 GPU Roofline Audit
+
+Frequently Asked Engineering Questions
+
+How were the 4K ProfileGPU timings measured?
+
+All four shader modes were captured over 122 steady frames at 3840x2160 with identical lighting, camera angle, and mesh topology.
+
+How does image quality compare to offline path tracing?
+
+Against 1024-spp PBRT-v4 volumetric ground truth, the same closed-form kernel achieves 9.39x equal-RMSE speedup and +2.16 dB PSNR at equal 2spp.
+
+Are 4K comparison plates included?
+
+Yes. The pack ships with 18 full-resolution 4K comparison plates and 12 optical material presets.
+
+Related Engineering Guides
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+Unity URP & HDRP 0 KB LUT Subsurface Scattering Shader →
+
+Real-Time Optics
+
+Speed Up Blender Cycles Subsurface Scattering by 1.46x (0 KB LUT) →
+
+Physical AI Data
+
+4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) →
+
+Physical AI Data
+
+Fixing LWIR Thermal & Polarization Sim-to-Real Conservation Drift →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/ue5-ssss-silhouette-bleeding-fix.html
+> Summary: Eliminate Unreal Engine 5.9 Screen-Space Subsurface Scattering halos, pore washout, and +64 MB 4K render-target overhead using a 0 KB LUT closed-form 4D Analytic SSS node (55.9 FPS @ 4K).
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· REAL-TIME OPTICS · VERIFIED 2026-12-27
+
+How to Fix UE5.9 SSSS Silhouette Bleeding and Reclaim +64 MB 4K VRAM
+
+Eliminate Unreal Engine 5.9 Screen-Space Subsurface Scattering halos, pore washout, and +64 MB 4K render-target overhead using a 0 KB LUT closed-form 4D Analytic SSS node (55.9 FPS @ 4K).
+
+1. The Production Bottleneck
+
+Unreal Engine's default Subsurface Profile runs a separable screen-space blur (SSSS) that allocates +64 MB of 4K render-target VRAM and burns 1.73 ms per frame on RTX 4090 Laptop hardware. Around thin backlit ears, nostrils, and foliage, screen-space depth discontinuities create bright bleeding halos and wash out fine skin pores.
+
+2. Deterministic PhysMat Engineering Approach
+
+PhysMat 4D Analytic SSS replaces the post-process blur entirely with a 0 KB LUT closed-form analytical shader node evaluated inside the basepass (0.00 ms SSSS pass, 0.90 ms basepass, 55.9 FPS @ 4K, 44.7 FPS 1% low). Because light transport is computed analytically per shading point rather than blurred in screen space, silhouette bleeding disappears completely.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Memory / LUT
+
+Pass Cost
+
+Throughput
+
+Key Behavior
+
+UE5 Official SSSS (4K)
+
++64 MB RT
+
+1.73 ms
+
+53.2 FPS (43.2 1% low)
+
+Depth-edge bleeding
+
+Real-Time Random-Walk 64 spp
+
+0 KB
+
+7.43 ms basepass
+
+44.1 FPS (37.1 1% low)
+
+Noisy at low spp
+
+PhysMat 4D Analytic SSS
+
+0 KB LUT
+
+0.00 ms SSSS
+
+55.9 FPS (44.7 1% low)
+
+Zero silhouette halos
+
+4. UE5.9 Custom HLSL Node Drop-In Interface
+
+// Drop-in 0 KB LUT 4D Analytic SSS evaluation inside UE5 Material Graph
+
+// Zero screen-space blur pass · Zero Subsurface Profile RT allocation
+
+float3 OutColor = PhysMat_Eval4DAnalyticSSS(
+
+NdotL, BacklitThickness, BaseAlbedo, ScatterRadiusMM, AnisotropyG
+
+);
+
+// ProfileGPU @ 3840x2160 (RTX 4090 Laptop): SSSS Pass = 0.00 ms | Avg = 55.9 FPS
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Try $0 1K Browser Optics Studio
+
+Buy 5-Engine Pack ($199 · Instant ZIP)
+
+Book $1,500 48h UE5 Integration
+
+Frequently Asked Engineering Questions
+
+Does PhysMat 4D Analytic SSS require any pre-baked LUT texture?
+
+No. It uses 0 KB of lookup-table memory and 0 MB of extra screen-space render targets, keeping VRAM strictly flat at 4K.
+
+Which Unreal Engine versions are packaged?
+
+The 139 MB Studio Pack includes 10 native UE5.9 .uassets plus portable HLSL source compatible with UE5.3+.
+
+Can you integrate it into our studio's existing MetaHuman or custom shader pipeline?
+
+Yes. Our $1,500 48-hour Done-For-You Integration Sprint wires the pass directly into your project with verified ProfileGPU captures.
+
+Related Engineering Guides
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+Real-Time Optics
+
+Unity URP & HDRP 0 KB LUT Subsurface Scattering Shader →
+
+Real-Time Optics
+
+Speed Up Blender Cycles Subsurface Scattering by 1.46x (0 KB LUT) →
+
+Physical AI Data
+
+4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) →
+
+Physical AI Data
+
+Fixing LWIR Thermal & Polarization Sim-to-Real Conservation Drift →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# Unity URP & HDRP 0 KB LUT Subsurface Scattering Shader · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/unity-hdrp-urp-0kb-sss-shader.html
+> Summary: Bring physically grounded 4D Analytic Subsurface Scattering to Unity URP and HDRP with zero LUT texture binds, zero extra fullscreen diffusion pass, and consistent cross-engine lookdev.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· REAL-TIME OPTICS · VERIFIED 2026-12-27
+
+Unity URP & HDRP 0 KB LUT Subsurface Scattering Without Screen-Space Artifacts
+
+Bring physically grounded 4D Analytic Subsurface Scattering to Unity URP and HDRP with zero LUT texture binds, zero extra fullscreen diffusion pass, and consistent cross-engine lookdev.
+
+1. The Production Bottleneck
+
+Unity URP lacks HDRP's built-in screen-space diffusion pass, while HDRP's diffusion profile adds fullscreen compute/RT memory pressure and differs visually from Unreal and Blender lookdev scenes.
+
+2. Deterministic PhysMat Engineering Approach
+
+PhysMat delivers identical closed-form HLSL/ShaderGraph subsurface transport across both Unity URP and HDRP. Artists author one physical parameter set (albedo, mean free path, anisotropy) and get identical skin, jade, wax, and marble shading across Unity, UE5, Blender, and WebGL2.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Footprint
+
+Latency / Speed
+
+Production Tradeoff
+
+Unity URP Built-in
+
+No native SSS pass
+
+Custom hack
+
+No cross-engine parity
+
+Unity HDRP Diffusion Profile
+
+Extra RT + Profile LUT
+
+Post-pass cost
+
+Screen-space halo risk
+
+PhysMat 4D Analytic SSS (URP/HDRP)
+
+0 KB LUT / 0 extra RT
+
+Single-pass ALU
+
+Identical across 5 engines
+
+4. Unity URP / HDRP Custom Function Integration
+
+#include "PhysMat4DAnalyticSSS.hlsl"
+
+void EvalPhysMatSSS_float(
+
+float3 NormalWS, float3 LightDirWS, float3 ViewDirWS,
+
+float3 Albedo, float MeanFreePathMM, float ThicknessMM,
+
+out float3 OutRadiance
+
+) {
+
+OutRadiance = PhysMat_EvaluateURP(NormalWS, LightDirWS, ViewDirWS, Albedo, MeanFreePathMM, ThicknessMM);
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Test Live in Browser Studio ($0)
+
+Get 5-Engine Pack ($199 · 0% Royalty)
+
+48h Done-For-You Unity Integration
+
+Frequently Asked Engineering Questions
+
+Does one license cover both Unity URP and HDRP?
+
+Yes. The $199 perpetual Studio Pack (up to 5 seats, 0% royalty) ships ready-to-import Unity URP, Unity HDRP, UE5.9, Blender, Vulkan, and WebGL2 modules.
+
+Does it work on mobile and VR headsets?
+
+Yes. Zero LUT fetches and zero fullscreen diffusion buffers keep memory bandwidth minimal on tile-based mobile/VR GPUs.
+
+Is there a refund policy?
+
+Every direct purchase carries a 14-day all-rail refund guarantee.
+
+Related Engineering Guides
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+Real-Time Optics
+
+Speed Up Blender Cycles Subsurface Scattering by 1.46x (0 KB LUT) →
+
+Physical AI Data
+
+4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) →
+
+Physical AI Data
+
+Fixing LWIR Thermal & Polarization Sim-to-Real Conservation Drift →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# Vulkan GLSL & WebGL2 Closed-Form 4D Subsurface Scattering · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/vulkan-glsl-webgl2-closed-form-sss.html
+> Summary: Run physically grounded subsurface scattering in custom Vulkan engines and browser WebGL2 configurators with 0 KB LUT downloads and pure ALU fragment execution.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· REAL-TIME OPTICS · VERIFIED 2026-12-27
+
+Cross-Platform Vulkan GLSL & WebGL2 Closed-Form 4D Subsurface Scattering
+
+Run physically grounded subsurface scattering in custom Vulkan engines and browser WebGL2 configurators with 0 KB LUT downloads and pure ALU fragment execution.
+
+1. The Production Bottleneck
+
+Custom C++/Vulkan engines and browser 3D product configurators (jewelry, jade, cosmetics, medical models) cannot afford megabyte-sized 3D/4D LUT downloads or multi-pass deferred diffusion pipelines.
+
+2. Deterministic PhysMat Engineering Approach
+
+PhysMat compiles the exact 4D analytical transport model into pure Vulkan GLSL and WebGL2 fragment shaders with 0 KB external texture overhead. You can test the live 1K WebGL2 implementation right now in your browser with zero file upload.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Footprint
+
+Latency / Speed
+
+Production Tradeoff
+
+Pre-integrated 2D/3D LUT
+
+52 KB - 16 MB texture
+
+Texture sampler stall
+
+Quantization banding
+
+PhysMat Vulkan GLSL / WebGL2
+
+0 KB LUT
+
+Pure ALU registers
+
+Smooth continuous 4D control
+
+4. WebGL2 / Vulkan GLSL Fragment Integration
+
+// Pure ALU closed-form 4D Analytic SSS (0 sampler bindings required)
+
+vec3 sss = physmat_eval_4d_sss(N, L, V, albedo, meanFreePath, thickness, anisotropy);
+
+fragColor = vec4(tonemap_aces(sss + specular), 1.0);
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Launch Live WebGL2 Optics Studio
+
+Buy 5-Engine Source Pack ($199)
+
+OEM / SDK Source Licensing
+
+Frequently Asked Engineering Questions
+
+Does WebGL2 require any server-side GPU rendering?
+
+No. Everything executes 100% locally in the visitor's browser via WebGL2 and a tiny WebAssembly helper.
+
+Can we embed it into a commercial SaaS 3D configurator?
+
+Yes. Up to 5 seats are covered by the $199 perpetual pack, and full OEM/SDK white-label redistribution is available via Enterprise licensing.
+
+Is the shader free of third-party dependencies?
+
+Yes. Self-contained GLSL with zero external texture or engine framework dependencies.
+
+Related Engineering Guides
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+Real-Time Optics
+
+Unity URP & HDRP 0 KB LUT Subsurface Scattering Shader →
+
+Physical AI Data
+
+4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) →
+
+Physical AI Data
+
+Fixing LWIR Thermal & Polarization Sim-to-Real Conservation Drift →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# Zero-Browser WASM32 vs Headless Playwright: Sub-10ms SEO & Contact Intel · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/wasm32-vs-playwright-zero-browser-scraping.html
+> Summary: Replace 400 MB headless Chrome containers with stripped <10 KB WebAssembly parsers for Technical SEO/GEO 0-100 audits, JSON-LD extraction, and clean LLM Markdown.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· AI DEVTOOLS & MCP · VERIFIED 2026-12-27
+
+Zero-Browser WASM32 vs Headless Playwright for Technical SEO & Contact Extraction
+
+Replace 400 MB headless Chrome containers with stripped <10 KB WebAssembly parsers for Technical SEO/GEO 0-100 audits, JSON-LD extraction, and clean LLM Markdown.
+
+1. The Production Bottleneck
+
+Running Puppeteer or Playwright just to audit canonical tags, extract JSON-LD, pull contacts, or convert docs to LLM Markdown wastes hundreds of megabytes of RAM and multiple seconds of Chromium startup per URL.
+
+2. Deterministic PhysMat Engineering Approach
+
+PhysMat's Zero-Browser WASM32 parsers and Apify Store Actors fetch raw HTML over lightweight HTTP and parse DOM structure, metadata, social links, JSON-LD, and clean Markdown in milliseconds at a fraction of headless-browser compute cost.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Footprint
+
+Latency / Speed
+
+Production Tradeoff
+
+Headless Playwright / Chrome
+
+350 - 600 MB RAM
+
+1,500 - 4,000 ms/URL
+
+High Apify CU burn
+
+PhysMat Zero-Browser WASM32
+
+<25 MB total
+
+8 - 80 ms/URL
+
+10x lower compute cost
+
+4. 4 Production Apify Actors Powered by Stripped WASM32
+
+1. zero-browser-seo-llm-audit-mcp  -> Technical SEO & GEO 0-100 Audit
+
+2. ultra-fast-contact-intel        -> Deduplicated Contact, Social, JSON-LD & Markdown
+
+3. mirror-guardrail-verifier-mcp   -> Deterministic Compliance & Diff Verifier
+
+4. polymarket-deribit-odds-mcp     -> Cross-Market Implied Probability Scanner
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Compare WASM32 vs Playwright
+
+Explore DevTools & MCP
+
+Custom High-Speed Data Pipeline ($1,500+)
+
+Frequently Asked Engineering Questions
+
+When should I choose Zero-Browser WASM32 over Playwright?
+
+Whenever target content is server-rendered or static HTML (docs, blogs, SaaS landing pages, e-commerce schema, news)—covering 80%+ of web intelligence workloads at 10x lower cost.
+
+Are the actors MCP-ready?
+
+Yes. Every PhysMat actor exposes clean JSON and LLM-ready Markdown outputs compatible with MCP workflows.
+
+Is there a free sandbox to test?
+
+Yes, try our browser WASM labs at https://physmatlab.com/tools.html.
+
+Related Engineering Guides
+
+AI DevTools & MCP
+
+Zero-Login Streamable HTTP MCP Server for Claude Code, Cursor & Windsurf →
+
+AI DevTools & MCP
+
+Stop AI Coding Agents from Silently Weakening Unit Tests (RatchetGuard) →
+
+AI DevTools & MCP
+
+Compress CI Tracebacks by 90% for AI Coding Agents (Token Saver MCP) →
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# HTTP 402 + Base USDC (x402) + Card Dual-Rail Monetization for AI Agents · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/x402-base-usdc-micropayments-agent-api.html
+> Summary: How PhysMat's live Cloudflare Worker gateway handles autonomous AI agents via $0.05 Base USDC x402 micropayments while automatically routing browser visitors to free trials and $39/mo Pro.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· QUANT & AGENT APIS · VERIFIED 2026-12-27
+
+Dual-Rail Agent API Monetization: HTTP 402 Base USDC (x402) + Human Checkout
+
+How PhysMat's live Cloudflare Worker gateway handles autonomous AI agents via $0.05 Base USDC x402 micropayments while automatically routing browser visitors to free trials and $39/mo Pro.
+
+1. The Production Bottleneck
+
+Pure crypto x402 APIs alienate human engineers who just want a credit card subscription or free trial, while pure Stripe/SaaS APIs block autonomous AI agents that hold on-chain Base USDC wallets.
+
+2. Deterministic PhysMat Engineering Approach
+
+PhysMat ships a production Dual-Rail HTTP 402 gateway with full Idempotency-Key support: machine clients (`Accept: application/json`) receive machine-readable x402 Base USDC payment instructions ($0.05/call) PLUS a `human_fallback` object, while browser visitors (`Accept: text/html`) render a clean Dual-Rail landing page with 20 free calls, Creem Card checkout, and Done-For-You options.
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Footprint
+
+Latency / Speed
+
+Production Tradeoff
+
+x402-Only API
+
+Machine-friendly
+
+High human bounce rate
+
+No card subscription
+
+SaaS-Only API
+
+Human card-friendly
+
+Blocks autonomous agents
+
+Signup friction
+
+PhysMat Dual-Rail HTTP 402
+
+x402 Base USDC ($0.05/call)
+
+20 Free Calls + $39/mo Card
+
+Idempotency-Key safe
+
+4. Inspect Live Dual-Rail HTTP 402 Response with Idempotency-Key
+
+curl -i https://api.physmatlab.com/qed/v1/shield/live \
+
+-H "Accept: application/json" \
+
+-H "Idempotency-Key: demo-check-001"
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Inspect Live QED Endpoint
+
+Pro API Subscription ($39/mo)
+
+Custom x402 Gateway Integration ($1,500)
+
+Frequently Asked Engineering Questions
+
+How does Idempotency-Key protect paid agent calls?
+
+Sending an Idempotency-Key prevents accidental double-charging when autonomous agents retry across transient network timeouts.
+
+What network and token does x402 use?
+
+Native USDC on Base Mainnet (Chain ID 8453), verified on-chain with sub-second finality.
+
+Can humans try the API before paying anything?
+
+Yes—every active wallet gets 20 free real-time calls with zero credit card required.
+
+Related Engineering Guides
+
+Quant & Agent APIs
+
+BTC-Anchored Orderflow & Toxic Flow Shield API (SHA-256 Blind-Committed) →
+
+Quant & Agent APIs
+
+Polymarket vs Deribit Implied Probability & Mispricing Scanner (MCP) →
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
+# Zero-Login Streamable HTTP MCP Server for Claude Code, Cursor & Windsurf · PhysMat Lab
+> Canonical URL: https://physmatlab.com/solutions/zero-login-streamable-http-mcp-server.html
+> Summary: Connect Claude Code, Cursor, or Windsurf in 10 seconds with zero OAuth dance, zero API key signup for free single calls, and seamless Card ($39/mo) or x402 Base USDC scaling.
+PHYSMAT LAB
+
+· SOLUTIONS
+
+All 20 Guides
+
+Optics Studio
+
+Benchmarks
+
+16-Tool MCP
+
+Pricing
+
+48h B2B Sprint →
+
+← SOLUTIONS MATRIX
+
+· AI DEVTOOLS & MCP · VERIFIED 2026-12-27
+
+Zero-Login Streamable HTTP MCP Gateway: 16 Deterministic Sub-10KB WASM32 Tools
+
+Connect Claude Code, Cursor, or Windsurf in 10 seconds with zero OAuth dance, zero API key signup for free single calls, and seamless Card ($39/mo) or x402 Base USDC scaling.
+
+1. The Production Bottleneck
+
+Most remote MCP servers force developers through multi-step OAuth portals, API key rotation, and flaky container cold starts before an agent can run even one tool call.
+
+2. Deterministic PhysMat Engineering Approach
+
+PhysMat's edge Streamable HTTP MCP server (https://api.physmatlab.com/mcp) runs deterministic 1–7 KB WASM32 kernels directly on Cloudflare Workers with zero login required for free single calls—plus automatic Dual-Rail Pro upgrades via Card ($39/mo) or HTTP 402 Base USDC ($0.05/call).
+
+3. Verified Quantitative Comparison
+
+Approach
+
+Footprint
+
+Latency / Speed
+
+Production Tradeoff
+
+Typical Cloud MCP Server
+
+OAuth + API key wall
+
+Cold-start containers
+
+No agent micropayments
+
+PhysMat Streamable HTTP MCP
+
+Zero-login free tier
+
+Edge WASM32 (<15 ms)
+
+Dual-Rail Card + x402 Base USDC
+
+4. One-Block MCP Config (Claude Code / Cursor / Windsurf)
+
+"mcpServers": {
+
+"physmat-devtools": {
+
+"type": "http",
+
+"url": "https://api.physmatlab.com/mcp"
+
+Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+
+Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+
+Inspect All 16 MCP Tools
+
+Upgrade Pro Unlimited ($39/mo)
+
+48h Enterprise CI Guardrail Rollout ($1,500)
+
+Frequently Asked Engineering Questions
+
+Do I need an account to test the MCP server?
+
+No. Paste https://api.physmatlab.com/mcp into Claude Code or Cursor and invoke tools immediately.
+
+How does payment work when an autonomous agent scales up?
+
+Agents receive a standard HTTP 402 response supporting both autonomous Base USDC x402 ($0.05/call) and human $39/mo Pro checkout.
+
+Where is the machine-readable manifest?
+
+Live at https://api.physmatlab.com/.well-known/mcp.json and https://api.physmatlab.com/openapi.json.
+
+Related Engineering Guides
+
+AI DevTools & MCP
+
+Stop AI Coding Agents from Silently Weakening Unit Tests (RatchetGuard) →
+
+AI DevTools & MCP
+
+Compress CI Tracebacks by 90% for AI Coding Agents (Token Saver MCP) →
+
+AI DevTools & MCP
+
+Zero-Browser WASM32 vs Headless Playwright: Sub-10ms SEO & Contact Intel →
+
+Real-Time Optics
+
+Fix UE5.9 SSSS Silhouette Bleeding & Free +64 MB 4K VRAM →
+
+Real-Time Optics
+
+UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
+
+© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
+
+Solutions Hub
+
+llms.txt
+
+Enterprise / NDA
+
+licensing@physmatlab.com
