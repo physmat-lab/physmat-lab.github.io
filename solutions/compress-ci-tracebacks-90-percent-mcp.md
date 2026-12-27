@@ -83,6 +83,8 @@ Upgrade Unlimited Pro ($39/mo)
 
 Team Agent Efficiency Sprint ($1,500)
 
+Send Free Kit →
+
 Frequently Asked Engineering Questions
 
 Does compression use an LLM that might hallucinate line numbers?

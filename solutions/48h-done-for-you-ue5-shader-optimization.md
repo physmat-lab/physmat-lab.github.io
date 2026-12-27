@@ -61,7 +61,7 @@ Measurable ProfileGPU & VRAM delta
 
 4. Check Real-Time B2B Sprint Availability (Instant JSON + .ics Slot)
 
-curl -sS https://api.physmatlab.com/v1/b2b/slots
+curl -sS https://api.physmatlab.com/v1/enterprise/slots
 
 # Or book directly with NDA & Invoice at https://physmatlab.com/enterprise.html
 
@@ -74,6 +74,8 @@ Book 48h Integration Sprint ($1,500)
 Inspect 4K Benchmark Proof
 
 Full 5-Day GPU Roofline Audit ($3,500)
+
+Send Free Kit →
 
 Frequently Asked Engineering Questions
 

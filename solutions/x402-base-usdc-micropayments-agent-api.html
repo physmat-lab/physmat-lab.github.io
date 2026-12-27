@@ -10,6 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="stylesheet" href="../assets/wish_tokens.css"/>
   <link rel="stylesheet" href="../assets/wish_tier1_ui.css"/>
+  <style>.hcell,.hcell *{opacity:1!important;transform:none!important;visibility:visible!important}</style>
   <meta property="og:type" content="article"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
   <meta property="og:title" content="HTTP 402 + Base USDC (x402) + Card Dual-Rail Monetization for AI Agents"/>
@@ -87,6 +88,28 @@
         <a class="btn btn-secondary btn-sm" href="/pricing.html">Pro API Subscription ($39/mo)</a>
         <a class="btn btn-ghost btn-sm" href="/enterprise.html">Custom x402 Gateway Integration ($1,500)</a>
       </div>
+      <form id="sol-lead-form" style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input id="sol-lead-email" type="email" required placeholder="engineer@studio.com (Get Free 0 KB Calibration Kit + Benchmarks)" style="flex:1;min-width:220px;height:38px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:#070910;color:#f4f5f8;font-size:.84rem"/>
+        <button id="sol-lead-btn" type="submit" class="btn btn-primary btn-sm">Send Free Kit →</button>
+        <span id="sol-lead-msg" style="font-size:.78rem;color:#5eead4"></span>
+      </form>
+      <script>
+        (function(){
+          var f=document.getElementById("sol-lead-form");
+          if(!f) return;
+          f.addEventListener("submit",function(ev){
+            ev.preventDefault();
+            var em=document.getElementById("sol-lead-email").value.trim();
+            var msg=document.getElementById("sol-lead-msg");
+            if(!em||em.indexOf("@")<1){msg.textContent="Enter a valid work email.";return;}
+            msg.textContent="Sending...";
+            fetch("https://api.physmatlab.com/v1/leads/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,source:"pseo_guide",utm_source:"seo",utm_campaign:"x402-base-usdc-micropayments-agent-api"})})
+              .then(function(r){return r.json();})
+              .then(function(d){msg.textContent=d&&d.ok?"Sent! Check your inbox for the free calibration kit.":"Retry shortly.";})
+              .catch(function(){msg.textContent="Network error — please retry.";});
+          });
+        })();
+      </script>
     </section>
 
     <section class="hcell" style="margin-bottom:22px">

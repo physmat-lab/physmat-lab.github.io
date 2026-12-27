@@ -77,6 +77,8 @@ RatchetGuard Pro ($39/mo)
 
 48h Enterprise CI Ratchet Setup ($1,500)
 
+Send Free Kit →
+
 Frequently Asked Engineering Questions
 
 What test-weakening anti-patterns does RatchetGuard catch?

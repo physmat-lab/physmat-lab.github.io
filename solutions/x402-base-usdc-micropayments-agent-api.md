@@ -85,6 +85,8 @@ Pro API Subscription ($39/mo)
 
 Custom x402 Gateway Integration ($1,500)
 
+Send Free Kit →
+
 Frequently Asked Engineering Questions
 
 How does Idempotency-Key protect paid agent calls?

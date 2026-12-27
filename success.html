@@ -98,10 +98,11 @@
 
       com.subscribe(paintWallet);
 
-      // Auto-resolve magic token from Creem / email redirect (?session=... or ?token=... or ?code=...)
+      // Auto-resolve magic token from Creem / email redirect (?session=... or ?token=... or ?code=... or Creem ?checkout_id=&order_id=)
       var qs = new URLSearchParams(location.search);
       var tok = qs.get("session") || qs.get("token");
       var qCode = qs.get("code");
+      var creemOrderId = qs.get("order_id") || qs.get("checkout_id");
       if (tok) {
         document.getElementById("suc-status-val").textContent = "◌ 正在通过 Edge D1 自动解锁 Creem 付款凭证…";
         var r = await com.resolveMagicToken(tok);
@@ -116,6 +117,11 @@
         var pre2 = document.getElementById("suc-receipt-pre");
         pre2.style.display = "block";
         pre2.textContent = JSON.stringify(r2, null, 2);
+      } else if (creemOrderId) {
+        document.getElementById("suc-status-val").innerHTML =
+          "<span style='color:var(--cyan)'>✓ Creem 付款已受理</span> · 订单 <code class='mono'>" +
+          creemOrderId.replace(/[<>&"]/g, "") +
+          "</code> — 激活码与 R2 下载链正在 30 秒内发往您的付款邮箱；也可前往 <a href='portal.html' style='color:var(--cyan);text-decoration:underline'>客户交付门户</a> 用订单号+邮箱一键提取。";
       }
 
       var vBtn = document.getElementById("suc-verify-btn");

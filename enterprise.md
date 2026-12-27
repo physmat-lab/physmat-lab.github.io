@@ -247,7 +247,7 @@ licensing@physmatlab.com
 
 Buy $199 Direct
 
-POST /v1/leads
+POST /v1/enterprise/inquiry
 
 api.physmatlab.com
 

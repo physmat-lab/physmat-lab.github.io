@@ -79,6 +79,8 @@ Upgrade Pro Unlimited ($39/mo)
 
 48h Enterprise CI Guardrail Rollout ($1,500)
 
+Send Free Kit →
+
 Frequently Asked Engineering Questions
 
 Do I need an account to test the MCP server?

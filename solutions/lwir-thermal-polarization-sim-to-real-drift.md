@@ -79,6 +79,8 @@ Inspect Conservation Leaderboard
 
 Order Custom 4-Modality PoC ($2,500+)
 
+Send Free Kit →
+
 Frequently Asked Engineering Questions
 
 Why do robotics teams need polarization alongside thermal?

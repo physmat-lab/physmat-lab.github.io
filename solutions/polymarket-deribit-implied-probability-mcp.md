@@ -77,6 +77,8 @@ Pro Quant & DevTools Access ($39/mo)
 
 Custom Cross-Venue Scanner ($1,500)
 
+Send Free Kit →
+
 Frequently Asked Engineering Questions
 
 Does it execute trades automatically?

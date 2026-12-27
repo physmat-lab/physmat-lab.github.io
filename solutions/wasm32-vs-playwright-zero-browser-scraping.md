@@ -79,6 +79,8 @@ Explore DevTools & MCP
 
 Custom High-Speed Data Pipeline ($1,500+)
 
+Send Free Kit →
+
 Frequently Asked Engineering Questions
 
 When should I choose Zero-Browser WASM32 over Playwright?

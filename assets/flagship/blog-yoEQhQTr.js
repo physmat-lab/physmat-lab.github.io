@@ -1,4 +1,4 @@
-import{c as h,j as e,F as g,u,r as o,d as f,k as b,l as v,A as y,R as S,g as m}from"./chunk-FlagshipLayout-T-10PGel.js";import{C as j}from"./chunk-cruip-spotlight-1fbUaiqa.js";/**
+import{c as h,j as e,F as g,u,r as o,d as f,k as b,l as v,A as y,R as S,g as m}from"./chunk-FlagshipLayout-CORB48rU.js";import{C as j}from"./chunk-cruip-spotlight-Bmwh0FGi.js";/**
  * @license lucide-react v0.475.0 - ISC
  *
  * This source code is licensed under the ISC license.
