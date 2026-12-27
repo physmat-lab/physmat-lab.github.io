@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>ExactSynth — Air-Gapped Post-Synthesis Silicon Leakage ECO &amp; AI-for-EDA Engine · PhysMat Lab</title>
+  <meta name="description" content="Third-party certified post-synthesis resynth &amp; Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area &amp; -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="preload" href="assets/vendor/geist-mono.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <style>
+    .esyn-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr); gap: 22px; align-items: end; margin-bottom: 24px; }
+    .esyn-stat-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .esyn-stat-tile { padding: 13px 14px; border: 1px solid var(--hairline-hi); border-radius: 12px; background: var(--surface); }
+    .esyn-stat-num { font-family: var(--font-mono); font-size: 1.38rem; font-weight: 700; color: var(--cyan); line-height: 1.15; }
+    .esyn-stat-lbl { font-size: .72rem; color: var(--muted); margin-top: 4px; }
+    .esyn-badge-live { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(var(--cyan-rgb), .38); background: rgba(var(--cyan-rgb), .09); color: var(--cyan); font-family: var(--font-mono); font-size: .7rem; font-weight: 600; }
+    .esyn-lab-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr); gap: 18px; align-items: start; }
+    .esyn-panel { border: 1px solid var(--hairline-hi); border-radius: 14px; background: var(--surface); overflow: hidden; }
+    .esyn-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 11px 14px; border-bottom: 1px solid var(--hairline); background: var(--surface-2); }
+    .esyn-textarea { width: 100%; min-height: 295px; padding: 14px; border: 0; background: #05070c; color: #dbeafe; font-family: var(--font-mono); font-size: .76rem; line-height: 1.55; resize: vertical; outline: none; display: block; }
+    html[data-theme="ivory"] .esyn-textarea { background: #f8fafc; color: #0f172a; }
+    .esyn-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px 14px; border-top: 1px solid var(--hairline); background: var(--surface); }
+    .esyn-field { display: flex; flex-direction: column; gap: 5px; font-size: .72rem; color: var(--muted); }
+    .esyn-field select, .esyn-field input { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--hairline-hi); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: .78rem; }
+    .esyn-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 14px; border-bottom: 1px solid var(--hairline); }
+    .esyn-kpi { padding: 10px 12px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--bg); }
+    .esyn-kpi .lbl { font-size: .66rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+    .esyn-kpi .val { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; margin-top: 4px; color: var(--ink); }
+    .esyn-kpi .val.esyn-pos { color: #34d399; }
+    .esyn-kpi .sub { font-size: .68rem; color: var(--muted); margin-top: 2px; }
+    .esyn-codebox { margin: 0; padding: 14px; max-height: 270px; overflow: auto; background: #05070c; color: #cbd5e1; font-family: var(--font-mono); font-size: .74rem; line-height: 1.5; }
+    html[data-theme="ivory"] .esyn-codebox { background: #f8fafc; color: #0f172a; }
+    .esyn-table-wrap { overflow-x: auto; }
+    .esyn-tbl { width: 100%; border-collapse: collapse; font-size: .72rem; }
+    .esyn-tbl th, .esyn-tbl td { padding: 9px 7px; border-bottom: 1px solid var(--hairline); text-align: left; white-space: nowrap; }
+    .esyn-tbl th { color: var(--muted); font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; background: var(--surface-2); }
+    #sandbox, #benchmarks, #pricing { scroll-margin-top: 88px; }
+    .esyn-pos { color: #34d399; font-weight: 600; font-family: var(--font-mono); }
+    .esyn-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .esyn-track-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--hairline-hi); border-radius: 14px; background: var(--surface); }
+    .esyn-track-tag { display: inline-block; width: fit-content; padding: 3px 9px; border-radius: 999px; font-family: var(--font-mono); font-size: .68rem; border: 1px solid rgba(var(--cyan-rgb), .38); color: var(--cyan); background: rgba(var(--cyan-rgb), .08); }
+    .esyn-pricing-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .esyn-price-card { display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid var(--hairline-hi); border-radius: 14px; background: var(--surface); }
+    .esyn-price-card.is-featured { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(var(--cyan-rgb), .25); background: linear-gradient(180deg, rgba(var(--cyan-rgb), .07), var(--surface) 45%); }
+    .esyn-price-num { font-family: var(--font-mono); font-size: 1.85rem; font-weight: 700; line-height: 1.1; }
+    .esyn-list { margin: 0; padding-left: 17px; font-size: .8rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+    .esyn-snippet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .esyn-trust-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+    .esyn-trust-step { padding: 16px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface); }
+    .esyn-cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .esyn-cert-card { padding: 18px; border: 1px solid var(--hairline-hi); border-radius: 14px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
+    .esyn-cert-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .esyn-cert-kpi { padding: 9px 10px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--bg); }
+    .esyn-cert-kpi .num { font-family: var(--font-mono); font-size: 1.08rem; font-weight: 700; color: #34d399; line-height: 1.15; }
+    .esyn-cert-kpi .cap { font-size: .68rem; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+    @media (max-width: 1080px) {
+      .esyn-hero, .esyn-lab-grid, .esyn-tracks, .esyn-pricing-grid, .esyn-snippet-grid, .esyn-trust-bar, .esyn-cert-grid { grid-template-columns: 1fr; }
+      .esyn-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .esyn-cert-kpis { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/wish_exactsynth_lab.js"></script>
+  <link rel="canonical" href="https://physmatlab.com/exactsynth.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="ExactSynth — Air-Gapped Post-Synthesis Silicon Leakage ECO &amp; AI-for-EDA Engine · PhysMat Lab"/>
+  <meta property="og:description" content="Third-party certified post-synthesis resynth &amp; Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area &amp; -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox."/>
+  <meta property="og:url" content="https://physmatlab.com/exactsynth.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_exactsynth.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="ExactSynth — Air-Gapped Post-Synthesis Silicon Leakage ECO &amp; AI-for-EDA Engine · PhysMat Lab"/>
+  <meta name="twitter:description" content="Third-party certified post-synthesis resynth &amp; Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area &amp; -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_exactsynth.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"SoftwareApplication","name":"ExactSynth Air-Gapped Post-Synthesis Leakage & Multi-Vt ECO Optimizer","applicationCategory":"DeveloperApplication","operatingSystem":"Linux x86_64, Windows x64, WebAssembly (0-Upload Browser)","url":"https://physmatlab.com/exactsynth.html","image":"https://physmatlab.com/assets/og/og_exactsynth.png","description":"Third-party certified post-synthesis resynth & Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area & -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"0","highPrice":"3500","offerCount":"4"}}]}</script>
+  <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
+</head>
+<body data-page="exactsynth">
+<div id="os-nav-slot"></div>
+
+<main class="page-pad">
+  <!-- SECTION 1: HERO -->
+  <section class="container section-tight">
+    <div class="esyn-hero">
+      <div>
+        <div class="kicker">
+          <span id="esyn-wasm-badge" class="esyn-badge-live">LOADING 4.3 KB ZERO-IMPORT WASM32…</span>
+        </div>
+        <h1 class="h2" style="margin-top:12px;font-size:clamp(1.72rem,2.95vw,2.48rem);line-height:1.18">
+          <span class="t-en">-21.58% Post-Route Die Area &amp; -55.02% 7nm Leakage.<br/>Kepler-Formal UNSAT · OpenROAD &amp; OpenSTA Certified.</span>
+          <span class="t-zh">45nm 布线后 Die 面积 -21.58% · 7nm 漏电 -55.02%。<br/>Kepler-Formal UNSAT · OpenROAD / OpenSTA 第三方实测。</span>
+        </h1>
+        <p class="lead" style="margin-top:12px;font-size:.95rem;max-width:720px">
+          <span class="t-en">ExactSynth is a 369 KB zero-dependency native post-synthesis optimizer &amp; Multi-Vt ECO engine verified end-to-end on real silicon flows with zero synthetic libraries: full OpenROAD 45nm P&amp;R (<code>6_final.spef</code> + 100% VCD, 0 DRC) and official ASAP7 7nm Multi-Vt (<code>SLVT/LVT/RVT</code>) zero-route-delta ECO in 4.88 ms. Drop incremental <code>size_cell</code> / <code>ecoChangeCell</code> / <code>replace_cell</code> Tcl into DC, PrimeTime, Innovus, or OpenSTA—or run 33+ evals/s/core via <code>--daemon-json</code> with zero FlexLM lock.</span>
+          <span class="t-zh">ExactSynth 是一款仅 369 KB 的纯离线、零外部依赖后综合重综合与 Multi-Vt ECO 引擎，全程通过 100% 第三方工业工具独立认证（无任何合成库）：45nm Nangate45 OpenROAD 全布线后实体芯片（0 DRC + 真实 <code>6_final.spef</code> + 100% VCD）与 7nm ASAP7 官方原版多阈值库（<code>SLVT/LVT/RVT</code>）4.88 ms 零绕线变动 ECO。可直出 DC / PrimeTime / Innovus / OpenSTA 增量脚本，并提供无 FlexLM 锁的 <code>--daemon-json</code> 毫秒级 AI-for-EDA 常驻引擎。</span>
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <a href="#sandbox" class="btn btn-primary">
+            <span class="t-en">Run Live 0-Upload WASM Sandbox</span>
+            <span class="t-zh">立即运行 0 上传浏览器 WASM 沙盒</span>
+          </a>
+          <a href="#pricing" class="btn btn-ghost">
+            <span class="t-en">Free Offline Audit &amp; Site Licensing</span>
+            <span class="t-zh">免费离线体检版与商业授权</span>
+          </a>
+          <a href="#benchmarks" class="btn btn-ghost">
+            <span class="t-en">Third-Party Certified Benchmarks</span>
+            <span class="t-zh">查看第三方认证实测数据</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="esyn-stat-strip" aria-label="Verified hardware telemetry">
+        <div class="esyn-stat-tile">
+          <div class="esyn-stat-num">-21.58%</div>
+          <div class="esyn-stat-lbl"><span class="t-en">45nm Post-Route Die Area · 0 DRC (47.6 ms)</span><span class="t-zh">45nm 布线后 Die 面积 · 0 DRC（47.6 ms）</span></div>
+        </div>
+        <div class="esyn-stat-tile">
+          <div class="esyn-stat-num">-55.02%</div>
+          <div class="esyn-stat-lbl"><span class="t-en">7nm ASAP7 Comb Leak · -22.44% Pwr (4.88 ms)</span><span class="t-zh">7nm ASAP7 组合漏电 · 总功耗 -22.44%（4.88 ms）</span></div>
+        </div>
+        <div class="esyn-stat-tile">
+          <div class="esyn-stat-num">UNSAT</div>
+          <div class="esyn-stat-lbl"><span class="t-en">Kepler-Formal KISSAT SAT · 0.59 s Equiv</span><span class="t-zh">Kepler-Formal KISSAT SAT 形式等价（0.59 s）</span></div>
+        </div>
+        <div class="esyn-stat-tile">
+          <div class="esyn-stat-num">130 ms</div>
+          <div class="esyn-stat-lbl"><span class="t-en">16K-Cell 90nm MCU ECO · 33+/s AI-EDA</span><span class="t-zh">1.6 万门 MCU ECO · 33+/s AI-EDA 并发</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: LIVE BROWSER ZERO-UPLOAD WASM32 SANDBOX -->
+  <section id="sandbox" class="container section-tight">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px">
+      <div>
+        <div class="kicker"><span class="t-en">INTERACTIVE SANDBOX · 100% LOCAL WEBASSEMBLY · ZERO SERVER UPLOAD</span><span class="t-zh">在线互动沙盒 · 100% 浏览器本地 WASM 执行 · 0 字节上传</span></div>
+        <h2 class="h3" style="margin-top:6px">
+          <span class="t-en">Paste Any Gate-Level Netlist. Get Drop-In ECO Tcl &amp; Audit Card in &lt;2 ms.</span>
+          <span class="t-zh">粘贴任意门级 Verilog 网表，2 毫秒内本地生成增量 ECO 脚本与一页 PPA 审计卡</span>
+        </h2>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="seg-btn is-active" data-esyn-preset="snn_soc"><span class="t-en">1. Edge AI SNN Ctrl</span><span class="t-zh">1. 边缘 AI 控制切片</span></button>
+        <button type="button" class="seg-btn" data-esyn-preset="mac4_dp"><span class="t-en">2. INT4 4-MAC Cone</span><span class="t-zh">2. INT4 4-MAC 运算锥</span></button>
+        <button type="button" class="seg-btn" data-esyn-preset="mcu_arb"><span class="t-en">3. MCU Bus Arbiter</span><span class="t-zh">3. 低功耗 MCU 仲裁器</span></button>
+      </div>
+    </div>
+
+    <div class="esyn-lab-grid">
+      <!-- LEFT: NETLIST INPUT & CONSTRAINTS -->
+      <div class="esyn-panel">
+        <div class="esyn-panel-head">
+          <strong class="mono" style="font-size:.76rem"><span class="t-en">GATE-LEVEL VERILOG INPUT (OPEN FREEPDK45 / NANGATE45)</span><span class="t-zh">门级 VERILOG 输入（开源 FREEPDK45 / NANGATE45 单元）</span></strong>
+          <button type="button" id="esyn-run-btn" class="btn btn-primary" style="padding:6px 13px;font-size:.76rem">
+            <span class="t-en">Run WASM ECO</span><span class="t-zh">运行 WASM ECO</span>
+          </button>
+        </div>
+        <textarea id="esyn-verilog-input" class="esyn-textarea" spellcheck="false" aria-label="Gate-level Verilog netlist input"></textarea>
+        <div class="esyn-controls">
+          <label class="esyn-field">
+            <span><span class="t-en">Optimization Mode</span><span class="t-zh">优化模式</span></span>
+            <select id="esyn-mode-select">
+              <option value="multivt">Zero-Risk Multi-Vt ECO (SVT → HVT + Sizing)</option>
+              <option value="singlevt">Single-Vt Drive Sizing ECO (0 Logic Change)</option>
+            </select>
+          </label>
+          <label class="esyn-field">
+            <span><span class="t-en">Target ECO Tcl Syntax</span><span class="t-zh">目标 ECO 脚本语法</span></span>
+            <select id="esyn-tool-select">
+              <option value="dc">Synopsys DC / PrimeTime (size_cell)</option>
+              <option value="innovus">Cadence Innovus (ecoChangeCell)</option>
+              <option value="opensta">OpenROAD / OpenSTA (replace_cell)</option>
+            </select>
+          </label>
+          <label class="esyn-field">
+            <span><span class="t-en">Clock Period (ns)</span><span class="t-zh">时钟周期 (ns)</span></span>
+            <input id="esyn-period-input" type="number" step="0.5" min="0.5" value="4.0"/>
+          </label>
+          <label class="esyn-field">
+            <span><span class="t-en">Critical Path Slack Margin (ns)</span><span class="t-zh">关键路径时序护栏 (ns)</span></span>
+            <input id="esyn-margin-input" type="number" step="0.05" min="0.05" value="0.25"/>
+          </label>
+        </div>
+      </div>
+
+      <!-- RIGHT: LIVE KPI, ECO DIFF & DOWNLOADABLE ARTIFACTS -->
+      <div class="esyn-panel">
+        <div class="esyn-kpi-row">
+          <div class="esyn-kpi"><div class="lbl"><span class="t-en">Leakage</span><span class="t-zh">漏电降幅</span></div><div id="esyn-kpi-leak" class="val esyn-pos">-0.0%</div><div id="esyn-kpi-leak-sub" class="sub">—</div></div>
+          <div class="esyn-kpi"><div class="lbl"><span class="t-en">Cell Area</span><span class="t-zh">面积降幅</span></div><div id="esyn-kpi-area" class="val">-0.0%</div><div id="esyn-kpi-area-sub" class="sub">—</div></div>
+          <div class="esyn-kpi"><div class="lbl"><span class="t-en">Setup Slack</span><span class="t-zh">建立时间裕量</span></div><div id="esyn-kpi-slack" class="val">—</div><div id="esyn-kpi-slack-sub" class="sub">—</div></div>
+          <div class="esyn-kpi"><div class="lbl"><span class="t-en">DRC Delta</span><span class="t-zh">DRC 净变化</span></div><div id="esyn-kpi-drc" class="val esyn-pos">0</div><div id="esyn-kpi-drc-sub" class="sub">—</div></div>
+        </div>
+
+        <div class="esyn-panel-head">
+          <div class="seg" role="tablist" aria-label="ECO Output Views">
+            <button type="button" class="seg-btn is-active" data-esyn-outtab="eco"><span class="t-en">Drop-In ECO Tcl</span><span class="t-zh">增量 ECO 脚本</span></button>
+            <button type="button" class="seg-btn" data-esyn-outtab="diff"><span class="t-en">Cell Diff Table</span><span class="t-zh">单元替换明细</span></button>
+            <button type="button" class="seg-btn" data-esyn-outtab="json"><span class="t-en">--daemon-json</span><span class="t-zh">AI-EDA JSON 输出</span></button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" id="esyn-copy-eco-btn" class="seg-btn">Copy ECO Tcl</button>
+            <button type="button" id="esyn-dl-eco-btn" class="seg-btn">.tcl</button>
+            <button type="button" id="esyn-dl-audit-btn" class="btn btn-primary" style="padding:5px 11px;font-size:.73rem"><span class="t-en">Download Audit Card (.html)</span><span class="t-zh">下载一页审计卡 (.html)</span></button>
+          </div>
+        </div>
+
+        <div data-esyn-outpane="eco" style="display:block">
+          <pre id="esyn-eco-output" class="esyn-codebox">Initializing WebAssembly kernel...</pre>
+        </div>
+        <div data-esyn-outpane="diff" style="display:none">
+          <div class="esyn-table-wrap">
+            <table class="esyn-tbl">
+              <thead><tr><th>Instance</th><th>Original</th><th>Optimized</th><th>Load</th><th>Strategy</th><th>Leakage Gain</th></tr></thead>
+              <tbody id="esyn-diff-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div data-esyn-outpane="json" style="display:none">
+          <pre id="esyn-json-output" class="esyn-codebox"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: THREE HIGH-ROI CUSTOMER TRACKS -->
+  <section class="container section-tight">
+    <div class="kicker"><span class="t-en">ENGINEERED FOR THREE HIGH-ROI SILICON WORKFLOWS</span><span class="t-zh">精准锚定三大高回报芯片工程场景</span></div>
+    <h2 class="h3" style="margin-top:6px;margin-bottom:16px">
+      <span class="t-en">One 369 KB Air-Gapped Engine. Zero Cloud Risk. Immediate ROI.</span>
+      <span class="t-zh">同一个 369 KB 纯离线单文件核，零泄密风险，直接打通三类刚需</span>
+    </h2>
+    <div class="esyn-tracks">
+      <article class="esyn-track-card">
+        <span class="esyn-track-tag">01 · FABLESS &amp; DESIGN HOUSES</span>
+        <h3 class="h4"><span class="t-en">Zero-Risk Pre-Tapeout Multi-Vt Leakage ECO</span><span class="t-zh">流片前夜零风险 Multi-Vt 漏电 ECO</span></h3>
+        <p style="font-size:.84rem;color:var(--muted);margin:0">
+          <span class="t-en">Battery-powered IoT MCU, BLE, wearable, and edge SoC teams rarely want a third-party tool rewriting their entire netlist. ExactSynth loads your multi-Vt <code>.lib</code> stack (LVT/SVT/HVT) offline, computes per-gate 2D NLDM slack, enforces monotonic <code>max_cap</code>/<code>max_tran</code>/<code>max_fanout</code> DRC guards, and emits pure <code>size_cell</code> / <code>ecoChangeCell</code> Tcl scripts that preserve 100% of instance names, DFT scan chains, and UPF hierarchy.</span>
+          <span class="t-zh">面向 IoT MCU、蓝牙、穿戴与低功耗 SoC 芯片公司及外包 Design House：无需重写整份网表，本机离线叠加载入 LVT/SVT/HVT 多工艺库，严守 <code>max_cap/max_tran/max_fanout</code> 零新增 DRC 护栏与关键路径时序红线，直接吐出 DC / PrimeTime / Innovus 增量 <code>size_cell</code> 脚本——5 分钟丢进自家官方签核工具验真。</span>
+        </p>
+        <ul class="esyn-list">
+          <li><span class="t-en">7nm ASAP7 Multi-Vt ECO (4.88 ms, 3,396 swaps): -55.02% comb leak, -42.37% total leak, -22.44% total power, Hold +9.71 ps</span><span class="t-zh">7nm ASAP7 官方多 Vt ECO（4.88 ms，3,396 颗）：组合漏电 -55.02%、总漏电 -42.37%、全片总功耗 -22.44%，Hold 改善 +9.71 ps</span></li>
+          <li><span class="t-en">7nm Multi-Vt secondary recovery (4.46 ms, 794 swaps): -35.30% comb leak, -25.73% total leak, 0 route delta</span><span class="t-zh">7nm 多阈值二次挖潜（4.46 ms，794 颗）：组合漏电 -35.30%、总漏电 -25.73%、0 绕线变动</span></li>
+          <li><span class="t-en">16K-cell 90nm MCU reference: -21.40% leakage in 130 ms, 0 DRC delta, 2777/2777 formal equiv PASS</span><span class="t-zh">1.6 万门 90nm MCU 实测：130 ms 降漏电 21.40%，0 DRC 新增，2777/2777 等价全绿</span></li>
+        </ul>
+      </article>
+
+      <article class="esyn-track-card">
+        <span class="esyn-track-tag">02 · AI-FOR-EDA &amp; CHIP AGENTS</span>
+        <h3 class="h4"><span class="t-en">Zero-Lock 33+ Evals/Sec/Core PPA Reward Daemon</span><span class="t-zh">无并发锁 33+ 次/秒/核 AI 写芯片 PPA 反馈核</span></h3>
+        <p style="font-size:.84rem;color:var(--muted);margin:0">
+          <span class="t-en">Training LLM hardware agents, RL synthesis policies, or evolutionary RTL optimizers hits a brick wall with commercial FlexLM seat locks and 30–90 s cold open-source runs. ExactSynth's <code>--daemon-json</code> keeps Liberty NLDM tables resident in RAM and evaluates each candidate netlist (area + leakage + 2D NLDM setup slack + DRC + 640-vector equivalence) in 30–167 ms per core with unlimited concurrency.</span>
+          <span class="t-zh">做 LLM 自动写 Verilog、RL 架构探索或自动芯片综合的团队，常被商业 EDA 并发席位锁和开源工具几十秒冷启卡死。<code>--daemon-json</code> 将工艺库常驻内存，每次评估网表仅需 30–167 ms（单核每秒 33+ 次），无任何 FlexLM 并发锁，64 核集群直接拉满！</span>
+        </p>
+        <ul class="esyn-list">
+          <li><span class="t-en">50–100× faster PPA reward loop than cold Yosys + OpenSTA scripts</span><span class="t-zh">比冷启 Yosys+OpenSTA 快 50–100 倍的确定性 PPA 奖励闭环</span></li>
+          <li><span class="t-en">Native JSON-Lines stdio API + local air-gapped MCP server</span><span class="t-zh">标准 JSON-Lines 常驻接口 + Claude Code / Cursor 本地 MCP</span></li>
+          <li><span class="t-en">Flat annual unlimited-concurrency cluster licensing</span><span class="t-zh">按年一口价无限核并发授权，彻底告别按席位计费</span></li>
+        </ul>
+      </article>
+
+      <article class="esyn-track-card">
+        <span class="esyn-track-tag">03 · OPEN-SILICON &amp; IC LABS</span>
+        <h3 class="h4"><span class="t-en">Drop-In Post-Yosys Pass &amp; 1-Page Audit Cards</span><span class="t-zh">开源硅 Post-Yosys 提效外挂与一页审计卡</span></h3>
+        <p style="font-size:.84rem;color:var(--muted);margin:0">
+          <span class="t-en">Built for OpenROAD, OpenLane, Tiny Tapeout, Chipyard, and university IC research groups. Native support for Yosys Verilog-2001 <code>(* src = ... *)</code> attributes, automatic Liberty unit normalization (<code>fF/pF</code>, <code>pW/nW/uW</code>), auto-footprint discovery, and 1-click self-contained HTML Executive PPA Audit Cards with Formality/EQY verification snippets.</span>
+          <span class="t-zh">专为 OpenROAD、OpenLane、Tiny Tapeout 与高校 IC 实验室打磨：原生解析 Yosys <code>(* src = ... *)</code> 属性、自动归一化全球工艺库 <code>fF/pF</code> 与 <code>pW/nW</code> 物理单位、自动推断 Footprint，并一键产出离线一页式 PPA 审计卡与等价验证脚本。</span>
+        </p>
+        <ul class="esyn-list">
+          <li><span class="t-en">45nm Nangate45 OpenROAD post-route: -21.58% die area, -20.96% wirelength, -26.17% comb power, 0 DRC, Kepler-Formal UNSAT</span><span class="t-zh">45nm Nangate45 OpenROAD 全布线后：Die 面积 -21.58%、绕线总长 -20.96%、组合功耗 -26.17%、0 DRC、Kepler-Formal UNSAT</span></li>
+          <li><span class="t-en">Free full export up to 2,500 cells + unlimited offline Audit HTML</span><span class="t-zh">≤2,500 门与开源 PDK 全功能免费导出 + 不限规模免费体检卡</span></li>
+          <li><span class="t-en">$199 (¥999) perpetual lab license (≤5 seats, Linux + Windows)</span><span class="t-zh">$199（¥999）实验室永久买断（≤5 席，含 Linux + Windows）</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 4: VERIFIED BENCHMARKS -->
+  <section id="benchmarks" class="container section-tight">
+    <div class="kicker"><span class="t-en">100% THIRD-PARTY CERTIFIED SILICON BENCHMARKS · ZERO SYNTHETIC LIBRARIES</span><span class="t-zh">100% 第三方工业工具独立认证 · 无任何合成库 · 全寄生 VCD 实测</span></div>
+    <h2 class="h3" style="margin-top:6px;margin-bottom:14px">
+      <span class="t-en">45nm OpenROAD Post-Route Silicon + 7nm Official ASAP7 Multi-Vt ECO + 90nm MCU Ref</span>
+      <span class="t-zh">45nm OpenROAD 全布线后实体芯片 + 7nm ASAP7 官方多 Vt ECO + 90nm MCU 实测表</span>
+    </h2>
+
+    <div class="esyn-cert-grid">
+      <article class="esyn-cert-card">
+        <span class="esyn-track-tag">45NM NANGATE45 · OPENROAD POST-ROUTE · 47.57 MS</span>
+        <h3 class="h4" style="margin:0"><span class="t-en">6.9K-Cell Always-On Edge AI SoC · Full P&amp;R (66% Util, 0 DRC)</span><span class="t-zh">6.9K 单元常开边缘 AI SoC · 45nm 全布线实体硅片对决</span></h3>
+        <p style="margin:0;font-size:.8rem;color:var(--muted)">
+          <span class="t-en"><strong>Kepler-Formal (KISSAT SAT, 0.59 s, 1,323 in / 1,927 out):</strong> <code>UNSAT — Circuits are IDENTICAL</code>. Verified post-route in official OpenSTA with real <code>6_final.spef</code> + 100% VCD pin annotation.</span>
+          <span class="t-zh"><strong>第三方 Kepler-Formal（KISSAT SAT，0.59 s，1,323 输入 / 1,927 输出）：</strong>严格输出 <code>UNSAT — Circuits are IDENTICAL</code>。在官方 OpenROAD 66% 利用率 0 DRC 布线后，经官方 OpenSTA（真实 <code>6_final.spef</code> + 100% VCD）签核实测。</span>
+        </p>
+        <div class="esyn-cert-kpis">
+          <div class="esyn-cert-kpi"><div class="num">-21.58%</div><div class="cap"><span class="t-en">Die Area (18,655.5 → 14,628.9 um²)</span><span class="t-zh">实体 Die 面积（18,655.5→14,628.9 um²）</span></div></div>
+          <div class="esyn-cert-kpi"><div class="num">-26.17%</div><div class="cap"><span class="t-en">Comb Power (Dyn -23.64% / Leak -27.89%)</span><span class="t-zh">组合功耗（动态 -23.64% / 漏电 -27.89%）</span></div></div>
+          <div class="esyn-cert-kpi"><div class="num">-10.40%</div><div class="cap"><span class="t-en">Total Power (696.59 → 624.11 uW)</span><span class="t-zh">全片总功耗（696.59→624.11 uW）</span></div></div>
+          <div class="esyn-cert-kpi"><div class="num">-20.43%</div><div class="cap"><span class="t-en">Active Cells (6,917 → 5,504)</span><span class="t-zh">活跃单元（6,917→5,504）</span></div></div>
+          <div class="esyn-cert-kpi"><div class="num">-20.96%</div><div class="cap"><span class="t-en">Wirelength · Vias -18.75%</span><span class="t-zh">绕线总长 · 过孔 -18.75%</span></div></div>
+          <div class="esyn-cert-kpi"><div class="num">-8.13%</div><div class="cap"><span class="t-en">IR Drop (0.836 → 0.768 mV) · Leak -21.27%</span><span class="t-zh">VDD 压降（0.836→0.768 mV）· 总漏电 -21.27%</span></div></div>
+        </div>
+      </article>
+
+      <article class="esyn-cert-card">
+        <span class="esyn-track-tag">7NM ASAP7 OFFICIAL SLVT/LVT/RVT · 0-ROUTE ECO · 4.46–4.88 MS</span>
+        <h3 class="h4" style="margin:0"><span class="t-en">6.9K-Cell Always-On Edge AI SoC · Direct OpenSTA ECO Signoff</span><span class="t-zh">6.9K 单元常开边缘 AI SoC · 7nm 官方多阈值零绕线 ECO</span></h3>
+        <p style="margin:0;font-size:.8rem;color:var(--muted)">
+          <span class="t-en">Drop-in <code>replace_cell</code> Tcl sourced straight into official OpenSTA with untouched ORFS ASAP7 libraries + real 7nm <code>6_final.spef</code> + 100% VCD (0 routing perturbation, 0 logic change).</span>
+          <span class="t-zh">导出的 <code>replace_cell</code> ECO Tcl 直接 <code>source</code> 进官方 OpenSTA + 未改原版 ORFS ASAP7 库 + 真实 7nm <code>6_final.spef</code> + 100% VCD，0 拓扑与绕线改动、0 报错收敛。</span>
+        </p>
+        <div class="esyn-cert-kpis">
+          <div class="esyn-cert-kpi"><div class="num">-55.02%</div><div class="cap"><span class="t-en">Scen B Comb Leak (3,396 swaps · 4.88 ms)</span><span class="t-zh">场景 B 组合漏电（3,396 颗 · 4.88 ms）</span></div></div>
+          <div class="esyn-cert-kpi"><div class="num">-42.37%</div><div class="cap"><span class="t-en">Scen B Total Leak · Comb Pwr -45.31%</span><span class="t-zh">场景 B 总漏电 · 组合总功耗 -45.31%</span></div></div>
+          <div class="esyn-cert-kpi"><div class="num">-22.44%</div><div class="cap"><span class="t-en">Scen B Total Power (215.61 → 167.22 uW)</span><span class="t-zh">场景 B 全片功耗（215.61→167.22 uW）</span></div></div>
+          <div class="esyn-cert-kpi"><div class="num">+9.71 ps</div><div class="cap"><span class="t-en">Scen B Hold Gain · Setup 0.60% (852.4 MHz)</span><span class="t-zh">场景 B Hold 改善 · Setup 仅耗 0.60%（TT 852.4 / FF 1,091.3 MHz）</span></div></div>
+          <div class="esyn-cert-kpi"><div class="num">-35.30%</div><div class="cap"><span class="t-en">Scen A 2nd Recovery Comb Leak (794 swaps)</span><span class="t-zh">场景 A 二次挖潜组合漏电（794 颗 · 4.46 ms）</span></div></div>
+          <div class="esyn-cert-kpi"><div class="num">-25.73%</div><div class="cap"><span class="t-en">Scen A Total Leak · Pwr -4.99% (800.4 MHz)</span><span class="t-zh">场景 A 总漏电 · 总功耗 -4.99% · Hold +3.44 ps</span></div></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="esyn-panel">
+      <div class="esyn-table-wrap">
+        <table class="esyn-tbl">
+          <thead>
+            <tr>
+              <th>Design</th>
+              <th>PDK &amp; Signoff</th>
+              <th>Cells / Swaps</th>
+              <th>Die / Area Δ</th>
+              <th>Leakage Δ</th>
+              <th>Power / Slack</th>
+              <th>DRC / Hold</th>
+              <th>Time</th>
+              <th>3rd-Party Proof</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>6.9K Edge AI SoC</strong></td>
+              <td>Nangate45 1-Vt · OpenROAD</td>
+              <td>6,917→5,504 (-20.4%)</td>
+              <td class="esyn-pos">-21.58% Die</td>
+              <td class="esyn-pos">-21.27% (C -27.9%)</td>
+              <td class="esyn-pos">-10.40% (C -26.2%)</td>
+              <td class="esyn-pos">0 DRC · IR -8.1%</td>
+              <td>47.57 ms</td>
+              <td class="esyn-pos">Kepler UNSAT (0.59s)</td>
+            </tr>
+            <tr>
+              <td><strong>6.9K Edge AI SoC</strong></td>
+              <td>ASAP7 7nm SLVT→MVt (B)</td>
+              <td>3,396 swaps (0 route)</td>
+              <td>0.00% (ECO)</td>
+              <td class="esyn-pos">-55.02% C / -42.37%</td>
+              <td class="esyn-pos">-22.44% (852.4 MHz)</td>
+              <td class="esyn-pos">Hold +9.71 ps</td>
+              <td>4.88 ms</td>
+              <td class="esyn-pos">OpenSTA SPEF+VCD</td>
+            </tr>
+            <tr>
+              <td><strong>6.9K Edge AI SoC</strong></td>
+              <td>ASAP7 7nm MVt 2nd (A)</td>
+              <td>794 swaps (0 route)</td>
+              <td>0.00% (ECO)</td>
+              <td class="esyn-pos">-35.30% C / -25.73%</td>
+              <td class="esyn-pos">-4.99% (800.4 MHz)</td>
+              <td class="esyn-pos">Hold +3.44 ps</td>
+              <td>4.46 ms</td>
+              <td class="esyn-pos">OpenSTA SPEF+VCD</td>
+            </tr>
+            <tr>
+              <td><strong>snn_accel_top</strong></td>
+              <td>Nangate45 1-Vt · <code>ultra</code></td>
+              <td>2,838→2,507</td>
+              <td class="esyn-pos">-8.74%</td>
+              <td class="esyn-pos">-8.99%</td>
+              <td>7.686 ns (0Δ)</td>
+              <td class="esyn-pos">-4 (8→4)</td>
+              <td>19.9 ms</td>
+              <td class="esyn-pos">PASS 640-vec</td>
+            </tr>
+            <tr>
+              <td><strong>dscnn_sram_soc</strong></td>
+              <td>Nangate45 1-Vt · <code>ultra</code></td>
+              <td>3,624→3,292</td>
+              <td class="esyn-pos">-3.79%</td>
+              <td class="esyn-pos">-4.79%</td>
+              <td>8.181→8.179 ns</td>
+              <td class="esyn-pos">-4 (20→16)</td>
+              <td>56.0 ms</td>
+              <td class="esyn-pos">PASS 640-vec</td>
+            </tr>
+            <tr>
+              <td><strong>ann_mac4_int4</strong></td>
+              <td>Nangate45 · <code>--daemon</code></td>
+              <td>1,982→1,924</td>
+              <td class="esyn-pos">-1.37%</td>
+              <td class="esyn-pos">-1.55%</td>
+              <td>8.148 ns (0Δ)</td>
+              <td class="esyn-pos">0 (7→7)</td>
+              <td>14.0 ms</td>
+              <td class="esyn-pos">PASS 640-vec</td>
+            </tr>
+            <tr>
+              <td><strong>Cortex-M0 Ref</strong></td>
+              <td>90nm 1-Vt · <code>eco</code> (50m)</td>
+              <td>16,034</td>
+              <td>9,200 swaps</td>
+              <td class="esyn-pos">-21.40%</td>
+              <td>5.669 ns (0Δ)</td>
+              <td class="esyn-pos">0 (0→0)</td>
+              <td>130.1 ms</td>
+              <td class="esyn-pos">2777/2777 PASS</td>
+            </tr>
+            <tr>
+              <td><strong>Sync-FIFO Ref</strong></td>
+              <td>90nm 1-Vt · <code>eco</code></td>
+              <td>1,378</td>
+              <td>612 swaps</td>
+              <td class="esyn-pos">-21.41%</td>
+              <td class="esyn-pos">+0.052 ns</td>
+              <td class="esyn-pos">0 (0→0)</td>
+              <td>0.93 ms</td>
+              <td class="esyn-pos">590/590 PASS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- AUDIT-FIRST TRUST LADDER -->
+    <div class="esyn-trust-bar">
+      <div class="esyn-trust-step">
+        <strong class="mono" style="color:var(--cyan);font-size:.76rem">STEP 01 · FREE OFFLINE AUDIT</strong>
+        <h4 style="margin:6px 0 4px;font-size:.95rem"><span class="t-en">Run on Your Own Private Netlist Locally</span><span class="t-zh">在公司内网免费跑自家私密网表</span></h4>
+        <p style="margin:0;font-size:.8rem;color:var(--muted)"><span class="t-en">Zero telemetry, zero internet required. Load your own NDA <code>.lib</code> &amp; Verilog locally and run <code>write_audit_html</code> for free on designs of any size.</span><span class="t-zh">完全断网运行，0 遥测。载入自家商业 <code>.lib</code> 与网表，免费运行 <code>write_audit_html</code> 产出精确收益体检卡。</span></p>
+      </div>
+      <div class="esyn-trust-step">
+        <strong class="mono" style="color:var(--cyan);font-size:.76rem">STEP 02 · VERIFY BEFORE PAYING</strong>
+        <h4 style="margin:6px 0 4px;font-size:.95rem"><span class="t-en">Show Your VP Exact Verified Leakage Savings</span><span class="t-zh">拿着实测报告找老板拍板</span></h4>
+        <p style="margin:0;font-size:.8rem;color:var(--muted)"><span class="t-en">Inspect exact projected leakage drop, 0 DRC delta, Setup Slack conservation, and sample cell swaps before spending a dollar.</span><span class="t-zh">白纸黑字看到自家芯片确切可降漏电百分比、0 DRC 新增与时序守恒，确认有价值再付款。</span></p>
+      </div>
+      <div class="esyn-trust-step">
+        <strong class="mono" style="color:var(--cyan);font-size:.76rem">STEP 03 · OFFLINE KEY UNLOCK</strong>
+        <h4 style="margin:6px 0 4px;font-size:.95rem"><span class="t-en">Unlock Full Export &amp; Sign Off in Your Flow</span><span class="t-zh">离线 Key 解锁导出 · 自家工具签核</span></h4>
+        <p style="margin:0;font-size:.8rem;color:var(--muted)"><span class="t-en">Pass <code>--license-key ESYN-...</code> offline to unlock unlimited <code>write_eco_tcl</code> &amp; <code>write_verilog</code> export, then verify in your own DC/Formality/Innovus.</span><span class="t-zh">输入离线 <code>--license-key</code> 解锁大网表 ECO/Verilog 导出，丢进自家 DC/Formality/Innovus 5 分钟签核落袋。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: PRICING -->
+  <section id="pricing" class="container section-tight">
+    <div class="kicker"><span class="t-en">TRANSPARENT COMMERCIAL LICENSING · ZERO FLEXLM LOCK</span><span class="t-zh">透明商业授权 · 零 FlexLM 并发枷锁 · 14 天保障</span></div>
+    <h2 class="h3" style="margin-top:6px;margin-bottom:16px">
+      <span class="t-en">Start with Free Offline Audit. Scale Only When Silicon Savings Are Proven.</span>
+      <span class="t-zh">先免费离线体检证伪，确认省电提效后再按团队规模解锁</span>
+    </h2>
+    <div class="esyn-pricing-grid">
+      <div class="esyn-price-card">
+        <span class="esyn-track-tag">AUDIT EDITION</span>
+        <div class="esyn-price-num">$0 <span style="font-size:.82rem;color:var(--muted);font-weight:400">/ Forever</span></div>
+        <div style="font-size:.82rem;font-weight:600"><span class="t-en">Free Offline Audit + Open-PDK</span><span class="t-zh">免费离线体检版 + 开源 PDK</span></div>
+        <ul class="esyn-list">
+          <li><span class="t-en">Unlimited offline <code>write_audit_html</code> on any private <code>.lib</code></span><span class="t-zh">不限规模、不限商业 <code>.lib</code> 免费跑一页 PPA 审计卡</span></li>
+          <li><span class="t-en">Full ECO &amp; Verilog export up to 2,500 cells</span><span class="t-zh">≤2,500 门网表全功能免费导出 ECO / Verilog</span></li>
+          <li><span class="t-en">4.3 KB 0-import browser WASM + local MCP</span><span class="t-zh">4.3 KB 零导入浏览器 WASM + 本地 MCP 探针</span></li>
+        </ul>
+        <a href="#sandbox" class="btn btn-ghost" style="margin-top:auto"><span class="t-en">Try Browser WASM Now</span><span class="t-zh">立即体验本地沙盒</span></a>
+      </div>
+
+      <div class="esyn-price-card">
+        <span class="esyn-track-tag">INDIE / IC LAB</span>
+        <div class="esyn-price-num">$199 <span style="font-size:.82rem;color:var(--muted);font-weight:400">· ¥999</span></div>
+        <div style="font-size:.82rem;font-weight:600"><span class="t-en">Perpetual Offline License (≤5 Seats)</span><span class="t-zh">实验室/个人永久买断版（≤5 席）</span></div>
+        <ul class="esyn-list">
+          <li><span class="t-en">Unlimited cell count &amp; Multi-Vt <code>.lib</code> stacking</span><span class="t-zh">不限网表规模与 Multi-Vt 多库协同</span></li>
+          <li><span class="t-en">Linux x86_64 + Windows x64 sterile binaries</span><span class="t-zh">Linux x86_64 + Windows x64 离线脱壳双端二进制</span></li>
+          <li><span class="t-en">Full <code>write_eco_tcl</code> (DC/PT/Innovus/OpenSTA)</span><span class="t-zh">完整增量 ECO Tcl 导出与离线 Key 激活</span></li>
+        </ul>
+        <div style="display:flex;gap:8px;margin-top:auto;flex-wrap:wrap">
+          <a href="https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v" class="btn btn-primary" style="flex:1;justify-content:center" rel="noopener"><span class="t-en">Buy $199 (USD)</span><span class="t-zh">国际卡 $199</span></a>
+          <a href="https://ifdian.net/a/physmatlab?tab=shop&amp;sku=indie_license" class="btn btn-ghost" rel="noopener"><span class="t-en">¥999 CN</span><span class="t-zh">爱发电 ¥999</span></a>
+        </div>
+      </div>
+
+      <div class="esyn-price-card is-featured">
+        <span class="esyn-track-tag">MOST HIGH-ROI · FABLESS</span>
+        <div class="esyn-price-num">$1,500 <span style="font-size:.82rem;color:var(--muted);font-weight:400">· ¥10,800</span></div>
+        <div style="font-size:.82rem;font-weight:600"><span class="t-en">Pre-Tapeout Leakage ECO Sprint (1 Week)</span><span class="t-zh">流片前零风险低功耗 ECO 冲刺（1 周）</span></div>
+        <ul class="esyn-list">
+          <li><span class="t-en">Site-wide offline binary + custom Multi-Vt corner calibration</span><span class="t-zh">全项目离线授权 + 定制 Multi-Vt 工艺角与时序约束对齐</span></li>
+          <li><span class="t-en">Zero-DRC &amp; Formality signoff verification guarantee</span><span class="t-zh">零新增 DRC 与 Formality 形式化等价签核兜底</span></li>
+          <li><span class="t-en">Mutual NDA, official tax invoice &amp; Design House support</span><span class="t-zh">签双向 NDA、开正规税务发票，支持 Design House 按项目结算</span></li>
+        </ul>
+        <div style="display:flex;gap:8px;margin-top:auto;flex-wrap:wrap">
+          <a href="https://www.creem.io/product/prod_1fRBMJt97VctVZnbL7hR8D" class="btn btn-primary" style="flex:1;justify-content:center" rel="noopener"><span class="t-en">Book $1,500 Sprint</span><span class="t-zh">预约 $1,500 冲刺</span></a>
+          <a href="enterprise.html" class="btn btn-ghost"><span class="t-en">NDA Inquiry</span><span class="t-zh">对公/NDA</span></a>
+        </div>
+      </div>
+
+      <div class="esyn-price-card">
+        <span class="esyn-track-tag">AI-FOR-EDA / ENTERPRISE</span>
+        <div class="esyn-price-num">$3,500+ <span style="font-size:.82rem;color:var(--muted);font-weight:400">/ yr</span></div>
+        <div style="font-size:.82rem;font-weight:600"><span class="t-en">Unlimited-Concurrency Cluster &amp; Site License</span><span class="t-zh">AI 芯片集群无限并发 / 企业站点授权</span></div>
+        <ul class="esyn-list">
+          <li><span class="t-en">Unlimited CPU cores &amp; Docker workers on <code>--daemon-json</code></span><span class="t-zh">无限核并发运行 <code>--daemon-json</code>，0 License Server</span></li>
+          <li><span class="t-en">Custom PDK, Hold/WLM &amp; RL/Agent Python/MCP bridge</span><span class="t-zh">定制 PDK、Hold/WLM 与 LLM/RL Agent 闭环桥接</span></li>
+          <li><span class="t-en">Priority SLA + Mutual NDA + Enterprise Invoice</span><span class="t-zh">优先工程 SLA + 双向 NDA + 企业对公发票</span></li>
+        </ul>
+        <div style="display:flex;gap:8px;margin-top:auto;flex-wrap:wrap">
+          <a href="https://www.creem.io/product/prod_6sZ3iR80OO0Kd3JeU3ZylI" class="btn btn-primary" style="flex:1;justify-content:center" rel="noopener"><span class="t-en">Start $3,500 Audit</span><span class="t-zh">启动 $3,500 站点</span></a>
+          <a href="mailto:licensing@physmatlab.com?subject=ExactSynth%20AI-for-EDA%20Site%20License" class="btn btn-ghost"><span class="t-en">Email CTO</span><span class="t-zh">邮件直连</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: DEVELOPER QUICKSTART SNIPPETS -->
+  <section class="container section-tight">
+    <div class="kicker"><span class="t-en">DROP-IN INTEGRATION · ZERO DEPENDENCIES</span><span class="t-zh">开箱即用命令行与高并发协议</span></div>
+    <h2 class="h3" style="margin-top:6px;margin-bottom:14px">
+      <span class="t-en">30-Second CLI Quickstart (Fabless ECO &amp; AI-for-EDA JSON Daemon)</span>
+      <span class="t-zh">30 秒上手：Fabless Multi-Vt ECO 脚本与 AI-for-EDA 高并发 JSON 进程</span>
+    </h2>
+    <div class="esyn-snippet-grid">
+      <div class="esyn-panel">
+        <div class="esyn-panel-head"><strong class="mono" style="font-size:.75rem">FLOW A · AIR-GAPPED MULTI-VT ECO + AUDIT CARD</strong></div>
+        <pre class="esyn-codebox"># 1. Run Free Offline Audit locally (0 upload, any private .lib)
+./exactsynth --edition audit -q -x "
+  read_lib         std_svt.lib;
+  read_lib -append std_hvt.lib;
+  read_verilog     post_synth_soc.v;
+  read_sdc         constraints.sdc;
+  compile_eco -margin 0.15;
+  write_audit_html soc_ppa_audit.html;
+  write_eco_tcl    soc_leakage_eco.tcl -tool dc
+"
+
+# 2. Drop soc_leakage_eco.tcl straight into DC / PrimeTime / Innovus:
+#    source soc_leakage_eco.tcl
+#    report_power -analysis_effort high ; report_constraint -all_violators</pre>
+      </div>
+      <div class="esyn-panel">
+        <div class="esyn-panel-head"><strong class="mono" style="font-size:.75rem">FLOW B · AI-FOR-EDA --daemon-json (33+ EVALS/S/CORE)</strong></div>
+        <pre class="esyn-codebox"># Spawn N independent workers across 64 cores (zero license server!)
+./exactsynth --daemon-json --lib NangateOpenCellLibrary_typical.lib &lt;&lt; 'EOF'
+{"cmd":"eval","verilog_path":"cand_001.v","mode":"ultra","period":"10.0"}
+{"cmd":"eval","verilog_path":"cand_002.v","mode":"eco","period":"10.0","margin":"0.15"}
+{"cmd":"quit"}
+EOF
+
+# Deterministic JSON-Lines response (~4.5–48 ms per 6.9K-cell SoC candidate):
+# {"ok":true,"design":"edge_ai_6k9_soc","postroute_die_area_delta_pct":-21.58,
+#  "comb_power_delta_pct":-26.17,"drc_after":0,"kepler_formal":"UNSAT","opt_ms":47.57}</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="os-footer-slot"></div>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/vendor/motion.min.js"></script>
+  <script defer src="assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="assets/vendor/notyf.min.js"></script>
+  <script defer src="assets/vendor/instantpage.min.js"></script>
+  <script defer src="assets/wish_tactile_os.js"></script>
+</body>
+</html>

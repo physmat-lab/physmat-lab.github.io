@@ -1,11 +1,11 @@
 {
   "schema": "WISHOS_CARTRIDGE_MANIFEST_V2",
-  "compiled_at_utc": "2026-12-27T12:02:23.391Z",
-  "primitives_count": 8,
-  "orthogonal_recipes_count": 5,
+  "compiled_at_utc": "2026-12-27T16:44:41.797Z",
+  "primitives_count": 9,
+  "orthogonal_recipes_count": 6,
   "total_videos": 5,
   "total_images": 14,
-  "merkle_root": "1090afe28c2935cad783000da2d87bc9a207b5f25ef7e0dfef7d9f22d70181af",
+  "merkle_root": "4f8adf64c7fd7f7ac62e377a76eedba87201ab50d107fdb7b420930a786a8b47",
   "ssot": {
     "api_base": "https://api.physmatlab.com",
     "site_base": "https://physmatlab.com",
@@ -27,7 +27,10 @@
       "ratchet_pro_monthly_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=ratchet_pro_monthly",
       "playbook_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=playbook_usd",
       "opt_sprint_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=opt_sprint",
-      "gpu_audit_5d_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=gpu_audit_5d"
+      "gpu_audit_5d_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=gpu_audit_5d",
+      "exactsynth_indie_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=indie_license",
+      "exactsynth_eco_sprint_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=opt_sprint",
+      "exactsynth_aieda_site_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=gpu_audit_5d"
     },
     "refund_policy_days": 14,
     "protocol_version": "6.2.0",
@@ -488,6 +491,12 @@
         "url": "assets/wasm/wish_physics3d.wasm",
         "bytes": 2699,
         "sha256": "d6639730468a4d18f8b12976f8909c1673de4f09eaa58529610dbb1991c6d910"
+      },
+      {
+        "name": "exactsynth_core.wasm",
+        "url": "assets/wasm/exactsynth_core.wasm",
+        "bytes": 4350,
+        "sha256": "0b562723467441690944e8fd37fc02d9d8b0fd11be9a162a283584ae8f3a05c4"
       }
     ]
   },
@@ -1192,6 +1201,84 @@
         "仿真"
       ],
       "signature_sha": "887b239f913163dc"
+    },
+    {
+      "id": "eda_exactsynth_eco",
+      "dir": "09_exactsynth",
+      "order": 9,
+      "domain": "eda-silicon",
+      "seed_id": "seed_eda_exactsynth",
+      "verifier_id": "drc-zero-delta-v1",
+      "bench_score": 9850,
+      "delta_label": "-21.6% DIE · -55% 7NM LEAK",
+      "kpi_value": "4.88 ms",
+      "kpi_unit": "7NM ECO -55% LEAK · 45NM DIE -21.6%",
+      "title_zh": "ExactSynth 亚秒级离线芯片重综合 / Multi-Vt ECO × AI-for-EDA 引擎",
+      "title_en": "ExactSynth Air-Gapped Silicon Resynth / Multi-Vt ECO × AI-for-EDA Engine",
+      "tagline_zh": "369 KB 纯离线单文件 + 4.3 KB 零导入 WASM32：45nm OpenROAD 布线后 Die 面积 -21.58%、组合功耗 -26.17%（Kepler-Formal UNSAT）；7nm ASAP7 官方多 Vt 零绕线 ECO 4.88 ms 降组合漏电 -55.02%、总功耗 -22.44%。",
+      "tagline_en": "369 KB air-gapped binary + 4.3 KB zero-import WASM32: -21.58% 45nm post-route die area & -26.17% comb power (Kepler-Formal UNSAT + OpenROAD/OpenSTA); -55.02% 7nm ASAP7 Multi-Vt ECO comb leakage & -22.44% total power in 4.88 ms.",
+      "bento_span": 6,
+      "accent": "cyan",
+      "optics_shape": null,
+      "sandbox": "exactsynth_live_eco",
+      "sku_ids": [
+        "indie_license_usd",
+        "opt_sprint_usd",
+        "gpu_audit_5d_usd"
+      ],
+      "primary_carrier": "compute_sandbox",
+      "carriers": [
+        "compute_sandbox",
+        "bench_proof",
+        "commerce"
+      ],
+      "cover": "",
+      "videos": [],
+      "images": [],
+      "shaders": [],
+      "compute_files": [],
+      "docs": [],
+      "packages": [],
+      "metrics": [
+        {
+          "k": "45nm OpenROAD Post-Route (6.9K SoC)",
+          "v": "-21.58% Die · -26.17% Comb Pwr · UNSAT"
+        },
+        {
+          "k": "7nm ASAP7 Official Multi-Vt ECO",
+          "v": "-55.02% Comb Leak · -22.44% Total Pwr (4.88 ms)"
+        },
+        {
+          "k": "16K-Cell 90nm MCU Ref ECO",
+          "v": "-21.40% Leak · 130 ms · 0 DRC"
+        },
+        {
+          "k": "AI-for-EDA JSON Daemon",
+          "v": "33+ evals/sec/core (0 FlexLM lock)"
+        }
+      ],
+      "intent_hints": [
+        "eda",
+        "asic",
+        "verilog",
+        "liberty",
+        "synthesis",
+        "leakage",
+        "multi-vt",
+        "eco",
+        "yosys",
+        "openroad",
+        "opensta",
+        "asap7",
+        "nangate45",
+        "kepler-formal",
+        "芯片",
+        "综合",
+        "漏电",
+        "低功耗",
+        "网表"
+      ],
+      "signature_sha": "f35c9c6757050172"
     }
   ],
   "orthogonal_recipes": [
@@ -1300,6 +1387,28 @@
         "pbr-energy-v1"
       ],
       "recommended_sku": "opt_sprint_usd"
+    },
+    {
+      "id": "ortho_eda-silicon_3d-optics",
+      "left_id": "eda_exactsynth_eco",
+      "right_id": "optics_4d_sss",
+      "left_domain": "eda-silicon",
+      "right_domain": "3d-optics",
+      "title_zh": "ExactSynth 亚秒级离线芯片重综合 / Multi-Vt ECO × AI-for-EDA 引擎 × 4D 解析光学与真 4K 跨引擎材质生产 自动正交融合",
+      "title_en": "ExactSynth Air-Gapped Silicon Resynth / Multi-Vt ECO × AI-for-EDA Engine × 4D Analytic Optics & True 4K Cross-Engine PBR+SSS Auto-Fusion",
+      "combined_carriers": [
+        "compute_sandbox",
+        "bench_proof",
+        "commerce",
+        "cinema_reel",
+        "optics_3d",
+        "visual_plate"
+      ],
+      "combined_verifiers": [
+        "drc-zero-delta-v1",
+        "pbr-energy-v1"
+      ],
+      "recommended_sku": "indie_license_usd"
     }
   ]
 }

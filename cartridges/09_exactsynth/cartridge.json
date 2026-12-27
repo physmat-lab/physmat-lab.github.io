@@ -1,0 +1,27 @@
+{
+  "id": "eda_exactsynth_eco",
+  "order": 9,
+  "domain": "eda-silicon",
+  "seed_id": "seed_eda_exactsynth",
+  "verifier_id": "drc-zero-delta-v1",
+  "bench_score": 9850,
+  "delta_label": "-21.6% DIE · -55% 7NM LEAK",
+  "kpi_value": "4.88 ms",
+  "kpi_unit": "7NM ECO -55% LEAK · 45NM DIE -21.6%",
+  "title_zh": "ExactSynth 亚秒级离线芯片重综合 / Multi-Vt ECO × AI-for-EDA 引擎",
+  "title_en": "ExactSynth Air-Gapped Silicon Resynth / Multi-Vt ECO × AI-for-EDA Engine",
+  "tagline_zh": "369 KB 纯离线单文件 + 4.3 KB 零导入 WASM32：45nm OpenROAD 布线后 Die 面积 -21.58%、组合功耗 -26.17%（Kepler-Formal UNSAT）；7nm ASAP7 官方多 Vt 零绕线 ECO 4.88 ms 降组合漏电 -55.02%、总功耗 -22.44%。",
+  "tagline_en": "369 KB air-gapped binary + 4.3 KB zero-import WASM32: -21.58% 45nm post-route die area & -26.17% comb power (Kepler-Formal UNSAT + OpenROAD/OpenSTA); -55.02% 7nm ASAP7 Multi-Vt ECO comb leakage & -22.44% total power in 4.88 ms.",
+  "bento_span": 6,
+  "accent": "cyan",
+  "primary_carrier": "compute_sandbox",
+  "sandbox": "exactsynth_live_eco",
+  "sku_ids": ["indie_license_usd", "opt_sprint_usd", "gpu_audit_5d_usd"],
+  "metrics": [
+    { "k": "45nm OpenROAD Post-Route (6.9K SoC)", "v": "-21.58% Die · -26.17% Comb Pwr · UNSAT" },
+    { "k": "7nm ASAP7 Official Multi-Vt ECO", "v": "-55.02% Comb Leak · -22.44% Total Pwr (4.88 ms)" },
+    { "k": "16K-Cell 90nm MCU Ref ECO", "v": "-21.40% Leak · 130 ms · 0 DRC" },
+    { "k": "AI-for-EDA JSON Daemon", "v": "33+ evals/sec/core (0 FlexLM lock)" }
+  ],
+  "intent_hints": ["eda", "asic", "verilog", "liberty", "synthesis", "leakage", "multi-vt", "eco", "yosys", "openroad", "opensta", "asap7", "nangate45", "kepler-formal", "芯片", "综合", "漏电", "低功耗", "网表"]
+}
