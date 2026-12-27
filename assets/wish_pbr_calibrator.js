@@ -894,10 +894,27 @@
   async function downloadThreeCalibrated1KKit() {
     var btn = byId("cal-dl-3kit");
     var stat = byId("cal-dl-3kit-stat");
+    var emailInput = byId("cal-lead-email");
     var en = isEn();
     var OPT = window.WishOpticsCore;
     if (!OPT) return;
     if (btn) btn.disabled = true;
+    var leadEmail = emailInput ? String(emailInput.value || "").trim() : "";
+    if (leadEmail && leadEmail.indexOf("@") > 0 && leadEmail.indexOf(".") > leadEmail.indexOf("@")) {
+      try {
+        var qs = new URLSearchParams(window.location.search || "");
+        fetch("https://api.physmatlab.com/v1/leads/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: leadEmail,
+            source: "calibrator_3x_1k_kit",
+            utm_source: qs.get("utm_source") || "direct",
+            utm_campaign: qs.get("utm_campaign") || "calibrator_lead_magnet",
+          }),
+        }).catch(function () {});
+      } catch (_e) {}
+    }
     if (stat) stat.textContent = en ? "Synthesizing 3 calibrated 1K (1024x1024) PBR+SSS sets locally…" : "正在浏览器本地生成 3 套 1K (1024x1024) 实测校准材质包…";
 
     try {

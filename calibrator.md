@@ -159,13 +159,19 @@ Copy Markdown
 
 FROM FREE CALIBRATION TO PRODUCTION 4K & STUDIO PIPELINES
 
-Need Calibrated Reference Textures, True 4K 5-Engine Shaders, or Pipeline Audits?
+Watch 10s Live 4K 55.9 FPS Proof — Then Unlock Calibrated Materials or Start for $9
 
-需要现成实测校准材质、真 4K 五引擎物理库或工作室管线冲刺？
+先看 10 秒 4K 55.9 FPS 实机录屏，再领免费 1K 校准包或 $9 无脑破冰体验
 
-$0 FREE · INSTANT LOCAL ZIP
+▶ 10s 4K LIVE DEMO
 
-$0 免费 · 浏览器秒打包
+Watch UE5.9 0 KB LUT 4D SSS Proof on YouTube →
+
+去 YouTube 看实机对比演示 →
+
+$0 FREE · INSTANT LOCAL ZIP + BENCHMARK UPDATES
+
+$0 免费 · 浏览器秒打包 + 基准实测包
 
 Download 3 Calibrated 1K Reference Materials
 
@@ -175,33 +181,35 @@ Generate & download Imperial Jade, Carrara Marble, and Baltic Amber (15 PNG maps
 
 一键本地生成并下载翡翠、卡拉拉大理石与波罗的海琥珀 3 套 1K 校准材质（含 15 张五通道 PNG），0% 能量违背，可直接放进 UE5/Blender 课堂或项目标定。
 
-15 × 1024px PNG · 0 Upload · Zero Signup
+15 × 1024px PNG · 0 Upload · Optional email sends bonus 4K benchmark deck
 
 Download 3× 1K Kit (ZIP)
 
-下载 3 套 1K 校准材质
+立即下载 3 套 1K 校准材质
 
 3D Studio Preview →
 
 3D 工坊预览 →
 
-INSTANT CREEM / BASE USDC · 14-DAY REFUND
+$199 TRUE 4K INDUSTRIAL LIBRARY --
 
-Creem 动态结账 · 14 天退款保障
+START AT $9 · INSTANT CREEM / BASE USDC · 14-DAY REFUND
 
-Upgrade to True 4K Industrial Physics Library ($9 / $29 / $199)
+$9 破冰直通 · Creem 动态结账 · 14 天退款保障
 
-升级真 4K 工业物理材质与五引擎库 ($9 / $29 / $199)
+Start for $9 — Or Unlock Full 4K 5-Engine Library ($29 / $199)
 
-Start with $9 batch MCP verification (200 calls), grab the $29 offline engineering repro kit, or unlock the $199 5-engine 0 KB LUT 4D Analytic SSS Studio Pack (139 MB R2 ZIP, UE5.9 55.9 FPS @ 4K, ≤5 seats perpetual).
+$9 无脑破冰起步，或直通真 4K 五引擎物理库 ($29 / $199)
 
-按需阶梯解锁：$9 一次性 200 次 Pro 批算 MCP、$29 离线工程复现包、或 $199 永久买断 139 MB 五引擎 0 KB 4D SSS 真 4K 商业套件（UE5.9 / Unity / Blender / Vulkan，≤5 席位）。
+Zero-risk first step: $9 gets 200 Pro batch MCP verifications instantly; $29 unlocks the offline engineering repro kit; $199 unlocks the full 139 MB 5-engine 0 KB LUT 4D Analytic SSS Studio Pack (UE5.9 55.9 FPS @ 4K, ≤5 seats perpetual).
 
-$9 Starter
+低门槛先验证：$9 立刻得 200 次 Pro 批算与校验额度；$29 拿下离线工程复现包；$199 永久买断 139 MB 五引擎 0 KB 4D SSS 真 4K 商业套件（UE5.9 / Unity / Blender / Vulkan，≤5 席位）。
+
+Start $9 Starter →
 
 $29 Repro Kit
 
-$199 4K Studio Pack →
+$199 4K Studio Pack
 
 ENTERPRISE B2B · MUTUAL NDA
 

@@ -480,7 +480,13 @@
           <li><span class="t-en">Full ECO &amp; Verilog export up to 2,500 cells</span><span class="t-zh">≤2,500 门网表全功能免费导出 ECO / Verilog</span></li>
           <li><span class="t-en">4.3 KB 0-import browser WASM + local MCP</span><span class="t-zh">4.3 KB 零导入浏览器 WASM + 本地 MCP 探针</span></li>
         </ul>
-        <a href="#sandbox" class="btn btn-ghost" style="margin-top:auto"><span class="t-en">Try Browser WASM Now</span><span class="t-zh">立即体验本地沙盒</span></a>
+        <form id="esyn-lead-form" style="display:flex;flex-direction:column;gap:6px;margin-top:auto">
+          <input id="esyn-lead-email" type="email" class="field mono" required placeholder="Work email for 369 KB offline CLI + benchmarks" style="padding:7px 9px;font-size:.74rem" autocomplete="email">
+          <button type="submit" id="esyn-lead-btn" class="btn btn-primary" style="justify-content:center;font-size:.78rem"><span class="t-en">Get Free Offline Audit CLI →</span><span class="t-zh">免费领离线体检 CLI 与实测包 →</span></button>
+          <div id="esyn-lead-msg" class="mono" style="font-size:.68rem;color:var(--cyan);min-height:14px"></div>
+        </form>
+        <a href="#sandbox" class="btn btn-ghost" style="justify-content:center;font-size:.76rem"><span class="t-en">Or Try Browser WASM Now</span><span class="t-zh">或先体验本地 WASM 沙盒</span></a>
+        <script>(function(){var f=document.getElementById("esyn-lead-form");if(!f)return;f.addEventListener("submit",function(ev){ev.preventDefault();var inp=document.getElementById("esyn-lead-email");var msg=document.getElementById("esyn-lead-msg");var btn=document.getElementById("esyn-lead-btn");var em=inp?String(inp.value||"").trim():"";if(!em||em.indexOf("@")<1)return;if(btn)btn.disabled=true;var qs=new URLSearchParams(window.location.search||"");fetch("https://api.physmatlab.com/v1/leads/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,source:"exactsynth_audit_cli",utm_source:qs.get("utm_source")||"direct",utm_campaign:qs.get("utm_campaign")||"exactsynth_lead"})}).then(function(r){return r.json();}).then(function(d){if(msg)msg.textContent=d&&d.ok?"Sent! Check your inbox for the 369 KB Audit CLI & benchmark deck.":"Saved — check inbox or open #sandbox.";}).catch(function(){if(msg)msg.textContent="Network busy — try #sandbox directly above.";}).finally(function(){if(btn)btn.disabled=false;});});})();</script>
       </div>
 
       <div class="esyn-price-card">
