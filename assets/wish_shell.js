@@ -8,6 +8,7 @@
   function bi(zh, en) { return "<span class='t-zh'>" + zh + "</span><span class='t-en'>" + en + "</span>"; }
   var NAV = [
     { id: "home", href: "index.html", zh: "核心王牌", en: "Flagships" },
+    { id: "calibrator", href: "calibrator.html", zh: "PBR 体检器", en: "PBR Calibrator" },
     { id: "agent", href: "agent.html", zh: "QED 实盘", en: "QED Live" },
     { id: "benchmarks", href: "benchmarks.html", zh: "天梯对比", en: "Benchmarks" },
     { id: "pricing", href: "pricing.html", zh: "商业方案", en: "Pricing" },
@@ -203,6 +204,7 @@
       { lZh: "版本更新日志 · Changelog & 路线图", lEn: "Live Changelog & Engineering Roadmap", h: "changelog.html", i: "clock" },
       { lZh: "商业授权与 GPU 屋顶线算盘", lEn: "Pricing, Instant Studio Checkout & GPU ROI", h: "pricing.html#sec-flagship", i: "credit-card" },
       { lZh: "企业定制 · $2,500+ 4 模态数据 / Hybrid PoC / OEM / 私有化", lEn: "Enterprise · $2,500+ Data / Hybrid PoC / OEM / On-Prem", h: "enterprise.html", i: "building" },
+      { lZh: "免费 PBR 体检器 · 能量守恒与半金属漏电检查（0 上传）", lEn: "Free PBR Calibrator · Albedo & Metallic Leak Audit (Zero-Upload)", h: "calibrator.html", i: "gauge" },
       { lZh: "3D 物理材质工坊（$19 体验款 · 4K 导出）", lEn: "3D Optical Studio ($19 Entry · 4K PBR+SSS)", h: "studio.html", i: "orbit" },
       { lZh: "DevTools 子品牌 · RatchetGuard MCP & AI 编程护栏", lEn: "DevTools Sub-Brand · RatchetGuard MCP & AI Guardrails", h: "mcp.html", i: "terminal" },
       { lZh: "开源 WASM32 实验室与需求雷达（0 上传免费试）", lEn: "Open-Core WASM32 Labs & Live Demand Radar (MIT)", h: "tools.html", i: "cpu" },
@@ -332,6 +334,7 @@
         "<div class='footer-col'><h4>" + bi("核心产品与商店", "Flagships & Stores") + "</h4>" +
         "<a href='index.html#sec-flagship'>" + bi("4D Analytic SSS 商业套件 ($199)", "4D Analytic SSS Studio Pack ($199)") + "</a>" +
         "<a href='enterprise.html'>" + bi("企业定制 · 4 模态数据 / OEM / 私有化", "Enterprise · 4-Modality / OEM / On-Prem") + "</a>" +
+        "<a href='calibrator.html'>" + bi("免费 PBR 物理体检器 (0 上传)", "Free PBR Calibrator (Zero-Upload)") + "</a>" +
         "<a href='studio.html'>" + bi("3D 光学工坊 ($19 体验 / 4K 直出)", "3D Optical Studio ($19 Entry / 4K)") + "</a>" +
         "<a href='https://www.fab.com' target='_blank' rel='noopener noreferrer'>" + bi("Fab.com 官方商店 (已上线 ↗)", "Fab.com Marketplace (Live ↗)") + "</a>" +
         "<a href='pricing.html'>" + bi("商业方案与 GPU 屋顶线算盘", "Pricing & GPU Roofline ROI") + "</a></div>" +

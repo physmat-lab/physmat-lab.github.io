@@ -35,6 +35,8 @@ Explore QED Live Shield
 
 Want to verify first? Try $0 free:
 
+Free PBR Calibrator
+
 1K Local Studio
 
 50K Calibration Sample
@@ -160,6 +162,8 @@ Pricing & Catalog
 QED Live Shield & x402
 
 4-Modality Physical AI
+
+Free PBR Calibrator
 
 3D Optical Studio
 

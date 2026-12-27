@@ -139,6 +139,8 @@ QED Live Shield & x402
 
 4-Modality Physical AI
 
+Free PBR Calibrator
+
 3D Optical Studio
 
 Research & Proof

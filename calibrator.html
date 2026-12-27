@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Free PBR Physical Calibrator — UE5 / Blender Energy-Conservation &amp; Metallic Checker · PhysMat Lab</title>
+  <meta name="description" content="Zero-upload browser PBR texture physical calibrator for Unreal Engine 5, Blender 4.x, and OpenUSD. Audit Albedo sRGB-to-Linear energy conservation (>240 red / <30 blue), catch 0.1-0.9 semi-metallic leaks (purple), inspect histograms, and export Markdown audit reports."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="preload" href="assets/vendor/geist-mono.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <style>
+    .cal-hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
+    .cal-preset-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .cal-workspace { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.98fr); gap: 18px; align-items: start; }
+    .cal-stage-box { position: relative; border: 1px solid var(--hairline-hi); border-radius: 14px; background: #050609; overflow: hidden; transition: border-color 180ms var(--ease); }
+    html[data-theme="ivory"] .cal-stage-box { background: #efeee9; }
+    .cal-stage-box.is-dragover, .cal-drop-card.is-dragover { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(var(--cyan-rgb), 0.28); }
+    .cal-canvas-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 540px; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(rgba(255,255,255,0.03) 0% 25%, transparent 0% 50%) 50% / 20px 20px; }
+    #cal-main-canvas { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; display: block; image-rendering: auto; }
+    .cal-legend-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 11px 14px; border-top: 1px solid var(--hairline); background: var(--surface); font-size: 0.74rem; }
+    .cal-legend-items { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .cal-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+    .cal-dot-red { background: #ef4444; }
+    .cal-dot-blue { background: #38bdf8; }
+    .cal-dot-purple { background: #c084fc; }
+    .cal-drop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .cal-drop-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px dashed var(--hairline-hi); border-radius: 10px; background: var(--surface); cursor: pointer; transition: border-color 180ms, background 180ms; }
+    .cal-drop-card:hover { border-color: var(--gold); background: var(--surface-2); }
+    .cal-thumb { width: 42px; height: 42px; border-radius: 6px; border: 1px solid var(--hairline); flex-shrink: 0; background: #0c0d12; }
+    .cal-score-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px; border: 1px solid var(--hairline-hi); border-radius: 14px; background: linear-gradient(135deg, rgba(var(--cyan-rgb), 0.08), rgba(var(--gold-rgb), 0.05)); }
+    .cal-score-num { font-family: var(--font-mono); font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+    .cal-grade-badge { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--hairline-hi); font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; background: var(--surface); }
+    .cal-pill-danger { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; background: rgba(239, 68, 68, 0.14); }
+    html[data-theme="ivory"] .cal-pill-danger { color: #b91c1c; background: rgba(239, 68, 68, 0.10); }
+    .cal-meter-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .cal-meter-row { padding: 10px 12px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--surface); }
+    .cal-meter-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.78rem; margin-bottom: 6px; }
+    .cal-meter-track { height: 6px; width: 100%; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    html[data-theme="ivory"] .cal-meter-track { background: rgba(15, 15, 16, 0.10); }
+    .cal-meter-fill { height: 100%; border-radius: 999px; transition: width 240ms var(--ease); }
+    .cal-hist-box { margin-top: 14px; border: 1px solid var(--hairline); border-radius: 10px; padding: 10px 12px; background: var(--surface); }
+    #cal-hist-canvas { width: 100%; height: 112px; display: block; border-radius: 6px; }
+    .cal-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.28); margin-right: 8px; vertical-align: -2px; }
+    .cal-ref-active { background: rgba(var(--cyan-rgb), 0.10) !important; }
+    .cal-ok-txt { color: var(--cyan); font-weight: 600; }
+    .cal-warn-txt { color: #f87171; font-weight: 600; }
+    .cal-info-txt { color: #38bdf8; font-weight: 600; }
+    .cal-funnel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .cal-ladder-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; }
+    @media (max-width: 980px) {
+      .cal-workspace { grid-template-columns: 1fr; }
+      .cal-drop-grid { grid-template-columns: 1fr; }
+      .cal-funnel-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_optics_core.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/wish_pbr_calibrator.js"></script>
+  <link rel="canonical" href="https://physmatlab.com/calibrator.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="Free PBR Physical Calibrator — UE5 / Blender Energy-Conservation &amp; Metallic Checker · PhysMat Lab"/>
+  <meta property="og:description" content="Zero-upload browser PBR texture physical calibrator for Unreal Engine 5, Blender 4.x, and OpenUSD. Audit Albedo sRGB-to-Linear energy conservation (&gt;240 red / &lt;30 blue), catch 0.1-0.9 semi-metallic leaks (purple), inspect histograms, and export Markdown audit reports."/>
+  <meta property="og:url" content="https://physmatlab.com/calibrator.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Free PBR Physical Calibrator — UE5 / Blender Energy-Conservation &amp; Metallic Checker · PhysMat Lab"/>
+  <meta name="twitter:description" content="Zero-upload browser PBR texture physical calibrator for Unreal Engine 5, Blender 4.x, and OpenUSD. Audit Albedo sRGB-to-Linear energy conservation (&gt;240 red / &lt;30 blue), catch 0.1-0.9 semi-metallic leaks (purple), inspect histograms, and export Markdown audit reports."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"WebApplication","name":"PhysMat Lab Free PBR Physical Calibrator","applicationCategory":"GraphicsApplication","operatingSystem":"Any (Web Browser, 100% Local Canvas)","url":"https://physmatlab.com/calibrator.html","image":"https://physmatlab.com/assets/og/og_index.png","description":"Zero-upload browser PBR texture physical calibrator for Unreal Engine 5, Blender 4.x, and OpenUSD. Audit Albedo sRGB-to-Linear energy conservation (>240 red / <30 blue), catch 0.1-0.9 semi-metallic leaks (purple), inspect histograms, and export Markdown audit reports.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+  <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
+</head>
+<body data-page="calibrator">
+<div id="os-nav-slot"></div>
+
+<main class="page-pad">
+  <!-- SECTION 1: HERO & 1-SECOND INTERACTIVE CALIBRATOR WORKSPACE -->
+  <section class="container section-tight">
+    <div class="cal-hero-row">
+      <div style="max-width:740px">
+        <div class="kicker">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg>
+          <span>FREE BROWSER PBR CALIBRATOR · 100% LOCAL CANVAS · ZERO UPLOAD · UE5 / BLENDER / USD</span>
+        </div>
+        <h1 class="h2" style="margin-top:10px;font-size:clamp(1.85rem,3.4vw,2.75rem)">
+          <span class="t-en">Audit PBR Energy Conservation &amp; Metallic Leaks in 1 Second.</span>
+          <span class="t-zh">1 秒揪出 PBR 贴图能量违背与半金属漏电（100% 浏览器本地算）</span>
+        </h1>
+        <p class="lead" style="margin-top:10px;font-size:.94rem">
+          <span class="t-en">Drop any BaseColor/Albedo, Metallic, or Roughness map below. Exact IEC 61966-2-1 sRGB→Linear pixel inspection runs entirely inside your browser—nothing is ever uploaded. Ideal for UE5 Lumen lookdev, Blender 4.x Cycles, CG tutorials, and university graphics assignments.</span>
+          <span class="t-zh">拖入任意 BaseColor/Albedo、Metallic 或 Roughness 贴图，浏览器本地 Canvas 毫秒级执行 IEC 61966-2-1 sRGB→Linear 像素体检（零上传、绝对隐私）。专为 UE5 Lumen、Blender Cycles、CG 教程演示与高校图形学作业自查打造。</span>
+        </p>
+      </div>
+
+      <div class="cal-preset-bar" aria-label="One-click demo texture samples">
+        <span class="mono" style="font-size:.7rem;color:var(--muted)"><span class="t-en">1-CLICK DEMO:</span><span class="t-zh">一键演示样本：</span></span>
+        <button type="button" class="seg-btn" data-cal-preset="calibrated_metal">
+          <span class="t-en">1. Calibrated Metal</span><span class="t-zh">1. 合格物理金属</span>
+        </button>
+        <button type="button" class="seg-btn is-active" data-cal-preset="overbright_albedo">
+          <span class="t-en">2. Over-Bright (&gt;240)</span><span class="t-zh">2. 超亮假白违背守恒</span>
+        </button>
+        <button type="button" class="seg-btn" data-cal-preset="metallic_leak">
+          <span class="t-en">3. Metallic Leak (0.1–0.9)</span><span class="t-zh">3. 金属度半灰漏电</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="cal-workspace">
+      <!-- LEFT COLUMN: INTERACTIVE HEATMAP VIEWPORT + DRAG-DROP TEXTURE SLOTS -->
+      <div>
+        <div id="cal-stage-drop" class="cal-stage-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--hairline);background:var(--surface)">
+            <div class="seg" role="tablist" aria-label="Inspection viewport mode">
+              <button type="button" class="seg-btn is-active" data-cal-view="heatmap"><span class="t-en">Heatmap</span><span class="t-zh">缺陷热力图</span></button>
+              <button type="button" class="seg-btn" data-cal-view="raw"><span class="t-en">BaseColor</span><span class="t-zh">原图 sRGB</span></button>
+              <button type="button" class="seg-btn" data-cal-view="linear"><span class="t-en">sRGB→Linear</span><span class="t-zh">线性光 Linear</span></button>
+              <button type="button" class="seg-btn" data-cal-view="metallic"><span class="t-en">Metallic</span><span class="t-zh">金属度</span></button>
+              <button type="button" class="seg-btn" data-cal-view="roughness"><span class="t-en">Roughness</span><span class="t-zh">粗糙度</span></button>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:8px;font-size:.72rem;color:var(--muted)" class="mono">
+              <span><span class="t-en">Overlay</span><span class="t-zh">热力图浓度</span></span>
+              <input id="cal-overlay-alpha" type="range" min="15" max="100" value="72" style="width:82px"/>
+              <strong id="cal-overlay-alpha-val" style="color:var(--ink)">72%</strong>
+            </label>
+          </div>
+
+          <div class="cal-canvas-wrap">
+            <canvas id="cal-main-canvas" width="512" height="512"></canvas>
+          </div>
+
+          <div class="cal-legend-bar">
+            <div class="cal-legend-items mono">
+              <span><span class="cal-dot cal-dot-red"></span><span class="t-en">Red: &gt;240 Over-Bright</span><span class="t-zh">红：&gt;240 超亮违背守恒</span></span>
+              <span><span class="cal-dot cal-dot-blue"></span><span class="t-en">Blue: &lt;30 Crushed Black</span><span class="t-zh">蓝：&lt;30 死黑吞光</span></span>
+              <span><span class="cal-dot cal-dot-purple"></span><span class="t-en">Purple: 0.1–0.9 Metallic Leak</span><span class="t-zh">紫：0.1–0.9 半金属漏电</span></span>
+            </div>
+            <span id="cal-stat-res" class="mono" style="color:var(--muted)">512x512</span>
+          </div>
+        </div>
+
+        <!-- 3 DRAG-AND-DROP PBR MAP INPUTS -->
+        <div class="cal-drop-grid">
+          <label id="cal-drop-albedo" class="cal-drop-card">
+            <canvas id="cal-thumb-albedo" class="cal-thumb" width="64" height="64"></canvas>
+            <div style="min-width:0;flex:1">
+              <div style="font-size:.82rem;font-weight:600"><span class="t-en">BaseColor / Albedo</span><span class="t-zh">BaseColor 固有色</span></div>
+              <div class="mono" style="font-size:.68rem;color:var(--muted)"><span class="t-en">Drop PNG/JPG/WebP or click</span><span class="t-zh">拖入或点击上传贴图</span></div>
+            </div>
+            <input id="cal-file-albedo" type="file" accept="image/*" style="display:none"/>
+          </label>
+
+          <label id="cal-drop-metal" class="cal-drop-card">
+            <canvas id="cal-thumb-metal" class="cal-thumb" width="64" height="64"></canvas>
+            <div style="min-width:0;flex:1">
+              <div style="font-size:.82rem;font-weight:600"><span class="t-en">Metallic Map (Optional)</span><span class="t-zh">Metallic 金属度 (可选)</span></div>
+              <div class="mono" style="font-size:.68rem;color:var(--muted)"><span class="t-en">Detects 0.1–0.9 leaks</span><span class="t-zh">检测 0.1–0.9 半灰漏电</span></div>
+            </div>
+            <input id="cal-file-metal" type="file" accept="image/*" style="display:none"/>
+          </label>
+
+          <label id="cal-drop-rough" class="cal-drop-card">
+            <canvas id="cal-thumb-rough" class="cal-thumb" width="64" height="64"></canvas>
+            <div style="min-width:0;flex:1">
+              <div style="font-size:.82rem;font-weight:600"><span class="t-en">Roughness Map (Optional)</span><span class="t-zh">Roughness 粗糙度 (可选)</span></div>
+              <div class="mono" style="font-size:.68rem;color:var(--muted)"><span class="t-en">Checks 0.0 / 1.0 extremes</span><span class="t-zh">检查极端镜面与死面</span></div>
+            </div>
+            <input id="cal-file-rough" type="file" accept="image/*" style="display:none"/>
+          </label>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: COMPLIANCE SCORE, HISTOGRAM, EXACT STATS & MARKDOWN REPORT -->
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="cal-score-card">
+          <div>
+            <div class="mono" style="font-size:.7rem;color:var(--muted);letter-spacing:.08em"><span class="t-en">PHYSICAL COMPLIANCE SCORE</span><span class="t-zh">物理合规体检总分 (0–100)</span></div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin-top:6px">
+              <span id="cal-score-val" class="cal-score-num">—</span>
+              <span class="mono" style="font-size:.86rem;color:var(--muted)">/ 100</span>
+            </div>
+            <div style="margin-top:8px"><span id="cal-status-pill" class="pill pill-cyan">Computing…</span></div>
+          </div>
+          <div style="text-align:right">
+            <div id="cal-score-grade" class="cal-grade-badge">—</div>
+            <div class="mono" style="font-size:.68rem;color:var(--muted);margin-top:6px"><span class="t-en">IEC sRGB→Linear</span><span class="t-zh">精确线性光度</span></div>
+          </div>
+        </div>
+
+        <div class="cal-meter-list" style="margin-top:0">
+          <div class="cal-meter-row">
+            <div class="cal-meter-head">
+              <span><span class="cal-dot cal-dot-red"></span><strong><span class="t-en">Over-Bright (&gt;240 sRGB)</span><span class="t-zh">超亮假白 (&gt;240 sRGB)</span></strong></span>
+              <span class="mono"><strong id="cal-stat-over">0.00%</strong> · <span id="cal-stat-over-px" style="color:var(--muted)">0 px</span></span>
+            </div>
+            <div class="cal-meter-track"><div id="cal-bar-over" class="cal-meter-fill" style="width:0%;background:#ef4444"></div></div>
+          </div>
+
+          <div class="cal-meter-row">
+            <div class="cal-meter-head">
+              <span><span class="cal-dot cal-dot-blue"></span><strong><span class="t-en">Crushed Black (&lt;30 sRGB)</span><span class="t-zh">死黑吞光 (&lt;30 sRGB)</span></strong></span>
+              <span class="mono"><strong id="cal-stat-black">0.00%</strong> · <span id="cal-stat-black-px" style="color:var(--muted)">0 px</span></span>
+            </div>
+            <div class="cal-meter-track"><div id="cal-bar-black" class="cal-meter-fill" style="width:0%;background:#38bdf8"></div></div>
+          </div>
+
+          <div class="cal-meter-row">
+            <div class="cal-meter-head">
+              <span><span class="cal-dot cal-dot-purple"></span><strong><span class="t-en">Semi-Metallic Leak (0.1–0.9)</span><span class="t-zh">半金属漏电 (0.1–0.9)</span></strong></span>
+              <span class="mono"><strong id="cal-stat-leak">0.00%</strong> · <span id="cal-stat-leak-px" style="color:var(--muted)">0 px</span></span>
+            </div>
+            <div class="cal-meter-track"><div id="cal-bar-leak" class="cal-meter-fill" style="width:0%;background:#c084fc"></div></div>
+          </div>
+        </div>
+
+        <div class="kpi-strip" style="grid-template-columns:repeat(3,1fr)">
+          <div class="kpi-cell"><strong id="cal-stat-mean-srgb">—</strong><span><span class="t-en">Mean sRGB</span><span class="t-zh">平均 sRGB</span></span></div>
+          <div class="kpi-cell"><strong id="cal-stat-mean-lin">—</strong><span><span class="t-en">Mean Linear</span><span class="t-zh">平均 Linear</span></span></div>
+          <div class="kpi-cell"><strong id="cal-stat-metal-split" style="font-size:.82rem">—</strong><span><span class="t-en">Metal / Dielectric</span><span class="t-zh">金属 / 绝缘体占比</span></span></div>
+        </div>
+
+        <!-- 256-BIN LUMINANCE HISTOGRAM -->
+        <div class="cal-hist-box" style="margin-top:0">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <span class="mono" style="font-size:.7rem;color:var(--cyan)"><span class="t-en">256-BIN sRGB LUMINANCE HISTOGRAM (LOG SCALE)</span><span class="t-zh">256 级亮度分布直方图（含 &lt;30 / &gt;240 警戒带）</span></span>
+            <span class="mono" style="font-size:.66rem;color:var(--gold-hi)"><span class="t-en">Gold line = Mean</span><span class="t-zh">金线 = 均值</span></span>
+          </div>
+          <canvas id="cal-hist-canvas" width="460" height="112"></canvas>
+        </div>
+
+        <!-- COPYABLE MARKDOWN AUDIT REPORT -->
+        <div class="hcell" style="padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <span class="mono" style="font-size:.72rem;color:var(--cyan)"><span class="t-en">PBR AUDIT REPORT (MARKDOWN · COPY FOR ARTISTS / STUDENTS)</span><span class="t-zh">PBR 体检报告 Markdown（一键发给美术师或学生）</span></span>
+            <div style="display:flex;gap:6px">
+              <button type="button" id="cal-copy-md" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy Markdown</span><span class="t-zh">复制报告</span></button>
+              <button type="button" id="cal-dl-md" class="btn btn-secondary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"/></svg><span>.md</span></button>
+            </div>
+          </div>
+          <textarea id="cal-md-out" class="field mono" rows="7" readonly style="font-size:.72rem;line-height:1.45;resize:vertical"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SEAMLESS COMMERCIAL CONVERSION FUNNEL -->
+  <section class="container section-tight" style="border-top:1px solid var(--hairline)">
+    <div style="max-width:780px">
+      <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-sparkles"/></svg><span>FROM FREE CALIBRATION TO PRODUCTION 4K &amp; STUDIO PIPELINES</span></div>
+      <h2 class="h3" style="font-size:1.55rem;margin-top:8px">
+        <span class="t-en">Need Calibrated Reference Textures, True 4K 5-Engine Shaders, or Pipeline Audits?</span>
+        <span class="t-zh">需要现成实测校准材质、真 4K 五引擎物理库或工作室管线冲刺？</span>
+      </h2>
+    </div>
+
+    <div class="cal-funnel-grid">
+      <!-- TIER 0: FREE 3x 1K CALIBRATED MATERIALS -->
+      <article class="hcell" style="display:flex;flex-direction:column;gap:10px">
+        <span class="pill pill-cyan"><span class="t-en">$0 FREE · INSTANT LOCAL ZIP</span><span class="t-zh">$0 免费 · 浏览器秒打包</span></span>
+        <h3 class="h3"><span class="t-en">Download 3 Calibrated 1K Reference Materials</span><span class="t-zh">下载 3 套实测级 1K 免费校准材质</span></h3>
+        <p style="margin:0;font-size:.82rem;color:var(--muted)">
+          <span class="t-en">Generate &amp; download Imperial Jade, Carrara Marble, and Baltic Amber (15 PNG maps: Albedo, Normal, Roughness, Metallic, 4D SSS Thickness) verified 0% energy violations.</span>
+          <span class="t-zh">一键本地生成并下载翡翠、卡拉拉大理石与波罗的海琥珀 3 套 1K 校准材质（含 15 张五通道 PNG），0% 能量违背，可直接放进 UE5/Blender 课堂或项目标定。</span>
+        </p>
+        <div id="cal-dl-3kit-stat" class="mono" style="font-size:.7rem;color:var(--cyan)">15 × 1024px PNG · 0 Upload · Zero Signup</div>
+        <div class="cal-ladder-btns">
+          <button type="button" id="cal-dl-3kit" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"/></svg><span class="t-en">Download 3× 1K Kit (ZIP)</span><span class="t-zh">下载 3 套 1K 校准材质</span></button>
+          <a href="studio.html" class="btn btn-ghost btn-sm"><span class="t-en">3D Studio Preview →</span><span class="t-zh">3D 工坊预览 →</span></a>
+        </div>
+      </article>
+
+      <!-- TIER 1: TRUE 4K INDUSTRIAL LIBRARY ($9 / $29 / $199) -->
+      <article class="hcell hcell-feat" style="display:flex;flex-direction:column;gap:10px">
+        <span class="pill pill-gold"><span class="t-en">INSTANT CREEM / BASE USDC · 14-DAY REFUND</span><span class="t-zh">Creem 动态结账 · 14 天退款保障</span></span>
+        <h3 class="h3"><span class="t-en">Upgrade to True 4K Industrial Physics Library ($9 / $29 / $199)</span><span class="t-zh">升级真 4K 工业物理材质与五引擎库 ($9 / $29 / $199)</span></h3>
+        <p style="margin:0;font-size:.82rem;color:var(--muted)">
+          <span class="t-en">Start with $9 batch MCP verification (200 calls), grab the $29 offline engineering repro kit, or unlock the $199 5-engine 0 KB LUT 4D Analytic SSS Studio Pack (139 MB R2 ZIP, UE5.9 55.9 FPS @ 4K, ≤5 seats perpetual).</span>
+          <span class="t-zh">按需阶梯解锁：$9 一次性 200 次 Pro 批算 MCP、$29 离线工程复现包、或 $199 永久买断 139 MB 五引擎 0 KB 4D SSS 真 4K 商业套件（UE5.9 / Unity / Blender / Vulkan，≤5 席位）。</span>
+        </p>
+        <div class="cal-ladder-btns">
+          <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd"><span>$9 Starter</span></button>
+          <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="playbook_usd"><span>$29 Repro Kit</span></button>
+          <button type="button" class="btn btn-primary btn-sm" data-open-checkout="indie_license_usd"><span>$199 4K Studio Pack →</span></button>
+        </div>
+      </article>
+
+      <!-- TIER 2: $1,500 SPRINT & $3,500 GPU AUDIT -->
+      <article class="hcell" style="display:flex;flex-direction:column;gap:10px">
+        <span class="pill"><span class="t-en">ENTERPRISE B2B · MUTUAL NDA</span><span class="t-zh">工作室 / 企业直连 · 双向 NDA</span></span>
+        <h3 class="h3"><span class="t-en">Book $1,500 Asset Sprint or $3,500 GPU Fleet Audit</span><span class="t-zh">预约 $1,500 物理资产冲刺 / $3,500 GPU 深度审计</span></h3>
+        <p style="margin:0;font-size:.82rem;color:var(--muted)">
+          <span class="t-en">Fixed-scope 1-week UE5/Unity shader &amp; physical asset calibration sprint ($1,500), or 5-day production GPU roofline &amp; conservation pipeline audit ($3,500, 100% credited to integration).</span>
+          <span class="t-zh">1 周固定范围 UE5/Unity 物理资产与 Shader 集成冲刺（$1,500），或 5 天生产级 GPU 屋顶线与物理仿真降本审计（$3,500，100% 抵扣后续签约）。</span>
+        </p>
+        <div class="cal-ladder-btns">
+          <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="opt_sprint_usd"><span>$1,500 Sprint</span></button>
+          <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="gpu_audit_5d_usd"><span>$3,500 GPU Audit</span></button>
+          <a href="enterprise.html#enterprise-booking" class="btn btn-primary btn-sm"><span class="t-en">Book Slot →</span><span class="t-zh">预约档期 →</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 3: REAL-WORLD PHYSICAL REFERENCE BENCHMARK TABLE -->
+  <section class="container section-tight" style="border-top:1px solid var(--hairline)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+      <div>
+        <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-gauge"/></svg><span>MEASURED REAL-WORLD ALBEDO &amp; IOR BENCHMARKS</span></div>
+        <h2 class="h3" style="font-size:1.38rem;margin-top:6px">
+          <span class="t-en">Click Any Real Material to Compare Against Your Texture Mean</span>
+          <span class="t-zh">真实世界物理反射率与 IOR 参考基准表（点击任意行与当前贴图实时比对）</span>
+        </h2>
+      </div>
+      <span class="mono" style="font-size:.72rem;color:var(--muted)">
+        <span class="t-en">sRGB 0–255 · IEC 61966-2-1 Linear Reflectance · UE5 / Blender / OpenUSD</span>
+        <span class="t-zh">sRGB 0–255 · 精确线性反射率 · 适用 UE5 / Blender / OpenUSD</span>
+      </span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th><span class="t-en">Material</span><span class="t-zh">真实物理材质</span></th>
+            <th><span class="t-en">sRGB Albedo</span><span class="t-zh">sRGB 基准</span></th>
+            <th><span class="t-en">Linear Reflectance</span><span class="t-zh">Linear 反射率</span></th>
+            <th><span class="t-en">IOR / F0</span><span class="t-zh">折射率 IOR / F0</span></th>
+            <th><span class="t-en">Metallic</span><span class="t-zh">金属度</span></th>
+            <th><span class="t-en">vs Your Map</span><span class="t-zh">对比当前贴图</span></th>
+            <th><span class="t-en">Calibration Note</span><span class="t-zh">工程校准要点</span></th>
+          </tr>
+        </thead>
+        <tbody id="cal-ref-tbody">
+          <tr><td colspan="7" class="mono" style="color:var(--muted)">Loading physical benchmark table…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div id="os-footer-slot"></div>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/vendor/motion.min.js"></script>
+  <script defer src="assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="assets/vendor/notyf.min.js"></script>
+  <script defer src="assets/vendor/instantpage.min.js"></script>
+  <script defer src="assets/wish_tactile_os.js"></script>
+</body>
+</html>
