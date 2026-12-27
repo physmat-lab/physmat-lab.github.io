@@ -99,6 +99,10 @@ Blender 4.2+
 
 Cursor MCP
 
+Hummingbot Shield
+
+Freqtrade Filter
+
 Copy
 
 # 1. Extract PhysMat_4DSSS_Studio_Pack_v1.zip into YourProject/Content/PhysMat_4DSSS/
@@ -108,6 +112,52 @@ Copy
 # 3. Assign to your MetaHuman or hero mesh — set Material Shading Model = Default Lit (0.00 ms SSSS pass, 0 KB LUT)
 
 # 4. Run console command `profilegpu` at 3840x2160 to verify 0.00 ms SubsurfaceScattering pass & +64 MB VRAM freed
+
+QED TOXIC-FLOW MAKER SHIELD · ZERO-WALLET 100 FREE CALLS
+
+3-Line Toxic-Flow Shield for Hummingbot, Freqtrade & CCXT Makers
+
+Hummingbot / Freqtrade / CCXT 三行接入做市防毒盾
+
+Stop getting swept by adverse orderflow. Claim a zero-wallet
+
+100-call live dev key
+
+in 1 second (no Base wallet or gas required), or upgrade to a
+
+$39/mo
+
+zero-signing unlimited Pro Key (Credit Card / PayPal or Base USDC) with Bitcoin-anchored commit-reveal audit proof.
+
+帮做市机器人实时躲避毒流扫盘。填邮箱 1 秒免钱包领取
+
+100 次实时开发试用 Key
+
+（零 Gas），或升级
+
+$39/月
+
+无签名延迟不限量 Pro Key（支持信用卡 / PayPal 或 Base USDC），全程比特币时间链公开存证。
+
+Unlock $39/mo Pro Key
+
+解锁 $39/月 Pro Key
+
+BTC Audit Ledger ↗
+
+比特币审计账本 ↗
+
+Bot SDK Repo ↗
+
+插件源码仓 ↗
+
+100 FREE real-time calls)" style="flex:1;min-width:260px"/
+
+Claim 100 Free Live Calls
+
+1 秒免钱包领 100 次实时 Key
+
+// Instant response: QED-DEV-... token (7-day TTL, 100 live calls) + ready-to-run Hummingbot/curl snippet
 
 CREATOR PARTNER PROGRAM · 35%–40% RECURRING / PER-SALE REVSHARE
 

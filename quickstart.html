@@ -115,6 +115,8 @@
           <button type="button" class="seg-btn" data-qs-tab="blender">Blender 4.2+</button>
           <button type="button" class="seg-btn" data-qs-tab="parquet">50K Physical AI</button>
           <button type="button" class="seg-btn" data-qs-tab="mcp">Cursor MCP</button>
+          <button type="button" class="seg-btn" data-qs-tab="hummingbot">Hummingbot Shield</button>
+          <button type="button" class="seg-btn" data-qs-tab="freqtrade">Freqtrade Filter</button>
         </div>
       </div>
       <div class="t1-code-wrap">
@@ -124,6 +126,30 @@
 # 3. Assign to your MetaHuman or hero mesh — set Material Shading Model = Default Lit (0.00 ms SSSS pass, 0 KB LUT)
 # 4. Run console command `profilegpu` at 3840x2160 to verify 0.00 ms SubsurfaceScattering pass &amp; +64 MB VRAM freed</pre>
       </div>
+    </article>
+
+    <!-- QED TOXIC-FLOW SHIELD FOR HUMMINGBOT / FREQTRADE / CCXT -->
+    <article id="sec-qed-bot" class="hcell hcell-feat" style="margin-bottom:44px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap">
+        <div style="max-width:680px">
+          <span class="pill pill-cyan">QED TOXIC-FLOW MAKER SHIELD · ZERO-WALLET 100 FREE CALLS</span>
+          <h2 class="h3" style="font-size:1.35rem;margin-top:8px"><span class="t-en">3-Line Toxic-Flow Shield for Hummingbot, Freqtrade &amp; CCXT Makers</span><span class="t-zh">Hummingbot / Freqtrade / CCXT 三行接入做市防毒盾</span></h2>
+          <p style="margin:8px 0 0;font-size:.86rem;color:var(--muted)">
+            <span class="t-en">Stop getting swept by adverse orderflow. Claim a zero-wallet <strong>100-call live dev key</strong> in 1 second (no Base wallet or gas required), or upgrade to a <strong>$39/mo</strong> zero-signing unlimited Pro Key (Credit Card / PayPal or Base USDC) with Bitcoin-anchored commit-reveal audit proof.</span>
+            <span class="t-zh">帮做市机器人实时躲避毒流扫盘。填邮箱 1 秒免钱包领取 <strong>100 次实时开发试用 Key</strong>（零 Gas），或升级 <strong>$39/月</strong> 无签名延迟不限量 Pro Key（支持信用卡 / PayPal 或 Base USDC），全程比特币时间链公开存证。</span>
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary btn-sm" data-open-checkout="ratchet_pro_monthly"><span class="t-en">Unlock $39/mo Pro Key</span><span class="t-zh">解锁 $39/月 Pro Key</span></button>
+          <a class="btn btn-secondary btn-sm" href="https://api.physmatlab.com/qed/v1/track-record" target="_blank" rel="noopener noreferrer"><span class="t-en">BTC Audit Ledger ↗</span><span class="t-zh">比特币审计账本 ↗</span></a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/physmat-lab/qed-trading-bot-quickstart" target="_blank" rel="noopener noreferrer"><span class="t-en">Bot SDK Repo ↗</span><span class="t-zh">插件源码仓 ↗</span></a>
+        </div>
+      </div>
+      <form id="qed-trial-form" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px">
+        <input id="qed-trial-email" class="field" type="email" required placeholder="dev@quant-desk.io (No wallet needed -> 100 FREE real-time calls)" style="flex:1;min-width:260px"/>
+        <button type="submit" id="qed-trial-btn" class="btn btn-primary btn-sm"><span class="t-en">Claim 100 Free Live Calls</span><span class="t-zh">1 秒免钱包领 100 次实时 Key</span></button>
+      </form>
+      <pre id="qed-trial-out" class="os-code" style="margin:12px 0 0;padding:14px;white-space:pre-wrap;font-size:.78rem">// Instant response: QED-DEV-... token (7-day TTL, 100 live calls) + ready-to-run Hummingbot/curl snippet</pre>
     </article>
 
     <!-- CREATOR AFFILIATE (35%-40%) + ACADEMIC .EDU FREE LICENSE -->
@@ -217,7 +243,9 @@ document.addEventListener("DOMContentLoaded", function () {
     unity: "// 1. Copy /Unity_URP_HDRP/PhysMat4DSSS.hlsl into Assets/Shaders/PhysMat/\n// 2. Add Custom Function Node in Shader Graph -> File: PhysMat4DSSS.hlsl -> Function: Eval4DAnalyticSSS_float\n// 3. Connect Albedo, MeanFreePath (mm), Thickness & Normal -> Zero LUT textures needed on URP & HDRP",
     blender: "# 1. Blender 4.2+: Install physmat_4d_sss_lite from Extensions or load Blender/physmat_4d_sss.osl\n# 2. In Cycles Render Properties -> enable Open Shading Language (or use included SVM node group)\n# 3. Drop the included 1-click Blender 4.x auto-import script to bind 4K Albedo/Normal/Roughness/SSS",
     parquet: "import pyarrow.parquet as pq\n# Download 50K sample from github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0\ntbl = pq.read_table('physmat_4d_sss_50k_grid.parquet')\nprint('Rows:', tbl.num_rows, '| Columns:', tbl.column_names)\n# Audit Stokes passivity & Planck LWIR conservation locally with 2.1 KB WASM32 physdata-lint",
-    mcp: "// Add to .mcp.json (Cursor / Windsurf / Claude Desktop) — Zero login required\n{\n  \"mcpServers\": {\n    \"physmat-guardrails\": {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://api.physmatlab.com/mcp\"\n    }\n  }\n}"
+    mcp: "// Add to .mcp.json (Cursor / Windsurf / Claude Desktop) — Zero login required\n{\n  \"mcpServers\": {\n    \"physmat-guardrails\": {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://api.physmatlab.com/mcp\"\n    }\n  }\n}",
+    hummingbot: "# Hummingbot V2 / Pure Market Making — 3-line QED Toxic-Flow Shield\nimport os, requests\nKEY = os.environ['QED_API_KEY']  # Free 100-call QED-DEV-* or $39/mo PML-PRO-*\ndef qed_guard(sym='BTC'):\n    r = requests.get('https://api.physmatlab.com/qed/v1/shield/live', headers={'X-API-Key': KEY}, timeout=1.5).json()\n    a = next((x for x in r.get('assets', []) if x.get('sym') == sym), {})\n    act = a.get('recommended_maker_action', 'NORMAL_QUOTE')\n    # RED -> cancel endangered side immediately | AMBER -> multiply spread by spread_mult\n    return act, float(a.get('spread_mult') or 1.0)",
+    freqtrade: "# Freqtrade custom_entry_confirm / confirm_trade_entry toxic-flow veto\nimport os, requests\nKEY = os.environ['QED_API_KEY']  # Claim free at api.physmatlab.com/qed/v1/trial/dev?email=you@domain.com\ndef qed_allow_entry(pair: str, side: str) -> bool:\n    sym = pair.split('/')[0].upper()\n    r = requests.get('https://api.physmatlab.com/qed/v1/shield/live', headers={'X-API-Key': KEY}, timeout=1.5).json()\n    a = next((x for x in r.get('assets', []) if x.get('sym') == sym), {})\n    if a.get('level') == 'RED' and ((side == 'long' and a.get('dir') == -1) or (side == 'short' and a.get('dir') == 1)):\n        return False  # Veto entry into adverse sweep\n    return True"
   };
   var qBtns = document.querySelectorAll("[data-qs-tab]");
   var qPre = document.getElementById("qs-code");
@@ -234,6 +262,30 @@ document.addEventListener("DOMContentLoaded", function () {
       if (navigator.clipboard) navigator.clipboard.writeText(qPre.textContent || "");
       cp.textContent = "Copied";
       setTimeout(function () { cp.textContent = "Copy"; }, 1200);
+    });
+  }
+
+  var qf = document.getElementById("qed-trial-form");
+  if (qf) {
+    qf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = document.getElementById("qed-trial-btn");
+      var out = document.getElementById("qed-trial-out");
+      var em = ((document.getElementById("qed-trial-email") || {}).value || "").trim();
+      if (!em) return;
+      if (btn) btn.disabled = true;
+      if (out) out.textContent = "Issuing 100-call zero-wallet QED-DEV token...";
+      fetch("https://api.physmatlab.com/qed/v1/trial/dev", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: em, source: "quickstart_web" })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (btn) btn.disabled = false;
+        if (out) out.textContent = JSON.stringify(d, null, 2);
+      }).catch(function () {
+        if (btn) btn.disabled = false;
+        if (out) out.textContent = "Edge busy — retry GET https://api.physmatlab.com/qed/v1/trial/dev?email=" + encodeURIComponent(em);
+      });
     });
   }
 
