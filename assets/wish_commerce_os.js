@@ -614,24 +614,77 @@
     }).catch(function () {});
   }
 
-  /* Open Real Checkout (USD Creem or CNY Afdian) + First-Party Attribution Propagation */
-  function launchCheckout(skuId, forceCurrency) {
+  /* Server-Side Dynamic Creem Checkout Session (Prefilled Email + Metadata + Auto Fallback) */
+  async function createCreemCheckoutSession(skuId, buyerEmail, extraMeta) {
+    var sku = getSku(skuId);
+    var attr = getAttribution();
+    var fallbackUrl = decorateCheckoutUrl(sku.creemUrl, Object.assign({ sku: sku.id, channel: "USD" }, extraMeta || {}));
+    var cleanEmail = String(buyerEmail || "").trim();
+    if (cleanEmail.indexOf("@") > 0 && fallbackUrl.indexOf("email=") < 0) {
+      fallbackUrl += (fallbackUrl.indexOf("?") >= 0 ? "&" : "?") + "email=" + encodeURIComponent(cleanEmail);
+    }
+    try {
+      var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 3800) : null;
+      var res = await fetch(API_BASE + "/v1/checkout/creem", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: ctrl ? ctrl.signal : undefined,
+        body: JSON.stringify({
+          sku_id: sku.id,
+          email: cleanEmail.indexOf("@") > 0 ? cleanEmail : "",
+          utm_source: attr.utm_source || "direct",
+          utm_medium: attr.utm_medium || "",
+          utm_campaign: attr.utm_campaign || sku.id,
+          ref_code: attr.ref || "",
+          page: location.pathname,
+          origin: (extraMeta && extraMeta.origin) || "wish_commerce_os"
+        })
+      });
+      if (tm) clearTimeout(tm);
+      if (res && res.ok) {
+        var d = await res.json();
+        if (d && d.ok && d.checkout_url && String(d.checkout_url).indexOf("https://") === 0) {
+          return d;
+        }
+      }
+    } catch (_) {}
+    return { ok: true, mode: "static_fallback", sku: sku.slot || sku.id, checkout_url: fallbackUrl, fallback_url: fallbackUrl };
+  }
+
+  /* Open Real Checkout (USD Creem Dynamic Session or CNY Afdian) + First-Party Attribution Propagation */
+  function launchCheckout(skuId, forceCurrency, buyerEmail) {
     var sku = getSku(skuId);
     var cur = forceCurrency || STATE.currency;
-    var rawUrl = cur === "CNY" ? sku.afdianUrl : sku.creemUrl;
-    var url = decorateCheckoutUrl(rawUrl, { sku: sku.id, channel: cur });
-    trackEvent("click_checkout", { sku: sku.id, currency: cur, price_usd: sku.priceUsd });
-    if (window.WishPhysicsOS) {
-      if (typeof window.WishPhysicsOS.broadcastRipple === "function") window.WishPhysicsOS.broadcastRipple(0, 0, 1.15);
-      window.WishPhysicsOS.pushToast(
-        cur === "CNY"
-          ? ("已打开国内爱发电通道（" + sku.titleZh + " · " + sku.priceCnyLabel + "），备注邮箱即可自动发码解锁")
-          : ("Opening Creem Checkout (" + sku.priceUsdLabel + ") — auto-unlocks credits on return"),
-        "gold"
-      );
+    if (cur === "CNY") {
+      var afUrl = decorateCheckoutUrl(sku.afdianUrl, { sku: sku.id, channel: "CNY" });
+      trackEvent("click_checkout", { sku: sku.id, currency: "CNY", price_usd: sku.priceUsd });
+      if (window.WishPhysicsOS) {
+        if (typeof window.WishPhysicsOS.broadcastRipple === "function") window.WishPhysicsOS.broadcastRipple(0, 0, 1.15);
+        window.WishPhysicsOS.pushToast("已打开国内爱发电通道（" + sku.titleZh + " · " + sku.priceCnyLabel + "），备注邮箱即可自动发码解锁", "gold");
+      }
+      window.open(afUrl, "_blank", "noopener,noreferrer");
+      return afUrl;
     }
-    window.open(url, "_blank", "noopener,noreferrer");
-    return url;
+    var fallbackUrl = decorateCheckoutUrl(sku.creemUrl, { sku: sku.id, channel: "USD" });
+    var popup = window.open("about:blank", "_blank");
+    if (window.WishPhysicsOS && typeof window.WishPhysicsOS.broadcastRipple === "function") {
+      window.WishPhysicsOS.broadcastRipple(0, 0, 1.15);
+    }
+    createCreemCheckoutSession(sku.id, buyerEmail || "", { origin: "wish_launch_checkout" }).then(function (sess) {
+      var target = (sess && sess.checkout_url) || fallbackUrl;
+      if (window.WishPhysicsOS && window.WishPhysicsOS.pushToast) {
+        window.WishPhysicsOS.pushToast(
+          sess && sess.mode === "dynamic_session"
+            ? ("Dynamic Creem Session ready (" + sku.priceUsdLabel + ") — 0s auto-unlock on return")
+            : ("Opening Creem Checkout (" + sku.priceUsdLabel + ") — auto-unlocks credits on return"),
+          "gold"
+        );
+      }
+      if (popup && !popup.closed) popup.location.href = target;
+      else location.href = target;
+    });
+    return fallbackUrl;
   }
 
   /* Base Mainnet Native USDC Autonomous Checkout (Zero Private Key · On-Chain RPC Verify) */
@@ -1286,6 +1339,7 @@
     formatPrice: formatPrice,
     getAttribution: getAttribution,
     decorateCheckoutUrl: decorateCheckoutUrl,
+    createCreemCheckoutSession: createCreemCheckoutSession,
     launchCheckout: launchCheckout,
     fetchUsdcConfig: fetchUsdcConfig,
     createUsdcQuote: createUsdcQuote,

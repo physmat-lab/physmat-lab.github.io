@@ -86,7 +86,11 @@
            "<input id='dr-usdc-email' class='field' type='email' placeholder='" + (en ? "Optional receipt email (name@domain.com)" : "可选：收码备份邮箱 (name@domain.com)") + "'/>" +
            "<button type='button' id='dr-usdc-gen' class='btn btn-primary'>" + ic("wallet", "ic-sm") + "<span>" + (en ? "Generate Base USDC Invoice" : "生成 Base USDC 专属收款单") + "</span></button>" +
            "<div id='dr-usdc-stage' style='display:none;flex-direction:column;gap:10px'></div></div>")
-        : ("<a class='btn btn-primary' data-checkout-link='1' data-checkout-sku='" + sku.id + "' data-checkout-currency='" + cur + "' href='" + url + "' target='_blank' rel='noopener noreferrer'>" + ic("credit-card", "ic-sm") + (cur === "USD" ? (en ? "Instant Checkout via Creem (USD)" : "前往 Creem 美元直结") : (en ? "Checkout via Afdian (CNY)" : "前往爱发电极速开通")) + ic("arrow-up-right", "ic-sm") + "</a>");
+        : (cur === "USD"
+          ? ("<div style='display:flex;flex-direction:column;gap:8px'>" +
+             "<input id='dr-fiat-email' class='field' type='email' placeholder='" + (en ? "Optional receipt email (prefills Creem checkout)" : "可选：收码邮箱（自动预填 Creem 结账页）") + "'/>" +
+             "<button type='button' id='dr-creem-go' class='btn btn-primary' data-checkout-link='1' data-checkout-sku='" + sku.id + "' data-checkout-currency='USD'>" + ic("credit-card", "ic-sm") + (en ? "Instant Checkout via Creem (USD)" : "前往 Creem 美元动态直结") + ic("arrow-up-right", "ic-sm") + "</button></div>")
+          : ("<a class='btn btn-primary' data-checkout-link='1' data-checkout-sku='" + sku.id + "' data-checkout-currency='" + cur + "' href='" + url + "' target='_blank' rel='noopener noreferrer'>" + ic("credit-card", "ic-sm") + (en ? "Checkout via Afdian (CNY)" : "前往爱发电极速开通") + ic("arrow-up-right", "ic-sm") + "</a>"));
       panel.innerHTML =
         "<div style='display:flex;justify-content:space-between;align-items:center'><span class='pill pill-gold'>" + ic("wallet", "ic-sm") + (en ? " Instant Checkout &amp; License Wallet" : " 商业收银与 4K 钱包") + "</span><button type='button' id='dr-x' class='icon-btn'>" + ic("x") + "</button></div>" +
         "<div><h3 class='h3'>" + cleanTitle + "</h3><div class='sku-price' style='margin-top:8px'>" + COM.formatPrice(sku) + "</div><p style='margin:6px 0 0;font-size:.84rem;color:var(--muted)'>" + skuDesc + "</p></div>" +
@@ -99,6 +103,11 @@
         "<div style='display:flex;gap:12px;flex-wrap:wrap;font-size:.72rem;color:var(--muted)'><a href='eula.html' style='color:var(--ink-2)'>" + (en ? "Commercial EULA" : "商用授权协议") + "</a><span>·</span><a href='terms.html' style='color:var(--ink-2)'>" + (en ? "Terms &amp; 14-Day Refund" : "服务与 14 天退款条款") + "</a><span>·</span><a href='privacy.html' style='color:var(--ink-2)'>" + (en ? "Privacy Policy" : "隐私政策") + "</a></div></div>";
       var xb = document.getElementById("dr-x"); if (xb) xb.addEventListener("click", close);
       panel.querySelectorAll("[data-checkout-link]").forEach(function (a) { a.addEventListener("click", function () { drawerCheckoutClicked = true; }); });
+      var cgo = document.getElementById("dr-creem-go");
+      if (cgo) cgo.addEventListener("click", function () {
+        var em = (document.getElementById("dr-fiat-email") || {}).value || "";
+        COM.launchCheckout(sku.id, "USD", em);
+      });
       panel.querySelectorAll("[data-dc]").forEach(function (b) { b.addEventListener("click", function () { var nc = b.getAttribute("data-dc"); if (window.WishAttribution && window.WishAttribution.recordBehavior) window.WishAttribution.recordBehavior("checkout_switch_currency", sku.id, { currency: nc }); COM.setCurrency(nc); renderBody(sku.id); }); });
       var gb = document.getElementById("dr-usdc-gen");
       if (gb && COM.createUsdcQuote) gb.addEventListener("click", function () {

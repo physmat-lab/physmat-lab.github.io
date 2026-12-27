@@ -231,6 +231,25 @@
           : ("100% · 已完成导出下载 " + pack.filename + "（" + Math.max(1, Math.round(pack.blob.size / 1024)) + " KB）");
       }
       if (COM && COM.trackEvent) COM.trackEvent(res >= 4096 ? "export_4k_pack" : "aha_export_preview", { res: res, asset: activeName });
+      if (res < 4096 && (!w.code || (w.remaining || 0) <= 0) && statEl && statEl.parentElement) {
+        var upsell = byId("st-post-1k-upsell");
+        if (!upsell) {
+          upsell = document.createElement("div");
+          upsell.id = "st-post-1k-upsell";
+          upsell.style.cssText = "margin-top:12px;padding:12px 14px;border:1px solid rgba(229,193,133,0.45);border-radius:10px;background:rgba(229,193,133,0.06);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px";
+          statEl.parentElement.insertBefore(upsell, statEl.nextSibling);
+        }
+        upsell.innerHTML =
+          "<div style='min-width:200px;flex:1'><div class='mono' style='font-size:.7rem;color:var(--gold-hi)'>" +
+          (en ? "1K PREVIEW READY · NEED PRODUCTION 4K?" : "1K 预览包已下载 · 需要无水印真 4K 商用包？") +
+          "</div><div style='font-size:.8rem;color:var(--ink-2);margin-top:3px'>" +
+          (en
+            ? "Upgrade to 4096×4096 5-channel PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x auto-setup script."
+            : "一键解锁 4096×4096 无水印五通道 + Unreal ORM + Unity MaskMap + Blender 4.x 自动建球脚本。") +
+          "</div></div><div style='display:flex;gap:8px;flex-wrap:wrap'>" +
+          "<button type='button' class='btn btn-primary btn-sm' data-open-checkout='render_pack_usd'>" + (en ? "Unlock 20× True 4K ($19)" : "解锁 20 次真 4K ($19)") + "</button>" +
+          "<button type='button' class='btn btn-secondary btn-sm' data-open-checkout='indie_license_usd'>" + (en ? "5-Engine Perpetual ($199)" : "五引擎永久版 ($199)") + "</button></div>";
+      }
     }
     if (byId("st-dl-1k")) byId("st-dl-1k").addEventListener("click", function () { dlPack(1024); });
     if (byId("st-dl-4k")) byId("st-dl-4k").addEventListener("click", function () { dlPack(4096); });

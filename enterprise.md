@@ -175,7 +175,9 @@ Royalty-free commercial EULA, OEM/SDK redistribution options & public certificat
 
 Configure This Track
 
-Or Instant Buy $199 Pack
+Instant Lock $1,500 Sprint (Card / USDC)
+
+Or Instant Buy $199 Pack (≤5 Seats)
 
 TRACK 03 · INFRA & ON-PREM
 
@@ -192,6 +194,8 @@ Zero-cloud air-gapped binaries & sovereign offline Docker containers for defense
 Corporate tax invoice, PO# procurement support & direct 24h SLA engineering channel
 
 Configure This Track
+
+Instant Lock $3,500 Audit (Card / USDC)
 
 100% PoC Credit to DaaS
 
@@ -239,7 +243,7 @@ Corporate Tax Invoice & PO# Procurement
 
 Procurement
 
-DIRECT DESK
+LIVE 30-MIN EVAL SLOTS (UTC)
 
 24h SLA
 
@@ -276,7 +280,3 @@ $3,500+ (5-Day GPU Roofline Audit / On-Prem)
 $10,000+ (Million-Frame DaaS / OEM SDK)
 
 Work Email *
-
-Company / Studio / Lab *
-
-Target Engine / Sensor Rig / GPU Fleet
