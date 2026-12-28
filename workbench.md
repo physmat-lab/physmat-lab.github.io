@@ -7,7 +7,7 @@ LOADING 4 KERNELS…
 
 4 Deterministic Engineering Tools — Instant Output, Zero Bloat
 
-Run real-time security, quantitative options, ACES/APCA color, and physical sensor conservation checks directly inside your browser (zero bytes uploaded, <8 KB stripped WebAssembly kernels). Unlock unlimited batch JSON/CSV audit export & remote 16-tool MCP Pro access with instant Creem checkout.
+Run real-time security, quantitative options, ACES/APCA color, and physical sensor conservation checks directly inside your browser (zero bytes uploaded, <8 KB stripped WebAssembly kernels). Unlock unlimited batch JSON/CSV audit export & remote 17-tool MCP Pro access with instant Creem checkout.
 
 Unlock Pro Batch & Export
 
@@ -137,7 +137,7 @@ voucher code immediately via Creem + Resend — paste it into the bar above (or 
 
 pdf-ada.html
 
-) to unlock Pro batch exports and remote 16-tool MCP API access with zero waiting.
+) to unlock Pro batch exports and remote 17-tool MCP API access with zero waiting.
 
 STARTER PACK · ONE-TIME
 
@@ -163,7 +163,7 @@ $39
 
 Unlimited Workbench Pro exports + CI Guardrails
 
-Full 16-tool Streamable HTTP MCP Pro Key
+Full 17-tool Streamable HTTP MCP Pro Key
 
 Works across Workbench, MCP & GitHub Actions
 

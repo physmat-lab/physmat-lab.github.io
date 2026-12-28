@@ -53,7 +53,7 @@ Scalar API Docs
 
 Scalar 交互文档
 
-13 Tools
+17 Tools
 
 Streamable HTTP JSON-RPC 2.0
 

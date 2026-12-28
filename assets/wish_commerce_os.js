@@ -2,7 +2,7 @@
  * PhysMat WishEngine Commercial & Protocol Operating System (Zero Deps · Zero Regex)
  * Live Integration with https://api.physmatlab.com (Cloudflare Edge + D1 + R2)
  * Real 7 Creem USD Products + Afdian CNY Checkout + Auto Session Unlock + Atomic Redeem
- * Zero-Login Ed25519 (.aid) + 12-Tool Symmetric WebMCP Bus
+ * Zero-Login Ed25519 (.aid) + 17-Tool Symmetric WebMCP Bus
  * ============================================================================ */
 (function () {
   "use strict";
@@ -193,6 +193,28 @@
       deliverablesEn: ["15 formatted offline lessons", "High-res RTX 4090 darkroom plates", "3 MIT probe reproduction scripts", "Instant ZIP delivery after checkout"],
       creemUrl: "https://www.creem.io/product/prod_45JWOjiT2mEezRHFtbxUi6",
       afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=playbook_usd"
+    },
+    {
+      id: "slot_deposit_199_usd",
+      slot: "slot_deposit_199",
+      badgeZh: "锁 2 · 24h 排期押金（100% 抵扣）",
+      badgeEn: "LOCK 2 · 24H REFUNDABLE SLOT",
+      category: "enterprise",
+      priceUsd: 199,
+      priceUsdLabel: "$199",
+      priceCnyLabel: "¥999",
+      billingZh: "100% 抵扣尾款 · 不达标全额秒退",
+      billingEn: "100% Credited · Full Refund on Miss",
+      credits: 0,
+      seats: 1,
+      titleZh: "$199 · 24 小时确定性定制锁槽费（可全额退还）",
+      titleEn: "$199 · 24-Hour Deterministic Sprint Slot Deposit (Refundable)",
+      descZh: "锁定 24h 主程排期并交付脱敏盲测报告与 48h 时间锁验证包；验收达标 100% 抵扣尾款，未达标或 14 天内原路全额退还。",
+      descEn: "Reserves a priority 24h engineering slot for blind benchmark proof & 48h time-locked eval build. 100% credited to balance or refunded on SLA miss.",
+      deliverablesZh: ["24h 交付盲测对比报告 + 48h 时间锁验证包", "验真通过 100% 抵扣算法锁定尾款", "未达验收门禁或 14 天内全通道全额秒退"],
+      deliverablesEn: ["24h blind benchmark report + 48h time-locked eval harness", "100% credited toward final algorithmic balance", "Full all-rail refund on SLA miss or within 14 days"],
+      creemUrl: "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v",
+      afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=slot_deposit_199"
     },
     {
       id: "opt_sprint_usd",
@@ -1090,7 +1112,7 @@
     return await r.json();
   }
 
-  /* Local + Live Symmetric 12-Tool Execution (WebMCP) */
+  /* Local + Live Symmetric 17-Tool Execution (WebMCP) */
   function classifyIntent(text, filename) {
     var hay = (String(text || "") + " " + String(filename || "")).toLowerCase();
     if (hay.indexOf("jade") >= 0 || hay.indexOf("pbr") >= 0 || hay.indexOf("sss") >= 0 || hay.indexOf("shader") >= 0 || hay.indexOf("材质") >= 0 || hay.indexOf("玉") >= 0 || hay.indexOf(".png") >= 0 || hay.indexOf(".jpg") >= 0) {

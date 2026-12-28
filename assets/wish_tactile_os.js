@@ -117,7 +117,7 @@
     { id: "benchmarks", zh: "实测基准 · 0 KB LUT 性能与精度报告", en: "Benchmarks · 0 KB LUT Perf & Accuracy", tag: "DATA", href: "benchmarks.html", kw: "benchmarks sss ue5 fps perf 性能 基准" },
     { id: "pricing", zh: "商业定价 · Studio Pack & 企业数据", en: "Pricing · Studio Pack & Enterprise Data", tag: "BUY", href: "pricing.html", kw: "pricing buy license pro enterprise 定价 购买" },
     { id: "tools", zh: "在线工具实验室 · ExactQuant & PixelACES", en: "Tools Lab · ExactQuant & PixelACES WASM", tag: "WASM", href: "tools.html", kw: "tools lab wasm quant aces 工具 实验室" },
-    { id: "mcp", zh: "MCP 远程网关 · 13 个零浏览器工具", en: "MCP Gateway · 13 Zero-Browser Tools", tag: "MCP", href: "mcp.html", kw: "mcp agent tools api 网关 工具" },
+    { id: "mcp", zh: "MCP 远程网关 · 17 个零浏览器工具", en: "MCP Gateway · 17 Zero-Browser Tools", tag: "MCP", href: "mcp.html", kw: "mcp agent tools api 网关 工具" },
     { id: "blog", zh: "工程技术博客 · 深度白皮书文章", en: "Engineering Blog · Deep Technical Guides", tag: "DOCS", href: "blog.html", kw: "blog articles docs 博客 文档" },
     { id: "status", zh: "系统实时健康状态页", en: "Live System Status & Uptime", tag: "OPS", href: "status.html", kw: "status health uptime 状态 监控" },
     { id: "act_theme", zh: "切换 暖炭暗黑 / 柔和象牙亮色 主题", en: "Toggle Obsidian Dark / Soft Ivory Theme", tag: "ACTION", action: "theme", kw: "theme dark light ivory obsidian 主题 暗黑 亮色" },

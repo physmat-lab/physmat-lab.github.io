@@ -1,6 +1,6 @@
 {
   "schema": "WISHOS_CARTRIDGE_MANIFEST_V2",
-  "compiled_at_utc": "2026-12-28T15:07:59.113Z",
+  "compiled_at_utc": "2026-12-28T17:28:37.047Z",
   "primitives_count": 9,
   "orthogonal_recipes_count": 6,
   "total_videos": 5,
@@ -297,6 +297,28 @@
         "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=playbook_usd"
       },
       {
+        "id": "slot_deposit_199_usd",
+        "slot": "slot_deposit_199",
+        "badgeZh": "PRO",
+        "badgeEn": "PRO",
+        "category": "optics",
+        "priceUsd": 199,
+        "priceUsdLabel": "$199",
+        "priceCnyLabel": "¥999",
+        "billingZh": "one_time",
+        "billingEn": "one_time",
+        "credits": 0,
+        "seats": 0,
+        "titleZh": "$199 · 24 小时确定性定制锁槽费（100% 抵扣 · 不达标全退）",
+        "titleEn": "$199 · 24-Hour Deterministic Sprint Slot Deposit (100% Credited / Refundable)",
+        "descZh": "锁定 24h 主程排期并交付脱敏盲测对照报告与 48h 时间锁验证包；验真达标 100% 抵扣尾款，未达门禁或 14 天内原路全额退还。",
+        "descEn": "Reserves a priority 24h engineering slot for blind benchmark proof and a 48h time-locked evaluation build (no raw source before settlement). 100% credited to balance or refunded on SLA miss.",
+        "deliverablesZh": [],
+        "deliverablesEn": [],
+        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
+        "afdianUrl": "https://ifdian.net/a/physmatlab"
+      },
+      {
         "id": "opt_sprint_usd",
         "slot": "opt_sprint",
         "badgeZh": "固定周期硬交付",
@@ -413,6 +435,22 @@
       {
         "name": "verify_deliverable_guardrail",
         "desc": "Deterministic verification & compliance guardrail for AI code, Solidity math, prediction clauses & physics data."
+      },
+      {
+        "name": "compute_quant_greeks_dd",
+        "desc": "Zero-import 7.2 KB WASM32 analytic Black-Scholes Greeks, Newton-Raphson Implied Volatility & 106-bit DD variance."
+      },
+      {
+        "name": "audit_color_aces_apca",
+        "desc": "Zero-import 7.4 KB WASM32 ACES RRT+ODT tonemap, OKLab perceptual coordinates, WCAG 3.0 APCA & 0 KB GGX optics."
+      },
+      {
+        "name": "audit_physical_conservation",
+        "desc": "Zero-import 2.1 KB WASM32 Physical AI conservation auditor: Stokes passivity, 8-14um Planck LWIR & Beer-Lambert."
+      },
+      {
+        "name": "audit_pdf_ada_compliance",
+        "desc": "Zero-browser binary ISO 14289-1 (PDF/UA-1) & US DOJ ADA Title II / WCAG 2.1 AA accessibility auditor."
       }
     ],
     "gpu_specs": {

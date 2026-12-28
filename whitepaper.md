@@ -1,6 +1,6 @@
 # Executive Technical Whitepaper (1-Page PDF) — 4D Analytic SSS, 4-Modality Data & x402 MCP · PhysMat Lab
 > Canonical URL: https://physmatlab.com/whitepaper.html
-> Summary: Printable 1-page verifiable engineering whitepaper for CTOs & Technical Directors: 0 KB LUT 4D Analytic SSS (55.9 FPS @ 4K), 6.29M px 4-Modality Physical AI sensor data (0 physical conservation violations across RGB + thermal + spectral + polarization), and 13-Tool Zero-Login MCP + 11-Route Base USDC x402 Mesh.
+> Summary: Printable 1-page verifiable engineering whitepaper for CTOs & Technical Directors: 0 KB LUT 4D Analytic SSS (55.9 FPS @ 4K), 6.29M px 4-Modality Physical AI sensor data (0 physical conservation violations across RGB + thermal + spectral + polarization), and 17-Tool Zero-Login MCP + 11-Route Base USDC x402 Mesh.
 PHYSMAT LAB · EXECUTIVE TECHNICAL BRIEF (V2026.12 · ZERO-HYPE VERIFIABLE METRICS)
 
 Deterministic Optical Physics, 4-Modality Physical AI Data & Zero-Login x402 MCP Infrastructure
@@ -45,7 +45,7 @@ Equal-RMSE vs Unbiased PBRT-v4
 
 11 Routes
 
-Live Base USDC x402 + 13-Tool MCP
+Live Base USDC x402 + 17-Tool MCP
 
 PILLAR 01 · REAL-TIME GRAPHICS & OPTICS
 
@@ -89,7 +89,7 @@ $0 Free Trial 50K Parquet (CC-BY-NC-4.0): github.com/physmat-lab/physmat-4modali
 
 PILLAR 03 · AUTONOMOUS AGENT & DEVOPS INFRASTRUCTURE
 
-13-Tool Zero-Login MCP + 11-Route Official x402 Base Mainnet USDC Mesh
+17-Tool Zero-Login MCP + 11-Route Official x402 Base Mainnet USDC Mesh
 
 Hosted Streamable HTTP MCP (
 

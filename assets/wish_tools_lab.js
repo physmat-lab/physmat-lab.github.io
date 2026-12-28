@@ -9,8 +9,179 @@
   function loadWasm(path) {
     return fetch(path)
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
-      .then(function (buf) { return WebAssembly.instantiate(buf, {}); })
-      .then(function (res) { return res.instance.exports; });
+      .then(function (buf) {
+        return WebAssembly.compile(buf).then(function (mod) {
+          var imports = WebAssembly.Module.imports(mod);
+          if (imports.length !== 0) {
+            throw new Error("Non-zero WASM imports: " + imports.length);
+          }
+          return WebAssembly.instantiate(mod, {}).then(function (inst) {
+            return {
+              exports: inst.exports,
+              byteLength: buf.byteLength,
+              importCount: imports.length
+            };
+          });
+        });
+      });
+  }
+
+  function escHtml(val) {
+    return String(val == null ? "" : val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  var SMOKE_RUNNERS = {
+    exact_quant_wasm: function (ex) {
+      var call = ex.bs_call_price(100, 100, 0.05, 0.25, 1.0);
+      var dd = ex.dd_variance_3(1e9, 1.0, 2.0, 3.0);
+      var fp = ex.fp64_naive_variance_3(1e9, 1.0, 2.0, 3.0);
+      return "bs_call(100,100) = $" + call.toFixed(4) + "\ndd_var(1e9+[1,2,3]) = " + dd.toFixed(8) + " (FP64=" + fp.toFixed(4) + ")";
+    },
+    pixel_aces_wasm: function (ex) {
+      var fl = [0.913, 0.913, 0.931].map(function (c) { return ex.srgb_to_linear(c); });
+      var bl = [0.003, 0.004, 0.006].map(function (c) { return ex.srgb_to_linear(c); });
+      var lc = ex.apca_contrast_lc(fl[0], fl[1], fl[2], bl[0], bl[1], bl[2]);
+      var ggx = ex.ggx_directional_loss(0.5, 0.45);
+      return "apca_lc(#f5f5f7/#0a0c10) = " + lc.toFixed(2) + "\nggx_loss(mu=0.5,r=0.45) = " + ggx.toFixed(5);
+    },
+    physdata_lint_wasm: function (ex) {
+      var sm = ex.stokes_passivity_margin(1.0, 0.38, 0.24, 0.05);
+      var eps = ex.planck_lwir_emissivity_ratio(294.0, 47.2);
+      var sc = ex.score_physdata_conservation(2, 0, 0, 0, 0, 0);
+      return "stokes_margin = " + sm.toFixed(4) + " | eps_lwir = " + eps.toFixed(3) + "\nconservation_score = " + sc.toFixed(1) + "/100";
+    },
+    web3_exact_amm_wasm: function (ex) {
+      var out = ex.amm_const_prod_out(1000000, 1000000, 10000, 30);
+      var kOk = ex.amm_k_invariant_ok(1000000, 1000000, 1010000, 990129);
+      var bps = ex.amm_price_impact_bps(1000000, 1000000, 10000, 30);
+      var sw = ex.amm_sandwich_extract_bound(1000000, 1000000, 10000, 50, 30);
+      return "amm_out(10k @ 30bps) = " + out.toFixed(0) + " | K_ok=" + (kOk > 0 ? "PASS" : "FAIL") + "\nslippage = " + bps.toFixed(0) + " bps | sandwich_bound = " + sw.toFixed(2);
+    },
+    sql_equiv_cert_wasm: function (ex) {
+      var andVal = ex.sql_3vl_and(1, -1);
+      var contra = ex.sql_contradiction_elim(10, 5);
+      var push = ex.sql_pushdown_safe(1, 0, 1, 0);
+      var col = ex.sql_scan_collapse_ratio(100000, 50, 100, 2, 0.01);
+      return "3vl_and(T,NULL) = " + andVal + " | contra_elim = " + contra + "\npushdown_safe = " + push + " | scan_collapse = " + col.toFixed(2) + "x";
+    },
+    evo_barrier_wasm: function (ex) {
+      var cbf = ex.evo_cbf_margin(0.35, 0.05, 0.5, 0.1);
+      var mtd = ex.evo_sim_mtd_final(100, 0.3, 0.5, 10);
+      var steer = ex.evo_sim_steer_final(100, 0.3, 0.5, 10, 0.25, 0.1);
+      var hstar = ex.evo_critical_horizon_hstar(0.3, 0.5, 0.25, 0.1);
+      return "cbf_margin = " + cbf.toFixed(3) + " | H* = " + hstar.toFixed(0) + "\nmtd_final = " + mtd.toFixed(2) + " -> steer_final = " + steer.toFixed(2);
+    },
+    chem_kinetics_radar_wasm: function (ex) {
+      var arr = ex.chem_arrhenius_rate(1000, 5.0, 310);
+      var mm = ex.chem_mm_velocity(1.0, 0.5, 0.2, 0.1, 0.2);
+      var hal = ex.chem_haldane_thermo_residual(2.0, 0.5, 1.0, 4.0);
+      var ent = ex.chem_entropy_prod_rate(2.0, 0.5);
+      return "arrhenius(310K) = " + arr.toFixed(2) + " | mm_v = " + mm.toFixed(4) + "\nhaldane_res = " + hal.toFixed(2) + " | entropy_prod = " + ent.toFixed(3);
+    },
+    bio_metab_tme_wasm: function (ex) {
+      var sl = ex.bio_synth_lethal_score(10.0, 8.5, 8.2, 0.5, 1.0);
+      var darcy = ex.bio_tme_darcy_penetration(25.0, 5.0, 0.2, 1.0);
+      var tcell = ex.bio_tcell_acidosis_activity(6.5, 6.8, 0.05, 0.2);
+      return "synth_lethal = " + sl.toFixed(4) + " | darcy_pen = " + darcy.toFixed(4) + "\ntcell_acidosis_act = " + tcell.toFixed(4);
+    },
+    phys_symplectic_spice_wasm: function (ex) {
+      var y4 = ex.phys_yoshida4_osc_energy_drift(1.0, 0.0, 1.0, 0.05, 200);
+      var eu = ex.phys_euler_osc_energy_drift(1.0, 0.0, 1.0, 0.05, 200);
+      var spv = ex.spice_diode_rc_solve_v(3.3, 1000.0, 1e-12, 0.02585);
+      var spr = ex.spice_diode_rc_residual(spv, 3.3, 1000.0, 1e-12, 0.02585);
+      return "yoshida4_drift = " + y4.toExponential(2) + " (Euler=" + eu.toFixed(3) + ")\nspice_v = " + spv.toFixed(5) + " V (res=" + spr.toExponential(1) + ")";
+    }
+  };
+
+  function runKernelSmoke(product, ex) {
+    var fn = SMOKE_RUNNERS[product.id];
+    if (fn) return fn(ex);
+    var firstExport = (product.exports || []).find(function (name) { return typeof ex[name] === "function"; });
+    if (!firstExport) return "Instantiated (" + Object.keys(ex).length + " exports)";
+    var val = ex[firstExport]();
+    return firstExport + "() = " + String(val);
+  }
+
+  function renderLiveMatrixCard(r) {
+    var p = r.product;
+    var isRed = p.ocean_mode === "RED_OCEAN_CRUSHER";
+    var oceanCls = isRed ? "pill-gold" : "pill-cyan";
+    var oceanLabel = isRed ? "RED OCEAN CRUSHER" : "BLUE OCEAN";
+    var certLabel = r.ok && r.importCount === 0 ? "0 imports CERTIFIED" : "VERIFY FAILED";
+    var certCls = r.ok && r.importCount === 0 ? "pill-cyan" : "pill-danger";
+    var sizeBytes = r.byteLength || p.wasm_bytes || 0;
+    var sizeLabel = sizeBytes.toLocaleString("en-US") + " B (" + (sizeBytes / 1024).toFixed(2) + " KB)";
+    var outputText = r.ok ? r.output : ("Error: " + r.error);
+    return "<article class='hcell' style='padding:20px;gap:10px;background:rgba(10,12,16,0.72)'>"
+      + "<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap'>"
+      + "<span class='pill " + oceanCls + "'>" + escHtml(oceanLabel) + "</span>"
+      + "<span class='pill " + certCls + "'>" + escHtml(certLabel) + "</span>"
+      + "</div>"
+      + "<div>"
+      + "<h3 class='h3' style='font-size:1.02rem;margin:0;line-height:1.3'>" + escHtml(p.title_en || p.id) + "</h3>"
+      + "<div class='mono' style='font-size:.71rem;color:var(--muted);margin-top:4px'>" + escHtml(p.wasm_file || p.id) + " · " + escHtml(sizeLabel) + " · " + escHtml(String((p.exports || []).length)) + " exports</div>"
+      + "</div>"
+      + "<pre class='os-code' style='margin:0;padding:10px 12px;font-size:.72rem;line-height:1.45;white-space:pre-wrap'>" + escHtml(outputText) + "</pre>"
+      + "<div style='margin-top:auto;padding-top:4px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap'>"
+      + "<a href='index.html#algo-quote-calculator' style='font-size:.73rem;color:var(--cyan);text-decoration:none'>Need a 24h custom deterministic binary? &rarr; Algorithmic Quote</a>"
+      + "</div>"
+      + "</article>";
+  }
+
+  function loadAllCatalogKernels() {
+    var grid = document.getElementById("live-matrix-grid");
+    var summaryEl = document.getElementById("live-matrix-summary");
+    return fetch("assets/factory_catalog.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("Catalog HTTP " + r.status); return r.json(); })
+      .then(function (catalog) {
+        var products = Array.isArray(catalog && catalog.products) ? catalog.products : [];
+        return Promise.all(products.map(function (p) {
+          var url = p.wasm_url || ("assets/wasm/" + p.wasm_file);
+          return loadWasm(url).then(function (loaded) {
+            if (p.id === "exact_quant_wasm") KERNELS.quant = loaded.exports;
+            if (p.id === "pixel_aces_wasm") KERNELS.aces = loaded.exports;
+            if (p.id === "physdata_lint_wasm") KERNELS.physdata = loaded.exports;
+            var smokeOut = runKernelSmoke(p, loaded.exports);
+            return {
+              ok: true,
+              product: p,
+              byteLength: loaded.byteLength,
+              importCount: loaded.importCount,
+              output: smokeOut
+            };
+          }).catch(function (err) {
+            return {
+              ok: false,
+              product: p,
+              byteLength: p.wasm_bytes || 0,
+              importCount: -1,
+              error: err && err.message ? err.message : String(err)
+            };
+          });
+        })).then(function (results) {
+          var total = results.length;
+          var liveOk = results.filter(function (x) { return x.ok && x.importCount === 0; }).length;
+          var totalBytes = results.reduce(function (acc, x) { return acc + (x.byteLength || 0); }, 0);
+          if (grid) grid.innerHTML = results.map(renderLiveMatrixCard).join("");
+          if (summaryEl) {
+            summaryEl.textContent = liveOk + "/" + total + " Verified · 0 Imports · " + (totalBytes / 1024).toFixed(1) + " KB Total";
+          }
+          setText("tools-wasm-ready", liveOk === total && total > 0 ? (liveOk + "/" + total + " Live (0 Imports)") : (liveOk + "/" + total + " Partial"));
+          updateQuantLab();
+          updateAcesLab();
+          runPhysDataAudit();
+        });
+      })
+      .catch(function (err) {
+        if (grid) {
+          grid.innerHTML = "<div class='hcell'><span class='mono' style='color:#fca5a5'>Failed to load assets/factory_catalog.json: " + escHtml(err && err.message ? err.message : String(err)) + "</span></div>";
+        }
+        setText("tools-wasm-ready", "WASM ERR");
+      });
   }
 
   function hexToRgb01(hex) {
@@ -276,21 +447,7 @@
     var pdIn = document.getElementById("pd-json-in");
     if (pdIn) pdIn.value = PRESET_CLEAN;
 
-    Promise.all([
-      loadWasm("assets/wasm/exact_quant_wasm.wasm"),
-      loadWasm("assets/wasm/pixel_aces_wasm.wasm"),
-      loadWasm("assets/wasm/physdata_lint_wasm.wasm")
-    ]).then(function (mods) {
-      KERNELS.quant = mods[0];
-      KERNELS.aces = mods[1];
-      KERNELS.physdata = mods[2];
-      setText("tools-wasm-ready", "3/3 LIVE");
-      updateQuantLab();
-      updateAcesLab();
-      runPhysDataAudit();
-    }).catch(function () {
-      setText("tools-wasm-ready", "WASM ERR");
-    });
+    loadAllCatalogKernels();
 
     ["q-spot", "q-strike", "q-rate", "q-sigma", "q-tau", "q-offset-exp"].forEach(function (id) {
       var el = document.getElementById(id);

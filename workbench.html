@@ -6,7 +6,8 @@
   <title>Zero-Upload Engineering Workbench (Security · Quant · ACES · Physics) | PhysMat Lab</title>
   <meta name="description" content="4 deterministic zero-upload WebAssembly engineering tools with instant Creem checkout and Pro batch export: Solidity/Code Security Guard, Black-Scholes Greeks & IV Solver, ACES/APCA Color Calibrator, and Physical Sensor Conservation Linter." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="assets/wish_design_system.css" />
+  <link rel="stylesheet" href="assets/wish_tokens.css" />
+  <link rel="stylesheet" href="assets/wish_tier1_ui.css" />
   <style>
     .wb-wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 84px; }
     .wb-hero { border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 28px; background: linear-gradient(145deg, rgba(16,21,34,0.94), rgba(10,13,22,0.98)); margin-bottom: 24px; }
@@ -55,12 +56,12 @@
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
 <body class="wish-body" data-page="workbench">
-  <div id="wish-shell-nav"></div>
+  <div id="os-nav-slot"></div>
   <main class="wb-wrap">
     <section class="wb-hero">
       <div class="wb-kicker"><span>ZERO-UPLOAD WASM32 WORKBENCH</span><span>·</span><span id="wb-wasm-badge">LOADING 4 KERNELS…</span></div>
       <h1>4 Deterministic Engineering Tools — Instant Output, Zero Bloat</h1>
-      <p>Run real-time security, quantitative options, ACES/APCA color, and physical sensor conservation checks directly inside your browser (zero bytes uploaded, &lt;8 KB stripped WebAssembly kernels). Unlock unlimited batch JSON/CSV audit export &amp; remote 16-tool MCP Pro access with instant Creem checkout.</p>
+      <p>Run real-time security, quantitative options, ACES/APCA color, and physical sensor conservation checks directly inside your browser (zero bytes uploaded, &lt;8 KB stripped WebAssembly kernels). Unlock unlimited batch JSON/CSV audit export &amp; remote 17-tool MCP Pro access with instant Creem checkout.</p>
       <div class="wb-unlock-bar">
         <input id="wb-voucher-inp" type="text" placeholder="Have a paid Voucher / Order Code (e.g. PML-PRO-... or PML-CRD-...)? Paste to unlock Pro Export" />
         <button id="wb-unlock-btn" class="wb-btn" type="button">Unlock Pro Batch &amp; Export</button>
@@ -149,7 +150,7 @@ function withdrawFee(uint256 amount, uint256 bps) external {
 
     <section aria-label="Commercial Instant Checkout">
       <h2 style="margin:0 0 8px;">Instant Self-Serve Unlock (Automatic Voucher Delivery in 3 Seconds)</h2>
-      <p style="color:#94a3b8;font-size:14px;margin:0 0 14px;">Every paid checkout automatically emails your <code>PML-...</code> voucher code immediately via Creem + Resend — paste it into the bar above (or on <a href="pdf-ada.html" style="color:#38bdf8;">pdf-ada.html</a>) to unlock Pro batch exports and remote 16-tool MCP API access with zero waiting.</p>
+      <p style="color:#94a3b8;font-size:14px;margin:0 0 14px;">Every paid checkout automatically emails your <code>PML-...</code> voucher code immediately via Creem + Resend — paste it into the bar above (or on <a href="pdf-ada.html" style="color:#38bdf8;">pdf-ada.html</a>) to unlock Pro batch exports and remote 17-tool MCP API access with zero waiting.</p>
       <div class="wb-pricing">
         <div class="wb-card">
           <div>
@@ -172,7 +173,7 @@ function withdrawFee(uint256 amount, uint256 bps) external {
             <div class="wb-price">$39<span style="font-size:14px;color:#94a3b8;">/mo</span></div>
             <ul>
               <li>Unlimited Workbench Pro exports + CI Guardrails</li>
-              <li>Full 16-tool Streamable HTTP MCP Pro Key</li>
+              <li>Full 17-tool Streamable HTTP MCP Pro Key</li>
               <li>Works across Workbench, MCP &amp; GitHub Actions</li>
             </ul>
           </div>
@@ -195,7 +196,8 @@ function withdrawFee(uint256 amount, uint256 bps) external {
       </div>
     </section>
   </main>
-  <div id="wish-shell-footer"></div>
+  <div id="os-footer-slot"></div>
+  <script src="assets/wish_commerce_os.js" defer></script>
   <script src="assets/wish_shell.js" defer></script>
   <script src="assets/wish_workbench.js" defer></script>
   <script defer src="assets/vendor/lenis.min.js"></script>

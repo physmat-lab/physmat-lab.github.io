@@ -1,4 +1,4 @@
-import{c as o}from"./chunk-FlagshipLayout-B_Xw9Rlu.js";/**
+import{c as o}from"./chunk-FlagshipLayout-Dhlsr_wc.js";/**
  * @license lucide-react v0.475.0 - ISC
  *
  * This source code is licensed under the ISC license.

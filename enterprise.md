@@ -135,6 +135,124 @@ Polarization (DoLP / AoLP)
 
 6.29M px Audited · 0 Energy / Polarization Violations
 
+TRANSPARENT ALGORITHMIC PRICING · 24H DELIVERY · 3-LOCK ZERO-TRUST ESCROW
+
+Deterministic Pricing. Time-Locked Verification Build in 24 Hours.
+
+Test 9 Live WASM Kernels →
+
+LOCK 1 · $0 LIVE PROOF
+
+Run 9 WASM Kernels + 15-Min Feasibility
+
+LOCK 2 · $199 REFUNDABLE SLOT
+
+24h Time-Locked Eval & Blind Report
+
+LOCK 3 · UNRESTRICTED RELEASE
+
+Pay Balance After Pass -> Instant Unlock
+
+Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report + 48h time-locked eval build (no raw source/SQL/Tcl prior to settlement).
+
+01 · SELECT DOMAIN WEIGHT (w_d)
+
+1.20
+
+Math / Quant / Optics Kernel
+
+1.00
+
+SQL / Warehouse Query Rewrite
+
+1.20
+
+GPU / Physics / Bio-Chem Sim
+
+1.45
+
+Silicon RTL / Multi-Vt ECO
+
+1.65
+
+02 · SCOPE UNITS (S)
+
+units
+
+1.29
+
+×)
+
+1: Single Kernel / Query
+
+5: Multi-Module Pipeline
+
+03 · TURNAROUND SLA (T)
+
+24h Express (1.0×)
+
+72h Standard (0.8×)
+
+04 · VERIFICATION GATE (V)
+
+Bit-Exact / Tolerance Suite (1.0×)
+
+Formal Equivalence Proof (1.35×)
+
+Air-Gapped + Optional NDA (1.2×)
+
+Formula:
+
+round_50( $450 ×
+
+1.20
+
+× (1 + 0.42·ln(
+
+)) ×
+
+1.35
+
+1.0
+
+) =
+
+950
+
+Slot $199 + Balance $751
+
+FIXED ALGORITHMIC QUOTE
+
+$950
+
+24h
+
+SLA
+
+$5,000
+
+$8,500
+
+~86% below agency rates
+
+Lock 2 Slot Deposit: $199 (100% Credited / Refundable)
+
+Bal $751
+
+CONTACT EMAIL (ANY EMAIL OK)
+
+BOTTLENECK + PASS CRITERIA (1 SENTENCE)
+
+Lock 24h Slot ($199 · 100% Credited & Refundable)
+
+$0 Submit Spec for 15-Min Feasibility Review
+
+Direct enterprise purchase? Lock full sprint ($1,500 · 14d refund)
+
+Creem Card · Afdian CNY · Base USDC
+
+BTC Proof Ledger ↗
+
 02 ·
 
 DELIVERY TRACKS
@@ -162,121 +280,3 @@ Custom camera rigs, depth/normal/optical-flow ground truth & private Parquet / W
 Configure This Track
 
 TRACK 02 · STUDIO & ENGINE
-
-Studio-Wide Unlimited Seats + 1-Week Engine Sprint
-
-$1,500+
-
-Or start immediately with $199 Indie/Studio ≤5 Seats
-
-Unlimited perpetual seats across UE5.9, Unity, Blender Cycles, PBRT-v4 & custom HLSL/GLSL/CUDA shaders
-
-1-week fixed-scope engineering sprint PR targeting 0.00 ms SSSS pass & -64 MB VRAM recovery
-
-Royalty-free commercial EULA, OEM/SDK redistribution options & public certificate verification
-
-Configure This Track
-
-Instant Lock $1,500 Sprint (Card / USDC)
-
-Or Instant Buy $199 Pack (≤5 Seats)
-
-TRACK 03 · INFRA & ON-PREM
-
-5-Day GPU Roofline Audit & Air-Gapped On-Prem
-
-$3,500+
-
-100% credited to integration · Mutual NDA included
-
-Full-stack Nsight & memory-bandwidth roofline profiling targeting 40%–60% GPU throughput recovery
-
-Zero-cloud air-gapped binaries & sovereign offline Docker containers for defense, auto & robotics
-
-Corporate tax invoice, PO# procurement support & direct 24h SLA engineering channel
-
-Configure This Track
-
-Instant Lock $3,500 Audit (Card / USDC)
-
-100% PoC Credit to DaaS
-
-Validate FP64 conservation and sensor registration on your exact target geometry before committing to million-frame scale.
-
-Air-Gapped Sovereign Binaries
-
-Zero telemetry, zero cloud callbacks, and offline Docker containers engineered for automotive, robotics, and regulated labs.
-
-Direct Core-Engineer SLA
-
-No sales intermediaries or broker markups — receive a Mutual NDA draft and technical review within 24 hours.
-
-03 ·
-
-ENGINEERING DESK
-
-Request Custom Pipeline, Mutual NDA or PO# Invoice
-
-SCOPE CONFIGURATOR
-
-selected
-
-4-Modality Sensor (RGB + LWIR + Spectral + Polarization)
-
-Data
-
-UE5.9 / Unity 0 KB 4D SSS Integration
-
-Rendering
-
-5-Day Nsight GPU Roofline & Bandwidth Audit
-
-GPU FinOps
-
-Air-Gapped On-Prem / Offline Sovereign Container
-
-Security
-
-Mutual Evaluation NDA (24h Turnaround)
-
-Legal
-
-Corporate Tax Invoice & PO# Procurement
-
-Procurement
-
-LIVE 30-MIN EVAL SLOTS (UTC)
-
-24h SLA
-
-licensing@physmatlab.com
-
-Buy $199 Direct
-
-POST /v1/enterprise/inquiry
-
-api.physmatlab.com
-
-Delivery Path
-
-72-Hour Hybrid PoC & Custom 4-Modality Pipeline
-
-$2,500+
-
-Studio-Wide Unlimited Seats + 1-Week Engine Sprint
-
-$1,500+
-
-5-Day GPU Roofline Audit & Air-Gapped On-Prem
-
-$3,500+
-
-Estimated Budget
-
-$1,500 – $5,000 (Studio Unlimited + Sprint)
-
-$2,500 – $10,000 (72h Hybrid PoC / 4-Modality)
-
-$3,500+ (5-Day GPU Roofline Audit / On-Prem)
-
-$10,000+ (Million-Frame DaaS / OEM SDK)

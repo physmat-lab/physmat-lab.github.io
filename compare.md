@@ -191,9 +191,9 @@ Zero Regex · Zero Backtracking
 
 JS Regex / DOM Execution Risk
 
-Try 13-Tool Zero-Login MCP ↗
+Try 17-Tool Zero-Login MCP ↗
 
-免登录试跑 13 路 MCP ↗
+免登录试跑 17 路 MCP ↗
 
 Open MIT WASM32 Labs ↗
 

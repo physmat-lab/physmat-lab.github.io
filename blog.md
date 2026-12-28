@@ -151,6 +151,8 @@ Research & Proof
 
 Public Leaderboards
 
+2027 ADA PDF/UA Leaderboard
+
 UE5 Compare Matrix
 
 1-Page Whitepaper

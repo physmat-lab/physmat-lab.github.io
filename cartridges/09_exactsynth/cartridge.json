@@ -16,6 +16,12 @@
   "accent": "cyan",
   "primary_carrier": "compute_sandbox",
   "sandbox": "exactsynth_live_eco",
+  "preview_image": "assets/og/og_exactsynth.png",
+  "media": {
+    "og_image": "assets/og/og_exactsynth.png",
+    "wasm_binary": "assets/wasm/exactsynth_core.wasm",
+    "lab_script": "assets/wish_exactsynth_lab.js"
+  },
   "sku_ids": ["indie_license_usd", "opt_sprint_usd", "gpu_audit_5d_usd"],
   "metrics": [
     { "k": "45nm OpenROAD Post-Route (6.9K SoC)", "v": "-21.58% Die · -26.17% Comb Pwr · UNSAT" },

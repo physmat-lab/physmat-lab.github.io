@@ -63,10 +63,28 @@
 
     <div class="kpi-strip" style="margin-bottom:36px;grid-template-columns:repeat(4,1fr)">
       <div class="kpi-cell"><strong>0 Imports</strong><span><span class="t-en">Pure Standalone WASM32</span><span class="t-zh">纯独立零导入 WASM32</span></span></div>
-      <div class="kpi-cell"><strong>2.1–7.4 KB</strong><span><span class="t-en">Zero npm Dependency Tree</span><span class="t-zh">极简体积 · 零依赖树</span></span></div>
+      <div class="kpi-cell"><strong>1.0–7.4 KB</strong><span><span class="t-en">Zero npm Dependency Tree</span><span class="t-zh">极简体积 · 零依赖树</span></span></div>
       <div class="kpi-cell"><strong>MIT + Pro</strong><span><span class="t-en">Open-Core + MCP / x402 / CUDA</span><span class="t-zh">免费开源 + 商业满血双轨</span></span></div>
       <div class="kpi-cell"><strong id="tools-wasm-ready">Loading…</strong><span><span class="t-en">Live Local Browser Engine</span><span class="t-zh">浏览器本地实机核状态</span></span></div>
     </div>
+
+    <!-- LIVE 9-KERNEL ZERO-IMPORT WASM32 PROOF MATRIX -->
+    <section id="sec-live-matrix" class="hcell" style="margin-bottom:32px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <span class="pill pill-cyan">9/9 VERIFIED KERNELS · LIVE IN BROWSER · 0 IMPORTS</span>
+          <h2 class="h3" style="font-size:1.38rem;margin-top:8px"><span class="t-en">Live 9-Kernel Zero-Import WASM32 Proof Matrix</span><span class="t-zh">9 核零导入 WASM32 浏览器实机验证矩阵</span></h2>
+          <p style="margin:6px 0 0;font-size:.84rem;color:var(--muted)"><span class="t-en">Auto-synced from <code class="mono">assets/factory_catalog.json</code>. Each module is compiled locally, verified for <code class="mono">WebAssembly.Module.imports(mod).length === 0</code>, and executed with a deterministic live smoke computation.</span><span class="t-zh">自动同步自 <code class="mono">assets/factory_catalog.json</code>。浏览器本地实时编译全部 9 个模块，校验证明 <code class="mono">imports === 0</code>，并当场执行确定性算子验算。</span></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span id="live-matrix-summary" class="mono" style="font-size:.74rem;color:var(--cyan)">Instantiating 9 WASM32 kernels…</span>
+          <a class="btn btn-secondary btn-sm" href="index.html#algo-quote-calculator"><span class="t-en">Algorithmic Quote</span><span class="t-zh">算法实时报价</span></a>
+        </div>
+      </div>
+      <div id="live-matrix-grid" class="hairline-grid-3" style="margin-top:16px">
+        <div class="hcell"><span class="mono" style="font-size:.78rem;color:var(--muted)">Loading assets/factory_catalog.json…</span></div>
+      </div>
+    </section>
 
     <!-- LAB 01: RED OCEAN CRUSHER — EXACT QUANT WASM32 -->
     <section id="lab-quant" class="hcell hcell-feat" style="margin-bottom:32px">
