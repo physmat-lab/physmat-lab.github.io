@@ -18,6 +18,7 @@
   var MOBILE_EXTRA_NAV = [
     { id: "exactsynth", href: "exactsynth.html", zh: "ExactSynth 芯片 EDA", en: "ExactSynth Silicon EDA" },
     { id: "pdf-ada", href: "pdf-ada.html", zh: "ADA PDF/UA 60秒合规", en: "ADA PDF/UA 60s Fix" },
+    { id: "workbench", href: "workbench.html", zh: "四合一 WASM 工具台", en: "4-in-1 WASM Workbench" },
     { id: "studio", href: "studio.html", zh: "3D 光学工坊", en: "3D Studio" },
     { id: "enterprise", href: "enterprise.html", zh: "企业定制 B2B", en: "Enterprise" },
     { id: "quickstart", href: "quickstart.html", zh: "5 分钟上手文档", en: "Quickstart" },
@@ -209,6 +210,7 @@
       { lZh: "企业定制 · $2,500+ 4 模态数据 / Hybrid PoC / OEM / 私有化", lEn: "Enterprise · $2,500+ Data / Hybrid PoC / OEM / On-Prem", h: "enterprise.html", i: "building" },
       { lZh: "免费 PBR 体检器 · 能量守恒与半金属漏电检查（0 上传）", lEn: "Free PBR Calibrator · Albedo & Metallic Leak Audit (Zero-Upload)", h: "calibrator.html", i: "gauge" },
       { lZh: "ADA Title II / PDF/UA-1 60秒全自动合规修复（附 veraPDF 证书）", lEn: "ADA Title II / PDF/UA-1 60s Auto-Remediation (+ veraPDF Cert)", h: "pdf-ada.html", i: "file-check" },
+      { lZh: "四合一零上传 WASM32 工程工具台（安全/量化/ACES/物理）", lEn: "4-in-1 Zero-Upload WASM32 Workbench (Security/Quant/ACES/Physics)", h: "workbench.html", i: "cpu" },
       { lZh: "3D 物理材质工坊（$19 体验款 · 4K 导出）", lEn: "3D Optical Studio ($19 Entry · 4K PBR+SSS)", h: "studio.html", i: "orbit" },
       { lZh: "DevTools 子品牌 · RatchetGuard MCP & AI 编程护栏", lEn: "DevTools Sub-Brand · RatchetGuard MCP & AI Guardrails", h: "mcp.html", i: "terminal" },
       { lZh: "开源 WASM32 实验室与需求雷达（0 上传免费试）", lEn: "Open-Core WASM32 Labs & Live Demand Radar (MIT)", h: "tools.html", i: "cpu" },
@@ -340,6 +342,7 @@
         "<a href='enterprise.html'>" + bi("企业定制 · 4 模态数据 / OEM / 私有化", "Enterprise · 4-Modality / OEM / On-Prem") + "</a>" +
         "<a href='calibrator.html'>" + bi("免费 PBR 物理体检器 (0 上传)", "Free PBR Calibrator (Zero-Upload)") + "</a>" +
         "<a href='pdf-ada.html'>" + bi("ADA PDF/UA-1 60秒自动合规修复", "ADA PDF/UA-1 60s Auto-Remediation") + "</a>" +
+        "<a href='workbench.html'>" + bi("四合一 WASM32 工程工具台", "4-in-1 WASM32 Workbench") + "</a>" +
         "<a href='studio.html'>" + bi("3D 光学工坊 ($19 体验 / 4K 直出)", "3D Optical Studio ($19 Entry / 4K)") + "</a>" +
         "<a href='https://www.fab.com' target='_blank' rel='noopener noreferrer'>" + bi("Fab.com 官方商店 (已上线 ↗)", "Fab.com Marketplace (Live ↗)") + "</a>" +
         "<a href='pricing.html'>" + bi("商业方案与 GPU 屋顶线算盘", "Pricing & GPU Roofline ROI") + "</a></div>" +

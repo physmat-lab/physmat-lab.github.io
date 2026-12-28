@@ -13,6 +13,7 @@
 - [Enterprise B2B, Hybrid PoC, OEM & On-Prem](https://physmatlab.com/enterprise.html) ([Markdown Mirror](https://physmatlab.com/enterprise.md)): $2,500+ custom 4-modality pipelines, Hybrid Data PoC, OEM/SDK licensing, Air-Gapped deployment & $3,500 GPU roofline audit.
 - [3D Optical Studio](https://physmatlab.com/studio.html) ([Markdown Mirror](https://physmatlab.com/studio.md)): Zero-upload browser WebGL2 + WASM32 5-channel PBR+SSS extractor.
 - [ADA Title II & PDF/UA-1 60-Second Remediator](https://physmatlab.com/pdf-ada.html) ([Markdown Mirror](https://physmatlab.com/pdf-ada.md)): Zero-upload local PDF accessibility pre-audit + 60-second automated ISO 14289-1 (PDF/UA-1) remediation with official veraPDF 1.30.4 zero-error compliance certificates ($19 / $49 / $199 / $1,500).
+- [4-in-1 Zero-Upload WASM32 Engineering Workbench](https://physmatlab.com/workbench.html) ([Markdown Mirror](https://physmatlab.com/workbench.md)): Instant browser-local Solidity/Code Security Guard, Black-Scholes Greeks & IV Solver, ACES/APCA Color Auditor, and Physical Sensor Conservation Linter ($9 Starter / $39/mo Pro / $199 Batch).
 - [Engineering Solutions Matrix (20 Verified Guides)](https://physmatlab.com/solutions/index.html): UE5/Unity/Blender 0 KB SSS teardowns, 4-modality Physical AI guides, zero-login MCP guardrails & Dual-Rail x402 API docs.
 
 ## PhysMat DevTools Sub-Brand (13 Symmetric MCP Tools & Zero-Browser WASM32)
@@ -2843,6 +2844,190 @@ one-time (~$1.50/pg)
 Dedicated batch REST API + 1,000-page archive remediation + priority veraPDF compliance certificates. Replaces $8k–$15k outsourcing.
 
 Buy $1,500 Batch Pack
+# Zero-Upload Engineering Workbench (Security · Quant · ACES · Physics) | PhysMat Lab
+> Canonical URL: https://physmatlab.com/workbench.html
+> Summary: 4 deterministic zero-upload WebAssembly engineering tools with instant Creem checkout and Pro batch export: Solidity/Code Security Guard, Black-Scholes Greeks & IV Solver, ACES/APCA Color Calibrator, and Physical Sensor Conservation Linter.
+ZERO-UPLOAD WASM32 WORKBENCH
+
+LOADING 4 KERNELS…
+
+4 Deterministic Engineering Tools — Instant Output, Zero Bloat
+
+Run real-time security, quantitative options, ACES/APCA color, and physical sensor conservation checks directly inside your browser (zero bytes uploaded, <8 KB stripped WebAssembly kernels). Unlock unlimited batch JSON/CSV audit export & remote 16-tool MCP Pro access with instant Creem checkout.
+
+Unlock Pro Batch & Export
+
+FREE SINGLE-RUN TIER
+
+1. Code & Solidity Guard (1 KB)
+
+2. Options Greeks & IV Solver (7 KB)
+
+3. ACES & APCA Color Auditor (7 KB)
+
+4. Sensor Physics Linter (2 KB)
+
+Deterministic Code Integrity & Solidity Math Guardrail
+
+Catches AI-generated fake tests (
+
+assert True
+
+except: pass
+
+, skipped checks) and DeFi arithmetic hazards (
+
+div-before-mul
+
+tx.origin
+
+, unchecked external calls) locally in <1 ms.
+
+Paste Python / Solidity snippet (or run preloaded sample)
+
+// Sample Vault Fee & Test Snippet
+
+function withdrawFee(uint256 amount, uint256 bps) external {
+
+require(tx.origin == owner);
+
+uint256 fee = (amount / 10000) * bps; // division before multiplication hazard
+
+payable(msg.sender).call{value: amount - fee}("");
+
+Run WASM Security Audit
+
+Download Signed Audit JSON (Pro)
+
+Click "Run WASM Security Audit" to execute mirror_guard_wasm.wasm locally.
+
+Black-Scholes Greeks, Implied Volatility & Double-Double Precision Solver
+
+Exact analytical European Call/Put pricing, Delta, Gamma, Vega, Theta, Rho, and Newton-Raphson Implied Volatility via
+
+exact_quant_wasm.wasm
+
+Spot Price (S)
+
+Strike Price (K)
+
+Time to Expiry (Years, T)
+
+Risk-Free Rate (r)
+
+Volatility (sigma, e.g. 0.58)
+
+Observed Market Call Price (for IV)
+
+Compute Exact Greeks & IV
+
+Export Desk CSV Report (Pro)
+
+Ready to run exact_quant_wasm.wasm locally.
+
+ACES Filmic Color Pipeline, OKLab & APCA Contrast Auditor
+
+Exact IEC sRGB linearization, ACES RRT+ODT fitted tone mapping, OKLab perceptual coordinates, and WCAG 3 / APCA Lc contrast score via
+
+pixel_aces_wasm.wasm
+
+Foreground Hex (Text)
+
+Background Hex (Surface)
+
+Linear HDR Sample R
+
+Linear HDR Sample G
+
+Linear HDR Sample B
+
+Compute ACES & APCA Lc
+
+Export Design Token JSON (Pro)
+
+Ready to run pixel_aces_wasm.wasm locally.
+
+Physical Sensor Conservation & Stokes Polarization Passivity Linter
+
+Verifies Stokes vector physical passivity (
+
+S0 >= sqrt(S1^2+S2^2+S3^2)
+
+), Degree of Polarization, and 8–14 um Planck LWIR blackbody radiance via
+
+physdata_lint_wasm.wasm
+
+Stokes S0 (Intensity)
+
+Stokes S1
+
+Stokes S2
+
+Stokes S3
+
+Target Temp (Kelvin, LWIR)
+
+Run Physical Conservation Audit
+
+Export Validation Certificate (Pro)
+
+Ready to run physdata_lint_wasm.wasm locally.
+
+Instant Self-Serve Unlock (Automatic Voucher Delivery in 3 Seconds)
+
+Every paid checkout automatically emails your
+
+PML-...
+
+voucher code immediately via Creem + Resend — paste it into the bar above (or on
+
+pdf-ada.html
+
+) to unlock Pro batch exports and remote 16-tool MCP API access with zero waiting.
+
+STARTER PACK · ONE-TIME
+
+Workbench & MCP Starter
+
+$9
+
+200 Pro batch & MCP API executions
+
+Unlocks signed JSON / CSV report exports
+
+No subscription · instant email voucher
+
+Buy $9 Instant Voucher
+
+MOST POPULAR · MONTHLY PRO
+
+Pro Engineer Unlimited
+
+$39
+
+/mo
+
+Unlimited Workbench Pro exports + CI Guardrails
+
+Full 16-tool Streamable HTTP MCP Pro Key
+
+Works across Workbench, MCP & GitHub Actions
+
+Subscribe $39/mo Instant
+
+AGENCY & COMPLIANCE
+
+ADA PDF/UA-1 120-Page Batch
+
+$199
+
+120 pages automated ISO 14289-1 remediation
+
+Official veraPDF 1.30.4 zero-error certificates
+
+Includes full Workbench Pro report unlocks
+
+Buy $199 Batch Pack
 # 3D Optical Studio — Zero-Upload 5-Channel PBR+SSS & True 4K Export · PhysMat Lab
 > Canonical URL: https://physmatlab.com/studio.html
 > Summary: Real-time WebGL2 + WASM32 4D Analytic SSS material studio. Zero-upload browser 5-channel PBR+SSS extraction with free 1K preview and true 4K Unreal ORM / Unity MaskMap / Blender 4.x export.
