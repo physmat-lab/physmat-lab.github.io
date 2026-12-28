@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics &amp; WASM32 vs Playwright · PhysMat Lab</title>
   <meta name="description" content="Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) &amp; Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WASM32 vs Headless Playwright."/>
-  <meta name="theme-color" content="#000000"/>
+  <meta name="theme-color" content="#060709"/>
   <link rel="canonical" href="https://physmatlab.com/compare.html"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <link rel="stylesheet" href="assets/wish_tier1_ui.css"/>
   <script defer src="assets/vendor/lucide.min.js"></script>
   <script defer src="assets/wish_physics_os.js"></script>
@@ -32,7 +33,6 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_compare.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics & WASM32 vs Playwright · PhysMat Lab","description":"Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) & Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WASM32 vs Headless Playwright.","url":"https://physmatlab.com/compare.html","image":"https://physmatlab.com/assets/og/og_compare.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
-  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
 <body data-page="compare">
@@ -40,13 +40,24 @@
 
 <main class="page-pad">
   <section class="container section-tight">
-    <div style="max-width:800px;margin-bottom:36px">
-      <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-sliders-horizontal"/></svg><span>ENGINEERING TEARDOWNS · MEASURED SILICON COMPARISONS</span></div>
-      <h1 class="h2"><span class="t-en">Side-by-Side Technical Comparisons (Zero Marketing Fluff)</span><span class="t-zh">硬核技术实测对比矩阵（零修饰 · 纯实测）</span></h1>
-      <p class="lead" style="margin-top:12px">
-        <span class="t-en">Direct answers to the three architecture decisions graphics directors, perception leads, and AI agent engineers evaluate before buying.</span>
-        <span class="t-zh">直面图形渲染总监、具身智能感知负责人与 AI 工程团队在选型前最关心的三场硬仗，所有对比项均附真实硬件与物理守恒实测口径。</span>
-      </p>
+    <div class="lab-hero">
+      <img class="lab-hero-bg" src="assets/hero/hero_physical_ai_prism.jpg" alt="" aria-hidden="true" loading="eager" decoding="async"/>
+      <div class="lab-hero-scrim" aria-hidden="true"></div>
+      <div class="lab-hero-inner">
+        <div style="max-width:780px">
+          <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-sliders-horizontal"/></svg><span>ENGINEERING TEARDOWNS · MEASURED SILICON COMPARISONS</span></div>
+          <h1 class="h2" style="margin-top:14px"><span class="t-en">Side-by-Side Technical Comparisons (Zero Marketing Fluff)</span><span class="t-zh">硬核技术实测对比矩阵（零修饰 · 纯实测）</span></h1>
+          <p class="lead" style="margin-top:12px">
+            <span class="t-en">Direct answers to the three architecture decisions graphics directors, perception leads, and AI agent engineers evaluate before buying.</span>
+            <span class="t-zh">直面图形渲染总监、具身智能感知负责人与 AI 工程团队在选型前最关心的三场硬仗，所有对比项均附真实硬件与物理守恒实测口径。</span>
+          </p>
+        </div>
+        <div class="lab-hero-ribbon is-3col">
+          <div class="lab-metric"><a href="#sss-vs-ue5"><span class="lm-tag">01 · REAL-TIME GRAPHICS</span><strong>0 KB · 55.9 FPS</strong><span><span class="t-en">4D Analytic SSS vs UE5 SSSS &amp; Random-Walk</span><span class="t-zh">4D 解析 SSS vs UE5 官方 SSSS 与路径追踪</span></span></a></div>
+          <div class="lab-metric"><a href="#physics-vs-pseudo"><span class="lm-tag">02 · PHYSICAL AI DATA</span><strong>6.29M px · 0 Viol.</strong><span><span class="t-en">4-Modality Conservation vs Pseudo-Color RGB</span><span class="t-zh">四模态物理守恒数据 vs 传统伪彩 RGB</span></span></a></div>
+          <div class="lab-metric"><a href="#wasm-vs-playwright"><span class="lm-tag">03 · DEVTOOLS EDGE</span><strong>1–7.4 KB · &lt;6 ms</strong><span><span class="t-en">Zero-Browser WASM32 vs Headless Playwright</span><span class="t-zh">零浏览器 WASM32 核 vs Playwright 容器</span></span></a></div>
+        </div>
+      </div>
     </div>
 
     <!-- COMPARISON 1: 4D ANALYTIC SSS VS UE5 SSSS & RANDOM WALK -->
@@ -111,7 +122,7 @@
         </table>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-primary btn-sm" href="studio.html"><span class="t-en">$0 Free Trial · 1K Local Browser Studio</span><span class="t-zh">0 元免费试一下 · 1K 本地工坊</span></a>
+        <a class="btn btn-primary btn-sm" href="studio.html"><span class="t-en">$0 Free Trial · 1K Local Browser Studio</span><span class="t-zh">本地零上传免费验真 · 1K 本地工坊</span></a>
         <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="indie_license_usd"><span class="t-en">Buy 5-Engine Pack ($199 · Instant ZIP)</span><span class="t-zh">秒结五引擎完整包 ($199)</span></button>
         <a class="btn btn-ghost btn-sm" href="benchmarks.html"><span class="t-en">Inspect Full Silicon Leaderboard</span><span class="t-zh">查看实测天梯榜</span></a>
       </div>
@@ -160,7 +171,7 @@
         </table>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-primary btn-sm" href="https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><span class="t-en">$0 Free Trial · 50K Parquet (CC-BY-NC) ↗</span><span class="t-zh">0 元免费试一下 · 50K 非商用样本 ↗</span></a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><span class="t-en">$0 Free Trial · 50K Parquet (CC-BY-NC) ↗</span><span class="t-zh">本地零上传免费验真 · 50K 非商用样本 ↗</span></a>
         <a class="btn btn-secondary btn-sm" href="enterprise.html?track=four_modality"><span class="t-en">Request 72h Hybrid Data PoC ($2,500+)</span><span class="t-zh">预约 72h 混合数据 PoC ($2,500+)</span></a>
         <a class="btn btn-ghost btn-sm" href="agent.html"><span class="t-en">$0 QED Live Shield Preview</span><span class="t-zh">0 元 QED 护盾公开预览</span></a>
       </div>

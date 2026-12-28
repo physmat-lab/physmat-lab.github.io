@@ -1,67 +1,89 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>2027 ADA Title II Public PDF Accessibility Audit — US Federal &amp; Public University Benchmark | PhysMat Lab</title>
-  <meta name="description" content="Reproducible ISO 14289-1 (PDF/UA-1) structural accessibility audit of flagship US federal (.gov) and top US public university (.edu) PDFs ahead of the April 26, 2027 DOJ ADA Title II deadline, plus 22s veraPDF 1.30.4 automated remediation benchmarks." />
-  <link rel="canonical" href="https://physmatlab.com/ada-audit-2027.html" />
+  <meta name="description" content="Reproducible ISO 14289-1 (PDF/UA-1) structural accessibility audit of flagship US federal (.gov) and top US public university (.edu) PDFs ahead of the April 26, 2027 DOJ ADA Title II deadline, plus 22s veraPDF 1.30.4 automated remediation benchmarks."/>
+  <meta name="theme-color" content="#060709"/>
+  <link rel="canonical" href="https://physmatlab.com/ada-audit-2027.html"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="preload" href="assets/vendor/geist-mono.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <style>
-    :root {
-      --bg: #070a12;
-      --panel: #0d1322;
-      --panel2: #11192e;
-      --border: rgba(148, 163, 184, 0.18);
-      --text: #eef2ff;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #34d399;
-      --amber: #fbbf24;
-      --red: #f87171;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    .ada-pill-alert {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
+      background: rgba(248, 113, 113, 0.12); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.36);
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 24px; }
-    .brand { font-weight: 800; letter-spacing: -0.02em; color: var(--text); font-size: 16px; }
-    .nav { display: flex; gap: 16px; font-size: 13.5px; flex-wrap: wrap; }
-    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: rgba(248, 113, 113, 0.14); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.35); margin-bottom: 14px; }
-    h1 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.03em; }
-    .lead { color: #cbd5e1; font-size: 16px; max-width: 820px; margin: 0 0 22px; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 24px; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-    .stat-num { font-family: var(--mono); font-size: 28px; font-weight: 800; margin-bottom: 4px; }
-    .stat-lbl { font-size: 12.5px; color: var(--muted); }
-    .red { color: var(--red); } .amber { color: var(--amber); } .green { color: var(--green); } .cyan { color: var(--accent); }
-    .cta-bar { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 28px; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 13.5px; border: 1px solid transparent; cursor: pointer; }
-    .btn-primary { background: var(--accent); color: #04101f; }
-    .btn-primary:hover { filter: brightness(1.08); text-decoration: none; }
-    .btn-sec { background: var(--panel2); color: var(--text); border-color: var(--border); }
-    .btn-sec:hover { border-color: var(--accent); text-decoration: none; }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
-    .controls input { flex: 1; min-width: 220px; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: 14px; }
-    .tab { padding: 7px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
-    .tab.active { background: rgba(56, 189, 248, 0.16); color: var(--accent); border-color: rgba(56, 189, 248, 0.5); }
-    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: rgba(255,255,255,0.02); }
-    tr:last-child td { border-bottom: none; }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-family: var(--mono); font-size: 11.5px; font-weight: 700; }
-    .b-crit { background: rgba(248,113,113,0.16); color: #fca5a5; border: 1px solid rgba(248,113,113,0.35); }
-    .b-high { background: rgba(251,191,36,0.14); color: #fde68a; border: 1px solid rgba(251,191,36,0.32); }
-    .b-pass { background: rgba(52,211,153,0.14); color: #a7f3d0; border: 1px solid rgba(52,211,153,0.32); }
-    .tag { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 6px; border-radius: 4px; background: rgba(148,163,184,0.12); color: #cbd5e1; margin: 2px 4px 2px 0; }
-    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 26px; }
-    .codebox { background: #050811; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-family: var(--mono); font-size: 12.5px; color: #cbd5e1; overflow-x: auto; white-space: pre-wrap; }
-    .method { margin-top: 28px; background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 12px; padding: 18px; font-size: 13.5px; color: #cbd5e1; }
-    .method h2, h2 { margin: 0 0 10px; font-size: 19px; color: var(--text); }
+    html[data-theme="ivory"] .ada-pill-alert {
+      background: rgba(185, 28, 28, 0.08); color: #b91c1c; border-color: rgba(185, 28, 28, 0.30);
+    }
+    .ada-h1 {
+      margin: 14px 0 0; font-size: clamp(1.85rem, 3.6vw, 2.75rem); font-weight: 560;
+      line-height: 1.12; letter-spacing: -0.036em; color: var(--ink);
+    }
+    .ada-red { color: #fca5a5; }
+    .ada-amber { color: var(--gold-hi); }
+    .ada-green { color: var(--cyan); }
+    html[data-theme="ivory"] .ada-red { color: #b91c1c; }
+    .ada-cta-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+    .ada-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+    .ada-controls input { flex: 1; min-width: 240px; }
+    .ada-tabs { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--hairline); background: rgba(255, 255, 255, 0.025); gap: 2px; flex-wrap: wrap; }
+    html[data-theme="ivory"] .ada-tabs { background: rgba(11, 13, 17, 0.03); }
+    .tab {
+      padding: 6px 13px; border-radius: 999px; border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-size: 0.78rem; font-weight: 540; cursor: pointer;
+      transition: color 160ms var(--ease), background 160ms var(--ease);
+    }
+    .tab:hover { color: var(--ink); }
+    .tab.active { background: var(--accent); color: var(--on-accent); font-weight: 580; }
+    .ada-tbl-wrap {
+      overflow-x: auto; border: 1px solid var(--hairline); border-radius: 12px;
+      background: var(--t1-card-bg); box-shadow: inset 0 1px 0 var(--top-sheen);
+    }
+    .ada-tbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .ada-tbl th, .ada-tbl td { text-align: left; padding: 13px 14px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+    .ada-tbl th { font-family: var(--font-mono); font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--table-head); }
+    .ada-tbl tr:last-child td { border-bottom: none; }
+    .ada-tbl a { color: var(--cyan); }
+    .ada-tbl a:hover { text-decoration: underline; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
+    .b-crit { background: rgba(248, 113, 113, 0.14); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.35); }
+    .b-high { background: rgba(var(--gold-rgb), 0.14); color: var(--gold-hi); border: 1px solid rgba(var(--gold-rgb), 0.34); }
+    .b-pass { background: rgba(var(--cyan-rgb), 0.14); color: var(--cyan); border: 1px solid rgba(var(--cyan-rgb), 0.34); }
+    html[data-theme="ivory"] .b-crit { background: rgba(185, 28, 28, 0.08); color: #b91c1c; border-color: rgba(185, 28, 28, 0.30); }
+    .tag {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.68rem; padding: 2px 7px;
+      border-radius: 5px; border: 1px solid var(--hairline); background: rgba(255, 255, 255, 0.04);
+      color: var(--ink-2); margin: 2px 4px 2px 0;
+    }
+    html[data-theme="ivory"] .tag { background: rgba(11, 13, 17, 0.04); }
+    .ada-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+    .ada-panel { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .ada-panel h2, .ada-method h2 { margin: 0; font-size: 1.12rem; font-weight: 560; letter-spacing: -0.02em; color: var(--ink); }
+    .codebox {
+      margin: 0; background: var(--t1-code-bg); border: 1px solid var(--hairline); border-radius: 10px;
+      padding: 14px; font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-2);
+      overflow-x: auto; white-space: pre-wrap; line-height: 1.56;
+    }
+    .ada-method {
+      margin-top: 24px; padding: 22px 24px; border: 1px solid rgba(var(--cyan-rgb), 0.28); border-radius: 12px;
+      background: linear-gradient(180deg, rgba(var(--cyan-rgb), 0.05) 0%, var(--surface) 64%);
+      box-shadow: inset 0 1px 0 rgba(var(--cyan-rgb), 0.14);
+      font-size: 0.86rem; color: var(--ink-2); display: flex; flex-direction: column; gap: 10px;
+    }
+    @media (max-width: 900px) {
+      .ada-grid2 { grid-template-columns: 1fr; }
+    }
   </style>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
   <meta property="og:title" content="2027 ADA Title II Public PDF Accessibility Audit — US Federal &amp; Public University Benchmark | PhysMat Lab"/>
@@ -76,52 +98,61 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"2027 ADA Title II Public PDF Accessibility Audit — US Federal & Public University Benchmark | PhysMat Lab","description":"Reproducible ISO 14289-1 (PDF/UA-1) structural accessibility audit of flagship US federal (.gov) and top US public university (.edu) PDFs ahead of the April 26, 2027 DOJ ADA Title II deadline, plus 22s veraPDF 1.30.4 automated remediation benchmarks.","url":"https://physmatlab.com/ada-audit-2027.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
-  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
-<body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="brand" href="/">PhysMat Lab · Deterministic Engineering &amp; Compliance Benchmarks</a>
-      <div class="nav">
-        <a href="/pdf-ada.html">22s PDF/UA-1 Remediator</a>
-        <a href="/workbench.html">4-in-1 WASM Workbench</a>
-        <a href="/mcp.html">Remote MCP (17 Tools)</a>
-        <a href="https://apify.com/grounded_nominee/pdf-ada-wcag-audit-mcp" target="_blank" rel="noopener">Apify Batch Auditor</a>
+<body data-page="ada-audit-2027">
+<div id="os-nav-slot"></div>
+
+<main class="page-pad">
+  <section class="container section-tight">
+    <div class="lab-hero">
+      <img class="lab-hero-bg" src="assets/hero/hero_ada_glass.jpg" alt="" aria-hidden="true" loading="eager" decoding="async"/>
+      <div class="lab-hero-scrim" aria-hidden="true"></div>
+      <div class="lab-hero-inner">
+        <div class="lab-hero-top">
+          <div class="ada-pill-alert" id="deadline-pill"><span class="t-en">DOJ ADA Title II Mandatory Deadline: April 26, 2027</span><span class="t-zh">美国司法部 ADA Title II 强制合规大限：2027 年 4 月 26 日</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-ghost btn-sm" href="/pdf-ada.html"><span class="t-en">22s PDF/UA-1 Remediator</span><span class="t-zh">22 秒 PDF/UA-1 修复器</span></a>
+            <a class="btn btn-ghost btn-sm" href="/workbench.html"><span class="t-en">WASM Workbench</span><span class="t-zh">本地 WASM 工作台</span></a>
+            <a class="btn btn-ghost btn-sm" href="/mcp.html"><span class="t-en">17-Tool MCP</span><span class="t-zh">17 路远程 MCP</span></a>
+            <a class="btn btn-ghost btn-sm" href="https://apify.com/grounded_nominee/pdf-ada-wcag-audit-mcp" target="_blank" rel="noopener"><span class="t-en">Apify Batch Auditor ↗</span><span class="t-zh">Apify 批量扫站 ↗</span></a>
+          </div>
+        </div>
+
+        <h1 class="ada-h1"><span class="t-en">2027 ADA Title II Public PDF Benchmark.</span><span class="t-zh">2027 ADA Title II 公开 PDF 合规实测榜。</span></h1>
+        <p class="lead" style="max-width:740px;margin-top:14px">
+          <span class="t-en">Ahead of the April 26, 2027 DOJ deadline, we audited 15 public <code>.gov</code> and <code>.edu</code> PDFs against ISO 14289-1 (PDF/UA-1) and verified 22-second automated remediation via independent <code>veraPDF 1.30.4</code>.</span>
+          <span class="t-zh">面向 2027 年 4 月 26 日强制大限，我们对 15 份公开联邦政府与公立大学官方 PDF 执行 ISO 14289-1 结构审计，并用独立权威工具 <code>veraPDF 1.30.4</code> 实测 22 秒自动修复清零违背。</span>
+        </p>
+
+        <div class="ada-cta-bar">
+          <a class="btn btn-primary btn-sm" href="/pdf-ada.html"><span class="t-en">Audit Your PDF Free (Zero-Upload + Free 1-Page veraPDF Fix) →</span><span class="t-zh">零上传免费审计你的 PDF（含免费 1 页 veraPDF 实修）→</span></a>
+          <a class="btn btn-secondary btn-sm" href="https://apify.com/grounded_nominee/pdf-ada-wcag-audit-mcp" target="_blank" rel="noopener"><span class="t-en">Run Bulk Site Audit on Apify ($0.02/PDF)</span><span class="t-zh">在 Apify 批量扫站 ($0.02/PDF)</span></a>
+          <a class="btn btn-secondary btn-sm" href="/assets/n8n_ada_pdf_compliance_template.json" download="n8n_ada_pdf_compliance_template.json"><span class="t-en">Download Free n8n Workflow JSON</span><span class="t-zh">下载免费 n8n 自动化工作流</span></a>
+          <a class="btn btn-ghost btn-sm" href="/assets/ada_audit_2027_data.json" target="_blank" rel="noopener"><span class="t-en">Raw Reproducible JSON Dataset ↗</span><span class="t-zh">查看原始可复现 JSON 数据集 ↗</span></a>
+        </div>
+
+        <div class="lab-hero-ribbon" id="kpi-grid">
+          <div class="lab-metric"><strong class="ada-green" id="st-total">--</strong><span>Public .gov &amp; .edu PDFs Audited</span></div>
+          <div class="lab-metric"><strong class="ada-red" id="st-fail">--</strong><span>Failing Structural Pre-Flight (&lt;90/100)</span></div>
+          <div class="lab-metric"><strong class="ada-amber" id="st-crit">--</strong><span>Critical Non-Compliant (&lt;60/100)</span></div>
+          <div class="lab-metric"><strong class="ada-green">446 → 0</strong><span>IRS Form W-9 via veraPDF 1.30.4 (21.0s)</span></div>
+        </div>
       </div>
     </div>
 
-    <main>
-    <div class="pill" id="deadline-pill">DOJ ADA Title II Mandatory Deadline: April 26, 2027 · 119 Days Remaining</div>
-    <h1>2027 ADA Title II Public PDF Accessibility Audit:<br />US Federal Agencies &amp; Top Public Universities</h1>
-    <p class="lead">
-      Ahead of the US Department of Justice ADA Title II compliance deadline (<strong>April 26, 2027</strong> for public entities serving 50,000+ residents, covering nearly all major US public universities), we audited publicly linked <code>.gov</code> and <code>.edu</code> PDFs for objective <strong>ISO 14289-1 (PDF/UA-1)</strong> structural compliance markers — and tested automated <strong>22-second remediation verified by independent <code>veraPDF 1.30.4</code></strong>.
-    </p>
-
-    <div class="stats" id="kpi-grid">
-      <div class="card"><div class="stat-num cyan" id="st-total">--</div><div class="stat-lbl">Public .gov &amp; .edu PDFs Audited</div></div>
-      <div class="card"><div class="stat-num red" id="st-fail">--</div><div class="stat-lbl">Failing Structural Pre-Flight (&lt;90/100)</div></div>
-      <div class="card"><div class="stat-num amber" id="st-crit">--</div><div class="stat-lbl">Critical Non-Compliant (&lt;60/100)</div></div>
-      <div class="card"><div class="stat-num green">446 → 0</div><div class="stat-lbl">IRS Form W-9 via veraPDF 1.30.4 (21.0s)</div></div>
+    <div class="ada-controls">
+      <input id="q" class="field" type="search" aria-label="Filter audited institutions or rules" placeholder="Filter by agency, university, filename, or failed rule (e.g. DOJ, NIST, IRS, Berkeley, NO_STRUCT_TREE)..."/>
+      <div class="ada-tabs" role="group" aria-label="Filter audited institutions by sector">
+        <button type="button" class="tab active" data-filter="all">All Audited</button>
+        <button type="button" class="tab" data-filter="fed">Federal (.gov)</button>
+        <button type="button" class="tab" data-filter="edu">Public Universities (.edu)</button>
+        <button type="button" class="tab" data-filter="crit">Critical (&lt;60)</button>
+      </div>
     </div>
 
-    <div class="cta-bar">
-      <a class="btn btn-primary" href="/pdf-ada.html">Test Your Own PDF Free (Zero-Upload + Free 1-Page veraPDF Fix) →</a>
-      <a class="btn btn-sec" href="https://apify.com/grounded_nominee/pdf-ada-wcag-audit-mcp" target="_blank" rel="noopener">Run Bulk Site Audit on Apify ($0.02/PDF)</a>
-      <a class="btn btn-sec" href="/assets/n8n_ada_pdf_compliance_template.json" download="n8n_ada_pdf_compliance_template.json">Download Free n8n Workflow JSON</a>
-      <a class="btn btn-sec" href="/assets/ada_audit_2027_data.json" target="_blank" rel="noopener">Raw Reproducible JSON Dataset</a>
-    </div>
-
-    <div class="controls">
-      <input id="q" type="search" placeholder="Filter by agency, university, filename, or failed rule (e.g. DOJ, NIST, IRS, Berkeley, NO_STRUCT_TREE)..." />
-      <button class="tab active" data-filter="all">All Audited</button>
-      <button class="tab" data-filter="fed">Federal (.gov)</button>
-      <button class="tab" data-filter="edu">Public Universities (.edu)</button>
-      <button class="tab" data-filter="crit">Critical (&lt;60)</button>
-    </div>
-
-    <div class="tbl-wrap">
-      <table>
+    <div class="ada-tbl-wrap">
+      <table class="ada-tbl">
         <thead>
           <tr>
             <th>Institution &amp; Public PDF (Click to Verify Original)</th>
@@ -138,11 +169,12 @@
       </table>
     </div>
 
-    <div class="grid2">
-      <div class="card">
+    <div class="ada-grid2">
+      <article class="panel ada-panel">
+        <span class="pill pill-cyan" style="width:fit-content">VERAPDF 1.30.4 · 106/106 ISO 14289-1 PASS</span>
         <h2>Verified Automated Remediation Proofs (veraPDF 1.30.4)</h2>
-        <p style="font-size:13.5px;color:#cbd5e1;margin-top:0">
-          Every benchmark below ran unmodified through our deterministic structural pre-remediation pipeline and was independently verified by open-source <code>veraPDF 1.30.4</code> (PDF/UA-1 profile, 106 rules):
+        <p style="font-size:0.84rem;color:var(--muted);margin:0">
+          Every benchmark below ran unmodified through our deterministic structural pre-remediation pipeline and was independently verified by open-source <code class="mono">veraPDF 1.30.4</code> (PDF/UA-1 profile, 106 rules):
         </p>
         <div class="codebox">1) US IRS Form W-9 (6 pages, official fw9.pdf)
    Before: 10 failed rules / 446 failed checks
@@ -153,11 +185,12 @@
    Before:  7 failed rules / 227 failed checks
    After:   0 failed rules /   0 failed checks (106/106 PASS)
    Time:   22.8 seconds (resolved legacy /CIDSet Clause 7.21.4.2-2)</div>
-      </div>
+      </article>
 
-      <div class="card">
+      <article class="panel ada-panel">
+        <span class="pill pill-gold" style="width:fit-content">ZERO-BROWSER AUTOMATION · MCP / APIFY / N8N</span>
         <h2>Automate Across 10,000+ PDFs (Zero-Browser MCP / Apify / n8n)</h2>
-        <p style="font-size:13.5px;color:#cbd5e1;margin-top:0">
+        <p style="font-size:0.84rem;color:var(--muted);margin:0">
           Run our binary zero-browser auditor directly from Claude, Cursor, n8n, or Clay without headless Chrome overhead:
         </p>
         <div class="codebox"># 1) Remote MCP Tool #17 (Zero-Login Streamable HTTP)
@@ -167,25 +200,27 @@ POST https://api.physmatlab.com/mcp
   "arguments":{"pdf_url":"https://www.irs.gov/pub/irs-pdf/fw9.pdf"}
 }}
 
-# 2) Bulk Website Crawl & Audit (Apify Pay-Per-Event $0.02/PDF)
+# 2) Bulk Website Crawl &amp; Audit (Apify Pay-Per-Event $0.02/PDF)
 https://apify.com/grounded_nominee/pdf-ada-wcag-audit-mcp
 
 # 3) Agency White-Label Wholesale Pre-Remediation API
 Contact: hello@physmatlab.com | https://physmatlab.com/pdf-ada.html</div>
-      </div>
+      </article>
     </div>
 
-    <div class="method">
+    <div class="ada-method">
       <h2>Methodology &amp; Honest Technical Boundaries</h2>
-      <p style="margin:0 0 8px">
-        <strong>Strictly Objective Machine Measurements:</strong> Every document listed above is a publicly downloadable file hosted directly by the respective institution. Scores reflect deterministic binary inspection of required ISO 14289-1 (PDF/UA-1) &amp; WCAG 2.1 AA structural markers: <code>/StructTreeRoot</code> (tagged PDF), <code>/MarkInfo /Marked true</code>, primary <code>/Lang</code>, <code>/Title</code> + <code>/DisplayDocTitle true</code>, XMP <code>pdfuaid:part</code>, legacy <code>/CIDSet</code> Clause 7.21.4.2-2 risk, and <code>/Alt</code> presence on embedded images.
+      <p style="margin:0">
+        <strong>Strictly Objective Machine Measurements:</strong> Every document listed above is a publicly downloadable file hosted directly by the respective institution. Scores reflect deterministic binary inspection of required ISO 14289-1 (PDF/UA-1) &amp; WCAG 2.1 AA structural markers: <code class="mono">/StructTreeRoot</code> (tagged PDF), <code class="mono">/MarkInfo /Marked true</code>, primary <code class="mono">/Lang</code>, <code class="mono">/Title</code> + <code class="mono">/DisplayDocTitle true</code>, XMP <code class="mono">pdfuaid:part</code>, legacy <code class="mono">/CIDSet</code> Clause 7.21.4.2-2 risk, and <code class="mono">/Alt</code> presence on embedded images.
       </p>
       <p style="margin:0">
-        <strong>Scope Honesty (No "Magic Overlay" Claims):</strong> Passing automated structural validation (<code>veraPDF 1.30.4</code> 106/106 PASS) eliminates 80%–95% of repetitive mechanical remediation labor (structure tree rebuilds, language/title metadata, font CMap &amp; <code>/CIDSet</code> repairs), but human screen-reader QA (NVDA / JAWS / VoiceOver) remains essential for domain-specific semantic alt-text accuracy and nuanced multi-column reading order on high-stakes documents. Our pipeline is engineered as an ultra-fast upstream pre-remediation engine — both for self-serve compliance teams and white-label accessibility agencies.
+        <strong>Scope Honesty (No "Magic Overlay" Claims):</strong> Passing automated structural validation (<code class="mono">veraPDF 1.30.4</code> 106/106 PASS) eliminates 80%–95% of repetitive mechanical remediation labor (structure tree rebuilds, language/title metadata, font CMap &amp; <code class="mono">/CIDSet</code> repairs), but human screen-reader QA (NVDA / JAWS / VoiceOver) remains essential for domain-specific semantic alt-text accuracy and nuanced multi-column reading order on high-stakes documents. Our pipeline is engineered as an ultra-fast upstream pre-remediation engine — both for self-serve compliance teams and white-label accessibility agencies.
       </p>
     </div>
-    </main>
-  </div>
+  </section>
+</main>
+
+<div id="os-footer-slot"></div>
 
   <script>
     let allRows = [];
@@ -220,12 +255,12 @@ Contact: hello@physmatlab.com | https://physmatlab.com/pdf-ada.html</div>
         const cls = r.grade === "CRITICAL" ? "b-crit" : (r.grade === "HIGH_RISK" ? "b-high" : "b-pass");
         const tags = (r.fails || []).map((f) => '<span class="tag">' + esc(f) + '</span>').join("");
         return '<tr>'
-          + '<td><strong>' + esc(r.org) + '</strong><br /><a href="' + esc(r.url) + '" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:12px">' + esc(r.doc) + ' ↗</a></td>'
+          + '<td><strong>' + esc(r.org) + '</strong><br /><a href="' + esc(r.url) + '" target="_blank" rel="noopener" class="mono" style="font-size:12px">' + esc(r.doc) + ' ↗</a></td>'
           + '<td style="color:var(--muted)">' + esc(r.sector) + '</td>'
-          + '<td style="font-family:var(--mono)">' + Number(r.pages || 1) + '</td>'
+          + '<td class="mono">' + Number(r.pages || 1) + '</td>'
           + '<td><span class="badge ' + cls + '">' + Number(r.score) + '/100 · ' + esc(r.grade) + '</span></td>'
-          + '<td>' + (tags || '<span style="color:var(--green)">None detected</span>') + '</td>'
-          + '<td style="font-family:var(--mono)">$' + Number(r.est_manual_usd || 0) + '</td>'
+          + '<td>' + (tags || '<span class="ada-green">None detected</span>') + '</td>'
+          + '<td class="mono">$' + Number(r.est_manual_usd || 0) + '</td>'
           + '</tr>';
       }).join("");
     }
@@ -241,7 +276,7 @@ Contact: hello@physmatlab.com | https://physmatlab.com/pdf-ada.html</div>
         renderRows();
       })
       .catch(() => {
-        document.getElementById("rows").innerHTML = '<tr><td colspan="6" style="color:var(--red)">Failed to load benchmark dataset.</td></tr>';
+        document.getElementById("rows").innerHTML = '<tr><td colspan="6" class="ada-red">Failed to load benchmark dataset.</td></tr>';
       });
 
     document.getElementById("q").addEventListener("input", renderRows);

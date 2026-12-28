@@ -1,7 +1,7 @@
 # Enterprise — $2,500+ 4-Modality Synthetic Data, Studio Licensing & GPU Roofline Audit · PhysMat Lab
 > Canonical URL: https://physmatlab.com/enterprise.html
 > Summary: PhysMat Lab B2B Procurement: $2,500+ conservation-verified 4-modality Physical AI synthetic data, Studio unlimited 4D SSS licensing, $3,500 5-day GPU roofline audit, corporate invoices & Mutual NDA.
-PhysMat Lab
+PhysMat
 
 Flagships
 
@@ -17,27 +17,53 @@ Blog
 
 Products
 
-Search
-
-⌘K
-
 中文
 
-$199 Studio Pack
+Buy $199
 
-B2B PHYSICAL AI · MUTUAL NDA
+B2B PHYSICAL AI · MUTUAL NDA · AIR-GAPPED
 
 Physical AI Data & Engine Licensing
 
-Built for embodied AI, world models, and AAA rendering teams — download the 50K open calibration set, buy $199 perpetual seats, or scope a Mutual-NDA pipeline.
+Built for embodied AI, world models, silicon EDA, and AAA rendering teams — download the 50K open calibration set locally, buy $199 perpetual seats, or scope a Mutual-NDA air-gapped pipeline.
 
 Instant Buy $199 (≤5 Seats)
 
 Free 50K Parquet
 
+Request Mutual NDA ↓
+
+ENTERPRISE SLA · 4-MODALITY & ON-PREM
+
+MUTUAL NDA
+
+4-Modality Pixel-Registered RGB + LWIR + Spectral + Polarization
+
+01 · PoC
+
+72h Hybrid PoC · $2,500+
+
+02 · Audit
+
+6.29M px · 0 Conservation Violations
+
+03 · NDA
+
+24h Mutual NDA & Tax Invoice
+
+04 · On-Prem
+
+Air-Gapped Docker / Binary
+
+0% Broker Cut · PO# Supported
+
+30-Min Eval Slots ↓
+
 Conservation Audit
 
-6.29M px
+6.29
+
+M px
 
 0 Energy / Polarization Violations
 
@@ -49,7 +75,9 @@ UE5.9 4K SSSS Pass
 
 Hybrid PoC Turnaround
 
-72 Hours
+72
+
+Hours
 
 100% Credited to DaaS
 
@@ -243,7 +271,7 @@ BOTTLENECK & PASS CRITERIA (1 SENTENCE)
 
 Lock 24h Slot ($199 · 100% Credited & Refundable)
 
-$0 Submit Spec for 15-Min Feasibility Review
+Submit Spec for 15-Min Feasibility Review
 
 Direct enterprise purchase · Lock fixed sprint ($1,500 · 14d refund)
 
@@ -252,31 +280,3 @@ Creem Card · Afdian CNY · Base USDC
 BTC Proof Ledger ↗
 
 02 ·
-
-DELIVERY TRACKS
-
-Direct Engineering Engagement, Zero Brokerage
-
-Select a track to pre-configure the technical inquiry below, or unlock self-serve perpetual seats immediately.
-
-TRACK 01 · EXACT-SYNTH EDA ECO
-
-Air-Gapped Post-Synthesis Leakage ECO & 48h Blind Netlist Sprint
-
-$1,500+
-
-Pay only if OpenSTA/OpenROAD local verification passes · 369 KB offline CLI
-
-7nm ASAP7 0-route ECO (4.88 ms): -55.02% comb leakage / -42.37% total leakage / -22.44% total power / Hold +9.71 ps
-
-45nm Nangate45 post-route (47.57 ms): -21.58% die area / -20.96% wirelength / -8.13% IR drop / 0 DRC / KISSAT SAT UNSAT
-
-100% air-gapped sterile binary & 4.3 KB zero-import WASM32 verifier — zero cloud upload of proprietary RTL/netlists
-
-Configure This Track
-
-Lock 48h Blind Netlist Slot ($199 Creditable)
-
-TRACK 02 · PHYSICAL AI DATA
-
-SELECTED

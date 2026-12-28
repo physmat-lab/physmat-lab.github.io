@@ -180,7 +180,31 @@
     return c;
   }
 
-  /* 3 Built-in 1-Click Demo Samples (512x512 real procedural PBR map triplets) */
+  /* Smooth multi-octave value noise for photographic studio PBR textures */
+  function smoothNoise(x, y) {
+    var xi = Math.floor(x);
+    var yi = Math.floor(y);
+    var xf = x - xi;
+    var yf = y - yi;
+    var u = xf * xf * (3 - 2 * xf);
+    var v = yf * yf * (3 - 2 * yf);
+    var a = hash2(xi, yi);
+    var b = hash2(xi + 1, yi);
+    var c = hash2(xi, yi + 1);
+    var d = hash2(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+
+  function fbm(x, y) {
+    return (
+      smoothNoise(x, y) * 0.52 +
+      smoothNoise(x * 2.03 + 11.7, y * 2.03 + 5.3) * 0.28 +
+      smoothNoise(x * 4.11 + 23.1, y * 4.11 + 17.9) * 0.14 +
+      smoothNoise(x * 8.27 + 41.3, y * 8.27 + 31.7) * 0.06
+    );
+  }
+
+  /* 3 Built-in 1-Click Studio PBR Samples (512x512 photographic procedural triplets) */
   function buildDemoPreset(presetId) {
     var sz = 512;
     var cAlb = createCanvas(sz, sz);
@@ -201,93 +225,88 @@
         var u = x / sz;
         var v = y / sz;
         var o = (y * sz + x) * 4;
-        var brush = Math.sin(y * 0.42 + Math.sin(x * 0.04) * 3.0) * 0.5 + 0.5;
-        var wave = Math.sin(u * 18.0 + Math.cos(v * 14.0) * 1.4) * 0.5 + 0.5;
-        var grain = hash2(x >> 1, y >> 1);
-        var panelSeam = Math.abs((u * 4) % 1 - 0.5) > 0.485 || Math.abs((v * 4) % 1 - 0.5) > 0.485;
+        var microBrush = smoothNoise(u * 6.0, v * 140.0) * 0.65 + smoothNoise(u * 28.0, v * 280.0) * 0.35;
+        var grain = hash2(x, y);
+        var f1 = fbm(u * 5.0, v * 5.0);
+        var f2 = fbm(u * 10.0 + f1 * 2.4, v * 10.0 - f1 * 1.9);
 
         if (presetId === "calibrated_metal") {
-          /* Physically valid brushed titanium plate + copper accent band + clean dielectric seam */
-          var isCopper = v > 0.36 && v < 0.54 && !panelSeam;
-          if (panelSeam) {
-            /* Clean dark dielectric gasket (sRGB 52, Metallic 0.0, Roughness 0.72) */
-            var gVal = Math.round(48 + grain * 10);
-            dA[o] = gVal; dA[o + 1] = gVal; dA[o + 2] = gVal + 2;
+          /* Physically valid CNC-machined anodized titanium & champagne-copper architectural plate */
+          var bevel = Math.abs(v - 0.5) < 0.008 || Math.abs(u - 0.5) < 0.008;
+          var isCopperInlay = v > 0.42 && v < 0.58 && !bevel;
+          if (bevel) {
+            var gVal = Math.round(52 + f1 * 12 + grain * 4);
+            dA[o] = gVal; dA[o + 1] = gVal; dA[o + 2] = gVal + 3;
             dM[o] = dM[o + 1] = dM[o + 2] = 0;
-            var rS = Math.round(178 + grain * 24);
+            var rS = Math.round(182 + f2 * 22);
             dR[o] = dR[o + 1] = dR[o + 2] = rS;
-          } else if (isCopper) {
-            /* Physically valid brushed copper (Metallic 1.0, sRGB ~236,196,178) */
-            var kC = (brush * 0.6 + grain * 0.4 - 0.5) * 14;
-            dA[o] = clamp(Math.round(234 + kC), 210, 246);
-            dA[o + 1] = clamp(Math.round(196 + kC * 0.8), 175, 214);
-            dA[o + 2] = clamp(Math.round(178 + kC * 0.7), 160, 196);
+          } else if (isCopperInlay) {
+            var kC = (microBrush - 0.5) * 16 + (f1 - 0.5) * 10;
+            dA[o] = clamp(Math.round(234 + kC), 214, 246);
+            dA[o + 1] = clamp(Math.round(198 + kC * 0.85), 178, 214);
+            dA[o + 2] = clamp(Math.round(176 + kC * 0.72), 160, 194);
             dM[o] = dM[o + 1] = dM[o + 2] = 255;
-            var rC = clamp(Math.round(62 + brush * 34 + grain * 16), 44, 118);
+            var rC = clamp(Math.round(60 + microBrush * 34 + grain * 8), 46, 112);
             dR[o] = dR[o + 1] = dR[o + 2] = rC;
           } else {
-            /* Physically valid brushed titanium (Metallic 1.0, sRGB ~186..202) */
-            var kT = (brush * 0.7 + grain * 0.3 - 0.5) * 16;
-            dA[o] = clamp(Math.round(195 + kT), 174, 212);
-            dA[o + 1] = clamp(Math.round(187 + kT), 168, 205);
-            dA[o + 2] = clamp(Math.round(179 + kT), 160, 198);
+            var kT = (microBrush - 0.5) * 18 + (f1 - 0.5) * 12;
+            dA[o] = clamp(Math.round(196 + kT), 176, 212);
+            dA[o + 1] = clamp(Math.round(188 + kT), 169, 204);
+            dA[o + 2] = clamp(Math.round(180 + kT), 162, 198);
             dM[o] = dM[o + 1] = dM[o + 2] = 255;
-            var rT = clamp(Math.round(74 + brush * 42 + grain * 18), 52, 138);
+            var rT = clamp(Math.round(74 + microBrush * 40 + grain * 10), 54, 134);
             dR[o] = dR[o + 1] = dR[o + 2] = rT;
           }
         } else if (presetId === "overbright_albedo") {
-          /* Violation demo: blown-out fake-white plaster/snow (>240) + crushed black crevices (<30) */
-          var dx = u - 0.5;
-          var dy = v - 0.5;
-          var rad = Math.sqrt(dx * dx + dy * dy);
-          var brickRow = Math.floor(v * 8);
-          var brickU = (u * 4 + (brickRow % 2) * 0.5) % 1;
-          var brickV = (v * 8) % 1;
-          var mortar = brickU < 0.06 || brickV < 0.1;
-          if (mortar) {
-            /* Crushed black violation (<30 sRGB) */
-            var blk = clamp(Math.round(10 + grain * 15), 6, 26);
-            dA[o] = blk; dA[o + 1] = blk; dA[o + 2] = blk + 2;
+          /* Architectural Carrara marble & uncalibrated studio glaze: natural mineral veining with clipped >240 dielectric highlights + deep <30 basalt fissures */
+          var veinPhase = Math.sin((u * 4.2 + v * 2.1 + f1 * 2.6 + f2 * 0.9) * Math.PI);
+          var veinSharp = Math.pow(Math.abs(veinPhase), 0.35);
+          var fissure = veinSharp < 0.30;
+          var blownGlaze = !fissure && (f1 * 0.55 + veinSharp * 0.45) > 0.72;
+          if (fissure) {
+            /* Crushed basalt mineral fissure (<30 sRGB) */
+            var blk = clamp(Math.round(14 + veinSharp * 32 + grain * 5), 10, 27);
+            dA[o] = blk; dA[o + 1] = blk + 1; dA[o + 2] = blk + 3;
             dM[o] = dM[o + 1] = dM[o + 2] = 0;
-            dR[o] = dR[o + 1] = dR[o + 2] = 225;
-          } else if (rad < 0.36 || wave > 0.58) {
-            /* Energy conservation violation: fake white dielectric >240 */
-            var hi = clamp(Math.round(244 + wave * 11 + grain * 5), 241, 255);
+            dR[o] = dR[o + 1] = dR[o + 2] = clamp(Math.round(175 + f2 * 45), 150, 225);
+          } else if (blownGlaze) {
+            /* Uncalibrated over-bright white porcelain / snow highlight (>240 sRGB dielectric violation) */
+            var hi = clamp(Math.round(243 + f2 * 12 + grain * 3), 241, 255);
             dA[o] = hi; dA[o + 1] = clamp(hi - 1, 241, 255); dA[o + 2] = clamp(hi - 2, 240, 255);
             dM[o] = dM[o + 1] = dM[o + 2] = 0;
-            dR[o] = dR[o + 1] = dR[o + 2] = Math.round(195 + grain * 30);
+            dR[o] = dR[o + 1] = dR[o + 2] = clamp(Math.round(78 + f1 * 48), 58, 145);
           } else {
-            /* Valid mid-bright plaster */
-            var mid = clamp(Math.round(212 + wave * 20 + grain * 10), 196, 236);
-            dA[o] = mid; dA[o + 1] = mid - 3; dA[o + 2] = mid - 8;
+            /* Physically valid warm alabaster stone (sRGB 196..234) */
+            var base = clamp(Math.round(196 + veinSharp * 28 + (f2 - 0.5) * 16), 178, 234);
+            dA[o] = base; dA[o + 1] = base - 2; dA[o + 2] = base - 5;
             dM[o] = dM[o + 1] = dM[o + 2] = 0;
-            dR[o] = dR[o + 1] = dR[o + 2] = Math.round(170 + grain * 40);
+            dR[o] = dR[o + 1] = dR[o + 2] = clamp(Math.round(108 + f2 * 52), 84, 178);
           }
         } else {
-          /* metallic_leak: Non-physical semi-metallic grey values (0.15 - 0.85) painted across steel/paint */
-          var patch = Math.sin(u * 10.0) * Math.cos(v * 9.0) * 0.5 + 0.5;
-          var leakZone = patch > 0.34 && patch < 0.78;
-          if (leakZone) {
-            /* Non-physical metallic leak in 0.1..0.9 */
-            var mGrey = clamp(Math.round(58 + patch * 150 + grain * 20), 38, 218);
+          /* metallic_leak: Woven architectural carbon-titanium composite with erroneous semi-metallic mask transition (0.15 - 0.85) */
+          var weaveCell = ((Math.floor(x / 6) + Math.floor(y / 6)) & 1) === 0;
+          var weaveFiber = weaveCell ? Math.sin((x % 6) * 0.52) : Math.sin((y % 6) * 0.52);
+          var diag = u * 0.65 + v * 0.35 + (f1 - 0.5) * 0.28;
+          if (diag > 0.36 && diag < 0.66) {
+            /* Non-physical feathered metallic mask gradient (0.15..0.85) */
+            var tGrad = (diag - 0.36) / 0.30;
+            var mGrey = clamp(Math.round(44 + tGrad * 170 + (f2 - 0.5) * 20), 34, 224);
             dM[o] = dM[o + 1] = dM[o + 2] = mGrey;
-            dA[o] = clamp(Math.round(135 + wave * 50), 110, 210);
-            dA[o + 1] = clamp(Math.round(145 + wave * 42), 118, 205);
-            dA[o + 2] = clamp(Math.round(162 + wave * 36), 130, 215);
-            dR[o] = dR[o + 1] = dR[o + 2] = clamp(Math.round(92 + grain * 40), 72, 145);
-          } else if (patch >= 0.78) {
-            /* Clean metal island */
-            dM[o] = dM[o + 1] = dM[o + 2] = 252;
-            dA[o] = 198; dA[o + 1] = 194; dA[o + 2] = 188;
-            dR[o] = dR[o + 1] = dR[o + 2] = 68;
+            var cMid = clamp(Math.round(126 + weaveFiber * 24 + f2 * 22), 96, 178);
+            dA[o] = cMid; dA[o + 1] = cMid + 2; dA[o + 2] = cMid + 6;
+            dR[o] = dR[o + 1] = dR[o + 2] = clamp(Math.round(88 + f1 * 38), 64, 140);
+          } else if (diag >= 0.66) {
+            /* Clean brushed titanium conductor */
+            dM[o] = dM[o + 1] = dM[o + 2] = 255;
+            var tVal = clamp(Math.round(190 + (microBrush - 0.5) * 18), 174, 206);
+            dA[o] = tVal; dA[o + 1] = tVal - 4; dA[o + 2] = tVal - 8;
+            dR[o] = dR[o + 1] = dR[o + 2] = clamp(Math.round(68 + microBrush * 30), 52, 114);
           } else {
-            /* Painted dielectric + minor crushed spots */
-            dM[o] = dM[o + 1] = dM[o + 2] = 4;
-            var darkSpot = wave < 0.25 ? 20 : 88;
-            dA[o] = darkSpot + Math.round(grain * 12);
-            dA[o + 1] = darkSpot + Math.round(grain * 16);
-            dA[o + 2] = darkSpot + 10 + Math.round(grain * 18);
-            dR[o] = dR[o + 1] = dR[o + 2] = 165;
+            /* Matte carbon dielectric weave */
+            dM[o] = dM[o + 1] = dM[o + 2] = 0;
+            var cDark = clamp(Math.round(46 + weaveFiber * 18 + f2 * 14), 34, 78);
+            dA[o] = cDark; dA[o + 1] = cDark + 1; dA[o + 2] = cDark + 3;
+            dR[o] = dR[o + 1] = dR[o + 2] = clamp(Math.round(142 + weaveFiber * 22), 118, 186);
           }
         }
         dA[o + 3] = 255;
@@ -306,8 +325,8 @@
         presetId === "calibrated_metal"
           ? "sample_calibrated_titanium_copper"
           : presetId === "overbright_albedo"
-            ? "sample_overbright_energy_violation"
-            : "sample_metallic_leak_error",
+            ? "sample_carrara_marble_overbright"
+            : "sample_carbon_titanium_metallic_leak",
       refId:
         presetId === "calibrated_metal"
           ? "titanium"

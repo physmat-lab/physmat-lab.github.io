@@ -3,17 +3,33 @@
   "use strict";
   var SPRITE_HTML = "<svg xmlns=\"http://www.w3.org/2000/svg\" style=\"position:absolute;width:0;height:0;overflow:hidden\" aria-hidden=\"true\"><defs><symbol id=\"ic-sparkles\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />   <path d=\"M20 2v4\" />   <path d=\"M22 4h-4\" />   <circle cx=\"4\" cy=\"20\" r=\"2\" /></symbol><symbol id=\"ic-layers\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />   <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />   <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" /></symbol><symbol id=\"ic-box\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\" />   <path d=\"m3.3 7 8.7 5 8.7-5\" />   <path d=\"M12 22V12\" /></symbol><symbol id=\"ic-cpu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20v2\" />   <path d=\"M12 2v2\" />   <path d=\"M17 20v2\" />   <path d=\"M17 2v2\" />   <path d=\"M2 12h2\" />   <path d=\"M2 17h2\" />   <path d=\"M2 7h2\" />   <path d=\"M20 12h2\" />   <path d=\"M20 17h2\" />   <path d=\"M20 7h2\" />   <path d=\"M7 20v2\" />   <path d=\"M7 2v2\" />   <rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" />   <rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\" /></symbol><symbol id=\"ic-zap\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" /></symbol><symbol id=\"ic-shield-check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />   <path d=\"m9 12 2 2 4-4\" /></symbol><symbol id=\"ic-terminal\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 19h8\" />   <path d=\"m4 17 6-6-6-6\" /></symbol><symbol id=\"ic-code\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m16 18 6-6-6-6\" />   <path d=\"m8 6-6 6 6 6\" /></symbol><symbol id=\"ic-arrow-right\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\" />   <path d=\"m12 5 7 7-7 7\" /></symbol><symbol id=\"ic-arrow-up-right\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\" />   <path d=\"M7 17 17 7\" /></symbol><symbol id=\"ic-download\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V3\" />   <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />   <path d=\"m7 10 5 5 5-5\" /></symbol><symbol id=\"ic-upload\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12\" />   <path d=\"m17 8-5-5-5 5\" />   <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /></symbol><symbol id=\"ic-sun\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\" />   <path d=\"M12 2v2\" />   <path d=\"M12 20v2\" />   <path d=\"m4.93 4.93 1.41 1.41\" />   <path d=\"m17.66 17.66 1.41 1.41\" />   <path d=\"M2 12h2\" />   <path d=\"M20 12h2\" />   <path d=\"m6.34 17.66-1.41 1.41\" />   <path d=\"m19.07 4.93-1.41 1.41\" /></symbol><symbol id=\"ic-moon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" /></symbol><symbol id=\"ic-globe\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\" />   <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" />   <path d=\"M2 12h20\" /></symbol><symbol id=\"ic-command\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3\" /></symbol><symbol id=\"ic-check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\" /></symbol><symbol id=\"ic-x\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18\" />   <path d=\"m6 6 12 12\" /></symbol><symbol id=\"ic-sliders-horizontal\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 5H3\" />   <path d=\"M12 19H3\" />   <path d=\"M14 3v4\" />   <path d=\"M16 17v4\" />   <path d=\"M21 12h-9\" />   <path d=\"M21 19h-5\" />   <path d=\"M21 5h-7\" />   <path d=\"M8 10v4\" />   <path d=\"M8 12H3\" /></symbol><symbol id=\"ic-play\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" /></symbol><symbol id=\"ic-pause\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" />   <rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" /></symbol><symbol id=\"ic-maximize-2\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 3h6v6\" />   <path d=\"m21 3-7 7\" />   <path d=\"m3 21 7-7\" />   <path d=\"M9 21H3v-6\" /></symbol><symbol id=\"ic-lock\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />   <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" /></symbol><symbol id=\"ic-key-round\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" />   <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /></symbol><symbol id=\"ic-activity\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" /></symbol><symbol id=\"ic-gauge\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 14 4-4\" />   <path d=\"M3.34 19a10 10 0 1 1 17.32 0\" /></symbol><symbol id=\"ic-eye\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" />   <circle cx=\"12\" cy=\"12\" r=\"3\" /></symbol><symbol id=\"ic-wand-sparkles\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\" />   <path d=\"m14 7 3 3\" />   <path d=\"M5 6v4\" />   <path d=\"M19 14v4\" />   <path d=\"M10 2v2\" />   <path d=\"M7 8H3\" />   <path d=\"M21 16h-4\" />   <path d=\"M11 3H9\" /></symbol><symbol id=\"ic-wallet\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" />   <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" /></symbol><symbol id=\"ic-credit-card\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" />   <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" />   <path d=\"M6 14h2\" /></symbol><symbol id=\"ic-search\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m21 21-4.34-4.34\" />   <circle cx=\"11\" cy=\"11\" r=\"8\" /></symbol><symbol id=\"ic-orbit\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.341 6.484A10 10 0 0 1 10.266 21.85\" />   <path d=\"M3.659 17.516A10 10 0 0 1 13.74 2.152\" />   <circle cx=\"12\" cy=\"12\" r=\"3\" />   <circle cx=\"19\" cy=\"5\" r=\"2\" />   <circle cx=\"5\" cy=\"19\" r=\"2\" /></symbol><symbol id=\"ic-gem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\" />   <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\" />   <path d=\"M2 9h20\" /></symbol><symbol id=\"ic-compass\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\" />   <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" /></symbol><symbol id=\"ic-circle-check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\" />   <path d=\"m16 9-5.5 5.5L8 12\" /></symbol><symbol id=\"brand-unrealengine\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\"><path d=\"M12 0a12 12 0 1012 12A12 12 0 0012 0zm0 23.52A11.52 11.52 0 1123.52 12 11.52 11.52 0 0112 23.52zm7.13-9.791c-.206.997-1.126 3.557-4.06 4.942l-1.179-1.325-1.988 2a7.338 7.338 0 01-5.804-2.978 2.859 2.859 0 00.65.123c.326.006.678-.114.678-.66v-5.394a.89.89 0 00-1.116-.89c-.92.212-1.656 2.509-1.656 2.509a7.304 7.304 0 012.528-5.597 7.408 7.408 0 013.73-1.721c-1.006.573-1.57 1.507-1.57 2.29 0 1.262.76 1.109.984.923v7.28a1.157 1.157 0 00.148.256 1.075 1.075 0 00.88.445c.76 0 1.747-.868 1.747-.868V9.172c0-.6-.452-1.324-.905-1.572 0 0 .838-.149 1.484.346a5.537 5.537 0 01.387-.425c1.508-1.48 2.929-1.902 4.112-2.112 0 0-2.151 1.69-2.151 3.96 0 1.687.043 5.801.043 5.801.799.771 1.986-.342 3.059-1.441Z\"/></symbol><symbol id=\"brand-unity\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\"><path d=\"m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z\"/></symbol><symbol id=\"brand-blender\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\"><path d=\"M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626\"/></symbol><symbol id=\"brand-github\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\"><path d=\"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12\"/></symbol><symbol id=\"brand-nvidia\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\"><path d=\"M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6.016 6.016 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936z\"/></symbol><symbol id=\"brand-cloudflare\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"none\"><path d=\"M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727\"/></symbol></defs></svg>";
   var EXTRA_SPRITE = "<symbol id=\"ic-clock\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\" /><polyline points=\"12 6 12 12 16 14\" /></symbol><symbol id=\"ic-menu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\" /><line x1=\"4\" x2=\"20\" y1=\"6\" y2=\"6\" /><line x1=\"4\" x2=\"20\" y1=\"18\" y2=\"18\" /></symbol><symbol id=\"ic-copy\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" /></symbol><symbol id=\"ic-refresh-cw\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /><path d=\"M21 3v5h-5\" /><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /><path d=\"M8 16H3v5\" /></symbol><symbol id=\"ic-alert-triangle\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" /></symbol><symbol id=\"ic-building\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\" /><path d=\"M9 22v-4h6v4\" /><path d=\"M8 6h.01\" /><path d=\"M16 6h.01\" /><path d=\"M12 6h.01\" /><path d=\"M12 10h.01\" /><path d=\"M12 14h.01\" /><path d=\"M16 10h.01\" /><path d=\"M16 14h.01\" /><path d=\"M8 10h.01\" /><path d=\"M8 14h.01\" /></symbol><symbol id=\"ic-file-check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /><path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /><path d=\"m9 15 2 2 4-4\" /></symbol>";
-  var BRAND_SVG = "<svg viewBox='0 0 28 28' width='20' height='20' fill='none' aria-hidden='true'><path d='M14 2L25.5 14L14 26L2.5 14L14 2Z' stroke='currentColor' stroke-width='1.7'/><path d='M14 8L20 14L14 20L8 14L14 8Z' stroke='currentColor' stroke-width='1.2' opacity='0.55'/><circle cx='14' cy='14' r='2' fill='currentColor'/></svg>";
+  var BASE = (document.documentElement.getAttribute("data-base") || (document.body && document.body.getAttribute("data-base")) || "");
+  function p(rel) {
+    if (!rel || rel.indexOf("http://") === 0 || rel.indexOf("https://") === 0 || rel.indexOf("mailto:") === 0 || rel.indexOf("#") === 0) return rel;
+    return BASE + rel;
+  }
+  var BRAND_SVG = "<span class='nav-brand-mark' aria-hidden='true'><svg viewBox='0 0 20 20' width='14' height='14' fill='none'><path d='M10 2.5L17 15.5H3L10 2.5Z' stroke='currentColor' stroke-width='1.6' stroke-linejoin='round'/><path d='M10 7.2L13.6 13.8H6.4L10 7.2Z' fill='currentColor' fill-opacity='0.28'/></svg></span>";
   function ic(name, cls) { return "<svg class='ic " + (cls || "") + "' aria-hidden='true'><use href='#ic-" + name + "'/></svg>"; }
   function bi(zh, en) { return "<span class='t-zh'>" + zh + "</span><span class='t-en'>" + en + "</span>"; }
   var NAV = [
-    { id: "home", href: "index.html", zh: "核心王牌", en: "Flagships" },
+    { id: "home", href: "index.html", zh: "旗舰方案", en: "Flagships" },
     { id: "exactsynth", href: "exactsynth.html", zh: "ExactSynth EDA", en: "ExactSynth EDA" },
-    { id: "calibrator", href: "calibrator.html", zh: "PBR 体检器", en: "PBR Calibrator" },
-    { id: "agent", href: "agent.html", zh: "QED 实盘", en: "QED Live" },
-    { id: "benchmarks", href: "benchmarks.html", zh: "天梯对比", en: "Benchmarks" },
-    { id: "pricing", href: "pricing.html", zh: "商业方案", en: "Pricing" },
-    { id: "blog", href: "blog.html", zh: "工程博客", en: "Blog" }
+    { id: "agent", href: "agent.html", zh: "QED 实时", en: "QED Live" },
+    { id: "benchmarks", href: "benchmarks.html", zh: "实测榜单", en: "Benchmarks" },
+    { id: "pricing", href: "pricing.html", zh: "商业定价", en: "Pricing" },
+    { id: "blog", href: "blog.html", zh: "工程专栏", en: "Blog" }
+  ];
+  var PRODUCTS_MENU = [
+    { href: "exactsynth.html", zh: "ExactSynth 芯片 EDA", en: "ExactSynth Silicon EDA", dZh: "369 KB 离线重综合与 7nm 降漏电 -55%", dEn: "369 KB air-gapped resynth & 7nm ECO" },
+    { href: "calibrator.html", zh: "免费 PBR 体检器", en: "Free PBR Calibrator", dZh: "本地检查 >240 过曝与半金属漏电", dEn: "Local browser PBR energy audit" },
+    { href: "studio.html", zh: "3D 光学工坊", en: "3D Optical Studio", dZh: "零上传提取 4K 五通道 PBR+SSS", dEn: "Zero-upload 4K 5-channel PBR+SSS" },
+    { href: "workbench.html", zh: "四合一 WASM 工具台", en: "4-in-1 WASM Workbench", dZh: "安全 / Greeks / ACES / 物理守恒审计", dEn: "Security, Greeks, ACES & Physics" },
+    { href: "pdf-ada.html", zh: "ADA PDF/UA 60秒修复", en: "ADA PDF/UA 60s Fix", dZh: "ISO 14289-1 本地预检与 veraPDF 验真", dEn: "Local audit & veraPDF 1.30.4 repair" },
+    { href: "ada-audit-2027.html", zh: "2027 ADA 合规榜", en: "2027 ADA Audit Board", dZh: "15 份 .gov/.edu 官方 PDF 合规天梯", dEn: "15 US .gov/.edu PDF/UA benchmark" },
+    { href: "mcp.html", zh: "17 路 MCP 工具中心", en: "17-Tool MCP Hub", dZh: "远程 AI 编程护栏与报错压缩", dEn: "Zero-login Streamable HTTP MCP" },
+    { href: "tools.html", zh: "12 核 WASM 实验室", en: "12-Kernel WASM Labs", dZh: "零导入开源 WebAssembly 算法核", dEn: "MIT zero-import WASM32 kernels" },
+    { href: "solutions/index.html", zh: "20 篇工程方案矩阵", en: "20 Solutions Matrix", dZh: "跨引擎实测拆解与接入代码指南", dEn: "Verified cross-engine teardowns" },
+    { href: "docs.html", zh: "OpenAPI 3.1 文档", en: "OpenAPI 3.1 Docs", dZh: "交互式接口调试与 x402 规范", dEn: "Interactive API & x402 specs" }
   ];
   var MOBILE_EXTRA_NAV = [
     { id: "exactsynth", href: "exactsynth.html", zh: "ExactSynth 芯片 EDA", en: "ExactSynth Silicon EDA" },
@@ -274,7 +290,7 @@
     if (!document.querySelector('link[href*="wish_design_compiled.css"]')) {
       var lk = document.createElement("link");
       lk.rel = "stylesheet";
-      lk.href = "assets/wish_design_compiled.css";
+      lk.href = p("assets/wish_design_compiled.css");
       document.head.appendChild(lk);
     }
     var sp = document.createElement("div");
@@ -283,25 +299,57 @@
     var pid = document.body.getAttribute("data-page") || "home";
     var nh = document.getElementById("os-nav-slot");
     if (nh) {
-      var links = NAV.map(function (it) { return "<a class='nav-link" + (it.id === pid ? " is-active" : "") + "' href='" + it.href + "'>" + bi(it.zh, it.en) + "</a>"; }).join("");
-      var mLinks = NAV.concat(MOBILE_EXTRA_NAV).map(function (it) { return "<a class='" + (it.id === pid ? "is-active" : "") + "' href='" + it.href + "'>" + bi(it.zh, it.en) + "</a>"; }).join("");
+      var links = NAV.map(function (it) { return "<a class='nav-link" + (it.id === pid ? " is-active" : "") + "' href='" + p(it.href) + "'>" + bi(it.zh, it.en) + "</a>"; }).join("");
+      var prodItems = PRODUCTS_MENU.map(function (it) {
+        return "<a class='nav-dd-item' href='" + p(it.href) + "'><span class='nav-dd-title'>" + bi(it.zh, it.en) + "</span><span class='nav-dd-desc'>" + bi(it.dZh, it.dEn) + "</span></a>";
+      }).join("");
+      var mLinks = NAV.concat(MOBILE_EXTRA_NAV).map(function (it) { return "<a class='" + (it.id === pid ? "is-active" : "") + "' href='" + p(it.href) + "'>" + bi(it.zh, it.en) + "</a>"; }).join("");
       var isIv = document.documentElement.getAttribute("data-theme") === "ivory";
+      var ctaPrice = isEn() ? "$199 Studio Pack" : "获取 $199 套件";
+      if (window.WishCommerceOS && window.WishCommerceOS.state && window.WishCommerceOS.state.currency === "CNY") {
+        ctaPrice = isEn() ? "¥999 Studio Pack" : "获取 ¥999 套件";
+      }
       nh.innerHTML =
+        "<style>" +
+        ".nav-bar{background:transparent!important;border-bottom:none!important;padding:12px 16px 0!important;height:auto!important;backdrop-filter:none!important}" +
+        ".nav-inner{max-width:1152px!important;height:56px!important;border:1px solid var(--hairline)!important;border-radius:12px!important;background:var(--nav-glass)!important;backdrop-filter:blur(20px)!important;padding:0 14px!important}" +
+        ".nav-brand-mark{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--hairline-strong);background:var(--bg-deep);color:var(--ink)}" +
+        ".nav-dd-wrap{position:relative;display:inline-flex;align-items:center}" +
+        ".nav-dd-panel{display:none;position:absolute;top:calc(100% + 12px);left:0;width:460px;max-width:calc(100vw - 32px);padding:8px;border-radius:16px;border:1px solid var(--hairline-strong);background:var(--surface);box-shadow:0 24px 64px rgba(0,0,0,.55);grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;z-index:80}" +
+        ".nav-dd-wrap.is-open .nav-dd-panel{display:grid}" +
+        ".nav-dd-item{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;text-decoration:none;transition:background 140ms ease}" +
+        ".nav-dd-item:hover{background:var(--surface-2)}" +
+        ".nav-dd-title{font-size:13px;font-weight:560;color:var(--ink)}" +
+        ".nav-dd-desc{font-size:11.5px;line-height:1.35;color:var(--muted)}" +
+        "</style>" +
         "<header class='nav-bar'><div class='nav-inner'>" +
-        "<a class='nav-brand' href='index.html'>" + BRAND_SVG + "<span>PhysMat Lab</span></a>" +
-        "<nav class='nav-links' aria-label='Primary Navigation'>" + links + "</nav>" +
+        "<a class='nav-brand' href='" + p("index.html") + "'>" + BRAND_SVG + "<span>PhysMat Lab</span></a>" +
+        "<nav class='nav-links' aria-label='Primary Navigation'>" + links +
+        "<div class='nav-dd-wrap' id='os-prod-dd'><button type='button' class='nav-link' id='os-prod-btn' aria-expanded='false' style='background:transparent;border:none;cursor:pointer'>" + bi("产品矩阵 ▾", "Products ▾") + "</button><div class='nav-dd-panel' role='menu'>" + prodItems + "</div></div>" +
+        "</nav>" +
         "<div class='nav-actions'>" +
-        "<button type='button' id='os-cmdk-btn' class='cmdk-trigger hide-xs' title='Command Palette (Ctrl+K)' aria-label='Open Command Palette'><span>" + bi("指令", "Search") + "</span><span class='cmdk-kbd'>⌘K</span></button>" +
+        "<button type='button' id='os-cmdk-btn' class='cmdk-trigger hide-xs' title='Command Palette (Ctrl+K)' aria-label='Open Command Palette'><span>" + bi("搜索", "Search") + "</span><span class='cmdk-kbd'>⌘K</span></button>" +
         "<button type='button' id='os-theme-btn' class='icon-btn' title='明暗主题' aria-label='Toggle Theme'>" + ic(isIv ? "moon" : "sun", "ic-sm") + "</button>" +
-        "<button type='button' id='os-lang-btn' class='icon-btn hide-xs' title='Switch EN / 中文' aria-label='Switch Language'>" + ic("globe", "ic-sm") + "<span id='os-lang-lbl'>" + (isEn() ? "EN" : "中") + "</span></button>" +
-        "<a class='btn btn-primary btn-sm' href='pricing.html#sec-flagship'>" + bi("立即获取", "Get Pack") + "</a>" +
+        "<button type='button' id='os-lang-btn' class='icon-btn hide-xs' title='Switch EN / 中文' aria-label='Switch Language'><span id='os-lang-lbl' style='font-family:var(--font-mono);font-size:11px;font-weight:600'>" + (isEn() ? "中文" : "EN") + "</span></button>" +
+        "<a class='btn btn-primary btn-sm' id='os-nav-cta' href='" + p("pricing.html#sec-flagship") + "' style='white-space:nowrap'>" + ctaPrice + "</a>" +
         "<button type='button' id='os-mob-btn' class='icon-btn nav-mobile-btn' aria-label='Menu'>" + ic("menu", "ic-sm") + "</button>" +
         "</div></div></header>" +
         "<nav id='os-mob-panel' class='nav-mobile-panel' aria-label='Mobile Navigation'>" + mLinks +
         "<div style='display:flex;gap:8px;padding-top:10px;margin-top:6px;border-top:1px solid var(--hairline)'>" +
         "<button type='button' id='os-mob-lang-btn' class='btn btn-secondary btn-sm' style='flex:1'>" + ic("globe", "ic-sm") + "<span>" + bi("切换 English", "切换中文") + "</span></button>" +
-        "<button type='button' id='os-mob-cmdk-btn' class='btn btn-secondary btn-sm' style='flex:1'>" + ic("search", "ic-sm") + "<span>" + bi("快捷指令 ⌘K", "Command ⌘K") + "</span></button>" +
+        "<button type='button' id='os-mob-cmdk-btn' class='btn btn-secondary btn-sm' style='flex:1'>" + ic("search", "ic-sm") + "<span>" + bi("搜索 ⌘K", "Search ⌘K") + "</span></button>" +
         "</div></nav>";
+      var pdd = document.getElementById("os-prod-dd"), pbtn = document.getElementById("os-prod-btn");
+      if (pdd && pbtn) {
+        pbtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          var open = pdd.classList.toggle("is-open");
+          pbtn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        document.addEventListener("click", function (ev) {
+          if (!pdd.contains(ev.target)) { pdd.classList.remove("is-open"); pbtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
       var tb = document.getElementById("os-theme-btn");
       if (tb) tb.addEventListener("click", function () {
         var next = document.documentElement.getAttribute("data-theme") === "ivory" ? "obsidian" : "ivory";
@@ -314,7 +362,9 @@
         document.documentElement.setAttribute("data-lang", n);
         document.documentElement.setAttribute("lang", n === "zh" ? "zh-CN" : "en");
         localStorage.setItem("wish_lang_vnext", n);
-        var lbl = document.getElementById("os-lang-lbl"); if (lbl) lbl.textContent = n === "zh" ? "中" : "EN";
+        var lbl = document.getElementById("os-lang-lbl"); if (lbl) lbl.textContent = n === "zh" ? "EN" : "中文";
+        var ncta = document.getElementById("os-nav-cta");
+        if (ncta) ncta.textContent = n === "zh" ? "获取 ¥999 套件" : "$199 Studio Pack";
         if (window.WishCommerceOS && !localStorage.getItem("wish_currency_manual")) {
           window.WishCommerceOS.setCurrency(n === "zh" ? "CNY" : "USD");
         }
@@ -337,31 +387,33 @@
       ft.innerHTML =
         "<footer class='site-footer'><div class='container'><div class='footer-grid'>" +
         "<div><div class='nav-brand'>" + BRAND_SVG + "<span>PhysMat Lab</span></div>" +
-        "<p style='margin:12px 0 14px;font-size:.84rem;color:var(--muted);max-width:300px'>" + bi("0 KB 查表 4D Analytic SSS 5 引擎商业套件 × 物理守恒 4 模态传感器合成数据。Fab.com 已上线，支持全球工作室直采与企业定制。", "0 KB LUT 5-Engine 4D Analytic SSS Studio Pack × Conservation-Exact 4-Modality Physical AI Data. Live on Fab.com, Creem & Enterprise NDA.") + "</p>" +
-        "<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'><button type='button' id='os-footer-health' class='pill pill-muted' style='background:transparent;cursor:pointer'><span class='live-dot is-probing'></span> Probing api.physmatlab.com…</button><a class='pill pill-cyan' href='changelog.html'>v5.0 Live</a></div></div>" +
-        "<div class='footer-col'><h4>" + bi("核心产品与商店", "Flagships & Stores") + "</h4>" +
-        "<a href='index.html#sec-flagship'>" + bi("4D Analytic SSS 商业套件 ($199)", "4D Analytic SSS Studio Pack ($199)") + "</a>" +
-        "<a href='enterprise.html'>" + bi("企业定制 · 4 模态数据 / OEM / 私有化", "Enterprise · 4-Modality / OEM / On-Prem") + "</a>" +
-        "<a href='calibrator.html'>" + bi("免费 PBR 物理体检器 (0 上传)", "Free PBR Calibrator (Zero-Upload)") + "</a>" +
-        "<a href='pdf-ada.html'>" + bi("ADA PDF/UA-1 60秒自动合规修复", "ADA PDF/UA-1 60s Auto-Remediation") + "</a>" +
-        "<a href='ada-audit-2027.html'>" + bi("2027 ADA 合规实测榜 (15份 .gov/.edu)", "2027 ADA Audit Leaderboard (15 .gov/.edu)") + "</a>" +
-        "<a href='workbench.html'>" + bi("四合一 WASM32 工程工具台", "4-in-1 WASM32 Workbench") + "</a>" +
-        "<a href='studio.html'>" + bi("3D 光学工坊 ($19 体验 / 4K 直出)", "3D Optical Studio ($19 Entry / 4K)") + "</a>" +
-        "<a href='https://www.fab.com' target='_blank' rel='noopener noreferrer'>" + bi("Fab.com 官方商店 (已上线 ↗)", "Fab.com Marketplace (Live ↗)") + "</a>" +
-        "<a href='pricing.html'>" + bi("商业方案与 GPU 屋顶线算盘", "Pricing & GPU Roofline ROI") + "</a></div>" +
-        "<div class='footer-col'><h4>" + bi("实证、文档与对比", "Proof, Docs & Compare") + "</h4>" +
-        "<a href='benchmarks.html'>" + bi("公开天梯榜 · 物理守恒 & SSS 帧率", "Public Leaderboards (Physics & SSS)") + "</a>" +
-        "<a href='compare.html'>" + bi("深度对比矩阵 (vs UE5 SSSS / Playwright)", "Compare Matrix (vs SSSS / Playwright)") + "</a>" +
-        "<a href='blog.html'>" + bi("工程深度博客 (3 篇实测拆解)", "Engineering Blog (Deep Dives)") + "</a>" +
-        "<a href='quickstart.html'>" + bi("5 分钟上手文档与交互导览", "5-Min Quickstart & Guided Tour") + "</a>" +
-        "<a href='changelog.html'>" + bi("版本更新日志 (Changelog)", "Live Changelog & Roadmap") + "</a>" +
-        "<a href='whitepaper.html'>" + bi("1 页实测决策白皮书 (PDF)", "1-Page Executive Whitepaper") + "</a></div>" +
+        "<p style='margin:12px 0 14px;font-size:.84rem;color:var(--muted);max-width:300px'>" + bi("0 KB 查表 4D Analytic SSS 5 引擎商业套件 × 物理守恒 4 模态传感器数据 × ExactSynth 离线 EDA。支持 Creem USD、爱发电 CNY 与 Base USDC 0 秒交付。", "0 KB LUT 5-Engine 4D Analytic SSS Studio Pack × Conservation-Exact 4-Modality Physical AI Data × ExactSynth Air-Gapped EDA. Instant Creem, Afdian & Base USDC fulfillment.") + "</p>" +
+        "<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'><button type='button' id='os-footer-health' class='pill pill-muted' style='background:transparent;cursor:pointer'><span class='live-dot is-probing'></span> Probing api.physmatlab.com…</button><a class='pill pill-cyan' href='" + p("changelog.html") + "'>v6.6.0 Live</a></div></div>" +
+        "<div class='footer-col'><h4>" + bi("核心产品与工具", "Flagships & Tools") + "</h4>" +
+        "<a href='" + p("index.html#sec-flagship") + "'>" + bi("4D Analytic SSS 商业套件 ($199)", "4D Analytic SSS Studio Pack ($199)") + "</a>" +
+        "<a href='" + p("exactsynth.html") + "'>" + bi("ExactSynth 离线芯片 EDA (-55% 漏电)", "ExactSynth Air-Gapped Silicon EDA") + "</a>" +
+        "<a href='" + p("enterprise.html") + "'>" + bi("企业定制 · 4 模态数据 / OEM / 私有化", "Enterprise · 4-Modality / OEM / On-Prem") + "</a>" +
+        "<a href='" + p("calibrator.html") + "'>" + bi("免费 PBR 物理体检器 (0 上传)", "Free PBR Calibrator (Zero-Upload)") + "</a>" +
+        "<a href='" + p("pdf-ada.html") + "'>" + bi("ADA PDF/UA-1 60秒自动合规修复", "ADA PDF/UA-1 60s Auto-Remediation") + "</a>" +
+        "<a href='" + p("ada-audit-2027.html") + "'>" + bi("2027 ADA 合规实测榜 (15份 .gov/.edu)", "2027 ADA Audit Leaderboard (15 .gov/.edu)") + "</a>" +
+        "<a href='" + p("workbench.html") + "'>" + bi("四合一 WASM32 工程工具台", "4-in-1 WASM32 Workbench") + "</a>" +
+        "<a href='" + p("studio.html") + "'>" + bi("3D 光学工坊 ($19 体验 / 4K 直出)", "3D Optical Studio ($19 Entry / 4K)") + "</a>" +
+        "<a href='" + p("pricing.html") + "'>" + bi("商业方案与 GPU 屋顶线算盘", "Pricing & GPU Roofline ROI") + "</a></div>" +
+        "<div class='footer-col'><h4>" + bi("实证、文档与专栏", "Proof, Docs & Journal") + "</h4>" +
+        "<a href='" + p("benchmarks.html") + "'>" + bi("公开天梯榜 · 物理守恒 & SSS 帧率", "Public Leaderboards (Physics & SSS)") + "</a>" +
+        "<a href='" + p("compare.html") + "'>" + bi("深度对比矩阵 (vs UE5 SSSS / Playwright)", "Compare Matrix (vs SSSS / Playwright)") + "</a>" +
+        "<a href='" + p("blog.html") + "'>" + bi("工程深度专栏 (5 篇实测长文)", "Engineering Journal (Deep Dives)") + "</a>" +
+        "<a href='" + p("solutions/index.html") + "'>" + bi("20 篇跨引擎工程方案矩阵", "20 Engineering Solutions Guides") + "</a>" +
+        "<a href='" + p("quickstart.html") + "'>" + bi("5 分钟上手文档与交互导览", "5-Min Quickstart & Guided Tour") + "</a>" +
+        "<a href='" + p("changelog.html") + "'>" + bi("版本更新日志 (Changelog)", "Live Changelog & Roadmap") + "</a>" +
+        "<a href='" + p("whitepaper.html") + "'>" + bi("1 页实测决策白皮书 (PDF)", "1-Page Executive Whitepaper") + "</a></div>" +
         "<div class='footer-col'><h4>" + bi("DevTools 子品牌与生态", "DevTools & Ecosystem") + "</h4>" +
-        "<a href='mcp.html'>" + bi("RatchetGuard MCP 护栏 (DevTools)", "RatchetGuard MCP Hub (DevTools)") + "</a>" +
-        "<a href='tools.html'>" + bi("开源 WASM32 实验室 (0 上传)", "Open-Core WASM32 Labs (MIT)") + "</a>" +
-        "<a href='quickstart.html#sec-affiliate'>" + bi("35%–40% 创作者联盟分销计划", "35%–40% Creator Affiliate Program") + "</a>" +
+        "<a href='" + p("mcp.html") + "'>" + bi("RatchetGuard 17-Tool MCP 护栏", "RatchetGuard 17-Tool MCP Hub") + "</a>" +
+        "<a href='" + p("tools.html") + "'>" + bi("12 核开源 WASM32 实验室 (MIT)", "12-Kernel Open-Core WASM32 Labs") + "</a>" +
+        "<a href='" + p("agent.html") + "'>" + bi("QED 实时风控与 14 路 x402", "QED Live Shield & 14 x402 Routes") + "</a>" +
+        "<a href='" + p("quickstart.html#sec-affiliate") + "'>" + bi("35%–40% 创作者联盟分销计划", "35%–40% Creator Affiliate Program") + "</a>" +
         "<a href='https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0' target='_blank' rel='noopener noreferrer'>" + bi("50K 四模态免费标定集 (GitHub)", "50K 4-Modality Dataset (Free)") + "</a>" +
-        "<a href='https://github.com/physmat-lab' target='_blank' rel='noopener noreferrer'>" + bi("GitHub 社区与开源组织 ↗", "GitHub Org & Discussions ↗") + "</a>" +
+        "<a href='https://github.com/physmat-lab' target='_blank' rel='noopener noreferrer'>" + bi("GitHub 开源组织 (18 仓) ↗", "GitHub Org (18 Repos) ↗") + "</a>" +
         "<button type='button' data-open-crm-desk='footer' class='btn btn-secondary btn-sm' style='margin-top:6px;width:fit-content'>" + bi("直连工程师 / 工单与退款台", "Ask Engineer / Ticket Desk") + "</button>" +
         "<a href='mailto:licensing@physmatlab.com'>licensing@physmatlab.com</a></div>" +
         "</div>" +
@@ -373,14 +425,14 @@
         "<div class='trust-legal-bar'>" +
         "<span>© " + new Date().getFullYear() + " PhysMat Lab · " + bi("100% 商用免版税 EULA · 14 天全通道无忧退款 · 零上传隐私保护", "Royalty-Free Commercial EULA · 14-Day Refund (Card / CNY / Base USDC) · Zero-Upload Privacy") + "</span>" +
         "<div class='trust-legal-links'>" +
-        "<a href='portal.html'>" + bi("订单门户", "Order Portal") + "</a>" +
-        "<a href='verify.html'>" + bi("防伪验真", "Verify License") + "</a>" +
-        "<a href='terms.html'>" + bi("服务与退款条款", "Terms &amp; Refund") + "</a>" +
-        "<a href='privacy.html'>" + bi("隐私政策", "Privacy") + "</a>" +
-        "<a href='eula.html'>" + bi("商业授权 EULA", "EULA") + "</a>" +
-        "<a href='status.html'>" + bi("实时状态 SLO", "Live Status") + "</a>" +
-        "<a href='docs.html'>" + bi("Scalar API 文档", "API Docs") + "</a>" +
-        "<a href='llms.txt'>" + bi("llms.txt", "llms.txt") + "</a>" +
+        "<a href='" + p("portal.html") + "'>" + bi("订单门户", "Order Portal") + "</a>" +
+        "<a href='" + p("verify.html") + "'>" + bi("防伪验真", "Verify License") + "</a>" +
+        "<a href='" + p("terms.html") + "'>" + bi("服务与退款条款", "Terms &amp; Refund") + "</a>" +
+        "<a href='" + p("privacy.html") + "'>" + bi("隐私政策", "Privacy") + "</a>" +
+        "<a href='" + p("eula.html") + "'>" + bi("商业授权 EULA", "EULA") + "</a>" +
+        "<a href='" + p("status.html") + "'>" + bi("实时状态 SLO", "Live Status") + "</a>" +
+        "<a href='" + p("docs.html") + "'>" + bi("OpenAPI 文档", "API Docs") + "</a>" +
+        "<a href='" + p("llms.txt") + "'>" + bi("llms.txt", "llms.txt") + "</a>" +
         "</div></div>" +
         "</div></footer>";
       var lf = document.getElementById("os-global-lead-form");

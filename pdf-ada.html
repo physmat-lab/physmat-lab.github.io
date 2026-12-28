@@ -10,6 +10,7 @@
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="preload" href="assets/vendor/geist-mono.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <style>
     .ada-hero { display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap; margin-bottom:22px; }
     .ada-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(320px,0.95fr); gap:18px; align-items:start; }
@@ -52,7 +53,6 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"WebApplication","name":"PhysMat ADA Title II & PDF/UA-1 60-Second Automated Remediator","applicationCategory":"BusinessApplication","operatingSystem":"Any (Web Browser Zero-Upload Audit + Cloud veraPDF 1.30.4 Remediation)","url":"https://physmatlab.com/pdf-ada.html","image":"https://physmatlab.com/assets/og/og_index.png","description":"Zero-upload browser PDF/UA-1 & ADA Title II (WCAG 2.1 AA) compliance audit powered by a 3.4 KB WASM32 kernel, plus 60-second automated cloud remediation with official veraPDF certification at half the manual agency price.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"19","highPrice":"1500","offerCount":"4"}}]}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
-  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
 <body data-page="pdf-ada">
@@ -176,7 +176,7 @@
             <span class="t-zh">已付款？输入订单凭证码，立刻整本全自动云端修复</span>
           </div>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-            <input type="text" id="ada-voucher-inp" class="inp" style="flex:1;min-width:190px;padding:9px 12px;border-radius:8px;border:1px solid var(--hairline-hi);background:var(--bg);color:var(--fg);font-family:var(--font-mono);font-size:.82rem" placeholder="Voucher / Order Code (e.g. CRD-... or LIC-...)"/>
+            <input type="text" id="ada-voucher-inp" class="inp" style="flex:1;min-width:190px;padding:9px 12px;border-radius:8px;border:1px solid var(--hairline-hi);background:var(--bg);color:var(--ink);font-family:var(--font-mono);font-size:.82rem" placeholder="Voucher / Order Code (e.g. CRD-... or LIC-...)"/>
             <button type="button" class="btn btn-primary" id="ada-full-btn">
               <span class="t-en">Run Full PDF Fix</span><span class="t-zh">解锁整本修复</span>
             </button>

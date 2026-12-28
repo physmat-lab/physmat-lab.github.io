@@ -11,6 +11,30 @@ Direct answers to the three architecture decisions graphics directors, perceptio
 
 直面图形渲染总监、具身智能感知负责人与 AI 工程团队在选型前最关心的三场硬仗，所有对比项均附真实硬件与物理守恒实测口径。
 
+01 · REAL-TIME GRAPHICS
+
+0 KB · 55.9 FPS
+
+4D Analytic SSS vs UE5 SSSS & Random-Walk
+
+4D 解析 SSS vs UE5 官方 SSSS 与路径追踪
+
+02 · PHYSICAL AI DATA
+
+6.29M px · 0 Viol.
+
+4-Modality Conservation vs Pseudo-Color RGB
+
+四模态物理守恒数据 vs 传统伪彩 RGB
+
+03 · DEVTOOLS EDGE
+
+1–7.4 KB · <6 ms
+
+Zero-Browser WASM32 vs Headless Playwright
+
+零浏览器 WASM32 核 vs Playwright 容器
+
 COMPARISON 01 · REAL-TIME GRAPHICS & PATH TRACING
 
 How does PhysMat 0 KB 4D Analytic SSS compare to UE5 Official SSSS and Random-Walk?
@@ -89,7 +113,7 @@ N/A
 
 $0 Free Trial · 1K Local Browser Studio
 
-0 元免费试一下 · 1K 本地工坊
+本地零上传免费验真 · 1K 本地工坊
 
 Buy 5-Engine Pack ($199 · Instant ZIP)
 
@@ -145,7 +169,7 @@ Cloud API / IP Leakage Risk
 
 $0 Free Trial · 50K Parquet (CC-BY-NC) ↗
 
-0 元免费试一下 · 50K 非商用样本 ↗
+本地零上传免费验真 · 50K 非商用样本 ↗
 
 Request 72h Hybrid Data PoC ($2,500+)
 

@@ -1,86 +1,74 @@
 <!doctype html>
-<html lang="en" data-theme="obsidian">
+<html lang="en" data-lang="en" data-theme="obsidian">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Interactive API &amp; x402 Reference (Scalar) — PhysMat Lab</title>
-  <meta name="description" content="Official Stripe-grade interactive OpenAPI 3.1 playground powered by Scalar for PhysMat Lab Global Edge API (api.physmatlab.com), QED Sovereign Alpha x402 Gateway, and Fast Intel Dual-Rail WASM32 Edge Hub."/>
-  <meta name="theme-color" content="#050609"/>
+  <title>Interactive API &amp; x402 Reference (OpenAPI 3.1) — PhysMat Lab</title>
+  <meta name="description" content="Official interactive OpenAPI 3.1 playground for PhysMat Lab Global Edge API (api.physmatlab.com), QED Sovereign Alpha x402 Gateway, and Fast Intel Dual-Rail WASM32 Edge Hub."/>
+  <meta name="theme-color" content="#0E0E0E"/>
   <link rel="canonical" href="https://physmatlab.com/docs.html"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
-  <script defer src="assets/vendor/lucide.min.js"></script>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
   <style>
-    body { margin: 0; background: #050609; color: #f4f5f8; font-family: var(--font-sans); }
-    .top-bar {
-      position: sticky; top: 0; z-index: 999;
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+    .docs-subbar {
+      max-width: 1152px; margin: 84px auto 0; padding: 14px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 10px 22px; background: rgba(5, 6, 9, 0.88);
-      border-bottom: 1px solid rgba(255,255,255,0.085);
-      backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface);
     }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.92rem; color: #f4f5f8; text-decoration: none; letter-spacing: -0.02em; }
-    .brand-dot { width: 7px; height: 7px; border-radius: 999px; background: #34d399; box-shadow: 0 0 10px rgba(52,211,153,0.7); }
-    .badge { font-size: 0.7rem; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(94,234,212,0.35); background: rgba(94,234,212,0.08); color: #5eead4; font-family: var(--font-mono); }
-    .controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .seg-docs { display: inline-flex; gap: 4px; padding: 3px; border-radius: 9px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); }
+    .seg-docs { display: inline-flex; gap: 4px; padding: 3px; border-radius: 9px; background: var(--bg-deep); border: 1px solid var(--hairline); }
     .tab-btn {
-      cursor: pointer; border: 0; background: transparent; color: #9ca3af;
-      padding: 5px 11px; border-radius: 6px; font-size: 0.74rem; font-weight: 550; font-family: var(--font-mono);
+      cursor: pointer; border: 0; background: transparent; color: var(--muted);
+      padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 560; font-family: var(--font-mono);
       transition: background 150ms, color 150ms;
     }
-    .tab-btn:hover { color: #f4f5f8; }
-    .tab-btn.is-active { background: #171b27; color: #5eead4; box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset; }
-    .nav-link { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; color: #b8bcc8; text-decoration: none; padding: 5px 9px; border-radius: 7px; border: 1px solid transparent; transition: background 150ms, color 150ms, border-color 150ms; }
-    .nav-link:hover { color: #f4f5f8; background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.10); }
-    .nav-link-hi { color: #5eead4; border-color: rgba(94,234,212,0.3); background: rgba(94,234,212,0.07); }
-    #scalar-mount { min-height: calc(100vh - 56px); }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.is-active { background: var(--accent); color: var(--on-accent); }
+    #scalar-mount { min-height: calc(100vh - 180px); max-width: 1280px; margin: 16px auto 40px; padding: 0 16px; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-    svg.lucide { width: 14px; height: 14px; }
   </style>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
-  <meta property="og:title" content="Interactive API &amp; x402 Reference (Scalar) — PhysMat Lab"/>
-  <meta property="og:description" content="Official Stripe-grade interactive OpenAPI 3.1 playground powered by Scalar for PhysMat Lab Global Edge API (api.physmatlab.com), QED Sovereign Alpha x402 Gateway, and Fast Intel Dual-Rail WASM32 Edge Hub."/>
+  <meta property="og:title" content="Interactive API &amp; x402 Reference (OpenAPI 3.1) — PhysMat Lab"/>
+  <meta property="og:description" content="Official interactive OpenAPI 3.1 playground for PhysMat Lab Global Edge API (api.physmatlab.com), QED Sovereign Alpha x402 Gateway, and Fast Intel Dual-Rail WASM32 Edge Hub."/>
   <meta property="og:url" content="https://physmatlab.com/docs.html"/>
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Interactive API &amp; x402 Reference (Scalar) — PhysMat Lab"/>
-  <meta name="twitter:description" content="Official Stripe-grade interactive OpenAPI 3.1 playground powered by Scalar for PhysMat Lab Global Edge API (api.physmatlab.com), QED Sovereign Alpha x402 Gateway, and Fast Intel Dual-Rail WASM32 Edge Hub."/>
+  <meta name="twitter:title" content="Interactive API &amp; x402 Reference (OpenAPI 3.1) — PhysMat Lab"/>
+  <meta name="twitter:description" content="Official interactive OpenAPI 3.1 playground for PhysMat Lab Global Edge API (api.physmatlab.com), QED Sovereign Alpha x402 Gateway, and Fast Intel Dual-Rail WASM32 Edge Hub."/>
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Interactive API & x402 Reference (Scalar) — PhysMat Lab","description":"Official Stripe-grade interactive OpenAPI 3.1 playground powered by Scalar for PhysMat Lab Global Edge API (api.physmatlab.com), QED Sovereign Alpha x402 Gateway, and Fast Intel Dual-Rail WASM32 Edge Hub.","url":"https://physmatlab.com/docs.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Interactive API & x402 Reference (OpenAPI 3.1) — PhysMat Lab","description":"Official interactive OpenAPI 3.1 playground for PhysMat Lab Global Edge API (api.physmatlab.com), QED Sovereign Alpha x402 Gateway, and Fast Intel Dual-Rail WASM32 Edge Hub.","url":"https://physmatlab.com/docs.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
-  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
-<body>
-  <header class="top-bar">
-    <a class="brand" href="index.html">
-      <span class="brand-dot"></span>
-      <span>PhysMat Lab</span>
-      <span class="badge">OPENAPI 3.1 · SCALAR PLAYGROUND</span>
-    </a>
-    <div class="controls">
-      <div class="seg-docs">
-        <button type="button" class="tab-btn is-active" data-spec="main">Main API &amp; MCP</button>
-        <button type="button" class="tab-btn" data-spec="qed">QED x402 Quant</button>
-        <button type="button" class="tab-btn" data-spec="edge2">Fast Intel WASM Edge</button>
-      </div>
-      <a class="nav-link nav-link-hi" href="https://api.physmatlab.com/qed/" target="_blank" rel="noopener noreferrer"><i data-lucide="activity"></i><span>QED Terminal</span></a>
-      <a class="nav-link" href="agent.html">Agent x402</a>
-      <a class="nav-link" href="tools.html">WASM Labs</a>
-      <a class="nav-link" href="mcp.html">MCP Hub</a>
-      <a class="nav-link" href="pricing.html">Pricing</a>
+<body data-page="docs">
+  <div id="os-nav-slot"></div>
+
+  <div class="docs-subbar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="pill pill-cyan">OPENAPI 3.1 · 17 MCP · 14 X402</span>
+      <span style="font-size:.82rem;color:var(--muted)"><span class="t-en">Switch live Edge specs below</span><span class="t-zh">切换实时边缘 OpenAPI 3.1 规范</span></span>
     </div>
-  </header>
+    <div class="seg-docs">
+      <button type="button" class="tab-btn is-active" data-spec="main">Main API &amp; 17 MCP</button>
+      <button type="button" class="tab-btn" data-spec="qed">QED x402 Quant</button>
+      <button type="button" class="tab-btn" data-spec="edge2">Fast Intel WASM Edge</button>
+    </div>
+  </div>
 
   <main id="docs-main">
     <h1 class="sr-only">PhysMat Lab Interactive OpenAPI 3.1 &amp; x402 API Reference</h1>
     <div id="scalar-mount"></div>
   </main>
+  <div id="os-footer-slot"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
   <script>

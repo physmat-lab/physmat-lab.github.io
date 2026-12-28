@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>5-Minute Quickstart, Interactive Tour &amp; Creator Affiliate Program · PhysMat Lab</title>
   <meta name="description" content="Drop PhysMat 0 KB 4D Analytic SSS into UE5.9, Unity URP/HDRP, Blender 4.2+, or audit 50K Physical AI Parquet in under 5 minutes. Includes interactive guided tour, 35%-40% creator affiliate program & free .edu research licenses."/>
-  <meta name="theme-color" content="#000000"/>
+  <meta name="theme-color" content="#060709"/>
   <link rel="canonical" href="https://physmatlab.com/quickstart.html"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <link rel="stylesheet" href="assets/wish_tier1_ui.css"/>
   <script defer src="assets/vendor/hljs.min.js"></script>
   <script defer src="assets/vendor/lucide.min.js"></script>
@@ -33,7 +34,6 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_quickstart.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"5-Minute Quickstart, Interactive Tour & Creator Affiliate Program · PhysMat Lab","description":"Drop PhysMat 0 KB 4D Analytic SSS into UE5.9, Unity URP/HDRP, Blender 4.2+, or audit 50K Physical AI Parquet in under 5 minutes. Includes interactive guided tour, 35%-40% creator affiliate program & free .edu research licenses.","url":"https://physmatlab.com/quickstart.html","image":"https://physmatlab.com/assets/og/og_quickstart.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
-  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
 <body data-page="quickstart">
@@ -41,19 +41,31 @@
 
 <main class="page-pad">
   <section class="container section-tight">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:32px">
-      <div style="max-width:760px">
-        <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-compass"/></svg><span>5-MINUTE QUICKSTART · INTERACTIVE GUIDED TOUR · 35%–40% AFFILIATE</span></div>
-        <h1 class="h2"><span class="t-en">From Zero to 4K Zero-LUT SSS in 3 Steps.</span><span class="t-zh">5 分钟极速上手：全引擎接入指南与交互式导览</span></h1>
-        <p class="lead" style="margin-top:12px">
-          <span class="t-en">Zero external plugins, zero lookup textures, zero shader-graph guesswork. Pick your engine below, click through the live guided tour, or join our 35%–40% creator affiliate &amp; free <code class="mono">.edu</code> research programs.</span>
-          <span class="t-zh">零外置插件、零查表显存、三步直出 4K。下方一键切换 UE5.9 / Unity / Blender / Python 50K 守恒验真与 Cursor MCP，附交互式点击导览与 35%–40% 创作者联盟分成入口。</span>
-        </p>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-primary btn-sm" href="#sec-tour"><span class="t-en">Interactive Tour</span><span class="t-zh">交互式产品导览</span></a>
-        <a class="btn btn-secondary btn-sm" href="docs.html"><span class="t-en">Scalar OpenAPI Docs</span><span class="t-zh">Scalar API 文档</span></a>
-        <a class="btn btn-ghost btn-sm" href="changelog.html"><span class="t-en">Changelog v5.0</span><span class="t-zh">版本日志 v5.0</span></a>
+    <div class="lab-hero">
+      <img class="lab-hero-bg" src="assets/showcase/ue5_ear_face_200pct.png" alt="" aria-hidden="true" loading="eager" decoding="async"/>
+      <div class="lab-hero-scrim" aria-hidden="true"></div>
+      <div class="lab-hero-inner">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+          <div style="max-width:740px">
+            <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-compass"/></svg><span>5-MINUTE QUICKSTART · INTERACTIVE GUIDED TOUR · 35%–40% AFFILIATE</span></div>
+            <h1 class="h2" style="margin-top:14px"><span class="t-en">From Zero to 4K Zero-LUT SSS in 3 Steps.</span><span class="t-zh">5 分钟极速上手：全引擎接入指南与交互式导览</span></h1>
+            <p class="lead" style="margin-top:12px">
+              <span class="t-en">Zero external plugins, zero lookup textures, zero shader-graph guesswork. Pick your engine below, click through the live guided tour, or join our 35%–40% creator affiliate &amp; free <code class="mono">.edu</code> research programs.</span>
+              <span class="t-zh">零外置插件、零查表显存、三步直出 4K。下方一键切换 UE5.9 / Unity / Blender / Python 50K 守恒验真与 Cursor MCP，附交互式点击导览与 35%–40% 创作者联盟分成入口。</span>
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary btn-sm" href="#sec-tour"><span class="t-en">Interactive Tour</span><span class="t-zh">交互式产品导览</span></a>
+            <a class="btn btn-secondary btn-sm" href="docs.html"><span class="t-en">Scalar OpenAPI Docs</span><span class="t-zh">Scalar API 文档</span></a>
+            <a class="btn btn-ghost btn-sm" href="changelog.html"><span class="t-en">Changelog v5.0</span><span class="t-zh">版本日志 v5.0</span></a>
+          </div>
+        </div>
+        <div class="lab-hero-ribbon">
+          <div class="lab-metric"><strong style="color:var(--cyan)">0.00 ms</strong><span><span class="t-en">UE5.9 4K SSSS Post-Pass</span><span class="t-zh">UE5.9 4K SSSS 后期零开销</span></span></div>
+          <div class="lab-metric"><strong>0 KB LUT</strong><span><span class="t-en">Closed-Form Analytic Kernel</span><span class="t-zh">闭式解析核 · 省 64 MB 显存</span></span></div>
+          <div class="lab-metric"><strong>5 Engines</strong><span><span class="t-en">UE5 · Unity · Blender · Vulkan · WebGL2</span><span class="t-zh">五引擎开箱即用原生代码</span></span></div>
+          <div class="lab-metric"><strong>35%–40%</strong><span><span class="t-en">Creator RevShare + Free .edu Kit</span><span class="t-zh">创作者联盟分成 + 高校免费包</span></span></div>
+        </div>
       </div>
     </div>
 
@@ -203,20 +215,20 @@ document.addEventListener("DOMContentLoaded", function () {
       cta: "benchmarks.html"
     },
     {
-      img: "assets/showcase/ue5_material_morph.png",
+      img: "assets/hero/hero_sss_optics.jpg",
       kpi: "12 CALIBRATED PRESETS · ZERO TEXTURE RE-BAKE",
-      note: "Continuously morph between Living Human Skin, Imperial Jade, Ruby Jade, Warm Beeswax & Opaque Plaster with one closed-form kernel.",
+      note: "Continuously morph between Living Human Skin, Imperial Jade, Alabaster, Warm Beeswax & Quartz with one closed-form kernel.",
       cta: "studio.html"
     },
     {
-      img: "assets/showcase/quad_thermal_valve.png",
+      img: "assets/hero/hero_physical_ai_4mod.jpg",
       kpi: "6.29M PX · 0 STOKES VIOLATIONS · 8-14 um PLANCK LWIR",
       note: "Pixel-registered Visible RGB, 256K-585K Planck thermal radiance, Beer-Lambert chemistry & Fresnel Stokes polarization.",
       cta: "enterprise.html?track=four_modality"
     },
     {
       img: "cartridges/01_optics_4d_sss/compare_cycles_monster.jpg",
-      kpi: "139 MB 5-ENGINE ZIP · FAB.COM + CREEM + BASE USDC",
+      kpi: "139 MB 5-ENGINE ZIP · CREEM + AFDIAN + BASE USDC",
       note: "Instant R2 signed ZIP download with verifiable PML certificate, commercial 0% royalty EULA & 14-day all-rail refund guarantee.",
       cta: "pricing.html#sec-flagship"
     }

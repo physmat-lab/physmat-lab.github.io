@@ -1,7 +1,7 @@
 # Pricing — 4D Analytic SSS Studio Pack, 4-Modality Data & RatchetGuard MCP · PhysMat Lab
 > Canonical URL: https://physmatlab.com/pricing.html
 > Summary: Instant Creem USD, Afdian CNY & Base USDC checkout: $19 4K Entry Pack, $199 Studio Perpetual 4D SSS (≤5 seats, 139 MB ZIP), $39/mo RatchetGuard MCP Pro, $1,500 1-week sprint & $2,500+ 4-modality Physical AI data.
-PhysMat Lab
+PhysMat
 
 Flagships
 
@@ -17,17 +17,13 @@ Blog
 
 Products
 
-Search
-
-⌘K
-
 中文
 
-$199 Studio Pack
+Buy $199
 
 ALGORITHMIC PRICING · 24H TURNAROUND · ZERO-TRUST ESCROW
 
-Algorithmic Pricing. Verified in 24 Hours.
+Algorithmic Pricing, Verified in 24 Hours
 
 Custom bottlenecks priced by a transparent formula: $199 refundable slot deposit (100% credited), 24h time-locked verification build, pay balance only after pass; standard kits ship in 0s with 14d refund.
 
@@ -37,143 +33,135 @@ CNY · Afdian
 
 USDC · Base
 
-DETERMINISTIC PRICING · 24H DELIVERY
+Lock 24h Slot ($199)
 
-Transparent Algorithmic Pricing. Time-Locked Verification Build in 24 Hours.
+PHYSMAT COMMERCE LEDGER · 9 LIVE SKUS
 
-Test 12 Live WASM Kernels
+3-RAIL LIVE
 
-Browser Proof
+0 KB Closed-Form Optics & 12 Zero-Import WASM32 Kernels
 
-Refundable $199 Slot
+01 · Slot
 
-Settlement Unlock
+$199 / ¥999 Slot · 100% Credited
 
-Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report and 48h time-locked eval build.
+02 · SLA
 
-Engineering Domain Weight
+24h SLA · 14-Day Refund
 
-w_d =
+03 · Rails
 
-1.20
+0% Broker Cut · 3-Rail 0s
 
-Math / Quant / Optics Kernel
+04 · Proof
 
-1.00
+12 Zero-Import WASM · Try First
 
-SQL / Warehouse Query Rewrite
+Creem USD · Afdian CNY · Base USDC
 
-1.20
+Run Quote Formula ↓
 
-GPU / Physics / Bio-Chem Sim
+CREEM USD
 
-1.45
+Card / Apple Pay / Google Pay · 0s Fulfillment
 
-Silicon RTL / Multi-Vt ECO
+AFDIAN CNY
 
-1.65
+WeChat / Alipay CNY · Instant Delivery
 
-Scope Units (S)
+BASE USDC
 
-units
+Base L2 On-Chain Settlement · 0% Broker Cut
 
-1.29
+14-DAY GUARANTEE
 
-1: Single Kernel / Query
+14-Day All-Rail Refund Guarantee
 
-5: Multi-Module Pipeline
+BTC SHA-256
 
-Turnaround SLA (T)
+SHA-256 Public Proof & Verifiable Receipt
 
-24h Express · 1.0×
+$199 24H SLOT
 
-72h Standard · 0.8×
+100% Credited · 48h Time-Locked Eval Build
 
-Verification Gate (V)
+CREEM USD
 
-Bit-Exact / Tolerance Suite (1.0×)
+Card / Apple Pay / Google Pay · 0s Fulfillment
 
-Formal Equivalence Proof (1.35×)
+AFDIAN CNY
 
-Air-Gapped + Optional NDA (1.2×)
+WeChat / Alipay CNY · Instant Delivery
 
-Formula
+BASE USDC
 
-round_50($450 ×
+Base L2 On-Chain Settlement · 0% Broker Cut
 
-1.20
+14-DAY GUARANTEE
 
-× (1 + 0.42·ln(
+14-Day All-Rail Refund Guarantee
 
-)) ×
+BTC SHA-256
 
-1.35
+SHA-256 Public Proof & Verifiable Receipt
 
-1.0
+$199 24H SLOT
 
-) =
+100% Credited · 48h Time-Locked Eval Build
 
-950
+CREEM USD
 
-Slot $199 + Balance $751
+Card / Apple Pay / Google Pay · 0s Fulfillment
 
-FIXED ALGORITHMIC QUOTE
+AFDIAN CNY
 
-$950
+WeChat / Alipay CNY · Instant Delivery
 
-24h
+BASE USDC
 
-SLA
+Base L2 On-Chain Settlement · 0% Broker Cut
 
-$5,000
+14-DAY GUARANTEE
 
-$8,500
+14-Day All-Rail Refund Guarantee
 
-~86% vs agencies
+BTC SHA-256
 
-Refundable Slot Deposit (100% Credited)
+SHA-256 Public Proof & Verifiable Receipt
 
-$199
+$199 24H SLOT
 
-Remaining Balance After Pass
+100% Credited · 48h Time-Locked Eval Build
 
-$751
+CREEM USD
 
-CONTACT EMAIL
+Card / Apple Pay / Google Pay · 0s Fulfillment
 
-BOTTLENECK & PASS CRITERIA (1 SENTENCE)
+AFDIAN CNY
 
-Lock 24h Slot ($199 · 100% Credited & Refundable)
+WeChat / Alipay CNY · Instant Delivery
 
-$0 Submit Spec for 15-Min Feasibility Review
+BASE USDC
 
-Direct enterprise purchase · Lock fixed sprint ($1,500 · 14d refund)
+Base L2 On-Chain Settlement · 0% Broker Cut
 
-Creem Card · Afdian CNY · Base USDC
+14-DAY GUARANTEE
 
-BTC Proof Ledger ↗
+14-Day All-Rail Refund Guarantee
 
-$199 Refundable Slot · 100% Credited
+BTC SHA-256
 
-100% credited toward final settlement, or 100% refunded if the 24h build misses your pass criteria.
+SHA-256 Public Proof & Verifiable Receipt
 
-Time-Locked Eval · Zero IP Leakage
+$199 24H SLOT
 
-24h evaluation ships as a time-locked harness and blind report; full deliverables unlock upon settlement.
+100% Credited · 48h Time-Locked Eval Build
 
-3rd-Party Verifiers Only
-
-Verified by OpenROAD, OpenSTA, Kepler-Formal (UNSAT), and 12 zero-import browser WASM32 kernels.
-
-24h SLA · Air-Gapped Boundary
-
-Redacted schemas or synthetic fixtures only. Direct principal execution under 24h turnaround.
-
-Free Trial · Zero Risk
+Free Verification · Zero Risk
 
 NO LOGIN
 
-Free Trial (Verify First)
+Local Zero-Upload Audit
 
 $0
 
@@ -187,7 +175,7 @@ Local WebGL2+WASM32 Optical Studio (1K preview, 0 cloud GPU)
 
 QED Shield public preview (GREEN/AMBER/RED; exact stream via x402)
 
-13 zero-login MCP guardrails & MIT 1KB WASM kernels
+17 zero-login MCP guardrails & MIT 1KB WASM kernels
 
 Launch Free 1K Studio
 
@@ -195,7 +183,7 @@ Launch Free 1K Studio
 
 QED
 
-13 MCP
+17 MCP
 
 4K Entry Pack
 
@@ -267,16 +255,28 @@ Book B2B Pro-Forma
 
 Or $1,500 1-Week Sprint ->
 
-EMPIRICAL ROI CALCULATOR
+PRIORITY 24H SLOT · 100% CREDITED
 
-Quantify Every Millisecond & GPU Dollar
+slot_deposit_199_usd
 
-GPU ROOFLINE & CLOUD ROI
+24-Hour Deterministic Sprint Slot ($199 · 100% Credited or Full Refund)
 
-2900
+Reserves a priority 24h principal-engineering slot for time-locked evaluation & blind benchmark proof. 100% credited to balance or 100% refunded if pass criteria miss.
 
-GB/s empirical ceiling
+Lock 24h Slot ($199)
 
-Interactive GPU Fleet Waste & Payback Estimator
+DETERMINISTIC PRICING · 24H DELIVERY
 
-H100 SXM
+Transparent Algorithmic Pricing. Time-Locked Verification Build in 24 Hours.
+
+Test 12 Live WASM Kernels
+
+Browser Proof
+
+Refundable $199 Slot
+
+Settlement Unlock
+
+Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report and 48h time-locked eval build.
+
+Engineering Domain Weight

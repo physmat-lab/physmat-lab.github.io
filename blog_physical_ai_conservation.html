@@ -3,75 +3,228 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real — 4-Modality Conservation Audit · PhysMat Lab</title>
-  <meta name="description" content="How pseudo-color thermal renders and energy-violating diffusion videos break embodied AI and world models, and how PhysMat verifies 6.29M pixels across RGB + calibrated 8-14 um thermal LWIR + spectral chemistry + polarization with 0 physical conservation violations."/>
-  <meta name="theme-color" content="#000000"/>
+  <title>Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real · PhysMat Lab</title>
+  <meta name="description" content="Auditing 6.29M pixels across pixel-registered Visible RGB, 8-14 um radiometric thermal LWIR, spectral optical depth, and polarization passivity with 0 physical conservation violations."/>
+  <meta name="theme-color" content="#0E0E0E"/>
   <link rel="canonical" href="https://physmatlab.com/blog_physical_ai_conservation.html"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
-  <link rel="stylesheet" href="assets/wish_tier1_ui.css"/>
-  <script defer src="assets/vendor/lucide.min.js"></script>
-  <script defer src="assets/wish_physics_os.js"></script>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
+  <link rel="stylesheet" href="assets/editorial_magazine.css"/>
   <script defer src="assets/wish_manifest.js"></script>
   <script defer src="assets/attribution.js"></script>
   <script defer src="assets/wish_commerce_os.js"></script>
   <script defer src="assets/wish_shell.js"></script>
-  <script defer src="assets/wish_tier1_enhancer.js"></script>
+  <script defer src="assets/editorial_reader.js"></script>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
-  <meta property="og:title" content="Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real — 4-Modality Conservation Audit · PhysMat Lab"/>
-  <meta property="og:description" content="How pseudo-color thermal renders and energy-violating diffusion videos break embodied AI and world models, and how PhysMat verifies 6.29M pixels across RGB + calibrated 8-14 um thermal LWIR + spectral chemistry + polarization with 0 physical conservation violations."/>
+  <meta property="og:title" content="Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real · PhysMat Lab"/>
+  <meta property="og:description" content="Auditing 6.29M pixels across pixel-registered Visible RGB, 8-14 um radiometric thermal LWIR, spectral optical depth, and polarization passivity with 0 physical conservation violations."/>
   <meta property="og:url" content="https://physmatlab.com/blog_physical_ai_conservation.html"/>
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real — 4-Modality Conservation Audit · PhysMat Lab"/>
-  <meta name="twitter:description" content="How pseudo-color thermal renders and energy-violating diffusion videos break embodied AI and world models, and how PhysMat verifies 6.29M pixels across RGB + calibrated 8-14 um thermal LWIR + spectral chemistry + polarization with 0 physical conservation violations."/>
+  <meta name="twitter:title" content="Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real · PhysMat Lab"/>
+  <meta name="twitter:description" content="Auditing 6.29M pixels across pixel-registered Visible RGB, 8-14 um radiometric thermal LWIR, spectral optical depth, and polarization passivity with 0 physical conservation violations."/>
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real — 4-Modality Conservation Audit · PhysMat Lab","description":"How pseudo-color thermal renders and energy-violating diffusion videos break embodied AI and world models, and how PhysMat verifies 6.29M pixels across RGB + calibrated 8-14 um thermal LWIR + spectral chemistry + polarization with 0 physical conservation violations.","url":"https://physmatlab.com/blog_physical_ai_conservation.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real · PhysMat Lab","description":"Auditing 6.29M pixels across pixel-registered Visible RGB, 8-14 um radiometric thermal LWIR, spectral optical depth, and polarization passivity with 0 physical conservation violations.","url":"https://physmatlab.com/blog_physical_ai_conservation.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
-  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
 <body data-page="blog">
 <div id="os-nav-slot"></div>
 
-<main class="page-pad">
-  <article class="container section-tight" style="max-width:920px">
-    <div style="margin-bottom:28px">
-      <div class="kicker"><a href="blog.html" style="color:var(--cyan)">← BLOG</a><span> · PHYSICAL AI · 2026-12-26</span></div>
-      <h1 class="h2" style="margin-top:12px"><span class="t-en">Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real</span><span class="t-zh">为什么伪彩仿真数据会让具身智能 Sim-to-Real 翻车？四模态物理守恒审计指南</span></h1>
-      <p class="lead" style="margin-top:12px"><span class="t-en">Perception models trained on uncalibrated RGB-only or heuristic false-color thermal renders hallucinate when deployed on real infrared and polarization sensors.</span><span class="t-zh">使用未标定伪彩红外或能量不守恒的视频生成样本训练感知与世界模型，在真实传感器部署时会遭遇灾难性域偏移。</span></p>
+<main class="ed-shell">
+  <header class="ed-header">
+    <div class="ed-meta-row">
+      <a class="ed-back" href="blog.html">← <span class="t-en">Engineering Journal</span><span class="t-zh">返回工程专栏</span></a>
+      <span>·</span>
+      <span><span class="t-en">Physical AI &amp; Synthetic Data</span><span class="t-zh">具身智能与物理合成数据</span></span>
+      <span>·</span>
+      <span>2026-12-28</span>
+      <span>·</span>
+      <span><span class="t-en">7 min read</span><span class="t-zh">7 分钟深度拆解</span></span>
     </div>
-
-    <div class="hcell" style="margin-bottom:24px">
-      <img src="assets/showcase/quad_thermal_valve.png" alt="4-Modality Industrial Thermal Valve 585K Synchronized Quad" style="width:100%;display:block;border:1px solid var(--hairline)"/>
-      <span class="mono" style="font-size:.74rem;color:var(--muted)">Pixel-Registered 4-Modality Industrial Thermal Valve (585K): Visible RGB (0 KB 4D Analytic Shader) + 8–14 μm Calibrated Thermal LWIR + Spectral Chemistry + Polarization.</span>
+    <h1 class="ed-title">
+      <span class="t-en">Conservation-Exact Data for Physical AI.</span>
+      <span class="t-zh">面向具身智能的物理守恒多模态数据。</span>
+    </h1>
+    <p class="ed-dek">
+      <span class="t-en">Heuristic pseudo-color thermal maps collapse on real industrial LWIR and polarization sensors. Here is how we verify 0 conservation violations across 6.29M synchronized pixels in FP64.</span>
+      <span class="t-zh">启发式伪彩热图在真实工业热红外与偏振相机上必然域偏移。本文拆解 629 万同步像素 FP64 零违背的四维物理守恒审计体系与本地 2.1 KB WASM 验真工具。</span>
+    </p>
+    <div class="ed-metrics-strip">
+      <div class="ed-metric-pill"><strong>6.29M px</strong><span><span class="t-en">FP64 Audited Pixels</span><span class="t-zh">FP64 全像素审计</span></span></div>
+      <div class="ed-metric-pill"><strong>0 Violations</strong><span><span class="t-en">Energy &amp; Polarization</span><span class="t-zh">能量与偏振零违背</span></span></div>
+      <div class="ed-metric-pill"><strong>256K–585K</strong><span><span class="t-en">8–14 μm Radiometric LWIR</span><span class="t-zh">8–14 μm 辐射定标热红外</span></span></div>
+      <div class="ed-metric-pill"><strong>50K Rows</strong><span><span class="t-en">Open GitHub Parquet</span><span class="t-zh">开源标定网格直下</span></span></div>
     </div>
+  </header>
 
-    <section class="hcell" style="margin-bottom:24px">
-      <h2 class="h3" style="font-size:1.3rem">1. Four Physical Invariants Every Perception Dataset Must Pass</h2>
-      <ul class="sku-list">
-        <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>Polarization Passivity (0 Violations / 6.29M px)</strong>: Every pixel preserves strict physical polarization bounds (DoLP/AoLP) so transparent-object and glare detectors never ingest non-physical artifacts.</span></li>
-        <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>8–14 μm Radiometrically Calibrated Thermal LWIR (256K–585K)</strong>: Real LWIR bolometers capture band-limited thermal radiance coupled to true surface temperature and emissivity — never arbitrary rainbow colormaps.</span></li>
-        <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>Calibrated 3-Channel Spectral Optical Depth</strong>: Translucent media (tissue, fluids, polymers, jade) maintain physically consistent spectral attenuation and concentration coupling across all views.</span></li>
-        <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><strong>White-Furnace Energy Conservation (<code>≤ 1.000</code>, 0 NaN/Inf)</strong>: Surfaces never reflect more total energy than they receive, backed by machine-checked FP64 finiteness across all 6.29M pixels.</span></li>
+  <figure class="ed-hero-figure">
+    <img src="assets/hero/hero_physical_ai_4mod.jpg" alt="Optical calibration bench showing multispectral, thermal and polarization light transport study" loading="eager" decoding="async"/>
+    <figcaption>
+      <span class="t-en">Editorial optical bench cover (borosilicate &amp; translucent jade multispectral dispersion study). Full pixel-registered 4-modality conservation invariants and 6.29M-pixel FP64 audit ledger follow below.</span>
+      <span class="t-zh">专栏光学平台封面示意（硼硅酸盐与半透明玉石多光谱色散研究）。下文详列四模态像素配准架构与 629 万像素 FP64 零违背审计实测账本。</span>
+    </figcaption>
+  </figure>
+
+  <div class="ed-grid">
+    <aside class="ed-toc" aria-label="Table of contents">
+      <div class="ed-toc-label"><span class="t-en">Contents</span><span class="t-zh">文章目录</span></div>
+      <nav>
+        <a href="#drift"><span class="t-en">1. The Sim-to-Real Failure Mode</span><span class="t-zh">1. 伪彩仿真的核心失效模式</span></a>
+        <a href="#invariants"><span class="t-en">2. Four Machine-Checked Invariants</span><span class="t-zh">2. 四项机器校验物理不变量</span></a>
+        <a href="#benchmark"><span class="t-en">3. 6.29M Pixel Audit Summary</span><span class="t-zh">3. 629 万像素实测审计汇总</span></a>
+        <a href="#verify"><span class="t-en">4. Audit Locally with physdata-lint</span><span class="t-zh">4. 本地运行 physdata-lint 验真</span></a>
+        <a href="#dataset"><span class="t-en">5. Open 50K Dataset &amp; B2B Scope</span><span class="t-zh">5. 开源 50K 样本与企业定制边界</span></a>
+      </nav>
+    </aside>
+
+    <article class="ed-prose">
+      <h2 id="drift">
+        <span class="t-en">1. The Hidden Failure Mode in Multi-Modal Synthetic Pipelines</span>
+        <span class="t-zh">1. 多模态合成数据管线中最隐蔽的失效陷阱</span>
+      </h2>
+      <p>
+        <span class="t-en">Robotics teams building manipulation, autonomous inspection, and world models increasingly pair RGB cameras with uncooled LWIR thermal bolometers and division-of-focal-plane (DoFP) polarization sensors. These extra modalities solve the exact cases where pure RGB fails: transparent glassware, glare-heavy metal valves, chemical spills, and dark factory floors.</span>
+        <span class="t-zh">越来越多从事机械臂抓取、工业巡检与世界模型的机器人团队，正在为 RGB 相机补齐长波红外（LWIR）热像仪与焦平面偏振（DoFP）传感器。这些跨波段模态专治纯 RGB 的致命盲区：透明玻璃器皿、高反光金属阀门、化学液滴与暗光厂房。</span>
+      </p>
+      <p>
+        <span class="t-en">Yet most synthetic data vendors still generate thermal channels by mapping grayscale albedo through an arbitrary rainbow LUT, or synthesize polarization channels with neural image-to-image translators. The resulting tensors look plausible to human eyes in slide decks, but violate fundamental physical bounds: surfaces reflect more energy than they receive, polarization degree exceeds unity (<code>DoLP &gt; 1.0</code>), and glossy metallic low-emissivity surfaces glow at fake temperatures. Models trained on those shortcuts memorize simulator artifacts instead of real sensor physics.</span>
+        <span class="t-zh">然而大量合成数据管线仍在用粗糙捷径拼凑多模态通道：把灰度图套上彩虹色带冒充热红外，或者用图像生成模型“脑补”偏振角。这类样本在 PPT 里看似绚丽，却大面积违背基础物理守恒：表面反射总能量超过入射能量、偏振度越界（<code>DoLP &gt; 1.0</code>）、低发射率抛光金属出现违背辐射规律的假高温。模型学到的全是渲染器伪影，一上真机立刻失效。</span>
+      </p>
+
+      <h2 id="invariants">
+        <span class="t-en">2. Four Machine-Checked Physical Invariants</span>
+        <span class="t-zh">2. 每份感知数据集必须通过的四项机器校验不变量</span>
+      </h2>
+      <ul>
+        <li><span class="t-en"><strong>Polarization Passivity (<code>0 violations / 6.29M px</code>):</strong> Every Stokes vector strictly obeys physical passivity bounds so transparent-object segmentation and specular-removal networks never ingest impossible states.</span><span class="t-zh"><strong>偏振无源约束（<code>629 万像素 0 违背</code>）：</strong>每个像素的偏振态严格满足物理无源界限，确保透明物体分割与去高光网络不会摄入非物理脏样本。</span></li>
+        <li><span class="t-en"><strong>8–14 μm Radiometrically Calibrated Thermal LWIR (<code>256K–585K</code>):</strong> Pixel radiance is coupled to physical surface temperature, emissivity, and reflected ambient thermal background—never an arbitrary colormap.</span><span class="t-zh"><strong>8–14 μm 辐射定标长波红外（<code>256K–585K</code>）：</strong>像素辐射亮度与真实表面温度、发射率及环境反射热背景严格耦合，拒绝伪彩映射。</span></li>
+        <li><span class="t-en"><strong>3-Channel Spectral Optical Depth:</strong> Translucent industrial fluids, polymers, tissues, and minerals preserve consistent spectral attenuation across viewing angles and thicknesses.</span><span class="t-zh"><strong>三通道光谱光学厚度耦合：</strong>半透明工业流体、高分子聚合物、生物组织与矿物在任意视角与厚度下保持一致的光谱衰减响应。</span></li>
+        <li><span class="t-en"><strong>White-Furnace Energy Conservation (<code>≤ 1.000</code>, <code>0 NaN/Inf</code>):</strong> Verified in FP64 across all 6.29M pixels so zero surfaces artificially create light energy.</span><span class="t-zh"><strong>白炉能量守恒（<code>≤ 1.000</code>，<code>0 NaN/Inf</code>）：</strong>全量 629 万像素以 FP64 精度逐点核验，杜绝任何像素凭空增益能量或出现浮点溢出。</span></li>
       </ul>
-    </section>
 
-    <section class="hcell hcell-feat">
-      <h2 class="h3" style="font-size:1.25rem"><span class="t-en">$0 Free Trial: Audit 50,000 Open Rows Locally or Book a 72-Hour Hybrid Data PoC</span><span class="t-zh">0 元免费试一下：先验 50K 开源样本，再启动 72 小时企业数据 PoC</span></h2>
-      <p style="margin:0;font-size:.86rem;color:var(--ink-2)"><span class="t-en">Start with a <strong>$0 Free Trial</strong> (zero cloud compute cost, CC-BY-NC-4.0 non-commercial evaluation): download our 24-scene (96-frame) 4-modality dataset + 50,000-row calibration grid (<strong>6.29M pixels, 0 physical conservation violations across RGB + thermal + spectral + polarization</strong>), test shading in the 1K local browser studio, and run our 2.1 KB MIT <code>physdata-lint</code> WASM32 auditor locally before booking a custom B2B pipeline.</span><span class="t-zh">支持<strong>0 元免费试一下</strong>（零云端算力损耗，CC-BY-NC-4.0 非商用评估）：直接下载 24 场景（96 帧）4 模态数据集与 50,000 行标定网格（<strong>629 万像素跨四模态物理守恒 0 违背</strong>），在本地运行 2.1 KB MIT <code>physdata-lint</code> 验真后再预约定制管线。</span></p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-primary btn-sm" href="https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">$0 Free Trial · 50K Parquet ↗</a>
-        <a class="btn btn-secondary btn-sm" href="studio.html">$0 1K Local Browser Studio</a>
-        <a class="btn btn-secondary btn-sm" href="enterprise.html?track=four_modality">Book 72h Hybrid Data PoC ($2,500+)</a>
-        <a class="btn btn-ghost btn-sm" href="tools.html">Run 2.1 KB physdata-lint</a>
+      <div class="ed-diagram-card">
+        <div class="ed-diagram-head">
+          <span><span class="t-en">SENSOR FUSION · 4-MODALITY CONSERVATION GATE</span><span class="t-zh">架构原理图 · 四模态亚像素配准与物理守恒门禁</span></span>
+          <span style="color:var(--cyan)">6.29M PX · 0 VIOLATIONS</span>
+        </div>
+        <div class="ed-diagram-body">
+          <svg viewBox="0 0 720 206" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4-Modality Physical AI Conservation Pipeline">
+            <rect x="12" y="14" width="212" height="38" rx="8" fill="#0B0D11" stroke="rgba(255,255,255,0.16)"/>
+            <text x="26" y="37" fill="#F5F7FA" font-family="Geist Mono,monospace" font-size="11.5">01 · Visible RGB (0 KB 4D SSS)</text>
+            <rect x="12" y="62" width="212" height="38" rx="8" fill="#0B0D11" stroke="rgba(229,193,133,0.34)"/>
+            <text x="26" y="85" fill="#E5C185" font-family="Geist Mono,monospace" font-size="11.5">02 · 8-14um LWIR (256K-585K)</text>
+            <rect x="12" y="110" width="212" height="38" rx="8" fill="#0B0D11" stroke="rgba(94,234,212,0.34)"/>
+            <text x="26" y="133" fill="#5EEAD4" font-family="Geist Mono,monospace" font-size="11.5">03 · 3-Ch Spectral Depth</text>
+            <rect x="12" y="158" width="212" height="38" rx="8" fill="#0B0D11" stroke="rgba(255,255,255,0.16)"/>
+            <text x="26" y="181" fill="#C7CDD8" font-family="Geist Mono,monospace" font-size="11.5">04 · Stokes DoLP (&lt;= 1.0)</text>
+
+            <path d="M224 33L296 103M224 81L296 103M224 129L296 103M224 177L296 103" stroke="rgba(229,193,133,0.45)" stroke-width="1.3"/>
+
+            <rect x="298" y="42" width="206" height="122" rx="12" fill="#11141B" stroke="rgba(94,234,212,0.44)"/>
+            <text x="314" y="68" fill="#5EEAD4" font-family="Geist Mono,monospace" font-size="10.5">FP64 CONSERVATION GATE</text>
+            <text x="314" y="96" fill="#F5F7FA" font-family="Geist,sans-serif" font-size="15" font-weight="600">Exact Sub-Pixel Lock</text>
+            <text x="314" y="120" fill="#C7CDD8" font-family="Geist Mono,monospace" font-size="11">Energy &lt;= 1.000 · 0 NaN</text>
+            <text x="314" y="140" fill="#E5C185" font-family="Geist Mono,monospace" font-size="11">Stokes S0 &gt;= |S1,S2,S3|</text>
+
+            <path d="M504 103H544" stroke="#5EEAD4" stroke-width="1.5"/>
+
+            <rect x="546" y="42" width="162" height="122" rx="12" fill="#0B0D11" stroke="rgba(255,255,255,0.16)"/>
+            <text x="562" y="68" fill="#8B93A3" font-family="Geist Mono,monospace" font-size="10.5">DELIVERABLE</text>
+            <text x="562" y="96" fill="#F5F7FA" font-family="Geist,sans-serif" font-size="14.5" font-weight="600">50K Open Parquet</text>
+            <text x="562" y="120" fill="#5EEAD4" font-family="Geist Mono,monospace" font-size="11">2.1 KB WASM Lint</text>
+            <text x="562" y="140" fill="#8B93A3" font-family="Geist Mono,monospace" font-size="11">Sim-to-Real Ready</text>
+          </svg>
+        </div>
       </div>
-    </section>
-  </article>
+
+      <h2 id="benchmark">
+        <span class="t-en">3. Audited Release Metrics (24 Scenes · 96 Frames · 50K Grid)</span>
+        <span class="t-zh">3. 公开版本实测审计账本（24 场景 · 96 帧 · 50K 标定网格）</span>
+      </h2>
+      <div class="ed-table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th><span class="t-en">Audit Dimension</span><span class="t-zh">审计维度</span></th>
+              <th><span class="t-en">Pseudo-Color / Diffusion Baseline</span><span class="t-zh">伪彩 / 扩散模型基线</span></th>
+              <th><span class="t-en">PhysMat 4-Modality v1.0</span><span class="t-zh">PhysMat 四模态数据集 v1.0</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="t-en">Cross-Modality Registration</span><span class="t-zh">跨模态像素配准</span></td>
+              <td class="mono">Approximate / post-warped</td>
+              <td class="mono">Exact sub-pixel synchronized</td>
+            </tr>
+            <tr>
+              <td><span class="t-en">Polarization Passivity Violations</span><span class="t-zh">偏振无源违背像素</span></td>
+              <td class="mono">Unbounded / frequent</td>
+              <td class="mono">0 / 6,291,456 px (0.000%)</td>
+            </tr>
+            <tr>
+              <td><span class="t-en">White-Furnace Energy Bound</span><span class="t-zh">白炉能量上限</span></td>
+              <td class="mono">&gt; 1.000 gain artifacts</td>
+              <td class="mono">Strictly &le; 1.000 (0 NaN/Inf)</td>
+            </tr>
+            <tr class="is-win">
+              <td><strong><span class="t-en">Local Automated Audit Tool</span><span class="t-zh">本地自动校验工具</span></strong></td>
+              <td class="mono">Manual visual inspection</td>
+              <td class="mono">2.1 KB MIT physdata-lint WASM32</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="verify">
+        <span class="t-en">4. Independently Verify the Dataset Locally in 30 Seconds</span>
+        <span class="t-zh">4. 30 秒本地独立复现审计（零信任验真）</span>
+      </h2>
+      <p>
+        <span class="t-en">Never take a dataset vendor's whitepaper at face value. Pull the public CC-BY-NC-4.0 release from GitHub and run our MIT zero-import <code>physdata-lint</code> WebAssembly auditor on your own workstation:</span>
+        <span class="t-zh">无需轻信任何纸面宣传。你可以直接从 GitHub Release 拉取公开的 CC-BY-NC-4.0 样本包，并用 MIT 开源的零导入 <code>physdata-lint</code> WASM32 工具在本地逐像素验真：</span>
+      </p>
+
+      <div class="ed-code-wrap">
+        <div class="ed-code-head">
+          <span>BASH · DOWNLOAD 50K SAMPLE &amp; AUDIT LOCALLY</span>
+          <button type="button" class="btn btn-ghost btn-sm ed-copy-btn" style="padding:3px 9px;font-size:.7rem">Copy</button>
+        </div>
+        <pre><code class="language-bash"># 1. Download the public 50K calibration grid + 96 synchronized 4-modality frames
+gh release download v1.0.0 -R physmat-lab/physmat-4modality-50k-dataset
+
+# 2. Run the 2.1 KB MIT zero-import conservation linter locally
+git clone https://github.com/physmat-lab/physdata-lint
+cd physdata-lint &amp;&amp; node cli.mjs --audit-sample</code></pre>
+      </div>
+
+      <h2 id="dataset">
+        <span class="t-en">5. Open Evaluation vs Custom Enterprise Production Pipelines</span>
+        <span class="t-zh">5. 开源评估样本 vs 企业级百万帧定制边界</span>
+      </h2>
+      <p>
+        <span class="t-en">The 24-scene (96-frame) dataset and 50,000-row 4D SSS grid are permanently open under <code>CC-BY-NC-4.0</code> for academic research and internal engineering validation. When robotics or perception teams move to commercial training (custom CAD assemblies, sensor noise profiles, domain-randomized camera intrinsics, and million-frame Parquet/WebDataset shards), we execute a fixed-scope 72-hour Hybrid Data PoC under Mutual NDA before full-scale production.</span>
+        <span class="t-zh">24 场景（96 帧）样本与 50,000 行标定网格以 <code>CC-BY-NC-4.0</code> 永久开放，供高校与研发团队免费验证物理守恒。当具身智能或感知团队进入商用训练阶段（导入私有 CAD 装配体、标定真实相机内参/噪声模型并扩展至百万帧 Parquet/WebDataset 分片），我们支持在双向 NDA 下先跑 72 小时混合数据 PoC，验收达标再启动规模化交付。</span>
+      </p>
+
+      <div class="ed-next-step">
+        <h2><span class="t-en">Inspect the 50K Open Sample or Scope a 72-Hour Hybrid PoC</span><span class="t-zh">下载 50K 开源样本验真，或启动 72 小时企业数据 PoC</span></h2>
+        <p style="margin:0;font-size:.92rem;color:var(--ink-2)">
+          <span class="t-en">Test physical conservation directly in your browser with the 2.1 KB MIT linter or request a Mutual NDA and Pro-Forma invoice for custom 4-modality pipelines starting at $2,500.</span>
+          <span class="t-zh">可先下载开源 50K 样本并在浏览器运行 2.1 KB 物理守恒审计工具，或直接生成对公 Pro-Forma 报价单预约 30 分钟工程评估（定制管线 $2,500 / ¥18,000 起，0% 中介抽成）。</span>
+        </p>
+        <div class="ed-actions">
+          <a class="btn btn-primary btn-sm" href="https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><span class="t-en">Download Free 50K Parquet ↗</span><span class="t-zh">免费下载 50K 开源样本 ↗</span></a>
+          <a class="btn btn-secondary btn-sm" href="workbench.html"><span class="t-en">Run 2.1 KB Physics Linter</span><span class="t-zh">在线运行物理守恒审计</span></a>
+          <a class="btn btn-secondary btn-sm" href="enterprise.html?track=four_modality"><span class="t-en">Book 72h Hybrid PoC ($2,500+)</span><span class="t-zh">预约 72h 企业数据 PoC</span></a>
+        </div>
+      </div>
+    </article>
+  </div>
 </main>
 <div id="os-footer-slot"></div>
   <script defer src="assets/vendor/lenis.min.js"></script>

@@ -1,0 +1,55 @@
+{
+  "schema": "PHYSMAT_CINEMA_ATLAS_V1",
+  "generated_at_utc": "2026-12-28T20:39:33.863Z",
+  "cols": 6,
+  "rows": 6,
+  "frames": 36,
+  "cell_w": 480,
+  "cell_h": 270,
+  "reels": {
+    "liquid": {
+      "id": "jade_sanctuary",
+      "atlas": "assets/cinema/atlas_jade_sanctuary.webp",
+      "poster": "assets/cinema/poster_jade_sanctuary.webp",
+      "clip": "assets/cinema_clips/jade_sanctuary.mp4",
+      "atlas_kb": 166.4,
+      "poster_kb": 18,
+      "clip_kb": 1868.4,
+      "titleZh": "帝王青玉圣殿 · 86 FPS 原生 4K 实拍 4D-SSS",
+      "titleEn": "Imperial Jade Sanctuary · 86 FPS Native 4K 4D-SSS"
+    },
+    "gemsmoke": {
+      "id": "exactsynth_wafer",
+      "atlas": "assets/cinema/atlas_exactsynth_wafer.webp",
+      "poster": "assets/cinema/poster_exactsynth_wafer.webp",
+      "clip": "assets/cinema_clips/exactsynth_wafer.mp4",
+      "atlas_kb": 364.6,
+      "poster_kb": 55.9,
+      "clip_kb": 3356.2,
+      "titleZh": "7nm 黑硅晶圆 · 4.88 ms 多 Vt 降漏电 55%（移动光标探热）",
+      "titleEn": "7nm Obsidian Silicon · 4.88 ms Multi-Vt -55% Leak (Move Probe)"
+    },
+    "prism": {
+      "id": "optics_jade_prism",
+      "atlas": "assets/cinema/atlas_optics_jade_prism.webp",
+      "poster": "assets/cinema/poster_optics_jade_prism.webp",
+      "clip": "assets/cinema_clips/optics_jade_prism.mp4",
+      "atlas_kb": 376.5,
+      "poster_kb": 44.1,
+      "clip_kb": 3713.3,
+      "titleZh": "6λ 柯西石英棱镜 × 帝王青玉核 · 4090 光追母带",
+      "titleEn": "6-Band Quartz Prism × Jade Core · 4090 Raytraced Master"
+    },
+    "optics": {
+      "id": "jade_cathedral",
+      "atlas": "assets/cinema/atlas_jade_cathedral.webp",
+      "poster": "assets/cinema/poster_jade_cathedral.webp",
+      "clip": "assets/cinema_clips/jade_cathedral.mp4",
+      "atlas_kb": 776.5,
+      "poster_kb": 54.6,
+      "clip_kb": 5346.7,
+      "titleZh": "玉石大教堂 · 109 FPS 实时路径追踪实拍",
+      "titleEn": "Abyssal Jade Cathedral · 109 FPS Real-Time Path Tracing"
+    }
+  }
+}

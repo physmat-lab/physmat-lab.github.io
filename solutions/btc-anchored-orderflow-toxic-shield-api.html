@@ -1,168 +1,171 @@
 <!doctype html>
-<html lang="en" data-lang="en" data-theme="obsidian">
+<html lang="en" data-lang="en" data-theme="obsidian" data-base="../">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>BTC-Anchored Orderflow &amp; Toxic Flow Shield API (SHA-256 Blind-Committed) · PhysMat Lab</title>
   <meta name="description" content="Separating toxic informed orderflow from passive flow with a public SHA-256 blind-committed track record, 20 free wallet trial calls, and zero-dep bot starter."/>
-  <meta name="theme-color" content="#000000"/>
+  <meta name="theme-color" content="#0E0E0E"/>
   <link rel="canonical" href="https://physmatlab.com/solutions/btc-anchored-orderflow-toxic-shield-api.html"/>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
   <link rel="stylesheet" href="../assets/wish_tokens.css"/>
-  <link rel="stylesheet" href="../assets/wish_tier1_ui.css"/>
-  <style>.hcell,.hcell *{opacity:1!important;transform:none!important;visibility:visible!important}</style>
+  <link rel="stylesheet" href="../assets/wish_design_compiled.css"/>
+  <link rel="stylesheet" href="../assets/editorial_magazine.css"/>
+  <script defer src="../assets/wish_manifest.js"></script>
+  <script defer src="../assets/attribution.js"></script>
+  <script defer src="../assets/wish_commerce_os.js"></script>
+  <script defer src="../assets/wish_shell.js"></script>
+  <script defer src="../assets/editorial_reader.js"></script>
   <meta property="og:type" content="article"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
   <meta property="og:title" content="BTC-Anchored Orderflow &amp; Toxic Flow Shield API (SHA-256 Blind-Committed)"/>
   <meta property="og:description" content="Separating toxic informed orderflow from passive flow with a public SHA-256 blind-committed track record, 20 free wallet trial calls, and zero-dep bot starter."/>
   <meta property="og:url" content="https://physmatlab.com/solutions/btc-anchored-orderflow-toxic-shield-api.html"/>
-  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/hero/hero_qed_shield.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="BTC-Anchored Orderflow &amp; Toxic Flow Shield API (SHA-256 Blind-Committed)"/>
   <meta name="twitter:description" content="Separating toxic informed orderflow from passive flow with a public SHA-256 blind-committed track record, 20 free wallet trial calls, and zero-dep bot starter."/>
-  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Real-Time BTC-Anchored Toxic Flow Shield for Perp DEX Market Makers","description":"Separating toxic informed orderflow from passive flow with a public SHA-256 blind-committed track record, 20 free wallet trial calls, and zero-dep bot starter.","url":"https://physmatlab.com/solutions/btc-anchored-orderflow-toxic-shield-api.html","datePublished":"2026-12-27","dateModified":"2026-12-27","image":"https://physmatlab.com/assets/og/og_index.png","author":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"},"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I verify the track record is not cherry-picked?","acceptedAnswer":{"@type":"Answer","text":"Every prediction payload is SHA-256 committed ahead of the settlement window and publicly verifiable via /qed/v1/proof/public."}},{"@type":"Question","name":"How do I unlock the 20 free real-time calls?","acceptedAnswer":{"@type":"Answer","text":"Pass your active EVM wallet address via the quickstart script—no signup form or credit card needed."}},{"@type":"Question","name":"Does this service custody user funds?","acceptedAnswer":{"@type":"Answer","text":"Never. QED is a strictly read-only telemetry and risk-shield signal API; your execution keys stay 100% on your own infrastructure."}}]}]}</script>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/hero/hero_qed_shield.jpg"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Real-Time BTC-Anchored Toxic Flow Shield for Perp DEX Market Makers","description":"Separating toxic informed orderflow from passive flow with a public SHA-256 blind-committed track record, 20 free wallet trial calls, and zero-dep bot starter.","url":"https://physmatlab.com/solutions/btc-anchored-orderflow-toxic-shield-api.html","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://physmatlab.com/assets/hero/hero_qed_shield.jpg","author":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"},"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I verify the track record is not cherry-picked?","acceptedAnswer":{"@type":"Answer","text":"Every prediction payload is SHA-256 committed ahead of the settlement window and publicly verifiable via /qed/v1/proof/public."}},{"@type":"Question","name":"How do I unlock the 20 free real-time calls?","acceptedAnswer":{"@type":"Answer","text":"Pass your active EVM wallet address via the quickstart script—no signup form or credit card needed."}},{"@type":"Question","name":"Does this service custody user funds?","acceptedAnswer":{"@type":"Answer","text":"Never. QED is a strictly read-only telemetry and risk-shield signal API; your execution keys stay 100% on your own infrastructure."}}]}]}</script>
+  <style>.hcell{opacity:1!important;transform:none!important}</style>
   <link rel="stylesheet" href="../assets/vendor/notyf.min.css"/>
-  <link rel="stylesheet" href="../assets/wish_design_compiled.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
-<body data-page="solutions">
-<header style="position:sticky;top:0;z-index:40;background:rgba(5,6,9,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)">
-  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1120px;margin:0 auto;flex-wrap:wrap">
-    <a href="/index.html" style="font-weight:700;letter-spacing:.02em;color:#f4f5f8;text-decoration:none;font-size:.95rem">PHYSMAT LAB <span style="color:#5eead4;font-weight:500">· SOLUTIONS</span></a>
-    <nav style="display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem">
-      <a href="/solutions/index.html" style="color:#5eead4;text-decoration:none">All 20 Guides</a>
-      <a href="/studio.html" style="color:#b8bcc8;text-decoration:none">Optics Studio</a>
-      <a href="/benchmarks.html" style="color:#b8bcc8;text-decoration:none">Benchmarks</a>
-      <a href="/mcp.html" style="color:#b8bcc8;text-decoration:none">17-Tool MCP</a>
-      <a href="/pricing.html" style="color:#b8bcc8;text-decoration:none">Pricing</a>
-      <a href="/enterprise.html" style="color:#f4f5f8;text-decoration:none;font-weight:600">48h B2B Sprint →</a>
-    </nav>
-  </div>
-</header>
+<body data-page="blog" data-base="../">
+<div id="os-nav-slot"></div>
 
-<main class="page-pad">
-  <article class="container section-tight" style="max-width:920px;margin:0 auto;padding:24px 20px">
-    <div style="margin-bottom:26px">
-      <div class="kicker"><a href="/solutions/index.html" style="color:var(--cyan)">← SOLUTIONS MATRIX</a><span> · QUANT &amp; AGENT APIS · VERIFIED 2026-12-27</span></div>
-      <h1 class="h2" style="margin-top:12px">Real-Time BTC-Anchored Toxic Flow Shield for Perp DEX Market Makers</h1>
-      <p class="lead" style="margin-top:12px">Separating toxic informed orderflow from passive flow with a public SHA-256 blind-committed track record, 20 free wallet trial calls, and zero-dep bot starter.</p>
+<main class="ed-shell">
+  <header class="ed-header">
+    <div class="ed-meta-row">
+      <a class="ed-back" href="index.html">← <span class="t-en">Solutions Matrix</span><span class="t-zh">返回 20 篇方案矩阵</span></a>
+      <span>·</span>
+      <span><span class="t-en">Quant &amp; Agent APIs</span><span class="t-zh">可验真量化 · QED &amp; 14 路 x402 · 英文技术原版</span></span>
+      <span>·</span>
+      <span>Verified 2026-12-28</span>
     </div>
+    <h1 class="ed-title">Real-Time BTC-Anchored Toxic Flow Shield for Perp DEX Market Makers</h1>
+    <p class="ed-dek">Separating toxic informed orderflow from passive flow with a public SHA-256 blind-committed track record, 20 free wallet trial calls, and zero-dep bot starter.</p>
+  </header>
 
-    <section class="hcell" style="margin-bottom:22px">
-      <h2 class="h3" style="font-size:1.25rem">1. The Production Bottleneck</h2>
-      <p style="margin:0;color:var(--ink-2);line-height:1.72">Passive 0-bp Post-Only market makers on modern perpetual DEXs bleed edge whenever sudden cross-venue BTC momentum triggers toxic adverse selection against stale resting quotes.</p>
-    </section>
+  <figure class="ed-hero-figure">
+    <img src="../assets/hero/hero_qed_shield.jpg" alt="BTC-Anchored Orderflow &amp; Toxic Flow Shield API (SHA-256 Blind-Committed)" loading="eager" decoding="async"/>
+    <figcaption>BTC-anchored Commit-Reveal microstructure ledger (7,983+ rounds) &amp; 14 live Base Mainnet USDC HTTP 402 x402 routes.</figcaption>
+  </figure>
 
-    <section class="hcell" style="margin-bottom:22px">
-      <h2 class="h3" style="font-size:1.25rem">2. Deterministic PhysMat Engineering Approach</h2>
-      <p style="margin:0;color:var(--ink-2);line-height:1.72">PhysMat's QED Orderflow Shield publishes real-time regime toxicity telemetry backed by a publicly auditable SHA-256 blind-committed track record—every signal hash is committed before the outcome window closes. Test with 20 free real-time calls per active wallet.</p>
-    </section>
+  <div class="ed-grid">
+    <aside class="ed-toc" aria-label="Table of contents">
+      <div class="ed-toc-label"><span class="t-en">On this page</span><span class="t-zh">本页目录</span></div>
+      <nav>
+        <a href="#bottleneck"><span class="t-en">1. Production Bottleneck</span><span class="t-zh">1. 生产瓶颈定位</span></a>
+        <a href="#approach"><span class="t-en">2. Deterministic Approach</span><span class="t-zh">2. 确定性工程方案</span></a>
+        <a href="#benchmarks"><span class="t-en">3. Verified Comparison</span><span class="t-zh">3. 量化对比实测</span></a>
+        <a href="#integration"><span class="t-en">4. Integration Snippet</span><span class="t-zh">4. 接入与复现代码</span></a>
+        <a href="#faq"><span class="t-en">5. Engineering FAQ</span><span class="t-zh">5. 常见工程问答</span></a>
+      </nav>
+    </aside>
 
-    <section class="hcell" style="margin-bottom:22px">
-      <h2 class="h3" style="font-size:1.25rem">3. Verified Quantitative Comparison</h2>
-      <div class="table-wrap">
-        <table class="data-tbl os-table">
+    <article class="ed-prose">
+      <h2 id="bottleneck"><span class="t-en">1. The Production Bottleneck</span><span class="t-zh">1. 生产环境核心瓶颈</span></h2>
+      <p>Passive 0-bp Post-Only market makers on modern perpetual DEXs bleed edge whenever sudden cross-venue BTC momentum triggers toxic adverse selection against stale resting quotes.</p>
+
+      <h2 id="approach"><span class="t-en">2. Deterministic PhysMat Engineering Approach</span><span class="t-zh">2. PhysMat 确定性工程解法</span></h2>
+      <p>PhysMat's QED Orderflow Shield publishes real-time regime toxicity telemetry backed by a publicly auditable SHA-256 blind-committed track record—every signal hash is committed before the outcome window closes. Test with 20 free real-time calls per active wallet.</p>
+
+      <h2 id="benchmarks"><span class="t-en">3. Verified Quantitative Comparison</span><span class="t-zh">3. 可复现量化对比表</span></h2>
+      <div class="ed-table-wrap">
+        <table class="ed-table">
           <thead><tr><th>Approach</th><th>Footprint</th><th>Latency / Speed</th><th>Production Tradeoff</th></tr></thead>
           <tbody>
-            <tr><td>Unverified Signal Feeds</td><td class="mono">Backtest-only claims</td><td class="mono">No pre-commitment</td><td class="mono">Black-box lag</td></tr>
-            <tr class="row-win"><td><strong>PhysMat QED Orderflow Shield</strong></td><td class="mono">Live SHA-256 blind-committed</td><td class="mono">20 free trial calls</td><td class="mono">Dual-Rail Card / x402 Base USDC</td></tr>
+              <tr><td>Unverified Signal Feeds</td><td class="mono">Backtest-only claims</td><td class="mono">No pre-commitment</td><td class="mono">Black-box lag</td></tr>
+              <tr class="is-win"><td><strong>PhysMat QED Orderflow Shield</strong></td><td class="mono">Live SHA-256 blind-committed</td><td class="mono">20 free trial calls</td><td class="mono">Dual-Rail Card / x402 Base USDC</td></tr>
           </tbody>
         </table>
       </div>
-    </section>
 
-    <section class="hcell" style="margin-bottom:22px">
-      <h2 class="h3" style="font-size:1.25rem">4. Fetch Live Public Track Record &amp; Quickstart Bot</h2>
-      <pre style="margin:0;padding:14px 16px;background:#040508;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow-x:auto;font-size:.82rem;color:#cbd5e1"><code class="language-bash"># 1. Inspect public SHA-256 blind-committed performance
+      <h2 id="integration"><span class="t-en">4. Fetch Live Public Track Record &amp; Quickstart Bot</span><span class="t-zh">4. Fetch Live Public Track Record &amp; Quickstart Bot</span></h2>
+      <div class="ed-code-wrap">
+        <div class="ed-code-head">
+          <span>BASH · Fetch Live Public Track Record &amp; Quickstart Bot</span>
+          <button type="button" class="btn btn-ghost btn-sm ed-copy-btn" style="padding:3px 9px;font-size:.7rem">Copy</button>
+        </div>
+        <pre><code class="language-bash"># 1. Inspect public SHA-256 blind-committed performance
 curl -sS https://api.physmatlab.com/qed/v1/proof/public
 
 # 2. Clone zero-dep starter (20 free live calls per active wallet)
 git clone https://github.com/physmat-lab/qed-trading-bot-quickstart</code></pre>
-    </section>
+      </div>
 
-    <section class="hcell hcell-feat" style="margin-bottom:22px">
-      <h2 class="h3" style="font-size:1.22rem">Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering</h2>
-      <p style="margin:0 0 14px;font-size:.88rem;color:var(--ink-2)">Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-primary btn-sm" href="https://api.physmatlab.com/qed/">View Live QED Telemetry</a>
-        <a class="btn btn-secondary btn-sm" href="/pricing.html">Pro Unlimited Access ($39/mo)</a>
-        <a class="btn btn-ghost btn-sm" href="/enterprise.html">Custom Maker Shield Calibration ($1,500)</a>
+      <div class="ed-next-step">
+        <h2><span class="t-en">Verify Locally First — Or Lock 24h/48h Deterministic Delivery</span><span class="t-zh">先在本地零上传验真，再按需解锁生产版或定制交付</span></h2>
+        <p style="margin:0;font-size:.9rem;color:var(--ink-2)"><span class="t-en">Test every claim locally with zero uploads (1K browser studio, 50K open dataset, or 17-tool zero-login MCP). Production licensing ships instantly via Creem USD, Afdian CNY, or Base USDC with a 14-day refund guarantee.</span><span class="t-zh">支持先本地零上传验真（1K 光学工坊、50K 开源数据集或 17 路零登录 MCP），商用授权支持 Creem USD、爱发电 CNY 与 Base USDC 0 秒交付，全渠道享 14 天退款保障。</span></p>
+        <div class="ed-actions">
+          <a class="btn btn-primary btn-sm" href="..https://api.physmatlab.com/qed/">View Live QED Telemetry</a>
+          <a class="btn btn-secondary btn-sm" href="../pricing.html">Pro Unlimited Access ($39/mo)</a>
+          <a class="btn btn-ghost btn-sm" href="../enterprise.html">Custom Maker Shield Calibration ($1,500)</a>
+        </div>
+        <form id="sol-lead-form" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--hairline);display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input id="sol-lead-email" type="email" required placeholder="quant@desk.io — QED Verification Spec &amp; x402 Agent SDK Guide" style="flex:1;min-width:220px;height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--hairline-strong);background:var(--bg-deep);color:var(--ink);font-family:var(--font-mono);font-size:.82rem"/>
+          <button id="sol-lead-btn" type="submit" class="btn btn-secondary btn-sm"><span class="t-en">Send QED &amp; x402 Spec →</span><span class="t-zh">获取 QED 与 x402 规范 →</span></button>
+          <span id="sol-lead-msg" class="mono" style="font-size:.76rem;color:var(--cyan)"></span>
+        </form>
+        <script>
+          (function(){
+            var f=document.getElementById("sol-lead-form");
+            if(!f) return;
+            f.addEventListener("submit",function(ev){
+              ev.preventDefault();
+              var em=document.getElementById("sol-lead-email").value.trim();
+              var msg=document.getElementById("sol-lead-msg");
+              if(!em||em.indexOf("@")<1){msg.textContent="Enter a valid work email.";return;}
+              msg.textContent="Sending...";
+              fetch("https://api.physmatlab.com/v1/leads/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,source:"pseo_guide",utm_source:"seo",utm_campaign:"btc-anchored-orderflow-toxic-shield-api"})})
+                .then(function(r){return r.json();})
+                .then(function(d){msg.textContent=d&&d.ok?"Sent! Check your inbox.":"Retry shortly.";})
+                .catch(function(){msg.textContent="Network error — please retry.";});
+            });
+          })();
+        </script>
       </div>
-      <form id="sol-lead-form" style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <input id="sol-lead-email" type="email" required placeholder="engineer@studio.com (Get Free 0 KB Calibration Kit + Benchmarks)" style="flex:1;min-width:220px;height:38px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:#070910;color:#f4f5f8;font-size:.84rem"/>
-        <button id="sol-lead-btn" type="submit" class="btn btn-primary btn-sm">Send Free Kit →</button>
-        <span id="sol-lead-msg" style="font-size:.78rem;color:#5eead4"></span>
-      </form>
-      <script>
-        (function(){
-          var f=document.getElementById("sol-lead-form");
-          if(!f) return;
-          f.addEventListener("submit",function(ev){
-            ev.preventDefault();
-            var em=document.getElementById("sol-lead-email").value.trim();
-            var msg=document.getElementById("sol-lead-msg");
-            if(!em||em.indexOf("@")<1){msg.textContent="Enter a valid work email.";return;}
-            msg.textContent="Sending...";
-            fetch("https://api.physmatlab.com/v1/leads/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,source:"pseo_guide",utm_source:"seo",utm_campaign:"btc-anchored-orderflow-toxic-shield-api"})})
-              .then(function(r){return r.json();})
-              .then(function(d){msg.textContent=d&&d.ok?"Sent! Check your inbox for the free calibration kit.":"Retry shortly.";})
-              .catch(function(){msg.textContent="Network error — please retry.";});
-          });
-        })();
-      </script>
-    </section>
 
-    <section class="hcell" style="margin-bottom:22px">
-      <h2 class="h3" style="font-size:1.22rem">Frequently Asked Engineering Questions</h2>
-      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
-        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">How can I verify the track record is not cherry-picked?</h3>
-        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">Every prediction payload is SHA-256 committed ahead of the settlement window and publicly verifiable via /qed/v1/proof/public.</p>
+      <h2 id="faq"><span class="t-en">5. Frequently Asked Engineering Questions</span><span class="t-zh">5. 常见工程问题</span></h2>
+      <div class="ed-faq">
+          <details open>
+            <summary>How can I verify the track record is not cherry-picked?</summary>
+            <p>Every prediction payload is SHA-256 committed ahead of the settlement window and publicly verifiable via /qed/v1/proof/public.</p>
+          </details>
+          <details>
+            <summary>How do I unlock the 20 free real-time calls?</summary>
+            <p>Pass your active EVM wallet address via the quickstart script—no signup form or credit card needed.</p>
+          </details>
+          <details>
+            <summary>Does this service custody user funds?</summary>
+            <p>Never. QED is a strictly read-only telemetry and risk-shield signal API; your execution keys stay 100% on your own infrastructure.</p>
+          </details>
       </div>
-      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
-        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">How do I unlock the 20 free real-time calls?</h3>
-        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">Pass your active EVM wallet address via the quickstart script—no signup form or credit card needed.</p>
-      </div>
-      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
-        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">Does this service custody user funds?</h3>
-        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">Never. QED is a strictly read-only telemetry and risk-shield signal API; your execution keys stay 100% on your own infrastructure.</p>
-      </div>
-    </section>
 
-    <section class="hcell">
-      <h2 class="h3" style="font-size:1.15rem">Related Engineering Guides</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px">
-        <a href="/solutions/x402-base-usdc-micropayments-agent-api.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
-          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Quant &amp; Agent APIs</div>
-          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">HTTP 402 + Base USDC (x402) + Card Dual-Rail Monetization for AI Agents →</div>
-        </a>
-        <a href="/solutions/polymarket-deribit-implied-probability-mcp.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
-          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Quant &amp; Agent APIs</div>
-          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Polymarket vs Deribit Implied Probability &amp; Mispricing Scanner (MCP) →</div>
-        </a>
-        <a href="/solutions/ue5-ssss-silhouette-bleeding-fix.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
-          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Real-Time Optics</div>
-          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Fix UE5.9 SSSS Silhouette Bleeding &amp; Free +64 MB 4K VRAM →</div>
-        </a>
-        <a href="/solutions/ue5-4k-subsurface-scattering-benchmark.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
-          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Real-Time Optics</div>
-          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →</div>
-        </a>
+      <h2 id="related"><span class="t-en">Related Engineering Guides</span><span class="t-zh">延伸工程方案</span></h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px">
+          <a href="x402-base-usdc-micropayments-agent-api.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
+            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Quant &amp; Agent APIs</div>
+            <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">HTTP 402 + Base USDC (x402) + Card Dual-Rail Monetization for AI Agents →</div>
+          </a>
+          <a href="polymarket-deribit-implied-probability-mcp.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
+            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Quant &amp; Agent APIs</div>
+            <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">Polymarket vs Deribit Implied Probability &amp; Mispricing Scanner (MCP) →</div>
+          </a>
+          <a href="ue5-ssss-silhouette-bleeding-fix.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
+            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
+            <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">Fix UE5.9 SSSS Silhouette Bleeding &amp; Free +64 MB 4K VRAM →</div>
+          </a>
+          <a href="ue5-4k-subsurface-scattering-benchmark.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
+            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
+            <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →</div>
+          </a>
       </div>
-    </section>
-  </article>
-</main>
-<footer style="border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding:28px 20px;color:#8b92a5;font-size:.8rem">
-  <div class="container" style="max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
-    <div>© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP</div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap">
-      <a href="/solutions/index.html" style="color:#5eead4;text-decoration:none">Solutions Hub</a>
-      <a href="/llms.txt" style="color:#8b92a5;text-decoration:none">llms.txt</a>
-      <a href="/enterprise.html" style="color:#8b92a5;text-decoration:none">Enterprise / NDA</a>
-      <a href="mailto:licensing@physmatlab.com" style="color:#8b92a5;text-decoration:none">licensing@physmatlab.com</a>
-    </div>
+    </article>
   </div>
-</footer>
+</main>
+<div id="os-footer-slot"></div>
   <script defer src="../assets/vendor/lenis.min.js"></script>
   <script defer src="../assets/vendor/motion.min.js"></script>
   <script defer src="../assets/vendor/fuse.basic.min.js"></script>

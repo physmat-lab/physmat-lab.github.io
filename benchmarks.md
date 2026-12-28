@@ -1,7 +1,7 @@
 # Public Leaderboards — Physical AI Conservation & Real-Time SSS Benchmarks · PhysMat Lab
 > Canonical URL: https://physmatlab.com/benchmarks.html
 > Summary: Silicon-verified leaderboards: Real-Time 4K SSS FPS & VRAM Ladder (UE5.9 55.9 FPS, 0.00 ms SSSS pass, PBRT-v4 9.39x, Blender Cycles 1.46x) & Physical AI Dataset Conservation Leaderboard.
-PhysMat Lab
+PhysMat
 
 Flagships
 
@@ -17,15 +17,11 @@ Blog
 
 Products
 
-Search
-
-⌘K
-
 中文
 
-$199 Studio Pack
+Buy $199
 
-SILICON BENCHMARKS · RTX 4090
+SILICON BENCHMARKS · RTX 4090 SM_89
 
 Silicon-Verified Rendering & Physical AI
 
@@ -35,29 +31,175 @@ Download 50K Dataset
 
 Reproduce Locally
 
+SILICON PROFILEGPU · RTX 4090 SM_89
+
+VERIFIED
+
+UE5.9 200% Skin SSS · 0 KB LUT Basepass Parity
+
+UE5.9 4K
+
+55.9 FPS / 0.00 ms SSSS
+
+PBRT-v4
+
+9.39× Equal-RMSE
+
+RTX 4090 Fusion
+
+3.15× / -94.9 MiB
+
+7nm ASAP7 ECO
+
+-55% Leak / UNSAT
+
+3840×2160 · 122 Steady Frames · FP64 6.29M px Audit
+
+UE5.9 4K
+
+55.9 FPS · 0.00 ms SSSS · 0 KB LUT
+
+PBRT-v4
+
+9.39× Equal-RMSE Speedup
+
+BLENDER CYCLES
+
+1.46× Random-Walk Parity
+
+RTX 4090 FUSION
+
+3.15× 1-Pass · -94.9 MiB VRAM
+
+7NM ASAP7 ECO
+
+-55.0% Leakage · Kepler-Formal UNSAT
+
+FP64 AUDIT
+
+6.29M px · 0 Energy / Polarization Violations
+
+WASM32 EDGE
+
+1 KB Stripped · 128 MB RAM · < 6 ms
+
+UE5.9 4K
+
+55.9 FPS · 0.00 ms SSSS · 0 KB LUT
+
+PBRT-v4
+
+9.39× Equal-RMSE Speedup
+
+BLENDER CYCLES
+
+1.46× Random-Walk Parity
+
+RTX 4090 FUSION
+
+3.15× 1-Pass · -94.9 MiB VRAM
+
+7NM ASAP7 ECO
+
+-55.0% Leakage · Kepler-Formal UNSAT
+
+FP64 AUDIT
+
+6.29M px · 0 Energy / Polarization Violations
+
+WASM32 EDGE
+
+1 KB Stripped · 128 MB RAM · < 6 ms
+
+UE5.9 4K
+
+55.9 FPS · 0.00 ms SSSS · 0 KB LUT
+
+PBRT-v4
+
+9.39× Equal-RMSE Speedup
+
+BLENDER CYCLES
+
+1.46× Random-Walk Parity
+
+RTX 4090 FUSION
+
+3.15× 1-Pass · -94.9 MiB VRAM
+
+7NM ASAP7 ECO
+
+-55.0% Leakage · Kepler-Formal UNSAT
+
+FP64 AUDIT
+
+6.29M px · 0 Energy / Polarization Violations
+
+WASM32 EDGE
+
+1 KB Stripped · 128 MB RAM · < 6 ms
+
+UE5.9 4K
+
+55.9 FPS · 0.00 ms SSSS · 0 KB LUT
+
+PBRT-v4
+
+9.39× Equal-RMSE Speedup
+
+BLENDER CYCLES
+
+1.46× Random-Walk Parity
+
+RTX 4090 FUSION
+
+3.15× 1-Pass · -94.9 MiB VRAM
+
+7NM ASAP7 ECO
+
+-55.0% Leakage · Kepler-Formal UNSAT
+
+FP64 AUDIT
+
+6.29M px · 0 Energy / Polarization Violations
+
+WASM32 EDGE
+
+1 KB Stripped · 128 MB RAM · < 6 ms
+
 Equal-RMSE Speedup
 
-9.39×
+9.39
 
 PBRT-v4 · 1.46× Cycles
 
 UE5.9 4K Steady
 
-55.9 FPS
+55.9
+
+FPS
 
 0.00 ms SSSS · 0 KB LUT
 
 FP64 Conservation
 
-6.29M px
+6.29
+
+M px
 
 0 Violations
 
 Zero-Browser Kernel
 
-1 KB
+KB
 
 WASM32 · 128 MB RAM
+
+01 ·
+
+INTERACTIVE PROFILES
+
+Cross-Engine Rendering, Conservation & Edge Telemetry
 
 All Benchmarks
 
@@ -138,145 +280,3 @@ LUT / VRAM
 SSSS Pass
 
 4K / Target
-
-Measured Delta
-
-#1
-
-PhysMat 4D SSS (0 KB LUT)
-
-0 KB LUT (-64 MB vs SSSS)
-
-0.00 ms
-
-55.9 FPS
-
-9.39× PBRT-v4 · 1.46× Cycles
-
-#2
-
-PBRT-v4 Equal-RMSE Reference Path Tracer
-
-0 KB
-
-Offline CPU/GPU
-
-Equal-RMSE Target
-
-1.00× (PhysMat is 9.39× faster)
-
-#3
-
-Blender Cycles Random-Walk SSS (256 spp)
-
-0 KB
-
-Offline Raymarch
-
-256 spp Reference
-
-1.00× (PhysMat is 1.46× faster)
-
-#4
-
-UE5.9 Built-in Subsurface Profile (SSSS)
-
-+64 MB RT
-
-1.73 ms
-
-53.2 FPS
-
-Screen-Space Halo Bleed
-
-#5
-
-UE5.9 Real-Time Random-Walk (12 spp)
-
-0 KB (Noisy)
-
-0.00 ms
-
-54.7 FPS
-
-Visible Stochastic Variance
-
-#6
-
-UE5.9 Real-Time Random-Walk (64 spp)
-
-0 KB
-
-7.43 ms Base
-
-44.1 FPS
-
-37.1 FPS 1% Low
-
-LEADERBOARD 02 · PHYSICAL AI CONSERVATION
-
-6.29M-Pixel Audit: 4-Modality Sensor Data (RGB + LWIR + Spectral + Polarization)
-
-Audit 50K Open Sample
-
-Rank
-
-Dataset Paradigm
-
-Pixel-Locked Modalities
-
-Energy / Polarization
-
-8–14 μm LWIR
-
-Score
-
-#1
-
-PhysMat 4-Modality Physical Sensor v1
-
-RGB + LWIR + Spectral + Polarization
-
-0 / 6,291,456 px
-
-256K – 585K Exact
-
-100.0
-
-#2
-
-Game-Engine Pseudo-IR Capture
-
-RGB + False-Color LUT
-
-No Polarization
-
-False-Color Heuristic
-
-48.0
-
-#3
-
-Unconstrained Video Diffusion
-
-RGB Only
-
->1.0 Energy Gain
-
-Unsupported
-
-22.0
-
-03 ·
-
-1 KB WASM32 & PROOF
-
-Zero-Browser WASM32 Edge Kernels vs Headless Containers
-
-Stripped WebAssembly kernels replace heavy headless browser stacks with sub-6ms structured extraction and 12× lower memory footprint.
-
-1 KB
-
-Stripped Core Binary
-
-vs ~320 MB Chromium container image.

@@ -5,56 +5,61 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>ExactSynth — Air-Gapped Post-Synthesis Silicon Leakage ECO &amp; AI-for-EDA Engine · PhysMat Lab</title>
   <meta name="description" content="Third-party certified post-synthesis resynth &amp; Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area &amp; -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox."/>
-  <meta name="theme-color" content="#000000"/>
+  <meta name="theme-color" content="#060709"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="preload" href="assets/vendor/geist-mono.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <style>
-    .esyn-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr); gap: 22px; align-items: end; margin-bottom: 24px; }
-    .esyn-stat-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .esyn-stat-tile { padding: 13px 14px; border: 1px solid var(--hairline-hi); border-radius: 12px; background: var(--surface); }
-    .esyn-stat-num { font-family: var(--font-mono); font-size: 1.38rem; font-weight: 700; color: var(--cyan); line-height: 1.15; }
-    .esyn-stat-lbl { font-size: .72rem; color: var(--muted); margin-top: 4px; }
-    .esyn-badge-live { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(var(--cyan-rgb), .38); background: rgba(var(--cyan-rgb), .09); color: var(--cyan); font-family: var(--font-mono); font-size: .7rem; font-weight: 600; }
+    .esyn-hero { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(280px, 0.88fr); gap: 28px; align-items: end; }
+    .esyn-stat-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden; }
+    .esyn-stat-tile { padding: 15px 16px; background: rgba(6, 7, 9, 0.78); }
+    html[data-theme="ivory"] .esyn-stat-tile { background: rgba(255, 255, 255, 0.90); }
+    .esyn-stat-num { font-family: var(--font-mono); font-size: 1.38rem; font-weight: 620; letter-spacing: -0.025em; color: var(--cyan); line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .esyn-stat-lbl { font-size: .72rem; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+    .esyn-badge-live { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(var(--cyan-rgb), .36); background: rgba(var(--cyan-rgb), .08); color: var(--cyan); font-family: var(--font-mono); font-size: .7rem; font-weight: 600; }
     .esyn-lab-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr); gap: 18px; align-items: start; }
-    .esyn-panel { border: 1px solid var(--hairline-hi); border-radius: 14px; background: var(--surface); overflow: hidden; }
-    .esyn-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 11px 14px; border-bottom: 1px solid var(--hairline); background: var(--surface-2); }
-    .esyn-textarea { width: 100%; min-height: 295px; padding: 14px; border: 0; background: #05070c; color: #dbeafe; font-family: var(--font-mono); font-size: .76rem; line-height: 1.55; resize: vertical; outline: none; display: block; }
+    .esyn-panel { border: 1px solid var(--hairline); border-radius: 12px; background: var(--t1-card-bg); box-shadow: inset 0 1px 0 var(--top-sheen); overflow: hidden; }
+    .esyn-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 11px 14px; border-bottom: 1px solid var(--hairline); background: rgba(255, 255, 255, 0.025); }
+    html[data-theme="ivory"] .esyn-panel-head { background: var(--surface-2); }
+    .esyn-textarea { width: 100%; min-height: 295px; padding: 14px; border: 0; background: #07090d; color: #dbeafe; font-family: var(--font-mono); font-size: .76rem; line-height: 1.55; resize: vertical; outline: none; display: block; }
     html[data-theme="ivory"] .esyn-textarea { background: #f8fafc; color: #0f172a; }
     .esyn-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px 14px; border-top: 1px solid var(--hairline); background: var(--surface); }
     .esyn-field { display: flex; flex-direction: column; gap: 5px; font-size: .72rem; color: var(--muted); }
     .esyn-field select, .esyn-field input { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--hairline-hi); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: .78rem; }
-    .esyn-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 14px; border-bottom: 1px solid var(--hairline); }
-    .esyn-kpi { padding: 10px 12px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--bg); }
+    .esyn-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border-bottom: 1px solid var(--hairline); }
+    .esyn-kpi { padding: 12px 14px; background: var(--bg-deep); }
     .esyn-kpi .lbl { font-size: .66rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
-    .esyn-kpi .val { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; margin-top: 4px; color: var(--ink); }
-    .esyn-kpi .val.esyn-pos { color: #34d399; }
+    .esyn-kpi .val { font-family: var(--font-mono); font-size: 1.24rem; font-weight: 620; margin-top: 4px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .esyn-kpi .val.esyn-pos { color: var(--cyan); }
     .esyn-kpi .sub { font-size: .68rem; color: var(--muted); margin-top: 2px; }
-    .esyn-codebox { margin: 0; padding: 14px; max-height: 270px; overflow: auto; background: #05070c; color: #cbd5e1; font-family: var(--font-mono); font-size: .74rem; line-height: 1.5; }
+    .esyn-codebox { margin: 0; padding: 14px; max-height: 270px; overflow: auto; background: #07090d; color: #cbd5e1; font-family: var(--font-mono); font-size: .74rem; line-height: 1.5; }
     html[data-theme="ivory"] .esyn-codebox { background: #f8fafc; color: #0f172a; }
     .esyn-table-wrap { overflow-x: auto; }
     .esyn-tbl { width: 100%; border-collapse: collapse; font-size: .72rem; }
-    .esyn-tbl th, .esyn-tbl td { padding: 9px 7px; border-bottom: 1px solid var(--hairline); text-align: left; white-space: nowrap; }
-    .esyn-tbl th { color: var(--muted); font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; background: var(--surface-2); }
+    .esyn-tbl th, .esyn-tbl td { padding: 9px 8px; border-bottom: 1px solid var(--hairline); text-align: left; white-space: nowrap; }
+    .esyn-tbl th { color: var(--muted); font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; background: var(--table-head); }
     #sandbox, #benchmarks, #pricing { scroll-margin-top: 88px; }
-    .esyn-pos { color: #34d399; font-weight: 600; font-family: var(--font-mono); }
-    .esyn-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .esyn-track-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--hairline-hi); border-radius: 14px; background: var(--surface); }
-    .esyn-track-tag { display: inline-block; width: fit-content; padding: 3px 9px; border-radius: 999px; font-family: var(--font-mono); font-size: .68rem; border: 1px solid rgba(var(--cyan-rgb), .38); color: var(--cyan); background: rgba(var(--cyan-rgb), .08); }
+    .esyn-pos { color: var(--cyan); font-weight: 600; font-family: var(--font-mono); }
+    .esyn-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden; }
+    .esyn-track-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; background: var(--surface); transition: background 180ms var(--ease); }
+    .esyn-track-card:hover { background: var(--surface-2); }
+    .esyn-track-tag { display: inline-block; width: fit-content; padding: 3px 9px; border-radius: 999px; font-family: var(--font-mono); font-size: .68rem; border: 1px solid rgba(var(--cyan-rgb), .34); color: var(--cyan); background: rgba(var(--cyan-rgb), .07); }
     .esyn-pricing-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .esyn-price-card { display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid var(--hairline-hi); border-radius: 14px; background: var(--surface); }
-    .esyn-price-card.is-featured { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(var(--cyan-rgb), .25); background: linear-gradient(180deg, rgba(var(--cyan-rgb), .07), var(--surface) 45%); }
-    .esyn-price-num { font-family: var(--font-mono); font-size: 1.85rem; font-weight: 700; line-height: 1.1; }
+    .esyn-price-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--t1-card-bg); box-shadow: inset 0 1px 0 var(--top-sheen); transition: border-color 180ms var(--ease); }
+    .esyn-price-card:hover { border-color: var(--hairline-hi); }
+    .esyn-price-card.is-featured { border-color: rgba(var(--gold-rgb), .46); box-shadow: inset 0 1px 0 rgba(var(--gold-rgb), .24); background: linear-gradient(180deg, rgba(var(--gold-rgb), .075), var(--surface) 48%); }
+    .esyn-price-num { font-family: var(--font-mono); font-size: 1.85rem; font-weight: 620; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
     .esyn-list { margin: 0; padding-left: 17px; font-size: .8rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
     .esyn-snippet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .esyn-trust-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
-    .esyn-trust-step { padding: 16px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface); }
+    .esyn-trust-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden; margin-top: 18px; }
+    .esyn-trust-step { padding: 18px 20px; background: var(--surface); }
     .esyn-cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
-    .esyn-cert-card { padding: 18px; border: 1px solid var(--hairline-hi); border-radius: 14px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
-    .esyn-cert-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .esyn-cert-kpi { padding: 9px 10px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--bg); }
-    .esyn-cert-kpi .num { font-family: var(--font-mono); font-size: 1.08rem; font-weight: 700; color: #34d399; line-height: 1.15; }
+    .esyn-cert-card { padding: 20px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--t1-card-bg); box-shadow: inset 0 1px 0 var(--top-sheen); display: flex; flex-direction: column; gap: 12px; }
+    .esyn-cert-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: 10px; overflow: hidden; }
+    .esyn-cert-kpi { padding: 10px 11px; background: var(--bg-deep); }
+    .esyn-cert-kpi .num { font-family: var(--font-mono); font-size: 1.06rem; font-weight: 620; color: var(--cyan); line-height: 1.15; font-variant-numeric: tabular-nums; }
     .esyn-cert-kpi .cap { font-size: .68rem; color: var(--muted); margin-top: 3px; line-height: 1.3; }
     @media (max-width: 1080px) {
       .esyn-hero, .esyn-lab-grid, .esyn-tracks, .esyn-pricing-grid, .esyn-snippet-grid, .esyn-trust-bar, .esyn-cert-grid { grid-template-columns: 1fr; }
@@ -84,7 +89,6 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_exactsynth.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"SoftwareApplication","name":"ExactSynth Air-Gapped Post-Synthesis Leakage & Multi-Vt ECO Optimizer","applicationCategory":"DeveloperApplication","operatingSystem":"Linux x86_64, Windows x64, WebAssembly (0-Upload Browser)","url":"https://physmatlab.com/exactsynth.html","image":"https://physmatlab.com/assets/og/og_exactsynth.png","description":"Third-party certified post-synthesis resynth & Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area & -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"0","highPrice":"3500","offerCount":"4"}}]}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
-  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
 <body data-page="exactsynth">
@@ -93,52 +97,101 @@
 <main class="page-pad">
   <!-- SECTION 1: HERO -->
   <section class="container section-tight">
-    <div class="esyn-hero">
-      <div>
-        <div class="kicker">
-          <span id="esyn-wasm-badge" class="esyn-badge-live">LOADING 4.3 KB ZERO-IMPORT WASM32…</span>
+    <div class="lab-hero">
+      <img class="lab-hero-bg" src="assets/hero/hero_exactsynth_wafer.jpg" alt="" aria-hidden="true" loading="eager" decoding="async"/>
+      <div class="lab-hero-scrim" aria-hidden="true"></div>
+      <div class="lab-hero-inner esyn-hero">
+        <div>
+          <div class="kicker">
+            <span id="esyn-wasm-badge" class="esyn-badge-live">LOADING 4.3 KB ZERO-IMPORT WASM32…</span>
+          </div>
+          <h1 class="h2" style="margin-top:14px;font-size:clamp(2rem,3.4vw,2.95rem);line-height:1.14">
+            <span class="t-en">Cut Post-Route Area 21%.<br/>Halve 7nm Leakage.</span>
+            <span class="t-zh">布线后面积直降 21%，<br/>7nm 漏电减半。</span>
+          </h1>
+          <p class="lead" style="margin-top:14px;font-size:.98rem;max-width:600px">
+            <span class="t-en">A 369 KB offline post-synthesis &amp; Multi-Vt ECO engine verified end-to-end by OpenROAD, OpenSTA (SPEF+VCD), and Kepler-Formal SAT equivalence—emitting drop-in DC, PrimeTime, and Innovus Tcl in milliseconds.</span>
+            <span class="t-zh">369 KB 零依赖离线重综合与 Multi-Vt ECO 引擎，全程通过 OpenROAD、OpenSTA（SPEF+VCD）与 Kepler-Formal SAT 形式等价第三方实测，毫秒直出 DC / PrimeTime / Innovus 增量脚本。</span>
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+            <a href="#sandbox" class="btn btn-primary">
+              <span class="t-en">Run Live 0-Upload WASM Sandbox</span>
+              <span class="t-zh">立即运行 0 上传浏览器 WASM 沙盒</span>
+            </a>
+            <a href="#pricing" class="btn btn-secondary">
+              <span class="t-en">Free Offline Audit &amp; Site Licensing</span>
+              <span class="t-zh">免费离线体检版与商业授权</span>
+            </a>
+            <a href="#benchmarks" class="btn btn-ghost">
+              <span class="t-en">Third-Party Certified Benchmarks</span>
+              <span class="t-zh">查看第三方认证实测数据</span>
+            </a>
+          </div>
         </div>
-        <h1 class="h2" style="margin-top:12px;font-size:clamp(1.72rem,2.95vw,2.48rem);line-height:1.18">
-          <span class="t-en">-21.58% Post-Route Die Area &amp; -55.02% 7nm Leakage.<br/>Kepler-Formal UNSAT · OpenROAD &amp; OpenSTA Certified.</span>
-          <span class="t-zh">45nm 布线后 Die 面积 -21.58% · 7nm 漏电 -55.02%。<br/>Kepler-Formal UNSAT · OpenROAD / OpenSTA 第三方实测。</span>
-        </h1>
-        <p class="lead" style="margin-top:12px;font-size:.95rem;max-width:720px">
-          <span class="t-en">ExactSynth is a 369 KB zero-dependency native post-synthesis optimizer &amp; Multi-Vt ECO engine verified end-to-end on real silicon flows with zero synthetic libraries: full OpenROAD 45nm P&amp;R (<code>6_final.spef</code> + 100% VCD, 0 DRC) and official ASAP7 7nm Multi-Vt (<code>SLVT/LVT/RVT</code>) zero-route-delta ECO in 4.88 ms. Drop incremental <code>size_cell</code> / <code>ecoChangeCell</code> / <code>replace_cell</code> Tcl into DC, PrimeTime, Innovus, or OpenSTA—or run 33+ evals/s/core via <code>--daemon-json</code> with zero FlexLM lock.</span>
-          <span class="t-zh">ExactSynth 是一款仅 369 KB 的纯离线、零外部依赖后综合重综合与 Multi-Vt ECO 引擎，全程通过 100% 第三方工业工具独立认证（无任何合成库）：45nm Nangate45 OpenROAD 全布线后实体芯片（0 DRC + 真实 <code>6_final.spef</code> + 100% VCD）与 7nm ASAP7 官方原版多阈值库（<code>SLVT/LVT/RVT</code>）4.88 ms 零绕线变动 ECO。可直出 DC / PrimeTime / Innovus / OpenSTA 增量脚本，并提供无 FlexLM 锁的 <code>--daemon-json</code> 毫秒级 AI-for-EDA 常驻引擎。</span>
-        </p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-          <a href="#sandbox" class="btn btn-primary">
-            <span class="t-en">Run Live 0-Upload WASM Sandbox</span>
-            <span class="t-zh">立即运行 0 上传浏览器 WASM 沙盒</span>
-          </a>
-          <a href="#pricing" class="btn btn-ghost">
-            <span class="t-en">Free Offline Audit &amp; Site Licensing</span>
-            <span class="t-zh">免费离线体检版与商业授权</span>
-          </a>
-          <a href="#benchmarks" class="btn btn-ghost">
-            <span class="t-en">Third-Party Certified Benchmarks</span>
-            <span class="t-zh">查看第三方认证实测数据</span>
-          </a>
+
+        <div class="esyn-stat-strip" aria-label="Verified hardware telemetry">
+          <div class="esyn-stat-tile">
+            <div class="esyn-stat-num">-21.58%</div>
+            <div class="esyn-stat-lbl"><span class="t-en">45nm Post-Route Die Area · 0 DRC (47.6 ms)</span><span class="t-zh">45nm 布线后 Die 面积 · 0 DRC（47.6 ms）</span></div>
+          </div>
+          <div class="esyn-stat-tile">
+            <div class="esyn-stat-num">-55.02%</div>
+            <div class="esyn-stat-lbl"><span class="t-en">7nm ASAP7 Comb Leak · -22.44% Pwr (4.88 ms)</span><span class="t-zh">7nm ASAP7 组合漏电 · 总功耗 -22.44%（4.88 ms）</span></div>
+          </div>
+          <div class="esyn-stat-tile">
+            <div class="esyn-stat-num">UNSAT</div>
+            <div class="esyn-stat-lbl"><span class="t-en">Kepler-Formal KISSAT SAT · 0.59 s Equiv</span><span class="t-zh">Kepler-Formal KISSAT SAT 形式等价（0.59 s）</span></div>
+          </div>
+          <div class="esyn-stat-tile">
+            <div class="esyn-stat-num">130 ms</div>
+            <div class="esyn-stat-lbl"><span class="t-en">16K-Cell 90nm MCU ECO · 33+/s AI-EDA</span><span class="t-zh">1.6 万门 MCU ECO · 33+/s AI-EDA 并发</span></div>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="esyn-stat-strip" aria-label="Verified hardware telemetry">
-        <div class="esyn-stat-tile">
-          <div class="esyn-stat-num">-21.58%</div>
-          <div class="esyn-stat-lbl"><span class="t-en">45nm Post-Route Die Area · 0 DRC (47.6 ms)</span><span class="t-zh">45nm 布线后 Die 面积 · 0 DRC（47.6 ms）</span></div>
-        </div>
-        <div class="esyn-stat-tile">
-          <div class="esyn-stat-num">-55.02%</div>
-          <div class="esyn-stat-lbl"><span class="t-en">7nm ASAP7 Comb Leak · -22.44% Pwr (4.88 ms)</span><span class="t-zh">7nm ASAP7 组合漏电 · 总功耗 -22.44%（4.88 ms）</span></div>
-        </div>
-        <div class="esyn-stat-tile">
-          <div class="esyn-stat-num">UNSAT</div>
-          <div class="esyn-stat-lbl"><span class="t-en">Kepler-Formal KISSAT SAT · 0.59 s Equiv</span><span class="t-zh">Kepler-Formal KISSAT SAT 形式等价（0.59 s）</span></div>
-        </div>
-        <div class="esyn-stat-tile">
-          <div class="esyn-stat-num">130 ms</div>
-          <div class="esyn-stat-lbl"><span class="t-en">16K-Cell 90nm MCU ECO · 33+/s AI-EDA</span><span class="t-zh">1.6 万门 MCU ECO · 33+/s AI-EDA 并发</span></div>
-        </div>
+  <!-- SECTION 1.5: BESPOKE SVG ARCHITECTURE EXPLAINER (STRIPE x ANTHROPIC STYLE) -->
+  <section class="container section-tight" style="padding-top:6px">
+    <div style="border:1px solid var(--hairline-strong);border-radius:14px;background:radial-gradient(80% 70% at 50% 0%,rgba(229,193,133,0.06),transparent 72%),var(--surface);box-shadow:inset 0 1px 0 var(--top-sheen);overflow:hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid var(--hairline);font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">
+        <span><span class="t-en">ARCHITECTURE · ZERO-ROUTE-DELTA SILICON ECO FLOW</span><span class="t-zh">架构原理图 · 零绕线变动后综合与 Multi-Vt ECO 闭环</span></span>
+        <span style="color:var(--gold)">369 KB · AIR-GAPPED</span>
+      </div>
+      <div style="padding:18px 16px;overflow-x:auto">
+        <svg viewBox="0 0 980 176" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ExactSynth Post-Synthesis and Multi-Vt ECO Verification Pipeline" style="width:100%;height:auto;display:block">
+          <defs>
+            <linearGradient id="esynGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E5C185"/><stop offset="100%" stop-color="#5EEAD4"/></linearGradient>
+            <marker id="esynArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 2L8 5L1 8" stroke="#8B93A3" stroke-width="1.4" fill="none"/></marker>
+          </defs>
+          <rect x="14" y="24" width="206" height="126" rx="12" fill="#0B0D11" stroke="rgba(255,255,255,0.14)"/>
+          <text x="30" y="50" fill="#8B93A3" font-family="Geist Mono,monospace" font-size="10.5" letter-spacing="1.2">01 · INPUT ARTIFACTS</text>
+          <text x="30" y="78" fill="#F5F7FA" font-family="Geist,sans-serif" font-size="15.5" font-weight="600">Mapped Gate Netlist</text>
+          <text x="30" y="102" fill="#9AA3B2" font-family="Geist Mono,monospace" font-size="11.5">Verilog (.v) + Liberty (.lib)</text>
+          <text x="30" y="122" fill="#9AA3B2" font-family="Geist Mono,monospace" font-size="11.5">SDC + 6_final.spef + VCD</text>
+          <path d="M220 87H264" stroke="url(#esynGold)" stroke-width="1.6" marker-end="url(#esynArr)"/>
+
+          <rect x="268" y="18" width="234" height="138" rx="12" fill="#11141B" stroke="rgba(229,193,133,0.42)"/>
+          <text x="284" y="45" fill="#E5C185" font-family="Geist Mono,monospace" font-size="10.5" letter-spacing="1.2">02 · EXACTSYNTH CORE (369 KB)</text>
+          <text x="284" y="73" fill="#F5F7FA" font-family="Geist,sans-serif" font-size="15.5" font-weight="600">Exact Resynth + Multi-Vt</text>
+          <text x="284" y="98" fill="#C7CDD8" font-family="Geist Mono,monospace" font-size="11.5">SLVT → LVT → RVT Swapping</text>
+          <text x="284" y="118" fill="#5EEAD4" font-family="Geist Mono,monospace" font-size="11.5">4.88 ms ECO · 0 Route Delta</text>
+          <text x="284" y="138" fill="#8B93A3" font-family="Geist Mono,monospace" font-size="11">33+ evals/s/core · 0 FlexLM</text>
+          <path d="M502 87H546" stroke="url(#esynGold)" stroke-width="1.6" marker-end="url(#esynArr)"/>
+
+          <rect x="550" y="24" width="194" height="126" rx="12" fill="#0B0D11" stroke="rgba(94,234,212,0.34)"/>
+          <text x="566" y="50" fill="#5EEAD4" font-family="Geist Mono,monospace" font-size="10.5" letter-spacing="1.2">03 · FORMAL &amp; STA GATE</text>
+          <text x="566" y="78" fill="#F5F7FA" font-family="Geist,sans-serif" font-size="15.5" font-weight="600">100% 3rd-Party Proof</text>
+          <text x="566" y="102" fill="#C7CDD8" font-family="Geist Mono,monospace" font-size="11.5">Kepler SAT: UNSAT (0.59s)</text>
+          <text x="566" y="122" fill="#C7CDD8" font-family="Geist Mono,monospace" font-size="11.5">OpenROAD 0 DRC · OpenSTA</text>
+          <path d="M744 87H782" stroke="url(#esynGold)" stroke-width="1.6" marker-end="url(#esynArr)"/>
+
+          <rect x="786" y="24" width="180" height="126" rx="12" fill="#0B0D11" stroke="rgba(255,255,255,0.16)"/>
+          <text x="802" y="50" fill="#8B93A3" font-family="Geist Mono,monospace" font-size="10.5" letter-spacing="1.2">04 · DROP-IN SIGN-OFF</text>
+          <text x="802" y="78" fill="#F5F7FA" font-family="Geist,sans-serif" font-size="15.5" font-weight="600">Incremental Tcl</text>
+          <text x="802" y="102" fill="#E5C185" font-family="Geist Mono,monospace" font-size="11.5">-21.58% 45nm Die Area</text>
+          <text x="802" y="122" fill="#5EEAD4" font-family="Geist Mono,monospace" font-size="11.5">-55.02% 7nm Comb Leak</text>
+        </svg>
       </div>
     </div>
   </section>

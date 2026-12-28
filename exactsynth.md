@@ -3,49 +3,17 @@
 > Summary: Third-party certified post-synthesis resynth & Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area & -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox.
 LOADING 4.3 KB ZERO-IMPORT WASM32…
 
--21.58% Post-Route Die Area & -55.02% 7nm Leakage.
+Cut Post-Route Area 21%.
 
-Kepler-Formal UNSAT · OpenROAD & OpenSTA Certified.
+Halve 7nm Leakage.
 
-45nm 布线后 Die 面积 -21.58% · 7nm 漏电 -55.02%。
+布线后面积直降 21%，
 
-Kepler-Formal UNSAT · OpenROAD / OpenSTA 第三方实测。
+7nm 漏电减半。
 
-ExactSynth is a 369 KB zero-dependency native post-synthesis optimizer & Multi-Vt ECO engine verified end-to-end on real silicon flows with zero synthetic libraries: full OpenROAD 45nm P&R (
+A 369 KB offline post-synthesis & Multi-Vt ECO engine verified end-to-end by OpenROAD, OpenSTA (SPEF+VCD), and Kepler-Formal SAT equivalence—emitting drop-in DC, PrimeTime, and Innovus Tcl in milliseconds.
 
-6_final.spef
-
-+ 100% VCD, 0 DRC) and official ASAP7 7nm Multi-Vt (
-
-SLVT/LVT/RVT
-
-) zero-route-delta ECO in 4.88 ms. Drop incremental
-
-size_cell
-
-ecoChangeCell
-
-replace_cell
-
-Tcl into DC, PrimeTime, Innovus, or OpenSTA—or run 33+ evals/s/core via
-
---daemon-json
-
-with zero FlexLM lock.
-
-ExactSynth 是一款仅 369 KB 的纯离线、零外部依赖后综合重综合与 Multi-Vt ECO 引擎，全程通过 100% 第三方工业工具独立认证（无任何合成库）：45nm Nangate45 OpenROAD 全布线后实体芯片（0 DRC + 真实
-
-6_final.spef
-
-+ 100% VCD）与 7nm ASAP7 官方原版多阈值库（
-
-SLVT/LVT/RVT
-
-）4.88 ms 零绕线变动 ECO。可直出 DC / PrimeTime / Innovus / OpenSTA 增量脚本，并提供无 FlexLM 锁的
-
---daemon-json
-
-毫秒级 AI-for-EDA 常驻引擎。
+369 KB 零依赖离线重综合与 Multi-Vt ECO 引擎，全程通过 OpenROAD、OpenSTA（SPEF+VCD）与 Kepler-Formal SAT 形式等价第三方实测，毫秒直出 DC / PrimeTime / Innovus 增量脚本。
 
 Run Live 0-Upload WASM Sandbox
 
@@ -82,6 +50,12 @@ Kepler-Formal KISSAT SAT 形式等价（0.59 s）
 16K-Cell 90nm MCU ECO · 33+/s AI-EDA
 
 1.6 万门 MCU ECO · 33+/s AI-EDA 并发
+
+ARCHITECTURE · ZERO-ROUTE-DELTA SILICON ECO FLOW
+
+架构原理图 · 零绕线变动后综合与 Multi-Vt ECO 闭环
+
+369 KB · AIR-GAPPED
 
 INTERACTIVE SANDBOX · 100% LOCAL WEBASSEMBLY · ZERO SERVER UPLOAD
 
@@ -280,3 +254,29 @@ Flat annual unlimited-concurrency cluster licensing
 03 · OPEN-SILICON & IC LABS
 
 Drop-In Post-Yosys Pass & 1-Page Audit Cards
+
+开源硅 Post-Yosys 提效外挂与一页审计卡
+
+Built for OpenROAD, OpenLane, Tiny Tapeout, Chipyard, and university IC research groups. Native support for Yosys Verilog-2001
+
+(* src = ... *)
+
+attributes, automatic Liberty unit normalization (
+
+fF/pF
+
+pW/nW/uW
+
+), auto-footprint discovery, and 1-click self-contained HTML Executive PPA Audit Cards with Formality/EQY verification snippets.
+
+专为 OpenROAD、OpenLane、Tiny Tapeout 与高校 IC 实验室打磨：原生解析 Yosys
+
+(* src = ... *)
+
+属性、自动归一化全球工艺库
+
+fF/pF
+
+pW/nW
+
+物理单位、自动推断 Footprint，并一键产出离线一页式 PPA 审计卡与等价验证脚本。

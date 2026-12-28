@@ -7,7 +7,7 @@
 - **Endpoint**: `https://api.physmatlab.com/mcp`
 - **Transport**: Streamable HTTP (`2025-03-26`, JSON-RPC 2.0)
 - **Registry ID**: `io.github.physmat-lab/physmat-lab-mcp` (Official MCP Registry & Glama Verified 100% Uptime)
-- **Tools (13)**: `audit_code_ratchet`, `compress_traceback`, `estimate_gpu_roofline`, `verify_deliverable_guardrail`, `verify_license_status`, plus 8 deterministic verification & proof tools.
+- **Tools (17)**: `audit_code_ratchet`, `compress_traceback`, `estimate_gpu_roofline`, `verify_deliverable_guardrail`, `verify_license_status`, `compute_quant_greeks_dd`, `audit_color_aces_apca`, `audit_physical_conservation`, `audit_pdf_ada_compliance`, plus 8 deterministic verification & proof tools.
 
 ### 1-Line Claude Code CLI Install
 
@@ -65,7 +65,7 @@ code-ratchet check .
 - **Interactive Scalar API Playground**: https://physmatlab.com/docs.html
 - **Autonomous Agent x402 & Apify WASM32 Hub**: https://physmatlab.com/agent.html
 - **Live Public SLO Status**: https://physmatlab.com/status.html
-- **x402 Bazaar Discovery Manifest (11 Paid Base USDC Routes)**: https://api.physmatlab.com/.well-known/x402.json
+- **x402 Bazaar Discovery Manifest (14 Paid Base USDC Routes)**: https://api.physmatlab.com/.well-known/x402.json
 - **A2A Agent Discovery Card**: https://api.physmatlab.com/.well-known/agent-card.json
 - **OpenAPI 3.1 Specs**: https://api.physmatlab.com/openapi.json | https://fast-intel-edge.physmatlab.workers.dev/openapi.json
 - **5 Free Live QED Samples (`HTTP 200`)**: `https://api.physmatlab.com/qed/v1/sample/{tomo,magnet,funding,sports,security}`

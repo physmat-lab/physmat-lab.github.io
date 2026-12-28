@@ -4,12 +4,13 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>RatchetGuard MCP &amp; AI Coding Guardrails — Zero-Login Streamable HTTP MCP · PhysMat Lab</title>
-  <meta name="description" content="Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 13 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails &amp; 4 zero-browser WASM32 Apify Actors."/>
-  <meta name="theme-color" content="#000000"/>
+  <meta name="description" content="Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 17 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails, WASM32 physics/color/quant kernels &amp; 6 zero-browser WASM32 Apify Actors."/>
+  <meta name="theme-color" content="#060709"/>
   <link rel="canonical" href="https://physmatlab.com/mcp.html"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <link rel="stylesheet" href="assets/wish_tier1_ui.css"/>
   <script defer src="assets/vendor/hljs.min.js"></script>
   <script defer src="assets/vendor/lucide.min.js"></script>
@@ -22,18 +23,17 @@
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
   <meta property="og:title" content="RatchetGuard MCP &amp; AI Coding Guardrails — Zero-Login Streamable HTTP MCP · PhysMat Lab"/>
-  <meta property="og:description" content="Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 13 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails &amp; 4 zero-browser WASM32 Apify Actors."/>
+  <meta property="og:description" content="Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 17 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails, WASM32 physics/color/quant kernels &amp; 6 zero-browser WASM32 Apify Actors."/>
   <meta property="og:url" content="https://physmatlab.com/mcp.html"/>
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_mcp.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="RatchetGuard MCP &amp; AI Coding Guardrails — Zero-Login Streamable HTTP MCP · PhysMat Lab"/>
-  <meta name="twitter:description" content="Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 13 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails &amp; 4 zero-browser WASM32 Apify Actors."/>
+  <meta name="twitter:description" content="Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 17 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails, WASM32 physics/color/quant kernels &amp; 6 zero-browser WASM32 Apify Actors."/>
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_mcp.png"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"RatchetGuard MCP & AI Coding Guardrails — Zero-Login Streamable HTTP MCP · PhysMat Lab","description":"Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 13 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails & 4 zero-browser WASM32 Apify Actors.","url":"https://physmatlab.com/mcp.html","image":"https://physmatlab.com/assets/og/og_mcp.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"RatchetGuard MCP & AI Coding Guardrails — Zero-Login Streamable HTTP MCP · PhysMat Lab","description":"Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 17 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails, WASM32 physics/color/quant kernels & 6 zero-browser WASM32 Apify Actors.","url":"https://physmatlab.com/mcp.html","image":"https://physmatlab.com/assets/og/og_mcp.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
-  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
 <body data-page="mcp">
@@ -41,40 +41,45 @@
 
 <main class="page-pad">
   <section class="container section-tight">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px;padding:10px 14px;border:1px solid var(--hairline);border-radius:10px;background:var(--surface)">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.78rem">
-        <span class="pill pill-cyan">PHYSMAT DEVTOOLS · SUB-BRAND</span>
-        <span style="color:var(--muted)"><span class="t-en">Dedicated Developer Guardrails, Zero-Browser WASM32 &amp; MCP Track (Separated from PhysMat 3D Optics)</span><span class="t-zh">独立开发者工具子站：AI 编程护栏、零浏览器 WASM32 与 MCP 专线（与 3D 光学主站分域解耦）</span></span>
+    <div class="lab-hero">
+      <img class="lab-hero-bg" src="assets/hero/hero_mcp_monolith.jpg" alt="" aria-hidden="true" loading="eager" decoding="async"/>
+      <div class="lab-hero-scrim" aria-hidden="true"></div>
+      <div class="lab-hero-inner">
+        <div class="lab-hero-top">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.78rem">
+            <span class="pill pill-cyan">PHYSMAT DEVTOOLS · SUB-BRAND</span>
+            <span style="color:var(--muted)"><span class="t-en">Dedicated Developer Guardrails, Zero-Browser WASM32 &amp; MCP Track (Separated from PhysMat 3D Optics)</span><span class="t-zh">独立开发者工具子站：AI 编程护栏、零浏览器 WASM32 与 MCP 专线（与 3D 光学主站分域解耦）</span></span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-ghost btn-sm" href="tools.html"><span class="t-en">WASM32 Labs</span><span class="t-zh">WASM 实验室</span></a>
+            <a class="btn btn-ghost btn-sm" href="docs.html"><span class="t-en">OpenAPI Docs</span><span class="t-zh">OpenAPI 文档</span></a>
+            <a class="btn btn-ghost btn-sm" href="index.html"><span class="t-en">← PhysMat 3D Optics</span><span class="t-zh">← 返回 3D 光学主站</span></a>
+          </div>
+        </div>
+        <div style="max-width:860px">
+          <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-terminal"/></svg><span>STREAMABLE HTTP MCP (2025-03-26) · ZERO-LOGIN FREE TIER · WASM32 EDGE</span></div>
+          <h1 class="h2" style="font-size:clamp(2rem,3.9vw,3.05rem);line-height:1.08;margin-top:14px">
+            <span class="t-en">Stop AI Coding Agents from Faking Tests &amp; Burning Context.</span>
+            <span class="t-zh">拦截 AI 编程假测试、压缩 90% 报错堆栈与审计 GPU 浪费。</span>
+          </h1>
+          <p class="lead" style="margin-top:14px">
+            <span class="t-en">Connect Cursor, Claude Code, Windsurf, or GitHub Actions to <code class="mono" style="color:var(--cyan)">https://api.physmatlab.com/mcp</code> in 15 seconds. Free single-call diagnostics with zero login, backed by 1 KB stripped WebAssembly kernels.</span>
+            <span class="t-zh">15 秒将 Cursor、Claude Code、Windsurf 或 GitHub Actions 接入 <code class="mono" style="color:var(--cyan)">https://api.physmatlab.com/mcp</code>。单次调用免登录免费，底层由 1 KB 无依赖 WebAssembly 确定性核驱动。</span>
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+            <button type="button" id="mcp-copy-url" class="btn btn-primary"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy MCP Endpoint</span><span class="t-zh">复制 MCP 端点</span></button>
+            <button type="button" class="btn btn-secondary" data-open-checkout="ratchet_starter_9_usd"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg><span class="t-en">$9 One-Time Starter (200 Calls · No Sub)</span><span class="t-zh">$9 一次性体验 (200次 · 不续费)</span></button>
+            <button type="button" class="btn btn-secondary" data-open-checkout="ratchet_pro_monthly_usd"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-credit-card"/></svg><span class="t-en">Pro ($39/mo)</span><span class="t-zh">Pro 月卡 ($39/月)</span></button>
+            <a class="btn btn-ghost" href="docs.html"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-terminal"/></svg><span class="t-en">Scalar API Docs</span><span class="t-zh">Scalar 交互文档</span></a>
+          </div>
+        </div>
+        <div class="lab-hero-ribbon">
+          <div class="lab-metric"><strong data-ssot="tool_count" style="color:var(--cyan)">17 Tools</strong><span><span class="t-en">Streamable HTTP JSON-RPC 2.0</span><span class="t-zh">标准 Streamable HTTP 协议</span></span></div>
+          <div class="lab-metric"><strong>~90%</strong><span><span class="t-en">Traceback Token Reduction</span><span class="t-zh">报错日志 Token 压缩率</span></span></div>
+          <div class="lab-metric"><strong>0 Login</strong><span><span class="t-en">Free Single-Call Tier</span><span class="t-zh">单次诊断免注册直接调</span></span></div>
+          <div class="lab-metric"><strong>$0.05</strong><span><span class="t-en">x402 Base USDC Micro-Calls</span><span class="t-zh">HTTP 402 按次微支付</span></span></div>
+        </div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="btn btn-ghost btn-sm" href="tools.html"><span class="t-en">WASM32 Labs</span><span class="t-zh">WASM 实验室</span></a>
-        <a class="btn btn-ghost btn-sm" href="docs.html"><span class="t-en">OpenAPI Docs</span><span class="t-zh">OpenAPI 文档</span></a>
-        <a class="btn btn-ghost btn-sm" href="index.html"><span class="t-en">← PhysMat 3D Optics</span><span class="t-zh">← 返回 3D 光学主站</span></a>
-      </div>
-    </div>
-    <div style="max-width:860px;margin-bottom:32px">
-      <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-terminal"/></svg><span>STREAMABLE HTTP MCP (2025-03-26) · ZERO-LOGIN FREE TIER · WASM32 EDGE</span></div>
-      <h1 class="h2" style="font-size:clamp(2rem,4vw,3.1rem);line-height:1.08">
-        <span class="t-en">Stop AI Coding Agents from Faking Tests &amp; Burning Context.</span>
-        <span class="t-zh">拦截 AI 编程假测试、压缩 90% 报错堆栈与审计 GPU 浪费。</span>
-      </h1>
-      <p class="lead" style="margin-top:14px">
-        <span class="t-en">Connect Cursor, Claude Code, Windsurf, or GitHub Actions to <code class="mono" style="color:var(--cyan)">https://api.physmatlab.com/mcp</code> in 15 seconds. Free single-call diagnostics with zero login, backed by 1 KB stripped WebAssembly kernels.</span>
-        <span class="t-zh">15 秒将 Cursor、Claude Code、Windsurf 或 GitHub Actions 接入 <code class="mono" style="color:var(--cyan)">https://api.physmatlab.com/mcp</code>。单次调用免登录免费，底层由 1 KB 无依赖 WebAssembly 确定性核驱动。</span>
-      </p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
-        <button type="button" id="mcp-copy-url" class="btn btn-primary"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy MCP Endpoint</span><span class="t-zh">复制 MCP 端点</span></button>
-        <button type="button" class="btn btn-secondary" data-open-checkout="ratchet_starter_9_usd"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg><span class="t-en">$9 One-Time Starter (200 Calls · No Sub)</span><span class="t-zh">$9 一次性体验 (200次 · 不续费)</span></button>
-        <button type="button" class="btn btn-secondary" data-open-checkout="ratchet_pro_monthly_usd"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-credit-card"/></svg><span class="t-en">Pro ($39/mo)</span><span class="t-zh">Pro 月卡 ($39/月)</span></button>
-        <a class="btn btn-ghost" href="docs.html"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-terminal"/></svg><span class="t-en">Scalar API Docs</span><span class="t-zh">Scalar 交互文档</span></a>
-      </div>
-    </div>
-
-    <div class="kpi-strip" style="margin-bottom:40px;grid-template-columns:repeat(4,1fr)">
-      <div class="kpi-cell"><strong data-ssot="tool_count">17 Tools</strong><span><span class="t-en">Streamable HTTP JSON-RPC 2.0</span><span class="t-zh">标准 Streamable HTTP 协议</span></span></div>
-      <div class="kpi-cell"><strong>~90%</strong><span><span class="t-en">Traceback Token Reduction</span><span class="t-zh">报错日志 Token 压缩率</span></span></div>
-      <div class="kpi-cell"><strong>0 Login</strong><span><span class="t-en">Free Single-Call Tier</span><span class="t-zh">单次诊断免注册直接调</span></span></div>
-      <div class="kpi-cell"><strong>$0.05</strong><span><span class="t-en">x402 Base USDC Micro-Calls</span><span class="t-zh">HTTP 402 按次微支付</span></span></div>
     </div>
 
     <!-- QUICK SETUP (#protocol anchor preserved for inbound links from wish.html#protocol) -->
@@ -185,7 +190,7 @@ pip install gpu-roofline-probe
     </section>
 
     <!-- VERIFIED TRUST & ROI PROOF BAR -->
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 18px;margin-bottom:20px;border:1px solid var(--hairline);border-radius:12px;background:rgba(255,255,255,.02)">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 18px;margin-bottom:20px;border:1px solid var(--hairline);border-radius:12px;background:var(--surface);box-shadow:inset 0 1px 0 var(--top-sheen)">
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <a class="pill pill-cyan" href="https://glama.ai/mcp/connectors/io.github.physmat-lab/physmat-lab-mcp" target="_blank" rel="noopener noreferrer">Glama Verified · 100% Uptime</a>
         <span class="pill">Official MCP Registry Live</span>
@@ -204,7 +209,7 @@ pip install gpu-roofline-probe
         <div class="sku-price">$0</div>
         <p style="margin:0;font-size:.84rem;color:var(--muted)"><span class="t-en">Start auditing immediately with no account, no credit card, and full MIT local CLI packages on PyPI.</span><span class="t-zh">免登录零绑卡直接调用单次工具，配合 PyPI 全套 MIT 开源命令行工具。</span></p>
         <ul class="sku-list">
-          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>All 13 MCP tools (single-file / single-log)</span></li>
+          <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>All 17 MCP tools (single-file / single-log)</span></li>
           <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>MIT PyPI CLIs (<code class="mono">code-ratchet</code>, <code class="mono">gpu-roofline-probe</code>)</span></li>
           <li><svg class="ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span>Public GitHub Action (<code class="mono">mirror-guardrail-action</code>)</span></li>
         </ul>

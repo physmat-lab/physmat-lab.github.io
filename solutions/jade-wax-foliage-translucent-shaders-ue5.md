@@ -1,39 +1,61 @@
 # Physically Plausible Jade, Wax, Marble & Foliage Shaders for UE5 & Blender · PhysMat Lab
 > Canonical URL: https://physmatlab.com/solutions/jade-wax-foliage-translucent-shaders-ue5.html
 > Summary: Move beyond skin-only subsurface hacks with 12 energy-conserving optical presets covering jade, marble, candle wax, milk, snow, and botanical foliage across 5 engines.
-PHYSMAT LAB
+Solutions Matrix
 
-· SOLUTIONS
+返回 20 篇方案矩阵
 
-All 20 Guides
+Real-Time Optics
 
-Optics Studio
+实时光学 · 0 KB 4D SSS · 英文技术原版
 
-Benchmarks
-
-17-Tool MCP
-
-Pricing
-
-48h B2B Sprint →
-
-← SOLUTIONS MATRIX
-
-· REAL-TIME OPTICS · VERIFIED 2026-12-27
+Verified 2026-12-28
 
 12 Optical Presets: Jade, Marble, Wax, Skin & Foliage in 0 KB Analytic SSS
 
 Move beyond skin-only subsurface hacks with 12 energy-conserving optical presets covering jade, marble, candle wax, milk, snow, and botanical foliage across 5 engines.
 
+Optical subsurface scattering studio study (celadon jade, warm alabaster & quartz) verifying white-furnace energy conservation (<= 1.000) across thin contours.
+
+On this page
+
+本页目录
+
+1. Production Bottleneck
+
+1. 生产瓶颈定位
+
+2. Deterministic Approach
+
+2. 确定性工程方案
+
+3. Verified Comparison
+
+3. 量化对比实测
+
+4. Integration Snippet
+
+4. 接入与复现代码
+
+5. Engineering FAQ
+
+5. 常见工程问答
+
 1. The Production Bottleneck
+
+1. 生产环境核心瓶颈
 
 Most built-in game engine SSS profiles are hardcoded for human skin diffusion radii and break down visually on high-albedo jade, marble statues, candle wax, or thin backlit botanical leaves.
 
 2. Deterministic PhysMat Engineering Approach
 
+2. PhysMat 确定性工程解法
+
 PhysMat 4D Analytic SSS parameterizes optical scattering continuously in 4D physical space—shipping 12 verified presets (Human Skin, Imperial Jade, Carrara Marble, Beeswax, Milk, Snow, Botanical Leaf, Quartz, Porcelain, Amber, Soap, Coral) that remain energy-conserving across UE5, Unity, Blender, Vulkan, and WebGL2.
 
 3. Verified Quantitative Comparison
+
+3. 可复现量化对比表
 
 Approach
 
@@ -61,6 +83,10 @@ Identical across 5 engines
 
 4. Portable Cross-Engine Preset Schema
 
+JSON · Portable Cross-Engine Preset Schema
+
+Copy
+
 "preset": "imperial_jade",
 
 "mean_free_path_mm": [4.2, 11.8, 5.1],
@@ -71,9 +97,13 @@ Identical across 5 engines
 
 "white_furnace_energy": 0.994
 
-Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+Verify Locally First — Or Lock 24h/48h Deterministic Delivery
 
-Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+先在本地零上传验真，再按需解锁生产版或定制交付
+
+Test every claim locally with zero uploads (1K browser studio, 50K open dataset, or 17-tool zero-login MCP). Production licensing ships instantly via Creem USD, Afdian CNY, or Base USDC with a 14-day refund guarantee.
+
+支持先本地零上传验真（1K 光学工坊、50K 开源数据集或 17 路零登录 MCP），商用授权支持 Creem USD、爱发电 CNY 与 Base USDC 0 秒交付，全渠道享 14 天退款保障。
 
 Interactive Preset Studio ($0)
 
@@ -81,9 +111,13 @@ Get All 12 Presets + 5 Engines ($199)
 
 Custom Material Calibration ($1,500)
 
-Send Free Kit →
+Send Optics Benchmark Kit →
 
-Frequently Asked Engineering Questions
+获取光学实测基准包 →
+
+5. Frequently Asked Engineering Questions
+
+5. 常见工程问题
 
 How many presets are included out of the box?
 
@@ -98,6 +132,8 @@ Are there per-seat royalties on shipped games or films?
 Zero royalties. $199 perpetual covers up to 5 seats with full commercial rights.
 
 Related Engineering Guides
+
+延伸工程方案
 
 Real-Time Optics
 
@@ -118,13 +154,3 @@ Physical AI Data
 Physical AI Data
 
 Fixing LWIR Thermal & Polarization Sim-to-Real Conservation Drift →
-
-© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
-
-Solutions Hub
-
-llms.txt
-
-Enterprise / NDA
-
-licensing@physmatlab.com

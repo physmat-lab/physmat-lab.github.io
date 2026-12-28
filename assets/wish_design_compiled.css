@@ -101,10 +101,10 @@
   --muted-2: #6E6E75;
   --accent: #FFFFFF;
   --on-accent: #0E0E0E;
-  --prism: #612BD3;
-  --prism-hi: #7542E8;
-  --prism-rgb: 97, 43, 211;
-  --on-prism: #FFFFFF;
+  --prism: #FAFAFA;
+  --prism-hi: #E4E4E7;
+  --prism-rgb: 250, 250, 250;
+  --on-prism: #09090B;
   --gold: #E5C185;
   --gold-hi: #F3D9AB;
   --gold-rgb: 229, 193, 133;
@@ -123,7 +123,7 @@
   --t1-code-bg: #131213;
   --t1-code-bar: #1E1D1D;
   --t1-grid-line: rgba(255, 255, 255, 0.028);
-  --t1-spot-color: rgba(97, 43, 211, 0.14);
+  --t1-spot-color: rgba(250, 250, 250, 0.14);
   --t1-spot-gold: rgba(229, 193, 133, 0.13);
   --font-sans: "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
   --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
@@ -154,10 +154,10 @@ html[data-theme="ivory"] {
   --muted-2: #767B82;
   --accent: #0E0E0E;
   --on-accent: #FFFFFF;
-  --prism: #5A24CC;
-  --prism-hi: #6E3CE0;
-  --prism-rgb: 90, 36, 204;
-  --on-prism: #FFFFFF;
+  --prism: #111113;
+  --prism-hi: #27272A;
+  --prism-rgb: 17, 17, 19;
+  --on-prism: #FAFAFA;
   --gold: #9A3412;
   --gold-hi: #7C2D12;
   --gold-rgb: 154, 52, 18;
@@ -176,7 +176,7 @@ html[data-theme="ivory"] {
   --t1-code-bg: #F3F3EF;
   --t1-code-bar: #EAEAE5;
   --t1-grid-line: rgba(14, 14, 14, 0.036);
-  --t1-spot-color: rgba(90, 36, 204, 0.08);
+  --t1-spot-color: rgba(17, 17, 19, 0.08);
   --t1-spot-gold: rgba(154, 52, 18, 0.08);
 }
 

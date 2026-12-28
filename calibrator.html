@@ -10,6 +10,7 @@
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="preload" href="assets/vendor/geist-mono.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <style>
     .cal-hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
     .cal-preset-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -76,7 +77,6 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"WebApplication","name":"PhysMat Lab Free PBR Physical Calibrator","applicationCategory":"GraphicsApplication","operatingSystem":"Any (Web Browser, 100% Local Canvas)","url":"https://physmatlab.com/calibrator.html","image":"https://physmatlab.com/assets/og/og_index.png","description":"Zero-upload browser PBR texture physical calibrator for Unreal Engine 5, Blender 4.x, and OpenUSD. Audit Albedo sRGB-to-Linear energy conservation (>240 red / <30 blue), catch 0.1-0.9 semi-metallic leaks (purple), inspect histograms, and export Markdown audit reports.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
-  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
 <body data-page="calibrator">
@@ -91,26 +91,26 @@
           <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg>
           <span>FREE BROWSER PBR CALIBRATOR · 100% LOCAL CANVAS · ZERO UPLOAD · UE5 / BLENDER / USD</span>
         </div>
-        <h1 class="h2" style="margin-top:10px;font-size:clamp(1.85rem,3.4vw,2.75rem)">
-          <span class="t-en">Audit PBR Energy Conservation &amp; Metallic Leaks in 1 Second.</span>
-          <span class="t-zh">1 秒揪出 PBR 贴图能量违背与半金属漏电（100% 浏览器本地算）</span>
+        <h1 class="h2" style="margin-top:10px;font-size:clamp(1.95rem,3.4vw,2.75rem)">
+          <span class="t-en">Calibrate PBR Energy &amp; Metallic Passivity.</span>
+          <span class="t-zh">毫秒级校准 PBR 能量守恒与金属度。</span>
         </h1>
-        <p class="lead" style="margin-top:10px;font-size:.94rem">
-          <span class="t-en">Drop any BaseColor/Albedo, Metallic, or Roughness map below. Exact IEC 61966-2-1 sRGB→Linear pixel inspection runs entirely inside your browser—nothing is ever uploaded. Ideal for UE5 Lumen lookdev, Blender 4.x Cycles, CG tutorials, and university graphics assignments.</span>
-          <span class="t-zh">拖入任意 BaseColor/Albedo、Metallic 或 Roughness 贴图，浏览器本地 Canvas 毫秒级执行 IEC 61966-2-1 sRGB→Linear 像素体检（零上传、绝对隐私）。专为 UE5 Lumen、Blender Cycles、CG 教程演示与高校图形学作业自查打造。</span>
+        <p class="lead" style="margin-top:10px;font-size:.96rem">
+          <span class="t-en">Drop any BaseColor, Metallic, or Roughness map for exact IEC 61966-2-1 sRGB-to-Linear inspection inside your browser—zero bytes uploaded, built for UE5 Lumen, Blender Cycles, and OpenUSD lookdev.</span>
+          <span class="t-zh">拖入任意 BaseColor、Metallic 或 Roughness 贴图，在浏览器本地执行精确 IEC 61966-2-1 线性光度像素核验（零字节上传），面向 UE5 Lumen、Blender Cycles 与 OpenUSD 资产质检。</span>
         </p>
       </div>
 
       <div class="cal-preset-bar" aria-label="One-click demo texture samples">
-        <span class="mono" style="font-size:.7rem;color:var(--muted)"><span class="t-en">1-CLICK DEMO:</span><span class="t-zh">一键演示样本：</span></span>
+        <span class="mono" style="font-size:.7rem;color:var(--muted)"><span class="t-en">STUDIO PRESETS:</span><span class="t-zh">材质预设：</span></span>
         <button type="button" class="seg-btn" data-cal-preset="calibrated_metal">
-          <span class="t-en">1. Calibrated Metal</span><span class="t-zh">1. 合格物理金属</span>
+          <span class="t-en">1. Anodized Titanium</span><span class="t-zh">1. 阳极拉丝钛合金</span>
         </button>
         <button type="button" class="seg-btn is-active" data-cal-preset="overbright_albedo">
-          <span class="t-en">2. Over-Bright (&gt;240)</span><span class="t-zh">2. 超亮假白违背守恒</span>
+          <span class="t-en">2. Carrara Glaze (&gt;240)</span><span class="t-zh">2. 过曝大理石釉面 (&gt;240)</span>
         </button>
         <button type="button" class="seg-btn" data-cal-preset="metallic_leak">
-          <span class="t-en">3. Metallic Leak (0.1–0.9)</span><span class="t-zh">3. 金属度半灰漏电</span>
+          <span class="t-en">3. Carbon-Ti Leak (0.1–0.9)</span><span class="t-zh">3. 碳纤钛半金属漏电</span>
         </button>
       </div>
     </div>

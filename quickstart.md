@@ -27,6 +27,30 @@ Changelog v5.0
 
 版本日志 v5.0
 
+0.00 ms
+
+UE5.9 4K SSSS Post-Pass
+
+UE5.9 4K SSSS 后期零开销
+
+0 KB LUT
+
+Closed-Form Analytic Kernel
+
+闭式解析核 · 省 64 MB 显存
+
+5 Engines
+
+UE5 · Unity · Blender · Vulkan · WebGL2
+
+五引擎开箱即用原生代码
+
+35%–40%
+
+Creator RevShare + Free .edu Kit
+
+创作者联盟分成 + 高校免费包
+
 INTERACTIVE GUIDED TOUR · CLICK ANY STEP TO INSPECT LIVE WORKFLOW
 
 Zero login · Real silicon outputs

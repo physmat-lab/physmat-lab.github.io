@@ -3,29 +3,29 @@
 > Summary: Zero-upload browser PBR texture physical calibrator for Unreal Engine 5, Blender 4.x, and OpenUSD. Audit Albedo sRGB-to-Linear energy conservation (>240 red / <30 blue), catch 0.1-0.9 semi-metallic leaks (purple), inspect histograms, and export Markdown audit reports.
 FREE BROWSER PBR CALIBRATOR · 100% LOCAL CANVAS · ZERO UPLOAD · UE5 / BLENDER / USD
 
-Audit PBR Energy Conservation & Metallic Leaks in 1 Second.
+Calibrate PBR Energy & Metallic Passivity.
 
-1 秒揪出 PBR 贴图能量违背与半金属漏电（100% 浏览器本地算）
+毫秒级校准 PBR 能量守恒与金属度。
 
-Drop any BaseColor/Albedo, Metallic, or Roughness map below. Exact IEC 61966-2-1 sRGB→Linear pixel inspection runs entirely inside your browser—nothing is ever uploaded. Ideal for UE5 Lumen lookdev, Blender 4.x Cycles, CG tutorials, and university graphics assignments.
+Drop any BaseColor, Metallic, or Roughness map for exact IEC 61966-2-1 sRGB-to-Linear inspection inside your browser—zero bytes uploaded, built for UE5 Lumen, Blender Cycles, and OpenUSD lookdev.
 
-拖入任意 BaseColor/Albedo、Metallic 或 Roughness 贴图，浏览器本地 Canvas 毫秒级执行 IEC 61966-2-1 sRGB→Linear 像素体检（零上传、绝对隐私）。专为 UE5 Lumen、Blender Cycles、CG 教程演示与高校图形学作业自查打造。
+拖入任意 BaseColor、Metallic 或 Roughness 贴图，在浏览器本地执行精确 IEC 61966-2-1 线性光度像素核验（零字节上传），面向 UE5 Lumen、Blender Cycles 与 OpenUSD 资产质检。
 
-1-CLICK DEMO:
+STUDIO PRESETS:
 
-一键演示样本：
+材质预设：
 
-1. Calibrated Metal
+1. Anodized Titanium
 
-1. 合格物理金属
+1. 阳极拉丝钛合金
 
-2. Over-Bright (>240)
+2. Carrara Glaze (>240)
 
-2. 超亮假白违背守恒
+2. 过曝大理石釉面 (>240)
 
-3. Metallic Leak (0.1–0.9)
+3. Carbon-Ti Leak (0.1–0.9)
 
-3. 金属度半灰漏电
+3. 碳纤钛半金属漏电
 
 Heatmap
 

@@ -1,80 +1,94 @@
 <!doctype html>
-<html lang="en" data-lang="en" data-theme="obsidian">
+<html lang="en" data-lang="en" data-theme="obsidian" data-base="../">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Compress CI Tracebacks by 90% for AI Coding Agents (Token Saver MCP) · PhysMat Lab</title>
   <meta name="description" content="Strip noisy 8,000-token build logs and repetitive stack frames down to the exact root-cause lines before they poison your LLM context window."/>
-  <meta name="theme-color" content="#000000"/>
+  <meta name="theme-color" content="#0E0E0E"/>
   <link rel="canonical" href="https://physmatlab.com/solutions/compress-ci-tracebacks-90-percent-mcp.html"/>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
   <link rel="stylesheet" href="../assets/wish_tokens.css"/>
-  <link rel="stylesheet" href="../assets/wish_tier1_ui.css"/>
-  <style>.hcell,.hcell *{opacity:1!important;transform:none!important;visibility:visible!important}</style>
+  <link rel="stylesheet" href="../assets/wish_design_compiled.css"/>
+  <link rel="stylesheet" href="../assets/editorial_magazine.css"/>
+  <script defer src="../assets/wish_manifest.js"></script>
+  <script defer src="../assets/attribution.js"></script>
+  <script defer src="../assets/wish_commerce_os.js"></script>
+  <script defer src="../assets/wish_shell.js"></script>
+  <script defer src="../assets/editorial_reader.js"></script>
   <meta property="og:type" content="article"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
   <meta property="og:title" content="Compress CI Tracebacks by 90% for AI Coding Agents (Token Saver MCP)"/>
   <meta property="og:description" content="Strip noisy 8,000-token build logs and repetitive stack frames down to the exact root-cause lines before they poison your LLM context window."/>
   <meta property="og:url" content="https://physmatlab.com/solutions/compress-ci-tracebacks-90-percent-mcp.html"/>
-  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/hero/hero_mcp_monolith.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Compress CI Tracebacks by 90% for AI Coding Agents (Token Saver MCP)"/>
   <meta name="twitter:description" content="Strip noisy 8,000-token build logs and repetitive stack frames down to the exact root-cause lines before they poison your LLM context window."/>
-  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Cut Coding Agent Context Bloat by 90% with Deterministic Traceback Compression","description":"Strip noisy 8,000-token build logs and repetitive stack frames down to the exact root-cause lines before they poison your LLM context window.","url":"https://physmatlab.com/solutions/compress-ci-tracebacks-90-percent-mcp.html","datePublished":"2026-12-27","dateModified":"2026-12-27","image":"https://physmatlab.com/assets/og/og_index.png","author":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"},"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does compression use an LLM that might hallucinate line numbers?","acceptedAnswer":{"@type":"Answer","text":"Never. It is 100% deterministic WASM32 string parsing—file paths and line numbers are preserved verbatim."}},{"@type":"Question","name":"Which languages and test runners are supported?","acceptedAnswer":{"@type":"Answer","text":"Python/pytest, Node/Vitest/Jest, Rust/Cargo, Go, and C++/GCC/Clang compiler diagnostics."}},{"@type":"Question","name":"How quickly does it pay for itself?","acceptedAnswer":{"@type":"Answer","text":"Active agentic coding teams typically recover the $39/mo Pro fee within 48 hours of saved LLM input tokens."}}]}]}</script>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/hero/hero_mcp_monolith.jpg"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Cut Coding Agent Context Bloat by 90% with Deterministic Traceback Compression","description":"Strip noisy 8,000-token build logs and repetitive stack frames down to the exact root-cause lines before they poison your LLM context window.","url":"https://physmatlab.com/solutions/compress-ci-tracebacks-90-percent-mcp.html","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://physmatlab.com/assets/hero/hero_mcp_monolith.jpg","author":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"},"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does compression use an LLM that might hallucinate line numbers?","acceptedAnswer":{"@type":"Answer","text":"Never. It is 100% deterministic WASM32 string parsing—file paths and line numbers are preserved verbatim."}},{"@type":"Question","name":"Which languages and test runners are supported?","acceptedAnswer":{"@type":"Answer","text":"Python/pytest, Node/Vitest/Jest, Rust/Cargo, Go, and C++/GCC/Clang compiler diagnostics."}},{"@type":"Question","name":"How quickly does it pay for itself?","acceptedAnswer":{"@type":"Answer","text":"Active agentic coding teams typically recover the $39/mo Pro fee within 48 hours of saved LLM input tokens."}}]}]}</script>
+  <style>.hcell{opacity:1!important;transform:none!important}</style>
   <link rel="stylesheet" href="../assets/vendor/notyf.min.css"/>
-  <link rel="stylesheet" href="../assets/wish_design_compiled.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
-<body data-page="solutions">
-<header style="position:sticky;top:0;z-index:40;background:rgba(5,6,9,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)">
-  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1120px;margin:0 auto;flex-wrap:wrap">
-    <a href="/index.html" style="font-weight:700;letter-spacing:.02em;color:#f4f5f8;text-decoration:none;font-size:.95rem">PHYSMAT LAB <span style="color:#5eead4;font-weight:500">· SOLUTIONS</span></a>
-    <nav style="display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem">
-      <a href="/solutions/index.html" style="color:#5eead4;text-decoration:none">All 20 Guides</a>
-      <a href="/studio.html" style="color:#b8bcc8;text-decoration:none">Optics Studio</a>
-      <a href="/benchmarks.html" style="color:#b8bcc8;text-decoration:none">Benchmarks</a>
-      <a href="/mcp.html" style="color:#b8bcc8;text-decoration:none">17-Tool MCP</a>
-      <a href="/pricing.html" style="color:#b8bcc8;text-decoration:none">Pricing</a>
-      <a href="/enterprise.html" style="color:#f4f5f8;text-decoration:none;font-weight:600">48h B2B Sprint →</a>
-    </nav>
-  </div>
-</header>
+<body data-page="blog" data-base="../">
+<div id="os-nav-slot"></div>
 
-<main class="page-pad">
-  <article class="container section-tight" style="max-width:920px;margin:0 auto;padding:24px 20px">
-    <div style="margin-bottom:26px">
-      <div class="kicker"><a href="/solutions/index.html" style="color:var(--cyan)">← SOLUTIONS MATRIX</a><span> · AI DEVTOOLS &amp; MCP · VERIFIED 2026-12-27</span></div>
-      <h1 class="h2" style="margin-top:12px">Cut Coding Agent Context Bloat by 90% with Deterministic Traceback Compression</h1>
-      <p class="lead" style="margin-top:12px">Strip noisy 8,000-token build logs and repetitive stack frames down to the exact root-cause lines before they poison your LLM context window.</p>
+<main class="ed-shell">
+  <header class="ed-header">
+    <div class="ed-meta-row">
+      <a class="ed-back" href="index.html">← <span class="t-en">Solutions Matrix</span><span class="t-zh">返回 20 篇方案矩阵</span></a>
+      <span>·</span>
+      <span><span class="t-en">AI DevTools &amp; MCP</span><span class="t-zh">确定性开发工具 · 17 路 MCP · 英文技术原版</span></span>
+      <span>·</span>
+      <span>Verified 2026-12-28</span>
     </div>
+    <h1 class="ed-title">Cut Coding Agent Context Bloat by 90% with Deterministic Traceback Compression</h1>
+    <p class="ed-dek">Strip noisy 8,000-token build logs and repetitive stack frames down to the exact root-cause lines before they poison your LLM context window.</p>
+  </header>
 
-    <section class="hcell" style="margin-bottom:22px">
-      <h2 class="h3" style="font-size:1.25rem">1. The Production Bottleneck</h2>
-      <p style="margin:0;color:var(--ink-2);line-height:1.72">Dumping raw Jest, pytest, Cargo, or Webpack tracebacks directly into Claude Code or Cursor burns thousands of context tokens per loop, degrades reasoning quality, and drives up API bills.</p>
-    </section>
+  <figure class="ed-hero-figure">
+    <img src="../assets/hero/hero_mcp_monolith.jpg" alt="Compress CI Tracebacks by 90% for AI Coding Agents (Token Saver MCP)" loading="eager" decoding="async"/>
+    <figcaption>PhysMat Zero-Login Streamable HTTP MCP (17 tools) &amp; 2–7 KB Zero-Import WASM32 Guardrails running at 128 MB RAM floor (&lt;6 ms O(N)).</figcaption>
+  </figure>
 
-    <section class="hcell" style="margin-bottom:22px">
-      <h2 class="h3" style="font-size:1.25rem">2. Deterministic PhysMat Engineering Approach</h2>
-      <p style="margin:0;color:var(--ink-2);line-height:1.72">Our deterministic traceback compressor runs in edge WASM32 to deduplicate repetitive stack frames, preserve exact file:line pointers and root exceptions, and shrink CI error logs by up to 90% with zero information loss.</p>
-    </section>
+  <div class="ed-grid">
+    <aside class="ed-toc" aria-label="Table of contents">
+      <div class="ed-toc-label"><span class="t-en">On this page</span><span class="t-zh">本页目录</span></div>
+      <nav>
+        <a href="#bottleneck"><span class="t-en">1. Production Bottleneck</span><span class="t-zh">1. 生产瓶颈定位</span></a>
+        <a href="#approach"><span class="t-en">2. Deterministic Approach</span><span class="t-zh">2. 确定性工程方案</span></a>
+        <a href="#benchmarks"><span class="t-en">3. Verified Comparison</span><span class="t-zh">3. 量化对比实测</span></a>
+        <a href="#integration"><span class="t-en">4. Integration Snippet</span><span class="t-zh">4. 接入与复现代码</span></a>
+        <a href="#faq"><span class="t-en">5. Engineering FAQ</span><span class="t-zh">5. 常见工程问答</span></a>
+      </nav>
+    </aside>
 
-    <section class="hcell" style="margin-bottom:22px">
-      <h2 class="h3" style="font-size:1.25rem">3. Verified Quantitative Comparison</h2>
-      <div class="table-wrap">
-        <table class="data-tbl os-table">
+    <article class="ed-prose">
+      <h2 id="bottleneck"><span class="t-en">1. The Production Bottleneck</span><span class="t-zh">1. 生产环境核心瓶颈</span></h2>
+      <p>Dumping raw Jest, pytest, Cargo, or Webpack tracebacks directly into Claude Code or Cursor burns thousands of context tokens per loop, degrades reasoning quality, and drives up API bills.</p>
+
+      <h2 id="approach"><span class="t-en">2. Deterministic PhysMat Engineering Approach</span><span class="t-zh">2. PhysMat 确定性工程解法</span></h2>
+      <p>Our deterministic traceback compressor runs in edge WASM32 to deduplicate repetitive stack frames, preserve exact file:line pointers and root exceptions, and shrink CI error logs by up to 90% with zero information loss.</p>
+
+      <h2 id="benchmarks"><span class="t-en">3. Verified Quantitative Comparison</span><span class="t-zh">3. 可复现量化对比表</span></h2>
+      <div class="ed-table-wrap">
+        <table class="ed-table">
           <thead><tr><th>Approach</th><th>Footprint</th><th>Latency / Speed</th><th>Production Tradeoff</th></tr></thead>
           <tbody>
-            <tr><td>Raw CI Build Log</td><td class="mono">6,000 - 15,000 tokens</td><td class="mono">Pollutes agent attention</td><td class="mono">High API cost</td></tr>
-            <tr class="row-win"><td><strong>PhysMat Traceback Compressor</strong></td><td class="mono">400 - 1,200 tokens (-90%)</td><td class="mono">Exact root-cause lines intact</td><td class="mono">Zero-login MCP + Pro</td></tr>
+              <tr><td>Raw CI Build Log</td><td class="mono">6,000 - 15,000 tokens</td><td class="mono">Pollutes agent attention</td><td class="mono">High API cost</td></tr>
+              <tr class="is-win"><td><strong>PhysMat Traceback Compressor</strong></td><td class="mono">400 - 1,200 tokens (-90%)</td><td class="mono">Exact root-cause lines intact</td><td class="mono">Zero-login MCP + Pro</td></tr>
           </tbody>
         </table>
       </div>
-    </section>
 
-    <section class="hcell" style="margin-bottom:22px">
-      <h2 class="h3" style="font-size:1.25rem">4. Invoke Traceback Compression via Streamable HTTP MCP</h2>
-      <pre style="margin:0;padding:14px 16px;background:#040508;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow-x:auto;font-size:.82rem;color:#cbd5e1"><code class="language-json">{
+      <h2 id="integration"><span class="t-en">4. Invoke Traceback Compression via Streamable HTTP MCP</span><span class="t-zh">4. Invoke Traceback Compression via Streamable HTTP MCP</span></h2>
+      <div class="ed-code-wrap">
+        <div class="ed-code-head">
+          <span>JSON · Invoke Traceback Compression via Streamable HTTP MCP</span>
+          <button type="button" class="btn btn-ghost btn-sm ed-copy-btn" style="padding:3px 9px;font-size:.7rem">Copy</button>
+        </div>
+        <pre><code class="language-json">{
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 1,
   &quot;method&quot;: &quot;tools/call&quot;,
@@ -83,94 +97,83 @@
     &quot;arguments&quot;: { &quot;raw_log&quot;: &quot;Traceback (most recent call last): ...&quot; }
   }
 }</code></pre>
-    </section>
+      </div>
 
-    <section class="hcell hcell-feat" style="margin-bottom:22px">
-      <h2 class="h3" style="font-size:1.22rem">Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering</h2>
-      <p style="margin:0 0 14px;font-size:.88rem;color:var(--ink-2)">Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-primary btn-sm" href="/mcp.html">Try Free on MCP Gateway</a>
-        <a class="btn btn-secondary btn-sm" href="/pricing.html">Upgrade Unlimited Pro ($39/mo)</a>
-        <a class="btn btn-ghost btn-sm" href="/enterprise.html">Team Agent Efficiency Sprint ($1,500)</a>
+      <div class="ed-next-step">
+        <h2><span class="t-en">Verify Locally First — Or Lock 24h/48h Deterministic Delivery</span><span class="t-zh">先在本地零上传验真，再按需解锁生产版或定制交付</span></h2>
+        <p style="margin:0;font-size:.9rem;color:var(--ink-2)"><span class="t-en">Test every claim locally with zero uploads (1K browser studio, 50K open dataset, or 17-tool zero-login MCP). Production licensing ships instantly via Creem USD, Afdian CNY, or Base USDC with a 14-day refund guarantee.</span><span class="t-zh">支持先本地零上传验真（1K 光学工坊、50K 开源数据集或 17 路零登录 MCP），商用授权支持 Creem USD、爱发电 CNY 与 Base USDC 0 秒交付，全渠道享 14 天退款保障。</span></p>
+        <div class="ed-actions">
+          <a class="btn btn-primary btn-sm" href="../mcp.html">Try Free on MCP Gateway</a>
+          <a class="btn btn-secondary btn-sm" href="../pricing.html">Upgrade Unlimited Pro ($39/mo)</a>
+          <a class="btn btn-ghost btn-sm" href="../enterprise.html">Team Agent Efficiency Sprint ($1,500)</a>
+        </div>
+        <form id="sol-lead-form" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--hairline);display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input id="sol-lead-email" type="email" required placeholder="dev@company.com — 17-Tool MCP Config &amp; CI Ratchet Starter Pack" style="flex:1;min-width:220px;height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--hairline-strong);background:var(--bg-deep);color:var(--ink);font-family:var(--font-mono);font-size:.82rem"/>
+          <button id="sol-lead-btn" type="submit" class="btn btn-secondary btn-sm"><span class="t-en">Send MCP &amp; CI Starter →</span><span class="t-zh">获取 MCP 与 CI 防线包 →</span></button>
+          <span id="sol-lead-msg" class="mono" style="font-size:.76rem;color:var(--cyan)"></span>
+        </form>
+        <script>
+          (function(){
+            var f=document.getElementById("sol-lead-form");
+            if(!f) return;
+            f.addEventListener("submit",function(ev){
+              ev.preventDefault();
+              var em=document.getElementById("sol-lead-email").value.trim();
+              var msg=document.getElementById("sol-lead-msg");
+              if(!em||em.indexOf("@")<1){msg.textContent="Enter a valid work email.";return;}
+              msg.textContent="Sending...";
+              fetch("https://api.physmatlab.com/v1/leads/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,source:"pseo_guide",utm_source:"seo",utm_campaign:"compress-ci-tracebacks-90-percent-mcp"})})
+                .then(function(r){return r.json();})
+                .then(function(d){msg.textContent=d&&d.ok?"Sent! Check your inbox.":"Retry shortly.";})
+                .catch(function(){msg.textContent="Network error — please retry.";});
+            });
+          })();
+        </script>
       </div>
-      <form id="sol-lead-form" style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <input id="sol-lead-email" type="email" required placeholder="engineer@studio.com (Get Free 0 KB Calibration Kit + Benchmarks)" style="flex:1;min-width:220px;height:38px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:#070910;color:#f4f5f8;font-size:.84rem"/>
-        <button id="sol-lead-btn" type="submit" class="btn btn-primary btn-sm">Send Free Kit →</button>
-        <span id="sol-lead-msg" style="font-size:.78rem;color:#5eead4"></span>
-      </form>
-      <script>
-        (function(){
-          var f=document.getElementById("sol-lead-form");
-          if(!f) return;
-          f.addEventListener("submit",function(ev){
-            ev.preventDefault();
-            var em=document.getElementById("sol-lead-email").value.trim();
-            var msg=document.getElementById("sol-lead-msg");
-            if(!em||em.indexOf("@")<1){msg.textContent="Enter a valid work email.";return;}
-            msg.textContent="Sending...";
-            fetch("https://api.physmatlab.com/v1/leads/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,source:"pseo_guide",utm_source:"seo",utm_campaign:"compress-ci-tracebacks-90-percent-mcp"})})
-              .then(function(r){return r.json();})
-              .then(function(d){msg.textContent=d&&d.ok?"Sent! Check your inbox for the free calibration kit.":"Retry shortly.";})
-              .catch(function(){msg.textContent="Network error — please retry.";});
-          });
-        })();
-      </script>
-    </section>
 
-    <section class="hcell" style="margin-bottom:22px">
-      <h2 class="h3" style="font-size:1.22rem">Frequently Asked Engineering Questions</h2>
-      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
-        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">Does compression use an LLM that might hallucinate line numbers?</h3>
-        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">Never. It is 100% deterministic WASM32 string parsing—file paths and line numbers are preserved verbatim.</p>
+      <h2 id="faq"><span class="t-en">5. Frequently Asked Engineering Questions</span><span class="t-zh">5. 常见工程问题</span></h2>
+      <div class="ed-faq">
+          <details open>
+            <summary>Does compression use an LLM that might hallucinate line numbers?</summary>
+            <p>Never. It is 100% deterministic WASM32 string parsing—file paths and line numbers are preserved verbatim.</p>
+          </details>
+          <details>
+            <summary>Which languages and test runners are supported?</summary>
+            <p>Python/pytest, Node/Vitest/Jest, Rust/Cargo, Go, and C++/GCC/Clang compiler diagnostics.</p>
+          </details>
+          <details>
+            <summary>How quickly does it pay for itself?</summary>
+            <p>Active agentic coding teams typically recover the $39/mo Pro fee within 48 hours of saved LLM input tokens.</p>
+          </details>
       </div>
-      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
-        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">Which languages and test runners are supported?</h3>
-        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">Python/pytest, Node/Vitest/Jest, Rust/Cargo, Go, and C++/GCC/Clang compiler diagnostics.</p>
-      </div>
-      <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 0">
-        <h3 style="margin:0 0 6px;font-size:1rem;color:#f4f5f8">How quickly does it pay for itself?</h3>
-        <p style="margin:0;color:var(--ink-2);line-height:1.68;font-size:.9rem">Active agentic coding teams typically recover the $39/mo Pro fee within 48 hours of saved LLM input tokens.</p>
-      </div>
-    </section>
 
-    <section class="hcell">
-      <h2 class="h3" style="font-size:1.15rem">Related Engineering Guides</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px">
-        <a href="/solutions/zero-login-streamable-http-mcp-server.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
-          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">AI DevTools &amp; MCP</div>
-          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Zero-Login Streamable HTTP MCP Server for Claude Code, Cursor &amp; Windsurf →</div>
-        </a>
-        <a href="/solutions/stop-ai-coding-agents-weakening-tests.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
-          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">AI DevTools &amp; MCP</div>
-          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Stop AI Coding Agents from Silently Weakening Unit Tests (RatchetGuard) →</div>
-        </a>
-        <a href="/solutions/wasm32-vs-playwright-zero-browser-scraping.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
-          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">AI DevTools &amp; MCP</div>
-          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Zero-Browser WASM32 vs Headless Playwright: Sub-10ms SEO &amp; Contact Intel →</div>
-        </a>
-        <a href="/solutions/ue5-ssss-silhouette-bleeding-fix.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
-          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Real-Time Optics</div>
-          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">Fix UE5.9 SSSS Silhouette Bleeding &amp; Free +64 MB 4K VRAM →</div>
-        </a>
-        <a href="/solutions/ue5-4k-subsurface-scattering-benchmark.html" style="display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;background:rgba(255,255,255,.02)">
-          <div style="font-size:.72rem;color:#5eead4;letter-spacing:.04em;text-transform:uppercase">Real-Time Optics</div>
-          <div style="font-size:.88rem;color:#f4f5f8;margin-top:4px;font-weight:600">UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →</div>
-        </a>
+      <h2 id="related"><span class="t-en">Related Engineering Guides</span><span class="t-zh">延伸工程方案</span></h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px">
+          <a href="zero-login-streamable-http-mcp-server.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
+            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">AI DevTools &amp; MCP</div>
+            <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">Zero-Login Streamable HTTP MCP Server for Claude Code, Cursor &amp; Windsurf →</div>
+          </a>
+          <a href="stop-ai-coding-agents-weakening-tests.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
+            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">AI DevTools &amp; MCP</div>
+            <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">Stop AI Coding Agents from Silently Weakening Unit Tests (RatchetGuard) →</div>
+          </a>
+          <a href="wasm32-vs-playwright-zero-browser-scraping.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
+            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">AI DevTools &amp; MCP</div>
+            <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">Zero-Browser WASM32 vs Headless Playwright: Sub-10ms SEO &amp; Contact Intel →</div>
+          </a>
+          <a href="ue5-ssss-silhouette-bleeding-fix.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
+            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
+            <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">Fix UE5.9 SSSS Silhouette Bleeding &amp; Free +64 MB 4K VRAM →</div>
+          </a>
+          <a href="ue5-4k-subsurface-scattering-benchmark.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
+            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
+            <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →</div>
+          </a>
       </div>
-    </section>
-  </article>
-</main>
-<footer style="border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding:28px 20px;color:#8b92a5;font-size:.8rem">
-  <div class="container" style="max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
-    <div>© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP</div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap">
-      <a href="/solutions/index.html" style="color:#5eead4;text-decoration:none">Solutions Hub</a>
-      <a href="/llms.txt" style="color:#8b92a5;text-decoration:none">llms.txt</a>
-      <a href="/enterprise.html" style="color:#8b92a5;text-decoration:none">Enterprise / NDA</a>
-      <a href="mailto:licensing@physmatlab.com" style="color:#8b92a5;text-decoration:none">licensing@physmatlab.com</a>
-    </div>
+    </article>
   </div>
-</footer>
+</main>
+<div id="os-footer-slot"></div>
   <script defer src="../assets/vendor/lenis.min.js"></script>
   <script defer src="../assets/vendor/motion.min.js"></script>
   <script defer src="../assets/vendor/fuse.basic.min.js"></script>

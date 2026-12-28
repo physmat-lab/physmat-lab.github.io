@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Open-Core WASM32 Labs &amp; Global Orthogonal Demand Radar — PhysMat Lab</title>
   <meta name="description" content="Zero-upload, zero-import WebAssembly open-core kernels (MIT) powered by PhysMat Lab: ExactQuant (Black-Scholes Greeks + 106-bit DD variance), PixelACES (ACES RRT+ODT + OKLab + WCAG 3.0 APCA + GGX), PhysData-Lint (Physical AI conservation auditor) &amp; live Global Orthogonal Demand Radar."/>
-  <meta name="theme-color" content="#000000"/>
+  <meta name="theme-color" content="#060709"/>
   <link rel="canonical" href="https://physmatlab.com/tools.html"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <link rel="stylesheet" href="assets/wish_tier1_ui.css"/>
   <script defer src="assets/vendor/echarts.min.js"></script>
   <script defer src="assets/vendor/hljs.min.js"></script>
@@ -37,7 +38,6 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_tools.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Open-Core WASM32 Labs & Global Orthogonal Demand Radar — PhysMat Lab","description":"Zero-upload, zero-import WebAssembly open-core kernels (MIT) powered by PhysMat Lab: ExactQuant (Black-Scholes Greeks + 106-bit DD variance), PixelACES (ACES RRT+ODT + OKLab + WCAG 3.0 APCA + GGX), PhysData-Lint (Physical AI conservation auditor) & live Global Orthogonal Demand Radar.","url":"https://physmatlab.com/tools.html","image":"https://physmatlab.com/assets/og/og_tools.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
-  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
 <body data-page="tools">
@@ -45,31 +45,36 @@
 
 <main class="page-pad">
   <section class="container section-tight">
-    <div style="max-width:920px;margin-bottom:32px">
-      <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-cpu"/></svg><span>ZERO-IMPORT WASM32 OPEN-CORE (MIT) · DUAL-OCEAN PRODUCT FACTORY · ZERO UPLOAD</span></div>
-      <h1 class="h2" style="font-size:clamp(2rem,4vw,3.1rem);line-height:1.08">
-        <span class="t-en">Tiny Zero-Import WASM32 Kernels. Free MIT Core, Pro Edge &amp; Native GPU Scale.</span>
-        <span class="t-zh">2–7 KB 零依赖 WASM32 开源核：红海 10× 破壁 × 蓝海零对手抢跑。</span>
-      </h1>
-      <p class="lead" style="margin-top:14px">
-        <span class="t-en">Every tool below runs 100% locally inside your browser using stripped zero-import WebAssembly (<code class="mono">imports === 0</code>) compiled from our verified scientific operator library. Use the MIT repos free forever, or unlock batch MCP / x402 Base USDC and native AVX2/CUDA acceleration.</span>
-        <span class="t-zh">以下全部工具均在您的浏览器本地以 0 外部导入 WebAssembly（<code class="mono">imports === 0</code>）毫秒直算，零上传、零依赖。开源 MIT 仓永久免费使用；大批量任务可一键切换云端 MCP / Base USDC x402 或升级原生 AVX2/CUDA 商业版。</span>
-      </p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
-        <a class="btn btn-primary btn-sm" href="#lab-sql-rewrite"><span class="t-en">SQL 3VL Rewriter</span><span class="t-zh">SQL 跨谷重写与 Z3 证明</span></a>
-        <a class="btn btn-primary btn-sm" href="#lab-web3-audit"><span class="t-en">Solidity Audit &amp; Gas Cut</span><span class="t-zh">Web3 合约猎漏与 Gas 坍缩</span></a>
-        <a class="btn btn-secondary btn-sm" href="#lab-quant"><span class="t-en">01 · ExactQuant (DD106)</span><span class="t-zh">01 · 量化 Greeks/DD106</span></a>
-        <a class="btn btn-secondary btn-sm" href="#lab-aces"><span class="t-en">02 · PixelACES + APCA</span><span class="t-zh">02 · ACES 调色 + APCA</span></a>
-        <a class="btn btn-secondary btn-sm" href="#lab-physdata"><span class="t-en">03 · PhysData-Lint (AI)</span><span class="t-zh">03 · 物理 AI 守恒审计</span></a>
-        <a class="btn btn-ghost btn-sm" href="#sec-radar"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-compass"/></svg><span class="t-en">Live Demand Radar (12 Domains)</span><span class="t-zh">全球正交需求雷达 (12 域)</span></a>
+    <div class="lab-hero">
+      <img class="lab-hero-bg" src="assets/hero/hero_physical_ai_prism.jpg" alt="" aria-hidden="true" loading="eager" decoding="async"/>
+      <div class="lab-hero-scrim" aria-hidden="true"></div>
+      <div class="lab-hero-inner">
+        <div style="max-width:860px">
+          <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-cpu"/></svg><span>ZERO-IMPORT WASM32 OPEN-CORE (MIT) · DUAL-OCEAN PRODUCT FACTORY · ZERO UPLOAD</span></div>
+          <h1 class="h2" style="font-size:clamp(2rem,3.9vw,3.05rem);line-height:1.08;margin-top:14px">
+            <span class="t-en">Tiny Zero-Import WASM32 Kernels. Free MIT Core, Pro Edge &amp; Native GPU Scale.</span>
+            <span class="t-zh">2–7 KB 零依赖 WASM32 开源核：红海 10× 破壁 × 蓝海零对手抢跑。</span>
+          </h1>
+          <p class="lead" style="margin-top:14px">
+            <span class="t-en">Every tool below runs 100% locally inside your browser using stripped zero-import WebAssembly (<code class="mono">imports === 0</code>) compiled from our verified scientific operator library. Use the MIT repos free forever, or unlock batch MCP / x402 Base USDC and native AVX2/CUDA acceleration.</span>
+            <span class="t-zh">以下全部工具均在您的浏览器本地以 0 外部导入 WebAssembly（<code class="mono">imports === 0</code>）毫秒直算，零上传、零依赖。开源 MIT 仓永久免费使用；大批量任务可一键切换云端 MCP / Base USDC x402 或升级原生 AVX2/CUDA 商业版。</span>
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+            <a class="btn btn-primary btn-sm" href="#lab-sql-rewrite"><span class="t-en">SQL 3VL Rewriter</span><span class="t-zh">SQL 跨谷重写与 Z3 证明</span></a>
+            <a class="btn btn-secondary btn-sm" href="#lab-web3-audit"><span class="t-en">Solidity Audit &amp; Gas Cut</span><span class="t-zh">Web3 合约猎漏与 Gas 坍缩</span></a>
+            <a class="btn btn-secondary btn-sm" href="#lab-quant"><span class="t-en">01 · ExactQuant (DD106)</span><span class="t-zh">01 · 量化 Greeks/DD106</span></a>
+            <a class="btn btn-secondary btn-sm" href="#lab-aces"><span class="t-en">02 · PixelACES + APCA</span><span class="t-zh">02 · ACES 调色 + APCA</span></a>
+            <a class="btn btn-secondary btn-sm" href="#lab-physdata"><span class="t-en">03 · PhysData-Lint (AI)</span><span class="t-zh">03 · 物理 AI 守恒审计</span></a>
+            <a class="btn btn-ghost btn-sm" href="#sec-radar"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-compass"/></svg><span class="t-en">Live Demand Radar (12 Domains)</span><span class="t-zh">全球正交需求雷达 (12 域)</span></a>
+          </div>
+        </div>
+        <div class="lab-hero-ribbon">
+          <div class="lab-metric"><strong>0 Imports</strong><span><span class="t-en">Pure Standalone WASM32</span><span class="t-zh">纯独立零导入 WASM32</span></span></div>
+          <div class="lab-metric"><strong>1.0–7.4 KB</strong><span><span class="t-en">Zero npm Dependency Tree</span><span class="t-zh">极简体积 · 零依赖树</span></span></div>
+          <div class="lab-metric"><strong>MIT + Pro</strong><span><span class="t-en">Open-Core + MCP / x402 / CUDA</span><span class="t-zh">免费开源 + 商业满血双轨</span></span></div>
+          <div class="lab-metric"><strong id="tools-wasm-ready" style="color:var(--cyan)">Loading…</strong><span><span class="t-en">Live Local Browser Engine</span><span class="t-zh">浏览器本地实机核状态</span></span></div>
+        </div>
       </div>
-    </div>
-
-    <div class="kpi-strip" style="margin-bottom:36px;grid-template-columns:repeat(4,1fr)">
-      <div class="kpi-cell"><strong>0 Imports</strong><span><span class="t-en">Pure Standalone WASM32</span><span class="t-zh">纯独立零导入 WASM32</span></span></div>
-      <div class="kpi-cell"><strong>1.0–7.4 KB</strong><span><span class="t-en">Zero npm Dependency Tree</span><span class="t-zh">极简体积 · 零依赖树</span></span></div>
-      <div class="kpi-cell"><strong>MIT + Pro</strong><span><span class="t-en">Open-Core + MCP / x402 / CUDA</span><span class="t-zh">免费开源 + 商业满血双轨</span></span></div>
-      <div class="kpi-cell"><strong id="tools-wasm-ready">Loading…</strong><span><span class="t-en">Live Local Browser Engine</span><span class="t-zh">浏览器本地实机核状态</span></span></div>
     </div>
 
     <!-- LIVE 12-KERNEL ZERO-IMPORT WASM32 PROOF MATRIX -->

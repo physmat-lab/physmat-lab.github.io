@@ -1,39 +1,61 @@
 # Unity URP & HDRP 0 KB LUT Subsurface Scattering Shader · PhysMat Lab
 > Canonical URL: https://physmatlab.com/solutions/unity-hdrp-urp-0kb-sss-shader.html
 > Summary: Bring physically grounded 4D Analytic Subsurface Scattering to Unity URP and HDRP with zero LUT texture binds, zero extra fullscreen diffusion pass, and consistent cross-engine lookdev.
-PHYSMAT LAB
+Solutions Matrix
 
-· SOLUTIONS
+返回 20 篇方案矩阵
 
-All 20 Guides
+Real-Time Optics
 
-Optics Studio
+实时光学 · 0 KB 4D SSS · 英文技术原版
 
-Benchmarks
-
-17-Tool MCP
-
-Pricing
-
-48h B2B Sprint →
-
-← SOLUTIONS MATRIX
-
-· REAL-TIME OPTICS · VERIFIED 2026-12-27
+Verified 2026-12-28
 
 Unity URP & HDRP 0 KB LUT Subsurface Scattering Without Screen-Space Artifacts
 
 Bring physically grounded 4D Analytic Subsurface Scattering to Unity URP and HDRP with zero LUT texture binds, zero extra fullscreen diffusion pass, and consistent cross-engine lookdev.
 
+Optical subsurface transport studio plate · UE5.9 4K ProfileGPU (RTX 4090 Laptop): Official SSSS (+64 MB RT, 1.73 ms) vs PhysMat 0 KB 4D Analytic SSS (0.00 ms SSSS pass, 55.9 FPS).
+
+On this page
+
+本页目录
+
+1. Production Bottleneck
+
+1. 生产瓶颈定位
+
+2. Deterministic Approach
+
+2. 确定性工程方案
+
+3. Verified Comparison
+
+3. 量化对比实测
+
+4. Integration Snippet
+
+4. 接入与复现代码
+
+5. Engineering FAQ
+
+5. 常见工程问答
+
 1. The Production Bottleneck
+
+1. 生产环境核心瓶颈
 
 Unity URP lacks HDRP's built-in screen-space diffusion pass, while HDRP's diffusion profile adds fullscreen compute/RT memory pressure and differs visually from Unreal and Blender lookdev scenes.
 
 2. Deterministic PhysMat Engineering Approach
 
+2. PhysMat 确定性工程解法
+
 PhysMat delivers identical closed-form HLSL/ShaderGraph subsurface transport across both Unity URP and HDRP. Artists author one physical parameter set (albedo, mean free path, anisotropy) and get identical skin, jade, wax, and marble shading across Unity, UE5, Blender, and WebGL2.
 
 3. Verified Quantitative Comparison
+
+3. 可复现量化对比表
 
 Approach
 
@@ -69,6 +91,10 @@ Identical across 5 engines
 
 4. Unity URP / HDRP Custom Function Integration
 
+HLSL · Unity URP / HDRP Custom Function Integration
+
+Copy
+
 #include "PhysMat4DAnalyticSSS.hlsl"
 
 void EvalPhysMatSSS_float(
@@ -83,19 +109,27 @@ out float3 OutRadiance
 
 OutRadiance = PhysMat_EvaluateURP(NormalWS, LightDirWS, ViewDirWS, Albedo, MeanFreePathMM, ThicknessMM);
 
-Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
+Verify Locally First — Or Lock 24h/48h Deterministic Delivery
 
-Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
+先在本地零上传验真，再按需解锁生产版或定制交付
 
-Test Live in Browser Studio ($0)
+Test every claim locally with zero uploads (1K browser studio, 50K open dataset, or 17-tool zero-login MCP). Production licensing ships instantly via Creem USD, Afdian CNY, or Base USDC with a 14-day refund guarantee.
+
+支持先本地零上传验真（1K 光学工坊、50K 开源数据集或 17 路零登录 MCP），商用授权支持 Creem USD、爱发电 CNY 与 Base USDC 0 秒交付，全渠道享 14 天退款保障。
+
+Launch Local Browser Studio
 
 Get 5-Engine Pack ($199 · 0% Royalty)
 
 48h Done-For-You Unity Integration
 
-Send Free Kit →
+Send Optics Benchmark Kit →
 
-Frequently Asked Engineering Questions
+获取光学实测基准包 →
+
+5. Frequently Asked Engineering Questions
+
+5. 常见工程问题
 
 Does one license cover both Unity URP and HDRP?
 
@@ -110,6 +144,8 @@ Is there a refund policy?
 Every direct purchase carries a 14-day all-rail refund guarantee.
 
 Related Engineering Guides
+
+延伸工程方案
 
 Real-Time Optics
 
@@ -130,13 +166,3 @@ Physical AI Data
 Physical AI Data
 
 Fixing LWIR Thermal & Polarization Sim-to-Real Conservation Drift →
-
-© 2026 PhysMat Lab · 0 KB Analytic 4D SSS · 4-Modality Physical AI Data · Deterministic WASM32 MCP
-
-Solutions Hub
-
-llms.txt
-
-Enterprise / NDA
-
-licensing@physmatlab.com

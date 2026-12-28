@@ -1,7 +1,7 @@
 # PhysMat Lab — 0 KB Analytic 4D SSS Studio Pack & 4-Modality Physical AI Sensor Data
 > Canonical URL: https://physmatlab.com/
 > Summary: PhysMat Lab: 5-engine 0 KB LUT 4D Analytic SSS Studio Pack ($199 Studio Perpetual ≤5 seats — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass, 9.39x PBRT-v4), conservation-verified 4-modality Physical AI sensor data (6.29M px, 0 violations), and QED V3 live engine.
-PhysMat Lab
+PhysMat
 
 Flagships
 
@@ -17,101 +17,143 @@ Blog
 
 Products
 
-Search
-
-⌘K
-
 中文
 
-$199 Studio Pack
+Buy $199
 
-24-Hour Deterministic Engineering. Zero-Dep Binaries.
+PhysMat 4D Optics & Silicon
 
-Fixed-scope RTL, SQL, GPU fusion, and zero-LUT optical binaries — verify live in-browser first, lock transparent formula pricing, receive a 24h verification build.
+Closed-Form Physics.
 
-24h Quote · $199 Refundable Slot
+Imperial Jade Sanctuary · 86 FPS 4K Master (Drag to Scrub)
 
-->
+2.4
 
-Run Zero-Import WASM Proof
+mm
 
-7nm Leak -55% (OpenSTA + UNSAT)
+1.2
 
-12 Zero-Import WASM32 Kernels
+2.4
 
-UE5 0 KB 4D SSS · 55.9 FPS @ 4K
+4.8
 
-BTC SHA-256 Ledger ↗
+Buy
 
-LEGACY
+Watch the film ›
 
-LEGACY BLINN · NO SSS
+Learn more ›
 
-0 KB ANALYTIC
+From $199 perpetual license across 5 engines
 
-PhysMat 0 KB Analytic ·
+Get the highlights.
 
-4D Beer-Lambert · σ_t(x)
+Watch launch film ›
 
-Jade
+Read the paper ›
 
-Ice Jade · SSS
+View benchmarks ›
 
-Prism
+86 FPS at native 4K.
 
-Cauchy Prism · 6λ
+Zero lookup tables. Zero post-pass.
 
-Ivory
+55% less 7nm leakage.
 
-Ivory Porcelain
+4.88 ms. Kepler-Formal UNSAT.
 
-Wave
+9.39x equal-RMSE speedup.
 
-Symplectic Wave
+White-furnace <= 1.000 across 5 engines.
 
-LUT: 0 KB
+109 FPS real-time path tracing.
 
-PASSES: 1
+Independently verified on real hardware.
 
-WEBGL2
+Explore the full story.
 
-60
+Closed-form math.
 
-FPS
+Verified on silicon.
 
-1920×1080
+THERMAL PROBE ACTIVE · EXACTSYNTH -55.02% LEAKAGE · 4.88 MS
 
-Full
+PhysMat 4D Analytic SSS evaluates subsurface light transport inside the basepass,
 
-4K
+sustaining 55.9 FPS at 4K with 0 KB LUTs and 0.00 ms post-processing
 
-4K PNG
+, delivering 9.39× equal-RMSE speedup over PBRT-v4 across UE5.9, Unity, Blender, Vulkan, and WebGL2.
 
-0 KB Live 4K Optics
+ExactSynth ships as a 369 KB air-gapped binary certified by
 
-5-Track Reel
+OpenROAD (-21.58% 45nm post-route area, 0 DRC) and OpenSTA (-55.02% 7nm leakage in 4.88 ms)
 
-UE5 0KB SSS Diff
+, backed by a 0.59s Kepler-Formal KISSAT UNSAT equivalence proof.
 
-4K Jade Sanctuary
+Third-party verified.
 
-4K Paris Hypercar
+Papers and proofs included.
 
-0.00 ms
+Three single-page A4 vector papers and signoff certificates, reproducible with unmodified industrial tools.
 
-SSSS Pass
+PML-TR-2026-01
 
-55.9 FPS
+Zero-VRAM 4D Analytic SSS Technical Report (2-Col A4)
 
-@ 4K Steady
+122-Frame RTX 4090 ProfileGPU · 9.39× PBRT-v4 · White-Furnace <= 1.000
 
-9.39×
+PDF ›
 
-PBRT-v4 Equal-RMSE
+Article
 
-6.29M px
+PML-CERT-EDA-2026
 
-0 Violations
+ExactSynth 45nm & 7nm Third-Party Signoff Certificate
+
+OpenROAD -21.58% Area (0 DRC) · OpenSTA -55.02% Leak · Kepler SAT UNSAT
+
+PDF ›
+
+Article
+
+PML-DOSSIER-2026
+
+ADA 2027 veraPDF & 4-Modality Physical AI Datasheet
+
+veraPDF 1.30.4 446→0 (22s) · 6.29M px 0 Violations · 7,983+ BTC Rounds
+
+PDF ›
+
+Article
+
+Academic citation (BibTeX · PML-TR-2026-01)
+
+Copy BibTeX ›
+
+Native 4K Path Tracing
+
+109 FPS
+
+0 KB LUT VRAM, zero post-pass blur
+
+7nm ASAP7 Multi-Vt ECO
+
+-55.02%
+
+4.88 ms single-core, 0 timing violations
+
+Independent veraPDF 1.30.4
+
+446 → 0
+
+22s automated ISO 14289-1 remediation
+
+Verify live. Price transparently.
+
+Runs locally in your browser with zero uploads and transparent pricing.
+
+WASM Proof
+
+Quote
 
 WASM32 LOCAL RUNTIME · ZERO UPLOAD · ZERO IMPORTS
 
@@ -238,45 +280,3 @@ $950
 SLA
 
 $5,000
-
-$8,500
-
-~86% vs agencies
-
-Refundable Slot Deposit (100% Credited)
-
-$199
-
-Remaining Balance After Pass
-
-$751
-
-CONTACT EMAIL
-
-BOTTLENECK & PASS CRITERIA (1 SENTENCE)
-
-Lock 24h Slot ($199 · 100% Credited & Refundable)
-
-$0 Submit Spec for 15-Min Feasibility Review
-
-Direct enterprise purchase · Lock fixed sprint ($1,500 · 14d refund)
-
-Creem Card · Afdian CNY · Base USDC
-
-BTC Proof Ledger ↗
-
-$199 Refundable Slot · 100% Credited
-
-100% credited toward final settlement, or 100% refunded if the 24h build misses your pass criteria.
-
-Time-Locked Eval · Zero IP Leakage
-
-24h evaluation ships as a time-locked harness and blind report; full deliverables unlock upon settlement.
-
-3rd-Party Verifiers Only
-
-Verified by OpenROAD, OpenSTA, Kepler-Formal (UNSAT), and 12 zero-import browser WASM32 kernels.
-
-24h SLA · Air-Gapped Boundary
-
-Redacted schemas or synthetic fixtures only. Direct principal execution under 24h turnaround.

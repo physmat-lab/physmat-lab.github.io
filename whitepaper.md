@@ -17,7 +17,7 @@ Print / Save as PDF
 
 $0 Free Trial · 1K Local Studio
 
-0 元免费试一下 · 1K 本地工坊
+本地零上传免费验真 · 1K 本地工坊
 
 $0 QED Live Shield Preview
 

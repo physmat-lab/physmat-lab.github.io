@@ -6,36 +6,46 @@
   <title>Zero-Upload Engineering Workbench (Security · Quant · ACES · Physics) | PhysMat Lab</title>
   <meta name="description" content="4 deterministic zero-upload WebAssembly engineering tools with instant Creem checkout and Pro batch export: Solidity/Code Security Guard, Black-Scholes Greeks & IV Solver, ACES/APCA Color Calibrator, and Physical Sensor Conservation Linter." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="assets/wish_tokens.css" />
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <link rel="stylesheet" href="assets/wish_tier1_ui.css" />
   <style>
-    .wb-wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 84px; }
-    .wb-hero { border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 28px; background: linear-gradient(145deg, rgba(16,21,34,0.94), rgba(10,13,22,0.98)); margin-bottom: 24px; }
-    .wb-kicker { display:inline-flex; gap:8px; align-items:center; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--cyan,#38bdf8); font-weight:700; margin-bottom:10px; }
-    .wb-hero h1 { font-size: clamp(26px, 3.6vw, 40px); line-height: 1.18; margin: 0 0 12px; }
-    .wb-hero p { color: #b8c2d6; max-width: 780px; margin: 0 0 18px; font-size: 15px; line-height: 1.65; }
-    .wb-unlock-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 14px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); }
-    .wb-unlock-bar input { flex:1; min-width:220px; background:#090d16; border:1px solid rgba(255,255,255,0.16); color:#f4f7fc; border-radius:8px; padding:9px 12px; font-family:monospace; font-size:13px; }
-    .wb-badge { font-size:12px; padding:5px 10px; border-radius:999px; background:rgba(56,189,248,0.12); color:#38bdf8; font-weight:700; }
-    .wb-tabs { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
-    .wb-tab { cursor:pointer; padding:10px 16px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); background:#101522; color:#cbd5e1; font-weight:600; font-size:14px; }
-    .wb-tab.is-active { background:#38bdf8; color:#04111d; border-color:#38bdf8; }
-    .wb-panel { display:none; border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:24px; background:#0e1320; margin-bottom:26px; }
+    .wb-wrap { max-width: 1120px; margin: 0 auto; padding: 96px 20px 84px; }
+    .wb-hero { position: relative; overflow: hidden; border: 1px solid var(--hairline-strong); border-radius: 16px; padding: 32px; background: var(--surface); box-shadow: inset 0 1px 0 var(--top-sheen); margin-bottom: 24px; }
+    .wb-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; opacity: 0.42; pointer-events: none; }
+    .wb-hero-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,7,9,0.96) 0%, rgba(6,7,9,0.82) 54%, rgba(6,7,9,0.38) 100%); pointer-events: none; }
+    html[data-theme="ivory"] .wb-hero-bg { opacity: 0.14; }
+    html[data-theme="ivory"] .wb-hero-scrim { background: linear-gradient(90deg, rgba(250,250,248,0.96) 0%, rgba(250,250,248,0.86) 60%, rgba(250,250,248,0.58) 100%); }
+    .wb-hero-inner { position: relative; z-index: 2; }
+    .wb-kicker { display:inline-flex; gap:8px; align-items:center; font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:10px; }
+    .wb-hero h1 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.15; letter-spacing:-0.03em; margin: 0 0 12px; color: var(--ink); }
+    .wb-hero p { color: var(--ink-2); max-width: 640px; margin: 0 0 18px; font-size: 15px; line-height: 1.68; }
+    .wb-panel-desc { color: var(--ink-2); font-size: 14px; line-height: 1.65; margin: 0 0 14px; }
+    .wb-unlock-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 14px; border-radius:12px; background:var(--bg-deep); border:1px solid var(--hairline); }
+    .wb-unlock-bar input { flex:1; min-width:220px; background:var(--bg); border:1px solid var(--hairline-strong); color:var(--ink); border-radius:8px; padding:9px 12px; font-family:var(--font-mono); font-size:13px; }
+    .wb-badge { font-family:var(--font-mono); font-size:11.5px; padding:5px 10px; border-radius:999px; background:rgba(var(--cyan-rgb),0.12); color:var(--cyan); border:1px solid rgba(var(--cyan-rgb),0.28); font-weight:600; }
+    .wb-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+    .wb-tab { cursor:pointer; padding:9px 15px; border-radius:10px; border:1px solid var(--hairline); background:var(--surface); color:var(--ink-2); font-weight:560; font-size:13.5px; transition:all 150ms ease; }
+    .wb-tab:hover { border-color:var(--hairline-strong); color:var(--ink); }
+    .wb-tab.is-active { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+    .wb-panel { display:none; border:1px solid var(--hairline); border-radius:16px; padding:24px; background:var(--surface); margin-bottom:26px; }
     .wb-panel.is-active { display:block; }
+    .wb-panel h2 { color:var(--ink); margin:0 0 8px; letter-spacing:-0.02em; }
     .wb-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:14px 0; }
-    .wb-field label { display:block; font-size:12px; color:#94a3b8; margin-bottom:5px; }
-    .wb-field input, .wb-field textarea, .wb-field select { width:100%; box-sizing:border-box; background:#080c14; border:1px solid rgba(255,255,255,0.16); color:#f1f5f9; border-radius:8px; padding:9px 11px; font-family:monospace; font-size:13px; }
+    .wb-field label { display:block; font-size:12px; color:var(--muted); margin-bottom:5px; font-family:var(--font-mono); }
+    .wb-field input, .wb-field textarea, .wb-field select { width:100%; box-sizing:border-box; background:var(--bg-deep); border:1px solid var(--hairline-strong); color:var(--ink); border-radius:8px; padding:9px 11px; font-family:var(--font-mono); font-size:13px; }
     .wb-field textarea { min-height:130px; resize:vertical; }
     .wb-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; }
-    .wb-btn { cursor:pointer; border:none; border-radius:9px; padding:10px 16px; font-weight:700; font-size:14px; background:#38bdf8; color:#04111d; }
-    .wb-btn-ghost { cursor:pointer; border:1px solid rgba(255,255,255,0.18); border-radius:9px; padding:10px 16px; font-weight:600; font-size:14px; background:transparent; color:#e2e8f0; }
-    .wb-out { margin-top:16px; padding:16px; border-radius:12px; background:#070a12; border:1px solid rgba(56,189,248,0.28); font-family:monospace; font-size:13px; white-space:pre-wrap; color:#dbeafe; line-height:1.55; }
+    .wb-btn { cursor:pointer; border:1px solid var(--accent); border-radius:9px; padding:10px 16px; font-weight:600; font-size:13.5px; background:var(--accent); color:var(--on-accent); transition:opacity 150ms ease; }
+    .wb-btn:hover { opacity:.9; }
+    .wb-btn-ghost { cursor:pointer; border:1px solid var(--hairline-strong); border-radius:9px; padding:10px 16px; font-weight:560; font-size:13.5px; background:transparent; color:var(--ink); }
+    .wb-out { margin-top:16px; padding:16px; border-radius:12px; background:var(--t1-code-bg); border:1px solid var(--hairline); font-family:var(--font-mono); font-size:13px; white-space:pre-wrap; color:var(--ink-2); line-height:1.58; }
     .wb-pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:26px; }
-    .wb-card { border:1px solid rgba(255,255,255,0.12); border-radius:16px; padding:22px; background:#101625; display:flex; flex-direction:column; justify-content:space-between; }
-    .wb-card.is-hot { border-color:#38bdf8; box-shadow:0 0 0 1px rgba(56,189,248,0.35); }
-    .wb-price { font-size:32px; font-weight:800; color:#f8fafc; margin:8px 0; }
-    .wb-card ul { padding-left:18px; color:#cbd5e1; font-size:13.5px; line-height:1.65; margin:0 0 18px; }
-    .wb-status { font-size:13px; color:#93c5fd; margin-top:10px; }
+    .wb-card { border:1px solid var(--hairline); border-radius:16px; padding:22px; background:var(--surface); display:flex; flex-direction:column; justify-content:space-between; }
+    .wb-card.is-hot { border-color:var(--cyan); box-shadow:0 0 0 1px rgba(var(--cyan-rgb),0.28); }
+    .wb-price { font-size:32px; font-weight:650; font-family:var(--font-mono); color:var(--ink); margin:8px 0; }
+    .wb-card ul { padding-left:18px; color:var(--ink-2); font-size:13.5px; line-height:1.65; margin:0 0 18px; }
+    .wb-status { font-size:13px; color:var(--cyan); margin-top:10px; font-family:var(--font-mono); }
   </style>
   <link rel="canonical" href="https://physmatlab.com/workbench.html"/>
   <meta property="og:type" content="website"/>
@@ -52,36 +62,39 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"WebApplication","name":"PhysMat Lab 4-in-1 Zero-Upload WASM32 Engineering Workbench","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser Zero-Upload WASM32)","url":"https://physmatlab.com/workbench.html","image":"https://physmatlab.com/assets/og/og_index.png","description":"4 deterministic zero-upload WebAssembly engineering tools with instant Creem checkout and Pro batch export: Solidity/Code Security Guard, Black-Scholes Greeks & IV Solver, ACES/APCA Color Calibrator, and Physical Sensor Conservation Linter.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"9","highPrice":"199","offerCount":"3"}}]}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
-  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
 <body class="wish-body" data-page="workbench">
   <div id="os-nav-slot"></div>
   <main class="wb-wrap">
     <section class="wb-hero">
-      <div class="wb-kicker"><span>ZERO-UPLOAD WASM32 WORKBENCH</span><span>·</span><span id="wb-wasm-badge">LOADING 4 KERNELS…</span></div>
-      <h1>4 Deterministic Engineering Tools — Instant Output, Zero Bloat</h1>
-      <p>Run real-time security, quantitative options, ACES/APCA color, and physical sensor conservation checks directly inside your browser (zero bytes uploaded, &lt;8 KB stripped WebAssembly kernels). Unlock unlimited batch JSON/CSV audit export &amp; remote 17-tool MCP Pro access with instant Creem checkout.</p>
-      <div class="wb-unlock-bar">
-        <input id="wb-voucher-inp" type="text" placeholder="Have a paid Voucher / Order Code (e.g. PML-PRO-... or PML-CRD-...)? Paste to unlock Pro Export" />
-        <button id="wb-unlock-btn" class="wb-btn" type="button">Unlock Pro Batch &amp; Export</button>
-        <span id="wb-tier-badge" class="wb-badge">FREE SINGLE-RUN TIER</span>
+      <img class="wb-hero-bg" src="assets/hero/hero_workbench_blocks.jpg" alt="" aria-hidden="true" loading="eager" decoding="async"/>
+      <div class="wb-hero-scrim" aria-hidden="true"></div>
+      <div class="wb-hero-inner">
+        <div class="wb-kicker"><span>ZERO-UPLOAD WASM32 WORKBENCH</span><span>·</span><span id="wb-wasm-badge">4 KERNELS READY</span></div>
+        <h1><span class="t-en">Four Zero-Upload Engineering Kernels.</span><span class="t-zh">四合一零上传本地工程工作台。</span></h1>
+        <p><span class="t-en">Execute code security, Black-Scholes Greeks, ACES/APCA color, and Stokes polarization checks directly inside browser memory using stripped &lt;8 KB WebAssembly kernels.</span><span class="t-zh">全部 &lt;8 KB 无导入 WebAssembly 核在浏览器本地瞬时运行：代码与合约安全审计、期权 Greeks/隐含波动率、ACES/APCA 色彩校验与物理偏振守恒核验，零字节上传。</span></p>
+        <div class="wb-unlock-bar">
+          <input id="wb-voucher-inp" type="text" placeholder="PML-PRO-... / PML-CRD-..." aria-label="Voucher or order code" />
+          <button id="wb-unlock-btn" class="wb-btn" type="button"><span class="t-en">Unlock Pro Batch Export</span><span class="t-zh">兑换凭证 · 解锁批量导出</span></button>
+          <span id="wb-tier-badge" class="wb-badge"><span class="t-en">FREE SINGLE-RUN</span><span class="t-zh">免费单次本地运行</span></span>
+        </div>
+        <div id="wb-global-msg" class="wb-status"></div>
       </div>
-      <div id="wb-global-msg" class="wb-status"></div>
     </section>
 
     <div class="wb-tabs" role="tablist">
-      <button class="wb-tab is-active" data-tab="guard" type="button">1. Code &amp; Solidity Guard (1 KB)</button>
-      <button class="wb-tab" data-tab="quant" type="button">2. Options Greeks &amp; IV Solver (7 KB)</button>
-      <button class="wb-tab" data-tab="aces" type="button">3. ACES &amp; APCA Color Auditor (7 KB)</button>
-      <button class="wb-tab" data-tab="phys" type="button">4. Sensor Physics Linter (2 KB)</button>
+      <button class="wb-tab is-active" data-tab="guard" type="button"><span class="t-en">1. Code &amp; Solidity Guard (1 KB)</span><span class="t-zh">1. 代码与合约安全护栏 (1 KB)</span></button>
+      <button class="wb-tab" data-tab="quant" type="button"><span class="t-en">2. Options Greeks &amp; IV Solver (7 KB)</span><span class="t-zh">2. 期权 Greeks 与隐含波动率 (7 KB)</span></button>
+      <button class="wb-tab" data-tab="aces" type="button"><span class="t-en">3. ACES &amp; APCA Color Auditor (7 KB)</span><span class="t-zh">3. ACES 与 APCA 色彩审计 (7 KB)</span></button>
+      <button class="wb-tab" data-tab="phys" type="button"><span class="t-en">4. Sensor Physics Linter (2 KB)</span><span class="t-zh">4. 传感器物理守恒检查 (2 KB)</span></button>
     </div>
 
     <section id="tab-guard" class="wb-panel is-active">
-      <h2>Deterministic Code Integrity &amp; Solidity Math Guardrail</h2>
-      <p style="color:#94a3b8;font-size:14px;">Catches AI-generated fake tests (<code>assert True</code>, <code>except: pass</code>, skipped checks) and DeFi arithmetic hazards (<code>div-before-mul</code>, <code>tx.origin</code>, unchecked external calls) locally in &lt;1 ms.</p>
+      <h2><span class="t-en">Code Integrity &amp; Solidity Arithmetic Guard</span><span class="t-zh">代码完整性与 Solidity 算术安全护栏</span></h2>
+      <p class="wb-panel-desc"><span class="t-en">Detects AI-generated hollow tests (<code>assert True</code>, <code>except: pass</code>) and DeFi arithmetic hazards (<code>div-before-mul</code>, <code>tx.origin</code>, unchecked calls) locally in &lt;1 ms.</span><span class="t-zh">在本地 &lt;1 ms 内精准拦截 AI 生成的空壳单测（<code>assert True</code>、<code>except: pass</code>）与 DeFi 合约算术隐患（先除后乘精度丢失、<code>tx.origin</code> 鉴权与未检查外部调用）。</span></p>
       <div class="wb-field">
-        <label for="g-code">Paste Python / Solidity snippet (or run preloaded sample)</label>
+        <label for="g-code"><span class="t-en">Paste Python / Solidity snippet (or run preloaded sample)</span><span class="t-zh">粘贴 Python / Solidity 代码片段（或直接运行预置样本）</span></label>
         <textarea id="g-code">// Sample Vault Fee &amp; Test Snippet
 function withdrawFee(uint256 amount, uint256 bps) external {
     require(tx.origin == owner);
@@ -90,105 +103,105 @@ function withdrawFee(uint256 amount, uint256 bps) external {
 }</textarea>
       </div>
       <div class="wb-actions">
-        <button id="g-run-btn" class="wb-btn" type="button">Run WASM Security Audit</button>
-        <button id="g-export-btn" class="wb-btn-ghost" type="button">Download Signed Audit JSON (Pro)</button>
+        <button id="g-run-btn" class="wb-btn" type="button"><span class="t-en">Run WASM Security Audit</span><span class="t-zh">运行本地 WASM 安全审计</span></button>
+        <button id="g-export-btn" class="wb-btn-ghost" type="button"><span class="t-en">Download Signed JSON (Pro)</span><span class="t-zh">下载签名审计 JSON（Pro）</span></button>
       </div>
-      <div id="g-out" class="wb-out">Click "Run WASM Security Audit" to execute mirror_guard_wasm.wasm locally.</div>
+      <div id="g-out" class="wb-out"><span class="t-en">Click "Run WASM Security Audit" to execute mirror_guard_wasm.wasm locally.</span><span class="t-zh">点击“运行本地 WASM 安全审计”，立即在浏览器内执行 mirror_guard_wasm.wasm。</span></div>
     </section>
 
     <section id="tab-quant" class="wb-panel">
-      <h2>Black-Scholes Greeks, Implied Volatility &amp; Double-Double Precision Solver</h2>
-      <p style="color:#94a3b8;font-size:14px;">Exact analytical European Call/Put pricing, Delta, Gamma, Vega, Theta, Rho, and Newton-Raphson Implied Volatility via <code>exact_quant_wasm.wasm</code>.</p>
+      <h2><span class="t-en">Black-Scholes Greeks &amp; Implied Volatility Solver</span><span class="t-zh">Black-Scholes 期权 Greeks 与隐含波动率求解</span></h2>
+      <p class="wb-panel-desc"><span class="t-en">Exact analytical European Call/Put pricing, Delta, Gamma, Vega, Theta, Rho, and Newton-Raphson Implied Volatility via <code>exact_quant_wasm.wasm</code>.</span><span class="t-zh">基于 <code>exact_quant_wasm.wasm</code> 执行高精度欧式看涨/看跌期权定价、全套希腊字母与牛顿迭代隐含波动率求解。</span></p>
       <div class="wb-grid">
-        <div class="wb-field"><label>Spot Price (S)</label><input id="q-s" type="number" step="any" value="96500" /></div>
-        <div class="wb-field"><label>Strike Price (K)</label><input id="q-k" type="number" step="any" value="100000" /></div>
-        <div class="wb-field"><label>Time to Expiry (Years, T)</label><input id="q-t" type="number" step="any" value="0.0822" /></div>
-        <div class="wb-field"><label>Risk-Free Rate (r)</label><input id="q-r" type="number" step="any" value="0.045" /></div>
-        <div class="wb-field"><label>Volatility (sigma, e.g. 0.58)</label><input id="q-v" type="number" step="any" value="0.58" /></div>
-        <div class="wb-field"><label>Observed Market Call Price (for IV)</label><input id="q-mkt" type="number" step="any" value="4950" /></div>
+        <div class="wb-field"><label><span class="t-en">Spot Price (S)</span><span class="t-zh">标的现价 (S)</span></label><input id="q-s" type="number" step="any" value="96500" /></div>
+        <div class="wb-field"><label><span class="t-en">Strike Price (K)</span><span class="t-zh">行权价 (K)</span></label><input id="q-k" type="number" step="any" value="100000" /></div>
+        <div class="wb-field"><label><span class="t-en">Time to Expiry (Years, T)</span><span class="t-zh">到期时间 (年, T)</span></label><input id="q-t" type="number" step="any" value="0.0822" /></div>
+        <div class="wb-field"><label><span class="t-en">Risk-Free Rate (r)</span><span class="t-zh">无风险利率 (r)</span></label><input id="q-r" type="number" step="any" value="0.045" /></div>
+        <div class="wb-field"><label><span class="t-en">Volatility (sigma)</span><span class="t-zh">波动率 (sigma)</span></label><input id="q-v" type="number" step="any" value="0.58" /></div>
+        <div class="wb-field"><label><span class="t-en">Market Call Price (for IV)</span><span class="t-zh">市场看涨期权价 (反推 IV)</span></label><input id="q-mkt" type="number" step="any" value="4950" /></div>
       </div>
       <div class="wb-actions">
-        <button id="q-run-btn" class="wb-btn" type="button">Compute Exact Greeks &amp; IV</button>
-        <button id="q-export-btn" class="wb-btn-ghost" type="button">Export Desk CSV Report (Pro)</button>
+        <button id="q-run-btn" class="wb-btn" type="button"><span class="t-en">Compute Greeks &amp; IV</span><span class="t-zh">计算精确 Greeks 与 IV</span></button>
+        <button id="q-export-btn" class="wb-btn-ghost" type="button"><span class="t-en">Export CSV Report (Pro)</span><span class="t-zh">导出交易台 CSV 报告（Pro）</span></button>
       </div>
-      <div id="q-out" class="wb-out">Ready to run exact_quant_wasm.wasm locally.</div>
+      <div id="q-out" class="wb-out"><span class="t-en">Ready to execute exact_quant_wasm.wasm locally.</span><span class="t-zh">就绪：点击按钮在本地运行 exact_quant_wasm.wasm。</span></div>
     </section>
 
     <section id="tab-aces" class="wb-panel">
-      <h2>ACES Filmic Color Pipeline, OKLab &amp; APCA Contrast Auditor</h2>
-      <p style="color:#94a3b8;font-size:14px;">Exact IEC sRGB linearization, ACES RRT+ODT fitted tone mapping, OKLab perceptual coordinates, and WCAG 3 / APCA Lc contrast score via <code>pixel_aces_wasm.wasm</code>.</p>
+      <h2><span class="t-en">ACES Filmic Color, OKLab &amp; APCA Contrast Auditor</span><span class="t-zh">ACES 电影色彩、OKLab 与 APCA 对比度审计</span></h2>
+      <p class="wb-panel-desc"><span class="t-en">Exact IEC sRGB linearization, ACES RRT+ODT tone mapping, OKLab perceptual coordinates, and WCAG 3 / APCA Lc score via <code>pixel_aces_wasm.wasm</code>.</span><span class="t-zh">基于 <code>pixel_aces_wasm.wasm</code> 本地计算精确 IEC sRGB 线性化、ACES RRT+ODT 色调映射、OKLab 感知坐标与 WCAG 3 / APCA Lc 对比度分值。</span></p>
       <div class="wb-grid">
-        <div class="wb-field"><label>Foreground Hex (Text)</label><input id="a-fg" type="color" value="#e2e8f0" /></div>
-        <div class="wb-field"><label>Background Hex (Surface)</label><input id="a-bg" type="color" value="#0f172a" /></div>
-        <div class="wb-field"><label>Linear HDR Sample R</label><input id="a-hr" type="number" step="0.1" value="1.8" /></div>
-        <div class="wb-field"><label>Linear HDR Sample G</label><input id="a-hg" type="number" step="0.1" value="1.1" /></div>
-        <div class="wb-field"><label>Linear HDR Sample B</label><input id="a-hb" type="number" step="0.1" value="0.6" /></div>
+        <div class="wb-field"><label><span class="t-en">Foreground Hex (Text)</span><span class="t-zh">文字前景色 (Hex)</span></label><input id="a-fg" type="color" value="#e2e8f0" /></div>
+        <div class="wb-field"><label><span class="t-en">Background Hex (Surface)</span><span class="t-zh">画布背景色 (Hex)</span></label><input id="a-bg" type="color" value="#0f172a" /></div>
+        <div class="wb-field"><label><span class="t-en">Linear HDR Sample R</span><span class="t-zh">线性 HDR 采样 R</span></label><input id="a-hr" type="number" step="0.1" value="1.8" /></div>
+        <div class="wb-field"><label><span class="t-en">Linear HDR Sample G</span><span class="t-zh">线性 HDR 采样 G</span></label><input id="a-hg" type="number" step="0.1" value="1.1" /></div>
+        <div class="wb-field"><label><span class="t-en">Linear HDR Sample B</span><span class="t-zh">线性 HDR 采样 B</span></label><input id="a-hb" type="number" step="0.1" value="0.6" /></div>
       </div>
       <div class="wb-actions">
-        <button id="a-run-btn" class="wb-btn" type="button">Compute ACES &amp; APCA Lc</button>
-        <button id="a-export-btn" class="wb-btn-ghost" type="button">Export Design Token JSON (Pro)</button>
+        <button id="a-run-btn" class="wb-btn" type="button"><span class="t-en">Compute ACES &amp; APCA Lc</span><span class="t-zh">计算 ACES 与 APCA Lc</span></button>
+        <button id="a-export-btn" class="wb-btn-ghost" type="button"><span class="t-en">Export Token JSON (Pro)</span><span class="t-zh">导出设计令牌 JSON（Pro）</span></button>
       </div>
-      <div id="a-out" class="wb-out">Ready to run pixel_aces_wasm.wasm locally.</div>
+      <div id="a-out" class="wb-out"><span class="t-en">Ready to execute pixel_aces_wasm.wasm locally.</span><span class="t-zh">就绪：点击按钮在本地运行 pixel_aces_wasm.wasm。</span></div>
     </section>
 
     <section id="tab-phys" class="wb-panel">
-      <h2>Physical Sensor Conservation &amp; Stokes Polarization Passivity Linter</h2>
-      <p style="color:#94a3b8;font-size:14px;">Verifies Stokes vector physical passivity (<code>S0 &gt;= sqrt(S1^2+S2^2+S3^2)</code>), Degree of Polarization, and 8–14 um Planck LWIR blackbody radiance via <code>physdata_lint_wasm.wasm</code>.</p>
+      <h2><span class="t-en">Sensor Conservation &amp; Stokes Passivity Linter</span><span class="t-zh">传感器物理守恒与偏振无源性检查器</span></h2>
+      <p class="wb-panel-desc"><span class="t-en">Verifies Stokes vector physical passivity (<code>S0 &gt;= sqrt(S1^2+S2^2+S3^2)</code>), Degree of Polarization, and 8–14 um Planck LWIR radiance via <code>physdata_lint_wasm.wasm</code>.</span><span class="t-zh">基于 <code>physdata_lint_wasm.wasm</code> 核验 Stokes 偏振矢量无源边界、偏振度（DoLP）与 8–14 μm 普朗克长波红外黑体辐射亮度。</span></p>
       <div class="wb-grid">
-        <div class="wb-field"><label>Stokes S0 (Intensity)</label><input id="p-s0" type="number" step="0.01" value="1.0" /></div>
+        <div class="wb-field"><label><span class="t-en">Stokes S0 (Intensity)</span><span class="t-zh">Stokes S0（总光强）</span></label><input id="p-s0" type="number" step="0.01" value="1.0" /></div>
         <div class="wb-field"><label>Stokes S1</label><input id="p-s1" type="number" step="0.01" value="0.45" /></div>
         <div class="wb-field"><label>Stokes S2</label><input id="p-s2" type="number" step="0.01" value="0.22" /></div>
         <div class="wb-field"><label>Stokes S3</label><input id="p-s3" type="number" step="0.01" value="0.10" /></div>
-        <div class="wb-field"><label>Target Temp (Kelvin, LWIR)</label><input id="p-temp" type="number" step="1" value="310" /></div>
+        <div class="wb-field"><label><span class="t-en">Target Temp (Kelvin, LWIR)</span><span class="t-zh">目标温度（开尔文 K）</span></label><input id="p-temp" type="number" step="1" value="310" /></div>
       </div>
       <div class="wb-actions">
-        <button id="p-run-btn" class="wb-btn" type="button">Run Physical Conservation Audit</button>
-        <button id="p-export-btn" class="wb-btn-ghost" type="button">Export Validation Certificate (Pro)</button>
+        <button id="p-run-btn" class="wb-btn" type="button"><span class="t-en">Run Conservation Audit</span><span class="t-zh">运行物理守恒校验</span></button>
+        <button id="p-export-btn" class="wb-btn-ghost" type="button"><span class="t-en">Export Certificate (Pro)</span><span class="t-zh">导出校验凭证（Pro）</span></button>
       </div>
-      <div id="p-out" class="wb-out">Ready to run physdata_lint_wasm.wasm locally.</div>
+      <div id="p-out" class="wb-out"><span class="t-en">Ready to execute physdata_lint_wasm.wasm locally.</span><span class="t-zh">就绪：点击按钮在本地运行 physdata_lint_wasm.wasm。</span></div>
     </section>
 
     <section aria-label="Commercial Instant Checkout">
-      <h2 style="margin:0 0 8px;">Instant Self-Serve Unlock (Automatic Voucher Delivery in 3 Seconds)</h2>
-      <p style="color:#94a3b8;font-size:14px;margin:0 0 14px;">Every paid checkout automatically emails your <code>PML-...</code> voucher code immediately via Creem + Resend — paste it into the bar above (or on <a href="pdf-ada.html" style="color:#38bdf8;">pdf-ada.html</a>) to unlock Pro batch exports and remote 17-tool MCP API access with zero waiting.</p>
+      <h2 style="margin:0 0 8px;"><span class="t-en">Instant Self-Serve Pro Unlock</span><span class="t-zh">自助解锁批量导出与 17 路远程 MCP</span></h2>
+      <p class="wb-panel-desc"><span class="t-en">Paid checkout emails your <code>PML-...</code> voucher code automatically via Creem—paste it above (or on <a href="pdf-ada.html" style="color:var(--cyan);">pdf-ada.html</a>) for immediate Pro exports and 17-tool MCP access.</span><span class="t-zh">完成支付后系统自动发送 <code>PML-...</code> 凭证至邮箱——粘贴至上方解锁框（或 <a href="pdf-ada.html" style="color:var(--cyan);">pdf-ada.html</a>）即刻启用批量导出与 17 路远程 MCP 权限。</span></p>
       <div class="wb-pricing">
         <div class="wb-card">
           <div>
-            <div class="wb-kicker">STARTER PACK · ONE-TIME</div>
-            <h3>Workbench &amp; MCP Starter</h3>
+            <div class="wb-kicker"><span class="t-en">STARTER PACK · ONE-TIME</span><span class="t-zh">入门额度包 · 一次性买断</span></div>
+            <h3><span class="t-en">Workbench &amp; MCP Starter</span><span class="t-zh">工作台与 MCP 入门包</span></h3>
             <div class="wb-price">$9</div>
             <ul>
-              <li>200 Pro batch &amp; MCP API executions</li>
-              <li>Unlocks signed JSON / CSV report exports</li>
-              <li>No subscription · instant email voucher</li>
+              <li><span class="t-en">200 Pro batch &amp; MCP API executions</span><span class="t-zh">含 200 次 Pro 批量导出与远程 MCP 调用</span></li>
+              <li><span class="t-en">Signed JSON / CSV audit exports</span><span class="t-zh">解锁签名 JSON / CSV 报告导出</span></li>
+              <li><span class="t-en">No subscription · instant email voucher</span><span class="t-zh">无续费绑定 · 支付后秒发邮箱凭证</span></li>
             </ul>
           </div>
-          <button class="wb-btn wb-buy-btn" data-sku="ratchet_starter_9_usd" type="button">Buy $9 Instant Voucher</button>
+          <button class="wb-btn wb-buy-btn" data-sku="ratchet_starter_9_usd" type="button"><span class="t-en">Get $9 Starter Pack</span><span class="t-zh">获取 $9 入门额度包</span></button>
         </div>
 
         <div class="wb-card is-hot">
           <div>
-            <div class="wb-kicker">MOST POPULAR · MONTHLY PRO</div>
-            <h3>Pro Engineer Unlimited</h3>
-            <div class="wb-price">$39<span style="font-size:14px;color:#94a3b8;">/mo</span></div>
+            <div class="wb-kicker"><span class="t-en">MOST POPULAR · MONTHLY PRO</span><span class="t-zh">主力推荐 · 工程师月度版</span></div>
+            <h3><span class="t-en">Pro Engineer Unlimited</span><span class="t-zh">Pro 工程师不限次版本</span></h3>
+            <div class="wb-price">$39<span style="font-size:14px;color:var(--muted);">/mo</span></div>
             <ul>
-              <li>Unlimited Workbench Pro exports + CI Guardrails</li>
-              <li>Full 17-tool Streamable HTTP MCP Pro Key</li>
-              <li>Works across Workbench, MCP &amp; GitHub Actions</li>
+              <li><span class="t-en">Unlimited Workbench Pro exports + CI Guardrails</span><span class="t-zh">不限次工作台 Pro 导出与 CI 安全防线</span></li>
+              <li><span class="t-en">Full 17-tool Streamable HTTP MCP Pro Key</span><span class="t-zh">完整 17 路 Streamable HTTP MCP 密钥</span></li>
+              <li><span class="t-en">Works across Workbench, MCP &amp; GitHub Actions</span><span class="t-zh">通用于本地工作台、MCP 与 GitHub Actions</span></li>
             </ul>
           </div>
-          <button class="wb-btn wb-buy-btn" data-sku="ratchet_pro_monthly_usd" type="button">Subscribe $39/mo Instant</button>
+          <button class="wb-btn wb-buy-btn" data-sku="ratchet_pro_monthly_usd" type="button"><span class="t-en">Subscribe $39/mo</span><span class="t-zh">订阅 $39/月 Pro 密钥</span></button>
         </div>
 
         <div class="wb-card">
           <div>
-            <div class="wb-kicker">AGENCY &amp; COMPLIANCE</div>
-            <h3>ADA PDF/UA-1 120-Page Batch</h3>
+            <div class="wb-kicker"><span class="t-en">AGENCY &amp; COMPLIANCE</span><span class="t-zh">机构合规 · 批量修复</span></div>
+            <h3><span class="t-en">ADA PDF/UA-1 120-Page Batch</span><span class="t-zh">ADA PDF/UA-1 120 页批量包</span></h3>
             <div class="wb-price">$199</div>
             <ul>
-              <li>120 pages automated ISO 14289-1 remediation</li>
-              <li>Official veraPDF 1.30.4 zero-error certificates</li>
-              <li>Includes full Workbench Pro report unlocks</li>
+              <li><span class="t-en">120 pages automated ISO 14289-1 remediation</span><span class="t-zh">120 页全自动 ISO 14289-1 合规修复</span></li>
+              <li><span class="t-en">Independent veraPDF 1.30.4 zero-error receipts</span><span class="t-zh">附独立 veraPDF 1.30.4 零报错验收回执</span></li>
+              <li><span class="t-en">Includes full Workbench Pro report unlocks</span><span class="t-zh">同步附赠全部工作台 Pro 报告导出权限</span></li>
             </ul>
           </div>
           <button class="wb-btn wb-buy-btn" data-sku="pdf_ada_agency_199" type="button">Buy $199 Batch Pack</button>

@@ -1,6 +1,6 @@
 # RatchetGuard MCP & AI Coding Guardrails — Zero-Login Streamable HTTP MCP · PhysMat Lab
 > Canonical URL: https://physmatlab.com/mcp.html
-> Summary: Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 13 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails & 4 zero-browser WASM32 Apify Actors.
+> Summary: Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 17 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails, WASM32 physics/color/quant kernels & 6 zero-browser WASM32 Apify Actors.
 PHYSMAT DEVTOOLS · SUB-BRAND
 
 Dedicated Developer Guardrails, Zero-Browser WASM32 & MCP Track (Separated from PhysMat 3D Optics)
@@ -217,7 +217,7 @@ Start auditing immediately with no account, no credit card, and full MIT local C
 
 免登录零绑卡直接调用单次工具，配合 PyPI 全套 MIT 开源命令行工具。
 
-All 13 MCP tools (single-file / single-log)
+All 17 MCP tools (single-file / single-log)
 
 MIT PyPI CLIs (
 
