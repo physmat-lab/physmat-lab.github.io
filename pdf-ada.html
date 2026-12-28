@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>ADA Title II &amp; PDF/UA-1 60-Second Auto-Remediation + veraPDF Cert · PhysMat Lab</title>
+  <meta name="description" content="Zero-upload browser PDF/UA-1 &amp; ADA Title II (WCAG 2.1 AA) compliance audit powered by a 3.4 KB WASM32 kernel, plus 60-second automated cloud remediation with official veraPDF certification at half the manual agency price."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="preload" href="assets/vendor/geist-mono.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <style>
+    .ada-hero { display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap; margin-bottom:22px; }
+    .ada-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(320px,0.95fr); gap:18px; align-items:start; }
+    .ada-drop { border:1.5px dashed var(--hairline-hi); border-radius:14px; padding:26px 20px; text-align:center; background:linear-gradient(145deg, rgba(var(--cyan-rgb),0.06), rgba(var(--gold-rgb),0.03)); cursor:pointer; transition:border-color 180ms, background 180ms; }
+    .ada-drop:hover, .ada-drop.is-dragover { border-color:var(--cyan); background:rgba(var(--cyan-rgb),0.10); }
+    .ada-score-box { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:18px; border:1px solid var(--hairline-hi); border-radius:14px; background:linear-gradient(135deg, rgba(var(--cyan-rgb),0.08), rgba(var(--gold-rgb),0.05)); }
+    .ada-score-num { font-family:var(--font-mono); font-size:clamp(2.2rem,4vw,3.1rem); font-weight:700; line-height:1; }
+    .ada-rule-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:14px; }
+    .ada-rule { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 11px; border:1px solid var(--hairline); border-radius:9px; background:var(--surface); font-size:.78rem; }
+    .ada-pass { color:var(--cyan); font-weight:700; font-family:var(--font-mono); }
+    .ada-fail { color:#f87171; font-weight:700; font-family:var(--font-mono); }
+    .ada-compare { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+    .ada-cmp-card { padding:14px; border-radius:12px; border:1px solid var(--hairline); background:var(--surface); }
+    .ada-cmp-win { border-color:rgba(var(--cyan-rgb),0.55); background:linear-gradient(160deg, rgba(var(--cyan-rgb),0.09), rgba(var(--gold-rgb),0.04)); }
+    .ada-tiers { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:18px; }
+    .ada-tier { display:flex; flex-direction:column; gap:10px; padding:18px; border:1px solid var(--hairline); border-radius:14px; background:var(--surface); }
+    .ada-tier.is-rec { border-color:var(--cyan); box-shadow:0 0 0 1px rgba(var(--cyan-rgb),0.35); }
+    .ada-cert-box { margin-top:14px; padding:14px; border:1px solid var(--hairline-hi); border-radius:12px; background:var(--surface); font-family:var(--font-mono); font-size:.74rem; white-space:pre-wrap; word-break:break-word; max-height:260px; overflow:auto; }
+    .ada-contrast-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid var(--hairline); border-radius:12px; background:var(--surface); }
+    @media (max-width: 1024px) { .ada-tiers { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 900px) { .ada-grid, .ada-rule-list, .ada-compare, .ada-tiers { grid-template-columns:1fr; } }
+  </style>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/wish_pdf_ada.js"></script>
+  <link rel="canonical" href="https://physmatlab.com/pdf-ada.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="ADA Title II &amp; PDF/UA-1 60-Second Auto-Remediation + veraPDF Cert · PhysMat Lab"/>
+  <meta property="og:description" content="Zero-upload browser PDF/UA-1 &amp; ADA Title II (WCAG 2.1 AA) compliance audit powered by a 3.4 KB WASM32 kernel, plus 60-second automated cloud remediation with official veraPDF certification at half the manual agency price."/>
+  <meta property="og:url" content="https://physmatlab.com/pdf-ada.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="ADA Title II &amp; PDF/UA-1 60-Second Auto-Remediation + veraPDF Cert · PhysMat Lab"/>
+  <meta name="twitter:description" content="Zero-upload browser PDF/UA-1 &amp; ADA Title II (WCAG 2.1 AA) compliance audit powered by a 3.4 KB WASM32 kernel, plus 60-second automated cloud remediation with official veraPDF certification at half the manual agency price."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"WebApplication","name":"PhysMat ADA Title II & PDF/UA-1 60-Second Automated Remediator","applicationCategory":"BusinessApplication","operatingSystem":"Any (Web Browser Zero-Upload Audit + Cloud veraPDF 1.30.4 Remediation)","url":"https://physmatlab.com/pdf-ada.html","image":"https://physmatlab.com/assets/og/og_index.png","description":"Zero-upload browser PDF/UA-1 & ADA Title II (WCAG 2.1 AA) compliance audit powered by a 3.4 KB WASM32 kernel, plus 60-second automated cloud remediation with official veraPDF certification at half the manual agency price.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"19","highPrice":"1500","offerCount":"4"}}]}</script>
+  <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
+</head>
+<body data-page="pdf-ada">
+<div id="os-nav-slot"></div>
+
+<main class="page-pad">
+  <section class="container section-tight">
+    <div class="ada-hero">
+      <div style="max-width:780px">
+        <div class="kicker">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg>
+          <span>ADA TITLE II &amp; EAA PDF/UA-1 COMPLIANCE · 3.4 KB WASM32 AUDIT · 60s CLOUD REMEDIATION + VERAPDF</span>
+        </div>
+        <h1 class="h2" style="margin-top:10px;font-size:clamp(1.85rem,3.4vw,2.75rem)">
+          <span class="t-en">Turn 5-Day, $10/Page PDF Remediation into 60 Seconds — Verified by veraPDF.</span>
+          <span class="t-zh">把 5 天、$10/页的人工 PDF 合规修复压成 60 秒全自动交付（附官方 veraPDF 证书）</span>
+        </h1>
+        <p class="lead" style="margin-top:10px;font-size:.94rem">
+          <span class="t-en">Drop any university, municipal, or corporate PDF below for a 2-second 100% local zero-upload ADA Title II / ISO 14289-1 audit. Run a real 1-page cloud veraPDF remediation free before unlocking full-document batch compliance at half the manual agency rate.</span>
+          <span class="t-zh">拖入任意高校、市政或企业 PDF，浏览器本地 3.4 KB WASM 核 2 秒零上传出 ADA Title II / ISO 14289-1 体检报告；支持免费试跑第 1 页云端真修并下载官方 veraPDF 对比证明，确认无误再以同行半价解锁整本 60 秒全自动交付。</span>
+        </p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="seg-btn is-active" id="ada-demo-btn">
+          <span class="t-en">Try Built-in Legacy PDF</span><span class="t-zh">一键载入未打标样例 PDF</span>
+        </button>
+        <span class="pill mono" id="ada-cloud-badge">CLOUD VERAPDF: CHECKING…</span>
+      </div>
+    </div>
+
+    <div class="ada-grid">
+      <div>
+        <div class="ada-drop" id="ada-dropzone" tabindex="0" role="button" aria-label="Drop PDF file to inspect locally">
+          <input type="file" id="ada-file-input" accept="application/pdf,.pdf" style="display:none"/>
+          <svg class="ic" style="width:32px;height:32px;color:var(--cyan)" aria-hidden="true"><use href="#ic-upload"/></svg>
+          <div style="margin-top:10px;font-weight:700;font-size:1.02rem" id="ada-file-label">
+            <span class="t-en">Drop any PDF here (0 bytes uploaded during audit) or click to browse</span>
+            <span class="t-zh">拖入任意 PDF（体检阶段 0 字节上传，绝对隐私）或点击选择文件</span>
+          </div>
+          <div class="mono" style="margin-top:6px;font-size:.74rem;color:var(--muted)" id="ada-file-meta">
+            ISO 14289-1 (PDF/UA-1) · WCAG 2.1 AA · Instant local binary scan · Up to 20 MB for cloud remediation
+          </div>
+        </div>
+
+        <div class="ada-rule-list" id="ada-rule-list"></div>
+
+        <div class="ada-contrast-bar">
+          <span class="mono" style="font-size:.74rem;color:var(--muted)">
+            <span class="t-en">WASM WCAG 2.1 AA CONTRAST CHECK:</span>
+            <span class="t-zh">WASM 实时 WCAG 2.1 AA 对比度核验：</span>
+          </span>
+          <label class="mono" style="font-size:.74rem">FG <input type="color" id="ada-fg" value="#4b5563"/></label>
+          <label class="mono" style="font-size:.74rem">BG <input type="color" id="ada-bg" value="#ffffff"/></label>
+          <span class="pill mono" id="ada-contrast-out">CR 7.56:1 · AA PASS</span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+          <button type="button" class="btn btn-primary" id="ada-preview-btn">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-zap"/></svg>
+            <span class="t-en">Free Live Test: Remediate Page 1 + Official veraPDF Cert</span>
+            <span class="t-zh">免费真机实测：云端真修第 1 页 + 拿官方 veraPDF 报告</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="ada-dl-pdf-btn" style="display:none">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"/></svg>
+            <span class="t-en">Download Remediated PDF/UA</span><span class="t-zh">下载修复后 PDF/UA 文件</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="ada-dl-cert-btn" style="display:none">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-file-check"/></svg>
+            <span class="t-en">Download veraPDF JSON Cert</span><span class="t-zh">下载 veraPDF 验收证书</span>
+          </button>
+        </div>
+
+        <div class="ada-cert-box" id="ada-cert-box" style="display:none"></div>
+      </div>
+
+      <div>
+        <div class="ada-score-box">
+          <div>
+            <div class="mono" style="font-size:.72rem;color:var(--muted)">
+              <span class="t-en">LOCAL PDF/UA-1 READINESS SCORE</span>
+              <span class="t-zh">本地 PDF/UA-1 合规体检得分</span>
+            </div>
+            <div class="ada-score-num" id="ada-score-num">-- / 100</div>
+            <div class="mono" style="font-size:.75rem;margin-top:6px" id="ada-score-sub">
+              Load a PDF or click Demo to run instant WASM audit.
+            </div>
+          </div>
+          <div class="pill" id="ada-risk-pill">READY</div>
+        </div>
+
+        <div class="ada-compare">
+          <div class="ada-cmp-card">
+            <div class="mono" style="font-size:.7rem;color:var(--muted)">
+              <span class="t-en">MANUAL AGENCY BENCHMARK</span>
+              <span class="t-zh">传统人工外包市价对标</span>
+            </div>
+            <div style="font-size:1.55rem;font-weight:700;margin-top:6px;text-decoration:line-through;opacity:.75" id="ada-mkt-price">$140</div>
+            <div class="mono" style="font-size:.74rem;color:var(--muted);margin-top:4px" id="ada-mkt-eta">Turnaround: 72 hours (3–5 business days)</div>
+            <div style="font-size:.74rem;color:var(--muted);margin-top:6px">
+              <span class="t-en">Industry avg $5–$25/page · manual quote &amp; queue wait</span>
+              <span class="t-zh">行业均价 $5–$25/页 · 需发邮件询价排队</span>
+            </div>
+          </div>
+          <div class="ada-cmp-card ada-cmp-win">
+            <div class="mono" style="font-size:.7rem;color:var(--cyan)">
+              <span class="t-en">OUR CLOUD AUTO-REMEDIATION</span>
+              <span class="t-zh">我方 60 秒云端全自动交付</span>
+            </div>
+            <div style="font-size:1.55rem;font-weight:700;margin-top:6px;color:var(--cyan)" id="ada-our-price">$49</div>
+            <div class="mono" style="font-size:.74rem;margin-top:4px" id="ada-our-eta">Turnaround: ~32 seconds (24/7 Cloud)</div>
+            <div style="font-size:.74rem;color:var(--muted);margin-top:6px">
+              <span class="t-en">~50% off agency rate · instant veraPDF machine report</span>
+              <span class="t-zh">约同行半价不内卷 · 自动附官方 veraPDF 验真证书</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ada-cmp-card" style="margin-top:14px">
+          <div style="font-weight:700;font-size:.9rem">
+            <span class="t-en">Already Paid? Unlock Full-Document Cloud Remediation</span>
+            <span class="t-zh">已付款？输入订单凭证码，立刻整本全自动云端修复</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <input type="text" id="ada-voucher-inp" class="inp" style="flex:1;min-width:190px;padding:9px 12px;border-radius:8px;border:1px solid var(--hairline-hi);background:var(--bg);color:var(--fg);font-family:var(--font-mono);font-size:.82rem" placeholder="Voucher / Order Code (e.g. CRD-... or LIC-...)"/>
+            <button type="button" class="btn btn-primary" id="ada-full-btn">
+              <span class="t-en">Run Full PDF Fix</span><span class="t-zh">解锁整本修复</span>
+            </button>
+          </div>
+          <div class="mono" style="font-size:.72rem;color:var(--muted);margin-top:8px" id="ada-status-msg">
+            Zero local install · Cloud servers auto-delete files immediately after processing.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section-tight">
+    <h2 class="h3">
+      <span class="t-en">Transparent Volume Pricing (~50% Below Manual Agencies, 1,000× Faster)</span>
+      <span class="t-zh">透明商业阶梯定价（约同行半价 · 交期快 1,000 倍 · 国际卡/USDC 即付即用）</span>
+    </h2>
+    <div class="ada-tiers" id="ada-tiers">
+      <div class="ada-tier" data-tier="1">
+        <div class="mono" style="font-size:.72rem;color:var(--muted)">URGENT PACK · UP TO 8 PAGES</div>
+        <div style="font-size:1.8rem;font-weight:700">$19 <span style="font-size:.78rem;color:var(--muted);font-weight:400">one-time (~$2.38/pg)</span></div>
+        <div style="font-size:.82rem;color:var(--muted)">Replaces $48–$120 manual rush fee. Full PDF/UA-1 structure tree, XMP pdfuaid, Lang, DisplayDocTitle + veraPDF JSON cert.</div>
+        <button type="button" class="btn btn-primary ada-buy-btn" data-sku="pdf_ada_urgent_19" style="margin-top:auto">Buy $19 Urgent Pack</button>
+      </div>
+      <div class="ada-tier is-rec" data-tier="2">
+        <div class="mono" style="font-size:.72rem;color:var(--cyan)">PRO COMPLIANCE · 25 PAGES / MO</div>
+        <div style="font-size:1.8rem;font-weight:700">$49 <span style="font-size:.78rem;color:var(--muted);font-weight:400">/mo (~$1.96/pg)</span></div>
+        <div style="font-size:.82rem;color:var(--muted)">Built for university departments, school districts &amp; studios facing ADA Title II deadlines. Replaces $175–$375/mo agencies.</div>
+        <button type="button" class="btn btn-primary ada-buy-btn" data-sku="pdf_ada_pro_49" style="margin-top:auto">Start $49/mo Pro</button>
+      </div>
+      <div class="ada-tier" data-tier="3">
+        <div class="mono" style="font-size:.72rem;color:var(--gold)">AGENCY / SCHOOL · 120 PAGES</div>
+        <div style="font-size:1.8rem;font-weight:700">$199 <span style="font-size:.78rem;color:var(--muted);font-weight:400">one-time (~$1.66/pg)</span></div>
+        <div style="font-size:.82rem;color:var(--muted)">High-margin wholesale pack for web agencies &amp; IT teams clearing Canvas/municipal backlogs. Replaces $840–$1,800 manual billing.</div>
+        <button type="button" class="btn btn-primary ada-buy-btn" data-sku="pdf_ada_agency_199" style="margin-top:auto">Buy $199 Agency Pack</button>
+      </div>
+      <div class="ada-tier" data-tier="4">
+        <div class="mono" style="font-size:.72rem;color:var(--muted)">ENTERPRISE BACKLOG · 1,000 PAGES</div>
+        <div style="font-size:1.8rem;font-weight:700">$1,500 <span style="font-size:.78rem;color:var(--muted);font-weight:400">one-time (~$1.50/pg)</span></div>
+        <div style="font-size:.82rem;color:var(--muted)">Dedicated batch REST API + 1,000-page archive remediation + priority veraPDF compliance certificates. Replaces $8k–$15k outsourcing.</div>
+        <button type="button" class="btn btn-ghost ada-buy-btn" data-sku="pdf_ada_enterprise_1500" style="margin-top:auto">Buy $1,500 Batch Pack</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="os-footer-slot"></div>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/vendor/motion.min.js"></script>
+  <script defer src="assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="assets/vendor/notyf.min.js"></script>
+  <script defer src="assets/vendor/instantpage.min.js"></script>
+  <script defer src="assets/wish_tactile_os.js"></script>
+</body>
+</html>
