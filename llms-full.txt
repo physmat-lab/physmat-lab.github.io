@@ -107,85 +107,145 @@ $199 Studio Pack
 
 24-Hour Deterministic Engineering. Zero-Dep Binaries.
 
-Fixed-scope kernel acceleration, SQL/RTL rewrites, and zero-LUT physics — run 9 zero-import browser WASM kernels first, reserve a 24h slot with a $199 refundable deposit, and settle balance after pass.
+Fixed-scope RTL, SQL, GPU fusion, and zero-LUT optical binaries — verify live in-browser first, lock transparent formula pricing, receive a 24h verification build.
 
 24h Quote · $199 Refundable Slot
 
 ->
 
-Run Live Zero-Import WASM Proof
-
-3rd-Party Verified:
+Run Zero-Import WASM Proof
 
 7nm Leak -55% (OpenSTA + UNSAT)
 
-9 Zero-Import WASM32 Kernels
+12 Zero-Import WASM32 Kernels
 
-UE5 0 KB LUT 4D SSS 55.9 FPS
+UE5 0 KB 4D SSS · 55.9 FPS @ 4K
 
 BTC SHA-256 Ledger ↗
 
-LOCK 1 · PROOF THROUGH DEMONSTRATION (RUN LOCALLY IN BROWSER · 0 IMPORTS)
+LEGACY
 
-Open All 9 Kernels
+LEGACY BLINN · NO SSS
 
-SQL 3VL Scan Collapse
+0 KB ANALYTIC
 
-1.0 KB
+PhysMat 0 KB Analytic ·
 
-Live Kleene 3VL LEFT JOIN NULL safety check & scan collapse ratio
+4D Beer-Lambert · σ_t(x)
 
-Run locally
+Jade
 
-Symplectic & SPICE Kernel
+Ice Jade · SSS
 
-2.8 KB
+Prism
 
-Live Yoshida-4 symplectic energy drift vs explicit Euler divergence
+Cauchy Prism · 6λ
 
-Run locally
+Ivory
 
-Web3 Stack u256 AMM
+Ivory Porcelain
 
-5.5 KB
+Wave
 
-Zero-heap stack 256-bit AMM quote & ERC-4626 inflation audit
+Symplectic Wave
 
-Run locally
+LUT: 0 KB
 
-EvoBarrier Floquet CBF
+PASSES: 1
+
+WEBGL2
+
+60
+
+FPS
+
+1920×1080
+
+Full
+
+4K
+
+4K PNG
+
+0 KB Live 4K Optics
+
+5-Track Reel
+
+UE5 0KB SSS Diff
+
+4K Jade Sanctuary
+
+4K Paris Hypercar
+
+0.00 ms
+
+SSSS Pass
+
+55.9 FPS
+
+@ 4K Steady
+
+9.39×
+
+PBRT-v4 Equal-RMSE
+
+6.29M px
+
+0 Violations
+
+WASM32 LOCAL RUNTIME · ZERO UPLOAD · ZERO IMPORTS
+
+Five Tracks. Verified Locally in Your Browser.
+
+All 12 WASM Kernels
+
+Silicon RTL
+
+Cloud SQL
+
+Web3 Audit
+
+GPU Fusion
+
+BioInfo
 
 1.6 KB
 
-Live Floquet collateral steering advantage & critical horizon H*
+· 0 imports
 
-Run locally
+rtl_datapath_opt_wasm.wasm
 
-Click any kernel above to instantiate assets/wasm/sql_equiv_cert_wasm.wasm live in your browser and verify 0 imports.
+CSD shift-add LUT reduction, Wallace depth collapse, and 7nm Multi-Vt leakage.
 
-Run 1st Kernel
+Run Locally
 
-TRANSPARENT ALGORITHMIC PRICING · 24H DELIVERY · 3-LOCK ZERO-TRUST ESCROW
+WebAssembly.instantiate({}, {})
 
-Deterministic Pricing. Time-Locked Verification Build in 24 Hours.
+$ wasm-verify --zero-imports
 
-Test 9 Live WASM Kernels →
+assets/wasm/rtl_datapath_opt_wasm.wasm
 
-LOCK 1 · $0 LIVE PROOF
+READY
 
-Run 9 WASM Kernels + 15-Min Feasibility
+Press Run Locally to compile and execute the bare WASM32 binary in this browser thread, assert imports === 0, and print live outputs.
 
-LOCK 2 · $199 REFUNDABLE SLOT
+DETERMINISTIC PRICING · 24H DELIVERY
 
-24h Time-Locked Eval & Blind Report
+Transparent Algorithmic Pricing. Time-Locked Verification Build in 24 Hours.
 
-LOCK 3 · UNRESTRICTED RELEASE
+Test 12 Live WASM Kernels
 
-Pay Balance After Pass -> Instant Unlock
+Browser Proof
 
-Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report + 48h time-locked eval build (no raw source/SQL/Tcl prior to settlement).
+Refundable $199 Slot
 
-01 · SELECT DOMAIN WEIGHT (w_d)
+Settlement Unlock
+
+Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report and 48h time-locked eval build.
+
+Engineering Domain Weight
+
+w_d =
 
 1.20
 
@@ -205,25 +265,23 @@ Silicon RTL / Multi-Vt ECO
 
 1.65
 
-02 · SCOPE UNITS (S)
+Scope Units (S)
 
 units
 
 1.29
 
-×)
-
 1: Single Kernel / Query
 
 5: Multi-Module Pipeline
 
-03 · TURNAROUND SLA (T)
+Turnaround SLA (T)
 
-24h Express (1.0×)
+24h Express · 1.0×
 
-72h Standard (0.8×)
+72h Standard · 0.8×
 
-04 · VERIFICATION GATE (V)
+Verification Gate (V)
 
 Bit-Exact / Tolerance Suite (1.0×)
 
@@ -231,9 +289,9 @@ Formal Equivalence Proof (1.35×)
 
 Air-Gapped + Optional NDA (1.2×)
 
-Formula:
+Formula
 
-round_50( $450 ×
+round_50($450 ×
 
 1.20
 
@@ -263,21 +321,25 @@ $5,000
 
 $8,500
 
-~86% below agency rates
+~86% vs agencies
 
-Lock 2 Slot Deposit: $199 (100% Credited / Refundable)
+Refundable Slot Deposit (100% Credited)
 
-Bal $751
+$199
 
-CONTACT EMAIL (ANY EMAIL OK)
+Remaining Balance After Pass
 
-BOTTLENECK + PASS CRITERIA (1 SENTENCE)
+$751
+
+CONTACT EMAIL
+
+BOTTLENECK & PASS CRITERIA (1 SENTENCE)
 
 Lock 24h Slot ($199 · 100% Credited & Refundable)
 
 $0 Submit Spec for 15-Min Feasibility Review
 
-Direct enterprise purchase? Lock full sprint ($1,500 · 14d refund)
+Direct enterprise purchase · Lock fixed sprint ($1,500 · 14d refund)
 
 Creem Card · Afdian CNY · Base USDC
 
@@ -285,81 +347,19 @@ BTC Proof Ledger ↗
 
 $199 Refundable Slot · 100% Credited
 
-Filters spam while protecting buyers: 100% credited to final balance, or 100% refunded if our 24h build misses your pass criteria.
+100% credited toward final settlement, or 100% refunded if the 24h build misses your pass criteria.
 
 Time-Locked Eval · Zero IP Leakage
 
-24h evaluation ships as a time-locked/rate-limited harness & blind report — full SQL/Tcl/source unlocks immediately upon balance settlement.
+24h evaluation ships as a time-locked harness and blind report; full deliverables unlock upon settlement.
 
 3rd-Party Verifiers Only
 
-Claims verified by OpenROAD, OpenSTA, Kepler-Formal (UNSAT) & 9 browser-runnable 0-import WASM32 kernels.
+Verified by OpenROAD, OpenSTA, Kepler-Formal (UNSAT), and 12 zero-import browser WASM32 kernels.
 
 24h SLA · Air-Gapped Boundary
 
-Send redacted schemas or synthetic fixtures only. Direct principal execution with 24h SLA guarantee.
-
-Jade Sanctuary 4K
-
-Paris Hypercar 4K
-
-UE5 0KB SSS Before/After
-
-0.00 ms
-
-SSSS Pass
-
-55.9 FPS
-
-@ 4K Steady
-
-9.39×
-
-PBRT-v4 Equal-RMSE
-
-6.29M px
-
-0 Violations
-
-Four Sovereign Pillars
-
-Built from First-Principles Physics
-
-Every pillar is backed by silicon measurements, OpenROAD/Kepler-Formal UNSAT proofs, or verifiable public ledgers.
-
-4D Analytic SSS
-
-0 KB LUT · 55.9 FPS @ 4K
-
-0 KB LUT perpetual 5-engine pack with noise-free single-pass subsurface scattering.
-
-ExactSynth Silicon EDA
-
--21.6% Die · -55% 7nm Leak · 4.88 ms
-
-369 KB air-gapped silicon resynth & 7nm ASAP7 Multi-Vt ECO engine (Kepler-Formal UNSAT + 4.3 KB browser WASM32 sandbox).
-
-4-Modality Physical AI
-
-6.29M px · 0 Violations
-
-Pixel-registered RGB, LWIR, spectral, and polarization sensor data with 0 violations across 6.29M px.
-
-PhysMat QED Live Shield
-
-BTC-Anchored Live · 100 Free Dev Calls ·
-
-17
-
-Repos
-
-Real-time toxic-flow maker shield (Hummingbot/Freqtrade plugins), BTC-anchored ledger, and 100 zero-wallet free dev calls.
-
-Silicon Verification
-
-Measured on Real Silicon
-
-Drag the UE5.9 optical proof below to inspect pixel-level parity between 0 KB 4D SSS and official SSSS.
+Redacted schemas or synthetic fixtures only. Direct principal execution under 24h turnaround.
 # Public Leaderboards — Physical AI Conservation & Real-Time SSS Benchmarks · PhysMat Lab
 > Canonical URL: https://physmatlab.com/benchmarks.html
 > Summary: Silicon-verified leaderboards: Real-Time 4K SSS FPS & VRAM Ladder (UE5.9 55.9 FPS, 0.00 ms SSSS pass, PBRT-v4 9.39x, Blender Cycles 1.46x) & Physical AI Dataset Conservation Leaderboard.
@@ -642,7 +642,7 @@ Stripped WebAssembly kernels replace heavy headless browser stacks with sub-6ms 
 Stripped Core Binary
 
 vs ~320 MB Chromium container image.
-# Compare — 0 KB 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics vs Pseudo-IR & WASM32 vs Playwright · PhysMat Lab
+# Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics & WASM32 vs Playwright · PhysMat Lab
 > Canonical URL: https://physmatlab.com/compare.html
 > Summary: Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) & Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WASM32 vs Headless Playwright.
 ENGINEERING TEARDOWNS · MEASURED SILICON COMPARISONS
@@ -1681,6 +1681,14 @@ imports === 0
 
 ）毫秒直算，零上传、零依赖。开源 MIT 仓永久免费使用；大批量任务可一键切换云端 MCP / Base USDC x402 或升级原生 AVX2/CUDA 商业版。
 
+SQL 3VL Rewriter
+
+SQL 跨谷重写与 Z3 证明
+
+Solidity Audit & Gas Cut
+
+Web3 合约猎漏与 Gas 坍缩
+
 01 · ExactQuant (DD106)
 
 01 · 量化 Greeks/DD106
@@ -1721,11 +1729,11 @@ Live Local Browser Engine
 
 浏览器本地实机核状态
 
-9/9 VERIFIED KERNELS · LIVE IN BROWSER · 0 IMPORTS
+12/12 VERIFIED KERNELS · 5 LEGACY-CODE BATTLEFIELDS · 0 IMPORTS
 
-Live 9-Kernel Zero-Import WASM32 Proof Matrix
+Live 12-Kernel Zero-Import WASM32 Proof Matrix
 
-9 核零导入 WASM32 浏览器实机验证矩阵
+12 核零导入 WASM32 浏览器实机验证矩阵（覆盖 5 大零湿实验战场）
 
 Auto-synced from
 
@@ -1735,25 +1743,117 @@ assets/factory_catalog.json
 
 WebAssembly.Module.imports(mod).length === 0
 
-, and executed with a deterministic live smoke computation.
+, and executed with a deterministic live smoke computation spanning Silicon RTL, Cloud SQL 3VL, Web3 u256/Gas, GPU Fusion & Zero-WetLab Bioinformatics.
 
 自动同步自
 
 assets/factory_catalog.json
 
-。浏览器本地实时编译全部 9 个模块，校验证明
+。浏览器本地实时编译全部 12 个模块，校验证明
 
 imports === 0
 
-，并当场执行确定性算子验算。
+，当场实跑芯片 RTL、云数仓 SQL、Web3 合约、GPU 融合与零湿实验生信算力 5 大机器裁判战场。
 
-Instantiating 9 WASM32 kernels…
+Instantiating 12 WASM32 kernels…
 
 Algorithmic Quote
 
 算法实时报价
 
 Loading assets/factory_catalog.json…
+
+BATTLEFIELD 2 · CLOUD SQL REWRITER · KLEENE 3VL + Z3 SMT-LIB2
+
+04 · Zero-Upload Cloud SQL Cross-Valley Rewriter & Z3 3VL Certifier
+
+04 · 云数仓巨型 SQL 零上传跨谷重写与 Z3 三值逻辑等价公证台
+
+Paste legacy nested Snowflake / BigQuery / ClickHouse SQL. Runs 100% locally (0 upload): flattens subqueries, collapses redundant predicates, catches LEFT JOIN / NOT IN NULL traps via Kleene 3VL WASM, estimates monthly cloud savings, and emits a runnable Z3 SMT-LIB2 proof script.
+
+粘贴历史套娃慢 SQL，100% 浏览器本地零上传运行：自动拉平嵌套子查询、剪枝死列与冗余谓词、用 Kleene 3VL WASM 严防 LEFT JOIN/NOT IN 空值陷阱，当场输出极简等价 SQL、月度云费节省估算与可直接丢进 Z3 复现的 SMT-LIB2 等价证明。
+
+Lock 24h SQL Rewrite Slot ($199 Refundable)
+
+$199 可全退锁 24h SQL 定制槽
+
+Calculate Exact Quote
+
+按公式算价
+
+Sample 1: 3-Layer Finance
+
+样例 1 · 3 层财务套娃
+
+Sample 2: LEFT JOIN 3VL
+
+样例 2 · LEFT JOIN 陷阱
+
+Sample 3: IN Subquery
+
+样例 3 · IN 子查询拉平
+
+Rewrite & Certify Locally
+
+本地跨谷重写 + 证明
+
+Legacy Slow SQL Input (Zero Upload)
+
+待重构慢 SQL（纯本地执行，绝不上传）
+
+REWRITTEN EQUIVALENT SQL + Z3 SMT-LIB2 PROOF
+
+等价重写极简 SQL + 云账单降幅 + Z3 证明脚本
+
+Ready
+
+Loading sql_equiv_cert_wasm.wasm + sql_rewrite_engine.js…
+
+BATTLEFIELD 3 · WEB3 DEFI AUDIT · STACK U256 + EIP-2929 GAS COLLAPSE
+
+05 · Zero-Upload Solidity Vulnerability Hunter & Gas Collapse Engine
+
+05 · Web3 合约零上传猎漏、Storage 槽位打包与 Foundry PoC 生成台
+
+O(N) deterministic linear Solidity lexer paired with our 7.4 KB zero-import u256 WASM kernel: catches ERC-4626 inflation, div-before-mul fee drain, spot-price flashloan oracle traps, unpacked storage & loop SLOAD bloat — outputs patched Solidity + Foundry PoC skeleton locally.
+
+O(N) 线性零正则词法分析器联动 7.4 KB 零导入 u256 WASM 核：精准捕获 ERC-4626 首存通胀、先除后乘截断抽血、现货预言机闪电贷操纵、散装 Storage 与循环 SLOAD 烧 Gas，本地直出修复版 Solidity 与 Foundry PoC 断言骨架。
+
+Lock 24h Audit / Gas Sprint ($199)
+
+$199 可全退锁 24h 审计/降 Gas 槽
+
+Algorithmic Quote
+
+算法算价
+
+Sample 1: ERC-4626 + Div/Mul
+
+样例 1 · ERC-4626 通胀+截断
+
+Sample 2: Storage Gas Bloat
+
+样例 2 · 槽位散装烧 Gas
+
+Sample 3: Flashloan Oracle
+
+样例 3 · 闪电贷预言机漏洞
+
+Audit & Collapse Gas
+
+本地猎漏 + 算 Gas 坍缩
+
+Solidity Contract Snippet (Zero Upload)
+
+待审计 Solidity 合约代码（纯本地执行）
+
+FINDINGS + GAS COLLAPSE + PATCHED SOLIDITY + FOUNDRY POC
+
+漏洞判定 + Gas 降幅 + 修复代码 + Foundry PoC 骨架
+
+Ready
+
+Loading web3_exact_amm_wasm.wasm + web3_gas_audit_engine.js…
 
 RED OCEAN CRUSHER · 7.2 KB · 0 IMPORTS
 
@@ -1842,106 +1942,6 @@ MIT Repo
 5-Engine 4D SSS Pack ($199)
 
 5 引擎 4D SSS 套件 ($199)
-
-Foreground Color
-
-Background Color
-
-PRESETS:
-
-Linear Dark
-
-Terminal Cyan
-
-Ivory Editorial
-
-Amber Gold
-
-HDR Exposure
-
-GGX Roughness
-
-Cos(θ) / IOR=1.5
-
-PhysMat Optical Contrast Specimen
-
-WCAG 3.0 APCA Lc & OKLab Perceptual Legibility Live Check
-
-Lc —
-
-REAL-TIME WASM32 OPTICAL & PERCEPTUAL OUTPUT
-
-实时 WASM32 光学与色彩感知输出
-
-Loading pixel_aces_wasm.wasm…
-
-MCP tool:
-
-audit_color_aces_apca
-
-· Native GPU ACES Pro backend: 0.669 ms @ 1080p (1,495 FPS)
-
-云端 MCP 工具：
-
-audit_color_aces_apca
-
-· 商业原生 GPU ACES 实测 1080p 仅 0.669 ms（1,495 FPS）
-
-APACHE ECHARTS · FILAMENT ACES RRT+ODT VS REINHARD TONE RESPONSE
-
-Exposure 1.5 EV · 99.65% White-Furnace Exact
-
-BLUE OCEAN · ZERO COMPETITORS · 2.1 KB · 0 IMPORTS
-
-03 · PhysData-Lint WASM32 — Physical AI Multi-Modality Conservation Auditor
-
-03 · PhysData-Lint WASM32 — 具身智能/世界模型四模态物理守恒审计器
-
-Audit synthetic RGB + 8–14 μm Planck LWIR + Beer-Lambert Chemical + Stokes Polarization frames in your browser before training breaks sim-to-real physics. Zero data leaves your machine.
-
-训练前在浏览器本地毫秒审计合成数据的 Stokes 偏振无源性、8–14 μm Planck 热辐射包络、Beer-Lambert 化学衰减与白炉能量守恒，零数据上传。
-
-MIT Repo
-
-Free 50K Clean Data
-
-免费 50K 干净样本
-
-Custom 4-Modality Pipeline ($2,500+)
-
-定制四模态数据 ($2,500+)
-
-Load Clean 4-Modality Batch
-
-载入 0 违背标定样本
-
-Load Corrupted Sim-to-Real Batch
-
-载入物理违背脏样本
-
-Audit Locally (WASM32)
-
-本地 WASM32 审计
-
-CONSERVATION AUDIT SCORECARD
-
-物理守恒审计报告
-
-Score —
-
-Loading physdata_lint_wasm.wasm…
-
-MCP tool:
-
-audit_physical_conservation
-
-· Reference: 6.29M px with 0 conservation violations
-
-云端 MCP 工具：
-
-audit_physical_conservation
-
-· 参考标杆：629 万像素 0 守恒违背
 # RatchetGuard MCP & AI Coding Guardrails — Zero-Login Streamable HTTP MCP · PhysMat Lab
 > Canonical URL: https://physmatlab.com/mcp.html
 > Summary: Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 13 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails & 4 zero-browser WASM32 Apify Actors.
@@ -3385,7 +3385,7 @@ Search
 
 $199 Studio Pack
 
-Algorithmic Pricing · 24h Turnaround · 3-Lock Zero-Trust Escrow
+ALGORITHMIC PRICING · 24H TURNAROUND · ZERO-TRUST ESCROW
 
 Algorithmic Pricing. Verified in 24 Hours.
 
@@ -3397,27 +3397,23 @@ CNY · Afdian
 
 USDC · Base
 
-TRANSPARENT ALGORITHMIC PRICING · 24H DELIVERY · 3-LOCK ZERO-TRUST ESCROW
+DETERMINISTIC PRICING · 24H DELIVERY
 
-Deterministic Pricing. Time-Locked Verification Build in 24 Hours.
+Transparent Algorithmic Pricing. Time-Locked Verification Build in 24 Hours.
 
-Test 9 Live WASM Kernels →
+Test 12 Live WASM Kernels
 
-LOCK 1 · $0 LIVE PROOF
+Browser Proof
 
-Run 9 WASM Kernels + 15-Min Feasibility
+Refundable $199 Slot
 
-LOCK 2 · $199 REFUNDABLE SLOT
+Settlement Unlock
 
-24h Time-Locked Eval & Blind Report
+Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report and 48h time-locked eval build.
 
-LOCK 3 · UNRESTRICTED RELEASE
+Engineering Domain Weight
 
-Pay Balance After Pass -> Instant Unlock
-
-Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report + 48h time-locked eval build (no raw source/SQL/Tcl prior to settlement).
-
-01 · SELECT DOMAIN WEIGHT (w_d)
+w_d =
 
 1.20
 
@@ -3437,25 +3433,23 @@ Silicon RTL / Multi-Vt ECO
 
 1.65
 
-02 · SCOPE UNITS (S)
+Scope Units (S)
 
 units
 
 1.29
 
-×)
-
 1: Single Kernel / Query
 
 5: Multi-Module Pipeline
 
-03 · TURNAROUND SLA (T)
+Turnaround SLA (T)
 
-24h Express (1.0×)
+24h Express · 1.0×
 
-72h Standard (0.8×)
+72h Standard · 0.8×
 
-04 · VERIFICATION GATE (V)
+Verification Gate (V)
 
 Bit-Exact / Tolerance Suite (1.0×)
 
@@ -3463,9 +3457,9 @@ Formal Equivalence Proof (1.35×)
 
 Air-Gapped + Optional NDA (1.2×)
 
-Formula:
+Formula
 
-round_50( $450 ×
+round_50($450 ×
 
 1.20
 
@@ -3495,21 +3489,25 @@ $5,000
 
 $8,500
 
-~86% below agency rates
+~86% vs agencies
 
-Lock 2 Slot Deposit: $199 (100% Credited / Refundable)
+Refundable Slot Deposit (100% Credited)
 
-Bal $751
+$199
 
-CONTACT EMAIL (ANY EMAIL OK)
+Remaining Balance After Pass
 
-BOTTLENECK + PASS CRITERIA (1 SENTENCE)
+$751
+
+CONTACT EMAIL
+
+BOTTLENECK & PASS CRITERIA (1 SENTENCE)
 
 Lock 24h Slot ($199 · 100% Credited & Refundable)
 
 $0 Submit Spec for 15-Min Feasibility Review
 
-Direct enterprise purchase? Lock full sprint ($1,500 · 14d refund)
+Direct enterprise purchase · Lock fixed sprint ($1,500 · 14d refund)
 
 Creem Card · Afdian CNY · Base USDC
 
@@ -3517,19 +3515,19 @@ BTC Proof Ledger ↗
 
 $199 Refundable Slot · 100% Credited
 
-Filters spam while protecting buyers: 100% credited to final balance, or 100% refunded if our 24h build misses your pass criteria.
+100% credited toward final settlement, or 100% refunded if the 24h build misses your pass criteria.
 
 Time-Locked Eval · Zero IP Leakage
 
-24h evaluation ships as a time-locked/rate-limited harness & blind report — full SQL/Tcl/source unlocks immediately upon balance settlement.
+24h evaluation ships as a time-locked harness and blind report; full deliverables unlock upon settlement.
 
 3rd-Party Verifiers Only
 
-Claims verified by OpenROAD, OpenSTA, Kepler-Formal (UNSAT) & 9 browser-runnable 0-import WASM32 kernels.
+Verified by OpenROAD, OpenSTA, Kepler-Formal (UNSAT), and 12 zero-import browser WASM32 kernels.
 
 24h SLA · Air-Gapped Boundary
 
-Send redacted schemas or synthetic fixtures only. Direct principal execution with 24h SLA guarantee.
+Redacted schemas or synthetic fixtures only. Direct principal execution under 24h turnaround.
 
 Free Trial · Zero Risk
 
@@ -3629,7 +3627,7 @@ Book B2B Pro-Forma
 
 Or $1,500 1-Week Sprint ->
 
-Empirical ROI Calculator
+EMPIRICAL ROI CALCULATOR
 
 Quantify Every Millisecond & GPU Dollar
 
@@ -3640,6 +3638,8 @@ GPU ROOFLINE & CLOUD ROI
 GB/s empirical ceiling
 
 Interactive GPU Fleet Waste & Payback Estimator
+
+H100 SXM
 # Enterprise — $2,500+ 4-Modality Synthetic Data, Studio Licensing & GPU Roofline Audit · PhysMat Lab
 > Canonical URL: https://physmatlab.com/enterprise.html
 > Summary: PhysMat Lab B2B Procurement: $2,500+ conservation-verified 4-modality Physical AI synthetic data, Studio unlimited 4D SSS licensing, $3,500 5-day GPU roofline audit, corporate invoices & Mutual NDA.
@@ -3777,27 +3777,23 @@ Polarization (DoLP / AoLP)
 
 6.29M px Audited · 0 Energy / Polarization Violations
 
-TRANSPARENT ALGORITHMIC PRICING · 24H DELIVERY · 3-LOCK ZERO-TRUST ESCROW
+DETERMINISTIC PRICING · 24H DELIVERY
 
-Deterministic Pricing. Time-Locked Verification Build in 24 Hours.
+Transparent Algorithmic Pricing. Time-Locked Verification Build in 24 Hours.
 
-Test 9 Live WASM Kernels →
+Test 12 Live WASM Kernels
 
-LOCK 1 · $0 LIVE PROOF
+Browser Proof
 
-Run 9 WASM Kernels + 15-Min Feasibility
+Refundable $199 Slot
 
-LOCK 2 · $199 REFUNDABLE SLOT
+Settlement Unlock
 
-24h Time-Locked Eval & Blind Report
+Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report and 48h time-locked eval build.
 
-LOCK 3 · UNRESTRICTED RELEASE
+Engineering Domain Weight
 
-Pay Balance After Pass -> Instant Unlock
-
-Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report + 48h time-locked eval build (no raw source/SQL/Tcl prior to settlement).
-
-01 · SELECT DOMAIN WEIGHT (w_d)
+w_d =
 
 1.20
 
@@ -3817,25 +3813,23 @@ Silicon RTL / Multi-Vt ECO
 
 1.65
 
-02 · SCOPE UNITS (S)
+Scope Units (S)
 
 units
 
 1.29
 
-×)
-
 1: Single Kernel / Query
 
 5: Multi-Module Pipeline
 
-03 · TURNAROUND SLA (T)
+Turnaround SLA (T)
 
-24h Express (1.0×)
+24h Express · 1.0×
 
-72h Standard (0.8×)
+72h Standard · 0.8×
 
-04 · VERIFICATION GATE (V)
+Verification Gate (V)
 
 Bit-Exact / Tolerance Suite (1.0×)
 
@@ -3843,9 +3837,9 @@ Formal Equivalence Proof (1.35×)
 
 Air-Gapped + Optional NDA (1.2×)
 
-Formula:
+Formula
 
-round_50( $450 ×
+round_50($450 ×
 
 1.20
 
@@ -3875,21 +3869,25 @@ $5,000
 
 $8,500
 
-~86% below agency rates
+~86% vs agencies
 
-Lock 2 Slot Deposit: $199 (100% Credited / Refundable)
+Refundable Slot Deposit (100% Credited)
 
-Bal $751
+$199
 
-CONTACT EMAIL (ANY EMAIL OK)
+Remaining Balance After Pass
 
-BOTTLENECK + PASS CRITERIA (1 SENTENCE)
+$751
+
+CONTACT EMAIL
+
+BOTTLENECK & PASS CRITERIA (1 SENTENCE)
 
 Lock 24h Slot ($199 · 100% Credited & Refundable)
 
 $0 Submit Spec for 15-Min Feasibility Review
 
-Direct enterprise purchase? Lock full sprint ($1,500 · 14d refund)
+Direct enterprise purchase · Lock fixed sprint ($1,500 · 14d refund)
 
 Creem Card · Afdian CNY · Base USDC
 
@@ -3903,25 +3901,27 @@ Direct Engineering Engagement, Zero Brokerage
 
 Select a track to pre-configure the technical inquiry below, or unlock self-serve perpetual seats immediately.
 
-TRACK 01 · PHYSICAL AI DATA
+TRACK 01 · EXACT-SYNTH EDA ECO
 
-SELECTED
+Air-Gapped Post-Synthesis Leakage ECO & 48h Blind Netlist Sprint
 
-72-Hour Hybrid PoC & Custom 4-Modality Pipeline
+$1,500+
 
-$2,500+
+Pay only if OpenSTA/OpenROAD local verification passes · 369 KB offline CLI
 
-100% credited to annual DaaS · 0% broker cut
+7nm ASAP7 0-route ECO (4.88 ms): -55.02% comb leakage / -42.37% total leakage / -22.44% total power / Hold +9.71 ps
 
-4-Modality Pixel-Registered Sensor Data (RGB + 8–14 μm LWIR 256K–585K + Spectral + Polarization)
+45nm Nangate45 post-route (47.57 ms): -21.58% die area / -20.96% wirelength / -8.13% IR drop / 0 DRC / KISSAT SAT UNSAT
 
-100% FP64 conservation audit gate: 0 NaN/Inf, 6.29M px 0 Energy/Polarization violations
-
-Custom camera rigs, depth/normal/optical-flow ground truth & private Parquet / WebDataset delivery
+100% air-gapped sterile binary & 4.3 KB zero-import WASM32 verifier — zero cloud upload of proprietary RTL/netlists
 
 Configure This Track
 
-TRACK 02 · STUDIO & ENGINE
+Lock 48h Blind Netlist Slot ($199 Creditable)
+
+TRACK 02 · PHYSICAL AI DATA
+
+SELECTED
 # Executive Technical Whitepaper (1-Page PDF) — 4D Analytic SSS, 4-Modality Data & x402 MCP · PhysMat Lab
 > Canonical URL: https://physmatlab.com/whitepaper.html
 > Summary: Printable 1-page verifiable engineering whitepaper for CTOs & Technical Directors: 0 KB LUT 4D Analytic SSS (55.9 FPS @ 4K), 6.29M px 4-Modality Physical AI sensor data (0 physical conservation violations across RGB + thermal + spectral + polarization), and 17-Tool Zero-Login MCP + 11-Route Base USDC x402 Mesh.
@@ -4151,7 +4151,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -4267,7 +4267,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -4393,7 +4393,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -4517,7 +4517,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -4649,7 +4649,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -4769,7 +4769,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -4857,7 +4857,7 @@ Read Engineering Guide →
 
 Zero-Login MCP & Deterministic AI DevTools
 
-16 Sub-10KB WASM32 tools, CI test-weakening ratchets & 90% traceback compression
+17 Sub-10KB WASM32 tools, CI test-weakening ratchets & 90% traceback compression
 
 Zero-Login Streamable HTTP MCP Server for Claude Code, Cursor & Windsurf
 
@@ -4943,7 +4943,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -5073,7 +5073,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -5197,7 +5197,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -5331,7 +5331,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -5459,7 +5459,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -5521,7 +5521,7 @@ Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open cal
 
 Try physdata-lint Live ($0)
 
-Explore 16-Tool Zero-Login MCP
+Explore 17-Tool Zero-Login MCP
 
 Enterprise Dataset QA & Custom Data
 
@@ -5581,7 +5581,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -5713,7 +5713,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -5835,7 +5835,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -5961,7 +5961,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -6113,7 +6113,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -6261,7 +6261,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -6403,7 +6403,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -6529,7 +6529,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -6657,7 +6657,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -6787,7 +6787,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -6797,7 +6797,7 @@ Pricing
 
 · AI DEVTOOLS & MCP · VERIFIED 2026-12-27
 
-Zero-Login Streamable HTTP MCP Gateway: 16 Deterministic Sub-10KB WASM32 Tools
+Zero-Login Streamable HTTP MCP Gateway: 17 Deterministic Sub-10KB WASM32 Tools
 
 Connect Claude Code, Cursor, or Windsurf in 10 seconds with zero OAuth dance, zero API key signup for free single calls, and seamless Card ($39/mo) or x402 Base USDC scaling.
 
@@ -6849,7 +6849,7 @@ Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
 
 Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
 
-Inspect All 16 MCP Tools
+Inspect All 17 MCP Tools
 
 Upgrade Pro Unlimited ($39/mo)
 

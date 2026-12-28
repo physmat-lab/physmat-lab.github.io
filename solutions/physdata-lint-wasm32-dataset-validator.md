@@ -11,7 +11,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -73,7 +73,7 @@ Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open cal
 
 Try physdata-lint Live ($0)
 
-Explore 16-Tool Zero-Login MCP
+Explore 17-Tool Zero-Login MCP
 
 Enterprise Dataset QA & Custom Data
 

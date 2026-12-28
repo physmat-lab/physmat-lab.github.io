@@ -11,7 +11,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 

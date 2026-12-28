@@ -19,6 +19,14 @@ imports === 0
 
 ）毫秒直算，零上传、零依赖。开源 MIT 仓永久免费使用；大批量任务可一键切换云端 MCP / Base USDC x402 或升级原生 AVX2/CUDA 商业版。
 
+SQL 3VL Rewriter
+
+SQL 跨谷重写与 Z3 证明
+
+Solidity Audit & Gas Cut
+
+Web3 合约猎漏与 Gas 坍缩
+
 01 · ExactQuant (DD106)
 
 01 · 量化 Greeks/DD106
@@ -59,11 +67,11 @@ Live Local Browser Engine
 
 浏览器本地实机核状态
 
-9/9 VERIFIED KERNELS · LIVE IN BROWSER · 0 IMPORTS
+12/12 VERIFIED KERNELS · 5 LEGACY-CODE BATTLEFIELDS · 0 IMPORTS
 
-Live 9-Kernel Zero-Import WASM32 Proof Matrix
+Live 12-Kernel Zero-Import WASM32 Proof Matrix
 
-9 核零导入 WASM32 浏览器实机验证矩阵
+12 核零导入 WASM32 浏览器实机验证矩阵（覆盖 5 大零湿实验战场）
 
 Auto-synced from
 
@@ -73,25 +81,117 @@ assets/factory_catalog.json
 
 WebAssembly.Module.imports(mod).length === 0
 
-, and executed with a deterministic live smoke computation.
+, and executed with a deterministic live smoke computation spanning Silicon RTL, Cloud SQL 3VL, Web3 u256/Gas, GPU Fusion & Zero-WetLab Bioinformatics.
 
 自动同步自
 
 assets/factory_catalog.json
 
-。浏览器本地实时编译全部 9 个模块，校验证明
+。浏览器本地实时编译全部 12 个模块，校验证明
 
 imports === 0
 
-，并当场执行确定性算子验算。
+，当场实跑芯片 RTL、云数仓 SQL、Web3 合约、GPU 融合与零湿实验生信算力 5 大机器裁判战场。
 
-Instantiating 9 WASM32 kernels…
+Instantiating 12 WASM32 kernels…
 
 Algorithmic Quote
 
 算法实时报价
 
 Loading assets/factory_catalog.json…
+
+BATTLEFIELD 2 · CLOUD SQL REWRITER · KLEENE 3VL + Z3 SMT-LIB2
+
+04 · Zero-Upload Cloud SQL Cross-Valley Rewriter & Z3 3VL Certifier
+
+04 · 云数仓巨型 SQL 零上传跨谷重写与 Z3 三值逻辑等价公证台
+
+Paste legacy nested Snowflake / BigQuery / ClickHouse SQL. Runs 100% locally (0 upload): flattens subqueries, collapses redundant predicates, catches LEFT JOIN / NOT IN NULL traps via Kleene 3VL WASM, estimates monthly cloud savings, and emits a runnable Z3 SMT-LIB2 proof script.
+
+粘贴历史套娃慢 SQL，100% 浏览器本地零上传运行：自动拉平嵌套子查询、剪枝死列与冗余谓词、用 Kleene 3VL WASM 严防 LEFT JOIN/NOT IN 空值陷阱，当场输出极简等价 SQL、月度云费节省估算与可直接丢进 Z3 复现的 SMT-LIB2 等价证明。
+
+Lock 24h SQL Rewrite Slot ($199 Refundable)
+
+$199 可全退锁 24h SQL 定制槽
+
+Calculate Exact Quote
+
+按公式算价
+
+Sample 1: 3-Layer Finance
+
+样例 1 · 3 层财务套娃
+
+Sample 2: LEFT JOIN 3VL
+
+样例 2 · LEFT JOIN 陷阱
+
+Sample 3: IN Subquery
+
+样例 3 · IN 子查询拉平
+
+Rewrite & Certify Locally
+
+本地跨谷重写 + 证明
+
+Legacy Slow SQL Input (Zero Upload)
+
+待重构慢 SQL（纯本地执行，绝不上传）
+
+REWRITTEN EQUIVALENT SQL + Z3 SMT-LIB2 PROOF
+
+等价重写极简 SQL + 云账单降幅 + Z3 证明脚本
+
+Ready
+
+Loading sql_equiv_cert_wasm.wasm + sql_rewrite_engine.js…
+
+BATTLEFIELD 3 · WEB3 DEFI AUDIT · STACK U256 + EIP-2929 GAS COLLAPSE
+
+05 · Zero-Upload Solidity Vulnerability Hunter & Gas Collapse Engine
+
+05 · Web3 合约零上传猎漏、Storage 槽位打包与 Foundry PoC 生成台
+
+O(N) deterministic linear Solidity lexer paired with our 7.4 KB zero-import u256 WASM kernel: catches ERC-4626 inflation, div-before-mul fee drain, spot-price flashloan oracle traps, unpacked storage & loop SLOAD bloat — outputs patched Solidity + Foundry PoC skeleton locally.
+
+O(N) 线性零正则词法分析器联动 7.4 KB 零导入 u256 WASM 核：精准捕获 ERC-4626 首存通胀、先除后乘截断抽血、现货预言机闪电贷操纵、散装 Storage 与循环 SLOAD 烧 Gas，本地直出修复版 Solidity 与 Foundry PoC 断言骨架。
+
+Lock 24h Audit / Gas Sprint ($199)
+
+$199 可全退锁 24h 审计/降 Gas 槽
+
+Algorithmic Quote
+
+算法算价
+
+Sample 1: ERC-4626 + Div/Mul
+
+样例 1 · ERC-4626 通胀+截断
+
+Sample 2: Storage Gas Bloat
+
+样例 2 · 槽位散装烧 Gas
+
+Sample 3: Flashloan Oracle
+
+样例 3 · 闪电贷预言机漏洞
+
+Audit & Collapse Gas
+
+本地猎漏 + 算 Gas 坍缩
+
+Solidity Contract Snippet (Zero Upload)
+
+待审计 Solidity 合约代码（纯本地执行）
+
+FINDINGS + GAS COLLAPSE + PATCHED SOLIDITY + FOUNDRY POC
+
+漏洞判定 + Gas 降幅 + 修复代码 + Foundry PoC 骨架
+
+Ready
+
+Loading web3_exact_amm_wasm.wasm + web3_gas_audit_engine.js…
 
 RED OCEAN CRUSHER · 7.2 KB · 0 IMPORTS
 
@@ -180,103 +280,3 @@ MIT Repo
 5-Engine 4D SSS Pack ($199)
 
 5 引擎 4D SSS 套件 ($199)
-
-Foreground Color
-
-Background Color
-
-PRESETS:
-
-Linear Dark
-
-Terminal Cyan
-
-Ivory Editorial
-
-Amber Gold
-
-HDR Exposure
-
-GGX Roughness
-
-Cos(θ) / IOR=1.5
-
-PhysMat Optical Contrast Specimen
-
-WCAG 3.0 APCA Lc & OKLab Perceptual Legibility Live Check
-
-Lc —
-
-REAL-TIME WASM32 OPTICAL & PERCEPTUAL OUTPUT
-
-实时 WASM32 光学与色彩感知输出
-
-Loading pixel_aces_wasm.wasm…
-
-MCP tool:
-
-audit_color_aces_apca
-
-· Native GPU ACES Pro backend: 0.669 ms @ 1080p (1,495 FPS)
-
-云端 MCP 工具：
-
-audit_color_aces_apca
-
-· 商业原生 GPU ACES 实测 1080p 仅 0.669 ms（1,495 FPS）
-
-APACHE ECHARTS · FILAMENT ACES RRT+ODT VS REINHARD TONE RESPONSE
-
-Exposure 1.5 EV · 99.65% White-Furnace Exact
-
-BLUE OCEAN · ZERO COMPETITORS · 2.1 KB · 0 IMPORTS
-
-03 · PhysData-Lint WASM32 — Physical AI Multi-Modality Conservation Auditor
-
-03 · PhysData-Lint WASM32 — 具身智能/世界模型四模态物理守恒审计器
-
-Audit synthetic RGB + 8–14 μm Planck LWIR + Beer-Lambert Chemical + Stokes Polarization frames in your browser before training breaks sim-to-real physics. Zero data leaves your machine.
-
-训练前在浏览器本地毫秒审计合成数据的 Stokes 偏振无源性、8–14 μm Planck 热辐射包络、Beer-Lambert 化学衰减与白炉能量守恒，零数据上传。
-
-MIT Repo
-
-Free 50K Clean Data
-
-免费 50K 干净样本
-
-Custom 4-Modality Pipeline ($2,500+)
-
-定制四模态数据 ($2,500+)
-
-Load Clean 4-Modality Batch
-
-载入 0 违背标定样本
-
-Load Corrupted Sim-to-Real Batch
-
-载入物理违背脏样本
-
-Audit Locally (WASM32)
-
-本地 WASM32 审计
-
-CONSERVATION AUDIT SCORECARD
-
-物理守恒审计报告
-
-Score —
-
-Loading physdata_lint_wasm.wasm…
-
-MCP tool:
-
-audit_physical_conservation
-
-· Reference: 6.29M px with 0 conservation violations
-
-云端 MCP 工具：
-
-audit_physical_conservation
-
-· 参考标杆：629 万像素 0 守恒违背

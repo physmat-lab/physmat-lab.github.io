@@ -11,7 +11,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -99,7 +99,7 @@ Read Engineering Guide →
 
 Zero-Login MCP & Deterministic AI DevTools
 
-16 Sub-10KB WASM32 tools, CI test-weakening ratchets & 90% traceback compression
+17 Sub-10KB WASM32 tools, CI test-weakening ratchets & 90% traceback compression
 
 Zero-Login Streamable HTTP MCP Server for Claude Code, Cursor & Windsurf
 

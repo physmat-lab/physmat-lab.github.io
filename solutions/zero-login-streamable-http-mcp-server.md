@@ -11,7 +11,7 @@ Optics Studio
 
 Benchmarks
 
-16-Tool MCP
+17-Tool MCP
 
 Pricing
 
@@ -21,7 +21,7 @@ Pricing
 
 · AI DEVTOOLS & MCP · VERIFIED 2026-12-27
 
-Zero-Login Streamable HTTP MCP Gateway: 16 Deterministic Sub-10KB WASM32 Tools
+Zero-Login Streamable HTTP MCP Gateway: 17 Deterministic Sub-10KB WASM32 Tools
 
 Connect Claude Code, Cursor, or Windsurf in 10 seconds with zero OAuth dance, zero API key signup for free single calls, and seamless Card ($39/mo) or x402 Base USDC scaling.
 
@@ -73,7 +73,7 @@ Start Free Today — Or Ship in 48 Hours with Done-For-You Engineering
 
 Verify the benchmarks yourself at $0 cost first (1K browser studio, 50K open calibration dataset, or 20 free QED/MCP calls). Ready for production? Choose instant self-serve checkout or our fixed-scope 48-hour Done-For-You B2B integration sprint (14-day refund on direct checkout · Fab.com · Creem Card · Base USDC x402 · Enterprise NDA).
 
-Inspect All 16 MCP Tools
+Inspect All 17 MCP Tools
 
 Upgrade Pro Unlimited ($39/mo)
 

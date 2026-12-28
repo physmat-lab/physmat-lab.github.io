@@ -19,6 +19,8 @@
   <script defer src="assets/attribution.js"></script>
   <script defer src="assets/wish_commerce_os.js"></script>
   <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/sql_rewrite_engine.js"></script>
+  <script defer src="assets/web3_gas_audit_engine.js"></script>
   <script defer src="assets/wish_tools_lab.js"></script>
   <script defer src="assets/wish_tier1_enhancer.js"></script>
   <meta property="og:type" content="website"/>
@@ -54,7 +56,9 @@
         <span class="t-zh">以下全部工具均在您的浏览器本地以 0 外部导入 WebAssembly（<code class="mono">imports === 0</code>）毫秒直算，零上传、零依赖。开源 MIT 仓永久免费使用；大批量任务可一键切换云端 MCP / Base USDC x402 或升级原生 AVX2/CUDA 商业版。</span>
       </p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
-        <a class="btn btn-primary btn-sm" href="#lab-quant"><span class="t-en">01 · ExactQuant (DD106)</span><span class="t-zh">01 · 量化 Greeks/DD106</span></a>
+        <a class="btn btn-primary btn-sm" href="#lab-sql-rewrite"><span class="t-en">SQL 3VL Rewriter</span><span class="t-zh">SQL 跨谷重写与 Z3 证明</span></a>
+        <a class="btn btn-primary btn-sm" href="#lab-web3-audit"><span class="t-en">Solidity Audit &amp; Gas Cut</span><span class="t-zh">Web3 合约猎漏与 Gas 坍缩</span></a>
+        <a class="btn btn-secondary btn-sm" href="#lab-quant"><span class="t-en">01 · ExactQuant (DD106)</span><span class="t-zh">01 · 量化 Greeks/DD106</span></a>
         <a class="btn btn-secondary btn-sm" href="#lab-aces"><span class="t-en">02 · PixelACES + APCA</span><span class="t-zh">02 · ACES 调色 + APCA</span></a>
         <a class="btn btn-secondary btn-sm" href="#lab-physdata"><span class="t-en">03 · PhysData-Lint (AI)</span><span class="t-zh">03 · 物理 AI 守恒审计</span></a>
         <a class="btn btn-ghost btn-sm" href="#sec-radar"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-compass"/></svg><span class="t-en">Live Demand Radar (12 Domains)</span><span class="t-zh">全球正交需求雷达 (12 域)</span></a>
@@ -68,21 +72,89 @@
       <div class="kpi-cell"><strong id="tools-wasm-ready">Loading…</strong><span><span class="t-en">Live Local Browser Engine</span><span class="t-zh">浏览器本地实机核状态</span></span></div>
     </div>
 
-    <!-- LIVE 9-KERNEL ZERO-IMPORT WASM32 PROOF MATRIX -->
+    <!-- LIVE 12-KERNEL ZERO-IMPORT WASM32 PROOF MATRIX -->
     <section id="sec-live-matrix" class="hcell" style="margin-bottom:32px">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
         <div>
-          <span class="pill pill-cyan">9/9 VERIFIED KERNELS · LIVE IN BROWSER · 0 IMPORTS</span>
-          <h2 class="h3" style="font-size:1.38rem;margin-top:8px"><span class="t-en">Live 9-Kernel Zero-Import WASM32 Proof Matrix</span><span class="t-zh">9 核零导入 WASM32 浏览器实机验证矩阵</span></h2>
-          <p style="margin:6px 0 0;font-size:.84rem;color:var(--muted)"><span class="t-en">Auto-synced from <code class="mono">assets/factory_catalog.json</code>. Each module is compiled locally, verified for <code class="mono">WebAssembly.Module.imports(mod).length === 0</code>, and executed with a deterministic live smoke computation.</span><span class="t-zh">自动同步自 <code class="mono">assets/factory_catalog.json</code>。浏览器本地实时编译全部 9 个模块，校验证明 <code class="mono">imports === 0</code>，并当场执行确定性算子验算。</span></p>
+          <span class="pill pill-cyan">12/12 VERIFIED KERNELS · 5 LEGACY-CODE BATTLEFIELDS · 0 IMPORTS</span>
+          <h2 class="h3" style="font-size:1.38rem;margin-top:8px"><span class="t-en">Live 12-Kernel Zero-Import WASM32 Proof Matrix</span><span class="t-zh">12 核零导入 WASM32 浏览器实机验证矩阵（覆盖 5 大零湿实验战场）</span></h2>
+          <p style="margin:6px 0 0;font-size:.84rem;color:var(--muted)"><span class="t-en">Auto-synced from <code class="mono">assets/factory_catalog.json</code>. Each module is compiled locally, verified for <code class="mono">WebAssembly.Module.imports(mod).length === 0</code>, and executed with a deterministic live smoke computation spanning Silicon RTL, Cloud SQL 3VL, Web3 u256/Gas, GPU Fusion &amp; Zero-WetLab Bioinformatics.</span><span class="t-zh">自动同步自 <code class="mono">assets/factory_catalog.json</code>。浏览器本地实时编译全部 12 个模块，校验证明 <code class="mono">imports === 0</code>，当场实跑芯片 RTL、云数仓 SQL、Web3 合约、GPU 融合与零湿实验生信算力 5 大机器裁判战场。</span></p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <span id="live-matrix-summary" class="mono" style="font-size:.74rem;color:var(--cyan)">Instantiating 9 WASM32 kernels…</span>
+          <span id="live-matrix-summary" class="mono" style="font-size:.74rem;color:var(--cyan)">Instantiating 12 WASM32 kernels…</span>
           <a class="btn btn-secondary btn-sm" href="index.html#algo-quote-calculator"><span class="t-en">Algorithmic Quote</span><span class="t-zh">算法实时报价</span></a>
         </div>
       </div>
       <div id="live-matrix-grid" class="hairline-grid-3" style="margin-top:16px">
         <div class="hcell"><span class="mono" style="font-size:.78rem;color:var(--muted)">Loading assets/factory_catalog.json…</span></div>
+      </div>
+    </section>
+
+    <!-- LAB 04: BATTLEFIELD 2 — LIVE ZERO-UPLOAD SQL CROSS-VALLEY REWRITER + Z3 3VL PROVER -->
+    <section id="lab-sql-rewrite" class="hcell hcell-feat" style="margin-bottom:32px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <span class="pill pill-cyan">BATTLEFIELD 2 · CLOUD SQL REWRITER · KLEENE 3VL + Z3 SMT-LIB2</span>
+          <h2 class="h3" style="font-size:1.38rem;margin-top:8px"><span class="t-en">04 · Zero-Upload Cloud SQL Cross-Valley Rewriter &amp; Z3 3VL Certifier</span><span class="t-zh">04 · 云数仓巨型 SQL 零上传跨谷重写与 Z3 三值逻辑等价公证台</span></h2>
+          <p style="margin:6px 0 0;font-size:.84rem;color:var(--muted)"><span class="t-en">Paste legacy nested Snowflake / BigQuery / ClickHouse SQL. Runs 100% locally (0 upload): flattens subqueries, collapses redundant predicates, catches LEFT JOIN / NOT IN NULL traps via Kleene 3VL WASM, estimates monthly cloud savings, and emits a runnable Z3 SMT-LIB2 proof script.</span><span class="t-zh">粘贴历史套娃慢 SQL，100% 浏览器本地零上传运行：自动拉平嵌套子查询、剪枝死列与冗余谓词、用 Kleene 3VL WASM 严防 LEFT JOIN/NOT IN 空值陷阱，当场输出极简等价 SQL、月度云费节省估算与可直接丢进 Z3 复现的 SMT-LIB2 等价证明。</span></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary btn-sm" data-open-checkout="slot_deposit_199_usd"><span class="t-en">Lock 24h SQL Rewrite Slot ($199 Refundable)</span><span class="t-zh">$199 可全退锁 24h SQL 定制槽</span></button>
+          <a class="btn btn-secondary btn-sm" href="index.html#algo-quote-calculator"><span class="t-en">Calculate Exact Quote</span><span class="t-zh">按公式算价</span></a>
+        </div>
+      </div>
+      <div class="hairline-grid-2" style="margin-top:16px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="seg-btn is-active" data-sql-sample="0"><span class="t-en">Sample 1: 3-Layer Finance</span><span class="t-zh">样例 1 · 3 层财务套娃</span></button>
+            <button type="button" class="seg-btn" data-sql-sample="1"><span class="t-en">Sample 2: LEFT JOIN 3VL</span><span class="t-zh">样例 2 · LEFT JOIN 陷阱</span></button>
+            <button type="button" class="seg-btn" data-sql-sample="2"><span class="t-en">Sample 3: IN Subquery</span><span class="t-zh">样例 3 · IN 子查询拉平</span></button>
+            <button type="button" id="sql-run-btn" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-play"/></svg><span class="t-en">Rewrite &amp; Certify Locally</span><span class="t-zh">本地跨谷重写 + 证明</span></button>
+          </div>
+          <label class="field-label" for="sql-input-area"><span class="t-en">Legacy Slow SQL Input (Zero Upload)</span><span class="t-zh">待重构慢 SQL（纯本地执行，绝不上传）</span></label>
+          <textarea id="sql-input-area" class="field mono" rows="11" style="font-size:.75rem"></textarea>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">REWRITTEN EQUIVALENT SQL + Z3 SMT-LIB2 PROOF</span><span class="t-zh">等价重写极简 SQL + 云账单降幅 + Z3 证明脚本</span></span>
+            <span id="sql-savings-pill" class="pill pill-gold">Ready</span>
+          </div>
+          <pre id="sql-output-pre" class="os-code" style="margin:0;min-height:245px;max-height:360px;overflow:auto;white-space:pre-wrap">Loading sql_equiv_cert_wasm.wasm + sql_rewrite_engine.js…</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB 05: BATTLEFIELD 3 — LIVE ZERO-UPLOAD SOLIDITY VULN & GAS COLLAPSE AUDITOR -->
+    <section id="lab-web3-audit" class="hcell" style="margin-bottom:32px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <span class="pill pill-gold">BATTLEFIELD 3 · WEB3 DEFI AUDIT · STACK U256 + EIP-2929 GAS COLLAPSE</span>
+          <h2 class="h3" style="font-size:1.38rem;margin-top:8px"><span class="t-en">05 · Zero-Upload Solidity Vulnerability Hunter &amp; Gas Collapse Engine</span><span class="t-zh">05 · Web3 合约零上传猎漏、Storage 槽位打包与 Foundry PoC 生成台</span></h2>
+          <p style="margin:6px 0 0;font-size:.84rem;color:var(--muted)"><span class="t-en">O(N) deterministic linear Solidity lexer paired with our 7.4 KB zero-import u256 WASM kernel: catches ERC-4626 inflation, div-before-mul fee drain, spot-price flashloan oracle traps, unpacked storage &amp; loop SLOAD bloat — outputs patched Solidity + Foundry PoC skeleton locally.</span><span class="t-zh">O(N) 线性零正则词法分析器联动 7.4 KB 零导入 u256 WASM 核：精准捕获 ERC-4626 首存通胀、先除后乘截断抽血、现货预言机闪电贷操纵、散装 Storage 与循环 SLOAD 烧 Gas，本地直出修复版 Solidity 与 Foundry PoC 断言骨架。</span></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary btn-sm" data-open-checkout="slot_deposit_199_usd"><span class="t-en">Lock 24h Audit / Gas Sprint ($199)</span><span class="t-zh">$199 可全退锁 24h 审计/降 Gas 槽</span></button>
+          <a class="btn btn-secondary btn-sm" href="index.html#algo-quote-calculator"><span class="t-en">Algorithmic Quote</span><span class="t-zh">算法算价</span></a>
+        </div>
+      </div>
+      <div class="hairline-grid-2" style="margin-top:16px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="seg-btn is-active" data-web3-sample="0"><span class="t-en">Sample 1: ERC-4626 + Div/Mul</span><span class="t-zh">样例 1 · ERC-4626 通胀+截断</span></button>
+            <button type="button" class="seg-btn" data-web3-sample="1"><span class="t-en">Sample 2: Storage Gas Bloat</span><span class="t-zh">样例 2 · 槽位散装烧 Gas</span></button>
+            <button type="button" class="seg-btn" data-web3-sample="2"><span class="t-en">Sample 3: Flashloan Oracle</span><span class="t-zh">样例 3 · 闪电贷预言机漏洞</span></button>
+            <button type="button" id="web3-run-btn" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-play"/></svg><span class="t-en">Audit &amp; Collapse Gas</span><span class="t-zh">本地猎漏 + 算 Gas 坍缩</span></button>
+          </div>
+          <label class="field-label" for="web3-input-area"><span class="t-en">Solidity Contract Snippet (Zero Upload)</span><span class="t-zh">待审计 Solidity 合约代码（纯本地执行）</span></label>
+          <textarea id="web3-input-area" class="field mono" rows="11" style="font-size:.75rem"></textarea>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">FINDINGS + GAS COLLAPSE + PATCHED SOLIDITY + FOUNDRY POC</span><span class="t-zh">漏洞判定 + Gas 降幅 + 修复代码 + Foundry PoC 骨架</span></span>
+            <span id="web3-risk-pill" class="pill pill-cyan">Ready</span>
+          </div>
+          <pre id="web3-output-pre" class="os-code" style="margin:0;min-height:245px;max-height:360px;overflow:auto;white-space:pre-wrap">Loading web3_exact_amm_wasm.wasm + web3_gas_audit_engine.js…</pre>
+        </div>
       </div>
     </section>
 

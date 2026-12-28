@@ -135,27 +135,23 @@ Polarization (DoLP / AoLP)
 
 6.29M px Audited · 0 Energy / Polarization Violations
 
-TRANSPARENT ALGORITHMIC PRICING · 24H DELIVERY · 3-LOCK ZERO-TRUST ESCROW
+DETERMINISTIC PRICING · 24H DELIVERY
 
-Deterministic Pricing. Time-Locked Verification Build in 24 Hours.
+Transparent Algorithmic Pricing. Time-Locked Verification Build in 24 Hours.
 
-Test 9 Live WASM Kernels →
+Test 12 Live WASM Kernels
 
-LOCK 1 · $0 LIVE PROOF
+Browser Proof
 
-Run 9 WASM Kernels + 15-Min Feasibility
+Refundable $199 Slot
 
-LOCK 2 · $199 REFUNDABLE SLOT
+Settlement Unlock
 
-24h Time-Locked Eval & Blind Report
+Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report and 48h time-locked eval build.
 
-LOCK 3 · UNRESTRICTED RELEASE
+Engineering Domain Weight
 
-Pay Balance After Pass -> Instant Unlock
-
-Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report + 48h time-locked eval build (no raw source/SQL/Tcl prior to settlement).
-
-01 · SELECT DOMAIN WEIGHT (w_d)
+w_d =
 
 1.20
 
@@ -175,25 +171,23 @@ Silicon RTL / Multi-Vt ECO
 
 1.65
 
-02 · SCOPE UNITS (S)
+Scope Units (S)
 
 units
 
 1.29
 
-×)
-
 1: Single Kernel / Query
 
 5: Multi-Module Pipeline
 
-03 · TURNAROUND SLA (T)
+Turnaround SLA (T)
 
-24h Express (1.0×)
+24h Express · 1.0×
 
-72h Standard (0.8×)
+72h Standard · 0.8×
 
-04 · VERIFICATION GATE (V)
+Verification Gate (V)
 
 Bit-Exact / Tolerance Suite (1.0×)
 
@@ -201,9 +195,9 @@ Formal Equivalence Proof (1.35×)
 
 Air-Gapped + Optional NDA (1.2×)
 
-Formula:
+Formula
 
-round_50( $450 ×
+round_50($450 ×
 
 1.20
 
@@ -233,21 +227,25 @@ $5,000
 
 $8,500
 
-~86% below agency rates
+~86% vs agencies
 
-Lock 2 Slot Deposit: $199 (100% Credited / Refundable)
+Refundable Slot Deposit (100% Credited)
 
-Bal $751
+$199
 
-CONTACT EMAIL (ANY EMAIL OK)
+Remaining Balance After Pass
 
-BOTTLENECK + PASS CRITERIA (1 SENTENCE)
+$751
+
+CONTACT EMAIL
+
+BOTTLENECK & PASS CRITERIA (1 SENTENCE)
 
 Lock 24h Slot ($199 · 100% Credited & Refundable)
 
 $0 Submit Spec for 15-Min Feasibility Review
 
-Direct enterprise purchase? Lock full sprint ($1,500 · 14d refund)
+Direct enterprise purchase · Lock fixed sprint ($1,500 · 14d refund)
 
 Creem Card · Afdian CNY · Base USDC
 
@@ -261,22 +259,24 @@ Direct Engineering Engagement, Zero Brokerage
 
 Select a track to pre-configure the technical inquiry below, or unlock self-serve perpetual seats immediately.
 
-TRACK 01 · PHYSICAL AI DATA
+TRACK 01 · EXACT-SYNTH EDA ECO
 
-SELECTED
+Air-Gapped Post-Synthesis Leakage ECO & 48h Blind Netlist Sprint
 
-72-Hour Hybrid PoC & Custom 4-Modality Pipeline
+$1,500+
 
-$2,500+
+Pay only if OpenSTA/OpenROAD local verification passes · 369 KB offline CLI
 
-100% credited to annual DaaS · 0% broker cut
+7nm ASAP7 0-route ECO (4.88 ms): -55.02% comb leakage / -42.37% total leakage / -22.44% total power / Hold +9.71 ps
 
-4-Modality Pixel-Registered Sensor Data (RGB + 8–14 μm LWIR 256K–585K + Spectral + Polarization)
+45nm Nangate45 post-route (47.57 ms): -21.58% die area / -20.96% wirelength / -8.13% IR drop / 0 DRC / KISSAT SAT UNSAT
 
-100% FP64 conservation audit gate: 0 NaN/Inf, 6.29M px 0 Energy/Polarization violations
-
-Custom camera rigs, depth/normal/optical-flow ground truth & private Parquet / WebDataset delivery
+100% air-gapped sterile binary & 4.3 KB zero-import WASM32 verifier — zero cloud upload of proprietary RTL/netlists
 
 Configure This Track
 
-TRACK 02 · STUDIO & ENGINE
+Lock 48h Blind Netlist Slot ($199 Creditable)
+
+TRACK 02 · PHYSICAL AI DATA
+
+SELECTED

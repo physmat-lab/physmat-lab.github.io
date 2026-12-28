@@ -27,85 +27,145 @@ $199 Studio Pack
 
 24-Hour Deterministic Engineering. Zero-Dep Binaries.
 
-Fixed-scope kernel acceleration, SQL/RTL rewrites, and zero-LUT physics — run 9 zero-import browser WASM kernels first, reserve a 24h slot with a $199 refundable deposit, and settle balance after pass.
+Fixed-scope RTL, SQL, GPU fusion, and zero-LUT optical binaries — verify live in-browser first, lock transparent formula pricing, receive a 24h verification build.
 
 24h Quote · $199 Refundable Slot
 
 ->
 
-Run Live Zero-Import WASM Proof
-
-3rd-Party Verified:
+Run Zero-Import WASM Proof
 
 7nm Leak -55% (OpenSTA + UNSAT)
 
-9 Zero-Import WASM32 Kernels
+12 Zero-Import WASM32 Kernels
 
-UE5 0 KB LUT 4D SSS 55.9 FPS
+UE5 0 KB 4D SSS · 55.9 FPS @ 4K
 
 BTC SHA-256 Ledger ↗
 
-LOCK 1 · PROOF THROUGH DEMONSTRATION (RUN LOCALLY IN BROWSER · 0 IMPORTS)
+LEGACY
 
-Open All 9 Kernels
+LEGACY BLINN · NO SSS
 
-SQL 3VL Scan Collapse
+0 KB ANALYTIC
 
-1.0 KB
+PhysMat 0 KB Analytic ·
 
-Live Kleene 3VL LEFT JOIN NULL safety check & scan collapse ratio
+4D Beer-Lambert · σ_t(x)
 
-Run locally
+Jade
 
-Symplectic & SPICE Kernel
+Ice Jade · SSS
 
-2.8 KB
+Prism
 
-Live Yoshida-4 symplectic energy drift vs explicit Euler divergence
+Cauchy Prism · 6λ
 
-Run locally
+Ivory
 
-Web3 Stack u256 AMM
+Ivory Porcelain
 
-5.5 KB
+Wave
 
-Zero-heap stack 256-bit AMM quote & ERC-4626 inflation audit
+Symplectic Wave
 
-Run locally
+LUT: 0 KB
 
-EvoBarrier Floquet CBF
+PASSES: 1
+
+WEBGL2
+
+60
+
+FPS
+
+1920×1080
+
+Full
+
+4K
+
+4K PNG
+
+0 KB Live 4K Optics
+
+5-Track Reel
+
+UE5 0KB SSS Diff
+
+4K Jade Sanctuary
+
+4K Paris Hypercar
+
+0.00 ms
+
+SSSS Pass
+
+55.9 FPS
+
+@ 4K Steady
+
+9.39×
+
+PBRT-v4 Equal-RMSE
+
+6.29M px
+
+0 Violations
+
+WASM32 LOCAL RUNTIME · ZERO UPLOAD · ZERO IMPORTS
+
+Five Tracks. Verified Locally in Your Browser.
+
+All 12 WASM Kernels
+
+Silicon RTL
+
+Cloud SQL
+
+Web3 Audit
+
+GPU Fusion
+
+BioInfo
 
 1.6 KB
 
-Live Floquet collateral steering advantage & critical horizon H*
+· 0 imports
 
-Run locally
+rtl_datapath_opt_wasm.wasm
 
-Click any kernel above to instantiate assets/wasm/sql_equiv_cert_wasm.wasm live in your browser and verify 0 imports.
+CSD shift-add LUT reduction, Wallace depth collapse, and 7nm Multi-Vt leakage.
 
-Run 1st Kernel
+Run Locally
 
-TRANSPARENT ALGORITHMIC PRICING · 24H DELIVERY · 3-LOCK ZERO-TRUST ESCROW
+WebAssembly.instantiate({}, {})
 
-Deterministic Pricing. Time-Locked Verification Build in 24 Hours.
+$ wasm-verify --zero-imports
 
-Test 9 Live WASM Kernels →
+assets/wasm/rtl_datapath_opt_wasm.wasm
 
-LOCK 1 · $0 LIVE PROOF
+READY
 
-Run 9 WASM Kernels + 15-Min Feasibility
+Press Run Locally to compile and execute the bare WASM32 binary in this browser thread, assert imports === 0, and print live outputs.
 
-LOCK 2 · $199 REFUNDABLE SLOT
+DETERMINISTIC PRICING · 24H DELIVERY
 
-24h Time-Locked Eval & Blind Report
+Transparent Algorithmic Pricing. Time-Locked Verification Build in 24 Hours.
 
-LOCK 3 · UNRESTRICTED RELEASE
+Test 12 Live WASM Kernels
 
-Pay Balance After Pass -> Instant Unlock
+Browser Proof
 
-Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report + 48h time-locked eval build (no raw source/SQL/Tcl prior to settlement).
+Refundable $199 Slot
 
-01 · SELECT DOMAIN WEIGHT (w_d)
+Settlement Unlock
+
+Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report and 48h time-locked eval build.
+
+Engineering Domain Weight
+
+w_d =
 
 1.20
 
@@ -125,25 +185,23 @@ Silicon RTL / Multi-Vt ECO
 
 1.65
 
-02 · SCOPE UNITS (S)
+Scope Units (S)
 
 units
 
 1.29
 
-×)
-
 1: Single Kernel / Query
 
 5: Multi-Module Pipeline
 
-03 · TURNAROUND SLA (T)
+Turnaround SLA (T)
 
-24h Express (1.0×)
+24h Express · 1.0×
 
-72h Standard (0.8×)
+72h Standard · 0.8×
 
-04 · VERIFICATION GATE (V)
+Verification Gate (V)
 
 Bit-Exact / Tolerance Suite (1.0×)
 
@@ -151,9 +209,9 @@ Formal Equivalence Proof (1.35×)
 
 Air-Gapped + Optional NDA (1.2×)
 
-Formula:
+Formula
 
-round_50( $450 ×
+round_50($450 ×
 
 1.20
 
@@ -183,21 +241,25 @@ $5,000
 
 $8,500
 
-~86% below agency rates
+~86% vs agencies
 
-Lock 2 Slot Deposit: $199 (100% Credited / Refundable)
+Refundable Slot Deposit (100% Credited)
 
-Bal $751
+$199
 
-CONTACT EMAIL (ANY EMAIL OK)
+Remaining Balance After Pass
 
-BOTTLENECK + PASS CRITERIA (1 SENTENCE)
+$751
+
+CONTACT EMAIL
+
+BOTTLENECK & PASS CRITERIA (1 SENTENCE)
 
 Lock 24h Slot ($199 · 100% Credited & Refundable)
 
 $0 Submit Spec for 15-Min Feasibility Review
 
-Direct enterprise purchase? Lock full sprint ($1,500 · 14d refund)
+Direct enterprise purchase · Lock fixed sprint ($1,500 · 14d refund)
 
 Creem Card · Afdian CNY · Base USDC
 
@@ -205,78 +267,16 @@ BTC Proof Ledger ↗
 
 $199 Refundable Slot · 100% Credited
 
-Filters spam while protecting buyers: 100% credited to final balance, or 100% refunded if our 24h build misses your pass criteria.
+100% credited toward final settlement, or 100% refunded if the 24h build misses your pass criteria.
 
 Time-Locked Eval · Zero IP Leakage
 
-24h evaluation ships as a time-locked/rate-limited harness & blind report — full SQL/Tcl/source unlocks immediately upon balance settlement.
+24h evaluation ships as a time-locked harness and blind report; full deliverables unlock upon settlement.
 
 3rd-Party Verifiers Only
 
-Claims verified by OpenROAD, OpenSTA, Kepler-Formal (UNSAT) & 9 browser-runnable 0-import WASM32 kernels.
+Verified by OpenROAD, OpenSTA, Kepler-Formal (UNSAT), and 12 zero-import browser WASM32 kernels.
 
 24h SLA · Air-Gapped Boundary
 
-Send redacted schemas or synthetic fixtures only. Direct principal execution with 24h SLA guarantee.
-
-Jade Sanctuary 4K
-
-Paris Hypercar 4K
-
-UE5 0KB SSS Before/After
-
-0.00 ms
-
-SSSS Pass
-
-55.9 FPS
-
-@ 4K Steady
-
-9.39×
-
-PBRT-v4 Equal-RMSE
-
-6.29M px
-
-0 Violations
-
-Four Sovereign Pillars
-
-Built from First-Principles Physics
-
-Every pillar is backed by silicon measurements, OpenROAD/Kepler-Formal UNSAT proofs, or verifiable public ledgers.
-
-4D Analytic SSS
-
-0 KB LUT · 55.9 FPS @ 4K
-
-0 KB LUT perpetual 5-engine pack with noise-free single-pass subsurface scattering.
-
-ExactSynth Silicon EDA
-
--21.6% Die · -55% 7nm Leak · 4.88 ms
-
-369 KB air-gapped silicon resynth & 7nm ASAP7 Multi-Vt ECO engine (Kepler-Formal UNSAT + 4.3 KB browser WASM32 sandbox).
-
-4-Modality Physical AI
-
-6.29M px · 0 Violations
-
-Pixel-registered RGB, LWIR, spectral, and polarization sensor data with 0 violations across 6.29M px.
-
-PhysMat QED Live Shield
-
-BTC-Anchored Live · 100 Free Dev Calls ·
-
-17
-
-Repos
-
-Real-time toxic-flow maker shield (Hummingbot/Freqtrade plugins), BTC-anchored ledger, and 100 zero-wallet free dev calls.
-
-Silicon Verification
-
-Measured on Real Silicon
-
-Drag the UE5.9 optical proof below to inspect pixel-level parity between 0 KB 4D SSS and official SSSS.
+Redacted schemas or synthetic fixtures only. Direct principal execution under 24h turnaround.

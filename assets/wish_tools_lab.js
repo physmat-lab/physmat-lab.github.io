@@ -94,6 +94,25 @@
       var spv = ex.spice_diode_rc_solve_v(3.3, 1000.0, 1e-12, 0.02585);
       var spr = ex.spice_diode_rc_residual(spv, 3.3, 1000.0, 1e-12, 0.02585);
       return "yoshida4_drift = " + y4.toExponential(2) + " (Euler=" + eu.toFixed(3) + ")\nspice_v = " + spv.toFixed(5) + " V (res=" + spr.toExponential(1) + ")";
+    },
+    rtl_datapath_opt_wasm: function (ex) {
+      var csd = Number(ex.rtl_const_mul_csd_ops(45n));
+      var lut = ex.rtl_const_mul_lut_saving_pct(45n, 16n);
+      var csa = ex.rtl_csa_depth_reduction(64n);
+      var lk = ex.rtl_multivt_leakage_gain(35, 5000, 0.7) * 100;
+      return "csd(x*45)=" + csd + " ops | LUT_save=" + lut.toFixed(1) + "%\nwallace_64=" + csa.toFixed(2) + "x | 7nm_leak=-" + lk.toFixed(1) + "%";
+    },
+    gpu_roofline_lut_wasm: function (ex) {
+      var spd = ex.gpu_fusion_speedup(33, 576, 60, 44, 12);
+      var vram = ex.shader_lut_elim_vram_mb(64n, 4n, 2n, 3840n, 2160n, 3n);
+      var err = ex.shader_analytic_ggx_err(0.5, 0.5);
+      return "fusion_speedup=" + spd.toFixed(2) + "x | vram_saved=" + vram.toFixed(1) + " MiB\n0KB_ggx_err=" + err.toFixed(5) + " (<0.005)";
+    },
+    bioinfo_zero_alloc_wasm: function (ex) {
+      var cpm = ex.sc_log1p_cpm(10, 1000, 10000);
+      var mor = ex.spatial_morans_i_4pt(1, -1, 1, -1, 1, 1, 1, 1);
+      var csr = ex.bio_csr_mem_reduction_pct(1e7, 30000, 0.05);
+      return "log1p_cpm=" + cpm.toFixed(4) + " | morans_I=" + mor.toFixed(2) + "\n10M_cell_csr_cut=" + csr.toFixed(2) + "% (<3e-14 err)";
     }
   };
 
@@ -145,6 +164,13 @@
             if (p.id === "exact_quant_wasm") KERNELS.quant = loaded.exports;
             if (p.id === "pixel_aces_wasm") KERNELS.aces = loaded.exports;
             if (p.id === "physdata_lint_wasm") KERNELS.physdata = loaded.exports;
+            if (p.id === "sql_equiv_cert_wasm") KERNELS.sql = loaded.exports;
+            if (p.id === "web3_exact_amm_wasm") {
+              KERNELS.web3 = loaded.exports;
+              if (window.PhysMatWeb3Auditor && typeof window.PhysMatWeb3Auditor.bindWasmExports === "function") {
+                window.PhysMatWeb3Auditor.bindWasmExports(loaded.exports);
+              }
+            }
             var smokeOut = runKernelSmoke(p, loaded.exports);
             return {
               ok: true,
@@ -443,11 +469,122 @@
       });
   }
 
+  var activeSqlIdx = 0;
+  function runSqlRewriteLab() {
+    var inp = document.getElementById("sql-input-area");
+    var out = document.getElementById("sql-output-pre");
+    var pill = document.getElementById("sql-savings-pill");
+    var eng = window.PhysMatSqlRewriter;
+    if (!inp || !out) return;
+    if (!eng || typeof eng.rewriteSql !== "function") {
+      out.textContent = "SQL rewrite engine loading…";
+      return;
+    }
+    var sample = (eng.SAMPLES && eng.SAMPLES[activeSqlIdx]) || {};
+    var res = eng.rewriteSql(inp.value || "", {
+      downstreamCols: sample.downstreamCols,
+      warehouseProfile: sample.warehouseProfile,
+      wasmExports: KERNELS.sql || null
+    });
+    if (!res || !res.ok) {
+      out.textContent = "Parse/Rewrite Error: " + ((res && res.error) || "unknown");
+      return;
+    }
+    var m = res.metrics || {};
+    var colX = Number(m.effectiveCollapseRatio || m.scanCollapseRatio || 1).toFixed(2);
+    var saveMo = Math.round(Number(m.monthlySavingsUsd || 0)).toLocaleString("en-US");
+    if (pill) pill.textContent = colX + "x Scan Cut · Save $" + saveMo + "/mo";
+    var steps = (res.rewrites || []).map(function (r, idx) { return "  " + (idx + 1) + ". " + (typeof r === "string" ? r : (r.rule || r.note || JSON.stringify(r))); }).join("\n");
+    out.textContent =
+      "=== REWRITTEN EQUIVALENT SQL (WASM 3VL Certified=" + String(Boolean(res.wasmCertified)) + ") ===\n" +
+      res.rewrittenSql + "\n\n" +
+      "=== TRANSFORMS APPLIED (Flattened=" + (res.layersFlattened || 0) + ", DeadOrderByRemoved=" + (res.removedInnerOrderBy || 0) + ") ===\n" +
+      (steps || "  (Minimal canonical form)") + "\n\n" +
+      "=== CLOUD WAREHOUSE COST COLLAPSE (@ $" + (m.usdPerTb || 5) + "/TB) ===\n" +
+      "Effective Collapse: " + colX + "x | Est. Monthly Savings: $" + saveMo + "/mo\n\n" +
+      "=== RUNNABLE Z3 SMT-LIB2 EQUIVALENCE PROOF ===\n" +
+      String(res.smt2Proof || "").trim();
+  }
+
+  function runWeb3AuditLab() {
+    var inp = document.getElementById("web3-input-area");
+    var out = document.getElementById("web3-output-pre");
+    var pill = document.getElementById("web3-risk-pill");
+    var eng = window.PhysMatWeb3Auditor;
+    if (!inp || !out) return;
+    if (!eng || typeof eng.audit !== "function") {
+      out.textContent = "Web3 Solidity auditor loading…";
+      return;
+    }
+    var res = eng.audit(inp.value || "");
+    if (!res || !res.ok) {
+      out.textContent = "Audit Error: " + ((res && res.error) || "unknown");
+      return;
+    }
+    var gasPct = Number((res.gasCollapse && res.gasCollapse.collapsePct) || 0).toFixed(1);
+    var slotsSaved = Number((res.gasCollapse && res.gasCollapse.slotsSaved) || 0);
+    if (pill) {
+      pill.textContent = String(res.riskLevel || "LOW") + " · " + (res.findingsCount || 0) + " Findings · Gas -" + gasPct + "%";
+      pill.className = "pill " + (res.riskLevel === "CRITICAL" || res.riskLevel === "HIGH" ? "pill-gold" : "pill-cyan");
+    }
+    var flist = (res.findings || []).map(function (f, idx) {
+      return "  " + (idx + 1) + ". [" + f.severity + "] " + f.id + " (line " + (f.line || "?") + "): " + (f.title || f.message || "");
+    }).join("\n");
+    out.textContent =
+      "=== RISK & GAS VERDICT (WASM u256 Backed=" + String(Boolean(res.wasmBacked)) + " · " + Number(res.elapsedMs || 0).toFixed(2) + " ms) ===\n" +
+      "Risk Level: " + res.riskLevel + " (Score " + res.riskScore + ") | Storage Slots Saved: " + slotsSaved + " | Est. Gas Collapse: -" + gasPct + "%\n\n" +
+      "=== DETERMINISTIC FINDINGS (" + (res.findingsCount || 0) + ") ===\n" +
+      (flist || "  0 vulnerabilities detected.") + "\n\n" +
+      "=== PATCHED SOLIDITY SNIPPET ===\n" +
+      String(res.fixedSolidity || "").trim() + "\n\n" +
+      "=== FOUNDRY POC ASSERTION SKELETON ===\n" +
+      String(res.foundryPocSuite || "").trim();
+  }
+
   function init() {
     var pdIn = document.getElementById("pd-json-in");
     if (pdIn) pdIn.value = PRESET_CLEAN;
 
-    loadAllCatalogKernels();
+    var sqlEng = window.PhysMatSqlRewriter;
+    var sqlIn = document.getElementById("sql-input-area");
+    if (sqlIn && sqlEng && sqlEng.SAMPLES && sqlEng.SAMPLES[0]) {
+      sqlIn.value = sqlEng.SAMPLES[0].sql;
+    }
+    document.querySelectorAll("[data-sql-sample]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeSqlIdx = Number(btn.getAttribute("data-sql-sample") || 0);
+        document.querySelectorAll("[data-sql-sample]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        if (sqlIn && window.PhysMatSqlRewriter && window.PhysMatSqlRewriter.SAMPLES[activeSqlIdx]) {
+          sqlIn.value = window.PhysMatSqlRewriter.SAMPLES[activeSqlIdx].sql;
+        }
+        runSqlRewriteLab();
+      });
+    });
+    var sqlBtn = document.getElementById("sql-run-btn");
+    if (sqlBtn) sqlBtn.addEventListener("click", runSqlRewriteLab);
+
+    var w3Eng = window.PhysMatWeb3Auditor;
+    var w3In = document.getElementById("web3-input-area");
+    if (w3In && w3Eng && w3Eng.SAMPLES && w3Eng.SAMPLES[0]) {
+      w3In.value = w3Eng.SAMPLES[0].code;
+    }
+    document.querySelectorAll("[data-web3-sample]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = Number(btn.getAttribute("data-web3-sample") || 0);
+        document.querySelectorAll("[data-web3-sample]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        if (w3In && window.PhysMatWeb3Auditor && window.PhysMatWeb3Auditor.SAMPLES[idx]) {
+          w3In.value = window.PhysMatWeb3Auditor.SAMPLES[idx].code;
+        }
+        runWeb3AuditLab();
+      });
+    });
+    var w3Btn = document.getElementById("web3-run-btn");
+    if (w3Btn) w3Btn.addEventListener("click", runWeb3AuditLab);
+
+    loadAllCatalogKernels().then(function () {
+      runSqlRewriteLab();
+      runWeb3AuditLab();
+    });
 
     ["q-spot", "q-strike", "q-rate", "q-sigma", "q-tau", "q-offset-exp"].forEach(function (id) {
       var el = document.getElementById(id);

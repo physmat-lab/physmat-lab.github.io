@@ -25,7 +25,7 @@ Search
 
 $199 Studio Pack
 
-Algorithmic Pricing · 24h Turnaround · 3-Lock Zero-Trust Escrow
+ALGORITHMIC PRICING · 24H TURNAROUND · ZERO-TRUST ESCROW
 
 Algorithmic Pricing. Verified in 24 Hours.
 
@@ -37,27 +37,23 @@ CNY · Afdian
 
 USDC · Base
 
-TRANSPARENT ALGORITHMIC PRICING · 24H DELIVERY · 3-LOCK ZERO-TRUST ESCROW
+DETERMINISTIC PRICING · 24H DELIVERY
 
-Deterministic Pricing. Time-Locked Verification Build in 24 Hours.
+Transparent Algorithmic Pricing. Time-Locked Verification Build in 24 Hours.
 
-Test 9 Live WASM Kernels →
+Test 12 Live WASM Kernels
 
-LOCK 1 · $0 LIVE PROOF
+Browser Proof
 
-Run 9 WASM Kernels + 15-Min Feasibility
+Refundable $199 Slot
 
-LOCK 2 · $199 REFUNDABLE SLOT
+Settlement Unlock
 
-24h Time-Locked Eval & Blind Report
+Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report and 48h time-locked eval build.
 
-LOCK 3 · UNRESTRICTED RELEASE
+Engineering Domain Weight
 
-Pay Balance After Pass -> Instant Unlock
-
-Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report + 48h time-locked eval build (no raw source/SQL/Tcl prior to settlement).
-
-01 · SELECT DOMAIN WEIGHT (w_d)
+w_d =
 
 1.20
 
@@ -77,25 +73,23 @@ Silicon RTL / Multi-Vt ECO
 
 1.65
 
-02 · SCOPE UNITS (S)
+Scope Units (S)
 
 units
 
 1.29
 
-×)
-
 1: Single Kernel / Query
 
 5: Multi-Module Pipeline
 
-03 · TURNAROUND SLA (T)
+Turnaround SLA (T)
 
-24h Express (1.0×)
+24h Express · 1.0×
 
-72h Standard (0.8×)
+72h Standard · 0.8×
 
-04 · VERIFICATION GATE (V)
+Verification Gate (V)
 
 Bit-Exact / Tolerance Suite (1.0×)
 
@@ -103,9 +97,9 @@ Formal Equivalence Proof (1.35×)
 
 Air-Gapped + Optional NDA (1.2×)
 
-Formula:
+Formula
 
-round_50( $450 ×
+round_50($450 ×
 
 1.20
 
@@ -135,21 +129,25 @@ $5,000
 
 $8,500
 
-~86% below agency rates
+~86% vs agencies
 
-Lock 2 Slot Deposit: $199 (100% Credited / Refundable)
+Refundable Slot Deposit (100% Credited)
 
-Bal $751
+$199
 
-CONTACT EMAIL (ANY EMAIL OK)
+Remaining Balance After Pass
 
-BOTTLENECK + PASS CRITERIA (1 SENTENCE)
+$751
+
+CONTACT EMAIL
+
+BOTTLENECK & PASS CRITERIA (1 SENTENCE)
 
 Lock 24h Slot ($199 · 100% Credited & Refundable)
 
 $0 Submit Spec for 15-Min Feasibility Review
 
-Direct enterprise purchase? Lock full sprint ($1,500 · 14d refund)
+Direct enterprise purchase · Lock fixed sprint ($1,500 · 14d refund)
 
 Creem Card · Afdian CNY · Base USDC
 
@@ -157,19 +155,19 @@ BTC Proof Ledger ↗
 
 $199 Refundable Slot · 100% Credited
 
-Filters spam while protecting buyers: 100% credited to final balance, or 100% refunded if our 24h build misses your pass criteria.
+100% credited toward final settlement, or 100% refunded if the 24h build misses your pass criteria.
 
 Time-Locked Eval · Zero IP Leakage
 
-24h evaluation ships as a time-locked/rate-limited harness & blind report — full SQL/Tcl/source unlocks immediately upon balance settlement.
+24h evaluation ships as a time-locked harness and blind report; full deliverables unlock upon settlement.
 
 3rd-Party Verifiers Only
 
-Claims verified by OpenROAD, OpenSTA, Kepler-Formal (UNSAT) & 9 browser-runnable 0-import WASM32 kernels.
+Verified by OpenROAD, OpenSTA, Kepler-Formal (UNSAT), and 12 zero-import browser WASM32 kernels.
 
 24h SLA · Air-Gapped Boundary
 
-Send redacted schemas or synthetic fixtures only. Direct principal execution with 24h SLA guarantee.
+Redacted schemas or synthetic fixtures only. Direct principal execution under 24h turnaround.
 
 Free Trial · Zero Risk
 
@@ -269,7 +267,7 @@ Book B2B Pro-Forma
 
 Or $1,500 1-Week Sprint ->
 
-Empirical ROI Calculator
+EMPIRICAL ROI CALCULATOR
 
 Quantify Every Millisecond & GPU Dollar
 
@@ -280,3 +278,5 @@ GPU ROOFLINE & CLOUD ROI
 GB/s empirical ceiling
 
 Interactive GPU Fleet Waste & Payback Estimator
+
+H100 SXM

@@ -1,9 +1,9 @@
 {
   "schema": "PHYSMAT_FACTORY_CATALOG_V3",
   "ok": true,
-  "built_at_utc": "2026-12-28T16:42:09Z",
-  "elapsed_ms": 3518.00479999,
-  "count": 9,
+  "built_at_utc": "2026-12-28T17:48:04Z",
+  "elapsed_ms": 4676.36060001,
+  "count": 12,
   "products": [
     {
       "id": "exact_quant_wasm",
@@ -34,7 +34,7 @@
       "wasm_sha256": "d1bb69faa17b5a8818fde752f0f1480182be184eccd26287499b5df953a9215a",
       "x402_price_usd": 0.05,
       "ok": true,
-      "compile_ms": 413.893199995
+      "compile_ms": 384.178899989
     },
     {
       "id": "pixel_aces_wasm",
@@ -65,7 +65,7 @@
       "wasm_sha256": "461770b039f1a95641985b5ecdaa8a145c2b0f79a52ba7de179c75e477575593",
       "x402_price_usd": 0.05,
       "ok": true,
-      "compile_ms": 384.863999993
+      "compile_ms": 379.832400009
     },
     {
       "id": "physdata_lint_wasm",
@@ -92,7 +92,7 @@
       "wasm_sha256": "73e1b1ae0b63a42f091649d56733ba90d3594eb4e8ca5dbf668224c3992c2e84",
       "x402_price_usd": 0.05,
       "ok": true,
-      "compile_ms": 359.973399997
+      "compile_ms": 359.755199999
     },
     {
       "id": "web3_exact_amm_wasm",
@@ -100,8 +100,8 @@
       "github_repo": "physmat-lab/web3-exact-amm-wasm",
       "ocean_mode": "RED_OCEAN_CRUSHER",
       "category": "defi-verification",
-      "title_en": "Web3-Exact-AMM WASM32 - Stack u256 AMM & ERC-4626 Auditor",
-      "tagline_en": "Zero-heap stack 256-bit AMM quotes, K-invariants, sandwich bounds & ERC-4626 inflation audit.",
+      "title_en": "Web3-Exact-AMM WASM32 - u256 AMM, Flashloan & Gas Collapse",
+      "tagline_en": "Zero-heap stack 256-bit AMM, ERC-4626 audit, flashloan arb bounds, div-before-mul loss & EIP-2929 storage gas collapse.",
       "wasm_file": "web3_exact_amm_wasm.wasm",
       "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
       "pro_primary_sku": "opt_sprint_usd",
@@ -111,14 +111,18 @@
         "amm_k_invariant_ok",
         "amm_price_impact_bps",
         "erc4626_zero_share_vuln",
-        "amm_sandwich_extract_bound"
+        "amm_sandwich_extract_bound",
+        "evm_storage_pack_slots_saved",
+        "evm_gas_collapse_pct",
+        "defi_flashloan_arb_profit_bps",
+        "defi_div_before_mul_loss_bps"
       ],
       "wasm_url": "assets/wasm/web3_exact_amm_wasm.wasm",
-      "wasm_bytes": 5612,
-      "wasm_sha256": "7391f53625e64dc362fba315e00de96ca8c157db03655e0d8e4198aa7843ffda",
+      "wasm_bytes": 7438,
+      "wasm_sha256": "372f7aab8cd9b6d2827cc2e70daa9d1c79c4890600e52d4d0dc32febb176de26",
       "x402_price_usd": 0.05,
       "ok": true,
-      "compile_ms": 361.694000006
+      "compile_ms": 392.134100005
     },
     {
       "id": "sql_equiv_cert_wasm",
@@ -126,8 +130,8 @@
       "github_repo": "physmat-lab/sql-equiv-cert-wasm",
       "ocean_mode": "BLUE_OCEAN_UNBORN",
       "category": "sql-formal-rewrite",
-      "title_en": "SQL-Equiv-Cert WASM32 - 3VL Equivalence & Scan Collapse",
-      "tagline_en": "1 KB Kleene 3VL certifier catching LEFT JOIN NULL bugs & quantifying cloud scan collapse.",
+      "title_en": "SQL-Equiv-Cert WASM32 - 3VL Equivalence, Unnesting & Cloud Savings",
+      "tagline_en": "1.4 KB Kleene 3VL certifier catching LEFT JOIN NULL bugs, validating subquery unnesting & quantifying warehouse cloud savings.",
       "wasm_file": "sql_equiv_cert_wasm.wasm",
       "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
       "pro_primary_sku": "gpu_audit_5d_usd",
@@ -139,14 +143,17 @@
         "sql_contradiction_elim",
         "sql_range_pred_equiv",
         "sql_pushdown_safe",
-        "sql_scan_collapse_ratio"
+        "sql_scan_collapse_ratio",
+        "sql_subquery_unnest_safe",
+        "sql_dead_col_prune_ratio",
+        "sql_cloud_monthly_savings_usd"
       ],
       "wasm_url": "assets/wasm/sql_equiv_cert_wasm.wasm",
-      "wasm_bytes": 1067,
-      "wasm_sha256": "48a64c5466b6fbf067c89b03bb7c2503d1740c4864d91ec80598096cfded948c",
+      "wasm_bytes": 1423,
+      "wasm_sha256": "7b06bb1e3ccc0542582918763ce7a5d2ed37d3f62c240c3c627295054c917930",
       "x402_price_usd": 0.05,
       "ok": true,
-      "compile_ms": 359.840299994
+      "compile_ms": 353.252399996
     },
     {
       "id": "evo_barrier_wasm",
@@ -172,7 +179,7 @@
       "wasm_sha256": "f22613d3687b4425a24bb62923e155b4581731e9c99b16b5e01384fec5337f14",
       "x402_price_usd": 0.05,
       "ok": true,
-      "compile_ms": 381.459399998
+      "compile_ms": 377.489800006
     },
     {
       "id": "chem_kinetics_radar_wasm",
@@ -198,7 +205,7 @@
       "wasm_sha256": "150feb79abba15ba013d93bea61a7a6fdd0783b94eb3402298e5c17ca468d8c0",
       "x402_price_usd": 0.05,
       "ok": true,
-      "compile_ms": 359.09830001
+      "compile_ms": 375.402800009
     },
     {
       "id": "bio_metab_tme_wasm",
@@ -224,7 +231,7 @@
       "wasm_sha256": "49b15076ce884e8994d9822608735d8809becf5a6e53644148a2a8d162762607",
       "x402_price_usd": 0.05,
       "ok": true,
-      "compile_ms": 384.707400009
+      "compile_ms": 396.628199995
     },
     {
       "id": "phys_symplectic_spice_wasm",
@@ -250,7 +257,88 @@
       "wasm_sha256": "545ff319d378880e4c75314c206dbf0d7d35df4d3600adaea07910bbb64ff2df",
       "x402_price_usd": 0.05,
       "ok": true,
-      "compile_ms": 395.292400002
+      "compile_ms": 390.049400002
+    },
+    {
+      "id": "rtl_datapath_opt_wasm",
+      "pkg_name": "rtl-datapath-opt-wasm",
+      "github_repo": "physmat-lab/rtl-datapath-opt-wasm",
+      "ocean_mode": "BLUE_OCEAN_UNBORN",
+      "category": "eda-silicon",
+      "title_en": "RTL-Datapath-Opt WASM32 - CSD Mul, Wallace CSA & 7nm Multi-Vt",
+      "tagline_en": "1.6 KB silicon datapath optimizer: CSD shift-add trees (-81%..93% LUTs), Wallace/Dadda depth collapse, overflow bitwidth proofs & 7nm Multi-Vt leakage gain.",
+      "wasm_file": "rtl_datapath_opt_wasm.wasm",
+      "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
+      "pro_primary_sku": "opt_sprint_usd",
+      "pro_pitch_en": "48h custom Wish-to-Binary sprint ($1,500) or Pro offline license ($49-$199).",
+      "exports": [
+        "rtl_const_mul_csd_ops",
+        "rtl_const_mul_lut_saving_pct",
+        "rtl_csa_depth_reduction",
+        "rtl_bitwidth_overflow_safe",
+        "rtl_multivt_leakage_gain",
+        "rtl_datapath_area_power_score"
+      ],
+      "wasm_url": "assets/wasm/rtl_datapath_opt_wasm.wasm",
+      "wasm_bytes": 1686,
+      "wasm_sha256": "cd861bfb7959e1f632cc5f1f02c6466eec860ee8db7978d83abea449df5b5c07",
+      "x402_price_usd": 0.05,
+      "ok": true,
+      "compile_ms": 369.351599991
+    },
+    {
+      "id": "gpu_roofline_lut_wasm",
+      "pkg_name": "gpu-roofline-lut-wasm",
+      "github_repo": "physmat-lab/gpu-roofline-lut-wasm",
+      "ocean_mode": "RED_OCEAN_CRUSHER",
+      "category": "gpu-compute-optics",
+      "title_en": "GPU-Roofline-LUT WASM32 - Fusion Speedup, 0 KB LUT & Cloud Recovery",
+      "tagline_en": "3.1 KB roofline & 0 KB shader verifier: arithmetic intensity, fused-kernel speedup, LUT VRAM elimination, analytic GGX error (<0.004) & monthly cloud GPU recovery.",
+      "wasm_file": "gpu_roofline_lut_wasm.wasm",
+      "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
+      "pro_primary_sku": "gpu_audit_5d_usd",
+      "pro_pitch_en": "48h custom Wish-to-Binary sprint ($1,500) or Pro offline license ($49-$199).",
+      "exports": [
+        "gpu_arithmetic_intensity",
+        "gpu_roofline_perf_tflops",
+        "gpu_fusion_speedup",
+        "shader_lut_elim_vram_mb",
+        "shader_analytic_ggx_err",
+        "gpu_cloud_waste_usd_month"
+      ],
+      "wasm_url": "assets/wasm/gpu_roofline_lut_wasm.wasm",
+      "wasm_bytes": 3110,
+      "wasm_sha256": "6dfd2fc9277ea240ee9a68b3b9f18f8d8e36125d4e602015be1512cf1e52e6c4",
+      "x402_price_usd": 0.05,
+      "ok": true,
+      "compile_ms": 389.498600006
+    },
+    {
+      "id": "bioinfo_zero_alloc_wasm",
+      "pkg_name": "bioinfo-zero-alloc-wasm",
+      "github_repo": "physmat-lab/bioinfo-zero-alloc-wasm",
+      "ocean_mode": "BLUE_OCEAN_UNBORN",
+      "category": "bioinformatics-compute",
+      "title_en": "BioInfo-ZeroAlloc WASM32 - Single-Cell HVG, Moran's I & FastQC",
+      "tagline_en": "2.1 KB zero-wet-lab bioinformatics compute kernel: Scanpy-exact Log1p/HVG (<3e-14 err), Spatial Moran's I, Phred Q30 expected errors & >96% CSR memory cut.",
+      "wasm_file": "bioinfo_zero_alloc_wasm.wasm",
+      "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
+      "pro_primary_sku": "opt_sprint_usd",
+      "pro_pitch_en": "48h custom Wish-to-Binary sprint ($1,500) or Pro offline license ($49-$199).",
+      "exports": [
+        "sc_log1p_cpm",
+        "sc_hvg_dispersion_z",
+        "spatial_morans_i_4pt",
+        "fastq_phred_error_prob",
+        "fastq_expected_errors_pack",
+        "bio_csr_mem_reduction_pct"
+      ],
+      "wasm_url": "assets/wasm/bioinfo_zero_alloc_wasm.wasm",
+      "wasm_bytes": 2176,
+      "wasm_sha256": "e5e2e5478de214add3c88cb40d3cac96af40c475d376d699f961818ffc329db6",
+      "x402_price_usd": 0.05,
+      "ok": true,
+      "compile_ms": 380.720799997
     }
   ]
 }

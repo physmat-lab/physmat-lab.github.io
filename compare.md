@@ -1,4 +1,4 @@
-# Compare — 0 KB 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics vs Pseudo-IR & WASM32 vs Playwright · PhysMat Lab
+# Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics & WASM32 vs Playwright · PhysMat Lab
 > Canonical URL: https://physmatlab.com/compare.html
 > Summary: Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) & Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WASM32 vs Headless Playwright.
 ENGINEERING TEARDOWNS · MEASURED SILICON COMPARISONS
