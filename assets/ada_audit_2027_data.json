@@ -1,0 +1,267 @@
+{
+  "schema": "PHYSMAT_ADA_2027_BENCHMARK_V1",
+  "generated_at_utc": "2026-12-28T15:05:18.646Z",
+  "deadline_utc": "2027-04-26",
+  "days_remaining": 119,
+  "summary": {
+    "total_audited": 15,
+    "federal_and_standards_count": 10,
+    "public_university_count": 5,
+    "failing_under_90_count": 14,
+    "failing_pct": 93.3,
+    "critical_under_60_count": 2
+  },
+  "verapdf_remediation_proofs": [
+    {
+      "doc": "US IRS Form W-9 (6 pages)",
+      "before_rules": 10,
+      "before_checks": 446,
+      "after_rules": 0,
+      "after_checks": 0,
+      "verapdf_pass": "106/106",
+      "elapsed_sec": 21
+    },
+    {
+      "doc": "US SEC Form 10-K (19 pages)",
+      "before_rules": 7,
+      "before_checks": 227,
+      "after_rules": 0,
+      "after_checks": 0,
+      "verapdf_pass": "106/106",
+      "elapsed_sec": 22.8
+    }
+  ],
+  "results": [
+    {
+      "org": "NIST (AI RMF 1.0)",
+      "doc": "NIST.AI.100-1.pdf",
+      "sector": "Federal (.gov)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "bytes": 1946127,
+      "pages": 48,
+      "score": 32,
+      "grade": "CRITICAL",
+      "fails": [
+        "NO_STRUCT_TREE",
+        "NO_MARK_INFO",
+        "NO_PDFUA_XMP",
+        "IMAGES_NO_ALT"
+      ],
+      "est_manual_usd": 240
+    },
+    {
+      "org": "US DOJ (ADA Small Business Guide)",
+      "doc": "smbusgd.pdf",
+      "sector": "Federal (.gov)",
+      "url": "https://archive.ada.gov/smbusgd.pdf",
+      "bytes": 1011416,
+      "pages": 20,
+      "score": 45,
+      "grade": "CRITICAL",
+      "fails": [
+        "NO_MARK_INFO",
+        "NO_LANG",
+        "NO_DOC_TITLE_FLAG",
+        "NO_PDFUA_XMP",
+        "IMAGES_NO_ALT"
+      ],
+      "est_manual_usd": 100
+    },
+    {
+      "org": "US IRS (Form W-4)",
+      "doc": "fw4.pdf",
+      "sector": "Federal (.gov)",
+      "url": "https://www.irs.gov/pub/irs-pdf/fw4.pdf",
+      "bytes": 230832,
+      "pages": 1,
+      "score": 70,
+      "grade": "HIGH_RISK",
+      "fails": [
+        "NO_LANG",
+        "NO_DOC_TITLE_FLAG",
+        "IMAGES_NO_ALT"
+      ],
+      "est_manual_usd": 5
+    },
+    {
+      "org": "US IRS (Form 1040)",
+      "doc": "f1040.pdf",
+      "sector": "Federal (.gov)",
+      "url": "https://www.irs.gov/pub/irs-pdf/f1040.pdf",
+      "bytes": 279773,
+      "pages": 1,
+      "score": 70,
+      "grade": "HIGH_RISK",
+      "fails": [
+        "NO_LANG",
+        "NO_DOC_TITLE_FLAG",
+        "IMAGES_NO_ALT"
+      ],
+      "est_manual_usd": 5
+    },
+    {
+      "org": "University of Florida",
+      "doc": "Summer2026DTE.pdf",
+      "sector": "Public University (.edu)",
+      "url": "https://registrar.ufl.edu/assets/pdfs/Summer2026DTE.pdf",
+      "bytes": 95495,
+      "pages": 4,
+      "score": 72,
+      "grade": "HIGH_RISK",
+      "fails": [
+        "NO_DOC_TITLE_FLAG",
+        "NO_PDFUA_XMP",
+        "IMAGES_NO_ALT"
+      ],
+      "est_manual_usd": 20
+    },
+    {
+      "org": "US IRS (Form W-9)",
+      "doc": "fw9.pdf",
+      "sector": "Federal (.gov)",
+      "url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
+      "bytes": 140815,
+      "pages": 6,
+      "score": 78,
+      "grade": "HIGH_RISK",
+      "fails": [
+        "NO_LANG",
+        "NO_DOC_TITLE_FLAG"
+      ],
+      "est_manual_usd": 30
+    },
+    {
+      "org": "W3C (WCAG 2.1 PDF Table Example)",
+      "doc": "table.pdf",
+      "sector": "Standards (.org)",
+      "url": "https://www.w3.org/WAI/WCAG21/working-examples/pdf-table/table.pdf",
+      "bytes": 66887,
+      "pages": 2,
+      "score": 80,
+      "grade": "HIGH_RISK",
+      "fails": [
+        "NO_DOC_TITLE_FLAG",
+        "NO_PDFUA_XMP"
+      ],
+      "est_manual_usd": 10
+    },
+    {
+      "org": "Georgia Tech",
+      "doc": "Request for a Change in Out-of-country.pdf",
+      "sector": "Public University (.edu)",
+      "url": "https://registrar.gatech.edu/public/files/Request%20for%20a%20Change%20in%20Out-of-country.pdf",
+      "bytes": 125644,
+      "pages": 2,
+      "score": 80,
+      "grade": "HIGH_RISK",
+      "fails": [
+        "NO_DOC_TITLE_FLAG",
+        "NO_PDFUA_XMP"
+      ],
+      "est_manual_usd": 10
+    },
+    {
+      "org": "UIUC (Illinois)",
+      "doc": "Auditors-Permit-7.21.26-1.pdf",
+      "sector": "Public University (.edu)",
+      "url": "https://registrar.illinois.edu/wp-content/uploads/2026/07/Auditors-Permit-7.21.26-1.pdf",
+      "bytes": 158021,
+      "pages": 1,
+      "score": 80,
+      "grade": "HIGH_RISK",
+      "fails": [
+        "NO_DOC_TITLE_FLAG",
+        "NO_PDFUA_XMP"
+      ],
+      "est_manual_usd": 5
+    },
+    {
+      "org": "University of Maryland",
+      "doc": "2026-2027 Notary Verification of Identity Form.d",
+      "sector": "Public University (.edu)",
+      "url": "https://financialaid.umd.edu/sites/default/files/2026-11/2026-2027%20Notary%20Verification%20of%20Identity%20Form.docx.pdf",
+      "bytes": 122637,
+      "pages": 1,
+      "score": 82,
+      "grade": "HIGH_RISK",
+      "fails": [
+        "NO_PDFUA_XMP",
+        "IMAGES_NO_ALT"
+      ],
+      "est_manual_usd": 5
+    },
+    {
+      "org": "US SEC (Form 8-K)",
+      "doc": "form8-k.pdf",
+      "sector": "Federal (.gov)",
+      "url": "https://www.sec.gov/about/forms/form8-k.pdf",
+      "bytes": 1075450,
+      "pages": 63,
+      "score": 85,
+      "grade": "HIGH_RISK",
+      "fails": [
+        "NO_PDFUA_XMP",
+        "LEGACY_CIDSET"
+      ],
+      "est_manual_usd": 315
+    },
+    {
+      "org": "US SEC (Form S-1)",
+      "doc": "forms-1.pdf",
+      "sector": "Federal (.gov)",
+      "url": "https://www.sec.gov/about/forms/forms-1.pdf",
+      "bytes": 348133,
+      "pages": 26,
+      "score": 85,
+      "grade": "HIGH_RISK",
+      "fails": [
+        "NO_PDFUA_XMP",
+        "LEGACY_CIDSET"
+      ],
+      "est_manual_usd": 130
+    },
+    {
+      "org": "US SEC (Form 10-K)",
+      "doc": "form10-k.pdf",
+      "sector": "Federal (.gov)",
+      "url": "https://www.sec.gov/about/forms/form10-k.pdf",
+      "bytes": 549322,
+      "pages": 21,
+      "score": 85,
+      "grade": "HIGH_RISK",
+      "fails": [
+        "NO_PDFUA_XMP",
+        "LEGACY_CIDSET"
+      ],
+      "est_manual_usd": 105
+    },
+    {
+      "org": "UC Berkeley",
+      "doc": "I.Removal.Pet_.pdf",
+      "sector": "Public University (.edu)",
+      "url": "https://registrar.berkeley.edu/wp-content/uploads/I.Removal.Pet_.pdf",
+      "bytes": 111073,
+      "pages": 2,
+      "score": 85,
+      "grade": "HIGH_RISK",
+      "fails": [
+        "NO_MARK_INFO"
+      ],
+      "est_manual_usd": 10
+    },
+    {
+      "org": "USCIS (Form I-9)",
+      "doc": "i-9.pdf",
+      "sector": "Federal (.gov)",
+      "url": "https://www.uscis.gov/sites/default/files/document/forms/i-9.pdf",
+      "bytes": 524095,
+      "pages": 1,
+      "score": 92,
+      "grade": "PASS_LIKELY",
+      "fails": [
+        "IMAGES_NO_ALT"
+      ],
+      "est_manual_usd": 5
+    }
+  ]
+}

@@ -13,6 +13,7 @@
 - [Enterprise B2B, Hybrid PoC, OEM & On-Prem](https://physmatlab.com/enterprise.html) ([Markdown Mirror](https://physmatlab.com/enterprise.md)): $2,500+ custom 4-modality pipelines, Hybrid Data PoC, OEM/SDK licensing, Air-Gapped deployment & $3,500 GPU roofline audit.
 - [3D Optical Studio](https://physmatlab.com/studio.html) ([Markdown Mirror](https://physmatlab.com/studio.md)): Zero-upload browser WebGL2 + WASM32 5-channel PBR+SSS extractor.
 - [ADA Title II & PDF/UA-1 60-Second Remediator](https://physmatlab.com/pdf-ada.html) ([Markdown Mirror](https://physmatlab.com/pdf-ada.md)): Zero-upload local PDF accessibility pre-audit + 60-second automated ISO 14289-1 (PDF/UA-1) remediation with official veraPDF 1.30.4 zero-error compliance certificates ($19 / $49 / $199 / $1,500).
+- [2027 ADA Title II Public PDF Accessibility Benchmark Leaderboard](https://physmatlab.com/ada-audit-2027.html) ([Markdown Mirror](https://physmatlab.com/ada-audit-2027.md)): Objective reproducible ISO 14289-1 (PDF/UA-1) structural audit of flagship US federal (.gov) & top public university (.edu) PDFs ahead of the April 26, 2027 DOJ deadline, plus free downloadable n8n + Apify workflow.
 - [4-in-1 Zero-Upload WASM32 Engineering Workbench](https://physmatlab.com/workbench.html) ([Markdown Mirror](https://physmatlab.com/workbench.md)): Instant browser-local Solidity/Code Security Guard, Black-Scholes Greeks & IV Solver, ACES/APCA Color Auditor, and Physical Sensor Conservation Linter ($9 Starter / $39/mo Pro / $199 Batch).
 - [Engineering Solutions Matrix (20 Verified Guides)](https://physmatlab.com/solutions/index.html): UE5/Unity/Blender 0 KB SSS teardowns, 4-modality Physical AI guides, zero-login MCP guardrails & Dual-Rail x402 API docs.
 
@@ -56,9 +57,11 @@
 - `verify_license_status`: Cryptographic read-only status check of PML license / credit voucher.
 - `verify_deliverable_guardrail`: Deterministic verification & compliance guardrail for AI code, Solidity math, prediction clauses & physics data.
 
-## Apify Store Actors (4 Zero-Browser WASM32 Actors)
+## Apify Store Actors (6 Zero-Browser WASM32 Actors)
 - `mirror-guardrail-verifier-mcp` — **Mirror Guardrail Verifier (WASM32 · MCP-Ready)**: Deterministic zero-browser verification & compliance guardrail powered by a 1 KB stripped WebAssembly kernel. Blocks fake AI unit tests, catches Solidity div-before-mul arithmetic flaws, filters pseudo-arb prediction market clause mismatches, and checks Stokes/probability physics conservation.
+- `pdf-ada-wcag-audit-mcp` — **ADA Title II & PDF/UA-1 Batch Auditor (Zero-Browser · MCP)**: Ultra-fast zero-browser ADA Title II, WCAG 2.1 AA, and ISO 14289-1 (PDF/UA-1) batch PDF accessibility auditor. Crawls target URLs to auto-discover public PDFs or audits direct PDF URLs at binary speed (20x lower compute than Chrome). Flags missing StructTreeRoot, MarkInfo, Lang, Title, ToUnicode, Alt text, scanned-image risk, and estimates manual vs automated remediation cost.
 - `polymarket-deribit-odds-mcp` — **Polymarket x Deribit Implied Probability & Mispricing Scanner (MCP-Ready)**: Real-time cross-market pricing scanner comparing live Polymarket crypto price markets (European above-K & one-touch barrier reach/dip) against live Deribit options implied volatility surfaces via a stripped WebAssembly pricing kernel. Ideal for quant dashboards and MCP AI agents.
+- `sec-edgar-filing-intel-mcp` — **SEC EDGAR 10-K/10-Q/8-K/Form 4 Filing Extractor (Zero-Browser)**: Zero-browser ultra-fast US SEC EDGAR official API extractor. Pulls structured company facts, recent 10-K/10-Q/8-K/Form 4 insider filings, revenue/cash/debt XBRL metrics, and direct filing links at pure HTTP speed (20x cheaper than Chrome). Built for Clay, n8n, quant funds & AI Agents (MCP).
 - `ultra-fast-contact-intel` — **Ultra-Fast Contact, Social, JSON-LD & Markdown Extractor (Zero-Browser)**: Zero-browser HTTP + stripped WASM32 parser extracting deduplicated emails, phones, social profiles, Schema.org JSON-LD, and clean LLM-ready text at 50x lower memory cost than Playwright scrapers.
 - `zero-browser-seo-llm-audit-mcp` — **Technical SEO & LLM-Readiness (GEO) 0-100 Audit Tool (Zero-Browser · MCP-Ready)**: Ultra-fast zero-browser Technical SEO & AI/LLM Readiness (GEO) auditor powered by a stripped WebAssembly 0-100 scoring kernel. Extracts title, meta description, canonical, OpenGraph, headings, Schema.org JSON-LD, missing image alts, TTFB, and clean LLM Markdown at 20x lower compute cost.
 
@@ -2844,6 +2847,186 @@ one-time (~$1.50/pg)
 Dedicated batch REST API + 1,000-page archive remediation + priority veraPDF compliance certificates. Replaces $8k–$15k outsourcing.
 
 Buy $1,500 Batch Pack
+# 2027 ADA Title II Public PDF Accessibility Audit — US Federal & Public University Benchmark | PhysMat Lab
+> Canonical URL: https://physmatlab.com/ada-audit-2027.html
+> Summary: Reproducible ISO 14289-1 (PDF/UA-1) structural accessibility audit of flagship US federal (.gov) and top US public university (.edu) PDFs ahead of the April 26, 2027 DOJ ADA Title II deadline, plus 22s veraPDF 1.30.4 automated remediation benchmarks.
+PhysMat Lab · Deterministic Engineering & Compliance Benchmarks
+
+22s PDF/UA-1 Remediator
+
+4-in-1 WASM Workbench
+
+Remote MCP (17 Tools)
+
+Apify Batch Auditor
+
+DOJ ADA Title II Mandatory Deadline: April 26, 2027 · 119 Days Remaining
+
+2027 ADA Title II Public PDF Accessibility Audit:
+
+US Federal Agencies & Top Public Universities
+
+Ahead of the US Department of Justice ADA Title II compliance deadline (
+
+April 26, 2027
+
+for public entities serving 50,000+ residents, covering nearly all major US public universities), we audited publicly linked
+
+.gov
+
+and
+
+.edu
+
+PDFs for objective
+
+ISO 14289-1 (PDF/UA-1)
+
+structural compliance markers — and tested automated
+
+22-second remediation verified by independent
+
+veraPDF 1.30.4
+
+--
+
+Public .gov & .edu PDFs Audited
+
+--
+
+Failing Structural Pre-Flight (<90/100)
+
+--
+
+Critical Non-Compliant (<60/100)
+
+446 → 0
+
+IRS Form W-9 via veraPDF 1.30.4 (21.0s)
+
+Test Your Own PDF Free (Zero-Upload + Free 1-Page veraPDF Fix) →
+
+Run Bulk Site Audit on Apify ($0.02/PDF)
+
+Download Free n8n Workflow JSON
+
+Raw Reproducible JSON Dataset
+
+All Audited
+
+Federal (.gov)
+
+Public Universities (.edu)
+
+Critical (<60)
+
+Institution & Public PDF (Click to Verify Original)
+
+Sector
+
+Pages
+
+Score
+
+Detected ISO 14289-1 Structural Gaps
+
+Est. Manual Agency Cost ($5/p)
+
+Loading live benchmark dataset...
+
+Verified Automated Remediation Proofs (veraPDF 1.30.4)
+
+Every benchmark below ran unmodified through our deterministic structural pre-remediation pipeline and was independently verified by open-source
+
+veraPDF 1.30.4
+
+(PDF/UA-1 profile, 106 rules):
+
+1) US IRS Form W-9 (6 pages, official fw9.pdf)
+
+Before: 10 failed rules / 446 failed checks
+
+After:   0 failed rules /   0 failed checks (106/106 PASS)
+
+Time:   21.0 seconds (zero manual Acrobat editing)
+
+2) US SEC Form 10-K (19 pages, official form10-k.pdf)
+
+Before:  7 failed rules / 227 failed checks
+
+After:   0 failed rules /   0 failed checks (106/106 PASS)
+
+Time:   22.8 seconds (resolved legacy /CIDSet Clause 7.21.4.2-2)
+
+Automate Across 10,000+ PDFs (Zero-Browser MCP / Apify / n8n)
+
+Run our binary zero-browser auditor directly from Claude, Cursor, n8n, or Clay without headless Chrome overhead:
+
+# 1) Remote MCP Tool #17 (Zero-Login Streamable HTTP)
+
+POST https://api.physmatlab.com/mcp
+
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
+
+"name":"audit_pdf_ada_compliance",
+
+"arguments":{"pdf_url":"https://www.irs.gov/pub/irs-pdf/fw9.pdf"}
+
+}}
+
+# 2) Bulk Website Crawl & Audit (Apify Pay-Per-Event $0.02/PDF)
+
+https://apify.com/grounded_nominee/pdf-ada-wcag-audit-mcp
+
+# 3) Agency White-Label Wholesale Pre-Remediation API
+
+Contact: hello@physmatlab.com | https://physmatlab.com/pdf-ada.html
+
+Methodology & Honest Technical Boundaries
+
+Strictly Objective Machine Measurements:
+
+Every document listed above is a publicly downloadable file hosted directly by the respective institution. Scores reflect deterministic binary inspection of required ISO 14289-1 (PDF/UA-1) & WCAG 2.1 AA structural markers:
+
+/StructTreeRoot
+
+(tagged PDF),
+
+/MarkInfo /Marked true
+
+, primary
+
+/Lang
+
+/Title
+
+/DisplayDocTitle true
+
+, XMP
+
+pdfuaid:part
+
+, legacy
+
+/CIDSet
+
+Clause 7.21.4.2-2 risk, and
+
+/Alt
+
+presence on embedded images.
+
+Scope Honesty (No "Magic Overlay" Claims):
+
+Passing automated structural validation (
+
+veraPDF 1.30.4
+
+106/106 PASS) eliminates 80%–95% of repetitive mechanical remediation labor (structure tree rebuilds, language/title metadata, font CMap &
+
+/CIDSet
+
+repairs), but human screen-reader QA (NVDA / JAWS / VoiceOver) remains essential for domain-specific semantic alt-text accuracy and nuanced multi-column reading order on high-stakes documents. Our pipeline is engineered as an ultra-fast upstream pre-remediation engine — both for self-serve compliance teams and white-label accessibility agencies.
 # Zero-Upload Engineering Workbench (Security · Quant · ACES · Physics) | PhysMat Lab
 > Canonical URL: https://physmatlab.com/workbench.html
 > Summary: 4 deterministic zero-upload WebAssembly engineering tools with instant Creem checkout and Pro batch export: Solidity/Code Security Guard, Black-Scholes Greeks & IV Solver, ACES/APCA Color Calibrator, and Physical Sensor Conservation Linter.

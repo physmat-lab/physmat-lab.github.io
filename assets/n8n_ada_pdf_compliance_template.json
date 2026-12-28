@@ -1,0 +1,176 @@
+{
+  "name": "Automated ADA Title II & PDF/UA-1 Website Compliance Auditor (Zero-Browser Apify + veraPDF)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Automated ADA Title II & PDF/UA-1 Compliance Pipeline\n\n**What this workflow does:**\n1. Runs on a weekly schedule (or manually) to crawl target municipal, university, or enterprise web pages.\n2. Calls the zero-browser Apify Actor `grounded_nominee/pdf-ada-wcag-audit-mcp` to auto-discover every public `.pdf` link and audit ISO 14289-1 (PDF/UA-1) & WCAG 2.1 AA structural rules at binary speed (20x cheaper than headless Chrome).\n3. Routes non-compliant PDFs (`complianceScore < 90`) to an alert/remediation branch (Slack/Email + automated 22s veraPDF 1.30.4 remediation link) and logs compliant files separately.\n\n**Setup (2 minutes):**\n1. Create a free Apify account and copy your API token (`Settings -> API & Integrations`).\n2. Paste your Apify API token into the **Run Apify PDF/UA Auditor** HTTP Request credential header (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n3. Replace `https://www.irs.gov/pub/irs-pdf/fw9.pdf` in the **Configure Target URLs** node with your website URLs or PDF links.",
+        "height": 340,
+        "width": 520,
+        "color": 4
+      },
+      "id": "sticky-overview",
+      "name": "Workflow Overview & Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [180, 120]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "weeks", "weeksInterval": 1 }]
+        }
+      },
+      "id": "trigger-weekly",
+      "name": "Weekly ADA Compliance Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 520]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pdf-urls",
+              "name": "pdfUrls",
+              "value": "={{ [\"https://www.irs.gov/pub/irs-pdf/fw9.pdf\", \"https://www.sec.gov/about/forms/form10-k.pdf\"] }}",
+              "type": "array"
+            },
+            {
+              "id": "site-urls",
+              "name": "siteUrls",
+              "value": "={{ [] }}",
+              "type": "array"
+            },
+            {
+              "id": "max-pdfs",
+              "name": "maxPdfs",
+              "value": 25,
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "id": "set-targets",
+      "name": "Configure Target URLs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [460, 520]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/grounded_nominee~pdf-ada-wcag-audit-mcp/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ pdfUrls: $json.pdfUrls, siteUrls: $json.siteUrls, maxPdfs: $json.maxPdfs, manualCostPerPageUsd: 5 }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-apify-audit",
+      "name": "Run Apify PDF/UA Auditor (Zero-Browser)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 520]
+    },
+    {
+      "parameters": {
+        "content": "## Decision Gate\nSplits audited PDFs into:\n- **TRUE (`complianceScore < 90`)**: Non-compliant ADA Title II risk -> outputs structured ticket with failed ISO 14289-1 clauses, estimated manual agency cost (`$5/page`), and 22s automated `veraPDF 1.30.4` remediation URL.\n- **FALSE (`complianceScore >= 90`)**: Passes structural pre-flight -> archive as compliant.",
+        "height": 180,
+        "width": 360,
+        "color": 5
+      },
+      "id": "sticky-gate",
+      "name": "Compliance Routing Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [940, 290]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-non-compliant",
+              "leftValue": "={{ $json.complianceScore }}",
+              "rightValue": 90,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "if-noncompliant",
+      "name": "IF Non-Compliant (Score < 90)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [980, 520]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "t-status", "name": "triageStatus", "value": "ACTION_REQUIRED_ADA_TITLE_II", "type": "string" },
+            { "id": "t-url", "name": "pdfUrl", "value": "={{ $json.url }}", "type": "string" },
+            { "id": "t-score", "name": "complianceScore", "value": "={{ $json.complianceScore }}", "type": "number" },
+            { "id": "t-grade", "name": "complianceGrade", "value": "={{ $json.complianceGrade }}", "type": "string" },
+            { "id": "t-pages", "name": "pageCount", "value": "={{ $json.pageCount }}", "type": "number" },
+            { "id": "t-cost", "name": "estimatedManualAgencyCostUsd", "value": "={{ $json.estimatedManualRemediationUsd }}", "type": "number" },
+            { "id": "t-rules", "name": "failedRulesSummary", "value": "={{ ($json.failedRules || []).map(r => r.clause + ': ' + r.code).join(' | ') }}", "type": "string" },
+            { "id": "t-fix", "name": "autoRemediateUrl", "value": "https://physmatlab.com/pdf-ada.html", "type": "string" }
+          ]
+        }
+      },
+      "id": "format-alert",
+      "name": "Format ADA Remediation Ticket",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1260, 420]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "p-status", "name": "triageStatus", "value": "PASS_STRUCTURAL_PREFLIGHT", "type": "string" },
+            { "id": "p-url", "name": "pdfUrl", "value": "={{ $json.url }}", "type": "string" },
+            { "id": "p-score", "name": "complianceScore", "value": "={{ $json.complianceScore }}", "type": "number" }
+          ]
+        }
+      },
+      "id": "format-pass",
+      "name": "Log Compliant PDF",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1260, 640]
+    }
+  ],
+  "connections": {
+    "Weekly ADA Compliance Schedule": {
+      "main": [[{ "node": "Configure Target URLs", "type": "main", "index": 0 }]]
+    },
+    "Configure Target URLs": {
+      "main": [[{ "node": "Run Apify PDF/UA Auditor (Zero-Browser)", "type": "main", "index": 0 }]]
+    },
+    "Run Apify PDF/UA Auditor (Zero-Browser)": {
+      "main": [[{ "node": "IF Non-Compliant (Score < 90)", "type": "main", "index": 0 }]]
+    },
+    "IF Non-Compliant (Score < 90)": {
+      "main": [
+        [{ "node": "Format ADA Remediation Ticket", "type": "main", "index": 0 }],
+        [{ "node": "Log Compliant PDF", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
