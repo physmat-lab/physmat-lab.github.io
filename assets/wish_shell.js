@@ -28,6 +28,7 @@
     { href: "ada-audit-2027.html", zh: "2027 ADA 合规榜", en: "2027 ADA Audit Board", dZh: "15 份 .gov/.edu 官方 PDF 合规天梯", dEn: "15 US .gov/.edu PDF/UA benchmark" },
     { href: "mcp.html", zh: "17 路 MCP 工具中心", en: "17-Tool MCP Hub", dZh: "远程 AI 编程护栏与报错压缩", dEn: "Zero-login Streamable HTTP MCP" },
     { href: "tools.html", zh: "12 核 WASM 实验室", en: "12-Kernel WASM Labs", dZh: "零导入开源 WebAssembly 算法核", dEn: "MIT zero-import WASM32 kernels" },
+    { href: "paper-audit.html", zh: "科研防桌拒体检 (免费)", en: "Paper Desk-Reject Lab", dZh: "3 秒零上传查 Type 3 / 双盲露名", dEn: "Free 3s local Type 3 & blind PDF audit" },
     { href: "solutions/index.html", zh: "20 篇工程方案矩阵", en: "20 Solutions Matrix", dZh: "跨引擎实测拆解与接入代码指南", dEn: "Verified cross-engine teardowns" },
     { href: "docs.html", zh: "OpenAPI 3.1 文档", en: "OpenAPI 3.1 Docs", dZh: "交互式接口调试与 x402 规范", dEn: "Interactive API & x402 specs" }
   ];
@@ -496,6 +497,166 @@
     mountCrmDesk();
     mountCmdK();
     mountProofReels();
+    mountEngineShareFlywheel();
+  }
+
+  function mountEngineShareFlywheel() {
+    var pid = (document.body && document.body.getAttribute("data-page")) || "";
+    var targetPages = {
+      index: {
+        badge: "FULL-ENGINE COMPARE · SHARE 1X STARTER",
+        beforeEn: "Legacy black-box tools: Type 3 desk-rejects, +64MB SSSS RT, 5-day $10/p ADA",
+        beforeZh: "传统黑盒：论文 Type 3 桌拒、+64MB 渲染缓冲、5 天 $10/页 PDF 修复",
+        afterEn: "PhysMat verified: 99.39/100 18-Venue Paper · 55.9 FPS 0KB SSS · 60s veraPDF · -55% 7nm Leak",
+        afterZh: "PhysMat 实测：18 顶刊 99.39 分 · 4K 55.9 FPS 零查表 · 60 秒 veraPDF · 7nm 降漏电 55%",
+        shareEn: "Checked PhysMat Lab's zero-upload deterministic tools (Paper Type 3 X-Ray, 3KB PDF/UA, 0KB 4D SSS & 7nm ECO). Free browser proof:",
+        shareZh: "推荐一个纯浏览器零上传的硬核确定性工具台（3秒查论文 Type 3 防桌拒、60秒 PDF/UA 合规、0KB 4D 渲染与 7nm 降漏电）：",
+        kitName: "PhysMat_4Pillar_Compare_Starter.txt",
+        kitBody: "PhysMat Lab — Curated 4-Pillar Engineering Checklist\n1. Top-Venue Paper: pdffonts (0 Type3) + pdfinfo (blind Author empty) + Crameri 8.0 batlow/lipari\n2. ADA PDF/UA-1: ISO 14289-1 StructTreeRoot + Lang + veraPDF 1.30.4 zero-error gate\n3. 4D Optics SSS: IEC 61966 dielectric linear albedo [0.013, 0.85], 0 KB LUT base-pass\n4. Silicon ECO: OpenSTA SPEF+VCD + formal UNSAT equivalence signoff\nUpgrade full kits & 24h slots -> https://physmatlab.com/pricing.html\n",
+        proSku: "playbook_usd",
+        proZh: "升级完整工具包 (¥99 / $29)",
+        proEn: "Upgrade Full Kit ($29 / ¥99)"
+      },
+      exactsynth: {
+        badge: "SILICON ECO · SHARE 1X CHECKLIST",
+        beforeEn: "Static leakage bloat & risky reroute timing closure",
+        beforeZh: "静态漏电居高不下 & 重布线违背时序风险",
+        afterEn: "-55.02% comb. leakage in 4.88ms · 0 DRC · 0.59s SAT UNSAT",
+        afterZh: "7nm 组合漏电直降 -55.02% · 4.88ms · 0 DRC · 0.59s UNSAT 等价证明",
+        shareEn: "Air-gapped Multi-Vt ECO cut 7nm ASAP7 leakage by 55.02% in 4.88ms with 0 DRC & formal UNSAT proof:",
+        shareZh: "离线 Multi-Vt ECO 实测 4.88ms 压降 7nm 漏电 55.02%，0 DRC 且过形式化 UNSAT 证明：",
+        kitName: "ExactSynth_Signoff_Checklist.txt",
+        kitBody: "ExactSynth Air-Gapped Silicon Signoff Checklist (Curated)\n- OpenSTA SPEF + VCD baseline power & hold slack margin check\n- Zero-reroute Multi-Vt swap constraint (0 DRC delta)\n- Formal SAT UNSAT equivalence gate before tapeout\nLock 24h refundable engineering slot ($199) -> https://physmatlab.com/exactsynth.html\n",
+        proSku: "slot_deposit_199_usd",
+        proZh: "锁定 24h 可退工程槽 (¥999 / $199)",
+        proEn: "Lock 24h Refundable Slot ($199)"
+      },
+      "pdf-ada": {
+        badge: "ADA PDF/UA · SHARE 1X CHECKLIST",
+        beforeEn: "5 business days · $10/page manual agency · 1.5 GB browser",
+        beforeZh: "人工外包 5 天 / $10 每页 · 1.5 GB 沉重无头浏览器",
+        afterEn: "3.4 KB WASM local audit · 60s auto fix · 446->0 veraPDF errors",
+        afterZh: "3.4 KB WASM 零上传体检 · 60 秒自动修完 · IRS 446 错归 0（过 veraPDF）",
+        shareEn: "Zero-upload 3.4 KB WASM kernel audits ADA Title II / PDF/UA-1 locally in 2s and fixes 446 IRS W-9 errors to 0:",
+        shareZh: "3.4 KB 零上传浏览器核 2 秒测 PDF/UA-1 无障碍合规，把 446 处联邦文件错一键归零：",
+        kitName: "PDF_UA_2027_Curated_Checklist.txt",
+        kitBody: "ADA Title II & ISO 14289-1 (PDF/UA-1) Curated 6-Point Checklist\n1. /MarkInfo << /Marked true >> & /StructTreeRoot present\n2. /Lang (en-US) declared at catalog root\n3. /DisplayDocTitle true & non-empty XMP dc:title\n4. Zero Type 3 bitmap fonts (embed Type 1 / TrueType)\n5. Figure /Alt attributes & Table /TH scope\n6. Final pass on official veraPDF 1.30.4 profile\nFull batch remediation -> https://physmatlab.com/pdf-ada.html\n",
+        proSku: "ratchet_starter_9_usd",
+        proZh: "解锁 Pro 批量调用 (¥49 / $9)",
+        proEn: "Unlock Pro Batch ($9 / ¥49)"
+      },
+      studio: {
+        badge: "0 KB 4D SSS · SHARE 1X PRESET CARD",
+        beforeEn: "+64 MB 4K SSSS render target · 1.73ms blur · thin silhouette halo",
+        beforeZh: "+64 MB 4K 辅助缓冲 · 1.73ms 模糊延迟 · 耳朵/手指轮廓串色",
+        afterEn: "0 KB LUT base pass · 55.9 FPS @ 4K · 9.39x PBRT-v4 parity",
+        afterZh: "0 KB 查表基础通道直算 · 4K 55.9 FPS · 9.39x PBRT-v4 收敛效率",
+        shareEn: "Zero-LUT 4D subsurface scattering runs at 55.9 FPS @ 4K with 0.00ms blur overhead and 9.39x PBRT-v4 efficiency:",
+        shareZh: "0 KB 查表 4D 次表面散射实测 4K 55.9 FPS、0.00ms 模糊耗时，彻底告别轮廓光晕串色：",
+        kitName: "PhysMat_4D_SSS_Optical_Starter.txt",
+        kitBody: "PhysMat 4D Analytic SSS — Curated Optical Conservation Quick-Card\n- Dielectric linear albedo safe band: [0.013, 0.85] (IEC 61966)\n- Avoid >240 sRGB albedo clipping under Lumen/Path Tracer\n- Base-pass evaluation eliminates +64 MB 4K SSSS RT & silhouette bleed\n$19 20x 4K Export Pack / $199 5-Engine Studio Pack -> https://physmatlab.com/pricing.html\n",
+        proSku: "render_pack_usd",
+        proZh: "一键购 4K 材质体验包 (¥99 / $19)",
+        proEn: "Get 4K Starter Pack ($19 / ¥99)"
+      },
+      calibrator: {
+        badge: "PBR PHYSICS · SHARE 1X ALBEDO CARD",
+        beforeEn: "Unchecked >240 sRGB albedo breaks Lumen & multi-bounce GI",
+        beforeZh: "贴图反照率 >240 过曝导致 Lumen 泛白与金属漏电",
+        afterEn: "Instant browser IEC 61966 audit · 0 bytes uploaded",
+        afterZh: "浏览器本地秒检物理反照率 · 敏感资产 0 字节上传",
+        shareEn: "Free zero-upload browser PBR albedo & energy conservation checker for UE5 / Unity / Blender artists:",
+        shareZh: "分享一个 UE5/Unity/Blender 纯本地零上传 PBR 贴图物理反照率体检器，3 秒查过曝漏电：",
+        kitName: "PBR_IEC61966_Albedo_Card.txt",
+        kitBody: "IEC 61966 Physically Safe PBR Albedo Reference Card\n- Charcoal / Dark Rubber: sRGB 30-55\n- Skin / Wood / Brick: sRGB 90-195\n- Fresh Snow / White Plaster Max: sRGB 235-242 (never 255)\nUpgrade to 4K 5-Channel PBR+SSS Pack ($19) -> https://physmatlab.com/studio.html\n",
+        proSku: "render_pack_usd",
+        proZh: "升级 4K 五通道导出包 (¥99 / $19)",
+        proEn: "Upgrade 4K Export Pack ($19)"
+      },
+      workbench: {
+        badge: "WASM WORKBENCH · SHARE 1X KIT",
+        beforeEn: "Bloated Python/Docker stacks & hallucinated AI tests",
+        beforeZh: "沉重后端容器 & AI 编程悄悄削弱断言假测试",
+        afterEn: "12 stripped <16 KB WASM32 kernels · <2ms local deterministic proof",
+        afterZh: "12 颗 <16 KB 零导入 WASM32 真核 · <2ms 本地确定性验真",
+        shareEn: "12 zero-import stripped WASM32 verification kernels running <2ms locally in browser (SQL, Solidity, Physics, PDF/UA):",
+        shareZh: "12 颗极简 <16 KB 零导入浏览器 WASM 真核（SQL/Solidity/物理/PDF），零上传秒跑：",
+        kitName: "WASM32_Deterministic_Starter.txt",
+        kitBody: "PhysMat Lab — Curated Deterministic Verification Starter\n- Zero-import WASM32 kernels (<16 KB) run locally with 0 data upload\n- AST ratchet blocks silent assertion weakening in AI coding agents\nUnlock 200 Pro MCP Batch Calls ($9 / ¥49) -> https://physmatlab.com/mcp.html\n",
+        proSku: "ratchet_starter_9_usd",
+        proZh: "购 200 次 Pro 体验包 (¥49 / $9)",
+        proEn: "Get 200 Pro Calls ($9 / ¥49)"
+      },
+      benchmarks: {
+        badge: "VERIFIED BENCHMARKS · SHARE 1X",
+        beforeEn: "Unverified marketing claims with zero third-party logs",
+        beforeZh: "行业满屏无第三方复现日志的虚标宣传",
+        afterEn: "100% OpenSTA / Kepler-Formal / veraPDF / PBRT-v4 / pdffonts audited",
+        afterZh: "全部数据由 OpenSTA / Kepler-Formal / veraPDF / PBRT-v4 / pdffonts 实测复现",
+        shareEn: "Real third-party verified benchmarks across 7nm ECO (-55% leak), 0KB 4D SSS (55.9 FPS @ 4K) & Zero-Eye 18-venue papers:",
+        shareZh: "一份全由第三方工具验收的硬核实测榜：7nm 降漏电 55%、4K 55.9 FPS 渲染、18 顶刊防桌拒电路：",
+        kitName: "PhysMat_Verified_Benchmarks_Summary.txt",
+        kitBody: "PhysMat Lab — Verified Cross-Domain Benchmark Summary\n- Zero-Eye Paper Circuit: 18 venues, 0 Type 3, 0 chktex, Nature 99.39/100\n- ExactSynth 7nm ECO: -55.02% comb leakage, 4.88ms, 0 DRC, UNSAT\n- 4D Analytic SSS: 0 KB LUT, 55.9 FPS @ 4K, 9.39x PBRT-v4\n- PDF/UA-1 Kernel: 3.4 KB WASM, 446->0 IRS W-9 errors, 106/106 veraPDF\nExplore full packs -> https://physmatlab.com/pricing.html\n",
+        proSku: "playbook_usd",
+        proZh: "解锁完整离线工程包 (¥99 / $29)",
+        proEn: "Get Offline Pro Bundle ($29)"
+      },
+      compare: {
+        badge: "HEAD-TO-HEAD · SHARE 1X STARTER",
+        beforeEn: "Slow manual cycles & opaque recurring SaaS lock-in",
+        beforeZh: "漫长人工周期 & 高昂按年订阅绑定",
+        afterEn: "Deterministic local proof first · transparent one-time or refundable slot",
+        afterZh: "先零上传浏览器实跑验真 · 透明低门槛一次性买断或可退锁槽",
+        shareEn: "Side-by-side verified comparison of deterministic WASM/C kernels vs legacy cloud pipelines:",
+        shareZh: "确定性本地内核 vs 传统高价外包/重型容器的逐项实测对比：",
+        kitName: "PhysMat_Comparison_QuickCard.txt",
+        kitBody: "PhysMat Lab — Head-to-Head Comparison Quick-Card\n- Paper Desk-Reject: 3s local audit vs manual trial-and-error\n- PDF/UA-1: 60s auto vs 5-day $10/p agency\n- 4D SSS: 0 KB LUT vs +64 MB SSSS RT\nInstant checkout -> https://physmatlab.com/pricing.html\n",
+        proSku: "playbook_usd",
+        proZh: "一键解锁完整工程包 (¥99 / $29)",
+        proEn: "Unlock Full Kit ($29 / ¥99)"
+      }
+    };
+    var cfg = targetPages[pid];
+    if (!cfg || document.getElementById("os-share-flywheel")) return;
+    var fSlot = document.getElementById("os-footer-slot");
+    if (!fSlot || !fSlot.parentNode) return;
+    var sec = document.createElement("section");
+    sec.id = "os-share-flywheel";
+    sec.className = "container";
+    sec.style.marginTop = "16px";
+    sec.style.marginBottom = "6px";
+    sec.innerHTML =
+      "<div style='border:1px solid var(--hairline);border-radius:12px;padding:12px 16px;background:var(--surface);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap'>" +
+      "<div style='display:flex;flex-direction:column;gap:4px;min-width:240px;flex:1'>" +
+      "<div class='mono' style='font-size:.68rem;color:var(--gold-hi)'>" + cfg.badge + "</div>" +
+      "<div style='font-size:.82rem;color:var(--ink-2)'><span style='color:#f87171;text-decoration:line-through;opacity:.8'>" + bi(cfg.beforeZh, cfg.beforeEn) + "</span> → <strong style='color:var(--cyan)'>" + bi(cfg.afterZh, cfg.afterEn) + "</strong></div>" +
+      "</div>" +
+      "<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>" +
+      "<button type='button' id='os-fw-share-btn' class='btn btn-secondary btn-sm'>" + ic("copy", "ic-sm") + "<span>" + bi("转发 1 次领精选速查卡", "Share 1x -> Starter Card") + "</span></button>" +
+      "<button type='button' id='os-fw-dl-btn' class='btn btn-primary btn-sm' style='display:none'>" + ic("download", "ic-sm") + "<span>" + bi("下载已解锁速查卡", "Download Unlocked Card") + "</span></button>" +
+      "<button type='button' class='btn btn-primary btn-sm' data-open-checkout='" + cfg.proSku + "'>" + ic("credit-card", "ic-sm") + "<span>" + bi(cfg.proZh, cfg.proEn) + "</span></button>" +
+      "</div></div>";
+    fSlot.parentNode.insertBefore(sec, fSlot);
+    var sb = document.getElementById("os-fw-share-btn");
+    var db = document.getElementById("os-fw-dl-btn");
+    var storeKey = "physmat_fw_unlock_" + pid;
+    function revealDl() { if (db) db.style.display = "inline-flex"; }
+    try { if (localStorage.getItem(storeKey) === "1") revealDl(); } catch (_) {}
+    if (sb) sb.addEventListener("click", function () {
+      var shareText = (isEn() ? cfg.shareEn : cfg.shareZh) + " " + location.href;
+      if (navigator.clipboard) navigator.clipboard.writeText(shareText);
+      try { localStorage.setItem(storeKey, "1"); } catch (_) {}
+      revealDl();
+      if (window.PhysMatToast) window.PhysMatToast(isEn() ? "Share copy ready — Starter Kit unlocked!" : "推荐文案已复制，精选速查包已解锁！");
+    });
+    if (db) db.addEventListener("click", function () {
+      var blob = new Blob([cfg.kitBody], { type: "text/plain;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = cfg.kitName;
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+    });
   }
 
   function mountCrmDesk() {

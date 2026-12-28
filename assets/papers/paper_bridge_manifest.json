@@ -1,0 +1,36 @@
+{
+  "schema": "PHYSMAT_PAPER_BRIDGE_V1",
+  "cell_id": "WEB_C08_PAPER_AUTHORITY",
+  "upstream_macro": "CHIP_10_PAPER_FAB",
+  "generated_at_utc": "2026-12-28T21:09:48.172Z",
+  "pulled_from_macro_count": 0,
+  "papers": [
+    {
+      "code": "PML-TR-2026-01",
+      "file": "PhysMat_0KB_4D_Analytic_SSS_Paper_2026.pdf",
+      "href": "assets/papers/PhysMat_0KB_4D_Analytic_SSS_Paper_2026.pdf",
+      "venue_class": "SIGGRAPH / Graphics Technical Report",
+      "title": "Zero-VRAM Closed-Form 4D Analytic Subsurface Scattering",
+      "bytes": 111165,
+      "sha256": "6f8023509d67d0cfe8629494cd962d750c02234ebaedda2175f6d36870be2907"
+    },
+    {
+      "code": "PML-CERT-EDA-2026",
+      "file": "ExactSynth_ThirdParty_Signoff_Certificate.pdf",
+      "href": "assets/papers/ExactSynth_ThirdParty_Signoff_Certificate.pdf",
+      "venue_class": "DAC / TCAD Independent EDA Signoff",
+      "title": "ExactSynth 45nm OpenROAD & 7nm OpenSTA Signoff Certificate",
+      "bytes": 100053,
+      "sha256": "55e44f2a4e943f526ac2a722a1845715652dd8ba439e4653e686e5ccccdb0196"
+    },
+    {
+      "code": "PML-DOSSIER-2026",
+      "file": "PhysMat_ADA_PhysicalAI_Compliance_Dossier.pdf",
+      "href": "assets/papers/PhysMat_ADA_PhysicalAI_Compliance_Dossier.pdf",
+      "venue_class": "ISO 14289-1 veraPDF & Physical AI Datasheet",
+      "title": "ADA Title II 2027 Compliance & 4-Modality Physical AI Dossier",
+      "bytes": 99419,
+      "sha256": "0c063c5637d73eb866735300d7234ad2cf47139dc27da44e0748d5358e996985"
+    }
+  ]
+}
