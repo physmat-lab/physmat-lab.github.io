@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) · PhysMat Lab</title>
   <meta name="description" content="Pixel-registered Visible RGB, 8-14 um Planck LWIR Thermal, Beer-Lambert Chemical Absorption, and Fresnel Stokes Polarization—0 conservation violations across 6.29M pixels."/>
-  <meta name="theme-color" content="#0E0E0E"/>
+  <meta name="theme-color" content="#0B0B0C"/>
   <link rel="canonical" href="https://physmatlab.com/solutions/physical-ai-4-modality-synthetic-sensor-data.html"/>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
   <link rel="stylesheet" href="../assets/wish_tokens.css"/>
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../assets/editorial_magazine.css"/>
   <script defer src="../assets/wish_manifest.js"></script>
   <script defer src="../assets/attribution.js"></script>
+  <script>(function(){var f=window.fetch,b=document.documentElement.getAttribute("data-base")||"../";if(f)window.fetch=function(u,o){return f.call(this,typeof u==="string"&&u.indexOf("assets/wasm/")===0?b+u:u,o);};})();</script>
   <script defer src="../assets/wish_commerce_os.js"></script>
   <script defer src="../assets/wish_shell.js"></script>
   <script defer src="../assets/editorial_reader.js"></script>
@@ -29,10 +30,10 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Conservation-Verified 4-Modality Physical Sensor Data for Robotics & World Models","description":"Pixel-registered Visible RGB, 8-14 um Planck LWIR Thermal, Beer-Lambert Chemical Absorption, and Fresnel Stokes Polarization—0 conservation violations across 6.29M pixels.","url":"https://physmatlab.com/solutions/physical-ai-4-modality-synthetic-sensor-data.html","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://physmatlab.com/assets/hero/hero_physical_ai_4mod.jpg","author":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"},"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is included in the free open dataset?","acceptedAnswer":{"@type":"Answer","text":"24 scenes (96 pixel-registered 4-modality frames) plus a 50,000-row 4D optical calibration Parquet grid with 0 conservation violations across 6.29M pixels."}},{"@type":"Question","name":"How fast can you deliver a custom robotics or autonomous driving dataset?","acceptedAnswer":{"@type":"Answer","text":"We deliver a custom Hybrid Data PoC pack in 48 hours starting at $2,500, with full commercial / NDA / Air-Gapped on-prem options."}},{"@type":"Question","name":"Can our team audit physical conservation independently?","acceptedAnswer":{"@type":"Answer","text":"Yes. Our MIT-licensed 2 KB WebAssembly linter (physdata-lint) verifies every frame locally."}}]}]}</script>
   <style>.hcell{opacity:1!important;transform:none!important}</style>
   <link rel="stylesheet" href="../assets/vendor/notyf.min.css"/>
-  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body data-page="blog" data-base="../">
-<div id="os-nav-slot"></div>
+<div id="os-nav-slot" data-base="../"></div>
 
 <main class="ed-shell">
   <header class="ed-header">
@@ -165,7 +166,7 @@ print('Rows:', table.num_rows, '| Columns:', table.column_names)</code></pre>
     </article>
   </div>
 </main>
-<div id="os-footer-slot"></div>
+<div id="os-footer-slot" data-base="../"></div>
   <script defer src="../assets/vendor/lenis.min.js"></script>
   <script defer src="../assets/vendor/motion.min.js"></script>
   <script defer src="../assets/vendor/fuse.basic.min.js"></script>

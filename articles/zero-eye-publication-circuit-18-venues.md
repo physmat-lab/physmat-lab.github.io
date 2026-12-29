@@ -1,4 +1,4 @@
-# Zero-Eye Publication Circuit: Catching Hidden Type 3 Fonts & Double-Blind Leaks Across 18 Top Journals | PhysMat Lab Engineering Notes
+# Zero-Eye Publication Circuit: Binary PDF Audit Across 18 Top Journals | PhysMat Lab
 > Canonical URL: https://physmatlab.com/articles/zero-eye-publication-circuit-18-venues.html
 > Summary: Real before-vs-after binary audit across Nature (99.39/100), Cell Press (98.54), IEEE DAC (97.80), and ACM SIGGRAPH (97.17) using pdffonts, pdfinfo, chktex, and Crameri 8.0 with zero AI human-eye tweaking.
 PhysMat Lab

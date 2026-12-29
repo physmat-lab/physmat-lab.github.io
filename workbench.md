@@ -267,6 +267,8 @@ Workbench & MCP Starter
 
 $9
 
+¥49
+
 200 Pro batch & MCP API executions
 
 含 200 次 Pro 批量导出与远程 MCP 调用
@@ -278,5 +280,3 @@ Signed JSON / CSV audit exports
 No subscription · instant email voucher
 
 无续费绑定 · 支付后秒发邮箱凭证
-
-Get $9 Starter Pack

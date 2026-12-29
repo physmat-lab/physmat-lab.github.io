@@ -3,23 +3,85 @@
 > Summary: Reproducible engineering deep dives from PhysMat Lab: eliminating UE5.9's 64 MB SSSS render target, conservation-exact 4-modality Physical AI synthetic data, and sub-10KB zero-browser WASM32 kernels.
 PhysMat
 
-Flagships
+Home
 
-ExactSynth EDA
-
-QED Live
+Silicon EDA
 
 Benchmarks
 
 Pricing
 
-Blog
+Journal
 
-Products
+Labs
+
+QED Live
+
+Blind-commit quant feed, risk shield & 12 x402 routes
+
+PBR Calibrator
+
+Zero-upload browser audit for albedo & metallic leaks
+
+WASM Workbench
+
+Local security, Greeks, ACES & physics audit suite
+
+3D Optics Studio
+
+Zero-upload 4K 5-channel PBR+SSS map extractor
+
+Enterprise
+
+4-modality Physical AI data, invoices & Mutual NDA
+
+2027 ADA Audit
+
+15 .gov/.edu PDF/UA-1 veraPDF compliance benchmark
+
+API Docs
+
+OpenAPI 3.1, 17-tool MCP & x402 protocol reference
+
+System Status
+
+Edge worker availability, R2 delivery & live probes
 
 中文
 
-Buy $199
+Get Pack $199
+
+PhysMat
+
+Home
+
+Silicon EDA
+
+Benchmarks
+
+Pricing
+
+Journal
+
+Labs & Docs
+
+QED Live
+
+PBR Calibrator
+
+WASM Workbench
+
+3D Optics Studio
+
+Enterprise
+
+2027 ADA Audit
+
+API Docs
+
+System Status
+
+Get Pack $199
 
 RESEARCH & ENGINEERING JOURNAL · FIRST PRINCIPLES
 
@@ -51,105 +113,11 @@ Agent-Ready Mirror
 
 Paired Clean .md
 
-Optics · Physical AI · WASM32 · Quant · physmatlab.com
+Optics · Physical AI · Silicon EDA · Compliance · WASM32 · Quant
 
-UE5.9 4D SSS
+RESEARCH ARCHIVE
 
-55.9 FPS @ 4K · 0.00 ms SSSS · 0 KB LUT
-
-PHYSICAL AI
-
-6.29M px · 0 Energy / Polarization Violations
-
-WASM32 KERNELS
-
-2–7 KB Zero-Import · < 6 ms O(N)
-
-WHITEPAPER
-
-White-Furnace Conservation ≤ 1.000
-
-QED SHIELD
-
-2Y Sharpe 4.22 · 4,376+ BTC Commits
-
-AGENT MIRRORS
-
-Every Deep Dive Paired With Clean .md
-
-UE5.9 4D SSS
-
-55.9 FPS @ 4K · 0.00 ms SSSS · 0 KB LUT
-
-PHYSICAL AI
-
-6.29M px · 0 Energy / Polarization Violations
-
-WASM32 KERNELS
-
-2–7 KB Zero-Import · < 6 ms O(N)
-
-WHITEPAPER
-
-White-Furnace Conservation ≤ 1.000
-
-QED SHIELD
-
-2Y Sharpe 4.22 · 4,376+ BTC Commits
-
-AGENT MIRRORS
-
-Every Deep Dive Paired With Clean .md
-
-UE5.9 4D SSS
-
-55.9 FPS @ 4K · 0.00 ms SSSS · 0 KB LUT
-
-PHYSICAL AI
-
-6.29M px · 0 Energy / Polarization Violations
-
-WASM32 KERNELS
-
-2–7 KB Zero-Import · < 6 ms O(N)
-
-WHITEPAPER
-
-White-Furnace Conservation ≤ 1.000
-
-QED SHIELD
-
-2Y Sharpe 4.22 · 4,376+ BTC Commits
-
-AGENT MIRRORS
-
-Every Deep Dive Paired With Clean .md
-
-UE5.9 4D SSS
-
-55.9 FPS @ 4K · 0.00 ms SSSS · 0 KB LUT
-
-PHYSICAL AI
-
-6.29M px · 0 Energy / Polarization Violations
-
-WASM32 KERNELS
-
-2–7 KB Zero-Import · < 6 ms O(N)
-
-WHITEPAPER
-
-White-Furnace Conservation ≤ 1.000
-
-QED SHIELD
-
-2Y Sharpe 4.22 · 4,376+ BTC Commits
-
-AGENT MIRRORS
-
-Every Deep Dive Paired With Clean .md
-
-JOURNAL ARCHIVE & TRACK FILTER
+Engineering Reports & Technical Briefs
 
 All
 
@@ -165,7 +133,9 @@ WASM32
 
 Quant
 
-Featured ·
+4D OPTICS
+
+Featured
 
 Optics
 
@@ -184,6 +154,8 @@ Full RTX 4090 4K ProfileGPU breakdown (55.9 FPS · 0.00 ms SSSS pass), 200% back
 2026-12-26
 
 Read Deep Dive
+
+4-MODALITY
 
 Physical AI
 
@@ -205,6 +177,8 @@ Examining 4-modality pixel-registered sensor data (RGB + LWIR + Spectral + Polar
 
 Read
 
+WASM32 CORE
+
 WASM32
 
 2026-12-26
@@ -225,7 +199,9 @@ Engineering O(N) zero-regex HTML/GEO extraction (<6 ms, 128 MB memory floor) and
 
 Read
 
-EDA
+7NM SILICON
+
+Silicon EDA
 
 2026-12-28
 
@@ -244,6 +220,8 @@ UNSAT Verified
 .md mirror
 
 Read
+
+ISO SEAL
 
 Compliance
 
@@ -265,6 +243,8 @@ April 2027 DOJ
 
 Read
 
+4D OPTICS
+
 Optics
 
 2026-12-25
@@ -280,3 +260,23 @@ White-Furnace ≤1.000
 Print PDF Ready
 
 physmatlab.com
+
+Read
+
+BTC COMMIT
+
+Quant
+
+2026-12-24
+
+Live Telemetry
+
+PhysMat QED Live Shield: BTC-Anchored Commit-Reveal Ledger & HTTP 402 Protection
+
+Inspect 7,983+ BTC-anchored blind-commit reveal rounds, audited 2Y Sharpe 4.22 / 4Y 6.79% MaxDD proof, and 14 live Base USDC x402 routes.
+
+2Y Sharpe 4.22
+
+7,983+ Rounds
+
+14 Base x402

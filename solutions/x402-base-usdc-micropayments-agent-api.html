@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>HTTP 402 + Base USDC (x402) + Card Dual-Rail Monetization for AI Agents · PhysMat Lab</title>
   <meta name="description" content="How PhysMat's live Cloudflare Worker gateway handles autonomous AI agents via $0.05 Base USDC x402 micropayments while automatically routing browser visitors to free trials and $39/mo Pro."/>
-  <meta name="theme-color" content="#0E0E0E"/>
+  <meta name="theme-color" content="#0B0B0C"/>
   <link rel="canonical" href="https://physmatlab.com/solutions/x402-base-usdc-micropayments-agent-api.html"/>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
   <link rel="stylesheet" href="../assets/wish_tokens.css"/>
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../assets/editorial_magazine.css"/>
   <script defer src="../assets/wish_manifest.js"></script>
   <script defer src="../assets/attribution.js"></script>
+  <script>(function(){var f=window.fetch,b=document.documentElement.getAttribute("data-base")||"../";if(f)window.fetch=function(u,o){return f.call(this,typeof u==="string"&&u.indexOf("assets/wasm/")===0?b+u:u,o);};})();</script>
   <script defer src="../assets/wish_commerce_os.js"></script>
   <script defer src="../assets/wish_shell.js"></script>
   <script defer src="../assets/editorial_reader.js"></script>
@@ -29,10 +30,10 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Dual-Rail Agent API Monetization: HTTP 402 Base USDC (x402) + Human Checkout","description":"How PhysMat's live Cloudflare Worker gateway handles autonomous AI agents via $0.05 Base USDC x402 micropayments while automatically routing browser visitors to free trials and $39/mo Pro.","url":"https://physmatlab.com/solutions/x402-base-usdc-micropayments-agent-api.html","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://physmatlab.com/assets/hero/hero_qed_shield.jpg","author":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"},"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Idempotency-Key protect paid agent calls?","acceptedAnswer":{"@type":"Answer","text":"Sending an Idempotency-Key prevents accidental double-charging when autonomous agents retry across transient network timeouts."}},{"@type":"Question","name":"What network and token does x402 use?","acceptedAnswer":{"@type":"Answer","text":"Native USDC on Base Mainnet (Chain ID 8453), verified on-chain with sub-second finality."}},{"@type":"Question","name":"Can humans try the API before paying anything?","acceptedAnswer":{"@type":"Answer","text":"Yes—every active wallet gets 20 free real-time calls with zero credit card required."}}]}]}</script>
   <style>.hcell{opacity:1!important;transform:none!important}</style>
   <link rel="stylesheet" href="../assets/vendor/notyf.min.css"/>
-  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body data-page="blog" data-base="../">
-<div id="os-nav-slot"></div>
+<div id="os-nav-slot" data-base="../"></div>
 
 <main class="ed-shell">
   <header class="ed-header">
@@ -164,7 +165,7 @@
     </article>
   </div>
 </main>
-<div id="os-footer-slot"></div>
+<div id="os-footer-slot" data-base="../"></div>
   <script defer src="../assets/vendor/lenis.min.js"></script>
   <script defer src="../assets/vendor/motion.min.js"></script>
   <script defer src="../assets/vendor/fuse.basic.min.js"></script>

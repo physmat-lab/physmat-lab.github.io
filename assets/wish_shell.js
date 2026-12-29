@@ -8,43 +8,47 @@
     if (!rel || rel.indexOf("http://") === 0 || rel.indexOf("https://") === 0 || rel.indexOf("mailto:") === 0 || rel.indexOf("#") === 0) return rel;
     return BASE + rel;
   }
-  var BRAND_SVG = "<span class='nav-brand-mark' aria-hidden='true'><svg viewBox='0 0 20 20' width='14' height='14' fill='none'><path d='M10 2.5L17 15.5H3L10 2.5Z' stroke='currentColor' stroke-width='1.6' stroke-linejoin='round'/><path d='M10 7.2L13.6 13.8H6.4L10 7.2Z' fill='currentColor' fill-opacity='0.28'/></svg></span>";
+  var BRAND_SVG = "<svg class='nav-brand-svg' viewBox='0 0 20 20' width='16' height='16' fill='none' aria-hidden='true'><path d='M10 2.5L17 15.5H3L10 2.5Z' stroke='currentColor' stroke-width='1.5' stroke-linejoin='round'/><path d='M10 7.2L13.6 13.8H6.4L10 7.2Z' fill='currentColor' fill-opacity='0.32'/></svg>";
   function ic(name, cls) { return "<svg class='ic " + (cls || "") + "' aria-hidden='true'><use href='#ic-" + name + "'/></svg>"; }
   function bi(zh, en) { return "<span class='t-zh'>" + zh + "</span><span class='t-en'>" + en + "</span>"; }
   var NAV = [
-    { id: "home", href: "index.html", zh: "旗舰方案", en: "Flagships" },
-    { id: "exactsynth", href: "exactsynth.html", zh: "ExactSynth EDA", en: "ExactSynth EDA" },
-    { id: "agent", href: "agent.html", zh: "QED 实时", en: "QED Live" },
+    { id: "home", href: "index.html", zh: "旗舰首页", en: "Flagships" },
+    { id: "exactsynth", href: "exactsynth.html", zh: "芯片 EDA", en: "Silicon EDA" },
     { id: "benchmarks", href: "benchmarks.html", zh: "实测榜单", en: "Benchmarks" },
     { id: "pricing", href: "pricing.html", zh: "商业定价", en: "Pricing" },
-    { id: "blog", href: "blog.html", zh: "工程专栏", en: "Blog" }
+    { id: "blog", href: "blog.html", zh: "工程专栏", en: "Journal" }
   ];
   var PRODUCTS_MENU = [
-    { href: "live-curve.html", zh: "比特币锚定实盘曲线 (Live)", en: "BTC-Anchored Live Curve", dZh: "V24 不可证伪 TWRR 净值、低回撤与本地 SHA-256 验真", dEn: "Unfalsifiable TWRR NAV, drawdown & local SHA-256 audit" },
-    { href: "exactsynth.html", zh: "ExactSynth 芯片 EDA", en: "ExactSynth Silicon EDA", dZh: "369 KB 离线重综合与 7nm 降漏电 -55%", dEn: "369 KB air-gapped resynth & 7nm ECO" },
-    { href: "calibrator.html", zh: "免费 PBR 体检器", en: "Free PBR Calibrator", dZh: "本地检查 >240 过曝与半金属漏电", dEn: "Local browser PBR energy audit" },
+    { href: "agent.html", zh: "QED 实时", en: "QED Live", dZh: "比特币盲锁预言机与 14 路 x402 风控", dEn: "Blind-commit quant feed & 14 x402 routes" },
+    { href: "calibrator.html", zh: "PBR 体检器", en: "PBR Calibrator", dZh: "本地检查 >240 过曝与半金属漏电", dEn: "Local browser PBR energy audit" },
+    { href: "workbench.html", zh: "WASM 工作台", en: "WASM Workbench", dZh: "安全 / Greeks / ACES / 物理守恒四合一", dEn: "4-in-1 Security, Greeks, ACES & Physics" },
     { href: "studio.html", zh: "3D 光学工坊", en: "3D Optical Studio", dZh: "零上传提取 4K 五通道 PBR+SSS", dEn: "Zero-upload 4K 5-channel PBR+SSS" },
-    { href: "workbench.html", zh: "四合一 WASM 工具台", en: "4-in-1 WASM Workbench", dZh: "安全 / Greeks / ACES / 物理守恒审计", dEn: "Security, Greeks, ACES & Physics" },
-    { href: "pdf-ada.html", zh: "ADA PDF/UA 60秒修复", en: "ADA PDF/UA 60s Fix", dZh: "ISO 14289-1 本地预检与 veraPDF 验真", dEn: "Local audit & veraPDF 1.30.4 repair" },
-    { href: "ada-audit-2027.html", zh: "2027 ADA 合规榜", en: "2027 ADA Audit Board", dZh: "15 份 .gov/.edu 官方 PDF 合规天梯", dEn: "15 US .gov/.edu PDF/UA benchmark" },
-    { href: "mcp.html", zh: "17 路 MCP 工具中心", en: "17-Tool MCP Hub", dZh: "远程 AI 编程护栏与报错压缩", dEn: "Zero-login Streamable HTTP MCP" },
-    { href: "tools.html", zh: "12 核 WASM 实验室", en: "12-Kernel WASM Labs", dZh: "零导入开源 WebAssembly 算法核", dEn: "MIT zero-import WASM32 kernels" },
-    { href: "paper-audit.html", zh: "科研防桌拒体检 (免费)", en: "Paper Desk-Reject Lab", dZh: "3 秒零上传查 Type 3 / 双盲露名", dEn: "Free 3s local Type 3 & blind PDF audit" },
-    { href: "solutions/index.html", zh: "20 篇工程方案矩阵", en: "20 Solutions Matrix", dZh: "跨引擎实测拆解与接入代码指南", dEn: "Verified cross-engine teardowns" },
-    { href: "docs.html", zh: "OpenAPI 3.1 文档", en: "OpenAPI 3.1 Docs", dZh: "交互式接口调试与 x402 规范", dEn: "Interactive API & x402 specs" }
+    { href: "enterprise.html", zh: "企业定制", en: "Enterprise", dZh: "4 模态物理数据、对公票据与双向 NDA", dEn: "4-modality data, invoices & mutual NDA" },
+    { href: "pdf-ada.html", zh: "ADA PDF/UA 修复", en: "ADA PDF/UA Fix", dZh: "ISO 14289-1 本地预检与 veraPDF 验真", dEn: "Local audit & veraPDF 1.30.4 repair" },
+    { href: "ada-audit-2027.html", zh: "2027 ADA 合规榜", en: "2027 ADA Board", dZh: "15 份 .gov/.edu 官方 PDF 合规天梯", dEn: "15 US .gov/.edu PDF/UA benchmark" },
+    { href: "mcp.html", zh: "17 路 MCP 护栏", en: "17-Tool MCP Hub", dZh: "远程 AI 编程护栏与报错压缩", dEn: "Zero-login Streamable HTTP MCP" },
+    { href: "tools.html", zh: "12 核 WASM 实验室", en: "12-Kernel WASM", dZh: "零导入开源 WebAssembly 算法核", dEn: "MIT zero-import WASM32 kernels" },
+    { href: "paper-audit.html", zh: "科研防桌拒体检", en: "Paper Audit Lab", dZh: "3 秒零上传查 Type 3 / 双盲露名", dEn: "Free 3s local Type 3 & blind PDF audit" },
+    { href: "live-curve.html", zh: "实盘净值曲线", en: "Live NAV Curve", dZh: "不可证伪 TWRR 净值与 SHA-256 验真", dEn: "Unfalsifiable TWRR NAV & SHA-256 audit" },
+    { href: "solutions/index.html", zh: "20 篇方案矩阵", en: "20 Solutions", dZh: "跨引擎实测拆解与接入代码指南", dEn: "Verified cross-engine teardowns" },
+    { href: "docs.html", zh: "OpenAPI 文档", en: "API Docs", dZh: "OpenAPI 3.1 交互调试与 x402 规范", dEn: "OpenAPI 3.1 & x402 specification" },
+    { href: "status.html", zh: "API 与状态", en: "API & Status", dZh: "边缘节点 SLO 实时探针与可用性", dEn: "Live edge SLO probes & uptime" }
   ];
   var MOBILE_EXTRA_NAV = [
-    { id: "exactsynth", href: "exactsynth.html", zh: "ExactSynth 芯片 EDA", en: "ExactSynth Silicon EDA" },
-    { id: "pdf-ada", href: "pdf-ada.html", zh: "ADA PDF/UA 60秒合规", en: "ADA PDF/UA 60s Fix" },
-    { id: "ada-audit-2027", href: "ada-audit-2027.html", zh: "2027 ADA 合规实测榜", en: "2027 ADA Audit Board" },
-    { id: "workbench", href: "workbench.html", zh: "四合一 WASM 工具台", en: "4-in-1 WASM Workbench" },
+    { id: "agent", href: "agent.html", zh: "QED 实时", en: "QED Live" },
+    { id: "calibrator", href: "calibrator.html", zh: "PBR 体检器", en: "PBR Calibrator" },
+    { id: "workbench", href: "workbench.html", zh: "WASM 工作台", en: "WASM Workbench" },
     { id: "studio", href: "studio.html", zh: "3D 光学工坊", en: "3D Studio" },
-    { id: "enterprise", href: "enterprise.html", zh: "企业定制 B2B", en: "Enterprise" },
-    { id: "quickstart", href: "quickstart.html", zh: "5 分钟上手文档", en: "Quickstart" },
+    { id: "pdf-ada", href: "pdf-ada.html", zh: "ADA PDF/UA 修复", en: "ADA PDF/UA Fix" },
+    { id: "ada-audit-2027", href: "ada-audit-2027.html", zh: "2027 ADA 合规榜", en: "2027 ADA Board" },
+    { id: "enterprise", href: "enterprise.html", zh: "企业定制", en: "Enterprise" },
+    { id: "quickstart", href: "quickstart.html", zh: "5 分钟上手", en: "Quickstart" },
     { id: "compare", href: "compare.html", zh: "深度对比矩阵", en: "Compare Matrix" },
-    { id: "mcp", href: "mcp.html", zh: "DevTools · MCP & WASM", en: "DevTools · MCP & WASM" },
-    { id: "changelog", href: "changelog.html", zh: "更新日志 Changelog", en: "Changelog" },
-    { id: "portal", href: "portal.html", zh: "客户订单与验真门户", en: "Order Portal" }
+    { id: "mcp", href: "mcp.html", zh: "17 路 MCP 护栏", en: "17-Tool MCP" },
+    { id: "tools", href: "tools.html", zh: "12 核 WASM 实验室", en: "12-Kernel WASM" },
+    { id: "docs", href: "docs.html", zh: "API 文档", en: "API Docs" },
+    { id: "status", href: "status.html", zh: "服务状态", en: "Status" },
+    { id: "portal", href: "portal.html", zh: "订单与验真门户", en: "Order Portal" }
   ];
 
   function isEn() {
@@ -307,39 +311,27 @@
       }).join("");
       var mLinks = NAV.concat(MOBILE_EXTRA_NAV).map(function (it) { return "<a class='" + (it.id === pid ? "is-active" : "") + "' href='" + p(it.href) + "'>" + bi(it.zh, it.en) + "</a>"; }).join("");
       var isIv = document.documentElement.getAttribute("data-theme") === "ivory";
-      var ctaPrice = isEn() ? "$199 Studio Pack" : "获取 $199 套件";
-      if (window.WishCommerceOS && window.WishCommerceOS.state && window.WishCommerceOS.state.currency === "CNY") {
-        ctaPrice = isEn() ? "¥999 Studio Pack" : "获取 ¥999 套件";
+      var ctaPrice = isEn() ? "Get Pack $199" : "获取套件 ¥999";
+      if (isEn() && window.WishCommerceOS && window.WishCommerceOS.state && window.WishCommerceOS.state.currency === "USDC") {
+        ctaPrice = "Get Pack 199 USDC";
       }
       nh.innerHTML =
-        "<style>" +
-        ".nav-bar{background:transparent!important;border-bottom:none!important;padding:12px 16px 0!important;height:auto!important;backdrop-filter:none!important}" +
-        ".nav-inner{max-width:1152px!important;height:56px!important;border:1px solid var(--hairline)!important;border-radius:12px!important;background:var(--nav-glass)!important;backdrop-filter:blur(20px)!important;padding:0 14px!important}" +
-        ".nav-brand-mark{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--hairline-strong);background:var(--bg-deep);color:var(--ink)}" +
-        ".nav-dd-wrap{position:relative;display:inline-flex;align-items:center}" +
-        ".nav-dd-panel{display:none;position:absolute;top:calc(100% + 12px);left:0;width:460px;max-width:calc(100vw - 32px);padding:8px;border-radius:16px;border:1px solid var(--hairline-strong);background:var(--surface);box-shadow:0 24px 64px rgba(0,0,0,.55);grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;z-index:80}" +
-        ".nav-dd-wrap.is-open .nav-dd-panel{display:grid}" +
-        ".nav-dd-item{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;text-decoration:none;transition:background 140ms ease}" +
-        ".nav-dd-item:hover{background:var(--surface-2)}" +
-        ".nav-dd-title{font-size:13px;font-weight:560;color:var(--ink)}" +
-        ".nav-dd-desc{font-size:11.5px;line-height:1.35;color:var(--muted)}" +
-        "</style>" +
         "<header class='nav-bar'><div class='nav-inner'>" +
-        "<a class='nav-brand' href='" + p("index.html") + "'>" + BRAND_SVG + "<span>PhysMat Lab</span></a>" +
+        "<a class='nav-brand' href='" + p("index.html") + "'>" + BRAND_SVG + "<span>PhysMat</span></a>" +
         "<nav class='nav-links' aria-label='Primary Navigation'>" + links +
-        "<div class='nav-dd-wrap' id='os-prod-dd'><button type='button' class='nav-link' id='os-prod-btn' aria-expanded='false' style='background:transparent;border:none;cursor:pointer'>" + bi("产品矩阵 ▾", "Products ▾") + "</button><div class='nav-dd-panel' role='menu'>" + prodItems + "</div></div>" +
+        "<div class='nav-dd-wrap' id='os-prod-dd'><button type='button' class='nav-link" + ((pid === "agent" || pid === "calibrator" || pid === "workbench" || pid === "studio" || pid === "enterprise" || pid === "docs" || pid === "status" || pid === "mcp" || pid === "tools" || pid === "pdf-ada" || pid === "ada-audit-2027") ? " is-active" : "") + "' id='os-prod-btn' aria-expanded='false'>" + bi("实验室 ▾", "Labs ▾") + "</button><div class='nav-dd-panel' role='menu'>" + prodItems + "</div></div>" +
         "</nav>" +
         "<div class='nav-actions'>" +
-        "<button type='button' id='os-cmdk-btn' class='cmdk-trigger hide-xs' title='Command Palette (Ctrl+K)' aria-label='Open Command Palette'><span>" + bi("搜索", "Search") + "</span><span class='cmdk-kbd'>⌘K</span></button>" +
+        "<button type='button' id='os-cmdk-btn' class='icon-btn hide-xs' title='Search (⌘K)' aria-label='Open Command Palette'>" + ic("search", "ic-sm") + "</button>" +
         "<button type='button' id='os-theme-btn' class='icon-btn' title='明暗主题' aria-label='Toggle Theme'>" + ic(isIv ? "moon" : "sun", "ic-sm") + "</button>" +
-        "<button type='button' id='os-lang-btn' class='icon-btn hide-xs' title='Switch EN / 中文' aria-label='Switch Language'><span id='os-lang-lbl' style='font-family:var(--font-mono);font-size:11px;font-weight:600'>" + (isEn() ? "中文" : "EN") + "</span></button>" +
-        "<a class='btn btn-primary btn-sm' id='os-nav-cta' href='" + p("pricing.html#sec-flagship") + "' style='white-space:nowrap'>" + ctaPrice + "</a>" +
+        "<button type='button' id='os-lang-btn' class='icon-btn hide-xs' title='Switch EN / 中文' aria-label='Switch Language'><span id='os-lang-lbl' style='font-family:var(--font-mono);font-size:var(--fs-xs);font-weight:600'>" + (isEn() ? "中" : "EN") + "</span></button>" +
+        "<a class='btn btn-primary btn-sm' id='os-nav-cta' href='" + p("pricing.html#sec-flagship") + "'>" + ctaPrice + "</a>" +
         "<button type='button' id='os-mob-btn' class='icon-btn nav-mobile-btn' aria-label='Menu'>" + ic("menu", "ic-sm") + "</button>" +
         "</div></div></header>" +
         "<nav id='os-mob-panel' class='nav-mobile-panel' aria-label='Mobile Navigation'>" + mLinks +
-        "<div style='display:flex;gap:8px;padding-top:10px;margin-top:6px;border-top:1px solid var(--hairline)'>" +
+        "<div style='display:flex;gap:8px;padding-top:10px;margin-top:6px;border-top:1px solid var(--line-subtle)'>" +
         "<button type='button' id='os-mob-lang-btn' class='btn btn-secondary btn-sm' style='flex:1'>" + ic("globe", "ic-sm") + "<span>" + bi("切换 English", "切换中文") + "</span></button>" +
-        "<button type='button' id='os-mob-cmdk-btn' class='btn btn-secondary btn-sm' style='flex:1'>" + ic("search", "ic-sm") + "<span>" + bi("搜索 ⌘K", "Search ⌘K") + "</span></button>" +
+        "<button type='button' id='os-mob-cmdk-btn' class='btn btn-secondary btn-sm' style='flex:1'>" + ic("search", "ic-sm") + "<span>" + bi("站内搜索", "Search") + "</span></button>" +
         "</div></nav>";
       var pdd = document.getElementById("os-prod-dd"), pbtn = document.getElementById("os-prod-btn");
       if (pdd && pbtn) {
@@ -364,9 +356,9 @@
         document.documentElement.setAttribute("data-lang", n);
         document.documentElement.setAttribute("lang", n === "zh" ? "zh-CN" : "en");
         localStorage.setItem("wish_lang_vnext", n);
-        var lbl = document.getElementById("os-lang-lbl"); if (lbl) lbl.textContent = n === "zh" ? "EN" : "中文";
+        var lbl = document.getElementById("os-lang-lbl"); if (lbl) lbl.textContent = n === "zh" ? "EN" : "中";
         var ncta = document.getElementById("os-nav-cta");
-        if (ncta) ncta.textContent = n === "zh" ? "获取 ¥999 套件" : "$199 Studio Pack";
+        if (ncta) ncta.textContent = n === "zh" ? "获取套件 ¥999" : "Get Pack $199";
         if (window.WishCommerceOS && !localStorage.getItem("wish_currency_manual")) {
           window.WishCommerceOS.setCurrency(n === "zh" ? "CNY" : "USD");
         }
@@ -387,54 +379,55 @@
     var ft = document.getElementById("os-footer-slot");
     if (ft) {
       ft.innerHTML =
-        "<footer class='site-footer'><div class='container'><div class='footer-grid'>" +
-        "<div><div class='nav-brand'>" + BRAND_SVG + "<span>PhysMat Lab</span></div>" +
-        "<p style='margin:12px 0 14px;font-size:.84rem;color:var(--muted);max-width:300px'>" + bi("0 KB 查表 4D Analytic SSS 5 引擎商业套件 × 物理守恒 4 模态传感器数据 × ExactSynth 离线 EDA。支持 Creem USD、爱发电 CNY 与 Base USDC 0 秒交付。", "0 KB LUT 5-Engine 4D Analytic SSS Studio Pack × Conservation-Exact 4-Modality Physical AI Data × ExactSynth Air-Gapped EDA. Instant Creem, Afdian & Base USDC fulfillment.") + "</p>" +
-        "<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'><button type='button' id='os-footer-health' class='pill pill-muted' style='background:transparent;cursor:pointer'><span class='live-dot is-probing'></span> Probing api.physmatlab.com…</button><a class='pill pill-cyan' href='" + p("changelog.html") + "'>v6.6.0 Live</a></div></div>" +
-        "<div class='footer-col'><h4>" + bi("核心产品与工具", "Flagships & Tools") + "</h4>" +
-        "<a href='" + p("index.html#sec-flagship") + "'>" + bi("4D Analytic SSS 商业套件 ($199)", "4D Analytic SSS Studio Pack ($199)") + "</a>" +
-        "<a href='" + p("exactsynth.html") + "'>" + bi("ExactSynth 离线芯片 EDA (-55% 漏电)", "ExactSynth Air-Gapped Silicon EDA") + "</a>" +
-        "<a href='" + p("enterprise.html") + "'>" + bi("企业定制 · 4 模态数据 / OEM / 私有化", "Enterprise · 4-Modality / OEM / On-Prem") + "</a>" +
-        "<a href='" + p("calibrator.html") + "'>" + bi("免费 PBR 物理体检器 (0 上传)", "Free PBR Calibrator (Zero-Upload)") + "</a>" +
-        "<a href='" + p("pdf-ada.html") + "'>" + bi("ADA PDF/UA-1 60秒自动合规修复", "ADA PDF/UA-1 60s Auto-Remediation") + "</a>" +
-        "<a href='" + p("ada-audit-2027.html") + "'>" + bi("2027 ADA 合规实测榜 (15份 .gov/.edu)", "2027 ADA Audit Leaderboard (15 .gov/.edu)") + "</a>" +
-        "<a href='" + p("workbench.html") + "'>" + bi("四合一 WASM32 工程工具台", "4-in-1 WASM32 Workbench") + "</a>" +
-        "<a href='" + p("studio.html") + "'>" + bi("3D 光学工坊 ($19 体验 / 4K 直出)", "3D Optical Studio ($19 Entry / 4K)") + "</a>" +
-        "<a href='" + p("pricing.html") + "'>" + bi("商业方案与 GPU 屋顶线算盘", "Pricing & GPU Roofline ROI") + "</a></div>" +
-        "<div class='footer-col'><h4>" + bi("实证、文档与专栏", "Proof, Docs & Journal") + "</h4>" +
-        "<a href='" + p("benchmarks.html") + "'>" + bi("公开天梯榜 · 物理守恒 & SSS 帧率", "Public Leaderboards (Physics & SSS)") + "</a>" +
-        "<a href='" + p("compare.html") + "'>" + bi("深度对比矩阵 (vs UE5 SSSS / Playwright)", "Compare Matrix (vs SSSS / Playwright)") + "</a>" +
-        "<a href='" + p("blog.html") + "'>" + bi("工程深度专栏 (5 篇实测长文)", "Engineering Journal (Deep Dives)") + "</a>" +
-        "<a href='" + p("solutions/index.html") + "'>" + bi("20 篇跨引擎工程方案矩阵", "20 Engineering Solutions Guides") + "</a>" +
-        "<a href='" + p("quickstart.html") + "'>" + bi("5 分钟上手文档与交互导览", "5-Min Quickstart & Guided Tour") + "</a>" +
-        "<a href='" + p("changelog.html") + "'>" + bi("版本更新日志 (Changelog)", "Live Changelog & Roadmap") + "</a>" +
-        "<a href='" + p("whitepaper.html") + "'>" + bi("1 页实测决策白皮书 (PDF)", "1-Page Executive Whitepaper") + "</a></div>" +
-        "<div class='footer-col'><h4>" + bi("DevTools 子品牌与生态", "DevTools & Ecosystem") + "</h4>" +
-        "<a href='" + p("mcp.html") + "'>" + bi("RatchetGuard 17-Tool MCP 护栏", "RatchetGuard 17-Tool MCP Hub") + "</a>" +
-        "<a href='" + p("tools.html") + "'>" + bi("12 核开源 WASM32 实验室 (MIT)", "12-Kernel Open-Core WASM32 Labs") + "</a>" +
-        "<a href='" + p("agent.html") + "'>" + bi("QED 实时风控与 14 路 x402", "QED Live Shield & 14 x402 Routes") + "</a>" +
-        "<a href='" + p("quickstart.html#sec-affiliate") + "'>" + bi("35%–40% 创作者联盟分销计划", "35%–40% Creator Affiliate Program") + "</a>" +
-        "<a href='https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0' target='_blank' rel='noopener noreferrer'>" + bi("50K 四模态免费标定集 (GitHub)", "50K 4-Modality Dataset (Free)") + "</a>" +
-        "<a href='https://github.com/physmat-lab' target='_blank' rel='noopener noreferrer'>" + bi("GitHub 开源组织 (18 仓) ↗", "GitHub Org (18 Repos) ↗") + "</a>" +
-        "<button type='button' data-open-crm-desk='footer' class='btn btn-secondary btn-sm' style='margin-top:6px;width:fit-content'>" + bi("直连工程师 / 工单与退款台", "Ask Engineer / Ticket Desk") + "</button>" +
-        "<a href='mailto:licensing@physmatlab.com'>licensing@physmatlab.com</a></div>" +
+        "<footer class='site-footer'><div class='container'>" +
+        "<div class='footer-grid'>" +
+        "<div class='footer-col'><h4>" + bi("产品", "Products") + "</h4>" +
+        "<a href='" + p("index.html#sec-flagship") + "'>" + bi("4D Analytic SSS 商业套件", "4D Analytic SSS Studio Pack") + "</a>" +
+        "<a href='" + p("exactsynth.html") + "'>" + bi("ExactSynth 芯片 EDA", "ExactSynth Silicon EDA") + "</a>" +
+        "<a href='" + p("pricing.html") + "'>" + bi("定价与授权", "Pricing &amp; Licensing") + "</a>" +
+        "<a href='" + p("agent.html") + "'>" + bi("QED 实时护盾", "QED Live Shield") + "</a>" +
+        "<a href='" + p("enterprise.html") + "'>" + bi("四模态物理 AI 数据", "Physical AI Data") + "</a>" +
+        "<a href='" + p("calibrator.html") + "'>" + bi("PBR 物理体检器", "PBR Calibrator") + "</a>" +
+        "<a href='" + p("studio.html") + "'>" + bi("3D 光学工坊", "3D Optics Studio") + "</a></div>" +
+        "<div class='footer-col'><h4>" + bi("实证与研究", "Research") + "</h4>" +
+        "<a href='" + p("benchmarks.html") + "'>" + bi("硬件实测天梯榜", "Benchmarks") + "</a>" +
+        "<a href='" + p("ada-audit-2027.html") + "'>" + bi("2027 ADA 合规榜", "2027 ADA Audit") + "</a>" +
+        "<a href='" + p("compare.html") + "'>" + bi("UE5 SSSS 横向对比", "UE5 Compare") + "</a>" +
+        "<a href='" + p("whitepaper.html") + "'>" + bi("光学白皮书", "Whitepaper") + "</a>" +
+        "<a href='" + p("blog.html") + "'>" + bi("工程专栏", "Journal") + "</a>" +
+        "<a href='" + p("solutions/index.html") + "'>" + bi("20 篇工程方案矩阵", "20 Solutions Matrix") + "</a>" +
+        "<a href='" + p("changelog.html") + "'>" + bi("版本日志", "Changelog") + "</a></div>" +
+        "<div class='footer-col'><h4>" + bi("开发者", "Developers") + "</h4>" +
+        "<a href='" + p("quickstart.html") + "'>" + bi("5 分钟上手", "Quickstart") + "</a>" +
+        "<a href='" + p("workbench.html") + "'>" + bi("WASM 本地工作台", "WASM Workbench") + "</a>" +
+        "<a href='" + p("pdf-ada.html") + "'>" + bi("ADA PDF/UA 修复", "ADA PDF/UA Fix") + "</a>" +
+        "<a href='" + p("tools.html") + "'>" + bi("12 核 WASM 实验室", "12-Kernel WASM Labs") + "</a>" +
+        "<a href='" + p("mcp.html") + "'>" + bi("17 路 MCP 护栏", "17-Tool MCP") + "</a>" +
+        "<a href='" + p("docs.html") + "'>" + bi("OpenAPI 3.1 文档", "API Docs") + "</a>" +
+        "<a href='" + p("verify.html") + "'>" + bi("证书验真", "Verify License") + "</a></div>" +
+        "<div class='footer-col'><h4>" + bi("条款与交付", "Legal") + "</h4>" +
+        "<a href='" + p("eula.html") + "'>" + bi("商用 EULA（0% 版税）", "Commercial EULA") + "</a>" +
+        "<a href='" + p("privacy.html") + "'>" + bi("零上传隐私政策", "Privacy Policy") + "</a>" +
+        "<a href='" + p("terms.html") + "'>" + bi("服务条款与 14 天退款", "Terms &amp; Refunds") + "</a>" +
+        "<a href='" + p("portal.html") + "'>" + bi("订单与交付门户", "Order Portal") + "</a>" +
+        "<a href='" + p("status.html") + "'>" + bi("服务状态 SLO", "System Status") + "</a>" +
+        "<a href='https://github.com/physmat-lab' target='_blank' rel='noopener noreferrer'>GitHub · physmat-lab</a>" +
+        "<a href='#' data-open-crm-desk='footer'>" + bi("直连工程师 / 工单台", "Ask Engineer / Ticket Desk") + "</a></div>" +
         "</div>" +
-        "<div class='footer-capture'>" +
-        "<div class='fc-copy'><span class='kicker'>" + ic("sparkles", "ic-sm") + "<span>" + bi("免费工程资源包 · 零垃圾邮件", "FREE ENGINEERING KIT · ZERO SPAM") + "</span></span>" +
-        "<strong>" + bi("领 UE5.9 4D SSS 基准工程说明 + 50K 物理守恒标定集 + 月度性能榜单", "Get the UE5.9 4D SSS Benchmark Guide + 50K Physical AI Dataset + Monthly Benchmarks") + "</strong></div>" +
-        "<form id='os-global-lead-form' class='fc-form'><input id='os-global-lead-email' type='email' required class='field mono' placeholder='engineer@studio.com' data-ph-en='engineer@studio.com — instant link' data-ph-zh='输入邮箱，立即发 50K 标定集与基准包'/><button type='submit' id='os-global-lead-btn' class='btn btn-primary btn-sm'>" + bi("免费领取", "Send Free Kit") + "</button><span id='os-global-lead-msg' class='mono' style='font-size:.72rem;color:var(--cyan)'></span></form>" +
-        "</div>" +
+        "<form id='os-global-lead-form' class='footer-sub-bar'>" +
+        "<span class='footer-sub-copy' id='os-global-lead-msg'>" + bi("接收论文、50K 物理标定集与实测基准更新（低频零垃圾）", "Receive paper, 50K dataset &amp; benchmark release notes (zero spam)") + "</span>" +
+        "<div class='footer-sub-form'><input id='os-global-lead-email' type='email' required class='footer-sub-input mono' placeholder='engineer@studio.com' data-ph-en='engineer@studio.com' data-ph-zh='engineer@studio.com'/><button type='submit' id='os-global-lead-btn' class='footer-sub-btn'>" + bi("订阅", "Subscribe") + "</button></div>" +
+        "</form>" +
         "<div class='trust-legal-bar'>" +
-        "<span>© " + new Date().getFullYear() + " PhysMat Lab · " + bi("100% 商用免版税 EULA · 14 天全通道无忧退款 · 零上传隐私保护", "Royalty-Free Commercial EULA · 14-Day Refund (Card / CNY / Base USDC) · Zero-Upload Privacy") + "</span>" +
+        "<span>Copyright © " + new Date().getFullYear() + " PhysMat. All rights reserved.</span>" +
         "<div class='trust-legal-links'>" +
-        "<a href='" + p("portal.html") + "'>" + bi("订单门户", "Order Portal") + "</a>" +
-        "<a href='" + p("verify.html") + "'>" + bi("防伪验真", "Verify License") + "</a>" +
-        "<a href='" + p("terms.html") + "'>" + bi("服务与退款条款", "Terms &amp; Refund") + "</a>" +
-        "<a href='" + p("privacy.html") + "'>" + bi("隐私政策", "Privacy") + "</a>" +
-        "<a href='" + p("eula.html") + "'>" + bi("商业授权 EULA", "EULA") + "</a>" +
-        "<a href='" + p("status.html") + "'>" + bi("实时状态 SLO", "Live Status") + "</a>" +
-        "<a href='" + p("docs.html") + "'>" + bi("OpenAPI 文档", "API Docs") + "</a>" +
-        "<a href='" + p("llms.txt") + "'>" + bi("llms.txt", "llms.txt") + "</a>" +
+        "<button type='button' id='os-footer-health' class='pill pill-muted' style='background:transparent;cursor:pointer'><span class='live-dot is-probing'></span> API</button>" +
+        "<a href='" + p("privacy.html") + "'>" + bi("隐私政策", "Privacy Policy") + "</a>" +
+        "<a href='" + p("terms.html") + "'>" + bi("使用条款", "Terms of Use") + "</a>" +
+        "<a href='" + p("eula.html") + "'>" + bi("商用许可", "EULA") + "</a>" +
+        "<a href='" + p("trust.html") + "'>" + bi("信任中心", "Trust Center") + "</a>" +
+        "<a href='" + p("status.html") + "'>" + bi("服务状态", "Status") + "</a>" +
+        "<a href='" + p("llms.txt") + "'>llms.txt</a>" +
         "</div></div>" +
         "</div></footer>";
       var lf = document.getElementById("os-global-lead-form");
@@ -515,8 +508,8 @@
         kitName: "PhysMat_4Pillar_Compare_Starter.txt",
         kitBody: "PhysMat Lab — Curated 4-Pillar Engineering Checklist\n1. Top-Venue Paper: pdffonts (0 Type3) + pdfinfo (blind Author empty) + Crameri 8.0 batlow/lipari\n2. ADA PDF/UA-1: ISO 14289-1 StructTreeRoot + Lang + veraPDF 1.30.4 zero-error gate\n3. 4D Optics SSS: IEC 61966 dielectric linear albedo [0.013, 0.85], 0 KB LUT base-pass\n4. Silicon ECO: OpenSTA SPEF+VCD + formal UNSAT equivalence signoff\nUpgrade full kits & 24h slots -> https://physmatlab.com/pricing.html\n",
         proSku: "playbook_usd",
-        proZh: "升级完整工具包 (¥99 / $29)",
-        proEn: "Upgrade Full Kit ($29 / ¥99)"
+        proZh: "升级完整工具包 (¥99)",
+        proEn: "Upgrade Full Kit ($29)"
       },
       exactsynth: {
         badge: "SILICON ECO · SHARE 1X CHECKLIST",
@@ -529,13 +522,13 @@
         kitName: "ExactSynth_Signoff_Checklist.txt",
         kitBody: "ExactSynth Air-Gapped Silicon Signoff Checklist (Curated)\n- OpenSTA SPEF + VCD baseline power & hold slack margin check\n- Zero-reroute Multi-Vt swap constraint (0 DRC delta)\n- Formal SAT UNSAT equivalence gate before tapeout\nLock 24h refundable engineering slot ($199) -> https://physmatlab.com/exactsynth.html\n",
         proSku: "slot_deposit_199_usd",
-        proZh: "锁定 24h 可退工程槽 (¥999 / $199)",
+        proZh: "锁定 24h 可退工程槽 (¥999)",
         proEn: "Lock 24h Refundable Slot ($199)"
       },
       "pdf-ada": {
         badge: "ADA PDF/UA · SHARE 1X CHECKLIST",
         beforeEn: "5 business days · $10/page manual agency · 1.5 GB browser",
-        beforeZh: "人工外包 5 天 / $10 每页 · 1.5 GB 沉重无头浏览器",
+        beforeZh: "人工外包 5 天 / ¥70 每页 · 1.5 GB 沉重无头浏览器",
         afterEn: "3.4 KB WASM local audit · 60s auto fix · 446->0 veraPDF errors",
         afterZh: "3.4 KB WASM 零上传体检 · 60 秒自动修完 · IRS 446 错归 0（过 veraPDF）",
         shareEn: "Zero-upload 3.4 KB WASM kernel audits ADA Title II / PDF/UA-1 locally in 2s and fixes 446 IRS W-9 errors to 0:",
@@ -543,8 +536,8 @@
         kitName: "PDF_UA_2027_Curated_Checklist.txt",
         kitBody: "ADA Title II & ISO 14289-1 (PDF/UA-1) Curated 6-Point Checklist\n1. /MarkInfo << /Marked true >> & /StructTreeRoot present\n2. /Lang (en-US) declared at catalog root\n3. /DisplayDocTitle true & non-empty XMP dc:title\n4. Zero Type 3 bitmap fonts (embed Type 1 / TrueType)\n5. Figure /Alt attributes & Table /TH scope\n6. Final pass on official veraPDF 1.30.4 profile\nFull batch remediation -> https://physmatlab.com/pdf-ada.html\n",
         proSku: "ratchet_starter_9_usd",
-        proZh: "解锁 Pro 批量调用 (¥49 / $9)",
-        proEn: "Unlock Pro Batch ($9 / ¥49)"
+        proZh: "解锁 Pro 批量调用 (¥49)",
+        proEn: "Unlock Pro Batch ($9)"
       },
       studio: {
         badge: "0 KB 4D SSS · SHARE 1X PRESET CARD",
@@ -557,8 +550,8 @@
         kitName: "PhysMat_4D_SSS_Optical_Starter.txt",
         kitBody: "PhysMat 4D Analytic SSS — Curated Optical Conservation Quick-Card\n- Dielectric linear albedo safe band: [0.013, 0.85] (IEC 61966)\n- Avoid >240 sRGB albedo clipping under Lumen/Path Tracer\n- Base-pass evaluation eliminates +64 MB 4K SSSS RT & silhouette bleed\n$19 20x 4K Export Pack / $199 5-Engine Studio Pack -> https://physmatlab.com/pricing.html\n",
         proSku: "render_pack_usd",
-        proZh: "一键购 4K 材质体验包 (¥99 / $19)",
-        proEn: "Get 4K Starter Pack ($19 / ¥99)"
+        proZh: "一键购 4K 材质体验包 (¥99)",
+        proEn: "Get 4K Starter Pack ($19)"
       },
       calibrator: {
         badge: "PBR PHYSICS · SHARE 1X ALBEDO CARD",
@@ -571,7 +564,7 @@
         kitName: "PBR_IEC61966_Albedo_Card.txt",
         kitBody: "IEC 61966 Physically Safe PBR Albedo Reference Card\n- Charcoal / Dark Rubber: sRGB 30-55\n- Skin / Wood / Brick: sRGB 90-195\n- Fresh Snow / White Plaster Max: sRGB 235-242 (never 255)\nUpgrade to 4K 5-Channel PBR+SSS Pack ($19) -> https://physmatlab.com/studio.html\n",
         proSku: "render_pack_usd",
-        proZh: "升级 4K 五通道导出包 (¥99 / $19)",
+        proZh: "升级 4K 五通道导出包 (¥99)",
         proEn: "Upgrade 4K Export Pack ($19)"
       },
       workbench: {
@@ -585,8 +578,8 @@
         kitName: "WASM32_Deterministic_Starter.txt",
         kitBody: "PhysMat Lab — Curated Deterministic Verification Starter\n- Zero-import WASM32 kernels (<16 KB) run locally with 0 data upload\n- AST ratchet blocks silent assertion weakening in AI coding agents\nUnlock 200 Pro MCP Batch Calls ($9 / ¥49) -> https://physmatlab.com/mcp.html\n",
         proSku: "ratchet_starter_9_usd",
-        proZh: "购 200 次 Pro 体验包 (¥49 / $9)",
-        proEn: "Get 200 Pro Calls ($9 / ¥49)"
+        proZh: "购 200 次 Pro 体验包 (¥49)",
+        proEn: "Get 200 Pro Calls ($9)"
       },
       benchmarks: {
         badge: "VERIFIED BENCHMARKS · SHARE 1X",
@@ -599,7 +592,7 @@
         kitName: "PhysMat_Verified_Benchmarks_Summary.txt",
         kitBody: "PhysMat Lab — Verified Cross-Domain Benchmark Summary\n- Zero-Eye Paper Circuit: 18 venues, 0 Type 3, 0 chktex, Nature 99.39/100\n- ExactSynth 7nm ECO: -55.02% comb leakage, 4.88ms, 0 DRC, UNSAT\n- 4D Analytic SSS: 0 KB LUT, 55.9 FPS @ 4K, 9.39x PBRT-v4\n- PDF/UA-1 Kernel: 3.4 KB WASM, 446->0 IRS W-9 errors, 106/106 veraPDF\nExplore full packs -> https://physmatlab.com/pricing.html\n",
         proSku: "playbook_usd",
-        proZh: "解锁完整离线工程包 (¥99 / $29)",
+        proZh: "解锁完整离线工程包 (¥99)",
         proEn: "Get Offline Pro Bundle ($29)"
       },
       compare: {
@@ -613,8 +606,8 @@
         kitName: "PhysMat_Comparison_QuickCard.txt",
         kitBody: "PhysMat Lab — Head-to-Head Comparison Quick-Card\n- Paper Desk-Reject: 3s local audit vs manual trial-and-error\n- PDF/UA-1: 60s auto vs 5-day $10/p agency\n- 4D SSS: 0 KB LUT vs +64 MB SSSS RT\nInstant checkout -> https://physmatlab.com/pricing.html\n",
         proSku: "playbook_usd",
-        proZh: "一键解锁完整工程包 (¥99 / $29)",
-        proEn: "Unlock Full Kit ($29 / ¥99)"
+        proZh: "一键解锁完整工程包 (¥99)",
+        proEn: "Unlock Full Kit ($29)"
       }
     };
     var cfg = targetPages[pid];
@@ -625,12 +618,12 @@
     sec.id = "os-share-flywheel";
     sec.className = "container";
     sec.style.marginTop = "16px";
-    sec.style.marginBottom = "6px";
+    sec.style.marginBottom = "16px";
     sec.innerHTML =
-      "<div style='border:1px solid var(--hairline);border-radius:12px;padding:12px 16px;background:var(--surface);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap'>" +
+      "<div style='border:1px solid var(--line-subtle);border-radius:var(--r-md);padding:14px 18px;background:var(--surface);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap'>" +
       "<div style='display:flex;flex-direction:column;gap:4px;min-width:240px;flex:1'>" +
-      "<div class='mono' style='font-size:.68rem;color:var(--gold-hi)'>" + cfg.badge + "</div>" +
-      "<div style='font-size:.82rem;color:var(--ink-2)'><span style='color:#f87171;text-decoration:line-through;opacity:.8'>" + bi(cfg.beforeZh, cfg.beforeEn) + "</span> → <strong style='color:var(--cyan)'>" + bi(cfg.afterZh, cfg.afterEn) + "</strong></div>" +
+      "<div class='mono' style='font-size:var(--fs-xs);color:var(--gold)'>" + cfg.badge + "</div>" +
+      "<div style='font-size:var(--fs-sm);color:var(--ink-2)'><span style='color:var(--coral);text-decoration:line-through;opacity:.85'>" + bi(cfg.beforeZh, cfg.beforeEn) + "</span> → <strong style='color:var(--cyan)'>" + bi(cfg.afterZh, cfg.afterEn) + "</strong></div>" +
       "</div>" +
       "<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>" +
       "<button type='button' id='os-fw-share-btn' class='btn btn-secondary btn-sm'>" + ic("copy", "ic-sm") + "<span>" + bi("转发 1 次领精选速查卡", "Share 1x -> Starter Card") + "</span></button>" +

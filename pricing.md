@@ -3,23 +3,85 @@
 > Summary: Instant Creem USD, Afdian CNY & Base USDC checkout: $19 4K Entry Pack, $199 Studio Perpetual 4D SSS (≤5 seats, 139 MB ZIP), $39/mo RatchetGuard MCP Pro, $1,500 1-week sprint & $2,500+ 4-modality Physical AI data.
 PhysMat
 
-Flagships
+Home
 
-ExactSynth EDA
-
-QED Live
+Silicon EDA
 
 Benchmarks
 
 Pricing
 
-Blog
+Journal
 
-Products
+Labs
+
+QED Live
+
+Blind-commit quant feed, risk shield & 12 x402 routes
+
+PBR Calibrator
+
+Zero-upload browser audit for albedo & metallic leaks
+
+WASM Workbench
+
+Local security, Greeks, ACES & physics audit suite
+
+3D Optics Studio
+
+Zero-upload 4K 5-channel PBR+SSS map extractor
+
+Enterprise
+
+4-modality Physical AI data, invoices & Mutual NDA
+
+2027 ADA Audit
+
+15 .gov/.edu PDF/UA-1 veraPDF compliance benchmark
+
+API Docs
+
+OpenAPI 3.1, 17-tool MCP & x402 protocol reference
+
+System Status
+
+Edge worker availability, R2 delivery & live probes
 
 中文
 
-Buy $199
+Get Pack $199
+
+PhysMat
+
+Home
+
+Silicon EDA
+
+Benchmarks
+
+Pricing
+
+Journal
+
+Labs & Docs
+
+QED Live
+
+PBR Calibrator
+
+WASM Workbench
+
+3D Optics Studio
+
+Enterprise
+
+2027 ADA Audit
+
+API Docs
+
+System Status
+
+Get Pack $199
 
 ALGORITHMIC PRICING · 24H TURNAROUND · ZERO-TRUST ESCROW
 
@@ -27,23 +89,21 @@ Algorithmic Pricing, Verified in 24 Hours
 
 Custom bottlenecks priced by a transparent formula: $199 refundable slot deposit (100% credited), 24h time-locked verification build, pay balance only after pass; standard kits ship in 0s with 14d refund.
 
+Lock 24h Slot ($199)
+
 USD · Creem
 
 CNY · Afdian
 
 USDC · Base
 
-Lock 24h Slot ($199)
-
 PHYSMAT COMMERCE LEDGER · 9 LIVE SKUS
 
 3-RAIL LIVE
 
-0 KB Closed-Form Optics & 12 Zero-Import WASM32 Kernels
-
 01 · Slot
 
-$199 / ¥999 Slot · 100% Credited
+$199 Slot · 100% Credited
 
 02 · SLA
 
@@ -63,101 +123,21 @@ Run Quote Formula ↓
 
 CREEM USD
 
-Card / Apple Pay / Google Pay · 0s Fulfillment
+Card / Apple Pay · 0s Fulfillment
 
 AFDIAN CNY
 
-WeChat / Alipay CNY · Instant Delivery
+WeChat / Alipay · Instant Delivery
 
 BASE USDC
 
-Base L2 On-Chain Settlement · 0% Broker Cut
+Base L2 On-Chain · 0% Broker Cut
 
-14-DAY GUARANTEE
+14-DAY REFUND
 
-14-Day All-Rail Refund Guarantee
+All-Rail Guarantee · Verifiable Receipt
 
-BTC SHA-256
-
-SHA-256 Public Proof & Verifiable Receipt
-
-$199 24H SLOT
-
-100% Credited · 48h Time-Locked Eval Build
-
-CREEM USD
-
-Card / Apple Pay / Google Pay · 0s Fulfillment
-
-AFDIAN CNY
-
-WeChat / Alipay CNY · Instant Delivery
-
-BASE USDC
-
-Base L2 On-Chain Settlement · 0% Broker Cut
-
-14-DAY GUARANTEE
-
-14-Day All-Rail Refund Guarantee
-
-BTC SHA-256
-
-SHA-256 Public Proof & Verifiable Receipt
-
-$199 24H SLOT
-
-100% Credited · 48h Time-Locked Eval Build
-
-CREEM USD
-
-Card / Apple Pay / Google Pay · 0s Fulfillment
-
-AFDIAN CNY
-
-WeChat / Alipay CNY · Instant Delivery
-
-BASE USDC
-
-Base L2 On-Chain Settlement · 0% Broker Cut
-
-14-DAY GUARANTEE
-
-14-Day All-Rail Refund Guarantee
-
-BTC SHA-256
-
-SHA-256 Public Proof & Verifiable Receipt
-
-$199 24H SLOT
-
-100% Credited · 48h Time-Locked Eval Build
-
-CREEM USD
-
-Card / Apple Pay / Google Pay · 0s Fulfillment
-
-AFDIAN CNY
-
-WeChat / Alipay CNY · Instant Delivery
-
-BASE USDC
-
-Base L2 On-Chain Settlement · 0% Broker Cut
-
-14-DAY GUARANTEE
-
-14-Day All-Rail Refund Guarantee
-
-BTC SHA-256
-
-SHA-256 Public Proof & Verifiable Receipt
-
-$199 24H SLOT
-
-100% Credited · 48h Time-Locked Eval Build
-
-Free Verification · Zero Risk
+Free Audit · Local
 
 NO LOGIN
 
@@ -253,7 +233,7 @@ Corporate invoice, Mutual NDA & 24h engineering SLA
 
 Book B2B Pro-Forma
 
-Or $1,500 1-Week Sprint ->
+Or $1,500 1-Week Sprint →
 
 PRIORITY 24H SLOT · 100% CREDITED
 
@@ -280,3 +260,23 @@ Settlement Unlock
 Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report and 48h time-locked eval build.
 
 Engineering Domain Weight
+
+w_d =
+
+1.20
+
+Math / Quant / Optics Kernel
+
+1.00
+
+SQL / Warehouse Query Rewrite
+
+1.20
+
+GPU / Physics / Bio-Chem Sim
+
+1.45
+
+Silicon RTL / Multi-Vt ECO
+
+1.65

@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="zh-CN" data-lang="zh" data-theme="obsidian">
+<html lang="zh-CN" data-lang="zh" data-theme="obsidian" data-base="../">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>简历 ATS 机筛排雷器 × 隐形乱码与量化指标一键重写 · PhysMat Lab 零上传电路工场</title>
   <meta name="description" content="投了 100 份简历全石沉大海？先 0 上传 3 秒测测是不是日期格式混乱、缺量化成果、中英混排黏连被 ATS 机筛直接淘汰！"/>
+  <meta name="theme-color" content="#0B0B0C"/>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
   <link rel="stylesheet" href="../assets/wish_tokens.css"/>
   <link rel="stylesheet" href="../assets/wish_design_compiled.css"/>
@@ -12,18 +13,20 @@
     .sf-top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 16px; border:1px solid rgba(var(--cyan-rgb),0.4); border-radius:12px; background:linear-gradient(135deg, rgba(var(--cyan-rgb),0.08), rgba(var(--gold-rgb),0.05)); margin-bottom:18px; }
     .sf-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:16px; margin-top:16px; }
     .sf-card { border:1px solid var(--hairline); border-radius:14px; padding:16px; background:var(--surface); }
-    .sf-item { border:1px solid var(--hairline); border-radius:10px; padding:10px 12px; margin-bottom:10px; background:rgba(255,255,255,0.02); font-size:.82rem; }
-    .sf-item.is-locked { border-color:rgba(var(--gold-rgb),0.5); background:linear-gradient(135deg, rgba(var(--gold-rgb),0.07), rgba(0,0,0,0.3)); }
+    .sf-item { border:1px solid var(--hairline); border-radius:10px; padding:10px 12px; margin-bottom:10px; background:var(--bg-deep); font-size:.82rem; }
+    .sf-item.is-locked { border-color:rgba(var(--gold-rgb),0.5); background:linear-gradient(135deg, rgba(var(--gold-rgb),0.09), var(--bg-deep)); }
     .sf-code { margin:8px 0 0; white-space:pre-wrap; word-break:break-word; font-family:var(--font-mono); font-size:.78rem; color:var(--cyan); }
     .sf-blur { filter:blur(4.5px); user-select:none; pointer-events:none; opacity:.55; }
     .sf-lock { margin-top:8px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; color:var(--gold-hi); font-size:.76rem; font-weight:700; }
-    .sf-err { display:inline-block; padding:1px 6px; border-radius:6px; background:rgba(248,113,113,0.16); color:#fca5a5; font-size:.7rem; font-family:var(--font-mono); margin-right:4px; }
+    .sf-err { display:inline-block; padding:1px 6px; border-radius:6px; background:rgba(251,113,133,0.14); color:var(--coral); font-size:.7rem; font-family:var(--font-mono); margin-right:4px; }
     .sf-ok { display:inline-block; padding:1px 6px; border-radius:6px; background:rgba(34,211,238,0.14); color:var(--cyan); font-size:.7rem; font-family:var(--font-mono); margin-right:4px; }
     .sf-score { font-family:var(--font-mono); font-size:2.2rem; font-weight:700; line-height:1; }
-    @media (max-width: 960px) { .sf-grid { grid-template-columns:1fr; } }
+    h1, h2, h3, .h1, .h2, .h3 { letter-spacing:0.01em; }
+    @media (max-width: 960px) { .sf-grid, .sf-tiers { grid-template-columns:1fr !important; } }
   </style>
   <script defer src="../assets/wish_manifest.js"></script>
   <script defer src="../assets/attribution.js"></script>
+  <script>(function(){var f=window.fetch,b=document.documentElement.getAttribute("data-base")||"../";if(f)window.fetch=function(u,o){return f.call(this,typeof u==="string"&&u.indexOf("assets/wasm/")===0?b+u:u,o);};})();</script>
   <script defer src="../assets/wish_commerce_os.js"></script>
   <script defer src="../assets/solver_circuit_runtime.js"></script>
   <link rel="canonical" href="https://physmatlab.com/solvers/work-resume-ats-xray.html"/>
@@ -41,10 +44,11 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"简历 ATS 机筛排雷器 × 隐形乱码与量化指标一键重写 · PhysMat Lab 零上传电路工场","description":"投了 100 份简历全石沉大海？先 0 上传 3 秒测测是不是日期格式混乱、缺量化成果、中英混排黏连被 ATS 机筛直接淘汰！","url":"https://physmatlab.com/solvers/work-resume-ats-xray.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="../assets/vendor/notyf.min.css"/>
-  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
 </head>
-<body data-page="solver-work-resume-ats-xray" data-solver-slug="work-resume-ats-xray" data-engine-mode="resume_ats" data-sku-id="ratchet_starter_9_usd">
-<main class="page-pad" style="padding-top:24px">
+<body data-page="solver-work-resume-ats-xray" data-solver-slug="work-resume-ats-xray" data-engine-mode="resume_ats" data-sku-id="ratchet_starter_9_usd" data-base="../">
+<div id="os-nav-slot" data-base="../"></div>
+<main class="page-pad">
   <section class="container section-tight">
     <div class="sf-top">
       <div>
@@ -111,7 +115,7 @@
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px">
+    <div class="sf-tiers" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px">
       <div class="sf-card">
         <div class="mono" style="font-size:.72rem;color:var(--cyan)">FREE · 免费残血传播版</div>
         <h3 class="h4" style="margin:6px 0">¥0 免费全维排雷</h3>
@@ -136,6 +140,8 @@
     </div>
   </section>
 </main>
+<div id="os-footer-slot" data-base="../"></div>
+<script defer src="../assets/wish_shell.js"></script>
   <script defer src="../assets/vendor/lenis.min.js"></script>
   <script defer src="../assets/vendor/motion.min.js"></script>
   <script defer src="../assets/vendor/fuse.basic.min.js"></script>

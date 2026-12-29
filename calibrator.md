@@ -169,7 +169,7 @@ FROM FREE CALIBRATION TO PRODUCTION 4K & STUDIO PIPELINES
 
 Watch 10s Live 4K 55.9 FPS Proof — Then Unlock Calibrated Materials or Start for $9
 
-先看 10 秒 4K 55.9 FPS 实机录屏，再领免费 1K 校准包或 $9 无脑破冰体验
+先看 10 秒 4K 55.9 FPS 实机录屏，再领免费 1K 校准包或 ¥49 起步体验
 
 ▶ 10s 4K LIVE DEMO
 
@@ -179,7 +179,7 @@ Watch UE5.9 0 KB LUT 4D SSS Proof on YouTube →
 
 $0 FREE · INSTANT LOCAL ZIP + BENCHMARK UPDATES
 
-$0 免费 · 浏览器秒打包 + 基准实测包
+¥0 免费 · 浏览器秒打包 + 基准实测包
 
 Download 3 Calibrated 1K Reference Materials
 
@@ -203,21 +203,27 @@ $199 TRUE 4K INDUSTRIAL LIBRARY --
 
 START AT $9 · INSTANT CREEM / BASE USDC · 14-DAY REFUND
 
-$9 破冰直通 · Creem 动态结账 · 14 天退款保障
+¥49 破冰直通 · 秒级交付 · 14 天退款保障
 
 Start for $9 — Or Unlock Full 4K 5-Engine Library ($29 / $199)
 
-$9 无脑破冰起步，或直通真 4K 五引擎物理库 ($29 / $199)
+¥49 破冰起步，或直通真 4K 五引擎物理库 (¥99 / ¥999)
 
 Zero-risk first step: $9 gets 200 Pro batch MCP verifications instantly; $29 unlocks the offline engineering repro kit; $199 unlocks the full 139 MB 5-engine 0 KB LUT 4D Analytic SSS Studio Pack (UE5.9 55.9 FPS @ 4K, ≤5 seats perpetual).
 
-低门槛先验证：$9 立刻得 200 次 Pro 批算与校验额度；$29 拿下离线工程复现包；$199 永久买断 139 MB 五引擎 0 KB 4D SSS 真 4K 商业套件（UE5.9 / Unity / Blender / Vulkan，≤5 席位）。
+低门槛先验证：¥49 立刻得 200 次 Pro 批算与校验额度；¥99 拿下离线工程复现包；¥999 永久买断 139 MB 五引擎 0 KB 4D SSS 真 4K 商业套件（UE5.9 / Unity / Blender / Vulkan，≤5 席位）。
 
 Start $9 Starter →
 
+¥49 破冰体验 →
+
 $29 Repro Kit
 
+¥99 复现包
+
 $199 4K Studio Pack
+
+¥999 4K 商业套件
 
 ENTERPRISE B2B · MUTUAL NDA
 
@@ -225,15 +231,19 @@ ENTERPRISE B2B · MUTUAL NDA
 
 Book $1,500 Asset Sprint or $3,500 GPU Fleet Audit
 
-预约 $1,500 物理资产冲刺 / $3,500 GPU 深度审计
+预约 ¥10,800 物理资产冲刺 / ¥25,000 GPU 深度审计
 
 Fixed-scope 1-week UE5/Unity shader & physical asset calibration sprint ($1,500), or 5-day production GPU roofline & conservation pipeline audit ($3,500, 100% credited to integration).
 
-1 周固定范围 UE5/Unity 物理资产与 Shader 集成冲刺（$1,500），或 5 天生产级 GPU 屋顶线与物理仿真降本审计（$3,500，100% 抵扣后续签约）。
+1 周固定范围 UE5/Unity 物理资产与 Shader 集成冲刺（¥10,800），或 5 天生产级 GPU 屋顶线与物理仿真降本审计（¥25,000，100% 抵扣后续签约）。
 
 $1,500 Sprint
 
+¥10,800 冲刺
+
 $3,500 GPU Audit
+
+¥25,000 GPU 审计
 
 Book Slot →
 
@@ -270,11 +280,3 @@ Metallic
 金属度
 
 vs Your Map
-
-对比当前贴图
-
-Calibration Note
-
-工程校准要点
-
-Loading physical benchmark table…

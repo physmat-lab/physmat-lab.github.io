@@ -5,68 +5,64 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>ExactSynth — Air-Gapped Post-Synthesis Silicon Leakage ECO &amp; AI-for-EDA Engine · PhysMat Lab</title>
   <meta name="description" content="Third-party certified post-synthesis resynth &amp; Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area &amp; -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox."/>
-  <meta name="theme-color" content="#060709"/>
+  <meta name="theme-color" content="#0B0B0C"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
-  <link rel="preload" href="assets/vendor/geist-mono.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="preload" href="assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
   <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <style>
     .esyn-hero { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(300px, 0.96fr); gap: 28px; align-items: center; }
     .esyn-hero-card { padding: clamp(24px, 3vw, 38px) !important; margin-bottom: 18px !important; }
-    .esyn-hero-card .lab-hero-bg { opacity: 0.62; object-position: 62% center; filter: saturate(1.02) contrast(1.08) brightness(1.12); }
-    .esyn-hero-card .lab-hero-scrim { background: radial-gradient(64% 82% at 78% 36%, rgba(var(--cyan-rgb), 0.14) 0%, rgba(var(--gold-rgb), 0.10) 44%, transparent 76%), linear-gradient(96deg, rgba(8, 10, 15, 0.84) 0%, rgba(8, 10, 15, 0.56) 48%, rgba(8, 10, 15, 0.16) 100%), linear-gradient(180deg, rgba(8, 10, 15, 0.18) 0%, rgba(8, 10, 15, 0.64) 100%); }
+    .esyn-hero-card .lab-hero-bg { opacity: 0.56; object-position: 62% center; filter: saturate(0.95) contrast(1.06); }
+    .esyn-hero-card .lab-hero-scrim { background: radial-gradient(64% 82% at 78% 36%, rgba(var(--cyan-rgb), 0.12) 0%, rgba(var(--gold-rgb), 0.09) 44%, transparent 76%), linear-gradient(96deg, rgba(11, 11, 12, 0.88) 0%, rgba(11, 11, 12, 0.58) 48%, rgba(11, 11, 12, 0.18) 100%), linear-gradient(180deg, rgba(11, 11, 12, 0.20) 0%, rgba(11, 11, 12, 0.68) 100%); }
     html[data-theme="ivory"] .esyn-hero-card .lab-hero-bg { opacity: 0.18; }
-    html[data-theme="ivory"] .esyn-hero-card .lab-hero-scrim { background: linear-gradient(96deg, rgba(250, 250, 248, 0.96) 0%, rgba(250, 250, 248, 0.86) 54%, rgba(250, 250, 248, 0.64) 100%); }
-    .esyn-stat-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.20); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 54px rgba(0, 0, 0, 0.45); backdrop-filter: blur(16px); }
-    .esyn-stat-tile { padding: 18px 18px; background: rgba(24, 29, 40, 0.80); }
+    html[data-theme="ivory"] .esyn-hero-card .lab-hero-scrim { background: linear-gradient(96deg, rgba(247, 246, 242, 0.96) 0%, rgba(247, 246, 242, 0.86) 54%, rgba(247, 246, 242, 0.64) 100%); }
+    .esyn-stat-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line-strong); border: 1px solid var(--line-strong); border-radius: var(--r-md); overflow: hidden; box-shadow: 0 20px 54px rgba(0, 0, 0, 0.42); backdrop-filter: blur(14px); }
+    .esyn-stat-tile { padding: 18px; background: rgba(20, 20, 22, 0.86); }
     html[data-theme="ivory"] .esyn-stat-tile { background: rgba(255, 255, 255, 0.94); }
-    .esyn-stat-num { font-family: var(--font-mono); font-size: 1.48rem; font-weight: 640; letter-spacing: -0.025em; color: var(--cyan); line-height: 1.15; font-variant-numeric: tabular-nums; }
-    .esyn-stat-lbl { font-size: .74rem; color: #D4DAE6; margin-top: 6px; line-height: 1.42; }
-    html[data-theme="ivory"] .esyn-stat-lbl { color: var(--muted); }
-    .esyn-badge-live { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(var(--cyan-rgb), .36); background: rgba(var(--cyan-rgb), .08); color: var(--cyan); font-family: var(--font-mono); font-size: .7rem; font-weight: 600; }
+    .esyn-stat-num { font-family: var(--font-mono); font-size: var(--fs-h3); font-weight: 640; letter-spacing: -0.025em; color: var(--cyan); line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .esyn-stat-lbl { font-size: var(--fs-xs); color: var(--ink-2); margin-top: 6px; line-height: 1.45; }
+    .esyn-badge-live { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: var(--r-pill); border: 1px solid rgba(var(--cyan-rgb), .36); background: rgba(var(--cyan-rgb), .08); color: var(--cyan); font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 600; }
     .esyn-lab-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr); gap: 18px; align-items: start; }
-    .esyn-panel { border: 1px solid var(--hairline); border-radius: 12px; background: var(--t1-card-bg); box-shadow: inset 0 1px 0 var(--top-sheen); overflow: hidden; }
-    .esyn-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 11px 14px; border-bottom: 1px solid var(--hairline); background: rgba(255, 255, 255, 0.025); }
-    html[data-theme="ivory"] .esyn-panel-head { background: var(--surface-2); }
-    .esyn-textarea { width: 100%; min-height: 295px; padding: 14px; border: 0; background: #07090d; color: #dbeafe; font-family: var(--font-mono); font-size: .76rem; line-height: 1.55; resize: vertical; outline: none; display: block; }
-    html[data-theme="ivory"] .esyn-textarea { background: #f8fafc; color: #0f172a; }
-    .esyn-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px 14px; border-top: 1px solid var(--hairline); background: var(--surface); }
-    .esyn-field { display: flex; flex-direction: column; gap: 5px; font-size: .72rem; color: var(--muted); }
-    .esyn-field select, .esyn-field input { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--hairline-hi); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: .78rem; }
-    .esyn-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border-bottom: 1px solid var(--hairline); }
+    .esyn-panel { border: 1px solid var(--line-subtle); border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 1px 0 var(--top-sheen); overflow: hidden; }
+    .esyn-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 11px 14px; border-bottom: 1px solid var(--line-subtle); background: var(--table-header); }
+    .esyn-textarea { width: 100%; min-height: 295px; padding: 14px; border: 0; background: var(--bg-deep); color: var(--ink); font-family: var(--font-mono); font-size: var(--fs-xs); line-height: 1.55; resize: vertical; outline: none; display: block; }
+    .esyn-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line-subtle); background: var(--surface); }
+    .esyn-field { display: flex; flex-direction: column; gap: 5px; font-size: var(--fs-xs); color: var(--muted); }
+    .esyn-field select, .esyn-field input { padding: 7px 10px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: var(--fs-xs); }
+    .esyn-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line-subtle); border-bottom: 1px solid var(--line-subtle); }
     .esyn-kpi { padding: 12px 14px; background: var(--bg-deep); }
-    .esyn-kpi .lbl { font-size: .66rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
-    .esyn-kpi .val { font-family: var(--font-mono); font-size: 1.24rem; font-weight: 620; margin-top: 4px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .esyn-kpi .lbl { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    .esyn-kpi .val { font-family: var(--font-mono); font-size: var(--fs-lead); font-weight: 620; margin-top: 4px; color: var(--ink); font-variant-numeric: tabular-nums; }
     .esyn-kpi .val.esyn-pos { color: var(--cyan); }
-    .esyn-kpi .sub { font-size: .68rem; color: var(--muted); margin-top: 2px; }
-    .esyn-codebox { margin: 0; padding: 14px; max-height: 270px; overflow: auto; background: #07090d; color: #cbd5e1; font-family: var(--font-mono); font-size: .74rem; line-height: 1.5; }
-    html[data-theme="ivory"] .esyn-codebox { background: #f8fafc; color: #0f172a; }
+    .esyn-kpi .sub { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
+    .esyn-codebox { margin: 0; padding: 14px; max-height: 270px; overflow: auto; background: var(--bg-deep); color: var(--ink-2); font-family: var(--font-mono); font-size: var(--fs-xs); line-height: 1.55; }
     .esyn-table-wrap { overflow-x: auto; }
-    .esyn-tbl { width: 100%; border-collapse: collapse; font-size: .72rem; }
-    .esyn-tbl th, .esyn-tbl td { padding: 9px 8px; border-bottom: 1px solid var(--hairline); text-align: left; white-space: nowrap; }
-    .esyn-tbl th { color: var(--muted); font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; background: var(--table-head); }
-    #sandbox, #benchmarks, #pricing { scroll-margin-top: 88px; }
+    .esyn-tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); }
+    .esyn-tbl th, .esyn-tbl td { padding: 9px 8px; border-bottom: 1px solid var(--line-subtle); text-align: left; white-space: nowrap; }
+    .esyn-tbl th { color: var(--muted); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .05em; background: var(--table-header); }
+    #sandbox, #benchmarks, #pricing { scroll-margin-top: 72px; }
     .esyn-pos { color: var(--cyan); font-weight: 600; font-family: var(--font-mono); }
-    .esyn-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden; }
+    .esyn-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line-subtle); border: 1px solid var(--line-subtle); border-radius: var(--r-md); overflow: hidden; }
     .esyn-track-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; background: var(--surface); transition: background 180ms var(--ease); }
-    .esyn-track-card:hover { background: var(--surface-2); }
-    .esyn-track-tag { display: inline-block; width: fit-content; padding: 3px 9px; border-radius: 999px; font-family: var(--font-mono); font-size: .68rem; border: 1px solid rgba(var(--cyan-rgb), .34); color: var(--cyan); background: rgba(var(--cyan-rgb), .07); }
+    .esyn-track-card:hover { background: var(--surface-hover); }
+    .esyn-track-tag { display: inline-block; width: fit-content; padding: 3px 9px; border-radius: var(--r-pill); font-family: var(--font-mono); font-size: var(--fs-xs); border: 1px solid rgba(var(--cyan-rgb), .34); color: var(--cyan); background: rgba(var(--cyan-rgb), .07); }
     .esyn-pricing-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .esyn-price-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--t1-card-bg); box-shadow: inset 0 1px 0 var(--top-sheen); transition: border-color 180ms var(--ease); }
-    .esyn-price-card:hover { border-color: var(--hairline-hi); }
+    .esyn-price-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--line-subtle); border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 1px 0 var(--top-sheen); transition: border-color 180ms var(--ease); }
+    .esyn-price-card:hover { border-color: var(--line-strong); }
     .esyn-price-card.is-featured { border-color: rgba(var(--gold-rgb), .46); box-shadow: inset 0 1px 0 rgba(var(--gold-rgb), .24); background: linear-gradient(180deg, rgba(var(--gold-rgb), .075), var(--surface) 48%); }
-    .esyn-price-num { font-family: var(--font-mono); font-size: 1.85rem; font-weight: 620; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
-    .esyn-list { margin: 0; padding-left: 17px; font-size: .8rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+    .esyn-price-num { font-family: var(--font-mono); font-size: var(--fs-h2); font-weight: 620; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .esyn-list { margin: 0; padding-left: 17px; font-size: var(--fs-sm); color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
     .esyn-snippet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .esyn-trust-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden; margin-top: 18px; }
+    .esyn-trust-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line-subtle); border: 1px solid var(--line-subtle); border-radius: var(--r-md); overflow: hidden; margin-top: 18px; }
     .esyn-trust-step { padding: 18px 20px; background: var(--surface); }
     .esyn-cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
-    .esyn-cert-card { padding: 20px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--t1-card-bg); box-shadow: inset 0 1px 0 var(--top-sheen); display: flex; flex-direction: column; gap: 12px; }
-    .esyn-cert-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: 10px; overflow: hidden; }
+    .esyn-cert-card { padding: 20px; border: 1px solid var(--line-subtle); border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 1px 0 var(--top-sheen); display: flex; flex-direction: column; gap: 12px; }
+    .esyn-cert-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line-subtle); border: 1px solid var(--line-subtle); border-radius: var(--r-sm); overflow: hidden; }
     .esyn-cert-kpi { padding: 10px 11px; background: var(--bg-deep); }
-    .esyn-cert-kpi .num { font-family: var(--font-mono); font-size: 1.06rem; font-weight: 620; color: var(--cyan); line-height: 1.15; font-variant-numeric: tabular-nums; }
-    .esyn-cert-kpi .cap { font-size: .68rem; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+    .esyn-cert-kpi .num { font-family: var(--font-mono); font-size: var(--fs-lead); font-weight: 620; color: var(--cyan); line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .esyn-cert-kpi .cap { font-size: var(--fs-xs); color: var(--muted); margin-top: 3px; line-height: 1.35; }
     @media (max-width: 1080px) {
       .esyn-hero, .esyn-lab-grid, .esyn-tracks, .esyn-pricing-grid, .esyn-snippet-grid, .esyn-trust-bar, .esyn-cert-grid { grid-template-columns: 1fr; }
       .esyn-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -95,27 +91,27 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_exactsynth.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"SoftwareApplication","name":"ExactSynth Air-Gapped Post-Synthesis Leakage & Multi-Vt ECO Optimizer","applicationCategory":"DeveloperApplication","operatingSystem":"Linux x86_64, Windows x64, WebAssembly (0-Upload Browser)","url":"https://physmatlab.com/exactsynth.html","image":"https://physmatlab.com/assets/og/og_exactsynth.png","description":"Third-party certified post-synthesis resynth & Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area & -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"0","highPrice":"3500","offerCount":"4"}}]}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
-  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body data-page="exactsynth">
 <div id="os-nav-slot"></div>
 
-<main class="page-pad" style="padding-top:86px">
+<main class="page-pad" style="padding-top:76px">
   <!-- SECTION 1: HERO -->
   <section class="container section-tight" style="padding-top:14px;padding-bottom:20px">
     <div class="lab-hero esyn-hero-card">
-      <img class="lab-hero-bg" src="assets/hero/hero_exactsynth_wafer.jpg" alt="" aria-hidden="true" loading="eager" decoding="async"/>
+      <img class="lab-hero-bg" src="assets/hero/hero_exactsynth_wafer.webp" alt="" aria-hidden="true" loading="eager" decoding="async"/>
       <div class="lab-hero-scrim" aria-hidden="true"></div>
       <div class="lab-hero-inner esyn-hero">
         <div>
           <div class="kicker">
             <span id="esyn-wasm-badge" class="esyn-badge-live">LOADING 4.3 KB ZERO-IMPORT WASM32…</span>
           </div>
-          <h1 class="h2" style="margin-top:14px;font-size:clamp(1.78rem,2.75vw,2.45rem);line-height:1.16">
+          <h1 class="h2" style="margin-top:14px;font-size:var(--fs-h2);line-height:1.18">
             <span class="t-en">Cut Post-Route Area 21%.<br/>Halve 7nm Leakage.</span>
             <span class="t-zh">布线后面积直降 21%，<br/>7nm 漏电减半。</span>
           </h1>
-          <p class="lead" style="margin-top:12px;font-size:.94rem;max-width:560px;color:#E2E8F0">
+          <p class="lead" style="margin-top:12px;font-size:var(--fs-body);max-width:560px;color:var(--ink-2)">
             <span class="t-en">A 369 KB offline post-synthesis &amp; Multi-Vt ECO engine verified end-to-end by OpenROAD, OpenSTA (SPEF+VCD), and Kepler-Formal SAT equivalence—emitting drop-in DC, PrimeTime, and Innovus Tcl in milliseconds.</span>
             <span class="t-zh">369 KB 零依赖离线重综合与 Multi-Vt ECO 引擎，全程通过 OpenROAD、OpenSTA（SPEF+VCD）与 Kepler-Formal SAT 形式等价第三方实测，毫秒直出 DC / PrimeTime / Innovus 增量脚本。</span>
           </p>
@@ -155,8 +151,8 @@
 
   <!-- SECTION 1.5: BESPOKE SVG ARCHITECTURE EXPLAINER (STRIPE x ANTHROPIC STYLE) -->
   <section class="container section-tight" style="padding-top:6px">
-    <div style="border:1px solid var(--hairline-strong);border-radius:14px;background:radial-gradient(80% 70% at 50% 0%,rgba(229,193,133,0.06),transparent 72%),var(--surface);box-shadow:inset 0 1px 0 var(--top-sheen);overflow:hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid var(--hairline);font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">
+    <div style="border:1px solid var(--line-strong);border-radius:var(--r-md);background:radial-gradient(80% 70% at 50% 0%,rgba(var(--gold-rgb),0.06),transparent 72%),var(--surface);box-shadow:inset 0 1px 0 var(--top-sheen);overflow:hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line-subtle);font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">
         <span><span class="t-en">ARCHITECTURE · ZERO-ROUTE-DELTA SILICON ECO FLOW</span><span class="t-zh">架构原理图 · 零绕线变动后综合与 Multi-Vt ECO 闭环</span></span>
         <span style="color:var(--gold)">369 KB · AIR-GAPPED</span>
       </div>
@@ -164,33 +160,33 @@
         <svg viewBox="0 0 980 176" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ExactSynth Post-Synthesis and Multi-Vt ECO Verification Pipeline" style="width:100%;height:auto;display:block">
           <defs>
             <linearGradient id="esynGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E5C185"/><stop offset="100%" stop-color="#5EEAD4"/></linearGradient>
-            <marker id="esynArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 2L8 5L1 8" stroke="#8B93A3" stroke-width="1.4" fill="none"/></marker>
+            <marker id="esynArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 2L8 5L1 8" stroke="#94949E" stroke-width="1.4" fill="none"/></marker>
           </defs>
-          <rect x="14" y="24" width="206" height="126" rx="12" fill="#0B0D11" stroke="rgba(255,255,255,0.14)"/>
-          <text x="30" y="50" fill="#8B93A3" font-family="Geist Mono,monospace" font-size="10.5" letter-spacing="1.2">01 · INPUT ARTIFACTS</text>
-          <text x="30" y="78" fill="#F5F7FA" font-family="Geist,sans-serif" font-size="15.5" font-weight="600">Mapped Gate Netlist</text>
-          <text x="30" y="102" fill="#9AA3B2" font-family="Geist Mono,monospace" font-size="11.5">Verilog (.v) + Liberty (.lib)</text>
-          <text x="30" y="122" fill="#9AA3B2" font-family="Geist Mono,monospace" font-size="11.5">SDC + 6_final.spef + VCD</text>
+          <rect x="14" y="24" width="206" height="126" rx="12" fill="#141416" stroke="rgba(255,255,255,0.16)"/>
+          <text x="30" y="50" fill="#94949E" font-family="Geist Mono,monospace" font-size="10.5" letter-spacing="1.2">01 · INPUT ARTIFACTS</text>
+          <text x="30" y="78" fill="#F5F5F7" font-family="Geist,sans-serif" font-size="15.5" font-weight="600">Mapped Gate Netlist</text>
+          <text x="30" y="102" fill="#B8B8C0" font-family="Geist Mono,monospace" font-size="11.5">Verilog (.v) + Liberty (.lib)</text>
+          <text x="30" y="122" fill="#B8B8C0" font-family="Geist Mono,monospace" font-size="11.5">SDC + 6_final.spef + VCD</text>
           <path d="M220 87H264" stroke="url(#esynGold)" stroke-width="1.6" marker-end="url(#esynArr)"/>
 
-          <rect x="268" y="18" width="234" height="138" rx="12" fill="#11141B" stroke="rgba(229,193,133,0.42)"/>
+          <rect x="268" y="18" width="234" height="138" rx="12" fill="#1A1A1E" stroke="rgba(229,193,133,0.42)"/>
           <text x="284" y="45" fill="#E5C185" font-family="Geist Mono,monospace" font-size="9.5" letter-spacing="0.8">02 · EXACTSYNTH (369 KB)</text>
-          <text x="284" y="73" fill="#F5F7FA" font-family="Geist,sans-serif" font-size="15" font-weight="600">Exact Resynth + Multi-Vt</text>
-          <text x="284" y="98" fill="#C7CDD8" font-family="Geist Mono,monospace" font-size="11">SLVT → LVT → RVT Swapping</text>
+          <text x="284" y="73" fill="#F5F5F7" font-family="Geist,sans-serif" font-size="15" font-weight="600">Exact Resynth + Multi-Vt</text>
+          <text x="284" y="98" fill="#B8B8C0" font-family="Geist Mono,monospace" font-size="11">SLVT → LVT → RVT Swapping</text>
           <text x="284" y="118" fill="#5EEAD4" font-family="Geist Mono,monospace" font-size="11">4.88 ms ECO · 0 Route Delta</text>
-          <text x="284" y="138" fill="#8B93A3" font-family="Geist Mono,monospace" font-size="10.5">33+ evals/s/core · 0 FlexLM</text>
+          <text x="284" y="138" fill="#94949E" font-family="Geist Mono,monospace" font-size="10.5">33+ evals/s/core · 0 FlexLM</text>
           <path d="M502 87H546" stroke="url(#esynGold)" stroke-width="1.6" marker-end="url(#esynArr)"/>
 
-          <rect x="550" y="24" width="194" height="126" rx="12" fill="#0B0D11" stroke="rgba(94,234,212,0.34)"/>
+          <rect x="550" y="24" width="194" height="126" rx="12" fill="#141416" stroke="rgba(94,234,212,0.34)"/>
           <text x="566" y="50" fill="#5EEAD4" font-family="Geist Mono,monospace" font-size="9.5" letter-spacing="0.8">03 · FORMAL &amp; STA GATE</text>
-          <text x="566" y="78" fill="#F5F7FA" font-family="Geist,sans-serif" font-size="14.5" font-weight="600">100% 3rd-Party Proof</text>
-          <text x="566" y="102" fill="#C7CDD8" font-family="Geist Mono,monospace" font-size="10.5">Kepler SAT: UNSAT (0.59s)</text>
-          <text x="566" y="122" fill="#C7CDD8" font-family="Geist Mono,monospace" font-size="10.5">OpenROAD 0 DRC · STA</text>
+          <text x="566" y="78" fill="#F5F5F7" font-family="Geist,sans-serif" font-size="14.5" font-weight="600">100% 3rd-Party Proof</text>
+          <text x="566" y="102" fill="#B8B8C0" font-family="Geist Mono,monospace" font-size="10.5">Kepler SAT: UNSAT (0.59s)</text>
+          <text x="566" y="122" fill="#B8B8C0" font-family="Geist Mono,monospace" font-size="10.5">OpenROAD 0 DRC · STA</text>
           <path d="M744 87H782" stroke="url(#esynGold)" stroke-width="1.6" marker-end="url(#esynArr)"/>
 
-          <rect x="786" y="24" width="180" height="126" rx="12" fill="#0B0D11" stroke="rgba(255,255,255,0.16)"/>
-          <text x="802" y="50" fill="#8B93A3" font-family="Geist Mono,monospace" font-size="10.5" letter-spacing="1.2">04 · DROP-IN SIGN-OFF</text>
-          <text x="802" y="78" fill="#F5F7FA" font-family="Geist,sans-serif" font-size="15.5" font-weight="600">Incremental Tcl</text>
+          <rect x="786" y="24" width="180" height="126" rx="12" fill="#141416" stroke="rgba(255,255,255,0.16)"/>
+          <text x="802" y="50" fill="#94949E" font-family="Geist Mono,monospace" font-size="10.5" letter-spacing="1.2">04 · DROP-IN SIGN-OFF</text>
+          <text x="802" y="78" fill="#F5F5F7" font-family="Geist,sans-serif" font-size="15.5" font-weight="600">Incremental Tcl</text>
           <text x="802" y="102" fill="#E5C185" font-family="Geist Mono,monospace" font-size="11.5">-21.58% 45nm Die Area</text>
           <text x="802" y="122" fill="#5EEAD4" font-family="Geist Mono,monospace" font-size="11.5">-55.02% 7nm Comb Leak</text>
         </svg>
@@ -219,8 +215,8 @@
       <!-- LEFT: NETLIST INPUT & CONSTRAINTS -->
       <div class="esyn-panel">
         <div class="esyn-panel-head">
-          <strong class="mono" style="font-size:.76rem"><span class="t-en">GATE-LEVEL VERILOG INPUT (OPEN FREEPDK45 / NANGATE45)</span><span class="t-zh">门级 VERILOG 输入（开源 FREEPDK45 / NANGATE45 单元）</span></strong>
-          <button type="button" id="esyn-run-btn" class="btn btn-primary" style="padding:6px 13px;font-size:.76rem">
+          <strong class="mono" style="font-size:var(--fs-xs)"><span class="t-en">GATE-LEVEL VERILOG INPUT (OPEN FREEPDK45 / NANGATE45)</span><span class="t-zh">门级 VERILOG 输入（开源 FREEPDK45 / NANGATE45 单元）</span></strong>
+          <button type="button" id="esyn-run-btn" class="btn btn-primary btn-sm">
             <span class="t-en">Run WASM ECO</span><span class="t-zh">运行 WASM ECO</span>
           </button>
         </div>
@@ -270,7 +266,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" id="esyn-copy-eco-btn" class="seg-btn">Copy ECO Tcl</button>
             <button type="button" id="esyn-dl-eco-btn" class="seg-btn">.tcl</button>
-            <button type="button" id="esyn-dl-audit-btn" class="btn btn-primary" style="padding:5px 11px;font-size:.73rem"><span class="t-en">Download Audit Card (.html)</span><span class="t-zh">下载一页审计卡 (.html)</span></button>
+            <button type="button" id="esyn-dl-audit-btn" class="btn btn-primary btn-sm"><span class="t-en">Download Audit Card (.html)</span><span class="t-zh">下载一页审计卡 (.html)</span></button>
           </div>
         </div>
 
@@ -303,7 +299,7 @@
       <article class="esyn-track-card">
         <span class="esyn-track-tag">01 · FABLESS &amp; DESIGN HOUSES</span>
         <h3 class="h4"><span class="t-en">Zero-Risk Pre-Tapeout Multi-Vt Leakage ECO</span><span class="t-zh">流片前夜零风险 Multi-Vt 漏电 ECO</span></h3>
-        <p style="font-size:.84rem;color:var(--muted);margin:0">
+        <p style="font-size:var(--fs-sm);color:var(--muted);margin:0">
           <span class="t-en">Battery-powered IoT MCU, BLE, wearable, and edge SoC teams rarely want a third-party tool rewriting their entire netlist. ExactSynth loads your multi-Vt <code>.lib</code> stack (LVT/SVT/HVT) offline, computes per-gate 2D NLDM slack, enforces monotonic <code>max_cap</code>/<code>max_tran</code>/<code>max_fanout</code> DRC guards, and emits pure <code>size_cell</code> / <code>ecoChangeCell</code> Tcl scripts that preserve 100% of instance names, DFT scan chains, and UPF hierarchy.</span>
           <span class="t-zh">面向 IoT MCU、蓝牙、穿戴与低功耗 SoC 芯片公司及外包 Design House：无需重写整份网表，本机离线叠加载入 LVT/SVT/HVT 多工艺库，严守 <code>max_cap/max_tran/max_fanout</code> 零新增 DRC 护栏与关键路径时序红线，直接吐出 DC / PrimeTime / Innovus 增量 <code>size_cell</code> 脚本——5 分钟丢进自家官方签核工具验真。</span>
         </p>
@@ -317,7 +313,7 @@
       <article class="esyn-track-card">
         <span class="esyn-track-tag">02 · AI-FOR-EDA &amp; CHIP AGENTS</span>
         <h3 class="h4"><span class="t-en">Zero-Lock 33+ Evals/Sec/Core PPA Reward Daemon</span><span class="t-zh">无并发锁 33+ 次/秒/核 AI 写芯片 PPA 反馈核</span></h3>
-        <p style="font-size:.84rem;color:var(--muted);margin:0">
+        <p style="font-size:var(--fs-sm);color:var(--muted);margin:0">
           <span class="t-en">Training LLM hardware agents, RL synthesis policies, or evolutionary RTL optimizers hits a brick wall with commercial FlexLM seat locks and 30–90 s cold open-source runs. ExactSynth's <code>--daemon-json</code> keeps Liberty NLDM tables resident in RAM and evaluates each candidate netlist (area + leakage + 2D NLDM setup slack + DRC + 640-vector equivalence) in 30–167 ms per core with unlimited concurrency.</span>
           <span class="t-zh">做 LLM 自动写 Verilog、RL 架构探索或自动芯片综合的团队，常被商业 EDA 并发席位锁和开源工具几十秒冷启卡死。<code>--daemon-json</code> 将工艺库常驻内存，每次评估网表仅需 30–167 ms（单核每秒 33+ 次），无任何 FlexLM 并发锁，64 核集群直接拉满！</span>
         </p>
@@ -331,14 +327,14 @@
       <article class="esyn-track-card">
         <span class="esyn-track-tag">03 · OPEN-SILICON &amp; IC LABS</span>
         <h3 class="h4"><span class="t-en">Drop-In Post-Yosys Pass &amp; 1-Page Audit Cards</span><span class="t-zh">开源硅 Post-Yosys 提效外挂与一页审计卡</span></h3>
-        <p style="font-size:.84rem;color:var(--muted);margin:0">
+        <p style="font-size:var(--fs-sm);color:var(--muted);margin:0">
           <span class="t-en">Built for OpenROAD, OpenLane, Tiny Tapeout, Chipyard, and university IC research groups. Native support for Yosys Verilog-2001 <code>(* src = ... *)</code> attributes, automatic Liberty unit normalization (<code>fF/pF</code>, <code>pW/nW/uW</code>), auto-footprint discovery, and 1-click self-contained HTML Executive PPA Audit Cards with Formality/EQY verification snippets.</span>
           <span class="t-zh">专为 OpenROAD、OpenLane、Tiny Tapeout 与高校 IC 实验室打磨：原生解析 Yosys <code>(* src = ... *)</code> 属性、自动归一化全球工艺库 <code>fF/pF</code> 与 <code>pW/nW</code> 物理单位、自动推断 Footprint，并一键产出离线一页式 PPA 审计卡与等价验证脚本。</span>
         </p>
         <ul class="esyn-list">
           <li><span class="t-en">45nm Nangate45 OpenROAD post-route: -21.58% die area, -20.96% wirelength, -26.17% comb power, 0 DRC, Kepler-Formal UNSAT</span><span class="t-zh">45nm Nangate45 OpenROAD 全布线后：Die 面积 -21.58%、绕线总长 -20.96%、组合功耗 -26.17%、0 DRC、Kepler-Formal UNSAT</span></li>
           <li><span class="t-en">Free full export up to 2,500 cells + unlimited offline Audit HTML</span><span class="t-zh">≤2,500 门与开源 PDK 全功能免费导出 + 不限规模免费体检卡</span></li>
-          <li><span class="t-en">$199 (¥999) perpetual lab license (≤5 seats, Linux + Windows)</span><span class="t-zh">$199（¥999）实验室永久买断（≤5 席，含 Linux + Windows）</span></li>
+          <li><span class="t-en">$199 perpetual lab license (≤5 seats, Linux + Windows)</span><span class="t-zh">¥999 实验室永久买断（≤5 席，含 Linux + Windows）</span></li>
         </ul>
       </article>
     </div>
@@ -356,7 +352,7 @@
       <article class="esyn-cert-card">
         <span class="esyn-track-tag">45NM NANGATE45 · OPENROAD POST-ROUTE · 47.57 MS</span>
         <h3 class="h4" style="margin:0"><span class="t-en">6.9K-Cell Always-On Edge AI SoC · Full P&amp;R (66% Util, 0 DRC)</span><span class="t-zh">6.9K 单元常开边缘 AI SoC · 45nm 全布线实体硅片对决</span></h3>
-        <p style="margin:0;font-size:.8rem;color:var(--muted)">
+        <p style="margin:0;font-size:var(--fs-sm);color:var(--muted)">
           <span class="t-en"><strong>Kepler-Formal (KISSAT SAT, 0.59 s, 1,323 in / 1,927 out):</strong> <code>UNSAT — Circuits are IDENTICAL</code>. Verified post-route in official OpenSTA with real <code>6_final.spef</code> + 100% VCD pin annotation.</span>
           <span class="t-zh"><strong>第三方 Kepler-Formal（KISSAT SAT，0.59 s，1,323 输入 / 1,927 输出）：</strong>严格输出 <code>UNSAT — Circuits are IDENTICAL</code>。在官方 OpenROAD 66% 利用率 0 DRC 布线后，经官方 OpenSTA（真实 <code>6_final.spef</code> + 100% VCD）签核实测。</span>
         </p>
@@ -373,7 +369,7 @@
       <article class="esyn-cert-card">
         <span class="esyn-track-tag">7NM ASAP7 OFFICIAL SLVT/LVT/RVT · 0-ROUTE ECO · 4.46–4.88 MS</span>
         <h3 class="h4" style="margin:0"><span class="t-en">6.9K-Cell Always-On Edge AI SoC · Direct OpenSTA ECO Signoff</span><span class="t-zh">6.9K 单元常开边缘 AI SoC · 7nm 官方多阈值零绕线 ECO</span></h3>
-        <p style="margin:0;font-size:.8rem;color:var(--muted)">
+        <p style="margin:0;font-size:var(--fs-sm);color:var(--muted)">
           <span class="t-en">Drop-in <code>replace_cell</code> Tcl sourced straight into official OpenSTA with untouched ORFS ASAP7 libraries + real 7nm <code>6_final.spef</code> + 100% VCD (0 routing perturbation, 0 logic change).</span>
           <span class="t-zh">导出的 <code>replace_cell</code> ECO Tcl 直接 <code>source</code> 进官方 OpenSTA + 未改原版 ORFS ASAP7 库 + 真实 7nm <code>6_final.spef</code> + 100% VCD，0 拓扑与绕线改动、0 报错收敛。</span>
         </p>
@@ -501,19 +497,19 @@
     <!-- AUDIT-FIRST TRUST LADDER -->
     <div class="esyn-trust-bar">
       <div class="esyn-trust-step">
-        <strong class="mono" style="color:var(--cyan);font-size:.76rem">STEP 01 · FREE OFFLINE AUDIT</strong>
-        <h4 style="margin:6px 0 4px;font-size:.95rem"><span class="t-en">Run on Your Own Private Netlist Locally</span><span class="t-zh">在公司内网免费跑自家私密网表</span></h4>
-        <p style="margin:0;font-size:.8rem;color:var(--muted)"><span class="t-en">Zero telemetry, zero internet required. Load your own NDA <code>.lib</code> &amp; Verilog locally and run <code>write_audit_html</code> for free on designs of any size.</span><span class="t-zh">完全断网运行，0 遥测。载入自家商业 <code>.lib</code> 与网表，免费运行 <code>write_audit_html</code> 产出精确收益体检卡。</span></p>
+        <strong class="mono" style="color:var(--cyan);font-size:var(--fs-xs)">STEP 01 · FREE OFFLINE AUDIT</strong>
+        <h4 style="margin:6px 0 4px;font-size:var(--fs-body)"><span class="t-en">Run on Your Own Private Netlist Locally</span><span class="t-zh">在公司内网免费跑自家私密网表</span></h4>
+        <p style="margin:0;font-size:var(--fs-sm);color:var(--muted)"><span class="t-en">Zero telemetry, zero internet required. Load your own NDA <code>.lib</code> &amp; Verilog locally and run <code>write_audit_html</code> for free on designs of any size.</span><span class="t-zh">完全断网运行，0 遥测。载入自家商业 <code>.lib</code> 与网表，免费运行 <code>write_audit_html</code> 产出精确收益体检卡。</span></p>
       </div>
       <div class="esyn-trust-step">
-        <strong class="mono" style="color:var(--cyan);font-size:.76rem">STEP 02 · VERIFY BEFORE PAYING</strong>
-        <h4 style="margin:6px 0 4px;font-size:.95rem"><span class="t-en">Show Your VP Exact Verified Leakage Savings</span><span class="t-zh">拿着实测报告找老板拍板</span></h4>
-        <p style="margin:0;font-size:.8rem;color:var(--muted)"><span class="t-en">Inspect exact projected leakage drop, 0 DRC delta, Setup Slack conservation, and sample cell swaps before spending a dollar.</span><span class="t-zh">白纸黑字看到自家芯片确切可降漏电百分比、0 DRC 新增与时序守恒，确认有价值再付款。</span></p>
+        <strong class="mono" style="color:var(--cyan);font-size:var(--fs-xs)">STEP 02 · VERIFY BEFORE PAYING</strong>
+        <h4 style="margin:6px 0 4px;font-size:var(--fs-body)"><span class="t-en">Show Your VP Exact Verified Leakage Savings</span><span class="t-zh">拿着实测报告找老板拍板</span></h4>
+        <p style="margin:0;font-size:var(--fs-sm);color:var(--muted)"><span class="t-en">Inspect exact projected leakage drop, 0 DRC delta, Setup Slack conservation, and sample cell swaps before spending a dollar.</span><span class="t-zh">白纸黑字看到自家芯片确切可降漏电百分比、0 DRC 新增与时序守恒，确认有价值再付款。</span></p>
       </div>
       <div class="esyn-trust-step">
-        <strong class="mono" style="color:var(--cyan);font-size:.76rem">STEP 03 · OFFLINE KEY UNLOCK</strong>
-        <h4 style="margin:6px 0 4px;font-size:.95rem"><span class="t-en">Unlock Full Export &amp; Sign Off in Your Flow</span><span class="t-zh">离线 Key 解锁导出 · 自家工具签核</span></h4>
-        <p style="margin:0;font-size:.8rem;color:var(--muted)"><span class="t-en">Pass <code>--license-key ESYN-...</code> offline to unlock unlimited <code>write_eco_tcl</code> &amp; <code>write_verilog</code> export, then verify in your own DC/Formality/Innovus.</span><span class="t-zh">输入离线 <code>--license-key</code> 解锁大网表 ECO/Verilog 导出，丢进自家 DC/Formality/Innovus 5 分钟签核落袋。</span></p>
+        <strong class="mono" style="color:var(--cyan);font-size:var(--fs-xs)">STEP 03 · OFFLINE KEY UNLOCK</strong>
+        <h4 style="margin:6px 0 4px;font-size:var(--fs-body)"><span class="t-en">Unlock Full Export &amp; Sign Off in Your Flow</span><span class="t-zh">离线 Key 解锁导出 · 自家工具签核</span></h4>
+        <p style="margin:0;font-size:var(--fs-sm);color:var(--muted)"><span class="t-en">Pass <code>--license-key ESYN-...</code> offline to unlock unlimited <code>write_eco_tcl</code> &amp; <code>write_verilog</code> export, then verify in your own DC/Formality/Innovus.</span><span class="t-zh">输入离线 <code>--license-key</code> 解锁大网表 ECO/Verilog 导出，丢进自家 DC/Formality/Innovus 5 分钟签核落袋。</span></p>
       </div>
     </div>
   </section>
@@ -528,64 +524,66 @@
     <div class="esyn-pricing-grid">
       <div class="esyn-price-card">
         <span class="esyn-track-tag">AUDIT EDITION</span>
-        <div class="esyn-price-num">$0 <span style="font-size:.82rem;color:var(--muted);font-weight:400">/ Forever</span></div>
-        <div style="font-size:.82rem;font-weight:600"><span class="t-en">Free Offline Audit + Open-PDK</span><span class="t-zh">免费离线体检版 + 开源 PDK</span></div>
+        <div class="esyn-price-num"><span class="t-en">$0</span><span class="t-zh">¥0</span> <span style="font-size:var(--fs-sm);color:var(--muted);font-weight:400"><span class="t-en">/ Forever</span><span class="t-zh">/ 永久免费</span></span></div>
+        <div style="font-size:var(--fs-sm);font-weight:600"><span class="t-en">Free Offline Audit + Open-PDK</span><span class="t-zh">免费离线体检版 + 开源 PDK</span></div>
         <ul class="esyn-list">
           <li><span class="t-en">Unlimited offline <code>write_audit_html</code> on any private <code>.lib</code></span><span class="t-zh">不限规模、不限商业 <code>.lib</code> 免费跑一页 PPA 审计卡</span></li>
           <li><span class="t-en">Full ECO &amp; Verilog export up to 2,500 cells</span><span class="t-zh">≤2,500 门网表全功能免费导出 ECO / Verilog</span></li>
           <li><span class="t-en">4.3 KB 0-import browser WASM + local MCP</span><span class="t-zh">4.3 KB 零导入浏览器 WASM + 本地 MCP 探针</span></li>
         </ul>
         <form id="esyn-lead-form" style="display:flex;flex-direction:column;gap:6px;margin-top:auto">
-          <input id="esyn-lead-email" type="email" class="field mono" required placeholder="Work email for 369 KB offline CLI + benchmarks" style="padding:7px 9px;font-size:.74rem" autocomplete="email">
-          <button type="submit" id="esyn-lead-btn" class="btn btn-primary" style="justify-content:center;font-size:.78rem"><span class="t-en">Get Free Offline Audit CLI →</span><span class="t-zh">免费领离线体检 CLI 与实测包 →</span></button>
-          <div id="esyn-lead-msg" class="mono" style="font-size:.68rem;color:var(--cyan);min-height:14px"></div>
+          <input id="esyn-lead-email" type="email" class="field mono" required placeholder="Work email for 369 KB offline CLI + benchmarks" style="padding:7px 9px;font-size:var(--fs-xs)" autocomplete="email">
+          <button type="submit" id="esyn-lead-btn" class="btn btn-primary btn-sm" style="justify-content:center"><span class="t-en">Get Free Offline Audit CLI →</span><span class="t-zh">免费领离线体检 CLI 与实测包 →</span></button>
+          <div id="esyn-lead-msg" class="mono" style="font-size:var(--fs-xs);color:var(--cyan);min-height:14px"></div>
         </form>
-        <a href="#sandbox" class="btn btn-ghost" style="justify-content:center;font-size:.76rem"><span class="t-en">Or Try Browser WASM Now</span><span class="t-zh">或先体验本地 WASM 沙盒</span></a>
+        <a href="#sandbox" class="btn btn-ghost btn-sm" style="justify-content:center"><span class="t-en">Or Try Browser WASM Now</span><span class="t-zh">或先体验本地 WASM 沙盒</span></a>
         <script>(function(){var f=document.getElementById("esyn-lead-form");if(!f)return;f.addEventListener("submit",function(ev){ev.preventDefault();var inp=document.getElementById("esyn-lead-email");var msg=document.getElementById("esyn-lead-msg");var btn=document.getElementById("esyn-lead-btn");var em=inp?String(inp.value||"").trim():"";if(!em||em.indexOf("@")<1)return;if(btn)btn.disabled=true;var qs=new URLSearchParams(window.location.search||"");fetch("https://api.physmatlab.com/v1/leads/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,source:"exactsynth_audit_cli",utm_source:qs.get("utm_source")||"direct",utm_campaign:qs.get("utm_campaign")||"exactsynth_lead"})}).then(function(r){return r.json();}).then(function(d){if(msg)msg.textContent=d&&d.ok?"Sent! Check your inbox for the 369 KB Audit CLI & benchmark deck.":"Saved — check inbox or open #sandbox.";}).catch(function(){if(msg)msg.textContent="Network busy — try #sandbox directly above.";}).finally(function(){if(btn)btn.disabled=false;});});})();</script>
       </div>
 
       <div class="esyn-price-card">
         <span class="esyn-track-tag">INDIE / IC LAB</span>
-        <div class="esyn-price-num">$199 <span style="font-size:.82rem;color:var(--muted);font-weight:400">· ¥999</span></div>
-        <div style="font-size:.82rem;font-weight:600"><span class="t-en">Perpetual Offline License (≤5 Seats)</span><span class="t-zh">实验室/个人永久买断版（≤5 席）</span></div>
+        <div class="esyn-price-num"><span class="t-en">$199</span><span class="t-zh">¥999</span> <span style="font-size:var(--fs-sm);color:var(--muted);font-weight:400"><span class="t-en">perpetual</span><span class="t-zh">永久买断</span></span></div>
+        <div style="font-size:var(--fs-sm);font-weight:600"><span class="t-en">Perpetual Offline License (≤5 Seats)</span><span class="t-zh">实验室/个人永久买断版（≤5 席）</span></div>
         <ul class="esyn-list">
           <li><span class="t-en">Unlimited cell count &amp; Multi-Vt <code>.lib</code> stacking</span><span class="t-zh">不限网表规模与 Multi-Vt 多库协同</span></li>
           <li><span class="t-en">Linux x86_64 + Windows x64 sterile binaries</span><span class="t-zh">Linux x86_64 + Windows x64 离线脱壳双端二进制</span></li>
           <li><span class="t-en">Full <code>write_eco_tcl</code> (DC/PT/Innovus/OpenSTA)</span><span class="t-zh">完整增量 ECO Tcl 导出与离线 Key 激活</span></li>
         </ul>
         <div style="display:flex;gap:8px;margin-top:auto;flex-wrap:wrap">
-          <a href="https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v" class="btn btn-primary" style="flex:1;justify-content:center" rel="noopener"><span class="t-en">Buy $199 (USD)</span><span class="t-zh">国际卡 $199</span></a>
-          <a href="https://ifdian.net/a/physmatlab?tab=shop&amp;sku=indie_license" class="btn btn-ghost" rel="noopener"><span class="t-en">¥999 CN</span><span class="t-zh">爱发电 ¥999</span></a>
+          <a href="https://ifdian.net/a/physmatlab?tab=shop&amp;sku=indie_license" class="btn btn-primary btn-sm t-zh" style="flex:1;justify-content:center" rel="noopener">爱发电开通 ¥999</a>
+          <a href="https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v" class="btn btn-primary btn-sm t-en" style="flex:1;justify-content:center" rel="noopener">Buy $199 (USD)</a>
+          <a href="https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v" class="btn btn-ghost btn-sm t-zh" rel="noopener">海外通道</a>
+          <a href="https://ifdian.net/a/physmatlab?tab=shop&amp;sku=indie_license" class="btn btn-ghost btn-sm t-en" rel="noopener">CNY Portal</a>
         </div>
       </div>
 
       <div class="esyn-price-card is-featured">
         <span class="esyn-track-tag">MOST HIGH-ROI · FABLESS</span>
-        <div class="esyn-price-num">$1,500 <span style="font-size:.82rem;color:var(--muted);font-weight:400">· ¥10,800</span></div>
-        <div style="font-size:.82rem;font-weight:600"><span class="t-en">Pre-Tapeout Leakage ECO Sprint (1 Week)</span><span class="t-zh">流片前零风险低功耗 ECO 冲刺（1 周）</span></div>
+        <div class="esyn-price-num"><span class="t-en">$1,500</span><span class="t-zh">¥10,800</span> <span style="font-size:var(--fs-sm);color:var(--muted);font-weight:400"><span class="t-en">/ sprint</span><span class="t-zh">/ 冲刺</span></span></div>
+        <div style="font-size:var(--fs-sm);font-weight:600"><span class="t-en">Pre-Tapeout Leakage ECO Sprint (1 Week)</span><span class="t-zh">流片前零风险低功耗 ECO 冲刺（1 周）</span></div>
         <ul class="esyn-list">
           <li><span class="t-en">Site-wide offline binary + custom Multi-Vt corner calibration</span><span class="t-zh">全项目离线授权 + 定制 Multi-Vt 工艺角与时序约束对齐</span></li>
           <li><span class="t-en">Zero-DRC &amp; Formality signoff verification guarantee</span><span class="t-zh">零新增 DRC 与 Formality 形式化等价签核兜底</span></li>
           <li><span class="t-en">Mutual NDA, official tax invoice &amp; Design House support</span><span class="t-zh">签双向 NDA、开正规税务发票，支持 Design House 按项目结算</span></li>
         </ul>
         <div style="display:flex;gap:8px;margin-top:auto;flex-wrap:wrap">
-          <a href="https://www.creem.io/product/prod_1fRBMJt97VctVZnbL7hR8D" class="btn btn-primary" style="flex:1;justify-content:center" rel="noopener"><span class="t-en">Book $1,500 Sprint</span><span class="t-zh">预约 $1,500 冲刺</span></a>
-          <a href="enterprise.html" class="btn btn-ghost"><span class="t-en">NDA Inquiry</span><span class="t-zh">对公/NDA</span></a>
+          <a href="https://www.creem.io/product/prod_1fRBMJt97VctVZnbL7hR8D" class="btn btn-primary btn-sm" style="flex:1;justify-content:center" rel="noopener"><span class="t-en">Book $1,500 Sprint</span><span class="t-zh">预约 ¥10,800 冲刺</span></a>
+          <a href="enterprise.html" class="btn btn-ghost btn-sm"><span class="t-en">NDA Inquiry</span><span class="t-zh">对公/NDA</span></a>
         </div>
       </div>
 
       <div class="esyn-price-card">
         <span class="esyn-track-tag">AI-FOR-EDA / ENTERPRISE</span>
-        <div class="esyn-price-num">$3,500+ <span style="font-size:.82rem;color:var(--muted);font-weight:400">/ yr</span></div>
-        <div style="font-size:.82rem;font-weight:600"><span class="t-en">Unlimited-Concurrency Cluster &amp; Site License</span><span class="t-zh">AI 芯片集群无限并发 / 企业站点授权</span></div>
+        <div class="esyn-price-num"><span class="t-en">$3,500+</span><span class="t-zh">¥25,000+</span> <span style="font-size:var(--fs-sm);color:var(--muted);font-weight:400"><span class="t-en">/ yr</span><span class="t-zh">/ 年</span></span></div>
+        <div style="font-size:var(--fs-sm);font-weight:600"><span class="t-en">Unlimited-Concurrency Cluster &amp; Site License</span><span class="t-zh">AI 芯片集群无限并发 / 企业站点授权</span></div>
         <ul class="esyn-list">
           <li><span class="t-en">Unlimited CPU cores &amp; Docker workers on <code>--daemon-json</code></span><span class="t-zh">无限核并发运行 <code>--daemon-json</code>，0 License Server</span></li>
           <li><span class="t-en">Custom PDK, Hold/WLM &amp; RL/Agent Python/MCP bridge</span><span class="t-zh">定制 PDK、Hold/WLM 与 LLM/RL Agent 闭环桥接</span></li>
           <li><span class="t-en">Priority SLA + Mutual NDA + Enterprise Invoice</span><span class="t-zh">优先工程 SLA + 双向 NDA + 企业对公发票</span></li>
         </ul>
         <div style="display:flex;gap:8px;margin-top:auto;flex-wrap:wrap">
-          <a href="https://www.creem.io/product/prod_6sZ3iR80OO0Kd3JeU3ZylI" class="btn btn-primary" style="flex:1;justify-content:center" rel="noopener"><span class="t-en">Start $3,500 Audit</span><span class="t-zh">启动 $3,500 站点</span></a>
-          <a href="mailto:licensing@physmatlab.com?subject=ExactSynth%20AI-for-EDA%20Site%20License" class="btn btn-ghost"><span class="t-en">Email CTO</span><span class="t-zh">邮件直连</span></a>
+          <a href="https://www.creem.io/product/prod_6sZ3iR80OO0Kd3JeU3ZylI" class="btn btn-primary btn-sm" style="flex:1;justify-content:center" rel="noopener"><span class="t-en">Start $3,500 Audit</span><span class="t-zh">启动 ¥25,000 站点</span></a>
+          <a href="mailto:licensing@physmatlab.com?subject=ExactSynth%20AI-for-EDA%20Site%20License" class="btn btn-ghost btn-sm"><span class="t-en">Email CTO</span><span class="t-zh">邮件直连</span></a>
         </div>
       </div>
     </div>
@@ -600,7 +598,7 @@
     </h2>
     <div class="esyn-snippet-grid">
       <div class="esyn-panel">
-        <div class="esyn-panel-head"><strong class="mono" style="font-size:.75rem">FLOW A · AIR-GAPPED MULTI-VT ECO + AUDIT CARD</strong></div>
+        <div class="esyn-panel-head"><strong class="mono" style="font-size:var(--fs-xs)">FLOW A · AIR-GAPPED MULTI-VT ECO + AUDIT CARD</strong></div>
         <pre class="esyn-codebox"># 1. Run Free Offline Audit locally (0 upload, any private .lib)
 ./exactsynth --edition audit -q -x "
   read_lib         std_svt.lib;
@@ -617,7 +615,7 @@
 #    report_power -analysis_effort high ; report_constraint -all_violators</pre>
       </div>
       <div class="esyn-panel">
-        <div class="esyn-panel-head"><strong class="mono" style="font-size:.75rem">FLOW B · AI-FOR-EDA --daemon-json (33+ EVALS/S/CORE)</strong></div>
+        <div class="esyn-panel-head"><strong class="mono" style="font-size:var(--fs-xs)">FLOW B · AI-FOR-EDA --daemon-json (33+ EVALS/S/CORE)</strong></div>
         <pre class="esyn-codebox"># Spawn N independent workers across 64 cores (zero license server!)
 ./exactsynth --daemon-json --lib NangateOpenCellLibrary_typical.lib &lt;&lt; 'EOF'
 {"cmd":"eval","verilog_path":"cand_001.v","mode":"ultra","period":"10.0"}

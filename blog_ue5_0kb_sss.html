@@ -30,7 +30,7 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Eliminating UE5.9's +64 MB SSSS Pass with 0 KB LUT 4D Analytic SSS · PhysMat Lab","description":"Reproducible RTX 4090 4K ProfileGPU teardown showing how 0 KB LUT closed-form 4D Analytic SSS removes Unreal Engine 5.9's +64 MB SSSS render target and 1.73 ms pass while hitting 55.9 FPS @ 4K, 9.39x PBRT-v4, and 1.46x Blender Cycles.","url":"https://physmatlab.com/blog_ue5_0kb_sss.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
-  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body data-page="blog">
 <div id="os-nav-slot"></div>
@@ -143,7 +143,7 @@
         <span class="t-zh">以下四种渲染模式在完全一致的相机机位、布光、角色网格与 3840×2160 分辨率下预热后采集，取 122 帧稳态 <code>ProfileGPU</code> 均值：</span>
       </p>
 
-      <figure class="ed-figure">
+      <figure class="ed-figure" style="max-width: 540px; margin-inline: auto;">
         <div class="ed-compare">
           <div class="ed-compare-stage">
             <img src="assets/showcase/ue5_sss_before_crop.png" alt="UE5.9 Official SSSS (+64 MB RT, 1.73 ms)" loading="lazy" decoding="async"/>

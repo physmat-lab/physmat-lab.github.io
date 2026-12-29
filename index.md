@@ -3,23 +3,85 @@
 > Summary: PhysMat Lab: 5-engine 0 KB LUT 4D Analytic SSS Studio Pack ($199 Studio Perpetual ≤5 seats — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass, 9.39x PBRT-v4), conservation-verified 4-modality Physical AI sensor data (6.29M px, 0 violations), and QED V3 live engine.
 PhysMat
 
-Flagships
+Home
 
-ExactSynth EDA
-
-QED Live
+Silicon EDA
 
 Benchmarks
 
 Pricing
 
-Blog
+Journal
 
-Products
+Labs
+
+QED Live
+
+Blind-commit quant feed, risk shield & 12 x402 routes
+
+PBR Calibrator
+
+Zero-upload browser audit for albedo & metallic leaks
+
+WASM Workbench
+
+Local security, Greeks, ACES & physics audit suite
+
+3D Optics Studio
+
+Zero-upload 4K 5-channel PBR+SSS map extractor
+
+Enterprise
+
+4-modality Physical AI data, invoices & Mutual NDA
+
+2027 ADA Audit
+
+15 .gov/.edu PDF/UA-1 veraPDF compliance benchmark
+
+API Docs
+
+OpenAPI 3.1, 17-tool MCP & x402 protocol reference
+
+System Status
+
+Edge worker availability, R2 delivery & live probes
 
 中文
 
-Buy $199
+Get Pack $199
+
+PhysMat
+
+Home
+
+Silicon EDA
+
+Benchmarks
+
+Pricing
+
+Journal
+
+Labs & Docs
+
+QED Live
+
+PBR Calibrator
+
+WASM Workbench
+
+3D Optics Studio
+
+Enterprise
+
+2027 ADA Audit
+
+API Docs
+
+System Status
+
+Get Pack $199
 
 PhysMat 4D Optics & Silicon
 
@@ -31,63 +93,97 @@ Abyssal Jade Cathedral · 109 FPS Path Tracing Master
 
 mm
 
+Live 4D Solver
+
+4K Master
+
 1.2
 
 2.4
 
 4.8
 
-Buy
+Get Suite $199
 
-Watch the film ›
+Watch Film
 
-Learn more ›
+From $199 · Perpetual 5-engine license · 0% royalty · 14-day refund
 
-From $199 perpetual license across 5 engines
+Graphics & Rendering
 
-Get the highlights.
+4D Optics Suite
 
-Watch launch film ›
+0 KB LUT · 109 FPS
 
-Read the paper ›
+Silicon & EDA
 
-View benchmarks ›
+ExactSynth 7nm
+
+-55.02% Leak · 4.88 ms
+
+Physical AI & Robotics
+
+4-Modality Ground Truth
+
+6.29M px · 0 Viol
+
+01 ·
+
+NATIVE 4K60 MEASURED MASTERS
+
+See the measured masters.
+
+Launch film ›
+
+Read paper ›
+
+Benchmarks ›
+
+01 / 03 · 4K60 LIVE LOOP · 86 FPS
 
 86 FPS at native 4K.
 
-Zero lookup tables. Zero post-pass.
+Zero lookup tables. Zero post-pass blur.
 
-55% less 7nm leakage.
+02 ·
 
-4.88 ms. Kepler-Formal UNSAT.
-
-9.39x equal-RMSE speedup.
-
-White-furnace <= 1.000 across 5 engines.
-
-109 FPS real-time path tracing.
-
-Independently verified on real hardware.
-
-Explore the full story.
+INTERACTIVE BENCH INSTRUMENTS
 
 Closed-form math.
 
 Verified on silicon.
 
-THERMAL PROBE ACTIVE · EXACTSYNTH -55.02% LEAKAGE · 4.88 MS
+ExactSynth 7nm ECO
 
-PhysMat 4D Analytic SSS evaluates subsurface light transport inside the basepass,
+4-Modality Lens
 
-sustaining 55.9 FPS at 4K with 0 KB LUTs and 0.00 ms post-processing
+EXACTSYNTH 7NM · -55.02% LEAKAGE · KEPLER SAT UNSAT
 
-, delivering 9.39× equal-RMSE speedup over PBRT-v4 across UE5.9, Unity, Blender, Vulkan, and WebGL2.
+7nm Silicon Die
 
-ExactSynth ships as a 369 KB air-gapped binary certified by
+-55.02%
 
-OpenROAD (-21.58% 45nm post-route area, 0 DRC) and OpenSTA (-55.02% 7nm leakage in 4.88 ms)
+6-Band Prism
 
-, backed by a 0.59s Kepler-Formal KISSAT UNSAT equivalence proof.
+9.39×
+
+4-Modality Array
+
+6.29M px
+
+PhysMat 4D Analytic SSS runs inside the basepass,
+
+55.9 FPS at 4K with 0 KB LUTs, 0.00 ms post-pass, and 9.39x speedup over PBRT-v4
+
+, across UE5.9, Unity, Blender, Vulkan, and WebGL2.
+
+ExactSynth ships as a 369 KB air-gapped binary:
+
+OpenROAD -21.58% 45nm area (0 DRC), OpenSTA -55.02% 7nm leak in 4.88 ms, Kepler UNSAT in 0.59s
+
+03 ·
+
+PAPERS & THIRD-PARTY SIGNOFF
 
 Third-party verified.
 
@@ -99,7 +195,7 @@ PML-TR-2026-01
 
 Zero-VRAM 4D Analytic SSS Technical Report (2-Col A4)
 
-122-Frame RTX 4090 ProfileGPU · 9.39× PBRT-v4 · White-Furnace <= 1.000
+122-Frame RTX 4090 ProfileGPU · 9.39x PBRT-v4 · White-Furnace <= 1.000
 
 PDF ›
 
@@ -119,164 +215,68 @@ PML-DOSSIER-2026
 
 ADA 2027 veraPDF & 4-Modality Physical AI Datasheet
 
-veraPDF 1.30.4 446→0 (22s) · 6.29M px 0 Violations · 7,983+ BTC Rounds
+veraPDF 1.30.4 446->0 (22s) · 6.29M px 0 Violations · 7,983+ BTC Rounds
 
 PDF ›
 
 Article
 
-Academic citation (BibTeX · PML-TR-2026-01)
+Citation (BibTeX · PML-TR-2026-01)
 
 Copy BibTeX ›
 
-Native 4K Path Tracing
+4K Path Trace
 
 109 FPS
 
 0 KB LUT VRAM, zero post-pass blur
 
-7nm ASAP7 Multi-Vt ECO
+7nm Multi-Vt
 
 -55.02%
 
 4.88 ms single-core, 0 timing violations
 
-Independent veraPDF 1.30.4
+veraPDF 1.30
 
 446 → 0
 
 22s automated ISO 14289-1 remediation
 
-Verify live. Price transparently.
+01
 
-Runs locally in your browser with zero uploads and transparent pricing.
+Verify locally via WASM & free sample
+
+02
+
+Deterministic quote · refundable slot
+
+03
+
+24h verified delivery · 14-day refund
+
+LOCAL BROWSER PROOF · ZERO UPLOAD · TRANSPARENT QUOTE
 
 WASM Proof
 
 Quote
 
-WASM32 LOCAL RUNTIME · ZERO UPLOAD · ZERO IMPORTS
+WASM32 5-TRACK LOCAL VERIFIER · IMPORTS === 0
 
-Five Tracks. Verified Locally in Your Browser.
+UE5.9 measurements captured on RTX 4090 Laptop 16 GB at native 3840×2160 over 122 steady frames via ProfileGPU: PhysMat 0 KB 4D Analytic SSS achieves 55.9 FPS (0.00 ms SSSS pass, 0.90 ms basepass) vs Official SSSS at 53.2 FPS (+64 MB RT, 1.73 ms pass).
 
-All 12 WASM Kernels
+ExactSynth metrics certified by independent third-party tools: 45nm Nangate45 OpenROAD post-route die area -21.58% (0 DRC, real SPEF+VCD); 7nm ASAP7 OpenSTA combinational leakage -55.02% in 4.88 ms; Kepler-Formal KISSAT SAT UNSAT in 0.59 s.
 
-Silicon RTL
+2027 ADA Title II PDF/UA-1 benchmarks independently verified by veraPDF 1.30.4 (IRS Form W-9: 446 to 0 errors in 21.0 s); 4-modality Physical AI dataset audited across 6.29M pixels in FP64 with 0 conservation violations.
 
-Cloud SQL
+Products
 
-Web3 Audit
+4D Analytic SSS
 
-GPU Fusion
+ExactSynth EDA
 
-BioInfo
+Pricing
 
-1.6 KB
+QED Live Shield
 
-· 0 imports
-
-rtl_datapath_opt_wasm.wasm
-
-CSD shift-add LUT reduction, Wallace depth collapse, and 7nm Multi-Vt leakage.
-
-Run Locally
-
-WebAssembly.instantiate({}, {})
-
-$ wasm-verify --zero-imports
-
-assets/wasm/rtl_datapath_opt_wasm.wasm
-
-READY
-
-Press Run Locally to compile and execute the bare WASM32 binary in this browser thread, assert imports === 0, and print live outputs.
-
-DETERMINISTIC PRICING · 24H DELIVERY
-
-Transparent Algorithmic Pricing. Time-Locked Verification Build in 24 Hours.
-
-Test 12 Live WASM Kernels
-
-Browser Proof
-
-Refundable $199 Slot
-
-Settlement Unlock
-
-Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report and 48h time-locked eval build.
-
-Engineering Domain Weight
-
-w_d =
-
-1.20
-
-Math / Quant / Optics Kernel
-
-1.00
-
-SQL / Warehouse Query Rewrite
-
-1.20
-
-GPU / Physics / Bio-Chem Sim
-
-1.45
-
-Silicon RTL / Multi-Vt ECO
-
-1.65
-
-Scope Units (S)
-
-units
-
-1.29
-
-1: Single Kernel / Query
-
-5: Multi-Module Pipeline
-
-Turnaround SLA (T)
-
-24h Express · 1.0×
-
-72h Standard · 0.8×
-
-Verification Gate (V)
-
-Bit-Exact / Tolerance Suite (1.0×)
-
-Formal Equivalence Proof (1.35×)
-
-Air-Gapped + Optional NDA (1.2×)
-
-Formula
-
-round_50($450 ×
-
-1.20
-
-× (1 + 0.42·ln(
-
-)) ×
-
-1.35
-
-1.0
-
-) =
-
-950
-
-Slot $199 + Balance $751
-
-FIXED ALGORITHMIC QUOTE
-
-$950
-
-24h
-
-SLA
-
-$5,000
+Physical AI Data

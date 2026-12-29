@@ -10,42 +10,44 @@
   <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <link rel="stylesheet" href="assets/wish_tier1_ui.css" />
   <style>
-    .wb-wrap { max-width: 1120px; margin: 0 auto; padding: 96px 20px 84px; }
-    .wb-hero { position: relative; overflow: hidden; border: 1px solid var(--hairline-strong); border-radius: 16px; padding: 32px; background: var(--surface); box-shadow: inset 0 1px 0 var(--top-sheen); margin-bottom: 24px; }
+    .wb-wrap { max-width: 1160px; margin: 0 auto; padding: 80px 24px 80px; }
+    .wb-hero { position: relative; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--r-md); padding: 32px; background: var(--surface); box-shadow: inset 0 1px 0 var(--top-sheen); margin-bottom: 24px; }
     .wb-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; opacity: 0.42; pointer-events: none; }
-    .wb-hero-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,7,9,0.96) 0%, rgba(6,7,9,0.82) 54%, rgba(6,7,9,0.38) 100%); pointer-events: none; }
+    .wb-hero-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,12,0.96) 0%, rgba(11,11,12,0.82) 54%, rgba(11,11,12,0.38) 100%); pointer-events: none; }
     html[data-theme="ivory"] .wb-hero-bg { opacity: 0.14; }
-    html[data-theme="ivory"] .wb-hero-scrim { background: linear-gradient(90deg, rgba(250,250,248,0.96) 0%, rgba(250,250,248,0.86) 60%, rgba(250,250,248,0.58) 100%); }
+    html[data-theme="ivory"] .wb-hero-scrim { background: linear-gradient(90deg, rgba(247,246,242,0.96) 0%, rgba(247,246,242,0.86) 60%, rgba(247,246,242,0.58) 100%); }
     .wb-hero-inner { position: relative; z-index: 2; }
-    .wb-kicker { display:inline-flex; gap:8px; align-items:center; font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:10px; }
-    .wb-hero h1 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.15; letter-spacing:-0.03em; margin: 0 0 12px; color: var(--ink); }
-    .wb-hero p { color: var(--ink-2); max-width: 640px; margin: 0 0 18px; font-size: 15px; line-height: 1.68; }
-    .wb-panel-desc { color: var(--ink-2); font-size: 14px; line-height: 1.65; margin: 0 0 14px; }
-    .wb-unlock-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 14px; border-radius:12px; background:var(--bg-deep); border:1px solid var(--hairline); }
-    .wb-unlock-bar input { flex:1; min-width:220px; background:var(--bg); border:1px solid var(--hairline-strong); color:var(--ink); border-radius:8px; padding:9px 12px; font-family:var(--font-mono); font-size:13px; }
-    .wb-badge { font-family:var(--font-mono); font-size:11.5px; padding:5px 10px; border-radius:999px; background:rgba(var(--cyan-rgb),0.12); color:var(--cyan); border:1px solid rgba(var(--cyan-rgb),0.28); font-weight:600; }
+    .wb-kicker { display:inline-flex; gap:8px; align-items:center; font-family:var(--font-mono); font-size:var(--fs-xs); letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:10px; }
+    .wb-hero h1 { font-size: var(--fs-h2); line-height: 1.16; letter-spacing:-0.025em; margin: 0 0 12px; color: var(--ink); }
+    .wb-hero p { color: var(--ink-2); max-width: 640px; margin: 0 0 18px; font-size: var(--fs-body); line-height: 1.68; }
+    .wb-panel-desc { color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.65; margin: 0 0 14px; }
+    .wb-unlock-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 14px; border-radius:var(--r-md); background:var(--bg-deep); border:1px solid var(--line-subtle); }
+    .wb-unlock-bar input { flex:1; min-width:220px; background:var(--bg); border:1px solid var(--line-strong); color:var(--ink); border-radius:var(--r-sm); padding:9px 12px; font-family:var(--font-mono); font-size:var(--fs-sm); }
+    .wb-badge { font-family:var(--font-mono); font-size:var(--fs-xs); padding:5px 10px; border-radius:var(--r-pill); background:rgba(var(--cyan-rgb),0.12); color:var(--cyan); border:1px solid rgba(var(--cyan-rgb),0.28); font-weight:600; }
     .wb-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
-    .wb-tab { cursor:pointer; padding:9px 15px; border-radius:10px; border:1px solid var(--hairline); background:var(--surface); color:var(--ink-2); font-weight:560; font-size:13.5px; transition:all 150ms ease; }
-    .wb-tab:hover { border-color:var(--hairline-strong); color:var(--ink); }
-    .wb-tab.is-active { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
-    .wb-panel { display:none; border:1px solid var(--hairline); border-radius:16px; padding:24px; background:var(--surface); margin-bottom:26px; }
+    .wb-tab { cursor:pointer; padding:9px 15px; border-radius:var(--r-sm); border:1px solid var(--line-subtle); background:var(--surface); color:var(--ink-2); font-weight:560; font-size:var(--fs-sm); transition:all 150ms var(--ease); }
+    .wb-tab:hover { border-color:var(--line-strong); color:var(--ink); background:var(--surface-hover); }
+    .wb-tab.is-active { background:var(--cta-bg); color:var(--cta-ink); border-color:var(--cta-bg); }
+    .wb-panel { display:none; border:1px solid var(--line-subtle); border-radius:var(--r-md); padding:24px; background:var(--surface); margin-bottom:26px; }
     .wb-panel.is-active { display:block; }
-    .wb-panel h2 { color:var(--ink); margin:0 0 8px; letter-spacing:-0.02em; }
+    .wb-panel h2 { color:var(--ink); font-size:var(--fs-h3); margin:0 0 8px; letter-spacing:-0.015em; }
     .wb-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:14px 0; }
-    .wb-field label { display:block; font-size:12px; color:var(--muted); margin-bottom:5px; font-family:var(--font-mono); }
-    .wb-field input, .wb-field textarea, .wb-field select { width:100%; box-sizing:border-box; background:var(--bg-deep); border:1px solid var(--hairline-strong); color:var(--ink); border-radius:8px; padding:9px 11px; font-family:var(--font-mono); font-size:13px; }
+    .wb-field label { display:block; font-size:var(--fs-xs); color:var(--muted); margin-bottom:5px; font-family:var(--font-mono); }
+    .wb-field input, .wb-field textarea, .wb-field select { width:100%; box-sizing:border-box; background:var(--bg-deep); border:1px solid var(--line-strong); color:var(--ink); border-radius:var(--r-sm); padding:9px 11px; font-family:var(--font-mono); font-size:var(--fs-sm); }
     .wb-field textarea { min-height:130px; resize:vertical; }
     .wb-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; }
-    .wb-btn { cursor:pointer; border:1px solid var(--accent); border-radius:9px; padding:10px 16px; font-weight:600; font-size:13.5px; background:var(--accent); color:var(--on-accent); transition:opacity 150ms ease; }
-    .wb-btn:hover { opacity:.9; }
-    .wb-btn-ghost { cursor:pointer; border:1px solid var(--hairline-strong); border-radius:9px; padding:10px 16px; font-weight:560; font-size:13.5px; background:transparent; color:var(--ink); }
-    .wb-out { margin-top:16px; padding:16px; border-radius:12px; background:var(--t1-code-bg); border:1px solid var(--hairline); font-family:var(--font-mono); font-size:13px; white-space:pre-wrap; color:var(--ink-2); line-height:1.58; }
+    .wb-btn { cursor:pointer; border:1px solid transparent; border-radius:var(--r-pill); padding:10px 18px; font-weight:600; font-size:var(--fs-sm); background:var(--cta-bg); color:var(--cta-ink); transition:background 150ms var(--ease), transform 150ms var(--ease); }
+    .wb-btn:hover { background:var(--cta-bg-hover); }
+    .wb-btn-ghost { cursor:pointer; border:1px solid var(--line-strong); border-radius:var(--r-pill); padding:10px 18px; font-weight:560; font-size:var(--fs-sm); background:transparent; color:var(--ink); }
+    .wb-btn-ghost:hover { background:var(--surface-hover); }
+    .wb-out { margin-top:16px; padding:16px; border-radius:var(--r-sm); background:var(--bg-deep); border:1px solid var(--line-subtle); font-family:var(--font-mono); font-size:var(--fs-xs); white-space:pre-wrap; color:var(--ink-2); line-height:1.58; }
     .wb-pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:26px; }
-    .wb-card { border:1px solid var(--hairline); border-radius:16px; padding:22px; background:var(--surface); display:flex; flex-direction:column; justify-content:space-between; }
-    .wb-card.is-hot { border-color:var(--cyan); box-shadow:0 0 0 1px rgba(var(--cyan-rgb),0.28); }
-    .wb-price { font-size:32px; font-weight:650; font-family:var(--font-mono); color:var(--ink); margin:8px 0; }
-    .wb-card ul { padding-left:18px; color:var(--ink-2); font-size:13.5px; line-height:1.65; margin:0 0 18px; }
-    .wb-status { font-size:13px; color:var(--cyan); margin-top:10px; font-family:var(--font-mono); }
+    .wb-card { border:1px solid var(--line-subtle); border-radius:var(--r-md); padding:22px; background:var(--surface); display:flex; flex-direction:column; justify-content:space-between; }
+    .wb-card.is-hot { border-color:rgba(var(--gold-rgb),0.45); box-shadow:inset 0 1px 0 rgba(var(--gold-rgb),0.22); }
+    .wb-card h3 { font-size:var(--fs-h3); margin:0 0 6px; color:var(--ink); }
+    .wb-price { font-size:var(--fs-h2); font-weight:650; font-family:var(--font-mono); color:var(--ink); margin:8px 0; }
+    .wb-card ul { padding-left:18px; color:var(--ink-2); font-size:var(--fs-sm); line-height:1.65; margin:0 0 18px; }
+    .wb-status { font-size:var(--fs-xs); color:var(--cyan); margin-top:10px; font-family:var(--font-mono); }
   </style>
   <link rel="canonical" href="https://physmatlab.com/workbench.html"/>
   <meta property="og:type" content="website"/>
@@ -62,13 +64,13 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"WebApplication","name":"PhysMat Lab 4-in-1 Zero-Upload WASM32 Engineering Workbench","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser Zero-Upload WASM32)","url":"https://physmatlab.com/workbench.html","image":"https://physmatlab.com/assets/og/og_index.png","description":"4 deterministic zero-upload WebAssembly engineering tools with instant Creem checkout and Pro batch export: Solidity/Code Security Guard, Black-Scholes Greeks & IV Solver, ACES/APCA Color Calibrator, and Physical Sensor Conservation Linter.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"9","highPrice":"199","offerCount":"3"}}]}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
-  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="wish-body" data-page="workbench">
   <div id="os-nav-slot"></div>
   <main class="wb-wrap">
     <section class="wb-hero">
-      <img class="wb-hero-bg" src="assets/hero/hero_workbench_blocks.jpg" alt="" aria-hidden="true" loading="eager" decoding="async"/>
+      <img class="wb-hero-bg" src="assets/hero/hero_workbench_blocks.webp" alt="" aria-hidden="true" loading="eager" decoding="async"/>
       <div class="wb-hero-scrim" aria-hidden="true"></div>
       <div class="wb-hero-inner">
         <div class="wb-kicker"><span>ZERO-UPLOAD WASM32 WORKBENCH</span><span>·</span><span id="wb-wasm-badge">4 KERNELS READY</span></div>
@@ -162,49 +164,49 @@ function withdrawFee(uint256 amount, uint256 bps) external {
     </section>
 
     <section aria-label="Commercial Instant Checkout">
-      <h2 style="margin:0 0 8px;"><span class="t-en">Instant Self-Serve Pro Unlock</span><span class="t-zh">自助解锁批量导出与 17 路远程 MCP</span></h2>
+      <h2 style="font-size:var(--fs-h3);margin:0 0 8px;"><span class="t-en">Instant Self-Serve Pro Unlock</span><span class="t-zh">自助解锁批量导出与 17 路远程 MCP</span></h2>
       <p class="wb-panel-desc"><span class="t-en">Paid checkout emails your <code>PML-...</code> voucher code automatically via Creem—paste it above (or on <a href="pdf-ada.html" style="color:var(--cyan);">pdf-ada.html</a>) for immediate Pro exports and 17-tool MCP access.</span><span class="t-zh">完成支付后系统自动发送 <code>PML-...</code> 凭证至邮箱——粘贴至上方解锁框（或 <a href="pdf-ada.html" style="color:var(--cyan);">pdf-ada.html</a>）即刻启用批量导出与 17 路远程 MCP 权限。</span></p>
       <div class="wb-pricing">
         <div class="wb-card">
           <div>
             <div class="wb-kicker"><span class="t-en">STARTER PACK · ONE-TIME</span><span class="t-zh">入门额度包 · 一次性买断</span></div>
             <h3><span class="t-en">Workbench &amp; MCP Starter</span><span class="t-zh">工作台与 MCP 入门包</span></h3>
-            <div class="wb-price">$9</div>
+            <div class="wb-price"><span class="t-en">$9</span><span class="t-zh">¥49</span></div>
             <ul>
               <li><span class="t-en">200 Pro batch &amp; MCP API executions</span><span class="t-zh">含 200 次 Pro 批量导出与远程 MCP 调用</span></li>
               <li><span class="t-en">Signed JSON / CSV audit exports</span><span class="t-zh">解锁签名 JSON / CSV 报告导出</span></li>
               <li><span class="t-en">No subscription · instant email voucher</span><span class="t-zh">无续费绑定 · 支付后秒发邮箱凭证</span></li>
             </ul>
           </div>
-          <button class="wb-btn wb-buy-btn" data-sku="ratchet_starter_9_usd" type="button"><span class="t-en">Get $9 Starter Pack</span><span class="t-zh">获取 $9 入门额度包</span></button>
+          <button class="wb-btn wb-buy-btn" data-sku="ratchet_starter_9_usd" type="button"><span class="t-en">Get $9 Starter Pack</span><span class="t-zh">获取 ¥49 入门额度包</span></button>
         </div>
 
         <div class="wb-card is-hot">
           <div>
             <div class="wb-kicker"><span class="t-en">MOST POPULAR · MONTHLY PRO</span><span class="t-zh">主力推荐 · 工程师月度版</span></div>
             <h3><span class="t-en">Pro Engineer Unlimited</span><span class="t-zh">Pro 工程师不限次版本</span></h3>
-            <div class="wb-price">$39<span style="font-size:14px;color:var(--muted);">/mo</span></div>
+            <div class="wb-price"><span class="t-en">$39<span style="font-size:var(--fs-sm);color:var(--muted);">/mo</span></span><span class="t-zh">¥279<span style="font-size:var(--fs-sm);color:var(--muted);">/月</span></span></div>
             <ul>
               <li><span class="t-en">Unlimited Workbench Pro exports + CI Guardrails</span><span class="t-zh">不限次工作台 Pro 导出与 CI 安全防线</span></li>
               <li><span class="t-en">Full 17-tool Streamable HTTP MCP Pro Key</span><span class="t-zh">完整 17 路 Streamable HTTP MCP 密钥</span></li>
               <li><span class="t-en">Works across Workbench, MCP &amp; GitHub Actions</span><span class="t-zh">通用于本地工作台、MCP 与 GitHub Actions</span></li>
             </ul>
           </div>
-          <button class="wb-btn wb-buy-btn" data-sku="ratchet_pro_monthly_usd" type="button"><span class="t-en">Subscribe $39/mo</span><span class="t-zh">订阅 $39/月 Pro 密钥</span></button>
+          <button class="wb-btn wb-buy-btn" data-sku="ratchet_pro_monthly_usd" type="button"><span class="t-en">Subscribe $39/mo</span><span class="t-zh">订阅 ¥279/月 Pro 密钥</span></button>
         </div>
 
         <div class="wb-card">
           <div>
             <div class="wb-kicker"><span class="t-en">AGENCY &amp; COMPLIANCE</span><span class="t-zh">机构合规 · 批量修复</span></div>
             <h3><span class="t-en">ADA PDF/UA-1 120-Page Batch</span><span class="t-zh">ADA PDF/UA-1 120 页批量包</span></h3>
-            <div class="wb-price">$199</div>
+            <div class="wb-price"><span class="t-en">$199</span><span class="t-zh">¥999</span></div>
             <ul>
               <li><span class="t-en">120 pages automated ISO 14289-1 remediation</span><span class="t-zh">120 页全自动 ISO 14289-1 合规修复</span></li>
               <li><span class="t-en">Independent veraPDF 1.30.4 zero-error receipts</span><span class="t-zh">附独立 veraPDF 1.30.4 零报错验收回执</span></li>
               <li><span class="t-en">Includes full Workbench Pro report unlocks</span><span class="t-zh">同步附赠全部工作台 Pro 报告导出权限</span></li>
             </ul>
           </div>
-          <button class="wb-btn wb-buy-btn" data-sku="pdf_ada_agency_199" type="button">Buy $199 Batch Pack</button>
+          <button class="wb-btn wb-buy-btn" data-sku="pdf_ada_agency_199" type="button"><span class="t-en">Buy $199 Batch Pack</span><span class="t-zh">获取 ¥999 批量包</span></button>
         </div>
       </div>
     </section>
