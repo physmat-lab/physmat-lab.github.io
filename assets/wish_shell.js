@@ -20,6 +20,7 @@
     { id: "blog", href: "blog.html", zh: "工程专栏", en: "Blog" }
   ];
   var PRODUCTS_MENU = [
+    { href: "live-curve.html", zh: "比特币锚定实盘曲线 (Live)", en: "BTC-Anchored Live Curve", dZh: "V24 不可证伪 TWRR 净值、低回撤与本地 SHA-256 验真", dEn: "Unfalsifiable TWRR NAV, drawdown & local SHA-256 audit" },
     { href: "exactsynth.html", zh: "ExactSynth 芯片 EDA", en: "ExactSynth Silicon EDA", dZh: "369 KB 离线重综合与 7nm 降漏电 -55%", dEn: "369 KB air-gapped resynth & 7nm ECO" },
     { href: "calibrator.html", zh: "免费 PBR 体检器", en: "Free PBR Calibrator", dZh: "本地检查 >240 过曝与半金属漏电", dEn: "Local browser PBR energy audit" },
     { href: "studio.html", zh: "3D 光学工坊", en: "3D Optical Studio", dZh: "零上传提取 4K 五通道 PBR+SSS", dEn: "Zero-upload 4K 5-channel PBR+SSS" },
