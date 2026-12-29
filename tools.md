@@ -19,6 +19,10 @@ imports === 0
 
 ）毫秒直算，零上传、零依赖。开源 MIT 仓永久免费使用；大批量任务可一键切换云端 MCP / Base USDC x402 或升级原生 AVX2/CUDA 商业版。
 
+⚡ Viral Logic Chip (OBS + Quiz SDK)
+
+⚡ 病毒逻辑芯片（OBS挂件 + 合盘SDK）
+
 SQL 3VL Rewriter
 
 SQL 跨谷重写与 Z3 证明
@@ -276,7 +280,3 @@ MIT Repo
 3D 4K Studio ($19)
 
 3D 4K 工坊 ($19)
-
-5-Engine 4D SSS Pack ($199)
-
-5 引擎 4D SSS 套件 ($199)

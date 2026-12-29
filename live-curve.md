@@ -77,6 +77,10 @@ PROBABILITY MISPRICING RADAR
 
 Sync UTC: —
 
+BTC Zero-Gamma Flip: —
+
+Global Liquidity Faucet (DXY / US10Y / VIX): —
+
 REAL-TIME TWRR NAV CURVE (GOLD→CYAN) & DRAWDOWN FAULT-TOLERANCE BAND (RED)
 
 实盘份额净值曲线（金→青）与回撤容错带（红）

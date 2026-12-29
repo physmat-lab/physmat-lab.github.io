@@ -113,6 +113,10 @@
           <div id="lc-m-ts" class="mono" style="font-size:.72rem;color:var(--muted);margin-top:4px">Sync UTC: —</div>
         </div>
       </div>
+      <div id="lc-macro-strip" class="mono" style="margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(7,9,15,0.85);border:1px solid rgba(255,255,255,0.08);font-size:.74rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <span id="lc-m-zg">BTC Zero-Gamma Flip: —</span>
+        <span id="lc-m-faucet">Global Liquidity Faucet (DXY / US10Y / VIX): —</span>
+      </div>
     </div>
 
     <div class="lc-chart-box">
@@ -394,6 +398,13 @@
         byId("lc-m-crowd").textContent = "Leverage Crowd: " + (Number(p.crowd_leverage_stress || 0) * 100).toFixed(0) + "%";
         byId("lc-m-edges").textContent = (lat.shadow_edges_count || 0) + " Live Edges";
         byId("lc-m-ts").textContent = "Scanned " + (lat.shadow_evaluated_count || 0) + " mkts · " + String(lat.ts_utc || "").slice(11, 19) + "Z";
+        if (byId("lc-m-zg") && lat.btc_zero_gamma_usd) {
+          var zgSign = Number(lat.dist_to_zero_gamma_pct || 0) >= 0 ? "+" : "";
+          byId("lc-m-zg").textContent = "BTC Zero-Gamma Flip: $" + Number(lat.btc_zero_gamma_usd).toLocaleString() + " (" + zgSign + Number(lat.dist_to_zero_gamma_pct || 0).toFixed(2) + "% buffer · GEX Stress " + (Number(p.options_gamma_stress || 0) * 100).toFixed(0) + "%)";
+        }
+        if (byId("lc-m-faucet") && lat.dxy_level) {
+          byId("lc-m-faucet").textContent = "Macro Faucet · DXY " + Number(lat.dxy_level).toFixed(2) + " · US10Y " + Number(lat.us10y_pct || 0).toFixed(2) + "% · VIX " + Number(lat.vix_level || 0).toFixed(2);
+        }
       }
     } catch (_) {}
   }
