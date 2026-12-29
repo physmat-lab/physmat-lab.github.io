@@ -1269,8 +1269,8 @@
       renderReferenceTable();
     });
 
-    /* Instant 1-second aha moment on first load: run over-bright energy conservation demo */
-    loadDemoPreset("overbright_albedo");
+    /* Instant 1-second aha moment on first load: run balanced carbon-titanium semi-metallic leak demo */
+    loadDemoPreset("metallic_leak");
   }
 
   window.PhysMatCalibrator = {

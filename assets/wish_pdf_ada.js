@@ -4,7 +4,7 @@
   var API_BASE = "https://api.physmatlab.com";
   var wasmExports = null;
   var currentPdfBytes = null;
-  var currentFileName = "sample_municipal_budget_untagged.pdf";
+  var currentFileName = "CS101_University_Course_Syllabus_Untagged.pdf";
   var lastOutPdfB64 = "";
   var lastOutCert = null;
 
@@ -26,6 +26,53 @@
       if (hay.indexOf(list[i]) >= 0) return true;
     }
     return false;
+  }
+
+  function buildUniversitySyllabusSamplePdfBytes() {
+    var pageTexts = [
+      "BT /F1 18 Tf 50 730 Td (CS 101: Introduction to Computing - Course Syllabus) Tj 0 -28 Td /F1 11 Tf (Department of Computer Science | Canvas / Brightspace 6-Page Handout) Tj 0 -22 Td (Instructor Office Hours: Mon/Wed 2:00 PM | Grading: Labs 40%, Exams 60%) Tj 0 -22 Td (Untagged legacy course PDF requiring DOJ ADA Title II / ISO 14289-1 remediation.) Tj ET",
+      "BT /F1 15 Tf 50 730 Td (Page 2: Weekly Lecture Schedule & Required Readings) Tj 0 -24 Td /F1 11 Tf (Weeks 1-7: Algorithms, Data Structures, Memory Models, and Accessibility Basics.) Tj ET",
+      "BT /F1 15 Tf 50 730 Td (Page 3: Lab Assignments & Submission Guidelines) Tj 0 -24 Td /F1 11 Tf (All lab reports must be submitted via Canvas LMS prior to Friday 11:59 PM.) Tj ET",
+      "BT /F1 15 Tf 50 730 Td (Page 4: Midterm & Final Examination Policies) Tj 0 -24 Td /F1 11 Tf (Exam dates, makeup accommodations, and approved calculator policies.) Tj ET",
+      "BT /F1 15 Tf 50 730 Td (Page 5: Academic Integrity & AI Usage Policy) Tj 0 -24 Td /F1 11 Tf (Students must disclose generative tool usage per university honor code.) Tj ET",
+      "BT /F1 15 Tf 50 730 Td (Page 6: Campus Disability & Accessibility Resources) Tj 0 -24 Td /F1 11 Tf (Contact the Office of Digital Accessibility for alternate-format course materials.) Tj ET"
+    ];
+    var n = pageTexts.length;
+    var fontObjNum = 3;
+    var kidsRefs = [];
+    for (var i = 0; i < n; i++) {
+      kidsRefs.push((4 + i * 2) + " 0 R");
+    }
+    var objs = [
+      "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n",
+      "2 0 obj << /Type /Pages /Kids [" + kidsRefs.join(" ") + "] /Count " + n + " >> endobj\n",
+      fontObjNum + " 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n"
+    ];
+    for (var j = 0; j < n; j++) {
+      var pageNum = 4 + j * 2;
+      var contentNum = pageNum + 1;
+      var st = pageTexts[j];
+      objs.push(pageNum + " 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 " + fontObjNum + " 0 R >> >> /Contents " + contentNum + " 0 R >> endobj\n");
+      objs.push(contentNum + " 0 obj << /Length " + st.length + " >> stream\n" + st + "\nendstream endobj\n");
+    }
+    var pad10 = function (v) {
+      var s = String(v);
+      while (s.length < 10) s = "0" + s;
+      return s;
+    };
+    var out = "%PDF-1.4\n";
+    var offs = [];
+    for (var k = 0; k < objs.length; k++) {
+      offs.push(out.length);
+      out += objs[k];
+    }
+    var xrefPos = out.length;
+    out += "xref\n0 " + (objs.length + 1) + "\n0000000000 65535 f \n";
+    for (var m = 0; m < offs.length; m++) {
+      out += pad10(offs[m]) + " 00000 n \n";
+    }
+    out += "trailer << /Size " + (objs.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF\n";
+    return new TextEncoder().encode(out);
   }
 
   function buildMinimalSamplePdfBytes() {
@@ -175,12 +222,20 @@
 
   async function runCloudRemediation(isFull) {
     if (!currentPdfBytes) {
-      currentPdfBytes = buildMinimalSamplePdfBytes();
+      currentPdfBytes = buildUniversitySyllabusSamplePdfBytes();
       renderScan(scanPdfBinaryLocal(currentPdfBytes), currentFileName);
     }
     var statusEl = $("ada-status-msg");
     var certEl = $("ada-cert-box");
-    var headers = { "content-type": "application/pdf" };
+    var safeTitle = String(currentFileName || "Course Document")
+      .split(".pdf").join("")
+      .split("_").join(" ")
+      .slice(0, 96);
+    var headers = {
+      "content-type": "application/pdf",
+      "x-pdf-ua-lang": "en-US",
+      "x-pdf-ua-title": safeTitle
+    };
     var endpoint = API_BASE + (isFull ? "/v1/pdf-ada/remediate" : "/v1/pdf-ada/preview");
     if (isFull) {
       var code = String($("ada-voucher-inp") ? $("ada-voucher-inp").value : "").trim();
@@ -231,7 +286,7 @@
       var url = j && (j.checkout_url || j.fallback_url);
       if (url) {
         window.open(url, "_blank", "noopener,noreferrer");
-        if (statusEl) statusEl.textContent = "Checkout opened in new tab. Paste your Order Voucher Code above after payment to unlock full-document remediation immediately.";
+        if (statusEl) statusEl.textContent = "Unified PhysMat Compute Credits checkout opened in new tab (P-Card / Card / Apple Pay supported). Paste your Order Voucher Code above right after payment to unlock full-document PDF/UA-1 remediation immediately — or email hello@physmatlab.com for a formal campus PO invoice.";
       } else {
         if (statusEl) statusEl.textContent = "Checkout unavailable right now; please check pricing.html.";
       }
@@ -261,7 +316,7 @@
     }
 
     updateContrast();
-    currentPdfBytes = buildMinimalSamplePdfBytes();
+    currentPdfBytes = buildUniversitySyllabusSamplePdfBytes();
     renderScan(scanPdfBinaryLocal(currentPdfBytes), currentFileName);
 
     var dz = $("ada-dropzone"), fi = $("ada-file-input");
@@ -276,11 +331,22 @@
         if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) loadPdfFile(e.dataTransfer.files[0]);
       });
     }
+    if ($("ada-edu-demo-btn")) {
+      $("ada-edu-demo-btn").addEventListener("click", function () {
+        currentFileName = "CS101_University_Course_Syllabus_Untagged.pdf";
+        currentPdfBytes = buildUniversitySyllabusSamplePdfBytes();
+        renderScan(scanPdfBinaryLocal(currentPdfBytes), currentFileName);
+        $("ada-edu-demo-btn").classList.add("is-active");
+        if ($("ada-demo-btn")) $("ada-demo-btn").classList.remove("is-active");
+      });
+    }
     if ($("ada-demo-btn")) {
       $("ada-demo-btn").addEventListener("click", function () {
         currentFileName = "sample_municipal_budget_untagged.pdf";
         currentPdfBytes = buildMinimalSamplePdfBytes();
         renderScan(scanPdfBinaryLocal(currentPdfBytes), currentFileName);
+        $("ada-demo-btn").classList.add("is-active");
+        if ($("ada-edu-demo-btn")) $("ada-edu-demo-btn").classList.remove("is-active");
       });
     }
     if ($("ada-fg")) $("ada-fg").addEventListener("input", updateContrast);

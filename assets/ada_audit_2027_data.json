@@ -13,6 +13,25 @@
   },
   "verapdf_remediation_proofs": [
     {
+      "doc": "University of Florida Registrar PDF (Summer2026DTE.pdf, 4 pages)",
+      "before_rules": 6,
+      "before_checks": 116,
+      "after_rules": 0,
+      "after_checks": 0,
+      "verapdf_pass": "106/106",
+      "compliant": true
+    },
+    {
+      "doc": "Georgia Tech Registrar Form (Out-of-Country PDF, 2 pages)",
+      "before_rules": 9,
+      "before_checks": 343,
+      "after_rules": 3,
+      "after_checks": 9,
+      "verapdf_pass": "103/106",
+      "compliant": false,
+      "note": "97.4% mechanical violations auto-cleared; 3 form-field semantics left for quick human QA"
+    },
+    {
       "doc": "US IRS Form W-9 (6 pages)",
       "before_rules": 10,
       "before_checks": 446,

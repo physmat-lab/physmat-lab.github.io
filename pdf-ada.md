@@ -1,19 +1,23 @@
-# ADA Title II & PDF/UA-1 60-Second Auto-Remediation + veraPDF Cert · PhysMat Lab
+# Higher-Ed & Courseware ADA Title II PDF/UA-1 Auto-Remediation (veraPDF 1.30.4) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/pdf-ada.html
-> Summary: Zero-upload browser PDF/UA-1 & ADA Title II (WCAG 2.1 AA) compliance audit powered by a 3.4 KB WASM32 kernel, plus 60-second automated cloud remediation with official veraPDF certification at half the manual agency price.
-ADA TITLE II & EAA PDF/UA-1 COMPLIANCE · 3.4 KB WASM32 AUDIT · 60s CLOUD REMEDIATION + VERAPDF
+> Summary: Zero-upload FERPA-safe browser PDF/UA-1 & DOJ ADA Title II (WCAG 2.1 AA) audit for university syllabi, Canvas/Brightspace/Moodle PDFs, and online courseware — plus 20s cloud remediation verified by official veraPDF 1.30.4.
+HIGHER-ED & COURSEWARE ADA TITLE II · PHASE 1 (APR 2026 IN FORCE) · PHASE 2 (APR 26, 2027) · VERAPDF 1.30.4
 
-Turn 5-Day, $10/Page PDF Remediation into 60 Seconds — Verified by veraPDF.
+Turn 5-Day University & Course PDF Remediation into 20 Seconds — Verified by veraPDF.
 
-把 5 天、$10/页的人工 PDF 合规修复压成 60 秒全自动交付（附官方 veraPDF 证书）
+把高校与在线课程 5 天人工 PDF 合规整改压成 20 秒全自动交付（官方 veraPDF 验真）
 
-Drop any university, municipal, or corporate PDF below for a 2-second 100% local zero-upload ADA Title II / ISO 14289-1 audit. Run a real 1-page cloud veraPDF remediation free before unlocking full-document batch compliance at half the manual agency rate.
+Built for public university Canvas / Blackboard / D2L Brightspace syllabi, lecture handouts, and online courseware backlogs. Run a 2-second 100% local FERPA-safe zero-upload ISO 14289-1 audit below, test live Page-1 cloud remediation free with an official veraPDF 1.30.4 JSON report, and clear department packs under standard P-Card micro-purchase thresholds.
 
-拖入任意高校、市政或企业 PDF，浏览器本地 3.4 KB WASM 核 2 秒零上传出 ADA Title II / ISO 14289-1 体检报告；支持免费试跑第 1 页云端真修并下载官方 veraPDF 对比证明，确认无误再以同行半价解锁整本 60 秒全自动交付。
+面向公立大学 Canvas / Blackboard / Brightspace 课程大纲、讲义与在线教育出版积压 PDF。下方支持浏览器 2 秒 0 字节上传 FERPA 友好预检与免费第 1 页真修（附官方 veraPDF 1.30.4 证书），院系合规包直落高校 P-Card 免审批微采购阈值内。
 
-Try Built-in Legacy PDF
+Try University Syllabus PDF
 
-一键载入未打标样例 PDF
+一键载入高校课程大纲样例
+
+Try Municipal PDF
+
+载入市政文档样例
 
 CLOUD VERAPDF: CHECKING…
 
@@ -69,7 +73,7 @@ Industry avg $5–$25/page · manual quote & queue wait
 
 OUR CLOUD AUTO-REMEDIATION
 
-我方 60 秒云端全自动交付
+我方 20 秒云端全自动交付
 
 $49
 
@@ -89,46 +93,88 @@ Run Full PDF Fix
 
 Zero local install · Cloud servers auto-delete files immediately after processing.
 
-Transparent Volume Pricing (~50% Below Manual Agencies, 1,000× Faster)
+INDEPENDENTLY VERIFIED ON REAL US PUBLIC UNIVERSITY & FEDERAL PDFS (OFFICIAL VERAPDF 1.30.4 · PDF/UA-1)
 
-透明商业阶梯定价（约同行半价 · 交期快 1,000 倍 · 国际卡/USDC 即付即用）
+真实美国公立大学与联邦官网 PDF 端到端实测战绩（官方 veraPDF 1.30.4 · ISO 14289-1）
 
-URGENT PACK · UP TO 8 PAGES
+University of Florida (4p Registrar PDF)
+
+116 → 0 checks
+
+106/106 PASS · 100% PDF/UA-1 · Summer2026DTE.pdf
+
+Georgia Tech (2p Registrar Form)
+
+343 → 9 checks
+
+97.4% auto-cleared (103/106 PASS · 3 manual form items)
+
+US IRS Form W-9 (6p Federal)
+
+446 → 0 checks
+
+106/106 PASS · 21.0s automated remediation
+
+US SEC Form 10-K (19p Filing)
+
+227 → 0 checks
+
+106/106 PASS · 22.8s · Legacy /CIDSet fixed
+
+Higher-Ed & Courseware Volume Packs (P-Card Friendly · ~50% Below Manual Agencies)
+
+高校院系与课程方阶梯合规包（P-Card 免审批友好 · 约同行半价 · 即付即用）
+
+SYLLABUS / URGENT · UP TO 8 PAGES
 
 $19
 
 one-time (~$2.38/pg)
 
-Replaces $48–$120 manual rush fee. Full PDF/UA-1 structure tree, XMP pdfuaid, Lang, DisplayDocTitle + veraPDF JSON cert.
+Instant single syllabus or lecture handout fix. Replaces $48–$120 rush fees. Full PDF/UA-1 StructTree, XMP pdfuaid, Lang, DisplayDocTitle + veraPDF JSON cert.
 
-Buy $19 Urgent Pack
+Buy $19 Syllabus Pack
 
-PRO COMPLIANCE · 25 PAGES / MO
+FACULTY / COURSE PRO · 25 PAGES / MO
 
 $49
 
 /mo (~$1.96/pg)
 
-Built for university departments, school districts & studios facing ADA Title II deadlines. Replaces $175–$375/mo agencies.
+Built for instructional designers, Canvas/Brightspace courses & online academies clearing ongoing semester uploads. Replaces $175–$375/mo agencies.
 
-Start $49/mo Pro
+Start $49/mo Course Pro
 
-AGENCY / SCHOOL · 120 PAGES
+DEPARTMENT / P-CARD · 120 PAGES
 
 $199
 
 one-time (~$1.66/pg)
 
-High-margin wholesale pack for web agencies & IT teams clearing Canvas/municipal backlogs. Replaces $840–$1,800 manual billing.
+Priced below standard $250–$500 university P-Card micro-purchase thresholds. Clear an entire department's Canvas or municipal backlog in one afternoon.
 
-Buy $199 Agency Pack
+Buy $199 Department Pack
 
-ENTERPRISE BACKLOG · 1,000 PAGES
+CAMPUS / PUBLISHER · 1,000 PAGES
 
 $1,500
 
 one-time (~$1.50/pg)
 
-Dedicated batch REST API + 1,000-page archive remediation + priority veraPDF compliance certificates. Replaces $8k–$15k outsourcing.
+Dedicated batch REST API + 1,000-page courseware/library archive remediation + official veraPDF certificates. Formal PO / Invoice available.
 
-Buy $1,500 Batch Pack
+Buy $1,500 Campus Pack
+
+Institutional P-Card, Unified Credits & PO Invoice Transparency:
+
+Card checkouts settle via PhysMat Lab's unified Creem Compute Credits rail and issue an immediate full-document Voucher Code on receipt (zero account friction). Need a formal university PO Invoice, Net-15 quote, or free 24-hour blind veraPDF benchmark on 1 real syllabus/form PDF before purchasing?
+
+信用卡结账通过 PhysMat Lab 统一 Creem Compute Credits 通道实时签发整本凭证码（零账号摩擦）；如需美国高校正式 PO 发票、Net-15 报价，或希望先拿 1 份真实课件 PDF 免费盲测 24 小时出 veraPDF 证书，请直接点击右侧。
+
+Request Campus PO / Free Sample Test →
+
+申请高校 PO 发票 / 免费盲测 →
+
+View 15-Institution Benchmark ↗
+
+查看 15 家高校/联邦实测榜 ↗

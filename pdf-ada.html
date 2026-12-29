@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>ADA Title II &amp; PDF/UA-1 60-Second Auto-Remediation + veraPDF Cert · PhysMat Lab</title>
-  <meta name="description" content="Zero-upload browser PDF/UA-1 &amp; ADA Title II (WCAG 2.1 AA) compliance audit powered by a 3.4 KB WASM32 kernel, plus 60-second automated cloud remediation with official veraPDF certification at half the manual agency price."/>
+  <title>Higher-Ed &amp; Courseware ADA Title II PDF/UA-1 Auto-Remediation (veraPDF 1.30.4) · PhysMat Lab</title>
+  <meta name="description" content="Zero-upload FERPA-safe browser PDF/UA-1 &amp; DOJ ADA Title II (WCAG 2.1 AA) audit for university syllabi, Canvas/Brightspace/Moodle PDFs, and online courseware — plus 20s cloud remediation verified by official veraPDF 1.30.4."/>
   <meta name="theme-color" content="#000000"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
@@ -14,14 +14,18 @@
   <style>
     .ada-hero { display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap; margin-bottom:22px; }
     .ada-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(320px,0.95fr); gap:18px; align-items:start; }
-    .ada-drop { border:1.5px dashed var(--hairline-hi); border-radius:14px; padding:26px 20px; text-align:center; background:linear-gradient(145deg, rgba(var(--cyan-rgb),0.06), rgba(var(--gold-rgb),0.03)); cursor:pointer; transition:border-color 180ms, background 180ms; }
+    .ada-grid > div { min-width:0; max-width:100%; }
+    .ada-drop { border:1.5px dashed var(--hairline-hi); border-radius:14px; padding:26px 20px; text-align:center; background:linear-gradient(145deg, rgba(var(--cyan-rgb),0.06), rgba(var(--gold-rgb),0.03)); cursor:pointer; transition:border-color 180ms, background 180ms; max-width:100%; box-sizing:border-box; }
     .ada-drop:hover, .ada-drop.is-dragover { border-color:var(--cyan); background:rgba(var(--cyan-rgb),0.10); }
-    .ada-score-box { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:18px; border:1px solid var(--hairline-hi); border-radius:14px; background:linear-gradient(135deg, rgba(var(--cyan-rgb),0.08), rgba(var(--gold-rgb),0.05)); }
+    .ada-score-box { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:18px; border:1px solid var(--hairline-hi); border-radius:14px; background:linear-gradient(135deg, rgba(var(--cyan-rgb),0.08), rgba(var(--gold-rgb),0.05)); flex-wrap:wrap; }
+    #ada-risk-pill { white-space:nowrap; flex-shrink:0; }
     .ada-score-num { font-family:var(--font-mono); font-size:clamp(2.2rem,4vw,3.1rem); font-weight:700; line-height:1; }
     .ada-rule-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:14px; }
-    .ada-rule { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 11px; border:1px solid var(--hairline); border-radius:9px; background:var(--surface); font-size:.78rem; }
-    .ada-pass { color:var(--cyan); font-weight:700; font-family:var(--font-mono); }
-    .ada-fail { color:#f87171; font-weight:700; font-family:var(--font-mono); }
+    .ada-rule { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 11px; border:1px solid var(--hairline); border-radius:9px; background:var(--surface); font-size:.78rem; min-width:0; }
+    .ada-rule > span:first-child { min-width:0; overflow-wrap:anywhere; }
+    .ada-pass { color:var(--cyan); font-weight:700; font-family:var(--font-mono); flex-shrink:0; }
+    .ada-fail { color:#f87171; font-weight:700; font-family:var(--font-mono); flex-shrink:0; }
+    #ada-preview-btn { white-space:normal; text-align:center; max-width:100%; height:auto; line-height:1.35; }
     .ada-compare { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
     .ada-cmp-card { padding:14px; border-radius:12px; border:1px solid var(--hairline); background:var(--surface); }
     .ada-cmp-win { border-color:rgba(var(--cyan-rgb),0.55); background:linear-gradient(160deg, rgba(var(--cyan-rgb),0.09), rgba(var(--gold-rgb),0.04)); }
@@ -30,8 +34,13 @@
     .ada-tier.is-rec { border-color:var(--cyan); box-shadow:0 0 0 1px rgba(var(--cyan-rgb),0.35); }
     .ada-cert-box { margin-top:14px; padding:14px; border:1px solid var(--hairline-hi); border-radius:12px; background:var(--surface); font-family:var(--font-mono); font-size:.74rem; white-space:pre-wrap; word-break:break-word; max-height:260px; overflow:auto; }
     .ada-contrast-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid var(--hairline); border-radius:12px; background:var(--surface); }
-    @media (max-width: 1024px) { .ada-tiers { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media (max-width: 900px) { .ada-grid, .ada-rule-list, .ada-compare, .ada-tiers { grid-template-columns:1fr; } }
+    .ada-edu-proofs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .ada-proof-tile { padding:12px 14px; border:1px solid var(--hairline); border-radius:12px; background:var(--surface); }
+    .ada-proof-tile b { display:block; font-size:.82rem; color:var(--ink); }
+    .ada-proof-delta { font-family:var(--font-mono); font-size:1.05rem; font-weight:700; color:var(--cyan); margin:4px 0 2px; }
+    .ada-pcard-bar { margin-top:16px; padding:14px 16px; border:1px solid rgba(var(--cyan-rgb),0.32); border-radius:12px; background:linear-gradient(135deg, rgba(var(--cyan-rgb),0.07), rgba(var(--gold-rgb),0.04)); display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    @media (max-width: 1024px) { .ada-tiers, .ada-edu-proofs { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 900px) { .ada-grid, .ada-rule-list, .ada-compare, .ada-tiers, .ada-edu-proofs { grid-template-columns:1fr; } }
   </style>
   <script defer src="assets/wish_manifest.js"></script>
   <script defer src="assets/attribution.js"></script>
@@ -41,17 +50,17 @@
   <link rel="canonical" href="https://physmatlab.com/pdf-ada.html"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
-  <meta property="og:title" content="ADA Title II &amp; PDF/UA-1 60-Second Auto-Remediation + veraPDF Cert · PhysMat Lab"/>
-  <meta property="og:description" content="Zero-upload browser PDF/UA-1 &amp; ADA Title II (WCAG 2.1 AA) compliance audit powered by a 3.4 KB WASM32 kernel, plus 60-second automated cloud remediation with official veraPDF certification at half the manual agency price."/>
+  <meta property="og:title" content="Higher-Ed &amp; Courseware ADA Title II PDF/UA-1 Auto-Remediation (veraPDF 1.30.4) · PhysMat Lab"/>
+  <meta property="og:description" content="Zero-upload FERPA-safe browser PDF/UA-1 &amp; DOJ ADA Title II (WCAG 2.1 AA) audit for university syllabi, Canvas/Brightspace/Moodle PDFs, and online courseware — plus 20s cloud remediation verified by official veraPDF 1.30.4."/>
   <meta property="og:url" content="https://physmatlab.com/pdf-ada.html"/>
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="ADA Title II &amp; PDF/UA-1 60-Second Auto-Remediation + veraPDF Cert · PhysMat Lab"/>
-  <meta name="twitter:description" content="Zero-upload browser PDF/UA-1 &amp; ADA Title II (WCAG 2.1 AA) compliance audit powered by a 3.4 KB WASM32 kernel, plus 60-second automated cloud remediation with official veraPDF certification at half the manual agency price."/>
+  <meta name="twitter:title" content="Higher-Ed &amp; Courseware ADA Title II PDF/UA-1 Auto-Remediation (veraPDF 1.30.4) · PhysMat Lab"/>
+  <meta name="twitter:description" content="Zero-upload FERPA-safe browser PDF/UA-1 &amp; DOJ ADA Title II (WCAG 2.1 AA) audit for university syllabi, Canvas/Brightspace/Moodle PDFs, and online courseware — plus 20s cloud remediation verified by official veraPDF 1.30.4."/>
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"WebApplication","name":"PhysMat ADA Title II & PDF/UA-1 60-Second Automated Remediator","applicationCategory":"BusinessApplication","operatingSystem":"Any (Web Browser Zero-Upload Audit + Cloud veraPDF 1.30.4 Remediation)","url":"https://physmatlab.com/pdf-ada.html","image":"https://physmatlab.com/assets/og/og_index.png","description":"Zero-upload browser PDF/UA-1 & ADA Title II (WCAG 2.1 AA) compliance audit powered by a 3.4 KB WASM32 kernel, plus 60-second automated cloud remediation with official veraPDF certification at half the manual agency price.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"19","highPrice":"1500","offerCount":"4"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"WebApplication","name":"PhysMat ADA Title II & PDF/UA-1 60-Second Automated Remediator","applicationCategory":"BusinessApplication","operatingSystem":"Any (Web Browser Zero-Upload Audit + Cloud veraPDF 1.30.4 Remediation)","url":"https://physmatlab.com/pdf-ada.html","image":"https://physmatlab.com/assets/og/og_index.png","description":"Zero-upload FERPA-safe browser PDF/UA-1 & DOJ ADA Title II (WCAG 2.1 AA) audit for university syllabi, Canvas/Brightspace/Moodle PDFs, and online courseware — plus 20s cloud remediation verified by official veraPDF 1.30.4.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"19","highPrice":"1500","offerCount":"4"}}]}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
 </head>
@@ -64,20 +73,23 @@
       <div style="max-width:780px">
         <div class="kicker">
           <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg>
-          <span>ADA TITLE II &amp; EAA PDF/UA-1 COMPLIANCE · 3.4 KB WASM32 AUDIT · 60s CLOUD REMEDIATION + VERAPDF</span>
+          <span>HIGHER-ED &amp; COURSEWARE ADA TITLE II · PHASE 1 (APR 2026 IN FORCE) · PHASE 2 (APR 26, 2027) · VERAPDF 1.30.4</span>
         </div>
         <h1 class="h2" style="margin-top:10px;font-size:clamp(1.85rem,3.4vw,2.75rem)">
-          <span class="t-en">Turn 5-Day, $10/Page PDF Remediation into 60 Seconds — Verified by veraPDF.</span>
-          <span class="t-zh">把 5 天、$10/页的人工 PDF 合规修复压成 60 秒全自动交付（附官方 veraPDF 证书）</span>
+          <span class="t-en">Turn 5-Day University &amp; Course PDF Remediation into 20 Seconds — Verified by veraPDF.</span>
+          <span class="t-zh">把高校与在线课程 5 天人工 PDF 合规整改压成 20 秒全自动交付（官方 veraPDF 验真）</span>
         </h1>
         <p class="lead" style="margin-top:10px;font-size:.94rem">
-          <span class="t-en">Drop any university, municipal, or corporate PDF below for a 2-second 100% local zero-upload ADA Title II / ISO 14289-1 audit. Run a real 1-page cloud veraPDF remediation free before unlocking full-document batch compliance at half the manual agency rate.</span>
-          <span class="t-zh">拖入任意高校、市政或企业 PDF，浏览器本地 3.4 KB WASM 核 2 秒零上传出 ADA Title II / ISO 14289-1 体检报告；支持免费试跑第 1 页云端真修并下载官方 veraPDF 对比证明，确认无误再以同行半价解锁整本 60 秒全自动交付。</span>
+          <span class="t-en">Built for public university Canvas / Blackboard / D2L Brightspace syllabi, lecture handouts, and online courseware backlogs. Run a 2-second 100% local FERPA-safe zero-upload ISO 14289-1 audit below, test live Page-1 cloud remediation free with an official veraPDF 1.30.4 JSON report, and clear department packs under standard P-Card micro-purchase thresholds.</span>
+          <span class="t-zh">面向公立大学 Canvas / Blackboard / Brightspace 课程大纲、讲义与在线教育出版积压 PDF。下方支持浏览器 2 秒 0 字节上传 FERPA 友好预检与免费第 1 页真修（附官方 veraPDF 1.30.4 证书），院系合规包直落高校 P-Card 免审批微采购阈值内。</span>
         </p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="seg-btn is-active" id="ada-demo-btn">
-          <span class="t-en">Try Built-in Legacy PDF</span><span class="t-zh">一键载入未打标样例 PDF</span>
+        <button type="button" class="seg-btn is-active" id="ada-edu-demo-btn">
+          <span class="t-en">Try University Syllabus PDF</span><span class="t-zh">一键载入高校课程大纲样例</span>
+        </button>
+        <button type="button" class="seg-btn" id="ada-demo-btn">
+          <span class="t-en">Try Municipal PDF</span><span class="t-zh">载入市政文档样例</span>
         </button>
         <span class="pill mono" id="ada-cloud-badge">CLOUD VERAPDF: CHECKING…</span>
       </div>
@@ -159,7 +171,7 @@
           <div class="ada-cmp-card ada-cmp-win">
             <div class="mono" style="font-size:.7rem;color:var(--cyan)">
               <span class="t-en">OUR CLOUD AUTO-REMEDIATION</span>
-              <span class="t-zh">我方 60 秒云端全自动交付</span>
+              <span class="t-zh">我方 20 秒云端全自动交付</span>
             </div>
             <div style="font-size:1.55rem;font-weight:700;margin-top:6px;color:var(--cyan)" id="ada-our-price">$49</div>
             <div class="mono" style="font-size:.74rem;margin-top:4px" id="ada-our-eta">Turnaround: ~32 seconds (24/7 Cloud)</div>
@@ -190,34 +202,81 @@
   </section>
 
   <section class="container section-tight">
+    <div class="mono" style="font-size:.72rem;color:var(--cyan);letter-spacing:.05em">
+      <span class="t-en">INDEPENDENTLY VERIFIED ON REAL US PUBLIC UNIVERSITY &amp; FEDERAL PDFS (OFFICIAL VERAPDF 1.30.4 · PDF/UA-1)</span>
+      <span class="t-zh">真实美国公立大学与联邦官网 PDF 端到端实测战绩（官方 veraPDF 1.30.4 · ISO 14289-1）</span>
+    </div>
+    <div class="ada-edu-proofs">
+      <div class="ada-proof-tile">
+        <b>University of Florida (4p Registrar PDF)</b>
+        <div class="ada-proof-delta">116 → 0 checks</div>
+        <div class="mono" style="font-size:.7rem;color:var(--muted)">106/106 PASS · 100% PDF/UA-1 · Summer2026DTE.pdf</div>
+      </div>
+      <div class="ada-proof-tile">
+        <b>Georgia Tech (2p Registrar Form)</b>
+        <div class="ada-proof-delta">343 → 9 checks</div>
+        <div class="mono" style="font-size:.7rem;color:var(--muted)">97.4% auto-cleared (103/106 PASS · 3 manual form items)</div>
+      </div>
+      <div class="ada-proof-tile">
+        <b>US IRS Form W-9 (6p Federal)</b>
+        <div class="ada-proof-delta">446 → 0 checks</div>
+        <div class="mono" style="font-size:.7rem;color:var(--muted)">106/106 PASS · 21.0s automated remediation</div>
+      </div>
+      <div class="ada-proof-tile">
+        <b>US SEC Form 10-K (19p Filing)</b>
+        <div class="ada-proof-delta">227 → 0 checks</div>
+        <div class="mono" style="font-size:.7rem;color:var(--muted)">106/106 PASS · 22.8s · Legacy /CIDSet fixed</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section-tight">
     <h2 class="h3">
-      <span class="t-en">Transparent Volume Pricing (~50% Below Manual Agencies, 1,000× Faster)</span>
-      <span class="t-zh">透明商业阶梯定价（约同行半价 · 交期快 1,000 倍 · 国际卡/USDC 即付即用）</span>
+      <span class="t-en">Higher-Ed &amp; Courseware Volume Packs (P-Card Friendly · ~50% Below Manual Agencies)</span>
+      <span class="t-zh">高校院系与课程方阶梯合规包（P-Card 免审批友好 · 约同行半价 · 即付即用）</span>
     </h2>
     <div class="ada-tiers" id="ada-tiers">
       <div class="ada-tier" data-tier="1">
-        <div class="mono" style="font-size:.72rem;color:var(--muted)">URGENT PACK · UP TO 8 PAGES</div>
+        <div class="mono" style="font-size:.72rem;color:var(--muted)">SYLLABUS / URGENT · UP TO 8 PAGES</div>
         <div style="font-size:1.8rem;font-weight:700">$19 <span style="font-size:.78rem;color:var(--muted);font-weight:400">one-time (~$2.38/pg)</span></div>
-        <div style="font-size:.82rem;color:var(--muted)">Replaces $48–$120 manual rush fee. Full PDF/UA-1 structure tree, XMP pdfuaid, Lang, DisplayDocTitle + veraPDF JSON cert.</div>
-        <button type="button" class="btn btn-primary ada-buy-btn" data-sku="pdf_ada_urgent_19" style="margin-top:auto">Buy $19 Urgent Pack</button>
+        <div style="font-size:.82rem;color:var(--muted)">Instant single syllabus or lecture handout fix. Replaces $48–$120 rush fees. Full PDF/UA-1 StructTree, XMP pdfuaid, Lang, DisplayDocTitle + veraPDF JSON cert.</div>
+        <button type="button" class="btn btn-primary ada-buy-btn" data-sku="pdf_ada_urgent_19" style="margin-top:auto">Buy $19 Syllabus Pack</button>
       </div>
       <div class="ada-tier is-rec" data-tier="2">
-        <div class="mono" style="font-size:.72rem;color:var(--cyan)">PRO COMPLIANCE · 25 PAGES / MO</div>
+        <div class="mono" style="font-size:.72rem;color:var(--cyan)">FACULTY / COURSE PRO · 25 PAGES / MO</div>
         <div style="font-size:1.8rem;font-weight:700">$49 <span style="font-size:.78rem;color:var(--muted);font-weight:400">/mo (~$1.96/pg)</span></div>
-        <div style="font-size:.82rem;color:var(--muted)">Built for university departments, school districts &amp; studios facing ADA Title II deadlines. Replaces $175–$375/mo agencies.</div>
-        <button type="button" class="btn btn-primary ada-buy-btn" data-sku="pdf_ada_pro_49" style="margin-top:auto">Start $49/mo Pro</button>
+        <div style="font-size:.82rem;color:var(--muted)">Built for instructional designers, Canvas/Brightspace courses &amp; online academies clearing ongoing semester uploads. Replaces $175–$375/mo agencies.</div>
+        <button type="button" class="btn btn-primary ada-buy-btn" data-sku="pdf_ada_pro_49" style="margin-top:auto">Start $49/mo Course Pro</button>
       </div>
       <div class="ada-tier" data-tier="3">
-        <div class="mono" style="font-size:.72rem;color:var(--gold)">AGENCY / SCHOOL · 120 PAGES</div>
+        <div class="mono" style="font-size:.72rem;color:var(--gold)">DEPARTMENT / P-CARD · 120 PAGES</div>
         <div style="font-size:1.8rem;font-weight:700">$199 <span style="font-size:.78rem;color:var(--muted);font-weight:400">one-time (~$1.66/pg)</span></div>
-        <div style="font-size:.82rem;color:var(--muted)">High-margin wholesale pack for web agencies &amp; IT teams clearing Canvas/municipal backlogs. Replaces $840–$1,800 manual billing.</div>
-        <button type="button" class="btn btn-primary ada-buy-btn" data-sku="pdf_ada_agency_199" style="margin-top:auto">Buy $199 Agency Pack</button>
+        <div style="font-size:.82rem;color:var(--muted)">Priced below standard $250–$500 university P-Card micro-purchase thresholds. Clear an entire department's Canvas or municipal backlog in one afternoon.</div>
+        <button type="button" class="btn btn-primary ada-buy-btn" data-sku="pdf_ada_agency_199" style="margin-top:auto">Buy $199 Department Pack</button>
       </div>
       <div class="ada-tier" data-tier="4">
-        <div class="mono" style="font-size:.72rem;color:var(--muted)">ENTERPRISE BACKLOG · 1,000 PAGES</div>
+        <div class="mono" style="font-size:.72rem;color:var(--muted)">CAMPUS / PUBLISHER · 1,000 PAGES</div>
         <div style="font-size:1.8rem;font-weight:700">$1,500 <span style="font-size:.78rem;color:var(--muted);font-weight:400">one-time (~$1.50/pg)</span></div>
-        <div style="font-size:.82rem;color:var(--muted)">Dedicated batch REST API + 1,000-page archive remediation + priority veraPDF compliance certificates. Replaces $8k–$15k outsourcing.</div>
-        <button type="button" class="btn btn-ghost ada-buy-btn" data-sku="pdf_ada_enterprise_1500" style="margin-top:auto">Buy $1,500 Batch Pack</button>
+        <div style="font-size:.82rem;color:var(--muted)">Dedicated batch REST API + 1,000-page courseware/library archive remediation + official veraPDF certificates. Formal PO / Invoice available.</div>
+        <button type="button" class="btn btn-ghost ada-buy-btn" data-sku="pdf_ada_enterprise_1500" style="margin-top:auto">Buy $1,500 Campus Pack</button>
+      </div>
+    </div>
+
+    <div class="ada-pcard-bar">
+      <div style="max-width:760px;font-size:.82rem;color:var(--ink-2)">
+        <strong style="color:var(--ink)">Institutional P-Card, Unified Credits &amp; PO Invoice Transparency:</strong>
+        <span class="t-en"> Card checkouts settle via PhysMat Lab's unified Creem Compute Credits rail and issue an immediate full-document Voucher Code on receipt (zero account friction). Need a formal university PO Invoice, Net-15 quote, or free 24-hour blind veraPDF benchmark on 1 real syllabus/form PDF before purchasing?</span>
+        <span class="t-zh"> 信用卡结账通过 PhysMat Lab 统一 Creem Compute Credits 通道实时签发整本凭证码（零账号摩擦）；如需美国高校正式 PO 发票、Net-15 报价，或希望先拿 1 份真实课件 PDF 免费盲测 24 小时出 veraPDF 证书，请直接点击右侧。</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-secondary btn-sm" href="mailto:hello@physmatlab.com?subject=Higher-Ed%20ADA%20Title%20II%20PO%20Invoice%20%2F%20Free%20Syllabus%20Benchmark&amp;body=Institution%20Name%3A%0ALMS%20(Canvas%20%2F%20Brightspace%20%2F%20Blackboard%20%2F%20Moodle)%3A%0AEstimated%20PDF%20Pages%20(120p%20%24199%20or%201%2C000p%20%241%2C500)%3A%0APublic%20Sample%20PDF%20URL%20for%20Free%20veraPDF%201.30.4%20Test%3A">
+          <span class="t-en">Request Campus PO / Free Sample Test →</span>
+          <span class="t-zh">申请高校 PO 发票 / 免费盲测 →</span>
+        </a>
+        <a class="btn btn-ghost btn-sm" href="/ada-audit-2027.html">
+          <span class="t-en">View 15-Institution Benchmark ↗</span>
+          <span class="t-zh">查看 15 家高校/联邦实测榜 ↗</span>
+        </a>
       </div>
     </div>
   </section>

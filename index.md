@@ -25,7 +25,7 @@ PhysMat 4D Optics & Silicon
 
 Closed-Form Physics.
 
-Imperial Jade Sanctuary · 86 FPS 4K Master (Drag to Scrub)
+Abyssal Jade Cathedral · 109 FPS Path Tracing Master
 
 2.4
 

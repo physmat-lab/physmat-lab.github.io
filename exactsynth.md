@@ -17,15 +17,11 @@ A 369 KB offline post-synthesis & Multi-Vt ECO engine verified end-to-end by Ope
 
 Run Live 0-Upload WASM Sandbox
 
-立即运行 0 上传浏览器 WASM 沙盒
+立即运行 0 上传 WASM 沙盒
 
-Free Offline Audit & Site Licensing
+Offline Audit & Licensing
 
-免费离线体检版与商业授权
-
-Third-Party Certified Benchmarks
-
-查看第三方认证实测数据
+离线体检与商业授权
 
 -21.58%
 
@@ -280,3 +276,7 @@ fF/pF
 pW/nW
 
 物理单位、自动推断 Footprint，并一键产出离线一页式 PPA 审计卡与等价验证脚本。
+
+45nm Nangate45 OpenROAD post-route: -21.58% die area, -20.96% wirelength, -26.17% comb power, 0 DRC, Kepler-Formal UNSAT
+
+45nm Nangate45 OpenROAD 全布线后：Die 面积 -21.58%、绕线总长 -20.96%、组合功耗 -26.17%、0 DRC、Kepler-Formal UNSAT

@@ -14,11 +14,11 @@
   <style>
     .cal-hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
     .cal-preset-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .cal-workspace { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.98fr); gap: 18px; align-items: start; }
-    .cal-stage-box { position: relative; border: 1px solid var(--hairline-hi); border-radius: 14px; background: #050609; overflow: hidden; transition: border-color 180ms var(--ease); }
+    .cal-workspace { display: grid; grid-template-columns: minmax(0, 0.98fr) minmax(380px, 1.12fr); gap: 20px; align-items: start; }
+    .cal-stage-box { position: relative; border: 1px solid var(--hairline-hi); border-radius: 14px; background: #0d1016; overflow: hidden; transition: border-color 180ms var(--ease); }
     html[data-theme="ivory"] .cal-stage-box { background: #efeee9; }
     .cal-stage-box.is-dragover, .cal-drop-card.is-dragover { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(var(--cyan-rgb), 0.28); }
-    .cal-canvas-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 540px; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(rgba(255,255,255,0.03) 0% 25%, transparent 0% 50%) 50% / 20px 20px; }
+    .cal-canvas-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 410px; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(rgba(255,255,255,0.03) 0% 25%, transparent 0% 50%) 50% / 20px 20px; }
     #cal-main-canvas { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; display: block; image-rendering: auto; }
     .cal-legend-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 11px 14px; border-top: 1px solid var(--hairline); background: var(--surface); font-size: 0.74rem; }
     .cal-legend-items { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -30,18 +30,21 @@
     .cal-drop-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px dashed var(--hairline-hi); border-radius: 10px; background: var(--surface); cursor: pointer; transition: border-color 180ms, background 180ms; }
     .cal-drop-card:hover { border-color: var(--gold); background: var(--surface-2); }
     .cal-thumb { width: 42px; height: 42px; border-radius: 6px; border: 1px solid var(--hairline); flex-shrink: 0; background: #0c0d12; }
-    .cal-score-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px; border: 1px solid var(--hairline-hi); border-radius: 14px; background: linear-gradient(135deg, rgba(var(--cyan-rgb), 0.08), rgba(var(--gold-rgb), 0.05)); }
+    .cal-score-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px; border: 1px solid rgba(94, 234, 212, 0.34); border-radius: 14px; background: linear-gradient(135deg, rgba(46, 58, 76, 0.96), rgba(34, 42, 56, 0.96)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); }
+    html[data-theme="ivory"] .cal-score-card { border-color: var(--hairline-hi); background: linear-gradient(135deg, rgba(var(--cyan-rgb), 0.08), rgba(var(--gold-rgb), 0.05)); }
     .cal-score-num { font-family: var(--font-mono); font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
-    .cal-grade-badge { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--hairline-hi); font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; background: var(--surface); }
+    .cal-grade-badge { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.28); font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; background: rgba(255, 255, 255, 0.12); }
     .cal-pill-danger { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; background: rgba(239, 68, 68, 0.14); }
     html[data-theme="ivory"] .cal-pill-danger { color: #b91c1c; background: rgba(239, 68, 68, 0.10); }
     .cal-meter-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-    .cal-meter-row { padding: 10px 12px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--surface); }
+    .cal-meter-row { padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10px; background: rgba(36, 44, 58, 0.94); }
+    html[data-theme="ivory"] .cal-meter-row { border-color: var(--hairline); background: var(--surface); }
     .cal-meter-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.78rem; margin-bottom: 6px; }
-    .cal-meter-track { height: 6px; width: 100%; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .cal-meter-track { height: 6px; width: 100%; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
     html[data-theme="ivory"] .cal-meter-track { background: rgba(15, 15, 16, 0.10); }
     .cal-meter-fill { height: 100%; border-radius: 999px; transition: width 240ms var(--ease); }
-    .cal-hist-box { margin-top: 14px; border: 1px solid var(--hairline); border-radius: 10px; padding: 10px 12px; background: var(--surface); }
+    .cal-hist-box { margin-top: 14px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10px; padding: 10px 12px; background: rgba(36, 44, 58, 0.94); }
+    html[data-theme="ivory"] .cal-hist-box { border-color: var(--hairline); background: var(--surface); }
     #cal-hist-canvas { width: 100%; height: 112px; display: block; border-radius: 6px; }
     .cal-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.28); margin-right: 8px; vertical-align: -2px; }
     .cal-ref-active { background: rgba(var(--cyan-rgb), 0.10) !important; }
@@ -106,10 +109,10 @@
         <button type="button" class="seg-btn" data-cal-preset="calibrated_metal">
           <span class="t-en">1. Anodized Titanium</span><span class="t-zh">1. 阳极拉丝钛合金</span>
         </button>
-        <button type="button" class="seg-btn is-active" data-cal-preset="overbright_albedo">
+        <button type="button" class="seg-btn" data-cal-preset="overbright_albedo">
           <span class="t-en">2. Carrara Glaze (&gt;240)</span><span class="t-zh">2. 过曝大理石釉面 (&gt;240)</span>
         </button>
-        <button type="button" class="seg-btn" data-cal-preset="metallic_leak">
+        <button type="button" class="seg-btn is-active" data-cal-preset="metallic_leak">
           <span class="t-en">3. Carbon-Ti Leak (0.1–0.9)</span><span class="t-zh">3. 碳纤钛半金属漏电</span>
         </button>
       </div>
