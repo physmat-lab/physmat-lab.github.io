@@ -80,6 +80,41 @@
       </div>
     </div>
 
+    <div class="lc-chart-box" style="margin-bottom:20px;border-color:rgba(229,193,133,0.34)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <span class="pill pill-gold">MACRO CRITICAL-TRANSITION &amp; FAT-TAIL RADAR · 4-SCALE PHYSICAL FIELD</span>
+          <div style="font-size:.86rem;color:var(--muted);margin-top:6px">
+            <span class="t-en">Detects critical slowing down, cross-asset stress, fat-tail liquidation cliffs, and mispriced event probabilities before shocks hit.</span>
+            <span class="t-zh">通过临界慢化自相关、跨资产共振压迫、厚尾清算悬崖与概率错价扫描，在黑天鹅爆发前提前识别相变并平滑调节仓位。</span>
+          </div>
+        </div>
+        <div id="lc-macro-badge" class="mono" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(94,234,212,0.45);background:rgba(94,234,212,0.1);color:var(--cyan);font-weight:700;font-size:.82rem">LOADING REGIME…</div>
+      </div>
+      <div class="lc-grid" style="margin-top:14px">
+        <div class="lc-card">
+          <div class="mono" style="font-size:.68rem;color:var(--muted)"><span class="t-en">BLACK-SWAN INDEX (0-100)</span><span class="t-zh">黑天鹅临界指数 (0-100)</span></div>
+          <div id="lc-m-bsi" class="lc-val" style="font-size:1.55rem;color:var(--gold-hi)">—</div>
+          <div id="lc-m-p72" class="mono" style="font-size:.72rem;color:var(--muted);margin-top:4px">72h Transition Prob: —</div>
+        </div>
+        <div class="lc-card">
+          <div class="mono" style="font-size:.68rem;color:var(--muted)"><span class="t-en">CRITICAL SLOWING &amp; CROSS-ASSET</span><span class="t-zh">临界慢化 / 跨资产共振</span></div>
+          <div id="lc-m-csd" class="lc-val" style="font-size:1.35rem;color:var(--cyan)">—</div>
+          <div id="lc-m-cross" class="mono" style="font-size:.72rem;color:var(--muted);margin-top:4px">Cross-Asset Stress: —</div>
+        </div>
+        <div class="lc-card">
+          <div class="mono" style="font-size:.68rem;color:var(--muted)"><span class="t-en">FAT-TAIL CLIFF &amp; CROWD STRESS</span><span class="t-zh">厚尾清算悬崖 / 拥挤度</span></div>
+          <div id="lc-m-tail" class="lc-val" style="font-size:1.35rem;color:var(--gold-hi)">—</div>
+          <div id="lc-m-crowd" class="mono" style="font-size:.72rem;color:var(--muted);margin-top:4px">Leverage Crowd: —</div>
+        </div>
+        <div class="lc-card">
+          <div class="mono" style="font-size:.68rem;color:var(--muted)"><span class="t-en">PROBABILITY MISPRICING RADAR</span><span class="t-zh">非线性概率错价活度</span></div>
+          <div id="lc-m-edges" class="lc-val" style="font-size:1.35rem;color:var(--cyan)">—</div>
+          <div id="lc-m-ts" class="mono" style="font-size:.72rem;color:var(--muted);margin-top:4px">Sync UTC: —</div>
+        </div>
+      </div>
+    </div>
+
     <div class="lc-chart-box">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
         <span class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">REAL-TIME TWRR NAV CURVE (GOLD→CYAN) &amp; DRAWDOWN FAULT-TOLERANCE BAND (RED)</span><span class="t-zh">实盘份额净值曲线（金→青）与回撤容错带（红）</span></span>
@@ -336,6 +371,31 @@
     } catch (e) {
       byId("lc-updated-at").textContent = "Feed retry pending: " + String(e && e.message ? e.message : e);
     }
+
+    try {
+      var mr = await fetch("https://api.physmatlab.com/v1/proof/macro-regime", { cache: "no-store" });
+      var mdoc = await mr.json();
+      var lat = mdoc && mdoc.latest;
+      if (lat) {
+        var b = byId("lc-macro-badge");
+        if (b) {
+          b.textContent = lat.macro_regime + " · THROTTLE " + Number(lat.defensive_throttle_pct || 0).toFixed(0) + "%";
+          var isCrit = lat.macro_regime === "BLACK_SWAN_CRITICAL";
+          var isWarn = lat.macro_regime === "PRE_STORM_WARNING";
+          b.style.color = isCrit ? "#fca5a5" : (isWarn ? "#e5c185" : "#5eead4");
+          b.style.borderColor = isCrit ? "rgba(248,113,113,0.55)" : (isWarn ? "rgba(229,193,133,0.55)" : "rgba(94,234,212,0.45)");
+        }
+        var p = lat.pillars || {};
+        byId("lc-m-bsi").textContent = Number(lat.black_swan_index || 0).toFixed(1) + " / 100";
+        byId("lc-m-p72").textContent = "72h Transition Prob: " + (Number(lat.p_black_swan_72h || 0) * 100).toFixed(1) + "%";
+        byId("lc-m-csd").textContent = "CSD " + (Number(p.critical_slowing_down || 0) * 100).toFixed(0) + "%";
+        byId("lc-m-cross").textContent = "Cross-Asset Stress: " + (Number(p.cross_asset_resonance || 0) * 100).toFixed(0) + "%";
+        byId("lc-m-tail").textContent = "Cliff " + (Number(p.fat_tail_liq_cliff || 0) * 100).toFixed(0) + "%";
+        byId("lc-m-crowd").textContent = "Leverage Crowd: " + (Number(p.crowd_leverage_stress || 0) * 100).toFixed(0) + "%";
+        byId("lc-m-edges").textContent = (lat.shadow_edges_count || 0) + " Live Edges";
+        byId("lc-m-ts").textContent = "Scanned " + (lat.shadow_evaluated_count || 0) + " mkts · " + String(lat.ts_utc || "").slice(11, 19) + "Z";
+      }
+    } catch (_) {}
   }
 
   document.addEventListener("DOMContentLoaded", function () {
