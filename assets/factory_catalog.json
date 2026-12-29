@@ -1,9 +1,9 @@
 {
   "schema": "PHYSMAT_FACTORY_CATALOG_V3",
   "ok": true,
-  "built_at_utc": "2026-12-28T17:48:04Z",
+  "built_at_utc": "2026-12-29T12:17:39.906Z",
   "elapsed_ms": 4676.36060001,
-  "count": 12,
+  "count": 13,
   "products": [
     {
       "id": "exact_quant_wasm",
@@ -339,6 +339,43 @@
       "x402_price_usd": 0.05,
       "ok": true,
       "compile_ms": 380.720799997
+    },
+    {
+      "id": "viral_circuit_breaker",
+      "pkg_name": "zero-api-viral-chips",
+      "github_repo": "physmat-lab/zero-api-viral-chips",
+      "ocean_mode": "OMNI_VIRAL_PLG",
+      "category": "livestream-consumer",
+      "title_en": "Zero-API Viral Logic Chips (10 Domains · 4.53 KB · 0 Imports)",
+      "tagline_en": "OBS stream circuit-breaker, 4096-state dual-match quiz, 12-season color, red-flag index, FIRE & 1/72 blind-box pity EV in 0.01ms locally.",
+      "wasm_file": "viral_circuit_breaker.wasm",
+      "free_limits_en": "MIT open runtime + jsDelivr CDN + 10 standalone zero-login web tools.",
+      "pro_primary_sku": "ratchet_starter_9_usd",
+      "pro_pitch_en": "White-Label ($9 / $39) or 24h Custom Compiled Startup Logic Chip ($199 refundable SLA).",
+      "exports": [
+        "live_breaker_eval",
+        "live_roi_attrib",
+        "micro_fee_savings",
+        "quiz_chip_compile",
+        "dual_board_synergy",
+        "decision_fuse_pull",
+        "llm_cost_collapse",
+        "plg_gate_decide",
+        "seasonal_color_12",
+        "situationship_redflag",
+        "true_hourly_runway",
+        "pet_human_age_chip",
+        "viral_hook_ctr_oracle",
+        "stream_chaos_arbiter",
+        "daily_reflex_grid_oracle",
+        "blindbox_gacha_pity_ev"
+      ],
+      "wasm_url": "assets/wasm/viral_circuit_breaker.wasm",
+      "wasm_bytes": 4635,
+      "wasm_sha256": "653d984780d1b0dab82e74efc735bee6b3245d34088d4e7b1f58051233fb812e",
+      "x402_price_usd": 0.05,
+      "ok": true,
+      "compile_ms": 398.5
     }
   ]
 }
