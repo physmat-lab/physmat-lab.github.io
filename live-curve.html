@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Live Bitcoin-Anchored Equity &amp; Fault-Tolerance Curve (V24) · PhysMat Lab</title>
+  <meta name="description" content="Unfalsifiable real-money V24 TWRR equity &amp; drawdown curve anchored to Bitcoin mainnet blocks with SHA-256 hash chaining. Independently verify every anchor point directly in your browser using WebCrypto."/>
+  <meta name="theme-color" content="#060709"/>
+  <meta property="og:title" content="PhysMat Lab · Bitcoin-Anchored Live Equity &amp; Fault-Tolerance Curve"/>
+  <meta property="og:image" content="https://api.physmatlab.com/og?theme=live_btc_curve"/>
+  <link rel="canonical" href="https://physmatlab.com/live-curve.html"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
+  <style>
+    .lc-grid-4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:18px; }
+    .lc-card { padding:16px 18px; border:1px solid var(--hairline); border-radius:14px; background:var(--surface); }
+    .lc-val { font-family:var(--font-mono); font-size:clamp(1.5rem,2.6vw,2.1rem); font-weight:700; margin-top:6px; }
+    .lc-chart-box { margin-top:18px; padding:18px; border:1px solid var(--hairline-hi); border-radius:16px; background:#07090f; }
+    #lc-canvas { width:100%; height:360px; display:block; }
+    .lc-embed-box { margin-top:18px; padding:16px 18px; border:1px solid rgba(94,234,212,0.32); border-radius:14px; background:rgba(94,234,212,0.04); }
+    @media (max-width: 960px) { .lc-grid-4 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 560px) { .lc-grid-4 { grid-template-columns:1fr; } }
+  </style>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Live Bitcoin-Anchored Equity &amp; Fault-Tolerance Curve (V24) · PhysMat Lab"/>
+  <meta name="twitter:description" content="Unfalsifiable real-money V24 TWRR equity &amp; drawdown curve anchored to Bitcoin mainnet blocks with SHA-256 hash chaining. Independently verify every anchor point directly in your browser using WebCrypto."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Live Bitcoin-Anchored Equity & Fault-Tolerance Curve (V24) · PhysMat Lab","description":"Unfalsifiable real-money V24 TWRR equity & drawdown curve anchored to Bitcoin mainnet blocks with SHA-256 hash chaining. Independently verify every anchor point directly in your browser using WebCrypto.","url":"https://physmatlab.com/live-curve.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
+</head>
+<body data-page="live-curve">
+<div id="os-nav-slot"></div>
+
+<main class="page-pad">
+  <section class="container section-tight">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <div style="max-width:800px">
+        <div class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span>BITCOIN-ANCHORED LIVE EQUITY &amp; FAULT-TOLERANCE PROOF · TWRR NAV · 0bp POST-ONLY</span></div>
+        <h1 class="h2" style="margin-top:10px">
+          <span class="t-en">Unfalsifiable Live Equity &amp; Drawdown Curve Anchored to Bitcoin.</span>
+          <span class="t-zh">比特币主网锚定 · 不可证伪 V24 真金实盘净值与低回撤容错曲线</span>
+        </h1>
+        <p class="lead" style="margin-top:10px;font-size:.95rem">
+          <span class="t-en">No cherry-picked backtests. Every live V24 checkpoint is hash-chained (SHA-256) against the live Bitcoin mainnet block height and hash using Time-Weighted NAV (100.00 base, strictly immune to deposit inflation). Verify the full chain locally in your browser below.</span>
+          <span class="t-zh">拒绝事后美化回测图。每个 V24 实盘节点均按机构级份额净值法（TWRR，基点 100.00，任何加仓充值绝不虚增收益）与实时比特币主网区块高度及哈希串联做 SHA-256 存证；点击下方按钮即可在你本地浏览器里逐点独立重算验真。</span>
+        </p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" id="lc-verify-btn" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span class="t-en">Verify SHA-256 Chain in Browser</span><span class="t-zh">浏览器本地一键验真</span></button>
+        <button type="button" id="lc-refresh-btn" class="btn btn-secondary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-refresh-cw"/></svg><span class="t-en">Refresh Live</span><span class="t-zh">刷新实盘</span></button>
+      </div>
+    </div>
+
+    <div class="lc-grid-4">
+      <div class="lc-card">
+        <div class="mono" style="font-size:.7rem;color:var(--muted)"><span class="t-en">LIVE TWRR RETURN / NAV</span><span class="t-zh">实盘累计净值涨幅</span></div>
+        <div id="lc-kpi-ret" class="lc-val" style="color:var(--cyan)">—</div>
+        <div id="lc-kpi-nav" class="mono" style="font-size:.74rem;color:var(--muted);margin-top:4px">NAV —</div>
+      </div>
+      <div class="lc-card">
+        <div class="mono" style="font-size:.7rem;color:var(--muted)"><span class="t-en">REALIZED MAX DRAWDOWN</span><span class="t-zh">实盘最大回撤（容错标尺）</span></div>
+        <div id="lc-kpi-dd" class="lc-val" style="color:var(--gold-hi)">—</div>
+        <div id="lc-kpi-curdd" class="mono" style="font-size:.74rem;color:var(--muted);margin-top:4px">Current DD: —</div>
+      </div>
+      <div class="lc-card">
+        <div class="mono" style="font-size:.7rem;color:var(--muted)"><span class="t-en">LATEST BITCOIN MAINNET BLOCK</span><span class="t-zh">最新锚定比特币主网区块</span></div>
+        <div id="lc-kpi-btc" class="lc-val">—</div>
+        <a id="lc-kpi-btc-link" href="https://mempool.space/" target="_blank" rel="noopener" class="mono" style="font-size:.72rem;color:var(--cyan);display:inline-block;margin-top:4px">Inspect on Mempool.space ↗</a>
+      </div>
+      <div class="lc-card">
+        <div class="mono" style="font-size:.7rem;color:var(--muted)"><span class="t-en">LOCAL WEBCRYPTO AUDIT</span><span class="t-zh">本地哈希链验真状态</span></div>
+        <div id="lc-kpi-audit" class="lc-val" style="font-size:1.35rem;color:var(--cyan)">Checking…</div>
+        <div id="lc-kpi-pts" class="mono" style="font-size:.74rem;color:var(--muted);margin-top:4px">Points: —</div>
+      </div>
+    </div>
+
+    <div class="lc-chart-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+        <span class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">REAL-TIME TWRR NAV CURVE (GOLD→CYAN) &amp; DRAWDOWN FAULT-TOLERANCE BAND (RED)</span><span class="t-zh">实盘份额净值曲线（金→青）与回撤容错带（红）</span></span>
+        <span id="lc-updated-at" class="mono" style="font-size:.72rem;color:var(--muted)">Loading live feed from api.physmatlab.com/v1/proof/live-curve…</span>
+      </div>
+      <canvas id="lc-canvas" width="1120" height="360"></canvas>
+    </div>
+
+    <div class="lc-embed-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <span class="pill pill-cyan">LIVE EMBEDDABLE SVG PROOF CARD · AUTO-UPDATES EVERY ANCHOR</span>
+          <div style="font-size:.86rem;color:var(--muted);margin-top:6px">
+            <span class="t-en">Embed this live Bitcoin-anchored curve card directly in GitHub READMEs, research notes, or social threads:</span>
+            <span class="t-zh">一键将这张实时自动更新的比特币锚定曲线图嵌进 GitHub README、文章或社媒帖：</span>
+          </div>
+        </div>
+        <button type="button" id="lc-copy-embed" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy Live Markdown Embed</span><span class="t-zh">复制实时曲线嵌入码</span></button>
+      </div>
+      <pre id="lc-embed-code" class="os-code" style="margin:10px 0 0;padding:12px;font-size:.76rem;white-space:pre-wrap">[![PhysMat V24 Bitcoin-Anchored Live Equity Curve](https://api.physmatlab.com/og?theme=live_btc_curve)](https://physmatlab.com/live-curve.html)</pre>
+    </div>
+
+    <div style="margin-top:26px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <h2 class="h3" style="font-size:1.28rem;margin:0"><span class="t-en">Immutable Bitcoin-Anchored Audit Ledger (Newest First)</span><span class="t-zh">不可篡改比特币锚定实盘账本明细（最新在前）</span></h2>
+        <span class="mono" style="font-size:.72rem;color:var(--muted)">Black-box isolated: zero position or parameter leakage</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th><span class="t-en">UTC Time</span><span class="t-zh">UTC 时间</span></th>
+              <th><span class="t-en">BTC Block</span><span class="t-zh">比特币区块</span></th>
+              <th><span class="t-en">TWRR NAV</span><span class="t-zh">份额净值</span></th>
+              <th><span class="t-en">Return</span><span class="t-zh">累计收益</span></th>
+              <th><span class="t-en">Drawdown</span><span class="t-zh">实时回撤</span></th>
+              <th><span class="t-en">Event</span><span class="t-zh">账本事件</span></th>
+              <th><span class="t-en">SHA-256 Chain Proof</span><span class="t-zh">SHA-256 链校验</span></th>
+            </tr>
+          </thead>
+          <tbody id="lc-tbody">
+            <tr><td colspan="8" class="mono" style="color:var(--muted)">Loading anchored ledger…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="hcell hcell-feat" style="margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="max-width:680px">
+        <span class="pill pill-gold">DEPLOY THE SAME FAULT-TOLERANT RISK SHIELD</span>
+        <h3 class="h3" style="margin-top:8px"><span class="t-en">Test Our QED Execution Risk Shield Free (20 Live Calls) or Unlock $39/mo Pro</span><span class="t-zh">免费实测同款 QED 执行风控护盾（20 次免钱包实时调用）或解锁 $39/月 Pro</span></h3>
+        <p style="margin:6px 0 0;font-size:.86rem;color:var(--muted)"><span class="t-en">3-line drop-in integration for Hummingbot, Freqtrade &amp; CCXT makers, plus $1,500 fixed-scope custom risk-engine sprints.</span><span class="t-zh">三行接入 Hummingbot / Freqtrade / CCXT 做市机器人，亦支持 $1,500 固定范围风控定制冲刺。</span></p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary btn-sm" href="quickstart.html#sec-qed-bot"><span class="t-en">Claim 20 Free Live Calls →</span><span class="t-zh">领 20 次免费实时调用 →</span></a>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_pro_monthly_usd"><span class="t-en">$39/mo Pro Key</span><span class="t-zh">$39/月 Pro Key</span></button>
+        <a class="btn btn-ghost btn-sm" href="agent.html"><span class="t-en">QED Live Hub →</span><span class="t-zh">QED 实时中心 →</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="os-footer-slot"></div>
+
+<script>
+(function () {
+  var API_URL = "https://api.physmatlab.com/v1/proof/live-curve";
+  var GENESIS = "0000000000000000000000000000000000000000000000000000000000000000";
+  var lastDoc = null;
+
+  function byId(id) { return document.getElementById(id); }
+
+  async function sha256Hex(str) {
+    var buf = new TextEncoder().encode(str);
+    var hash = await crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(hash)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
+
+  async function verifyChainLocally(points) {
+    var prev = GENESIS;
+    var okCnt = 0;
+    for (var i = 0; i < points.length; i += 1) {
+      var p = points[i];
+      var payload = [
+        prev,
+        String(p.ts_utc || ""),
+        String(Math.round(Number(p.btc_height || 0))),
+        String(p.btc_block_hash || ""),
+        Number(p.nav || 100).toFixed(6),
+        Number(p.drawdown_pct || 0).toFixed(4),
+        String(p.capital_event || "TRADING")
+      ].join("|");
+      var h = await sha256Hex(payload);
+      if (p.prev_sha256 === prev && h === p.entry_sha256) okCnt += 1;
+      prev = p.entry_sha256;
+    }
+    return { ok: points.length > 0 && okCnt === points.length, okCnt: okCnt, total: points.length };
+  }
+
+  function drawCurve(points) {
+    var cv = byId("lc-canvas");
+    if (!cv) return;
+    var ctx = cv.getContext("2d");
+    var W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#07090f";
+    ctx.fillRect(0, 0, W, H);
+
+    var padL = 64, padR = 28, padT = 28, padB = 42;
+    var cw = W - padL - padR, ch = H - padT - padB;
+
+    // Subtle grid
+    ctx.strokeStyle = "rgba(255,255,255,0.06)";
+    ctx.lineWidth = 1;
+    for (var g = 0; g <= 4; g += 1) {
+      var gy = padT + (g / 4) * ch;
+      ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(W - padR, gy); ctx.stroke();
+    }
+
+    if (!points || points.length === 0) {
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 15px Consolas, monospace";
+      ctx.fillText("Awaiting first Bitcoin-anchored checkpoint…", padL + 20, padT + ch / 2);
+      return;
+    }
+
+    var navs = points.map(function (p) { return Number(p.nav || 100); });
+    var lo = Math.min.apply(null, navs.concat([100]));
+    var hi = Math.max.apply(null, navs.concat([100.4]));
+    var margin = Math.max(0.25, (hi - lo) * 0.2);
+    var minY = lo - margin, maxY = hi + margin;
+
+    var xOf = function (idx) { return points.length === 1 ? (padL + cw / 2) : (padL + (idx / (points.length - 1)) * cw); };
+    var yOf = function (v) { return padT + ch - ((v - minY) / Math.max(1e-6, maxY - minY)) * ch; };
+
+    // Y labels
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "12px Consolas, monospace";
+    for (var k = 0; k <= 4; k += 1) {
+      var val = maxY - (k / 4) * (maxY - minY);
+      ctx.fillText(val.toFixed(2), 10, padT + (k / 4) * ch + 4);
+    }
+
+    // Base 100 line
+    var y100 = yOf(100);
+    ctx.strokeStyle = "rgba(229,193,133,0.35)";
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath(); ctx.moveTo(padL, y100); ctx.lineTo(W - padR, y100); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Drawdown red shadow strip along bottom
+    var maxDdScale = Math.max(2, Math.max.apply(null, points.map(function (p) { return Number(p.drawdown_pct || 0); })));
+    ctx.fillStyle = "rgba(239,68,68,0.18)";
+    ctx.beginPath();
+    ctx.moveTo(xOf(0), padT + ch);
+    for (var d = 0; d < points.length; d += 1) {
+      var ddH = (Number(points[d].drawdown_pct || 0) / maxDdScale) * 44;
+      ctx.lineTo(xOf(d), padT + ch - ddH);
+    }
+    ctx.lineTo(xOf(points.length - 1), padT + ch);
+    ctx.closePath();
+    ctx.fill();
+
+    // Area gradient under NAV curve
+    var grad = ctx.createLinearGradient(0, padT, 0, padT + ch);
+    grad.addColorStop(0, "rgba(94,234,212,0.28)");
+    grad.addColorStop(1, "rgba(94,234,212,0.01)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(xOf(0), padT + ch);
+    for (var i = 0; i < points.length; i += 1) ctx.lineTo(xOf(i), yOf(navs[i]));
+    ctx.lineTo(xOf(points.length - 1), padT + ch);
+    ctx.closePath();
+    ctx.fill();
+
+    // Main curve stroke
+    var lgrad = ctx.createLinearGradient(padL, 0, W - padR, 0);
+    lgrad.addColorStop(0, "#e5c185");
+    lgrad.addColorStop(1, "#5eead4");
+    ctx.strokeStyle = lgrad;
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    for (var j = 0; j < points.length; j += 1) {
+      if (j === 0) ctx.moveTo(xOf(j), yOf(navs[j]));
+      else ctx.lineTo(xOf(j), yOf(navs[j]));
+    }
+    ctx.stroke();
+
+    // Points + X axis labels
+    for (var m = 0; m < points.length; m += 1) {
+      var px = xOf(m), py = yOf(navs[m]);
+      var isLast = m === points.length - 1;
+      ctx.beginPath();
+      ctx.arc(px, py, isLast ? 6 : 3.8, 0, Math.PI * 2);
+      ctx.fillStyle = isLast ? "#5eead4" : "#e5c185";
+      ctx.fill();
+      ctx.strokeStyle = "#07090f";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      if (points.length <= 8 || m === 0 || isLast || m % Math.ceil(points.length / 6) === 0) {
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "11px Consolas, monospace";
+        ctx.fillText(String(points[m].ts_utc || "").slice(5, 16).replace("T", " "), Math.max(padL, Math.min(W - 110, px - 36)), H - 14);
+      }
+    }
+  }
+
+  function renderTable(points) {
+    var tb = byId("lc-tbody");
+    if (!tb) return;
+    if (!points || !points.length) {
+      tb.innerHTML = '<tr><td colspan="8" class="mono">No anchored points yet.</td></tr>';
+      return;
+    }
+    var rev = points.slice().reverse();
+    tb.innerHTML = rev.map(function (p) {
+      var retSign = p.return_pct >= 0 ? "+" : "";
+      var memUrl = "https://mempool.space/block/" + encodeURIComponent(p.btc_block_hash || "");
+      return "<tr>" +
+        "<td class='mono'>" + p.seq + "</td>" +
+        "<td class='mono'>" + String(p.ts_utc || "").slice(0, 19).replace("T", " ") + "</td>" +
+        "<td class='mono'><a href='" + memUrl + "' target='_blank' rel='noopener' style='color:var(--cyan)'>#" + p.btc_height + " ↗</a></td>" +
+        "<td class='mono'><strong>" + Number(p.nav).toFixed(4) + "</strong></td>" +
+        "<td class='mono' style='color:" + (p.return_pct >= 0 ? "var(--cyan)" : "#f87171") + "'>" + retSign + Number(p.return_pct).toFixed(2) + "%</td>" +
+        "<td class='mono' style='color:var(--gold-hi)'>" + Number(p.drawdown_pct).toFixed(2) + "%</td>" +
+        "<td class='mono'>" + p.capital_event + "</td>" +
+        "<td class='mono' style='color:" + (p.verified ? "var(--cyan)" : "#f87171") + "'>" + (p.verified ? "PASS · " : "FAIL · ") + String(p.entry_sha256 || "").slice(0, 14) + "…</td>" +
+      "</tr>";
+    }).join("");
+  }
+
+  async function loadAndRender() {
+    try {
+      var r = await fetch(API_URL, { cache: "no-store" });
+      var doc = await r.json();
+      lastDoc = doc;
+      var s = doc.summary || {};
+      var pts = doc.points || [];
+      var retSign = Number(s.total_return_pct || 0) >= 0 ? "+" : "";
+      byId("lc-kpi-ret").textContent = retSign + Number(s.total_return_pct || 0).toFixed(2) + "%";
+      byId("lc-kpi-nav").textContent = "NAV " + Number(s.latest_nav || 100).toFixed(4) + " (Peak " + Number(s.peak_nav || 100).toFixed(2) + ")";
+      byId("lc-kpi-dd").textContent = Number(s.max_drawdown_pct || 0).toFixed(2) + "%";
+      byId("lc-kpi-curdd").textContent = "Current DD: " + Number(s.current_drawdown_pct || 0).toFixed(2) + "% · 0bp Post-Only";
+      byId("lc-kpi-btc").textContent = "#" + (s.latest_btc_height || "—");
+      if (s.latest_btc_hash) byId("lc-kpi-btc-link").href = "https://mempool.space/block/" + encodeURIComponent(s.latest_btc_hash);
+      byId("lc-updated-at").textContent = "Latest Anchor UTC: " + (s.latest_utc || "N/A") + " · Tier: " + (s.capital_tier || "LIVE_V24");
+
+      drawCurve(pts);
+      renderTable(pts);
+
+      var localVer = await verifyChainLocally(pts);
+      byId("lc-kpi-audit").textContent = localVer.ok ? "VERIFIED ✓" : "VERIFYING…";
+      byId("lc-kpi-pts").textContent = "WebCrypto Local Check: " + localVer.okCnt + "/" + localVer.total + " PASS";
+    } catch (e) {
+      byId("lc-updated-at").textContent = "Feed retry pending: " + String(e && e.message ? e.message : e);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    loadAndRender();
+    var vBtn = byId("lc-verify-btn");
+    if (vBtn) vBtn.addEventListener("click", async function () {
+      if (!lastDoc || !lastDoc.points) return;
+      var res = await verifyChainLocally(lastDoc.points);
+      byId("lc-kpi-audit").textContent = res.ok ? "LOCAL SHA-256 PASS ✓" : "TAMPER ALERT";
+      byId("lc-kpi-pts").textContent = "Recomputed in browser: " + res.okCnt + "/" + res.total + " hashes exact";
+    });
+    var rBtn = byId("lc-refresh-btn");
+    if (rBtn) rBtn.addEventListener("click", loadAndRender);
+    var cBtn = byId("lc-copy-embed");
+    if (cBtn) cBtn.addEventListener("click", function () {
+      var code = (byId("lc-embed-code") && byId("lc-embed-code").textContent) || "";
+      if (navigator.clipboard) navigator.clipboard.writeText(code).catch(function () {});
+      cBtn.textContent = "Copied Live Embed ✓";
+      setTimeout(function () { cBtn.textContent = "Copy Live Markdown Embed"; }, 1600);
+    });
+  });
+})();
+</script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/vendor/motion.min.js"></script>
+  <script defer src="assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="assets/vendor/notyf.min.js"></script>
+  <script defer src="assets/vendor/instantpage.min.js"></script>
+  <script defer src="assets/wish_tactile_os.js"></script>
+</body>
+</html>

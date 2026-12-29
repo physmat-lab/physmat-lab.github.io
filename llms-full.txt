@@ -360,6 +360,128 @@ $950
 SLA
 
 $5,000
+# Live Bitcoin-Anchored Equity & Fault-Tolerance Curve (V24) · PhysMat Lab
+> Canonical URL: https://physmatlab.com/live-curve.html
+> Summary: Unfalsifiable real-money V24 TWRR equity & drawdown curve anchored to Bitcoin mainnet blocks with SHA-256 hash chaining. Independently verify every anchor point directly in your browser using WebCrypto.
+BITCOIN-ANCHORED LIVE EQUITY & FAULT-TOLERANCE PROOF · TWRR NAV · 0bp POST-ONLY
+
+Unfalsifiable Live Equity & Drawdown Curve Anchored to Bitcoin.
+
+比特币主网锚定 · 不可证伪 V24 真金实盘净值与低回撤容错曲线
+
+No cherry-picked backtests. Every live V24 checkpoint is hash-chained (SHA-256) against the live Bitcoin mainnet block height and hash using Time-Weighted NAV (100.00 base, strictly immune to deposit inflation). Verify the full chain locally in your browser below.
+
+拒绝事后美化回测图。每个 V24 实盘节点均按机构级份额净值法（TWRR，基点 100.00，任何加仓充值绝不虚增收益）与实时比特币主网区块高度及哈希串联做 SHA-256 存证；点击下方按钮即可在你本地浏览器里逐点独立重算验真。
+
+Verify SHA-256 Chain in Browser
+
+浏览器本地一键验真
+
+Refresh Live
+
+刷新实盘
+
+LIVE TWRR RETURN / NAV
+
+实盘累计净值涨幅
+
+NAV —
+
+REALIZED MAX DRAWDOWN
+
+实盘最大回撤（容错标尺）
+
+Current DD: —
+
+LATEST BITCOIN MAINNET BLOCK
+
+最新锚定比特币主网区块
+
+Inspect on Mempool.space ↗
+
+LOCAL WEBCRYPTO AUDIT
+
+本地哈希链验真状态
+
+Checking…
+
+Points: —
+
+REAL-TIME TWRR NAV CURVE (GOLD→CYAN) & DRAWDOWN FAULT-TOLERANCE BAND (RED)
+
+实盘份额净值曲线（金→青）与回撤容错带（红）
+
+Loading live feed from api.physmatlab.com/v1/proof/live-curve…
+
+LIVE EMBEDDABLE SVG PROOF CARD · AUTO-UPDATES EVERY ANCHOR
+
+Embed this live Bitcoin-anchored curve card directly in GitHub READMEs, research notes, or social threads:
+
+一键将这张实时自动更新的比特币锚定曲线图嵌进 GitHub README、文章或社媒帖：
+
+Copy Live Markdown Embed
+
+复制实时曲线嵌入码
+
+[![PhysMat V24 Bitcoin-Anchored Live Equity Curve](https://api.physmatlab.com/og?theme=live_btc_curve)](https://physmatlab.com/live-curve.html)
+
+Immutable Bitcoin-Anchored Audit Ledger (Newest First)
+
+不可篡改比特币锚定实盘账本明细（最新在前）
+
+Black-box isolated: zero position or parameter leakage
+
+UTC Time
+
+UTC 时间
+
+BTC Block
+
+比特币区块
+
+TWRR NAV
+
+份额净值
+
+Return
+
+累计收益
+
+Drawdown
+
+实时回撤
+
+Event
+
+账本事件
+
+SHA-256 Chain Proof
+
+SHA-256 链校验
+
+Loading anchored ledger…
+
+DEPLOY THE SAME FAULT-TOLERANT RISK SHIELD
+
+Test Our QED Execution Risk Shield Free (20 Live Calls) or Unlock $39/mo Pro
+
+免费实测同款 QED 执行风控护盾（20 次免钱包实时调用）或解锁 $39/月 Pro
+
+3-line drop-in integration for Hummingbot, Freqtrade & CCXT makers, plus $1,500 fixed-scope custom risk-engine sprints.
+
+三行接入 Hummingbot / Freqtrade / CCXT 做市机器人，亦支持 $1,500 固定范围风控定制冲刺。
+
+Claim 20 Free Live Calls →
+
+领 20 次免费实时调用 →
+
+$39/mo Pro Key
+
+$39/月 Pro Key
+
+QED Live Hub →
+
+QED 实时中心 →
 # Public Leaderboards — Physical AI Conservation & Real-Time SSS Benchmarks · PhysMat Lab
 > Canonical URL: https://physmatlab.com/benchmarks.html
 > Summary: Silicon-verified leaderboards: Real-Time 4K SSS FPS & VRAM Ladder (UE5.9 55.9 FPS, 0.00 ms SSSS pass, PBRT-v4 9.39x, Blender Cycles 1.46x) & Physical AI Dataset Conservation Leaderboard.
@@ -866,6 +988,214 @@ Try 17-Tool Zero-Login MCP ↗
 Open MIT WASM32 Labs ↗
 
 体验 MIT 开源 WASM 核 ↗
+# Equidox Alternative — 20s Automated PDF/UA-1 Remediation (veraPDF 1.30.4) · PhysMat Lab
+> Canonical URL: https://physmatlab.com/alternative-equidox.html
+> Summary: Looking for an Equidox alternative without annual enterprise seat contracts? Test free zero-upload PDF/UA-1 auditing and 20-second automated ISO 14289-1 remediation verified by official veraPDF 1.30.4 starting at $199.
+ADA TITLE II COMPARISON · TRANSPARENT PRICING · OFFICIAL VERAPDF 1.30.4
+
+Equidox Alternative: Self-Serve 20-Second PDF/UA-1 Remediation with Official veraPDF Proof.
+
+Equidox 高性价比替代方案：免年框签约、20 秒自动通过官方 veraPDF 1.30.4
+
+Traditional PDF remediation platforms lock municipal, university, and agency teams into multi-week sales calls and opaque annual licenses. PhysMat Lab lets you verify Page 1 live in 20 seconds and buy transparent batch or API packs starting at $199.
+
+传统无障碍软件往往绑定漫长销售周期与高昂年框费用。PhysMat Lab 支持浏览器零上传体检、免费真修第 1 页并下载官方 veraPDF 证书，透明批量包 $199 起步。
+
+Test Page-1 Live Remediation (Free) →
+
+免费真机实测第 1 页修复 →
+
+$199 Batch Pack (120 Pages)
+
+$199 批量包（120 页）
+
+Agency White-Label API ($1,500)
+
+代理商白标 API（$1,500）
+
+Evaluation Dimension
+
+对比维度
+
+Legacy Manual / Zone-Tagging Suites (e.g. Equidox)
+
+传统人工框选套件（如 Equidox 类）
+
+PhysMat Lab Automated PDF/UA-1 Engine
+
+PhysMat Lab 自动 PDF/UA-1 引擎
+
+First-Run Verification
+
+首次实测门槛
+
+Sales demo call & custom quote required
+
+需预约销售演示与定制报价
+
+0-login browser scan + free live Page-1 veraPDF 1.30.4 repair
+
+零登录本地体检 + 免费真修第 1 页出证书
+
+Turnaround Speed
+
+交付速度
+
+Manual zone verification (hours to 3–5 business days)
+
+人工框选复核（数小时至 3–5 工作日）
+
+~14–20 seconds automated pipeline (IRS W-9 446→0, SEC 10-K 227→0)
+
+约 14–20 秒自动通过（IRS W-9 446→0 实测）
+
+Pricing & API Access
+
+定价与 API
+
+Annual enterprise seat licensing
+
+高门槛年度席位合约
+
+Pay-as-you-go: $199 (120 pages) / $1,500 (1,000 pages + private API)
+
+按量直买：$199（120 页）/ $1,500（1,000 页+API）
+
+Independent Proof
+
+第三方验真
+
+Internal UI checks
+
+界面内部校验
+
+Machine-verifiable official veraPDF 1.30.4 JSON certificate (106/106 rules)
+
+官方 veraPDF 1.30.4 机器可验 0 错误 JSON 证书
+# CommonLook Alternative — Automated API-First ADA Title II PDF Remediation · PhysMat Lab
+> Canonical URL: https://physmatlab.com/alternative-commonlook.html
+> Summary: Compare CommonLook vs PhysMat Lab for 2026-2027 ADA Title II PDF/UA-1 compliance. Zero-upload browser audit, 20-second automated veraPDF 1.30.4 remediation, white-label agency packs from $199.
+ADA TITLE II COMPARISON · API-FIRST · ZERO DESKTOP PLUGIN LOCK-IN
+
+CommonLook Alternative: Cloud & API PDF/UA-1 Remediation Without Desktop Acrobat Bottlenecks.
+
+CommonLook 替代方案：摆脱桌面插件人工瓶颈，云端 API 20 秒过 veraPDF
+
+Instead of clicking through Acrobat desktop plugins page by page under tight ADA Title II deadlines, run automated ISO 14289-1 pre-remediation via browser or REST/MCP API with official veraPDF 1.30.4 zero-error verification.
+
+面对 ADA Title II 紧迫合规死线，无需再在桌面插件里逐页手点。直接通过浏览器或 REST/MCP API 跑 20 秒自动 ISO 14289-1 预修复，附官方 veraPDF 1.30.4 零错证明。
+
+Run Free Zero-Upload Audit & Page-1 Fix →
+
+立即免费体检并真修第 1 页 →
+
+Start $199 (120 Pages)
+
+$199 起步（120 页）
+
+Connect via MCP / API
+
+接入 MCP / API
+
+Workflow Requirement
+
+工作流需求
+
+Desktop Plugin Workflows (CommonLook / Acrobat)
+
+桌面插件人工流（CommonLook 等）
+
+PhysMat Lab Automated Backend
+
+PhysMat Lab 全自动后端
+
+Batch & CI Automation
+
+批量与自动化
+
+Per-seat Windows desktop clicking
+
+依赖人工桌面逐页操作
+
+REST API + MCP tool + Apify Actor headless batch
+
+REST API + MCP + Apify 无头批量处理
+
+Cost per Document
+
+单页成本
+
+$5–$15/page agency rate + license overhead
+
+$5–$15/页外包成本 + 席位年费
+
+~$1.50–$1.66/page wholesale, zero annual seat tax
+
+约 $1.50–$1.66/页批发价，零席位年费
+
+Audit Proof
+
+合规证明
+
+Manual export report
+
+人工导出检查单
+
+Automated official veraPDF 1.30.4 (106/106 rules, 0 errors)
+
+自动签发官方 veraPDF 1.30.4 0 错误证书
+# Adobe Acrobat Batch PDF/UA Alternative — 20s Automated ISO 14289-1 Engine · PhysMat Lab
+> Canonical URL: https://physmatlab.com/alternative-acrobat-pdf-ua.html
+> Summary: Automate PDF/UA-1 remediation without manual Adobe Acrobat Pro tag-tree editing. Verified against IRS W-9 (446->0 errors) and SEC 10-K (227->0 errors) with official veraPDF 1.30.4.
+PDF/UA-1 AUTOMATION · ZERO MANUAL TAG-TREE GRIND · OFFICIAL VERAPDF 1.30.4
+
+Adobe Acrobat PDF/UA Alternative: Fix Federal & Higher-Ed PDFs in 20 Seconds, Not 3 Days.
+
+Adobe Acrobat 批量 PDF/UA 替代引擎：20 秒自动修复，彻底告别 3 天手改标签树
+
+Adobe Acrobat Pro's Auto-Tag still leaves hundreds of ISO 14289-1 (PDF/UA-1) errors that fail strict veraPDF checks. Test our automated remediation live on Page 1 of your own PDF right now with zero signup.
+
+Adobe Acrobat Pro 自动打标在严格 veraPDF 检校下仍常残留数百项 ISO 14289-1 报错。现在即可零注册上传任意 PDF 免费实测第 1 页全自动真修并下载官方 veraPDF 证明。
+
+Test Your PDF Free (0-Upload Scan + Page-1 Fix) →
+
+免费测你的 PDF（本地扫描 + 第 1 页真修）→
+
+Unlock 120-Page Pack ($199)
+
+解锁 120 页批量包（$199）
+
+Benchmark Document
+
+实测样本文件
+
+Original veraPDF 1.30.4 Errors
+
+原始 veraPDF 报错数
+
+After PhysMat Automated Pipeline
+
+PhysMat 自动修复后
+
+Measured Time
+
+实测耗时
+
+IRS Form W-9 (Federal Tax Form)
+
+446 errors
+
+0 errors (106/106 PASS)
+
+14s
+
+SEC Form 10-K Financial Excerpt
+
+227 errors
+
+0 errors (106/106 PASS)
+
+19s
 # 5-Minute Quickstart, Interactive Tour & Creator Affiliate Program · PhysMat Lab
 > Canonical URL: https://physmatlab.com/quickstart.html
 > Summary: Drop PhysMat 0 KB 4D Analytic SSS into UE5.9, Unity URP/HDRP, Blender 4.2+, or audit 50K Physical AI Parquet in under 5 minutes. Includes interactive guided tour, 35%-40% creator affiliate program & free .edu research licenses.
