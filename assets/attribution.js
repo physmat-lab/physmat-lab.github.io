@@ -6,6 +6,7 @@
   "use strict";
 
   var STORAGE_KEY = "physmat_utm_v1";
+  var PERSIST_TTL_MS = 30 * 24 * 3600 * 1000;
   var SESSION_SLOT = "physmat_sid_v1";
   var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "ref"];
   var CHECKOUT_HOSTS = ["creem.io", "www.creem.io", "ifdian.net", "www.ifdian.net"];
@@ -122,12 +123,31 @@
         if (parsed && typeof parsed === "object") return parsed;
       }
     } catch (_) {}
+    try {
+      var lraw = localStorage.getItem(STORAGE_KEY);
+      if (lraw) {
+        var lparsed = JSON.parse(lraw);
+        if (lparsed && typeof lparsed === "object") {
+          var ts = Date.parse(lparsed.captured_at_utc || "");
+          if (!isNaN(ts) && (Date.now() - ts) <= PERSIST_TTL_MS) {
+            return lparsed;
+          }
+          localStorage.removeItem(STORAGE_KEY);
+        }
+      }
+    } catch (_) {}
     return null;
   }
 
   function writeStored(obj) {
+    var str = JSON.stringify(obj);
     try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+      sessionStorage.setItem(STORAGE_KEY, str);
+    } catch (_) {}
+    try {
+      if (obj && (obj.ref || (obj.utm_source && obj.utm_source !== "direct"))) {
+        localStorage.setItem(STORAGE_KEY, str);
+      }
     } catch (_) {}
   }
 

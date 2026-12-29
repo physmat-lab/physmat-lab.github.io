@@ -144,11 +144,11 @@
     <article id="sec-qed-bot" class="hcell hcell-feat" style="margin-bottom:44px">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap">
         <div style="max-width:680px">
-          <span class="pill pill-cyan">QED TOXIC-FLOW MAKER SHIELD · ZERO-WALLET 100 FREE CALLS</span>
+          <span class="pill pill-cyan">QED TOXIC-FLOW MAKER SHIELD · ZERO-WALLET 20 FREE LIVE CALLS</span>
           <h2 class="h3" style="font-size:1.35rem;margin-top:8px"><span class="t-en">3-Line Toxic-Flow Shield for Hummingbot, Freqtrade &amp; CCXT Makers</span><span class="t-zh">Hummingbot / Freqtrade / CCXT 三行接入做市防毒盾</span></h2>
           <p style="margin:8px 0 0;font-size:.86rem;color:var(--muted)">
-            <span class="t-en">Stop getting swept by adverse orderflow. Claim a zero-wallet <strong>100-call live dev key</strong> in 1 second (no Base wallet or gas required), or upgrade to a <strong>$39/mo</strong> zero-signing unlimited Pro Key (Credit Card / PayPal or Base USDC) with Bitcoin-anchored commit-reveal audit proof.</span>
-            <span class="t-zh">帮做市机器人实时躲避毒流扫盘。填邮箱 1 秒免钱包领取 <strong>100 次实时开发试用 Key</strong>（零 Gas），或升级 <strong>$39/月</strong> 无签名延迟不限量 Pro Key（支持信用卡 / PayPal 或 Base USDC），全程比特币时间链公开存证。</span>
+            <span class="t-en">Stop getting swept by adverse orderflow. Claim a zero-wallet <strong>20-call live dev key</strong> in 1 second (no Base wallet or gas required), or upgrade to a <strong>$9 starter / $39/mo</strong> zero-signing unlimited Pro Key (Credit Card / PayPal or Base USDC) with Bitcoin-anchored commit-reveal audit proof.</span>
+            <span class="t-zh">帮做市机器人实时躲避毒流扫盘。填邮箱 1 秒免钱包领取 <strong>20 次实时开发试用 Key</strong>（零 Gas），或升级 <strong>$9 体验包 / $39/月</strong> 无签名延迟不限量 Pro Key（支持信用卡 / PayPal 或 Base USDC），全程比特币时间链公开存证。</span>
           </p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -158,10 +158,10 @@
         </div>
       </div>
       <form id="qed-trial-form" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px">
-        <input id="qed-trial-email" class="field" type="email" required placeholder="dev@quant-desk.io (No wallet needed -> 100 FREE real-time calls)" style="flex:1;min-width:260px"/>
-        <button type="submit" id="qed-trial-btn" class="btn btn-primary btn-sm"><span class="t-en">Claim 100 Free Live Calls</span><span class="t-zh">1 秒免钱包领 100 次实时 Key</span></button>
+        <input id="qed-trial-email" class="field" type="email" required placeholder="dev@quant-desk.io (No wallet needed -> 20 FREE real-time calls)" style="flex:1;min-width:260px"/>
+        <button type="submit" id="qed-trial-btn" class="btn btn-primary btn-sm"><span class="t-en">Claim 20 Free Live Calls</span><span class="t-zh">1 秒免钱包领 20 次实时 Key</span></button>
       </form>
-      <pre id="qed-trial-out" class="os-code" style="margin:12px 0 0;padding:14px;white-space:pre-wrap;font-size:.78rem">// Instant response: QED-DEV-... token (7-day TTL, 100 live calls) + ready-to-run Hummingbot/curl snippet</pre>
+      <pre id="qed-trial-out" class="os-code" style="margin:12px 0 0;padding:14px;white-space:pre-wrap;font-size:.78rem">// Instant response: QED-DEV-... token (72h TTL, 20 live calls) + ready-to-run Hummingbot/curl snippet</pre>
     </article>
 
     <!-- CREATOR AFFILIATE (35%-40%) + ACADEMIC .EDU FREE LICENSE -->
@@ -179,9 +179,10 @@
         </div>
         <input id="aff-url" class="field" type="url" required placeholder="YouTube / Bilibili / X / GitHub / Newsletter URL" data-ph-en="YouTube / Bilibili / X / GitHub / Newsletter URL" data-ph-zh="主页链接（YouTube / B站 / X / 知乎 / GitHub）"/>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-          <button type="submit" id="aff-btn" class="btn btn-primary btn-sm"><span class="t-en">Apply for 35%–40% Partner Link</span><span class="t-zh">申请 35%–40% 联盟分销与免费评测包</span></button>
+          <button type="submit" id="aff-btn" class="btn btn-primary btn-sm"><span class="t-en">Get Instant 40% Partner Links (1-Sec)</span><span class="t-zh">1 秒自助生成 40% 联盟分佣短链</span></button>
           <span id="aff-status" class="mono" style="font-size:.72rem;color:var(--cyan)"></span>
         </div>
+        <div id="aff-result-box" style="display:none;margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(94,234,212,.06);border:1px solid rgba(94,234,212,.32);font-size:.78rem;line-height:1.65"></div>
       </form>
 
       <article class="hcell">
@@ -320,7 +321,51 @@ document.addEventListener("DOMContentLoaded", function () {
         })
       }).then(function (r) { return r.json(); }).then(function (d) {
         if (btn) btn.disabled = false;
-        if (st) st.textContent = (d && d.ok) ? "Application logged! Check email within 24h for partner link & eval pack." : "Logged — or email licensing@physmatlab.com directly.";
+        var box = document.getElementById("aff-result-box");
+        if (d && d.ok && d.ref_code) {
+          if (st) st.textContent = "LIVE IMMEDIATELY · " + (d.revshare_pct || 40) + "% RevShare · 30-Day Attribution";
+          if (box) {
+            var hook = d.calibrator_hook_link || d.tracking_link || "";
+            var direct = d.direct_store_link || "";
+            var dash = d.dashboard_url || "";
+            box.style.display = "block";
+            box.textContent = "";
+            var rows = [
+              ["Ref Code", d.ref_code],
+              ["Free Tool Hook (Best CTR, 30d Cookie)", hook],
+              ["Direct Store Link ($19-$199)", direct],
+              ["Live Commission Dashboard", dash]
+            ];
+            rows.forEach(function (pair) {
+              if (!pair[1]) return;
+              var line = document.createElement("div");
+              line.style.marginBottom = "6px";
+              var lbl = document.createElement("strong");
+              lbl.textContent = pair[0] + ": ";
+              var codeEl = document.createElement("code");
+              codeEl.className = "mono";
+              codeEl.style.color = "var(--cyan)";
+              codeEl.textContent = pair[1];
+              var cpBtn = document.createElement("button");
+              cpBtn.type = "button";
+              cpBtn.className = "t1-copy-chip";
+              cpBtn.style.marginLeft = "8px";
+              cpBtn.style.position = "static";
+              cpBtn.textContent = "Copy";
+              cpBtn.addEventListener("click", function () {
+                if (navigator.clipboard) navigator.clipboard.writeText(pair[1]);
+                cpBtn.textContent = "Copied";
+                setTimeout(function () { cpBtn.textContent = "Copy"; }, 1200);
+              });
+              line.appendChild(lbl);
+              line.appendChild(codeEl);
+              line.appendChild(cpBtn);
+              box.appendChild(line);
+            });
+          }
+        } else {
+          if (st) st.textContent = "Logged — or email licensing@physmatlab.com directly.";
+        }
       }).catch(function () {
         if (btn) btn.disabled = false;
         if (st) st.textContent = "Edge busy — email licensing@physmatlab.com with your channel URL.";
