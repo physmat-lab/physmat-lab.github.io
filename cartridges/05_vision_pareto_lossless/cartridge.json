@@ -16,7 +16,14 @@
   "accent": "cyan",
   "primary_carrier": "compute_sandbox",
   "sandbox": "vision_budget_calc",
+  "cover": "plate_vision_pareto.svg",
   "sku_ids": ["indie_license_usd"],
+  "image_labels": {
+    "plate_vision_pareto.svg": "OKLab 显著性感知无损帕累托前沿 · <1/255 L-inf"
+  },
+  "image_labels_en": {
+    "plate_vision_pareto.svg": "OKLab Saliency Perceptually Lossless Pareto · <1/255 L-inf"
+  },
   "metrics": [
     { "k": "Max L∞ Error", "v": "< 1/255" },
     { "k": "PSNR Floor", "v": "≥ 48.2 dB" },

@@ -16,7 +16,14 @@
   "accent": "cyan",
   "primary_carrier": "compute_sandbox",
   "sandbox": "llm_sink_xray",
+  "cover": "plate_llm_whitebox.svg",
   "sku_ids": ["playbook_usd"],
+  "image_labels": {
+    "plate_llm_whitebox.svg": "大模型白盒 X 光探针 · 576 注意力头与汇点剖析"
+  },
+  "image_labels_en": {
+    "plate_llm_whitebox.svg": "White-Box LLM X-Ray · 576 Heads & Attention Sink Profiling"
+  },
   "metrics": [
     { "k": "Empirical Lessons", "v": "15 Full" },
     { "k": "Profiled Heads", "v": "576" },

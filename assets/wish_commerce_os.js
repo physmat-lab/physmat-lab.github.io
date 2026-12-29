@@ -649,6 +649,10 @@
     if (cleanEmail.indexOf("@") > 0 && fallbackUrl.indexOf("email=") < 0) {
       fallbackUrl += (fallbackUrl.indexOf("?") >= 0 ? "&" : "?") + "email=" + encodeURIComponent(cleanEmail);
     }
+    var clientReqId = (extraMeta && extraMeta.client_req_id)
+      ? String(extraMeta.client_req_id)
+      : ("chk_cli_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8));
+    var fallbackReason = "";
     try {
       var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
       var tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 3800) : null;
@@ -664,7 +668,8 @@
           utm_campaign: attr.utm_campaign || sku.id,
           ref_code: attr.ref || "",
           page: location.pathname,
-          origin: (extraMeta && extraMeta.origin) || "wish_commerce_os"
+          origin: (extraMeta && extraMeta.origin) || "wish_commerce_os",
+          client_req_id: clientReqId
         })
       });
       if (tm) clearTimeout(tm);
@@ -673,9 +678,22 @@
         if (d && d.ok && d.checkout_url && String(d.checkout_url).indexOf("https://") === 0) {
           return d;
         }
+        fallbackReason = "invalid_session_response";
+      } else {
+        fallbackReason = res ? ("http_" + res.status) : "network_error";
       }
-    } catch (_) {}
-    return { ok: true, mode: "static_fallback", sku: sku.slot || sku.id, checkout_url: fallbackUrl, fallback_url: fallbackUrl };
+    } catch (err) {
+      fallbackReason = (err && err.name === "AbortError") ? "timeout" : "network_error";
+    }
+    return {
+      ok: true,
+      mode: "static_fallback",
+      sku: sku.slot || sku.id,
+      checkout_url: fallbackUrl,
+      fallback_url: fallbackUrl,
+      fallback_reason: fallbackReason || "unconfirmed_session",
+      client_req_id: clientReqId
+    };
   }
 
   /* Open Real Checkout (USD Creem Dynamic Session or CNY Afdian) + First-Party Attribution Propagation */
@@ -692,12 +710,28 @@
       window.open(afUrl, "_blank", "noopener,noreferrer");
       return afUrl;
     }
+    var cleanEmail = String(buyerEmail || "").trim();
+    var looksLikeEmail = cleanEmail.indexOf("@") > 0 && cleanEmail.indexOf(".") > 0;
+    var clientReqId = "chk_cli_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
     var fallbackUrl = decorateCheckoutUrl(sku.creemUrl, { sku: sku.id, channel: "USD" });
     var popup = window.open("about:blank", "_blank");
     if (window.WishPhysicsOS && typeof window.WishPhysicsOS.broadcastRipple === "function") {
       window.WishPhysicsOS.broadcastRipple(0, 0, 1.15);
     }
-    createCreemCheckoutSession(sku.id, buyerEmail || "", { origin: "wish_launch_checkout" }).then(function (sess) {
+    createCreemCheckoutSession(sku.id, cleanEmail, { origin: "wish_launch_checkout", client_req_id: clientReqId }).then(function (sess) {
+      var serverTracked = Boolean(sess && sess.ok && typeof sess.request_id === "string" && sess.request_id.length > 0);
+      if (!serverTracked) {
+        trackEvent("click_checkout", {
+          sku: sku.id,
+          channel: "USD_fallback",
+          currency: "USD",
+          price_usd: sku.priceUsd,
+          has_email: looksLikeEmail,
+          origin: "wish_launch_checkout",
+          client_req_id: clientReqId,
+          fallback_reason: (sess && sess.fallback_reason) || "unconfirmed_session"
+        });
+      }
       var target = (sess && sess.checkout_url) || fallbackUrl;
       if (window.WishPhysicsOS && window.WishPhysicsOS.pushToast) {
         window.WishPhysicsOS.pushToast(

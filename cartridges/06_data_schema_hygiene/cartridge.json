@@ -16,7 +16,14 @@
   "accent": "cyan",
   "primary_carrier": "compute_sandbox",
   "sandbox": "json_hygiene_live",
-  "sku_ids": ["ratchet_pro_monthly_usd"],
+  "cover": "plate_schema_hygiene.svg",
+  "sku_ids": ["ratchet_starter_9_usd", "ratchet_pro_monthly_usd"],
+  "image_labels": {
+    "plate_schema_hygiene.svg": "零丢行确定性 Schema 对齐与规范化 SHA-256 清洗"
+  },
+  "image_labels_en": {
+    "plate_schema_hygiene.svg": "Zero-Drop Deterministic Schema & Canonical SHA-256 Hygiene"
+  },
   "metrics": [
     { "k": "Valid Row Drop", "v": "0.0%" },
     { "k": "Canonical Sort", "v": "SHA-256 Stable" }

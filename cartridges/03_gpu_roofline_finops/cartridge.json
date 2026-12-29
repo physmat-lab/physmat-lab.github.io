@@ -16,7 +16,14 @@
   "accent": "gold",
   "primary_carrier": "compute_sandbox",
   "sandbox": "gpu_roi_calculator",
-  "sku_ids": ["gpu_audit_5d_usd", "opt_sprint_usd"],
+  "cover": "plate_gpu_roofline.svg",
+  "sku_ids": ["ratchet_starter_9_usd", "slot_deposit_199_usd", "opt_sprint_usd", "gpu_audit_5d_usd"],
+  "image_labels": {
+    "plate_gpu_roofline.svg": "GPU 显存屋顶线体检 · 40–60% 云算力浪费回收"
+  },
+  "image_labels_en": {
+    "plate_gpu_roofline.svg": "GPU Roofline Telemetry · 40–60% Cloud Spend Recovery"
+  },
   "metrics": [
     { "k": "Cloud Spend Recovery", "v": "40–60%" },
     { "k": "Target Roofline MFU", "v": "68%+" },

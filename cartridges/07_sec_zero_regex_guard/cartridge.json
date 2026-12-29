@@ -16,7 +16,14 @@
   "accent": "gold",
   "primary_carrier": "compute_sandbox",
   "sandbox": "secret_leak_scanner",
+  "cover": "plate_sec_guard.svg",
   "sku_ids": ["ratchet_pro_monthly_usd", "indie_license_usd"],
+  "image_labels": {
+    "plate_sec_guard.svg": "零正则 O(N) 密钥防漏扫描与 PML- 加密验真"
+  },
+  "image_labels_en": {
+    "plate_sec_guard.svg": "Zero-Regex O(N) Secret Firewall & PML- Crypto Verifier"
+  },
   "metrics": [
     { "k": "Planted Secret Recall", "v": "100%" },
     { "k": "False Positives", "v": "0" },

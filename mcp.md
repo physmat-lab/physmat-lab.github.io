@@ -195,6 +195,8 @@ Send Starter Kit
 
 Glama Verified · 100% Uptime
 
+Glama WishEngine Connector
+
 Official MCP Registry Live
 
 7 MIT PyPI CLIs (v0.1.2)
@@ -278,5 +280,3 @@ Pro $39/mo
 AGENT PAY-PER-CALL · X402
 
 Autonomous HTTP 402 & Sprints
-
-$0.05

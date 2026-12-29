@@ -16,7 +16,14 @@
   "accent": "cyan",
   "primary_carrier": "compute_sandbox",
   "sandbox": "traceback_and_ratchet",
-  "sku_ids": ["ratchet_pro_monthly_usd"],
+  "cover": "plate_ratchet_mcp.svg",
+  "sku_ids": ["ratchet_starter_9_usd", "ratchet_pro_monthly_usd"],
+  "image_labels": {
+    "plate_ratchet_mcp.svg": "RatchetGuard MCP · 报错栈 91.4% 无损压缩与防假测试门禁"
+  },
+  "image_labels_en": {
+    "plate_ratchet_mcp.svg": "RatchetGuard MCP · -91.4% Lossless Traceback & Fake-Test Gate"
+  },
   "metrics": [
     { "k": "Token Reduction", "v": "-91.4%" },
     { "k": "Critical Span Recall", "v": "100%" },

@@ -1,25 +1,43 @@
 {
   "x402Version": 1,
   "x402BazaarCompatible": true,
+  "discoverable": true,
   "provider": "PhysMat Lab · QED Verifiable Signal & MCP Mesh",
   "facilitator": "https://facilitator.payai.network",
   "network": "base",
   "network_caip2": "eip155:8453",
   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+  "erc8021": {
+    "standard": "ERC-8021",
+    "schema_id": "0x00",
+    "marker": "0x80218021802180218021802180218021",
+    "configured": false,
+    "codes": [],
+    "data_suffix": ""
+  },
   "discovery": {
     "brand_dashboard": "https://api.physmatlab.com/qed/",
+    "pdf_ada_remediator_page": "https://physmatlab.com/pdf-ada.html",
+    "pdf_ada_free_preview_api": "https://api.physmatlab.com/v1/pdf-ada/preview",
+    "pdf_ada_full_remediate_api": "https://api.physmatlab.com/v1/pdf-ada/remediate",
+    "apify_pdf_ada_batch_actor": "https://apify.com/grounded_nominee/pdf-ada-wcag-audit-mcp",
     "docs_playground": "https://physmatlab.com/docs.html",
+    "free_pbr_calibrator": "https://physmatlab.com/calibrator.html",
     "llms_install_md": "https://physmatlab.com/llms-install.md",
     "qed_verify_free": "https://api.physmatlab.com/qed/v1/qed/verify",
     "verified_track_record": "https://api.physmatlab.com/qed/v1/track-record",
     "toxic_shield_preview": "https://api.physmatlab.com/qed/v1/shield/preview",
     "toxic_shield_live": "https://api.physmatlab.com/qed/v1/shield/live",
     "prediction_arena": "https://api.physmatlab.com/qed/v1/arena/leaderboard",
+    "zero_wallet_dev_trial": "https://api.physmatlab.com/qed/v1/trial/dev?email=you@domain.com",
+    "zero_wallet_dev_trial_rule": "No Base wallet or gas required: pass email via GET or POST /qed/v1/trial/dev to immediately receive 20 FREE real-time calls (72h TTL) via X-API-Key.",
     "active_wallet_free_trial": "https://api.physmatlab.com/qed/v1/trial/claim?wallet=0xYOUR_EVM_ADDRESS",
     "active_wallet_trial_rule": "Active EVM wallet (>=3 Base txs or >=5 ETH txs or >=0.001 Base ETH) claims 20 FREE real-time QED calls via X-Trial-Token or ?trial=",
+    "pro_monthly_card_or_usdc_checkout": "https://physmatlab.com/pricing.html#sec-pricing",
     "pro_monthly_unlimited_activate": "https://api.physmatlab.com/qed/v1/pro/activate?tx=0xYOUR_BASE_39USDC_TX",
     "pro_monthly_price_usd": 39,
+    "hummingbot_freqtrade_quickstart": "https://physmatlab.com/quickstart.html#sec-qed-bot",
     "quickstart_sdk_repo": "https://github.com/physmat-lab/qed-trading-bot-quickstart",
     "rfq_open_free": "https://api.physmatlab.com/qed/v1/rfq/open",
     "mcp_endpoint": "https://api.physmatlab.com/mcp",
@@ -44,19 +62,52 @@
       "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
       "maxTimeoutSeconds": 300,
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "discoverable": true,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "example": {
+            "ok": true,
+            "regime": "MIXED_FLOW",
+            "toxic_share": 0.14,
+            "precommit_sha256": "verified"
+          }
+        }
+      },
       "extra": {
         "name": "USD Coin",
         "version": "2",
         "network_caip2": "eip155:8453",
         "price_usd": 0.05,
-        "facilitator": "https://facilitator.payai.network"
+        "facilitator": "https://facilitator.payai.network",
+        "discoverable": true
       },
       "extensions": {
         "bazaar": {
+          "discoverable": true,
           "info": {
             "input": {
               "type": "http",
-              "method": "GET"
+              "method": "GET",
+              "discoverable": true,
+              "queryParams": {}
             },
             "output": {
               "type": "json",
@@ -117,19 +168,69 @@
       "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
       "maxTimeoutSeconds": 300,
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "discoverable": true,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "sym": {
+            "type": "string",
+            "description": "Asset symbol: BTC, ETH, SOL, or XRP (default BTC)"
+          }
+        },
+        "additionalProperties": true
+      },
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true,
+          "queryParams": {
+            "sym": {
+              "type": "string",
+              "description": "Asset symbol: BTC, ETH, SOL, or XRP (default BTC)"
+            }
+          }
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "example": {
+            "ok": true,
+            "sym": "BTC",
+            "level": "AMBER",
+            "recommended_maker_action": "WIDEN_SPREAD_2X",
+            "expected_adverse_move_bp": 3.2
+          }
+        }
+      },
       "extra": {
         "name": "USD Coin",
         "version": "2",
         "network_caip2": "eip155:8453",
         "price_usd": 0.05,
-        "facilitator": "https://facilitator.payai.network"
+        "facilitator": "https://facilitator.payai.network",
+        "discoverable": true
       },
       "extensions": {
         "bazaar": {
+          "discoverable": true,
           "info": {
             "input": {
               "type": "http",
-              "method": "GET"
+              "method": "GET",
+              "discoverable": true,
+              "queryParams": {
+                "sym": {
+                  "type": "string",
+                  "description": "Asset symbol: BTC, ETH, SOL, or XRP (default BTC)"
+                }
+              }
             },
             "output": {
               "type": "json",
@@ -191,19 +292,51 @@
       "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
       "maxTimeoutSeconds": 300,
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "discoverable": true,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "example": {
+            "ok": true,
+            "venue": "multi",
+            "depth_1m_bps": 4.2
+          }
+        }
+      },
       "extra": {
         "name": "USD Coin",
         "version": "2",
         "network_caip2": "eip155:8453",
         "price_usd": 0.1,
-        "facilitator": "https://facilitator.payai.network"
+        "facilitator": "https://facilitator.payai.network",
+        "discoverable": true
       },
       "extensions": {
         "bazaar": {
+          "discoverable": true,
           "info": {
             "input": {
               "type": "http",
-              "method": "GET"
+              "method": "GET",
+              "discoverable": true,
+              "queryParams": {}
             },
             "output": {
               "type": "json",
@@ -263,19 +396,51 @@
       "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
       "maxTimeoutSeconds": 300,
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "discoverable": true,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "example": {
+            "ok": true,
+            "items_count": 46,
+            "trap_filtered": true
+          }
+        }
+      },
       "extra": {
         "name": "USD Coin",
         "version": "2",
         "network_caip2": "eip155:8453",
         "price_usd": 0.05,
-        "facilitator": "https://facilitator.payai.network"
+        "facilitator": "https://facilitator.payai.network",
+        "discoverable": true
       },
       "extensions": {
         "bazaar": {
+          "discoverable": true,
           "info": {
             "input": {
               "type": "http",
-              "method": "GET"
+              "method": "GET",
+              "discoverable": true,
+              "queryParams": {}
             },
             "output": {
               "type": "json",
@@ -335,19 +500,50 @@
       "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
       "maxTimeoutSeconds": 300,
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "discoverable": true,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "example": {
+            "ok": true,
+            "items_count": 109
+          }
+        }
+      },
       "extra": {
         "name": "USD Coin",
         "version": "2",
         "network_caip2": "eip155:8453",
         "price_usd": 0.05,
-        "facilitator": "https://facilitator.payai.network"
+        "facilitator": "https://facilitator.payai.network",
+        "discoverable": true
       },
       "extensions": {
         "bazaar": {
+          "discoverable": true,
           "info": {
             "input": {
               "type": "http",
-              "method": "GET"
+              "method": "GET",
+              "discoverable": true,
+              "queryParams": {}
             },
             "output": {
               "type": "json",
@@ -406,19 +602,50 @@
       "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
       "maxTimeoutSeconds": 300,
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "discoverable": true,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      },
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "discoverable": true
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "example": {
+            "ok": true,
+            "programs_count": 60
+          }
+        }
+      },
       "extra": {
         "name": "USD Coin",
         "version": "2",
         "network_caip2": "eip155:8453",
         "price_usd": 0.25,
-        "facilitator": "https://facilitator.payai.network"
+        "facilitator": "https://facilitator.payai.network",
+        "discoverable": true
       },
       "extensions": {
         "bazaar": {
+          "discoverable": true,
           "info": {
             "input": {
               "type": "http",
-              "method": "GET"
+              "method": "GET",
+              "discoverable": true,
+              "queryParams": {}
             },
             "output": {
               "type": "json",
@@ -471,19 +698,307 @@
       "scheme": "exact",
       "network": "base",
       "maxAmountRequired": "50000",
+      "resource": "https://api.physmatlab.com/v1/pdf-ada/remediate",
+      "description": "ADA Title II & ISO 14289-1 (PDF/UA-1) Automated Full-Document Remediation + Official veraPDF 1.30.4 Certification (106/106 PASS)",
+      "mimeType": "application/json",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "discoverable": true,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "pdf_binary": {
+            "type": "string",
+            "description": "Raw application/pdf HTTP body (<=20 MB). Also accepts x-voucher-code from https://physmatlab.com/pdf-ada.html"
+          }
+        }
+      },
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "POST",
+          "bodyType": "json",
+          "discoverable": true,
+          "bodyFields": {
+            "pdf_binary": {
+              "type": "string",
+              "description": "Raw application/pdf HTTP body (<=20 MB). Also accepts x-voucher-code from https://physmatlab.com/pdf-ada.html"
+            }
+          }
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "example": {
+            "ok": true,
+            "certificate": {
+              "verapdf_version": "1.30.4",
+              "passed_rules": 106,
+              "failed_rules": 0
+            }
+          }
+        }
+      },
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "network_caip2": "eip155:8453",
+        "price_usd": 0.05,
+        "facilitator": "https://facilitator.payai.network",
+        "discoverable": true,
+        "tier": "pdf_ada_remediate"
+      },
+      "extensions": {
+        "bazaar": {
+          "discoverable": true,
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "discoverable": true,
+              "bodyFields": {
+                "pdf_binary": {
+                  "type": "string",
+                  "description": "Raw application/pdf HTTP body (<=20 MB). Also accepts x-voucher-code from https://physmatlab.com/pdf-ada.html"
+                }
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "certificate": {
+                  "verapdf_version": "1.30.4",
+                  "passed_rules": 106,
+                  "failed_rules": 0
+                }
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "http"
+                  },
+                  "method": {
+                    "const": "POST"
+                  },
+                  "bodyType": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ]
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "50000",
       "resource": "https://api.physmatlab.com/mcp",
       "description": "PhysMat Lab Remote Pro MCP single metered tool call ($0.05 USDC on Base)",
       "mimeType": "application/json",
       "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
       "maxTimeoutSeconds": 300,
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "discoverable": true,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "jsonrpc": {
+            "type": "string",
+            "const": "2.0"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "method": {
+            "type": "string",
+            "description": "tools/list or tools/call"
+          },
+          "params": {
+            "type": "object",
+            "description": "Tool name & arguments payload"
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "method"
+        ]
+      },
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "POST",
+          "bodyType": "json",
+          "discoverable": true,
+          "bodyFields": {
+            "jsonrpc": {
+              "type": "string",
+              "const": "2.0"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "method": {
+              "type": "string",
+              "description": "tools/list or tools/call"
+            },
+            "params": {
+              "type": "object",
+              "description": "Tool name & arguments payload"
+            }
+          }
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "example": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"ok\":true,\"tier\":\"x402_micro\"}"
+                }
+              ]
+            }
+          }
+        }
+      },
       "extra": {
         "name": "USD Coin",
         "version": "2",
         "network_caip2": "eip155:8453",
-        "tier": "mcp_micro_call",
         "price_usd": 0.05,
-        "facilitator": "https://facilitator.payai.network"
+        "facilitator": "https://facilitator.payai.network",
+        "discoverable": true,
+        "tier": "mcp_micro_call"
+      },
+      "extensions": {
+        "bazaar": {
+          "discoverable": true,
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "discoverable": true,
+              "bodyFields": {
+                "jsonrpc": {
+                  "type": "string",
+                  "const": "2.0"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "method": {
+                  "type": "string",
+                  "description": "tools/list or tools/call"
+                },
+                "params": {
+                  "type": "object",
+                  "description": "Tool name & arguments payload"
+                }
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "result": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "{\"ok\":true,\"tier\":\"x402_micro\"}"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "http"
+                  },
+                  "method": {
+                    "const": "POST"
+                  },
+                  "bodyType": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ]
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ]
+          }
+        }
       }
     },
     {
@@ -496,13 +1011,167 @@
       "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
       "maxTimeoutSeconds": 300,
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "discoverable": true,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "jsonrpc": {
+            "type": "string",
+            "const": "2.0"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "method": {
+            "type": "string",
+            "description": "tools/call (issues persistent PML-PRO-* Bearer key on settle)"
+          },
+          "params": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "method"
+        ]
+      },
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "POST",
+          "bodyType": "json",
+          "discoverable": true,
+          "bodyFields": {
+            "jsonrpc": {
+              "type": "string",
+              "const": "2.0"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "method": {
+              "type": "string",
+              "description": "tools/call (issues persistent PML-PRO-* Bearer key on settle)"
+            },
+            "params": {
+              "type": "object"
+            }
+          }
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "example": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"ok\":true,\"tier\":\"ratchet_pro_monthly\"}"
+                }
+              ]
+            }
+          }
+        }
+      },
       "extra": {
         "name": "USD Coin",
         "version": "2",
         "network_caip2": "eip155:8453",
-        "tier": "ratchet_pro_monthly",
         "price_usd": 39,
-        "facilitator": "https://facilitator.payai.network"
+        "facilitator": "https://facilitator.payai.network",
+        "discoverable": true,
+        "tier": "ratchet_pro_monthly"
+      },
+      "extensions": {
+        "bazaar": {
+          "discoverable": true,
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "discoverable": true,
+              "bodyFields": {
+                "jsonrpc": {
+                  "type": "string",
+                  "const": "2.0"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "method": {
+                  "type": "string",
+                  "description": "tools/call (issues persistent PML-PRO-* Bearer key on settle)"
+                },
+                "params": {
+                  "type": "object"
+                }
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "result": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "{\"ok\":true,\"tier\":\"ratchet_pro_monthly\"}"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "http"
+                  },
+                  "method": {
+                    "const": "POST"
+                  },
+                  "bodyType": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ]
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ]
+          }
+        }
       }
     },
     {
@@ -515,12 +1184,159 @@
       "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
       "maxTimeoutSeconds": 300,
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "discoverable": true,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string",
+            "description": "Underlying crypto asset (BTC or ETH)"
+          },
+          "strike": {
+            "type": "number",
+            "description": "Option strike price in USD"
+          },
+          "expiry_days": {
+            "type": "number",
+            "description": "Days to expiry"
+          },
+          "polymarket_yes_prob": {
+            "type": "number",
+            "description": "Polymarket YES probability (0-1)"
+          }
+        },
+        "required": [
+          "asset"
+        ]
+      },
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "POST",
+          "bodyType": "json",
+          "discoverable": true,
+          "bodyFields": {
+            "asset": {
+              "type": "string",
+              "description": "Underlying crypto asset (BTC or ETH)"
+            },
+            "strike": {
+              "type": "number",
+              "description": "Option strike price in USD"
+            },
+            "expiry_days": {
+              "type": "number",
+              "description": "Days to expiry"
+            },
+            "polymarket_yes_prob": {
+              "type": "number",
+              "description": "Polymarket YES probability (0-1)"
+            }
+          }
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "example": {
+            "ok": true,
+            "asset": "BTC",
+            "deribit_implied_prob": 0.54,
+            "mispricing_bps": 380
+          }
+        }
+      },
       "extra": {
         "name": "USD Coin",
         "version": "2",
         "network_caip2": "eip155:8453",
         "price_usd": 0.05,
-        "facilitator": "https://facilitator.payai.network"
+        "facilitator": "https://facilitator.payai.network",
+        "discoverable": true
+      },
+      "extensions": {
+        "bazaar": {
+          "discoverable": true,
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "discoverable": true,
+              "bodyFields": {
+                "asset": {
+                  "type": "string",
+                  "description": "Underlying crypto asset (BTC or ETH)"
+                },
+                "strike": {
+                  "type": "number",
+                  "description": "Option strike price in USD"
+                },
+                "expiry_days": {
+                  "type": "number",
+                  "description": "Days to expiry"
+                },
+                "polymarket_yes_prob": {
+                  "type": "number",
+                  "description": "Polymarket YES probability (0-1)"
+                }
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "asset": "BTC",
+                "deribit_implied_prob": 0.54,
+                "mispricing_bps": 380
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "http"
+                  },
+                  "method": {
+                    "const": "POST"
+                  },
+                  "bodyType": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ]
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ]
+          }
+        }
       }
     },
     {
@@ -533,12 +1349,123 @@
       "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
       "maxTimeoutSeconds": 300,
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "discoverable": true,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Target HTTPS URL to audit without a headless browser"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "POST",
+          "bodyType": "json",
+          "discoverable": true,
+          "bodyFields": {
+            "url": {
+              "type": "string",
+              "description": "Target HTTPS URL to audit without a headless browser"
+            }
+          }
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "example": {
+            "ok": true,
+            "url": "https://physmatlab.com/",
+            "score": 96,
+            "geo_ready": true
+          }
+        }
+      },
       "extra": {
         "name": "USD Coin",
         "version": "2",
         "network_caip2": "eip155:8453",
         "price_usd": 0.05,
-        "facilitator": "https://facilitator.payai.network"
+        "facilitator": "https://facilitator.payai.network",
+        "discoverable": true
+      },
+      "extensions": {
+        "bazaar": {
+          "discoverable": true,
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "discoverable": true,
+              "bodyFields": {
+                "url": {
+                  "type": "string",
+                  "description": "Target HTTPS URL to audit without a headless browser"
+                }
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "url": "https://physmatlab.com/",
+                "score": 96,
+                "geo_ready": true
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "http"
+                  },
+                  "method": {
+                    "const": "POST"
+                  },
+                  "bodyType": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ]
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ]
+          }
+        }
       }
     },
     {
@@ -551,12 +1478,127 @@
       "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
       "maxTimeoutSeconds": 300,
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "discoverable": true,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Public HTTPS webpage URL for zero-browser extraction"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "POST",
+          "bodyType": "json",
+          "discoverable": true,
+          "bodyFields": {
+            "url": {
+              "type": "string",
+              "description": "Public HTTPS webpage URL for zero-browser extraction"
+            }
+          }
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "example": {
+            "ok": true,
+            "emails": [
+              "hello@physmatlab.com"
+            ],
+            "json_ld_count": 1,
+            "markdown_bytes": 2048
+          }
+        }
+      },
       "extra": {
         "name": "USD Coin",
         "version": "2",
         "network_caip2": "eip155:8453",
         "price_usd": 0.05,
-        "facilitator": "https://facilitator.payai.network"
+        "facilitator": "https://facilitator.payai.network",
+        "discoverable": true
+      },
+      "extensions": {
+        "bazaar": {
+          "discoverable": true,
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "discoverable": true,
+              "bodyFields": {
+                "url": {
+                  "type": "string",
+                  "description": "Public HTTPS webpage URL for zero-browser extraction"
+                }
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "emails": [
+                  "hello@physmatlab.com"
+                ],
+                "json_ld_count": 1,
+                "markdown_bytes": 2048
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "http"
+                  },
+                  "method": {
+                    "const": "POST"
+                  },
+                  "bodyType": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ]
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ]
+          }
+        }
       }
     },
     {
@@ -569,12 +1611,135 @@
       "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
       "maxTimeoutSeconds": 300,
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "discoverable": true,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "code, solidity, prediction_clause, or physics_conservation"
+          },
+          "payload": {
+            "type": "string",
+            "description": "Source code, clause text, or sensor JSON to audit"
+          }
+        },
+        "required": [
+          "payload"
+        ]
+      },
+      "outputSchema": {
+        "input": {
+          "type": "http",
+          "method": "POST",
+          "bodyType": "json",
+          "discoverable": true,
+          "bodyFields": {
+            "mode": {
+              "type": "string",
+              "description": "code, solidity, prediction_clause, or physics_conservation"
+            },
+            "payload": {
+              "type": "string",
+              "description": "Source code, clause text, or sensor JSON to audit"
+            }
+          }
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true,
+          "example": {
+            "ok": true,
+            "pass": true,
+            "score": 100,
+            "violations": []
+          }
+        }
+      },
       "extra": {
         "name": "USD Coin",
         "version": "2",
         "network_caip2": "eip155:8453",
         "price_usd": 0.05,
-        "facilitator": "https://facilitator.payai.network"
+        "facilitator": "https://facilitator.payai.network",
+        "discoverable": true
+      },
+      "extensions": {
+        "bazaar": {
+          "discoverable": true,
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "discoverable": true,
+              "bodyFields": {
+                "mode": {
+                  "type": "string",
+                  "description": "code, solidity, prediction_clause, or physics_conservation"
+                },
+                "payload": {
+                  "type": "string",
+                  "description": "Source code, clause text, or sensor JSON to audit"
+                }
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "pass": true,
+                "score": 100,
+                "violations": []
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "http"
+                  },
+                  "method": {
+                    "const": "POST"
+                  },
+                  "bodyType": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ]
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "json"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ]
+          }
+        }
       }
     }
   ]

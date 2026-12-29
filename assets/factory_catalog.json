@@ -15,8 +15,16 @@
       "tagline_en": "Zero-import analytic Black-Scholes Greeks, IV (<1us) & 106-bit DD variance.",
       "wasm_file": "exact_quant_wasm.wasm",
       "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
-      "pro_primary_sku": "opt_sprint_usd",
-      "pro_pitch_en": "48h custom Wish-to-Binary sprint ($1,500) or Pro offline license ($49-$199).",
+      "pro_primary_sku": "ratchet_starter_9_usd",
+      "starter_sku": "ratchet_starter_9_usd",
+      "pro_enterprise_sku": "opt_sprint_usd",
+      "sku_ladder": [
+        "ratchet_starter_9_usd",
+        "ratchet_pro_monthly_usd",
+        "slot_deposit_199_usd",
+        "opt_sprint_usd"
+      ],
+      "pro_pitch_en": "$9 one-time Starter (200 Pro MCP calls) or $199 24h refundable slot, scaling to $1,500 1-week custom sprint.",
       "exports": [
         "norm_pdf",
         "norm_cdf",
@@ -46,8 +54,16 @@
       "tagline_en": "Zero-import filmic ACES RRT+ODT, OKLab, WCAG 3.0 APCA & 0 KB GGX optics.",
       "wasm_file": "pixel_aces_wasm.wasm",
       "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
-      "pro_primary_sku": "indie_license_usd",
-      "pro_pitch_en": "48h custom Wish-to-Binary sprint ($1,500) or Pro offline license ($49-$199).",
+      "pro_primary_sku": "render_pack_usd",
+      "starter_sku": "render_pack_usd",
+      "pro_enterprise_sku": "indie_license_usd",
+      "sku_ladder": [
+        "render_pack_usd",
+        "render_sub_monthly_usd",
+        "indie_license_usd",
+        "opt_sprint_usd"
+      ],
+      "pro_pitch_en": "$19 Entry 4K Pack (20 exports) or $199 Studio Perpetual (<=5 seats), scaling to $1,500 custom shader sprint.",
       "exports": [
         "srgb_to_linear",
         "linear_to_srgb",
@@ -77,8 +93,16 @@
       "tagline_en": "Zero-import Stokes, 8-14um Planck LWIR, Beer-Lambert & Albedo conservation auditor.",
       "wasm_file": "physdata_lint_wasm.wasm",
       "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
-      "pro_primary_sku": "four_modality_custom_pipeline",
-      "pro_pitch_en": "48h custom Wish-to-Binary sprint ($1,500) or Pro offline license ($49-$199).",
+      "pro_primary_sku": "ratchet_starter_9_usd",
+      "starter_sku": "ratchet_starter_9_usd",
+      "pro_enterprise_sku": "four_modality_custom_pipeline",
+      "sku_ladder": [
+        "ratchet_starter_9_usd",
+        "slot_deposit_199_usd",
+        "opt_sprint_usd",
+        "four_modality_custom_pipeline"
+      ],
+      "pro_pitch_en": "$9 one-time Starter (200 Pro MCP audit calls) or $199 24h refundable slot, scaling to $2,500+ 4-modality custom B2B pipeline.",
       "exports": [
         "stokes_passivity_margin",
         "stokes_dop",
@@ -104,8 +128,16 @@
       "tagline_en": "Zero-heap stack 256-bit AMM, ERC-4626 audit, flashloan arb bounds, div-before-mul loss & EIP-2929 storage gas collapse.",
       "wasm_file": "web3_exact_amm_wasm.wasm",
       "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
-      "pro_primary_sku": "opt_sprint_usd",
-      "pro_pitch_en": "48h custom Wish-to-Binary sprint ($1,500) or Pro offline license ($49-$199).",
+      "pro_primary_sku": "ratchet_starter_9_usd",
+      "starter_sku": "ratchet_starter_9_usd",
+      "pro_enterprise_sku": "opt_sprint_usd",
+      "sku_ladder": [
+        "ratchet_starter_9_usd",
+        "ratchet_pro_monthly_usd",
+        "slot_deposit_199_usd",
+        "opt_sprint_usd"
+      ],
+      "pro_pitch_en": "$9 one-time Starter (200 Pro MCP calls) or $199 24h refundable slot, scaling to $1,500 1-week custom sprint.",
       "exports": [
         "amm_const_prod_out",
         "amm_k_invariant_ok",
@@ -134,8 +166,16 @@
       "tagline_en": "1.4 KB Kleene 3VL certifier catching LEFT JOIN NULL bugs, validating subquery unnesting & quantifying warehouse cloud savings.",
       "wasm_file": "sql_equiv_cert_wasm.wasm",
       "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
-      "pro_primary_sku": "gpu_audit_5d_usd",
-      "pro_pitch_en": "48h custom Wish-to-Binary sprint ($1,500) or Pro offline license ($49-$199).",
+      "pro_primary_sku": "ratchet_starter_9_usd",
+      "starter_sku": "ratchet_starter_9_usd",
+      "pro_enterprise_sku": "gpu_audit_5d_usd",
+      "sku_ladder": [
+        "ratchet_starter_9_usd",
+        "slot_deposit_199_usd",
+        "opt_sprint_usd",
+        "gpu_audit_5d_usd"
+      ],
+      "pro_pitch_en": "$9 one-time Starter (200 Pro MCP calls) or $199 24h refundable slot, scaling to $1,500 sprint & $3,500 5-day audit.",
       "exports": [
         "sql_3vl_not",
         "sql_3vl_and",
@@ -165,8 +205,15 @@
       "tagline_en": "3-phenotype Floquet collateral steering, CBF safety barrier & critical horizon H* phase transition.",
       "wasm_file": "evo_barrier_wasm.wasm",
       "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
-      "pro_primary_sku": "opt_sprint_usd",
-      "pro_pitch_en": "48h custom Wish-to-Binary sprint ($1,500) or Pro offline license ($49-$199).",
+      "pro_primary_sku": "ratchet_starter_9_usd",
+      "starter_sku": "ratchet_starter_9_usd",
+      "pro_enterprise_sku": "opt_sprint_usd",
+      "sku_ladder": [
+        "ratchet_starter_9_usd",
+        "slot_deposit_199_usd",
+        "opt_sprint_usd"
+      ],
+      "pro_pitch_en": "$9 one-time Starter (200 Pro MCP calls) or $199 24h refundable slot, scaling to $1,500 1-week custom sprint.",
       "exports": [
         "evo_cbf_margin",
         "evo_sim_mtd_final",
@@ -191,8 +238,15 @@
       "tagline_en": "Arrhenius, competitive MM, Haldane thermodynamic consistency & conservation missing-intermediate radar.",
       "wasm_file": "chem_kinetics_radar_wasm.wasm",
       "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
-      "pro_primary_sku": "opt_sprint_usd",
-      "pro_pitch_en": "48h custom Wish-to-Binary sprint ($1,500) or Pro offline license ($49-$199).",
+      "pro_primary_sku": "ratchet_starter_9_usd",
+      "starter_sku": "ratchet_starter_9_usd",
+      "pro_enterprise_sku": "opt_sprint_usd",
+      "sku_ladder": [
+        "ratchet_starter_9_usd",
+        "slot_deposit_199_usd",
+        "opt_sprint_usd"
+      ],
+      "pro_pitch_en": "$9 one-time Starter (200 Pro MCP calls) or $199 24h refundable slot, scaling to $1,500 1-week custom sprint.",
       "exports": [
         "chem_arrhenius_rate",
         "chem_mm_velocity",
@@ -217,8 +271,15 @@
       "tagline_en": "Thermodynamic synthetic-lethality scorer + solid-tumor IFP/pH/O2/T-cell physical breach window.",
       "wasm_file": "bio_metab_tme_wasm.wasm",
       "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
-      "pro_primary_sku": "opt_sprint_usd",
-      "pro_pitch_en": "48h custom Wish-to-Binary sprint ($1,500) or Pro offline license ($49-$199).",
+      "pro_primary_sku": "ratchet_starter_9_usd",
+      "starter_sku": "ratchet_starter_9_usd",
+      "pro_enterprise_sku": "opt_sprint_usd",
+      "sku_ladder": [
+        "ratchet_starter_9_usd",
+        "slot_deposit_199_usd",
+        "opt_sprint_usd"
+      ],
+      "pro_pitch_en": "$9 one-time Starter (200 Pro MCP calls) or $199 24h refundable slot, scaling to $1,500 1-week custom sprint.",
       "exports": [
         "bio_tfba_cycle_feasible",
         "bio_synth_lethal_score",
@@ -243,8 +304,16 @@
       "tagline_en": "4th-order zero-drift Yoshida symplectic integrator, KCL-exact Shockley SPICE Newton & conservative FVM.",
       "wasm_file": "phys_symplectic_spice_wasm.wasm",
       "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
-      "pro_primary_sku": "gpu_audit_5d_usd",
-      "pro_pitch_en": "48h custom Wish-to-Binary sprint ($1,500) or Pro offline license ($49-$199).",
+      "pro_primary_sku": "ratchet_starter_9_usd",
+      "starter_sku": "ratchet_starter_9_usd",
+      "pro_enterprise_sku": "gpu_audit_5d_usd",
+      "sku_ladder": [
+        "ratchet_starter_9_usd",
+        "slot_deposit_199_usd",
+        "opt_sprint_usd",
+        "gpu_audit_5d_usd"
+      ],
+      "pro_pitch_en": "$9 one-time Starter (200 Pro MCP calls) or $199 24h refundable slot, scaling to $1,500 sprint & $3,500 5-day audit.",
       "exports": [
         "phys_yoshida4_osc_energy_drift",
         "phys_euler_osc_energy_drift",
@@ -269,8 +338,15 @@
       "tagline_en": "1.6 KB silicon datapath optimizer: CSD shift-add trees (-81%..93% LUTs), Wallace/Dadda depth collapse, overflow bitwidth proofs & 7nm Multi-Vt leakage gain.",
       "wasm_file": "rtl_datapath_opt_wasm.wasm",
       "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
-      "pro_primary_sku": "opt_sprint_usd",
-      "pro_pitch_en": "48h custom Wish-to-Binary sprint ($1,500) or Pro offline license ($49-$199).",
+      "pro_primary_sku": "ratchet_starter_9_usd",
+      "starter_sku": "ratchet_starter_9_usd",
+      "pro_enterprise_sku": "opt_sprint_usd",
+      "sku_ladder": [
+        "ratchet_starter_9_usd",
+        "indie_license_usd",
+        "opt_sprint_usd"
+      ],
+      "pro_pitch_en": "$9 one-time Starter (200 Pro MCP calls) or $199 Studio Perpetual, scaling to $1,500 1-week custom sprint.",
       "exports": [
         "rtl_const_mul_csd_ops",
         "rtl_const_mul_lut_saving_pct",
@@ -296,8 +372,16 @@
       "tagline_en": "3.1 KB roofline & 0 KB shader verifier: arithmetic intensity, fused-kernel speedup, LUT VRAM elimination, analytic GGX error (<0.004) & monthly cloud GPU recovery.",
       "wasm_file": "gpu_roofline_lut_wasm.wasm",
       "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
-      "pro_primary_sku": "gpu_audit_5d_usd",
-      "pro_pitch_en": "48h custom Wish-to-Binary sprint ($1,500) or Pro offline license ($49-$199).",
+      "pro_primary_sku": "ratchet_starter_9_usd",
+      "starter_sku": "ratchet_starter_9_usd",
+      "pro_enterprise_sku": "gpu_audit_5d_usd",
+      "sku_ladder": [
+        "ratchet_starter_9_usd",
+        "render_pack_usd",
+        "slot_deposit_199_usd",
+        "gpu_audit_5d_usd"
+      ],
+      "pro_pitch_en": "$9 one-time Starter / $19 Entry Pack or $199 24h slot, scaling to $1,500 sprint & $3,500 5-day GPU audit.",
       "exports": [
         "gpu_arithmetic_intensity",
         "gpu_roofline_perf_tflops",
@@ -323,8 +407,15 @@
       "tagline_en": "2.1 KB zero-wet-lab bioinformatics compute kernel: Scanpy-exact Log1p/HVG (<3e-14 err), Spatial Moran's I, Phred Q30 expected errors & >96% CSR memory cut.",
       "wasm_file": "bioinfo_zero_alloc_wasm.wasm",
       "free_limits_en": "MIT zero-upload browser/Node/CLI WASM32 open-core kernel.",
-      "pro_primary_sku": "opt_sprint_usd",
-      "pro_pitch_en": "48h custom Wish-to-Binary sprint ($1,500) or Pro offline license ($49-$199).",
+      "pro_primary_sku": "ratchet_starter_9_usd",
+      "starter_sku": "ratchet_starter_9_usd",
+      "pro_enterprise_sku": "opt_sprint_usd",
+      "sku_ladder": [
+        "ratchet_starter_9_usd",
+        "slot_deposit_199_usd",
+        "opt_sprint_usd"
+      ],
+      "pro_pitch_en": "$9 one-time Starter (200 Pro MCP calls) or $199 24h refundable slot, scaling to $1,500 1-week custom sprint.",
       "exports": [
         "sc_log1p_cpm",
         "sc_hvg_dispersion_z",
@@ -351,6 +442,13 @@
       "wasm_file": "viral_circuit_breaker.wasm",
       "free_limits_en": "MIT open runtime + jsDelivr CDN + 10 standalone zero-login web tools.",
       "pro_primary_sku": "ratchet_starter_9_usd",
+      "starter_sku": "ratchet_starter_9_usd",
+      "pro_enterprise_sku": "slot_deposit_199_usd",
+      "sku_ladder": [
+        "ratchet_starter_9_usd",
+        "ratchet_pro_monthly_usd",
+        "slot_deposit_199_usd"
+      ],
       "pro_pitch_en": "White-Label ($9 / $39) or 24h Custom Compiled Startup Logic Chip ($199 refundable SLA).",
       "exports": [
         "live_breaker_eval",

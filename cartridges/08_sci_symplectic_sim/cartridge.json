@@ -17,7 +17,14 @@
   "primary_carrier": "optics_3d",
   "optics_shape": 2,
   "sandbox": "symplectic_live_lab",
-  "sku_ids": ["opt_sprint_usd", "gpu_audit_5d_usd"],
+  "cover": "plate_symplectic_sim.svg",
+  "sku_ids": ["ratchet_starter_9_usd", "slot_deposit_199_usd", "opt_sprint_usd", "gpu_audit_5d_usd"],
+  "image_labels": {
+    "plate_symplectic_sim.svg": "辛哈密顿守恒波动流形 · ΔH/H₀ < 1e-6"
+  },
+  "image_labels_en": {
+    "plate_symplectic_sim.svg": "Symplectic Hamiltonian Wave Manifold · ΔH/H₀ < 1e-6"
+  },
   "metrics": [
     { "k": "Energy Drift ΔH/H₀", "v": "< 1e-6" },
     { "k": "Spring Damping ζ", "v": "0.72–0.85" },

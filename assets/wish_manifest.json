@@ -1,6 +1,6 @@
 {
   "schema": "WISHOS_CARTRIDGE_MANIFEST_V2",
-  "compiled_at_utc": "2026-12-29T12:19:31.307Z",
+  "compiled_at_utc": "2026-12-29T16:03:01.686Z",
   "primitives_count": 9,
   "orthogonal_recipes_count": 6,
   "total_videos": 5,
@@ -741,6 +741,7 @@
       "optics_shape": null,
       "sandbox": "traceback_and_ratchet",
       "sku_ids": [
+        "ratchet_starter_9_usd",
         "ratchet_pro_monthly_usd"
       ],
       "primary_carrier": "compute_sandbox",
@@ -757,9 +758,9 @@
           "name": "plate_ratchet_mcp.svg",
           "title": "plate ratchet mcp",
           "url": "cartridges/02_dev_ratchet_mcp/plate_ratchet_mcp.svg",
-          "bytes": 2930,
-          "labelZh": "plate ratchet mcp",
-          "labelEn": "plate ratchet mcp"
+          "bytes": 3193,
+          "labelZh": "RatchetGuard MCP · 报错栈 91.4% 无损压缩与防假测试门禁",
+          "labelEn": "RatchetGuard MCP · -91.4% Lossless Traceback & Fake-Test Gate"
         }
       ],
       "shaders": [],
@@ -820,8 +821,10 @@
       "optics_shape": null,
       "sandbox": "gpu_roi_calculator",
       "sku_ids": [
-        "gpu_audit_5d_usd",
-        "opt_sprint_usd"
+        "ratchet_starter_9_usd",
+        "slot_deposit_199_usd",
+        "opt_sprint_usd",
+        "gpu_audit_5d_usd"
       ],
       "primary_carrier": "compute_sandbox",
       "carriers": [
@@ -837,9 +840,9 @@
           "name": "plate_gpu_roofline.svg",
           "title": "plate gpu roofline",
           "url": "cartridges/03_gpu_roofline_finops/plate_gpu_roofline.svg",
-          "bytes": 1992,
-          "labelZh": "plate gpu roofline",
-          "labelEn": "plate gpu roofline"
+          "bytes": 2434,
+          "labelZh": "GPU 显存屋顶线体检 · 40–60% 云算力浪费回收",
+          "labelEn": "GPU Roofline Telemetry · 40–60% Cloud Spend Recovery"
         }
       ],
       "shaders": [],
@@ -912,9 +915,9 @@
           "name": "plate_llm_whitebox.svg",
           "title": "plate llm whitebox",
           "url": "cartridges/04_llm_whitebox_lab/plate_llm_whitebox.svg",
-          "bytes": 4588,
-          "labelZh": "plate llm whitebox",
-          "labelEn": "plate llm whitebox"
+          "bytes": 5103,
+          "labelZh": "大模型白盒 X 光探针 · 576 注意力头与汇点剖析",
+          "labelEn": "White-Box LLM X-Ray · 576 Heads & Attention Sink Profiling"
         }
       ],
       "shaders": [],
@@ -985,9 +988,9 @@
           "name": "plate_vision_pareto.svg",
           "title": "plate vision pareto",
           "url": "cartridges/05_vision_pareto_lossless/plate_vision_pareto.svg",
-          "bytes": 1781,
-          "labelZh": "plate vision pareto",
-          "labelEn": "plate vision pareto"
+          "bytes": 2277,
+          "labelZh": "OKLab 显著性感知无损帕累托前沿 · <1/255 L-inf",
+          "labelEn": "OKLab Saliency Perceptually Lossless Pareto · <1/255 L-inf"
         }
       ],
       "shaders": [],
@@ -1041,6 +1044,7 @@
       "optics_shape": null,
       "sandbox": "json_hygiene_live",
       "sku_ids": [
+        "ratchet_starter_9_usd",
         "ratchet_pro_monthly_usd"
       ],
       "primary_carrier": "compute_sandbox",
@@ -1057,9 +1061,9 @@
           "name": "plate_schema_hygiene.svg",
           "title": "plate schema hygiene",
           "url": "cartridges/06_data_schema_hygiene/plate_schema_hygiene.svg",
-          "bytes": 1815,
-          "labelZh": "plate schema hygiene",
-          "labelEn": "plate schema hygiene"
+          "bytes": 2328,
+          "labelZh": "零丢行确定性 Schema 对齐与规范化 SHA-256 清洗",
+          "labelEn": "Zero-Drop Deterministic Schema & Canonical SHA-256 Hygiene"
         }
       ],
       "shaders": [],
@@ -1126,9 +1130,9 @@
           "name": "plate_sec_guard.svg",
           "title": "plate sec guard",
           "url": "cartridges/07_sec_zero_regex_guard/plate_sec_guard.svg",
-          "bytes": 1307,
-          "labelZh": "plate sec guard",
-          "labelEn": "plate sec guard"
+          "bytes": 1826,
+          "labelZh": "零正则 O(N) 密钥防漏扫描与 PML- 加密验真",
+          "labelEn": "Zero-Regex O(N) Secret Firewall & PML- Crypto Verifier"
         }
       ],
       "shaders": [],
@@ -1184,6 +1188,8 @@
       "optics_shape": 2,
       "sandbox": "symplectic_live_lab",
       "sku_ids": [
+        "ratchet_starter_9_usd",
+        "slot_deposit_199_usd",
         "opt_sprint_usd",
         "gpu_audit_5d_usd"
       ],
@@ -1202,9 +1208,9 @@
           "name": "plate_symplectic_sim.svg",
           "title": "plate symplectic sim",
           "url": "cartridges/08_sci_symplectic_sim/plate_symplectic_sim.svg",
-          "bytes": 1529,
-          "labelZh": "plate symplectic sim",
-          "labelEn": "plate symplectic sim"
+          "bytes": 2178,
+          "labelZh": "辛哈密顿守恒波动流形 · ΔH/H₀ < 1e-6",
+          "labelEn": "Symplectic Hamiltonian Wave Manifold · ΔH/H₀ < 1e-6"
         }
       ],
       "shaders": [],

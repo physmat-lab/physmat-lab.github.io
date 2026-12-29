@@ -1,4 +1,4 @@
-import{c as f,j as e,F as b,o as S,r as o,D as m,m as E,E as v,A,l as y,v as h}from"./chunk-FlagshipLayout-cWnpucTE.js";import{C as j,B as N,M as P}from"./chunk-magic-card-CoEkZRR1.js";import{M as w}from"./chunk-marquee-C-nOuPoR.js";import{C as M}from"./chunk-clock-DVyCslz9.js";/**
+import{c as f,j as e,F as b,o as S,r as o,D as m,m as E,E as v,A,l as y,v as h}from"./chunk-FlagshipLayout-CAnk2dva.js";import{C as j,B as N,M as P}from"./chunk-magic-card-Dyi0XNvi.js";import{M as w}from"./chunk-marquee-BltY4Pks.js";import{C as M}from"./chunk-clock-xkhdDWel.js";/**
  * @license lucide-react v0.475.0 - ISC
  *
  * This source code is licensed under the ISC license.
