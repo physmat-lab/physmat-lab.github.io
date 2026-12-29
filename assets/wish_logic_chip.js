@@ -625,6 +625,7 @@
       }
     }
     if (params.get("tab")) switchTab(params.get("tab"));
+    else if (window.__LC_DEFAULT_TAB) switchTab(window.__LC_DEFAULT_TAB);
     const partnerRaw = params.get("partner");
     if (partnerRaw && partnerRaw.includes("-")) {
       const parts = partnerRaw.split("-");
@@ -728,7 +729,7 @@
     renderLiveWidget(0);
     updateQuiz();
     updateStartupCalculators();
-    renderOmniDomain(params.get("domain") || "color");
+    renderOmniDomain(params.get("domain") || window.__LC_DEFAULT_DOMAIN || "color");
 
     // Gentle real-time oscilloscope decay tick (also animates OBS mode)
     setInterval(() => {
