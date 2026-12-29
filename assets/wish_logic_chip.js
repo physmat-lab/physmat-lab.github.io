@@ -35,6 +35,212 @@
     { en: "HARD BREAKER TRIPPED · System takes full blame: walk away tonight guilt-free.", zh: "【硬熔断已切断】系统替你全权背锅：今晚直接拒绝/转身，无需内耗！" }
   ];
 
+  const SEASON_NAMES = [
+    ["Light Spring", "浅春型"], ["True Spring", "暖春型"], ["Bright Spring", "净春型"],
+    ["Light Summer", "浅夏型"], ["True Summer", "冷夏型"], ["Soft Summer", "柔夏型"],
+    ["Soft Autumn", "柔秋型"], ["True Autumn", "暖秋型"], ["Deep Autumn", "深秋型"],
+    ["Deep Winter", "深冬型"], ["True Winter", "冷冬型"], ["Bright Winter", "净冬型"]
+  ];
+  const PET_ARCHS = [
+    ["Zen Loaf", "佛系面包团"], ["3AM Zoomie Rocket", "凌晨三点跑酷火箭"], ["Velcro Shadow", "粘人小跟屁虫"],
+    ["Chaos Cuddle Gremlin", "粘人拆家双修怪"], ["Treat Accountant", "精准算账干饭王"], ["Snack Parkour Ninja", "为粮飞檐走壁侠"],
+    ["Emotional Support Foodie", "治愈系干饭贴贴精"], ["Apex Sovereign Boss", "全家唯一真老板"]
+  ];
+  const OMNI_SPECS = {
+    color: {
+      fn: "seasonal_color_12",
+      en: "12-Season Color Analysis Matrix (Beauty / Style)",
+      zh: "12 季色彩季型与对比度诊断芯（颜值穿搭域）",
+      inputs: [
+        { k: "Undertone / 冷暖底调", min: 0, max: 2, val: 2 },
+        { k: "Depth / 肤发深浅", min: 0, max: 3, val: 1 },
+        { k: "Chroma / 彩度明艳", min: 0, max: 3, val: 3 },
+        { k: "Contrast / 五官对比度", min: 0, max: 3, val: 2 },
+        { k: "Vein Hue / 血管色调", min: 0, max: 2, val: 2 },
+        { k: "Iris Tone / 瞳色深浅", min: 0, max: 3, val: 1 }
+      ],
+      eval: (v) => {
+        const p = Number(wasm.seasonal_color_12(BigInt(v[0]), BigInt(v[1]), BigInt(v[2]), BigInt(v[3]), BigInt(v[4]), BigInt(v[5])));
+        const sid = p % 16; const ct = Math.floor(p / 16) % 4; const glow = Math.floor(p / 64) % 128;
+        const s = SEASON_NAMES[sid % 12];
+        return {
+          titleEn: `${s[0]} (Season #${sid + 1}/12)`, titleZh: `${s[1]}（12季型 #${sid + 1}）`,
+          descEn: "0-upload deterministic facial contrast & chroma partition. Built for beauty/color web apps to replace heavy image APIs.",
+          descZh: "零上传纯本地完成 12 季型与对比度分区，专为色彩/颜值创业站替代高成本视觉接口。",
+          kvs: [[`${glow}/100`, "Glow Index", "显白光感分"], [["LOW", "MED", "HIGH"][ct], "Contrast", "对比度档位"], ["0.01ms", "Latency", "本地延迟"]]
+        };
+      }
+    },
+    dating: {
+      fn: "situationship_redflag",
+      en: "Situationship & Chat Red-Flag Index (Dating Domain)",
+      zh: "暧昧失衡与聊天红旗指数芯（情感关系域）",
+      inputs: [
+        { k: "Reply Delay (min) / 回复延迟(分)", min: 5, max: 1440, val: 320 },
+        { k: "Your Init % / 你主动占比%", min: 0, max: 100, val: 82 },
+        { k: "Late-Night % / 深夜才找%", min: 0, max: 100, val: 75 },
+        { k: "Flake Count / 放鸽子次数", min: 0, max: 15, val: 4 },
+        { k: "Dry Reply % / 敷衍回复%", min: 0, max: 100, val: 60 },
+        { k: "Mixed Signals / 忽冷忽热", min: 0, max: 10, val: 7 }
+      ],
+      eval: (v) => {
+        const p = Number(wasm.situationship_redflag(BigInt(v[0]), BigInt(v[1]), BigInt(v[2]), BigInt(v[3]), BigInt(v[4]), BigInt(v[5])));
+        const sc = p % 128; const vd = Math.floor(p / 128) % 4; const days = Math.floor(p / 512) % 64;
+        const labels = [["GREEN ZONE", "健康双向奔赴"], ["YELLOW FOG", "轻度暧昧迷雾"], ["ORANGE DRAIN", "单向消耗预警"], ["CRITICAL RED FLAG", "极度危险·建议断联"]];
+        return {
+          titleEn: `${labels[vd][0]} · ${sc}/100`, titleZh: `${labels[vd][1]} · ${sc}/100`,
+          descEn: "Zero-upload private chat imbalance model — keeps private texts 100% on user's device while maximizing shareable verdict cards.",
+          descZh: "聊天隐私 100% 不离本机，毫秒量化回复延迟与主动失衡，直出朋友圈/小红书爆款止损战报。",
+          kvs: [[`${sc}/100`, "Red-Flag", "红旗指数"], [`${days}d`, "No-Contact", "建议断联冷却"], ["0 Upload", "Privacy", "隐私零上传"]]
+        };
+      }
+    },
+    career: {
+      fn: "true_hourly_runway",
+      en: "Anti-Hustle True Hourly Wage & Quit Runway (Career/FIRE)",
+      zh: "反内卷真实时薪与裸辞底气芯（职场搞钱域）",
+      inputs: [
+        { k: "Net Monthly ($) / 税后月薪", min: 500, max: 20000, val: 4000 },
+        { k: "Work Hrs/Wk / 周工时", min: 20, max: 90, val: 52 },
+        { k: "Commute Hrs/Wk / 周通勤", min: 0, max: 30, val: 10 },
+        { k: "Unpaid OT Hrs / 隐性加班", min: 0, max: 30, val: 8 },
+        { k: "Savings ($) / 现金存款", min: 0, max: 300000, val: 36000 },
+        { k: "Monthly Burn ($) / 月开销", min: 300, max: 15000, val: 3000 }
+      ],
+      eval: (v) => {
+        const p = Number(wasm.true_hourly_runway(BigInt(v[0]), BigInt(v[1]), BigInt(v[2]), BigInt(v[3]), BigInt(v[4]), BigInt(v[5])));
+        const hc = p % 100000; const rw = Math.floor(p / 100000) % 256; const gr = Math.floor(p / 25600000) % 4;
+        const gLbl = [["TRAPPED", "高压牛马预警"], ["BUFFERING", "轻度喘息缓冲"], ["LEVERAGED", "具备跳槽底气"], ["SOVEREIGN", "随时体面裸辞"]];
+        return {
+          titleEn: `${gLbl[gr][0]} · $${(hc / 100).toFixed(2)}/hr`, titleZh: `${gLbl[gr][1]} · 真实时薪 $${(hc / 100).toFixed(2)}`,
+          descEn: "Deducts commute & unpaid overtime to expose true hourly reality and exact survival months for FIRE / career sites.",
+          descZh: "扣除通勤与隐性加班后一针见血揭露真实时薪与裸辞存活月数，高收藏职场/FIRE 站点必装引擎。",
+          kvs: [[`$${(hc / 100).toFixed(2)}`, "True Wage", "真实时薪"], [`${rw} mo`, "Quit Runway", "裸辞存活月"], [gLbl[gr][0], "Status", "自由评级"]]
+        };
+      }
+    },
+    pet: {
+      fn: "pet_human_age_chip",
+      en: "Pet Human-Age & Behavioral Archetype Chip (Pet/Life)",
+      zh: "宠物人类岁数与 8 大性格原型芯（宠物陪伴域）",
+      inputs: [
+        { k: "Species (0=Cat 1=Dog) / 猫狗", min: 0, max: 1, val: 1 },
+        { k: "Weight (kg) / 体重(公斤)", min: 1, max: 60, val: 8 },
+        { k: "Age (months) / 月龄", min: 2, max: 240, val: 60 },
+        { k: "Zoomies / 跑酷疯度(0-3)", min: 0, max: 3, val: 3 },
+        { k: "Clinginess / 粘人度(0-3)", min: 0, max: 3, val: 3 },
+        { k: "Food Drive / 干饭执念(0-3)", min: 0, max: 3, val: 3 }
+      ],
+      eval: (v) => {
+        const p = Number(wasm.pet_human_age_chip(BigInt(v[0]), BigInt(v[1]), BigInt(v[2]), BigInt(v[3]), BigInt(v[4]), BigInt(v[5])));
+        const hy = p % 128; const arch = Math.floor(p / 128) % 8; const rem = Math.floor(p / 1024) % 32;
+        const pa = PET_ARCHS[arch];
+        return {
+          titleEn: `${hy} Human Yrs · ${pa[0]}`, titleZh: `人类 ${hy} 岁 · ${pa[1]}`,
+          descEn: "Piecewise vet weight-curve age converter + 8 viral pet personality archetypes for pet brands & calculators.",
+          descZh: "按猫狗体型分段兽医曲线换算人类岁数与 8 大性格原型，宠物品牌与情绪周边极高转发钩子。",
+          kvs: [[`${hy} yrs`, "Human Age", "折合人类岁"], [`~${rem} yrs`, "Golden Time", "黄金陪伴余年"], [pa[0].split(" ")[0], "Archetype", "性格原型"]]
+        };
+      }
+    },
+    hook: {
+      fn: "viral_hook_ctr_oracle",
+      en: "3-Second Viral Hook & Thumbnail CTR Oracle (Creators)",
+      zh: "短视频前 3 秒 Hook 与缩略图 CTR 预言芯（创作者域）",
+      inputs: [
+        { k: "Hook Arrival (sec) / 钩子秒数", min: 1, max: 12, val: 2 },
+        { k: "Visual Contrast / 封面反差", min: 0, max: 100, val: 85 },
+        { k: "Curiosity Gap / 好奇缺口", min: 0, max: 100, val: 88 },
+        { k: "Face/Subject % / 主体占比", min: 0, max: 100, val: 70 },
+        { k: "Title Words / 标题词数", min: 1, max: 20, val: 6 }
+      ],
+      eval: (v) => {
+        const p = Number(wasm.viral_hook_ctr_oracle(BigInt(v[0]), BigInt(v[1]), BigInt(v[2]), BigInt(v[3]), BigInt(v[4])));
+        const ctr = p % 256; const ret3 = Math.floor(p / 256) % 256; const bn = Math.floor(p / 65536) % 8;
+        const bns = [["OPTIMAL", "全引脚拉满"], ["SLOW HOOK", "开头超3秒太慢"], ["WEAK GAP", "缺乏好奇缺口"], ["LOW CONTRAST", "画面反差太弱"], ["BLOATED TITLE", "标题字数过长"]];
+        return {
+          titleEn: `Est. CTR ${(ctr / 10).toFixed(1)}% · 3s Hold ${ret3}%`, titleZh: `预测点击 ${(ctr / 10).toFixed(1)}% · 3秒留存 ${ret3}%`,
+          descEn: "Replaces expensive free-tier LLM hook graders for creator SaaS tools (1of10 / Pikzels / Submagic class).",
+          descZh: "0ms 本地定位开头留存短板引脚，帮短视频/YouTube 创作者微 SaaS 省掉全部免费试算大模型成本。",
+          kvs: [[`${(ctr / 10).toFixed(1)}%`, "Pred CTR", "预测点击率"], [`${ret3}%`, "3s Hold", "3秒留存分"], [bns[bn][0], "Bottleneck", "头号短板"]]
+        };
+      }
+    },
+    chaos: {
+      fn: "stream_chaos_arbiter",
+      en: "Livestream Dynamic Anti-Spam & Pari-Mutuel Odds Arbiter",
+      zh: "直播动态防刷屏冷却溢价与赌豆赔率仲裁芯（深水直播域）",
+      inputs: [
+        { k: "Side A Pool / 红方池", min: 100, max: 50000, val: 1200 },
+        { k: "Side B Pool / 蓝方池", min: 100, max: 50000, val: 3800 },
+        { k: "Spam Rate/m / 刷屏速率", min: 0, max: 400, val: 140 },
+        { k: "Base Cost (c) / 基础价(分)", min: 10, max: 2000, val: 100 },
+        { k: "Combo Streak / 连击次数", min: 0, max: 40, val: 5 },
+        { k: "House Fee bps / 抽水基点", min: 0, max: 1500, val: 500 }
+      ],
+      eval: (v) => {
+        const p = Number(wasm.stream_chaos_arbiter(BigInt(v[0]), BigInt(v[1]), BigInt(v[2]), BigInt(v[3]), BigInt(v[4]), BigInt(v[5])));
+        const dc = p % 65536; const odds = Math.floor(p / 65536) % 2048; const tier = Math.floor(p / 134217728) % 4;
+        return {
+          titleEn: `Dynamic Trigger $${(dc / 100).toFixed(2)} · Odds ${(odds / 100).toFixed(2)}x`,
+          titleZh: `防刷屏动态价 $${(dc / 100).toFixed(2)} · 红方赔率 ${(odds / 100).toFixed(2)}x`,
+          descEn: "Zero-rounding-error Pari-Mutuel odds & surge pricing for Crowd Control / Blerp / Lumia Stream class overlays.",
+          descZh: "无浮点误差实时赌豆赔率 + 高峰刷屏自动溢价控场，直插 OBS 互动层拉高单场流水。",
+          kvs: [[`$${(dc / 100).toFixed(2)}`, "Surge Cost", "动态防刷价"], [`${(odds / 100).toFixed(2)}x`, "Side A Odds", "红方赔率"], [`T${tier}`, "Chaos Tier", "狂暴档位"]]
+        };
+      }
+    },
+    game: {
+      fn: "daily_reflex_grid_oracle",
+      en: "Daily Micro-Game Anti-Cheat Score & Signature Oracle",
+      zh: "每日微游戏反作弊计分与防伪战绩签名芯（魔性微游戏域）",
+      inputs: [
+        { k: "Reaction (ms) / 反应耗时", min: 100, max: 1500, val: 215 },
+        { k: "Win Streak / 连胜天数", min: 0, max: 120, val: 14 },
+        { k: "Hints Used / 提示次数", min: 0, max: 8, val: 0 },
+        { k: "Grid Mask / 战绩位图", min: 1, max: 4095, val: 1023 },
+        { k: "Day Seed / 每日种子", min: 1, max: 9999, val: 2026 },
+        { k: "Accuracy % / 准确率%", min: 0, max: 100, val: 98 }
+      ],
+      eval: (v) => {
+        const p = Number(wasm.daily_reflex_grid_oracle(BigInt(v[0]), BigInt(v[1]), BigInt(v[2]), BigInt(v[3]), BigInt(v[4]), BigInt(v[5])));
+        const sc = p % 16384; const pm = Math.floor(p / 16384) % 1024; const sig = Math.floor(p / 16777216) % 4096;
+        return {
+          titleEn: `Score ${sc} · Top ${(100 - pm / 10).toFixed(1)}% · #${sig.toString(16).toUpperCase().padStart(3, "0")}`,
+          titleZh: `战绩 ${sc} 分 · 全球前 ${(100 - pm / 10).toFixed(1)}% · 防伪码 #${sig.toString(16).toUpperCase().padStart(3, "0")}`,
+          descEn: "Zero-backend anti-cheat scoring & verifiable Emoji grid hash for Wordle / Bandle / Human Benchmark style web games.",
+          descZh: "零后端防刷榜计分与 12-bit 防伪签名，完美赋能 Wordle / 反应力 / 每日挑战独立站晒战绩裂变。",
+          kvs: [[String(sc), "Score", "权威得分"], [`Top ${(100 - pm / 10).toFixed(1)}%`, "Global Rank", "全球分位"], [`0x${sig.toString(16).toUpperCase()}`, "Verify Hash", "防伪签名"]]
+        };
+      }
+    },
+    gacha: {
+      fn: "blindbox_gacha_pity_ev",
+      en: "Blind-Box 1/72 Secret & Soft-Pity EV Oracle (Toys/Gacha)",
+      zh: "盲盒 1/72 隐藏款与二次元软保底欧非精算芯（潮玩抽卡域）",
+      inputs: [
+        { k: "Box Total / 端盒总数", min: 6, max: 144, val: 72 },
+        { k: "Already Drawn / 已拆盒数", min: 0, max: 71, val: 18 },
+        { k: "Secrets Left / 剩余隐藏", min: 0, max: 4, val: 1 },
+        { k: "Pity Count / 当前垫抽数", min: 0, max: 89, val: 76 },
+        { k: "Pull Cost ($) / 单抽价", min: 1, max: 50, val: 12 },
+        { k: "Luck Seed / 玄学种子", min: 1, max: 997, val: 88 }
+      ],
+      eval: (v) => {
+        const p = Number(wasm.blindbox_gacha_pity_ev(BigInt(v[0]), BigInt(v[1]), BigInt(v[2]), BigInt(v[3]), BigInt(v[4]), BigInt(v[5])));
+        const bps = p % 16384; const ev = Math.floor(p / 16384) % 16384; const lt = Math.floor(p / 268435456) % 4;
+        const lLbl = [["CURSED", "非酋预警·快停手"], ["MORTAL", "普通打工人血统"], ["LUCKY", "欧气微醺·可冲一发"], ["SSR EMPEROR", "天选欧皇·立刻端盒"]];
+        return {
+          titleEn: `${lLbl[lt][0]} · Next Hit ${(bps / 100).toFixed(2)}%`, titleZh: `${lLbl[lt][1]} · 下一发命中 ${(bps / 100).toFixed(2)}%`,
+          descEn: "Exact hypergeometric remaining-box odds + 74-90 soft-pity expected spend for blind-box trackers & gacha simulators.",
+          descZh: "精确超几何端盒剩余概率 + 74–90 软保底期望成本，专治盲盒上头与抽卡模拟器算力需求。",
+          kvs: [[`${(bps / 100).toFixed(2)}%`, "Next Hit", "下发隐藏率"], [`$${ev}`, "Expected EV", "保底期望花费"], [lLbl[lt][0], "Bloodline", "欧非鉴定"]]
+        };
+      }
+    }
+  };
+  let activeOmni = "color";
+
   let wasm = null;
   let audioCtx = null;
   let liveState = { hype: 18, state: 0, alert: 0, pins: 0, streak: 0, thr: 80 };
@@ -352,9 +558,55 @@
     return obsUrl;
   }
 
+  function renderOmniDomain(key) {
+    activeOmni = OMNI_SPECS[key] ? key : "color";
+    const spec = OMNI_SPECS[activeOmni];
+    document.querySelectorAll("#lc-omni-pills button").forEach((b) => {
+      b.classList.toggle("is-active", b.getAttribute("data-omni") === activeOmni);
+    });
+    const titleEl = document.getElementById("lc-omni-title");
+    const metaEl = document.getElementById("lc-omni-meta");
+    const wrap = document.getElementById("lc-omni-inputs");
+    if (titleEl) titleEl.innerHTML = `<span class="t-en">${spec.en}</span><span class="t-zh">${spec.zh}</span>`;
+    if (metaEl) metaEl.textContent = `WASM EXPORT: ${spec.fn}() · 0.01ms · $0 API`;
+    if (wrap) {
+      wrap.innerHTML = spec.inputs.map((inp, idx) => `
+        <div class="lc-slider-item">
+          <div class="lc-slider-top"><span>${inp.k}</span><strong class="mono" data-omni-out="${idx}">${inp.val}</strong></div>
+          <input type="range" min="${inp.min}" max="${inp.max}" value="${inp.val}" data-omni-idx="${idx}"/>
+        </div>
+      `).join("");
+      wrap.querySelectorAll("input").forEach((el) => el.addEventListener("input", evalOmni));
+    }
+    evalOmni();
+  }
+
+  function evalOmni() {
+    if (!wasm) return;
+    const spec = OMNI_SPECS[activeOmni];
+    const vals = spec.inputs.map((inp, idx) => {
+      const el = document.querySelector(`input[data-omni-idx="${idx}"]`);
+      const v = el ? Number(el.value) : inp.val;
+      const out = document.querySelector(`[data-omni-out="${idx}"]`);
+      if (out) out.textContent = String(v);
+      return v;
+    });
+    const res = spec.eval(vals);
+    const bid = document.getElementById("lc-omni-badge-id");
+    const vt = document.getElementById("lc-omni-verdict-title");
+    const vd = document.getElementById("lc-omni-verdict-desc");
+    const kvs = document.getElementById("lc-omni-kvs");
+    if (bid) bid.textContent = `SILICON DIE · ${spec.fn}() · 0ms`;
+    if (vt) vt.innerHTML = `<span class="t-en">${res.titleEn}</span><span class="t-zh">${res.titleZh}</span>`;
+    if (vd) vd.innerHTML = `<span class="t-en">${res.descEn}</span><span class="t-zh">${res.descZh}</span>`;
+    if (kvs) {
+      kvs.innerHTML = res.kvs.map((k) => `<div class="lc-kv"><div class="lc-kv-num">${k[0]}</div><div class="lc-kv-lbl"><span class="t-en">${k[1]}</span><span class="t-zh">${k[2]}</span></div></div>`).join("");
+    }
+  }
+
   function switchTab(name) {
-    document.querySelectorAll(".lc-tab").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-tab") === name));
-    document.querySelectorAll(".lc-panel").forEach((p) => p.classList.toggle("is-active", p.id === `lc-panel-${name}`));
+    document.querySelectorAll("#lc-panel-live, #lc-panel-quiz, #lc-panel-sdk, #lc-panel-omni").forEach((p) => p.classList.toggle("is-active", p.id === `lc-panel-${name}`));
+    document.querySelectorAll(".lc-tabs > .lc-tab").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-tab") === name));
   }
 
   async function boot() {
@@ -385,8 +637,11 @@
     }
 
     // Bind UI events
-    document.querySelectorAll(".lc-tab").forEach((btn) => {
+    document.querySelectorAll(".lc-tabs > .lc-tab").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    });
+    document.querySelectorAll("#lc-omni-pills button").forEach((btn) => {
+      btn.addEventListener("click", () => renderOmniDomain(btn.getAttribute("data-omni")));
     });
     document.querySelectorAll("[data-jump-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -473,6 +728,7 @@
     renderLiveWidget(0);
     updateQuiz();
     updateStartupCalculators();
+    renderOmniDomain(params.get("domain") || "color");
 
     // Gentle real-time oscilloscope decay tick (also animates OBS mode)
     setInterval(() => {

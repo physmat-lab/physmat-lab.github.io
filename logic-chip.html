@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>2.2 KB Zero-API Viral Logic Chip · OBS Stream Breaker &amp; Embeddable Quiz Engine · PhysMat Lab</title>
+  <meta name="description" content="2.2 KB zero-import WASM32 logic chip running 100% locally at 0ms. Clone a live OBS stream circuit-breaker overlay, run a viral dual-board personality match, or embed a zero-LLM-bill quiz engine into your startup site."/>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="preload" href="assets/vendor/geist-mono.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
+  <style>
+    .lc-banner { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; padding:10px 14px; border:1px solid rgba(var(--cyan-rgb),0.45); border-radius:12px; background:linear-gradient(135deg, rgba(var(--cyan-rgb),0.09), rgba(var(--gold-rgb),0.06)); margin-bottom:12px; }
+    .lc-tabs { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 14px; }
+    .lc-tab { padding:10px 16px; border-radius:10px; border:1px solid var(--hairline-hi); background:var(--surface); color:var(--ink-2); font-size:.86rem; font-weight:600; cursor:pointer; transition:all 160ms ease; display:inline-flex; align-items:center; gap:8px; }
+    .lc-tab:hover { border-color:var(--cyan); color:var(--ink-1); }
+    .lc-tab.is-active { background:linear-gradient(135deg, rgba(var(--cyan-rgb),0.18), rgba(var(--gold-rgb),0.08)); border-color:var(--cyan); color:var(--ink-1); box-shadow:0 0 18px rgba(var(--cyan-rgb),0.18); }
+    .lc-panel { display:none; }
+    .lc-panel.is-active { display:block; }
+    .lc-grid { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(320px,0.88fr); gap:18px; align-items:start; }
+    .lc-card { border:1px solid var(--hairline); border-radius:14px; padding:18px; background:var(--surface); }
+    .lc-card.is-hi { border-color:rgba(var(--cyan-rgb),0.5); background:linear-gradient(160deg, rgba(var(--cyan-rgb),0.07), var(--surface)); }
+    .lc-card.is-gold { border-color:rgba(var(--gold-rgb),0.55); background:linear-gradient(160deg, rgba(var(--gold-rgb),0.08), var(--surface)); }
+    /* Hardware OBS Oscilloscope Widget */
+    .lc-obs-frame { position:relative; border:1.5px solid rgba(var(--cyan-rgb),0.55); border-radius:16px; padding:18px; background:radial-gradient(circle at 18% 15%, rgba(var(--cyan-rgb),0.12), rgba(7,10,16,0.96) 65%); overflow:hidden; box-shadow:0 16px 40px rgba(0,0,0,0.55); }
+    .lc-obs-frame.is-tripped { border-color:#f87171; background:radial-gradient(circle at 20% 15%, rgba(248,113,113,0.22), rgba(16,6,10,0.97) 68%); box-shadow:0 0 36px rgba(248,113,113,0.32); }
+    .lc-obs-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; }
+    .lc-state-pill { font-family:var(--font-mono); font-size:.72rem; font-weight:700; padding:4px 10px; border-radius:999px; border:1px solid rgba(var(--cyan-rgb),0.5); color:var(--cyan); background:rgba(var(--cyan-rgb),0.12); letter-spacing:.04em; }
+    .lc-obs-frame.is-tripped .lc-state-pill { border-color:#f87171; color:#fecaca; background:rgba(248,113,113,0.24); }
+    .lc-scope-canvas { width:100%; height:128px; display:block; border-radius:10px; border:1px solid rgba(255,255,255,0.08); background:rgba(0,0,0,0.45); }
+    .lc-pins { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin-top:12px; }
+    .lc-pin { text-align:center; padding:6px 4px; border-radius:8px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.02); font-family:var(--font-mono); font-size:.64rem; color:var(--ink-3); transition:all 120ms; }
+    .lc-pin.is-lit { border-color:var(--cyan); color:#fff; background:rgba(var(--cyan-rgb),0.2); box-shadow:0 0 12px rgba(var(--cyan-rgb),0.35); }
+    .lc-obs-frame.is-tripped .lc-pin.is-lit { border-color:#f87171; background:rgba(248,113,113,0.28); box-shadow:0 0 14px rgba(248,113,113,0.45); }
+    .lc-verdict-bar { margin-top:12px; padding:10px 12px; border-radius:10px; background:rgba(0,0,0,0.42); border:1px solid rgba(255,255,255,0.1); font-size:.86rem; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .lc-powered-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; border:1px solid rgba(var(--gold-rgb),0.45); background:rgba(0,0,0,0.68); color:var(--gold-hi); font-family:var(--font-mono); font-size:.68rem; text-decoration:none; letter-spacing:.02em; }
+    .lc-powered-badge:hover { border-color:var(--cyan); color:#fff; }
+    .lc-trigger-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px; }
+    .lc-input-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:10px; }
+    .lc-field label { display:block; font-size:.74rem; color:var(--ink-3); font-family:var(--font-mono); margin-bottom:4px; }
+    .lc-field input, .lc-field select { width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--hairline-hi); background:rgba(0,0,0,0.35); color:var(--ink-1); font-size:.84rem; font-family:var(--font-mono); }
+    /* Quiz Sliders & SVG Circuit Poster */
+    .lc-slider-group { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .lc-slider-item { padding:8px 10px; border-radius:10px; border:1px solid var(--hairline); background:rgba(255,255,255,0.02); }
+    .lc-slider-top { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:.76rem; margin-bottom:4px; }
+    .lc-slider-item input[type=range] { width:100%; accent-color:var(--cyan); cursor:pointer; }
+    .lc-poster-box { border:1px solid rgba(var(--cyan-rgb),0.55); border-radius:16px; padding:18px; background:linear-gradient(165deg, rgba(12,18,28,0.98), rgba(6,8,14,0.99)); }
+    .lc-chip-code { font-family:var(--font-mono); font-size:.76rem; color:var(--gold-hi); letter-spacing:.06em; }
+    .lc-chip-title { font-size:1.38rem; font-weight:700; margin:6px 0; line-height:1.25; }
+    .lc-kv-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0; }
+    .lc-kv { padding:10px; border-radius:10px; border:1px solid var(--hairline); background:rgba(255,255,255,0.025); text-align:center; }
+    .lc-kv-num { font-family:var(--font-mono); font-size:1.15rem; font-weight:700; color:var(--cyan); }
+    .lc-kv-lbl { font-size:.68rem; color:var(--ink-3); margin-top:2px; }
+    .lc-synergy-box { margin-top:14px; padding:14px; border-radius:12px; border:1px dashed rgba(var(--gold-rgb),0.65); background:linear-gradient(135deg, rgba(var(--gold-rgb),0.09), rgba(var(--cyan-rgb),0.05)); }
+    .lc-code-box { width:100%; min-height:112px; padding:12px; border-radius:10px; border:1px solid var(--hairline-hi); background:#05080f; color:#a5f3fc; font-family:var(--font-mono); font-size:.76rem; line-height:1.5; resize:vertical; }
+    .lc-tiers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px; }
+    .lc-tier { display:flex; flex-direction:column; gap:10px; padding:18px; border:1px solid var(--hairline); border-radius:14px; background:var(--surface); }
+    .lc-tier.is-featured { border-color:rgba(var(--cyan-rgb),0.7); background:linear-gradient(165deg, rgba(var(--cyan-rgb),0.1), var(--surface)); }
+    .lc-tier.is-gold { border-color:rgba(var(--gold-rgb),0.65); background:linear-gradient(165deg, rgba(var(--gold-rgb),0.09), var(--surface)); }
+    .lc-fuse-btn { width:100%; padding:14px 18px; border-radius:12px; border:1.5px solid #f87171; background:linear-gradient(135deg, rgba(239,68,68,0.24), rgba(185,28,28,0.34)); color:#fff; font-weight:700; font-size:.95rem; cursor:pointer; letter-spacing:.03em; transition:transform 100ms, box-shadow 150ms; }
+    .lc-fuse-btn:hover { box-shadow:0 0 24px rgba(248,113,113,0.45); transform:translateY(-1px); }
+    .lc-fuse-btn:active { transform:scale(0.98); }
+    /* Pure Transparent OBS Mode */
+    body.is-obs-mode { background:transparent !important; }
+    body.is-obs-mode #os-nav-slot, body.is-obs-mode #os-footer-slot, body.is-obs-mode .lc-hide-obs { display:none !important; }
+    body.is-obs-mode main.page-pad { padding:12px !important; }
+    body.is-obs-mode .container { max-width:540px !important; padding:0 !important; }
+    body.is-obs-mode .lc-grid { grid-template-columns:1fr !important; }
+    @media (max-width: 960px) {
+      .lc-grid, .lc-tiers, .lc-input-row, .lc-trigger-row { grid-template-columns:1fr; }
+      .lc-pins { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+  </style>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/wish_logic_chip.js"></script>
+  <link rel="canonical" href="https://physmatlab.com/logic-chip.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="2.2 KB Zero-API Viral Logic Chip · OBS Stream Breaker &amp; Embeddable Quiz Engine · PhysMat Lab"/>
+  <meta property="og:description" content="2.2 KB zero-import WASM32 logic chip running 100% locally at 0ms. Clone a live OBS stream circuit-breaker overlay, run a viral dual-board personality match, or embed a zero-LLM-bill quiz engine into your startup site."/>
+  <meta property="og:url" content="https://physmatlab.com/logic-chip.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="2.2 KB Zero-API Viral Logic Chip · OBS Stream Breaker &amp; Embeddable Quiz Engine · PhysMat Lab"/>
+  <meta name="twitter:description" content="2.2 KB zero-import WASM32 logic chip running 100% locally at 0ms. Clone a live OBS stream circuit-breaker overlay, run a viral dual-board personality match, or embed a zero-LLM-bill quiz engine into your startup site."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"2.2 KB Zero-API Viral Logic Chip · OBS Stream Breaker & Embeddable Quiz Engine · PhysMat Lab","description":"2.2 KB zero-import WASM32 logic chip running 100% locally at 0ms. Clone a live OBS stream circuit-breaker overlay, run a viral dual-board personality match, or embed a zero-LLM-bill quiz engine into your startup site.","url":"https://physmatlab.com/logic-chip.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"eager"}]}</script>
+</head>
+<body data-page="logic-chip">
+<div id="os-nav-slot"></div>
+
+<main class="page-pad">
+  <section class="container section-tight">
+    <!-- Top Live Silicon Telemetry Banner -->
+    <div class="lc-banner lc-hide-obs">
+      <div>
+        <div class="mono" style="font-size:.74rem;color:var(--cyan)" id="lc-wasm-status">WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...</div>
+        <div style="font-size:.88rem;margin-top:4px">
+          <span class="t-en"><strong>0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:</strong> Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.</span>
+          <span class="t-zh"><strong>0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：</strong>3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary btn-sm" data-open-checkout="ratchet_starter_9_usd">
+          <span class="t-en">Unlock White-Label ($9)</span>
+          <span class="t-zh">去水印白标 ($9 / ¥49)</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="slot_deposit_199_usd">
+          <span class="t-en">Custom Startup Chip ($199)</span>
+          <span class="t-zh">24h 定制企业芯片 ($199)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Title -->
+    <div class="lc-hide-obs" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <div>
+        <h1 class="h1" style="margin:0">
+          <span class="t-en">Viral Logic Chip · 3-Second Clone Sandbox</span>
+          <span class="t-zh">病毒式逻辑芯片 · 3 秒克隆沙盒</span>
+        </h1>
+        <p class="lead" style="margin:8px 0 0;max-width:740px">
+          <span class="t-en">One 2.2 KB deterministic silicon kernel powering two high-velocity shells: live OBS stream circuit-breakers (with ROI &amp; micro-fee attribution) and Zero-API dual-board diagnostic funnels with mandatory Powered-By viral capture.</span>
+          <span class="t-zh">一颗 2.2 KB 零导入确定性逻辑芯片，同源驱动两大爆款壳子：直播间实时 OBS 熔断挂件（附 ROI 与微支付省费归因）+ 零 API 精神主板诊断与双人串联合盘（强制带活体回流徽章）。</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Mode Switcher Tabs -->
+    <div class="lc-tabs lc-hide-obs" role="tablist">
+      <button type="button" class="lc-tab is-active" data-tab="live">
+        <span>⚡</span>
+        <span class="t-en">01 · OBS Live Circuit Breaker</span>
+        <span class="t-zh">01 · 直播间 OBS 熔断挂件</span>
+      </button>
+      <button type="button" class="lc-tab" data-tab="quiz">
+        <span>🧬</span>
+        <span class="t-en">02 · Mental Circuit &amp; Dual Match</span>
+        <span class="t-zh">02 · 精神主板诊断 &amp; 双人合盘</span>
+      </button>
+      <button type="button" class="lc-tab" data-tab="sdk">
+        <span>🚀</span>
+        <span class="t-en">03 · Startup Zero-API SDK &amp; White-Label</span>
+        <span class="t-zh">03 · 创业站嵌入 SDK &amp; 白标变现</span>
+      </button>
+      <button type="button" class="lc-tab" data-tab="omni">
+        <span>🌐</span>
+        <span class="t-en">04 · 10-Domain Culture Lab</span>
+        <span class="t-zh">04 · 全球 10 域文化芯片矩阵</span>
+      </button>
+    </div>
+
+    <!-- ==================== TAB 1: OBS LIVE CIRCUIT BREAKER ==================== -->
+    <div class="lc-panel is-active" id="lc-panel-live">
+      <div class="lc-grid">
+        <!-- Live Hardware Widget (Also rendered solo in ?obs=1 mode) -->
+        <div>
+          <div class="lc-obs-frame" id="lc-obs-widget">
+            <div class="lc-obs-head">
+              <div>
+                <div class="mono" style="font-size:.68rem;color:var(--ink-3);letter-spacing:.08em">OBS BROWSER SOURCE · 0.01ms WASM</div>
+                <div style="font-size:1.08rem;font-weight:700;margin-top:2px" id="lc-obs-title">LIVE RED-FLAG &amp; HYPE BREAKER</div>
+              </div>
+              <div style="text-align:right">
+                <div class="lc-state-pill" id="lc-obs-state">IDLE · 18%</div>
+                <div class="mono" style="font-size:.66rem;color:var(--ink-3);margin-top:4px" id="lc-obs-meta">THR 80% · STREAK 0</div>
+              </div>
+            </div>
+
+            <canvas class="lc-scope-canvas" id="lc-scope-canvas" width="600" height="140"></canvas>
+
+            <div class="lc-pins" id="lc-obs-pins">
+              <div class="lc-pin" data-bit="1">P0·CHAT</div>
+              <div class="lc-pin" data-bit="2">P1·GIFT</div>
+              <div class="lc-pin" data-bit="4">P2·FLAG</div>
+              <div class="lc-pin" data-bit="8">P3·RAID</div>
+              <div class="lc-pin" data-bit="16">P4·VELO</div>
+              <div class="lc-pin" data-bit="32">P5·STRK</div>
+            </div>
+
+            <div class="lc-verdict-bar">
+              <div id="lc-obs-verdict" style="font-weight:600">
+                <span class="t-en">Signal nominal. Waiting for chat burst or gift spike...</span>
+                <span class="t-zh">主板信号平稳，等待连麦红旗或弹幕礼物脉冲...</span>
+              </div>
+              <a class="lc-powered-badge" id="lc-obs-badge" href="https://physmatlab.com/logic-chip.html?ref=obs_badge" target="_blank" rel="noopener">
+                ⚡ Powered by PhysMat Logic Chip
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Trigger Console (Hidden in OBS transparent mode) -->
+          <div class="lc-card lc-hide-obs" style="margin-top:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <div class="mono" style="font-size:.76rem;color:var(--cyan)">LIVE SIGNAL INJECTOR · CLICK TO TEST AUDIO + BREAKER</div>
+              <label style="font-size:.76rem;display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+                <input type="checkbox" id="lc-sound-toggle" checked/>
+                <span class="t-en">Relay Audio SFX</span><span class="t-zh">继电器音效</span>
+              </label>
+            </div>
+            <div class="lc-trigger-row">
+              <button type="button" class="btn btn-secondary btn-sm" data-ev="1">
+                <span class="t-en">💬 Chat Burst (+180 msg/m)</span>
+                <span class="t-zh">💬 弹幕刷屏脉冲 (+180/分)</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" data-ev="2">
+                <span class="t-en">🎁 Gift Combo ($5.00 Spike)</span>
+                <span class="t-zh">🎁 礼物连击脉冲 ($5 / ¥35)</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" data-ev="3">
+                <span class="t-en">🚩 Red-Flag / Excuse Detected!</span>
+                <span class="t-zh">🚩 恋爱脑/画饼红旗警报！</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" data-ev="4">
+                <span class="t-en">🔥 Mega Raid (10k Viewers · 0ms)</span>
+                <span class="t-zh">🔥 万人查房冲击 (0ms不卡)</span>
+              </button>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-secondary btn-sm" id="lc-obs-reset">
+                <span class="t-en">Reset Breaker</span><span class="t-zh">复位熔断器</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="lc-copy-obs-url">
+                <span class="t-en">📋 Copy Transparent OBS Source URL</span>
+                <span class="t-zh">📋 一键复制 OBS 透明源链接</span>
+              </button>
+              <a class="btn btn-secondary btn-sm" id="lc-open-obs-preview" href="logic-chip.html?obs=1" target="_blank" rel="noopener">
+                <span class="t-en">↗ Preview Pure OBS Overlay</span>
+                <span class="t-zh">↗ 预览纯净 OBS 透明挂件</span>
+              </a>
+            </div>
+            <div class="lc-input-row">
+              <div class="lc-field">
+                <label>OVERLAY TITLE / 挂件标题</label>
+                <input type="text" id="lc-title-input" value="LIVE RED-FLAG & HYPE BREAKER"/>
+              </div>
+              <div class="lc-field">
+                <label>TRIP THRESHOLD / 熔断阈值 (35-95)</label>
+                <input type="number" id="lc-thr-input" min="35" max="95" value="80"/>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Startup Pain Calculator (ROI + Micro-Payment Savings) -->
+        <div class="lc-hide-obs" style="display:flex;flex-direction:column;gap:14px">
+          <div class="lc-card is-hi">
+            <div class="mono" style="font-size:.72rem;color:var(--cyan)">FOR STREAM PLATFORMS (TikFinity / Tangia / Blerp / Streamloots / Guilds)</div>
+            <h2 class="h3" style="margin:6px 0 8px">
+              <span class="t-en">Kill Latency &amp; Micro-Payment Fee Bleed</span>
+              <span class="t-zh">直播平台 ROI 归因 &amp; 微支付双重抽税省费计算器</span>
+            </h2>
+            <p style="font-size:.82rem;color:var(--ink-2);margin:0 0 12px">
+              <span class="t-en">Traditional gateways ($0.30 + 2.9%) eat 30–50% of every $1 viewer alert. Our 2.2 KB edge chip attributes exact incremental lift and pairs with 1% edge micro-settlement (x402/Base USDC).</span>
+              <span class="t-zh">传统通道 ($0.30+2.9%) 会吞掉 $1 直播微互动 30–50% 毛利。实时调用本地 WASM 核计算您的增量收益与微结算直接省下的现金：</span>
+            </p>
+            <div class="lc-input-row">
+              <div class="lc-field">
+                <label>MONTHLY MICRO-TX / 月微互动笔数</label>
+                <input type="number" id="lc-tx-cnt" value="25000" min="100" step="500"/>
+              </div>
+              <div class="lc-field">
+                <label>AVG TRIGGER ($ USD) / 均笔金额</label>
+                <input type="number" id="lc-tx-usd" value="1.00" min="0.25" step="0.25"/>
+              </div>
+            </div>
+            <div class="lc-kv-row" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="lc-kv">
+                <div class="lc-kv-num" id="lc-fee-saved-val">$7,750/mo</div>
+                <div class="lc-kv-lbl"><span class="t-en">Gateway Fees Saved</span><span class="t-zh">微支付立省通道费</span></div>
+              </div>
+              <div class="lc-kv">
+                <div class="lc-kv-num" id="lc-roi-lift-val">$24,300</div>
+                <div class="lc-kv-lbl"><span class="t-en">Attributed Net Lift</span><span class="t-zh">可归因增量净营收</span></div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" style="width:100%" data-open-checkout="slot_deposit_199_usd">
+              <span class="t-en">Compile Custom Stream Chip in 24h ($199)</span>
+              <span class="t-zh">24 小时定制您平台专属 0ms 直播芯片 ($199)</span>
+            </button>
+          </div>
+
+          <div class="lc-card is-gold">
+            <div class="mono" style="font-size:.72rem;color:var(--gold-hi)">TROJAN HORSE PLG LOOP</div>
+            <div style="font-size:.84rem;margin-top:6px;line-height:1.55">
+              <span class="t-en"><strong>Free tier = infinite distribution:</strong> Every free streamer keeps the subtle <code>⚡ Powered by PhysMat Logic Chip</code> badge on-screen. Upgrading to White-Label ($9 / $39) peels the badge and unlocks custom rules.</span>
+              <span class="t-zh"><strong>免费版 = 终身自动拉新：</strong>所有免费主播屏幕角落自动保留极简 <code>⚡ Powered by</code> 活体回流标；升级 $9 / $39 白标版立刻去水印并解锁自定义规则。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: MENTAL CIRCUIT & DUAL MATCH ==================== -->
+    <div class="lc-panel lc-hide-obs" id="lc-panel-quiz">
+      <div class="lc-grid">
+        <!-- Left: 6-Axis Diagnostic + 3s Decision Fuse -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="lc-card">
+            <div class="mono" style="font-size:.72rem;color:var(--cyan)">4,096-STATE QUOTIENT COMPRESSOR · 0 LLM TOKENS</div>
+            <h2 class="h3" style="margin:6px 0 12px">
+              <span class="t-en">30-Second Mental Circuit Diagnostic (SBTI Hardware Edition)</span>
+              <span class="t-zh">30 秒《人生电路诊断书》（SBTI 硬核工业美学升级版）</span>
+            </h2>
+            <div class="lc-slider-group" id="lc-quiz-sliders">
+              <div class="lc-slider-item">
+                <div class="lc-slider-top"><span><span class="t-en">01 · 2AM Overthinking Load</span><span class="t-zh">01 · 凌晨两点胡思乱想负载</span></span><strong class="mono" data-out="q0">Lv.3</strong></div>
+                <input type="range" min="0" max="3" value="3" data-q="0"/>
+              </div>
+              <div class="lc-slider-item">
+                <div class="lc-slider-top"><span><span class="t-en">02 · Workplace Fake-Calm Resistance</span><span class="t-zh">02 · 工位假装情绪稳定电阻</span></span><strong class="mono" data-out="q1">Lv.2</strong></div>
+                <input type="range" min="0" max="3" value="2" data-q="1"/>
+              </div>
+              <div class="lc-slider-item">
+                <div class="lc-slider-top"><span><span class="t-en">03 · Emotional Attachment Impedance</span><span class="t-zh">03 · 恋爱脑/过度共情阻抗</span></span><strong class="mono" data-out="q2">Lv.3</strong></div>
+                <input type="range" min="0" max="3" value="3" data-q="2"/>
+              </div>
+              <div class="lc-slider-item">
+                <div class="lc-slider-top"><span><span class="t-en">04 · Dark Humor Self-Roast Voltage</span><span class="t-zh">04 · 黑色幽默自嘲发疯电压</span></span><strong class="mono" data-out="q3">Lv.2</strong></div>
+                <input type="range" min="0" max="3" value="2" data-q="3"/>
+              </div>
+              <div class="lc-slider-item">
+                <div class="lc-slider-top"><span><span class="t-en">05 · Decision Paralysis Capacitance</span><span class="t-zh">05 · 选择困难/内耗电容</span></span><strong class="mono" data-out="q4">Lv.3</strong></div>
+                <input type="range" min="0" max="3" value="3" data-q="4"/>
+              </div>
+              <div class="lc-slider-item">
+                <div class="lc-slider-top"><span><span class="t-en">06 · Anti-Hustle Rebellion Gain</span><span class="t-zh">06 · 拒绝内卷叛逆增益</span></span><strong class="mono" data-out="q5">Lv.2</strong></div>
+                <input type="range" min="0" max="3" value="2" data-q="5"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Second Physical Decision Fuse -->
+          <div class="lc-card is-gold" style="padding:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <div class="mono" style="font-size:.7rem;color:var(--gold-hi)">3-SECOND DECISION BREAKER · <span class="t-en">STOP OVERTHINKING</span><span class="t-zh">3秒物理决策熔断拉闸</span></div>
+            </div>
+            <div class="lc-input-row" style="margin-top:8px">
+              <div class="lc-field"><label>MENTAL FATIGUE / 心累度 (0-100)</label><input type="number" id="lc-fuse-f" value="78" min="0" max="100"/></div>
+              <div class="lc-field"><label>GHOSTING / 对方敷衍度 (0-100)</label><input type="number" id="lc-fuse-g" value="84" min="0" max="100"/></div>
+            </div>
+            <button type="button" class="lc-fuse-btn" id="lc-pull-fuse-btn" style="margin-top:10px;padding:10px 14px">
+              ⚡ <span class="t-en">PULL HARD BREAKER FUSE NOW</span><span class="t-zh">拉下物理熔断闸 · 让芯片替我拍板</span>
+            </button>
+            <div id="lc-fuse-output" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.1);font-size:.82rem">
+              <span class="t-en">Pull the switch above to generate your deterministic cyber-alibi card.</span>
+              <span class="t-zh">拉下上方开关，立刻生成你的赛博免责护身符判词。</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: High-Aesthetic Poster + Dual-Board Viral Synergy -->
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="lc-poster-box" id="lc-poster-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <div class="lc-chip-code" id="lc-arch-code">CHIP-0F · RARE 2.8%</div>
+              <span class="lc-powered-badge">⚡ physmatlab.com/logic-chip</span>
+            </div>
+            <div class="lc-chip-title" id="lc-arch-title">Overclocked Midnight Capacitor</div>
+            <p style="font-size:.84rem;color:var(--ink-2);margin:4px 0 10px" id="lc-arch-roast"></p>
+
+            <!-- Live SVG Circuit Schematic -->
+            <div id="lc-svg-wrap" style="border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#04070d"></div>
+
+            <div class="lc-kv-row">
+              <div class="lc-kv"><div class="lc-kv-num" id="lc-kv-rarity">2.8%</div><div class="lc-kv-lbl"><span class="t-en">Global Rarity</span><span class="t-zh">全网稀有度</span></div></div>
+              <div class="lc-kv"><div class="lc-kv-num" id="lc-kv-stab">42</div><div class="lc-kv-lbl"><span class="t-en">Stability</span><span class="t-zh">情绪稳定值</span></div></div>
+              <div class="lc-kv"><div class="lc-kv-num" id="lc-kv-faults">4/6</div><div class="lc-kv-lbl"><span class="t-en">Hot Pins</span><span class="t-zh">过载引脚</span></div></div>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+              <button type="button" class="btn btn-primary btn-sm" id="lc-download-poster">
+                <span class="t-en">📸 Export Shareable PNG Poster</span>
+                <span class="t-zh">📸 一键导出小红书/朋友圈高清图</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="lc-copy-partner-link">
+                <span class="t-en">🔗 Invite Friend for Dual Match</span>
+                <span class="t-zh">🔗 拉好友串联主板（测会不会炸电容）</span>
+              </button>
+            </div>
+
+            <!-- Dual-Board Series Match (K>1 Viral Hook) -->
+            <div class="lc-synergy-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <div class="mono" style="font-size:.72rem;color:var(--gold-hi)">DUAL-BOARD SERIES CIRCUIT MATCH (K&gt;1 LOOP)</div>
+                <button type="button" class="btn btn-secondary btn-sm" id="lc-sim-partner" style="padding:4px 10px;font-size:.72rem">
+                  <span class="t-en">🎲 Simulate Random Partner</span>
+                  <span class="t-zh">🎲 随机串联一位搭子试试</span>
+                </button>
+              </div>
+              <div id="lc-synergy-result" style="margin-top:8px;font-size:.84rem;line-height:1.5"></div>
+            </div>
+          </div>
+
+          <!-- B2B Straw directly under Viral C-End Card -->
+          <div class="lc-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div style="font-size:.82rem">
+              <strong style="color:var(--cyan)"><span class="t-en">Run a quiz, astrology, or viral consumer site?</span><span class="t-zh">你在做心理测试、占星或互动创业网站？</span></strong>
+              <div style="color:var(--ink-2);margin-top:2px">
+                <span class="t-en">Embed this exact 2.2 KB Zero-API chip in 3 lines of HTML — zero LLM costs forever.</span>
+                <span class="t-zh">3 行代码把同款 2.2 KB 零 API 芯片塞进你网站，从此省掉全部大模型账单。</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-jump-tab="sdk">
+              <span class="t-en">Get 3-Line SDK →</span><span class="t-zh">领 3 行嵌入码 →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: STARTUP ZERO-API SDK & MONETIZATION ==================== -->
+    <div class="lc-panel lc-hide-obs" id="lc-panel-sdk">
+      <div class="lc-grid">
+        <div class="lc-card is-hi">
+          <div class="mono" style="font-size:.72rem;color:var(--cyan)">LLM BILL COLLAPSE ESTIMATOR · POWERED BY WASM</div>
+          <h2 class="h3" style="margin:6px 0 8px">
+            <span class="t-en">Replace Slow, Costly LLM Prompt Branches with a 2.2 KB Chip</span>
+            <span class="t-zh">用 2.2 KB 本地逻辑芯片，彻底砍掉创业站的大模型账单</span>
+          </h2>
+          <p style="font-size:.82rem;color:var(--ink-2);margin:0 0 12px">
+            <span class="t-en">Built for ScoreApp / Interact / Outgrow funnels, astrology apps, indie roast quizzes, and TikTok Live platforms. 0.01ms execution, zero server crashes on viral spikes.</span>
+            <span class="t-zh">专为测试漏斗、占星/性格小站、AI 互动游戏与直播平台打造：0.01ms 端侧执行，病毒爆火百万并发零服务器崩溃。</span>
+          </p>
+          <div class="lc-input-row">
+            <div class="lc-field">
+              <label>MONTHLY QUIZ / TRIGGER RUNS / 月互动次数</label>
+              <input type="number" id="lc-llm-runs" value="500000" min="1000" step="10000"/>
+            </div>
+            <div class="lc-field">
+              <label>AVG TOKENS PER RUN / 单次Token消耗</label>
+              <input type="number" id="lc-llm-toks" value="2000" min="100" step="100"/>
+            </div>
+          </div>
+          <div class="lc-kv-row">
+            <div class="lc-kv"><div class="lc-kv-num" id="lc-llm-saved">$1,500/mo</div><div class="lc-kv-lbl"><span class="t-en">API Cost Eliminated</span><span class="t-zh">每月立省 API 费</span></div></div>
+            <div class="lc-kv"><div class="lc-kv-num">0.01 ms</div><div class="lc-kv-lbl"><span class="t-en">Client Latency</span><span class="t-zh">端侧响应延迟</span></div></div>
+            <div class="lc-kv"><div class="lc-kv-num">2.2 KB</div><div class="lc-kv-lbl"><span class="t-en">0-Import WASM</span><span class="t-zh">零导入硅片体积</span></div></div>
+          </div>
+        </div>
+
+        <div class="lc-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div class="mono" style="font-size:.72rem;color:var(--gold-hi)">3-LINE EMBED SNIPPET (INSTANT CLONE)</div>
+            <button type="button" class="btn btn-secondary btn-sm" id="lc-copy-embed">
+              <span class="t-en">📋 Copy Snippet</span><span class="t-zh">📋 复制嵌入代码</span>
+            </button>
+          </div>
+          <textarea class="lc-code-box" id="lc-embed-code" readonly style="margin-top:10px"></textarea>
+          <div style="font-size:.78rem;color:var(--ink-3);margin-top:8px">
+            <span class="t-en">Free embeds include the clickable <code>Powered by PhysMat Logic Chip</code> badge. Upgrade below to remove branding or commission a custom compiled logic chip.</span>
+            <span class="t-zh">免费嵌入默认保留可点击的 <code>Powered by</code> 徽章；下方升级任意商用档即可去水印白标或定制专属芯片。</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Tier Commercial Monetization Wall (Wired to Verified 4-Rail Checkout) -->
+      <div class="lc-tiers">
+        <div class="lc-tier">
+          <div class="mono" style="font-size:.72rem;color:var(--ink-3)">TIER 01 · VIRAL PLG</div>
+          <h3 class="h4" style="margin:0"><span class="t-en">Free Forever (With Badge)</span><span class="t-zh">永久免费版（带回流徽章）</span></h3>
+          <div class="mono" style="font-size:1.5rem;font-weight:700">$0</div>
+          <ul class="sku-list" style="font-size:.82rem">
+            <li><span class="t-en">Unlimited local OBS overlay &amp; quiz runs</span><span class="t-zh">无限次本地 OBS 挂件与测试运行</span></li>
+            <li><span class="t-en">0ms 2.2 KB WASM32 runtime, 0 API bills</span><span class="t-zh">0ms 零导入 WASM 运行，永不宕机</span></li>
+            <li><span class="t-en">Includes <code>Powered by PhysMat</code> badge</span><span class="t-zh">包含 <code>Powered by</code> 品牌徽章</span></li>
+          </ul>
+          <button type="button" class="btn btn-secondary" style="margin-top:auto" data-jump-tab="live">
+            <span class="t-en">Start Cloning Free</span><span class="t-zh">立即免费克隆使用</span>
+          </button>
+        </div>
+
+        <div class="lc-tier is-featured">
+          <div class="mono" style="font-size:.72rem;color:var(--cyan)">TIER 02 · WHITE-LABEL &amp; PRO SDK</div>
+          <h3 class="h4" style="margin:0"><span class="t-en">Creator &amp; Indie White-Label</span><span class="t-zh">主播 / 独立站白标商用版</span></h3>
+          <div class="mono" style="font-size:1.5rem;font-weight:700">$9 <span style="font-size:.82rem;color:var(--ink-2)">one-time</span> / $39<span style="font-size:.82rem;color:var(--ink-2)">/mo</span></div>
+          <ul class="sku-list" style="font-size:.82rem">
+            <li><span class="t-en">Remove <code>Powered by</code> badge (100% White-Label)</span><span class="t-zh">彻底去除水印徽章（100% 商业白标）</span></li>
+            <li><span class="t-en">Direct <code>.wasm</code> commercial embed license</span><span class="t-zh">直接下载无菌 <code>.wasm</code> 与商用嵌入授权</span></li>
+            <li><span class="t-en">Custom OBS alert rules + 16 archetype JSON skins</span><span class="t-zh">自定义直播熔断规则 + 16 套诊断皮肤</span></li>
+          </ul>
+          <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" style="flex:1" data-open-checkout="ratchet_starter_9_usd">
+              <span class="t-en">Starter ($9 / ¥49)</span><span class="t-zh">一次性解锁 ($9 / ¥49)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" style="flex:1" data-open-checkout="ratchet_pro_monthly_usd">
+              <span class="t-en">Pro ($39/mo)</span><span class="t-zh">商用月卡 ($39/月)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lc-tier is-gold">
+          <div class="mono" style="font-size:.72rem;color:var(--gold-hi)">TIER 03 · STARTUP &amp; PLATFORM B2B</div>
+          <h3 class="h4" style="margin:0"><span class="t-en">24h Custom Compiled Logic Chip</span><span class="t-zh">24 小时定制创业站专属逻辑芯片</span></h3>
+          <div class="mono" style="font-size:1.5rem;font-weight:700">$199 <span style="font-size:.82rem;color:var(--ink-2)">(¥999 · 100% refundable SLA)</span></div>
+          <ul class="sku-list" style="font-size:.82rem">
+            <li><span class="t-en">We compile your quiz/stream rules into &lt;8 KB 0-import WASM</span><span class="t-zh">把你的测验/直播规则编译为 &lt;8 KB 无菌芯片</span></li>
+            <li><span class="t-en">Formal exhaustiveness proof (zero dead branches)</span><span class="t-zh">穷举完备性验证，零死路径、零 API 账单</span></li>
+            <li><span class="t-en">Optional x402 / Base USDC 1% micro-payment rail wiring</span><span class="t-zh">可选对接 x402 / Base USDC 极低费微结算轨</span></li>
+          </ul>
+          <button type="button" class="btn btn-primary" style="margin-top:auto" data-open-checkout="slot_deposit_199_usd">
+            <span class="t-en">Reserve 24h Custom Chip Slot ($199)</span>
+            <span class="t-zh">锁定 24h 定制芯片名额 ($199 / ¥999)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 10-DOMAIN GLOBAL MASS-CULTURE CHIP MATRIX ==================== -->
+    <div class="lc-panel lc-hide-obs" id="lc-panel-omni">
+      <div class="lc-card is-hi" style="margin-bottom:14px">
+        <div class="mono" style="font-size:.72rem;color:var(--cyan)">1 SINGLE ZERO-IMPORT WASM32 DIE · 10 GLOBAL HIGH-ATTENTION CULTURE DOMAINS</div>
+        <h2 class="h3" style="margin:6px 0 8px">
+          <span class="t-en">Switch Any Viral Consumer Vertical — Same 0ms Silicon Core</span>
+          <span class="t-zh">一键切换全球 8 大高吸金大众文化域（同一颗零导入硅片 0ms 直算）</span>
+        </h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="lc-omni-pills">
+          <button type="button" class="lc-tab is-active" style="padding:7px 12px;font-size:.78rem" data-omni="color">🎨 <span class="t-en">12-Season Color</span><span class="t-zh">12季色彩季型</span></button>
+          <button type="button" class="lc-tab" style="padding:7px 12px;font-size:.78rem" data-omni="dating">🚩 <span class="t-en">Situationship Red-Flag</span><span class="t-zh">暧昧红旗指数</span></button>
+          <button type="button" class="lc-tab" style="padding:7px 12px;font-size:.78rem" data-omni="career">💸 <span class="t-en">True Wage &amp; Quit Runway</span><span class="t-zh">真实时薪与裸辞底气</span></button>
+          <button type="button" class="lc-tab" style="padding:7px 12px;font-size:.78rem" data-omni="pet">🐾 <span class="t-en">Pet Human-Age &amp; Soul</span><span class="t-zh">宠物人类岁数与原型</span></button>
+          <button type="button" class="lc-tab" style="padding:7px 12px;font-size:.78rem" data-omni="hook">🎬 <span class="t-en">3s Viral Hook CTR</span><span class="t-zh">短视频3秒Hook预言</span></button>
+          <button type="button" class="lc-tab" style="padding:7px 12px;font-size:.78rem" data-omni="chaos">⚡ <span class="t-en">Stream Odds &amp; Anti-Spam</span><span class="t-zh">直播防刷屏与赌豆赔率</span></button>
+          <button type="button" class="lc-tab" style="padding:7px 12px;font-size:.78rem" data-omni="game">🎮 <span class="t-en">Anti-Cheat Reflex Grid</span><span class="t-zh">每日微游戏防伪战绩</span></button>
+          <button type="button" class="lc-tab" style="padding:7px 12px;font-size:.78rem" data-omni="gacha">🎁 <span class="t-en">Blind-Box &amp; Gacha Pity</span><span class="t-zh">盲盒1/72与保底欧非</span></button>
+        </div>
+      </div>
+
+      <div class="lc-grid">
+        <div class="lc-card">
+          <div class="mono" style="font-size:.72rem;color:var(--gold-hi)" id="lc-omni-meta">DOMAIN INPUT PINS · 0ms WASM</div>
+          <h3 class="h4" style="margin:6px 0 10px" id="lc-omni-title">12-Season Color Analysis Matrix</h3>
+          <div class="lc-slider-group" id="lc-omni-inputs"></div>
+        </div>
+        <div class="lc-poster-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <div class="lc-chip-code" id="lc-omni-badge-id">WASM EXPORT · 0.01ms</div>
+            <a class="lc-powered-badge" href="https://physmatlab.com/logic-chip.html?tab=omni" target="_blank" rel="noopener">⚡ Powered by PhysMat Logic Chip</a>
+          </div>
+          <div class="lc-chip-title" id="lc-omni-verdict-title">—</div>
+          <p style="font-size:.84rem;color:var(--ink-2);margin:4px 0 10px" id="lc-omni-verdict-desc"></p>
+          <div class="lc-kv-row" id="lc-omni-kvs"></div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-sm" data-open-checkout="ratchet_starter_9_usd">
+              <span class="t-en">White-Label This Chip ($9)</span>
+              <span class="t-zh">买断此域去水印白标 ($9)</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="slot_deposit_199_usd">
+              <span class="t-en">Custom Startup Integration ($199)</span>
+              <span class="t-zh">24h 定制接入我的网站 ($199)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="os-footer-slot"></div>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/vendor/motion.min.js"></script>
+  <script defer src="assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="assets/vendor/notyf.min.js"></script>
+  <script defer src="assets/vendor/instantpage.min.js"></script>
+  <script defer src="assets/wish_tactile_os.js"></script>
+</body>
+</html>
