@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="obsidian" data-lang="zh" class="dark">
+<html lang="en" data-theme="obsidian" data-lang="en" class="dark">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -17,8 +17,10 @@
         d.setAttribute("data-theme",t);
         if(t==="obsidian"){d.classList.add("dark");}else{d.classList.remove("dark");}
         var p=new URLSearchParams(location.search).get("lang");
-        var l=(p==="en"||p==="zh")?p:(localStorage.getItem("wish_lang_vnext")||"zh");
-        if(l!=="en"&&l!=="zh")l="zh";
+        var sv=localStorage.getItem("wish_lang_vnext");
+        var nav=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();
+        var autoL=nav.indexOf("zh")===0?"zh":"en";
+        var l=(p==="en"||p==="zh")?p:((sv==="en"||sv==="zh")?sv:autoL);
         d.setAttribute("data-lang",l);
         d.lang=l==="en"?"en":"zh-CN";
       }catch(_){}
@@ -27,15 +29,15 @@
   <script defer src="assets/wish_manifest.js"></script>
   <script defer src="assets/attribution.js"></script>
   <script defer src="assets/wish_commerce_os.js"></script>
-  <script type="module" crossorigin src="./assets/flagship/agent-4_ya7e5g.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-FlagshipLayout-DLZQPCWr.js">
-  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-magic-card-Dgc4TtjF.js">
-  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-marquee-BAU-REzj.js">
-  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-number-ticker-U5vWZhyG.js">
-  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-index-CzfLUeeO.js">
-  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-BarChart-C-K5b1cG.js">
-  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-lock-CEzBp_En.js">
-  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-play-3O4BabAR.js">
+  <script type="module" crossorigin src="./assets/flagship/agent-CTr8c3Mq.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-FlagshipLayout-mGo28jIr.js">
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-magic-card-DlxKAQPq.js">
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-marquee-CcS44BEf.js">
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-number-ticker-BZCFXrsF.js">
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-index-Cni93MrL.js">
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-BarChart-DlnAX3jz.js">
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-lock-Dn6JHCe0.js">
+  <link rel="modulepreload" crossorigin href="./assets/flagship/chunk-play-Cn4NRPK7.js">
   <link rel="stylesheet" crossorigin href="./assets/flagship/FlagshipLayout-BRhBSEPG.css">
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>

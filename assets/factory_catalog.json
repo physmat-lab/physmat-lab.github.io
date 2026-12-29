@@ -39,7 +39,7 @@
       ],
       "wasm_url": "assets/wasm/exact_quant_wasm.wasm",
       "wasm_bytes": 7268,
-      "wasm_sha256": "d1bb69faa17b5a8818fde752f0f1480182be184eccd26287499b5df953a9215a",
+      "wasm_sha256": "7f672017b50245dd9c782ebbab11ee4677b41790662ee12702ce2e74b02e0a65",
       "x402_price_usd": 0.05,
       "ok": true,
       "compile_ms": 384.178899989
@@ -78,7 +78,7 @@
       ],
       "wasm_url": "assets/wasm/pixel_aces_wasm.wasm",
       "wasm_bytes": 7441,
-      "wasm_sha256": "461770b039f1a95641985b5ecdaa8a145c2b0f79a52ba7de179c75e477575593",
+      "wasm_sha256": "21c79f00a87981100d6f1aec0ca377ff73af32834a90b6267f9340a7b3acb875",
       "x402_price_usd": 0.05,
       "ok": true,
       "compile_ms": 379.832400009
@@ -223,7 +223,7 @@
       ],
       "wasm_url": "assets/wasm/evo_barrier_wasm.wasm",
       "wasm_bytes": 1678,
-      "wasm_sha256": "f22613d3687b4425a24bb62923e155b4581731e9c99b16b5e01384fec5337f14",
+      "wasm_sha256": "ffc78dea3538100dea2749d39e6e84a89b90e6b63afd27d55ffe2bc6ab0e74df",
       "x402_price_usd": 0.05,
       "ok": true,
       "compile_ms": 377.489800006
@@ -323,7 +323,7 @@
       ],
       "wasm_url": "assets/wasm/phys_symplectic_spice_wasm.wasm",
       "wasm_bytes": 2869,
-      "wasm_sha256": "545ff319d378880e4c75314c206dbf0d7d35df4d3600adaea07910bbb64ff2df",
+      "wasm_sha256": "5c990ad0087ac1938a546023eef466004d78faeece361b9d07d62ea2743aa123",
       "x402_price_usd": 0.05,
       "ok": true,
       "compile_ms": 390.049400002
@@ -470,7 +470,7 @@
       ],
       "wasm_url": "assets/wasm/viral_circuit_breaker.wasm",
       "wasm_bytes": 4635,
-      "wasm_sha256": "653d984780d1b0dab82e74efc735bee6b3245d34088d4e7b1f58051233fb812e",
+      "wasm_sha256": "2180d904c1d68261e6a34d13b2d43c490c8a6cb0139acbf01961874a7f66dda4",
       "x402_price_usd": 0.05,
       "ok": true,
       "compile_ms": 398.5
