@@ -1017,6 +1017,148 @@
     });
   }
 
+  function activeShareRefCode() {
+    try {
+      if (window.WishAttribution && typeof window.WishAttribution.get === "function") {
+        var a = window.WishAttribution.get();
+        if (a && a.ref) return String(a.ref).trim();
+      }
+      var qs = new URLSearchParams(window.location.search || "");
+      return String(qs.get("ref") || "").trim();
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function buildShareBadgeMarkdown() {
+    var m = state.metrics;
+    if (!m) return "";
+    var ref = activeShareRefCode();
+    var targetUrl = ref
+      ? ("https://api.physmatlab.com/go/calibrator?ref=" + encodeURIComponent(ref))
+      : "https://physmatlab.com/calibrator.html";
+    var badgeColor = m.score >= 90 ? "14b8a6" : (m.score >= 75 ? "eab308" : "ef4444");
+    var label = encodeURIComponent(m.score + "/100 Grade " + m.grade);
+    var imgUrl = "https://img.shields.io/badge/PBR_Energy_Audit-" + label + "-" + badgeColor + "?style=flat-square";
+    return "[![PBR Physical Audit " + m.score + "/100](" + imgUrl + ")](" + targetUrl + ")";
+  }
+
+  function exportSocialAuditCardPng() {
+    var m = state.metrics;
+    var mainCv = byId("cal-main-canvas");
+    if (!m || !state.albedoImg || !mainCv) return;
+    var W = 1200;
+    var H = 630;
+    var cv = createCanvas(W, H);
+    var ctx = cv.getContext("2d");
+
+    ctx.fillStyle = "#06080d";
+    ctx.fillRect(0, 0, W, H);
+
+    var grad = ctx.createRadialGradient(940, 120, 40, 940, 120, 620);
+    grad.addColorStop(0, m.score >= 85 ? "rgba(94,234,212,0.18)" : "rgba(239,68,68,0.18)");
+    grad.addColorStop(1, "rgba(6,8,13,0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = "rgba(229,193,133,0.34)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(20, 20, W - 40, H - 40);
+
+    ctx.fillStyle = "#e5c185";
+    ctx.font = "700 15px Consolas, ui-monospace, monospace";
+    ctx.fillText("PHYSMAT LAB · ZERO-UPLOAD IEC 61966-2-1 PBR AUDIT CARD", 48, 60);
+
+    ctx.fillStyle = "#f5f5f7";
+    ctx.font = "700 30px Segoe UI, system-ui, sans-serif";
+    ctx.fillText("Physical Energy & Metallic Conservation Proof", 48, 102);
+
+    var badgeBg = m.score >= 85 ? "rgba(94,234,212,0.14)" : (m.score >= 70 ? "rgba(234,179,8,0.15)" : "rgba(239,68,68,0.16)");
+    var badgeFg = m.score >= 85 ? "#5eead4" : (m.score >= 70 ? "#facc15" : "#fca5a5");
+    ctx.fillStyle = badgeBg;
+    ctx.fillRect(885, 42, 267, 86);
+    ctx.strokeStyle = badgeFg;
+    ctx.lineWidth = 1.8;
+    ctx.strokeRect(885, 42, 267, 86);
+
+    ctx.fillStyle = badgeFg;
+    ctx.font = "700 42px Consolas, ui-monospace, monospace";
+    ctx.fillText(String(m.score) + "/100", 904, 93);
+    ctx.font = "700 15px Consolas, ui-monospace, monospace";
+    ctx.fillText("GRADE " + m.grade + " · " + (m.score >= 85 ? "PASS" : "CHECK"), 904, 118);
+
+    // Side-by-side raw albedo vs heatmap comparison
+    var boxY = 148;
+    var boxSize = 336;
+    ctx.fillStyle = "#0d111a";
+    ctx.fillRect(48, boxY, boxSize, boxSize);
+    ctx.fillRect(410, boxY, boxSize, boxSize);
+    ctx.drawImage(state.albedoImg, 48, boxY, boxSize, boxSize);
+    ctx.drawImage(mainCv, 410, boxY, boxSize, boxSize);
+    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(48, boxY, boxSize, boxSize);
+    ctx.strokeRect(410, boxY, boxSize, boxSize);
+
+    ctx.fillStyle = "rgba(6,8,13,0.78)";
+    ctx.fillRect(58, boxY + 10, 178, 28);
+    ctx.fillRect(420, boxY + 10, 224, 28);
+    ctx.fillStyle = "#e4e4e7";
+    ctx.font = "700 13px Consolas, ui-monospace, monospace";
+    ctx.fillText("INPUT BASECOLOR", 70, boxY + 29);
+    ctx.fillStyle = "#5eead4";
+    ctx.fillText("DEFECT HEATMAP OVERLAY", 432, boxY + 29);
+
+    // Right metrics breakdown column
+    var rx = 776;
+    ctx.fillStyle = "#0c1018";
+    ctx.fillRect(rx, boxY, 376, boxSize);
+    ctx.strokeStyle = "rgba(255,255,255,0.14)";
+    ctx.strokeRect(rx, boxY, 376, boxSize);
+
+    var lines = [
+      ["OVER-BRIGHT (>240 sRGB)", m.overPct.toFixed(2) + "%", "#f87171"],
+      ["CRUSHED BLACK (<30 sRGB)", m.blackPct.toFixed(2) + "%", "#38bdf8"],
+      ["METALLIC LEAK (0.1-0.9)", m.leakPct.toFixed(2) + "%", "#c084fc"],
+      ["MEAN sRGB / LINEAR", m.meanSrgb.toFixed(1) + " / " + m.meanLin.toFixed(3), "#e5c185"],
+      ["RESOLUTION", state.sourceW + "x" + state.sourceH + " px", "#e4e4e7"],
+    ];
+    for (var i = 0; i < lines.length; i += 1) {
+      var ly = boxY + 42 + i * 58;
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 12px Consolas, ui-monospace, monospace";
+      ctx.fillText(lines[i][0], rx + 20, ly);
+      ctx.fillStyle = lines[i][2];
+      ctx.font = "700 22px Consolas, ui-monospace, monospace";
+      ctx.fillText(lines[i][1], rx + 20, ly + 26);
+    }
+
+    // Bottom zero-friction viral footer
+    ctx.strokeStyle = "rgba(229,193,133,0.24)";
+    ctx.beginPath();
+    ctx.moveTo(48, 534);
+    ctx.lineTo(1152, 534);
+    ctx.stroke();
+
+    var ref = activeShareRefCode();
+    var footerUrl = ref
+      ? ("api.physmatlab.com/go/calibrator?ref=" + ref)
+      : "physmatlab.com/calibrator.html";
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "600 16px Consolas, ui-monospace, monospace";
+    ctx.fillText("Test your UE5 / Blender / USD textures locally (0 upload): " + footerUrl, 48, 576);
+    ctx.fillStyle = "#5eead4";
+    ctx.fillText("100% LOCAL CANVAS", 974, 576);
+
+    var a = document.createElement("a");
+    a.href = cv.toDataURL("image/png");
+    a.download = "physmat_pbr_audit_" + m.score + "_" + m.grade + ".png";
+    a.click();
+    if (window.WishCommerceOS && window.WishCommerceOS.trackEvent) {
+      window.WishCommerceOS.trackEvent("calibrator_export_social_card", { score: m.score, grade: m.grade, has_ref: Boolean(ref) });
+    }
+  }
+
   function initCalibrator() {
     wireDropZone("cal-drop-albedo", "cal-file-albedo", "albedo");
     wireDropZone("cal-drop-metal", "cal-file-metal", "metallic");
@@ -1063,6 +1205,30 @@
         state.overlayAlpha = clamp(Number(alphaInp.value) / 100, 0, 1);
         if (alphaLbl) alphaLbl.textContent = Math.round(state.overlayAlpha * 100) + "%";
         renderMainViewport();
+      });
+    }
+
+    var cardBtn = byId("cal-export-card");
+    if (cardBtn) {
+      cardBtn.addEventListener("click", function () {
+        exportSocialAuditCardPng();
+        var old = cardBtn.innerHTML;
+        cardBtn.textContent = isEn() ? "Saved Card PNG ✓" : "已保存晒图卡 ✓";
+        setTimeout(function () { cardBtn.innerHTML = old; }, 1600);
+      });
+    }
+
+    var badgeBtn = byId("cal-copy-badge");
+    if (badgeBtn) {
+      badgeBtn.addEventListener("click", function () {
+        var md = buildShareBadgeMarkdown();
+        if (!md) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(md).catch(function () {});
+        }
+        var old = badgeBtn.innerHTML;
+        badgeBtn.textContent = isEn() ? "Copied Badge ✓" : "已复制徽章 ✓";
+        setTimeout(function () { badgeBtn.innerHTML = old; }, 1600);
       });
     }
 

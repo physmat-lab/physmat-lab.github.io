@@ -237,13 +237,15 @@
           <canvas id="cal-hist-canvas" width="460" height="112"></canvas>
         </div>
 
-        <!-- COPYABLE MARKDOWN AUDIT REPORT -->
+        <!-- COPYABLE MARKDOWN AUDIT REPORT + SOCIAL CURRENCY CARD & BADGE -->
         <div class="hcell" style="padding:14px">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-            <span class="mono" style="font-size:.72rem;color:var(--cyan)"><span class="t-en">PBR AUDIT REPORT (MARKDOWN · COPY FOR ARTISTS / STUDENTS)</span><span class="t-zh">PBR 体检报告 Markdown（一键发给美术师或学生）</span></span>
-            <div style="display:flex;gap:6px">
-              <button type="button" id="cal-copy-md" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy Markdown</span><span class="t-zh">复制报告</span></button>
-              <button type="button" id="cal-dl-md" class="btn btn-secondary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"/></svg><span>.md</span></button>
+            <span class="mono" style="font-size:.72rem;color:var(--cyan)"><span class="t-en">PBR AUDIT REPORT &amp; SHAREABLE PROOF CARD</span><span class="t-zh">PBR 体检报告 · 一键晒图卡与合规徽章</span></span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" id="cal-export-card" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"/></svg><span class="t-en">Share Card PNG</span><span class="t-zh">导出晒图卡 PNG</span></button>
+              <button type="button" id="cal-copy-badge" class="btn btn-secondary btn-sm" style="border-color:rgba(94,234,212,.45);color:var(--cyan)"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy Badge</span><span class="t-zh">复制徽章</span></button>
+              <button type="button" id="cal-copy-md" class="btn btn-secondary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg><span class="t-en">Copy MD</span><span class="t-zh">复制报告</span></button>
+              <button type="button" id="cal-dl-md" class="btn btn-ghost btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"/></svg><span>.md</span></button>
             </div>
           </div>
           <textarea id="cal-md-out" class="field mono" rows="7" readonly style="font-size:.72rem;line-height:1.45;resize:vertical"></textarea>
