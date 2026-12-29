@@ -122,20 +122,20 @@
 
       <article class="hcell">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="pill pill-gold">02 · LOCAL CLI &amp; GITHUB ACTIONS CI</span>
-          <span class="mono" style="font-size:.7rem;color:var(--muted)">PYPI · ZERO DEPS · MIT</span>
+          <span class="pill pill-gold">02 · CROSS-IDE AGENT SKILL · CLI · GITHUB ACTIONS CI</span>
+          <span class="mono" style="font-size:.7rem;color:var(--muted)">SKILL.MD · NPX · PYPI · MIT</span>
         </div>
-        <h2 class="h3" style="font-size:1.25rem"><span class="t-en">Install Open-Source Probes or Add PR Gate</span><span class="t-zh">本地安装开源探针或接入 GitHub PR 门禁</span></h2>
-        <pre class="os-code" style="margin:0;white-space:pre-wrap"># 1. Block AI fake tests &amp; complexity blowups (PyPI)
-pip install code-ratchet
-code-ratchet check .
+        <h2 class="h3" style="font-size:1.25rem"><span class="t-en">1-Command Cross-IDE Agent Skill (Claude Code / Cursor / Codex)</span><span class="t-zh">一行命令安装跨 IDE Agent Skill（自动注入防假测试与 MCP）</span></h2>
+        <pre class="os-code" style="margin:0;white-space:pre-wrap"># 1. Install SKILL.md + .cursor/rules + zero-login .mcp.json in 1 line
+npx github:physmat-lab/ratchet-guard-skill
 
-# 2. Audit NVIDIA GPU memory bandwidth &amp; cloud waste
-pip install gpu-roofline-probe
+# 2. Local PyPI CLI probes (MIT, zero deps)
+pip install code-ratchet gpu-roofline-probe
 
-# 3. GitHub Actions CI Guardrail (Python + Solidity + Physics)
+# 3. GitHub Actions PR Guardrail (auto-posts verification badge)
 - uses: physmat-lab/mirror-guardrail-action@v1.0.0</pre>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+          <a class="btn btn-primary btn-sm" href="https://github.com/physmat-lab/ratchet-guard-skill" target="_blank" rel="noopener noreferrer"><span>ratchet-guard-skill</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
           <a class="btn btn-secondary btn-sm" href="https://github.com/physmat-lab/mirror-guardrail-action" target="_blank" rel="noopener noreferrer"><span>mirror-guardrail-action</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
           <a class="btn btn-secondary btn-sm" href="https://github.com/physmat-lab/gpu-roofline-probe" target="_blank" rel="noopener noreferrer"><span>gpu-roofline-probe</span><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
         </div>

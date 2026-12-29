@@ -119,27 +119,27 @@ Scalar API Playground
 
 /agent-card.json (A2A)
 
-02 · LOCAL CLI & GITHUB ACTIONS CI
+02 · CROSS-IDE AGENT SKILL · CLI · GITHUB ACTIONS CI
 
-PYPI · ZERO DEPS · MIT
+SKILL.MD · NPX · PYPI · MIT
 
-Install Open-Source Probes or Add PR Gate
+1-Command Cross-IDE Agent Skill (Claude Code / Cursor / Codex)
 
-本地安装开源探针或接入 GitHub PR 门禁
+一行命令安装跨 IDE Agent Skill（自动注入防假测试与 MCP）
 
-# 1. Block AI fake tests & complexity blowups (PyPI)
+# 1. Install SKILL.md + .cursor/rules + zero-login .mcp.json in 1 line
 
-pip install code-ratchet
+npx github:physmat-lab/ratchet-guard-skill
 
-code-ratchet check .
+# 2. Local PyPI CLI probes (MIT, zero deps)
 
-# 2. Audit NVIDIA GPU memory bandwidth & cloud waste
+pip install code-ratchet gpu-roofline-probe
 
-pip install gpu-roofline-probe
-
-# 3. GitHub Actions CI Guardrail (Python + Solidity + Physics)
+# 3. GitHub Actions PR Guardrail (auto-posts verification badge)
 
 - uses: physmat-lab/mirror-guardrail-action@v1.0.0
+
+ratchet-guard-skill
 
 mirror-guardrail-action
 
