@@ -262,6 +262,122 @@
     });
   }
 
+  function runLeaseTrap(rawText) {
+    var lines = rawText.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+    var rules = [
+      { kw: "一律不予退还", err: "高危霸王条款(没收押金)", fix: "【建议改为】提前退租应按实际违约损失协商扣除，剩余押金应在退房交接后7日内退还。" },
+      { kw: "一切", err: "维修责任无限转嫁", fix: "【建议改为】房屋主体结构、自然老化及非租客过错导致的水电家电维修由出租方承担。" },
+      { kw: "随时进入", err: "侵犯租客居住隐私权", fix: "【建议改为】出租方确需入户检查的，须提前至少24小时征得承租方书面同意。" },
+      { kw: "正常使用磨损", err: "借磨损克扣押金陷阱", fix: "【建议改为】房屋及设施因正常居住产生的自然折旧与磨损，承租方不承担赔偿责任。" },
+      { kw: "单方调整租金", err: "单方强制续约涨租", fix: "【建议改为】期满续租须经双方书面协商一致，不得自动绑定续约或单方涨价。" },
+      { kw: "概不退还", err: "排除房屋质量免责权", fix: "【建议改为】若房屋存在漏水、权属瑕疵或空气质量不达标，承租方有权无责解约并全额退费。" }
+    ];
+    return lines.map(function (ln, idx) {
+      var errs = [];
+      var adv = [];
+      for (var i = 0; i < rules.length; i += 1) {
+        if (ln.indexOf(rules[i].kw) >= 0) {
+          errs.push(rules[i].err);
+          adv.push(rules[i].fix);
+        }
+      }
+      if (!errs.length && (ln.indexOf("违约金") >= 0 || ln.indexOf("押金") >= 0)) {
+        errs.push("需核对违约金上限(建议<=1个月租金)");
+        adv.push("【建议补充】单方解约违约金原则上不超过1个月月租金。");
+      }
+      return { index: idx + 1, errs: errs, fixed: adv.length ? (ln + "\n" + adv.join(" ")) : (ln + " [条款风险较低]") };
+    });
+  }
+
+  function runSkuAdLaw(rawText) {
+    var lines = rawText.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+    var pairs = [
+      ["全网最低", "超值特惠"], ["国家级", "严选标准"], ["顶级", "品质优选"], ["100%有效", "口碑实测表现良好"],
+      ["销量第一", "热销人气款"], ["绝对", "高标准"], ["永久", "持久耐用"], ["立竿见影", "体验直观"],
+      ["史无前例", "诚意福利"], ["独一无二", "特色设计"], ["彻底根治", "日常舒缓调理"], ["神药", "护理好物"],
+      ["行业最强", "性能强劲"], ["全球第一", "实力出色"], ["史上最划算", "高性价比组合"], ["最高折扣", "诚意让利"]
+    ];
+    return lines.map(function (ln, idx) {
+      var errs = [];
+      var fixed = ln;
+      for (var i = 0; i < pairs.length; i += 1) {
+        if (fixed.indexOf(pairs[i][0]) >= 0) {
+          errs.push("违禁极限词:" + pairs[i][0]);
+          fixed = fixed.replaceAll(pairs[i][0], pairs[i][1]);
+        }
+      }
+      return { index: idx + 1, errs: errs, fixed: fixed };
+    });
+  }
+
+  function runVocabDedup(rawText) {
+    var lines = rawText.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+    var seen = {};
+    return lines.map(function (ln, idx) {
+      var errs = [];
+      var norm = ln.replaceAll("——", "\t").replaceAll("：", "\t").replaceAll(" - ", "\t").replaceAll(" , ", "\t");
+      var parts = norm.split("\t").map(function (x) { return x.trim(); }).filter(Boolean);
+      var key = (parts[0] || ln).toLowerCase();
+      if (seen[key]) errs.push("重复词条(已标剔除)");
+      seen[key] = true;
+      if (ln.indexOf("——") >= 0 || ln.indexOf("：") >= 0 || ln.indexOf("  ") >= 0) errs.push("分隔符不规范(导入Anki会错列)");
+      var card = parts.length >= 2 ? (key + "\t" + parts.slice(1).join("; ").replaceAll("，", ", ")) : (key + "\t[待补释义]");
+      return { index: idx + 1, errs: errs, fixed: errs.indexOf("重复词条(已标剔除)") >= 0 ? ("[已自动去重] " + card) : card };
+    });
+  }
+
+  function runHealthScrub(rawText) {
+    var lines = rawText.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+    return lines.map(function (ln, idx) {
+      var r = redactDigitsInLine(ln);
+      var fixed = r.fixed;
+      var errs = r.errs.slice();
+      var nameIdx = fixed.indexOf("姓名：");
+      if (nameIdx >= 0) {
+        var sp = fixed.indexOf(" ", nameIdx + 3);
+        fixed = fixed.slice(0, nameIdx) + "姓名：[已脱敏-NAME]" + (sp > 0 ? fixed.slice(sp) : "");
+        errs.push("患者姓名隐私");
+      }
+      var docIdx = fixed.indexOf("主检医师：");
+      if (docIdx >= 0) {
+        var sp2 = fixed.indexOf(" ", docIdx + 5);
+        fixed = fixed.slice(0, docIdx) + "主检医师：[已脱敏-DOCTOR]" + (sp2 > 0 ? fixed.slice(sp2) : "");
+        errs.push("医师姓名隐私");
+      }
+      if (fixed.indexOf("↑") >= 0 || fixed.indexOf("偏高") >= 0) errs.push("异常偏高指标↑(已高亮)");
+      if (fixed.indexOf("↓") >= 0 || fixed.indexOf("偏低") >= 0) errs.push("异常偏低指标↓(已高亮)");
+      if (fixed.indexOf("结节") >= 0 || fixed.indexOf("阳性") >= 0) errs.push("影像/阳性重点项(建议复查)");
+      return { index: idx + 1, errs: errs, fixed: fixed };
+    });
+  }
+
+  function runJsonGuard(rawText) {
+    var lines = rawText.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+    return lines.map(function (ln, idx) {
+      var errs = [];
+      var fixed = ln;
+      if (fixed.indexOf("'") >= 0) {
+        errs.push("非法单引号(标准JSON须双引号)");
+        fixed = fixed.replaceAll("'", '"');
+      }
+      if (fixed.indexOf(",}") >= 0 || fixed.indexOf(", }") >= 0 || fixed.indexOf(",]") >= 0) {
+        errs.push("尾逗号导致解析崩溃");
+        fixed = fixed.replaceAll(",}", "}").replaceAll(", }", "}").replaceAll(",]", "]");
+      }
+      try {
+        var obj = JSON.parse(fixed);
+        if (obj && typeof obj === "object" && !Array.isArray(obj)) {
+          var sorted = {};
+          Object.keys(obj).sort().forEach(function (k) { sorted[k] = obj[k]; });
+          fixed = JSON.stringify(sorted);
+        }
+      } catch (_) {
+        errs.push("JSON结构不完整需人工检查");
+      }
+      return { index: idx + 1, errs: errs, fixed: fixed };
+    });
+  }
+
   function executeEngine(rawText) {
     var mode = engineMode();
     if (mode === "resume_ats") return runResumeAts(rawText);
@@ -269,6 +385,11 @@
     if (mode === "csv_cleaner") return runCsvCleaner(rawText);
     if (mode === "srt_fixer") return runSrtFixer(rawText);
     if (mode === "latex_check") return runLatexCheck(rawText);
+    if (mode === "lease_trap") return runLeaseTrap(rawText);
+    if (mode === "sku_ad_law") return runSkuAdLaw(rawText);
+    if (mode === "vocab_dedup") return runVocabDedup(rawText);
+    if (mode === "health_scrub") return runHealthScrub(rawText);
+    if (mode === "json_guard") return runJsonGuard(rawText);
     return runPaperLines(rawText);
   }
 
