@@ -98,10 +98,11 @@
 
       com.subscribe(paintWallet);
 
-      // Auto-resolve magic token from Creem / email redirect (?session=... or ?token=... or ?code=... or Creem ?checkout_id=&order_id=)
+      // Auto-resolve magic token from Creem / email redirect (?session=... or ?token=... or ?code=... or ?req=&order_id=&checkout_id=)
       var qs = new URLSearchParams(location.search);
       var tok = qs.get("session") || qs.get("token");
       var qCode = qs.get("code");
+      var reqId = qs.get("req") || qs.get("request_id");
       var creemOrderId = qs.get("order_id") || qs.get("checkout_id");
       if (tok) {
         document.getElementById("suc-status-val").textContent = "◌ 正在通过 Edge D1 自动解锁 Creem 付款凭证…";
@@ -117,11 +118,37 @@
         var pre2 = document.getElementById("suc-receipt-pre");
         pre2.style.display = "block";
         pre2.textContent = JSON.stringify(r2, null, 2);
-      } else if (creemOrderId) {
-        document.getElementById("suc-status-val").innerHTML =
-          "<span style='color:var(--cyan)'>✓ Creem 付款已受理</span> · 订单 <code class='mono'>" +
-          creemOrderId.replace(/[<>&"]/g, "") +
-          "</code> — 激活码与 R2 下载链正在 30 秒内发往您的付款邮箱；也可前往 <a href='portal.html' style='color:var(--cyan);text-decoration:underline'>客户交付门户</a> 用订单号+邮箱一键提取。";
+      } else if (reqId || creemOrderId) {
+        var stElInit = document.getElementById("suc-status-val");
+        stElInit.textContent = "◌ 付款已提交，正在实时轮询 Edge D1 自动提取激活码与下载链…";
+        var pollUrl = "https://api.physmatlab.com/v1/checkout/status?" +
+          (reqId ? "req=" + encodeURIComponent(reqId) : "") +
+          (creemOrderId ? (reqId ? "&" : "") + "order_id=" + encodeURIComponent(creemOrderId) : "");
+        var unlocked = false;
+        for (var attempt = 0; attempt < 8 && !unlocked; attempt += 1) {
+          try {
+            var pr = await fetch(pollUrl, { headers: { Accept: "application/json" } });
+            var pd = await pr.json().catch(function () { return null; });
+            if (pr.ok && pd && pd.status === "FULFILLED" && pd.session_token) {
+              var rPolled = await com.resolveMagicToken(pd.session_token);
+              latestReceipt = Object.assign({}, pd, rPolled);
+              var preP = document.getElementById("suc-receipt-pre");
+              preP.style.display = "block";
+              preP.textContent = JSON.stringify(latestReceipt, null, 2);
+              unlocked = true;
+              if (window.WishPhysicsOS) window.WishPhysicsOS.pushToast("付款确认完成，凭证与额度已自动激活！", "cyan");
+              break;
+            }
+          } catch (_) {}
+          if (attempt < 7) await new Promise(function (res) { setTimeout(res, 2200); });
+        }
+        if (!unlocked) {
+          var safeRef = String(creemOrderId || reqId || "").replace(/[<>&"]/g, "");
+          stElInit.innerHTML =
+            "<span style='color:var(--cyan)'>✓ 付款已受理</span> · 参考号 <code class='mono'>" +
+            safeRef +
+            "</code> — 激活码与 R2 下载链正在送达您的邮箱；也可前往 <a href='portal.html' style='color:var(--cyan);text-decoration:underline'>客户交付门户</a> 仅凭邮箱一键重发魔法登录链。";
+        }
       }
 
       var vBtn = document.getElementById("suc-verify-btn");

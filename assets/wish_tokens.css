@@ -17,8 +17,8 @@ html:root:not([data-theme="ivory"]) {
   --btn-simple: #202025;
   --ink: #F5F5F7;
   --ink-2: #B8B8C0;
-  --muted: #94949E;
-  --muted-2: #868690;
+  --muted: #A1A3AE;
+  --muted-2: #9A9CA8;
   --cta-bg: #F5F5F7;
   --cta-bg-hover: #FFFFFF;
   --cta-ink: #0B0B0C;
@@ -86,8 +86,8 @@ html:root[data-theme="ivory"] {
   --btn-simple: #E8E5DD;
   --ink: #111113;
   --ink-2: #4A4A52;
-  --muted: #6E6E78;
-  --muted-2: #7E7E88;
+  --muted: #4B4D56;
+  --muted-2: #525560;
   --cta-bg: #111113;
   --cta-bg-hover: #27272A;
   --cta-ink: #F7F6F2;

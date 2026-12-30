@@ -231,11 +231,11 @@ ENTERPRISE B2B · MUTUAL NDA
 
 Book $1,500 Asset Sprint or $3,500 GPU Fleet Audit
 
-预约 ¥10,800 物理资产冲刺 / ¥25,000 GPU 深度审计
+预约 ¥10,800 物理资产冲刺 / ¥25,200 GPU 深度审计
 
 Fixed-scope 1-week UE5/Unity shader & physical asset calibration sprint ($1,500), or 5-day production GPU roofline & conservation pipeline audit ($3,500, 100% credited to integration).
 
-1 周固定范围 UE5/Unity 物理资产与 Shader 集成冲刺（¥10,800），或 5 天生产级 GPU 屋顶线与物理仿真降本审计（¥25,000，100% 抵扣后续签约）。
+1 周固定范围 UE5/Unity 物理资产与 Shader 集成冲刺（¥10,800），或 5 天生产级 GPU 屋顶线与物理仿真降本审计（¥25,200，100% 抵扣后续签约）。
 
 $1,500 Sprint
 
@@ -243,7 +243,7 @@ $1,500 Sprint
 
 $3,500 GPU Audit
 
-¥25,000 GPU 审计
+¥25,200 GPU 审计
 
 Book Slot →
 

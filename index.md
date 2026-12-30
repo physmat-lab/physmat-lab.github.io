@@ -71,8 +71,6 @@ View Benchmarks
 
 PhysMat Studio
 
-1–3 · S
-
 WEBGL2
 
 60
@@ -110,6 +108,18 @@ FP64 Audit
 0 KB LUT · 6λ Cauchy
 
 θ 18.4° · λ 587 nm
+
+380
+
+486
+
+587
+
+656
+
+780 nm
+
+λ 587 nm
 
 Graphics & Rendering
 
@@ -267,16 +277,6 @@ Verify locally via WASM & free sample
 
 02
 
-Deterministic quote · refundable slot
+Deterministic quote · $199 refundable slot
 
 03
-
-24h verified delivery · 14-day refund
-
-LOCAL BROWSER PROOF · ZERO UPLOAD · TRANSPARENT QUOTE
-
-WASM Proof
-
-Quote
-
-WASM32 5-TRACK LOCAL VERIFIER · IMPORTS === 0

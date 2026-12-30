@@ -54,7 +54,7 @@
 
   <div class="docs-subbar">
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <span class="pill pill-cyan">OPENAPI 3.1 · 17 MCP · 14 X402</span>
+      <span class="pill pill-cyan">OPENAPI 3.1 · 17 MCP · 13 X402</span>
       <span style="font-size:.82rem;color:var(--muted)"><span class="t-en">Switch live Edge specs below</span><span class="t-zh">切换实时边缘 OpenAPI 3.1 规范</span></span>
     </div>
     <div class="seg-docs">
@@ -93,6 +93,25 @@
             theme: "deepSpace",
             darkMode: true,
             defaultHttpClient: { targetKey: "shell", clientKey: "curl" }
+          });
+        } else {
+          host.innerHTML =
+            '<div style="padding:24px;border:1px solid var(--hairline);border-radius:14px;background:var(--bg-deep)">' +
+            '<h2 style="margin:0 0 8px;font-size:1.1rem">Interactive Viewer Fallback (Direct OpenAPI 3.1 Spec)</h2>' +
+            '<p style="margin:0 0 14px;color:var(--muted);font-size:.86rem">The third-party CDN viewer is unavailable on this network. Inspect the live OpenAPI 3.1 JSON directly or fetch it via curl:</p>' +
+            '<p><a class="btn btn-primary btn-sm" href="' + url + '" target="_blank" rel="noopener">Open Raw OpenAPI 3.1 JSON →</a> ' +
+            '<a class="btn btn-secondary btn-sm" href="mcp.html">Open 17-Tool MCP Sandbox</a></p>' +
+            '<pre id="fallback-spec-pre" class="os-code" style="margin-top:14px;max-height:460px;overflow:auto">Loading live OpenAPI schema from ' + url + '…</pre></div>';
+          fetch(url).then(function (r) { return r.json(); }).then(function (spec) {
+            var pre = document.getElementById("fallback-spec-pre");
+            if (!pre) return;
+            var paths = Object.keys((spec && spec.paths) || {});
+            pre.textContent = "Title: " + (spec.info && spec.info.title || "PhysMat Lab API") +
+              " (" + (spec.info && spec.info.version || "v6.6") + ")\nEndpoints (" + paths.length + "):\n" +
+              paths.map(function (p) { return "  - " + p; }).join("\n");
+          }).catch(function () {
+            var pre = document.getElementById("fallback-spec-pre");
+            if (pre) pre.textContent = "Direct link: " + url;
           });
         }
       }

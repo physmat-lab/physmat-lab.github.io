@@ -166,9 +166,36 @@
       }
     }
 
+    function classifyReferrerHost(refStr) {
+      if (!refStr) return "";
+      try {
+        var u = new URL(refStr);
+        var h = String(u.hostname || "").toLowerCase();
+        if (!h || h === location.hostname || h.endsWith("physmatlab.com") || h === "localhost" || h === "127.0.0.1") return "";
+        if (h.indexOf("google.") >= 0) return "organic_google";
+        if (h.indexOf("bing.") >= 0) return "organic_bing";
+        if (h.indexOf("duckduckgo.") >= 0) return "organic_ddg";
+        if (h.indexOf("github.") >= 0) return "referral_github";
+        if (h.indexOf("news.ycombinator.") >= 0) return "hackernews";
+        if (h.indexOf("reddit.") >= 0) return "reddit";
+        if (h === "t.co" || h.indexOf("x.com") >= 0 || h.indexOf("twitter.") >= 0) return "x_social";
+        if (h.indexOf("youtube.") >= 0 || h.indexOf("youtu.be") >= 0) return "youtube";
+        if (h.indexOf("bilibili.") >= 0) return "bilibili";
+        if (h.indexOf("zhihu.") >= 0) return "zhihu";
+        return "ref_" + h.split(".").slice(-2).join("_").slice(0, 32);
+      } catch (_) {
+        return "";
+      }
+    }
+
+    var refSource = classifyReferrerHost(document.referrer || existing.first_referrer || "");
+    var resolvedSource = hasIncoming
+      ? (incoming.utm_source || (incoming.ref ? "ref" : (refSource || existing.utm_source || "direct")))
+      : ((existing.utm_source && existing.utm_source !== "direct") ? existing.utm_source : (refSource || "direct"));
+
     var state = {
-      utm_source: hasIncoming ? (incoming.utm_source || (incoming.ref ? "ref" : "direct")) : (existing.utm_source || "direct"),
-      utm_medium: hasIncoming ? (incoming.utm_medium || "") : (existing.utm_medium || ""),
+      utm_source: resolvedSource,
+      utm_medium: hasIncoming ? (incoming.utm_medium || (refSource ? "referral" : "")) : (existing.utm_medium || (refSource ? "referral" : "")),
       utm_campaign: hasIncoming ? (incoming.utm_campaign || "") : (existing.utm_campaign || ""),
       utm_term: hasIncoming ? (incoming.utm_term || "") : (existing.utm_term || ""),
       utm_content: hasIncoming ? (incoming.utm_content || "") : (existing.utm_content || ""),

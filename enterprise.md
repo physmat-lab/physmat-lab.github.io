@@ -79,7 +79,7 @@ $1,500
 
 4-Modality B2B
 
-$2,500+
+$3,900+
 
 Slot SLA
 
@@ -129,11 +129,11 @@ $0 LOCAL AUDIT FIRST
 
 CC-BY-NC-4.0 (Non-Commercial Evaluation)
 
-Download the 50K 4-modality calibration set directly from GitHub Releases to verify 0 violations across 6.29M pixels locally — then scope a $2,500+ commercial pipeline under Mutual NDA.
+Download the 50K 4-modality calibration set directly from GitHub Releases to verify 0 violations across 6.29M pixels locally — then scope a $3,900+ commercial pipeline under Mutual NDA.
 
 Download 50K Sample
 
-Scope $2,500+ Pipeline →
+Scope $3,900+ Pipeline →
 
 4-MODALITY OPTICAL LENS
 
@@ -187,9 +187,9 @@ units
 
 1.29
 
-1: Single Kernel / Query
+1: Single Kernel
 
-5: Multi-Module Pipeline
+5: Multi-Module
 
 Turnaround SLA (T)
 
@@ -207,7 +207,9 @@ Air-Gapped + Optional NDA (1.2×)
 
 Formula
 
-round_50($450 ×
+round_50(
+
+$450
 
 1.20
 
@@ -221,7 +223,7 @@ round_50($450 ×
 
 ) =
 
-950
+$950
 
 Slot $199 + Balance $751
 
@@ -273,10 +275,8 @@ TRACK 01 · EXACT-SYNTH EDA ECO
 
 Air-Gapped Post-Synthesis Leakage ECO & 48h Blind Netlist Sprint
 
-$1,500+
+$2,900+
 
 Pay only after local OpenSTA/OpenROAD verification passes · 369 KB air-gapped CLI
 
 7nm ASAP7 zero-reroute ECO (4.88 ms): -55.02% comb leakage / -42.37% total leakage / -22.44% total power / Hold +9.71 ps
-
-45nm Nangate45 post-route (47.57 ms): -21.58% die area / -20.96% wirelength / -8.13% IR drop / 0 DRC / KISSAT SAT UNSAT

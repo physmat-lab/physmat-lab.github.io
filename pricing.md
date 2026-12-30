@@ -65,21 +65,21 @@ Verify locally free.
 
 Buy once when it fits.
 
-Run zero-upload PBR calibration and WASM proofs locally with zero login. 4K packs start at $19, 5-engine perpetual licensing is $199 (0% royalty), and custom sprints lock at $199 — 14-day refund.
+Run zero-upload 1K PBR calibration and 24-scene proofs locally with zero login. 4K packs start at $19, Indie/Duo perpetual is $199, Studio Team (≤10 seats) is $799 (0% royalty), and custom sprints lock at $199 — 14-day refund.
 
 Try Free PBR Calibrator
 
-5-Engine Pack ($199)
+Indie/Duo Pack ($199)
 
-3-RAIL LIVE · 0% CUT
+NO-ARB 3-RAIL · 0% ROYALTY
 
-5-Engine Pack
+Indie / Duo (≤2)
 
 $199
 
-Instant ZIP
+Studio Team (≤10)
 
-139 MB R2
+$799
 
 Guarantee
 
@@ -109,9 +109,9 @@ All-Rail Guarantee · Verifiable Receipt
 
 01 / PRICING LADDER
 
-FREE AUDIT → PERPETUAL → B2B
+FREE AUDIT → INDIE → TEAM → ENTERPRISE
 
-Free Audit · Local
+Free Audit · Non-Commercial
 
 NO LOGIN
 
@@ -119,93 +119,99 @@ Local Zero-Upload Audit
 
 $0
 
-free forever · local
+audit only · local
 
-Client-side compute & public samples at zero server cost — verify quality before upgrading to commercial tiers.
+Zero-upload browser audit; commercial 4K ORM/MaskMap exports, batch MCP, and multi-seat rights belong to paid tiers.
 
-Local WebGL2+WASM32 Optical Studio (1K preview, 0 cloud GPU)
+Browser 1K non-commercial preview (clean 4K 5-ch ORM/MaskMap in paid tier)
 
-50K 4-modality sample (CC-BY-NC-4.0 research/audit only, non-commercial)
+24-scene 96-frame sample free without login (full 50K CC-BY-NC-4.0 set unlocked free via research/work email)
 
-QED Shield public preview (GREEN/AMBER/RED; exact stream via x402)
+17 MCP guardrails limited to single-file local sandbox (batch 20-log / 25-file / private CI in Pro)
 
-17 zero-login MCP guardrails & MIT 1KB WASM kernels
+QED GREEN/AMBER/RED coarse preview (exact live feeds metered via x402)
+
+Unlock 50K Parquet via research/work email
+
+Unlock
 
 Launch Free 1K Studio
 
-50K ↗
+24 Scenes ↗
 
 QED
 
 17 MCP
 
-4K Entry Pack
-
-ONE-TIME
-
-True 4K Entry Pack
-
-$19
-
-one-time · 20 clean 4K
-
-Zero-upload browser extraction: 20 watermark-free 4096×4096 5-channel PBR+SSS sets with Unreal ORM, Unity MaskMap, and Blender 4.x import script.
-
-20 watermark-free 4096×4096 5-channel PBR+SSS maps
-
-Auto-packed Unreal ORM + Unity MaskMap
-
-Turnkey Blender 4.x material setup script
-
-Instant auto-unlock on return + 14-day refund
-
-Unlock 4K ($19)
-
-Recommended · ≤5 Seats
+Indie / Duo · ≤2 Seats
 
 139 MB
 
-5-Engine Perpetual Pack
+Indie / Duo 5-Engine Pack
 
 $199
 
 perpetual · 0% royalty
 
-Instant 139 MB R2 signed ZIP covering 5 engines (UE5.9 HLSL + 10 native .uassets, Unity URP/HDRP, Blender OSL + 4.x add-on, Vulkan, WebGL2), 12 presets & 18 4K plates.
+Perpetual license for solo & duo studios (≤2 commercial core seats · 0% royalty): instant 139 MB R2 signed ZIP covering 5 engines (UE5.9 HLSL + 10 native .uassets, Unity URP/HDRP, Blender OSL + 4.x add-on, Vulkan, WebGL2), 12 presets & 18 4K plates.
 
-5-engine 0 KB LUT source + 10 native UE5.9 .uassets
+≤2 core commercial seats perpetual · 0% royalty
+
+5-engine 0 KB LUT source + 10 native UE5.9 .uassets (139 MB)
 
 Verified 55.9 FPS @ 4K · 0.00 ms SSSS pass in UE5.9
 
-≤5 seats perpetual commercial rights + certificate & invoice
-
-14-day all-rail refund guarantee
+Verifiable certificate, tax invoice & 14-day all-rail refund
 
 Buy Now · $199
 
-UE5.9 .uasset · Unity · Blender · Vulkan
+Or try $19 20-Export 4K Pack →
 
-Enterprise B2B
+Recommended · ≤10 Seats
+
+CI + 48H SLA
+
+Studio Team 10-Seat Pack
+
+$799
+
+perpetual · ≤10 seats
+
+Commercial production anchor for game, VFX & digital human teams (≤10 commercial seats · $79.9/seat): full 5-engine source & 10 native .uassets, CI build-node rights, 48h priority patch channel & corporate invoice.
+
+≤10 commercial seats perpetual · 0% royalty ($79.9/seat)
+
+Full 5-engine source & 10 native UE5.9 .uassets + CI build node
+
+48h priority patch SLA & official corporate invoice
+
+Base USDC instant / Afdian CNY / Pro-Forma + 14-day refund
+
+Pro-Forma Invoice · $799
+
+Or instant Base USDC (799 USDC) checkout →
+
+Enterprise · Unlimited
 
 MUTUAL NDA
 
-4-Modality Custom Pipeline
+Enterprise Unlimited & Data
 
-$2,500+
+$2,900+
 
-custom B2B scope
+unlimited + 1-wk sprint
 
-4-Modality Pixel-Registered Sensor Data (RGB + 8–14 μm LWIR + Spectral + Polarization; 6.29M px, 0 energy/polarization violations) scaled to custom B2B pipelines.
+Studio-wide unlimited seats + 1-week engine integration sprint, or $3,900+ 4-modality physical sensor synthetic data pipelines under Mutual NDA.
 
-Audit 50K GitHub Release Parquet sample free first (CC-BY-NC-4.0)
+>10 studio-wide unlimited commercial seats · 0% royalty
 
-100% FP64 finiteness & 0 energy/polarization violations
+Includes 1-week fixed-scope UE5 / Unity / CUDA integration sprint
 
-Custom rigs, depth/normal/flow ground truth & LWIR
+Optional $3,900+ 4-modality sensor data pipeline (6.29M px 0 violations)
 
-Corporate invoice, Mutual NDA & 24h engineering SLA
+Corporate tax invoice, Mutual NDA & 24h principal SLA
 
-Book B2B Pro-Forma
+Book Enterprise & NDA
 
 Or $1,500 1-Week Sprint →
 
@@ -265,18 +271,12 @@ units
 
 1.29
 
-1: Single Kernel / Query
+1: Single Kernel
 
-5: Multi-Module Pipeline
+5: Multi-Module
 
 Turnaround SLA (T)
 
 24h Express · 1.0×
 
 72h Standard · 0.8×
-
-Verification Gate (V)
-
-Bit-Exact / Tolerance Suite (1.0×)
-
-Formal Equivalence Proof (1.35×)
