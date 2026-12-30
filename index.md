@@ -59,31 +59,57 @@ Repro & API Docs
 
 Get Pack $199
 
-PhysMat 4D Optics & Silicon
+Closed-Form Physics.
 
-Drop 64 MB SSSS. 55.9 FPS at 4K.
+Closed-form equations replacing 64 MB optical LUTs for 4K real-time rendering, 7nm multi-Vt silicon closure, and zero-violation Physical AI.
 
-Abyssal Jade Cathedral · 109 FPS Path Tracing Master
+Get Pack $199
 
-2.4
+View Benchmarks
 
-mm
+0 KB LUT · Live WebGL2 →
 
-Live 4D Solver
+PhysMat Studio
 
-4K Master
+1–3 · S
 
-1.2
+WEBGL2
 
-2.4
+60
 
-4.8
+FPS
 
-Try Free PBR Calibrator
+01
 
-4K Pack $19
+Optical Bench
 
-Built by Mo Fan · From $19 · 0% royalty · 14-day no-questions refund
+Dichroic Optical Bench
+
+6λ Cauchy · 4-Modality Coaxial
+
+02
+
+7nm Wafer
+
+7nm Silicon Wafer
+
+Multi-Vt Leakage Closure
+
+03
+
+4D SSS
+
+4D Subsurface Master
+
+Zero-LUT Analytic SSS
+
+FP64 Audit
+
+6.29M px · 0
+
+0 KB LUT · 6λ Cauchy
+
+θ 18.4° · λ 587 nm
 
 Graphics & Rendering
 
@@ -103,11 +129,13 @@ Verify Benchmarks First
 
 OpenROAD · ProfileGPU · Local
 
-01 ·
+01
 
-NATIVE 4K60 MEASURED MASTERS
+NATIVE 4K60 MASTERS
 
 See the measured masters.
+
+Native 4K60, zero LUTs.
 
 Launch film ›
 
@@ -121,9 +149,9 @@ Benchmarks ›
 
 Zero lookup tables. Zero post-pass blur.
 
-02 ·
+02
 
-INTERACTIVE BENCH INSTRUMENTS
+LIVE BENCH INSTRUMENTS
 
 Closed-form math.
 
@@ -157,7 +185,7 @@ ExactSynth ships as a 369 KB air-gapped binary:
 
 OpenROAD -21.58% 45nm area (0 DRC), OpenSTA -55.02% 7nm leak in 4.88 ms, Kepler UNSAT in 0.59s
 
-03 ·
+03
 
 PAPERS & THIRD-PARTY SIGNOFF
 
@@ -203,17 +231,23 @@ Copy BibTeX ›
 
 4K Path Trace
 
+01
+
 109 FPS
 
 0 KB LUT VRAM, zero post-pass blur
 
 7nm Multi-Vt
 
+02
+
 -55.02%
 
 4.88 ms single-core, 0 timing violations
 
 veraPDF 1.30
+
+03
 
 446 → 0
 
@@ -246,37 +280,3 @@ WASM Proof
 Quote
 
 WASM32 5-TRACK LOCAL VERIFIER · IMPORTS === 0
-
-UE5.9 measurements captured on RTX 4090 Laptop 16 GB at native 3840×2160 over 122 steady frames via ProfileGPU: PhysMat 0 KB 4D Analytic SSS achieves 55.9 FPS (0.00 ms SSSS pass, 0.90 ms basepass) vs Official SSSS at 53.2 FPS (+64 MB RT, 1.73 ms pass).
-
-ExactSynth metrics certified by independent third-party tools: 45nm Nangate45 OpenROAD post-route die area -21.58% (0 DRC, real SPEF+VCD); 7nm ASAP7 OpenSTA combinational leakage -55.02% in 4.88 ms; Kepler-Formal KISSAT SAT UNSAT in 0.59 s.
-
-2027 ADA Title II PDF/UA-1 benchmarks independently verified by veraPDF 1.30.4 (IRS Form W-9: 446 to 0 errors in 21.0 s); 4-modality Physical AI dataset audited across 6.29M pixels in FP64 with 0 conservation violations.
-
-Products
-
-4D Analytic SSS
-
-ExactSynth EDA
-
-Pricing
-
-QED Live Shield
-
-Physical AI Data
-
-PBR Calibrator
-
-3D Optics Studio
-
-Research
-
-Benchmarks
-
-2027 ADA Audit
-
-UE5 Compare
-
-Whitepaper
-
-Journal

@@ -59,37 +59,35 @@ Repro & API Docs
 
 Get Pack $199
 
-RESEARCH & ENGINEERING JOURNAL · FIRST PRINCIPLES
+Engineering Notes · Open Technical Archive
 
-Engineering Journal & Silicon Reports
+First-principles dispatches
 
-Reproducible deep dives across 4D optics, conservation-exact Physical AI data, air-gapped silicon EDA, and deterministic WASM32 systems.
+backed by hardware telemetry.
 
-Browse Engineering Reports
+Every technical dispatch is permanently free to read online with a paired clean .md mirror — covering 0 KB 4D optics, 4-modality conservation, 7nm air-gapped EDA, and deterministic WASM32.
+
+Browse Reports
 
 1-Page Whitepaper
 
-ENGINEERING JOURNAL · FIRST PRINCIPLES
+OPEN ARCHIVE
 
-OPEN .MD
+Reports
 
-Published Reports
+8 / 6 Tracks
 
-8 Reports · 6 Tracks
+Access
 
-UE5.9 Optics Proof
+100% Free
 
-55.9 FPS · 0.00 ms SSSS
+Mirror
 
-Conservation Audit
+.md Paired
 
-6.29M px · 0 Violations
+01 / RESEARCH ARCHIVE
 
-Agent-Ready Mirror
-
-Paired Clean .md
-
-Optics · Physical AI · Silicon EDA · Compliance · WASM32 · Quant
+OPTICS · PHYSICAL AI · EDA · WASM32
 
 RESEARCH ARCHIVE
 
@@ -280,3 +278,5 @@ Merkle Root
 physmatlab.com
 
 Read
+
+UE5.9 measurements captured on RTX 4090 Laptop 16 GB at native 3840×2160 over 122 steady frames via ProfileGPU: PhysMat 0 KB 4D Analytic SSS achieves 55.9 FPS (0.00 ms SSSS pass, 0.90 ms basepass) vs Official SSSS at 53.2 FPS (+64 MB RT, 1.73 ms pass).

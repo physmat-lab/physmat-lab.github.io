@@ -59,45 +59,37 @@ Repro & API Docs
 
 Get Pack $199
 
-TRY LOCALLY FREE · TRANSPARENT PRICING · 14-DAY REFUND
+Licensing & Pricing · Perpetual Seats & Clear Scope
 
-Verify Locally Free. Buy Only When It Fits.
+Verify locally free.
 
-Run zero-upload PBR calibration and WASM proofs locally with zero login. Entry 4K packs start at $19, 5-engine perpetual license is $199 (0% royalty), and custom sprints use a $199 refundable slot deposit — all backed by a 14-day refund.
+Buy once when it fits.
+
+Run zero-upload PBR calibration and WASM proofs locally with zero login. 4K packs start at $19, 5-engine perpetual licensing is $199 (0% royalty), and custom sprints lock at $199 — 14-day refund.
 
 Try Free PBR Calibrator
 
-4K Entry Pack ($19)
+5-Engine Pack ($199)
+
+3-RAIL LIVE · 0% CUT
+
+5-Engine Pack
+
+$199
+
+Instant ZIP
+
+139 MB R2
+
+Guarantee
+
+14-Day Refund
 
 USD · Creem
 
 CNY · Afdian
 
 USDC · Base
-
-PHYSMAT COMMERCE LEDGER · 9 LIVE SKUS
-
-3-RAIL LIVE
-
-01 · Slot
-
-$199 Slot · 100% Credited
-
-02 · SLA
-
-24h SLA · 14-Day Refund
-
-03 · Rails
-
-0% Broker Cut · 3-Rail 0s
-
-04 · Proof
-
-12 Zero-Import WASM · Try First
-
-Creem USD · Afdian CNY · Base USDC
-
-Run Quote Formula ↓
 
 CREEM USD
 
@@ -114,6 +106,10 @@ Base L2 On-Chain · 0% Broker Cut
 14-DAY REFUND
 
 All-Rail Guarantee · Verifiable Receipt
+
+01 / PRICING LADDER
+
+FREE AUDIT → PERPETUAL → B2B
 
 Free Audit · Local
 
@@ -212,6 +208,10 @@ Corporate invoice, Mutual NDA & 24h engineering SLA
 Book B2B Pro-Forma
 
 Or $1,500 1-Week Sprint →
+
+02 / 24H PRIORITY SLOT & QUOTE
+
+$199
 
 PRIORITY 24H SLOT · 100% CREDITED
 

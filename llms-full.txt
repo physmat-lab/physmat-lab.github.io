@@ -139,31 +139,57 @@ Repro & API Docs
 
 Get Pack $199
 
-PhysMat 4D Optics & Silicon
+Closed-Form Physics.
 
-Drop 64 MB SSSS. 55.9 FPS at 4K.
+Closed-form equations replacing 64 MB optical LUTs for 4K real-time rendering, 7nm multi-Vt silicon closure, and zero-violation Physical AI.
 
-Abyssal Jade Cathedral · 109 FPS Path Tracing Master
+Get Pack $199
 
-2.4
+View Benchmarks
 
-mm
+0 KB LUT · Live WebGL2 →
 
-Live 4D Solver
+PhysMat Studio
 
-4K Master
+1–3 · S
 
-1.2
+WEBGL2
 
-2.4
+60
 
-4.8
+FPS
 
-Try Free PBR Calibrator
+01
 
-4K Pack $19
+Optical Bench
 
-Built by Mo Fan · From $19 · 0% royalty · 14-day no-questions refund
+Dichroic Optical Bench
+
+6λ Cauchy · 4-Modality Coaxial
+
+02
+
+7nm Wafer
+
+7nm Silicon Wafer
+
+Multi-Vt Leakage Closure
+
+03
+
+4D SSS
+
+4D Subsurface Master
+
+Zero-LUT Analytic SSS
+
+FP64 Audit
+
+6.29M px · 0
+
+0 KB LUT · 6λ Cauchy
+
+θ 18.4° · λ 587 nm
 
 Graphics & Rendering
 
@@ -183,11 +209,13 @@ Verify Benchmarks First
 
 OpenROAD · ProfileGPU · Local
 
-01 ·
+01
 
-NATIVE 4K60 MEASURED MASTERS
+NATIVE 4K60 MASTERS
 
 See the measured masters.
+
+Native 4K60, zero LUTs.
 
 Launch film ›
 
@@ -201,9 +229,9 @@ Benchmarks ›
 
 Zero lookup tables. Zero post-pass blur.
 
-02 ·
+02
 
-INTERACTIVE BENCH INSTRUMENTS
+LIVE BENCH INSTRUMENTS
 
 Closed-form math.
 
@@ -237,7 +265,7 @@ ExactSynth ships as a 369 KB air-gapped binary:
 
 OpenROAD -21.58% 45nm area (0 DRC), OpenSTA -55.02% 7nm leak in 4.88 ms, Kepler UNSAT in 0.59s
 
-03 ·
+03
 
 PAPERS & THIRD-PARTY SIGNOFF
 
@@ -283,17 +311,23 @@ Copy BibTeX ›
 
 4K Path Trace
 
+01
+
 109 FPS
 
 0 KB LUT VRAM, zero post-pass blur
 
 7nm Multi-Vt
 
+02
+
 -55.02%
 
 4.88 ms single-core, 0 timing violations
 
 veraPDF 1.30
+
+03
 
 446 → 0
 
@@ -326,40 +360,6 @@ WASM Proof
 Quote
 
 WASM32 5-TRACK LOCAL VERIFIER · IMPORTS === 0
-
-UE5.9 measurements captured on RTX 4090 Laptop 16 GB at native 3840×2160 over 122 steady frames via ProfileGPU: PhysMat 0 KB 4D Analytic SSS achieves 55.9 FPS (0.00 ms SSSS pass, 0.90 ms basepass) vs Official SSSS at 53.2 FPS (+64 MB RT, 1.73 ms pass).
-
-ExactSynth metrics certified by independent third-party tools: 45nm Nangate45 OpenROAD post-route die area -21.58% (0 DRC, real SPEF+VCD); 7nm ASAP7 OpenSTA combinational leakage -55.02% in 4.88 ms; Kepler-Formal KISSAT SAT UNSAT in 0.59 s.
-
-2027 ADA Title II PDF/UA-1 benchmarks independently verified by veraPDF 1.30.4 (IRS Form W-9: 446 to 0 errors in 21.0 s); 4-modality Physical AI dataset audited across 6.29M pixels in FP64 with 0 conservation violations.
-
-Products
-
-4D Analytic SSS
-
-ExactSynth EDA
-
-Pricing
-
-QED Live Shield
-
-Physical AI Data
-
-PBR Calibrator
-
-3D Optics Studio
-
-Research
-
-Benchmarks
-
-2027 ADA Audit
-
-UE5 Compare
-
-Whitepaper
-
-Journal
 # Live Bitcoin-Anchored Equity & Fault-Tolerance Curve (V24) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/live-curve.html
 > Summary: Unfalsifiable real-money V24 TWRR equity & drawdown curve anchored to Bitcoin mainnet blocks with SHA-256 hash chaining. Independently verify every anchor point directly in your browser using WebCrypto.
@@ -579,41 +579,31 @@ Repro & API Docs
 
 Get Pack $199
 
-SILICON BENCHMARKS · RTX 4090 SM_89
+Empirical Benchmarks · Measured Telemetry Only
 
-Silicon-Verified Rendering & Physical AI
+Every frame time and error,
 
-Every number below is measured on an RTX 4090 Laptop 16GB or audited pixel-by-pixel at FP64 precision across 6.29M pixels — downloadable and reproducible locally.
+reproducible and audited.
+
+Every number below is measured on an RTX 4090 Laptop 16GB or audited pixel-by-pixel at FP64 precision across 6.29M pixels — UE5.9 4K frame times, 9.39× PBRT-v4 parity, and 7nm Multi-Vt ECO.
 
 Download 50K Dataset
 
 Reproduce Locally
 
-SILICON PROFILE GPU · RTX 4090 SM_89
-
-VERIFIED
+RTX 4090 SM_89
 
 UE5.9 4K
 
-55.9 FPS / 0.00 ms SSSS
+55.9 FPS
 
-PBRT-v4
+vs PBRT-v4
 
-9.39× Equal-RMSE
+9.39×
 
-RTX 4090 Fusion
+Violations
 
-3.15× / -94.9 MiB
-
-7nm ASAP7 ECO
-
--55.0% Leak / UNSAT
-
-FP64 Audit
-
-6.29M px / 0 Viol
-
-3840×2160 · 122 Steady Frames · Zero Post-Pass LUT
+0 / 6.29M px
 
 Equal-RMSE Speedup
 
@@ -642,6 +632,10 @@ Zero-Browser Kernel
 KB
 
 WASM32 · 128 MB RAM
+
+01 / SILICON CAPTURE & 7NM ECO
+
+RTX 4090 · ASAP7 7NM
 
 01 ·
 
@@ -697,6 +691,10 @@ Loading Interactive 7nm Silicon Thermal Die Instrument…
 
 Kepler SAT · UNSAT
 
+02 / INTERACTIVE PROFILES
+
+UE5.9 · PBRT-V4 · CYCLES
+
 02 ·
 
 INTERACTIVE PROFILES
@@ -728,6 +726,10 @@ Equal-RMSE Path Tracing Speedup
 1 KB WASM32 vs Headless Chrome
 
 128 MB · < 6 ms
+
+03 / MEASURED TABLES
+
+6.29M PX FP64 AUDIT
 
 03 ·
 
@@ -798,8 +800,6 @@ UE5.9 Built-in Subsurface Profile (SSSS)
 1.73 ms
 
 53.2 FPS
-
-Screen-Space Halo Bleed
 # Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics & WASM32 vs Playwright · PhysMat Lab
 > Canonical URL: https://physmatlab.com/compare.html
 > Summary: Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) & Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WASM32 vs Headless Playwright.
@@ -1665,37 +1665,35 @@ Repro & API Docs
 
 Get Pack $199
 
-RESEARCH & ENGINEERING JOURNAL · FIRST PRINCIPLES
+Engineering Notes · Open Technical Archive
 
-Engineering Journal & Silicon Reports
+First-principles dispatches
 
-Reproducible deep dives across 4D optics, conservation-exact Physical AI data, air-gapped silicon EDA, and deterministic WASM32 systems.
+backed by hardware telemetry.
 
-Browse Engineering Reports
+Every technical dispatch is permanently free to read online with a paired clean .md mirror — covering 0 KB 4D optics, 4-modality conservation, 7nm air-gapped EDA, and deterministic WASM32.
+
+Browse Reports
 
 1-Page Whitepaper
 
-ENGINEERING JOURNAL · FIRST PRINCIPLES
+OPEN ARCHIVE
 
-OPEN .MD
+Reports
 
-Published Reports
+8 / 6 Tracks
 
-8 Reports · 6 Tracks
+Access
 
-UE5.9 Optics Proof
+100% Free
 
-55.9 FPS · 0.00 ms SSSS
+Mirror
 
-Conservation Audit
+.md Paired
 
-6.29M px · 0 Violations
+01 / RESEARCH ARCHIVE
 
-Agent-Ready Mirror
-
-Paired Clean .md
-
-Optics · Physical AI · Silicon EDA · Compliance · WASM32 · Quant
+OPTICS · PHYSICAL AI · EDA · WASM32
 
 RESEARCH ARCHIVE
 
@@ -1886,6 +1884,8 @@ Merkle Root
 physmatlab.com
 
 Read
+
+UE5.9 measurements captured on RTX 4090 Laptop 16 GB at native 3840×2160 over 122 steady frames via ProfileGPU: PhysMat 0 KB 4D Analytic SSS achieves 55.9 FPS (0.00 ms SSSS pass, 0.90 ms basepass) vs Official SSSS at 53.2 FPS (+64 MB RT, 1.73 ms pass).
 # Eliminating UE5.9's +64 MB SSSS Pass with 0 KB LUT 4D Analytic SSS · PhysMat Lab
 > Canonical URL: https://physmatlab.com/blog_ue5_0kb_sss.html
 > Summary: Reproducible RTX 4090 4K ProfileGPU teardown showing how 0 KB LUT closed-form 4D Analytic SSS removes Unreal Engine 5.9's +64 MB SSSS render target and 1.73 ms pass while hitting 55.9 FPS @ 4K, 9.39x PBRT-v4, and 1.46x Blender Cycles.
@@ -8565,45 +8565,37 @@ Repro & API Docs
 
 Get Pack $199
 
-TRY LOCALLY FREE · TRANSPARENT PRICING · 14-DAY REFUND
+Licensing & Pricing · Perpetual Seats & Clear Scope
 
-Verify Locally Free. Buy Only When It Fits.
+Verify locally free.
 
-Run zero-upload PBR calibration and WASM proofs locally with zero login. Entry 4K packs start at $19, 5-engine perpetual license is $199 (0% royalty), and custom sprints use a $199 refundable slot deposit — all backed by a 14-day refund.
+Buy once when it fits.
+
+Run zero-upload PBR calibration and WASM proofs locally with zero login. 4K packs start at $19, 5-engine perpetual licensing is $199 (0% royalty), and custom sprints lock at $199 — 14-day refund.
 
 Try Free PBR Calibrator
 
-4K Entry Pack ($19)
+5-Engine Pack ($199)
+
+3-RAIL LIVE · 0% CUT
+
+5-Engine Pack
+
+$199
+
+Instant ZIP
+
+139 MB R2
+
+Guarantee
+
+14-Day Refund
 
 USD · Creem
 
 CNY · Afdian
 
 USDC · Base
-
-PHYSMAT COMMERCE LEDGER · 9 LIVE SKUS
-
-3-RAIL LIVE
-
-01 · Slot
-
-$199 Slot · 100% Credited
-
-02 · SLA
-
-24h SLA · 14-Day Refund
-
-03 · Rails
-
-0% Broker Cut · 3-Rail 0s
-
-04 · Proof
-
-12 Zero-Import WASM · Try First
-
-Creem USD · Afdian CNY · Base USDC
-
-Run Quote Formula ↓
 
 CREEM USD
 
@@ -8620,6 +8612,10 @@ Base L2 On-Chain · 0% Broker Cut
 14-DAY REFUND
 
 All-Rail Guarantee · Verifiable Receipt
+
+01 / PRICING LADDER
+
+FREE AUDIT → PERPETUAL → B2B
 
 Free Audit · Local
 
@@ -8718,6 +8714,10 @@ Corporate invoice, Mutual NDA & 24h engineering SLA
 Book B2B Pro-Forma
 
 Or $1,500 1-Week Sprint →
+
+02 / 24H PRIORITY SLOT & QUOTE
+
+$199
 
 PRIORITY 24H SLOT · 100% CREDITED
 
@@ -8847,43 +8847,31 @@ Repro & API Docs
 
 Get Pack $199
 
-B2B PHYSICAL AI · MUTUAL NDA · AIR-GAPPED
+Enterprise & Custom Pipelines · Mutual NDA & Air-Gapped
 
-Physical AI Data & Engine Licensing
+Deterministic PRs & physical data,
 
-For embodied AI, world models, silicon EDA & rendering teams: verify the 50K sample locally, buy $199 seats, or sign Mutual NDA.
+built under Mutual NDA.
 
-Buy $199 (≤5 Seats)
+For embodied AI, world models, silicon EDA & rendering teams: verify the 50K sample locally, run a 48h blind netlist sprint, or sign air-gapped on-prem pipelines.
 
-50K Sample
+Request Mutual NDA
 
-Mutual NDA ↓
+Download 50K Sample
 
-ENTERPRISE SLA · 4-MODALITY & ON-PREM
+MUTUAL NDA · AIR-GAPPED
 
-MUTUAL NDA
+Integration Sprint
 
-4-Modality Pixel-Registered RGB + LWIR + Spectral + Polarization
+$1,500
 
-01 · PoC
+4-Modality B2B
 
-72h Hybrid PoC · $2,500+
+$2,500+
 
-02 · Audit
+Slot SLA
 
-6.29M px · 0 Conservation Violations
-
-03 · NDA
-
-24h Mutual NDA & Tax Invoice
-
-04 · On-Prem
-
-Air-Gapped Docker / Binary
-
-0% Broker Cut · PO# Supported
-
-30-Min Eval Slots ↓
+24 Hours
 
 Conservation Audit
 
@@ -8913,6 +8901,10 @@ NDA + PO#
 
 Tax Invoice · 24h SLA
 
+01 / 4-MODALITY GROUND TRUTH
+
+FP64 · 6.29M PX
+
 01 ·
 
 4-MODALITY GROUND TRUTH INSTRUMENT
@@ -8936,6 +8928,10 @@ Scope $2,500+ Pipeline →
 Visible RGB · 8–14 μm LWIR · 31-Band Spectral · Stokes Polarization
 
 FP64 · 6.29M px
+
+02 / DELIVERY TRACKS
+
+0% BROKER CUT · PO#
 
 DETERMINISTIC PRICING · 24H DELIVERY
 
@@ -9068,6 +9064,10 @@ Air-Gapped Post-Synthesis Leakage ECO & 48h Blind Netlist Sprint
 $1,500+
 
 Pay only after local OpenSTA/OpenROAD verification passes · 369 KB air-gapped CLI
+
+7nm ASAP7 zero-reroute ECO (4.88 ms): -55.02% comb leakage / -42.37% total leakage / -22.44% total power / Hold +9.71 ps
+
+45nm Nangate45 post-route (47.57 ms): -21.58% die area / -20.96% wirelength / -8.13% IR drop / 0 DRC / KISSAT SAT UNSAT
 # Executive Technical Whitepaper (1-Page PDF) — 4D Analytic SSS, 4-Modality Data & x402 MCP · PhysMat Lab
 > Canonical URL: https://physmatlab.com/whitepaper.html
 > Summary: Printable 1-page verifiable engineering whitepaper for CTOs & Technical Directors: 0 KB LUT 4D Analytic SSS (55.9 FPS @ 4K), 6.29M px 4-Modality Physical AI sensor data (0 physical conservation violations across RGB + thermal + spectral + polarization), and 17-Tool Zero-Login MCP + 11-Route Base USDC x402 Mesh.

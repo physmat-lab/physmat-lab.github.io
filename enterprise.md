@@ -59,43 +59,31 @@ Repro & API Docs
 
 Get Pack $199
 
-B2B PHYSICAL AI · MUTUAL NDA · AIR-GAPPED
+Enterprise & Custom Pipelines · Mutual NDA & Air-Gapped
 
-Physical AI Data & Engine Licensing
+Deterministic PRs & physical data,
 
-For embodied AI, world models, silicon EDA & rendering teams: verify the 50K sample locally, buy $199 seats, or sign Mutual NDA.
+built under Mutual NDA.
 
-Buy $199 (≤5 Seats)
+For embodied AI, world models, silicon EDA & rendering teams: verify the 50K sample locally, run a 48h blind netlist sprint, or sign air-gapped on-prem pipelines.
 
-50K Sample
+Request Mutual NDA
 
-Mutual NDA ↓
+Download 50K Sample
 
-ENTERPRISE SLA · 4-MODALITY & ON-PREM
+MUTUAL NDA · AIR-GAPPED
 
-MUTUAL NDA
+Integration Sprint
 
-4-Modality Pixel-Registered RGB + LWIR + Spectral + Polarization
+$1,500
 
-01 · PoC
+4-Modality B2B
 
-72h Hybrid PoC · $2,500+
+$2,500+
 
-02 · Audit
+Slot SLA
 
-6.29M px · 0 Conservation Violations
-
-03 · NDA
-
-24h Mutual NDA & Tax Invoice
-
-04 · On-Prem
-
-Air-Gapped Docker / Binary
-
-0% Broker Cut · PO# Supported
-
-30-Min Eval Slots ↓
+24 Hours
 
 Conservation Audit
 
@@ -125,6 +113,10 @@ NDA + PO#
 
 Tax Invoice · 24h SLA
 
+01 / 4-MODALITY GROUND TRUTH
+
+FP64 · 6.29M PX
+
 01 ·
 
 4-MODALITY GROUND TRUTH INSTRUMENT
@@ -148,6 +140,10 @@ Scope $2,500+ Pipeline →
 Visible RGB · 8–14 μm LWIR · 31-Band Spectral · Stokes Polarization
 
 FP64 · 6.29M px
+
+02 / DELIVERY TRACKS
+
+0% BROKER CUT · PO#
 
 DETERMINISTIC PRICING · 24H DELIVERY
 
@@ -280,3 +276,7 @@ Air-Gapped Post-Synthesis Leakage ECO & 48h Blind Netlist Sprint
 $1,500+
 
 Pay only after local OpenSTA/OpenROAD verification passes · 369 KB air-gapped CLI
+
+7nm ASAP7 zero-reroute ECO (4.88 ms): -55.02% comb leakage / -42.37% total leakage / -22.44% total power / Hold +9.71 ps
+
+45nm Nangate45 post-route (47.57 ms): -21.58% die area / -20.96% wirelength / -8.13% IR drop / 0 DRC / KISSAT SAT UNSAT

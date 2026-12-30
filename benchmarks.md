@@ -59,41 +59,31 @@ Repro & API Docs
 
 Get Pack $199
 
-SILICON BENCHMARKS · RTX 4090 SM_89
+Empirical Benchmarks · Measured Telemetry Only
 
-Silicon-Verified Rendering & Physical AI
+Every frame time and error,
 
-Every number below is measured on an RTX 4090 Laptop 16GB or audited pixel-by-pixel at FP64 precision across 6.29M pixels — downloadable and reproducible locally.
+reproducible and audited.
+
+Every number below is measured on an RTX 4090 Laptop 16GB or audited pixel-by-pixel at FP64 precision across 6.29M pixels — UE5.9 4K frame times, 9.39× PBRT-v4 parity, and 7nm Multi-Vt ECO.
 
 Download 50K Dataset
 
 Reproduce Locally
 
-SILICON PROFILE GPU · RTX 4090 SM_89
-
-VERIFIED
+RTX 4090 SM_89
 
 UE5.9 4K
 
-55.9 FPS / 0.00 ms SSSS
+55.9 FPS
 
-PBRT-v4
+vs PBRT-v4
 
-9.39× Equal-RMSE
+9.39×
 
-RTX 4090 Fusion
+Violations
 
-3.15× / -94.9 MiB
-
-7nm ASAP7 ECO
-
--55.0% Leak / UNSAT
-
-FP64 Audit
-
-6.29M px / 0 Viol
-
-3840×2160 · 122 Steady Frames · Zero Post-Pass LUT
+0 / 6.29M px
 
 Equal-RMSE Speedup
 
@@ -122,6 +112,10 @@ Zero-Browser Kernel
 KB
 
 WASM32 · 128 MB RAM
+
+01 / SILICON CAPTURE & 7NM ECO
+
+RTX 4090 · ASAP7 7NM
 
 01 ·
 
@@ -177,6 +171,10 @@ Loading Interactive 7nm Silicon Thermal Die Instrument…
 
 Kepler SAT · UNSAT
 
+02 / INTERACTIVE PROFILES
+
+UE5.9 · PBRT-V4 · CYCLES
+
 02 ·
 
 INTERACTIVE PROFILES
@@ -208,6 +206,10 @@ Equal-RMSE Path Tracing Speedup
 1 KB WASM32 vs Headless Chrome
 
 128 MB · < 6 ms
+
+03 / MEASURED TABLES
+
+6.29M PX FP64 AUDIT
 
 03 ·
 
@@ -278,5 +280,3 @@ UE5.9 Built-in Subsurface Profile (SSSS)
 1.73 ms
 
 53.2 FPS
-
-Screen-Space Halo Bleed
