@@ -59,15 +59,19 @@ Repro & API Docs
 
 Get Pack $199
 
-Closed-Form Physics.
+Zero-LUT closed-form physics.
 
-Closed-form equations replacing 64 MB optical LUTs for 4K real-time rendering, 7nm multi-Vt silicon closure, and zero-violation Physical AI.
+Built for WebGL2, UE5, and 7nm silicon.
+
+Zero-LUT closed-form optics for 4K rendering, 7nm ECO closure, and Physical AI.
 
 Get Pack $199
 
 View Benchmarks
 
-0 KB LUT · Live WebGL2 →
+0 KB LUT · WebGL2
+
+Live
 
 PhysMat Studio
 
@@ -129,23 +133,19 @@ n=
 
 nm
 
-UNREAL 5.9 (.uasset)
+UNREAL 5.9
 
-UNITY URP/HDRP
+UNITY HDRP
 
-BLENDER 4.x OSL
+BLENDER 4.x
 
-VULKAN GLSL
+VULKAN
 
 OPENROAD 45NM
 
 OPENSTA 7NM
 
-VERAPDF 1.30.4
-
-WASM32
-
-SHA-256 VERIFIED · 6.29M PX 0 VIOLATIONS ↗
+SHA-256 VERIFIED · 6.29M PX ↗
 
 Graphics & Rendering
 

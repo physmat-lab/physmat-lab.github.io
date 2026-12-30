@@ -105,17 +105,15 @@ PhysMat 0 KB Analytic SSS
 
 0 KB LUT · 0.00 ms · 55.9 FPS
 
-FRAME TIME SAVED
+Frame Time Saved
 
 1.73 ms
 
-VRAM FREED
+VRAM Freed
 
 64 MB
 
-Save 1.73 ms / frame · Free 64 MB VRAM
-
-+2.7 FPS Measured
+Save 1.73 ms/frame · Zero 64 MB VRAM · +2.7 FPS
 
 Equal-RMSE Speedup
 
@@ -149,7 +147,7 @@ WASM32 · 128 MB RAM
 
 RTX 4090 · ASAP7 7NM
 
-01 ·
+01
 
 LIVE SILICON CAPTURE & 7NM ECO
 
@@ -207,7 +205,7 @@ Kepler SAT · UNSAT
 
 UE5.9 · PBRT-V4 · CYCLES
 
-02 ·
+02
 
 INTERACTIVE PROFILES
 
@@ -243,7 +241,7 @@ Equal-RMSE Path Tracing Speedup
 
 6.29M PX FP64 AUDIT
 
-03 ·
+03
 
 MEASURED TABLES
 
@@ -280,3 +278,5 @@ PhysMat 4D SSS (0 KB LUT)
 9.39× PBRT-v4 · 1.46× Cycles
 
 #2
+
+PBRT-v4 Equal-RMSE Reference Path Tracer

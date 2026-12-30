@@ -59,79 +59,45 @@ Repro & API Docs
 
 Get Pack $199
 
-Licensing & Pricing · Perpetual Seats & Clear Scope
+Licensing & Pricing · 0% Royalty
 
-Verify locally free.
+Clear perpetual licensing.
 
-Buy once when it fits.
+Free local proof · No-arbitrage 3-rail checkout · 14-day refund
 
-Run zero-upload 1K PBR calibration and 24-scene proofs locally with zero login. 4K packs start at $19, Indie/Duo perpetual is $199, Studio Team (≤10 seats) is $799 (0% royalty), and custom sprints lock at $199 — 14-day refund.
+USD
 
-Try Free PBR Calibrator
+Creem
 
-Indie/Duo Pack ($199)
+CNY
 
-NO-ARB 3-RAIL · 0% ROYALTY
+Afdian
 
-Indie / Duo (≤2)
+USDC
 
-$199
+Base
 
-Studio Team (≤10)
+Local Audit
 
-$799
-
-Guarantee
-
-14-Day Refund
-
-USD · Creem
-
-CNY · Afdian
-
-USDC · Base
-
-CREEM USD
-
-Card / Apple Pay · 0s Fulfillment
-
-AFDIAN CNY
-
-WeChat / Alipay · Instant Delivery
-
-BASE USDC
-
-Base L2 On-Chain · 0% Broker Cut
-
-14-DAY REFUND
-
-All-Rail Guarantee · Verifiable Receipt
-
-01 / PRICING LADDER
-
-FREE AUDIT → INDIE → TEAM → ENTERPRISE
-
-Free Audit · Non-Commercial
-
-NO LOGIN
+No Login
 
 Local Zero-Upload Audit
 
 $0
 
-audit only · local
+Free forever · local non-commercial
 
-Zero-upload browser audit; commercial 4K ORM/MaskMap exports, batch MCP, and multi-seat rights belong to paid tiers.
+Zero-upload browser audit; commercial 4K maps, batch MCP, and multi-seat rights belong to paid tiers.
 
-Browser 1K non-commercial preview (clean 4K 5-ch ORM/MaskMap in paid tier)
+Browser 1K preview (clean 4K ORM/MaskMap in paid tier)
 
-24-scene 96-frame sample free without login (full 50K CC-BY-NC-4.0 set unlocked free via research/work email)
+24-scene sample free without login (50K set via email)
 
-17 MCP guardrails limited to single-file local sandbox (batch 20-log / 25-file / private CI in Pro)
+17 MCP guardrails single-file local sandbox
 
-QED GREEN/AMBER/RED coarse preview (exact live feeds metered via x402)
+QED coarse shield preview (live feeds via Base USDC)
 
-Unlock 50K Parquet via research/work email
+Unlock 50K Parquet via work email
 
 Unlock
 
@@ -143,15 +109,15 @@ QED
 
 17 MCP
 
-Indie / Duo · ≤2 Seats
+Indie & Duo
 
-139 MB
+≤2 Seats
 
 Indie / Duo 5-Engine Pack
 
 $199
 
-perpetual · 0% royalty
+One-time perpetual · 0% royalty
 
 Perpetual license for solo & duo studios (≤2 commercial core seats · 0% royalty): instant 139 MB R2 signed ZIP covering 5 engines (UE5.9 HLSL + 10 native .uassets, Unity URP/HDRP, Blender OSL + 4.x add-on, Vulkan, WebGL2), 12 presets & 18 4K plates.
 
@@ -167,15 +133,15 @@ Buy Now · $199
 
 Or try $19 20-Export 4K Pack →
 
-Recommended · ≤10 Seats
+Recommended
 
-CI + 48H SLA
+≤10 Seats
 
 Studio Team 10-Seat Pack
 
 $799
 
-perpetual · ≤10 seats
+One-time perpetual · CI build node
 
 Commercial production anchor for game, VFX & digital human teams (≤10 commercial seats · $79.9/seat): full 5-engine source & 10 native .uassets, CI build-node rights, 48h priority patch channel & corporate invoice.
 
@@ -191,15 +157,15 @@ Pro-Forma Invoice · $799
 
 Or instant Base USDC (799 USDC) checkout →
 
-Enterprise · Unlimited
+Enterprise
 
-MUTUAL NDA
+Unlimited
 
 Enterprise Unlimited & Data
 
 $2,900+
 
-unlimited + 1-wk sprint
+Scoped by frame volume · Mutual NDA
 
 Studio-wide unlimited seats + 1-week engine integration sprint, or $3,900+ 4-modality physical sensor synthetic data pipelines under Mutual NDA.
 
@@ -215,11 +181,27 @@ Book Enterprise & NDA
 
 Or $1,500 1-Week Sprint →
 
+CREEM
+
+Card / Apple Pay · 0s
+
+AFDIAN
+
+WeChat / Alipay · Instant
+
+BASE USDC
+
+On-Chain · 0% Broker Cut
+
+14D REFUND
+
+All-Rail Verifiable Refund
+
 02 / 24H PRIORITY SLOT & QUOTE
 
 $199
 
-PRIORITY 24H SLOT · 100% CREDITED
+Priority 24h Slot · 100% Credited
 
 slot_deposit_199_usd
 
@@ -280,3 +262,21 @@ Turnaround SLA (T)
 24h Express · 1.0×
 
 72h Standard · 0.8×
+
+Verification Gate (V)
+
+Bit-Exact / Tolerance Suite (1.0×)
+
+Formal Equivalence Proof (1.35×)
+
+Air-Gapped + Optional NDA (1.2×)
+
+Formula
+
+round_50(
+
+$450
+
+1.20
+
+× (1 + 0.42·ln(

@@ -141,15 +141,19 @@ Repro & API Docs
 
 Get Pack $199
 
-Closed-Form Physics.
+Zero-LUT closed-form physics.
 
-Closed-form equations replacing 64 MB optical LUTs for 4K real-time rendering, 7nm multi-Vt silicon closure, and zero-violation Physical AI.
+Built for WebGL2, UE5, and 7nm silicon.
+
+Zero-LUT closed-form optics for 4K rendering, 7nm ECO closure, and Physical AI.
 
 Get Pack $199
 
 View Benchmarks
 
-0 KB LUT · Live WebGL2 →
+0 KB LUT · WebGL2
+
+Live
 
 PhysMat Studio
 
@@ -211,23 +215,19 @@ n=
 
 nm
 
-UNREAL 5.9 (.uasset)
+UNREAL 5.9
 
-UNITY URP/HDRP
+UNITY HDRP
 
-BLENDER 4.x OSL
+BLENDER 4.x
 
-VULKAN GLSL
+VULKAN
 
 OPENROAD 45NM
 
 OPENSTA 7NM
 
-VERAPDF 1.30.4
-
-WASM32
-
-SHA-256 VERIFIED · 6.29M PX 0 VIOLATIONS ↗
+SHA-256 VERIFIED · 6.29M PX ↗
 
 Graphics & Rendering
 
@@ -627,17 +627,15 @@ PhysMat 0 KB Analytic SSS
 
 0 KB LUT · 0.00 ms · 55.9 FPS
 
-FRAME TIME SAVED
+Frame Time Saved
 
 1.73 ms
 
-VRAM FREED
+VRAM Freed
 
 64 MB
 
-Save 1.73 ms / frame · Free 64 MB VRAM
-
-+2.7 FPS Measured
+Save 1.73 ms/frame · Zero 64 MB VRAM · +2.7 FPS
 
 Equal-RMSE Speedup
 
@@ -671,7 +669,7 @@ WASM32 · 128 MB RAM
 
 RTX 4090 · ASAP7 7NM
 
-01 ·
+01
 
 LIVE SILICON CAPTURE & 7NM ECO
 
@@ -729,7 +727,7 @@ Kepler SAT · UNSAT
 
 UE5.9 · PBRT-V4 · CYCLES
 
-02 ·
+02
 
 INTERACTIVE PROFILES
 
@@ -765,7 +763,7 @@ Equal-RMSE Path Tracing Speedup
 
 6.29M PX FP64 AUDIT
 
-03 ·
+03
 
 MEASURED TABLES
 
@@ -802,6 +800,8 @@ PhysMat 4D SSS (0 KB LUT)
 9.39× PBRT-v4 · 1.46× Cycles
 
 #2
+
+PBRT-v4 Equal-RMSE Reference Path Tracer
 # Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics & WASM32 vs Playwright · PhysMat Lab
 > Canonical URL: https://physmatlab.com/compare.html
 > Summary: Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) & Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WASM32 vs Headless Playwright.
@@ -8567,79 +8567,45 @@ Repro & API Docs
 
 Get Pack $199
 
-Licensing & Pricing · Perpetual Seats & Clear Scope
+Licensing & Pricing · 0% Royalty
 
-Verify locally free.
+Clear perpetual licensing.
 
-Buy once when it fits.
+Free local proof · No-arbitrage 3-rail checkout · 14-day refund
 
-Run zero-upload 1K PBR calibration and 24-scene proofs locally with zero login. 4K packs start at $19, Indie/Duo perpetual is $199, Studio Team (≤10 seats) is $799 (0% royalty), and custom sprints lock at $199 — 14-day refund.
+USD
 
-Try Free PBR Calibrator
+Creem
 
-Indie/Duo Pack ($199)
+CNY
 
-NO-ARB 3-RAIL · 0% ROYALTY
+Afdian
 
-Indie / Duo (≤2)
+USDC
 
-$199
+Base
 
-Studio Team (≤10)
+Local Audit
 
-$799
-
-Guarantee
-
-14-Day Refund
-
-USD · Creem
-
-CNY · Afdian
-
-USDC · Base
-
-CREEM USD
-
-Card / Apple Pay · 0s Fulfillment
-
-AFDIAN CNY
-
-WeChat / Alipay · Instant Delivery
-
-BASE USDC
-
-Base L2 On-Chain · 0% Broker Cut
-
-14-DAY REFUND
-
-All-Rail Guarantee · Verifiable Receipt
-
-01 / PRICING LADDER
-
-FREE AUDIT → INDIE → TEAM → ENTERPRISE
-
-Free Audit · Non-Commercial
-
-NO LOGIN
+No Login
 
 Local Zero-Upload Audit
 
 $0
 
-audit only · local
+Free forever · local non-commercial
 
-Zero-upload browser audit; commercial 4K ORM/MaskMap exports, batch MCP, and multi-seat rights belong to paid tiers.
+Zero-upload browser audit; commercial 4K maps, batch MCP, and multi-seat rights belong to paid tiers.
 
-Browser 1K non-commercial preview (clean 4K 5-ch ORM/MaskMap in paid tier)
+Browser 1K preview (clean 4K ORM/MaskMap in paid tier)
 
-24-scene 96-frame sample free without login (full 50K CC-BY-NC-4.0 set unlocked free via research/work email)
+24-scene sample free without login (50K set via email)
 
-17 MCP guardrails limited to single-file local sandbox (batch 20-log / 25-file / private CI in Pro)
+17 MCP guardrails single-file local sandbox
 
-QED GREEN/AMBER/RED coarse preview (exact live feeds metered via x402)
+QED coarse shield preview (live feeds via Base USDC)
 
-Unlock 50K Parquet via research/work email
+Unlock 50K Parquet via work email
 
 Unlock
 
@@ -8651,15 +8617,15 @@ QED
 
 17 MCP
 
-Indie / Duo · ≤2 Seats
+Indie & Duo
 
-139 MB
+≤2 Seats
 
 Indie / Duo 5-Engine Pack
 
 $199
 
-perpetual · 0% royalty
+One-time perpetual · 0% royalty
 
 Perpetual license for solo & duo studios (≤2 commercial core seats · 0% royalty): instant 139 MB R2 signed ZIP covering 5 engines (UE5.9 HLSL + 10 native .uassets, Unity URP/HDRP, Blender OSL + 4.x add-on, Vulkan, WebGL2), 12 presets & 18 4K plates.
 
@@ -8675,15 +8641,15 @@ Buy Now · $199
 
 Or try $19 20-Export 4K Pack →
 
-Recommended · ≤10 Seats
+Recommended
 
-CI + 48H SLA
+≤10 Seats
 
 Studio Team 10-Seat Pack
 
 $799
 
-perpetual · ≤10 seats
+One-time perpetual · CI build node
 
 Commercial production anchor for game, VFX & digital human teams (≤10 commercial seats · $79.9/seat): full 5-engine source & 10 native .uassets, CI build-node rights, 48h priority patch channel & corporate invoice.
 
@@ -8699,15 +8665,15 @@ Pro-Forma Invoice · $799
 
 Or instant Base USDC (799 USDC) checkout →
 
-Enterprise · Unlimited
+Enterprise
 
-MUTUAL NDA
+Unlimited
 
 Enterprise Unlimited & Data
 
 $2,900+
 
-unlimited + 1-wk sprint
+Scoped by frame volume · Mutual NDA
 
 Studio-wide unlimited seats + 1-week engine integration sprint, or $3,900+ 4-modality physical sensor synthetic data pipelines under Mutual NDA.
 
@@ -8723,11 +8689,27 @@ Book Enterprise & NDA
 
 Or $1,500 1-Week Sprint →
 
+CREEM
+
+Card / Apple Pay · 0s
+
+AFDIAN
+
+WeChat / Alipay · Instant
+
+BASE USDC
+
+On-Chain · 0% Broker Cut
+
+14D REFUND
+
+All-Rail Verifiable Refund
+
 02 / 24H PRIORITY SLOT & QUOTE
 
 $199
 
-PRIORITY 24H SLOT · 100% CREDITED
+Priority 24h Slot · 100% Credited
 
 slot_deposit_199_usd
 
@@ -8788,6 +8770,24 @@ Turnaround SLA (T)
 24h Express · 1.0×
 
 72h Standard · 0.8×
+
+Verification Gate (V)
+
+Bit-Exact / Tolerance Suite (1.0×)
+
+Formal Equivalence Proof (1.35×)
+
+Air-Gapped + Optional NDA (1.2×)
+
+Formula
+
+round_50(
+
+$450
+
+1.20
+
+× (1 + 0.42·ln(
 # Enterprise — $2,500+ 4-Modality Synthetic Data, Studio Licensing & GPU Roofline Audit · PhysMat Lab
 > Canonical URL: https://physmatlab.com/enterprise.html
 > Summary: PhysMat Lab B2B Procurement: $2,500+ conservation-verified 4-modality Physical AI synthetic data, Studio unlimited 4D SSS licensing, $3,500 5-day GPU roofline audit, corporate invoices & Mutual NDA.

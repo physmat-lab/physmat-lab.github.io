@@ -80,7 +80,7 @@
 @font-face {
   font-family: "Noto Sans SC Variable";
   src: url("fonts/noto-sans-sc-subset.woff2") format("woff2");
-  font-weight: 300 700;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -124,68 +124,72 @@
 :root,
 html:root:not([data-theme="ivory"]) {
   color-scheme: dark;
-  --bg: #0B0B0C;
-  --bg-deep: #0E0E10;
-  --surface: #141416;
-  --surface-hover: #1A1A1E;
-  --surface-2: #1A1A1E;
-  --elevated: #202025;
-  --table-header: #18181B;
-  --table-head: #18181B;
-  --btn-simple: #202025;
-  --ink: #F5F5F7;
-  --ink-2: #B8B8C0;
-  --muted: #94949E;
-  --muted-2: #868690;
-  --cta-bg: #F5F5F7;
-  --cta-bg-hover: #FFFFFF;
-  --cta-ink: #0B0B0C;
-  --accent: #F5F5F7;
-  --on-accent: #0B0B0C;
-  --prism: #F5F5F7;
-  --prism-hi: #FFFFFF;
-  --prism-rgb: 245, 245, 247;
-  --on-prism: #0B0B0C;
-  --gold: #E5C185;
-  --gold-hi: #F3D9AB;
-  --gold-rgb: 229, 193, 133;
-  --on-gold: #0B0B0C;
-  --on-intent: #0B0B0C;
-  --cyan: #5EEAD4;
-  --cyan-rgb: 94, 234, 212;
+  --bg: #08090A;
+  --bg-deep: #0C0D10;
+  --surface: #111215;
+  --surface-hover: #17181C;
+  --surface-2: #17181C;
+  --elevated: #1D1F24;
+  --table-header: #141519;
+  --table-head: #141519;
+  --btn-simple: #1D1F24;
+  --ink: #F7F8F8;
+  --ink-2: #B4B8C2;
+  --muted: #8F949D;
+  --muted-2: #6E737D;
+  --cta-bg: #E6E7E9;
+  --cta-bg-hover: #F7F8F8;
+  --cta-ink: #08090A;
+  --accent: #E6E7E9;
+  --on-accent: #08090A;
+  --prism: #E6E7E9;
+  --prism-hi: #F7F8F8;
+  --prism-rgb: 230, 231, 233;
+  --on-prism: #08090A;
+  --gold: #D8BA84;
+  --gold-hi: #EBD4A7;
+  --gold-rgb: 216, 186, 132;
+  --on-gold: #08090A;
+  --on-intent: #08090A;
+  --cyan: #5EBCB6;
+  --cyan-rgb: 94, 188, 182;
   --amber: #F59E0B;
   --coral: #FB7185;
-  --line-subtle: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --swiss-rail: rgba(255, 255, 255, 0.08); /* oklch(1.0000 0.0000 0.00 / 0.08) */
-  --hairline: rgba(255, 255, 255, 0.08);
-  --hairline-table: rgba(255, 255, 255, 0.08);
-  --hairline-strong: rgba(255, 255, 255, 0.16);
-  --hairline-hi: rgba(255, 255, 255, 0.16);
-  --top-sheen: rgba(255, 255, 255, 0.075);
-  --instrument-bezel: #111113; /* oklch(0.1785 0.0041 285.98) */
-  --instrument-well: #0B0B0C; /* oklch(0.1500 0.0021 286.14) */
-  --vernier-tick: rgba(245, 245, 247, 0.22); /* oklch(0.9707 0.0027 286.35 / 0.22) */
-  --vernier-tick-hi: rgba(229, 193, 133, 0.55); /* oklch(0.8285 0.0874 79.85 / 0.55) */
-  --chart-grid: rgba(255, 255, 255, 0.08); /* oklch(1.0000 0.0000 0.00 / 0.08) */
-  --chart-axis: #94949E; /* oklch(0.6697 0.0146 286.00) */
-  --chart-tooltip-bg: #141416; /* oklch(0.1921 0.0040 286.02) */
-  --chart-series-1: #E5C185; /* oklch(0.8285 0.0874 79.85) */
-  --chart-series-2: #5EEAD4; /* oklch(0.8549 0.1251 181.07) */
-  --chart-series-3: #B8B8C0; /* oklch(0.7850 0.0112 286.14) */
+  --line-subtle: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --swiss-rail: rgba(255, 255, 255, 0.07); /* oklch(1.0000 0.0000 0.00 / 0.07) */
+  --hairline: rgba(255, 255, 255, 0.07);
+  --hairline-table: rgba(255, 255, 255, 0.07);
+  --hairline-strong: rgba(255, 255, 255, 0.14);
+  --hairline-hi: rgba(255, 255, 255, 0.14);
+  --top-sheen: rgba(255, 255, 255, 0.085);
+  --instrument-bezel: #0C0D10; /* oklch(0.1593 0.0066 270.98) */
+  --instrument-well: #08090A; /* oklch(0.1390 0.0029 246.26) */
+  --vernier-tick: rgba(247, 248, 248, 0.22); /* oklch(0.9784 0.0011 197.14 / 0.22) */
+  --vernier-tick-hi: rgba(216, 186, 132, 0.55); /* oklch(0.8022 0.0785 81.83 / 0.55) */
+  --chart-grid: rgba(255, 255, 255, 0.07); /* oklch(1.0000 0.0000 0.00 / 0.07) */
+  --chart-axis: #8F949D; /* oklch(0.6653 0.0145 262.36) */
+  --chart-tooltip-bg: #111215; /* oklch(0.1824 0.0063 271.05) */
+  --chart-series-1: #D8BA84; /* oklch(0.8022 0.0785 81.83) */
+  --chart-series-2: #5EBCB6; /* oklch(0.7363 0.0899 189.88) */
+  --chart-series-3: #B4B8C2; /* oklch(0.7825 0.0148 268.46) */
   --chart-series-4: #F59E0B; /* oklch(0.7686 0.1647 70.08) */
   --chart-series-5: #FB7185; /* oklch(0.7192 0.1690 13.43) */
-  --spectral-hairline: linear-gradient(90deg, transparent 0%, rgba(94, 234, 212, 0.38) 28%, rgba(229, 193, 133, 0.66) 54%, rgba(251, 113, 133, 0.24) 78%, transparent 100%); /* OKLCH F/d/C: oklch(0.8549 0.1251 181.07) -> oklch(0.8285 0.0874 79.85) -> oklch(0.7192 0.1690 13.43) */
-  --nav-bg: rgba(11, 11, 12, 0.86);
-  --nav-glass: rgba(11, 11, 12, 0.86);
-  --t1-card-bg: #141416;
-  --t1-code-bg: #0E0E10;
-  --t1-code-bar: #18181B;
+  --spectral-hairline: linear-gradient(90deg, transparent 0%, rgba(94, 188, 182, 0.36) 28%, rgba(216, 186, 132, 0.64) 54%, rgba(251, 113, 133, 0.22) 78%, transparent 100%); /* OKLCH F/d/C: oklch(0.7363 0.0899 189.88) -> oklch(0.8022 0.0785 81.83) -> oklch(0.7192 0.1690 13.43) */
+  --nav-bg: rgba(8, 9, 10, 0.86);
+  --nav-glass: rgba(8, 9, 10, 0.86);
+  --t1-card-bg: #111215;
+  --t1-code-bg: #0C0D10;
+  --t1-code-bar: #141519;
   --t1-grid-line: rgba(255, 255, 255, 0.028);
-  --t1-spot-color: rgba(245, 245, 247, 0.10);
-  --t1-spot-gold: rgba(229, 193, 133, 0.12);
+  --t1-spot-color: rgba(230, 231, 233, 0.10);
+  --t1-spot-gold: rgba(216, 186, 132, 0.12);
+  --surface-card-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(255, 255, 255, 0.008) 100%);
+  --surface-featured-grad: linear-gradient(180deg, rgba(216, 186, 132, 0.085) 0%, rgba(255, 255, 255, 0.012) 100%);
+  --hero-ambient-dome: radial-gradient(ellipse 74% 44% at 50% -14%, rgba(216, 186, 132, 0.06), rgba(138, 143, 152, 0.038) 46%, transparent 76%);
+  --cta-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.72), 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 20px -10px rgba(0, 0, 0, 0.65);
   --font-sans: "Geist Variable", "Noto Sans SC Variable", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
-  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Noto Sans SC Variable", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
   --tracking-display: -0.032em;
   --tracking-eyebrow: 0.10em;
   --fs-xs: 12px;
@@ -270,20 +274,24 @@ html:root[data-theme="ivory"] {
   --t1-grid-line: rgba(17, 17, 19, 0.036);
   --t1-spot-color: rgba(17, 17, 19, 0.06);
   --t1-spot-gold: rgba(154, 107, 34, 0.08);
+  --surface-card-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(247, 246, 242, 0.65) 100%);
+  --surface-featured-grad: linear-gradient(180deg, rgba(154, 107, 34, 0.07) 0%, rgba(255, 255, 255, 0.98) 100%);
+  --hero-ambient-dome: radial-gradient(ellipse 74% 44% at 50% -14%, rgba(154, 107, 34, 0.045), transparent 72%);
+  --cta-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(17, 17, 19, 0.18);
 }
 
 /* Pin V9 Obsidian Craft & Editorial Ivory Surfaces Above Any Legacy @supports Overrides */
 @supports (color: oklch(0.84 0.08 82)) {
   html:root:not([data-theme="ivory"]) {
-    --bg: #0B0B0C;
-    --bg-deep: #0E0E10;
-    --surface: #141416;
-    --surface-hover: #1A1A1E;
-    --surface-2: #1A1A1E;
-    --elevated: #202025;
-    --gold: #E5C185;
-    --gold-hi: #F3D9AB;
-    --cyan: #5EEAD4;
+    --bg: #08090A;
+    --bg-deep: #0C0D10;
+    --surface: #111215;
+    --surface-hover: #17181C;
+    --surface-2: #17181C;
+    --elevated: #1D1F24;
+    --gold: #D8BA84;
+    --gold-hi: #EBD4A7;
+    --cyan: #5EBCB6;
   }
   html:root[data-theme="ivory"] {
     --bg: #F7F6F2;
@@ -436,7 +444,7 @@ pre,
   background: var(--cta-bg);
   color: var(--cta-ink);
   border-color: transparent;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
+  box-shadow: var(--cta-specular);
 }
 
 .btn-primary:hover {
@@ -444,18 +452,19 @@ pre,
   color: var(--cta-ink);
   opacity: 1;
   transform: translateY(-1px);
-  box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--cta-specular);
 }
 
 .btn-secondary {
-  background: var(--btn-simple);
+  background: var(--surface-2);
   color: var(--ink);
   border-color: var(--line-strong);
+  box-shadow: inset 0 1px 0 var(--top-sheen);
 }
 
 .btn-secondary:hover {
   background: var(--elevated);
-  border-color: var(--line-strong);
+  border-color: var(--muted);
 }
 
 /* Postiz-Calibrated Table Surfaces */
