@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>中国企业专线 — 三大海外成熟结构的国产断网平替引擎 · PhysMat Lab</title>
+  <meta name="description" content="PhysMat Lab 中国企业专线：ExactSynth 纯离线芯片综合后 ECO 外挂（7nm 4.88ms 降组合漏电 55.02%，0 DRC）、四模态物理真值合成数据工厂（629 万像素 0 守恒违背）、0 KB 4D 解析次表面散射与 20.46M 物理材质模型。支持人民币爱发电、对公专票与 48 小时免费脱敏盲测。"/>
+  <meta name="theme-color" content="#08090A"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="preload" href="assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
+  <style>
+    :root {
+      --cn-bg: #08090A;
+      --cn-l1: #0C0D10;
+      --cn-l2: #111215;
+      --cn-l3: #17181C;
+      --cn-l4: #1D1F24;
+      --cn-ink: #F7F8F8;
+      --cn-muted: #8A8F98;
+      --cn-line: rgba(255, 255, 255, 0.08);
+      --cn-line-hi: rgba(216, 186, 132, 0.42);
+      --cn-gold: #D8BA84;
+      --cn-sans: "Inter", "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+      --cn-mono: "Geist Mono", "JetBrains Mono", ui-monospace, "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+    }
+    html[data-theme="obsidian"] body[data-page="cn-enterprise"] {
+      background: radial-gradient(60% 38% at 50% 0%, rgba(216, 186, 132, 0.07) 0%, transparent 72%), var(--cn-bg);
+      color: var(--cn-ink);
+      font-family: var(--cn-sans);
+    }
+    body[data-page="cn-enterprise"] h1,
+    body[data-page="cn-enterprise"] h2,
+    body[data-page="cn-enterprise"] h3,
+    body[data-page="cn-enterprise"] p,
+    body[data-page="cn-enterprise"] li,
+    body[data-page="cn-enterprise"] a,
+    body[data-page="cn-enterprise"] button {
+      font-family: var(--cn-sans);
+    }
+    .cn-num {
+      font-family: var(--cn-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .cn-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 78px 24px 64px;
+    }
+    /* 首屏高密度控制：Hero 严控 <= 220px，让三张王牌方案卡在 1440x900 首屏完整露出 */
+    .cn-hero {
+      padding: 18px 0 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      border-bottom: 1px solid var(--cn-line);
+      margin-bottom: 22px;
+    }
+    .cn-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cn-gold);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+    .cn-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cn-gold);
+      flex-shrink: 0;
+    }
+    .cn-hero h1 {
+      margin: 0;
+      font-size: clamp(26px, 2.8vw, 36px);
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      color: var(--cn-ink);
+    }
+    .cn-hero-sub {
+      margin: 10px 0 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--cn-muted);
+      max-width: 720px;
+    }
+    .cn-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .cn-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      color: #0B0C0E;
+      background: linear-gradient(180deg, #F0F1F3 0%, #D9DCE0 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: transform 140ms ease, filter 140ms ease;
+    }
+    .cn-btn-primary:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    .cn-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--cn-ink);
+      background: var(--cn-l3);
+      border: 1px solid var(--cn-line);
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .cn-btn-ghost:hover { border-color: var(--cn-line-hi); background: var(--cn-l4); }
+
+    /* 三大王牌首屏卡片网格 */
+    .cn-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .cn-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 22px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.038), rgba(255, 255, 255, 0.01)), var(--cn-l2);
+      border: 1px solid var(--cn-line);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .cn-card.is-flagship {
+      border-color: var(--cn-line-hi);
+      box-shadow: inset 0 1px 0 rgba(216, 186, 132, 0.28);
+    }
+    .cn-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cn-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 550;
+      white-space: nowrap;
+      color: var(--cn-gold);
+      background: rgba(216, 186, 132, 0.10);
+      border: 1px solid rgba(216, 186, 132, 0.30);
+    }
+    .cn-bench-ref {
+      font-size: 12px;
+      color: var(--cn-muted);
+      white-space: nowrap;
+    }
+    .cn-card h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 640;
+      line-height: 1.3;
+      color: var(--cn-ink);
+    }
+    .cn-card-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--cn-muted);
+    }
+    .cn-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--cn-line);
+      border: 1px solid var(--cn-line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .cn-kpi-cell {
+      padding: 10px 12px;
+      background: var(--cn-l1);
+    }
+    .cn-kpi-val {
+      font-family: var(--cn-mono);
+      font-size: 18px;
+      font-weight: 650;
+      color: var(--cn-ink);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .cn-kpi-val.is-gold { color: var(--cn-gold); }
+    .cn-kpi-lbl {
+      font-size: 12px;
+      color: var(--cn-muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+    .cn-price-block {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--cn-l1);
+      border: 1px solid var(--cn-line);
+    }
+    .cn-price-main {
+      display: block;
+      font-family: var(--cn-mono);
+      font-size: 22px;
+      font-weight: 660;
+      color: var(--cn-ink);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .cn-price-unit {
+      display: block;
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--cn-muted);
+      line-height: 1.4;
+    }
+    .cn-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #C4C8D0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cn-card-cta {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cn-card-cta-row {
+      display: flex;
+      gap: 8px;
+    }
+    .cn-card-cta-row a { flex: 1; }
+
+    /* 深度拆解与验证矩阵 */
+    .cn-section {
+      padding: 28px 0;
+      border-top: 1px solid var(--cn-line);
+    }
+    .cn-section-head {
+      margin-bottom: 18px;
+    }
+    .cn-section-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 640;
+      color: var(--cn-ink);
+    }
+    .cn-section-head p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--cn-muted);
+      line-height: 1.55;
+    }
+    .cn-table-box {
+      border-radius: 12px;
+      border: 1px solid var(--cn-line);
+      background: var(--cn-l2);
+      overflow-x: auto;
+    }
+    .cn-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .cn-table th, .cn-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--cn-line);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .cn-table th {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--cn-muted);
+      background: var(--cn-l1);
+      white-space: nowrap;
+    }
+    .cn-table tr:last-child td { border-bottom: 0; }
+    .cn-step-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .cn-step {
+      padding: 20px;
+      border-radius: 12px;
+      background: var(--cn-l2);
+      border: 1px solid var(--cn-line);
+    }
+    .cn-step-idx {
+      font-family: var(--cn-mono);
+      font-size: 12.5px;
+      color: var(--cn-gold);
+      margin-bottom: 8px;
+    }
+    .cn-step h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 620;
+      color: var(--cn-ink);
+    }
+    .cn-step p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--cn-muted);
+    }
+    .cn-eco-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .cn-eco-pill {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--cn-l2);
+      border: 1px solid var(--cn-line);
+      text-align: center;
+      font-size: 13px;
+      color: #C4C8D0;
+      white-space: nowrap;
+    }
+    .cn-contact-band {
+      margin-top: 16px;
+      padding: 24px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(216, 186, 132, 0.08), rgba(17, 18, 21, 0.96));
+      border: 1px solid var(--cn-line-hi);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .cn-contact-band h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 640;
+      color: var(--cn-ink);
+    }
+    .cn-contact-band p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--cn-muted);
+      line-height: 1.55;
+    }
+    @media (max-width: 1080px) {
+      .cn-hero { flex-direction: column; align-items: flex-start; }
+      .cn-trio, .cn-step-grid { grid-template-columns: 1fr; }
+      .cn-eco-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .cn-wrap { padding: 72px 16px 48px; }
+      .cn-eco-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cn-card-cta-row { flex-direction: column; }
+    }
+  </style>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <link rel="canonical" href="https://physmatlab.com/cn-enterprise.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="中国企业专线 — 三大海外成熟结构的国产断网平替引擎 · PhysMat Lab"/>
+  <meta property="og:description" content="PhysMat Lab 中国企业专线：ExactSynth 纯离线芯片综合后 ECO 外挂（7nm 4.88ms 降组合漏电 55.02%，0 DRC）、四模态物理真值合成数据工厂（629 万像素 0 守恒违背）、0 KB 4D 解析次表面散射与 20.46M 物理材质模型。支持人民币爱发电、对公专票与 48 小时免费脱敏盲测。"/>
+  <meta property="og:url" content="https://physmatlab.com/cn-enterprise.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="中国企业专线 — 三大海外成熟结构的国产断网平替引擎 · PhysMat Lab"/>
+  <meta name="twitter:description" content="PhysMat Lab 中国企业专线：ExactSynth 纯离线芯片综合后 ECO 外挂（7nm 4.88ms 降组合漏电 55.02%，0 DRC）、四模态物理真值合成数据工厂（629 万像素 0 守恒违背）、0 KB 4D 解析次表面散射与 20.46M 物理材质模型。支持人民币爱发电、对公专票与 48 小时免费脱敏盲测。"/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"中国企业专线 — 三大海外成熟结构的国产断网平替引擎 · PhysMat Lab","description":"PhysMat Lab 中国企业专线：ExactSynth 纯离线芯片综合后 ECO 外挂（7nm 4.88ms 降组合漏电 55.02%，0 DRC）、四模态物理真值合成数据工厂（629 万像素 0 守恒违背）、0 KB 4D 解析次表面散射与 20.46M 物理材质模型。支持人民币爱发电、对公专票与 48 小时免费脱敏盲测。","url":"https://physmatlab.com/cn-enterprise.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body data-page="cn-enterprise">
+<div id="os-nav-slot"></div>
+
+<main class="cn-wrap">
+  <section class="cn-hero" aria-label="中国企业专线总览">
+    <div>
+      <div class="cn-eyebrow"><span class="cn-dot" aria-hidden="true"></span>中国企业断网交付专线 · 支持人民币爱发电与对公盲测</div>
+      <h1>海外已跑通的三大硬科技结构，纯离线断网平替引擎</h1>
+      <p class="cn-hero-sub">不传源码、不传网表、不传 CAD 工件到海外云。单文件离线可执行或本地 GPU 直跑，全部经第三方权威工具链逐比特验真，48 小时免费脱敏盲测达标后再签单。</p>
+    </div>
+    <div class="cn-hero-actions">
+      <a class="cn-btn-primary" href="mailto:licensing@physmatlab.com?subject=%E3%80%90%E4%B8%AD%E5%9B%BD%E4%BC%81%E4%B8%9A%E5%85%8D%E8%B4%B9%E7%9B%B2%E6%B5%8B%E7%94%B3%E8%AF%B7%E3%80%91%E8%8A%AF%E7%89%87ECO%2F%E5%9B%9B%E6%A8%A1%E6%80%81%2F4D%20SSS">申请 48h 免费脱敏盲测</a>
+      <a class="cn-btn-ghost" href="https://ifdian.net/a/physmatlab" target="_blank" rel="noopener">爱发电人民币直购</a>
+    </div>
+  </section>
+
+  <!-- 核心三大武器首屏方案矩阵 -->
+  <section class="cn-trio" aria-label="三大国内主攻产品方案">
+    <!-- 武器 1: ExactSynth -->
+    <article class="cn-card is-flagship" id="exactsynth-cn">
+      <div class="cn-card-top">
+        <span class="cn-badge">芯片设计 · AI-EDA 外挂</span>
+        <span class="cn-bench-ref">对标 Synopsys DSO.ai / Cerebrus</span>
+      </div>
+      <h2>ExactSynth 离线综合后 ECO 引擎</h2>
+      <p class="cn-card-desc">不替换原有 EDA 流程，直接吃综合/布线后网表与 SPEF/VCD，毫秒级输出带 SAT 形式等价证明的多阈值漏电与面积 ECO 脚本。</p>
+      <div class="cn-kpi-grid">
+        <div class="cn-kpi-cell">
+          <div class="cn-kpi-val is-gold">-55.02%</div>
+          <div class="cn-kpi-lbl">7nm ASAP7 组合漏电（4.88 ms）</div>
+        </div>
+        <div class="cn-kpi-cell">
+          <div class="cn-kpi-val">-21.58%</div>
+          <div class="cn-kpi-lbl">45nm OpenROAD 芯片面积 · 0 DRC</div>
+        </div>
+      </div>
+      <div class="cn-price-block">
+        <span class="cn-price-main">¥0 免费盲测</span>
+        <span class="cn-price-unit">48h 脱敏子模块实测 · 省不下 10% 不收钱 · 锁槽 ¥1,399 / 企业年授 ¥10万起</span>
+      </div>
+      <ul class="cn-list">
+        <li>纯离线单文件内网运行，网表零出厂、零云端依赖</li>
+        <li>Kepler-Formal KISSAT SAT <span class="cn-num">0.59 s</span> 证明功能 100% 等价</li>
+        <li>适配国产 Fabless（车规 MCU / 端侧 AIoT）与国产 EDA OEM 集成</li>
+      </ul>
+      <div class="cn-card-cta">
+        <div class="cn-card-cta-row">
+          <a class="cn-btn-primary" href="exactsynth.html">打开 4.3 KB 沙盒</a>
+          <a class="cn-btn-ghost" href="https://github.com/physmat-lab/exactsynth-eco" target="_blank" rel="noopener">开源复现套件</a>
+        </div>
+        <a class="cn-btn-ghost" href="mailto:licensing@physmatlab.com?subject=%E3%80%90ExactSynth%E8%8A%AF%E7%89%87ECO%E5%85%8D%E8%B4%B9%E7%9B%B2%E6%B5%8B%E3%80%91%E6%8F%90%E4%BA%A4%E8%84%B1%E6%95%8F%E5%AD%90%E6%A8%A1%E5%9D%97">提交脱敏模块预约 48h 盲测</a>
+      </div>
+    </article>
+
+    <!-- 武器 2: 4-Modality Physical AI -->
+    <article class="cn-card" id="four-modality-cn">
+      <div class="cn-card-top">
+        <span class="cn-badge">具身智能 · 特种工业质检</span>
+        <span class="cn-bench-ref">对标 NVIDIA Cosmos / Replicator</span>
+      </div>
+      <h2>物理守恒 4 模态合成数据工厂</h2>
+      <p class="cn-card-desc">根治游戏引擎摆拍红外与偏振导致的 Sim2Real 掉点。单卡原生 4K 高帧率同步吐出像素级配准的 RGB、长波红外、偏振与材质真值。</p>
+      <div class="cn-kpi-grid">
+        <div class="cn-kpi-cell">
+          <div class="cn-kpi-val is-gold">629 万像素</div>
+          <div class="cn-kpi-lbl">公开 50K 样本 · 0 能量守恒违背</div>
+        </div>
+        <div class="cn-kpi-cell">
+          <div class="cn-kpi-val">8–14 μm</div>
+          <div class="cn-kpi-lbl">普朗克热辐射 + 斯托克斯偏振耦合</div>
+        </div>
+      </div>
+      <div class="cn-price-block">
+        <span class="cn-price-main">免费试跑 3 工件</span>
+        <span class="cn-price-unit">导入您的 .stl/.obj/.glb 免费吐 1,000 帧真值 · DaaS / 私有引擎 ¥5万–¥30万</span>
+      </div>
+      <ul class="cn-list">
+        <li>单张消费级 GPU 即可私有化离线批量产数，无需天价算力集群</li>
+        <li>专打具身机器人、反光透明件工业 AOI 质检、电力石化红外巡检</li>
+        <li>附带 MIT 开源 2.1 KB 物理守恒质检器（physdata-lint）独立验真</li>
+      </ul>
+      <div class="cn-card-cta">
+        <div class="cn-card-cta-row">
+          <a class="cn-btn-primary" href="https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0" target="_blank" rel="noopener">下载 50K 真值样本</a>
+          <a class="cn-btn-ghost" href="benchmarks.html">查看守恒评测</a>
+        </div>
+        <a class="cn-btn-ghost" href="mailto:licensing@physmatlab.com?subject=%E3%80%90%E5%9B%9B%E6%A8%A1%E6%80%81%E7%89%A9%E7%90%86AI%E5%85%8D%E8%B4%B9%E8%AF%95%E8%B7%91%E3%80%913%E4%B8%AACAD%E5%B7%A5%E4%BB%B61000%E5%B8%A7">发送 3 个 CAD 工件免费出样</a>
+      </div>
+    </article>
+
+    <!-- 武器 3: 0 KB 4D SSS + 20.46M Model -->
+    <article class="cn-card" id="optics-4dsss-cn">
+      <div class="cn-card-top">
+        <span class="cn-badge">游戏 3D · 数字人 · AI 短剧</span>
+        <span class="cn-bench-ref">0 贴图查表 · 移动端 120Hz 可跑</span>
+      </div>
+      <h2>0 KB 4D 解析 SSS + 20M 物理模型</h2>
+      <p class="cn-card-desc">直接消除 UE5.9 的 64 MB 屏幕空间皮肤后处理与 1.73 ms 耗时，配套 20.46M 轻量材质提取小模型，让手游、数字人直播与 3D 珠宝电商告别塑料感。</p>
+      <div class="cn-kpi-grid">
+        <div class="cn-kpi-cell">
+          <div class="cn-kpi-val is-gold">0 KB LUT</div>
+          <div class="cn-kpi-lbl">UE5.9 实测 4K 55.9 FPS · 9.39× PBRT</div>
+        </div>
+        <div class="cn-kpi-cell">
+          <div class="cn-kpi-val">20.46M</div>
+          <div class="cn-kpi-lbl">单图 160ms 解出 5 通道 PBR+SSS</div>
+        </div>
+      </div>
+      <div class="cn-price-block">
+        <span class="cn-price-main">¥129 – ¥5,699</span>
+        <span class="cn-price-unit">爱发电人民币即买即得（体验包 / 独立买断 ¥1,399 / 团队 10 席 / OEM 买断）</span>
+      </div>
+      <ul class="cn-list">
+        <li>现成 139 MB 五引擎商业工程包（UE5 / Unity / Blender / Godot）</li>
+        <li>配套 ComfyUI 与 Blender 节点，直接接入国产 AI 短剧与漫剧管线</li>
+        <li>提供 100% 浏览器本地零上传 PBR 能量守恒校准器免费体验</li>
+      </ul>
+      <div class="cn-card-cta">
+        <div class="cn-card-cta-row">
+          <a class="cn-btn-primary" href="https://ifdian.net/a/physmatlab" target="_blank" rel="noopener">爱发电人民币直购</a>
+          <a class="cn-btn-ghost" href="calibrator.html">免费 PBR 校准器</a>
+        </div>
+        <a class="cn-btn-ghost" href="https://github.com/physmat-lab/PhysMat-SSS" target="_blank" rel="noopener">获取 20M 模型与 ComfyUI 节点</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- 第三方实测证据对比表 -->
+  <section class="cn-section" id="proof-matrix">
+    <div class="cn-section-head">
+      <h2>全线第三方工具链实测对比（零合成假库 · 支持独立复现）</h2>
+      <p>所有指标均基于公开第三方标准工具链（OpenROAD、OpenSTA、Kepler-Formal KISSAT、UE5.9 ProfileGPU、PBRT-v4、physdata-lint）现场真测，拒绝黑盒宣传口径。</p>
+    </div>
+    <div class="cn-table-box">
+      <table class="cn-table">
+        <thead>
+          <tr>
+            <th>产品线</th>
+            <th>权威第三方测试基座</th>
+            <th>核心实测收益</th>
+            <th>端到端耗时 / 开销</th>
+            <th>离线安全与交付形态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ExactSynth (7nm)</strong></td>
+            <td>ASAP7 SLVT/LVT/RVT + OpenSTA (SPEF+VCD)</td>
+            <td>组合漏电 <span class="cn-num">-55.02%</span> · 总漏电 <span class="cn-num">-42.37%</span> · 总功耗 <span class="cn-num">-22.44%</span> · Hold <span class="cn-num">+9.71 ps</span></td>
+            <td><span class="cn-num">4.88 ms</span> · 0 绕线改动</td>
+            <td>单文件离线 CLI / 4.3 KB WASM32，输出原生 DC / Innovus / OpenSTA 脚本</td>
+          </tr>
+          <tr>
+            <td><strong>ExactSynth (45nm)</strong></td>
+            <td>Nangate45 + OpenROAD 布线后 + Kepler-Formal</td>
+            <td>芯片面积 <span class="cn-num">-21.58%</span> · 有效单元 <span class="cn-num">-20.43%</span> · 线长 <span class="cn-num">-20.96%</span> · 0 DRC</td>
+            <td><span class="cn-num">47.57 ms</span> · SAT 证明 <span class="cn-num">0.59 s</span></td>
+            <td>支持国内 Fabless 断网机房部署，100% 保留原有 Signoff 签核流程</td>
+          </tr>
+          <tr>
+            <td><strong>4 模态物理 AI 工厂</strong></td>
+            <td>50,000 帧公开样本（629 万像素）+ physdata-lint</td>
+            <td>可见光 RGB + 8–14 μm 热红外 + 偏振 DoLP/AoLP + 材质场 <span class="cn-num">0</span> 守恒违背</td>
+            <td>单卡 4K 实时级批量合成</td>
+            <td>私有化本地 GPU 部署或 DaaS 定制数据集交付，CAD 资产零出网</td>
+          </tr>
+          <tr>
+            <td><strong>0 KB 4D 解析 SSS</strong></td>
+            <td>Unreal Engine 5.9 ProfileGPU + PBRT-v4 + Blender</td>
+            <td>消除 <span class="cn-num">+64 MB</span> 显存占用与 <span class="cn-num">1.73 ms</span> SSSS 开销 · <span class="cn-num">9.39×</span> PBRT-v4 效率</td>
+            <td>4K <span class="cn-num">55.9 FPS</span> · 0 KB 贴图</td>
+            <td>五引擎源码成品包（139 MB）+ 40.98 MB FP16 物理小模型（ComfyUI 直插）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cn-eco-strip" aria-label="支持生态与接入标准">
+      <div class="cn-eco-pill">OpenSTA / DC / Innovus</div>
+      <div class="cn-eco-pill">Unreal Engine 5.4–5.9</div>
+      <div class="cn-eco-pill">Unity / Godot / Blender</div>
+      <div class="cn-eco-pill">ComfyUI / PyTorch</div>
+      <div class="cn-eco-pill">STL / OBJ / GLB CAD</div>
+      <div class="cn-eco-pill">100% 断网内网交付</div>
+    </div>
+  </section>
+
+  <!-- 国内企业零摩擦合作三步流 -->
+  <section class="cn-section" id="cn-workflow">
+    <div class="cn-section-head">
+      <h2>中国企业零风险采购与交付流程（先验效，后付款）</h2>
+      <p>针对国内研发团队采购周期与信息安全红线，全线开放人民币与对公路径，不走外卡、不绑海外云账号。</p>
+    </div>
+    <div class="cn-step-grid">
+      <div class="cn-step">
+        <div class="cn-step-idx">STEP 01 · 免费脱敏盲测</div>
+        <h3>48 小时真机出验证报告</h3>
+        <p>芯片客户发 1 块脱敏网表子模块，具身/工业客户发 3 个 CAD 工件，游戏/数字人团队直接试用浏览器免费校准器与开源模型，实测数据达标再谈合作。</p>
+      </div>
+      <div class="cn-step">
+        <div class="cn-step-idx">STEP 02 · 人民币灵活结算</div>
+        <h3>爱发电秒发卡密或对公签约</h3>
+        <p>个人/工作室套餐支持爱发电微信/支付宝秒购自动履约；企业站点授权与定制冲刺支持双向保密协议（NDA）、人民币对公结算与正式技术服务发票。</p>
+      </div>
+      <div class="cn-step">
+        <div class="cn-step-idx">STEP 03 · 离线永久掌控</div>
+        <h3>单文件内网部署零外联</h3>
+        <p>交付物采用离线 Ed25519 授权或源码买断形态，严禁联网遥测回传，完整适配涉密机房、车规研发内网与国内隔离渲染农场。</p>
+      </div>
+    </div>
+
+    <div class="cn-contact-band">
+      <div>
+        <h3>直接对接工程负责人 · 24 小时内响应盲测排期</h3>
+        <p>邮件发送需求至 <span class="cn-num">licensing@physmatlab.com</span>（抄送 <span class="cn-num">hello@physmatlab.com</span>），或直接通过爱发电下单工作室版本。</p>
+      </div>
+      <div class="cn-hero-actions">
+        <a class="cn-btn-primary" href="mailto:licensing@physmatlab.com?subject=%E3%80%90%E4%B8%AD%E5%9B%BD%E4%BC%81%E4%B8%9A%E5%AF%B9%E6%8E%A5%E3%80%91%E9%A2%84%E7%BA%A6%E7%9B%B2%E6%B5%8B%E4%B8%8E%E6%8A%A5%E4%BB%B7">发邮件预约盲测</a>
+        <a class="cn-btn-ghost" href="https://ifdian.net/a/physmatlab" target="_blank" rel="noopener">前往爱发电商店</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="os-footer-slot"></div>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/vendor/motion.min.js"></script>
+  <script defer src="assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="assets/vendor/notyf.min.js"></script>
+  <script defer src="assets/vendor/instantpage.min.js"></script>
+  <script defer src="assets/wish_tactile_os.js"></script>
+</body>
+</html>
