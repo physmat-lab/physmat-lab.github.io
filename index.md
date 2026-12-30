@@ -65,9 +65,9 @@ Built for WebGL2, UE5, and 7nm silicon.
 
 Zero-LUT closed-form optics for 4K rendering, 7nm ECO closure, and Physical AI.
 
-Get Pack $199
+Try Free PBR Calibrator
 
-View Benchmarks
+Get Pack · From $19
 
 0 KB LUT · WebGL2
 
