@@ -3,7 +3,7 @@
 > Summary: PhysMat Lab: 5-engine 0 KB LUT 4D Analytic SSS Studio Pack ($199 Studio Perpetual ≤5 seats — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass, 9.39x PBRT-v4), conservation-verified 4-modality Physical AI sensor data (6.29M px, 0 violations), and QED V3 live engine.
 PhysMat
 
-Home
+4D Optics
 
 Silicon EDA
 
@@ -13,39 +13,23 @@ Pricing
 
 Journal
 
-Labs
+Tools
 
-QED Live
-
-Blind-commit quant feed, risk shield & 12 x402 routes
-
-PBR Calibrator
+Free PBR Calibrator
 
 Zero-upload browser audit for albedo & metallic leaks
-
-WASM Workbench
-
-Local security, Greeks, ACES & physics audit suite
 
 3D Optics Studio
 
 Zero-upload 4K 5-channel PBR+SSS map extractor
 
-Enterprise
+Enterprise & NDA
 
-4-modality Physical AI data, invoices & Mutual NDA
+4-modality Physical AI data, invoices & 48h blind audit
 
-2027 ADA Audit
+Repro & API Docs
 
-15 .gov/.edu PDF/UA-1 veraPDF compliance benchmark
-
-API Docs
-
-OpenAPI 3.1, 17-tool MCP & x402 protocol reference
-
-System Status
-
-Edge worker availability, R2 delivery & live probes
+Local reproduction notes, OpenAPI & system status
 
 中文
 
@@ -53,7 +37,7 @@ Get Pack $199
 
 PhysMat
 
-Home
+4D Optics
 
 Silicon EDA
 
@@ -65,27 +49,19 @@ Journal
 
 Labs & Docs
 
-QED Live
-
-PBR Calibrator
-
-WASM Workbench
+Free PBR Calibrator
 
 3D Optics Studio
 
-Enterprise
+Enterprise & NDA
 
-2027 ADA Audit
-
-API Docs
-
-System Status
+Repro & API Docs
 
 Get Pack $199
 
 PhysMat 4D Optics & Silicon
 
-Closed-Form Physics.
+Drop 64 MB SSSS. 55.9 FPS at 4K.
 
 Abyssal Jade Cathedral · 109 FPS Path Tracing Master
 
@@ -103,29 +79,29 @@ Live 4D Solver
 
 4.8
 
-Get Suite $199
+Try Free PBR Calibrator
 
-Watch Film
+4K Pack $19
 
-From $199 · Perpetual 5-engine license · 0% royalty · 14-day refund
+Built by Mo Fan · From $19 · 0% royalty · 14-day no-questions refund
 
 Graphics & Rendering
 
-4D Optics Suite
+Free Calibrator + 4D SSS
 
-0 KB LUT · 109 FPS
+0 KB LUT · 55.9 FPS @ 4K
 
 Silicon & EDA
 
-ExactSynth 7nm
+ExactSynth 7nm ECO
 
 -55.02% Leak · 4.88 ms
 
-Physical AI & Robotics
+Verify Benchmarks First
 
-4-Modality Ground Truth
+3rd-Party Signoff Wall
 
-6.29M px · 0 Viol
+OpenROAD · ProfileGPU · Local
 
 01 ·
 
@@ -243,6 +219,14 @@ veraPDF 1.30
 
 22s automated ISO 14289-1 remediation
 
+INDEPENDENT BUILDER · ZERO SALES CALLS
+
+Built by independent graphics & EDA researcher Mo Fan. Every 4K & 7nm metric is reproducible on open third-party tools. Verify free first; 14-day refund.
+
+GitHub ↗
+
+hello@physmatlab.com
+
 01
 
 Verify locally via WASM & free sample
@@ -280,3 +264,19 @@ Pricing
 QED Live Shield
 
 Physical AI Data
+
+PBR Calibrator
+
+3D Optics Studio
+
+Research
+
+Benchmarks
+
+2027 ADA Audit
+
+UE5 Compare
+
+Whitepaper
+
+Journal

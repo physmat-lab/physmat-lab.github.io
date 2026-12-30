@@ -3,7 +3,7 @@
 > Summary: PhysMat Lab B2B Procurement: $2,500+ conservation-verified 4-modality Physical AI synthetic data, Studio unlimited 4D SSS licensing, $3,500 5-day GPU roofline audit, corporate invoices & Mutual NDA.
 PhysMat
 
-Home
+4D Optics
 
 Silicon EDA
 
@@ -13,39 +13,23 @@ Pricing
 
 Journal
 
-Labs
+Tools
 
-QED Live
-
-Blind-commit quant feed, risk shield & 12 x402 routes
-
-PBR Calibrator
+Free PBR Calibrator
 
 Zero-upload browser audit for albedo & metallic leaks
-
-WASM Workbench
-
-Local security, Greeks, ACES & physics audit suite
 
 3D Optics Studio
 
 Zero-upload 4K 5-channel PBR+SSS map extractor
 
-Enterprise
+Enterprise & NDA
 
-4-modality Physical AI data, invoices & Mutual NDA
+4-modality Physical AI data, invoices & 48h blind audit
 
-2027 ADA Audit
+Repro & API Docs
 
-15 .gov/.edu PDF/UA-1 veraPDF compliance benchmark
-
-API Docs
-
-OpenAPI 3.1, 17-tool MCP & x402 protocol reference
-
-System Status
-
-Edge worker availability, R2 delivery & live probes
+Local reproduction notes, OpenAPI & system status
 
 中文
 
@@ -53,7 +37,7 @@ Get Pack $199
 
 PhysMat
 
-Home
+4D Optics
 
 Silicon EDA
 
@@ -65,21 +49,13 @@ Journal
 
 Labs & Docs
 
-QED Live
-
-PBR Calibrator
-
-WASM Workbench
+Free PBR Calibrator
 
 3D Optics Studio
 
-Enterprise
+Enterprise & NDA
 
-2027 ADA Audit
-
-API Docs
-
-System Status
+Repro & API Docs
 
 Get Pack $199
 
@@ -280,3 +256,27 @@ CONTACT EMAIL
 BOTTLENECK & PASS CRITERIA (1 SENTENCE)
 
 Lock 24h Slot ($199 · 100% Credited & Refundable)
+
+Submit Spec for 15-Min Feasibility Review
+
+Direct enterprise purchase · Lock fixed sprint ($1,500 · 14d refund)
+
+Creem Card · Afdian CNY · Base USDC
+
+BTC Proof Ledger ↗
+
+02 ·
+
+DELIVERY TRACKS
+
+Direct Engineering Engagement, Zero Brokerage
+
+Select a track to pre-configure the technical inquiry below, or unlock self-serve $199 perpetual seats immediately.
+
+TRACK 01 · EXACT-SYNTH EDA ECO
+
+Air-Gapped Post-Synthesis Leakage ECO & 48h Blind Netlist Sprint
+
+$1,500+
+
+Pay only after local OpenSTA/OpenROAD verification passes · 369 KB air-gapped CLI

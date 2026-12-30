@@ -3,7 +3,7 @@
 > Summary: Reproducible engineering deep dives from PhysMat Lab: eliminating UE5.9's 64 MB SSSS render target, conservation-exact 4-modality Physical AI synthetic data, and sub-10KB zero-browser WASM32 kernels.
 PhysMat
 
-Home
+4D Optics
 
 Silicon EDA
 
@@ -13,39 +13,23 @@ Pricing
 
 Journal
 
-Labs
+Tools
 
-QED Live
-
-Blind-commit quant feed, risk shield & 12 x402 routes
-
-PBR Calibrator
+Free PBR Calibrator
 
 Zero-upload browser audit for albedo & metallic leaks
-
-WASM Workbench
-
-Local security, Greeks, ACES & physics audit suite
 
 3D Optics Studio
 
 Zero-upload 4K 5-channel PBR+SSS map extractor
 
-Enterprise
+Enterprise & NDA
 
-4-modality Physical AI data, invoices & Mutual NDA
+4-modality Physical AI data, invoices & 48h blind audit
 
-2027 ADA Audit
+Repro & API Docs
 
-15 .gov/.edu PDF/UA-1 veraPDF compliance benchmark
-
-API Docs
-
-OpenAPI 3.1, 17-tool MCP & x402 protocol reference
-
-System Status
-
-Edge worker availability, R2 delivery & live probes
+Local reproduction notes, OpenAPI & system status
 
 中文
 
@@ -53,7 +37,7 @@ Get Pack $199
 
 PhysMat
 
-Home
+4D Optics
 
 Silicon EDA
 
@@ -65,21 +49,13 @@ Journal
 
 Labs & Docs
 
-QED Live
-
-PBR Calibrator
-
-WASM Workbench
+Free PBR Calibrator
 
 3D Optics Studio
 
-Enterprise
+Enterprise & NDA
 
-2027 ADA Audit
-
-API Docs
-
-System Status
+Repro & API Docs
 
 Get Pack $199
 
@@ -280,3 +256,27 @@ Inspect 7,983+ BTC-anchored blind-commit reveal rounds, audited 2Y Sharpe 4.22 /
 7,983+ Rounds
 
 14 Base x402
+
+physmatlab.com
+
+Read
+
+WASM32 CORE
+
+WASM32
+
+2026-12-26
+
+Release Ledger
+
+PhysMat Platform Engineering Changelog: Merkle Releases, 5-Engine Packs & Edge Protocol
+
+Chronological ledger of WASM32 SHA-256 releases, UE5.9 .uasset pack updates, 4-modality Parquet drops, and Cloudflare Edge commerce upgrades.
+
+SHA-256 Verified
+
+Merkle Root
+
+physmatlab.com
+
+Read

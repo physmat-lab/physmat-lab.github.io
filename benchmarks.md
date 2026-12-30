@@ -3,7 +3,7 @@
 > Summary: Silicon-verified leaderboards: Real-Time 4K SSS FPS & VRAM Ladder (UE5.9 55.9 FPS, 0.00 ms SSSS pass, PBRT-v4 9.39x, Blender Cycles 1.46x) & Physical AI Dataset Conservation Leaderboard.
 PhysMat
 
-Home
+4D Optics
 
 Silicon EDA
 
@@ -13,39 +13,23 @@ Pricing
 
 Journal
 
-Labs
+Tools
 
-QED Live
-
-Blind-commit quant feed, risk shield & 12 x402 routes
-
-PBR Calibrator
+Free PBR Calibrator
 
 Zero-upload browser audit for albedo & metallic leaks
-
-WASM Workbench
-
-Local security, Greeks, ACES & physics audit suite
 
 3D Optics Studio
 
 Zero-upload 4K 5-channel PBR+SSS map extractor
 
-Enterprise
+Enterprise & NDA
 
-4-modality Physical AI data, invoices & Mutual NDA
+4-modality Physical AI data, invoices & 48h blind audit
 
-2027 ADA Audit
+Repro & API Docs
 
-15 .gov/.edu PDF/UA-1 veraPDF compliance benchmark
-
-API Docs
-
-OpenAPI 3.1, 17-tool MCP & x402 protocol reference
-
-System Status
-
-Edge worker availability, R2 delivery & live probes
+Local reproduction notes, OpenAPI & system status
 
 中文
 
@@ -53,7 +37,7 @@ Get Pack $199
 
 PhysMat
 
-Home
+4D Optics
 
 Silicon EDA
 
@@ -65,21 +49,13 @@ Journal
 
 Labs & Docs
 
-QED Live
-
-PBR Calibrator
-
-WASM Workbench
+Free PBR Calibrator
 
 3D Optics Studio
 
-Enterprise
+Enterprise & NDA
 
-2027 ADA Audit
-
-API Docs
-
-System Status
+Repro & API Docs
 
 Get Pack $199
 
@@ -280,3 +256,27 @@ Offline CPU/GPU
 Equal-RMSE Target
 
 1.00× (PhysMat is 9.39× faster)
+
+#3
+
+Blender Cycles Random-Walk SSS (256 spp)
+
+0 KB
+
+Offline Raymarch
+
+256 spp Reference
+
+1.00× (PhysMat is 1.46× faster)
+
+#4
+
+UE5.9 Built-in Subsurface Profile (SSSS)
+
++64 MB RT
+
+1.73 ms
+
+53.2 FPS
+
+Screen-Space Halo Bleed

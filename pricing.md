@@ -3,7 +3,7 @@
 > Summary: Instant Creem USD, Afdian CNY & Base USDC checkout: $19 4K Entry Pack, $199 Studio Perpetual 4D SSS (≤5 seats, 139 MB ZIP), $39/mo RatchetGuard MCP Pro, $1,500 1-week sprint & $2,500+ 4-modality Physical AI data.
 PhysMat
 
-Home
+4D Optics
 
 Silicon EDA
 
@@ -13,39 +13,23 @@ Pricing
 
 Journal
 
-Labs
+Tools
 
-QED Live
-
-Blind-commit quant feed, risk shield & 12 x402 routes
-
-PBR Calibrator
+Free PBR Calibrator
 
 Zero-upload browser audit for albedo & metallic leaks
-
-WASM Workbench
-
-Local security, Greeks, ACES & physics audit suite
 
 3D Optics Studio
 
 Zero-upload 4K 5-channel PBR+SSS map extractor
 
-Enterprise
+Enterprise & NDA
 
-4-modality Physical AI data, invoices & Mutual NDA
+4-modality Physical AI data, invoices & 48h blind audit
 
-2027 ADA Audit
+Repro & API Docs
 
-15 .gov/.edu PDF/UA-1 veraPDF compliance benchmark
-
-API Docs
-
-OpenAPI 3.1, 17-tool MCP & x402 protocol reference
-
-System Status
-
-Edge worker availability, R2 delivery & live probes
+Local reproduction notes, OpenAPI & system status
 
 中文
 
@@ -53,7 +37,7 @@ Get Pack $199
 
 PhysMat
 
-Home
+4D Optics
 
 Silicon EDA
 
@@ -65,31 +49,25 @@ Journal
 
 Labs & Docs
 
-QED Live
-
-PBR Calibrator
-
-WASM Workbench
+Free PBR Calibrator
 
 3D Optics Studio
 
-Enterprise
+Enterprise & NDA
 
-2027 ADA Audit
-
-API Docs
-
-System Status
+Repro & API Docs
 
 Get Pack $199
 
-ALGORITHMIC PRICING · 24H TURNAROUND · ZERO-TRUST ESCROW
+TRY LOCALLY FREE · TRANSPARENT PRICING · 14-DAY REFUND
 
-Algorithmic Pricing, Verified in 24 Hours
+Verify Locally Free. Buy Only When It Fits.
 
-Custom bottlenecks priced by a transparent formula: $199 refundable slot deposit (100% credited), 24h time-locked verification build, pay balance only after pass; standard kits ship in 0s with 14d refund.
+Run zero-upload PBR calibration and WASM proofs locally with zero login. Entry 4K packs start at $19, 5-engine perpetual license is $199 (0% royalty), and custom sprints use a $199 refundable slot deposit — all backed by a 14-day refund.
 
-Lock 24h Slot ($199)
+Try Free PBR Calibrator
+
+4K Entry Pack ($19)
 
 USD · Creem
 
@@ -280,3 +258,25 @@ GPU / Physics / Bio-Chem Sim
 Silicon RTL / Multi-Vt ECO
 
 1.65
+
+Scope Units (S)
+
+units
+
+1.29
+
+1: Single Kernel / Query
+
+5: Multi-Module Pipeline
+
+Turnaround SLA (T)
+
+24h Express · 1.0×
+
+72h Standard · 0.8×
+
+Verification Gate (V)
+
+Bit-Exact / Tolerance Suite (1.0×)
+
+Formal Equivalence Proof (1.35×)
