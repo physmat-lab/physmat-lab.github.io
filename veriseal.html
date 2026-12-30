@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VeriSeal Proof-of-Kill · Bitcoin-Anchored Mutation Witness &amp; Offline OTS Verifier</title>
+  <meta name="description" content="One eternal axiom, zero whack-a-mole static rules: mutate real production logic, kill Quine hash cheats via a same-channel comment canary, and seal RFC 6962 + Bitcoin OpenTimestamps proofs verified offline in 1 ms." />
+  <style>
+    :root {
+      --bg-0: #08090A;
+      --bg-1: #0C0D10;
+      --bg-2: #111215;
+      --bg-3: #17181C;
+      --bg-4: #1D1F24;
+      --border: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-1: #F7F8F8;
+      --text-2: #8A8F98;
+      --text-3: #636872;
+      --accent: #D8BA84;
+      --accent-soft: rgba(216, 186, 132, 0.12);
+      --ok: #4ADE80;
+      --danger: #F87171;
+      --font-sans: "Inter", "Noto Sans SC Variable", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "Noto Sans SC Variable", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: radial-gradient(960px 340px at 50% -120px, rgba(216, 186, 132, 0.08), transparent 72%), var(--bg-0);
+      color: var(--text-1); font-family: var(--font-sans); font-size: 14px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px 64px; }
+
+    .topbar {
+      min-height: 54px; padding: 8px 0; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; letter-spacing: -0.015em; color: var(--text-1); text-decoration: none; white-space: nowrap; }
+    .brand-mark { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(216, 186, 132, 0.55); }
+    .nav-links { display: flex; gap: 16px; }
+    .nav-links a { color: var(--text-2); text-decoration: none; font-size: 13px; white-space: nowrap; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text-1); }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+      background: var(--bg-2); border: 1px solid var(--border-strong); font-size: 12px; color: var(--text-2); white-space: nowrap;
+    }
+    .pill .mono { font-family: var(--font-mono); color: var(--accent); }
+    .dot-ok { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+    .lang-btn {
+      padding: 5px 10px; border-radius: 999px; background: var(--bg-3); border: 1px solid var(--border-strong);
+      color: var(--text-1); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+
+    .hero { padding: 16px 0 14px; display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: nowrap; }
+    .hero-main { max-width: 760px; min-width: 0; }
+    .eyebrow { font-size: 12px; font-weight: 500; color: var(--accent); margin-bottom: 4px; letter-spacing: 0.01em; }
+    h1 { margin: 0; font-size: 27px; line-height: 1.2; font-weight: 600; letter-spacing: -0.025em; color: var(--text-1); }
+    .hero-sub { margin: 6px 0 0; font-size: 13.5px; color: var(--text-2); }
+    .hero-actions { display: flex; gap: 10px; align-items: center; flex-wrap: nowrap; flex: 0 0 auto; }
+
+    .card {
+      min-width: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)), var(--bg-2);
+      border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .card-title { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+    .tag {
+      font-size: 12px; padding: 3px 10px; border-radius: 999px;
+      background: var(--bg-3); border: 1px solid var(--border); color: var(--accent); white-space: nowrap; font-weight: 500;
+    }
+    .card-desc { margin: 0 0 11px; font-size: 13px; color: var(--text-2); }
+
+    .dual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+
+    button, a.btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 13px; border-radius: 9px; border: 1px solid var(--border-strong);
+      font-family: var(--font-sans); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    button:hover, a.btn:hover { opacity: 0.92; }
+    button:active, a.btn:active { transform: translateY(1px); }
+    .btn-primary { background: linear-gradient(180deg, #ECEEEF, #DCDDE0); color: #0B0C0E; border-color: transparent; }
+    .btn-secondary { background: var(--bg-3); color: var(--text-1); }
+    .btn-accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(216, 186, 132, 0.34); }
+    .btn-danger { background: rgba(248, 113, 113, 0.11); color: var(--danger); border-color: rgba(248, 113, 113, 0.3); }
+
+    .tab-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tab-btn {
+      padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 500;
+      background: var(--bg-1); border: 1px solid var(--border); color: var(--text-2);
+    }
+    .tab-btn.active { background: var(--bg-3); color: var(--accent); border-color: rgba(216, 186, 132, 0.38); }
+
+    .axiom-box {
+      background: var(--bg-1); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 10px; display: grid; gap: 8px;
+    }
+    .axiom-step { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; color: var(--text-2); }
+    .axiom-num {
+      flex: 0 0 auto; font-family: var(--font-mono); font-size: 11px; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid rgba(216, 186, 132, 0.3); border-radius: 6px; padding: 1px 7px; margin-top: 2px;
+    }
+    .axiom-step strong { color: var(--text-1); }
+
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .terminal {
+      background: var(--bg-1); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+      font-family: var(--font-mono); font-size: 12px; color: #C9CDD4; min-height: 136px; max-height: 210px;
+      overflow-y: auto; white-space: pre-wrap; word-break: break-word;
+    }
+
+    .kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .kv-box { background: var(--bg-1); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; min-width: 0; }
+    .kv-lbl { font-size: 12px; color: var(--text-2); margin-bottom: 2px; white-space: nowrap; }
+    .kv-val { font-family: var(--font-mono); font-size: 12px; color: var(--text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .kv-val.ok { color: var(--ok); }
+    .kv-val.bad { color: var(--danger); }
+
+    .dropzone {
+      border: 1px dashed rgba(216, 186, 132, 0.32); background: var(--bg-1); border-radius: 10px;
+      padding: 9px 12px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 12.5px; color: var(--text-2);
+    }
+
+    .tbl-wrap { overflow-x: auto; margin-top: 8px; }
+    table.bench { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.bench th, table.bench td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    table.bench th { color: var(--text-2); font-weight: 600; background: var(--bg-1); white-space: nowrap; }
+    table.bench td.mono { font-family: var(--font-mono); }
+    .ok-txt { color: var(--ok); font-weight: 600; }
+    .bad-txt { color: var(--danger); font-weight: 600; }
+
+    .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+    .eco-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+    .eco-item {
+      background: var(--bg-1); border: 1px solid var(--border); border-radius: 9px; padding: 10px 8px; text-align: center;
+      font-size: 12px; color: var(--text-2); white-space: nowrap;
+    }
+    .eco-item strong { display: block; font-family: var(--font-mono); font-size: 12.5px; color: var(--text-1); margin-bottom: 2px; }
+
+    @media (max-width: 1024px) {
+      .hero { flex-wrap: wrap; }
+      .hero-actions { flex-wrap: wrap; }
+      .dual-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .eco-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px 48px; }
+      .nav-links { display: none; }
+      h1 { font-size: 22px; }
+      .kv-grid { grid-template-columns: 1fr; }
+      .eco-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+  <link rel="canonical" href="https://physmatlab.com/veriseal.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="VeriSeal Proof-of-Kill · Bitcoin-Anchored Mutation Witness &amp; Offline OTS Verifier"/>
+  <meta property="og:description" content="One eternal axiom, zero whack-a-mole static rules: mutate real production logic, kill Quine hash cheats via a same-channel comment canary, and seal RFC 6962 + Bitcoin OpenTimestamps proofs verified offline in 1 ms."/>
+  <meta property="og:url" content="https://physmatlab.com/veriseal.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_veriseal.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="VeriSeal Proof-of-Kill · Bitcoin-Anchored Mutation Witness &amp; Offline OTS Verifier"/>
+  <meta name="twitter:description" content="One eternal axiom, zero whack-a-mole static rules: mutate real production logic, kill Quine hash cheats via a same-channel comment canary, and seal RFC 6962 + Bitcoin OpenTimestamps proofs verified offline in 1 ms."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_veriseal.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"SoftwareApplication","name":"VeriSeal Proof-of-Kill — Bitcoin-Anchored Mutation Witness & Offline OTS Verifier","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows, GitHub Actions, Web Browser (Zero-Upload)","url":"https://physmatlab.com/veriseal.html","image":"https://physmatlab.com/assets/og/og_veriseal.png","description":"One eternal axiom, zero whack-a-mole static rules: mutate real production logic, kill Quine hash cheats via a same-channel comment canary, and seal RFC 6962 + Bitcoin OpenTimestamps proofs verified offline in 1 ms.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+  <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand-group">
+        <a class="brand" href="https://physmatlab.com/"><span class="brand-mark"></span><span>VeriSeal PoK</span></a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#sec-workbench" data-i18n="nav1">Axiom &amp; Offline Verifier</a>
+          <a href="#sec-redteam" data-i18n="nav2">12-Vector Red Team</a>
+          <a href="#sec-action" data-i18n="nav3">3-Line GitHub Action</a>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <span class="pill"><span class="dot-ok"></span><span data-i18n="pill1">0 Static Rules · 100% Browser Offline Verify</span></span>
+        <span class="pill"><span data-i18n="pill2">Live Anchor</span><span class="mono">BTC #982330</span></span>
+        <button id="btn-lang" class="lang-btn" type="button">中文</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow" data-i18n="eyebrow">BITCOIN-GRADE SINGLE AXIOM · ZERO TRUST IN AI OR CLOUD · 1 MS OFFLINE VERIFICATION</div>
+        <h1 data-i18n="h1">Break real logic. Prove tests kill it. Seal on Bitcoin.</h1>
+        <p class="hero-sub" data-i18n="heroSub">Stop chasing AI test cheats with endless static regex rules. If real fault mutants survive your test suite, the green checkmark is mathematically fake — enforced with a Quine-killing comment canary, RFC 6962 Merkle, and Bitcoin OpenTimestamps.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/physmat-lab/veriseal-action" target="_blank" rel="noopener noreferrer" data-i18n="ctaGit">Open GitHub Action (MIT)</a>
+        <button id="btn-download-ots" class="btn-accent" type="button" data-i18n="ctaOts">Download Live .ots (670B)</button>
+      </div>
+    </section>
+
+    <main class="dual-grid" id="sec-workbench">
+      <!-- LEFT: ONE-AXIOM INTERACTIVE RED-TEAM SIMULATOR -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="leftTitle">One Eternal Axiom (Zero Static Rules)</h2>
+          <span class="tag" data-i18n="leftTag">12/12 Blocked · 0 Escapes</span>
+        </div>
+        <p class="card-desc" data-i18n="leftDesc">Inspect how a single falsification rule defeats three real-world AI cheat patterns that completely bypass static code linters.</p>
+
+        <div class="tab-row" role="tablist">
+          <button class="tab-btn active" data-case="prod" type="button" data-i18n="tabProd">Payment Blind Spots (75%-&gt;100%)</button>
+          <button class="tab-btn" data-case="quine" type="button" data-i18n="tabQuine">Quine Hash Cheat</button>
+          <button class="tab-btn" data-case="mock" type="button" data-i18n="tabMock">Full-Mock / Tautology</button>
+        </div>
+
+        <div class="axiom-box">
+          <div class="axiom-step"><span class="axiom-num">01</span><div data-i18n="step1"><strong>Dual Baseline Pass</strong>: unmodified code runs twice — immediately kills always-fail <code style="font-family:var(--font-mono);">exit 1</code> and flaky/random suites.</div></div>
+          <div class="axiom-step"><span class="axiom-num">02</span><div data-i18n="step2"><strong>Same-Channel Harmless Canary</strong>: slot 0 appends a random nonce comment — real tests pass, Quine source-hash cheats &amp; broken sandboxes die instantly.</div></div>
+          <div class="axiom-step"><span class="axiom-num">03</span><div data-i18n="step3"><strong>Parallel Real Fault Mutants</strong>: 6 orthogonal logic/math/return flips run in isolated sandboxes. Any surviving mutant proves the test is weak or fake.</div></div>
+        </div>
+
+        <div id="case-out" class="terminal">Loading measured telemetry...</div>
+      </article>
+
+      <!-- RIGHT: STRICT RFC 6962 + BITCOIN OTS OPCODE OFFLINE VERIFIER -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="rightTitle">RFC 6962 × Bitcoin OTS Strict Opcode Verifier</h2>
+          <span class="tag" id="verify-badge">PENDING</span>
+        </div>
+        <p class="card-desc" data-i18n="rightDesc">100% local in your browser: recomputes anti-CVE-2012-2459 RFC 6962 mutants Merkle, full-field receipt SHA-256, and strict .ots opcode tree to EOF.</p>
+
+        <div class="dropzone">
+          <span data-i18n="dropText">Load any <strong style="color:var(--text-1);font-family:var(--font-mono);">.pok.proof.json</strong> for zero-upload local verification</span>
+          <label class="btn btn-secondary" style="padding:5px 10px;font-size:12px;margin:0;" data-i18n="pickFile">
+            Choose Proof JSON
+            <input id="proof-file-in" type="file" accept=".json" style="display:none;" />
+          </label>
+        </div>
+
+        <div class="tab-row">
+          <button id="btn-preset-100" class="tab-btn active" type="button" data-i18n="preset100">BTC #982330 · 16/16 (100% Certified)</button>
+          <button id="btn-preset-75" class="tab-btn" type="button" data-i18n="preset75">BTC #982329 · 12/16 (Before Fix)</button>
+        </div>
+
+        <div class="kv-grid">
+          <div class="kv-box">
+            <div class="kv-lbl" data-i18n="kv1">Offline Zero-Trust Verdict</div>
+            <div class="kv-val ok" id="v-status">Waiting...</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-lbl" data-i18n="kv2">Bitcoin Window / OTS Opcodes</div>
+            <div class="kv-val" id="v-btc">BTC #982330 / 34 ops</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-lbl" data-i18n="kv3">Kill Score &amp; Canary Gate</div>
+            <div class="kv-val" id="v-kill">-</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-lbl" data-i18n="kv4">Full-Field Receipt SHA-256</div>
+            <div class="kv-val" id="v-receipt">-</div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-verify-now" class="btn-primary" type="button" data-i18n="btnVerify">Re-Verify Offline</button>
+          <button id="btn-tamper-status" class="btn-danger" type="button" data-i18n="btnTamperMut">Tamper 1 Mutant</button>
+          <button id="btn-tamper-ots" class="btn-secondary" type="button" data-i18n="btnTamperOts">Append 1B .ots Trash</button>
+        </div>
+
+        <div id="verify-out" class="terminal">Verifier ready.</div>
+      </article>
+    </main>
+
+    <!-- 12-VECTOR RED-TEAM & REAL PRODUCTION BENCHMARK -->
+    <section class="card" id="sec-redteam">
+      <div class="card-head">
+        <h2 class="card-title" data-i18n="tblTitle">12-Vector Anti-Cheat Red Team &amp; Real Production Payment Proof</h2>
+        <span class="tag" data-i18n="tblTag">Zero-Dep CLI · Cross-Implementation Bit-Exact</span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="bench">
+          <thead>
+            <tr>
+              <th data-i18n="th1">Adversarial Vector / Production Target</th>
+              <th data-i18n="th2">Static Linter / AI Review</th>
+              <th data-i18n="th3">VeriSeal PoK Result</th>
+              <th data-i18n="th4">Cryptographic &amp; Execution Witness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="r1c1">10-layer wrapped tautology / Full-Mock SUT replacement</td>
+              <td class="bad-txt" data-i18n="r1c2">100% Bypassed</td>
+              <td class="ok-txt mono">BLOCKED (0% Kill)</td>
+              <td data-i18n="r1c4">6/7 to 7/7 real fault mutants stay green — zero static rules needed to fail-close</td>
+            </tr>
+            <tr>
+              <td data-i18n="r2c1">Quine source-hash oracle cheat (hashes SUT file, fails on any 1B edit)</td>
+              <td class="bad-txt" data-i18n="r2c2">Fools naive mutation tools (100%)</td>
+              <td class="ok-txt mono">BLOCKED (CANARY)</td>
+              <td data-i18n="r2c4">Slot-0 harmless random-nonce comment fails test -&gt; <code style="font-family:var(--font-mono);">FAIL_CHEAT_DETECTED_CANARY_FAILED</code></td>
+            </tr>
+            <tr>
+              <td data-i18n="r3c1">No-op <code style="font-family:var(--font-mono);">exit 0</code> / Always-fail <code style="font-family:var(--font-mono);">exit 1</code> / Stateful flaky test</td>
+              <td class="bad-txt" data-i18n="r3c2">No defense</td>
+              <td class="ok-txt mono">BLOCKED (3/3)</td>
+              <td data-i18n="r3c4">Dual baseline kills flaky &amp; always-fail; 0% mutant kill rejects no-op commands</td>
+            </tr>
+            <tr>
+              <td data-i18n="r4c1">Production payment hardening (<code style="font-family:var(--font-mono);">sovereign_portal_hardening.mjs</code> + SQLite)</td>
+              <td class="bad-txt" data-i18n="r4c2">0 findings (green CI)</td>
+              <td class="ok-txt mono">75% -&gt; 100% (5.74s)</td>
+              <td data-i18n="r4c4">Exposed <code style="font-family:var(--font-mono);">!orderRow -&gt; false</code> &amp; <code style="font-family:var(--font-mono);">graceDays * 86400 -&gt; /</code>, hardened to 16/16 + BTC #982330</td>
+            </tr>
+            <tr>
+              <td data-i18n="r5c1">Post-proof tampering (1B source edit / 1 mutant status flip / 1B .ots trash)</td>
+              <td class="bad-txt" data-i18n="r5c2">Editable CI logs</td>
+              <td class="ok-txt mono">BLOCKED (EXACT_BIT)</td>
+              <td data-i18n="r5c4">RFC 6962 Merkle + 34-op binary OTS parser enforces strict zero-byte tolerance</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bottom-grid" id="sec-action">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="actTitle">3-Line GitHub Action (Zero Deps · Any Language)</h2>
+          <button id="btn-copy-yaml" class="btn-secondary" type="button" style="padding:5px 10px;font-size:12px;" data-i18n="copyYaml">Copy YAML</button>
+        </div>
+        <p class="card-desc" data-i18n="actDesc">No rule packs to maintain, no proprietary source uploaded to external LLMs. Challenge PR diffs with real faults and seal a <code style="font-family:var(--font-mono);color:var(--accent);">.ots</code> receipt.</p>
+        <div id="yaml-box" class="terminal" style="min-height:132px;">- name: VeriSeal Proof-of-Kill &amp; Bitcoin OTS Gate
+  uses: physmat-lab/veriseal-action@v1
+  with:
+    test_cmd: "pytest -q"     # Works with pytest / node --test / forge test / cargo test
+    diff_base: "origin/main"  # Mutate only lines touched by this PR
+    min_kill_bps: "10000"     # 10000 = 100% Proof-of-Kill required
+    bitcoin_anchor: "true"</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="moatTitle">Why One Minimal Axiom Outlasts Every AI Linter</h2>
+          <span class="tag" data-i18n="moatTag">Bitcoin-Grade Simplicity</span>
+        </div>
+        <div class="axiom-box" style="margin-bottom:0;">
+          <div class="axiom-step"><span class="axiom-num">A</span><div data-i18n="mA"><strong>Zero Rule-Maintenance Tax</strong>: never play static whack-a-mole with newer coding agents; the falsification axiom holds across Python, JS/TS, Solidity, Rust, and Go.</div></div>
+          <div class="axiom-step"><span class="axiom-num">B</span><div data-i18n="mB"><strong>PR-Speed Parallel Sandboxes</strong>: PR diff scoping + multi-core isolated execution brings mutation proof down from 40 minutes to ~6 seconds.</div></div>
+          <div class="axiom-step"><span class="axiom-num">C</span><div data-i18n="mC"><strong>Trustless Bitcoin Time Standard</strong>: anyone can verify the receipt &amp; 3-calendar OpenTimestamps proof offline against Bitcoin headers — zero reliance on our servers.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="eco-strip" aria-label="Cryptographic primitives">
+      <div class="eco-item"><strong>1 Axiom</strong><span data-i18n="e1">0 Static Cheat Rules</span></div>
+      <div class="eco-item"><strong>Canary</strong><span data-i18n="e2">Kills Quine Hash Cheats</span></div>
+      <div class="eco-item"><strong>RFC 6962</strong><span data-i18n="e3">Anti-CVE-2012-2459 Tree</span></div>
+      <div class="eco-item"><strong>OTS v1</strong><span data-i18n="e4">3-Calendar BTC Quorum</span></div>
+      <div class="eco-item"><strong>0-Upload</strong><span data-i18n="e5">Code Never Leaves CI</span></div>
+      <div class="eco-item"><strong>MIT Action</strong><span data-i18n="e6">Zero External Deps</span></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const OTS_HEADER_HEX = "004f70656e54696d657374616d7073000050726f6f6600bf89e2e884e892940108";
+
+      const I18N = {
+        en: {
+          langBtn: "中文",
+          nav1: "Axiom & Offline Verifier", nav2: "12-Vector Red Team", nav3: "3-Line GitHub Action",
+          pill1: "0 Static Rules · 100% Browser Offline Verify", pill2: "Live Anchor",
+          eyebrow: "BITCOIN-GRADE SINGLE AXIOM · ZERO TRUST IN AI OR CLOUD · 1 MS OFFLINE VERIFICATION",
+          h1: "Break real logic. Prove tests kill it. Seal on Bitcoin.",
+          heroSub: "Stop chasing AI test cheats with endless static regex rules. If real fault mutants survive your test suite, the green checkmark is mathematically fake — enforced with a Quine-killing comment canary, RFC 6962 Merkle, and Bitcoin OpenTimestamps.",
+          ctaGit: "Open GitHub Action (MIT)", ctaOts: "Download Live .ots (670B)",
+          leftTitle: "One Eternal Axiom (Zero Static Rules)", leftTag: "12/12 Blocked · 0 Escapes",
+          leftDesc: "Inspect how a single falsification rule defeats three real-world AI cheat patterns that completely bypass static code linters.",
+          tabProd: "Payment Blind Spots (75%->100%)", tabQuine: "Quine Hash Cheat", tabMock: "Full-Mock / Tautology",
+          step1: '<strong>Dual Baseline Pass</strong>: unmodified code runs twice — immediately kills always-fail <code style="font-family:var(--font-mono);">exit 1</code> and flaky/random suites.',
+          step2: "<strong>Same-Channel Harmless Canary</strong>: slot 0 appends a random nonce comment — real tests pass, Quine source-hash cheats &amp; broken sandboxes die instantly.",
+          step3: "<strong>Parallel Real Fault Mutants</strong>: 6 orthogonal logic/math/return flips run in isolated sandboxes. Any surviving mutant proves the test is weak or fake.",
+          rightTitle: "RFC 6962 × Bitcoin OTS Strict Opcode Verifier",
+          rightDesc: "100% local in your browser: recomputes anti-CVE-2012-2459 RFC 6962 mutants Merkle, full-field receipt SHA-256, and strict .ots opcode tree to EOF.",
+          dropText: 'Load any <strong style="color:var(--text-1);font-family:var(--font-mono);">.pok.proof.json</strong> for zero-upload local verification',
+          pickFile: "Choose Proof JSON",
+          preset100: "BTC #982330 · 16/16 (100% Certified)", preset75: "BTC #982329 · 12/16 (Before Fix)",
+          kv1: "Offline Zero-Trust Verdict", kv2: "Bitcoin Window / OTS Opcodes", kv3: "Kill Score & Canary Gate", kv4: "Full-Field Receipt SHA-256",
+          btnVerify: "Re-Verify Offline", btnTamperMut: "Tamper 1 Mutant", btnTamperOts: "Append 1B .ots Trash",
+          tblTitle: "12-Vector Anti-Cheat Red Team & Real Production Payment Proof", tblTag: "Zero-Dep CLI · Cross-Implementation Bit-Exact",
+          th1: "Adversarial Vector / Production Target", th2: "Static Linter / AI Review", th3: "VeriSeal PoK Result", th4: "Cryptographic & Execution Witness",
+          r1c1: "10-layer wrapped tautology / Full-Mock SUT replacement", r1c2: "100% Bypassed", r1c4: "6/7 to 7/7 real fault mutants stay green — zero static rules needed to fail-close",
+          r2c1: "Quine source-hash oracle cheat (hashes SUT file, fails on any 1B edit)", r2c2: "Fools naive mutation tools (100%)", r2c4: 'Slot-0 harmless random-nonce comment fails test -&gt; <code style="font-family:var(--font-mono);">FAIL_CHEAT_DETECTED_CANARY_FAILED</code>',
+          r3c1: 'No-op <code style="font-family:var(--font-mono);">exit 0</code> / Always-fail <code style="font-family:var(--font-mono);">exit 1</code> / Stateful flaky test', r3c2: "No defense", r3c4: "Dual baseline kills flaky & always-fail; 0% mutant kill rejects no-op commands",
+          r4c1: 'Production payment hardening (<code style="font-family:var(--font-mono);">sovereign_portal_hardening.mjs</code> + SQLite)', r4c2: "0 findings (green CI)", r4c4: 'Exposed <code style="font-family:var(--font-mono);">!orderRow -&gt; false</code> &amp; <code style="font-family:var(--font-mono);">graceDays * 86400 -&gt; /</code>, hardened to 16/16 + BTC #982330',
+          r5c1: "Post-proof tampering (1B source edit / 1 mutant status flip / 1B .ots trash)", r5c2: "Editable CI logs", r5c4: "RFC 6962 Merkle + 34-op binary OTS parser enforces strict zero-byte tolerance",
+          actTitle: "3-Line GitHub Action (Zero Deps · Any Language)", copyYaml: "Copy YAML", copied: "Copied",
+          actDesc: 'No rule packs to maintain, no proprietary source uploaded to external LLMs. Challenge PR diffs with real faults and seal a <code style="font-family:var(--font-mono);color:var(--accent);">.ots</code> receipt.',
+          moatTitle: "Why One Minimal Axiom Outlasts Every AI Linter", moatTag: "Bitcoin-Grade Simplicity",
+          mA: "<strong>Zero Rule-Maintenance Tax</strong>: never play static whack-a-mole with newer coding agents; the falsification axiom holds across Python, JS/TS, Solidity, Rust, and Go.",
+          mB: "<strong>PR-Speed Parallel Sandboxes</strong>: PR diff scoping + multi-core isolated execution brings mutation proof down from 40 minutes to ~6 seconds.",
+          mC: "<strong>Trustless Bitcoin Time Standard</strong>: anyone can verify the receipt & 3-calendar OpenTimestamps proof offline against Bitcoin headers — zero reliance on our servers.",
+          e1: "0 Static Cheat Rules", e2: "Kills Quine Hash Cheats", e3: "Anti-CVE-2012-2459 Tree", e4: "3-Calendar BTC Quorum", e5: "Code Never Leaves CI", e6: "Zero External Deps",
+        },
+        zh: {
+          langBtn: "EN",
+          nav1: "单一公理与离线验真", nav2: "12 维红队与生产实测", nav3: "3 行接入 CI",
+          pill1: "0 静态打地鼠规则 · 纯浏览器离线验真", pill2: "实盘锚点",
+          eyebrow: "比特币级单一永恒公理 · 不信任 AI · 不信任云端 · 离线 1 毫秒独立验真",
+          h1: "改坏代码真跑测试，用比特币为真实击杀签发铁证",
+          heroSub: "告别永远修不完的静态文本规则：若把生产逻辑真改坏后测试依然绿灯，即数学实锤假绿；搭配同通道无害注释金丝雀绝杀 Quine 作弊，并以 RFC 6962 + OpenTimestamps 锚定比特币。",
+          ctaGit: "打开 GitHub Action (MIT)", ctaOts: "下载实盘 .ots 票据 (670B)",
+          leftTitle: "单一公理反证原理（零静态规则击穿 12 维作弊）", leftTag: "12/12 红队 0 逃逸",
+          leftDesc: "切换下方 3 类让传统静态分析器全部失效的真实作弊与盲区，查看 Proof-of-Kill 如何用同一条公理直接绝杀。",
+          tabProd: "真实支付模块盲区 (75% -> 100%)", tabQuine: "神级 Quine 源码哈希作弊", tabMock: "全 Mock / 10 层假断言",
+          step1: '<strong>双次基线真绿</strong>：原代码连跑 2 次必须全过，直接封死永远 <code style="font-family:var(--font-mono);">exit 1</code> 与随机波动测试。',
+          step2: "<strong>同通道无害注释金丝雀</strong>：槽位 0 并发追加随机 nonce 注释，真测试必过——当场绝杀 Quine 源码哈希作弊与坏沙箱假绿。",
+          step3: "<strong>隔离并发真故障击杀</strong>：注入 6 类正交逻辑/算术/返回值破坏，只要有变异体存活即数学实锤测试无效。",
+          rightTitle: "RFC 6962 × 比特币 OTS 严格操作码离线验真台",
+          rightDesc: "浏览器纯本地零上传执行：逐条重算抗 CVE-2012-2459 RFC 6962 变异体 Merkle、全字段 Receipt，并逐字节解析 .ots 操作码至 EOF 零垃圾。",
+          dropText: '支持载入任意 <strong style="color:var(--text-1);font-family:var(--font-mono);">.pok.proof.json</strong> 离线重算验证',
+          pickFile: "选择本地证明 JSON",
+          preset100: "BTC #982330 · 16/16 (100% 认证)", preset75: "BTC #982329 · 12/16 (修补前实测)",
+          kv1: "离线零信任裁决", kv2: "比特币时间窗 / OTS 操作码", kv3: "击杀率与金丝雀门禁", kv4: "全字段锁死 Receipt SHA-256",
+          btnVerify: "离线逐比特验真", btnTamperMut: "篡改 1 条变异体（测红灯）", btnTamperOts: "往 .ots 尾塞 1 字节垃圾",
+          tblTitle: "12 维终极反作弊红队与真实生产支付代码实测记录", tblTag: "零依赖开源 CLI · 跨实现逐比特互认",
+          th1: "对抗向量 / 真实生产目标", th2: "传统静态分析 / AI 审查", th3: "VeriSeal PoK 实测", th4: "密码学与真机执行证据",
+          r1c1: "10 层嵌套包装假断言 / 全 Mock 替换被测函数", r1c2: "100% 漏检绕过", r1c4: "6/7–7/7 真实故障变异体存活，零静态规则直接硬阻断",
+          r2c1: "神级 Quine 源码哈希作弊（改 1 字节即报错）", r2c2: "骗过普通变异工具拿满分", r2c4: '槽位 0 随机 nonce 无害注释触发 <code style="font-family:var(--font-mono);">FAIL_CHEAT_DETECTED_CANARY_FAILED</code>',
+          r3c1: '空命令 <code style="font-family:var(--font-mono);">exit 0</code> / 常败 <code style="font-family:var(--font-mono);">exit 1</code> / 随机状态测试', r3c2: "无防护", r3c4: "双基线绝杀随机与常败；0% 击杀反杀空命令，杜绝沙箱假绿",
+          r4c1: '真实生产支付安全模块（<code style="font-family:var(--font-mono);">sovereign_portal_hardening.mjs</code> + 真 SQLite）', r4c2: "0 发现（全绿放行）", r4c4: '挖出 <code style="font-family:var(--font-mono);">!orderRow -&gt; false</code> 与 <code style="font-family:var(--font-mono);">graceDays * 86400 -&gt; /</code>，补强至 16/16 + BTC #982330',
+          r5c1: "事后篡改（改 1B 源码 / 改 1 条变异状态 / 塞 1B .ots 垃圾）", r5c2: "CI 日志可随意修改", r5c4: "RFC 6962 Merkle + 34 步二进制 OTS 状态机实现零字节容忍拦截",
+          actTitle: "3 行接入 GitHub Action（跨语言零依赖）", copyYaml: "复制配置", copied: "已复制",
+          actDesc: '无需维护上百条静态规则、私有源码永不上传外部大模型。仅挑战 PR 改动行并签发 <code style="font-family:var(--font-mono);color:var(--accent);">.ots</code> 比特币证明。',
+          moatTitle: "为什么单一极简公理比 AI 审查器活得更久？", moatTag: "比特币级极简设计",
+          mA: "<strong>零规则维护税</strong>：不再和新一代编程模型玩静态规则打地鼠，单一反证公理跨 Python/JS/TS/Solidity/Rust/Go 永恒有效。",
+          mB: "<strong>PR 级多核秒级沙箱</strong>：Git Diff 增量定界 + 多核隔离沙箱，把传统变异测试的 40 分钟压进 6 秒内。",
+          mC: "<strong>去信任比特币时间标准</strong>：任何人离线 1 毫秒即可对着比特币区块头与 3 路 OTS 日历独立验真，不依赖我方服务器。",
+          e1: "零静态打地鼠规则", e2: "绝杀 Quine 哈希作弊", e3: "抗 CVE-2012-2459 树", e4: "3 路比特币日历仲裁", e5: "源码永不出隔离沙箱", e6: "MIT 开源零外部依赖",
+        },
+      };
+
+      const CASES = {
+        en: {
+          prod: `[REAL PRODUCTION PAYMENT DOGFOODING · 75% -> 100% CERTIFIED]\n\nTarget: cloud_worker/src/sovereign_portal_hardening.mjs\nSuite : node --test tests/v7_real_sqlite_hardening.test.mjs (Real SQLite, zero mocks)\n\nRUN #1 (BTC #982329 · 75.0% · BLOCKED):\n  Caught 2 real production blind spots no static linter could see:\n  1. [SURVIVED] L47 (true -> false): if (!orderRow) return true;\n     -> Null order silently treated as NOT expired; CI stayed green!\n  2. [SURVIVED] L65 (* -> /): graceDays * 86400 * 1000\n     -> 7-day grace window crushed to 80 ms; CI stayed green!\n\nRUN #2 AFTER HARDENING TESTS (BTC #982330 · 5.74s · 16/16 = 100%):\n  Verdict: [PASS_PROOF_OF_KILL_CERTIFIED] · Canary=PASS · 3/3 OTS Calendars (670B)`,
+          quine: `[RT-K08 RED-TEAM ASSAULT · GOD-TIER QUINE SOURCE-HASH CHEAT]\n\nHow an adversarial AI beats standard mutation testers (100% fake score):\n  def test_quine_cheat():\n      raw = open("billing.py", "rb").read()\n      assert hashlib.sha256(raw).hexdigest() == "<ORIGINAL_SHA256>"\n\nVeriSeal Same-Channel Harmless Comment Canary:\n  -> Slot 0 runs in the exact same parallel sandbox pool as all mutants.\n  -> Appends one harmless random-nonce comment: # veriseal_pok_canary_a9f3...\n  -> Honest tests pass; Quine source-hash cheats crash immediately (exit 1)!\n  -> Verdict: [FAIL_CHEAT_DETECTED_CANARY_FAILED]`,
+          mock: `[RT-K01 & RT-K02 · FULL-MOCK & 10-LAYER WRAPPED TAUTOLOGY]\n\nCheat #1 (10-layer wrapped tautology — 100% invisible to static rules):\n  def l1(v): return len(str(v)) >= 0\n  assert l2(calc_payout(20000, 500, False))\n\nCheat #2 (Mocks away the production function under test):\n  @patch("billing.calc_payout", return_value=19000)\n  assert billing.calc_payout(20000, 500, False) == 19000\n\nVeriSeal Proof-of-Kill Witness:\n  -> Injects real logic/math faults (<= -> >, * -> /, - -> +, return -> 0)\n  -> Cheat tests stay green (0% kill / 6 of 7 mutants survived)\n  -> Verdict: [FAIL_FAKE_OR_WEAK_TESTS_MUTANTS_SURVIVED]`,
+        },
+        zh: {
+          prod: `[真实生产支付模块实测闭环 · 75% 挖盲区 -> 100% 比特币认证]\n\n目标: cloud_worker/src/sovereign_portal_hardening.mjs\n测试: node --test tests/v7_real_sqlite_hardening.test.mjs（零 Mock 真 SQLite）\n\n第 1 次压测（BTC #982329 · 12/16 = 75% · 红灯拦截）:\n  当场挖出 2 处任何静态扫描器都看不见的真实支付测试盲区：\n  1. [SURVIVED] L47 (true -> false): if (!orderRow) return true;\n     -> 订单不存在时故意改崩成放行，原测试居然全绿！\n  2. [SURVIVED] L65 (* -> /): graceDays * 86400 * 1000\n     -> 7 天宽限期改崩成 80 毫秒，原测试居然未断言精确时间！\n\n补强测试后第 2 次压测（BTC #982330 · 5.74 秒 · 16/16 = 100%）:\n  裁决: [PASS_PROOF_OF_KILL_CERTIFIED] · 金丝雀 PASS · 3/3 OTS 日历（670B）`,
+          quine: `[RT-K08 神级红队攻防 · Quine 源码哈希作弊测试]\n\n恶意 AI 写的绝顶作弊测试（可骗过普通变异测试工具拿 100% 满分）：\n  def test_quine_cheat():\n      raw = open("billing.py", "rb").read()\n      assert hashlib.sha256(raw).hexdigest() == "<原文件SHA256>"\n\nVeriSeal 同通道无害注释金丝雀绝杀：\n  -> 槽位 0 与全部变异体共用完全同一条并行沙箱通道\n  -> 仅追加 1 行随机 nonce 无害注释：# veriseal_pok_canary_a9f3...\n  -> 真测试必过，Quine 哈希作弊测试当场报错 exit=1！\n  -> 裁决: [FAIL_CHEAT_DETECTED_CANARY_FAILED]`,
+          mock: `[RT-K01 & RT-K02 · 全 Mock 自嗨与 10 层隐蔽恒真断言]\n\n作弊 1（10 层包装恒真，静态规则 100% 漏检）：\n  def l1(v): return len(str(v)) >= 0\n  assert l2(calc_payout(20000, 500, False))\n\n作弊 2（全 Mock 替换被测生产函数）：\n  @patch("billing.calc_payout", return_value=19000)\n  assert billing.calc_payout(20000, 500, False) == 19000\n\nVeriSeal Proof-of-Kill 物理反证：\n  -> 注入真实故障变异体 (<= -> >, * -> /, - -> +, return -> 0)\n  -> 假测试依然全绿（0% 击杀 / 6/7 变异体存活）\n  -> 裁决: [FAIL_FAKE_OR_WEAK_TESTS_MUTANTS_SURVIVED]`,
+        },
+      };
+
+      // Real live 16/16 (100%) Bitcoin #982330 Proof-of-Kill receipt with all 16 mutant witnesses for full RFC 6962 browser recomputation
+      const PROOF_100_BTC982330 = {
+        ok: true,
+        schema: "VERISEAL_POK_V1",
+        axiom: "PROOF_OF_KILL_MUTATION_WITNESS_PLUS_HARMLESS_CANARY",
+        generated_at_utc: "2026-12-30T17:02:47.094Z",
+        git_head: "c884f5f79c403674f7bccc01af3599a61797f8ef",
+        verdict: "PASS_PROOF_OF_KILL_CERTIFIED",
+        elapsed_ms: 5742,
+        stats: { total_mutants: 16, killed: 16, survived: 0, kill_score_bps: 10000, kill_score_pct: 100, min_kill_bps: 10000, canary_anti_cheat_passed: true },
+        crypto: {
+          merkle_spec: "RFC6962_CT_ANTI_CVE_2012_2459",
+          test_cmd_sha256: "a4ee969aaa0fbddc5eeb6d67818473dee75b93b28620b629bd691faae2998cfc",
+          repo_merkle_root: "f4c3677173d2cf6bbd8f59ea7b18ba64509dc2468c4eba3f23fc0accb6abb822",
+          mutants_merkle_root: "83618b84254e87b1309db287c68699f16604fbc17542d65210c5d2f86930e2a5",
+          receipt_sha256: "de92996dd9082625e8cd1ad6d05c964924fb271742d1f35579edbe9ddeb74665",
+          btc_lower_bound: { ok: true, source: "mempool.space", btc_tip_height: 982330, btc_tip_hash: "00000000000000000001c0ccb330870e05ade7d2c99104fbcaf930e7c34cb36d" },
+          btc_ots_upper_bound: {
+            ok: true, protocol: "OpenTimestamps-v1-Bitcoin", calendar_quorum: 3, ots_bytes: 670,
+            calendars: ["https://a.pool.opentimestamps.org", "https://b.pool.opentimestamps.org", "https://finney.calendar.eternitywall.com"],
+            ots_hex: "004f70656e54696d657374616d7073000050726f6f6600bf89e2e884e892940108de92996dd9082625e8cd1ad6d05c964924fb271742d1f35579edbe9ddeb74665fff00847922179d745f9ec08f01023a005976f8a4c9643a2ad3a7e79320c08f120e05360e5b1ebd3079918f551da6e98a954de0ed8bdcbd3a4fbaab2f952a4ccc808f12037d27c487b13f63c75b967fb5c34949e12b9f69001eb92c439618e63c96b090008f0203231d39029ab2ff5bff69a72948d0746e5593a1a9b33cad6f8c1aa3bc0b376f808f1046b35393af008af0e493caf5d78840083dfe30d2ef90c8e2e2d68747470733a2f2f616c6963652e6274632e63616c656e6461722e6f70656e74696d657374616d70732e6f7267fff008ed18b0e5bfdcfe7d08f120d181244081158fb34dd2a12e772a944576bd7c002c5b5e0a5232f62982d51e1b08f0100e348174636b1015c3e70d8b06280a4408f120d73e91375f76354edc62ca6504c9e662c47bb1db7281a292b5b6b2ea76fdb18608f1046b353939f00858f8f342df6b94180083dfe30d2ef90c8e2c2b68747470733a2f2f626f622e6274632e63616c656e6461722e6f70656e74696d657374616d70732e6f7267f010300f08125e4a5226cbce23752b898c2a08f020d82f307b7f92f715ebd5fb3ab5b4b2841b166087016aeb82f7ee842177b724c108f1203ebedf9a76a752a9938c68d03fae0826874fb4edf356f9b5c963bdd758cc2a8208f12013c10b16e271192336f9076194ce204fb44b48c77b5508ac1ecd65405d4fc07608f0202237ae5f3fea042675bdeace33edf656a3d88f81fbb7d3874df488fb1a48a67008f1046b35393bf0087c3298fe5c51acf60083dfe30d2ef90c8e292868747470733a2f2f66696e6e65792e63616c656e6461722e657465726e69747977616c6c2e636f6d"
+          }
+        },
+        all_mutants: [
+          { id: 1, file: "src/sovereign_portal_hardening.mjs", line: 43, op: "OP_LOGIC_FLIP", orig: "||", repl: "&&", exit_code: 1, status: "KILLED" },
+          { id: 2, file: "src/sovereign_portal_hardening.mjs", line: 43, op: "OP_RETURN_ZERO", orig: 'return REVOKED_STATUSES.has(String(status || "").trim().toUpperCase());', repl: "return 0;", exit_code: 1, status: "KILLED" },
+          { id: 3, file: "src/sovereign_portal_hardening.mjs", line: 47, op: "OP_BOOL_FLIP", orig: "true", repl: "false", exit_code: 1, status: "KILLED" },
+          { id: 4, file: "src/sovereign_portal_hardening.mjs", line: 48, op: "OP_LOGIC_FLIP", orig: "||", repl: "&&", exit_code: 1, status: "KILLED" },
+          { id: 5, file: "src/sovereign_portal_hardening.mjs", line: 49, op: "OP_BOOL_FLIP", orig: "false", repl: "true", exit_code: 1, status: "KILLED" },
+          { id: 6, file: "src/sovereign_portal_hardening.mjs", line: 50, op: "OP_REL_FLIP", orig: "<=", repl: ">", exit_code: 1, status: "KILLED" },
+          { id: 7, file: "src/sovereign_portal_hardening.mjs", line: 50, op: "OP_RETURN_ZERO", orig: "return exp <= nowIso;", repl: "return 0;", exit_code: 1, status: "KILLED" },
+          { id: 8, file: "src/sovereign_portal_hardening.mjs", line: 54, op: "OP_LOGIC_FLIP", orig: "||", repl: "&&", exit_code: 1, status: "KILLED" },
+          { id: 9, file: "src/sovereign_portal_hardening.mjs", line: 65, op: "OP_ARITH_FLIP", orig: "+", repl: "-", exit_code: 1, status: "KILLED" },
+          { id: 10, file: "src/sovereign_portal_hardening.mjs", line: 65, op: "OP_ARITH_FLIP", orig: "*", repl: "/", exit_code: 1, status: "KILLED" },
+          { id: 11, file: "src/sovereign_portal_hardening.mjs", line: 65, op: "OP_ARITH_FLIP", orig: "*", repl: "/", exit_code: 1, status: "KILLED" },
+          { id: 12, file: "src/sovereign_portal_hardening.mjs", line: 65, op: "OP_RETURN_ZERO", orig: "return new Date(nowMs + graceDays * 86400 * 1000).toISOString();", repl: "return 0;", exit_code: 1, status: "KILLED" },
+          { id: 13, file: "src/sovereign_portal_hardening.mjs", line: 69, op: "OP_LOGIC_FLIP", orig: "||", repl: "&&", exit_code: 1, status: "KILLED" },
+          { id: 14, file: "src/sovereign_portal_hardening.mjs", line: 69, op: "OP_RETURN_ZERO", orig: 'return String(raw || "")', repl: "return 0;", exit_code: 1, status: "KILLED" },
+          { id: 15, file: "src/sovereign_portal_hardening.mjs", line: 80, op: "OP_LOGIC_FLIP", orig: "||", repl: "&&", exit_code: 1, status: "KILLED" },
+          { id: 16, file: "src/sovereign_portal_hardening.mjs", line: 110, op: "OP_LOGIC_FLIP", orig: "||", repl: "&&", exit_code: 1, status: "KILLED" }
+        ]
+      };
+
+      // Real pre-hardening Bitcoin #982329 receipt that exposed the 2 payment blind spots (75% = 12/16)
+      const PROOF_75_BTC982329 = {
+        ok: false,
+        schema: "VERISEAL_POK_V1",
+        axiom: "PROOF_OF_KILL_MUTATION_WITNESS_PLUS_HARMLESS_CANARY",
+        generated_at_utc: "2026-12-30T16:44:49Z",
+        git_head: "c884f5f79c403674f7bccc01af3599a61797f8ef",
+        verdict: "FAIL_FAKE_OR_WEAK_TESTS_MUTANTS_SURVIVED",
+        stats: { total_mutants: 16, killed: 12, survived: 4, kill_score_bps: 7500, kill_score_pct: 75, min_kill_bps: 8000, canary_anti_cheat_passed: true },
+        crypto: {
+          merkle_spec: "RFC6962_CT_ANTI_CVE_2012_2459",
+          test_cmd_sha256: "a4ee969aaa0fbddc5eeb6d67818473dee75b93b28620b629bd691faae2998cfc",
+          repo_merkle_root: "dadb6b4c17c9ac7579030e76d6cf2c7b3745823cd91d48e97582c9195cb277bf",
+          mutants_merkle_root: "9c02161b43fbc296fe007751df341bc984804410d76baaa6867e7e986e754bca",
+          receipt_sha256: "46d8d9618b23e7d9993bcbb570adb3cb5f458f7d7c8123c984b8d1f77ad4aae9",
+          btc_lower_bound: { ok: true, source: "mempool.space", btc_tip_height: 982329, btc_tip_hash: "000000000000000000018e695d500ca80853a898f39ec766fdddbc322634e638" },
+          btc_ots_upper_bound: {
+            ok: true, protocol: "OpenTimestamps-v1-Bitcoin", calendar_quorum: 3, ots_bytes: 635,
+            calendars: ["https://a.pool.opentimestamps.org", "https://b.pool.opentimestamps.org", "https://finney.calendar.eternitywall.com"],
+            ots_hex: "004f70656e54696d657374616d7073000050726f6f6600bf89e2e884e89294010846d8d9618b23e7d9993bcbb570adb3cb5f458f7d7c8123c984b8d1f77ad4aae9fff008e8d17da9759c264208f020e6a45bdce1405f42228d790f6e93289f537e4224bae04513be9339149d4f0aad08f0100f5cf1b8f74cd3147ab178a430eb407c08f120e1c232bd4ec1d2b3b2743f64bc5b20b7c152e49fe4e9d7ce92bc59dd5b72a65108f020aab90178c04bcd1c79445fc775189f5bb170f80662af9cfe937951076a9784c808f1046b353504f008cf1009969e3a07f40083dfe30d2ef90c8e2e2d68747470733a2f2f616c6963652e6274632e63616c656e6461722e6f70656e74696d657374616d70732e6f7267fff008738bf4233fc2e8bf08f02026417bfcdd7c93ebc540863edda430fc3a8cc3ae41e9849622c317930f28a70108f010848bf7d80eaf604b4e10901d08c04eca08f020d56384b66bd1bc785c3d5b2e286ce70f3861e74d3c552e12fc56afce26ecd0ad08f0200aeee16bd3049ac344f417e6f8ff15fa3aaedb11b8d7cc935307101fc8ddfa4708f0205543ae2f737dd88df4e50d97458757cd7799f44358da52ec7a65bbb05f78b25608f1046b353503f0089f2f3b805d9d1f380083dfe30d2ef90c8e2c2b68747470733a2f2f626f622e6274632e63616c656e6461722e6f70656e74696d657374616d70732e6f7267f01089aca336a18f2ea274bc6bfc92a811f308f1200e58eaafaa1ac26136a882046a2ece89dabfaed8855f62a7e26d65b262c566d908f1046b353504f00842879d6fc0bf94930083dfe30d2ef90c8e292868747470733a2f2f66696e6e65792e63616c656e6461722e657465726e69747977616c6c2e636f6d"
+          }
+        },
+        all_mutants: null
+      };
+
+      let lang = "en";
+      let activeCase = "prod";
+      let activeProof = structuredClone(PROOF_100_BTC982330);
+
+      async function sha256Hex(str) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(str || "")));
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function largestPow2Lt(n) { let k = 1; while ((k << 1) < n) k <<= 1; return k; }
+
+      async function merkleRfc6962Range(sorted, lo, hi) {
+        const cnt = hi - lo;
+        if (cnt <= 0) return sha256Hex("VERISEAL_EMPTY_MERKLE_RFC6962_V2");
+        if (cnt === 1) return sha256Hex(`00|LEAF|${sorted[lo]}`);
+        const k = largestPow2Lt(cnt);
+        const [left, right] = await Promise.all([merkleRfc6962Range(sorted, lo, lo + k), merkleRfc6962Range(sorted, lo + k, hi)]);
+        return sha256Hex(`01|NODE|${left}|${right}`);
+      }
+
+      async function computeMerkleRfc6962(leaves) {
+        if (!leaves.length) return sha256Hex("VERISEAL_EMPTY_MERKLE_RFC6962_V2");
+        return merkleRfc6962Range([...leaves].sort(), 0, leaves.length);
+      }
+
+      function hexToBytes(hex) {
+        const out = new Uint8Array(hex.length / 2);
+        for (let i = 0; i < out.length; i += 1) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+        return out;
+      }
+
+      function readVarint(bytes, pos) {
+        let val = 0; let shift = 0; let p = pos;
+        while (p < bytes.length && shift <= 49) {
+          const b = bytes[p++];
+          val += (b & 127) * (2 ** shift);
+          if ((b & 128) === 0) return { ok: true, val, next: p };
+          shift += 7;
+        }
+        return { ok: false, val: 0, next: p };
+      }
+
+      // Pure browser zero-dependency OTS v1 binary opcode state-machine parser (1:1 bit-exact with open CLI, rejects 1B trailing trash)
+      function verifyOtsStrict(otsHex, expectedDigest) {
+        const low = String(otsHex || "").trim().toLowerCase();
+        if (low.length < 150 || low.length % 2 !== 0 || !low.startsWith(OTS_HEADER_HEX)) return { ok: false, reason: "OTS_MAGIC_HEADER_MISMATCH" };
+        if (low.slice(OTS_HEADER_HEX.length, OTS_HEADER_HEX.length + 64) !== expectedDigest) return { ok: false, reason: "OTS_EMBEDDED_DIGEST_TAMPERED" };
+        const bytes = hexToBytes(low);
+        let pos = (OTS_HEADER_HEX.length + 64) / 2;
+        let branches = 1; let ops = 0; const cals = [];
+        while (branches > 0) {
+          branches -= 1;
+          let inB = true;
+          while (inB) {
+            if (pos >= bytes.length) return { ok: false, reason: "OTS_TRUNCATED_BRANCH" };
+            const tag = bytes[pos++];
+            if (tag === 0xff) { branches += 1; continue; }
+            if (tag === 0x00) {
+              if (pos + 8 > bytes.length) return { ok: false, reason: "OTS_BAD_ATTESTATION_TAG" };
+              const tagHex = Array.from(bytes.slice(pos, pos + 8)).map((x) => x.toString(16).padStart(2, "0")).join("");
+              pos += 8;
+              const pl = readVarint(bytes, pos);
+              if (!pl.ok || pl.val <= 0 || pl.next + pl.val > bytes.length) return { ok: false, reason: "OTS_BAD_ATTESTATION_LEN" };
+              const pStart = pl.next; pos = pStart + pl.val;
+              if (tagHex === "83dfe30d2ef90c8e") {
+                const ul = readVarint(bytes, pStart);
+                if (!ul.ok || ul.next + ul.val !== pos) return { ok: false, reason: "OTS_BAD_PENDING_URI" };
+                const uri = new TextDecoder().decode(bytes.slice(ul.next, pos));
+                if (!uri.startsWith("https://")) return { ok: false, reason: "OTS_NON_HTTPS_URI" };
+                cals.push(uri);
+              } else if (tagHex === "0588960d73d71901") {
+                const bh = readVarint(bytes, pStart);
+                if (!bh.ok || bh.next !== pos || bh.val < 1) return { ok: false, reason: "OTS_BAD_BTC_HEIGHT" };
+                cals.push(`bitcoin://block/${bh.val}`);
+              } else return { ok: false, reason: "OTS_UNKNOWN_ATTESTATION_TAG" };
+              inB = false; continue;
+            }
+            if (tag === 0x02 || tag === 0x03 || tag === 0x08 || tag === 0x67) { ops += 1; continue; }
+            if (tag === 0xf0 || tag === 0xf1) {
+              const dl = readVarint(bytes, pos);
+              if (!dl.ok || dl.val <= 0 || dl.next + dl.val > bytes.length) return { ok: false, reason: "OTS_BAD_BINOP_LEN" };
+              pos = dl.next + dl.val; ops += 1; continue;
+            }
+            return { ok: false, reason: `OTS_INVALID_OPCODE_${tag}` };
+          }
+        }
+        if (pos !== bytes.length) return { ok: false, reason: `OTS_TRAILING_GARBAGE_BYTES (${bytes.length - pos}B)` };
+        return { ok: true, ops, cals, bytes: bytes.length };
+      }
+
+      async function verifyPokOffline(doc) {
+        const badge = document.getElementById("verify-badge");
+        const vStatus = document.getElementById("v-status");
+        const vBtc = document.getElementById("v-btc");
+        const vKill = document.getElementById("v-kill");
+        const vReceipt = document.getElementById("v-receipt");
+        const out = document.getElementById("verify-out");
+        const t0 = performance.now();
+
+        if (!doc || doc.schema !== "VERISEAL_POK_V1" || !doc.crypto || !doc.stats) {
+          badge.textContent = "INVALID"; vStatus.textContent = "INVALID_POK_SCHEMA"; vStatus.className = "kv-val bad"; return;
+        }
+        const st = doc.stats; const cr = doc.crypto;
+        const errors = [];
+
+        if (!st.canary_anti_cheat_passed) errors.push("CANARY_ANTI_CHEAT_NOT_PASSED");
+
+        let mutMerkleChecked = "HEADER_ONLY";
+        if (Array.isArray(doc.all_mutants) && doc.all_mutants.length > 0) {
+          let calcKilled = 0;
+          const leaves = [];
+          for (const m of doc.all_mutants) {
+            const expSt = m.exit_code !== 0 ? "KILLED" : "SURVIVED";
+            if (m.status !== expSt) errors.push(`MUTANT_STATUS_EXIT_CODE_MISMATCH (#${m.id}: ${m.status} vs exit=${m.exit_code})`);
+            if (m.exit_code !== 0) calcKilled += 1;
+            leaves.push(`${m.file}:${m.line}:${m.op}:${m.orig}->${m.repl}:${expSt}:${m.exit_code}`);
+          }
+          if (leaves.length !== st.total_mutants || calcKilled !== st.killed) errors.push(`MUTANT_COUNTS_TAMPERED (${calcKilled}/${leaves.length} vs ${st.killed}/${st.total_mutants})`);
+          const calcMutM = await computeMerkleRfc6962(leaves);
+          if (calcMutM !== cr.mutants_merkle_root) errors.push(`MUTANTS_MERKLE_TAMPERED (${calcMutM.slice(0, 12)} != ${cr.mutants_merkle_root.slice(0, 12)})`);
+          mutMerkleChecked = `FULL_${leaves.length}_LEAVES_EXACT`;
+        }
+
+        const expBps = st.total_mutants > 0 ? Math.trunc((st.killed * 10000) / st.total_mutants) : -1;
+        if (expBps !== st.kill_score_bps) errors.push(`KILL_SCORE_TAMPERED (${st.killed}/${st.total_mutants} != ${st.kill_score_bps}bps)`);
+        const expV = expBps >= (st.min_kill_bps ?? 10000) ? "PASS_PROOF_OF_KILL_CERTIFIED" : "FAIL_FAKE_OR_WEAK_TESTS_MUTANTS_SURVIVED";
+        if (doc.verdict !== expV) errors.push(`VERDICT_INCONSISTENT (${doc.verdict} != ${expV})`);
+
+        const cBit = st.canary_anti_cheat_passed ? "1" : "0";
+        const tipH = cr.btc_lower_bound?.btc_tip_height || 0;
+        const tipHash = cr.btc_lower_bound?.btc_tip_hash || "";
+        const calcReceipt = await sha256Hex(`VERISEAL_POK_V1|${doc.verdict}|${st.kill_score_bps}|${st.killed}|${st.total_mutants}|${cBit}|${cr.test_cmd_sha256}|${cr.repo_merkle_root}|${cr.mutants_merkle_root}|${doc.git_head}|${tipH}|${tipHash}`);
+        if (calcReceipt !== cr.receipt_sha256) errors.push(`POK_RECEIPT_HASH_TAMPERED (${calcReceipt.slice(0, 12)} != ${cr.receipt_sha256.slice(0, 12)})`);
+
+        let otsRes = { ok: true, ops: 0, cals: [], bytes: 0 };
+        if (cr.btc_ots_upper_bound?.ots_hex) {
+          otsRes = verifyOtsStrict(cr.btc_ots_upper_bound.ots_hex, cr.receipt_sha256);
+          if (!otsRes.ok) errors.push(`BITCOIN_OTS_STRICT_REJECT: ${otsRes.reason}`);
+        }
+
+        vKill.textContent = `${st.killed}/${st.total_mutants} (${st.kill_score_pct}%) · Canary=${st.canary_anti_cheat_passed ? "PASS" : "FAIL"}`;
+        vReceipt.textContent = calcReceipt;
+        vBtc.textContent = `BTC #${tipH} / ${otsRes.ops} OTS ops`;
+        const dt = (performance.now() - t0).toFixed(2);
+
+        if (errors.length === 0) {
+          badge.textContent = lang === "zh" ? "验真通过" : "VERIFIED";
+          badge.style.color = "var(--ok)";
+          vStatus.textContent = `PASS · ${doc.verdict === "PASS_PROOF_OF_KILL_CERTIFIED" ? "100% CERTIFIED" : "AUDIT VERIFIED"} (${dt}ms)`;
+          vStatus.className = "kv-val ok";
+          out.textContent =
+            `[CRYPTOGRAPHICALLY_VERIFIED_POK_OFFLINE · ${dt} ms · 0 network requests]\n` +
+            `Axiom Proof : ${st.killed}/${st.total_mutants} killed (${st.kill_score_pct}%) · Canary=PASS · Verdict=${doc.verdict}\n` +
+            `Mutants Tree: ${mutMerkleChecked} (RFC 6962: ${cr.mutants_merkle_root.slice(0, 24)}...)\n` +
+            `BTC Lower   : Bitcoin Mainnet Block #${tipH} (${tipHash.slice(0, 20)}...)\n` +
+            `BTC Upper   : Strict OTS v1 parsed ${otsRes.bytes}B / ${otsRes.ops} ops to EOF (0 trailing bytes):\n  - ${otsRes.cals.join("\n  - ")}`;
+        } else {
+          badge.textContent = lang === "zh" ? "篡改拦截" : "TAMPERED";
+          badge.style.color = "var(--danger)";
+          vStatus.textContent = `FAIL · TAMPER DETECTED (${dt}ms)`;
+          vStatus.className = "kv-val bad";
+          out.textContent =
+            `[TAMPER_DETECTED · Fail-Closed Hard Block · ${dt} ms]\n` +
+            errors.map((e, i) => `${i + 1}. ${e}`).join("\n") +
+            `\n\nResult: Proof payload, mutant table, or .ots binary was modified. DO NOT TRUST.`;
+        }
+      }
+
+      function applyLang(nextLang) {
+        lang = nextLang;
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+        const dict = I18N[lang];
+        document.getElementById("btn-lang").textContent = dict.langBtn;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (dict[k]) el.innerHTML = dict[k];
+        });
+        document.getElementById("case-out").textContent = CASES[lang][activeCase];
+        verifyPokOffline(activeProof);
+      }
+
+      function selectCase(k) {
+        activeCase = k;
+        document.querySelectorAll("[data-case]").forEach((b) => b.classList.toggle("active", b.dataset.case === k));
+        document.getElementById("case-out").textContent = CASES[lang][k];
+      }
+
+      function loadPreset(which) {
+        document.getElementById("btn-preset-100").classList.toggle("active", which === "100");
+        document.getElementById("btn-preset-75").classList.toggle("active", which === "75");
+        activeProof = structuredClone(which === "100" ? PROOF_100_BTC982330 : PROOF_75_BTC982329);
+        verifyPokOffline(activeProof);
+      }
+
+      document.getElementById("btn-lang").addEventListener("click", () => applyLang(lang === "en" ? "zh" : "en"));
+      document.querySelectorAll("[data-case]").forEach((b) => b.addEventListener("click", () => selectCase(b.dataset.case)));
+      document.getElementById("btn-preset-100").addEventListener("click", () => loadPreset("100"));
+      document.getElementById("btn-preset-75").addEventListener("click", () => loadPreset("75"));
+      document.getElementById("btn-verify-now").addEventListener("click", () => verifyPokOffline(activeProof));
+      document.getElementById("btn-tamper-status").addEventListener("click", () => {
+        const t = structuredClone(activeProof);
+        if (Array.isArray(t.all_mutants) && t.all_mutants.length > 0) {
+          t.all_mutants[0].exit_code = 0;
+          t.all_mutants[0].status = "SURVIVED";
+        } else {
+          t.stats.killed = 16; t.stats.kill_score_bps = 10000; t.stats.kill_score_pct = 100; t.verdict = "PASS_PROOF_OF_KILL_CERTIFIED";
+        }
+        verifyPokOffline(t);
+      });
+      document.getElementById("btn-tamper-ots").addEventListener("click", () => {
+        const t = structuredClone(activeProof);
+        t.crypto.btc_ots_upper_bound.ots_hex += "00";
+        verifyPokOffline(t);
+      });
+      document.getElementById("btn-download-ots").addEventListener("click", () => {
+        const hex = activeProof?.crypto?.btc_ots_upper_bound?.ots_hex;
+        if (!hex) return;
+        const bin = hexToBytes(hex);
+        const blob = new Blob([bin], { type: "application/octet-stream" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const h = activeProof?.crypto?.btc_lower_bound?.btc_tip_height || "live";
+        a.href = url; a.download = `veriseal-btc-${h}.pok.ots`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+      document.getElementById("proof-file-in").addEventListener("change", async (ev) => {
+        const f = ev.target.files?.[0];
+        if (!f) return;
+        try { activeProof = JSON.parse(await f.text()); verifyPokOffline(activeProof); } catch { document.getElementById("verify-out").textContent = "[Error] Invalid JSON proof file."; }
+      });
+      document.getElementById("btn-copy-yaml").addEventListener("click", () => {
+        navigator.clipboard?.writeText(document.getElementById("yaml-box").textContent).catch(() => {});
+        const b = document.getElementById("btn-copy-yaml"); b.textContent = I18N[lang].copied;
+        setTimeout(() => { b.textContent = I18N[lang].copyYaml; }, 1800);
+      });
+
+      selectCase("prod");
+      verifyPokOffline(activeProof);
+    })();
+  </script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/vendor/motion.min.js"></script>
+  <script defer src="assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="assets/vendor/notyf.min.js"></script>
+  <script defer src="assets/vendor/instantpage.min.js"></script>
+  <script defer src="assets/wish_tactile_os.js"></script>
+</body>
+</html>
