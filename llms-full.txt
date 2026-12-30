@@ -159,6 +159,8 @@ WEBGL2
 
 FPS
 
+CODE
+
 01
 
 Optical Bench
@@ -199,9 +201,33 @@ FP64 Audit
 
 656
 
-780 nm
+780
 
-λ 587 nm
+n=
+
+1.5168
+
+587
+
+nm
+
+UNREAL 5.9 (.uasset)
+
+UNITY URP/HDRP
+
+BLENDER 4.x OSL
+
+VULKAN GLSL
+
+OPENROAD 45NM
+
+OPENSTA 7NM
+
+VERAPDF 1.30.4
+
+WASM32
+
+SHA-256 VERIFIED · 6.29M PX 0 VIOLATIONS ↗
 
 Graphics & Rendering
 
@@ -235,11 +261,39 @@ Read paper ›
 
 Benchmarks ›
 
-01 / 03 · 4K60 LIVE LOOP · 86 FPS
+01 / 03 · 4K60 LIVE LOOP
+
+4K60
 
 86 FPS at native 4K.
 
 Zero lookup tables. Zero post-pass blur.
+
+86 FPS
+
+Native 4K
+
+0.00 ms
+
+Post-Pass
+
+0 KB
+
+LUT VRAM
+
+01
+
+Sanctuary
+
+02
+
+Sponza
+
+03
+
+Cathedral
+
+REC · RTX 4090
 
 02
 
@@ -308,60 +362,6 @@ PDF ›
 Article
 
 PML-DOSSIER-2026
-
-ADA 2027 veraPDF & 4-Modality Physical AI Datasheet
-
-veraPDF 1.30.4 446->0 (22s) · 6.29M px 0 Violations · 7,983+ BTC Rounds
-
-PDF ›
-
-Article
-
-Citation (BibTeX · PML-TR-2026-01)
-
-Copy BibTeX ›
-
-4K Path Trace
-
-01
-
-109 FPS
-
-0 KB LUT VRAM, zero post-pass blur
-
-7nm Multi-Vt
-
-02
-
--55.02%
-
-4.88 ms single-core, 0 timing violations
-
-veraPDF 1.30
-
-03
-
-446 → 0
-
-22s automated ISO 14289-1 remediation
-
-INDEPENDENT BUILDER · ZERO SALES CALLS
-
-Built by independent graphics & EDA researcher Mo Fan. Every 4K & 7nm metric is reproducible on open third-party tools. Verify free first; 14-day refund.
-
-GitHub ↗
-
-hello@physmatlab.com
-
-01
-
-Verify locally via WASM & free sample
-
-02
-
-Deterministic quote · $199 refundable slot
-
-03
 # Live Bitcoin-Anchored Equity & Fault-Tolerance Curve (V24) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/live-curve.html
 > Summary: Unfalsifiable real-money V24 TWRR equity & drawdown curve anchored to Bitcoin mainnet blocks with SHA-256 hash chaining. Independently verify every anchor point directly in your browser using WebCrypto.
@@ -607,6 +607,38 @@ Violations
 
 0 / 6.29M px
 
+UE5.9 FRAME-BUDGET COMPARATOR
+
+RTX 4090 SM_89 Measured · 60Hz (16.67 ms) Budget
+
+1080p
+
+1440p
+
+4K (3840×2160)
+
+8K
+
+UE5.9 Official SSSS
+
++64 MB RT · 1.73 ms · 53.2 FPS
+
+PhysMat 0 KB Analytic SSS
+
+0 KB LUT · 0.00 ms · 55.9 FPS
+
+FRAME TIME SAVED
+
+1.73 ms
+
+VRAM FREED
+
+64 MB
+
+Save 1.73 ms / frame · Free 64 MB VRAM
+
++2.7 FPS Measured
+
 Equal-RMSE Speedup
 
 9.39
@@ -770,38 +802,6 @@ PhysMat 4D SSS (0 KB LUT)
 9.39× PBRT-v4 · 1.46× Cycles
 
 #2
-
-PBRT-v4 Equal-RMSE Reference Path Tracer
-
-0 KB
-
-Offline CPU/GPU
-
-Equal-RMSE Target
-
-1.00× (PhysMat is 9.39× faster)
-
-#3
-
-Blender Cycles Random-Walk SSS (256 spp)
-
-0 KB
-
-Offline Raymarch
-
-256 spp Reference
-
-1.00× (PhysMat is 1.46× faster)
-
-#4
-
-UE5.9 Built-in Subsurface Profile (SSSS)
-
-+64 MB RT
-
-1.73 ms
-
-53.2 FPS
 # Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics & WASM32 vs Playwright · PhysMat Lab
 > Canonical URL: https://physmatlab.com/compare.html
 > Summary: Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) & Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WASM32 vs Headless Playwright.

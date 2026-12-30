@@ -77,6 +77,8 @@ WEBGL2
 
 FPS
 
+CODE
+
 01
 
 Optical Bench
@@ -117,9 +119,33 @@ FP64 Audit
 
 656
 
-780 nm
+780
 
-λ 587 nm
+n=
+
+1.5168
+
+587
+
+nm
+
+UNREAL 5.9 (.uasset)
+
+UNITY URP/HDRP
+
+BLENDER 4.x OSL
+
+VULKAN GLSL
+
+OPENROAD 45NM
+
+OPENSTA 7NM
+
+VERAPDF 1.30.4
+
+WASM32
+
+SHA-256 VERIFIED · 6.29M PX 0 VIOLATIONS ↗
 
 Graphics & Rendering
 
@@ -153,11 +179,39 @@ Read paper ›
 
 Benchmarks ›
 
-01 / 03 · 4K60 LIVE LOOP · 86 FPS
+01 / 03 · 4K60 LIVE LOOP
+
+4K60
 
 86 FPS at native 4K.
 
 Zero lookup tables. Zero post-pass blur.
+
+86 FPS
+
+Native 4K
+
+0.00 ms
+
+Post-Pass
+
+0 KB
+
+LUT VRAM
+
+01
+
+Sanctuary
+
+02
+
+Sponza
+
+03
+
+Cathedral
+
+REC · RTX 4090
 
 02
 
@@ -226,57 +280,3 @@ PDF ›
 Article
 
 PML-DOSSIER-2026
-
-ADA 2027 veraPDF & 4-Modality Physical AI Datasheet
-
-veraPDF 1.30.4 446->0 (22s) · 6.29M px 0 Violations · 7,983+ BTC Rounds
-
-PDF ›
-
-Article
-
-Citation (BibTeX · PML-TR-2026-01)
-
-Copy BibTeX ›
-
-4K Path Trace
-
-01
-
-109 FPS
-
-0 KB LUT VRAM, zero post-pass blur
-
-7nm Multi-Vt
-
-02
-
--55.02%
-
-4.88 ms single-core, 0 timing violations
-
-veraPDF 1.30
-
-03
-
-446 → 0
-
-22s automated ISO 14289-1 remediation
-
-INDEPENDENT BUILDER · ZERO SALES CALLS
-
-Built by independent graphics & EDA researcher Mo Fan. Every 4K & 7nm metric is reproducible on open third-party tools. Verify free first; 14-day refund.
-
-GitHub ↗
-
-hello@physmatlab.com
-
-01
-
-Verify locally via WASM & free sample
-
-02
-
-Deterministic quote · $199 refundable slot
-
-03

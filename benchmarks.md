@@ -85,6 +85,38 @@ Violations
 
 0 / 6.29M px
 
+UE5.9 FRAME-BUDGET COMPARATOR
+
+RTX 4090 SM_89 Measured · 60Hz (16.67 ms) Budget
+
+1080p
+
+1440p
+
+4K (3840×2160)
+
+8K
+
+UE5.9 Official SSSS
+
++64 MB RT · 1.73 ms · 53.2 FPS
+
+PhysMat 0 KB Analytic SSS
+
+0 KB LUT · 0.00 ms · 55.9 FPS
+
+FRAME TIME SAVED
+
+1.73 ms
+
+VRAM FREED
+
+64 MB
+
+Save 1.73 ms / frame · Free 64 MB VRAM
+
++2.7 FPS Measured
+
 Equal-RMSE Speedup
 
 9.39
@@ -248,35 +280,3 @@ PhysMat 4D SSS (0 KB LUT)
 9.39× PBRT-v4 · 1.46× Cycles
 
 #2
-
-PBRT-v4 Equal-RMSE Reference Path Tracer
-
-0 KB
-
-Offline CPU/GPU
-
-Equal-RMSE Target
-
-1.00× (PhysMat is 9.39× faster)
-
-#3
-
-Blender Cycles Random-Walk SSS (256 spp)
-
-0 KB
-
-Offline Raymarch
-
-256 spp Reference
-
-1.00× (PhysMat is 1.46× faster)
-
-#4
-
-UE5.9 Built-in Subsurface Profile (SSSS)
-
-+64 MB RT
-
-1.73 ms
-
-53.2 FPS
