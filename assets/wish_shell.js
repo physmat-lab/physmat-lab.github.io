@@ -19,6 +19,7 @@
     { id: "blog", href: "blog.html", zh: "工程专栏", en: "Journal" }
   ];
   var PRODUCTS_MENU = [
+    { href: "cn-enterprise.html", zh: "中国企业专线", en: "China Enterprise", dZh: "芯片 ECO / 4 模态真值 / 0KB 4D SSS 断网平替与盲测", dEn: "Air-gapped EDA ECO, 4-Modality & 0KB 4D SSS (CNY)" },
     { href: "agent.html", zh: "QED 实时", en: "QED Live", dZh: "比特币盲锁预言机与 14 路 x402 风控", dEn: "Blind-commit quant feed & 14 x402 routes" },
     { href: "calibrator.html", zh: "PBR 体检器", en: "PBR Calibrator", dZh: "本地检查 >240 过曝与半金属漏电", dEn: "Local browser PBR energy audit" },
     { href: "workbench.html", zh: "WASM 工作台", en: "WASM Workbench", dZh: "安全 / Greeks / ACES / 物理守恒四合一", dEn: "4-in-1 Security, Greeks, ACES & Physics" },

@@ -1,4 +1,4 @@
-# Free 4.5 KB 0-Import WASM32 OBS Red-Flag & Hype Circuit-Breaker Overlay (Zero Lag on 10k Raids) | PhysMat Lab Engineering Notes
+# 4.5 KB 0-Import WASM32 OBS Red-Flag & Hype Circuit-Breaker Overlay | PhysMat Lab
 > Canonical URL: https://physmatlab.com/articles/obs-red-flag-circuit-breaker-wasm.html
 > Summary: Drop a transparent hardware oscilloscope circuit-breaker into OBS Browser Source in 3 seconds: 0.01ms client-side execution, zero server cost on 10k raids, and built-in micro-fee ROI attribution.
 PhysMat Lab
