@@ -1,6 +1,6 @@
-# Engineering Blog — Real-Time 4D SSS, Physical AI Conservation & WASM32 Systems · PhysMat Lab
+# Engineering Blog — Real-Time 4D SSS, Physical AI Conservation & WebAssembly Systems · PhysMat Lab
 > Canonical URL: https://physmatlab.com/blog.html
-> Summary: Reproducible engineering deep dives from PhysMat Lab: eliminating UE5.9's 64 MB SSSS render target, conservation-exact 4-modality Physical AI synthetic data, and sub-10KB zero-browser WASM32 kernels.
+> Summary: Reproducible engineering deep dives from PhysMat Lab: eliminating UE5.9's 64 MB SSSS render target, conservation-exact 4-modality Physical AI synthetic data, and sub-10KB browser WebAssembly kernels.
 PhysMat
 
 4D Optics
@@ -65,7 +65,7 @@ First-principles dispatches
 
 backed by hardware telemetry.
 
-Every technical dispatch is permanently free to read online with a paired clean .md mirror — covering 0 KB 4D optics, 4-modality conservation, 7nm air-gapped EDA, and deterministic WASM32.
+Every technical dispatch is permanently free to read online with a paired clean .md mirror — covering 0 KB 4D optics, 4-modality conservation, 7nm air-gapped EDA, and deterministic WebAssembly.
 
 Browse Reports
 
