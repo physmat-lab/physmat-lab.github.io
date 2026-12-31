@@ -1,18 +1,25 @@
 <!doctype html>
-<html lang="zh-CN" data-lang="zh" data-theme="obsidian">
+<html lang="zh-CN" data-lang="zh" data-theme="obsidian" data-base="../">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>PhysMat 全行业 0 上传硬件电路痛点工场 · 每日上新 1 个免费神器</title>
   <meta name="description" content="覆盖教育论文、职场简历、法务脱敏、财税表格、自媒体字幕、理工LaTeX与工业级渲染/芯片的全行业0上传WASM32免费痛点工具矩阵，免费全检+商业满血一键升级。"/>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+  <link rel="icon" href="../favicon.ico" sizes="48x48"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"/>
+  <link rel="manifest" href="../site.webmanifest"/>
+  <meta name="theme-color" content="#08090A"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_tools.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_tools.png"/>
   <link rel="stylesheet" href="../assets/wish_tokens.css"/>
   <link rel="stylesheet" href="../assets/wish_design_compiled.css"/>
   <style>
     .hub-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:20px; }
     .hub-card { display:flex; flex-direction:column; border:1px solid var(--hairline); border-radius:14px; padding:18px; background:var(--surface); }
     .hub-card.is-live { border-color:rgba(var(--cyan-rgb),0.45); }
-    .hub-pill { font-family:var(--font-mono); font-size:12px; padding:2px 8px; border-radius:999px; border:1px solid var(--hairline); color:var(--muted); }
+    .hub-pill { font-family:var(--font-mono); font-size:.7rem; padding:2px 8px; border-radius:999px; border:1px solid var(--hairline); color:var(--muted); }
     .hub-pill.pill-live { border-color:var(--cyan); color:var(--cyan); background:rgba(var(--cyan-rgb),0.1); }
     .hub-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:16px; }
     .hub-stat { border:1px solid var(--hairline); border-radius:12px; padding:14px; background:var(--surface); }
@@ -22,6 +29,7 @@
   <script defer src="../assets/wish_manifest.js"></script>
   <script defer src="../assets/attribution.js"></script>
   <script defer src="../assets/wish_commerce_os.js"></script>
+  <script defer src="../assets/wish_shell.js"></script>
   <meta name="theme-color" content="#08090A"/>
   <link rel="icon" href="../favicon.ico" sizes="48x48"/>
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"/>
@@ -42,7 +50,8 @@
   <link rel="stylesheet" href="../assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
 </head>
-<body data-page="solvers-hub">
+<body data-page="solvers-hub" data-base="../">
+<div id="os-nav-slot"></div>
 <main class="page-pad" style="padding-top:26px">
   <section class="container section-tight">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
@@ -55,165 +64,166 @@
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary" href="../index.html">进入 PhysMat 商业主站 →</a>
+        <a class="btn btn-secondary" href="../claim.html">1 秒卡密提货激活</a>
         <a class="btn btn-secondary" href="../pricing.html">查看商业全线定价</a>
       </div>
     </div>
 
     <div class="hub-stats">
-      <div class="hub-stat"><div class="mono" style="font-size:12px;color:var(--muted)">已上线行业工具</div><div class="hub-num">16 / 16</div></div>
-      <div class="hub-stat"><div class="mono" style="font-size:12px;color:var(--muted)">本地电路内核体积</div><div class="hub-num">2.4 KB</div></div>
-      <div class="hub-stat"><div class="mono" style="font-size:12px;color:var(--muted)">数据上传字节</div><div class="hub-num" style="color:var(--gold-hi)">0 Bytes</div></div>
-      <div class="hub-stat"><div class="mono" style="font-size:12px;color:var(--muted)">雷达本轮真实信号</div><div class="hub-num">50</div></div>
+      <div class="hub-stat"><div class="mono" style="font-size:.72rem;color:var(--muted)">已上线行业工具</div><div class="hub-num">16 / 16</div></div>
+      <div class="hub-stat"><div class="mono" style="font-size:.72rem;color:var(--muted)">本地电路内核体积</div><div class="hub-num">2.4 KB</div></div>
+      <div class="hub-stat"><div class="mono" style="font-size:.72rem;color:var(--muted)">数据上传字节</div><div class="hub-num" style="color:var(--gold-hi)">0 Bytes</div></div>
+      <div class="hub-stat"><div class="mono" style="font-size:.72rem;color:var(--muted)">雷达本轮真实信号</div><div class="hub-num">50</div></div>
     </div>
 
     <div class="hub-grid">
       <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 01 · 教育与学术</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 01 · 教育与学术</span>
         <span class="hub-pill pill-live">LIVE · K=1.47x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">毕业论文与顶刊全自动格式体检 × GB/T 7714 参考文献修复器</h3>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5">熬夜调格式被盲审/期刊桌拒？0 上传 3 秒揪出 Type 3 位图字、双盲露名、参考文献标点乱码与标题断号。</p>
       <div style="font-size:.76rem;color:var(--ink-2);margin-bottom:10px">
         <div><strong>免费版：</strong>免费 100% 全维红灯诊断 + 免费一键修好前 2 条（转发同门解锁至 5 条）</div>
-        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥49 / $9 买断：全文不限条数无损修复导出 + 18 顶刊与高校源码模板包</div>
+        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥59 / $9 买断：全文不限条数无损修复导出 + 18 顶刊与高校源码模板包</div>
       </div>
       <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="../paper-audit.html">立即免费 0 上传使用 →</a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥49 / $9 商业满血</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥59 / $9 商业满血</button>
       </div>
     </article>
 <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 02 · 职场与求职</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 02 · 职场与求职</span>
         <span class="hub-pill pill-live">LIVE · K=0.75x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">简历 ATS 机筛排雷器 × 隐形乱码与量化指标一键重写</h3>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5">投了 100 份简历全石沉大海？先 0 上传 3 秒测测是不是日期格式混乱、缺量化成果、中英混排黏连被 ATS 机筛直接淘汰！</p>
       <div style="font-size:.76rem;color:var(--ink-2);margin-bottom:10px">
         <div><strong>免费版：</strong>免费完整 ATS 机筛评分 + 红灯逐行标出 + 免费自动精修前 2 条经历（转发求职群解锁至 5 条）</div>
-        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥49 / $9 买断：全篇简历一键标准化重构导出 + 无乱码双语模板包</div>
+        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥59 / $9 买断：全篇简历一键标准化重构导出 + 无乱码双语模板包</div>
       </div>
       <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="work-resume-ats-xray.html">立即免费 0 上传使用 →</a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥49 / $9 商业满血</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥59 / $9 商业满血</button>
       </div>
     </article>
 <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 03 · 法务与隐私合规</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 03 · 法务与隐私合规</span>
         <span class="hub-pill pill-live">LIVE · K=0.75x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">合同与文档 0 上传本地隐私/手机号/身份证/密钥一键脱敏器</h3>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5">把合同或报表丢给 AI 审阅前最怕泄露客户手机号、身份证、银行卡和 API 密钥？纯浏览器离线 0 上传 3 秒全部揪出脱敏！</p>
       <div style="font-size:.76rem;color:var(--ink-2);margin-bottom:10px">
         <div><strong>免费版：</strong>免费扫描全文所有高危隐私泄漏点 + 免费自动脱敏前 2 处（转发同事解锁至 5 处）</div>
-        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥49 / $9 买断：整份合同/长日志一键全量无损脱敏导出 + 审计回执</div>
+        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥59 / $9 买断：整份合同/长日志一键全量无损脱敏导出 + 审计回执</div>
       </div>
       <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="legal-contract-pii-redactor.html">立即免费 0 上传使用 →</a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥49 / $9 商业满血</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥59 / $9 商业满血</button>
       </div>
     </article>
 <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 04 · 财税与跨境电商</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 04 · 财税与跨境电商</span>
         <span class="hub-pill pill-live">LIVE · K=0.75x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">发票与账单 CSV/表格 0 丢行本地去重、金额规范与错列体检器</h3>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5">月底对账 CSV 乱码、重复订单、全角金额符号混用、列数错位？浏览器本地 0 上传 3 秒体检并自动清洗对齐！</p>
       <div style="font-size:.76rem;color:var(--ink-2);margin-bottom:10px">
         <div><strong>免费版：</strong>免费全表扫描重复行/错列/异常金额 + 免费清洗导出前 2 行预览（转发解锁至 5 行）</div>
-        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥49 / $9 买断：万行账单全表零丢行一键清洗导出标准 CSV</div>
+        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥59 / $9 买断：万行账单全表零丢行一键清洗导出标准 CSV</div>
       </div>
       <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="finance-csv-invoice-cleaner.html">立即免费 0 上传使用 →</a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥49 / $9 商业满血</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥59 / $9 商业满血</button>
       </div>
     </article>
 <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 05 · 自媒体与跨境视频</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 05 · 自媒体与跨境视频</span>
         <span class="hub-pill pill-live">LIVE · K=0.9x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">SRT 字幕时间轴重叠检测 × 双语标点与单行超长一键规范器</h3>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5">剪映/YouTube 导出字幕时间轴重叠、编号断层、一行太长遮挡画面？纯本地 0 上传 3 秒全检并自动校准！</p>
       <div style="font-size:.76rem;color:var(--ink-2);margin-bottom:10px">
         <div><strong>免费版：</strong>免费全集字幕时间轴体检 + 免费修复前 2 条字幕块（转发创作者群解锁至 5 条）</div>
-        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥49 / $9 买断：整集长视频千条字幕一键批量修复导出标准 SRT</div>
+        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥59 / $9 买断：整集长视频千条字幕一键批量修复导出标准 SRT</div>
       </div>
       <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="media-subtitle-srt-fixer.html">立即免费 0 上传使用 →</a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥49 / $9 商业满血</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥59 / $9 商业满血</button>
       </div>
     </article>
 <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 06 · 理工科研与数学排版</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 06 · 理工科研与数学排版</span>
         <span class="hub-pill pill-live">LIVE · K=1.47x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">LaTeX 论文公式括号配对 × 常见编译报错与微排版排雷器</h3>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5">Overleaf 编译报错 200 行找不到漏了哪个花括号或 \right？纯本地 0 上传 3 秒精准定位每一处公式语法雷！</p>
       <div style="font-size:.76rem;color:var(--ink-2);margin-bottom:10px">
         <div><strong>免费版：</strong>免费扫描全文所有公式与微排版隐患 + 免费修好前 2 段源码（转发课题组解锁至 5 段）</div>
-        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥49 / $9 买断：整篇 .tex 全自动修复导出 + 18 顶刊无菌模板</div>
+        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥59 / $9 买断：整篇 .tex 全自动修复导出 + 18 顶刊无菌模板</div>
       </div>
       <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="edu-latex-formula-check.html">立即免费 0 上传使用 →</a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥49 / $9 商业满血</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥59 / $9 商业满血</button>
       </div>
     </article>
 <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 07 · 高校与政务 PDF 合规</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 07 · 高校与政务 PDF 合规</span>
         <span class="hub-pill pill-live">LIVE · K=0.75x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">ADA Title II 2027 &amp; PDF/UA-1 无障碍合规本地扫描修复器</h3>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5">高校课件与政务文档面临 2026-2027 ADA Title II 无障碍强制达标，3.4 KB WASM 核本地 0 上传秒出体检报告。</p>
       <div style="font-size:.76rem;color:var(--ink-2);margin-bottom:10px">
         <div><strong>免费版：</strong>免费无限次本地体检 + 对比度校对 + 单页预览修复</div>
-        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥49 / $9 起：整本 PDF 自动合规修复 + veraPDF 签核证明</div>
+        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥129 / $19 起：20 份整本 PDF/UA-1 自动合规修复 + veraPDF 签核证明</div>
       </div>
       <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="../pdf-ada.html">立即免费 0 上传使用 →</a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥49 / $9 商业满血</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="pdf_ada_urgent_19">¥129 / $19 商业满血</button>
       </div>
     </article>
 <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 08 · 3D / 游戏 / 电商材质</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 08 · 3D / 游戏 / 电商材质</span>
         <span class="hub-pill pill-live">LIVE · K=0.9x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">PBR 物理能量守恒本地校准器 × 免费 1K 三材质体验包</h3>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5">贴图进 UE5/Blender 发灰过曝不真实？本地 0 上传 3 秒测出反照率与金属度物理违背，并导出 4K 跨引擎材质。</p>
       <div style="font-size:.76rem;color:var(--ink-2);margin-bottom:10px">
         <div><strong>免费版：</strong>免费无限次浏览器本地 PBR 校准 + 免费 1K 三材质套装下载</div>
-        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 $19 / ¥99 起（$199 永久五引擎包）：真 4K 无水印五通道 + 插件</div>
+        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 $19 / ¥129 起（$199 永久五引擎包）：真 4K 无水印五通道 + 插件</div>
       </div>
       <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="../calibrator.html">立即免费 0 上传使用 →</a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="render_pack_usd">¥99 / $19 商业满血</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="render_pack_usd">¥129 / $19 商业满血</button>
       </div>
     </article>
 <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 09 · AI 编程与研发效率</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 09 · AI 编程与研发效率</span>
         <span class="hub-pill pill-live">LIVE · K=1.04x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">AI 编程报错栈 91% 无损压缩 × 假测试拦截远程 MCP</h3>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5">Cursor / Claude Code 动不动贴几百行报错烧光 Token，还偷写 assert True 假测试？零正则确定性压缩拦截！</p>
       <div style="font-size:.76rem;color:var(--ink-2);margin-bottom:10px">
         <div><strong>免费版：</strong>免费免登录远程 MCP 接入 + 单次报错压缩体检</div>
-        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 $9 / ¥49（200 次批量包）或 $39/mo 无限团队门禁</div>
+        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 $9 / ¥59（200 次批量包）或 $39/mo 无限团队门禁</div>
       </div>
       <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="../mcp.html">立即免费 0 上传使用 →</a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥49 / $9 商业满血</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥59 / $9 商业满血</button>
       </div>
     </article>
 <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 10 · 芯片设计与硬件优化</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 10 · 芯片设计与硬件优化</span>
         <span class="hub-pill pill-live">LIVE · K=1.47x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">ExactSynth 离线芯片低功耗 ECO × 4.3 KB WASM32 验真器</h3>
@@ -229,103 +239,104 @@
     </article>
 <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 11 · 租房与日常维权</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 11 · 租房与日常维权</span>
         <span class="hub-pill pill-live">LIVE · K=0.75x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">租房合同霸王条款 × 隐形违约金/扣押金陷阱 0 上传本地排雷器</h3>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5">签租房合同怕被二房东坑押金、强行涨租、无故没收定金？0 上传粘贴合同条款 3 秒逐条标红高危陷阱并给出修改建议！</p>
       <div style="font-size:.76rem;color:var(--ink-2);margin-bottom:10px">
         <div><strong>免费版：</strong>免费扫描全文所有高危霸王条款 + 免费生成前 2 条法律修改措辞（转发租房群解锁至 5 条）</div>
-        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥49 / $9 买断：整份合同全条款修改方案导出 + 防坑补充协议模板</div>
+        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥59 / $9 买断：整份合同全条款修改方案导出 + 防坑补充协议模板</div>
       </div>
       <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="rent-lease-trap-scanner.html">立即免费 0 上传使用 →</a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥49 / $9 商业满血</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥59 / $9 商业满血</button>
       </div>
     </article>
 <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 12 · 电商与自媒体合规</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 12 · 电商与自媒体合规</span>
         <span class="hub-pill pill-live">LIVE · K=0.9x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">电商详情页 &amp; 小红书/抖音带货极限违禁词 0 上传 3 秒排雷与安全替换器</h3>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5">商品标题或笔记里写了“全网最低 / 国家级 / 第一 / 根治 / 100% 有效”被限流或职业打假人投诉罚款？3 秒本地排雷一键安全替换！</p>
       <div style="font-size:.76rem;color:var(--ink-2);margin-bottom:10px">
         <div><strong>免费版：</strong>免费扫描全文所有广告法极限词与违规宣称 + 免费安全改写前 2 条（转发运营群解锁至 5 条）</div>
-        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥49 / $9 买断：千条 SKU 详情页与脚本一键批量脱敏改写导出</div>
+        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥59 / $9 买断：千条 SKU 详情页与脚本一键批量脱敏改写导出</div>
       </div>
       <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="shop-ecommerce-adlaw-guard.html">立即免费 0 上传使用 →</a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥49 / $9 商业满血</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥59 / $9 商业满血</button>
       </div>
     </article>
 <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 13 · 学生备考与语言学习</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 13 · 学生备考与语言学习</span>
         <span class="hub-pill pill-live">LIVE · K=1.47x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">考研/四六级/雅思生词本与错题清单 0 上传自动去重、乱码清洗与复习卡片生成器</h3>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5">到处复制的考研/雅思单词表和错题笔记重复几十条、空格乱码、导入 Anki/Excel 报错？0 上传 3 秒去重清洗直接变标准 TSV 复习卡！</p>
       <div style="font-size:.76rem;color:var(--ink-2);margin-bottom:10px">
         <div><strong>免费版：</strong>免费扫描全表重复词条与格式错乱 + 免费清洗生成前 2 张标准复习卡（转发考研群解锁至 5 张）</div>
-        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥49 / $9 买断：千条词库与错题本一键全量去重导出标准 Anki/CSV</div>
+        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥59 / $9 买断：千条词库与错题本一键全量去重导出标准 Anki/CSV</div>
       </div>
       <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="edu-vocab-mistake-dedup.html">立即免费 0 上传使用 →</a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥49 / $9 商业满血</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥59 / $9 商业满血</button>
       </div>
     </article>
 <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 14 · 体检报告与医疗隐私</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 14 · 体检报告与医疗隐私</span>
         <span class="hub-pill pill-live">LIVE · K=0.75x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">体检报告/病历文本 0 上传隐私脱敏 × 异常指标（↑/↓/阳性）一键提取器</h3>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5">想把体检报告发给 AI 帮忙看懂，又怕泄露姓名、住院号、身份证、手机号和医院隐私？0 上传 3 秒全脱敏并高亮所有偏高/偏低指标！</p>
       <div style="font-size:.76rem;color:var(--ink-2);margin-bottom:10px">
         <div><strong>免费版：</strong>免费扫描全部隐私字段与异常箭头指标 + 免费安全脱敏前 2 行（转发家人解锁至 5 行）</div>
-        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥49 / $9 买断：整份年度体检报告一键彻底脱敏 + 异常汇总清单导出</div>
+        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥59 / $9 买断：整份年度体检报告一键彻底脱敏 + 异常汇总清单导出</div>
       </div>
       <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="health-report-privacy-scrub.html">立即免费 0 上传使用 →</a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥49 / $9 商业满血</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥59 / $9 商业满血</button>
       </div>
     </article>
 <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 15 · 人事行政与薪资核对</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 15 · 人事行政与薪资核对</span>
         <span class="hub-pill pill-live">LIVE · K=0.75x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">HR 考勤/排班/花名册 CSV 重复工号、异常工时与错列 0 上传核查器</h3>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5">发工资前怕算错考勤、重复工号、错列导致薪资事故？纯浏览器本地 0 上传 3 秒核查全表异常并一键规范化对齐！</p>
       <div style="font-size:.76rem;color:var(--ink-2);margin-bottom:10px">
         <div><strong>免费版：</strong>免费全表核查重复工号与错列 + 免费清洗前 2 行预览（转发 HR 群解锁至 5 行）</div>
-        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥49 / $9 买断：千人考勤表零丢行全表清洗导出标准 CSV</div>
+        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥59 / $9 买断：千人考勤表零丢行全表清洗导出标准 CSV</div>
       </div>
       <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="hr-attendance-sheet-audit.html">立即免费 0 上传使用 →</a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥49 / $9 商业满血</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥59 / $9 商业满血</button>
       </div>
     </article>
 <article class="hub-card is-live">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span class="mono" style="font-size:12px;color:var(--cyan)">DAY 16 · 接口研发与跨境 ERP</span>
+        <span class="mono" style="font-size:.72rem;color:var(--cyan)">DAY 16 · 接口研发与跨境 ERP</span>
         <span class="hub-pill pill-live">LIVE · K=1.04x</span>
       </div>
       <h3 class="h4" style="margin:8px 0 6px">脏 JSON / Webhook 载荷 0 上传本地语法排雷、键序规范化与防泄漏校验器</h3>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5">对接支付/跨境 ERP Webhook 遇到尾逗号、单引号、缺双引号、键序乱跳导致验签失败？0 上传本地 3 秒规范修复！</p>
       <div style="font-size:.76rem;color:var(--ink-2);margin-bottom:10px">
         <div><strong>免费版：</strong>免费扫描全部 JSON 语法与验签隐患 + 免费规范前 2 条载荷（转发研发群解锁至 5 条）</div>
-        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥49 / $9 买断：批量 Webhook/配置全量规范化与无水印导出</div>
+        <div style="margin-top:3px;color:var(--gold-hi)"><strong>商业版：</strong>商业版 ¥59 / $9 买断：批量 Webhook/配置全量规范化与无水印导出</div>
       </div>
       <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="dev-json-webhook-canonical.html">立即免费 0 上传使用 →</a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥49 / $9 商业满血</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="ratchet_starter_9_usd">¥59 / $9 商业满血</button>
       </div>
     </article>
     </div>
   </section>
 </main>
+<div id="os-footer-slot"></div>
   <script defer src="../assets/vendor/lenis.min.js"></script>
   <script defer src="../assets/vendor/motion.min.js"></script>
   <script defer src="../assets/vendor/fuse.basic.min.js"></script>

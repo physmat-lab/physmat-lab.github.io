@@ -169,7 +169,7 @@ FROM FREE CALIBRATION TO PRODUCTION 4K & STUDIO PIPELINES
 
 Watch 10s Live 4K 55.9 FPS Proof — Then Unlock Calibrated Materials or Start for $9
 
-先看 10 秒 4K 55.9 FPS 实机录屏，再领免费 1K 校准包或 ¥49 起步体验
+先看 10 秒 4K 55.9 FPS 实机录屏，再领免费 1K 校准包或 ¥59 起步体验
 
 ▶ 10s 4K LIVE DEMO
 
@@ -203,23 +203,23 @@ $199 TRUE 4K INDUSTRIAL LIBRARY --
 
 START AT $9 · INSTANT CREEM / BASE USDC · 14-DAY REFUND
 
-¥49 破冰直通 · 秒级交付 · 14 天退款保障
+¥59 破冰直通 · 秒级交付 · 14 天退款保障
 
-Start for $9 — Or Unlock Full 4K 5-Engine Library ($29 / $199)
+Start for $9 — Or Unlock Full 4K 5-Engine Library ($19 / $199)
 
-¥49 破冰起步，或直通真 4K 五引擎物理库 (¥129 / ¥1,399)
+¥59 破冰起步，或直通真 4K 五引擎物理库 (¥129 / ¥1,399)
 
-Zero-risk first step: $9 gets 200 Pro batch MCP verifications instantly; $29 unlocks the offline engineering repro kit; $199 unlocks the full 139 MB 5-engine 0 KB LUT 4D Analytic SSS Studio Pack (UE5.9 55.9 FPS @ 4K, ≤5 seats perpetual).
+Zero-risk first step: $9 gets 200 Pro batch MCP verifications instantly; $19 unlocks 20 true 4K cross-engine exports ($29 for the offline repro kit); $199 unlocks the full 139 MB 5-engine 0 KB LUT 4D Analytic SSS Indie Pack (UE5.9 55.9 FPS @ 4K, ≤2 seats perpetual).
 
-低门槛先验证：¥49 立刻得 200 次 Pro 批算与校验额度；¥129 拿下离线工程复现包；¥1,399 永久买断 139 MB 五引擎 0 KB 4D SSS 真 4K 商业套件（UE5.9 / Unity / Blender / Vulkan，≤5 席位）。
+低门槛先验证：¥59 立刻得 200 次 Pro 批算与校验额度；¥199 拿下离线工程复现包（或 ¥129 体验 20 次真 4K 导出）；¥1,399 永久买断 139 MB 五引擎 0 KB 4D SSS 独立商业套件（UE5.9 / Unity / Blender / Vulkan，≤2 席位）。
 
 Start $9 Starter →
 
-¥49 破冰体验 →
+¥59 破冰体验 →
 
 $29 Repro Kit
 
-¥129 复现包
+¥199 复现包
 
 $199 4K Studio Pack
 

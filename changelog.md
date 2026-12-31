@@ -11,9 +11,9 @@ Every milestone below corresponds to live production artifacts verified by autom
 
 每一条更新均对应已上线的真实生产产物与自动化无菌/数值一致性验收门禁。
 
-RSS / Atom Feed
+Machine Manifest (llms.txt)
 
-订阅 RSS 动态
+机器可读总览 (llms.txt)
 
 Live Edge SLO
 

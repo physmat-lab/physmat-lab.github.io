@@ -119,9 +119,9 @@ Activate Pro Key
 
 等待扫描 · 免费版开放 100% 红灯诊断 + 前 2 条自动修复（转发解锁 5 条 · 商业版不限量）
 
-Unlock All Unlimited ($9 / ¥49)
+Unlock All Unlimited ($9 / ¥59)
 
-¥49 / $9 立即解锁全篇不限量
+¥59 / $9 立即解锁全篇不限量
 
 Before vs. After & 4 Premier Publisher DNAs (Click to Zoom)
 
@@ -191,9 +191,9 @@ Full 18-Venue Kit + All 9 Palettes + 200 Pro Calls
 
 完整 18 顶刊防桌拒源码包 + 全 9 套色表（咖啡价买断）
 
-$9 / ¥49
+$9 / ¥59
 
-¥49 / $9（一次性买断）
+¥59 / $9（一次性买断）
 
 All 18 top venues (Nature, Science, Cell, Lancet, NeurIPS, ICML, CVPR, ACL, SIGGRAPH, DAC…)
 
@@ -207,9 +207,9 @@ Includes 200 Pro RatchetGuard / audit API calls — zero subscription
 
 附赠 200 次 Pro 工程校验与报错压缩额度，绝不绑月费
 
-Buy Complete 18-Venue Kit ($9 / ¥49)
+Buy Complete 18-Venue Kit ($9 / ¥59)
 
-一杯咖啡价买断完整 18 顶刊包（¥49 / $9）
+一杯咖啡价买断完整 18 顶刊包（¥59 / $9）
 
 FLAGSHIP · INDUSTRIAL ENGINES
 
@@ -217,7 +217,7 @@ Need Production-Grade Optical, ADA, or Silicon Engines?
 
 科研之外：PhysMat 工业级商业王牌引擎
 
-$199 – $2,500+
+$199 – $3,900+
 
 ¥1,399 起（商业永久买断 / 定制）
 

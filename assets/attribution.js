@@ -1,7 +1,4 @@
-/* ============================================================================
- * PhysMat Lab — First-Party UTM Attribution & Optional Cloudflare Web Analytics
- * Zero third-party deps · Zero regex · Session-persistent UTM/Ref propagation
- * ============================================================================ */
+/* PhysMat Lab — First-Party UTM Attribution & Edge Bandit Hook */
 (function () {
   "use strict";
 
@@ -319,7 +316,38 @@
           host: parsed.hostname
         });
       }
+      reportBanditEvent("click_checkout");
     }, true);
+  }
+
+  function initEdgeBandit() {
+    if ((location.protocol !== "https:" && location.protocol !== "http:") || isLocalOrSyntheticBrowser()) return;
+    var p = String(location.pathname || "/").toLowerCase();
+    var tr = (document.documentElement.getAttribute("data-lang") === "zh") ? "cn_domestic_ignition"
+      : ((p.includes("mcp") || p.includes("exactsynth") || p.includes("pdf-ada") || p.includes("tools")) ? "dev_mcp_exactsynth" : "optics_4d_sss");
+    var k = "physmat_bandit_" + tr;
+    try {
+      var c = JSON.parse(sessionStorage.getItem(k) || "null");
+      if (c && c.arm_id) { window.__PHYSMAT_BANDIT__ = c; document.documentElement.setAttribute("data-bandit-arm", c.arm_id); return; }
+    } catch (_) {}
+    fetch(apiOrigin() + "/v1/growth/bandit/assign?track=" + tr).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || !d.arm_id) return;
+      var s = { track_id: d.track_id || tr, arm_id: d.arm_id };
+      window.__PHYSMAT_BANDIT__ = s;
+      document.documentElement.setAttribute("data-bandit-arm", s.arm_id);
+      try { sessionStorage.setItem(k, JSON.stringify(s)); } catch (_) {}
+    }).catch(function () {});
+  }
+
+  function reportBanditEvent(ev) {
+    var b = window.__PHYSMAT_BANDIT__;
+    if (!b || !b.arm_id || isLocalOrSyntheticBrowser()) return;
+    fetch(apiOrigin() + "/v1/growth/bandit/reward", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ track_id: b.track_id, arm_id: b.arm_id, event: ev, sid: getSessionId() }),
+      keepalive: true
+    }).catch(function () {});
   }
 
   var initial = captureAttribution();
@@ -331,6 +359,7 @@
     recordBehavior: recordBehavior,
     flushBehaviorQueue: flushBehaviorQueue,
     decorateCheckoutUrl: decorateCheckoutUrl,
+    reportBanditEvent: reportBanditEvent,
     injectCloudflareAnalytics: injectCloudflareAnalytics,
     injectSiteVerifications: injectSiteVerifications,
     initial: initial
@@ -340,6 +369,7 @@
     document.addEventListener("DOMContentLoaded", function () {
       bindCheckoutLinkPropagation();
       bindSovereignSessionRecorder();
+      initEdgeBandit();
       injectSiteVerifications();
       injectCloudflareAnalytics();
       injectPostHogReplay();
@@ -347,6 +377,7 @@
   } else {
     bindCheckoutLinkPropagation();
     bindSovereignSessionRecorder();
+    initEdgeBandit();
     injectSiteVerifications();
     injectCloudflareAnalytics();
     injectPostHogReplay();

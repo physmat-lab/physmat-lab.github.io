@@ -1,6 +1,6 @@
 # PhysMat Lab — 0 KB Analytic 4D SSS Studio Pack & 4-Modality Physical AI Sensor Data
 > Canonical URL: https://physmatlab.com/
-> Summary: PhysMat Lab: 5-engine 0 KB LUT 4D Analytic SSS Studio Pack ($199 Studio Perpetual ≤5 seats — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass, 9.39x PBRT-v4), conservation-verified 4-modality Physical AI sensor data (6.29M px, 0 violations), and QED V3 live engine.
+> Summary: PhysMat Lab: 5-engine 0 KB LUT 4D Analytic SSS Studio Pack ($199 Indie Perpetual ≤2 seats — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass, 9.39x PBRT-v4), conservation-verified 4-modality Physical AI sensor data (6.29M px, 0 violations), and QED V3 live engine.
 PhysMat
 
 4D Optics

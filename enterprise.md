@@ -1,6 +1,6 @@
-# Enterprise — $2,500+ 4-Modality Synthetic Data, Studio Licensing & GPU Roofline Audit · PhysMat Lab
+# Enterprise — $3,900+ 4-Modality Synthetic Data, Studio Licensing & GPU Roofline Audit · PhysMat Lab
 > Canonical URL: https://physmatlab.com/enterprise.html
-> Summary: PhysMat Lab B2B Procurement: $2,500+ conservation-verified 4-modality Physical AI synthetic data, Studio unlimited 4D SSS licensing, $3,500 5-day GPU roofline audit, corporate invoices & Mutual NDA.
+> Summary: PhysMat Lab B2B Procurement: $3,900+ conservation-verified 4-modality Physical AI synthetic data, Studio unlimited 4D SSS licensing, $3,500 5-day GPU roofline audit, corporate invoices & Mutual NDA.
 PhysMat
 
 4D Optics

@@ -20,6 +20,8 @@
   ];
   var PRODUCTS_MENU = [
     { href: "cn-enterprise.html", zh: "中国企业专线", en: "China Enterprise", dZh: "芯片 ECO / 4 模态真值 / 0KB 4D SSS 断网平替与盲测", dEn: "Air-gapped EDA ECO, 4-Modality & 0KB 4D SSS (CNY)" },
+    { href: "claim.html", zh: "1 秒自助提货激活", en: "1s License Claim", dZh: "淘宝/闲鱼/爱发电/Gumroad 卡密 1 秒签发离线 .lic 与下载指引", dEn: "Instant Ed25519 .lic claim & 90-day rebind (zero email wait)" },
+    { href: "solvers/index.html", zh: "16 行业零上传工具", en: "16 Zero-Upload Tools", dZh: "论文/合同脱敏/简历/字幕/财税浏览器纯本地免费神器", dEn: "16 browser-local WASM32 privacy & audit tools" },
     { href: "agent.html", zh: "QED 实时", en: "QED Live", dZh: "比特币盲锁预言机与 14 路 x402 风控", dEn: "Blind-commit quant feed & 14 x402 routes" },
     { href: "calibrator.html", zh: "PBR 体检器", en: "PBR Calibrator", dZh: "本地检查 >240 过曝与半金属漏电", dEn: "Local browser PBR energy audit" },
     { href: "workbench.html", zh: "WASM 工作台", en: "WASM Workbench", dZh: "安全 / Greeks / ACES / 物理守恒四合一", dEn: "4-in-1 Security, Greeks, ACES & Physics" },
@@ -49,7 +51,9 @@
     { id: "tools", href: "tools.html", zh: "12 核 WASM 实验室", en: "12-Kernel WASM" },
     { id: "docs", href: "docs.html", zh: "API 文档", en: "API Docs" },
     { id: "status", href: "status.html", zh: "服务状态", en: "Status" },
-    { id: "portal", href: "portal.html", zh: "订单与验真门户", en: "Order Portal" }
+    { id: "portal", href: "portal.html", zh: "订单与验真门户", en: "Order Portal" },
+    { id: "claim", href: "claim.html", zh: "1 秒自助提货激活", en: "1s License Claim" },
+    { id: "solvers-hub", href: "solvers/index.html", zh: "16 行业零上传工具", en: "16 Local Tools" }
   ];
 
   function isEn() {
@@ -129,7 +133,7 @@
         "<div style='border-top:1px solid var(--hairline);padding-top:16px;display:flex;flex-direction:column;gap:10px'><div class='mono' style='font-size:.72rem;color:var(--muted)'>" + (en ? "Already have a PML license or credit code?" : "已有授权码或 4K 额度码？") + "</div>" +
         "<div style='display:flex;gap:8px'><input id='dr-code' class='field mono' placeholder='" + (en ? "Enter PML-CRD-… / PML-LIC-…" : "输入 PML-CRD-… / PML-LIC-…") + "'/><button type='button' id='dr-bind' class='btn btn-secondary btn-sm'>" + (en ? "Activate" : "激活") + "</button></div>" +
         "<div id='dr-msg' class='mono' style='font-size:.74rem;color:var(--cyan)'>" + (w.code ? ((en ? "Active: " : "已激活：") + w.code + (w.remaining ? (en ? (" (" + w.remaining + " credits left)") : ("（余 " + w.remaining + " 点）")) : "")) : (en ? "Zero-delay fulfillment via Creem / Afdian / Base USDC · 14-day refund guarantee" : "付款回跳或链上确认后 0 秒自动充点 · 全通道 14 天退款保障")) + "</div>" +
-        "<div style='display:flex;gap:12px;flex-wrap:wrap;font-size:.72rem;color:var(--muted)'><a href='eula.html' style='color:var(--ink-2)'>" + (en ? "Commercial EULA" : "商用授权协议") + "</a><span>·</span><a href='terms.html' style='color:var(--ink-2)'>" + (en ? "Terms &amp; 14-Day Refund" : "服务与 14 天退款条款") + "</a><span>·</span><a href='privacy.html' style='color:var(--ink-2)'>" + (en ? "Privacy Policy" : "隐私政策") + "</a></div></div>";
+        "<div style='display:flex;gap:12px;flex-wrap:wrap;font-size:.72rem;color:var(--muted)'><a href='" + p("claim.html") + "' style='color:var(--cyan)'>" + (en ? "1s Offline Claim (.lic)" : "1 秒卡密提货与离线激活") + "</a><span>·</span><a href='" + p("eula.html") + "' style='color:var(--ink-2)'>" + (en ? "Commercial EULA" : "商用授权协议") + "</a><span>·</span><a href='" + p("terms.html") + "' style='color:var(--ink-2)'>" + (en ? "Terms &amp; 14-Day Refund" : "服务与 14 天退款条款") + "</a><span>·</span><a href='" + p("privacy.html") + "' style='color:var(--ink-2)'>" + (en ? "Privacy Policy" : "隐私政策") + "</a></div></div>";
       var xb = document.getElementById("dr-x"); if (xb) xb.addEventListener("click", close);
       panel.querySelectorAll("[data-checkout-link]").forEach(function (a) { a.addEventListener("click", function () { drawerCheckoutClicked = true; }); });
       var cgo = document.getElementById("dr-creem-go");
@@ -417,6 +421,8 @@
         "<a href='" + p("privacy.html") + "'>" + bi("零上传隐私政策", "Privacy Policy") + "</a>" +
         "<a href='" + p("terms.html") + "'>" + bi("服务条款与 14 天退款", "Terms &amp; Refunds") + "</a>" +
         "<a href='" + p("portal.html") + "'>" + bi("订单与交付门户", "Order Portal") + "</a>" +
+        "<a href='" + p("claim.html") + "'>" + bi("1 秒自助提货激活", "1s License Claim") + "</a>" +
+        "<a href='" + p("solvers/index.html") + "'>" + bi("16 行业零上传工具", "16 Local Tools") + "</a>" +
         "<a href='" + p("status.html") + "'>" + bi("服务状态 SLO", "System Status") + "</a>" +
         "<a href='https://github.com/physmat-lab' target='_blank' rel='noopener noreferrer'>GitHub · physmat-lab</a>" +
         "<a href='#' data-open-crm-desk='footer'>" + bi("直连工程师 / 工单台", "Ask Engineer / Ticket Desk") + "</a></div>" +

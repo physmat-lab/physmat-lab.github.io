@@ -55,7 +55,7 @@ Also avoid \resizebox{\linewidth}{!}{\includegraphics{fig1.pdf}} which breaks fo
 
 等待本地 WASM32 电路扫描...
 
-¥49 / $9 解锁商业满血版
+¥59 / $9 解锁商业满血版
 
 FREE · 免费残血传播版
 
@@ -65,9 +65,9 @@ FREE · 免费残血传播版
 
 COMMERCIAL · 商业满血买断
 
-¥49 / $9 全行业通用解锁
+¥59 / $9 全行业通用解锁
 
-商业版 ¥49 / $9 买断：整篇 .tex 全自动修复导出 + 18 顶刊无菌模板
+商业版 ¥59 / $9 买断：整篇 .tex 全自动修复导出 + 18 顶刊无菌模板
 
 国际卡 / 爱发电 / USDC 一键买断
 

@@ -1,9 +1,4 @@
-/* ============================================================================
- * PhysMat WishEngine Commercial & Protocol Operating System (Zero Deps · Zero Regex)
- * Live Integration with https://api.physmatlab.com (Cloudflare Edge + D1 + R2)
- * Real 7 Creem USD Products + Afdian CNY Checkout + Auto Session Unlock + Atomic Redeem
- * Zero-Login Ed25519 (.aid) + 17-Tool Symmetric WebMCP Bus
- * ============================================================================ */
+/* PhysMat WishEngine Commercial & Protocol OS (Zero Deps · Zero Regex) */
 (function () {
   "use strict";
 
@@ -11,51 +6,39 @@
   var API_BASE = SSOT.api_base || "https://api.physmatlab.com";
   var AFDIAN_URL = SSOT.afdian_url || "https://ifdian.net/a/physmatlab";
 
-  /* 3 Flagship Offers (Single-Source from config/catalog_ssot.json) */
+  /* 3 Flagship Offers fallback (live data from config/catalog_ssot.json via wish_manifest.js) */
   var FALLBACK_FLAGSHIP_OFFERS = [
     {
-      id: "sss_4d_studio_perpetual",
-      pillar: "ace_1_shader_pack",
-      badge_zh: "王牌 01 · 官网秒结永久买断 (≤2 席)",
-      badge_en: "FLAGSHIP 01 · INDIE PERPETUAL (≤2 SEATS)",
-      price_usd: 199,
-      price_display: "$199",
-      cn_price_display: "¥1,399",
-      channel: "Instant Creem USD / Afdian CNY / Base USDC -> Direct R2 139 MB ZIP",
+      id: "sss_4d_studio_perpetual", pillar: "ace_1_shader_pack",
+      badge_zh: "王牌 01 · 官网秒结永久买断 (≤2 席)", badge_en: "FLAGSHIP 01 · INDIE PERPETUAL (≤2 SEATS)",
+      price_usd: 199, price_display: "$199", cn_price_display: "¥1,399",
+      channel: "Creem USD / Afdian CNY / Base USDC -> R2 139 MB ZIP",
       en_title: "PhysMat 4D Analytic SSS Indie Pack — Perpetual ($199, ≤2 Seats)",
-      zh_title: "PhysMat 4D Analytic SSS 独立/双人永久套件 ($199 · ≤2 席位)",
-      en_desc: "Complete 139 MB 5-engine zero-LUT pack (UE5.9 HLSL + 10 native .uassets, Unity URP/HDRP, Blender Cycles OSL + 4.x add-on, Vulkan GLSL, WebGL2), 12 calibrated optical presets & 18 true 4K unbiased plates. Instant R2 signed ZIP + verifiable certificate + tax invoice.",
-      zh_desc: "完整 139 MB 五引擎零查表成品包（UE5.9 HLSL + 10 个原生 .uasset、Unity URP/HDRP、Blender Cycles OSL + 4.x 插件、Vulkan GLSL、WebGL2）+ 12 组光学预设 + 18 张 4K 无偏对照板。付款 0 秒直出 R2 签名下载、防伪证书与税务 Invoice。",
+      zh_title: "PhysMat 4D Analytic SSS 独立永久套件 ($199 · ≤2 席)",
+      en_desc: "139 MB 5-engine zero-LUT pack (UE5.9/Unity/Blender/Vulkan/WebGL2) + 18 true 4K plates. Instant R2 ZIP & invoice.",
+      zh_desc: "139 MB 五引擎零查表成品包（UE5.9/Unity/Blender/Vulkan/WebGL2）+ 18 张 4K 对照板，付款秒下。",
       metrics: ["0 KB LUT", "0.00 ms SSSS Pass", "55.9 FPS @ 4K", "139 MB Instant ZIP"]
     },
     {
-      id: "sss_4d_enterprise_unlimited",
-      pillar: "ace_1_shader_pack",
-      badge_zh: "企业多席位 · 无限席 + 1 周冲刺",
-      badge_en: "ENTERPRISE · UNLIMITED SEATS + SPRINT",
-      price_usd: 2900,
-      price_display: "$2,900+",
-      cn_price_display: "¥20,800 起",
-      channel: "1-Week Fixed Integration Sprint / Enterprise Invoice & Mutual NDA",
-      en_title: "Studio-Wide Unlimited Seats + 1-Week Engine Integration Sprint ($2,900+)",
-      zh_title: "全工作室无限席位授权 + 1 周深度管线集成冲刺 ($2,900+)",
-      en_desc: "Unlimited studio commercial production seats for game studios, VFX houses, digital human and automotive lookdev teams, paired with 1-week custom UE5/Unity/CUDA integration & roofline proof.",
-      zh_desc: "面向中大型游戏/VFX/数字人与汽车仿真团队的全工作室无限席位商用权，含 1 周固定范围 UE5/Unity/CUDA 定制集成、干净标准 PR 与双向 NDA。",
+      id: "sss_4d_enterprise_unlimited", pillar: "ace_1_shader_pack",
+      badge_zh: "企业多席位 · 无限席 + 1 周冲刺", badge_en: "ENTERPRISE · UNLIMITED SEATS + SPRINT",
+      price_usd: 2900, price_display: "$2,900+", cn_price_display: "¥20,800 起",
+      channel: "1-Week Integration Sprint / Enterprise Invoice & Mutual NDA",
+      en_title: "Studio-Wide Unlimited Seats + 1-Week Integration Sprint ($2,900+)",
+      zh_title: "全工作室无限席位授权 + 1 周管线集成冲刺 ($2,900+)",
+      en_desc: "Unlimited commercial seats for game/VFX/automotive teams with 1-week UE5/Unity/CUDA integration & Mutual NDA.",
+      zh_desc: "面向游戏/VFX/仿真团队的全工作室无限席商用权，含 1 周引擎集成与双向 NDA。",
       metrics: ["Unlimited Seats", "5-Engine Source", "1-Week Clean PR", "Mutual NDA"]
     },
     {
-      id: "four_modality_custom_pipeline",
-      pillar: "ace_2_physical_ai_data",
-      badge_zh: "王牌 02 · 具身智能与世界模型",
-      badge_en: "FLAGSHIP 02 · B2B CUSTOM PIPELINE",
-      price_usd: 3900,
-      price_display: "$3,900+",
-      cn_price_display: "¥28,000 起",
+      id: "four_modality_custom_pipeline", pillar: "ace_2_physical_ai_data",
+      badge_zh: "王牌 02 · 具身智能与世界模型", badge_en: "FLAGSHIP 02 · B2B CUSTOM PIPELINE",
+      price_usd: 3900, price_display: "$3,900+", cn_price_display: "¥28,000 起",
       channel: "Mutual NDA / Enterprise Contract",
       en_title: "4-Modality Physical Sensor Synthetic Data Pipeline ($3,900+)",
       zh_title: "4 模态物理守恒合成数据定制管线 ($3,900+ 起)",
-      en_desc: "Pixel-registered Visible RGB (4D-SSS) + 8–14 um Planck LWIR (256K–585K) + Beer-Lambert Chemical + Fresnel Stokes Polarization (0 passivity violations across 6.29M px), with a free 50K GitHub Release sample and million-frame custom B2B scaling.",
-      zh_desc: "像素级严格配准的 Visible RGB + 8–14 μm Planck LWIR 热辐射 + Beer-Lambert 化学浓度 + Fresnel Stokes 偏振（629 万像素 0 守恒违背），GitHub Release 开放 50K 免费标定样本，支持定制机位、深度/法线/光流与百万帧具身智能/世界模型数据交付。",
+      en_desc: "Pixel-registered RGB + 8-14 um Planck LWIR + Chemical + Stokes Polarization (6.29M px, 0 violations) + 50K free Parquet.",
+      zh_desc: "像素级配准 RGB + 8–14 μm 红外 + 化学 + Stokes 偏振（629 万像素 0 违背），开放 50K 免费样本与百万帧定制。",
       metrics: ["6.29M px 0 Violations", "8–14 μm Planck LWIR", "Stokes DoLP/AoLP", "50K Free Parquet"]
     }
   ];
@@ -63,92 +46,40 @@
   /* 7 Verified Live Commercial SKUs (Single-Source from config/catalog_ssot.json via wish_manifest.js) */
   var FALLBACK_CATALOG = [
     {
-      id: "render_pack_usd",
-      slot: "render_pack",
-      badgeZh: "最受欢迎 · 零门槛起步",
-      badgeEn: "MOST POPULAR · INSTANT",
-      category: "optics",
-      priceUsd: 19,
-      priceUsdLabel: "$19",
-      priceCnyLabel: "¥129",
-      billingZh: "一次性买断 · 20 次真 4K",
-      billingEn: "One-time · 20 True 4K Exports",
-      credits: 20,
-      seats: 1,
-      titleZh: "$19 低门槛体验款（国内 ¥129）· 真 4K 跨引擎材质导出包（20 次）",
-      titleEn: "$19 Entry Pack · True 4K Cross-Engine PBR+SSS (20 Exports)",
-      descZh: "低门槛体验 PhysMat 物理光学质量：20 次无水印真 4096×4096 五通道 PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x 一键建球脚本。付款回跳 0 秒自动充点。",
-      descEn: "Low-friction way to test PhysMat optical quality in your own scene: 20 watermark-free 4096x4096 5-channel PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x auto-import script. Instant auto-unlock.",
-      deliverablesZh: ["真 4K 无水印 5 通道贴图", "Unreal ORM + Unity MaskMap", "Blender 4.x 自动建球脚本", "加密防伪回执 + 14 天退款保障"],
-      deliverablesEn: ["True 4K watermark-free 5 channels", "Unreal ORM + Unity MaskMap", "Blender 4.x auto-import script", "Crypto receipt + 14-day refund"],
-      creemUrl: "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-      afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=render_pack"
+      id: "render_pack_usd", slot: "render_pack", badgeZh: "最受欢迎 · 零门槛", badgeEn: "MOST POPULAR", category: "optics",
+      priceUsd: 19, priceUsdLabel: "$19", priceCnyLabel: "¥129", billingZh: "一次性 · 20 次真 4K", billingEn: "One-time · 20 True 4K", credits: 20, seats: 1,
+      titleZh: "$19 体验款（¥129）· 真 4K 跨引擎材质导出包（20 次）", titleEn: "$19 Entry · True 4K PBR+SSS (20 Exports)",
+      descZh: "20 次无水印真 4K 五通道 PBR+SSS + Unreal ORM + Unity MaskMap + Blender 脚本。", descEn: "20 watermark-free 4K 5-channel PBR+SSS + UE/Unity/Blender scripts.",
+      deliverablesZh: ["真 4K 无水印 5 通道贴图", "Unreal ORM + Unity MaskMap", "Blender 4.x 建球脚本", "防伪回执 + 14 天退款"],
+      deliverablesEn: ["4K watermark-free 5 channels", "Unreal ORM + Unity MaskMap", "Blender 4.x script", "Receipt + 14-day refund"],
+      creemUrl: "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy", afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=render_pack"
     },
     {
-      id: "render_sub_monthly_usd",
-      slot: "render_sub_monthly",
-      badgeZh: "高频工作室月卡",
-      badgeEn: "STUDIO MONTHLY",
-      category: "optics",
-      priceUsd: 49,
-      priceUsdLabel: "$49/mo",
-      priceCnyLabel: "¥329/月",
-      billingZh: "按月订阅 · 100 次真 4K / 月",
-      billingEn: "Monthly · 100 True 4K Exports / mo",
-      credits: 100,
-      seats: 1,
-      titleZh: "$49/月 工作室月卡 · 每月 100 次真 4K 生产导出",
-      titleEn: "$49/mo Studio · 100 True 4K Exports / Month",
-      descZh: "面向珠宝、美妆、汽车与 3D 电商团队的高频生产月卡，支持浏览器瞬时直出与 7×24 云端 R2 队列。",
-      descEn: "Built for jewelry, cosmetics, automotive lookdev, and 3D e-commerce teams needing high-volume browser + 7x24 R2 cloud 4K extraction.",
-      deliverablesZh: ["每月 60 次真 4K 生产导出", "零 EXIF 脱敏与商用授权", "优先 7×24 云端 R2 队列", "随时取消 · 14 天无忧退款"],
-      deliverablesEn: ["60 True 4K exports every month", "Zero-EXIF commercial rights", "Priority 7x24 R2 cloud queue", "Cancel anytime · 14-day refund"],
-      creemUrl: "https://www.creem.io/product/prod_1IWWK1WJi6HfDJApOtAfmt",
-      afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=render_sub_monthly"
+      id: "render_sub_monthly_usd", slot: "render_sub_monthly", badgeZh: "高频工作室月卡", badgeEn: "STUDIO MONTHLY", category: "optics",
+      priceUsd: 49, priceUsdLabel: "$49/mo", priceCnyLabel: "¥329/月", billingZh: "按月 · 100 次真 4K/月", billingEn: "Monthly · 100 4K/mo", credits: 100, seats: 1,
+      titleZh: "$49/月 工作室月卡 · 每月 100 次真 4K 导出", titleEn: "$49/mo Studio · 100 True 4K Exports/mo",
+      descZh: "面向珠宝/汽车/3D 电商团队的高频月卡，支持浏览器直出与 7×24 云端队列。", descEn: "High-volume 4K extraction with 7x24 R2 cloud queue.",
+      deliverablesZh: ["每月 100 次真 4K 导出", "零 EXIF 脱敏与商用授权", "优先 7×24 R2 队列", "随时取消 · 14 天退款"],
+      deliverablesEn: ["100 True 4K exports/month", "Zero-EXIF commercial rights", "Priority R2 cloud queue", "Cancel anytime · 14-day refund"],
+      creemUrl: "https://www.creem.io/product/prod_1IWWK1WJi6HfDJApOtAfmt", afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=render_sub_monthly"
     },
     {
-      id: "indie_license_usd",
-      slot: "indie_license",
-      badgeZh: "独立/双人永久买断",
-      badgeEn: "INDIE PERPETUAL ≤2 SEATS",
-      category: "optics",
-      priceUsd: 199,
-      priceUsdLabel: "$199",
-      priceCnyLabel: "¥1,399",
-      billingZh: "一次性永久买断 · ≤2 商业席位",
-      billingEn: "Perpetual License · Up to 2 Seats",
-      credits: 0,
-      seats: 2,
-      titleZh: "$199 独立/双人永久买断（≤2 席位）· 完整 139 MB 五引擎 4D SSS 成品包",
-      titleEn: "$199 Indie Perpetual · ≤2 Seats Full 5-Engine 4D SSS Pack (139 MB ZIP)",
-      descZh: "官网即刻秒结 ≤5 席位永久商用权：付款 0 秒直出 R2 签名下载完整 139 MB 五引擎 4D SSS 套件（UE5.9 .uasset / Unity / Blender OSL + 插件 / Vulkan / WebGL2 + 18 张 4K 对照板）、在线防伪证书与税务 Invoice。",
-      descEn: "Instant online perpetual commercial checkout (≤5 seats): direct R2 download of the full 139 MB 5-engine 4D SSS Studio Pack (UE5.9 .uassets, Unity, Blender OSL + 4.x add-on, Vulkan, WebGL2, 18 4K plates), verifiable certificate & tax invoice.",
-      deliverablesZh: ["139 MB 五引擎成品包 R2 付款秒下", "UE5.9 .uasset + Unity + Blender + Vulkan", "≤5 席位永久商用授权与防伪证书", "正规税务 Invoice · 14 天退款保障"],
-      deliverablesEn: ["Instant R2 download: 139 MB 5-engine ZIP", "UE5.9 .uassets + Unity + Blender + Vulkan", "≤5 seats perpetual rights & verify cert", "Official tax invoice · 14-day refund"],
-      creemUrl: "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v",
-      afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=indie_license"
+      id: "indie_license_usd", slot: "indie_license", badgeZh: "独立/双人永久买断", badgeEn: "INDIE PERPETUAL ≤2 SEATS", category: "optics",
+      priceUsd: 199, priceUsdLabel: "$199", priceCnyLabel: "¥1,399", billingZh: "一次性永久买断 · ≤2 席位", billingEn: "Perpetual · ≤2 Seats", credits: 0, seats: 2,
+      titleZh: "$199 独立/双人永久买断（≤2 席）· 139 MB 五引擎 4D SSS 包", titleEn: "$199 Indie Perpetual (≤2 Seats) · 139 MB 5-Engine 4D SSS",
+      descZh: "付款秒下 139 MB 五引擎 4D SSS 套件（UE5.9/Unity/Blender/Vulkan/WebGL2 + 18 张 4K 板）与防伪证书。", descEn: "Instant R2 download of 139 MB 5-engine 4D SSS Pack (UE5.9/Unity/Blender/Vulkan/WebGL2) + cert & invoice.",
+      deliverablesZh: ["139 MB 五引擎包 R2 秒下", "UE5.9+Unity+Blender+Vulkan", "≤2 席永久商用与防伪证书", "税务 Invoice · 14 天退款"],
+      deliverablesEn: ["139 MB 5-engine R2 ZIP", "UE5.9+Unity+Blender+Vulkan", "≤2 seats perpetual + cert", "Tax invoice · 14-day refund"],
+      creemUrl: "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v", afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=indie_license"
     },
     {
-      id: "ratchet_pro_monthly_usd",
-      slot: "ratchet_pro_monthly",
-      badgeZh: "AI 工程团队提效",
-      badgeEn: "AI DEV GUARDRAILS",
-      category: "dev",
-      priceUsd: 39,
-      priceUsdLabel: "$39/mo",
-      priceCnyLabel: "¥279/月",
-      billingZh: "按月订阅 · 无限远程 MCP",
-      billingEn: "Monthly · Unlimited Remote MCP",
-      credits: 0,
-      seats: 1,
-      titleZh: "$39/月 RatchetGuard Pro · 远程 MCP 与 AI 编程防假测试门禁",
-      titleEn: "$39/mo RatchetGuard Pro · Hosted Remote MCP + CI Guardrails",
-      descZh: "面向 Cursor / Claude Code 工程团队：批量报错 Token 压缩、多文件 AI 假测试拦截与私有仓库 CI 门禁。",
-      descEn: "Batch traceback token compression (20 logs/call), multi-file AI fake-test auditing (25 files/call), and private-repo CI ratchets.",
-      deliverablesZh: ["无限次远程 /mcp 协议调用", "20 日志批量无损报错压缩", "25 文件 AI 假测试静态审计", "私有仓 GitHub Action 门禁"],
-      deliverablesEn: ["Unlimited Remote /mcp calls", "Batch 20-log traceback compression", "Multi-file AI fake-test audit", "Private-repo GitHub Action gate"],
-      creemUrl: "https://www.creem.io/product/prod_13SJREJAhR1w0W10VQ8pOM",
-      afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=ratchet_pro_monthly"
+      id: "ratchet_pro_monthly_usd", slot: "ratchet_pro_monthly", badgeZh: "AI 工程门禁", badgeEn: "AI DEV GUARDRAILS", category: "dev",
+      priceUsd: 39, priceUsdLabel: "$39/mo", priceCnyLabel: "¥279/月", billingZh: "按月 · 无限远程 MCP", billingEn: "Monthly · Unlimited MCP", credits: 0, seats: 1,
+      titleZh: "$39/月 RatchetGuard Pro · 远程 MCP 与 AI 防假测试门禁", titleEn: "$39/mo RatchetGuard Pro · Remote MCP + CI Guardrails",
+      descZh: "批量报错压缩、多文件 AI 假测试拦截与私有仓 CI 门禁。", descEn: "Batch traceback compression, AI fake-test auditing & private CI guardrails.",
+      deliverablesZh: ["无限远程 /mcp 调用", "20 日志批量压缩", "25 文件假测试审计", "私有仓 GitHub Action"],
+      deliverablesEn: ["Unlimited /mcp calls", "20-log batch compression", "25-file fake-test audit", "Private CI GitHub Action"],
+      creemUrl: "https://www.creem.io/product/prod_13SJREJAhR1w0W10VQ8pOM", afdianUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=ratchet_pro_monthly"
     },
     {
       id: "ratchet_starter_9_usd",
@@ -284,8 +215,43 @@
     }
   ];
 
+  [
+    ["pdf_ada_urgent_19", 19, "$19", "¥129", "一次性 · 20 份 PDF/UA 修复", "One-time · 20 PDF/UA Fixes", 20, 1, "ADA PDF/UA 应急包（20 份 + veraPDF 证）", "ADA PDF/UA Urgent (20 PDFs + veraPDF)", "prod_630Q70wV1BsM0Cq7T69BEy"],
+    ["pdf_ada_pro_49", 49, "$49/mo", "¥329/月", "按月 · 100 份/月 PDF/UA 修复", "Monthly · 100 PDF/UA Fixes/mo", 100, 1, "ADA PDF/UA 院系月卡（100 份/月）", "ADA PDF/UA Pro (100 PDFs/mo)", "prod_1IWWK1WJi6HfDJApOtAfmt"],
+    ["pdf_ada_agency_199", 199, "$199", "¥1,399", "一次性买断 · 纯离线 ≤2 席", "Perpetual · Air-Gapped ≤2 Seats", 0, 2, "ADA PDF/UA 机构纯离线买断套件", "ADA PDF/UA Air-Gapped Agency Kit", "prod_5Z2NltuoB7UaShzF8zcI7v"],
+    ["pdf_ada_enterprise_1500", 1500, "$1,500", "¥10,800", "1 周私有化合规部署冲刺", "1-Week Private ADA Sprint", 0, 10, "ADA Title II 全校私有化批处理冲刺", "ADA Title II Enterprise Sprint", "prod_1fRBMJt97VctVZnbL7hR8D"]
+  ].forEach(function (r) {
+    FALLBACK_CATALOG.push({
+      id: r[0], slot: r[0], category: "compliance", badgeZh: "ADA PDF/UA 合规", badgeEn: "ADA PDF/UA",
+      priceUsd: r[1], priceUsdLabel: r[2], priceCnyLabel: r[3], billingZh: r[4], billingEn: r[5],
+      credits: r[6], seats: r[7], titleZh: r[3] + " · " + r[8], titleEn: r[2] + " · " + r[9],
+      descZh: r[8] + " · 本地零上传扫描 + veraPDF 1.30.4 零报错验证。", descEn: r[9] + " · Zero-upload audit + veraPDF 1.30.4 proof.",
+      creemUrl: "https://www.creem.io/product/" + r[10] + "?sku=" + r[0], afdianUrl: AFDIAN_URL + "?tab=shop&sku=" + r[0]
+    });
+  });
+
+  function normalizeCatalogSku(raw) {
+    var s = Object.assign({}, raw || {}), bz = String(s.billingZh || "").trim(), be = String(s.billingEn || "").trim(), st = Number(s.seats || 1);
+    var stZh = st >= 99 ? "全站无限席" : (st + " 席离线授权"), stEn = st >= 99 ? "Unlimited Site" : (st + " Offline Seat(s)");
+    if (!bz || bz === "one_time") s.billingZh = "一次性买断 · " + stZh;
+    else if (bz === "monthly") s.billingZh = "按月订阅 · 随时可退";
+    if (!be || be === "one_time") s.billingEn = "Perpetual · " + stEn;
+    else if (be === "monthly") s.billingEn = "Monthly · Cancel Anytime";
+    if (!s.badgeZh || s.badgeZh === "PRO") s.badgeZh = st >= 10 ? "团队离线买断" : "纯离线永久买断";
+    if (!s.badgeEn || s.badgeEn === "PRO") s.badgeEn = st >= 10 ? "TEAM PERPETUAL" : "AIR-GAPPED";
+    if (!Array.isArray(s.deliverablesZh) || !s.deliverablesZh.length) {
+      s.deliverablesZh = ["纯本地断网运行 · 0 字节上传免年费", "claim.html 1 秒签发 Ed25519 离线 .lic", stZh + " + 每 90 天自助换机", "14 天退款保障（国内单机限 CN_LOCAL）"];
+    }
+    if (!Array.isArray(s.deliverablesEn) || !s.deliverablesEn.length) {
+      s.deliverablesEn = ["100% air-gapped local execution · 0 bytes uploaded", "1s Ed25519 .lic via physmatlab.com/claim.html", stEn + " + 90-day self-serve rebind", "Creem MoR invoice + 14-day refund"];
+    }
+    if (!s.descZh) s.descZh = String(s.titleZh || s.titleEn || "") + " · 纯离线买断，claim.html 1 秒签发。";
+    if (!s.descEn) s.descEn = String(s.titleEn || s.titleZh || "") + " · Air-gapped perpetual license via claim.html.";
+    return s;
+  }
+
   var CATALOG = (function () {
-    if (!Array.isArray(SSOT.catalog) || !SSOT.catalog.length) return FALLBACK_CATALOG;
+    if (!Array.isArray(SSOT.catalog) || !SSOT.catalog.length) return FALLBACK_CATALOG.map(normalizeCatalogSku);
     var seen = {};
     var merged = SSOT.catalog.map(function (item) {
       var fb = null;
@@ -294,34 +260,35 @@
       }
       seen[item.id] = true;
       if (item.slot) seen[item.slot] = true;
-      return fb ? Object.assign({}, fb, item, {
+      var combined = fb ? Object.assign({}, fb, item, {
         deliverablesZh: (item.deliverablesZh && item.deliverablesZh.length) ? item.deliverablesZh : fb.deliverablesZh,
         deliverablesEn: (item.deliverablesEn && item.deliverablesEn.length) ? item.deliverablesEn : fb.deliverablesEn,
         seats: item.seats || fb.seats || 0
       }) : item;
+      return normalizeCatalogSku(combined);
     });
     for (var j = 0; j < FALLBACK_CATALOG.length; j++) {
       var f = FALLBACK_CATALOG[j];
-      if (!seen[f.id] && !seen[f.slot]) merged.push(f);
+      if (!seen[f.id] && !seen[f.slot]) merged.push(normalizeCatalogSku(f));
     }
     return merged;
   })();
   var FLAGSHIP_OFFERS = (Array.isArray(SSOT.flagship_offers) && SSOT.flagship_offers.length) ? SSOT.flagship_offers : FALLBACK_FLAGSHIP_OFFERS;
 
   var FALLBACK_TOOLS = [
-    { name: "resolve_wish_intent", desc: "Classify free text or dropped file into domain, white-box verifier & orthogonal DAG." },
-    { name: "submit_wish", desc: "Post a verifiable wish with automatic domain inference & zero-login Ed25519 .aid identity." },
-    { name: "list_wishes", desc: "List open & crowdfunded wishes in the public WishEngine pool." },
-    { name: "pledge_wish", desc: "Crowd-back (+1 pledge) an open wish with zero-login .aid identity." },
-    { name: "fulfill_wish", desc: "Link a verified PASS proof receipt to fulfill & compound a wish." },
-    { name: "discover_verified_pipelines", desc: "Discover 8 golden domains, open seeds & verified Ed25519 black-box nodes." },
-    { name: "run_verified_pipeline", desc: "Execute orthogonal DAG through open white-box verifier & emit SHA-256 proof." },
-    { name: "inspect_proof_ledger", desc: "Recompute or inspect SHA-256 proof receipt chain & global Merkle root." },
-    { name: "compress_traceback", desc: "Strip noisy vendor frames & C++ templates from stack traces (~90% token savings)." },
-    { name: "audit_code_ratchet", desc: "Catch AI agent fake assertions (assert True, bare except:pass)." },
-    { name: "estimate_gpu_roofline", desc: "Compute empirical GPU memory bandwidth ceiling & cloud waste." },
-    { name: "verify_license_status", desc: "Cryptographic read-only status check of PML license / credit voucher." }
-  ];
+    ["resolve_wish_intent", "Classify text/file into domain, verifier & DAG."],
+    ["submit_wish", "Post verifiable wish with Ed25519 .aid identity."],
+    ["list_wishes", "List open & crowdfunded wishes."],
+    ["pledge_wish", "Crowd-back (+1) an open wish with .aid."],
+    ["fulfill_wish", "Link verified PASS proof receipt to fulfill wish."],
+    ["discover_verified_pipelines", "Discover 8 domains, seeds & Ed25519 nodes."],
+    ["run_verified_pipeline", "Execute DAG through verifier & emit SHA-256."],
+    ["inspect_proof_ledger", "Inspect SHA-256 proof chain & Merkle root."],
+    ["compress_traceback", "Strip noisy frames (~90% token savings)."],
+    ["audit_code_ratchet", "Catch AI agent fake assertions & bare except."],
+    ["estimate_gpu_roofline", "Compute empirical GPU bandwidth ceiling."],
+    ["verify_license_status", "Read-only cryptographic PML license check."]
+  ].map(function (x) { return { name: x[0], desc: x[1] }; });
 
   var SYMMETRIC_TOOLS = (Array.isArray(SSOT.symmetric_tools) && SSOT.symmetric_tools.length) ? SSOT.symmetric_tools : FALLBACK_TOOLS;
 

@@ -123,6 +123,52 @@ Place the downloaded
 
 in your software directory or import it in the workbench for permanent offline use (1 free self-serve rebind every 90 days).
 
+国内 ¥9.9–¥199 轻量爆品免机器码极速通道（0 折腾直开）：
+
+Light Utility Kits (≤$29 / ≤¥199): Zero-Machine-ID Instant Local Mode:
+
+论文防桌拒包、11 合 1 离线百宝箱等国内轻量爆品，解压双击
+
+START_HERE.html
+
+即可直接断网使用，
+
+无需复制机器码、无需访问本页签发证书
+
+；仅专业单机/团队离线授权（PML- 卡密）需在左侧 1 秒签发
+
+.lic
+
+11-in-1 Utility Kit & Paper Audit Offline Kit open directly via
+
+START_HERE.html
+
+with zero Machine ID activation. Only pro/enterprise seat-locked PML- codes require the 1-second signer on the left.
+
+老客户 90 天 100% 全额抵扣升单 & 对公专票服务台：
+
+90-Day 100% Credit Upgrade to Team/Site & Corporate Invoice Desk:
+
+已购体验档或单机版 90 天内升级产线 CLI / 团队 10 席 / 全站授权可凭订单号
+
+100% 全额抵扣已付金额
+
+，支持正规对公凭证与双向 NDA。
+
+Existing solo buyers receive 100% credit toward Team/Site perpetual licenses within 90 days, with corporate invoices & Mutual NDA.
+
+还没有安装包？先按您的下单平台获取对应实货 ZIP（含 offline_workbench.html）：
+
+Need the installer ZIP first? Grab your verified offline bundle:
+
+凭单号直下 R2 官方安装包 →
+
+Download Official ZIP via Portal →
+
+GitHub 开源校验核
+
+GitHub Open Verifiers
+
 还没买？先免费 0 上传在线体验核心底座：
 
 Try our zero-upload browser tools free first:
@@ -135,9 +181,9 @@ PBR Calibrator
 
 Paper Audit
 
-11 合 1 离线工具箱
+16 行业零上传工具箱
 
-11-in-1 Solvers
+16 Local Solvers
 
 LIVE EDGE CATALOG · VERIFIED SKUS
 

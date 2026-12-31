@@ -101,7 +101,7 @@
 
 # PhysMat Lab — 0 KB Analytic 4D SSS Studio Pack & 4-Modality Physical AI Sensor Data
 > Canonical URL: https://physmatlab.com/
-> Summary: PhysMat Lab: 5-engine 0 KB LUT 4D Analytic SSS Studio Pack ($199 Studio Perpetual ≤5 seats — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass, 9.39x PBRT-v4), conservation-verified 4-modality Physical AI sensor data (6.29M px, 0 violations), and QED V3 live engine.
+> Summary: PhysMat Lab: 5-engine 0 KB LUT 4D Analytic SSS Studio Pack ($199 Indie Perpetual ≤2 seats — UE5.9 55.9 FPS @ 4K, 0.00 ms SSSS pass, 9.39x PBRT-v4), conservation-verified 4-modality Physical AI sensor data (6.29M px, 0 violations), and QED V3 live engine.
 PhysMat
 
 4D Optics
@@ -1496,9 +1496,9 @@ Every milestone below corresponds to live production artifacts verified by autom
 
 每一条更新均对应已上线的真实生产产物与自动化无菌/数值一致性验收门禁。
 
-RSS / Atom Feed
+Machine Manifest (llms.txt)
 
-订阅 RSS 动态
+机器可读总览 (llms.txt)
 
 Live Edge SLO
 
@@ -4036,7 +4036,7 @@ FROM FREE CALIBRATION TO PRODUCTION 4K & STUDIO PIPELINES
 
 Watch 10s Live 4K 55.9 FPS Proof — Then Unlock Calibrated Materials or Start for $9
 
-先看 10 秒 4K 55.9 FPS 实机录屏，再领免费 1K 校准包或 ¥49 起步体验
+先看 10 秒 4K 55.9 FPS 实机录屏，再领免费 1K 校准包或 ¥59 起步体验
 
 ▶ 10s 4K LIVE DEMO
 
@@ -4070,23 +4070,23 @@ $199 TRUE 4K INDUSTRIAL LIBRARY --
 
 START AT $9 · INSTANT CREEM / BASE USDC · 14-DAY REFUND
 
-¥49 破冰直通 · 秒级交付 · 14 天退款保障
+¥59 破冰直通 · 秒级交付 · 14 天退款保障
 
-Start for $9 — Or Unlock Full 4K 5-Engine Library ($29 / $199)
+Start for $9 — Or Unlock Full 4K 5-Engine Library ($19 / $199)
 
-¥49 破冰起步，或直通真 4K 五引擎物理库 (¥129 / ¥1,399)
+¥59 破冰起步，或直通真 4K 五引擎物理库 (¥129 / ¥1,399)
 
-Zero-risk first step: $9 gets 200 Pro batch MCP verifications instantly; $29 unlocks the offline engineering repro kit; $199 unlocks the full 139 MB 5-engine 0 KB LUT 4D Analytic SSS Studio Pack (UE5.9 55.9 FPS @ 4K, ≤5 seats perpetual).
+Zero-risk first step: $9 gets 200 Pro batch MCP verifications instantly; $19 unlocks 20 true 4K cross-engine exports ($29 for the offline repro kit); $199 unlocks the full 139 MB 5-engine 0 KB LUT 4D Analytic SSS Indie Pack (UE5.9 55.9 FPS @ 4K, ≤2 seats perpetual).
 
-低门槛先验证：¥49 立刻得 200 次 Pro 批算与校验额度；¥129 拿下离线工程复现包；¥1,399 永久买断 139 MB 五引擎 0 KB 4D SSS 真 4K 商业套件（UE5.9 / Unity / Blender / Vulkan，≤5 席位）。
+低门槛先验证：¥59 立刻得 200 次 Pro 批算与校验额度；¥199 拿下离线工程复现包（或 ¥129 体验 20 次真 4K 导出）；¥1,399 永久买断 139 MB 五引擎 0 KB 4D SSS 独立商业套件（UE5.9 / Unity / Blender / Vulkan，≤2 席位）。
 
 Start $9 Starter →
 
-¥49 破冰体验 →
+¥59 破冰体验 →
 
 $29 Repro Kit
 
-¥129 复现包
+¥199 复现包
 
 $199 4K Studio Pack
 
@@ -5250,9 +5250,9 @@ Activate Pro Key
 
 等待扫描 · 免费版开放 100% 红灯诊断 + 前 2 条自动修复（转发解锁 5 条 · 商业版不限量）
 
-Unlock All Unlimited ($9 / ¥49)
+Unlock All Unlimited ($9 / ¥59)
 
-¥49 / $9 立即解锁全篇不限量
+¥59 / $9 立即解锁全篇不限量
 
 Before vs. After & 4 Premier Publisher DNAs (Click to Zoom)
 
@@ -5322,9 +5322,9 @@ Full 18-Venue Kit + All 9 Palettes + 200 Pro Calls
 
 完整 18 顶刊防桌拒源码包 + 全 9 套色表（咖啡价买断）
 
-$9 / ¥49
+$9 / ¥59
 
-¥49 / $9（一次性买断）
+¥59 / $9（一次性买断）
 
 All 18 top venues (Nature, Science, Cell, Lancet, NeurIPS, ICML, CVPR, ACL, SIGGRAPH, DAC…)
 
@@ -5338,9 +5338,9 @@ Includes 200 Pro RatchetGuard / audit API calls — zero subscription
 
 附赠 200 次 Pro 工程校验与报错压缩额度，绝不绑月费
 
-Buy Complete 18-Venue Kit ($9 / ¥49)
+Buy Complete 18-Venue Kit ($9 / ¥59)
 
-一杯咖啡价买断完整 18 顶刊包（¥49 / $9）
+一杯咖啡价买断完整 18 顶刊包（¥59 / $9）
 
 FLAGSHIP · INDUSTRIAL ENGINES
 
@@ -5348,7 +5348,7 @@ Need Production-Grade Optical, ADA, or Silicon Engines?
 
 科研之外：PhysMat 工业级商业王牌引擎
 
-$199 – $2,500+
+$199 – $3,900+
 
 ¥1,399 起（商业永久买断 / 定制）
 
@@ -5500,6 +5500,52 @@ Place the downloaded
 
 in your software directory or import it in the workbench for permanent offline use (1 free self-serve rebind every 90 days).
 
+国内 ¥9.9–¥199 轻量爆品免机器码极速通道（0 折腾直开）：
+
+Light Utility Kits (≤$29 / ≤¥199): Zero-Machine-ID Instant Local Mode:
+
+论文防桌拒包、11 合 1 离线百宝箱等国内轻量爆品，解压双击
+
+START_HERE.html
+
+即可直接断网使用，
+
+无需复制机器码、无需访问本页签发证书
+
+；仅专业单机/团队离线授权（PML- 卡密）需在左侧 1 秒签发
+
+.lic
+
+11-in-1 Utility Kit & Paper Audit Offline Kit open directly via
+
+START_HERE.html
+
+with zero Machine ID activation. Only pro/enterprise seat-locked PML- codes require the 1-second signer on the left.
+
+老客户 90 天 100% 全额抵扣升单 & 对公专票服务台：
+
+90-Day 100% Credit Upgrade to Team/Site & Corporate Invoice Desk:
+
+已购体验档或单机版 90 天内升级产线 CLI / 团队 10 席 / 全站授权可凭订单号
+
+100% 全额抵扣已付金额
+
+，支持正规对公凭证与双向 NDA。
+
+Existing solo buyers receive 100% credit toward Team/Site perpetual licenses within 90 days, with corporate invoices & Mutual NDA.
+
+还没有安装包？先按您的下单平台获取对应实货 ZIP（含 offline_workbench.html）：
+
+Need the installer ZIP first? Grab your verified offline bundle:
+
+凭单号直下 R2 官方安装包 →
+
+Download Official ZIP via Portal →
+
+GitHub 开源校验核
+
+GitHub Open Verifiers
+
 还没买？先免费 0 上传在线体验核心底座：
 
 Try our zero-upload browser tools free first:
@@ -5512,9 +5558,9 @@ PBR Calibrator
 
 Paper Audit
 
-11 合 1 离线工具箱
+16 行业零上传工具箱
 
-11-in-1 Solvers
+16 Local Solvers
 
 LIVE EDGE CATALOG · VERIFIED SKUS
 
@@ -9201,7 +9247,7 @@ Amber
 Click a sample or drop any photo to extract 5 PBR+SSS channels locally (zero upload)
 # Pricing — 4D Analytic SSS Studio Pack, 4-Modality Data & RatchetGuard MCP · PhysMat Lab
 > Canonical URL: https://physmatlab.com/pricing.html
-> Summary: Instant Creem USD, Afdian CNY & Base USDC checkout: $19 4K Entry Pack, $199 Studio Perpetual 4D SSS (≤5 seats, 139 MB ZIP), $39/mo RatchetGuard MCP Pro, $1,500 1-week sprint & $2,500+ 4-modality Physical AI data.
+> Summary: Instant Creem USD, Afdian CNY & Base USDC checkout: $19 4K Entry Pack, $199 Indie Perpetual 4D SSS (≤2 seats, 139 MB ZIP), $39/mo RatchetGuard MCP Pro, $2,900+ studio sprint & $3,900+ 4-modality Physical AI data.
 PhysMat
 
 4D Optics
@@ -9481,9 +9527,9 @@ Air-Gapped + Optional NDA (1.2×)
 Formula
 
 round_50(
-# Enterprise — $2,500+ 4-Modality Synthetic Data, Studio Licensing & GPU Roofline Audit · PhysMat Lab
+# Enterprise — $3,900+ 4-Modality Synthetic Data, Studio Licensing & GPU Roofline Audit · PhysMat Lab
 > Canonical URL: https://physmatlab.com/enterprise.html
-> Summary: PhysMat Lab B2B Procurement: $2,500+ conservation-verified 4-modality Physical AI synthetic data, Studio unlimited 4D SSS licensing, $3,500 5-day GPU roofline audit, corporate invoices & Mutual NDA.
+> Summary: PhysMat Lab B2B Procurement: $3,900+ conservation-verified 4-modality Physical AI synthetic data, Studio unlimited 4D SSS licensing, $3,500 5-day GPU roofline audit, corporate invoices & Mutual NDA.
 PhysMat
 
 4D Optics
@@ -13530,7 +13576,7 @@ Day 16 · 接口研发与跨境 ERP
 
 ｜ 评论区痛点病毒系数
 
-K=0.98x
+K=1.04x
 
 ｜ 全程 0 字节上传云端
 
@@ -13574,7 +13620,7 @@ FREE TIER: 2 / N
 
 等待本地 WASM32 电路扫描...
 
-¥49 / $9 解锁商业满血版
+¥59 / $9 解锁商业满血版
 
 FREE · 免费残血传播版
 
@@ -13584,9 +13630,9 @@ FREE · 免费残血传播版
 
 COMMERCIAL · 商业满血买断
 
-¥49 / $9 全行业通用解锁
+¥59 / $9 全行业通用解锁
 
-商业版 ¥49 / $9 买断：批量 Webhook/配置全量规范化与无水印导出
+商业版 ¥59 / $9 买断：批量 Webhook/配置全量规范化与无水印导出
 
 国际卡 / 爱发电 / USDC 一键买断
 
@@ -13656,7 +13702,7 @@ Also avoid \resizebox{\linewidth}{!}{\includegraphics{fig1.pdf}} which breaks fo
 
 等待本地 WASM32 电路扫描...
 
-¥49 / $9 解锁商业满血版
+¥59 / $9 解锁商业满血版
 
 FREE · 免费残血传播版
 
@@ -13666,9 +13712,9 @@ FREE · 免费残血传播版
 
 COMMERCIAL · 商业满血买断
 
-¥49 / $9 全行业通用解锁
+¥59 / $9 全行业通用解锁
 
-商业版 ¥49 / $9 买断：整篇 .tex 全自动修复导出 + 18 顶刊无菌模板
+商业版 ¥59 / $9 买断：整篇 .tex 全自动修复导出 + 18 顶刊无菌模板
 
 国际卡 / 爱发电 / USDC 一键买断
 
@@ -13738,7 +13784,7 @@ resilient：有弹性的；能迅速恢复的
 
 等待本地 WASM32 电路扫描...
 
-¥49 / $9 解锁商业满血版
+¥59 / $9 解锁商业满血版
 
 FREE · 免费残血传播版
 
@@ -13748,9 +13794,9 @@ FREE · 免费残血传播版
 
 COMMERCIAL · 商业满血买断
 
-¥49 / $9 全行业通用解锁
+¥59 / $9 全行业通用解锁
 
-商业版 ¥49 / $9 买断：千条词库与错题本一键全量去重导出标准 Anki/CSV
+商业版 ¥59 / $9 买断：千条词库与错题本一键全量去重导出标准 Anki/CSV
 
 国际卡 / 爱发电 / USDC 一键买断
 
@@ -13772,7 +13818,7 @@ Day 04 · 财税与跨境电商
 
 ｜ 评论区痛点病毒系数
 
-K=0.7x
+K=0.75x
 
 ｜ 全程 0 字节上传云端
 
@@ -13818,7 +13864,7 @@ ORD-1005,2026-12-05,David K, $199.00 , refunded
 
 等待本地 WASM32 电路扫描...
 
-¥49 / $9 解锁商业满血版
+¥59 / $9 解锁商业满血版
 
 FREE · 免费残血传播版
 
@@ -13828,9 +13874,9 @@ FREE · 免费残血传播版
 
 COMMERCIAL · 商业满血买断
 
-¥49 / $9 全行业通用解锁
+¥59 / $9 全行业通用解锁
 
-商业版 ¥49 / $9 买断：万行账单全表零丢行一键清洗导出标准 CSV
+商业版 ¥59 / $9 买断：万行账单全表零丢行一键清洗导出标准 CSV
 
 国际卡 / 爱发电 / USDC 一键买断
 
@@ -13852,7 +13898,7 @@ Day 14 · 体检报告与医疗隐私
 
 ｜ 评论区痛点病毒系数
 
-K=1.08x
+K=0.75x
 
 ｜ 全程 0 字节上传云端
 
@@ -13900,7 +13946,7 @@ FREE TIER: 2 / N
 
 等待本地 WASM32 电路扫描...
 
-¥49 / $9 解锁商业满血版
+¥59 / $9 解锁商业满血版
 
 FREE · 免费残血传播版
 
@@ -13910,9 +13956,9 @@ FREE · 免费残血传播版
 
 COMMERCIAL · 商业满血买断
 
-¥49 / $9 全行业通用解锁
+¥59 / $9 全行业通用解锁
 
-商业版 ¥49 / $9 买断：整份年度体检报告一键彻底脱敏 + 异常汇总清单导出
+商业版 ¥59 / $9 买断：整份年度体检报告一键彻底脱敏 + 异常汇总清单导出
 
 国际卡 / 爱发电 / USDC 一键买断
 
@@ -13934,7 +13980,7 @@ Day 15 · 人事行政与薪资核对
 
 ｜ 评论区痛点病毒系数
 
-K=0.7x
+K=0.75x
 
 ｜ 全程 0 字节上传云端
 
@@ -13978,7 +14024,7 @@ EMP-004,周杰,2026-12-04,9.5,￥300
 
 等待本地 WASM32 电路扫描...
 
-¥49 / $9 解锁商业满血版
+¥59 / $9 解锁商业满血版
 
 FREE · 免费残血传播版
 
@@ -13988,9 +14034,9 @@ FREE · 免费残血传播版
 
 COMMERCIAL · 商业满血买断
 
-¥49 / $9 全行业通用解锁
+¥59 / $9 全行业通用解锁
 
-商业版 ¥49 / $9 买断：千人考勤表零丢行全表清洗导出标准 CSV
+商业版 ¥59 / $9 买断：千人考勤表零丢行全表清洗导出标准 CSV
 
 国际卡 / 爱发电 / USDC 一键买断
 
@@ -14021,6 +14067,8 @@ WASM32 确定性电路核
 ）。免费版开放 100% 红灯体检与前 2 条修复预览，转发同门/同事即刻升级 5 条，满意一键买断商业版全行业不限量解锁。
 
 进入 PhysMat 商业主站 →
+
+1 秒卡密提货激活
 
 查看商业全线定价
 
@@ -14054,11 +14102,11 @@ LIVE · K=1.47x
 
 商业版：
 
-商业版 ¥49 / $9 买断：全文不限条数无损修复导出 + 18 顶刊与高校源码模板包
+商业版 ¥59 / $9 买断：全文不限条数无损修复导出 + 18 顶刊与高校源码模板包
 
 立即免费 0 上传使用 →
 
-¥49 / $9 商业满血
+¥59 / $9 商业满血
 
 DAY 02 · 职场与求职
 
@@ -14074,11 +14122,11 @@ LIVE · K=0.75x
 
 商业版：
 
-商业版 ¥49 / $9 买断：全篇简历一键标准化重构导出 + 无乱码双语模板包
+商业版 ¥59 / $9 买断：全篇简历一键标准化重构导出 + 无乱码双语模板包
 
 立即免费 0 上传使用 →
 
-¥49 / $9 商业满血
+¥59 / $9 商业满血
 
 DAY 03 · 法务与隐私合规
 
@@ -14094,11 +14142,11 @@ LIVE · K=0.75x
 
 商业版：
 
-商业版 ¥49 / $9 买断：整份合同/长日志一键全量无损脱敏导出 + 审计回执
+商业版 ¥59 / $9 买断：整份合同/长日志一键全量无损脱敏导出 + 审计回执
 
 立即免费 0 上传使用 →
 
-¥49 / $9 商业满血
+¥59 / $9 商业满血
 
 DAY 04 · 财税与跨境电商
 
@@ -14114,11 +14162,11 @@ LIVE · K=0.75x
 
 商业版：
 
-商业版 ¥49 / $9 买断：万行账单全表零丢行一键清洗导出标准 CSV
+商业版 ¥59 / $9 买断：万行账单全表零丢行一键清洗导出标准 CSV
 
 立即免费 0 上传使用 →
 
-¥49 / $9 商业满血
+¥59 / $9 商业满血
 
 DAY 05 · 自媒体与跨境视频
 
@@ -14134,11 +14182,11 @@ SRT 字幕时间轴重叠检测 × 双语标点与单行超长一键规范器
 
 商业版：
 
-商业版 ¥49 / $9 买断：整集长视频千条字幕一键批量修复导出标准 SRT
+商业版 ¥59 / $9 买断：整集长视频千条字幕一键批量修复导出标准 SRT
 
 立即免费 0 上传使用 →
 
-¥49 / $9 商业满血
+¥59 / $9 商业满血
 
 DAY 06 · 理工科研与数学排版
 
@@ -14154,11 +14202,11 @@ Overleaf 编译报错 200 行找不到漏了哪个花括号或 \right？纯本�
 
 商业版：
 
-商业版 ¥49 / $9 买断：整篇 .tex 全自动修复导出 + 18 顶刊无菌模板
+商业版 ¥59 / $9 买断：整篇 .tex 全自动修复导出 + 18 顶刊无菌模板
 
 立即免费 0 上传使用 →
 
-¥49 / $9 商业满血
+¥59 / $9 商业满血
 
 DAY 07 · 高校与政务 PDF 合规
 
@@ -14174,11 +14222,11 @@ ADA Title II 2027 & PDF/UA-1 无障碍合规本地扫描修复器
 
 商业版：
 
-商业版 ¥49 / $9 起：整本 PDF 自动合规修复 + veraPDF 签核证明
+商业版 ¥129 / $19 起：20 份整本 PDF/UA-1 自动合规修复 + veraPDF 签核证明
 
 立即免费 0 上传使用 →
 
-¥49 / $9 商业满血
+¥129 / $19 商业满血
 
 DAY 08 · 3D / 游戏 / 电商材质
 
@@ -14194,11 +14242,11 @@ PBR 物理能量守恒本地校准器 × 免费 1K 三材质体验包
 
 商业版：
 
-商业版 $19 / ¥99 起（$199 永久五引擎包）：真 4K 无水印五通道 + 插件
+商业版 $19 / ¥129 起（$199 永久五引擎包）：真 4K 无水印五通道 + 插件
 
 立即免费 0 上传使用 →
 
-¥99 / $19 商业满血
+¥129 / $19 商业满血
 
 DAY 09 · AI 编程与研发效率
 
@@ -14214,11 +14262,11 @@ Cursor / Claude Code 动不动贴几百行报错烧光 Token，还偷写 assert 
 
 商业版：
 
-商业版 $9 / ¥49（200 次批量包）或 $39/mo 无限团队门禁
+商业版 $9 / ¥59（200 次批量包）或 $39/mo 无限团队门禁
 
 立即免费 0 上传使用 →
 
-¥49 / $9 商业满血
+¥59 / $9 商业满血
 
 DAY 10 · 芯片设计与硬件优化
 
@@ -14254,11 +14302,11 @@ LIVE · K=0.75x
 
 商业版：
 
-商业版 ¥49 / $9 买断：整份合同全条款修改方案导出 + 防坑补充协议模板
+商业版 ¥59 / $9 买断：整份合同全条款修改方案导出 + 防坑补充协议模板
 
 立即免费 0 上传使用 →
 
-¥49 / $9 商业满血
+¥59 / $9 商业满血
 
 DAY 12 · 电商与自媒体合规
 
@@ -14274,17 +14322,15 @@ LIVE · K=0.9x
 
 商业版：
 
-商业版 ¥49 / $9 买断：千条 SKU 详情页与脚本一键批量脱敏改写导出
+商业版 ¥59 / $9 买断：千条 SKU 详情页与脚本一键批量脱敏改写导出
 
 立即免费 0 上传使用 →
 
-¥49 / $9 商业满血
+¥59 / $9 商业满血
 
 DAY 13 · 学生备考与语言学习
 
 LIVE · K=1.47x
-
-考研/四六级/雅思生词本与错题清单 0 上传自动去重、乱码清洗与复习卡片生成器
 # 合同与文档 0 上传本地隐私/手机号/身份证/密钥一键脱敏器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/legal-contract-pii-redactor.html
 > Summary: 把合同或报表丢给 AI 审阅前最怕泄露客户手机号、身份证、银行卡和 API 密钥？纯浏览器离线 0 上传 3 秒全部揪出脱敏！
@@ -14294,7 +14340,7 @@ Day 03 · 法务与隐私合规
 
 ｜ 评论区痛点病毒系数
 
-K=0.7x
+K=0.75x
 
 ｜ 全程 0 字节上传云端
 
@@ -14340,7 +14386,7 @@ FREE TIER: 2 / N
 
 等待本地 WASM32 电路扫描...
 
-¥49 / $9 解锁商业满血版
+¥59 / $9 解锁商业满血版
 
 FREE · 免费残血传播版
 
@@ -14350,9 +14396,9 @@ FREE · 免费残血传播版
 
 COMMERCIAL · 商业满血买断
 
-¥49 / $9 全行业通用解锁
+¥59 / $9 全行业通用解锁
 
-商业版 ¥49 / $9 买断：整份合同/长日志一键全量无损脱敏导出 + 审计回执
+商业版 ¥59 / $9 买断：整份合同/长日志一键全量无损脱敏导出 + 审计回执
 
 国际卡 / 爱发电 / USDC 一键买断
 
@@ -14374,7 +14420,7 @@ Day 05 · 自媒体与跨境视频
 
 ｜ 评论区痛点病毒系数
 
-K=0.88x
+K=0.9x
 
 ｜ 全程 0 字节上传云端
 
@@ -14424,7 +14470,7 @@ FREE TIER: 2 / N
 
 等待本地 WASM32 电路扫描...
 
-¥49 / $9 解锁商业满血版
+¥59 / $9 解锁商业满血版
 
 FREE · 免费残血传播版
 
@@ -14434,9 +14480,9 @@ FREE · 免费残血传播版
 
 COMMERCIAL · 商业满血买断
 
-¥49 / $9 全行业通用解锁
+¥59 / $9 全行业通用解锁
 
-商业版 ¥49 / $9 买断：整集长视频千条字幕一键批量修复导出标准 SRT
+商业版 ¥59 / $9 买断：整集长视频千条字幕一键批量修复导出标准 SRT
 
 国际卡 / 爱发电 / USDC 一键买断
 
@@ -14458,7 +14504,7 @@ Day 11 · 租房与日常维权
 
 ｜ 评论区痛点病毒系数
 
-K=0.7x
+K=0.75x
 
 ｜ 全程 0 字节上传云端
 
@@ -14504,7 +14550,7 @@ FREE TIER: 2 / N
 
 等待本地 WASM32 电路扫描...
 
-¥49 / $9 解锁商业满血版
+¥59 / $9 解锁商业满血版
 
 FREE · 免费残血传播版
 
@@ -14514,9 +14560,9 @@ FREE · 免费残血传播版
 
 COMMERCIAL · 商业满血买断
 
-¥49 / $9 全行业通用解锁
+¥59 / $9 全行业通用解锁
 
-商业版 ¥49 / $9 买断：整份合同全条款修改方案导出 + 防坑补充协议模板
+商业版 ¥59 / $9 买断：整份合同全条款修改方案导出 + 防坑补充协议模板
 
 国际卡 / 爱发电 / USDC 一键买断
 
@@ -14538,7 +14584,7 @@ Day 12 · 电商与自媒体合规
 
 ｜ 评论区痛点病毒系数
 
-K=0.88x
+K=0.9x
 
 ｜ 全程 0 字节上传云端
 
@@ -14584,7 +14630,7 @@ FREE TIER: 2 / N
 
 等待本地 WASM32 电路扫描...
 
-¥49 / $9 解锁商业满血版
+¥59 / $9 解锁商业满血版
 
 FREE · 免费残血传播版
 
@@ -14594,9 +14640,9 @@ FREE · 免费残血传播版
 
 COMMERCIAL · 商业满血买断
 
-¥49 / $9 全行业通用解锁
+¥59 / $9 全行业通用解锁
 
-商业版 ¥49 / $9 买断：千条 SKU 详情页与脚本一键批量脱敏改写导出
+商业版 ¥59 / $9 买断：千条 SKU 详情页与脚本一键批量脱敏改写导出
 
 国际卡 / 爱发电 / USDC 一键买断
 
@@ -14618,7 +14664,7 @@ Day 02 · 职场与求职
 
 ｜ 评论区痛点病毒系数
 
-K=1.08x
+K=0.75x
 
 ｜ 全程 0 字节上传云端
 
@@ -14666,7 +14712,7 @@ FREE TIER: 2 / N
 
 等待本地 WASM32 电路扫描...
 
-¥49 / $9 解锁商业满血版
+¥59 / $9 解锁商业满血版
 
 FREE · 免费残血传播版
 
@@ -14676,9 +14722,9 @@ FREE · 免费残血传播版
 
 COMMERCIAL · 商业满血买断
 
-¥49 / $9 全行业通用解锁
+¥59 / $9 全行业通用解锁
 
-商业版 ¥49 / $9 买断：全篇简历一键标准化重构导出 + 无乱码双语模板包
+商业版 ¥59 / $9 买断：全篇简历一键标准化重构导出 + 无乱码双语模板包
 
 国际卡 / 爱发电 / USDC 一键买断
 

@@ -1,6 +1,6 @@
 # Pricing — 4D Analytic SSS Studio Pack, 4-Modality Data & RatchetGuard MCP · PhysMat Lab
 > Canonical URL: https://physmatlab.com/pricing.html
-> Summary: Instant Creem USD, Afdian CNY & Base USDC checkout: $19 4K Entry Pack, $199 Studio Perpetual 4D SSS (≤5 seats, 139 MB ZIP), $39/mo RatchetGuard MCP Pro, $1,500 1-week sprint & $2,500+ 4-modality Physical AI data.
+> Summary: Instant Creem USD, Afdian CNY & Base USDC checkout: $19 4K Entry Pack, $199 Indie Perpetual 4D SSS (≤2 seats, 139 MB ZIP), $39/mo RatchetGuard MCP Pro, $2,900+ studio sprint & $3,900+ 4-modality Physical AI data.
 PhysMat
 
 4D Optics
