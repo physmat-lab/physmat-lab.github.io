@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Replacing 500 MB Playwright Containers with 2–7 KB Zero-Import WASM32 Kernels · PhysMat Lab</title>
-  <meta name="description" content="How linear O(N) zero-regex 2-7 KB WebAssembly kernels power 6 Apify Actors at a 128 MB RAM floor (<6 ms parse) and 17 zero-login Streamable HTTP MCP tools with ~90% traceback token compression."/>
+  <title>Replacing 500 MB Playwright Containers with 2–7 KB Zero-Import WebAssembly Kernels · PhysMat Lab</title>
+  <meta name="description" content="How linear O(N) deterministic parser 2-7 KB WebAssembly kernels power 6 Apify Actors at a 128 MB RAM floor (<6 ms parse) and 17 zero-login Streamable HTTP MCP tools with ~90% traceback token compression."/>
   <meta name="theme-color" content="#0E0E0E"/>
   <link rel="canonical" href="https://physmatlab.com/blog_wasm32_vs_playwright.html"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
@@ -24,13 +24,13 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
-  <meta property="og:title" content="Replacing 500 MB Playwright Containers with 2–7 KB Zero-Import WASM32 Kernels · PhysMat Lab"/>
-  <meta property="og:description" content="How linear O(N) zero-regex 2-7 KB WebAssembly kernels power 6 Apify Actors at a 128 MB RAM floor (&lt;6 ms parse) and 17 zero-login Streamable HTTP MCP tools with ~90% traceback token compression."/>
+  <meta property="og:title" content="Replacing 500 MB Playwright Containers with 2–7 KB Zero-Import WebAssembly Kernels · PhysMat Lab"/>
+  <meta property="og:description" content="How linear O(N) deterministic parser 2-7 KB WebAssembly kernels power 6 Apify Actors at a 128 MB RAM floor (&lt;6 ms parse) and 17 zero-login Streamable HTTP MCP tools with ~90% traceback token compression."/>
   <meta property="og:url" content="https://physmatlab.com/blog_wasm32_vs_playwright.html"/>
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Replacing 500 MB Playwright Containers with 2–7 KB Zero-Import WASM32 Kernels · PhysMat Lab","description":"How linear O(N) zero-regex 2-7 KB WebAssembly kernels power 6 Apify Actors at a 128 MB RAM floor (<6 ms parse) and 17 zero-login Streamable HTTP MCP tools with ~90% traceback token compression.","url":"https://physmatlab.com/blog_wasm32_vs_playwright.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Replacing 500 MB Playwright Containers with 2–7 KB Zero-Import WebAssembly Kernels · PhysMat Lab","description":"How linear O(N) deterministic parser 2-7 KB WebAssembly kernels power 6 Apify Actors at a 128 MB RAM floor (<6 ms parse) and 17 zero-login Streamable HTTP MCP tools with ~90% traceback token compression.","url":"https://physmatlab.com/blog_wasm32_vs_playwright.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
 </head>
@@ -42,7 +42,7 @@
     <div class="ed-meta-row">
       <a class="ed-back" href="blog.html">← <span class="t-en">Engineering Journal</span><span class="t-zh">返回工程专栏</span></a>
       <span>·</span>
-      <span><span class="t-en">WASM32 &amp; 17-Tool MCP</span><span class="t-zh">WASM32 边缘核与 17 路 MCP</span></span>
+      <span><span class="t-en">WebAssembly &amp; 17-Tool MCP</span><span class="t-zh">WebAssembly 边缘核与 17 路 MCP</span></span>
       <span>·</span>
       <span>2026-12-28</span>
       <span>·</span>
@@ -57,9 +57,9 @@
       <span class="t-zh">剥离后的 2–7 KB 零导入 WebAssembly 状态机如何支撑 6 个零浏览器 Apify Actors（128 MB 内存底线、&lt;6 ms 线性解析）与 17 路零登录远程 MCP 工具。</span>
     </p>
     <div class="ed-metrics-strip">
-      <div class="ed-metric-pill"><strong>2–7.4 KB</strong><span><span class="t-en">Zero-Import WASM32</span><span class="t-zh">零导入 WASM32 体积</span></span></div>
+      <div class="ed-metric-pill"><strong>2–7.4 KB</strong><span><span class="t-en">Zero-Import WebAssembly</span><span class="t-zh">零导入 WebAssembly 体积</span></span></div>
       <div class="ed-metric-pill"><strong>128 MB</strong><span><span class="t-en">Container RAM Floor</span><span class="t-zh">容器内存底线</span></span></div>
-      <div class="ed-metric-pill"><strong>&lt; 6 ms</strong><span><span class="t-en">O(N) Zero-Regex Parse</span><span class="t-zh">线性零正则解析耗时</span></span></div>
+      <div class="ed-metric-pill"><strong>&lt; 6 ms</strong><span><span class="t-en">O(N) Deterministic Parser Parse</span><span class="t-zh">线性零正则解析耗时</span></span></div>
       <div class="ed-metric-pill"><strong>17 Tools</strong><span><span class="t-en">Zero-Login HTTP MCP</span><span class="t-zh">零登录远程 MCP 工具</span></span></div>
     </div>
   </header>
@@ -67,8 +67,8 @@
   <figure class="ed-hero-figure">
     <img src="assets/hero/hero_workbench_blocks.jpg" alt="Four CNC anodized aluminum modular blocks representing zero-import WASM32 kernels" loading="eager" decoding="async"/>
     <figcaption>
-      <span class="t-en">Editorial modular compute cover. Stripped 2–7.4 KB WASM32 binaries run identically inside Cloudflare Workers, 128 MB Apify containers, and local browsers with zero external imports.</span>
-      <span class="t-zh">专栏模块化算子封面。剥离后的 2–7.4 KB 零导入 WASM32 二进制核，可在 Cloudflare Workers、128 MB Apify 容器与用户本地浏览器中原位同构运行。</span>
+      <span class="t-en">Editorial modular compute cover. Stripped 2–7.4 KB WebAssembly binaries run identically inside Cloudflare Workers, 128 MB Apify containers, and local browsers with zero external imports.</span>
+      <span class="t-zh">专栏模块化算子封面。剥离后的 2–7.4 KB 零导入 WebAssembly 二进制核，可在 Cloudflare Workers、128 MB Apify 容器与用户本地浏览器中原位同构运行。</span>
     </figcaption>
   </figure>
 
@@ -77,7 +77,7 @@
       <div class="ed-toc-label"><span class="t-en">Contents</span><span class="t-zh">文章目录</span></div>
       <nav>
         <a href="#tax"><span class="t-en">1. The Headless Browser Tax</span><span class="t-zh">1. 无头浏览器的隐形基础设施税</span></a>
-        <a href="#comparison"><span class="t-en">2. Playwright vs WASM32 Data</span><span class="t-zh">2. 内存与延迟实测对比</span></a>
+        <a href="#comparison"><span class="t-en">2. Playwright vs WebAssembly Data</span><span class="t-zh">2. 内存与延迟实测对比</span></a>
         <a href="#fleet"><span class="t-en">3. 6 Actors &amp; 17-Tool MCP</span><span class="t-zh">3. 6 个 Actors 与 17 路 MCP 清单</span></a>
         <a href="#connect"><span class="t-en">4. 15-Second MCP Integration</span><span class="t-zh">4. 15 秒接入 Cursor / Claude Code</span></a>
         <a href="#caveats"><span class="t-en">5. When You Still Need Chrome</span><span class="t-zh">5. 诚实边界：何时仍需真实浏览器</span></a>
@@ -94,7 +94,7 @@
         <span class="t-zh">当 AI 代理工作流需要抽取联系人信息、体检技术 SEO/GEO、检查 PDF/UA-1 无障碍结构树或抓取 SEC EDGAR 财报时，行业惯性是拉起无头 Playwright 或 Puppeteer。每个 Chromium 容器自带 300–500 MB 镜像、单实例吃掉 1–2 GB 内存、冷启动耗时 1.5–4 秒，而且面对畸形 HTML 时若叠加回溯正则，还极易触发 ReDoS 尾延迟尖峰。</span>
       </p>
       <p>
-        <span class="t-en">By compiling single-pass, zero-regex finite-state byte scanners into stripped <strong>2–7.4 KB WebAssembly kernels</strong> with strictly <code>imports === 0</code>, we eliminated the browser process completely across all six production Apify Actors and our hosted Cloudflare Edge gateway. Memory drops to the <strong>128 MB container floor</strong> and parsing completes in <strong>&lt;6 ms</strong> deterministically.</span>
+        <span class="t-en">By compiling single-pass, deterministic parser finite-state byte scanners into stripped <strong>2–7.4 KB WebAssembly kernels</strong> with strictly <code>imports === 0</code>, we eliminated the browser process completely across all six production Apify Actors and our hosted Cloudflare Edge gateway. Memory drops to the <strong>128 MB container floor</strong> and parsing completes in <strong>&lt;6 ms</strong> deterministically.</span>
         <span class="t-zh">通过将单遍扫描、零正则的确定性状态机编译为 <strong>2–7.4 KB、严格零外部导入（<code>imports === 0</code>）的 WebAssembly 核</strong>，我们在全部 6 个线上 Apify Actors 与 Cloudflare Edge 网关中彻底移除了浏览器进程：容器内存直接压到 <strong>128 MB 底线</strong>，单页解析耗时稳定在 <strong>&lt;6 ms</strong>。</span>
       </p>
 
@@ -108,7 +108,7 @@
             <tr>
               <th><span class="t-en">Metric</span><span class="t-zh">实测指标</span></th>
               <th><span class="t-en">Headless Playwright / Chromium</span><span class="t-zh">无头 Playwright / Chromium</span></th>
-              <th><span class="t-en">PhysMat Zero-Import WASM32</span><span class="t-zh">PhysMat 零导入 WASM32 核</span></th>
+              <th><span class="t-en">PhysMat Zero-Import WebAssembly</span><span class="t-zh">PhysMat 零导入 WebAssembly 核</span></th>
             </tr>
           </thead>
           <tbody>
@@ -146,8 +146,8 @@
         <span class="t-zh">3. 线上生产矩阵：6 个零浏览器 Actors 与 17 路 MCP</span>
       </h2>
       <p>
-        <span class="t-en">The same stripped WASM32 core powers two developer surfaces with zero account friction:</span>
-        <span class="t-zh">同一套零导入 WASM32 底座直接驱动两条零门槛开发者入口：</span>
+        <span class="t-en">The same stripped WebAssembly core powers two developer surfaces with zero account friction:</span>
+        <span class="t-zh">同一套零导入 WebAssembly 底座直接驱动两条零门槛开发者入口：</span>
       </p>
       <ul>
         <li><span class="t-en"><strong>6 Live Apify Actors (128 MB RAM):</strong> <code>mirror-guardrail-verifier-mcp</code>, <code>pdf-ada-wcag-audit-mcp</code>, <code>polymarket-deribit-odds-mcp</code>, <code>sec-edgar-filing-intel-mcp</code>, <code>ultra-fast-contact-intel</code>, and <code>zero-browser-seo-llm-audit-mcp</code>.</span><span class="t-zh"><strong>6 个线上 Apify Actors（128 MB 内存运行）：</strong>涵盖代码/合约护栏审计、ADA PDF/UA-1 批量合规、Polymarket×Deribit 隐含概率扫描、SEC EDGAR 财报提取、超高速联系人/JSON-LD 提取、以及技术 SEO/GEO 0–100 体检。</span></li>
@@ -178,12 +178,12 @@
         <span class="t-zh">5. 诚实边界：哪些场景依然必须用无头浏览器？</span>
       </h2>
       <p>
-        <span class="t-en">Zero-browser HTTP + WASM32 extraction is unbeatable for server-rendered HTML, public JSON/XBRL APIs, binary PDFs, static AST verification, and numeric solvers. However, if a target web app renders 100% of its payload strictly inside client-side JS canvas/WebGL after interactive login flows, a full browser runtime remains necessary. Use the lightest tool that deterministically solves the task.</span>
-        <span class="t-zh">对于服务端直出 HTML、公开 JSON/XBRL 接口、二进制 PDF 结构解析、静态代码护栏与数值计算，零浏览器 HTTP + WASM32 拥有压倒性的成本与延迟优势；但如果目标页面完全依赖客户端 JS 交互登录后才动态吐出内容，仍需使用真实浏览器。核心原则是绝不用 500 MB 重型浏览器去干 3 KB 字节扫描就能搞定的活。</span>
+        <span class="t-en">Zero-browser HTTP + WebAssembly extraction is unbeatable for server-rendered HTML, public JSON/XBRL APIs, binary PDFs, static AST verification, and numeric solvers. However, if a target web app renders 100% of its payload strictly inside client-side JS canvas/WebGL after interactive login flows, a full browser runtime remains necessary. Use the lightest tool that deterministically solves the task.</span>
+        <span class="t-zh">对于服务端直出 HTML、公开 JSON/XBRL 接口、二进制 PDF 结构解析、静态代码护栏与数值计算，零浏览器 HTTP + WebAssembly 拥有压倒性的成本与延迟优势；但如果目标页面完全依赖客户端 JS 交互登录后才动态吐出内容，仍需使用真实浏览器。核心原则是绝不用 500 MB 重型浏览器去干 3 KB 字节扫描就能搞定的活。</span>
       </p>
 
       <div class="ed-next-step">
-        <h2><span class="t-en">Test All 17 MCP Tools or Run Our Open-Core WASM32 Labs</span><span class="t-zh">立即实跑 17 路远程 MCP，或体验本地开源 WASM32 实验室</span></h2>
+        <h2><span class="t-en">Test All 17 MCP Tools or Run Our Open-Core WebAssembly Labs</span><span class="t-zh">立即实跑 17 路远程 MCP，或体验本地开源 WebAssembly 实验室</span></h2>
         <p style="margin:0;font-size:.92rem;color:var(--ink-2)">
           <span class="t-en">Single-call diagnostics are permanently free with zero login. Need batch compression (20 logs/call) or 25-file CI auditing? Unlock a one-time $9 Starter (200 calls, no subscription), $39/mo Pro, or autonomous $0.05 Base USDC x402 micro-calls.</span>
           <span class="t-zh">单次工具诊断永久免费零登录。需要批量 20 条堆栈压缩或 25 文件 CI 审计？支持 $9（¥49）一次性 200 次体验包（不续费）、$39/月 Pro 或 Base 主网 USDC x402 按次微支付。</span>

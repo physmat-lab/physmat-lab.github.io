@@ -3,11 +3,11 @@
 > Summary: Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 17 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails, WASM32 physics/color/quant kernels & 6 zero-browser WASM32 Apify Actors.
 PHYSMAT DEVTOOLS · SUB-BRAND
 
-Dedicated Developer Guardrails, Zero-Browser WASM32 & MCP Track (Separated from PhysMat 3D Optics)
+Dedicated Developer Guardrails, Zero-Browser WebAssembly & MCP Track (Separated from PhysMat 3D Optics)
 
-独立开发者工具子站：AI 编程护栏、零浏览器 WASM32 与 MCP 专线（与 3D 光学主站分域解耦）
+独立开发者工具子站：AI 编程护栏、零浏览器 WebAssembly 与 MCP 专线（与 3D 光学主站分域解耦）
 
-WASM32 Labs
+WebAssembly Labs
 
 WASM 实验室
 
@@ -19,7 +19,7 @@ OpenAPI 文档
 
 ← 返回 3D 光学主站
 
-STREAMABLE HTTP MCP (2025-03-26) · ZERO-LOGIN FREE TIER · WASM32 EDGE
+STREAMABLE HTTP MCP (2025-03-26) · ZERO-LOGIN FREE TIER · WebAssembly EDGE
 
 Stop AI Coding Agents from Faking Tests & Burning Context.
 
@@ -181,9 +181,9 @@ Get the Turnkey Cursor / Claude Code + GitHub Action Guardrail Kit
 
 一键领取 Cursor / Claude Code + GitHub Action 护栏模板包
 
-Open-Core WASM32 Labs & Demand Radar →
+Open-Core WebAssembly Labs & Demand Radar →
 
-WASM32 实验室与需求雷达 →
+WebAssembly 实验室与需求雷达 →
 
 Autonomous x402 Feeds & Apify Actors →
 

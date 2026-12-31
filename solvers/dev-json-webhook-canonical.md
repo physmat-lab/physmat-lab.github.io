@@ -1,7 +1,7 @@
 # 脏 JSON / Webhook 载荷 0 上传本地语法排雷、键序规范化与防泄漏校验器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/dev-json-webhook-canonical.html
 > Summary: 对接支付/跨境 ERP Webhook 遇到尾逗号、单引号、缺双引号、键序乱跳导致验签失败？0 上传本地 3 秒规范修复！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 16 · 接口研发与跨境 ERP
 
@@ -49,7 +49,7 @@ FREE TIER: 2 / N
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -75,4 +75,4 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/dev-json-webhook-canonical.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/dev-json-webhook-canonical.html

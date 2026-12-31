@@ -37,15 +37,15 @@
 12. **$199 · 24-Hour Deterministic Sprint Slot Deposit (100% Credited / Refundable)** — $199 / ¥1,399 (one_time) | Reserves a priority 24h engineering slot for blind benchmark proof and a 48h time-locked evaluation build (no raw source before settlement). 100% credited to balance or refunded on SLA miss. ([Checkout](https://physmatlab.com/pricing.html))
 13. **$1,500 · 1-Week Fixed-Scope Shader / Physical AI / GPU Acceleration Sprint** — $1,500 / ¥10,800 (1-Week Fixed Scope · Clean PRs) | 1-week fixed-scope UE5/Unity/CUDA shader integration, custom 4D SSS tuning, or GPU kernel bottleneck elimination delivering clean PRs, regression tests, and empirical GPU roofline verification. ([Checkout](https://physmatlab.com/enterprise.html))
 14. **$3,500 · 5-Day Production GPU Fleet Roofline & Physical AI Pipeline Audit** — $3,500 / ¥25,200 (5-Day Fleet Audit · 100% Credited) | Full-stack Nsight/roofline telemetry, synthetic data throughput & KV-cache/FP8 quantization roadmap targeting 40-60% cloud GPU spend recovery (100% credited toward enterprise integration). ([Checkout](https://physmatlab.com/enterprise.html))
-15. **$129 Perpetual · DaVinci Optical Halation & ACES 2.0 DCTL — Indie (4K · 1 Seat)** — $129 / ¥699 (one_time) | Zero-LUT physical back-scatter halation DCTL + 0-import WASM32 + offline Ed25519 license (1yr updates + perpetual fallback). ([Checkout](https://physmatlab.com/pricing.html))
-16. **$349 Perpetual · DaVinci Optical Halation DCTL — Studio Pro (8K + Render Node · 3 Seats)** — $349 / ¥2,299 (one_time) | Commercial studio grade 8K multi-host optical DCTL + batch CLI / render-farm nodes + offline Ed25519 (beats $588/yr Dehancer Studio). ([Checkout](https://physmatlab.com/pricing.html))
-17. **$119 Perpetual · Astrophotography Physical PSF Deconvolution Engine (2 Seats)** — $119 / ¥699 (one_time) | Deterministic Moffat PSF & noise-regularized Richardson-Lucy engine for Siril/PixInsight workflows with 100% offline Ed25519 license. ([Checkout](https://physmatlab.com/pricing.html))
+15. **$129 Perpetual · DaVinci Optical Halation & ACES 2.0 DCTL — Indie (4K · 1 Seat)** — $129 / ¥699 (one_time) | Zero-LUT physical back-scatter halation DCTL + self-contained WebAssembly + offline Cryptographic license (1yr updates + perpetual fallback). ([Checkout](https://physmatlab.com/pricing.html))
+16. **$349 Perpetual · DaVinci Optical Halation DCTL — Studio Pro (8K + Render Node · 3 Seats)** — $349 / ¥2,299 (one_time) | Commercial studio grade 8K multi-host optical DCTL + batch CLI / render-farm nodes + offline Cryptographic (beats $588/yr Dehancer Studio). ([Checkout](https://physmatlab.com/pricing.html))
+17. **$119 Perpetual · Astrophotography Physical PSF Deconvolution Engine (2 Seats)** — $119 / ¥699 (one_time) | Deterministic Moffat PSF & noise-regularized Richardson-Lucy engine for Siril/PixInsight workflows with 100% offline Cryptographic license. ([Checkout](https://physmatlab.com/pricing.html))
 18. **$499 Perpetual · PhysMat Optical & Lookdev Pro Suite (4D SSS + DCTL Studio + AstroPSF · 3 Seats)** — $499 / ¥3,499 (one_time) | All optical engines bundled under corporate-card auto-approval threshold ($499): full 5-engine 4D SSS + 8K Optical DCTL Studio + AstroPSF + 1yr updates. ([Checkout](https://physmatlab.com/pricing.html))
 19. **$1,490 Perpetual · PhysMat Optical Studio Facility License (10 Seats + Unlimited Render Nodes)** — $1,490 / ¥10,800 (one_time) | Full facility optical lookdev license for commercial VFX & grading houses: 10 seats, unlimited render-farm nodes, corporate invoice & 1yr priority patches. ([Checkout](https://physmatlab.com/pricing.html))
 20. **$149 Perpetual · Air-Gapped Legal PDF True-Pixel Redactor & Bates Chain (1 Seat)** — $149 / ¥699 (one_time) | Zero-cloud-upload air-gapped desktop/WASM legal redaction & SHA-256 custody receipt — eliminates recurring Adobe subscriptions. ([Checkout](https://physmatlab.com/pricing.html))
 21. **$149 Perpetual · Zero-Acrobat Prepress PDF/X-4 Preflight & Imposition Studio (1 Seat)** — $149 / ¥499 (one_time) | Standalone PDF/X-4 TrimBox/BleedBox, CMYK TAC overlimit, CutContour spot check & N-up imposition without $743/yr PitStop+Acrobat lock-in. ([Checkout](https://physmatlab.com/pricing.html))
-22. **$299 Perpetual · EU EN 16931 / ZUGFeRD / Factur-X Offline SDK — Single App (2 Seats)** — $299 / ¥1,980 (one_time) | Sub-2KB 0-import WASM32 + native CLI validator for Germany/France/Belgium/Poland 2026-2027 e-invoicing mandates without Java bloat. ([Checkout](https://physmatlab.com/pricing.html))
-23. **$1,490 Perpetual · EU EN 16931 / Factur-X ERP Commercial Embed & CI SDK (25 Seats)** — $1,490 / ¥9,800 (one_time) | Royalty-free commercial redistribution license for SaaS, ERP & accounting vendors embedding our 0-import WASM/C-ABI EN 16931 validator + 1yr schema updates. ([Checkout](https://physmatlab.com/pricing.html))
+22. **$299 Perpetual · EU EN 16931 / ZUGFeRD / Factur-X Offline SDK — Single App (2 Seats)** — $299 / ¥1,980 (one_time) | Sub-2KB self-contained WebAssembly + native CLI validator for Germany/France/Belgium/Poland 2026-2027 e-invoicing mandates without Java bloat. ([Checkout](https://physmatlab.com/pricing.html))
+23. **$1,490 Perpetual · EU EN 16931 / Factur-X ERP Commercial Embed & CI SDK (25 Seats)** — $1,490 / ¥9,800 (one_time) | Royalty-free commercial redistribution license for SaaS, ERP & accounting vendors embedding our zero-dependency WASM/C-ABI EN 16931 validator + 1yr schema updates. ([Checkout](https://physmatlab.com/pricing.html))
 24. **$199 Perpetual · 2D DXF Common-Edge Nesting & Sheet-Metal Quote — Workshop (1 Seat)** — $199 / ¥499 (one_time) | Offline native DXF common-edge nesting, K-factor sheet-metal bend allowance & instant material quote engine. Free 30s sample audit via try-cad@physmatlab.com. ([Checkout](https://physmatlab.com/pricing.html))
 25. **$599 Perpetual · 2D DXF Common-Edge Nesting — Production CLI & ERP Batch (4 Seats)** — $599 / ¥2,480 (one_time) | Automated hot-folder batch DXF nesting, multi-sheet remnant inventory optimization & ERP quote export for fabrication shops (4 seats · $149.75/seat). ([Checkout](https://physmatlab.com/pricing.html))
 26. **$2,490 Perpetual · Industrial CAD/Rhino Nesting — Factory Site License (Unlimited Seats)** — $2,490 / ¥9,800 (one_time) | Site-wide unlimited fabrication seats, custom steel/kerf libraries, Rhino/AutoCAD connectors & 1yr maintenance under factory-manager auto-approval cap. ([Checkout](https://physmatlab.com/pricing.html))
@@ -54,8 +54,8 @@
 29. **$7,900 Perpetual · EU CRA 2027 Enterprise Air-Gapped Site License (Unlimited SKUs + Audit Seal)** — $7,900 / ¥49,800 (one_time) | Company-wide unlimited hardware SKUs & firmware pipelines, cryptographic audit custody seals, mutual NDA & 1yr compliance SLA (replaces $25k+/yr SaaS). ([Checkout](https://physmatlab.com/pricing.html))
 30. **$299 Perpetual · Prop-Firm Deterministic Drawdown Hard-Stop Circuit Breaker (2 Seats)** — $299 / ¥1,980 (one_time) | Zero-emotional-override deterministic daily-loss, trailing-drawdown & consecutive-loss circuit breaker with Sierra Chart ACSIL & NinjaTrader 8 adapters. ([Checkout](https://physmatlab.com/pricing.html))
 31. **$149 Perpetual · Offline CAN DBC/BLF Decoder & Excel Formula DAG Auditor (2 Seats)** — $149 / ¥699 (one_time) | Zero-upload offline automotive/robotics CAN DBC/BLF signal decoder & financial/engineering spreadsheet DAG dependency auditor. ([Checkout](https://physmatlab.com/pricing.html))
-32. **$4,900 Perpetual · PhysMat Sovereign All-Access Team Pass (All 12 Cores + 4D SSS · 10 Seats)** — $4,900 / ¥34,800 (one_time) | Complete PhysMat engineering arsenal in one team license (10 seats): 4D Analytic SSS 5-Engine + Optical DCTL Studio + Industrial CAD/Prepress + EU CRA/E-Invoice CI + 1yr full rules maintenance. ([Checkout](https://physmatlab.com/pricing.html))
-33. **$14,900 Perpetual · PhysMat Sovereign Enterprise Site License (Unlimited + 1-Wk Sprint + NDA)** — $14,900 / ¥98,000 (one_time) | Organization-wide unlimited seats & unlimited CI/render-farm nodes across every PhysMat native engine, bundled with a 1-week dedicated integration sprint, mutual NDA & 1yr SLA. ([Checkout](https://physmatlab.com/pricing.html))
+32. **$4,900 Perpetual · PhysMat Air-Gapped All-Access Team Pass (All 12 Cores + 4D SSS · 10 Seats)** — $4,900 / ¥34,800 (one_time) | Complete PhysMat engineering arsenal in one team license (10 seats): 4D Analytic SSS 5-Engine + Optical DCTL Studio + Industrial CAD/Prepress + EU CRA/E-Invoice CI + 1yr full rules maintenance. ([Checkout](https://physmatlab.com/pricing.html))
+33. **$14,900 Perpetual · PhysMat Air-Gapped Enterprise Site License (Unlimited + 1-Wk Sprint + NDA)** — $14,900 / ¥98,000 (one_time) | Organization-wide unlimited seats & unlimited CI/render-farm nodes across every PhysMat native engine, bundled with a 1-week dedicated integration sprint, mutual NDA & 1yr SLA. ([Checkout](https://physmatlab.com/pricing.html))
 
 ## Free Open Physical AI Dataset (50K Calibration + 96 Synchronized 4-Modality Frames)
 - [physmat-4modality-50k-dataset v1.0.0](https://github.com/physmat-lab/physmat-4modality-50k-dataset/releases/tag/v1.0.0): 24 scenes (96 pixel-registered Visible RGB + 8-14 um Planck LWIR + Beer-Lambert Chemical + Fresnel Stokes frames) + 50,000-row 4D SSS grid (0 violations across 6.29M px).
@@ -682,7 +682,7 @@ Zero-Browser Kernel
 
 KB
 
-WASM32 · 128 MB RAM
+WebAssembly · 128 MB RAM
 
 01 / SILICON CAPTURE & 7NM ECO
 
@@ -774,7 +774,7 @@ Equal-RMSE Path Tracing Speedup
 
 100.0 / 6.29M px
 
-1 KB WASM32 vs Headless Chrome
+1 KB WebAssembly vs Headless Chrome
 
 128 MB · < 6 ms
 
@@ -821,9 +821,9 @@ PhysMat 4D SSS (0 KB LUT)
 #2
 
 PBRT-v4 Equal-RMSE Reference Path Tracer
-# Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics & WASM32 vs Playwright · PhysMat Lab
+# Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics & WebAssembly vs Playwright · PhysMat Lab
 > Canonical URL: https://physmatlab.com/compare.html
-> Summary: Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) & Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WASM32 vs Headless Playwright.
+> Summary: Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) & Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WebAssembly vs Headless Playwright.
 ENGINEERING TEARDOWNS · MEASURED SILICON COMPARISONS
 
 Side-by-Side Technical Comparisons (Zero Marketing Fluff)
@@ -854,9 +854,9 @@ Direct answers to the three architecture decisions graphics directors, perceptio
 
 1–7.4 KB · <6 ms
 
-Zero-Browser WASM32 vs Headless Playwright
+Zero-Browser WebAssembly vs Headless Playwright
 
-零浏览器 WASM32 核 vs Playwright 容器
+零浏览器 WebAssembly 核 vs Playwright 容器
 
 COMPARISON 01 · REAL-TIME GRAPHICS & PATH TRACING
 
@@ -982,7 +982,7 @@ Tone-Mapped / Energy Leaking
 
 Non-Physical Gain & Flicker
 
-On-Premises / Air-Gapped Sovereignty
+On-Premises / Air-Gapped Air-Gappedty
 
 Zero-Cloud Binary & Hybrid PoC
 
@@ -1004,13 +1004,13 @@ $0 QED Live Shield Preview
 
 COMPARISON 03 · PHYSMAT DEVTOOLS · AI AGENT INFRASTRUCTURE
 
-Sub-10KB Zero-Browser WASM32 Actors vs Headless Chromium / Playwright Scrapers
+Sub-10KB Zero-Browser WebAssembly Actors vs Headless Chromium / Playwright Scrapers
 
-零浏览器 1–7 KB WASM32 核 vs 传统无头 Playwright/Chromium 容器
+零浏览器 1–7 KB WebAssembly 核 vs 传统无头 Playwright/Chromium 容器
 
 Runtime Metric
 
-PhysMat DevTools WASM32
+PhysMat DevTools WebAssembly
 
 Headless Playwright / Puppeteer
 
@@ -1042,7 +1042,7 @@ Try 17-Tool Zero-Login MCP ↗
 
 免登录试跑 17 路 MCP ↗
 
-Open MIT WASM32 Labs ↗
+Open MIT WebAssembly Labs ↗
 
 体验 MIT 开源 WASM 核 ↗
 # Equidox Alternative — 20s Automated PDF/UA-1 Remediation (veraPDF 1.30.4) · PhysMat Lab
@@ -1485,7 +1485,7 @@ Pull 50K Direct ↗
 直下 50K 样本 ↗
 # Changelog & Engineering Roadmap — Continuous Silicon Releases · PhysMat Lab
 > Canonical URL: https://physmatlab.com/changelog.html
-> Summary: Official PhysMat Lab changelog and public engineering roadmap: v5.0 Fab.com live listing, Public Physical AI & SSS Leaderboards, 5-Min Quickstart, dynamic OG cards, and zero-browser WASM32 releases.
+> Summary: Official PhysMat Lab changelog and public engineering roadmap: v5.0 Fab.com live listing, Public Physical AI & SSS Leaderboards, 5-Min Quickstart, dynamic OG cards, and zero-browser WebAssembly releases.
 SHIPPING LOG · VERIFIED RELEASES · PUBLIC ROADMAP
 
 Changelog & Engineering Velocity
@@ -1572,9 +1572,9 @@ v4.2 · WASM Core
 
 SHIPPED
 
-Open-Core Sub-10KB WASM32 Factory (Wave 1) & 4 Zero-Browser Apify Actors
+Open-Core Sub-10KB WebAssembly Factory (Wave 1) & 4 Zero-Browser Apify Actors
 
-开源 10 KB 内零依赖 WASM32 三件套与 4 个零浏览器 Apify Actor
+开源 10 KB 内零依赖 WebAssembly 三件套与 4 个零浏览器 Apify Actor
 
 Released MIT
 
@@ -1714,7 +1714,7 @@ Mirror
 
 01 / RESEARCH ARCHIVE
 
-OPTICS · PHYSICAL AI · EDA · WASM32
+OPTICS · PHYSICAL AI · EDA · WebAssembly
 
 RESEARCH ARCHIVE
 
@@ -1730,7 +1730,7 @@ Silicon EDA
 
 Compliance
 
-WASM32
+WebAssembly
 
 Quant
 
@@ -1778,19 +1778,19 @@ Examining 4-modality pixel-registered sensor data (RGB + LWIR + Spectral + Polar
 
 Read
 
-WASM32 CORE
+WebAssembly CORE
 
-WASM32
+WebAssembly
 
 2026-12-26
 
 6 min read
 
-Why We Replaced 500 MB Headless Playwright Containers with 2–7 KB Zero-Import WASM32 Kernels
+Why We Replaced 500 MB Headless Playwright Containers with 2–7 KB Zero-Import WebAssembly Kernels
 
-Engineering O(N) zero-regex HTML/GEO extraction (<6 ms, 128 MB memory floor) and deterministic AST guardrails catching AI fake tests.
+Engineering O(N) deterministic parser HTML/GEO extraction (<6 ms, 128 MB memory floor) and deterministic AST guardrails catching AI fake tests.
 
-2–7 KB WASM32
+2–7 KB WebAssembly
 
 <6 ms O(N)
 
@@ -1832,7 +1832,7 @@ Compliance
 
 2027 ADA Title II Deadline Audit: Why 14 of 15 Flagship US .gov & .edu PDFs Fail ISO 14289-1
 
-Dissecting 15 public US federal and university PDFs with a 3.4 KB WASM32 pre-auditor and veraPDF 1.30.4 — structural tree failures, WCAG 2.1 AA gaps, and 22-second automated remediation.
+Dissecting 15 public US federal and university PDFs with a 3.4 KB WebAssembly pre-auditor and veraPDF 1.30.4 — structural tree failures, WCAG 2.1 AA gaps, and 22-second automated remediation.
 
 14/15 Fail PDF/UA-1
 
@@ -1886,9 +1886,9 @@ physmatlab.com
 
 Read
 
-WASM32 CORE
+WebAssembly CORE
 
-WASM32
+WebAssembly
 
 2026-12-26
 
@@ -1896,7 +1896,7 @@ Release Ledger
 
 PhysMat Platform Engineering Changelog: Merkle Releases, 5-Engine Packs & Edge Protocol
 
-Chronological ledger of WASM32 SHA-256 releases, UE5.9 .uasset pack updates, 4-modality Parquet drops, and Cloudflare Edge commerce upgrades.
+Chronological ledger of WebAssembly SHA-256 releases, UE5.9 .uasset pack updates, 4-modality Parquet drops, and Cloudflare Edge commerce upgrades.
 
 SHA-256 Verified
 
@@ -2402,7 +2402,7 @@ Local Automated Audit Tool
 
 Manual visual inspection
 
-2.1 KB MIT physdata-lint WASM32
+2.1 KB MIT physdata-lint WebAssembly
 
 4. Independently Verify the Dataset Locally in 30 Seconds
 
@@ -2418,7 +2418,7 @@ WebAssembly auditor on your own workstation:
 
 physdata-lint
 
-WASM32 工具在本地逐像素验真：
+WebAssembly 工具在本地逐像素验真：
 
 BASH · DOWNLOAD 50K SAMPLE & AUDIT LOCALLY
 
@@ -2469,16 +2469,16 @@ Run 2.1 KB Physics Linter
 Book 72h Hybrid PoC ($2,500+)
 
 预约 72h 企业数据 PoC
-# Replacing 500 MB Playwright Containers with 2–7 KB Zero-Import WASM32 Kernels · PhysMat Lab
+# Replacing 500 MB Playwright Containers with 2–7 KB Zero-Import WebAssembly Kernels · PhysMat Lab
 > Canonical URL: https://physmatlab.com/blog_wasm32_vs_playwright.html
-> Summary: How linear O(N) zero-regex 2-7 KB WebAssembly kernels power 6 Apify Actors at a 128 MB RAM floor (<6 ms parse) and 17 zero-login Streamable HTTP MCP tools with ~90% traceback token compression.
+> Summary: How linear O(N) deterministic parser 2-7 KB WebAssembly kernels power 6 Apify Actors at a 128 MB RAM floor (<6 ms parse) and 17 zero-login Streamable HTTP MCP tools with ~90% traceback token compression.
 Engineering Journal
 
 返回工程专栏
 
-WASM32 & 17-Tool MCP
+WebAssembly & 17-Tool MCP
 
-WASM32 边缘核与 17 路 MCP
+WebAssembly 边缘核与 17 路 MCP
 
 2026-12-28
 
@@ -2496,9 +2496,9 @@ How stripped zero-import WebAssembly byte scanners power 6 Apify Actors at a 128
 
 2–7.4 KB
 
-Zero-Import WASM32
+Zero-Import WebAssembly
 
-零导入 WASM32 体积
+零导入 WebAssembly 体积
 
 128 MB
 
@@ -2508,7 +2508,7 @@ Container RAM Floor
 
 < 6 ms
 
-O(N) Zero-Regex Parse
+O(N) Deterministic Parser Parse
 
 线性零正则解析耗时
 
@@ -2518,9 +2518,9 @@ Zero-Login HTTP MCP
 
 零登录远程 MCP 工具
 
-Editorial modular compute cover. Stripped 2–7.4 KB WASM32 binaries run identically inside Cloudflare Workers, 128 MB Apify containers, and local browsers with zero external imports.
+Editorial modular compute cover. Stripped 2–7.4 KB WebAssembly binaries run identically inside Cloudflare Workers, 128 MB Apify containers, and local browsers with zero external imports.
 
-专栏模块化算子封面。剥离后的 2–7.4 KB 零导入 WASM32 二进制核，可在 Cloudflare Workers、128 MB Apify 容器与用户本地浏览器中原位同构运行。
+专栏模块化算子封面。剥离后的 2–7.4 KB 零导入 WebAssembly 二进制核，可在 Cloudflare Workers、128 MB Apify 容器与用户本地浏览器中原位同构运行。
 
 Contents
 
@@ -2530,7 +2530,7 @@ Contents
 
 1. 无头浏览器的隐形基础设施税
 
-2. Playwright vs WASM32 Data
+2. Playwright vs WebAssembly Data
 
 2. 内存与延迟实测对比
 
@@ -2554,7 +2554,7 @@ When AI agent workflows need to extract contacts, verify technical SEO/GEO readi
 
 当 AI 代理工作流需要抽取联系人信息、体检技术 SEO/GEO、检查 PDF/UA-1 无障碍结构树或抓取 SEC EDGAR 财报时，行业惯性是拉起无头 Playwright 或 Puppeteer。每个 Chromium 容器自带 300–500 MB 镜像、单实例吃掉 1–2 GB 内存、冷启动耗时 1.5–4 秒，而且面对畸形 HTML 时若叠加回溯正则，还极易触发 ReDoS 尾延迟尖峰。
 
-By compiling single-pass, zero-regex finite-state byte scanners into stripped
+By compiling single-pass, deterministic parser finite-state byte scanners into stripped
 
 2–7.4 KB WebAssembly kernels
 
@@ -2600,9 +2600,9 @@ Headless Playwright / Chromium
 
 无头 Playwright / Chromium
 
-PhysMat Zero-Import WASM32
+PhysMat Zero-Import WebAssembly
 
-PhysMat 零导入 WASM32 核
+PhysMat 零导入 WebAssembly 核
 
 Runtime Binary Overhead
 
@@ -2648,9 +2648,9 @@ Cloudflare Worker + Browser + Node
 
 3. 线上生产矩阵：6 个零浏览器 Actors 与 17 路 MCP
 
-The same stripped WASM32 core powers two developer surfaces with zero account friction:
+The same stripped WebAssembly core powers two developer surfaces with zero account friction:
 
-同一套零导入 WASM32 底座直接驱动两条零门槛开发者入口：
+同一套零导入 WebAssembly 底座直接驱动两条零门槛开发者入口：
 
 6 Live Apify Actors (128 MB RAM):
 
@@ -2716,13 +2716,13 @@ Copy
 
 5. 诚实边界：哪些场景依然必须用无头浏览器？
 
-Zero-browser HTTP + WASM32 extraction is unbeatable for server-rendered HTML, public JSON/XBRL APIs, binary PDFs, static AST verification, and numeric solvers. However, if a target web app renders 100% of its payload strictly inside client-side JS canvas/WebGL after interactive login flows, a full browser runtime remains necessary. Use the lightest tool that deterministically solves the task.
+Zero-browser HTTP + WebAssembly extraction is unbeatable for server-rendered HTML, public JSON/XBRL APIs, binary PDFs, static AST verification, and numeric solvers. However, if a target web app renders 100% of its payload strictly inside client-side JS canvas/WebGL after interactive login flows, a full browser runtime remains necessary. Use the lightest tool that deterministically solves the task.
 
-对于服务端直出 HTML、公开 JSON/XBRL 接口、二进制 PDF 结构解析、静态代码护栏与数值计算，零浏览器 HTTP + WASM32 拥有压倒性的成本与延迟优势；但如果目标页面完全依赖客户端 JS 交互登录后才动态吐出内容，仍需使用真实浏览器。核心原则是绝不用 500 MB 重型浏览器去干 3 KB 字节扫描就能搞定的活。
+对于服务端直出 HTML、公开 JSON/XBRL 接口、二进制 PDF 结构解析、静态代码护栏与数值计算，零浏览器 HTTP + WebAssembly 拥有压倒性的成本与延迟优势；但如果目标页面完全依赖客户端 JS 交互登录后才动态吐出内容，仍需使用真实浏览器。核心原则是绝不用 500 MB 重型浏览器去干 3 KB 字节扫描就能搞定的活。
 
-Test All 17 MCP Tools or Run Our Open-Core WASM32 Labs
+Test All 17 MCP Tools or Run Our Open-Core WebAssembly Labs
 
-立即实跑 17 路远程 MCP，或体验本地开源 WASM32 实验室
+立即实跑 17 路远程 MCP，或体验本地开源 WebAssembly 实验室
 
 Single-call diagnostics are permanently free with zero login. Need batch compression (20 logs/call) or 25-file CI auditing? Unlock a one-time $9 Starter (200 calls, no subscription), $39/mo Pro, or autonomous $0.05 Base USDC x402 micro-calls.
 
@@ -2990,7 +2990,7 @@ Semiconductor teams cannot upload proprietary RTL or gate-level Verilog netlists
 
 (zero network syscalls, zero telemetry, zero external shared libraries) plus a
 
-4.3 KB zero-import WASM32 browser sandbox
+4.3 KB zero-import WebAssembly browser sandbox
 
 so engineers can inspect leakage trade-offs locally before requesting a Mutual NDA evaluation binary.
 
@@ -3000,7 +3000,7 @@ so engineers can inspect leakage trade-offs locally before requesting a Mutual N
 
 （零网络系统调用、零遥测、零外部依赖库）交付，同时提供
 
-4.3 KB 零导入浏览器 WASM32 沙盒
+4.3 KB 零导入浏览器 WebAssembly 沙盒
 
 ，方便后端工程师先在本地零上传测试，再按双向 NDA 申请离线评估版。
 
@@ -3242,7 +3242,7 @@ Pre-Audit Privacy & Speed
 
 Upload PDF · 24–48h quote
 
-3.4 KB WASM32 · 0 upload · <100 ms
+3.4 KB WebAssembly · 0 upload · <100 ms
 
 IRS Form W-9 Remediation
 
@@ -3301,14 +3301,14 @@ View 2027 .gov/.edu Leaderboard
 Open GitHub Dataset ↗
 
 查看开源数据集 ↗
-# Open-Core WASM32 Labs & Global Orthogonal Demand Radar — PhysMat Lab
+# Open-Core WebAssembly Labs & Global Orthogonal Demand Radar — PhysMat Lab
 > Canonical URL: https://physmatlab.com/tools.html
 > Summary: Zero-upload, zero-import WebAssembly open-core kernels (MIT) powered by PhysMat Lab: ExactQuant (Black-Scholes Greeks + 106-bit DD variance), PixelACES (ACES RRT+ODT + OKLab + WCAG 3.0 APCA + GGX), PhysData-Lint (Physical AI conservation auditor) & live Global Orthogonal Demand Radar.
-ZERO-IMPORT WASM32 OPEN-CORE (MIT) · DUAL-OCEAN PRODUCT FACTORY · ZERO UPLOAD
+ZERO-IMPORT WebAssembly OPEN-CORE (MIT) · DUAL-OCEAN PRODUCT FACTORY · ZERO UPLOAD
 
-Tiny Zero-Import WASM32 Kernels. Free MIT Core, Pro Edge & Native GPU Scale.
+Tiny Zero-Import WebAssembly Kernels. Free MIT Core, Pro Edge & Native GPU Scale.
 
-2–7 KB 零依赖 WASM32 开源核：红海 10× 破壁 × 蓝海零对手抢跑。
+2–7 KB 零依赖 WebAssembly 开源核：红海 10× 破壁 × 蓝海零对手抢跑。
 
 Every tool below runs 100% locally inside your browser using stripped zero-import WebAssembly (
 
@@ -3352,9 +3352,9 @@ Live Demand Radar (12 Domains)
 
 0 Imports
 
-Pure Standalone WASM32
+Pure Standalone WebAssembly
 
-纯独立零导入 WASM32
+纯独立零导入 WebAssembly
 
 1.0–7.4 KB
 
@@ -3376,9 +3376,9 @@ Live Local Browser Engine
 
 12/12 VERIFIED KERNELS · 5 LEGACY-CODE BATTLEFIELDS · 0 IMPORTS
 
-Live 12-Kernel Zero-Import WASM32 Proof Matrix
+Live 12-Kernel Zero-Import WebAssembly Proof Matrix
 
-12 核零导入 WASM32 浏览器实机验证矩阵（覆盖 5 大零湿实验战场）
+12 核零导入 WebAssembly 浏览器实机验证矩阵（覆盖 5 大零湿实验战场）
 
 Auto-synced from
 
@@ -3400,7 +3400,7 @@ imports === 0
 
 ，当场实跑芯片 RTL、云数仓 SQL、Web3 合约、GPU 融合与零湿实验生信算力 5 大机器裁判战场。
 
-Instantiating 12 WASM32 kernels…
+Instantiating 12 WebAssembly kernels…
 
 Algorithmic Quote
 
@@ -3502,11 +3502,11 @@ Loading web3_exact_amm_wasm.wasm + web3_gas_audit_engine.js…
 
 RED OCEAN CRUSHER · 7.2 KB · 0 IMPORTS
 
-01 · ExactQuant WASM32 — Analytic Greeks, Implied Vol & 106-bit DD Variance
+01 · ExactQuant WebAssembly — Analytic Greeks, Implied Vol & 106-bit DD Variance
 
-01 · ExactQuant WASM32 — 解析期权 Greeks、隐含波动率与 106-bit 双双精度方差
+01 · ExactQuant WebAssembly — 解析期权 Greeks、隐含波动率与 106-bit 双双精度方差
 
-Replaces bloated JS finance libs with 7.2 KB zero-import WASM32: exact Greeks, <1 μs Newton-Raphson Implied Volatility, 8-pt Gauss-Legendre quadrature & Dekker/Knuth 106-bit Double-Double variance immune to FP64 catastrophic cancellation.
+Replaces bloated JS finance libs with 7.2 KB zero-import WebAssembly: exact Greeks, <1 μs Newton-Raphson Implied Volatility, 8-pt Gauss-Legendre quadrature & Dekker/Knuth 106-bit Double-Double variance immune to FP64 catastrophic cancellation.
 
 7.2 KB 零依赖核正面替代臃肿金融库：解析期权 Greeks、微秒级隐含波动率反演、8 点高斯积分，以及彻底消灭 FP64 灾难消去的 106-bit 双双精度方差。
 
@@ -3570,9 +3570,9 @@ Reactive to Spot / Strike / Vol / Tau inputs
 
 RED OCEAN CRUSHER · 7.4 KB · 0 IMPORTS
 
-02 · PixelACES WASM32 — ACES Filmic RRT+ODT, OKLab, WCAG 3.0 APCA & 0 KB GGX
+02 · PixelACES WebAssembly — ACES Filmic RRT+ODT, OKLab, WCAG 3.0 APCA & 0 KB GGX
 
-02 · PixelACES WASM32 — 电影 ACES 色调、OKLab、APCA 对比度与 0 KB GGX 光学
+02 · PixelACES WebAssembly — 电影 ACES 色调、OKLab、APCA 对比度与 0 KB GGX 光学
 
 Unifies Stephen Hill fitted ACES tonemapping, Björn Ottosson OKLab perceptual coordinates, WCAG 3.0 APCA polarity contrast Lc, Dielectric Fresnel & 99.65% white-furnace GGX loss in 7.4 KB.
 
@@ -3588,11 +3588,11 @@ MIT Repo
 > Summary: Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 17 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails, WASM32 physics/color/quant kernels & 6 zero-browser WASM32 Apify Actors.
 PHYSMAT DEVTOOLS · SUB-BRAND
 
-Dedicated Developer Guardrails, Zero-Browser WASM32 & MCP Track (Separated from PhysMat 3D Optics)
+Dedicated Developer Guardrails, Zero-Browser WebAssembly & MCP Track (Separated from PhysMat 3D Optics)
 
-独立开发者工具子站：AI 编程护栏、零浏览器 WASM32 与 MCP 专线（与 3D 光学主站分域解耦）
+独立开发者工具子站：AI 编程护栏、零浏览器 WebAssembly 与 MCP 专线（与 3D 光学主站分域解耦）
 
-WASM32 Labs
+WebAssembly Labs
 
 WASM 实验室
 
@@ -3604,7 +3604,7 @@ OpenAPI 文档
 
 ← 返回 3D 光学主站
 
-STREAMABLE HTTP MCP (2025-03-26) · ZERO-LOGIN FREE TIER · WASM32 EDGE
+STREAMABLE HTTP MCP (2025-03-26) · ZERO-LOGIN FREE TIER · WebAssembly EDGE
 
 Stop AI Coding Agents from Faking Tests & Burning Context.
 
@@ -3766,9 +3766,9 @@ Get the Turnkey Cursor / Claude Code + GitHub Action Guardrail Kit
 
 一键领取 Cursor / Claude Code + GitHub Action 护栏模板包
 
-Open-Core WASM32 Labs & Demand Radar →
+Open-Core WebAssembly Labs & Demand Radar →
 
-WASM32 实验室与需求雷达 →
+WebAssembly 实验室与需求雷达 →
 
 Autonomous x402 Feeds & Apify Actors →
 
@@ -4149,7 +4149,7 @@ Metallic
 vs Your Map
 # EdgePass · 告别全网重复注册、垃圾邮件与碎片绑卡
 > Canonical URL: https://physmatlab.com/pass.html
-> Summary: 零注册、零云端明文、跨设备可恢复：一把本地 Ed25519 密钥，2 秒隐身填表并自动回填验证码、揪出倒卖邮箱的网站，同时免注册按次直调全网 AI 工具并拦截提示词注入。
+> Summary: 零注册、零云端明文、跨设备可恢复：一把本地 Cryptographic 密钥，2 秒隐身填表并自动回填验证码、揪出倒卖邮箱的网站，同时免注册按次直调全网 AI 工具并拦截提示词注入。
 EdgePass
 
 隐身免填表
@@ -4360,7 +4360,7 @@ Manifest V3 · 零第三方依赖
 
 [![EdgePass](https://api.physmatlab.com/v1/track-cd/badge.svg)](https://physmatlab.com/pass.html?ref=badge)
 
-透明边缘引擎运行态（4.9 KB Zero-Import WASM32 · 实时自适应定价与流量调度指标）
+透明边缘引擎运行态（4.9 KB Zero-Import WebAssembly · 实时自适应定价与流量调度指标）
 
 点击展开实时透明指标 ▾
 
@@ -4404,11 +4404,11 @@ RFC 8410
 
 跨设备零托管恢复
 
-Ed25519
+Cryptographic
 
 私钥永不出浏览器
 
-WASM32
+WebAssembly
 
 26.4ns 意图防火墙
 
@@ -4431,8 +4431,8 @@ Leak Radar
 我们不存你的密码，也不要你注册账号。复制下方 32 字节恢复密钥，或输入一句你自己的私密主口令——在任何电脑的网页或 Chrome 插件输入它，所有隐身邮箱与强密码 100% 原样复活。
 # ExactSynth — Air-Gapped Post-Synthesis Silicon Leakage ECO & AI-for-EDA Engine · PhysMat Lab
 > Canonical URL: https://physmatlab.com/exactsynth.html
-> Summary: Third-party certified post-synthesis resynth & Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area & -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox.
-LOADING 4.3 KB ZERO-IMPORT WASM32…
+> Summary: Third-party certified post-synthesis resynth & Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area & -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WebAssembly sandbox.
+LOADING 4.3 KB ZERO-IMPORT WebAssembly…
 
 Cut Post-Route Area 21%.
 
@@ -4862,7 +4862,7 @@ Dual baseline kills flaky & always-fail; 0% mutant kill rejects no-op commands
 
 Production payment hardening (
 
-sovereign_portal_hardening.mjs
+air-gapped_portal_hardening.mjs
 
 + SQLite)
 
@@ -5132,7 +5132,7 @@ View 15-Institution Benchmark ↗
 # Zero-Eye Top-Venue Paper Desk-Reject Audit & 18-Journal Starter Kit · PhysMat Lab
 > Canonical URL: https://physmatlab.com/paper-audit.html
 > Summary: 3-second 100% local zero-upload PDF desk-reject audit catching hidden Type 3 bitmap fonts, double-blind Author metadata leaks, and A4/Letter geometry mismatches before Nature, Cell, CVPR, NeurIPS, or IEEE submission.
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 01 of Daily Industry Circuit Factory:
 
@@ -5154,7 +5154,7 @@ Catch Desk-Reject PDF Traps in 3 Seconds — Zero AI Human-Eye Tweaking.
 
 Drop your LaTeX manuscript PDF below (0 bytes leave your browser) to scan for Type 3 bitmap fonts, double-blind Author metadata leaks, and A4 vs. US Letter mismatches. Share once with a labmate to unlock the curated 4-venue starter kit, or upgrade to the full 18-venue source pack.
 
-把你的投稿 PDF 拖到下方（全程纯浏览器本地扫描，论文 0 字节上传绝不泄密），3 秒抓出隐形 Type 3 位图字体、双盲 Author 元数据露名、A4/Letter 错页等致命桌拒坑。转发 1 次给实验室同门即可免费领《4 门派防桌拒精选入门包》，也可一键升级完整 18 顶刊源码包或 24h 精排救急服务。
+把你的投稿 PDF 拖到下方（全程纯浏览器本地扫描，论文 0 字节上传绝不泄密），3 秒抓出隐形 Type 3 位图字体、双盲 Author 元数据露名、A4/Letter 错页等致命桌拒坑。转发 1 次给实验室同门即可免费领《4 门派投稿前格式预检精选入门包》，也可一键升级完整 18 顶刊源码包或 24h 精排救急服务。
 
 IEEE / ACM / Cell / NeurIPS / CVPR (US Letter)
 
@@ -5172,7 +5172,7 @@ Checks Type 3 Bitmap Fonts · Embedded Type 1 · Double-Blind Author Leak · Med
 
 Export Audit Score Card PNG
 
-导出防桌拒体检战报图 PNG
+导出投稿前格式预检体检战报图 PNG
 
 Copy Shareable Audit Summary
 
@@ -5180,7 +5180,7 @@ Copy Shareable Audit Summary
 
 ZERO-EYE DESK-REJECT READINESS
 
-零肉眼防桌拒体检总分
+零肉眼投稿前格式预检体检总分
 
 -- / 100
 
@@ -5290,7 +5290,7 @@ $0 (1 Share)
 
 1-page 4-venue (Nature/Cell/ACM/IEEE) desk-reject checklist
 
-Nature / Cell / ACM / IEEE 4 门派防桌拒 1 页速查卡
+Nature / Cell / ACM / IEEE 4 门派投稿前格式预检 1 页速查卡
 
 2 Crameri 8.0 colorblind-safe LaTeX palettes (batlow & lipari)
 
@@ -5298,7 +5298,7 @@ Nature / Cell / ACM / IEEE 4 门派防桌拒 1 页速查卡
 
 Local pdffonts / pdfinfo / chktex 3-line audit command snippet
 
-本地 3 行防桌拒命令行核验脚本（零上传、即拷即跑）
+本地 3 行投稿前格式预检命令行核验脚本（零上传、即拷即跑）
 
 Share on X to Unlock
 
@@ -5314,13 +5314,13 @@ UNLOCKED! Thank you for sharing with your lab.
 
 Download Starter Kit (.txt / .tex Bundle)
 
-立即下载《4 门派防桌拒精选入门包》
+立即下载《4 门派投稿前格式预检精选入门包》
 
 TIER 2 · COFFEE-PRICE COMPLETE KIT
 
 Full 18-Venue Kit + All 9 Palettes + 200 Pro Calls
 
-完整 18 顶刊防桌拒源码包 + 全 9 套色表（咖啡价买断）
+完整 18 顶刊投稿前格式预检源码包 + 全 9 套色表（咖啡价买断）
 
 $9 / ¥59
 
@@ -5377,20 +5377,20 @@ Third-party verified benchmarks across Academic Publishing, ADA PDF/UA-1, 4D Opt
 覆盖顶刊出版、ADA PDF/UA 合规、4D 物理渲染与 7nm 芯片低功耗 ECO 四大赛道，全指标第三方工具可复现。
 # 1-Second Self-Serve Claim & Offline License Center · PhysMat Lab
 > Canonical URL: https://physmatlab.com/claim.html
-> Summary: Self-serve PhysMat Lab instant offline Ed25519 .lic license activator & 90-day hardware rebind center for Taobao, Xianyu, Afdian, Gumroad, and BOOTH orders—zero email wait.
-INSTANT SELF-SERVE CLAIM & ED25519 OFFLINE ACTIVATION · ZERO EMAIL WAIT
+> Summary: Self-serve PhysMat Lab instant offline Cryptographic .lic license activator & 90-day hardware rebind center for Taobao, Xianyu, Afdian, Gumroad, and BOOTH orders—zero email wait.
+INSTANT SELF-SERVE CLAIM & Cryptographic OFFLINE ACTIVATION · ZERO EMAIL WAIT
 
 1 秒自助提货与离线授权签发中心
 
 1-Second Self-Serve Claim & Offline License Activation
 
-支持淘宝、闲鱼、爱发电、Gumroad 与 BOOTH 订单卡密：无需发邮件等待，输入卡密与本机机器码即可 1 秒签发并下载永久断网可用的 Ed25519 离线
+支持淘宝、闲鱼、爱发电、Gumroad 与 BOOTH 订单卡密：无需发邮件等待，输入卡密与本机机器码即可 1 秒签发并下载永久断网可用的 Cryptographic 离线
 
 .lic
 
 证书。
 
-For Taobao, Xianyu, Afdian, Gumroad & BOOTH orders: paste your order code and Machine ID to mint and download your permanent air-gapped Ed25519
+For Taobao, Xianyu, Afdian, Gumroad & BOOTH orders: paste your order code and Machine ID to mint and download your permanent air-gapped Cryptographic
 
 .lic
 
@@ -5412,7 +5412,7 @@ Activate Seat
 
 90-Day Rebind
 
-Ed25519 · Air-Gapped Ready
+Cryptographic · Air-Gapped Ready
 
 订单卡密 / 授权码（必填）
 
@@ -5480,9 +5480,9 @@ Order Portal
 
 Paste Order Code & Machine ID
 
-点击「立即 1 秒签发」，边缘签名节点将校验卡密席位并实时生成防篡改 Ed25519 离线证书。
+点击「立即 1 秒签发」，边缘签名节点将校验卡密席位并实时生成防篡改 Cryptographic 离线证书。
 
-Click "Mint Offline .lic Now" to validate your seat quota and sign an immutable Ed25519 offline certificate.
+Click "Mint Offline .lic Now" to validate your seat quota and sign an immutable Cryptographic offline certificate.
 
 放回目录永久断网使用
 
@@ -5504,9 +5504,9 @@ in your software directory or import it in the workbench for permanent offline u
 
 Light Utility Kits (≤$29 / ≤¥199): Zero-Machine-ID Instant Local Mode:
 
-论文防桌拒包、11 合 1 离线百宝箱等国内轻量爆品，解压双击
+论文投稿前格式预检包、全场景 离线办公工具套件等国内轻量爆品，解压双击
 
-START_HERE.html
+使用引导页
 
 即可直接断网使用，
 
@@ -5518,7 +5518,7 @@ START_HERE.html
 
 11-in-1 Utility Kit & Paper Audit Offline Kit open directly via
 
-START_HERE.html
+使用引导页
 
 with zero Machine ID activation. Only pro/enterprise seat-locked PML- codes require the 1-second signer on the left.
 
@@ -5554,7 +5554,7 @@ PBR 物理标定器
 
 PBR Calibrator
 
-论文防桌拒体检
+论文投稿前格式预检体检
 
 Paper Audit
 
@@ -5577,14 +5577,14 @@ Full Pricing →
 Syncing live catalog…
 # 2.2 KB Zero-API Viral Logic Chip · OBS Stream Breaker & Embeddable Quiz Engine · PhysMat Lab
 > Canonical URL: https://physmatlab.com/logic-chip.html
-> Summary: 2.2 KB zero-import WASM32 logic chip running 100% locally at 0ms. Clone a live OBS stream circuit-breaker overlay, run a viral dual-board personality match, or embed a zero-LLM-bill quiz engine into your startup site.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+> Summary: 2.2 KB zero-import WebAssembly logic chip running 100% locally at 0ms. Clone a live OBS stream circuit-breaker overlay, run a viral dual-board personality match, or embed a zero-LLM-bill quiz engine into your startup site.
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 
@@ -5859,14 +5859,14 @@ Replace Slow, Costly LLM Prompt Branches with a 2.2 KB Chip
 Built for ScoreApp / Interact / Outgrow funnels, astrology apps, indie roast quizzes, and TikTok Live platforms. 0.01ms execution, zero server crashes on viral spikes.
 # Free OBS Red-Flag & Hype Circuit-Breaker Overlay (0ms WASM · No Login) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/obs-red-flag-overlay.html
-> Summary: Free transparent OBS Browser Source red-flag & gift combo circuit-breaker overlay powered by a 4.5 KB 0-import WASM32 chip. Zero lag during 10k TikTok/Twitch raids, instant clone URL.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+> Summary: Free transparent OBS Browser Source red-flag & gift combo circuit-breaker overlay powered by a 4.5 KB self-contained WebAssembly chip. Zero lag during 10k TikTok/Twitch raids, instant clone URL.
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 
@@ -6142,13 +6142,13 @@ Built for ScoreApp / Interact / Outgrow funnels, astrology apps, indie roast qui
 # Mental Circuit Test & Dual-Partner Compatibility Match (Zero-API SBTI Hardware Edition) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/mental-circuit-test.html
 > Summary: 30-second 4,096-state mental circuit diagnostic & viral K>1 dual-partner circuit match. Runs 100% locally in 0.01ms with shareable 9:16 PNG diagnostic posters and 3-second decision fuse.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 
@@ -6423,14 +6423,14 @@ Replace Slow, Costly LLM Prompt Branches with a 2.2 KB Chip
 Built for ScoreApp / Interact / Outgrow funnels, astrology apps, indie roast quizzes, and TikTok Live platforms. 0.01ms execution, zero server crashes on viral spikes.
 # Free Zero-Upload 12-Season Color Analysis & Contrast Matrix (0ms Local WASM) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/12-season-color-analysis.html
-> Summary: Instant 100% local 12-season color analysis & facial contrast matrix with zero photo upload. Built on a 4.5 KB deterministic WASM32 kernel for beauty creators and consumer web apps.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+> Summary: Instant 100% local 12-season color analysis & facial contrast matrix with zero photo upload. Built on a 4.5 KB deterministic WebAssembly kernel for beauty creators and consumer web apps.
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 
@@ -6706,13 +6706,13 @@ Built for ScoreApp / Interact / Outgrow funnels, astrology apps, indie roast qui
 # Free Zero-Upload Situationship & Chat Red-Flag Index Calculator (100% Local Privacy) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/situationship-red-flag-test.html
 > Summary: Quantify reply delay imbalance, late-night texting, mixed signals & no-contact cooldown 100% locally with zero message upload. Instant shareable red-flag verdict.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 
@@ -6988,13 +6988,13 @@ Built for ScoreApp / Interact / Outgrow funnels, astrology apps, indie roast qui
 # True Hourly Wage & Quit-Job Survival Runway Calculator (Anti-Hustle FIRE Tool) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/true-hourly-wage-calculator.html
 > Summary: Deduct unpaid overtime and commute hours to compute your true hourly wage, quit-job runway months, and financial freedom grade in 0.01ms locally.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 
@@ -7270,13 +7270,13 @@ Built for ScoreApp / Interact / Outgrow funnels, astrology apps, indie roast qui
 # Pet Human-Age Converter & 8 Behavioral Archetype Diagnostic (Dog & Cat Vet Curve) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/pet-human-age-archetype.html
 > Summary: Piecewise vet weight-curve dog & cat human-age calculator plus 8 viral behavioral soul archetypes and golden companion years remaining. Runs 100% locally.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 
@@ -7552,13 +7552,13 @@ Built for ScoreApp / Interact / Outgrow funnels, astrology apps, indie roast qui
 # Free 3-Second TikTok / YouTube Viral Hook & Thumbnail CTR Scorer (0ms Zero-API) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/tiktok-hook-ctr-scorer.html
 > Summary: Predict 3-second retention, thumbnail CTR permille, and pinpoint the #1 hook bottleneck locally in 0.01ms with $0 LLM API cost. Built for short-form creators and SaaS funnels.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 
@@ -7834,13 +7834,13 @@ Built for ScoreApp / Interact / Outgrow funnels, astrology apps, indie roast qui
 # Livestream Dynamic Anti-Spam Pricing & Pari-Mutuel Prediction Odds Calculator (WASM) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/stream-odds-antispam-arbiter.html
 > Summary: Deterministic surge-pricing anti-spam guard and zero-rounding-error Pari-Mutuel odds engine for Twitch, Kick & TikTok Live interactive widgets.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 
@@ -8116,13 +8116,13 @@ Built for ScoreApp / Interact / Outgrow funnels, astrology apps, indie roast qui
 # Daily Micro-Game Anti-Cheat Scoring & Verifiable Global Percentile Hash Engine (WASM) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/daily-reflex-anticheat-grid.html
 > Summary: Zero-backend anti-cheat reaction scoring, global percentile rank, and 12-bit verifiable share hash for Wordle-style daily web games.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 
@@ -8398,13 +8398,13 @@ Built for ScoreApp / Interact / Outgrow funnels, astrology apps, indie roast qui
 # Blind-Box 1/72 Secret Odds & Gacha Soft-Pity EV Calculator (Pop Mart / Gacha Tool) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/blindbox-secret-odds-calculator.html
 > Summary: Exact hypergeometric remaining-box 1/72 secret figure odds, 74-90 soft-pity expected spend, and luck bloodline rating running locally in 0.01ms.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 
@@ -8884,7 +8884,7 @@ repairs), but human screen-reader QA (NVDA / JAWS / VoiceOver) remains essential
 # Zero-Upload Engineering Workbench (Security · Quant · ACES · Physics) | PhysMat Lab
 > Canonical URL: https://physmatlab.com/workbench.html
 > Summary: 4 deterministic zero-upload WebAssembly engineering tools with instant Creem checkout and Pro batch export: Solidity/Code Security Guard, Black-Scholes Greeks & IV Solver, ACES/APCA Color Calibrator, and Physical Sensor Conservation Linter.
-ZERO-UPLOAD WASM32 WORKBENCH
+ZERO-UPLOAD WebAssembly WORKBENCH
 
 4 KERNELS READY
 
@@ -9165,10 +9165,10 @@ No subscription · instant email voucher
 无续费绑定 · 支付后秒发邮箱凭证
 # 3D Optical Studio — Zero-Upload 5-Channel PBR+SSS & True 4K Export · PhysMat Lab
 > Canonical URL: https://physmatlab.com/studio.html
-> Summary: Real-time WebGL2 + WASM32 4D Analytic SSS material studio. Zero-upload browser 5-channel PBR+SSS extraction with free 1K preview and true 4K Unreal ORM / Unity MaskMap / Blender 4.x export.
+> Summary: Real-time WebGL2 + WebAssembly 4D Analytic SSS material studio. Zero-upload browser 5-channel PBR+SSS extraction with free 1K preview and true 4K Unreal ORM / Unity MaskMap / Blender 4.x export.
 THREE.JS PBR STUDIO ·
 
-WASM32
+WebAssembly
 
 全 3D 实时物理光学实验室
 
@@ -9198,9 +9198,9 @@ Torus
 
 Calib Sphere
 
-WASM32 物理折射与透射参数
+WebAssembly 物理折射与透射参数
 
-WASM32 OPTICAL REFRACTION & SSS PARAMETERS
+WebAssembly OPTICAL REFRACTION & SSS PARAMETERS
 
 折射率 IOR
 
@@ -9960,7 +9960,7 @@ ASAP7 SLVT/LVT/RVT + OpenSTA (SPEF+VCD)
 
 · 0 绕线改动
 
-单文件离线 CLI / 4.3 KB WASM32，输出原生 DC / Innovus / OpenSTA 脚本
+单文件离线 CLI / 4.3 KB WebAssembly，输出原生 DC / Innovus / OpenSTA 脚本
 
 ExactSynth (45nm)
 
@@ -10058,7 +10058,7 @@ STEP 03 · 离线永久掌控
 
 单文件内网部署零外联
 
-交付物采用离线 Ed25519 授权或源码买断形态，严禁联网遥测回传，完整适配涉密机房、车规研发内网与国内隔离渲染农场。
+交付物采用离线 Cryptographic 授权或源码买断形态，严禁联网遥测回传，完整适配涉密机房、车规研发内网与国内隔离渲染农场。
 
 直接对接工程负责人 · 24 小时内响应盲测排期
 
@@ -10172,7 +10172,7 @@ Hosted Streamable HTTP MCP (
 
 https://api.physmatlab.com/mcp
 
-, live on Glama at 100% uptime & Official MCP Registry) + dual-rail Cloudflare WASM32 Edge API (
+, live on Glama at 100% uptime & Official MCP Registry) + dual-rail Cloudflare WebAssembly Edge API (
 
 fast-intel-edge.physmatlab.workers.dev
 
@@ -10196,7 +10196,7 @@ x402 v1
 
 https://api.physmatlab.com/mcp
 
-，Glama 100% 在线率实测）+ 双轨 WASM32 边缘 API + 7 款 MIT PyPI 工具包（
+，Glama 100% 在线率实测）+ 双轨 WebAssembly 边缘 API + 7 款 MIT PyPI 工具包（
 
 v0.1.2
 
@@ -10234,7 +10234,7 @@ x402 Agent Micro-Calls
 
 $0.05–$0.25 / call
 
-5 QED verifiable feeds + 4 WASM32 Edge Intel APIs + Pro MCP batch calls
+5 QED verifiable feeds + 4 WebAssembly Edge Intel APIs + Pro MCP batch calls
 
 HTTP 402 PayAI Base USDC (0s)
 
@@ -13570,7 +13570,7 @@ UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →
 # 脏 JSON / Webhook 载荷 0 上传本地语法排雷、键序规范化与防泄漏校验器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/dev-json-webhook-canonical.html
 > Summary: 对接支付/跨境 ERP Webhook 遇到尾逗号、单引号、缺双引号、键序乱跳导致验签失败？0 上传本地 3 秒规范修复！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 16 · 接口研发与跨境 ERP
 
@@ -13618,7 +13618,7 @@ FREE TIER: 2 / N
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -13644,11 +13644,11 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/dev-json-webhook-canonical.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/dev-json-webhook-canonical.html
 # LaTeX 论文公式括号配对 × 常见编译报错与微排版排雷器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/edu-latex-formula-check.html
 > Summary: Overleaf 编译报错 200 行找不到漏了哪个花括号或 \right？纯本地 0 上传 3 秒精准定位每一处公式语法雷！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 06 · 理工科研与数学排版
 
@@ -13700,7 +13700,7 @@ Also avoid \resizebox{\linewidth}{!}{\includegraphics{fig1.pdf}} which breaks fo
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -13726,11 +13726,11 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/edu-latex-formula-check.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/edu-latex-formula-check.html
 # 考研/四六级/雅思生词本与错题清单 0 上传自动去重、乱码清洗与复习卡片生成器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/edu-vocab-mistake-dedup.html
 > Summary: 到处复制的考研/雅思单词表和错题笔记重复几十条、空格乱码、导入 Anki/Excel 报错？0 上传 3 秒去重清洗直接变标准 TSV 复习卡！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 13 · 学生备考与语言学习
 
@@ -13782,7 +13782,7 @@ resilient：有弹性的；能迅速恢复的
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -13808,11 +13808,11 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/edu-vocab-mistake-dedup.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/edu-vocab-mistake-dedup.html
 # 发票与账单 CSV/表格 0 丢行本地去重、金额规范与错列体检器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/finance-csv-invoice-cleaner.html
 > Summary: 月底对账 CSV 乱码、重复订单、全角金额符号混用、列数错位？浏览器本地 0 上传 3 秒体检并自动清洗对齐！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 04 · 财税与跨境电商
 
@@ -13862,7 +13862,7 @@ ORD-1005,2026-12-05,David K, $199.00 , refunded
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -13888,11 +13888,11 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/finance-csv-invoice-cleaner.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/finance-csv-invoice-cleaner.html
 # 体检报告/病历文本 0 上传隐私脱敏 × 异常指标（↑/↓/阳性）一键提取器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/health-report-privacy-scrub.html
 > Summary: 想把体检报告发给 AI 帮忙看懂，又怕泄露姓名、住院号、身份证、手机号和医院隐私？0 上传 3 秒全脱敏并高亮所有偏高/偏低指标！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 14 · 体检报告与医疗隐私
 
@@ -13944,7 +13944,7 @@ FREE TIER: 2 / N
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -13970,11 +13970,11 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/health-report-privacy-scrub.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/health-report-privacy-scrub.html
 # HR 考勤/排班/花名册 CSV 重复工号、异常工时与错列 0 上传核查器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/hr-attendance-sheet-audit.html
 > Summary: 发工资前怕算错考勤、重复工号、错列导致薪资事故？纯浏览器本地 0 上传 3 秒核查全表异常并一键规范化对齐！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 15 · 人事行政与薪资核对
 
@@ -14022,7 +14022,7 @@ EMP-004,周杰,2026-12-04,9.5,￥300
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -14048,17 +14048,17 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/hr-attendance-sheet-audit.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/hr-attendance-sheet-audit.html
 # PhysMat 全行业 0 上传硬件电路痛点工场 · 每日上新 1 个免费神器
 > Canonical URL: https://physmatlab.com/solvers/index.html
-> Summary: 覆盖教育论文、职场简历、法务脱敏、财税表格、自媒体字幕、理工LaTeX与工业级渲染/芯片的全行业0上传WASM32免费痛点工具矩阵，免费全检+商业满血一键升级。
+> Summary: 覆盖教育论文、职场简历、法务脱敏、财税表格、自媒体字幕、理工LaTeX与工业级渲染/芯片的全行业0上传WebAssembly免费痛点工具矩阵，免费全检+商业满血一键升级。
 PHYSMAT LAB · DAILY ALL-INDUSTRY DETERMINISTIC CIRCUIT FACTORY
 
 全行业 0 上传硬件电路痛点工场 · 每天上线 1 个刚需免费神器
 
 基于全球与中文评论区真实痛点雷达自动选品，全部由零导入
 
-WASM32 确定性电路核
+WebAssembly 确定性电路核
 
 在你的浏览器本地运行（
 
@@ -14272,13 +14272,13 @@ DAY 10 · 芯片设计与硬件优化
 
 LIVE · K=1.47x
 
-ExactSynth 离线芯片低功耗 ECO × 4.3 KB WASM32 验真器
+ExactSynth 离线芯片低功耗 ECO × 4.3 KB WebAssembly 验真器
 
 7nm/45nm 综合后漏电超标、EDA 授权昂贵？离线单文件 4.88 ms 降漏电 -55.02%，0 DRC 经 OpenSTA/Kepler-Formal 验证。
 
 免费版：
 
-免费浏览器 4.3 KB WASM32 实时交互验真 + 48h 脱敏网表盲测诊断
+免费浏览器 4.3 KB WebAssembly 实时交互验真 + 48h 脱敏网表盲测诊断
 
 商业版：
 
@@ -14334,7 +14334,7 @@ LIVE · K=1.47x
 # 合同与文档 0 上传本地隐私/手机号/身份证/密钥一键脱敏器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/legal-contract-pii-redactor.html
 > Summary: 把合同或报表丢给 AI 审阅前最怕泄露客户手机号、身份证、银行卡和 API 密钥？纯浏览器离线 0 上传 3 秒全部揪出脱敏！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 03 · 法务与隐私合规
 
@@ -14384,7 +14384,7 @@ FREE TIER: 2 / N
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -14410,11 +14410,11 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/legal-contract-pii-redactor.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/legal-contract-pii-redactor.html
 # SRT 字幕时间轴重叠检测 × 双语标点与单行超长一键规范器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/media-subtitle-srt-fixer.html
 > Summary: 剪映/YouTube 导出字幕时间轴重叠、编号断层、一行太长遮挡画面？纯本地 0 上传 3 秒全检并自动校准！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 05 · 自媒体与跨境视频
 
@@ -14468,7 +14468,7 @@ FREE TIER: 2 / N
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -14494,11 +14494,11 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/media-subtitle-srt-fixer.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/media-subtitle-srt-fixer.html
 # 租房合同霸王条款 × 隐形违约金/扣押金陷阱 0 上传本地排雷器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/rent-lease-trap-scanner.html
 > Summary: 签租房合同怕被二房东坑押金、强行涨租、无故没收定金？0 上传粘贴合同条款 3 秒逐条标红高危陷阱并给出修改建议！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 11 · 租房与日常维权
 
@@ -14548,7 +14548,7 @@ FREE TIER: 2 / N
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -14574,11 +14574,11 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/rent-lease-trap-scanner.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/rent-lease-trap-scanner.html
 # 电商详情页 & 小红书/抖音带货极限违禁词 0 上传 3 秒排雷与安全替换器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/shop-ecommerce-adlaw-guard.html
 > Summary: 商品标题或笔记里写了“全网最低 / 国家级 / 第一 / 根治 / 100% 有效”被限流或职业打假人投诉罚款？3 秒本地排雷一键安全替换！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 12 · 电商与自媒体合规
 
@@ -14628,7 +14628,7 @@ FREE TIER: 2 / N
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -14654,11 +14654,11 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/shop-ecommerce-adlaw-guard.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/shop-ecommerce-adlaw-guard.html
 # 简历 ATS 机筛排雷器 × 隐形乱码与量化指标一键重写 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/work-resume-ats-xray.html
 > Summary: 投了 100 份简历全石沉大海？先 0 上传 3 秒测测是不是日期格式混乱、缺量化成果、中英混排黏连被 ATS 机筛直接淘汰！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 02 · 职场与求职
 
@@ -14710,7 +14710,7 @@ FREE TIER: 2 / N
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -14736,7 +14736,7 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/work-resume-ats-xray.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/work-resume-ats-xray.html
 # 对标 Synopsys DSO.ai：4.88ms 纯离线芯片 ECO 外挂如何把 7nm 组合漏电打降 55.02% | PhysMat Lab Engineering Notes
 > Canonical URL: https://physmatlab.com/articles/cn-exactsynth-7nm-leakage-eco.html
 > Summary: 不换原有 EDA 主流程、100% 内网断网运行：7nm ASAP7 4.88ms 降组合漏电 55.02%，45nm OpenROAD 缩面积 21.58%、0 DRC，Kepler-Formal KISSAT SAT 0.59s 证明等价，面向国内芯片团队开放 48 小时免费脱敏盲测。

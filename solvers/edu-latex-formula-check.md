@@ -1,7 +1,7 @@
 # LaTeX 论文公式括号配对 × 常见编译报错与微排版排雷器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/edu-latex-formula-check.html
 > Summary: Overleaf 编译报错 200 行找不到漏了哪个花括号或 \right？纯本地 0 上传 3 秒精准定位每一处公式语法雷！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 06 · 理工科研与数学排版
 
@@ -53,7 +53,7 @@ Also avoid \resizebox{\linewidth}{!}{\includegraphics{fig1.pdf}} which breaks fo
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -79,4 +79,4 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/edu-latex-formula-check.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/edu-latex-formula-check.html

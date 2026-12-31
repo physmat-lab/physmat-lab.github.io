@@ -87,7 +87,7 @@ Mirror
 
 01 / RESEARCH ARCHIVE
 
-OPTICS · PHYSICAL AI · EDA · WASM32
+OPTICS · PHYSICAL AI · EDA · WebAssembly
 
 RESEARCH ARCHIVE
 
@@ -103,7 +103,7 @@ Silicon EDA
 
 Compliance
 
-WASM32
+WebAssembly
 
 Quant
 
@@ -151,19 +151,19 @@ Examining 4-modality pixel-registered sensor data (RGB + LWIR + Spectral + Polar
 
 Read
 
-WASM32 CORE
+WebAssembly CORE
 
-WASM32
+WebAssembly
 
 2026-12-26
 
 6 min read
 
-Why We Replaced 500 MB Headless Playwright Containers with 2–7 KB Zero-Import WASM32 Kernels
+Why We Replaced 500 MB Headless Playwright Containers with 2–7 KB Zero-Import WebAssembly Kernels
 
-Engineering O(N) zero-regex HTML/GEO extraction (<6 ms, 128 MB memory floor) and deterministic AST guardrails catching AI fake tests.
+Engineering O(N) deterministic parser HTML/GEO extraction (<6 ms, 128 MB memory floor) and deterministic AST guardrails catching AI fake tests.
 
-2–7 KB WASM32
+2–7 KB WebAssembly
 
 <6 ms O(N)
 
@@ -205,7 +205,7 @@ Compliance
 
 2027 ADA Title II Deadline Audit: Why 14 of 15 Flagship US .gov & .edu PDFs Fail ISO 14289-1
 
-Dissecting 15 public US federal and university PDFs with a 3.4 KB WASM32 pre-auditor and veraPDF 1.30.4 — structural tree failures, WCAG 2.1 AA gaps, and 22-second automated remediation.
+Dissecting 15 public US federal and university PDFs with a 3.4 KB WebAssembly pre-auditor and veraPDF 1.30.4 — structural tree failures, WCAG 2.1 AA gaps, and 22-second automated remediation.
 
 14/15 Fail PDF/UA-1
 
@@ -259,9 +259,9 @@ physmatlab.com
 
 Read
 
-WASM32 CORE
+WebAssembly CORE
 
-WASM32
+WebAssembly
 
 2026-12-26
 
@@ -269,7 +269,7 @@ Release Ledger
 
 PhysMat Platform Engineering Changelog: Merkle Releases, 5-Engine Packs & Edge Protocol
 
-Chronological ledger of WASM32 SHA-256 releases, UE5.9 .uasset pack updates, 4-modality Parquet drops, and Cloudflare Edge commerce upgrades.
+Chronological ledger of WebAssembly SHA-256 releases, UE5.9 .uasset pack updates, 4-modality Parquet drops, and Cloudflare Edge commerce upgrades.
 
 SHA-256 Verified
 

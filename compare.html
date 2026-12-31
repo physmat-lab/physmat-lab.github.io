@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics &amp; WASM32 vs Playwright · PhysMat Lab</title>
-  <meta name="description" content="Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) &amp; Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WASM32 vs Headless Playwright."/>
+  <title>Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics &amp; WebAssembly vs Playwright · PhysMat Lab</title>
+  <meta name="description" content="Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) &amp; Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WebAssembly vs Headless Playwright."/>
   <meta name="theme-color" content="#060709"/>
   <link rel="canonical" href="https://physmatlab.com/compare.html"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
@@ -27,13 +27,13 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_compare.png"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
-  <meta property="og:title" content="Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics &amp; WASM32 vs Playwright · PhysMat Lab"/>
-  <meta property="og:description" content="Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) &amp; Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WASM32 vs Headless Playwright."/>
+  <meta property="og:title" content="Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics &amp; WebAssembly vs Playwright · PhysMat Lab"/>
+  <meta property="og:description" content="Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) &amp; Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WebAssembly vs Headless Playwright."/>
   <meta property="og:url" content="https://physmatlab.com/compare.html"/>
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_compare.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics & WASM32 vs Playwright · PhysMat Lab","description":"Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) & Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WASM32 vs Headless Playwright.","url":"https://physmatlab.com/compare.html","image":"https://physmatlab.com/assets/og/og_compare.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics & WebAssembly vs Playwright · PhysMat Lab","description":"Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) & Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WebAssembly vs Headless Playwright.","url":"https://physmatlab.com/compare.html","image":"https://physmatlab.com/assets/og/og_compare.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
 </head>
@@ -57,7 +57,7 @@
         <div class="lab-hero-ribbon is-3col">
           <div class="lab-metric"><a href="#sss-vs-ue5"><span class="lm-tag">01 · REAL-TIME GRAPHICS</span><strong>0 KB · 55.9 FPS</strong><span><span class="t-en">4D Analytic SSS vs UE5 SSSS &amp; Random-Walk</span><span class="t-zh">4D 解析 SSS vs UE5 官方 SSSS 与路径追踪</span></span></a></div>
           <div class="lab-metric"><a href="#physics-vs-pseudo"><span class="lm-tag">02 · PHYSICAL AI DATA</span><strong>6.29M px · 0 Viol.</strong><span><span class="t-en">4-Modality Conservation vs Pseudo-Color RGB</span><span class="t-zh">四模态物理守恒数据 vs 传统伪彩 RGB</span></span></a></div>
-          <div class="lab-metric"><a href="#wasm-vs-playwright"><span class="lm-tag">03 · DEVTOOLS EDGE</span><strong>1–7.4 KB · &lt;6 ms</strong><span><span class="t-en">Zero-Browser WASM32 vs Headless Playwright</span><span class="t-zh">零浏览器 WASM32 核 vs Playwright 容器</span></span></a></div>
+          <div class="lab-metric"><a href="#wasm-vs-playwright"><span class="lm-tag">03 · DEVTOOLS EDGE</span><strong>1–7.4 KB · &lt;6 ms</strong><span><span class="t-en">Zero-Browser WebAssembly vs Headless Playwright</span><span class="t-zh">零浏览器 WebAssembly 核 vs Playwright 容器</span></span></a></div>
         </div>
       </div>
     </div>
@@ -165,7 +165,7 @@
               <td class="mono cmp-warn">Non-Physical Gain &amp; Flicker</td>
             </tr>
             <tr>
-              <td>On-Premises / Air-Gapped Sovereignty</td>
+              <td>On-Premises / Air-Gapped Air-Gappedty</td>
               <td class="mono cmp-win">Zero-Cloud Binary &amp; Hybrid PoC</td>
               <td class="mono">Heavy Engine Cluster Required</td>
               <td class="mono cmp-warn">Cloud API / IP Leakage Risk</td>
@@ -183,13 +183,13 @@
     <!-- COMPARISON 3: ZERO-BROWSER WASM32 VS PLAYWRIGHT -->
     <article id="wasm-vs-playwright" class="hcell">
       <span class="pill">COMPARISON 03 · PHYSMAT DEVTOOLS · AI AGENT INFRASTRUCTURE</span>
-      <h2 class="h3" style="font-size:1.38rem"><span class="t-en">Sub-10KB Zero-Browser WASM32 Actors vs Headless Chromium / Playwright Scrapers</span><span class="t-zh">零浏览器 1–7 KB WASM32 核 vs 传统无头 Playwright/Chromium 容器</span></h2>
+      <h2 class="h3" style="font-size:1.38rem"><span class="t-en">Sub-10KB Zero-Browser WebAssembly Actors vs Headless Chromium / Playwright Scrapers</span><span class="t-zh">零浏览器 1–7 KB WebAssembly 核 vs 传统无头 Playwright/Chromium 容器</span></h2>
       <div class="table-wrap">
         <table class="data-tbl os-table cmp-matrix">
           <thead>
             <tr>
               <th>Runtime Metric</th>
-              <th>PhysMat DevTools WASM32</th>
+              <th>PhysMat DevTools WebAssembly</th>
               <th>Headless Playwright / Puppeteer</th>
             </tr>
           </thead>
@@ -219,7 +219,7 @@
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn btn-secondary btn-sm" href="mcp.html"><span class="t-en">Try 17-Tool Zero-Login MCP ↗</span><span class="t-zh">免登录试跑 17 路 MCP ↗</span></a>
-        <a class="btn btn-ghost btn-sm" href="tools.html"><span class="t-en">Open MIT WASM32 Labs ↗</span><span class="t-zh">体验 MIT 开源 WASM 核 ↗</span></a>
+        <a class="btn btn-ghost btn-sm" href="tools.html"><span class="t-en">Open MIT WebAssembly Labs ↗</span><span class="t-zh">体验 MIT 开源 WASM 核 ↗</span></a>
       </div>
     </article>
   </section>

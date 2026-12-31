@@ -1,13 +1,13 @@
 # Free OBS Red-Flag & Hype Circuit-Breaker Overlay (0ms WASM · No Login) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/obs-red-flag-overlay.html
-> Summary: Free transparent OBS Browser Source red-flag & gift combo circuit-breaker overlay powered by a 4.5 KB 0-import WASM32 chip. Zero lag during 10k TikTok/Twitch raids, instant clone URL.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+> Summary: Free transparent OBS Browser Source red-flag & gift combo circuit-breaker overlay powered by a 4.5 KB self-contained WebAssembly chip. Zero lag during 10k TikTok/Twitch raids, instant clone URL.
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 

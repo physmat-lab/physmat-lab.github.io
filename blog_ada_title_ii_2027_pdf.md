@@ -217,7 +217,7 @@ Pre-Audit Privacy & Speed
 
 Upload PDF · 24–48h quote
 
-3.4 KB WASM32 · 0 upload · <100 ms
+3.4 KB WebAssembly · 0 upload · <100 ms
 
 IRS Form W-9 Remediation
 

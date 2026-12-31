@@ -1,13 +1,13 @@
 # Blind-Box 1/72 Secret Odds & Gacha Soft-Pity EV Calculator (Pop Mart / Gacha Tool) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/blindbox-secret-odds-calculator.html
 > Summary: Exact hypergeometric remaining-box 1/72 secret figure odds, 74-90 soft-pity expected spend, and luck bloodline rating running locally in 0.01ms.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 

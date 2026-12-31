@@ -1,7 +1,7 @@
 # 考研/四六级/雅思生词本与错题清单 0 上传自动去重、乱码清洗与复习卡片生成器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/edu-vocab-mistake-dedup.html
 > Summary: 到处复制的考研/雅思单词表和错题笔记重复几十条、空格乱码、导入 Anki/Excel 报错？0 上传 3 秒去重清洗直接变标准 TSV 复习卡！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 13 · 学生备考与语言学习
 
@@ -53,7 +53,7 @@ resilient：有弹性的；能迅速恢复的
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -79,4 +79,4 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/edu-vocab-mistake-dedup.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/edu-vocab-mistake-dedup.html

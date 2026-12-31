@@ -1,7 +1,7 @@
 # 租房合同霸王条款 × 隐形违约金/扣押金陷阱 0 上传本地排雷器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/rent-lease-trap-scanner.html
 > Summary: 签租房合同怕被二房东坑押金、强行涨租、无故没收定金？0 上传粘贴合同条款 3 秒逐条标红高危陷阱并给出修改建议！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 11 · 租房与日常维权
 
@@ -51,7 +51,7 @@ FREE TIER: 2 / N
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -77,4 +77,4 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/rent-lease-trap-scanner.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/rent-lease-trap-scanner.html

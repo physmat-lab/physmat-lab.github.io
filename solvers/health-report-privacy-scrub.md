@@ -1,7 +1,7 @@
 # 体检报告/病历文本 0 上传隐私脱敏 × 异常指标（↑/↓/阳性）一键提取器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/health-report-privacy-scrub.html
 > Summary: 想把体检报告发给 AI 帮忙看懂，又怕泄露姓名、住院号、身份证、手机号和医院隐私？0 上传 3 秒全脱敏并高亮所有偏高/偏低指标！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 14 · 体检报告与医疗隐私
 
@@ -53,7 +53,7 @@ FREE TIER: 2 / N
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -79,4 +79,4 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/health-report-privacy-scrub.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/health-report-privacy-scrub.html

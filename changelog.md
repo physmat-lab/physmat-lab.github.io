@@ -1,6 +1,6 @@
 # Changelog & Engineering Roadmap — Continuous Silicon Releases · PhysMat Lab
 > Canonical URL: https://physmatlab.com/changelog.html
-> Summary: Official PhysMat Lab changelog and public engineering roadmap: v5.0 Fab.com live listing, Public Physical AI & SSS Leaderboards, 5-Min Quickstart, dynamic OG cards, and zero-browser WASM32 releases.
+> Summary: Official PhysMat Lab changelog and public engineering roadmap: v5.0 Fab.com live listing, Public Physical AI & SSS Leaderboards, 5-Min Quickstart, dynamic OG cards, and zero-browser WebAssembly releases.
 SHIPPING LOG · VERIFIED RELEASES · PUBLIC ROADMAP
 
 Changelog & Engineering Velocity
@@ -87,9 +87,9 @@ v4.2 · WASM Core
 
 SHIPPED
 
-Open-Core Sub-10KB WASM32 Factory (Wave 1) & 4 Zero-Browser Apify Actors
+Open-Core Sub-10KB WebAssembly Factory (Wave 1) & 4 Zero-Browser Apify Actors
 
-开源 10 KB 内零依赖 WASM32 三件套与 4 个零浏览器 Apify Actor
+开源 10 KB 内零依赖 WebAssembly 三件套与 4 个零浏览器 Apify Actor
 
 Released MIT
 

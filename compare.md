@@ -1,6 +1,6 @@
-# Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics & WASM32 vs Playwright · PhysMat Lab
+# Compare: 4D Analytic SSS vs UE5 SSSS, 4-Modality Physics & WebAssembly vs Playwright · PhysMat Lab
 > Canonical URL: https://physmatlab.com/compare.html
-> Summary: Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) & Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WASM32 vs Headless Playwright.
+> Summary: Direct engineering comparisons with reproducible silicon data: PhysMat 0 KB 4D Analytic SSS vs UE5 Official SSSS (+64 MB RT, 1.73 ms) & Random-Walk; Conservation-Exact 4-Modality Synthetic Data vs Pseudo-Color RGB; Sub-10KB WebAssembly vs Headless Playwright.
 ENGINEERING TEARDOWNS · MEASURED SILICON COMPARISONS
 
 Side-by-Side Technical Comparisons (Zero Marketing Fluff)
@@ -31,9 +31,9 @@ Direct answers to the three architecture decisions graphics directors, perceptio
 
 1–7.4 KB · <6 ms
 
-Zero-Browser WASM32 vs Headless Playwright
+Zero-Browser WebAssembly vs Headless Playwright
 
-零浏览器 WASM32 核 vs Playwright 容器
+零浏览器 WebAssembly 核 vs Playwright 容器
 
 COMPARISON 01 · REAL-TIME GRAPHICS & PATH TRACING
 
@@ -159,7 +159,7 @@ Tone-Mapped / Energy Leaking
 
 Non-Physical Gain & Flicker
 
-On-Premises / Air-Gapped Sovereignty
+On-Premises / Air-Gapped Air-Gappedty
 
 Zero-Cloud Binary & Hybrid PoC
 
@@ -181,13 +181,13 @@ $0 QED Live Shield Preview
 
 COMPARISON 03 · PHYSMAT DEVTOOLS · AI AGENT INFRASTRUCTURE
 
-Sub-10KB Zero-Browser WASM32 Actors vs Headless Chromium / Playwright Scrapers
+Sub-10KB Zero-Browser WebAssembly Actors vs Headless Chromium / Playwright Scrapers
 
-零浏览器 1–7 KB WASM32 核 vs 传统无头 Playwright/Chromium 容器
+零浏览器 1–7 KB WebAssembly 核 vs 传统无头 Playwright/Chromium 容器
 
 Runtime Metric
 
-PhysMat DevTools WASM32
+PhysMat DevTools WebAssembly
 
 Headless Playwright / Puppeteer
 
@@ -219,6 +219,6 @@ Try 17-Tool Zero-Login MCP ↗
 
 免登录试跑 17 路 MCP ↗
 
-Open MIT WASM32 Labs ↗
+Open MIT WebAssembly Labs ↗
 
 体验 MIT 开源 WASM 核 ↗

@@ -1,7 +1,7 @@
 # Zero-Eye Top-Venue Paper Desk-Reject Audit & 18-Journal Starter Kit · PhysMat Lab
 > Canonical URL: https://physmatlab.com/paper-audit.html
 > Summary: 3-second 100% local zero-upload PDF desk-reject audit catching hidden Type 3 bitmap fonts, double-blind Author metadata leaks, and A4/Letter geometry mismatches before Nature, Cell, CVPR, NeurIPS, or IEEE submission.
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 01 of Daily Industry Circuit Factory:
 
@@ -23,7 +23,7 @@ Catch Desk-Reject PDF Traps in 3 Seconds — Zero AI Human-Eye Tweaking.
 
 Drop your LaTeX manuscript PDF below (0 bytes leave your browser) to scan for Type 3 bitmap fonts, double-blind Author metadata leaks, and A4 vs. US Letter mismatches. Share once with a labmate to unlock the curated 4-venue starter kit, or upgrade to the full 18-venue source pack.
 
-把你的投稿 PDF 拖到下方（全程纯浏览器本地扫描，论文 0 字节上传绝不泄密），3 秒抓出隐形 Type 3 位图字体、双盲 Author 元数据露名、A4/Letter 错页等致命桌拒坑。转发 1 次给实验室同门即可免费领《4 门派防桌拒精选入门包》，也可一键升级完整 18 顶刊源码包或 24h 精排救急服务。
+把你的投稿 PDF 拖到下方（全程纯浏览器本地扫描，论文 0 字节上传绝不泄密），3 秒抓出隐形 Type 3 位图字体、双盲 Author 元数据露名、A4/Letter 错页等致命桌拒坑。转发 1 次给实验室同门即可免费领《4 门派投稿前格式预检精选入门包》，也可一键升级完整 18 顶刊源码包或 24h 精排救急服务。
 
 IEEE / ACM / Cell / NeurIPS / CVPR (US Letter)
 
@@ -41,7 +41,7 @@ Checks Type 3 Bitmap Fonts · Embedded Type 1 · Double-Blind Author Leak · Med
 
 Export Audit Score Card PNG
 
-导出防桌拒体检战报图 PNG
+导出投稿前格式预检体检战报图 PNG
 
 Copy Shareable Audit Summary
 
@@ -49,7 +49,7 @@ Copy Shareable Audit Summary
 
 ZERO-EYE DESK-REJECT READINESS
 
-零肉眼防桌拒体检总分
+零肉眼投稿前格式预检体检总分
 
 -- / 100
 
@@ -159,7 +159,7 @@ $0 (1 Share)
 
 1-page 4-venue (Nature/Cell/ACM/IEEE) desk-reject checklist
 
-Nature / Cell / ACM / IEEE 4 门派防桌拒 1 页速查卡
+Nature / Cell / ACM / IEEE 4 门派投稿前格式预检 1 页速查卡
 
 2 Crameri 8.0 colorblind-safe LaTeX palettes (batlow & lipari)
 
@@ -167,7 +167,7 @@ Nature / Cell / ACM / IEEE 4 门派防桌拒 1 页速查卡
 
 Local pdffonts / pdfinfo / chktex 3-line audit command snippet
 
-本地 3 行防桌拒命令行核验脚本（零上传、即拷即跑）
+本地 3 行投稿前格式预检命令行核验脚本（零上传、即拷即跑）
 
 Share on X to Unlock
 
@@ -183,13 +183,13 @@ UNLOCKED! Thank you for sharing with your lab.
 
 Download Starter Kit (.txt / .tex Bundle)
 
-立即下载《4 门派防桌拒精选入门包》
+立即下载《4 门派投稿前格式预检精选入门包》
 
 TIER 2 · COFFEE-PRICE COMPLETE KIT
 
 Full 18-Venue Kit + All 9 Palettes + 200 Pro Calls
 
-完整 18 顶刊防桌拒源码包 + 全 9 套色表（咖啡价买断）
+完整 18 顶刊投稿前格式预检源码包 + 全 9 套色表（咖啡价买断）
 
 $9 / ¥59
 

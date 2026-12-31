@@ -1,13 +1,13 @@
 # True Hourly Wage & Quit-Job Survival Runway Calculator (Anti-Hustle FIRE Tool) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/true-hourly-wage-calculator.html
 > Summary: Deduct unpaid overtime and commute hours to compute your true hourly wage, quit-job runway months, and financial freedom grade in 0.01ms locally.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 

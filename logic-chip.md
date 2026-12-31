@@ -1,13 +1,13 @@
 # 2.2 KB Zero-API Viral Logic Chip · OBS Stream Breaker & Embeddable Quiz Engine · PhysMat Lab
 > Canonical URL: https://physmatlab.com/logic-chip.html
-> Summary: 2.2 KB zero-import WASM32 logic chip running 100% locally at 0ms. Clone a live OBS stream circuit-breaker overlay, run a viral dual-board personality match, or embed a zero-LLM-bill quiz engine into your startup site.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+> Summary: 2.2 KB zero-import WebAssembly logic chip running 100% locally at 0ms. Clone a live OBS stream circuit-breaker overlay, run a viral dual-board personality match, or embed a zero-LLM-bill quiz engine into your startup site.
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 

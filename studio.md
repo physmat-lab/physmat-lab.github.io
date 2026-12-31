@@ -1,9 +1,9 @@
 # 3D Optical Studio — Zero-Upload 5-Channel PBR+SSS & True 4K Export · PhysMat Lab
 > Canonical URL: https://physmatlab.com/studio.html
-> Summary: Real-time WebGL2 + WASM32 4D Analytic SSS material studio. Zero-upload browser 5-channel PBR+SSS extraction with free 1K preview and true 4K Unreal ORM / Unity MaskMap / Blender 4.x export.
+> Summary: Real-time WebGL2 + WebAssembly 4D Analytic SSS material studio. Zero-upload browser 5-channel PBR+SSS extraction with free 1K preview and true 4K Unreal ORM / Unity MaskMap / Blender 4.x export.
 THREE.JS PBR STUDIO ·
 
-WASM32
+WebAssembly
 
 全 3D 实时物理光学实验室
 
@@ -33,9 +33,9 @@ Torus
 
 Calib Sphere
 
-WASM32 物理折射与透射参数
+WebAssembly 物理折射与透射参数
 
-WASM32 OPTICAL REFRACTION & SSS PARAMETERS
+WebAssembly OPTICAL REFRACTION & SSS PARAMETERS
 
 折射率 IOR
 

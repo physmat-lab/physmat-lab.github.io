@@ -245,7 +245,7 @@ Semiconductor teams cannot upload proprietary RTL or gate-level Verilog netlists
 
 (zero network syscalls, zero telemetry, zero external shared libraries) plus a
 
-4.3 KB zero-import WASM32 browser sandbox
+4.3 KB zero-import WebAssembly browser sandbox
 
 so engineers can inspect leakage trade-offs locally before requesting a Mutual NDA evaluation binary.
 
@@ -255,7 +255,7 @@ so engineers can inspect leakage trade-offs locally before requesting a Mutual N
 
 （零网络系统调用、零遥测、零外部依赖库）交付，同时提供
 
-4.3 KB 零导入浏览器 WASM32 沙盒
+4.3 KB 零导入浏览器 WebAssembly 沙盒
 
 ，方便后端工程师先在本地零上传测试，再按双向 NDA 申请离线评估版。
 

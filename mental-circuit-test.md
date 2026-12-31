@@ -1,13 +1,13 @@
 # Mental Circuit Test & Dual-Partner Compatibility Match (Zero-API SBTI Hardware Edition) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/mental-circuit-test.html
 > Summary: 30-second 4,096-state mental circuit diagnostic & viral K>1 dual-partner circuit match. Runs 100% locally in 0.01ms with shareable 9:16 PNG diagnostic posters and 3-second decision fuse.
-WASM32 DUAL-SHELL LOGIC CHIP · LOADING 2.2 KB KERNEL...
+LOCAL ZERO-UPLOAD ENGINE · LOADING 2.2 KB KERNEL...
 
-0ms Local Execution · $0 LLM API Bill · 0-Import WASM32:
+0ms Local Execution · $0 LLM API Bill · Self-Contained WebAssembly:
 
 Drop into OBS streams, viral quiz funnels, or startup sites in 3 seconds.
 
-0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WASM32：
+0ms 纯本地运算 · 0 大模型 API 账单 · 2.2 KB 零导入 WebAssembly：
 
 3 秒装进 OBS 直播间、病毒合盘页或创业网站，百万并发不宕机。
 

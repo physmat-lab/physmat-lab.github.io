@@ -4,7 +4,7 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>ExactSynth — Air-Gapped Post-Synthesis Silicon Leakage ECO &amp; AI-for-EDA Engine · PhysMat Lab</title>
-  <meta name="description" content="Third-party certified post-synthesis resynth &amp; Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area &amp; -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox."/>
+  <meta name="description" content="Third-party certified post-synthesis resynth &amp; Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area &amp; -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WebAssembly sandbox."/>
   <meta name="theme-color" content="#08090A"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
@@ -86,12 +86,12 @@
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
   <meta property="og:title" content="ExactSynth — Air-Gapped Post-Synthesis Silicon Leakage ECO &amp; AI-for-EDA Engine · PhysMat Lab"/>
-  <meta property="og:description" content="Third-party certified post-synthesis resynth &amp; Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area &amp; -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox."/>
+  <meta property="og:description" content="Third-party certified post-synthesis resynth &amp; Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area &amp; -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WebAssembly sandbox."/>
   <meta property="og:url" content="https://physmatlab.com/exactsynth.html"/>
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_exactsynth.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"SoftwareApplication","name":"ExactSynth Air-Gapped Post-Synthesis Leakage & Multi-Vt ECO Optimizer","applicationCategory":"DeveloperApplication","operatingSystem":"Linux x86_64, Windows x64, WebAssembly (0-Upload Browser)","url":"https://physmatlab.com/exactsynth.html","image":"https://physmatlab.com/assets/og/og_exactsynth.png","description":"Third-party certified post-synthesis resynth & Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area & -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"0","highPrice":"3500","offerCount":"4"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"SoftwareApplication","name":"ExactSynth Air-Gapped Post-Synthesis Leakage & Multi-Vt ECO Optimizer","applicationCategory":"DeveloperApplication","operatingSystem":"Linux x86_64, Windows x64, WebAssembly (0-Upload Browser)","url":"https://physmatlab.com/exactsynth.html","image":"https://physmatlab.com/assets/og/og_exactsynth.png","description":"Third-party certified post-synthesis resynth & Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area & -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WebAssembly sandbox.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"0","highPrice":"3500","offerCount":"4"}}]}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
 </head>
@@ -107,7 +107,7 @@
       <div class="lab-hero-inner esyn-hero">
         <div>
           <div class="kicker">
-            <span id="esyn-wasm-badge" class="esyn-badge-live">LOADING 4.3 KB ZERO-IMPORT WASM32…</span>
+            <span id="esyn-wasm-badge" class="esyn-badge-live">LOADING 4.3 KB ZERO-IMPORT WebAssembly…</span>
           </div>
           <h1 class="h2" style="margin-top:14px;font-size:var(--fs-h2);line-height:1.18">
             <span class="t-en">Cut Post-Route Area 21%.<br/>Halve 7nm Leakage.</span>
@@ -531,7 +531,7 @@
         <ul class="esyn-list">
           <li><span class="t-en">Unlimited offline <code>write_audit_html</code> on any private <code>.lib</code></span><span class="t-zh">不限规模、不限商业 <code>.lib</code> 免费跑一页 PPA 审计卡</span></li>
           <li><span class="t-en">Full ECO &amp; Verilog export up to 2,500 cells</span><span class="t-zh">≤2,500 门网表全功能免费导出 ECO / Verilog</span></li>
-          <li><span class="t-en">4.3 KB 0-import browser WASM + local MCP</span><span class="t-zh">4.3 KB 零导入浏览器 WASM + 本地 MCP 探针</span></li>
+          <li><span class="t-en">4.3 KB zero-dependency browser WASM + local MCP</span><span class="t-zh">4.3 KB 零导入浏览器 WASM + 本地 MCP 探针</span></li>
         </ul>
         <form id="esyn-lead-form" style="display:flex;flex-direction:column;gap:6px;margin-top:auto">
           <input id="esyn-lead-email" type="email" class="field mono" required placeholder="Work email for 369 KB offline CLI + benchmarks" style="padding:7px 9px;font-size:var(--fs-xs)" autocomplete="email">

@@ -1,13 +1,13 @@
 # PhysMat 全行业 0 上传硬件电路痛点工场 · 每日上新 1 个免费神器
 > Canonical URL: https://physmatlab.com/solvers/index.html
-> Summary: 覆盖教育论文、职场简历、法务脱敏、财税表格、自媒体字幕、理工LaTeX与工业级渲染/芯片的全行业0上传WASM32免费痛点工具矩阵，免费全检+商业满血一键升级。
+> Summary: 覆盖教育论文、职场简历、法务脱敏、财税表格、自媒体字幕、理工LaTeX与工业级渲染/芯片的全行业0上传WebAssembly免费痛点工具矩阵，免费全检+商业满血一键升级。
 PHYSMAT LAB · DAILY ALL-INDUSTRY DETERMINISTIC CIRCUIT FACTORY
 
 全行业 0 上传硬件电路痛点工场 · 每天上线 1 个刚需免费神器
 
 基于全球与中文评论区真实痛点雷达自动选品，全部由零导入
 
-WASM32 确定性电路核
+WebAssembly 确定性电路核
 
 在你的浏览器本地运行（
 
@@ -221,13 +221,13 @@ DAY 10 · 芯片设计与硬件优化
 
 LIVE · K=1.47x
 
-ExactSynth 离线芯片低功耗 ECO × 4.3 KB WASM32 验真器
+ExactSynth 离线芯片低功耗 ECO × 4.3 KB WebAssembly 验真器
 
 7nm/45nm 综合后漏电超标、EDA 授权昂贵？离线单文件 4.88 ms 降漏电 -55.02%，0 DRC 经 OpenSTA/Kepler-Formal 验证。
 
 免费版：
 
-免费浏览器 4.3 KB WASM32 实时交互验真 + 48h 脱敏网表盲测诊断
+免费浏览器 4.3 KB WebAssembly 实时交互验真 + 48h 脱敏网表盲测诊断
 
 商业版：
 

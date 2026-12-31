@@ -1,7 +1,7 @@
 # ExactSynth — Air-Gapped Post-Synthesis Silicon Leakage ECO & AI-for-EDA Engine · PhysMat Lab
 > Canonical URL: https://physmatlab.com/exactsynth.html
-> Summary: Third-party certified post-synthesis resynth & Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area & -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox.
-LOADING 4.3 KB ZERO-IMPORT WASM32…
+> Summary: Third-party certified post-synthesis resynth & Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area & -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WebAssembly sandbox.
+LOADING 4.3 KB ZERO-IMPORT WebAssembly…
 
 Cut Post-Route Area 21%.
 

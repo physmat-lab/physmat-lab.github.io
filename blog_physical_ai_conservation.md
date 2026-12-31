@@ -211,7 +211,7 @@ Local Automated Audit Tool
 
 Manual visual inspection
 
-2.1 KB MIT physdata-lint WASM32
+2.1 KB MIT physdata-lint WebAssembly
 
 4. Independently Verify the Dataset Locally in 30 Seconds
 
@@ -227,7 +227,7 @@ WebAssembly auditor on your own workstation:
 
 physdata-lint
 
-WASM32 工具在本地逐像素验真：
+WebAssembly 工具在本地逐像素验真：
 
 BASH · DOWNLOAD 50K SAMPLE & AUDIT LOCALLY
 

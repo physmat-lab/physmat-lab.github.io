@@ -1,7 +1,7 @@
 # 电商详情页 & 小红书/抖音带货极限违禁词 0 上传 3 秒排雷与安全替换器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/shop-ecommerce-adlaw-guard.html
 > Summary: 商品标题或笔记里写了“全网最低 / 国家级 / 第一 / 根治 / 100% 有效”被限流或职业打假人投诉罚款？3 秒本地排雷一键安全替换！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 12 · 电商与自媒体合规
 
@@ -51,7 +51,7 @@ FREE TIER: 2 / N
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -77,4 +77,4 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/shop-ecommerce-adlaw-guard.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/shop-ecommerce-adlaw-guard.html

@@ -1,7 +1,7 @@
 # HR 考勤/排班/花名册 CSV 重复工号、异常工时与错列 0 上传核查器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/hr-attendance-sheet-audit.html
 > Summary: 发工资前怕算错考勤、重复工号、错列导致薪资事故？纯浏览器本地 0 上传 3 秒核查全表异常并一键规范化对齐！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 15 · 人事行政与薪资核对
 
@@ -49,7 +49,7 @@ EMP-004,周杰,2026-12-04,9.5,￥300
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -75,4 +75,4 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/hr-attendance-sheet-audit.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/hr-attendance-sheet-audit.html

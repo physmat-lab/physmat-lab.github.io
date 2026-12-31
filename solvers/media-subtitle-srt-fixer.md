@@ -1,7 +1,7 @@
 # SRT 字幕时间轴重叠检测 × 双语标点与单行超长一键规范器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/media-subtitle-srt-fixer.html
 > Summary: 剪映/YouTube 导出字幕时间轴重叠、编号断层、一行太长遮挡画面？纯本地 0 上传 3 秒全检并自动校准！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 05 · 自媒体与跨境视频
 
@@ -55,7 +55,7 @@ FREE TIER: 2 / N
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -81,4 +81,4 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/media-subtitle-srt-fixer.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/media-subtitle-srt-fixer.html

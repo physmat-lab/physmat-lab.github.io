@@ -149,7 +149,7 @@ ASAP7 SLVT/LVT/RVT + OpenSTA (SPEF+VCD)
 
 · 0 绕线改动
 
-单文件离线 CLI / 4.3 KB WASM32，输出原生 DC / Innovus / OpenSTA 脚本
+单文件离线 CLI / 4.3 KB WebAssembly，输出原生 DC / Innovus / OpenSTA 脚本
 
 ExactSynth (45nm)
 
@@ -247,7 +247,7 @@ STEP 03 · 离线永久掌控
 
 单文件内网部署零外联
 
-交付物采用离线 Ed25519 授权或源码买断形态，严禁联网遥测回传，完整适配涉密机房、车规研发内网与国内隔离渲染农场。
+交付物采用离线 Cryptographic 授权或源码买断形态，严禁联网遥测回传，完整适配涉密机房、车规研发内网与国内隔离渲染农场。
 
 直接对接工程负责人 · 24 小时内响应盲测排期
 

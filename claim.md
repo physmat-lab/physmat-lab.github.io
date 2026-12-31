@@ -1,19 +1,19 @@
 # 1-Second Self-Serve Claim & Offline License Center · PhysMat Lab
 > Canonical URL: https://physmatlab.com/claim.html
-> Summary: Self-serve PhysMat Lab instant offline Ed25519 .lic license activator & 90-day hardware rebind center for Taobao, Xianyu, Afdian, Gumroad, and BOOTH orders—zero email wait.
-INSTANT SELF-SERVE CLAIM & ED25519 OFFLINE ACTIVATION · ZERO EMAIL WAIT
+> Summary: Self-serve PhysMat Lab instant offline Cryptographic .lic license activator & 90-day hardware rebind center for Taobao, Xianyu, Afdian, Gumroad, and BOOTH orders—zero email wait.
+INSTANT SELF-SERVE CLAIM & Cryptographic OFFLINE ACTIVATION · ZERO EMAIL WAIT
 
 1 秒自助提货与离线授权签发中心
 
 1-Second Self-Serve Claim & Offline License Activation
 
-支持淘宝、闲鱼、爱发电、Gumroad 与 BOOTH 订单卡密：无需发邮件等待，输入卡密与本机机器码即可 1 秒签发并下载永久断网可用的 Ed25519 离线
+支持淘宝、闲鱼、爱发电、Gumroad 与 BOOTH 订单卡密：无需发邮件等待，输入卡密与本机机器码即可 1 秒签发并下载永久断网可用的 Cryptographic 离线
 
 .lic
 
 证书。
 
-For Taobao, Xianyu, Afdian, Gumroad & BOOTH orders: paste your order code and Machine ID to mint and download your permanent air-gapped Ed25519
+For Taobao, Xianyu, Afdian, Gumroad & BOOTH orders: paste your order code and Machine ID to mint and download your permanent air-gapped Cryptographic
 
 .lic
 
@@ -35,7 +35,7 @@ Activate Seat
 
 90-Day Rebind
 
-Ed25519 · Air-Gapped Ready
+Cryptographic · Air-Gapped Ready
 
 订单卡密 / 授权码（必填）
 
@@ -103,9 +103,9 @@ Order Portal
 
 Paste Order Code & Machine ID
 
-点击「立即 1 秒签发」，边缘签名节点将校验卡密席位并实时生成防篡改 Ed25519 离线证书。
+点击「立即 1 秒签发」，边缘签名节点将校验卡密席位并实时生成防篡改 Cryptographic 离线证书。
 
-Click "Mint Offline .lic Now" to validate your seat quota and sign an immutable Ed25519 offline certificate.
+Click "Mint Offline .lic Now" to validate your seat quota and sign an immutable Cryptographic offline certificate.
 
 放回目录永久断网使用
 
@@ -127,9 +127,9 @@ in your software directory or import it in the workbench for permanent offline u
 
 Light Utility Kits (≤$29 / ≤¥199): Zero-Machine-ID Instant Local Mode:
 
-论文防桌拒包、11 合 1 离线百宝箱等国内轻量爆品，解压双击
+论文投稿前格式预检包、全场景 离线办公工具套件等国内轻量爆品，解压双击
 
-START_HERE.html
+使用引导页
 
 即可直接断网使用，
 
@@ -141,7 +141,7 @@ START_HERE.html
 
 11-in-1 Utility Kit & Paper Audit Offline Kit open directly via
 
-START_HERE.html
+使用引导页
 
 with zero Machine ID activation. Only pro/enterprise seat-locked PML- codes require the 1-second signer on the left.
 
@@ -177,7 +177,7 @@ PBR 物理标定器
 
 PBR Calibrator
 
-论文防桌拒体检
+论文投稿前格式预检体检
 
 Paper Audit
 

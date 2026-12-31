@@ -149,7 +149,7 @@ Dual baseline kills flaky & always-fail; 0% mutant kill rejects no-op commands
 
 Production payment hardening (
 
-sovereign_portal_hardening.mjs
+air-gapped_portal_hardening.mjs
 
 + SQLite)
 

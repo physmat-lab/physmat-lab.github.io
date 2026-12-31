@@ -1,7 +1,7 @@
 # Zero-Upload Engineering Workbench (Security · Quant · ACES · Physics) | PhysMat Lab
 > Canonical URL: https://physmatlab.com/workbench.html
 > Summary: 4 deterministic zero-upload WebAssembly engineering tools with instant Creem checkout and Pro batch export: Solidity/Code Security Guard, Black-Scholes Greeks & IV Solver, ACES/APCA Color Calibrator, and Physical Sensor Conservation Linter.
-ZERO-UPLOAD WASM32 WORKBENCH
+ZERO-UPLOAD WebAssembly WORKBENCH
 
 4 KERNELS READY
 

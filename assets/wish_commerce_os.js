@@ -240,13 +240,13 @@
     if (!s.badgeZh || s.badgeZh === "PRO") s.badgeZh = st >= 10 ? "团队离线买断" : "纯离线永久买断";
     if (!s.badgeEn || s.badgeEn === "PRO") s.badgeEn = st >= 10 ? "TEAM PERPETUAL" : "AIR-GAPPED";
     if (!Array.isArray(s.deliverablesZh) || !s.deliverablesZh.length) {
-      s.deliverablesZh = ["纯本地断网运行 · 0 字节上传免年费", "claim.html 1 秒签发 Ed25519 离线 .lic", stZh + " + 每 90 天自助换机", "14 天退款保障（国内单机限 CN_LOCAL）"];
+      s.deliverablesZh = ["纯本地断网运行 · 0 字节上传免年费", "自助授权页 1 秒签发离线数字签名 .lic", stZh + " + 每 90 天自助换机", "14 天退款保障（国内单机限 CN_LOCAL）"];
     }
     if (!Array.isArray(s.deliverablesEn) || !s.deliverablesEn.length) {
-      s.deliverablesEn = ["100% air-gapped local execution · 0 bytes uploaded", "1s Ed25519 .lic via physmatlab.com/claim.html", stEn + " + 90-day self-serve rebind", "Creem MoR invoice + 14-day refund"];
+      s.deliverablesEn = ["100% air-gapped local execution · 0 bytes uploaded", "1s signed offline .lic via physmatlab.com/claim", stEn + " + 90-day self-serve rebind", "Creem MoR invoice + 14-day refund"];
     }
-    if (!s.descZh) s.descZh = String(s.titleZh || s.titleEn || "") + " · 纯离线买断，claim.html 1 秒签发。";
-    if (!s.descEn) s.descEn = String(s.titleEn || s.titleZh || "") + " · Air-gapped perpetual license via claim.html.";
+    if (!s.descZh) s.descZh = String(s.titleZh || s.titleEn || "") + " · 纯离线买断，自助授权页 1 秒签发。";
+    if (!s.descEn) s.descEn = String(s.titleEn || s.titleZh || "") + " · Air-gapped perpetual license via physmatlab.com/claim.";
     return s;
   }
 
@@ -277,11 +277,11 @@
 
   var FALLBACK_TOOLS = [
     ["resolve_wish_intent", "Classify text/file into domain, verifier & DAG."],
-    ["submit_wish", "Post verifiable wish with Ed25519 .aid identity."],
+    ["submit_wish", "Post verifiable wish with signed .aid identity."],
     ["list_wishes", "List open & crowdfunded wishes."],
     ["pledge_wish", "Crowd-back (+1) an open wish with .aid."],
     ["fulfill_wish", "Link verified PASS proof receipt to fulfill wish."],
-    ["discover_verified_pipelines", "Discover 8 domains, seeds & Ed25519 nodes."],
+    ["discover_verified_pipelines", "Discover 8 domains, seeds & cryptographically verified nodes."],
     ["run_verified_pipeline", "Execute DAG through verifier & emit SHA-256."],
     ["inspect_proof_ledger", "Inspect SHA-256 proof chain & Merkle root."],
     ["compress_traceback", "Strip noisy frames (~90% token savings)."],
@@ -1150,7 +1150,7 @@
     if (hay.indexOf("llm") >= 0 || hay.indexOf("sink") >= 0 || hay.indexOf("attention") >= 0 || hay.indexOf("大模型") >= 0 || hay.indexOf("白盒") >= 0) {
       return { domain_id: "llm-eval", verifier_id: "llm-faithfulness-v1", sku: "playbook_usd", title: text || "大模型注意力汇点与忠实度白盒体检", summary: "定位注意力汇点、水螅备份头与幻觉来源，输出确定性引用追踪证。" };
     }
-    return { domain_id: "sci-sim", verifier_id: "energy-drift-v1", sku: "opt_sprint_usd", title: text || "确定性物理与通用黑盒验证管线", summary: "辛守恒漂移 < 1e-6，Ed25519 零上传本地计算 + 边缘可复验防篡改回执。" };
+    return { domain_id: "sci-sim", verifier_id: "energy-drift-v1", sku: "opt_sprint_usd", title: text || "确定性物理与通用黑盒验证管线", summary: "辛守恒漂移 < 1e-6，纯离线数字签名本地计算 + 边缘可复验防篡改回执。" };
   }
 
   function compressTracebackLocal(raw) {

@@ -95,7 +95,7 @@ Hosted Streamable HTTP MCP (
 
 https://api.physmatlab.com/mcp
 
-, live on Glama at 100% uptime & Official MCP Registry) + dual-rail Cloudflare WASM32 Edge API (
+, live on Glama at 100% uptime & Official MCP Registry) + dual-rail Cloudflare WebAssembly Edge API (
 
 fast-intel-edge.physmatlab.workers.dev
 
@@ -119,7 +119,7 @@ x402 v1
 
 https://api.physmatlab.com/mcp
 
-，Glama 100% 在线率实测）+ 双轨 WASM32 边缘 API + 7 款 MIT PyPI 工具包（
+，Glama 100% 在线率实测）+ 双轨 WebAssembly 边缘 API + 7 款 MIT PyPI 工具包（
 
 v0.1.2
 
@@ -157,7 +157,7 @@ x402 Agent Micro-Calls
 
 $0.05–$0.25 / call
 
-5 QED verifiable feeds + 4 WASM32 Edge Intel APIs + Pro MCP batch calls
+5 QED verifiable feeds + 4 WebAssembly Edge Intel APIs + Pro MCP batch calls
 
 HTTP 402 PayAI Base USDC (0s)
 

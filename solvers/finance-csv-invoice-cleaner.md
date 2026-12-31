@@ -1,7 +1,7 @@
 # 发票与账单 CSV/表格 0 丢行本地去重、金额规范与错列体检器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/finance-csv-invoice-cleaner.html
 > Summary: 月底对账 CSV 乱码、重复订单、全角金额符号混用、列数错位？浏览器本地 0 上传 3 秒体检并自动清洗对齐！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 04 · 财税与跨境电商
 
@@ -51,7 +51,7 @@ ORD-1005,2026-12-05,David K, $199.00 , refunded
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -77,4 +77,4 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/finance-csv-invoice-cleaner.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/finance-csv-invoice-cleaner.html

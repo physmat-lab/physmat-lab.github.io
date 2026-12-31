@@ -1,7 +1,7 @@
 # 合同与文档 0 上传本地隐私/手机号/身份证/密钥一键脱敏器 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/legal-contract-pii-redactor.html
 > Summary: 把合同或报表丢给 AI 审阅前最怕泄露客户手机号、身份证、银行卡和 API 密钥？纯浏览器离线 0 上传 3 秒全部揪出脱敏！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 03 · 法务与隐私合规
 
@@ -51,7 +51,7 @@ FREE TIER: 2 / N
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -77,4 +77,4 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/legal-contract-pii-redactor.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/legal-contract-pii-redactor.html

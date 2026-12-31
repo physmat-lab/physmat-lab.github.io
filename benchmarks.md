@@ -141,7 +141,7 @@ Zero-Browser Kernel
 
 KB
 
-WASM32 · 128 MB RAM
+WebAssembly · 128 MB RAM
 
 01 / SILICON CAPTURE & 7NM ECO
 
@@ -233,7 +233,7 @@ Equal-RMSE Path Tracing Speedup
 
 100.0 / 6.29M px
 
-1 KB WASM32 vs Headless Chrome
+1 KB WebAssembly vs Headless Chrome
 
 128 MB · < 6 ms
 

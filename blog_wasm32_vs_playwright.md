@@ -1,13 +1,13 @@
-# Replacing 500 MB Playwright Containers with 2–7 KB Zero-Import WASM32 Kernels · PhysMat Lab
+# Replacing 500 MB Playwright Containers with 2–7 KB Zero-Import WebAssembly Kernels · PhysMat Lab
 > Canonical URL: https://physmatlab.com/blog_wasm32_vs_playwright.html
-> Summary: How linear O(N) zero-regex 2-7 KB WebAssembly kernels power 6 Apify Actors at a 128 MB RAM floor (<6 ms parse) and 17 zero-login Streamable HTTP MCP tools with ~90% traceback token compression.
+> Summary: How linear O(N) deterministic parser 2-7 KB WebAssembly kernels power 6 Apify Actors at a 128 MB RAM floor (<6 ms parse) and 17 zero-login Streamable HTTP MCP tools with ~90% traceback token compression.
 Engineering Journal
 
 返回工程专栏
 
-WASM32 & 17-Tool MCP
+WebAssembly & 17-Tool MCP
 
-WASM32 边缘核与 17 路 MCP
+WebAssembly 边缘核与 17 路 MCP
 
 2026-12-28
 
@@ -25,9 +25,9 @@ How stripped zero-import WebAssembly byte scanners power 6 Apify Actors at a 128
 
 2–7.4 KB
 
-Zero-Import WASM32
+Zero-Import WebAssembly
 
-零导入 WASM32 体积
+零导入 WebAssembly 体积
 
 128 MB
 
@@ -37,7 +37,7 @@ Container RAM Floor
 
 < 6 ms
 
-O(N) Zero-Regex Parse
+O(N) Deterministic Parser Parse
 
 线性零正则解析耗时
 
@@ -47,9 +47,9 @@ Zero-Login HTTP MCP
 
 零登录远程 MCP 工具
 
-Editorial modular compute cover. Stripped 2–7.4 KB WASM32 binaries run identically inside Cloudflare Workers, 128 MB Apify containers, and local browsers with zero external imports.
+Editorial modular compute cover. Stripped 2–7.4 KB WebAssembly binaries run identically inside Cloudflare Workers, 128 MB Apify containers, and local browsers with zero external imports.
 
-专栏模块化算子封面。剥离后的 2–7.4 KB 零导入 WASM32 二进制核，可在 Cloudflare Workers、128 MB Apify 容器与用户本地浏览器中原位同构运行。
+专栏模块化算子封面。剥离后的 2–7.4 KB 零导入 WebAssembly 二进制核，可在 Cloudflare Workers、128 MB Apify 容器与用户本地浏览器中原位同构运行。
 
 Contents
 
@@ -59,7 +59,7 @@ Contents
 
 1. 无头浏览器的隐形基础设施税
 
-2. Playwright vs WASM32 Data
+2. Playwright vs WebAssembly Data
 
 2. 内存与延迟实测对比
 
@@ -83,7 +83,7 @@ When AI agent workflows need to extract contacts, verify technical SEO/GEO readi
 
 当 AI 代理工作流需要抽取联系人信息、体检技术 SEO/GEO、检查 PDF/UA-1 无障碍结构树或抓取 SEC EDGAR 财报时，行业惯性是拉起无头 Playwright 或 Puppeteer。每个 Chromium 容器自带 300–500 MB 镜像、单实例吃掉 1–2 GB 内存、冷启动耗时 1.5–4 秒，而且面对畸形 HTML 时若叠加回溯正则，还极易触发 ReDoS 尾延迟尖峰。
 
-By compiling single-pass, zero-regex finite-state byte scanners into stripped
+By compiling single-pass, deterministic parser finite-state byte scanners into stripped
 
 2–7.4 KB WebAssembly kernels
 
@@ -129,9 +129,9 @@ Headless Playwright / Chromium
 
 无头 Playwright / Chromium
 
-PhysMat Zero-Import WASM32
+PhysMat Zero-Import WebAssembly
 
-PhysMat 零导入 WASM32 核
+PhysMat 零导入 WebAssembly 核
 
 Runtime Binary Overhead
 
@@ -177,9 +177,9 @@ Cloudflare Worker + Browser + Node
 
 3. 线上生产矩阵：6 个零浏览器 Actors 与 17 路 MCP
 
-The same stripped WASM32 core powers two developer surfaces with zero account friction:
+The same stripped WebAssembly core powers two developer surfaces with zero account friction:
 
-同一套零导入 WASM32 底座直接驱动两条零门槛开发者入口：
+同一套零导入 WebAssembly 底座直接驱动两条零门槛开发者入口：
 
 6 Live Apify Actors (128 MB RAM):
 
@@ -245,13 +245,13 @@ Copy
 
 5. 诚实边界：哪些场景依然必须用无头浏览器？
 
-Zero-browser HTTP + WASM32 extraction is unbeatable for server-rendered HTML, public JSON/XBRL APIs, binary PDFs, static AST verification, and numeric solvers. However, if a target web app renders 100% of its payload strictly inside client-side JS canvas/WebGL after interactive login flows, a full browser runtime remains necessary. Use the lightest tool that deterministically solves the task.
+Zero-browser HTTP + WebAssembly extraction is unbeatable for server-rendered HTML, public JSON/XBRL APIs, binary PDFs, static AST verification, and numeric solvers. However, if a target web app renders 100% of its payload strictly inside client-side JS canvas/WebGL after interactive login flows, a full browser runtime remains necessary. Use the lightest tool that deterministically solves the task.
 
-对于服务端直出 HTML、公开 JSON/XBRL 接口、二进制 PDF 结构解析、静态代码护栏与数值计算，零浏览器 HTTP + WASM32 拥有压倒性的成本与延迟优势；但如果目标页面完全依赖客户端 JS 交互登录后才动态吐出内容，仍需使用真实浏览器。核心原则是绝不用 500 MB 重型浏览器去干 3 KB 字节扫描就能搞定的活。
+对于服务端直出 HTML、公开 JSON/XBRL 接口、二进制 PDF 结构解析、静态代码护栏与数值计算，零浏览器 HTTP + WebAssembly 拥有压倒性的成本与延迟优势；但如果目标页面完全依赖客户端 JS 交互登录后才动态吐出内容，仍需使用真实浏览器。核心原则是绝不用 500 MB 重型浏览器去干 3 KB 字节扫描就能搞定的活。
 
-Test All 17 MCP Tools or Run Our Open-Core WASM32 Labs
+Test All 17 MCP Tools or Run Our Open-Core WebAssembly Labs
 
-立即实跑 17 路远程 MCP，或体验本地开源 WASM32 实验室
+立即实跑 17 路远程 MCP，或体验本地开源 WebAssembly 实验室
 
 Single-call diagnostics are permanently free with zero login. Need batch compression (20 logs/call) or 25-file CI auditing? Unlock a one-time $9 Starter (200 calls, no subscription), $39/mo Pro, or autonomous $0.05 Base USDC x402 micro-calls.
 

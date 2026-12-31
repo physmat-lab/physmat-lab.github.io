@@ -1,6 +1,6 @@
 # EdgePass · 告别全网重复注册、垃圾邮件与碎片绑卡
 > Canonical URL: https://physmatlab.com/pass.html
-> Summary: 零注册、零云端明文、跨设备可恢复：一把本地 Ed25519 密钥，2 秒隐身填表并自动回填验证码、揪出倒卖邮箱的网站，同时免注册按次直调全网 AI 工具并拦截提示词注入。
+> Summary: 零注册、零云端明文、跨设备可恢复：一把本地 Cryptographic 密钥，2 秒隐身填表并自动回填验证码、揪出倒卖邮箱的网站，同时免注册按次直调全网 AI 工具并拦截提示词注入。
 EdgePass
 
 隐身免填表
@@ -211,7 +211,7 @@ Manifest V3 · 零第三方依赖
 
 [![EdgePass](https://api.physmatlab.com/v1/track-cd/badge.svg)](https://physmatlab.com/pass.html?ref=badge)
 
-透明边缘引擎运行态（4.9 KB Zero-Import WASM32 · 实时自适应定价与流量调度指标）
+透明边缘引擎运行态（4.9 KB Zero-Import WebAssembly · 实时自适应定价与流量调度指标）
 
 点击展开实时透明指标 ▾
 
@@ -255,11 +255,11 @@ RFC 8410
 
 跨设备零托管恢复
 
-Ed25519
+Cryptographic
 
 私钥永不出浏览器
 
-WASM32
+WebAssembly
 
 26.4ns 意图防火墙
 

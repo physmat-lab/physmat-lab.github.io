@@ -1,7 +1,7 @@
 # 简历 ATS 机筛排雷器 × 隐形乱码与量化指标一键重写 · PhysMat Lab 零上传电路工场
 > Canonical URL: https://physmatlab.com/solvers/work-resume-ats-xray.html
 > Summary: 投了 100 份简历全石沉大海？先 0 上传 3 秒测测是不是日期格式混乱、缺量化成果、中英混排黏连被 ATS 机筛直接淘汰！
-WASM32 SILICON KERNEL · LOADING...
+WebAssembly SILICON KERNEL · LOADING...
 
 Day 02 · 职场与求职
 
@@ -53,7 +53,7 @@ FREE TIER: 2 / N
 
 激活商业满血版
 
-等待本地 WASM32 电路扫描...
+等待本地 WebAssembly 电路扫描...
 
 ¥59 / $9 解锁商业满血版
 
@@ -79,4 +79,4 @@ PHYSMAT LAB · 旗舰商业引擎
 
 查看全线旗舰商业定价 →
 
-Powered by PhysMat Lab Zero-Upload WASM32 Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/work-resume-ats-xray.html
+Powered by PhysMat Lab Zero-Upload WebAssembly Deterministic Circuits · Shareable URL: https://physmatlab.com/solvers/work-resume-ats-xray.html

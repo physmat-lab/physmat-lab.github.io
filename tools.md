@@ -1,11 +1,11 @@
-# Open-Core WASM32 Labs & Global Orthogonal Demand Radar — PhysMat Lab
+# Open-Core WebAssembly Labs & Global Orthogonal Demand Radar — PhysMat Lab
 > Canonical URL: https://physmatlab.com/tools.html
 > Summary: Zero-upload, zero-import WebAssembly open-core kernels (MIT) powered by PhysMat Lab: ExactQuant (Black-Scholes Greeks + 106-bit DD variance), PixelACES (ACES RRT+ODT + OKLab + WCAG 3.0 APCA + GGX), PhysData-Lint (Physical AI conservation auditor) & live Global Orthogonal Demand Radar.
-ZERO-IMPORT WASM32 OPEN-CORE (MIT) · DUAL-OCEAN PRODUCT FACTORY · ZERO UPLOAD
+ZERO-IMPORT WebAssembly OPEN-CORE (MIT) · DUAL-OCEAN PRODUCT FACTORY · ZERO UPLOAD
 
-Tiny Zero-Import WASM32 Kernels. Free MIT Core, Pro Edge & Native GPU Scale.
+Tiny Zero-Import WebAssembly Kernels. Free MIT Core, Pro Edge & Native GPU Scale.
 
-2–7 KB 零依赖 WASM32 开源核：红海 10× 破壁 × 蓝海零对手抢跑。
+2–7 KB 零依赖 WebAssembly 开源核：红海 10× 破壁 × 蓝海零对手抢跑。
 
 Every tool below runs 100% locally inside your browser using stripped zero-import WebAssembly (
 
@@ -49,9 +49,9 @@ Live Demand Radar (12 Domains)
 
 0 Imports
 
-Pure Standalone WASM32
+Pure Standalone WebAssembly
 
-纯独立零导入 WASM32
+纯独立零导入 WebAssembly
 
 1.0–7.4 KB
 
@@ -73,9 +73,9 @@ Live Local Browser Engine
 
 12/12 VERIFIED KERNELS · 5 LEGACY-CODE BATTLEFIELDS · 0 IMPORTS
 
-Live 12-Kernel Zero-Import WASM32 Proof Matrix
+Live 12-Kernel Zero-Import WebAssembly Proof Matrix
 
-12 核零导入 WASM32 浏览器实机验证矩阵（覆盖 5 大零湿实验战场）
+12 核零导入 WebAssembly 浏览器实机验证矩阵（覆盖 5 大零湿实验战场）
 
 Auto-synced from
 
@@ -97,7 +97,7 @@ imports === 0
 
 ，当场实跑芯片 RTL、云数仓 SQL、Web3 合约、GPU 融合与零湿实验生信算力 5 大机器裁判战场。
 
-Instantiating 12 WASM32 kernels…
+Instantiating 12 WebAssembly kernels…
 
 Algorithmic Quote
 
@@ -199,11 +199,11 @@ Loading web3_exact_amm_wasm.wasm + web3_gas_audit_engine.js…
 
 RED OCEAN CRUSHER · 7.2 KB · 0 IMPORTS
 
-01 · ExactQuant WASM32 — Analytic Greeks, Implied Vol & 106-bit DD Variance
+01 · ExactQuant WebAssembly — Analytic Greeks, Implied Vol & 106-bit DD Variance
 
-01 · ExactQuant WASM32 — 解析期权 Greeks、隐含波动率与 106-bit 双双精度方差
+01 · ExactQuant WebAssembly — 解析期权 Greeks、隐含波动率与 106-bit 双双精度方差
 
-Replaces bloated JS finance libs with 7.2 KB zero-import WASM32: exact Greeks, <1 μs Newton-Raphson Implied Volatility, 8-pt Gauss-Legendre quadrature & Dekker/Knuth 106-bit Double-Double variance immune to FP64 catastrophic cancellation.
+Replaces bloated JS finance libs with 7.2 KB zero-import WebAssembly: exact Greeks, <1 μs Newton-Raphson Implied Volatility, 8-pt Gauss-Legendre quadrature & Dekker/Knuth 106-bit Double-Double variance immune to FP64 catastrophic cancellation.
 
 7.2 KB 零依赖核正面替代臃肿金融库：解析期权 Greeks、微秒级隐含波动率反演、8 点高斯积分，以及彻底消灭 FP64 灾难消去的 106-bit 双双精度方差。
 
@@ -267,9 +267,9 @@ Reactive to Spot / Strike / Vol / Tau inputs
 
 RED OCEAN CRUSHER · 7.4 KB · 0 IMPORTS
 
-02 · PixelACES WASM32 — ACES Filmic RRT+ODT, OKLab, WCAG 3.0 APCA & 0 KB GGX
+02 · PixelACES WebAssembly — ACES Filmic RRT+ODT, OKLab, WCAG 3.0 APCA & 0 KB GGX
 
-02 · PixelACES WASM32 — 电影 ACES 色调、OKLab、APCA 对比度与 0 KB GGX 光学
+02 · PixelACES WebAssembly — 电影 ACES 色调、OKLab、APCA 对比度与 0 KB GGX 光学
 
 Unifies Stephen Hill fitted ACES tonemapping, Björn Ottosson OKLab perceptual coordinates, WCAG 3.0 APCA polarity contrast Lc, Dielectric Fresnel & 99.65% white-furnace GGX loss in 7.4 KB.
 
