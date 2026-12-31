@@ -1,6 +1,6 @@
 {
   "schema": "WISHOS_CARTRIDGE_MANIFEST_V2",
-  "compiled_at_utc": "2026-12-31T07:52:21.882Z",
+  "compiled_at_utc": "2026-12-31T08:22:44.366Z",
   "primitives_count": 9,
   "orthogonal_recipes_count": 6,
   "total_videos": 5,
@@ -22,34 +22,34 @@
     "afdian_plan_urls": {
       "render_pack_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=render_pack",
       "render_sub_monthly_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=render_sub_monthly",
-      "indie_license_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=indie_license",
+      "indie_license_usd": "https://ifdian.net/item/ad5dfb9c04f011f298a252540083324c",
       "studio_team_license_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=studio_team_license",
       "slot_deposit_199_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=slot_deposit_199",
-      "ratchet_starter_9_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=ratchet_starter_9",
+      "ratchet_starter_9_usd": "https://ifdian.net/item/ac285e5c04f011f2b858525400c8052f",
       "ratchet_pro_monthly_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=ratchet_pro_monthly",
-      "playbook_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=playbook_usd",
+      "playbook_usd": "https://ifdian.net/item/f045903a04f211f2b55952540083324c",
       "opt_sprint_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=opt_sprint",
       "gpu_audit_5d_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=gpu_audit_5d",
-      "exactsynth_indie_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=indie_license",
+      "exactsynth_indie_usd": "https://ifdian.net/item/ad5dfb9c04f011f298a252540083324c",
       "exactsynth_eco_sprint_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=opt_sprint",
       "exactsynth_aieda_site_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=gpu_audit_5d",
-      "dh_dctl_optics_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_dctl_optics",
+      "dh_dctl_optics_usd": "https://ifdian.net/item/609010f204f011f2acdf52540083324c",
       "dh_dctl_studio_pro_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_dctl_studio_pro",
-      "dh_astro_psf_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_astro_psf",
+      "dh_astro_psf_usd": "https://ifdian.net/item/f47853be04f111f2aa6d525400c8052f",
       "dh_optical_suite_pro_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_optical_suite_pro",
       "dh_optical_suite_studio_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_optical_suite_studio",
-      "dh_pdf_redact_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_pdf_redact",
-      "dh_pdf_prepress_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_pdf_prepress",
-      "dh_eu_einvoice_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_einvoice",
+      "dh_pdf_redact_usd": "https://ifdian.net/item/643102e804f011f29492525400c8052f",
+      "dh_pdf_prepress_usd": "https://ifdian.net/item/62adf70a04f011f293a7525400c8052f",
+      "dh_eu_einvoice_usd": "https://ifdian.net/item/f4c8a33c04f111f297f0525400c8052f",
       "dh_eu_einvoice_erp_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_einvoice_erp",
-      "dh_cn_cad_nest_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_cn_cad_nest",
+      "dh_cn_cad_nest_usd": "https://ifdian.net/item/14705ee804f011f2be95525400c8052f",
       "dh_cad_nest_pro_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_cad_nest_pro",
       "dh_cad_nest_site_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_cad_nest_site",
-      "dh_eu_cra_sbom_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_cra_sbom",
+      "dh_eu_cra_sbom_usd": "https://ifdian.net/item/af77d9b604f011f298c852540083324c",
       "dh_eu_cra_team_ci_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_cra_team_ci",
       "dh_eu_cra_site_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_cra_site",
-      "dh_prop_risk_guard_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_prop_risk_guard",
-      "dh_can_excel_audit_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_can_excel_audit",
+      "dh_prop_risk_guard_usd": "https://ifdian.net/item/8010c5c804f211f2b47f52540083324c",
+      "dh_can_excel_audit_usd": "https://ifdian.net/item/805c44e404f211f29733525400c8052f",
       "dh_sovereign_all_access_team_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_sovereign_all_access_team",
       "dh_sovereign_all_access_site_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_sovereign_all_access_site"
     },
@@ -239,7 +239,7 @@
           "Official tax invoice included"
         ],
         "creemUrl": "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v",
-        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=indie_license"
+        "afdianUrl": "https://ifdian.net/item/ad5dfb9c04f011f298a252540083324c"
       },
       {
         "id": "studio_team_license_usd",
@@ -293,7 +293,7 @@
           "14-day no-questions refund"
         ],
         "creemUrl": "https://www.creem.io/product/prod_4GXBFfJ33qAP6Dsi6jTsuZ",
-        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=ratchet_starter_9"
+        "afdianUrl": "https://ifdian.net/item/ac285e5c04f011f2b858525400c8052f"
       },
       {
         "id": "ratchet_pro_monthly_usd",
@@ -357,7 +357,7 @@
           "Instant ZIP delivery after checkout"
         ],
         "creemUrl": "https://www.creem.io/product/prod_45JWOjiT2mEezRHFtbxUi6",
-        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=playbook_usd"
+        "afdianUrl": "https://ifdian.net/item/f045903a04f211f2b55952540083324c"
       },
       {
         "id": "slot_deposit_199_usd",
@@ -465,7 +465,7 @@
         "deliverablesZh": [],
         "deliverablesEn": [],
         "creemUrl": "https://www.creem.io/product/prod_2ourTBib1yTLyWAcxkjodD",
-        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_dctl_optics"
+        "afdianUrl": "https://ifdian.net/item/609010f204f011f2acdf52540083324c"
       },
       {
         "id": "dh_dctl_studio_pro_usd",
@@ -509,7 +509,7 @@
         "deliverablesZh": [],
         "deliverablesEn": [],
         "creemUrl": "https://www.creem.io/product/prod_6103Xf6W5yMd2Gr6ngKhcR",
-        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_astro_psf"
+        "afdianUrl": "https://ifdian.net/item/f47853be04f111f2aa6d525400c8052f"
       },
       {
         "id": "dh_optical_suite_pro_usd",
@@ -575,7 +575,7 @@
         "deliverablesZh": [],
         "deliverablesEn": [],
         "creemUrl": "https://www.creem.io/product/prod_5X3cIhYgdpsLjj0JaTP8mH",
-        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_pdf_redact"
+        "afdianUrl": "https://ifdian.net/item/643102e804f011f29492525400c8052f"
       },
       {
         "id": "dh_pdf_prepress_usd",
@@ -597,7 +597,7 @@
         "deliverablesZh": [],
         "deliverablesEn": [],
         "creemUrl": "https://www.creem.io/product/prod_xQDkRxx9C1zE9faOlcrSq",
-        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_pdf_prepress"
+        "afdianUrl": "https://ifdian.net/item/62adf70a04f011f293a7525400c8052f"
       },
       {
         "id": "dh_eu_einvoice_usd",
@@ -619,7 +619,7 @@
         "deliverablesZh": [],
         "deliverablesEn": [],
         "creemUrl": "https://www.creem.io/product/prod_3z3DhX7VXvpoeSSuJ87bBk",
-        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_einvoice"
+        "afdianUrl": "https://ifdian.net/item/f4c8a33c04f111f297f0525400c8052f"
       },
       {
         "id": "dh_eu_einvoice_erp_usd",
@@ -663,7 +663,7 @@
         "deliverablesZh": [],
         "deliverablesEn": [],
         "creemUrl": "https://www.creem.io/product/prod_78w241QcvF0edL9uuu7G4O",
-        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_cn_cad_nest"
+        "afdianUrl": "https://ifdian.net/item/14705ee804f011f2be95525400c8052f"
       },
       {
         "id": "dh_cad_nest_pro_usd",
@@ -729,7 +729,7 @@
         "deliverablesZh": [],
         "deliverablesEn": [],
         "creemUrl": "https://www.creem.io/product/prod_4zyjNT2o9I29IT7ybe6RhD",
-        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_cra_sbom"
+        "afdianUrl": "https://ifdian.net/item/af77d9b604f011f298c852540083324c"
       },
       {
         "id": "dh_eu_cra_team_ci_usd",
@@ -795,7 +795,7 @@
         "deliverablesZh": [],
         "deliverablesEn": [],
         "creemUrl": "https://www.creem.io/product/prod_4sXowDNBIISKokSsai1hZ8",
-        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_prop_risk_guard"
+        "afdianUrl": "https://ifdian.net/item/8010c5c804f211f2b47f52540083324c"
       },
       {
         "id": "dh_can_excel_audit_usd",
@@ -817,7 +817,7 @@
         "deliverablesZh": [],
         "deliverablesEn": [],
         "creemUrl": "https://www.creem.io/product/prod_7EUlII0YyM7AHLyKW7LcnP",
-        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_can_excel_audit"
+        "afdianUrl": "https://ifdian.net/item/805c44e404f211f29733525400c8052f"
       },
       {
         "id": "dh_sovereign_all_access_team_usd",
