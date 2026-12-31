@@ -1,6 +1,6 @@
-# VeriSeal Proof-of-Kill · Bitcoin-Anchored Mutation Witness & Offline OTS Verifier
+# VeriSeal Proof-of-Kill · Catch Fake AI Tests in 6 Seconds & 1 ms Offline Verifier
 > Canonical URL: https://physmatlab.com/veriseal.html
-> Summary: One eternal axiom, zero whack-a-mole static rules: mutate real production logic, kill Quine hash cheats via a same-channel comment canary, and seal RFC 6962 + Bitcoin OpenTimestamps proofs verified offline in 1 ms.
+> Summary: Stop AI coding agents from faking green CI with mocks, tautologies & Quine hash cheats. One mutation axiom, zero static rules, caught a real test blind spot in Flask's itsdangerous in 7.29s, plus optional RFC 6962 + Bitcoin OTS offline receipts.
 VeriSeal PoK
 
 Axiom & Offline Verifier
@@ -17,11 +17,11 @@ BTC #982330
 
 中文
 
-BITCOIN-GRADE SINGLE AXIOM · ZERO TRUST IN AI OR CLOUD · 1 MS OFFLINE VERIFICATION
+ONE ETERNAL MUTATION AXIOM · ZERO STATIC RULES · 10-SECOND NPX LOCAL CHECK
 
-Break real logic. Prove tests kill it. Seal on Bitcoin.
+Catch fake AI tests in 6 seconds. Verify proofs offline.
 
-Stop chasing AI test cheats with endless static regex rules. If real fault mutants survive your test suite, the green checkmark is mathematically fake — enforced with a Quine-killing comment canary, RFC 6962 Merkle, and Bitcoin OpenTimestamps.
+Stop chasing mocked-out or tautological AI tests with endless regex linters. Deliberately break real code, kill Quine hash cheats via a slot-0 comment canary, post surviving lines on every PR, and optionally seal RFC 6962 + Bitcoin OTS receipts.
 
 Open GitHub Action (MIT)
 
@@ -33,11 +33,11 @@ One Eternal Axiom (Zero Static Rules)
 
 Inspect how a single falsification rule defeats three real-world AI cheat patterns that completely bypass static code linters.
 
-Payment Blind Spots (75%->100%)
+Flask itsdangerous (7.29s)
 
 Quine Hash Cheat
 
-Full-Mock / Tautology
+SQLite Billing (75%->100%)
 
 01
 
@@ -183,19 +183,19 @@ No rule packs to maintain, no proprietary source uploaded to external LLMs. Chal
 
 receipt.
 
-- name: VeriSeal Proof-of-Kill & Bitcoin OTS Gate
+# Try locally in 10s (zero install, zero upload):
 
-uses: physmat-lab/veriseal-action@v1
+npx --yes github:physmat-lab/veriseal-action prove --diff HEAD~1 --cmd "npm test" --anchor false
+
+# Or drop 3 lines into GitHub Actions (auto-posts surviving lines on every PR):
+
+- uses: physmat-lab/veriseal-action@v1
 
 with:
 
-test_cmd: "pytest -q"     # Works with pytest / node --test / forge test / cargo test
+test_cmd: "pytest -q"      # pytest / node --test / forge / cargo / go
 
-diff_base: "origin/main"  # Mutate only lines touched by this PR
-
-min_kill_bps: "10000"     # 10000 = 100% Proof-of-Kill required
-
-bitcoin_anchor: "true"
+diff_base: "origin/main"   # mutate only PR diff lines + auto PR comment
 
 Why One Minimal Axiom Outlasts Every AI Linter
 
