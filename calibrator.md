@@ -207,11 +207,11 @@ START AT $9 · INSTANT CREEM / BASE USDC · 14-DAY REFUND
 
 Start for $9 — Or Unlock Full 4K 5-Engine Library ($29 / $199)
 
-¥49 破冰起步，或直通真 4K 五引擎物理库 (¥99 / ¥999)
+¥49 破冰起步，或直通真 4K 五引擎物理库 (¥129 / ¥1,399)
 
 Zero-risk first step: $9 gets 200 Pro batch MCP verifications instantly; $29 unlocks the offline engineering repro kit; $199 unlocks the full 139 MB 5-engine 0 KB LUT 4D Analytic SSS Studio Pack (UE5.9 55.9 FPS @ 4K, ≤5 seats perpetual).
 
-低门槛先验证：¥49 立刻得 200 次 Pro 批算与校验额度；¥99 拿下离线工程复现包；¥999 永久买断 139 MB 五引擎 0 KB 4D SSS 真 4K 商业套件（UE5.9 / Unity / Blender / Vulkan，≤5 席位）。
+低门槛先验证：¥49 立刻得 200 次 Pro 批算与校验额度；¥129 拿下离线工程复现包；¥1,399 永久买断 139 MB 五引擎 0 KB 4D SSS 真 4K 商业套件（UE5.9 / Unity / Blender / Vulkan，≤5 席位）。
 
 Start $9 Starter →
 
@@ -219,11 +219,11 @@ Start $9 Starter →
 
 $29 Repro Kit
 
-¥99 复现包
+¥129 复现包
 
 $199 4K Studio Pack
 
-¥999 4K 商业套件
+¥1,399 4K 商业套件
 
 ENTERPRISE B2B · MUTUAL NDA
 

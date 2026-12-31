@@ -408,8 +408,9 @@
     }
 
     var shared = isShareUnlocked();
-    var pro = isProUnlocked();
-    var quota = calcQuota(items.length, shared, pro);
+    var isOfflinePaid = Boolean(document.body && document.body.getAttribute("data-offline-paid-kit") === "1");
+    var pro = isOfflinePaid || isProUnlocked();
+    var quota = pro ? items.length : calcQuota(items.length, shared, pro);
     var totalErrs = items.reduce(function (a, b) { return a + b.errs.length; }, 0);
     var score = Math.max(15, 100 - Math.min(85, totalErrs * 7));
     var mins = calcMins(totalErrs, items.length, Math.max(1, Math.round(inp.value.length / 600)));
@@ -452,12 +453,22 @@
   async function init() {
     var badge = document.getElementById("sf-wasm-badge");
     try {
-      var r = await fetch("../assets/wasm/paper_viral_core.wasm");
-      if (r.ok) {
-        var buf = await r.arrayBuffer();
+      var buf = null;
+      if (typeof window.__PM_INLINE_WASM_B64__ === "string" && window.__PM_INLINE_WASM_B64__.length > 32) {
+        var binStr = atob(window.__PM_INLINE_WASM_B64__);
+        var u8 = new Uint8Array(binStr.length);
+        for (var bi = 0; bi < binStr.length; bi += 1) u8[bi] = binStr.charCodeAt(bi);
+        buf = u8.buffer;
+      } else if (location.protocol !== "file:") {
+        var r = await fetch("../assets/wasm/paper_viral_core.wasm");
+        if (r.ok) buf = await r.arrayBuffer();
+      }
+      if (buf) {
         var inst = await WebAssembly.instantiate(buf, {});
         wasmCore = inst.instance.exports;
         if (badge) badge.textContent = "WASM32 SILICON KERNEL ACTIVE · " + buf.byteLength + " B · 0 IMPORTS · 0 BYTES UPLOADED";
+      } else if (badge) {
+        badge.textContent = "LOCAL DETERMINISTIC CIRCUIT ACTIVE · 0 BYTES UPLOADED";
       }
     } catch (_) {
       if (badge) badge.textContent = "LOCAL DETERMINISTIC CIRCUIT ACTIVE · 0 BYTES UPLOADED";

@@ -166,15 +166,23 @@ Built for WebGL2, UE5, and 7nm silicon.
 
 Zero-LUT closed-form optics for 4K rendering, 7nm ECO closure, and Physical AI.
 
+Free PBR Audit
+
 Try Free PBR Calibrator
 
-Get Pack · From $19
+Pack · From $19
 
 0 KB LUT · WebGL2
 
 Live
 
+PhysMat
+
 PhysMat Studio
+
+60
+
+FPS
 
 WEBGL2
 
@@ -373,14 +381,6 @@ Article
 PML-CERT-EDA-2026
 
 ExactSynth 45nm & 7nm Third-Party Signoff Certificate
-
-OpenROAD -21.58% Area (0 DRC) · OpenSTA -55.02% Leak · Kepler SAT UNSAT
-
-PDF ›
-
-Article
-
-PML-DOSSIER-2026
 # Live Bitcoin-Anchored Equity & Fault-Tolerance Curve (V24) · PhysMat Lab
 > Canonical URL: https://physmatlab.com/live-curve.html
 > Summary: Unfalsifiable real-money V24 TWRR equity & drawdown curve anchored to Bitcoin mainnet blocks with SHA-256 hash chaining. Independently verify every anchor point directly in your browser using WebCrypto.
@@ -866,13 +866,13 @@ PhysMat 0 KB 解析 4D SSS 对比 UE5 官方 SSSS 与路径追踪 Random-Walk
 
 Evaluation Metric
 
-PhysMat 4D Analytic SSS
+PhysMat 4D SSS
 
-UE5 Official SSSS
+UE5 SSSS
 
-Real-Time Random-Walk (64 spp)
+Random-Walk (64 spp)
 
-PBRT-v4 Tabulated LUT
+PBRT-v4 LUT
 
 LUT / Screen-Space RT VRAM
 
@@ -906,7 +906,7 @@ Offline Only
 
 Cross-Engine Portability
 
-UE5 + Unity + Blender + Vulkan + WebGL2
+UE5 · Unity · Blender · Vulkan · WebGL2
 
 Unreal Engine Only
 
@@ -940,7 +940,7 @@ $0 Free Trial · 1K Local Browser Studio
 
 Buy 5-Engine Pack ($199 · Instant ZIP)
 
-秒结五引擎完整包 ($199)
+秒结五引擎完整包 (¥1,399)
 
 Inspect Full Silicon Leaderboard
 
@@ -1260,7 +1260,7 @@ SEC Form 10-K Financial Excerpt
 
 From Zero to 4K Zero-LUT SSS in 3 Steps.
 
-5 分钟极速上手：全引擎接入指南与交互式导览
+5 分钟极速上手：全引擎零查表接入导览
 
 Zero external plugins, zero lookup textures, zero shader-graph guesswork. Pick your engine below, click through the live guided tour, or join our 35%–40% creator affiliate & free
 
@@ -1318,7 +1318,7 @@ Drop Native .uasset - 0.00 ms SSSS Pass
 
 Replace default Subsurface Profile with closed-form 4D Analytic HLSL. Instant +2.7 FPS at 4K with zero LUT VRAM.
 
-一键替换默认 Subsurface Profile，4K 稳跑 55.9 FPS 且省下 64 MB 显存。
+一键替换默认 Subsurface Profile，4K 稳跑 55.9 FPS 并省下 64 MB。
 
 STEP 02 · LIVE OPTICAL MORPH
 
@@ -1356,7 +1356,7 @@ Left: UE5 Official SSSS (+64 MB RT, 1.73 ms). Right: PhysMat 0 KB 4D Analytic SS
 
 Get Studio Pack ($199)
 
-秒结商业套件 ($199)
+秒结商业套件 (¥1,399)
 
 Inspect Full Proof ↗
 
@@ -1906,7 +1906,7 @@ physmatlab.com
 
 Read
 
-UE5.9 measurements captured on RTX 4090 Laptop 16 GB at native 3840×2160 over 122 steady frames via ProfileGPU: PhysMat 0 KB 4D Analytic SSS achieves 55.9 FPS (0.00 ms SSSS pass, 0.90 ms basepass) vs Official SSSS at 53.2 FPS (+64 MB RT, 1.73 ms pass).
+Measured hardware & signoff footnotes (3)
 # Eliminating UE5.9's +64 MB SSSS Pass with 0 KB LUT 4D Analytic SSS · PhysMat Lab
 > Canonical URL: https://physmatlab.com/blog_ue5_0kb_sss.html
 > Summary: Reproducible RTX 4090 4K ProfileGPU teardown showing how 0 KB LUT closed-form 4D Analytic SSS removes Unreal Engine 5.9's +64 MB SSSS render target and 1.73 ms pass while hitting 55.9 FPS @ 4K, 9.39x PBRT-v4, and 1.46x Blender Cycles.
@@ -3022,7 +3022,7 @@ Request Air-Gapped NDA Eval
 
 Indie License ($199)
 
-独立授权 ($199 / ¥999)
+独立授权 ($199 / ¥1,399)
 # 2027 ADA Title II Deadline Audit: Why 14 of 15 US .gov & .edu PDFs Fail PDF/UA-1 · PhysMat Lab
 > Canonical URL: https://physmatlab.com/blog_ada_title_ii_2027_pdf.html
 > Summary: Reproducible ISO 14289-1 (PDF/UA-1) structural audit of 15 flagship US federal (.gov) and public university (.edu) PDFs ahead of the April 26, 2027 DOJ ADA Title II deadline, plus 22s veraPDF 1.30.4 automated remediation.
@@ -4074,11 +4074,11 @@ START AT $9 · INSTANT CREEM / BASE USDC · 14-DAY REFUND
 
 Start for $9 — Or Unlock Full 4K 5-Engine Library ($29 / $199)
 
-¥49 破冰起步，或直通真 4K 五引擎物理库 (¥99 / ¥999)
+¥49 破冰起步，或直通真 4K 五引擎物理库 (¥129 / ¥1,399)
 
 Zero-risk first step: $9 gets 200 Pro batch MCP verifications instantly; $29 unlocks the offline engineering repro kit; $199 unlocks the full 139 MB 5-engine 0 KB LUT 4D Analytic SSS Studio Pack (UE5.9 55.9 FPS @ 4K, ≤5 seats perpetual).
 
-低门槛先验证：¥49 立刻得 200 次 Pro 批算与校验额度；¥99 拿下离线工程复现包；¥999 永久买断 139 MB 五引擎 0 KB 4D SSS 真 4K 商业套件（UE5.9 / Unity / Blender / Vulkan，≤5 席位）。
+低门槛先验证：¥49 立刻得 200 次 Pro 批算与校验额度；¥129 拿下离线工程复现包；¥1,399 永久买断 139 MB 五引擎 0 KB 4D SSS 真 4K 商业套件（UE5.9 / Unity / Blender / Vulkan，≤5 席位）。
 
 Start $9 Starter →
 
@@ -4086,11 +4086,11 @@ Start $9 Starter →
 
 $29 Repro Kit
 
-¥99 复现包
+¥129 复现包
 
 $199 4K Studio Pack
 
-¥999 4K 商业套件
+¥1,399 4K 商业套件
 
 ENTERPRISE B2B · MUTUAL NDA
 
@@ -5350,7 +5350,7 @@ Need Production-Grade Optical, ADA, or Silicon Engines?
 
 $199 – $2,500+
 
-¥999 起（商业永久买断 / 定制）
+¥1,399 起（商业永久买断 / 定制）
 
 5-Engine Zero-LUT 4D Analytic SSS Pack (55.9 FPS @ 4K · $199)
 
@@ -5375,6 +5375,160 @@ All 4 PhysMat Lab Deterministic Engines at a Glance
 Third-party verified benchmarks across Academic Publishing, ADA PDF/UA-1, 4D Optical Rendering, and 7nm Silicon ECO.
 
 覆盖顶刊出版、ADA PDF/UA 合规、4D 物理渲染与 7nm 芯片低功耗 ECO 四大赛道，全指标第三方工具可复现。
+# 1-Second Self-Serve Claim & Offline License Center · PhysMat Lab
+> Canonical URL: https://physmatlab.com/claim.html
+> Summary: Self-serve PhysMat Lab instant offline Ed25519 .lic license activator & 90-day hardware rebind center for Taobao, Xianyu, Afdian, Gumroad, and BOOTH orders—zero email wait.
+INSTANT SELF-SERVE CLAIM & ED25519 OFFLINE ACTIVATION · ZERO EMAIL WAIT
+
+1 秒自助提货与离线授权签发中心
+
+1-Second Self-Serve Claim & Offline License Activation
+
+支持淘宝、闲鱼、爱发电、Gumroad 与 BOOTH 订单卡密：无需发邮件等待，输入卡密与本机机器码即可 1 秒签发并下载永久断网可用的 Ed25519 离线
+
+.lic
+
+证书。
+
+For Taobao, Xianyu, Afdian, Gumroad & BOOTH orders: paste your order code and Machine ID to mint and download your permanent air-gapped Ed25519
+
+.lic
+
+file in 1 second—zero email round-trip.
+
+正在探测边缘签发节点…
+
+Probing edge signer…
+
+订单查单与 R2 下载
+
+Order Portal
+
+首次激活新设备
+
+Activate Seat
+
+90 天自助换绑电脑
+
+90-Day Rebind
+
+Ed25519 · Air-Gapped Ready
+
+订单卡密 / 授权码（必填）
+
+ORDER / LICENSE CODE (REQUIRED)
+
+本机机器码 Machine ID（必填）
+
+MACHINE ID (REQUIRED)
+
+接收备份邮箱（选填，用于 90 天换机与找回）
+
+BACKUP EMAIL (OPTIONAL, FOR 90-DAY REBIND)
+
+立即 1 秒签发离线 .lic 证书
+
+Mint Offline .lic Now
+
+备用：打开邮件激活草稿
+
+Fallback: Email Draft
+
+离线证书签发成功
+
+Offline License Issued
+
+下载 .lic 证书
+
+Download .lic
+
+复制 JSON
+
+Copy JSON
+
+3-STEP ZERO-FRICTION ACTIVATION
+
+3 步完成永久断网解锁（全程 10 秒）
+
+3 Steps to Permanent Air-Gapped Unlock
+
+获取本机机器码
+
+Get Your Machine ID
+
+双击打开压缩包里的
+
+offline_workbench.html
+
+点击「复制本机机器码」（无机器码商品如 4D SSS / Playbook 直接前往
+
+订单门户
+
+下载）。
+
+Open
+
+offline_workbench.html
+
+from your ZIP and click "Copy Local Machine ID" (asset packs without seat lock download directly via
+
+Order Portal
+
+).
+
+粘贴卡密与机器码
+
+Paste Order Code & Machine ID
+
+点击「立即 1 秒签发」，边缘签名节点将校验卡密席位并实时生成防篡改 Ed25519 离线证书。
+
+Click "Mint Offline .lic Now" to validate your seat quota and sign an immutable Ed25519 offline certificate.
+
+放回目录永久断网使用
+
+Drop Into Folder for Air-Gapped Use
+
+将下载的
+
+.lic
+
+放入软件目录或在工作台导入验真即可断网永久使用，每 90 天支持自助免费换绑 1 次。
+
+Place the downloaded
+
+.lic
+
+in your software directory or import it in the workbench for permanent offline use (1 free self-serve rebind every 90 days).
+
+还没买？先免费 0 上传在线体验核心底座：
+
+Try our zero-upload browser tools free first:
+
+PBR 物理标定器
+
+PBR Calibrator
+
+论文防桌拒体检
+
+Paper Audit
+
+11 合 1 离线工具箱
+
+11-in-1 Solvers
+
+LIVE EDGE CATALOG · VERIFIED SKUS
+
+支持本页 1 秒离线激活的在售套件
+
+Active Offline SKUs Supported by Instant Claim
+
+查看完整定价与套餐 →
+
+Full Pricing →
+
+正在同步云端目录…
+
+Syncing live catalog…
 # 2.2 KB Zero-API Viral Logic Chip · OBS Stream Breaker & Embeddable Quiz Engine · PhysMat Lab
 > Canonical URL: https://physmatlab.com/logic-chip.html
 > Summary: 2.2 KB zero-import WASM32 logic chip running 100% locally at 0ms. Clone a live OBS stream circuit-breaker overlay, run a viral dual-board personality match, or embed a zero-LLM-bill quiz engine into your startup site.
@@ -9124,31 +9278,37 @@ USDC
 
 Base
 
+Free
+
+Indie
+
+Team ★
+
+Enterprise
+
 Local Audit
 
 No Login
 
 Local Zero-Upload Audit
 
-$0
+Free forever · local preview
 
-Free forever · local non-commercial
+Zero-upload local proof; commercial 4K maps in paid tiers.
 
-Zero-upload browser audit; commercial 4K maps, batch MCP, and multi-seat rights belong to paid tiers.
+1K browser optics preview
 
-Browser 1K preview (clean 4K ORM/MaskMap in paid tier)
+24 scenes · 50K set via email
 
-24-scene sample free without login (50K set via email)
+17 MCP local sandbox
 
-17 MCP guardrails single-file local sandbox
+QED coarse shield preview
 
-QED coarse shield preview (live feeds via Base USDC)
-
-Unlock 50K Parquet via work email
+Unlock 50K Parquet via email
 
 Unlock
 
-Launch Free 1K Studio
+Launch 1K Studio
 
 24 Scenes ↗
 
@@ -9162,19 +9322,19 @@ Indie & Duo
 
 Indie / Duo 5-Engine Pack
 
-$199
+199
 
 One-time perpetual · 0% royalty
 
-Perpetual license for solo & duo studios (≤2 commercial core seats · 0% royalty): instant 139 MB R2 signed ZIP covering 5 engines (UE5.9 HLSL + 10 native .uassets, Unity URP/HDRP, Blender OSL + 4.x add-on, Vulkan, WebGL2), 12 presets & 18 4K plates.
+≤2 commercial seats; instant 139 MB 5-engine bundle.
 
-≤2 core commercial seats perpetual · 0% royalty
+≤2 perpetual seats · 0% royalty
 
-5-engine 0 KB LUT source + 10 native UE5.9 .uassets (139 MB)
+UE5, Unity, Blender & Vulkan
 
-Verified 55.9 FPS @ 4K · 0.00 ms SSSS pass in UE5.9
+10 UE5 .uassets · 0.00 ms pass
 
-Verifiable certificate, tax invoice & 14-day all-rail refund
+Verifiable cert + 14d refund
 
 Buy Now · $199
 
@@ -9186,23 +9346,23 @@ Recommended
 
 Studio Team 10-Seat Pack
 
-$799
+799
 
 One-time perpetual · CI build node
 
-Commercial production anchor for game, VFX & digital human teams (≤10 commercial seats · $79.9/seat): full 5-engine source & 10 native .uassets, CI build-node rights, 48h priority patch channel & corporate invoice.
+For game & VFX studios with CI build rights.
 
-≤10 commercial seats perpetual · 0% royalty ($79.9/seat)
+≤10 commercial seats · 0% royalty
 
-Full 5-engine source & 10 native UE5.9 .uassets + CI build node
+All 5 engine sources + CI node
 
-48h priority patch SLA & official corporate invoice
+48h priority patch + Tax Invoice
 
-Base USDC instant / Afdian CNY / Pro-Forma + 14-day refund
+3-rail instant delivery + 14d refund
 
 Pro-Forma Invoice · $799
 
-Or instant Base USDC (799 USDC) checkout →
+Or instant Base USDC (799 USDC) →
 
 Enterprise
 
@@ -9210,19 +9370,19 @@ Unlimited
 
 Enterprise Unlimited & Data
 
-$2,900+
+2,900
 
 Scoped by frame volume · Mutual NDA
 
-Studio-wide unlimited seats + 1-week engine integration sprint, or $3,900+ 4-modality physical sensor synthetic data pipelines under Mutual NDA.
+Unlimited seats + 1-wk sprint, or $3,900+ 4-modality data.
 
->10 studio-wide unlimited commercial seats · 0% royalty
+Unlimited commercial seats · 0% royalty
 
-Includes 1-week fixed-scope UE5 / Unity / CUDA integration sprint
+1-week UE5 / Unity / CUDA sprint
 
-Optional $3,900+ 4-modality sensor data pipeline (6.29M px 0 violations)
+Optional $3,900+ 4-modality data
 
-Corporate tax invoice, Mutual NDA & 24h principal SLA
+Tax Invoice · Mutual NDA · 24h SLA
 
 Book Enterprise & NDA
 
@@ -9321,12 +9481,6 @@ Air-Gapped + Optional NDA (1.2×)
 Formula
 
 round_50(
-
-$450
-
-1.20
-
-× (1 + 0.42·ln(
 # Enterprise — $2,500+ 4-Modality Synthetic Data, Studio Licensing & GPU Roofline Audit · PhysMat Lab
 > Canonical URL: https://physmatlab.com/enterprise.html
 > Summary: PhysMat Lab B2B Procurement: $2,500+ conservation-verified 4-modality Physical AI synthetic data, Studio unlimited 4D SSS licensing, $3,500 5-day GPU roofline audit, corporate invoices & Mutual NDA.

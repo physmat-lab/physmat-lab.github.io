@@ -5,7 +5,7 @@
 
 From Zero to 4K Zero-LUT SSS in 3 Steps.
 
-5 分钟极速上手：全引擎接入指南与交互式导览
+5 分钟极速上手：全引擎零查表接入导览
 
 Zero external plugins, zero lookup textures, zero shader-graph guesswork. Pick your engine below, click through the live guided tour, or join our 35%–40% creator affiliate & free
 
@@ -63,7 +63,7 @@ Drop Native .uasset - 0.00 ms SSSS Pass
 
 Replace default Subsurface Profile with closed-form 4D Analytic HLSL. Instant +2.7 FPS at 4K with zero LUT VRAM.
 
-一键替换默认 Subsurface Profile，4K 稳跑 55.9 FPS 且省下 64 MB 显存。
+一键替换默认 Subsurface Profile，4K 稳跑 55.9 FPS 并省下 64 MB。
 
 STEP 02 · LIVE OPTICAL MORPH
 
@@ -101,7 +101,7 @@ Left: UE5 Official SSSS (+64 MB RT, 1.73 ms). Right: PhysMat 0 KB 4D Analytic SS
 
 Get Studio Pack ($199)
 
-秒结商业套件 ($199)
+秒结商业套件 (¥1,399)
 
 Inspect Full Proof ↗
 

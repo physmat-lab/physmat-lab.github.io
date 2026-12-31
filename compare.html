@@ -66,15 +66,16 @@
     <article id="sss-vs-ue5" class="hcell hcell-feat" style="margin-bottom:32px">
       <span class="pill pill-gold">COMPARISON 01 · REAL-TIME GRAPHICS &amp; PATH TRACING</span>
       <h2 class="h3" style="font-size:1.38rem"><span class="t-en">How does PhysMat 0 KB 4D Analytic SSS compare to UE5 Official SSSS and Random-Walk?</span><span class="t-zh">PhysMat 0 KB 解析 4D SSS 对比 UE5 官方 SSSS 与路径追踪 Random-Walk</span></h2>
-      <div class="table-wrap">
-        <table class="data-tbl os-table cmp-matrix">
+      <div class="table-wrap" style="overflow-x:auto">
+        <style>.cmp-matrix td, .cmp-matrix th { white-space: normal !important; word-break: break-word; line-height: 1.45; }</style>
+        <table class="data-tbl os-table cmp-matrix" style="width:100%;font-size:13px">
           <thead>
             <tr>
-              <th>Evaluation Metric</th>
-              <th>PhysMat 4D Analytic SSS</th>
-              <th>UE5 Official SSSS</th>
-              <th>Real-Time Random-Walk (64 spp)</th>
-              <th>PBRT-v4 Tabulated LUT</th>
+              <th style="width:20%">Evaluation Metric</th>
+              <th style="width:24%">PhysMat 4D SSS</th>
+              <th style="width:19%">UE5 SSSS</th>
+              <th style="width:19%">Random-Walk (64 spp)</th>
+              <th style="width:18%">PBRT-v4 LUT</th>
             </tr>
           </thead>
           <tbody>
@@ -101,7 +102,7 @@
             </tr>
             <tr>
               <td>Cross-Engine Portability</td>
-              <td class="mono cmp-win">UE5 + Unity + Blender + Vulkan + WebGL2</td>
+              <td class="mono cmp-win">UE5 · Unity · Blender · Vulkan · WebGL2</td>
               <td class="mono">Unreal Engine Only</td>
               <td class="mono">Engine-Locked</td>
               <td class="mono">Offline Renderer</td>
@@ -125,7 +126,7 @@
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn btn-primary btn-sm" href="studio.html"><span class="t-en">$0 Free Trial · 1K Local Browser Studio</span><span class="t-zh">本地零上传免费验真 · 1K 本地工坊</span></a>
-        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="indie_license_usd"><span class="t-en">Buy 5-Engine Pack ($199 · Instant ZIP)</span><span class="t-zh">秒结五引擎完整包 ($199)</span></button>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-checkout="indie_license_usd"><span class="t-en">Buy 5-Engine Pack ($199 · Instant ZIP)</span><span class="t-zh">秒结五引擎完整包 (¥1,399)</span></button>
         <a class="btn btn-ghost btn-sm" href="benchmarks.html"><span class="t-en">Inspect Full Silicon Leaderboard</span><span class="t-zh">查看实测天梯榜</span></a>
       </div>
     </article>

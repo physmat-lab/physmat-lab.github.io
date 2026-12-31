@@ -277,4 +277,4 @@ Request Air-Gapped NDA Eval
 
 Indie License ($199)
 
-独立授权 ($199 / ¥999)
+独立授权 ($199 / ¥1,399)

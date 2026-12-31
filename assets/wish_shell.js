@@ -12,7 +12,7 @@
   function ic(name, cls) { return "<svg class='ic " + (cls || "") + "' aria-hidden='true'><use href='#ic-" + name + "'/></svg>"; }
   function bi(zh, en) { return "<span class='t-zh'>" + zh + "</span><span class='t-en'>" + en + "</span>"; }
   var NAV = [
-    { id: "home", href: "index.html", zh: "旗舰首页", en: "Flagships" },
+    { id: "home", href: "index.html", zh: "4D 光学套件", en: "4D Optics" },
     { id: "exactsynth", href: "exactsynth.html", zh: "芯片 EDA", en: "Silicon EDA" },
     { id: "benchmarks", href: "benchmarks.html", zh: "实测榜单", en: "Benchmarks" },
     { id: "pricing", href: "pricing.html", zh: "商业定价", en: "Pricing" },
@@ -263,6 +263,12 @@
 
   function probeFooterHealth(badgeEl) {
     if (!badgeEl) return;
+    if (typeof location !== "undefined" && location.protocol === "file:") {
+      badgeEl.className = "pill pill-cyan";
+      badgeEl.innerHTML = "<span class='live-dot'></span> Air-Gapped Local Mode · 0 Bytes Outbound";
+      badgeEl.title = "Strict zero-network offline mode";
+      return;
+    }
     var com = window.WishCommerceOS;
     var apiBase = (com && com.API_BASE) || "https://api.physmatlab.com";
     badgeEl.className = "pill pill-muted";
@@ -312,7 +318,7 @@
       }).join("");
       var mLinks = NAV.concat(MOBILE_EXTRA_NAV).map(function (it) { return "<a class='" + (it.id === pid ? "is-active" : "") + "' href='" + p(it.href) + "'>" + bi(it.zh, it.en) + "</a>"; }).join("");
       var isIv = document.documentElement.getAttribute("data-theme") === "ivory";
-      var ctaPrice = isEn() ? "Get Pack $199" : "获取套件 ¥999";
+      var ctaPrice = isEn() ? "Get Pack $199" : "获取套件 ¥1,399";
       if (isEn() && window.WishCommerceOS && window.WishCommerceOS.state && window.WishCommerceOS.state.currency === "USDC") {
         ctaPrice = "Get Pack 199 USDC";
       }
@@ -320,7 +326,7 @@
         "<header class='nav-bar'><div class='nav-inner'>" +
         "<a class='nav-brand' href='" + p("index.html") + "'>" + BRAND_SVG + "<span>PhysMat</span></a>" +
         "<nav class='nav-links' aria-label='Primary Navigation'>" + links +
-        "<div class='nav-dd-wrap' id='os-prod-dd'><button type='button' class='nav-link" + ((pid === "agent" || pid === "calibrator" || pid === "workbench" || pid === "studio" || pid === "enterprise" || pid === "docs" || pid === "status" || pid === "mcp" || pid === "tools" || pid === "pdf-ada" || pid === "ada-audit-2027") ? " is-active" : "") + "' id='os-prod-btn' aria-expanded='false'>" + bi("实验室 ▾", "Labs ▾") + "</button><div class='nav-dd-panel' role='menu'>" + prodItems + "</div></div>" +
+        "<div class='nav-dd-wrap' id='os-prod-dd'><button type='button' class='nav-link" + ((pid === "agent" || pid === "calibrator" || pid === "workbench" || pid === "studio" || pid === "enterprise" || pid === "docs" || pid === "status" || pid === "mcp" || pid === "tools" || pid === "pdf-ada" || pid === "ada-audit-2027") ? " is-active" : "") + "' id='os-prod-btn' aria-expanded='false'>" + bi("免费工具 ▾", "Tools ▾") + "</button><div class='nav-dd-panel' role='menu'>" + prodItems + "</div></div>" +
         "</nav>" +
         "<div class='nav-actions'>" +
         "<button type='button' id='os-cmdk-btn' class='icon-btn hide-xs' title='Search (⌘K)' aria-label='Open Command Palette'>" + ic("search", "ic-sm") + "</button>" +
@@ -359,7 +365,7 @@
         localStorage.setItem("wish_lang_vnext", n);
         var lbl = document.getElementById("os-lang-lbl"); if (lbl) lbl.textContent = n === "zh" ? "EN" : "中";
         var ncta = document.getElementById("os-nav-cta");
-        if (ncta) ncta.textContent = n === "zh" ? "获取套件 ¥999" : "Get Pack $199";
+        if (ncta) ncta.textContent = n === "zh" ? "获取套件 ¥1,399" : "Get Pack $199";
         if (window.WishCommerceOS && !localStorage.getItem("wish_currency_manual")) {
           window.WishCommerceOS.setCurrency(n === "zh" ? "CNY" : "USD");
         }
@@ -523,7 +529,7 @@
         kitName: "ExactSynth_Signoff_Checklist.txt",
         kitBody: "ExactSynth Air-Gapped Silicon Signoff Checklist (Curated)\n- OpenSTA SPEF + VCD baseline power & hold slack margin check\n- Zero-reroute Multi-Vt swap constraint (0 DRC delta)\n- Formal SAT UNSAT equivalence gate before tapeout\nLock 24h refundable engineering slot ($199) -> https://physmatlab.com/exactsynth.html\n",
         proSku: "slot_deposit_199_usd",
-        proZh: "锁定 24h 可退工程槽 (¥999)",
+        proZh: "锁定 24h 可退工程槽 (¥1,399)",
         proEn: "Lock 24h Refundable Slot ($199)"
       },
       "pdf-ada": {
@@ -537,7 +543,7 @@
         kitName: "PDF_UA_2027_Curated_Checklist.txt",
         kitBody: "ADA Title II & ISO 14289-1 (PDF/UA-1) Curated 6-Point Checklist\n1. /MarkInfo << /Marked true >> & /StructTreeRoot present\n2. /Lang (en-US) declared at catalog root\n3. /DisplayDocTitle true & non-empty XMP dc:title\n4. Zero Type 3 bitmap fonts (embed Type 1 / TrueType)\n5. Figure /Alt attributes & Table /TH scope\n6. Final pass on official veraPDF 1.30.4 profile\nFull batch remediation -> https://physmatlab.com/pdf-ada.html\n",
         proSku: "ratchet_starter_9_usd",
-        proZh: "解锁 Pro 批量调用 (¥49)",
+        proZh: "解锁 Pro 批量调用 (¥65)",
         proEn: "Unlock Pro Batch ($9)"
       },
       studio: {
@@ -551,7 +557,7 @@
         kitName: "PhysMat_4D_SSS_Optical_Starter.txt",
         kitBody: "PhysMat 4D Analytic SSS — Curated Optical Conservation Quick-Card\n- Dielectric linear albedo safe band: [0.013, 0.85] (IEC 61966)\n- Avoid >240 sRGB albedo clipping under Lumen/Path Tracer\n- Base-pass evaluation eliminates +64 MB 4K SSSS RT & silhouette bleed\n$19 20x 4K Export Pack / $199 5-Engine Studio Pack -> https://physmatlab.com/pricing.html\n",
         proSku: "render_pack_usd",
-        proZh: "一键购 4K 材质体验包 (¥99)",
+        proZh: "一键购 4K 材质体验包 (¥129)",
         proEn: "Get 4K Starter Pack ($19)"
       },
       calibrator: {

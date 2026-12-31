@@ -77,31 +77,37 @@ USDC
 
 Base
 
+Free
+
+Indie
+
+Team ★
+
+Enterprise
+
 Local Audit
 
 No Login
 
 Local Zero-Upload Audit
 
-$0
+Free forever · local preview
 
-Free forever · local non-commercial
+Zero-upload local proof; commercial 4K maps in paid tiers.
 
-Zero-upload browser audit; commercial 4K maps, batch MCP, and multi-seat rights belong to paid tiers.
+1K browser optics preview
 
-Browser 1K preview (clean 4K ORM/MaskMap in paid tier)
+24 scenes · 50K set via email
 
-24-scene sample free without login (50K set via email)
+17 MCP local sandbox
 
-17 MCP guardrails single-file local sandbox
+QED coarse shield preview
 
-QED coarse shield preview (live feeds via Base USDC)
-
-Unlock 50K Parquet via work email
+Unlock 50K Parquet via email
 
 Unlock
 
-Launch Free 1K Studio
+Launch 1K Studio
 
 24 Scenes ↗
 
@@ -115,19 +121,19 @@ Indie & Duo
 
 Indie / Duo 5-Engine Pack
 
-$199
+199
 
 One-time perpetual · 0% royalty
 
-Perpetual license for solo & duo studios (≤2 commercial core seats · 0% royalty): instant 139 MB R2 signed ZIP covering 5 engines (UE5.9 HLSL + 10 native .uassets, Unity URP/HDRP, Blender OSL + 4.x add-on, Vulkan, WebGL2), 12 presets & 18 4K plates.
+≤2 commercial seats; instant 139 MB 5-engine bundle.
 
-≤2 core commercial seats perpetual · 0% royalty
+≤2 perpetual seats · 0% royalty
 
-5-engine 0 KB LUT source + 10 native UE5.9 .uassets (139 MB)
+UE5, Unity, Blender & Vulkan
 
-Verified 55.9 FPS @ 4K · 0.00 ms SSSS pass in UE5.9
+10 UE5 .uassets · 0.00 ms pass
 
-Verifiable certificate, tax invoice & 14-day all-rail refund
+Verifiable cert + 14d refund
 
 Buy Now · $199
 
@@ -139,23 +145,23 @@ Recommended
 
 Studio Team 10-Seat Pack
 
-$799
+799
 
 One-time perpetual · CI build node
 
-Commercial production anchor for game, VFX & digital human teams (≤10 commercial seats · $79.9/seat): full 5-engine source & 10 native .uassets, CI build-node rights, 48h priority patch channel & corporate invoice.
+For game & VFX studios with CI build rights.
 
-≤10 commercial seats perpetual · 0% royalty ($79.9/seat)
+≤10 commercial seats · 0% royalty
 
-Full 5-engine source & 10 native UE5.9 .uassets + CI build node
+All 5 engine sources + CI node
 
-48h priority patch SLA & official corporate invoice
+48h priority patch + Tax Invoice
 
-Base USDC instant / Afdian CNY / Pro-Forma + 14-day refund
+3-rail instant delivery + 14d refund
 
 Pro-Forma Invoice · $799
 
-Or instant Base USDC (799 USDC) checkout →
+Or instant Base USDC (799 USDC) →
 
 Enterprise
 
@@ -163,19 +169,19 @@ Unlimited
 
 Enterprise Unlimited & Data
 
-$2,900+
+2,900
 
 Scoped by frame volume · Mutual NDA
 
-Studio-wide unlimited seats + 1-week engine integration sprint, or $3,900+ 4-modality physical sensor synthetic data pipelines under Mutual NDA.
+Unlimited seats + 1-wk sprint, or $3,900+ 4-modality data.
 
->10 studio-wide unlimited commercial seats · 0% royalty
+Unlimited commercial seats · 0% royalty
 
-Includes 1-week fixed-scope UE5 / Unity / CUDA integration sprint
+1-week UE5 / Unity / CUDA sprint
 
-Optional $3,900+ 4-modality sensor data pipeline (6.29M px 0 violations)
+Optional $3,900+ 4-modality data
 
-Corporate tax invoice, Mutual NDA & 24h principal SLA
+Tax Invoice · Mutual NDA · 24h SLA
 
 Book Enterprise & NDA
 
@@ -274,9 +280,3 @@ Air-Gapped + Optional NDA (1.2×)
 Formula
 
 round_50(
-
-$450
-
-1.20
-
-× (1 + 0.42·ln(

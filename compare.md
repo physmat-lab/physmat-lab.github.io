@@ -43,13 +43,13 @@ PhysMat 0 KB 解析 4D SSS 对比 UE5 官方 SSSS 与路径追踪 Random-Walk
 
 Evaluation Metric
 
-PhysMat 4D Analytic SSS
+PhysMat 4D SSS
 
-UE5 Official SSSS
+UE5 SSSS
 
-Real-Time Random-Walk (64 spp)
+Random-Walk (64 spp)
 
-PBRT-v4 Tabulated LUT
+PBRT-v4 LUT
 
 LUT / Screen-Space RT VRAM
 
@@ -83,7 +83,7 @@ Offline Only
 
 Cross-Engine Portability
 
-UE5 + Unity + Blender + Vulkan + WebGL2
+UE5 · Unity · Blender · Vulkan · WebGL2
 
 Unreal Engine Only
 
@@ -117,7 +117,7 @@ $0 Free Trial · 1K Local Browser Studio
 
 Buy 5-Engine Pack ($199 · Instant ZIP)
 
-秒结五引擎完整包 ($199)
+秒结五引擎完整包 (¥1,399)
 
 Inspect Full Silicon Leaderboard
 

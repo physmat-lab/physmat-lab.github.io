@@ -1,0 +1,154 @@
+# 1-Second Self-Serve Claim & Offline License Center · PhysMat Lab
+> Canonical URL: https://physmatlab.com/claim.html
+> Summary: Self-serve PhysMat Lab instant offline Ed25519 .lic license activator & 90-day hardware rebind center for Taobao, Xianyu, Afdian, Gumroad, and BOOTH orders—zero email wait.
+INSTANT SELF-SERVE CLAIM & ED25519 OFFLINE ACTIVATION · ZERO EMAIL WAIT
+
+1 秒自助提货与离线授权签发中心
+
+1-Second Self-Serve Claim & Offline License Activation
+
+支持淘宝、闲鱼、爱发电、Gumroad 与 BOOTH 订单卡密：无需发邮件等待，输入卡密与本机机器码即可 1 秒签发并下载永久断网可用的 Ed25519 离线
+
+.lic
+
+证书。
+
+For Taobao, Xianyu, Afdian, Gumroad & BOOTH orders: paste your order code and Machine ID to mint and download your permanent air-gapped Ed25519
+
+.lic
+
+file in 1 second—zero email round-trip.
+
+正在探测边缘签发节点…
+
+Probing edge signer…
+
+订单查单与 R2 下载
+
+Order Portal
+
+首次激活新设备
+
+Activate Seat
+
+90 天自助换绑电脑
+
+90-Day Rebind
+
+Ed25519 · Air-Gapped Ready
+
+订单卡密 / 授权码（必填）
+
+ORDER / LICENSE CODE (REQUIRED)
+
+本机机器码 Machine ID（必填）
+
+MACHINE ID (REQUIRED)
+
+接收备份邮箱（选填，用于 90 天换机与找回）
+
+BACKUP EMAIL (OPTIONAL, FOR 90-DAY REBIND)
+
+立即 1 秒签发离线 .lic 证书
+
+Mint Offline .lic Now
+
+备用：打开邮件激活草稿
+
+Fallback: Email Draft
+
+离线证书签发成功
+
+Offline License Issued
+
+下载 .lic 证书
+
+Download .lic
+
+复制 JSON
+
+Copy JSON
+
+3-STEP ZERO-FRICTION ACTIVATION
+
+3 步完成永久断网解锁（全程 10 秒）
+
+3 Steps to Permanent Air-Gapped Unlock
+
+获取本机机器码
+
+Get Your Machine ID
+
+双击打开压缩包里的
+
+offline_workbench.html
+
+点击「复制本机机器码」（无机器码商品如 4D SSS / Playbook 直接前往
+
+订单门户
+
+下载）。
+
+Open
+
+offline_workbench.html
+
+from your ZIP and click "Copy Local Machine ID" (asset packs without seat lock download directly via
+
+Order Portal
+
+).
+
+粘贴卡密与机器码
+
+Paste Order Code & Machine ID
+
+点击「立即 1 秒签发」，边缘签名节点将校验卡密席位并实时生成防篡改 Ed25519 离线证书。
+
+Click "Mint Offline .lic Now" to validate your seat quota and sign an immutable Ed25519 offline certificate.
+
+放回目录永久断网使用
+
+Drop Into Folder for Air-Gapped Use
+
+将下载的
+
+.lic
+
+放入软件目录或在工作台导入验真即可断网永久使用，每 90 天支持自助免费换绑 1 次。
+
+Place the downloaded
+
+.lic
+
+in your software directory or import it in the workbench for permanent offline use (1 free self-serve rebind every 90 days).
+
+还没买？先免费 0 上传在线体验核心底座：
+
+Try our zero-upload browser tools free first:
+
+PBR 物理标定器
+
+PBR Calibrator
+
+论文防桌拒体检
+
+Paper Audit
+
+11 合 1 离线工具箱
+
+11-in-1 Solvers
+
+LIVE EDGE CATALOG · VERIFIED SKUS
+
+支持本页 1 秒离线激活的在售套件
+
+Active Offline SKUs Supported by Instant Claim
+
+查看完整定价与套餐 →
+
+Full Pricing →
+
+正在同步云端目录…
+
+Syncing live catalog…

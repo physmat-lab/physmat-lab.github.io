@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="obsidian">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>1-Second Self-Serve Claim &amp; Offline License Center · PhysMat Lab</title>
+  <meta name="description" content="Self-serve PhysMat Lab instant offline Ed25519 .lic license activator &amp; 90-day hardware rebind center for Taobao, Xianyu, Afdian, Gumroad, and BOOTH orders—zero email wait."/>
+  <meta name="theme-color" content="#08090A"/>
+  <script>(function(){try{var p=new URLSearchParams(location.search),ql=(p.get("lang")||"").toLowerCase(),st=localStorage.getItem("physmat_lang")||"",nav=(navigator.language||"").toLowerCase();var lg=ql==="zh"||ql==="en"?ql:(st==="zh"||st==="en"?st:(nav.indexOf("zh")===0?"zh":"en"));document.documentElement.setAttribute("data-lang",lg);document.documentElement.setAttribute("lang",lg==="zh"?"zh-CN":"en");}catch(_){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="preload" href="assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="assets/wish_tokens.css"/>
+  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
+  <style>
+    .claim-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr); gap: 20px; align-items: start; }
+    .claim-box { border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); padding: 22px; box-shadow: inset 0 1px 0 var(--top-sheen); }
+    .claim-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .claim-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+    .claim-result { margin-top: 18px; border: 1px solid rgba(var(--cyan-rgb), 0.38); border-radius: var(--r-sm); background: var(--bg-deep); padding: 14px; display: none; }
+    .claim-pre { margin: 10px 0 0; padding: 12px; border-radius: var(--r-sm); background: var(--elevated); border: 1px solid var(--line-subtle); font-family: var(--font-mono); font-size: 12px; line-height: 1.5; max-height: 220px; overflow: auto; white-space: pre-wrap; word-break: break-all; color: var(--ink); }
+    .claim-steps { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 10px; }
+    .claim-steps li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line-subtle); border-radius: var(--r-sm); background: var(--bg-deep); font-size: var(--fs-sm); color: var(--muted); }
+    .claim-step-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: rgba(var(--cyan-rgb), 0.14); color: var(--cyan); font-family: var(--font-mono); font-size: 12px; font-weight: 700; flex-shrink: 0; }
+    .claim-sku-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .claim-sku-item { padding: 12px; border: 1px solid var(--line-subtle); border-radius: var(--r-sm); background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
+    .claim-sku-item.is-selected { border-color: var(--gold); background: linear-gradient(135deg, rgba(var(--gold-rgb), 0.12), var(--surface)); }
+    @media (max-width: 900px) {
+      .claim-grid, .claim-form-row, .claim-sku-list { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/attribution.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
+  <script defer src="assets/wish_claim_center.js"></script>
+  <link rel="icon" href="favicon.ico" sizes="48x48"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
+  <link rel="manifest" href="site.webmanifest"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_portal.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_portal.png"/>
+  <link rel="canonical" href="https://physmatlab.com/claim.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="1-Second Self-Serve Claim &amp; Offline License Center · PhysMat Lab"/>
+  <meta property="og:description" content="Self-serve PhysMat Lab instant offline Ed25519 .lic license activator &amp; 90-day hardware rebind center for Taobao, Xianyu, Afdian, Gumroad, and BOOTH orders—zero email wait."/>
+  <meta property="og:url" content="https://physmatlab.com/claim.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"1-Second Self-Serve Claim & Offline License Center · PhysMat Lab","description":"Self-serve PhysMat Lab instant offline Ed25519 .lic license activator & 90-day hardware rebind center for Taobao, Xianyu, Afdian, Gumroad, and BOOTH orders—zero email wait.","url":"https://physmatlab.com/claim.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body data-page="claim">
+<div id="os-nav-slot"></div>
+
+<main class="page-pad">
+  <section class="container section-tight">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px">
+      <div style="max-width:720px">
+        <div class="kicker">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-key-round"/></svg>
+          <span>INSTANT SELF-SERVE CLAIM &amp; ED25519 OFFLINE ACTIVATION · ZERO EMAIL WAIT</span>
+        </div>
+        <h1 class="h2" style="margin-top:10px;font-size:var(--fs-h2)">
+          <span class="t-zh">1 秒自助提货与离线授权签发中心</span>
+          <span class="t-en">1-Second Self-Serve Claim &amp; Offline License Activation</span>
+        </h1>
+        <p class="lead" style="margin-top:10px;font-size:var(--fs-body)">
+          <span class="t-zh">支持淘宝、闲鱼、爱发电、Gumroad 与 BOOTH 订单卡密：无需发邮件等待，输入卡密与本机机器码即可 1 秒签发并下载永久断网可用的 Ed25519 离线 <code class="mono">.lic</code> 证书。</span>
+          <span class="t-en">For Taobao, Xianyu, Afdian, Gumroad &amp; BOOTH orders: paste your order code and Machine ID to mint and download your permanent air-gapped Ed25519 <code class="mono">.lic</code> file in 1 second—zero email round-trip.</span>
+        </p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span id="cl-api-pill" class="pill pill-muted"><span class="live-dot is-probing"></span> <span class="t-zh">正在探测边缘签发节点…</span><span class="t-en">Probing edge signer…</span></span>
+        <a class="btn btn-secondary btn-sm" href="portal.html"><span class="t-zh">订单查单与 R2 下载</span><span class="t-en">Order Portal</span></a>
+      </div>
+    </div>
+
+    <div id="cl-sku-banner" class="notice-strip" style="display:none;margin-bottom:16px"></div>
+
+    <div class="claim-grid">
+      <div class="claim-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+          <div class="seg" role="tablist" aria-label="Activation Mode">
+            <button type="button" id="cl-mode-activate" class="seg-btn is-active"><span class="t-zh">首次激活新设备</span><span class="t-en">Activate Seat</span></button>
+            <button type="button" id="cl-mode-rebind" class="seg-btn"><span class="t-zh">90 天自助换绑电脑</span><span class="t-en">90-Day Rebind</span></button>
+          </div>
+          <span class="mono" style="font-size:12px;color:var(--muted)">Ed25519 · Air-Gapped Ready</span>
+        </div>
+
+        <form id="cl-form" style="margin:0">
+          <div class="claim-form-row">
+            <div>
+              <label class="field-label" for="cl-code"><span class="t-zh">订单卡密 / 授权码（必填）</span><span class="t-en">ORDER / LICENSE CODE (REQUIRED)</span></label>
+              <input id="cl-code" class="field mono" type="text" required placeholder="PML-DCT-2026-XXXXXXXXXXXX" autocomplete="off"/>
+            </div>
+            <div>
+              <label class="field-label" for="cl-mid"><span class="t-zh">本机机器码 Machine ID（必填）</span><span class="t-en">MACHINE ID (REQUIRED)</span></label>
+              <input id="cl-mid" class="field mono" type="text" required placeholder="MID-WIN64-AABB1122" autocomplete="off"/>
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="cl-email"><span class="t-zh">接收备份邮箱（选填，用于 90 天换机与找回）</span><span class="t-en">BACKUP EMAIL (OPTIONAL, FOR 90-DAY REBIND)</span></label>
+            <input id="cl-email" class="field" type="email" placeholder="you@example.com"/>
+          </div>
+
+          <div class="claim-actions">
+            <button type="submit" id="cl-submit" class="btn btn-primary">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-key-round"/></svg>
+              <span class="t-zh">立即 1 秒签发离线 .lic 证书</span>
+              <span class="t-en">Mint Offline .lic Now</span>
+            </button>
+            <button type="button" id="cl-copy-mailto" class="btn btn-ghost btn-sm">
+              <span class="t-zh">备用：打开邮件激活草稿</span>
+              <span class="t-en">Fallback: Email Draft</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="cl-notice" class="notice-strip" style="display:none;margin-top:14px"></div>
+
+        <div id="cl-result" class="claim-result">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <div>
+              <strong id="cl-res-title" style="color:var(--cyan)"><span class="t-zh">离线证书签发成功</span><span class="t-en">Offline License Issued</span></strong>
+              <div id="cl-res-meta" class="mono" style="font-size:12px;color:var(--muted);margin-top:2px"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" id="cl-download-btn" class="btn btn-primary btn-sm"><span class="t-zh">下载 .lic 证书</span><span class="t-en">Download .lic</span></button>
+              <button type="button" id="cl-copy-btn" class="btn btn-secondary btn-sm"><span class="t-zh">复制 JSON</span><span class="t-en">Copy JSON</span></button>
+            </div>
+          </div>
+          <pre id="cl-res-json" class="claim-pre"></pre>
+        </div>
+      </div>
+
+      <aside class="claim-box">
+        <div class="kicker"><span>3-STEP ZERO-FRICTION ACTIVATION</span></div>
+        <h2 class="h3" style="font-size:1.15rem;margin-top:8px">
+          <span class="t-zh">3 步完成永久断网解锁（全程 10 秒）</span>
+          <span class="t-en">3 Steps to Permanent Air-Gapped Unlock</span>
+        </h2>
+        <ol class="claim-steps">
+          <li>
+            <span class="claim-step-num">1</span>
+            <div>
+              <strong style="color:var(--ink)"><span class="t-zh">获取本机机器码</span><span class="t-en">Get Your Machine ID</span></strong><br/>
+              <span class="t-zh">双击打开压缩包里的 <code class="mono">offline_workbench.html</code> 点击「复制本机机器码」（无机器码商品如 4D SSS / Playbook 直接前往 <a href="portal.html" style="color:var(--cyan)">订单门户</a> 下载）。</span>
+              <span class="t-en">Open <code class="mono">offline_workbench.html</code> from your ZIP and click "Copy Local Machine ID" (asset packs without seat lock download directly via <a href="portal.html" style="color:var(--cyan)">Order Portal</a>).</span>
+            </div>
+          </li>
+          <li>
+            <span class="claim-step-num">2</span>
+            <div>
+              <strong style="color:var(--ink)"><span class="t-zh">粘贴卡密与机器码</span><span class="t-en">Paste Order Code &amp; Machine ID</span></strong><br/>
+              <span class="t-zh">点击「立即 1 秒签发」，边缘签名节点将校验卡密席位并实时生成防篡改 Ed25519 离线证书。</span>
+              <span class="t-en">Click "Mint Offline .lic Now" to validate your seat quota and sign an immutable Ed25519 offline certificate.</span>
+            </div>
+          </li>
+          <li>
+            <span class="claim-step-num">3</span>
+            <div>
+              <strong style="color:var(--ink)"><span class="t-zh">放回目录永久断网使用</span><span class="t-en">Drop Into Folder for Air-Gapped Use</span></strong><br/>
+              <span class="t-zh">将下载的 <code class="mono">.lic</code> 放入软件目录或在工作台导入验真即可断网永久使用，每 90 天支持自助免费换绑 1 次。</span>
+              <span class="t-en">Place the downloaded <code class="mono">.lic</code> in your software directory or import it in the workbench for permanent offline use (1 free self-serve rebind every 90 days).</span>
+            </div>
+          </li>
+        </ol>
+
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line-subtle)">
+          <div class="mono" style="font-size:12px;color:var(--muted);margin-bottom:10px">
+            <span class="t-zh">还没买？先免费 0 上传在线体验核心底座：</span>
+            <span class="t-en">Try our zero-upload browser tools free first:</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-secondary btn-sm" href="calibrator.html"><span class="t-zh">PBR 物理标定器</span><span class="t-en">PBR Calibrator</span></a>
+            <a class="btn btn-secondary btn-sm" href="paper-audit.html"><span class="t-zh">论文防桌拒体检</span><span class="t-en">Paper Audit</span></a>
+            <a class="btn btn-secondary btn-sm" href="solvers/index.html"><span class="t-zh">11 合 1 离线工具箱</span><span class="t-en">11-in-1 Solvers</span></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section style="margin-top:28px;padding-top:24px;border-top:1px solid var(--line-subtle)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+        <div>
+          <div class="kicker"><span>LIVE EDGE CATALOG · VERIFIED SKUS</span></div>
+          <h2 class="h3" style="margin-top:6px"><span class="t-zh">支持本页 1 秒离线激活的在售套件</span><span class="t-en">Active Offline SKUs Supported by Instant Claim</span></h2>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="pricing.html"><span class="t-zh">查看完整定价与套餐 →</span><span class="t-en">Full Pricing →</span></a>
+      </div>
+      <div id="cl-sku-list" class="claim-sku-list">
+        <div class="claim-sku-item"><span class="mono" style="font-size:12px;color:var(--muted)"><span class="t-zh">正在同步云端目录…</span><span class="t-en">Syncing live catalog…</span></span></div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<div id="os-footer-slot"></div>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/vendor/motion.min.js"></script>
+  <script defer src="assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="assets/vendor/notyf.min.js"></script>
+  <script defer src="assets/vendor/instantpage.min.js"></script>
+  <script defer src="assets/wish_tactile_os.js"></script>
+</body>
+</html>

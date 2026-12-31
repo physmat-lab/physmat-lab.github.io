@@ -134,9 +134,10 @@ html:root:not([data-theme="ivory"]) {
   --table-head: #141519;
   --btn-simple: #1D1F24;
   --ink: #F7F8F8;
-  --ink-2: #B4B8C2;
-  --muted: #8F949D;
-  --muted-2: #6E737D;
+  --ink-card: #E4E7EE;
+  --ink-2: #C4C8D2;
+  --muted: #A4AAB5;
+  --muted-2: #7E8490;
   --cta-bg: #E6E7E9;
   --cta-bg-hover: #F7F8F8;
   --cta-ink: #08090A;
@@ -168,11 +169,11 @@ html:root:not([data-theme="ivory"]) {
   --vernier-tick: rgba(247, 248, 248, 0.22); /* oklch(0.9784 0.0011 197.14 / 0.22) */
   --vernier-tick-hi: rgba(216, 186, 132, 0.55); /* oklch(0.8022 0.0785 81.83 / 0.55) */
   --chart-grid: rgba(255, 255, 255, 0.07); /* oklch(1.0000 0.0000 0.00 / 0.07) */
-  --chart-axis: #8F949D; /* oklch(0.6653 0.0145 262.36) */
+  --chart-axis: #A4AAB5; /* oklch(0.7367 0.0172 262.73) */
   --chart-tooltip-bg: #111215; /* oklch(0.1824 0.0063 271.05) */
   --chart-series-1: #D8BA84; /* oklch(0.8022 0.0785 81.83) */
   --chart-series-2: #5EBCB6; /* oklch(0.7363 0.0899 189.88) */
-  --chart-series-3: #B4B8C2; /* oklch(0.7825 0.0148 268.46) */
+  --chart-series-3: #C4C8D2; /* oklch(0.8327 0.0146 268.47) */
   --chart-series-4: #F59E0B; /* oklch(0.7686 0.1647 70.08) */
   --chart-series-5: #FB7185; /* oklch(0.7192 0.1690 13.43) */
   --spectral-hairline: linear-gradient(90deg, transparent 0%, rgba(94, 188, 182, 0.36) 28%, rgba(216, 186, 132, 0.64) 54%, rgba(251, 113, 133, 0.22) 78%, transparent 100%); /* OKLCH F/d/C: oklch(0.7363 0.0899 189.88) -> oklch(0.8022 0.0785 81.83) -> oklch(0.7192 0.1690 13.43) */
@@ -193,12 +194,13 @@ html:root:not([data-theme="ivory"]) {
   --tracking-display: -0.032em;
   --tracking-eyebrow: 0.10em;
   --fs-xs: 12px;
-  --fs-sm: 13.5px;
-  --fs-body: 15.5px;
+  --fs-sm: 14px;
+  --fs-body: 15px;
   --fs-lead: 18px;
   --fs-h3: 22px;
-  --fs-h2: clamp(28px, 3.2vw, 40px);
-  --fs-h1: clamp(38px, 4.8vw, 60px);
+  --fs-h2: clamp(26px, 3.0vw, 38px);
+  --fs-h1-sub: clamp(26px, 2.9vw, 42px);
+  --fs-h1: clamp(30px, 4.1vw, 54px);
   --r-sm: 8px;
   --r-md: 16px;
   --r-pill: 9999px;
@@ -224,9 +226,10 @@ html:root[data-theme="ivory"] {
   --table-head: #F4F2EC;
   --btn-simple: #E8E5DD;
   --ink: #111113;
-  --ink-2: #4A4A52;
-  --muted: #6E6E78;
-  --muted-2: #7E7E88;
+  --ink-card: #1D1E22;
+  --ink-2: #3F4048;
+  --muted: #5E5F69;
+  --muted-2: #73747E;
   --cta-bg: #111113;
   --cta-bg-hover: #27272A;
   --cta-ink: #F7F6F2;
@@ -258,11 +261,11 @@ html:root[data-theme="ivory"] {
   --vernier-tick: rgba(17, 17, 19, 0.22); /* oklch(0.1785 0.0041 285.98 / 0.22) */
   --vernier-tick-hi: rgba(154, 107, 34, 0.55); /* oklch(0.5638 0.1050 73.87 / 0.55) */
   --chart-grid: rgba(17, 17, 19, 0.09); /* oklch(0.1785 0.0041 285.98 / 0.09) */
-  --chart-axis: #6E6E78; /* oklch(0.5416 0.0154 285.87) */
+  --chart-axis: #5E5F69; /* oklch(0.4881 0.0159 281.24) */
   --chart-tooltip-bg: #FFFFFF; /* oklch(1.0000 0.0000 0.00) */
   --chart-series-1: #9A6B22; /* oklch(0.5638 0.1050 73.87) */
   --chart-series-2: #0F766E; /* oklch(0.5109 0.0861 186.39) */
-  --chart-series-3: #4A4A52; /* oklch(0.4121 0.0132 285.81) */
+  --chart-series-3: #3F4048; /* oklch(0.3736 0.0137 280.05) */
   --chart-series-4: #B45309; /* oklch(0.5553 0.1455 49.00) */
   --chart-series-5: #BE123C; /* oklch(0.5143 0.1978 16.93) */
   --spectral-hairline: linear-gradient(90deg, transparent 0%, rgba(15, 118, 110, 0.34) 28%, rgba(154, 107, 34, 0.58) 54%, rgba(190, 18, 60, 0.22) 78%, transparent 100%); /* OKLCH F/d/C: oklch(0.5109 0.0861 186.39) -> oklch(0.5638 0.1050 73.87) -> oklch(0.5143 0.1978 16.93) */
@@ -306,26 +309,31 @@ html:root[data-theme="ivory"] {
   }
 }
 
-/* CJK Typography Iron Laws: Zero Negative Tracking & Comfortable Leading */
+/* CJK Typography Iron Laws: Optical Sculpted Display + Zero Negative Tracking */
 html[data-lang="zh"] body,
 html[lang^="zh"] body {
-  line-height: 1.7;
+  line-height: 1.68;
   letter-spacing: 0.005em;
 }
 
 html[data-lang="zh"] h1,
+html[data-lang="zh"] .h1,
+html[lang^="zh"] h1,
+html[lang^="zh"] .h1 {
+  letter-spacing: 0em !important;
+  line-height: 1.16;
+  font-weight: 580;
+}
+
 html[data-lang="zh"] h2,
 html[data-lang="zh"] h3,
-html[data-lang="zh"] .h1,
 html[data-lang="zh"] .h2,
 html[data-lang="zh"] .h3,
-html[lang^="zh"] h1,
 html[lang^="zh"] h2,
 html[lang^="zh"] h3,
-html[lang^="zh"] .h1,
 html[lang^="zh"] .h2,
 html[lang^="zh"] .h3 {
-  letter-spacing: 0.01em !important;
+  letter-spacing: 0.005em !important;
   line-height: 1.24;
 }
 

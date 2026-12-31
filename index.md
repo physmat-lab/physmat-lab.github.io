@@ -65,15 +65,23 @@ Built for WebGL2, UE5, and 7nm silicon.
 
 Zero-LUT closed-form optics for 4K rendering, 7nm ECO closure, and Physical AI.
 
+Free PBR Audit
+
 Try Free PBR Calibrator
 
-Get Pack · From $19
+Pack · From $19
 
 0 KB LUT · WebGL2
 
 Live
 
+PhysMat
+
 PhysMat Studio
+
+60
+
+FPS
 
 WEBGL2
 
@@ -272,11 +280,3 @@ Article
 PML-CERT-EDA-2026
 
 ExactSynth 45nm & 7nm Third-Party Signoff Certificate
-
-OpenROAD -21.58% Area (0 DRC) · OpenSTA -55.02% Leak · Kepler SAT UNSAT
-
-PDF ›
-
-Article
-
-PML-DOSSIER-2026

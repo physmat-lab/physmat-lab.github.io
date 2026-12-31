@@ -186,7 +186,7 @@
     }
     if (listEl) {
       listEl.innerHTML = rep.checks.map(function (c) {
-        return "<div class='ze-chk'><span>" + (en ? c.en : c.zh) + "</span><span class='" + (c.ok ? "ze-pass" : "ze-fail") + "'>" + c.val + "</span></div>";
+        return "<div class='ze-chk'><span>" + escapeHtml(en ? c.en : c.zh) + "</span><span class='" + (c.ok ? "ze-pass" : "ze-fail") + "'>" + escapeHtml(c.val) + "</span></div>";
       }).join("");
     }
   }
@@ -317,8 +317,9 @@
 
     var style = styleSel ? styleSel.value : "gbt7714";
     var shared = isShareUnlocked();
-    var pro = isProUnlocked();
-    var quota = calcFixQuotaWasm(lines.length, shared, pro);
+    var isOfflinePaid = Boolean(document.body && document.body.getAttribute("data-offline-paid-kit") === "1");
+    var pro = isOfflinePaid || isProUnlocked();
+    var quota = pro ? lines.length : calcFixQuotaWasm(lines.length, shared, pro);
 
     var items = lines.map(function (ln, idx) { return normalizeReferenceLine(ln, idx, style); });
     var totalErrs = items.reduce(function (acc, it) { return acc + it.errs.length; }, 0);
@@ -440,13 +441,24 @@
   async function bootWasm() {
     var badge = document.getElementById("ze-wasm-badge");
     try {
-      var resp = await fetch("assets/wasm/paper_viral_core.wasm");
-      if (!resp.ok) throw new Error("HTTP " + resp.status);
-      var buf = await resp.arrayBuffer();
-      var inst = await WebAssembly.instantiate(buf, {});
-      wasmCore = inst.instance.exports;
-      if (badge) {
-        badge.textContent = "WASM32 SILICON KERNEL ACTIVE · " + buf.byteLength + " B · 0 IMPORTS · 0 BYTES UPLOADED";
+      var buf = null;
+      if (typeof window.__PM_INLINE_WASM_B64__ === "string" && window.__PM_INLINE_WASM_B64__.length > 32) {
+        var binStr = atob(window.__PM_INLINE_WASM_B64__);
+        var u8 = new Uint8Array(binStr.length);
+        for (var bi = 0; bi < binStr.length; bi += 1) u8[bi] = binStr.charCodeAt(bi);
+        buf = u8.buffer;
+      } else if (location.protocol !== "file:") {
+        var resp = await fetch("assets/wasm/paper_viral_core.wasm");
+        if (resp.ok) buf = await resp.arrayBuffer();
+      }
+      if (buf) {
+        var inst = await WebAssembly.instantiate(buf, {});
+        wasmCore = inst.instance.exports;
+        if (badge) {
+          badge.textContent = "WASM32 SILICON KERNEL ACTIVE · " + buf.byteLength + " B · 0 IMPORTS · 0 BYTES UPLOADED";
+        }
+      } else if (badge) {
+        badge.textContent = "LOCAL DETERMINISTIC ENGINE ACTIVE · 0 BYTES UPLOADED";
       }
     } catch (_) {
       if (badge) {
