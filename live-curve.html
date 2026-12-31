@@ -26,6 +26,9 @@
   <script defer src="assets/attribution.js"></script>
   <script defer src="assets/wish_commerce_os.js"></script>
   <script defer src="assets/wish_shell.js"></script>
+  <link rel="icon" href="favicon.ico" sizes="48x48"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
+  <link rel="manifest" href="site.webmanifest"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Live Bitcoin-Anchored Equity &amp; Fault-Tolerance Curve (V24) · PhysMat Lab"/>
   <meta name="twitter:description" content="Unfalsifiable real-money V24 TWRR equity &amp; drawdown curve anchored to Bitcoin mainnet blocks with SHA-256 hash chaining. Independently verify every anchor point directly in your browser using WebCrypto."/>
@@ -59,22 +62,22 @@
 
     <div class="lc-grid-4">
       <div class="lc-card">
-        <div class="mono" style="font-size:.7rem;color:var(--muted)"><span class="t-en">LIVE TWRR RETURN / NAV</span><span class="t-zh">实盘累计净值涨幅</span></div>
+        <div class="mono" style="font-size:12px;color:var(--muted)"><span class="t-en">LIVE TWRR RETURN / NAV</span><span class="t-zh">实盘累计净值涨幅</span></div>
         <div id="lc-kpi-ret" class="lc-val" style="color:var(--cyan)">—</div>
         <div id="lc-kpi-nav" class="mono" style="font-size:.74rem;color:var(--muted);margin-top:4px">NAV —</div>
       </div>
       <div class="lc-card">
-        <div class="mono" style="font-size:.7rem;color:var(--muted)"><span class="t-en">REALIZED MAX DRAWDOWN</span><span class="t-zh">实盘最大回撤（容错标尺）</span></div>
+        <div class="mono" style="font-size:12px;color:var(--muted)"><span class="t-en">REALIZED MAX DRAWDOWN</span><span class="t-zh">实盘最大回撤（容错标尺）</span></div>
         <div id="lc-kpi-dd" class="lc-val" style="color:var(--gold-hi)">—</div>
         <div id="lc-kpi-curdd" class="mono" style="font-size:.74rem;color:var(--muted);margin-top:4px">Current DD: —</div>
       </div>
       <div class="lc-card">
-        <div class="mono" style="font-size:.7rem;color:var(--muted)"><span class="t-en">LATEST BITCOIN MAINNET BLOCK</span><span class="t-zh">最新锚定比特币主网区块</span></div>
+        <div class="mono" style="font-size:12px;color:var(--muted)"><span class="t-en">LATEST BITCOIN MAINNET BLOCK</span><span class="t-zh">最新锚定比特币主网区块</span></div>
         <div id="lc-kpi-btc" class="lc-val">—</div>
-        <a id="lc-kpi-btc-link" href="https://mempool.space/" target="_blank" rel="noopener" class="mono" style="font-size:.72rem;color:var(--cyan);display:inline-block;margin-top:4px">Inspect on Mempool.space ↗</a>
+        <a id="lc-kpi-btc-link" href="https://mempool.space/" target="_blank" rel="noopener" class="mono" style="font-size:12px;color:var(--cyan);display:inline-block;margin-top:4px">Inspect on Mempool.space ↗</a>
       </div>
       <div class="lc-card">
-        <div class="mono" style="font-size:.7rem;color:var(--muted)"><span class="t-en">LOCAL WEBCRYPTO AUDIT</span><span class="t-zh">本地哈希链验真状态</span></div>
+        <div class="mono" style="font-size:12px;color:var(--muted)"><span class="t-en">LOCAL WEBCRYPTO AUDIT</span><span class="t-zh">本地哈希链验真状态</span></div>
         <div id="lc-kpi-audit" class="lc-val" style="font-size:1.35rem;color:var(--cyan)">Checking…</div>
         <div id="lc-kpi-pts" class="mono" style="font-size:.74rem;color:var(--muted);margin-top:4px">Points: —</div>
       </div>
@@ -93,24 +96,24 @@
       </div>
       <div class="lc-grid" style="margin-top:14px">
         <div class="lc-card">
-          <div class="mono" style="font-size:.68rem;color:var(--muted)"><span class="t-en">BLACK-SWAN INDEX (0-100)</span><span class="t-zh">黑天鹅临界指数 (0-100)</span></div>
+          <div class="mono" style="font-size:12px;color:var(--muted)"><span class="t-en">BLACK-SWAN INDEX (0-100)</span><span class="t-zh">黑天鹅临界指数 (0-100)</span></div>
           <div id="lc-m-bsi" class="lc-val" style="font-size:1.55rem;color:var(--gold-hi)">—</div>
-          <div id="lc-m-p72" class="mono" style="font-size:.72rem;color:var(--muted);margin-top:4px">72h Transition Prob: —</div>
+          <div id="lc-m-p72" class="mono" style="font-size:12px;color:var(--muted);margin-top:4px">72h Transition Prob: —</div>
         </div>
         <div class="lc-card">
-          <div class="mono" style="font-size:.68rem;color:var(--muted)"><span class="t-en">CRITICAL SLOWING &amp; CROSS-ASSET</span><span class="t-zh">临界慢化 / 跨资产共振</span></div>
+          <div class="mono" style="font-size:12px;color:var(--muted)"><span class="t-en">CRITICAL SLOWING &amp; CROSS-ASSET</span><span class="t-zh">临界慢化 / 跨资产共振</span></div>
           <div id="lc-m-csd" class="lc-val" style="font-size:1.35rem;color:var(--cyan)">—</div>
-          <div id="lc-m-cross" class="mono" style="font-size:.72rem;color:var(--muted);margin-top:4px">Cross-Asset Stress: —</div>
+          <div id="lc-m-cross" class="mono" style="font-size:12px;color:var(--muted);margin-top:4px">Cross-Asset Stress: —</div>
         </div>
         <div class="lc-card">
-          <div class="mono" style="font-size:.68rem;color:var(--muted)"><span class="t-en">FAT-TAIL CLIFF &amp; CROWD STRESS</span><span class="t-zh">厚尾清算悬崖 / 拥挤度</span></div>
+          <div class="mono" style="font-size:12px;color:var(--muted)"><span class="t-en">FAT-TAIL CLIFF &amp; CROWD STRESS</span><span class="t-zh">厚尾清算悬崖 / 拥挤度</span></div>
           <div id="lc-m-tail" class="lc-val" style="font-size:1.35rem;color:var(--gold-hi)">—</div>
-          <div id="lc-m-crowd" class="mono" style="font-size:.72rem;color:var(--muted);margin-top:4px">Leverage Crowd: —</div>
+          <div id="lc-m-crowd" class="mono" style="font-size:12px;color:var(--muted);margin-top:4px">Leverage Crowd: —</div>
         </div>
         <div class="lc-card">
-          <div class="mono" style="font-size:.68rem;color:var(--muted)"><span class="t-en">PROBABILITY MISPRICING RADAR</span><span class="t-zh">非线性概率错价活度</span></div>
+          <div class="mono" style="font-size:12px;color:var(--muted)"><span class="t-en">PROBABILITY MISPRICING RADAR</span><span class="t-zh">非线性概率错价活度</span></div>
           <div id="lc-m-edges" class="lc-val" style="font-size:1.35rem;color:var(--cyan)">—</div>
-          <div id="lc-m-ts" class="mono" style="font-size:.72rem;color:var(--muted);margin-top:4px">Sync UTC: —</div>
+          <div id="lc-m-ts" class="mono" style="font-size:12px;color:var(--muted);margin-top:4px">Sync UTC: —</div>
         </div>
       </div>
       <div id="lc-macro-strip" class="mono" style="margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(7,9,15,0.85);border:1px solid rgba(255,255,255,0.08);font-size:.74rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
@@ -122,7 +125,7 @@
     <div class="lc-chart-box">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
         <span class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">REAL-TIME TWRR NAV CURVE (GOLD→CYAN) &amp; DRAWDOWN FAULT-TOLERANCE BAND (RED)</span><span class="t-zh">实盘份额净值曲线（金→青）与回撤容错带（红）</span></span>
-        <span id="lc-updated-at" class="mono" style="font-size:.72rem;color:var(--muted)">Loading live feed from api.physmatlab.com/v1/proof/live-curve…</span>
+        <span id="lc-updated-at" class="mono" style="font-size:12px;color:var(--muted)">Loading live feed from api.physmatlab.com/v1/proof/live-curve…</span>
       </div>
       <canvas id="lc-canvas" width="1120" height="360"></canvas>
     </div>
@@ -144,7 +147,7 @@
     <div style="margin-top:26px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
         <h2 class="h3" style="font-size:1.28rem;margin:0"><span class="t-en">Immutable Bitcoin-Anchored Audit Ledger (Newest First)</span><span class="t-zh">不可篡改比特币锚定实盘账本明细（最新在前）</span></h2>
-        <span class="mono" style="font-size:.72rem;color:var(--muted)">Black-box isolated: zero position or parameter leakage</span>
+        <span class="mono" style="font-size:12px;color:var(--muted)">Black-box isolated: zero position or parameter leakage</span>
       </div>
       <div class="table-wrap">
         <table class="data-tbl">
@@ -297,7 +300,7 @@
     // Main curve stroke
     var lgrad = ctx.createLinearGradient(padL, 0, W - padR, 0);
     lgrad.addColorStop(0, "#e5c185");
-    lgrad.addColorStop(1, "#5eead4");
+    lgrad.addColorStop(1, "#5EBCB6");
     ctx.strokeStyle = lgrad;
     ctx.lineWidth = 3.2;
     ctx.beginPath();
@@ -313,7 +316,7 @@
       var isLast = m === points.length - 1;
       ctx.beginPath();
       ctx.arc(px, py, isLast ? 6 : 3.8, 0, Math.PI * 2);
-      ctx.fillStyle = isLast ? "#5eead4" : "#e5c185";
+      ctx.fillStyle = isLast ? "#5EBCB6" : "#e5c185";
       ctx.fill();
       ctx.strokeStyle = "#07090f";
       ctx.lineWidth = 2;
@@ -386,7 +389,7 @@
           b.textContent = lat.macro_regime + " · THROTTLE " + Number(lat.defensive_throttle_pct || 0).toFixed(0) + "%";
           var isCrit = lat.macro_regime === "BLACK_SWAN_CRITICAL";
           var isWarn = lat.macro_regime === "PRE_STORM_WARNING";
-          b.style.color = isCrit ? "#fca5a5" : (isWarn ? "#e5c185" : "#5eead4");
+          b.style.color = isCrit ? "#fca5a5" : (isWarn ? "#e5c185" : "#5EBCB6");
           b.style.borderColor = isCrit ? "rgba(248,113,113,0.55)" : (isWarn ? "rgba(229,193,133,0.55)" : "rgba(94,234,212,0.45)");
         }
         var p = lat.pillars || {};

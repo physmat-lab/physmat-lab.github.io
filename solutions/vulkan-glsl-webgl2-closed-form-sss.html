@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Vulkan GLSL &amp; WebGL2 Closed-Form 4D Subsurface Scattering · PhysMat Lab</title>
   <meta name="description" content="Run physically grounded subsurface scattering in custom Vulkan engines and browser WebGL2 configurators with 0 KB LUT downloads and pure ALU fragment execution."/>
-  <meta name="theme-color" content="#0B0B0C"/>
+  <meta name="theme-color" content="#08090A"/>
   <link rel="canonical" href="https://physmatlab.com/solutions/vulkan-glsl-webgl2-closed-form-sss.html"/>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
   <link rel="stylesheet" href="../assets/wish_tokens.css"/>
@@ -29,6 +29,9 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/hero/hero_sss_optics.jpg"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Cross-Platform Vulkan GLSL & WebGL2 Closed-Form 4D Subsurface Scattering","description":"Run physically grounded subsurface scattering in custom Vulkan engines and browser WebGL2 configurators with 0 KB LUT downloads and pure ALU fragment execution.","url":"https://physmatlab.com/solutions/vulkan-glsl-webgl2-closed-form-sss.html","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://physmatlab.com/assets/hero/hero_sss_optics.jpg","author":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"},"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does WebGL2 require any server-side GPU rendering?","acceptedAnswer":{"@type":"Answer","text":"No. Everything executes 100% locally in the visitor's browser via WebGL2 and a tiny WebAssembly helper."}},{"@type":"Question","name":"Can we embed it into a commercial SaaS 3D configurator?","acceptedAnswer":{"@type":"Answer","text":"Yes. Up to 5 seats are covered by the $199 perpetual pack, and full OEM/SDK white-label redistribution is available via Enterprise licensing."}},{"@type":"Question","name":"Is the shader free of third-party dependencies?","acceptedAnswer":{"@type":"Answer","text":"Yes. Self-contained GLSL with zero external texture or engine framework dependencies."}}]}]}</script>
   <style>.hcell{opacity:1!important;transform:none!important}</style>
+  <link rel="icon" href="../favicon.ico" sizes="48x48"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"/>
+  <link rel="manifest" href="../site.webmanifest"/>
   <link rel="stylesheet" href="../assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
 </head>
@@ -87,7 +90,7 @@
       <div class="ed-code-wrap">
         <div class="ed-code-head">
           <span>GLSL · WebGL2 / Vulkan GLSL Fragment Integration</span>
-          <button type="button" class="btn btn-ghost btn-sm ed-copy-btn" style="padding:3px 9px;font-size:.7rem">Copy</button>
+          <button type="button" class="btn btn-ghost btn-sm ed-copy-btn" style="padding:3px 9px;font-size:12px">Copy</button>
         </div>
         <pre><code class="language-glsl">// Pure ALU closed-form 4D Analytic SSS (0 sampler bindings required)
 vec3 sss = physmat_eval_4d_sss(N, L, V, albedo, meanFreePath, thickness, anisotropy);
@@ -145,23 +148,23 @@ fragColor = vec4(tonemap_aces(sss + specular), 1.0);</code></pre>
       <h2 id="related"><span class="t-en">Related Engineering Guides</span><span class="t-zh">延伸工程方案</span></h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px">
           <a href="ue5-ssss-silhouette-bleeding-fix.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">Fix UE5.9 SSSS Silhouette Bleeding &amp; Free +64 MB 4K VRAM →</div>
           </a>
           <a href="ue5-4k-subsurface-scattering-benchmark.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →</div>
           </a>
           <a href="unity-hdrp-urp-0kb-sss-shader.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">Unity URP &amp; HDRP 0 KB LUT Subsurface Scattering Shader →</div>
           </a>
           <a href="physical-ai-4-modality-synthetic-sensor-data.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Physical AI Data</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Physical AI Data</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) →</div>
           </a>
           <a href="lwir-thermal-polarization-sim-to-real-drift.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Physical AI Data</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Physical AI Data</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">Fixing LWIR Thermal &amp; Polarization Sim-to-Real Conservation Drift →</div>
           </a>
       </div>

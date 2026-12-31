@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>考研/四六级/雅思生词本与错题清单 0 上传自动去重、乱码清洗与复习卡片生成器 · PhysMat Lab 零上传电路工场</title>
   <meta name="description" content="到处复制的考研/雅思单词表和错题笔记重复几十条、空格乱码、导入 Anki/Excel 报错？0 上传 3 秒去重清洗直接变标准 TSV 复习卡！"/>
-  <meta name="theme-color" content="#0B0B0C"/>
+  <meta name="theme-color" content="#08090A"/>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
   <link rel="stylesheet" href="../assets/wish_tokens.css"/>
   <link rel="stylesheet" href="../assets/wish_design_compiled.css"/>
@@ -18,8 +18,8 @@
     .sf-code { margin:8px 0 0; white-space:pre-wrap; word-break:break-word; font-family:var(--font-mono); font-size:.78rem; color:var(--cyan); }
     .sf-blur { filter:blur(4.5px); user-select:none; pointer-events:none; opacity:.55; }
     .sf-lock { margin-top:8px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; color:var(--gold-hi); font-size:.76rem; font-weight:700; }
-    .sf-err { display:inline-block; padding:1px 6px; border-radius:6px; background:rgba(251,113,133,0.14); color:var(--coral); font-size:.7rem; font-family:var(--font-mono); margin-right:4px; }
-    .sf-ok { display:inline-block; padding:1px 6px; border-radius:6px; background:rgba(34,211,238,0.14); color:var(--cyan); font-size:.7rem; font-family:var(--font-mono); margin-right:4px; }
+    .sf-err { display:inline-block; padding:1px 6px; border-radius:6px; background:rgba(251,113,133,0.14); color:var(--coral); font-size:12px; font-family:var(--font-mono); margin-right:4px; }
+    .sf-ok { display:inline-block; padding:1px 6px; border-radius:6px; background:rgba(34,211,238,0.14); color:var(--cyan); font-size:12px; font-family:var(--font-mono); margin-right:4px; }
     .sf-score { font-family:var(--font-mono); font-size:2.2rem; font-weight:700; line-height:1; }
     h1, h2, h3, .h1, .h2, .h3 { letter-spacing:0.01em; }
     @media (max-width: 960px) { .sf-grid, .sf-tiers { grid-template-columns:1fr !important; } }
@@ -29,6 +29,12 @@
   <script>(function(){var f=window.fetch,b=document.documentElement.getAttribute("data-base")||"../";if(f)window.fetch=function(u,o){return f.call(this,typeof u==="string"&&u.indexOf("assets/wasm/")===0?b+u:u,o);};})();</script>
   <script defer src="../assets/wish_commerce_os.js"></script>
   <script defer src="../assets/solver_circuit_runtime.js"></script>
+  <link rel="icon" href="../favicon.ico" sizes="48x48"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"/>
+  <link rel="manifest" href="../site.webmanifest"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_tools.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_tools.png"/>
   <link rel="canonical" href="https://physmatlab.com/solvers/edu-vocab-mistake-dedup.html"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
@@ -38,10 +44,6 @@
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="考研/四六级/雅思生词本与错题清单 0 上传自动去重、乱码清洗与复习卡片生成器 · PhysMat Lab 零上传电路工场"/>
-  <meta name="twitter:description" content="到处复制的考研/雅思单词表和错题笔记重复几十条、空格乱码、导入 Anki/Excel 报错？0 上传 3 秒去重清洗直接变标准 TSV 复习卡！"/>
-  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"考研/四六级/雅思生词本与错题清单 0 上传自动去重、乱码清洗与复习卡片生成器 · PhysMat Lab 零上传电路工场","description":"到处复制的考研/雅思单词表和错题笔记重复几十条、空格乱码、导入 Anki/Excel 报错？0 上传 3 秒去重清洗直接变标准 TSV 复习卡！","url":"https://physmatlab.com/solvers/edu-vocab-mistake-dedup.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="../assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
@@ -52,7 +54,7 @@
   <section class="container section-tight">
     <div class="sf-top">
       <div>
-        <div class="mono" style="font-size:.72rem;color:var(--cyan)" id="sf-wasm-badge">WASM32 SILICON KERNEL · LOADING...</div>
+        <div class="mono" style="font-size:12px;color:var(--cyan)" id="sf-wasm-badge">WASM32 SILICON KERNEL · LOADING...</div>
         <div style="font-size:.84rem;margin-top:3px">
           <strong>Day 13 · 学生备考与语言学习</strong> ｜ 评论区痛点病毒系数 <span class="mono" style="color:var(--gold-hi)">K=1.47x</span> ｜ 全程 0 字节上传云端
         </div>
@@ -70,9 +72,9 @@
         <p class="lead" style="margin-top:8px;font-size:.92rem">到处复制的考研/雅思单词表和错题笔记重复几十条、空格乱码、导入 Anki/Excel 报错？0 上传 3 秒去重清洗直接变标准 TSV 复习卡！</p>
       </div>
       <div class="sf-card" style="min-width:200px;text-align:right">
-        <div class="mono" style="font-size:.7rem;color:var(--muted)">LOCAL HEALTH SCORE</div>
+        <div class="mono" style="font-size:12px;color:var(--muted)">LOCAL HEALTH SCORE</div>
         <div class="sf-score" id="sf-score">-- / 100</div>
-        <div class="mono" style="font-size:.72rem;color:var(--gold-hi);margin-top:4px" id="sf-quota">FREE TIER: 2 / N</div>
+        <div class="mono" style="font-size:12px;color:var(--gold-hi);margin-top:4px" id="sf-quota">FREE TIER: 2 / N</div>
       </div>
     </div>
 
@@ -117,18 +119,18 @@ resilient：有弹性的；能迅速恢复的</textarea>
 
     <div class="sf-tiers" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px">
       <div class="sf-card">
-        <div class="mono" style="font-size:.72rem;color:var(--cyan)">FREE · 免费残血传播版</div>
+        <div class="mono" style="font-size:12px;color:var(--cyan)">FREE · 免费残血传播版</div>
         <h3 class="h4" style="margin:6px 0">¥0 免费全维排雷</h3>
         <p style="font-size:.82rem;color:var(--muted);margin:0">免费扫描全表重复词条与格式错乱 + 免费清洗生成前 2 张标准复习卡（转发考研群解锁至 5 张）</p>
       </div>
       <div class="sf-card" style="border-color:rgba(var(--gold-rgb),0.55)">
-        <div class="mono" style="font-size:.72rem;color:var(--gold-hi)">COMMERCIAL · 商业满血买断</div>
+        <div class="mono" style="font-size:12px;color:var(--gold-hi)">COMMERCIAL · 商业满血买断</div>
         <h3 class="h4" style="margin:6px 0">¥49 / $9 全行业通用解锁</h3>
         <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px">商业版 ¥49 / $9 买断：千条词库与错题本一键全量去重导出标准 Anki/CSV</p>
         <button type="button" class="btn btn-primary btn-sm" data-open-checkout="ratchet_starter_9_usd">国际卡 / 爱发电 / USDC 一键买断</button>
       </div>
       <div class="sf-card">
-        <div class="mono" style="font-size:.72rem;color:var(--cyan)">PHYSMAT LAB · 旗舰商业引擎</div>
+        <div class="mono" style="font-size:12px;color:var(--cyan)">PHYSMAT LAB · 旗舰商业引擎</div>
         <h3 class="h4" style="margin:6px 0">需要企业级光学 / 物理 AI / 芯片电路？</h3>
         <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px">访问商业主站，查看 4D SSS 五引擎套件、4 模态物理数据与 7nm ExactSynth 离线引擎。</p>
         <a class="btn btn-secondary btn-sm" href="../pricing.html">查看全线旗舰商业定价 →</a>

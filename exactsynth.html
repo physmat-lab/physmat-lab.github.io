@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>ExactSynth — Air-Gapped Post-Synthesis Silicon Leakage ECO &amp; AI-for-EDA Engine · PhysMat Lab</title>
   <meta name="description" content="Third-party certified post-synthesis resynth &amp; Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area &amp; -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox."/>
-  <meta name="theme-color" content="#0B0B0C"/>
+  <meta name="theme-color" content="#08090A"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="preload" href="assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
@@ -76,6 +76,12 @@
   <script defer src="assets/wish_commerce_os.js"></script>
   <script defer src="assets/wish_shell.js"></script>
   <script defer src="assets/wish_exactsynth_lab.js"></script>
+  <link rel="icon" href="favicon.ico" sizes="48x48"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
+  <link rel="manifest" href="site.webmanifest"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_exactsynth.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_exactsynth.png"/>
   <link rel="canonical" href="https://physmatlab.com/exactsynth.html"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
@@ -85,10 +91,6 @@
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_exactsynth.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="ExactSynth — Air-Gapped Post-Synthesis Silicon Leakage ECO &amp; AI-for-EDA Engine · PhysMat Lab"/>
-  <meta name="twitter:description" content="Third-party certified post-synthesis resynth &amp; Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area &amp; -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox."/>
-  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_exactsynth.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]},{"@type":"SoftwareApplication","name":"ExactSynth Air-Gapped Post-Synthesis Leakage & Multi-Vt ECO Optimizer","applicationCategory":"DeveloperApplication","operatingSystem":"Linux x86_64, Windows x64, WebAssembly (0-Upload Browser)","url":"https://physmatlab.com/exactsynth.html","image":"https://physmatlab.com/assets/og/og_exactsynth.png","description":"Third-party certified post-synthesis resynth & Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area & -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WASM32 sandbox.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"0","highPrice":"3500","offerCount":"4"}}]}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
@@ -159,7 +161,7 @@
       <div style="padding:18px 16px;overflow-x:auto">
         <svg viewBox="0 0 980 176" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ExactSynth Post-Synthesis and Multi-Vt ECO Verification Pipeline" style="width:100%;height:auto;display:block">
           <defs>
-            <linearGradient id="esynGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E5C185"/><stop offset="100%" stop-color="#5EEAD4"/></linearGradient>
+            <linearGradient id="esynGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E5C185"/><stop offset="100%" stop-color="#5EBCB6"/></linearGradient>
             <marker id="esynArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 2L8 5L1 8" stroke="#94949E" stroke-width="1.4" fill="none"/></marker>
           </defs>
           <rect x="14" y="24" width="206" height="126" rx="12" fill="#141416" stroke="rgba(255,255,255,0.16)"/>
@@ -173,12 +175,12 @@
           <text x="284" y="45" fill="#E5C185" font-family="Geist Mono,monospace" font-size="9.5" letter-spacing="0.8">02 · EXACTSYNTH (369 KB)</text>
           <text x="284" y="73" fill="#F5F5F7" font-family="Geist,sans-serif" font-size="15" font-weight="600">Exact Resynth + Multi-Vt</text>
           <text x="284" y="98" fill="#B8B8C0" font-family="Geist Mono,monospace" font-size="11">SLVT → LVT → RVT Swapping</text>
-          <text x="284" y="118" fill="#5EEAD4" font-family="Geist Mono,monospace" font-size="11">4.88 ms ECO · 0 Route Delta</text>
+          <text x="284" y="118" fill="#5EBCB6" font-family="Geist Mono,monospace" font-size="11">4.88 ms ECO · 0 Route Delta</text>
           <text x="284" y="138" fill="#94949E" font-family="Geist Mono,monospace" font-size="10.5">33+ evals/s/core · 0 FlexLM</text>
           <path d="M502 87H546" stroke="url(#esynGold)" stroke-width="1.6" marker-end="url(#esynArr)"/>
 
           <rect x="550" y="24" width="194" height="126" rx="12" fill="#141416" stroke="rgba(94,234,212,0.34)"/>
-          <text x="566" y="50" fill="#5EEAD4" font-family="Geist Mono,monospace" font-size="9.5" letter-spacing="0.8">03 · FORMAL &amp; STA GATE</text>
+          <text x="566" y="50" fill="#5EBCB6" font-family="Geist Mono,monospace" font-size="9.5" letter-spacing="0.8">03 · FORMAL &amp; STA GATE</text>
           <text x="566" y="78" fill="#F5F5F7" font-family="Geist,sans-serif" font-size="14.5" font-weight="600">100% 3rd-Party Proof</text>
           <text x="566" y="102" fill="#B8B8C0" font-family="Geist Mono,monospace" font-size="10.5">Kepler SAT: UNSAT (0.59s)</text>
           <text x="566" y="122" fill="#B8B8C0" font-family="Geist Mono,monospace" font-size="10.5">OpenROAD 0 DRC · STA</text>
@@ -188,7 +190,7 @@
           <text x="802" y="50" fill="#94949E" font-family="Geist Mono,monospace" font-size="10.5" letter-spacing="1.2">04 · DROP-IN SIGN-OFF</text>
           <text x="802" y="78" fill="#F5F5F7" font-family="Geist,sans-serif" font-size="15.5" font-weight="600">Incremental Tcl</text>
           <text x="802" y="102" fill="#E5C185" font-family="Geist Mono,monospace" font-size="11.5">-21.58% 45nm Die Area</text>
-          <text x="802" y="122" fill="#5EEAD4" font-family="Geist Mono,monospace" font-size="11.5">-55.02% 7nm Comb Leak</text>
+          <text x="802" y="122" fill="#5EBCB6" font-family="Geist Mono,monospace" font-size="11.5">-55.02% 7nm Comb Leak</text>
         </svg>
       </div>
     </div>

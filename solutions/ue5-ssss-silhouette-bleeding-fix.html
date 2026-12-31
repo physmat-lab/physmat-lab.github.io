@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Fix UE5.9 SSSS Silhouette Bleeding &amp; Free +64 MB 4K VRAM · PhysMat Lab</title>
   <meta name="description" content="Eliminate Unreal Engine 5.9 Screen-Space Subsurface Scattering halos, pore washout, and +64 MB 4K render-target overhead using a 0 KB LUT closed-form 4D Analytic SSS node (55.9 FPS @ 4K)."/>
-  <meta name="theme-color" content="#0B0B0C"/>
+  <meta name="theme-color" content="#08090A"/>
   <link rel="canonical" href="https://physmatlab.com/solutions/ue5-ssss-silhouette-bleeding-fix.html"/>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
   <link rel="stylesheet" href="../assets/wish_tokens.css"/>
@@ -29,6 +29,9 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/hero/hero_sss_optics.jpg"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How to Fix UE5.9 SSSS Silhouette Bleeding and Reclaim +64 MB 4K VRAM","description":"Eliminate Unreal Engine 5.9 Screen-Space Subsurface Scattering halos, pore washout, and +64 MB 4K render-target overhead using a 0 KB LUT closed-form 4D Analytic SSS node (55.9 FPS @ 4K).","url":"https://physmatlab.com/solutions/ue5-ssss-silhouette-bleeding-fix.html","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://physmatlab.com/assets/hero/hero_sss_optics.jpg","author":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"},"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does PhysMat 4D Analytic SSS require any pre-baked LUT texture?","acceptedAnswer":{"@type":"Answer","text":"No. It uses 0 KB of lookup-table memory and 0 MB of extra screen-space render targets, keeping VRAM strictly flat at 4K."}},{"@type":"Question","name":"Which Unreal Engine versions are packaged?","acceptedAnswer":{"@type":"Answer","text":"The 139 MB Studio Pack includes 10 native UE5.9 .uassets plus portable HLSL source compatible with UE5.3+."}},{"@type":"Question","name":"Can you integrate it into our studio's existing MetaHuman or custom shader pipeline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Our $1,500 48-hour Done-For-You Integration Sprint wires the pass directly into your project with verified ProfileGPU captures."}}]}]}</script>
   <style>.hcell{opacity:1!important;transform:none!important}</style>
+  <link rel="icon" href="../favicon.ico" sizes="48x48"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"/>
+  <link rel="manifest" href="../site.webmanifest"/>
   <link rel="stylesheet" href="../assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
 </head>
@@ -88,7 +91,7 @@
       <div class="ed-code-wrap">
         <div class="ed-code-head">
           <span>HLSL · UE5.9 Custom HLSL Node Drop-In Interface</span>
-          <button type="button" class="btn btn-ghost btn-sm ed-copy-btn" style="padding:3px 9px;font-size:.7rem">Copy</button>
+          <button type="button" class="btn btn-ghost btn-sm ed-copy-btn" style="padding:3px 9px;font-size:12px">Copy</button>
         </div>
         <pre><code class="language-hlsl">// Drop-in 0 KB LUT 4D Analytic SSS evaluation inside UE5 Material Graph
 // Zero screen-space blur pass · Zero Subsurface Profile RT allocation
@@ -149,23 +152,23 @@ float3 OutColor = PhysMat_Eval4DAnalyticSSS(
       <h2 id="related"><span class="t-en">Related Engineering Guides</span><span class="t-zh">延伸工程方案</span></h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px">
           <a href="ue5-4k-subsurface-scattering-benchmark.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →</div>
           </a>
           <a href="unity-hdrp-urp-0kb-sss-shader.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">Unity URP &amp; HDRP 0 KB LUT Subsurface Scattering Shader →</div>
           </a>
           <a href="blender-cycles-subsurface-scattering-speedup.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">Speed Up Blender Cycles Subsurface Scattering by 1.46x (0 KB LUT) →</div>
           </a>
           <a href="physical-ai-4-modality-synthetic-sensor-data.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Physical AI Data</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Physical AI Data</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">4-Modality Conservation-Verified Synthetic Sensor Data (RGB + LWIR + Chemical + Stokes) →</div>
           </a>
           <a href="lwir-thermal-polarization-sim-to-real-drift.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Physical AI Data</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Physical AI Data</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">Fixing LWIR Thermal &amp; Polarization Sim-to-Real Conservation Drift →</div>
           </a>
       </div>

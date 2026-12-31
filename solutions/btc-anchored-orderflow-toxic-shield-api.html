@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>BTC-Anchored Orderflow &amp; Toxic Flow Shield API (SHA-256 Blind-Committed) · PhysMat Lab</title>
   <meta name="description" content="Separating toxic informed orderflow from passive flow with a public SHA-256 blind-committed track record, 20 free wallet trial calls, and zero-dep bot starter."/>
-  <meta name="theme-color" content="#0B0B0C"/>
+  <meta name="theme-color" content="#08090A"/>
   <link rel="canonical" href="https://physmatlab.com/solutions/btc-anchored-orderflow-toxic-shield-api.html"/>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
   <link rel="stylesheet" href="../assets/wish_tokens.css"/>
@@ -29,6 +29,9 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/hero/hero_qed_shield.jpg"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Real-Time BTC-Anchored Toxic Flow Shield for Perp DEX Market Makers","description":"Separating toxic informed orderflow from passive flow with a public SHA-256 blind-committed track record, 20 free wallet trial calls, and zero-dep bot starter.","url":"https://physmatlab.com/solutions/btc-anchored-orderflow-toxic-shield-api.html","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://physmatlab.com/assets/hero/hero_qed_shield.jpg","author":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"},"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I verify the track record is not cherry-picked?","acceptedAnswer":{"@type":"Answer","text":"Every prediction payload is SHA-256 committed ahead of the settlement window and publicly verifiable via /qed/v1/proof/public."}},{"@type":"Question","name":"How do I unlock the 20 free real-time calls?","acceptedAnswer":{"@type":"Answer","text":"Pass your active EVM wallet address via the quickstart script—no signup form or credit card needed."}},{"@type":"Question","name":"Does this service custody user funds?","acceptedAnswer":{"@type":"Answer","text":"Never. QED is a strictly read-only telemetry and risk-shield signal API; your execution keys stay 100% on your own infrastructure."}}]}]}</script>
   <style>.hcell{opacity:1!important;transform:none!important}</style>
+  <link rel="icon" href="../favicon.ico" sizes="48x48"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"/>
+  <link rel="manifest" href="../site.webmanifest"/>
   <link rel="stylesheet" href="../assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
 </head>
@@ -87,7 +90,7 @@
       <div class="ed-code-wrap">
         <div class="ed-code-head">
           <span>BASH · Fetch Live Public Track Record &amp; Quickstart Bot</span>
-          <button type="button" class="btn btn-ghost btn-sm ed-copy-btn" style="padding:3px 9px;font-size:.7rem">Copy</button>
+          <button type="button" class="btn btn-ghost btn-sm ed-copy-btn" style="padding:3px 9px;font-size:12px">Copy</button>
         </div>
         <pre><code class="language-bash"># 1. Inspect public SHA-256 blind-committed performance
 curl -sS https://api.physmatlab.com/qed/v1/proof/public
@@ -147,19 +150,19 @@ git clone https://github.com/physmat-lab/qed-trading-bot-quickstart</code></pre>
       <h2 id="related"><span class="t-en">Related Engineering Guides</span><span class="t-zh">延伸工程方案</span></h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px">
           <a href="x402-base-usdc-micropayments-agent-api.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Quant &amp; Agent APIs</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Quant &amp; Agent APIs</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">HTTP 402 + Base USDC (x402) + Card Dual-Rail Monetization for AI Agents →</div>
           </a>
           <a href="polymarket-deribit-implied-probability-mcp.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Quant &amp; Agent APIs</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Quant &amp; Agent APIs</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">Polymarket vs Deribit Implied Probability &amp; Mispricing Scanner (MCP) →</div>
           </a>
           <a href="ue5-ssss-silhouette-bleeding-fix.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">Fix UE5.9 SSSS Silhouette Bleeding &amp; Free +64 MB 4K VRAM →</div>
           </a>
           <a href="ue5-4k-subsurface-scattering-benchmark.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →</div>
           </a>
       </div>

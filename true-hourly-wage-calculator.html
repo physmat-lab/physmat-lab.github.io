@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>True Hourly Wage & Quit-Job Survival Runway Calculator (Anti-Hustle FIRE Tool) · PhysMat Lab</title>
   <meta name="description" content="Deduct unpaid overtime and commute hours to compute your true hourly wage, quit-job runway months, and financial freedom grade in 0.01ms locally."/>
-  <meta name="theme-color" content="#000000"/>
+  <meta name="theme-color" content="#08090A"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="preload" href="assets/vendor/geist-mono.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
@@ -27,7 +27,7 @@
     .lc-obs-frame { position:relative; border:1.5px solid rgba(var(--cyan-rgb),0.55); border-radius:16px; padding:18px; background:radial-gradient(circle at 18% 15%, rgba(var(--cyan-rgb),0.12), rgba(7,10,16,0.96) 65%); overflow:hidden; box-shadow:0 16px 40px rgba(0,0,0,0.55); }
     .lc-obs-frame.is-tripped { border-color:#f87171; background:radial-gradient(circle at 20% 15%, rgba(248,113,113,0.22), rgba(16,6,10,0.97) 68%); box-shadow:0 0 36px rgba(248,113,113,0.32); }
     .lc-obs-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; }
-    .lc-state-pill { font-family:var(--font-mono); font-size:.72rem; font-weight:700; padding:4px 10px; border-radius:999px; border:1px solid rgba(var(--cyan-rgb),0.5); color:var(--cyan); background:rgba(var(--cyan-rgb),0.12); letter-spacing:.04em; }
+    .lc-state-pill { font-family:var(--font-mono); font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; border:1px solid rgba(var(--cyan-rgb),0.5); color:var(--cyan); background:rgba(var(--cyan-rgb),0.12); letter-spacing:.04em; }
     .lc-obs-frame.is-tripped .lc-state-pill { border-color:#f87171; color:#fecaca; background:rgba(248,113,113,0.24); }
     .lc-scope-canvas { width:100%; height:128px; display:block; border-radius:10px; border:1px solid rgba(255,255,255,0.08); background:rgba(0,0,0,0.45); }
     .lc-pins { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin-top:12px; }
@@ -35,7 +35,7 @@
     .lc-pin.is-lit { border-color:var(--cyan); color:#fff; background:rgba(var(--cyan-rgb),0.2); box-shadow:0 0 12px rgba(var(--cyan-rgb),0.35); }
     .lc-obs-frame.is-tripped .lc-pin.is-lit { border-color:#f87171; background:rgba(248,113,113,0.28); box-shadow:0 0 14px rgba(248,113,113,0.45); }
     .lc-verdict-bar { margin-top:12px; padding:10px 12px; border-radius:10px; background:rgba(0,0,0,0.42); border:1px solid rgba(255,255,255,0.1); font-size:.86rem; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
-    .lc-powered-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; border:1px solid rgba(var(--gold-rgb),0.45); background:rgba(0,0,0,0.68); color:var(--gold-hi); font-family:var(--font-mono); font-size:.68rem; text-decoration:none; letter-spacing:.02em; }
+    .lc-powered-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; border:1px solid rgba(var(--gold-rgb),0.45); background:rgba(0,0,0,0.68); color:var(--gold-hi); font-family:var(--font-mono); font-size:12px; text-decoration:none; letter-spacing:.02em; }
     .lc-powered-badge:hover { border-color:var(--cyan); color:#fff; }
     .lc-trigger-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px; }
     .lc-input-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:10px; }
@@ -52,7 +52,7 @@
     .lc-kv-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0; }
     .lc-kv { padding:10px; border-radius:10px; border:1px solid var(--hairline); background:rgba(255,255,255,0.025); text-align:center; }
     .lc-kv-num { font-family:var(--font-mono); font-size:1.15rem; font-weight:700; color:var(--cyan); }
-    .lc-kv-lbl { font-size:.68rem; color:var(--ink-3); margin-top:2px; }
+    .lc-kv-lbl { font-size:12px; color:var(--ink-3); margin-top:2px; }
     .lc-synergy-box { margin-top:14px; padding:14px; border-radius:12px; border:1px dashed rgba(var(--gold-rgb),0.65); background:linear-gradient(135deg, rgba(var(--gold-rgb),0.09), rgba(var(--cyan-rgb),0.05)); }
     .lc-code-box { width:100%; min-height:112px; padding:12px; border-radius:10px; border:1px solid var(--hairline-hi); background:#05080f; color:#a5f3fc; font-family:var(--font-mono); font-size:.76rem; line-height:1.5; resize:vertical; }
     .lc-tiers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px; }
@@ -79,6 +79,12 @@
   <script defer src="assets/wish_shell.js"></script>
   <script>window.__LC_DEFAULT_TAB="omni";window.__LC_DEFAULT_DOMAIN="career";</script>
   <script defer src="assets/wish_logic_chip.js"></script>
+  <link rel="icon" href="favicon.ico" sizes="48x48"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
+  <link rel="manifest" href="site.webmanifest"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <link rel="canonical" href="https://physmatlab.com/true-hourly-wage-calculator.html"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
@@ -88,10 +94,6 @@
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="True Hourly Wage &amp; Quit-Job Survival Runway Calculator (Anti-Hustle FIRE Tool) · PhysMat Lab"/>
-  <meta name="twitter:description" content="Deduct unpaid overtime and commute hours to compute your true hourly wage, quit-job runway months, and financial freedom grade in 0.01ms locally."/>
-  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"True Hourly Wage & Quit-Job Survival Runway Calculator (Anti-Hustle FIRE Tool) · PhysMat Lab","description":"Deduct unpaid overtime and commute hours to compute your true hourly wage, quit-job runway months, and financial freedom grade in 0.01ms locally.","url":"https://physmatlab.com/true-hourly-wage-calculator.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
@@ -168,7 +170,7 @@
           <div class="lc-obs-frame" id="lc-obs-widget">
             <div class="lc-obs-head">
               <div>
-                <div class="mono" style="font-size:.68rem;color:var(--ink-3);letter-spacing:.08em">OBS BROWSER SOURCE · 0.01ms WASM</div>
+                <div class="mono" style="font-size:12px;color:var(--ink-3);letter-spacing:.08em">OBS BROWSER SOURCE · 0.01ms WASM</div>
                 <div style="font-size:1.08rem;font-weight:700;margin-top:2px" id="lc-obs-title">LIVE RED-FLAG &amp; HYPE BREAKER</div>
               </div>
               <div style="text-align:right">
@@ -255,7 +257,7 @@
         <!-- Right Column: Startup Pain Calculator (ROI + Micro-Payment Savings) -->
         <div class="lc-hide-obs" style="display:flex;flex-direction:column;gap:14px">
           <div class="lc-card is-hi">
-            <div class="mono" style="font-size:.72rem;color:var(--cyan)">FOR STREAM PLATFORMS (TikFinity / Tangia / Blerp / Streamloots / Guilds)</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan)">FOR STREAM PLATFORMS (TikFinity / Tangia / Blerp / Streamloots / Guilds)</div>
             <h2 class="h3" style="margin:6px 0 8px">
               <span class="t-en">Kill Latency &amp; Micro-Payment Fee Bleed</span>
               <span class="t-zh">直播平台 ROI 归因 &amp; 微支付双重抽税省费计算器</span>
@@ -291,7 +293,7 @@
           </div>
 
           <div class="lc-card is-gold">
-            <div class="mono" style="font-size:.72rem;color:var(--gold-hi)">TROJAN HORSE PLG LOOP</div>
+            <div class="mono" style="font-size:12px;color:var(--gold-hi)">TROJAN HORSE PLG LOOP</div>
             <div style="font-size:.84rem;margin-top:6px;line-height:1.55">
               <span class="t-en"><strong>Free tier = infinite distribution:</strong> Every free streamer keeps the subtle <code>⚡ Powered by PhysMat Logic Chip</code> badge on-screen. Upgrading to White-Label ($9 / $39) peels the badge and unlocks custom rules.</span>
               <span class="t-zh"><strong>免费版 = 终身自动拉新：</strong>所有免费主播屏幕角落自动保留极简 <code>⚡ Powered by</code> 活体回流标；升级 $9 / $39 白标版立刻去水印并解锁自定义规则。</span>
@@ -307,7 +309,7 @@
         <!-- Left: 6-Axis Diagnostic + 3s Decision Fuse -->
         <div style="display:flex;flex-direction:column;gap:16px">
           <div class="lc-card">
-            <div class="mono" style="font-size:.72rem;color:var(--cyan)">4,096-STATE QUOTIENT COMPRESSOR · 0 LLM TOKENS</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan)">4,096-STATE QUOTIENT COMPRESSOR · 0 LLM TOKENS</div>
             <h2 class="h3" style="margin:6px 0 12px">
               <span class="t-en">30-Second Mental Circuit Diagnostic (SBTI Hardware Edition)</span>
               <span class="t-zh">30 秒《人生电路诊断书》（SBTI 硬核工业美学升级版）</span>
@@ -343,7 +345,7 @@
           <!-- 3-Second Physical Decision Fuse -->
           <div class="lc-card is-gold" style="padding:14px">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-              <div class="mono" style="font-size:.7rem;color:var(--gold-hi)">3-SECOND DECISION BREAKER · <span class="t-en">STOP OVERTHINKING</span><span class="t-zh">3秒物理决策熔断拉闸</span></div>
+              <div class="mono" style="font-size:12px;color:var(--gold-hi)">3-SECOND DECISION BREAKER · <span class="t-en">STOP OVERTHINKING</span><span class="t-zh">3秒物理决策熔断拉闸</span></div>
             </div>
             <div class="lc-input-row" style="margin-top:8px">
               <div class="lc-field"><label>MENTAL FATIGUE / 心累度 (0-100)</label><input type="number" id="lc-fuse-f" value="78" min="0" max="100"/></div>
@@ -392,8 +394,8 @@
             <!-- Dual-Board Series Match (K>1 Viral Hook) -->
             <div class="lc-synergy-box">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-                <div class="mono" style="font-size:.72rem;color:var(--gold-hi)">DUAL-BOARD SERIES CIRCUIT MATCH (K&gt;1 LOOP)</div>
-                <button type="button" class="btn btn-secondary btn-sm" id="lc-sim-partner" style="padding:4px 10px;font-size:.72rem">
+                <div class="mono" style="font-size:12px;color:var(--gold-hi)">DUAL-BOARD SERIES CIRCUIT MATCH (K&gt;1 LOOP)</div>
+                <button type="button" class="btn btn-secondary btn-sm" id="lc-sim-partner" style="padding:4px 10px;font-size:12px">
                   <span class="t-en">🎲 Simulate Random Partner</span>
                   <span class="t-zh">🎲 随机串联一位搭子试试</span>
                 </button>
@@ -423,7 +425,7 @@
     <div class="lc-panel lc-hide-obs" id="lc-panel-sdk">
       <div class="lc-grid">
         <div class="lc-card is-hi">
-          <div class="mono" style="font-size:.72rem;color:var(--cyan)">LLM BILL COLLAPSE ESTIMATOR · POWERED BY WASM</div>
+          <div class="mono" style="font-size:12px;color:var(--cyan)">LLM BILL COLLAPSE ESTIMATOR · POWERED BY WASM</div>
           <h2 class="h3" style="margin:6px 0 8px">
             <span class="t-en">Replace Slow, Costly LLM Prompt Branches with a 2.2 KB Chip</span>
             <span class="t-zh">用 2.2 KB 本地逻辑芯片，彻底砍掉创业站的大模型账单</span>
@@ -451,7 +453,7 @@
 
         <div class="lc-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-            <div class="mono" style="font-size:.72rem;color:var(--gold-hi)">3-LINE EMBED SNIPPET (INSTANT CLONE)</div>
+            <div class="mono" style="font-size:12px;color:var(--gold-hi)">3-LINE EMBED SNIPPET (INSTANT CLONE)</div>
             <button type="button" class="btn btn-secondary btn-sm" id="lc-copy-embed">
               <span class="t-en">📋 Copy Snippet</span><span class="t-zh">📋 复制嵌入代码</span>
             </button>
@@ -467,7 +469,7 @@
       <!-- 3-Tier Commercial Monetization Wall (Wired to Verified 4-Rail Checkout) -->
       <div class="lc-tiers">
         <div class="lc-tier">
-          <div class="mono" style="font-size:.72rem;color:var(--ink-3)">TIER 01 · VIRAL PLG</div>
+          <div class="mono" style="font-size:12px;color:var(--ink-3)">TIER 01 · VIRAL PLG</div>
           <h3 class="h4" style="margin:0"><span class="t-en">Free Forever (With Badge)</span><span class="t-zh">永久免费版（带回流徽章）</span></h3>
           <div class="mono" style="font-size:1.5rem;font-weight:700">$0</div>
           <ul class="sku-list" style="font-size:.82rem">
@@ -481,7 +483,7 @@
         </div>
 
         <div class="lc-tier is-featured">
-          <div class="mono" style="font-size:.72rem;color:var(--cyan)">TIER 02 · WHITE-LABEL &amp; PRO SDK</div>
+          <div class="mono" style="font-size:12px;color:var(--cyan)">TIER 02 · WHITE-LABEL &amp; PRO SDK</div>
           <h3 class="h4" style="margin:0"><span class="t-en">Creator &amp; Indie White-Label</span><span class="t-zh">主播 / 独立站白标商用版</span></h3>
           <div class="mono" style="font-size:1.5rem;font-weight:700">$9 <span style="font-size:.82rem;color:var(--ink-2)">one-time</span> / $39<span style="font-size:.82rem;color:var(--ink-2)">/mo</span></div>
           <ul class="sku-list" style="font-size:.82rem">
@@ -500,7 +502,7 @@
         </div>
 
         <div class="lc-tier is-gold">
-          <div class="mono" style="font-size:.72rem;color:var(--gold-hi)">TIER 03 · STARTUP &amp; PLATFORM B2B</div>
+          <div class="mono" style="font-size:12px;color:var(--gold-hi)">TIER 03 · STARTUP &amp; PLATFORM B2B</div>
           <h3 class="h4" style="margin:0"><span class="t-en">24h Custom Compiled Logic Chip</span><span class="t-zh">24 小时定制创业站专属逻辑芯片</span></h3>
           <div class="mono" style="font-size:1.5rem;font-weight:700">$199 <span style="font-size:.82rem;color:var(--ink-2)">(¥999 · 100% refundable SLA)</span></div>
           <ul class="sku-list" style="font-size:.82rem">
@@ -519,7 +521,7 @@
     <!-- ==================== TAB 4: 10-DOMAIN GLOBAL MASS-CULTURE CHIP MATRIX ==================== -->
     <div class="lc-panel lc-hide-obs" id="lc-panel-omni">
       <div class="lc-card is-hi" style="margin-bottom:14px">
-        <div class="mono" style="font-size:.72rem;color:var(--cyan)">1 SINGLE ZERO-IMPORT WASM32 DIE · 10 GLOBAL HIGH-ATTENTION CULTURE DOMAINS</div>
+        <div class="mono" style="font-size:12px;color:var(--cyan)">1 SINGLE ZERO-IMPORT WASM32 DIE · 10 GLOBAL HIGH-ATTENTION CULTURE DOMAINS</div>
         <h2 class="h3" style="margin:6px 0 8px">
           <span class="t-en">Switch Any Viral Consumer Vertical — Same 0ms Silicon Core</span>
           <span class="t-zh">一键切换全球 8 大高吸金大众文化域（同一颗零导入硅片 0ms 直算）</span>
@@ -538,7 +540,7 @@
 
       <div class="lc-grid">
         <div class="lc-card">
-          <div class="mono" style="font-size:.72rem;color:var(--gold-hi)" id="lc-omni-meta">DOMAIN INPUT PINS · 0ms WASM</div>
+          <div class="mono" style="font-size:12px;color:var(--gold-hi)" id="lc-omni-meta">DOMAIN INPUT PINS · 0ms WASM</div>
           <h3 class="h4" style="margin:6px 0 10px" id="lc-omni-title">12-Season Color Analysis Matrix</h3>
           <div class="lc-slider-group" id="lc-omni-inputs"></div>
         </div>
@@ -567,7 +569,7 @@
     <!-- 40% Creator Affiliate Compounding Lever (Hidden in OBS transparent mode) -->
     <div class="lc-card is-gold lc-hide-obs" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
       <div>
-        <div class="mono" style="font-size:.72rem;color:var(--gold-hi)">35%–40% CREATOR AFFILIATE · 30-DAY COOKIE · INSTANT TRACKING LINK</div>
+        <div class="mono" style="font-size:12px;color:var(--gold-hi)">35%–40% CREATOR AFFILIATE · 30-DAY COOKIE · INSTANT TRACKING LINK</div>
         <div style="font-size:.88rem;margin-top:4px">
           <span class="t-en"><strong>Creator, Streamer, or Indie Blogger?</strong> Demo any of these 10 zero-API chips to your audience and earn <strong>40% recurring/one-time revshare</strong> across White-Label ($9/$39) &amp; Custom Chip ($199) orders.</span>
           <span class="t-zh"><strong>你是主播、博主或独立开发测评 UP 主？</strong>拍一条实测切片分享给粉丝，3 秒生成你的专属分润链接，白标/定制单全站自动分你 <strong>35%–40% 佣金</strong>（30 天持久化追踪）。</span>

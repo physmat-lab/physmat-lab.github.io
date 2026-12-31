@@ -16,6 +16,12 @@
   <script defer src="assets/wish_commerce_os.js"></script>
   <script defer src="assets/wish_shell.js"></script>
   <script defer src="assets/editorial_reader.js"></script>
+  <link rel="icon" href="favicon.ico" sizes="48x48"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
+  <link rel="manifest" href="site.webmanifest"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_enterprise.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_enterprise.png"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
   <meta property="og:title" content="Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real · PhysMat Lab"/>
@@ -24,10 +30,6 @@
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real · PhysMat Lab"/>
-  <meta name="twitter:description" content="Auditing 6.29M pixels across pixel-registered Visible RGB, 8-14 um radiometric thermal LWIR, spectral optical depth, and polarization passivity with 0 physical conservation violations."/>
-  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Why Pseudo-Color Synthetic Data Breaks Robotics Sim-to-Real · PhysMat Lab","description":"Auditing 6.29M pixels across pixel-registered Visible RGB, 8-14 um radiometric thermal LWIR, spectral optical depth, and polarization passivity with 0 physical conservation violations.","url":"https://physmatlab.com/blog_physical_ai_conservation.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
@@ -119,24 +121,24 @@
             <rect x="12" y="62" width="212" height="38" rx="8" fill="#0B0D11" stroke="rgba(229,193,133,0.34)"/>
             <text x="26" y="85" fill="#E5C185" font-family="Geist Mono,monospace" font-size="11.5">02 · 8-14um LWIR (256K-585K)</text>
             <rect x="12" y="110" width="212" height="38" rx="8" fill="#0B0D11" stroke="rgba(94,234,212,0.34)"/>
-            <text x="26" y="133" fill="#5EEAD4" font-family="Geist Mono,monospace" font-size="11.5">03 · 3-Ch Spectral Depth</text>
+            <text x="26" y="133" fill="#5EBCB6" font-family="Geist Mono,monospace" font-size="11.5">03 · 3-Ch Spectral Depth</text>
             <rect x="12" y="158" width="212" height="38" rx="8" fill="#0B0D11" stroke="rgba(255,255,255,0.16)"/>
             <text x="26" y="181" fill="#C7CDD8" font-family="Geist Mono,monospace" font-size="11.5">04 · Stokes DoLP (&lt;= 1.0)</text>
 
             <path d="M224 33L296 103M224 81L296 103M224 129L296 103M224 177L296 103" stroke="rgba(229,193,133,0.45)" stroke-width="1.3"/>
 
             <rect x="298" y="42" width="206" height="122" rx="12" fill="#11141B" stroke="rgba(94,234,212,0.44)"/>
-            <text x="314" y="68" fill="#5EEAD4" font-family="Geist Mono,monospace" font-size="10.5">FP64 CONSERVATION GATE</text>
+            <text x="314" y="68" fill="#5EBCB6" font-family="Geist Mono,monospace" font-size="10.5">FP64 CONSERVATION GATE</text>
             <text x="314" y="96" fill="#F5F7FA" font-family="Geist,sans-serif" font-size="15" font-weight="600">Exact Sub-Pixel Lock</text>
             <text x="314" y="120" fill="#C7CDD8" font-family="Geist Mono,monospace" font-size="11">Energy &lt;= 1.000 · 0 NaN</text>
             <text x="314" y="140" fill="#E5C185" font-family="Geist Mono,monospace" font-size="11">Stokes S0 &gt;= |S1,S2,S3|</text>
 
-            <path d="M504 103H544" stroke="#5EEAD4" stroke-width="1.5"/>
+            <path d="M504 103H544" stroke="#5EBCB6" stroke-width="1.5"/>
 
             <rect x="546" y="42" width="162" height="122" rx="12" fill="#0B0D11" stroke="rgba(255,255,255,0.16)"/>
             <text x="562" y="68" fill="#8B93A3" font-family="Geist Mono,monospace" font-size="10.5">DELIVERABLE</text>
             <text x="562" y="96" fill="#F5F7FA" font-family="Geist,sans-serif" font-size="14.5" font-weight="600">50K Open Parquet</text>
-            <text x="562" y="120" fill="#5EEAD4" font-family="Geist Mono,monospace" font-size="11">2.1 KB WASM Lint</text>
+            <text x="562" y="120" fill="#5EBCB6" font-family="Geist Mono,monospace" font-size="11">2.1 KB WASM Lint</text>
             <text x="562" y="140" fill="#8B93A3" font-family="Geist Mono,monospace" font-size="11">Sim-to-Real Ready</text>
           </svg>
         </div>
@@ -192,7 +194,7 @@
       <div class="ed-code-wrap">
         <div class="ed-code-head">
           <span>BASH · DOWNLOAD 50K SAMPLE &amp; AUDIT LOCALLY</span>
-          <button type="button" class="btn btn-ghost btn-sm ed-copy-btn" style="padding:3px 9px;font-size:.7rem">Copy</button>
+          <button type="button" class="btn btn-ghost btn-sm ed-copy-btn" style="padding:3px 9px;font-size:12px">Copy</button>
         </div>
         <pre><code class="language-bash"># 1. Download the public 50K calibration grid + 96 synchronized 4-modality frames
 gh release download v1.0.0 -R physmat-lab/physmat-4modality-50k-dataset

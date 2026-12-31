@@ -20,6 +20,12 @@
   <script defer src="assets/wish_commerce_os.js"></script>
   <script defer src="assets/wish_shell.js"></script>
   <script defer src="assets/wish_tier1_enhancer.js"></script>
+  <link rel="icon" href="favicon.ico" sizes="48x48"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
+  <link rel="manifest" href="site.webmanifest"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_mcp.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_mcp.png"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
   <meta property="og:title" content="RatchetGuard MCP &amp; AI Coding Guardrails — Zero-Login Streamable HTTP MCP · PhysMat Lab"/>
@@ -28,10 +34,6 @@
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_mcp.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="RatchetGuard MCP &amp; AI Coding Guardrails — Zero-Login Streamable HTTP MCP · PhysMat Lab"/>
-  <meta name="twitter:description" content="Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 17 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails, WASM32 physics/color/quant kernels &amp; 6 zero-browser WASM32 Apify Actors."/>
-  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_mcp.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"RatchetGuard MCP & AI Coding Guardrails — Zero-Login Streamable HTTP MCP · PhysMat Lab","description":"Zero-login Streamable HTTP MCP gateway (https://api.physmatlab.com/mcp) exposing 17 deterministic engineering tools: AI fake-test code ratchet, 90% traceback token compression, GPU roofline estimator, Solidity math guardrails, WASM32 physics/color/quant kernels & 6 zero-browser WASM32 Apify Actors.","url":"https://physmatlab.com/mcp.html","image":"https://physmatlab.com/assets/og/og_mcp.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
@@ -123,7 +125,7 @@
       <article class="hcell">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <span class="pill pill-gold">02 · CROSS-IDE AGENT SKILL · CLI · GITHUB ACTIONS CI</span>
-          <span class="mono" style="font-size:.7rem;color:var(--muted)">SKILL.MD · NPX · PYPI · MIT</span>
+          <span class="mono" style="font-size:12px;color:var(--muted)">SKILL.MD · NPX · PYPI · MIT</span>
         </div>
         <h2 class="h3" style="font-size:1.25rem"><span class="t-en">1-Command Cross-IDE Agent Skill (Claude Code / Cursor / Codex)</span><span class="t-zh">一行命令安装跨 IDE Agent Skill（自动注入防假测试与 MCP）</span></h2>
         <pre class="os-code" style="margin:0;white-space:pre-wrap"># 1. Install SKILL.md + .cursor/rules + zero-login .mcp.json in 1 line
@@ -162,7 +164,7 @@ pip install code-ratchet gpu-roofline-probe
           <textarea id="mcp-args-in" class="field mono" rows="10" style="font-size:.78rem"></textarea>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
             <button type="button" id="mcp-run-live" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-play"/></svg><span class="t-en">Execute Live POST /mcp</span><span class="t-zh">发送实时 POST /mcp</span></button>
-            <span id="mcp-run-meta" class="mono" style="font-size:.72rem;color:var(--muted)">Ready · Zero login required</span>
+            <span id="mcp-run-meta" class="mono" style="font-size:12px;color:var(--muted)">Ready · Zero login required</span>
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px">
@@ -185,7 +187,7 @@ pip install code-ratchet gpu-roofline-probe
       <form id="mcp-lead-form" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px">
         <input id="mcp-lead-email" type="email" required placeholder="dev@company.com — receive .mcp.json, CI YAML &amp; PyPI checklist" class="field mono" style="flex:1;min-width:240px;padding:8px 12px;font-size:.78rem"/>
         <button type="submit" id="mcp-lead-btn" class="btn btn-primary btn-sm"><span class="t-en">Send Starter Kit</span><span class="t-zh">免费发送到邮箱</span></button>
-        <span id="mcp-lead-status" class="mono" style="font-size:.72rem;color:var(--muted)"></span>
+        <span id="mcp-lead-status" class="mono" style="font-size:12px;color:var(--muted)"></span>
       </form>
     </section>
 

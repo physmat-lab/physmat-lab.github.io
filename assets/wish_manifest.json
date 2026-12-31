@@ -1,6 +1,6 @@
 {
   "schema": "WISHOS_CARTRIDGE_MANIFEST_V2",
-  "compiled_at_utc": "2026-12-31T06:09:55.193Z",
+  "compiled_at_utc": "2026-12-31T07:42:36.577Z",
   "primitives_count": 9,
   "orthogonal_recipes_count": 6,
   "total_videos": 5,
@@ -23,6 +23,8 @@
       "render_pack_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=render_pack",
       "render_sub_monthly_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=render_sub_monthly",
       "indie_license_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=indie_license",
+      "studio_team_license_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=studio_team_license",
+      "slot_deposit_199_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=slot_deposit_199",
       "ratchet_starter_9_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=ratchet_starter_9",
       "ratchet_pro_monthly_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=ratchet_pro_monthly",
       "playbook_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=playbook_usd",
@@ -30,7 +32,26 @@
       "gpu_audit_5d_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=gpu_audit_5d",
       "exactsynth_indie_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=indie_license",
       "exactsynth_eco_sprint_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=opt_sprint",
-      "exactsynth_aieda_site_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=gpu_audit_5d"
+      "exactsynth_aieda_site_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=gpu_audit_5d",
+      "dh_dctl_optics_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_dctl_optics",
+      "dh_dctl_studio_pro_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_dctl_studio_pro",
+      "dh_astro_psf_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_astro_psf",
+      "dh_optical_suite_pro_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_optical_suite_pro",
+      "dh_optical_suite_studio_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_optical_suite_studio",
+      "dh_pdf_redact_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_pdf_redact",
+      "dh_pdf_prepress_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_pdf_prepress",
+      "dh_eu_einvoice_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_einvoice",
+      "dh_eu_einvoice_erp_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_einvoice_erp",
+      "dh_cn_cad_nest_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_cn_cad_nest",
+      "dh_cad_nest_pro_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_cad_nest_pro",
+      "dh_cad_nest_site_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_cad_nest_site",
+      "dh_eu_cra_sbom_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_cra_sbom",
+      "dh_eu_cra_team_ci_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_cra_team_ci",
+      "dh_eu_cra_site_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_cra_site",
+      "dh_prop_risk_guard_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_prop_risk_guard",
+      "dh_can_excel_audit_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_can_excel_audit",
+      "dh_sovereign_all_access_team_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_sovereign_all_access_team",
+      "dh_sovereign_all_access_site_usd": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_sovereign_all_access_site"
     },
     "refund_policy_days": 14,
     "protocol_version": "6.2.0",
@@ -239,8 +260,8 @@
         "descEn": "Recommended commercial anchor for production teams (≤10 seats, $79.9/seat): full 5-engine source & 10 native UE5.9 .uassets, CI build-node rights, 48h priority patch SLA, corporate invoice & 14-day refund via Base USDC, Afdian CNY, or Pro-Forma Invoice.",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_3A57KbcdjlMNbClgJdlR5D",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=studio_team_license"
       },
       {
         "id": "ratchet_starter_9_usd",
@@ -357,8 +378,8 @@
         "descEn": "Reserves a priority 24h engineering slot for blind benchmark proof and a 48h time-locked evaluation build (no raw source before settlement). 100% credited to balance or refunded on SLA miss.",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=slot_deposit_199"
       },
       {
         "id": "opt_sprint_usd",
@@ -443,8 +464,8 @@
         "descEn": "Zero-LUT physical back-scatter halation DCTL + 0-import WASM32 + offline Ed25519 license (1yr updates + perpetual fallback).",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_2ourTBib1yTLyWAcxkjodD",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_dctl_optics"
       },
       {
         "id": "dh_dctl_studio_pro_usd",
@@ -465,8 +486,8 @@
         "descEn": "Commercial studio grade 8K multi-host optical DCTL + batch CLI / render-farm nodes + offline Ed25519 (beats $588/yr Dehancer Studio).",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_1oMzkKzKEp6oJGJJ2XSGoo",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_dctl_studio_pro"
       },
       {
         "id": "dh_astro_psf_usd",
@@ -487,8 +508,8 @@
         "descEn": "Deterministic Moffat PSF & noise-regularized Richardson-Lucy engine for Siril/PixInsight workflows with 100% offline Ed25519 license.",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_6103Xf6W5yMd2Gr6ngKhcR",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_astro_psf"
       },
       {
         "id": "dh_optical_suite_pro_usd",
@@ -509,8 +530,8 @@
         "descEn": "All optical engines bundled under corporate-card auto-approval threshold ($499): full 5-engine 4D SSS + 8K Optical DCTL Studio + AstroPSF + 1yr updates.",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_7REUUuuS6v62wMS8RfAtJr",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_optical_suite_pro"
       },
       {
         "id": "dh_optical_suite_studio_usd",
@@ -531,8 +552,8 @@
         "descEn": "Full facility optical lookdev license for commercial VFX & grading houses: 10 seats, unlimited render-farm nodes, corporate invoice & 1yr priority patches.",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_4FY8oSHS0bkgDXlm2nwy2m",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_optical_suite_studio"
       },
       {
         "id": "dh_pdf_redact_usd",
@@ -553,8 +574,8 @@
         "descEn": "Zero-cloud-upload air-gapped desktop/WASM legal redaction & SHA-256 custody receipt — eliminates recurring Adobe subscriptions.",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_5X3cIhYgdpsLjj0JaTP8mH",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_pdf_redact"
       },
       {
         "id": "dh_pdf_prepress_usd",
@@ -575,8 +596,8 @@
         "descEn": "Standalone PDF/X-4 TrimBox/BleedBox, CMYK TAC overlimit, CutContour spot check & N-up imposition without $743/yr PitStop+Acrobat lock-in.",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_xQDkRxx9C1zE9faOlcrSq",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_pdf_prepress"
       },
       {
         "id": "dh_eu_einvoice_usd",
@@ -597,8 +618,8 @@
         "descEn": "Sub-2KB 0-import WASM32 + native CLI validator for Germany/France/Belgium/Poland 2026-2027 e-invoicing mandates without Java bloat.",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_3z3DhX7VXvpoeSSuJ87bBk",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_einvoice"
       },
       {
         "id": "dh_eu_einvoice_erp_usd",
@@ -619,8 +640,8 @@
         "descEn": "Royalty-free commercial redistribution license for SaaS, ERP & accounting vendors embedding our 0-import WASM/C-ABI EN 16931 validator + 1yr schema updates.",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_6x2n9tfoluOyfCsrwoteKN",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_einvoice_erp"
       },
       {
         "id": "dh_cn_cad_nest_usd",
@@ -641,8 +662,8 @@
         "descEn": "Offline native DXF common-edge nesting, K-factor sheet-metal bend allowance & instant material quote engine. Free 30s sample audit via try-cad@physmatlab.com.",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_78w241QcvF0edL9uuu7G4O",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_cn_cad_nest"
       },
       {
         "id": "dh_cad_nest_pro_usd",
@@ -663,8 +684,8 @@
         "descEn": "Automated hot-folder batch DXF nesting, multi-sheet remnant inventory optimization & ERP quote export for fabrication shops (4 seats · $149.75/seat).",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_4dOSoaDvdxt2h2aa6epEPT",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_cad_nest_pro"
       },
       {
         "id": "dh_cad_nest_site_usd",
@@ -685,8 +706,8 @@
         "descEn": "Site-wide unlimited fabrication seats, custom steel/kerf libraries, Rhino/AutoCAD connectors & 1yr maintenance under factory-manager auto-approval cap.",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_7g5JJ7YokCxtOMv1avICKf",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_cad_nest_site"
       },
       {
         "id": "dh_eu_cra_sbom_usd",
@@ -707,8 +728,8 @@
         "descEn": "Air-gapped ELF/dependency CycloneDX 1.5 SBOM scanner, SPDX copyleft GPL audit & ENISA Article 14 24h reporting kit (1 product line + 1yr CRA rules).",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_4zyjNT2o9I29IT7ybe6RhD",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_cra_sbom"
       },
       {
         "id": "dh_eu_cra_team_ci_usd",
@@ -729,8 +750,8 @@
         "descEn": "Recommended hardware R&D anchor: GitHub/GitLab/Jenkins offline CI gate up to 10 product lines, ENISA 24h dossier & 1yr ENISA/NVD rule updates (perpetual fallback).",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_FOCXOyizueFaAVoK0S6q4",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_cra_team_ci"
       },
       {
         "id": "dh_eu_cra_site_usd",
@@ -751,8 +772,8 @@
         "descEn": "Company-wide unlimited hardware SKUs & firmware pipelines, cryptographic audit custody seals, mutual NDA & 1yr compliance SLA (replaces $25k+/yr SaaS).",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_X2vKzc8BGq8IQQWhiyqmX",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_eu_cra_site"
       },
       {
         "id": "dh_prop_risk_guard_usd",
@@ -773,8 +794,8 @@
         "descEn": "Zero-emotional-override deterministic daily-loss, trailing-drawdown & consecutive-loss circuit breaker with Sierra Chart ACSIL & NinjaTrader 8 adapters.",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_4sXowDNBIISKokSsai1hZ8",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_prop_risk_guard"
       },
       {
         "id": "dh_can_excel_audit_usd",
@@ -795,8 +816,8 @@
         "descEn": "Zero-upload offline automotive/robotics CAN DBC/BLF signal decoder & financial/engineering spreadsheet DAG dependency auditor.",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_7EUlII0YyM7AHLyKW7LcnP",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_can_excel_audit"
       },
       {
         "id": "dh_sovereign_all_access_team_usd",
@@ -817,8 +838,8 @@
         "descEn": "Complete PhysMat engineering arsenal in one team license (10 seats): 4D Analytic SSS 5-Engine + Optical DCTL Studio + Industrial CAD/Prepress + EU CRA/E-Invoice CI + 1yr full rules maintenance.",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_sovereign_all_access_team"
       },
       {
         "id": "dh_sovereign_all_access_site_usd",
@@ -839,8 +860,8 @@
         "descEn": "Organization-wide unlimited seats & unlimited CI/render-farm nodes across every PhysMat native engine, bundled with a 1-week dedicated integration sprint, mutual NDA & 1yr SLA.",
         "deliverablesZh": [],
         "deliverablesEn": [],
-        "creemUrl": "https://www.creem.io/product/prod_630Q70wV1BsM0Cq7T69BEy",
-        "afdianUrl": "https://ifdian.net/a/physmatlab"
+        "creemUrl": "https://www.creem.io/product/prod_6k0qvm67INXmosmzOEQvtw",
+        "afdianUrl": "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_sovereign_all_access_site"
       }
     ],
     "symmetric_tools": [
@@ -1218,7 +1239,7 @@
           "name": "plate_ratchet_mcp.svg",
           "title": "plate ratchet mcp",
           "url": "cartridges/02_dev_ratchet_mcp/plate_ratchet_mcp.svg",
-          "bytes": 3193,
+          "bytes": 3203,
           "labelZh": "RatchetGuard MCP · 报错栈 91.4% 无损压缩与防假测试门禁",
           "labelEn": "RatchetGuard MCP · -91.4% Lossless Traceback & Fake-Test Gate"
         }
@@ -1300,7 +1321,7 @@
           "name": "plate_gpu_roofline.svg",
           "title": "plate gpu roofline",
           "url": "cartridges/03_gpu_roofline_finops/plate_gpu_roofline.svg",
-          "bytes": 2434,
+          "bytes": 2443,
           "labelZh": "GPU 显存屋顶线体检 · 40–60% 云算力浪费回收",
           "labelEn": "GPU Roofline Telemetry · 40–60% Cloud Spend Recovery"
         }
@@ -1375,7 +1396,7 @@
           "name": "plate_llm_whitebox.svg",
           "title": "plate llm whitebox",
           "url": "cartridges/04_llm_whitebox_lab/plate_llm_whitebox.svg",
-          "bytes": 5103,
+          "bytes": 5110,
           "labelZh": "大模型白盒 X 光探针 · 576 注意力头与汇点剖析",
           "labelEn": "White-Box LLM X-Ray · 576 Heads & Attention Sink Profiling"
         }
@@ -1448,7 +1469,7 @@
           "name": "plate_vision_pareto.svg",
           "title": "plate vision pareto",
           "url": "cartridges/05_vision_pareto_lossless/plate_vision_pareto.svg",
-          "bytes": 2277,
+          "bytes": 2285,
           "labelZh": "OKLab 显著性感知无损帕累托前沿 · <1/255 L-inf",
           "labelEn": "OKLab Saliency Perceptually Lossless Pareto · <1/255 L-inf"
         }
@@ -1521,7 +1542,7 @@
           "name": "plate_schema_hygiene.svg",
           "title": "plate schema hygiene",
           "url": "cartridges/06_data_schema_hygiene/plate_schema_hygiene.svg",
-          "bytes": 2328,
+          "bytes": 2335,
           "labelZh": "零丢行确定性 Schema 对齐与规范化 SHA-256 清洗",
           "labelEn": "Zero-Drop Deterministic Schema & Canonical SHA-256 Hygiene"
         }
@@ -1590,7 +1611,7 @@
           "name": "plate_sec_guard.svg",
           "title": "plate sec guard",
           "url": "cartridges/07_sec_zero_regex_guard/plate_sec_guard.svg",
-          "bytes": 1826,
+          "bytes": 1833,
           "labelZh": "零正则 O(N) 密钥防漏扫描与 PML- 加密验真",
           "labelEn": "Zero-Regex O(N) Secret Firewall & PML- Crypto Verifier"
         }
@@ -1668,7 +1689,7 @@
           "name": "plate_symplectic_sim.svg",
           "title": "plate symplectic sim",
           "url": "cartridges/08_sci_symplectic_sim/plate_symplectic_sim.svg",
-          "bytes": 2178,
+          "bytes": 2190,
           "labelZh": "辛哈密顿守恒波动流形 · ΔH/H₀ < 1e-6",
           "labelEn": "Symplectic Hamiltonian Wave Manifold · ΔH/H₀ < 1e-6"
         }

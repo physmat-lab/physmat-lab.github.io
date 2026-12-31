@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Public License Verification — Cryptographic PML Certificate Audit · PhysMat Lab</title>
   <meta name="description" content="Public read-only PhysMat Lab license registry: verify PML- commercial certificates, seat limits, issue timestamps, and refund revocation status in real time."/>
-  <meta name="theme-color" content="#000000"/>
+  <meta name="theme-color" content="#08090A"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
@@ -16,6 +16,12 @@
   <script defer src="assets/wish_commerce_os.js"></script>
   <script defer src="assets/wish_shell.js"></script>
   <script defer src="assets/wish_portal_pages.js"></script>
+  <link rel="icon" href="favicon.ico" sizes="48x48"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
+  <link rel="manifest" href="site.webmanifest"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_portal.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_portal.png"/>
   <link rel="canonical" href="https://physmatlab.com/verify.html"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
@@ -25,10 +31,6 @@
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Public License Verification — Cryptographic PML Certificate Audit · PhysMat Lab"/>
-  <meta name="twitter:description" content="Public read-only PhysMat Lab license registry: verify PML- commercial certificates, seat limits, issue timestamps, and refund revocation status in real time."/>
-  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Public License Verification — Cryptographic PML Certificate Audit · PhysMat Lab","description":"Public read-only PhysMat Lab license registry: verify PML- commercial certificates, seat limits, issue timestamps, and refund revocation status in real time.","url":"https://physmatlab.com/verify.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
@@ -55,7 +57,7 @@
         <button type="submit" id="vf-submit-btn" class="btn btn-primary"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span class="t-zh">立即防伪核验</span><span class="t-en">Verify Now</span></button>
         <button type="button" id="vf-sample-btn" class="btn btn-ghost btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-eye"/></svg><span class="t-zh">预览有效证书样式</span><span class="t-en">Preview Sample Cert</span></button>
       </div>
-      <div class="mono" style="font-size:.72rem;color:var(--muted)">
+      <div class="mono" style="font-size:12px;color:var(--muted)">
         <span class="t-en">Public read-only ledger · Zero PII exposed · Instant procurement &amp; publisher audit</span>
         <span class="t-zh">公开只读防伪账本 · 零客户隐私泄露 · 供发行商与法务即时核验</span>
       </div>
@@ -125,7 +127,7 @@ document.addEventListener("DOMContentLoaded", function () {
       card.style.display = "flex";
       card.className = "status-card is-ok";
       card.innerHTML =
-        "<div style='display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap'><span class='pill pill-cyan'>ACTIVE · SAMPLE CERTIFICATE PREVIEW</span><span class='mono' style='font-size:.72rem;color:var(--gold-hi)'>NOT A REAL LICENSE</span></div>" +
+        "<div style='display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap'><span class='pill pill-cyan'>ACTIVE · SAMPLE CERTIFICATE PREVIEW</span><span class='mono' style='font-size:12px;color:var(--gold-hi)'>NOT A REAL LICENSE</span></div>" +
         "<h2 class='h3' style='font-size:1.25rem'>PhysMat 4D Analytic SSS Studio Perpetual (≤5 Seats)</h2>" +
         "<div class='meta-kv-grid'><div class='meta-kv'><span class='meta-kv-k'>CERTIFICATE CODE</span><span class='meta-kv-v mono' style='color:var(--gold-hi)'>PML-LIC-SAMPLE-2026</span></div><div class='meta-kv'><span class='meta-kv-k'>COMMERCIAL RIGHTS</span><span class='meta-kv-v'>Royalty-Free Production (≤5 Seats)</span></div></div>";
       if (pre) { pre.style.display = "block"; pre.textContent = JSON.stringify(sample, null, 2); }

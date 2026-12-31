@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Polymarket vs Deribit Implied Probability &amp; Mispricing Scanner (MCP) · PhysMat Lab</title>
   <meta name="description" content="Compare prediction-market binary odds on Polymarket directly against risk-neutral implied probabilities extracted from Deribit BTC/ETH options volatility surfaces."/>
-  <meta name="theme-color" content="#0B0B0C"/>
+  <meta name="theme-color" content="#08090A"/>
   <link rel="canonical" href="https://physmatlab.com/solutions/polymarket-deribit-implied-probability-mcp.html"/>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
   <link rel="stylesheet" href="../assets/wish_tokens.css"/>
@@ -29,6 +29,9 @@
   <meta name="twitter:image" content="https://physmatlab.com/assets/hero/hero_qed_shield.jpg"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Scan Polymarket vs Deribit Options Implied Probability Divergences via MCP","description":"Compare prediction-market binary odds on Polymarket directly against risk-neutral implied probabilities extracted from Deribit BTC/ETH options volatility surfaces.","url":"https://physmatlab.com/solutions/polymarket-deribit-implied-probability-mcp.html","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://physmatlab.com/assets/hero/hero_qed_shield.jpg","author":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"},"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it execute trades automatically?","acceptedAnswer":{"@type":"Answer","text":"No. It is a pure read-only quantitative pricing and mispricing discovery tool."}},{"@type":"Question","name":"Can AI agents query it directly?","acceptedAnswer":{"@type":"Answer","text":"Yes—available both as an MCP tool and as a hosted Apify Store Actor."}},{"@type":"Question","name":"Does it handle both BTC and ETH expiry ladders?","acceptedAnswer":{"@type":"Answer","text":"Yes, mapping active Polymarket strike markets against matching Deribit expiries."}}]}]}</script>
   <style>.hcell{opacity:1!important;transform:none!important}</style>
+  <link rel="icon" href="../favicon.ico" sizes="48x48"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"/>
+  <link rel="manifest" href="../site.webmanifest"/>
   <link rel="stylesheet" href="../assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
 </head>
@@ -87,7 +90,7 @@
       <div class="ed-code-wrap">
         <div class="ed-code-head">
           <span>TEXT · Workflow Architecture (Zero-Browser · Deterministic Math)</span>
-          <button type="button" class="btn btn-ghost btn-sm ed-copy-btn" style="padding:3px 9px;font-size:.7rem">Copy</button>
+          <button type="button" class="btn btn-ghost btn-sm ed-copy-btn" style="padding:3px 9px;font-size:12px">Copy</button>
         </div>
         <pre><code class="language-text">Deribit Live Options Chain -&gt; Implied Volatility Surface -&gt; Risk-Neutral P(S_T &gt; K)
 Polymarket CLOB Midpoint   -&gt; Binary Implied Odds       -&gt; Edge Basis Points
@@ -145,19 +148,19 @@ Output: Ranked Cross-Market Divergence JSON ready for Quant Bots &amp; MCP Agent
       <h2 id="related"><span class="t-en">Related Engineering Guides</span><span class="t-zh">延伸工程方案</span></h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px">
           <a href="x402-base-usdc-micropayments-agent-api.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Quant &amp; Agent APIs</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Quant &amp; Agent APIs</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">HTTP 402 + Base USDC (x402) + Card Dual-Rail Monetization for AI Agents →</div>
           </a>
           <a href="btc-anchored-orderflow-toxic-shield-api.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Quant &amp; Agent APIs</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Quant &amp; Agent APIs</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">BTC-Anchored Orderflow &amp; Toxic Flow Shield API (SHA-256 Blind-Committed) →</div>
           </a>
           <a href="ue5-ssss-silhouette-bleeding-fix.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">Fix UE5.9 SSSS Silhouette Bleeding &amp; Free +64 MB 4K VRAM →</div>
           </a>
           <a href="ue5-4k-subsurface-scattering-benchmark.html" style="display:block;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;text-decoration:none;background:var(--surface)">
-            <div class="mono" style="font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
+            <div class="mono" style="font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase">Real-Time Optics</div>
             <div style="font-size:.9rem;color:var(--ink);margin-top:6px;font-weight:560;line-height:1.4">UE5.9 4K Subsurface Scattering Benchmark: SSSS vs Random-Walk vs Analytic →</div>
           </a>
       </div>

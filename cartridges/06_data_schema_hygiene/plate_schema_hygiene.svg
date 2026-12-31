@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
   <defs>
     <linearGradient id="bg6" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#070a10"/><stop offset="100%" stop-color="#0c1522"/>
@@ -6,21 +6,21 @@
   </defs>
   <rect width="640" height="360" rx="16" fill="url(#bg6)"/>
   <rect x="1" y="1" width="638" height="358" rx="15" stroke="#1e2d42"/>
-  <rect x="38" y="24" width="146" height="20" rx="10" fill="rgba(79,209,197,0.12)" stroke="#4fd1c5" stroke-opacity="0.45"/>
-  <text x="48" y="38" fill="#4fd1c5" font-family="Consolas,monospace" font-size="10">06 · SCHEMA HYGIENE</text>
-  <text x="196" y="38" fill="#cbd5e1" font-family="Consolas,monospace" font-size="11">CANONICAL JSON · 0 ROWS LOST</text>
+  <rect x="38" y="24" width="146" height="20" rx="10" fill="rgba(79,209,197,0.12)" stroke="#5EBCB6" stroke-opacity="0.45"/>
+  <text x="48" y="38" fill="#5EBCB6" font-family="Consolas,monospace" font-size="10">06 路 SCHEMA HYGIENE</text>
+  <text x="196" y="38" fill="#cbd5e1" font-family="Consolas,monospace" font-size="11">CANONICAL JSON 路 0 ROWS LOST</text>
   <rect x="38" y="68" width="228" height="236" rx="14" fill="#0b1019" stroke="#243247"/>
   <text x="56" y="98" fill="#fca5a5" font-family="Consolas,monospace" font-size="11">MESSY INGEST STREAM</text>
   <text x="56" y="132" fill="#94a3b8" font-family="Consolas,monospace" font-size="11">{"z": 3, "a": 1}</text>
   <text x="56" y="158" fill="#94a3b8" font-family="Consolas,monospace" font-size="11">{"a": 1, "z": 3}  // dup</text>
   <text x="56" y="184" fill="#94a3b8" font-family="Consolas,monospace" font-size="11">{"id": "r2", "tag": "ok"}</text>
-  <text x="56" y="274" fill="#64748b" font-family="Consolas,monospace" font-size="10">UNSORTED KEYS · DUPLICATES</text>
-  <path d="M278 186H332" stroke="#4fd1c5" stroke-width="3" stroke-linecap="round"/>
-  <polygon points="336,186 324,178 324,194" fill="#4fd1c5"/>
-  <rect x="348" y="68" width="254" height="236" rx="14" fill="#0d1520" stroke="#4fd1c5" stroke-opacity="0.55"/>
-  <text x="368" y="98" fill="#4fd1c5" font-family="Consolas,monospace" font-size="11">CANONICAL SHA-256 OUTPUT</text>
+  <text x="56" y="274" fill="#64748b" font-family="Consolas,monospace" font-size="10">UNSORTED KEYS 路 DUPLICATES</text>
+  <path d="M278 186H332" stroke="#5EBCB6" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="336,186 324,178 324,194" fill="#5EBCB6"/>
+  <rect x="348" y="68" width="254" height="236" rx="14" fill="#0d1520" stroke="#5EBCB6" stroke-opacity="0.55"/>
+  <text x="368" y="98" fill="#5EBCB6" font-family="Consolas,monospace" font-size="11">CANONICAL SHA-256 OUTPUT</text>
   <text x="368" y="150" fill="#eef2f7" font-family="Segoe UI,sans-serif" font-size="36" font-weight="700">0 Rows Lost</text>
-  <text x="368" y="186" fill="#e5c185" font-family="Consolas,monospace" font-size="11">100.0% SCHEMA COMPLIANCE</text>
-  <text x="368" y="216" fill="#9fb0c7" font-family="Consolas,monospace" font-size="11">{"a":1,"z":3} → SHA256</text>
-  <text x="368" y="274" fill="#8b9bb4" font-family="Consolas,monospace" font-size="10">schema-clean-v1 · $9 Starter</text>
+  <text x="368" y="186" fill="#D8BA84" font-family="Consolas,monospace" font-size="11">100.0% SCHEMA COMPLIANCE</text>
+  <text x="368" y="216" fill="#9fb0c7" font-family="Consolas,monospace" font-size="11">{"a":1,"z":3} 鈫?SHA256</text>
+  <text x="368" y="274" fill="#8b9bb4" font-family="Consolas,monospace" font-size="10">schema-clean-v1 路 $9 Starter</text>
 </svg>

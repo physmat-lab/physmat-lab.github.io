@@ -24,6 +24,12 @@
   <script defer src="assets/web3_gas_audit_engine.js"></script>
   <script defer src="assets/wish_tools_lab.js"></script>
   <script defer src="assets/wish_tier1_enhancer.js"></script>
+  <link rel="icon" href="favicon.ico" sizes="48x48"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
+  <link rel="manifest" href="site.webmanifest"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_tools.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_tools.png"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
   <meta property="og:title" content="Open-Core WASM32 Labs &amp; Global Orthogonal Demand Radar — PhysMat Lab"/>
@@ -32,10 +38,6 @@
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_tools.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Open-Core WASM32 Labs &amp; Global Orthogonal Demand Radar — PhysMat Lab"/>
-  <meta name="twitter:description" content="Zero-upload, zero-import WebAssembly open-core kernels (MIT) powered by PhysMat Lab: ExactQuant (Black-Scholes Greeks + 106-bit DD variance), PixelACES (ACES RRT+ODT + OKLab + WCAG 3.0 APCA + GGX), PhysData-Lint (Physical AI conservation auditor) &amp; live Global Orthogonal Demand Radar."/>
-  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_tools.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Open-Core WASM32 Labs & Global Orthogonal Demand Radar — PhysMat Lab","description":"Zero-upload, zero-import WebAssembly open-core kernels (MIT) powered by PhysMat Lab: ExactQuant (Black-Scholes Greeks + 106-bit DD variance), PixelACES (ACES RRT+ODT + OKLab + WCAG 3.0 APCA + GGX), PhysData-Lint (Physical AI conservation auditor) & live Global Orthogonal Demand Radar.","url":"https://physmatlab.com/tools.html","image":"https://physmatlab.com/assets/og/og_tools.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
@@ -204,7 +206,7 @@
         <div style="display:flex;flex-direction:column;gap:10px">
           <div class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">LIVE 106-BIT DOUBLE-DOUBLE VS NAIVE IEEE-754 FP64 PROOF</span><span class="t-zh">实时精度铁证：106-bit 双双精度 vs 普通 FP64 灾难消去</span></div>
           <pre id="q-dd-proof" class="os-code" style="margin:0;min-height:172px;white-space:pre-wrap">Loading exact_quant_wasm.wasm…</pre>
-          <div class="mono" style="font-size:.72rem;color:var(--muted)"><span class="t-en">MCP tool: <code style="color:var(--cyan)">compute_quant_greeks_dd</code> · Native RTX 4090 CUDA backend: 1,485.5 Melem/s (166.5× NumPy)</span><span class="t-zh">云端 MCP 工具：<code style="color:var(--cyan)">compute_quant_greeks_dd</code> · 商业原生 CUDA 核实测 1,485.5 Melem/s（166.5× NumPy）</span></div>
+          <div class="mono" style="font-size:12px;color:var(--muted)"><span class="t-en">MCP tool: <code style="color:var(--cyan)">compute_quant_greeks_dd</code> · Native RTX 4090 CUDA backend: 1,485.5 Melem/s (166.5× NumPy)</span><span class="t-zh">云端 MCP 工具：<code style="color:var(--cyan)">compute_quant_greeks_dd</code> · 商业原生 CUDA 核实测 1,485.5 Melem/s（166.5× NumPy）</span></div>
         </div>
       </div>
 
@@ -239,9 +241,9 @@
             <label class="field-label">Background Color<input id="p-bg" class="field mono" type="color" value="#0a0c10" style="height:42px;padding:4px"/></label>
           </div>
           <div class="t1-swatch-row">
-            <span class="mono" style="font-size:.68rem;color:var(--muted)">PRESETS:</span>
+            <span class="mono" style="font-size:12px;color:var(--muted)">PRESETS:</span>
             <button type="button" class="t1-swatch-btn" data-swatch-fg="#f5f5f7" data-swatch-bg="#050609"><span class="t1-swatch-dot" style="background:#f5f5f7"></span>Linear Dark</button>
-            <button type="button" class="t1-swatch-btn" data-swatch-fg="#5eead4" data-swatch-bg="#070a10"><span class="t1-swatch-dot" style="background:#5eead4"></span>Terminal Cyan</button>
+            <button type="button" class="t1-swatch-btn" data-swatch-fg="#5EBCB6" data-swatch-bg="#070a10"><span class="t1-swatch-dot" style="background:#5EBCB6"></span>Terminal Cyan</button>
             <button type="button" class="t1-swatch-btn" data-swatch-fg="#0f0f10" data-swatch-bg="#fafaf8"><span class="t1-swatch-dot" style="background:#0f0f10"></span>Ivory Editorial</button>
             <button type="button" class="t1-swatch-btn" data-swatch-fg="#fbbf24" data-swatch-bg="#18120a"><span class="t1-swatch-dot" style="background:#fbbf24"></span>Amber Gold</button>
           </div>
@@ -261,7 +263,7 @@
         <div style="display:flex;flex-direction:column;gap:10px">
           <div class="mono" style="font-size:.74rem;color:var(--cyan)"><span class="t-en">REAL-TIME WASM32 OPTICAL &amp; PERCEPTUAL OUTPUT</span><span class="t-zh">实时 WASM32 光学与色彩感知输出</span></div>
           <pre id="p-aces-out" class="os-code" style="margin:0;min-height:178px;white-space:pre-wrap">Loading pixel_aces_wasm.wasm…</pre>
-          <div class="mono" style="font-size:.72rem;color:var(--muted)"><span class="t-en">MCP tool: <code style="color:var(--cyan)">audit_color_aces_apca</code> · Native GPU ACES Pro backend: 0.669 ms @ 1080p (1,495 FPS)</span><span class="t-zh">云端 MCP 工具：<code style="color:var(--cyan)">audit_color_aces_apca</code> · 商业原生 GPU ACES 实测 1080p 仅 0.669 ms（1,495 FPS）</span></div>
+          <div class="mono" style="font-size:12px;color:var(--muted)"><span class="t-en">MCP tool: <code style="color:var(--cyan)">audit_color_aces_apca</code> · Native GPU ACES Pro backend: 0.669 ms @ 1080p (1,495 FPS)</span><span class="t-zh">云端 MCP 工具：<code style="color:var(--cyan)">audit_color_aces_apca</code> · 商业原生 GPU ACES 实测 1080p 仅 0.669 ms（1,495 FPS）</span></div>
         </div>
       </div>
 
@@ -304,7 +306,7 @@
             <span id="pd-score-pill" class="pill pill-cyan">Score —</span>
           </div>
           <pre id="pd-audit-out" class="os-code" style="margin:0;min-height:192px;white-space:pre-wrap">Loading physdata_lint_wasm.wasm…</pre>
-          <div class="mono" style="font-size:.72rem;color:var(--muted)"><span class="t-en">MCP tool: <code style="color:var(--cyan)">audit_physical_conservation</code> · Reference: 6.29M px with 0 conservation violations</span><span class="t-zh">云端 MCP 工具：<code style="color:var(--cyan)">audit_physical_conservation</code> · 参考标杆：629 万像素 0 守恒违背</span></div>
+          <div class="mono" style="font-size:12px;color:var(--muted)"><span class="t-en">MCP tool: <code style="color:var(--cyan)">audit_physical_conservation</code> · Reference: 6.29M px with 0 conservation violations</span><span class="t-zh">云端 MCP 工具：<code style="color:var(--cyan)">audit_physical_conservation</code> · 参考标杆：629 万像素 0 守恒违背</span></div>
         </div>
       </div>
     </section>
@@ -331,7 +333,7 @@
           <button type="button" class="seg-btn" data-radar-filter="UNBORN_EMERGING">Unborn / Emerging</button>
           <button type="button" class="seg-btn" data-radar-filter="QUEUED">Queued Wave 2–3</button>
         </div>
-        <span id="radar-meta-line" class="mono" style="font-size:.72rem;color:var(--muted)">Loading live telemetry from api.physmatlab.com/v1/factory/radar…</span>
+        <span id="radar-meta-line" class="mono" style="font-size:12px;color:var(--muted)">Loading live telemetry from api.physmatlab.com/v1/factory/radar…</span>
       </div>
 
       <div class="t1-chart-panel" style="margin-bottom:16px">
