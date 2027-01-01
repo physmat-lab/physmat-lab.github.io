@@ -25,7 +25,7 @@ import {
   computeTrackChangesDiff,
   buildLatexdiffTex,
   versionHistoryTimeline,
-} from "./paper_engine.js?v=cec5e266";
+} from "./paper_engine.js?v=38dd101d";
 
 import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=f201592e";
 
@@ -1514,7 +1514,12 @@ function bindLiveStudio() {
     if (ind) ind.textContent = `Page ${clamped} / ${compiledPdfDoc.numPages}`;
   }
 
+  let compileInFlight = false;
   async function compileBinaryPdf({ switchToCanvas = false } = {}) {
+    if (compileInFlight) return;
+    compileInFlight = true;
+    const compileBtn = document.getElementById("studioCompilePdfBtn");
+    if (compileBtn) compileBtn.disabled = true;
     try {
       setStatus("Lazy-loading @cantoo/pdf-lib and compiling real vector PDF in browser RAM…");
       const res = await compileTexToPdf(sourceEl.value, {
@@ -1546,6 +1551,9 @@ function bindLiveStudio() {
       }
     } catch (err) {
       setStatus(`Binary PDF compile failed: ${err.message}`, true);
+    } finally {
+      compileInFlight = false;
+      if (compileBtn) compileBtn.disabled = false;
     }
   }
 

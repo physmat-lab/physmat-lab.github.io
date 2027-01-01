@@ -38,12 +38,14 @@
   function decodeBase64ToLatin1(b64) {
     const clean = String(b64 || "").replace(/\s+/g, "");
     if (!clean) return "";
-    if (typeof Buffer !== "undefined") {
-      return Buffer.from(clean, "base64").toString("latin1");
-    }
-    if (typeof atob === "function") {
-      return atob(clean);
-    }
+    try {
+      if (typeof Buffer !== "undefined") {
+        return Buffer.from(clean, "base64").toString("latin1");
+      }
+      if (typeof atob === "function") {
+        return atob(clean);
+      }
+    } catch {}
     return "";
   }
 
@@ -158,13 +160,21 @@
         b: parseInt(h.slice(4, 6), 16),
       };
     }
-    m = s.match(/^rgba?\(\s*(\d+(?:\.\d+)?)\s*[,\s]\s*(\d+(?:\.\d+)?)\s*[,\s]\s*(\d+(?:\.\d+)?)/i);
+    m = s.match(/^rgba?\(\s*(\d+(?:\.\d+)?)\s*[,\s]\s*(\d+(?:\.\d+)?)\s*[,\s]\s*(\d+(?:\.\d+)?)(?:\s*[,/]\s*(\d*\.?\d+%?))?\s*\)/i);
     if (m) {
-      return {
-        r: clamp(Math.round(Number(m[1])), 0, 255),
-        g: clamp(Math.round(Number(m[2])), 0, 255),
-        b: clamp(Math.round(Number(m[3])), 0, 255),
-      };
+      let r = clamp(Number(m[1]), 0, 255);
+      let g = clamp(Number(m[2]), 0, 255);
+      let b = clamp(Number(m[3]), 0, 255);
+      if (m[4] !== undefined) {
+        let a = m[4].endsWith("%") ? parseFloat(m[4]) / 100 : parseFloat(m[4]);
+        if (Number.isFinite(a)) {
+          a = clamp(a, 0, 1);
+          r = r * a + 255 * (1 - a);
+          g = g * a + 255 * (1 - a);
+          b = b * a + 255 * (1 - a);
+        }
+      }
+      return { r: Math.round(r), g: Math.round(g), b: Math.round(b) };
     }
     return null;
   }
@@ -358,60 +368,105 @@
 
   // ---------------- Built-in Real Industry Specimens ----------------
 
+  function escPdfLiteral(val, maxLen) {
+    const raw = String(val ?? "").slice(0, maxLen || 240);
+    let out = "";
+    for (let i = 0; i < raw.length; i++) {
+      const code = raw.charCodeAt(i);
+      if (code < 32 || code === 127) { out += " "; continue; }
+      if (code > 126) { out += "?"; continue; }
+      const ch = raw[i];
+      if (ch === "\\" || ch === "(" || ch === ")") out += "\\" + ch;
+      else out += ch;
+    }
+    return out;
+  }
+
   function buildSpecimenPdfRaw(spec) {
-    const lines = ["%PDF-1.7"];
-    const m = spec.meta;
-    const catParts = ["/Type /Catalog", "/Pages 2 0 R"];
-    if (m.has_struct_tree) catParts.push("/StructTreeRoot 20 0 R");
-    if (m.has_mark_info) catParts.push(`/MarkInfo << /Marked ${m.marked_true ? "true" : "false"} >>`);
-    if (m.lang) catParts.push(`/Lang (${m.lang})`);
-    catParts.push(`/ViewerPreferences << /DisplayDocTitle ${m.display_doc_title ? "true" : "false"} >>`);
-    if (m.pdfua_xmp) catParts.push("/Metadata 21 0 R");
-    lines.push(`1 0 obj << ${catParts.join(" ")} >> endobj`);
+    const m = (spec && spec.meta) || {};
+    const safePageCount = clamp(Math.floor(Number(m.page_count) || 1), 1, 200);
+    const safeTabsCount = clamp(Math.floor(Number(m.pages_with_tabs_s) || 0), 0, safePageCount);
+    const safeLang = escPdfLiteral(String(m.lang || "").replace(/[^a-zA-Z0-9-]/g, ""), 24);
+    const objs = [];
+    const addObj = (body) => {
+      objs.push(body);
+      return objs.length;
+    };
 
-    const kids = [];
-    for (let p = 1; p <= m.page_count; p++) kids.push(`${2 + p} 0 R`);
-    lines.push(`2 0 obj << /Type /Pages /Kids [${kids.join(" ")}] /Count ${m.page_count} >> endobj`);
-
-    for (let p = 1; p <= m.page_count; p++) {
-      const tabFlag = p <= m.pages_with_tabs_s ? " /Tabs /S" : "";
-      lines.push(`${2 + p} 0 obj << /Type /Page /Parent 2 0 R${tabFlag} /MediaBox [0 0 612 792] >> endobj`);
+    // Reserve slots: 1=Catalog, 2=Pages, 3..2+safePageCount=Page objs
+    objs.push(""); // placeholder 1 (Catalog)
+    objs.push(""); // placeholder 2 (Pages)
+    const pageObjIds = [];
+    for (let p = 1; p <= safePageCount; p++) {
+      const tabFlag = p <= safeTabsCount ? " /Tabs /S" : "";
+      pageObjIds.push(addObj(`<< /Type /Page /Parent 2 0 R${tabFlag} /MediaBox [0 0 612 792] >>`));
     }
+    objs[1] = `<< /Type /Pages /Kids [${pageObjIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${safePageCount} >>`;
 
-    let nextObj = 10;
+    let infoId = 0;
     if (m.title) {
-      lines.push(`${nextObj++} 0 obj << /Title (${m.title.replace(/[()]/g, "")}) /Producer (Kova Access Specimen Builder) >> endobj`);
+      infoId = addObj(`<< /Title (${escPdfLiteral(m.title, 200)}) /Producer (Kova Access Remediator) >>`);
     }
+    let structId = 0;
     if (m.has_struct_tree) {
-      lines.push(`20 0 obj << /Type /StructTreeRoot /K [22 0 R] >> endobj`);
+      const childTagIds = [];
+      for (const node of (spec.nodes || []).slice(0, 200)) {
+        if (!node || typeof node !== "object") continue;
+        if (/^H[1-6]$/.test(node.role)) {
+          childTagIds.push(addObj(`<< /Type /StructElem /S /${node.role} /T (${escPdfLiteral(node.text || "", 180)}) >>`));
+        } else if (node.role === "P") {
+          childTagIds.push(addObj(`<< /Type /StructElem /S /P >>`));
+        } else if (node.role === "Figure") {
+          addObj(`<< /Type /XObject /Subtype /Image /Width 840 /Height 420 >>`);
+          if (node.decorative && node.artifact_tagged) {
+            childTagIds.push(addObj(`<< /Type /StructElem /S /Artifact >>`));
+          } else {
+            const altToken = node.alt ? ` /Alt (${escPdfLiteral(node.alt, 220)})` : "";
+            childTagIds.push(addObj(`<< /Type /StructElem /S /Figure${altToken} >>`));
+          }
+        } else if (node.role === "Table") {
+          const thParts = node.has_th ? (node.headers || ["Col"]).map(() => "/S /TH /Scope /Column").join(" ") : "/S /TD";
+          childTagIds.push(addObj(`<< /Type /StructElem /S /Table /K [<< ${thParts} >>] >>`));
+        }
+      }
+      structId = addObj(`<< /Type /StructTreeRoot /K [${childTagIds.map((id) => `${id} 0 R`).join(" ")}] >>`);
     }
+    let xmpId = 0;
     if (m.pdfua_xmp) {
-      lines.push(`21 0 obj << /Type /Metadata /Subtype /XML >> stream\n<rdf:Description pdfuaid:part="1"/>\nendstream endobj`);
+      const xmpStream = '<rdf:Description pdfuaid:part="1"/>';
+      xmpId = addObj(`<< /Type /Metadata /Subtype /XML /Length ${xmpStream.length} >>\nstream\n${xmpStream}\nendstream`);
     }
     if (m.has_tounicode) {
-      lines.push(`${nextObj++} 0 obj << /Type /Font /Subtype /Type0 /ToUnicode 99 0 R >> endobj`);
+      const cmapId = addObj(`<< /Length 0 >>\nstream\n\nendstream`);
+      addObj(`<< /Type /Font /Subtype /Type0 /ToUnicode ${cmapId} 0 R >>`);
     }
-    let tagObj = 30;
-    for (const node of spec.nodes) {
-      if (node.role === "H1" || node.role === "H2" || node.role === "H3" || node.role === "H4" || node.role === "H5" || node.role === "H6") {
-        lines.push(`${tagObj++} 0 obj << /Type /StructElem /S /${node.role} /T (${(node.text || "").replace(/[()]/g, "")}) >> endobj`);
-      } else if (node.role === "P") {
-        lines.push(`${tagObj++} 0 obj << /Type /StructElem /S /P >> endobj`);
-      } else if (node.role === "Figure") {
-        lines.push(`${tagObj++} 0 obj << /Type /XObject /Subtype /Image /Width 840 /Height 420 >> endobj`);
-        if (node.decorative && node.artifact_tagged) {
-          lines.push(`${tagObj++} 0 obj << /Type /StructElem /S /Artifact >> endobj`);
-        } else {
-          const altToken = node.alt ? ` /Alt (${node.alt.replace(/[()]/g, "")})` : "";
-          lines.push(`${tagObj++} 0 obj << /Type /StructElem /S /Figure${altToken} >> endobj`);
-        }
-      } else if (node.role === "Table") {
-        const thParts = node.has_th ? (node.headers || []).map(() => "/S /TH /Scope /Column").join(" ") : "/S /TD";
-        lines.push(`${tagObj++} 0 obj << /Type /StructElem /S /Table /K [<< ${thParts} >>] >> endobj`);
-      }
+
+    const catParts = ["/Type /Catalog", "/Pages 2 0 R"];
+    if (structId) catParts.push(`/StructTreeRoot ${structId} 0 R`);
+    if (m.has_mark_info) catParts.push(`/MarkInfo << /Marked ${m.marked_true ? "true" : "false"} >>`);
+    if (safeLang) catParts.push(`/Lang (${safeLang})`);
+    catParts.push(`/ViewerPreferences << /DisplayDocTitle ${m.display_doc_title ? "true" : "false"} >>`);
+    if (xmpId) catParts.push(`/Metadata ${xmpId} 0 R`);
+    objs[0] = `<< ${catParts.join(" ")} >>`;
+
+    // Emit valid PDF 1.7 with exact byte-offset xref table & trailer
+    const parts = ["%PDF-1.7\n"];
+    let cursor = parts[0].length;
+    const offsets = [0];
+    for (let i = 0; i < objs.length; i++) {
+      offsets.push(cursor);
+      const entry = `${i + 1} 0 obj\n${objs[i]}\nendobj\n`;
+      parts.push(entry);
+      cursor += entry.length;
     }
-    lines.push("%%EOF");
-    return lines.join("\n");
+    const xrefOffset = cursor;
+    parts.push(`xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`);
+    for (let i = 1; i <= objs.length; i++) {
+      parts.push(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
+    }
+    const infoEntry = infoId ? ` /Info ${infoId} 0 R` : "";
+    parts.push(`trailer\n<< /Size ${objs.length + 1} /Root 1 0 R${infoEntry} >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+    return parts.join("");
   }
 
   function createBuiltInSpecimens() {
@@ -785,8 +840,10 @@
     const hasToUnicode = /\/ToUnicode\b/.test(raw);
 
     const pageMatches = raw.match(/\/Type\s*\/Page\b(?!s)/g) || [];
-    const countMatch = raw.match(/\/Count\s+(\d+)/);
-    const pageCount = Math.max(1, pageMatches.length, countMatch ? Number(countMatch[1]) : 0);
+    const countMatch = raw.match(/\/Count\s+(\d{1,7})/);
+    const rawCount = countMatch ? Number(countMatch[1]) : 0;
+    const corruptOrEmpty = u8.length === 0 || !isPdfHeader;
+    const pageCount = corruptOrEmpty ? 0 : clamp(Math.max(1, pageMatches.length, rawCount), 1, 2000);
     const tabsStructCount = (raw.match(/\/Tabs\s*\/S\b/g) || []).length;
 
     const imageXObjs = (raw.match(/\/Subtype\s*\/Image\b/g) || []).length;
@@ -926,7 +983,7 @@
         });
       }
     }
-    if (colorPairs.length === 0) {
+    if (colorPairs.length === 0 && !corruptOrEmpty) {
       colorPairs.push({
         id: "pdf-cp-default",
         label: "Default Document Text on White Page",
@@ -947,6 +1004,7 @@
       raw_pdf_bytes: u8,
       raw_pdf_text: raw,
       meta: {
+        corrupt_or_empty: corruptOrEmpty,
         is_pdf_header: isPdfHeader,
         pdfVersion,
         page_count: pageCount,
@@ -1075,7 +1133,8 @@
         text_zh: "已加载 HTML 文档，但未检测到语义标题或地标元素。",
       });
     }
-    if (colorPairs.length === 0) {
+    const emptyHtml = rawStr.trim().length === 0;
+    if (colorPairs.length === 0 && !emptyHtml) {
       colorPairs.push({
         id: "html-cp-default",
         label: "HTML Default Body Contrast",
@@ -1095,18 +1154,19 @@
       raw_bytes_length: u8.length,
       raw_html_text: rawStr,
       meta: {
-        is_pdf_header: true,
+        corrupt_or_empty: emptyHtml,
+        is_pdf_header: !emptyHtml,
         pdfVersion: "HTML5",
-        page_count: 1,
+        page_count: emptyHtml ? 0 : 1,
         pages_with_tabs_s: hasMainLandmark ? 1 : 0,
-        has_struct_tree: true,
-        has_mark_info: true,
+        has_struct_tree: !emptyHtml,
+        has_mark_info: !emptyHtml,
         marked_true: hasMainLandmark,
         lang,
         title,
         display_doc_title: Boolean(title),
-        pdfua_xmp: true,
-        has_tounicode: true,
+        pdfua_xmp: !emptyHtml,
+        has_tounicode: !emptyHtml,
       },
       nodes,
       color_pairs: colorPairs,
@@ -1405,6 +1465,29 @@
           : "原始流未检出 /ToUnicode CMap，建议核验文字复制与盲文输出完整性。",
       },
     ];
+
+    const invalidInput = Boolean(m.corrupt_or_empty || (!isHtml && m.is_pdf_header === false));
+    if (invalidInput) {
+      const failChecks = checks.map((c) => ({
+        ...c,
+        status: "FAIL",
+        penalty: Math.max(c.penalty || 10, 10),
+        detail_en: "Empty or corrupted input file (missing valid PDF/HTML header). Remediation cannot pass on invalid input.",
+        detail_zh: "检测到空文件或损坏文件（缺失合法 PDF/HTML 文件头），拒绝通过无障碍合规检查。",
+      }));
+      return {
+        score: 0,
+        ada_title_ii_ready: false,
+        fail_count: failChecks.length,
+        warn_count: 0,
+        pass_count: 0,
+        checks: failChecks,
+        contrast_results: pairs,
+        figure_diagnostics: figureDiagnostics,
+        heading_skips: headingSkips,
+        tables_missing_th: tablesMissingTh.length,
+      };
+    }
 
     const totalPenalty = checks.reduce((sum, c) => sum + c.penalty, 0);
     const score = clamp(100 - totalPenalty, 0, 100);
@@ -1841,7 +1924,9 @@
     else {
       pairs = createBuiltInSpecimens()[0].color_pairs;
     }
-    const results = pairs.map((item, i) => ({ index: i + 1, ...evaluateColorPair(item) }));
+    const results = pairs
+      .filter((item) => item && typeof item === "object")
+      .map((item, i) => ({ index: i + 1, ...evaluateColorPair(item) }));
     const passCount = results.filter((r) => r.wcag_pass_for_font).length;
     return {
       algorithm: "WCAG 2.2 Relative Luminance + APCA W3 0.0.98G-4g",
@@ -1855,7 +1940,8 @@
 
   function auditAltTextMatrix(payload) {
     const parsed = safeJsonParse(payload);
-    const items = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.figures) ? parsed.figures : []);
+    const items = (Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.figures) ? parsed.figures : []))
+      .filter((fig) => fig && typeof fig === "object");
     const matrix = items.map((fig, i) => {
       const alt = String(fig.alt ?? "").trim();
       const decorative = Boolean(fig.decorative);

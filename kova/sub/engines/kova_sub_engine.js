@@ -608,14 +608,17 @@
       return single.slice(0, maxCpl) + "\n" + single.slice(maxCpl);
     }
 
+    // O(W) prefix-length line splitter (replaces O(W^2) slice+join loop)
+    const totalLen = single.length;
     let bestSplit = 1;
     let bestPenalty = Infinity;
+    let l1Len = 0;
     for (let i = 1; i < words.length; i++) {
-      const l1 = words.slice(0, i).join(" ");
-      const l2 = words.slice(i).join(" ");
-      const overflow = Math.max(0, l1.length - maxCpl) * 100 + Math.max(0, l2.length - maxCpl) * 100;
-      const balance = Math.abs(l1.length - l2.length);
-      const bottomHeavyBonus = l2.length >= l1.length ? -2 : 0;
+      l1Len += (i === 1 ? 0 : 1) + words[i - 1].length;
+      const l2Len = totalLen - l1Len - 1;
+      const overflow = Math.max(0, l1Len - maxCpl) * 100 + Math.max(0, l2Len - maxCpl) * 100;
+      const balance = Math.abs(l1Len - l2Len);
+      const bottomHeavyBonus = l2Len >= l1Len ? -2 : 0;
       const score = overflow + balance + bottomHeavyBonus;
       if (score < bestPenalty) {
         bestPenalty = score;
@@ -899,7 +902,10 @@
     let interceptMs = 0;
     let mode = "FPS_RATIO_LINEAR";
 
+    let warning = null;
     if (
+      o.anchor1SrcMs !== undefined && o.anchor2SrcMs !== undefined &&
+      o.anchor1DstMs !== undefined && o.anchor2DstMs !== undefined &&
       Number.isFinite(Number(o.anchor1SrcMs)) &&
       Number.isFinite(Number(o.anchor2SrcMs)) &&
       Number.isFinite(Number(o.anchor1DstMs)) &&
@@ -910,21 +916,32 @@
       const s2 = Number(o.anchor2SrcMs);
       const d1 = Number(o.anchor1DstMs);
       const d2 = Number(o.anchor2DstMs);
-      scale = (d2 - d1) / (s2 - s1);
-      interceptMs = d1 - scale * s1;
-      mode = "TWO_POINT_ANCHOR_LINEAR";
+      const candScale = (d2 - d1) / (s2 - s1);
+      if (Number.isFinite(candScale) && candScale > 0.05 && candScale < 20) {
+        scale = candScale;
+        interceptMs = d1 - scale * s1;
+        mode = "TWO_POINT_ANCHOR_LINEAR";
+      } else {
+        warning = "INVALID_ANCHOR_SLOPE";
+        scale = 1;
+        interceptMs = 0;
+        mode = "REJECTED_INVALID_ANCHOR";
+      }
     }
 
-    const fixed = cues.map((c, idx) => {
-      const ns = Math.max(0, Math.round(c.startMs * scale + interceptMs));
-      const ne = Math.max(ns + 1, Math.round(c.endMs * scale + interceptMs));
-      return makeCue(idx + 1, ns, ne, c.text);
-    });
+    const fixed = warning
+      ? cues.map((c, idx) => makeCue(idx + 1, c.startMs, c.endMs, c.text))
+      : cues.map((c, idx) => {
+          const ns = Math.max(0, Math.round(c.startMs * scale + interceptMs));
+          const ne = Math.max(ns + 1, Math.round(c.endMs * scale + interceptMs));
+          return makeCue(idx + 1, ns, ne, c.text);
+        });
 
     const driftAt1hMs = Math.round(3600000 * (scale - 1) + interceptMs);
     return {
       cues: fixed,
       mode,
+      warning,
       srcFps: Number(srcFps.toFixed(4)),
       dstFps: Number(dstFps.toFixed(4)),
       scaleFactor: Number(scale.toFixed(7)),

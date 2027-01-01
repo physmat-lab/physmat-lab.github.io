@@ -1,6 +1,6 @@
 /* ============================================================================
- * PhysMat — V14 Linear Cold-Obsidian Optics × Champagne Platinum Base System
- * Zero Duplicate @font-face · Strict 7-Step Type Scale · Zero Legacy Serif CJK Fallback
+ * PhysMat — V9 Obsidian Craft × Optical Gold Base Design System
+ * Zero Duplicate @font-face · Strict 7-Step Type Scale · Zero Cold-Black Override
  * ============================================================================ */
 
 :root,
@@ -8,26 +8,26 @@ html:root:not([data-theme="ivory"]) {
   color-scheme: dark;
   --bg: #08090A;
   --bg-deep: #0C0D10;
-  --surface: #111215;
-  --surface-hover: #17181C;
-  --surface-2: #17181C;
-  --elevated: #1D1F24;
-  --table-header: #141519;
-  --table-head: #141519;
-  --btn-simple: #1D1F24;
-  --ink: #F7F8F8;
-  --ink-2: #B4B8C2;
-  --muted: #8F949D;
-  --muted-2: #6E737D;
-  --cta-bg: #E6E7E9;
-  --cta-bg-hover: #F7F8F8;
-  --cta-ink: #08090A;
-  --accent: #E6E7E9;
-  --on-accent: #08090A;
-  --prism: #E6E7E9;
-  --prism-hi: #F7F8F8;
-  --prism-rgb: 230, 231, 233;
-  --on-prism: #08090A;
+  --surface: #141416;
+  --surface-hover: #1A1A1E;
+  --surface-2: #1A1A1E;
+  --elevated: #202025;
+  --table-header: #18181B;
+  --table-head: #18181B;
+  --btn-simple: #202025;
+  --ink: #F5F5F7;
+  --ink-2: #B8B8C0;
+  --muted: #94949E;
+  --muted-2: #868690;
+  --cta-bg: #F5F5F7;
+  --cta-bg-hover: #FFFFFF;
+  --cta-ink: #0B0B0C;
+  --accent: #F5F5F7;
+  --on-accent: #0B0B0C;
+  --prism: #F5F5F7;
+  --prism-hi: #FFFFFF;
+  --prism-rgb: 245, 245, 247;
+  --on-prism: #0B0B0C;
   --gold: #D8BA84;
   --gold-hi: #EBD4A7;
   --gold-rgb: 216, 186, 132;
@@ -37,25 +37,25 @@ html:root:not([data-theme="ivory"]) {
   --cyan-rgb: 94, 188, 182;
   --amber: #F59E0B;
   --coral: #FB7185;
-  --line-subtle: rgba(255, 255, 255, 0.07);
-  --line-strong: rgba(255, 255, 255, 0.14);
-  --hairline: rgba(255, 255, 255, 0.07);
-  --hairline-table: rgba(255, 255, 255, 0.07);
-  --hairline-strong: rgba(255, 255, 255, 0.14);
-  --hairline-hi: rgba(255, 255, 255, 0.14);
-  --top-sheen: rgba(255, 255, 255, 0.085);
-  --nav-bg: rgba(8, 9, 10, 0.86);
-  --nav-glass: rgba(8, 9, 10, 0.86);
-  --t1-card-bg: #111215;
-  --t1-code-bg: #0C0D10;
-  --t1-code-bar: #141519;
+  --line-subtle: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-table: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --hairline-hi: rgba(255, 255, 255, 0.16);
+  --top-sheen: rgba(255, 255, 255, 0.075);
+  --nav-bg: rgba(11, 11, 12, 0.86);
+  --nav-glass: rgba(11, 11, 12, 0.86);
+  --t1-card-bg: #141416;
+  --t1-code-bg: #0E0E10;
+  --t1-code-bar: #18181B;
   --t1-grid-line: rgba(255, 255, 255, 0.028);
-  --t1-spot-color: rgba(247, 248, 248, 0.09);
-  --t1-spot-gold: rgba(216, 186, 132, 0.11);
-  --t1-hljs-kw: #D8BA84;
-  --t1-hljs-lit: #EBD4A7;
+  --t1-spot-color: rgba(245, 245, 247, 0.10);
+  --t1-spot-gold: rgba(229, 193, 133, 0.12);
+  --t1-hljs-kw: #E5C185;
+  --t1-hljs-lit: #FDBA74;
   --font-sans: "Geist Variable", "Noto Sans SC Variable", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
-  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Noto Sans SC Variable", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --fs-xs: 12px;
   --fs-sm: 13.5px;
   --fs-body: 15.5px;
@@ -86,8 +86,8 @@ html:root[data-theme="ivory"] {
   --btn-simple: #E8E5DD;
   --ink: #111113;
   --ink-2: #4A4A52;
-  --muted: #4B4D56;
-  --muted-2: #525560;
+  --muted: #6E6E78;
+  --muted-2: #7E7E88;
   --cta-bg: #111113;
   --cta-bg-hover: #27272A;
   --cta-ink: #F7F6F2;
@@ -206,10 +206,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav-dd-desc { font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); }
 .nav-mobile-btn { display: none; }
 .nav-mobile-panel {
-  display: none; position: fixed; top: 48px; left: 0; right: 0; z-index: 118;
+  display: none; position: fixed; top: 56px; left: 0; right: 0; z-index: 118;
   background: var(--surface); border-bottom: 1px solid var(--line-strong);
   padding: 14px 20px 18px; flex-direction: column; gap: 6px;
-  max-height: calc(100vh - 48px); overflow-y: auto;
+  max-height: calc(100vh - 56px); overflow-y: auto;
 }
 .nav-mobile-panel.is-open { display: flex; }
 .nav-mobile-panel a {

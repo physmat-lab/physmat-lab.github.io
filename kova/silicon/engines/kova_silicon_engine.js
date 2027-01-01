@@ -421,7 +421,7 @@
       const topMod = modM ? modM[1] : "u_top";
       const rng = mulberry32(txt.length * 131 + 17);
       const cells = [];
-      const rx = /^\s*([A-Za-z_][A-Za-z0-9_$]*)\s+([A-Za-z_\\][A-Za-z0-9_$/[\]\\.-]*)\s*\(([\s\S]*?)\)\s*;/gm;
+      const rx = /^\s*([A-Za-z_][A-Za-z0-9_$]*)\s+([A-Za-z_\\][A-Za-z0-9_$/[\]\\.-]*)\s*\(([^;]{0,2048})\)\s*;/gm;
       const keywords = new Set(["module", "input", "output", "inout", "wire", "reg", "assign", "parameter", "localparam", "endmodule"]);
       let m;
       while ((m = rx.exec(txt)) !== null) {
@@ -474,18 +474,30 @@
           },
         };
       }
+      if (ext === ".v" || ext === ".vg") {
+        return { ok: false, error_code: "NO_VERILOG_GATES", filename: fname };
+      }
     }
+
+    const finiteOr = (val, defVal) => {
+      const n = Number(val);
+      return Number.isFinite(n) ? n : defVal;
+    };
 
     // 4) CSV / JSON gate table fallback
     const parsedJson = safeJsonParse(txt);
-    if (parsedJson && Array.isArray(parsedJson.cells) && parsedJson.cells.length > 0) {
-      const cells = parsedJson.cells.map((c, idx) => {
+    if (parsedJson && Array.isArray(parsedJson.cells)) {
+      const validRaw = parsedJson.cells.filter((c) => c && typeof c === "object");
+      if (validRaw.length === 0) {
+        return { ok: false, error_code: "EMPTY_NETLIST_JSON", filename: fname };
+      }
+      const cells = validRaw.map((c, idx) => {
         const vt = normalizeVt(c.vt || c.cell || "LVT");
         const spec = VT_SPECS[vt];
         const baseCell = String(c.base_cell || String(c.cell || "NAND2_X1").replace(/_(SLVT|ULVT|LVT|SVT|RVT|HVT)$/i, ""));
-        const delayPs = Math.max(4, Number(c.delay_ps) || 22);
-        const leakNw = Math.max(1, Number(c.leakage_nw) || 480);
-        const slewPs = Math.max(8, Number(c.slew_ps) || 28);
+        const delayPs = clamp(finiteOr(c.delay_ps, 22), 4, 1e6);
+        const leakNw = clamp(finiteOr(c.leakage_nw, 480), 1, 1e9);
+        const slewPs = clamp(finiteOr(c.slew_ps, 28), 8, 1e5);
         const inst = String(c.inst || `u_json/g_${idx + 1}`);
         return {
           inst,
@@ -493,8 +505,8 @@
           base_cell: baseCell,
           cell: `${baseCell}_${vt}`,
           vt,
-          slack_ps: Number.isFinite(Number(c.slack_ps)) ? Number(c.slack_ps) : 65,
-          hold_slack_ps: Number.isFinite(Number(c.hold_slack_ps)) ? Number(c.hold_slack_ps) : 22,
+          slack_ps: clamp(finiteOr(c.slack_ps, 65), -1e6, 1e6),
+          hold_slack_ps: clamp(finiteOr(c.hold_slack_ps, 22), -1e6, 1e6),
           delay_ps: delayPs,
           slew_ps: slewPs,
           leakage_nw: leakNw,
@@ -510,11 +522,11 @@
         design: {
           source_kind: "upload_json",
           source_name: fname,
-          pdk: parsedJson.pdk || "JSON_Imported",
-          node_nm: parsedJson.node_nm || 7,
+          pdk: String(parsedJson.pdk || "JSON_Imported").replace(/[\r\n]/g, " "),
+          node_nm: clamp(finiteOr(parsedJson.node_nm, 7), 1, 1000),
           corner: corner.id,
-          clock_period_ps: parsedJson.clock_period_ps || 1000,
-          vdd_mv: parsedJson.vdd_mv || 750,
+          clock_period_ps: clamp(finiteOr(parsedJson.clock_period_ps, 1000), 10, 1e7),
+          vdd_mv: clamp(finiteOr(parsedJson.vdd_mv, 750), 300, 3300),
           cells,
         },
       };
@@ -525,18 +537,22 @@
       const head = lines[0].toLowerCase().split(",").map((x) => x.trim());
       const start = (head.includes("inst") || head.includes("instance") || head.includes("slack_ps")) ? 1 : 0;
       const cells = [];
+      let numericRowHits = 0;
       for (let i = start; i < lines.length; i++) {
         const cols = lines[i].split(",").map((x) => x.trim());
         if (cols.length < 4) continue;
+        const slackRaw = Number(cols[3]);
+        if (!Number.isFinite(slackRaw)) continue;
+        numericRowHits++;
         const inst = cols[0] || `u_csv/g_${i}`;
         const rawCell = cols[1] || "NAND2_X1_LVT";
         const vt = normalizeVt(cols[2] || rawCell);
         const spec = VT_SPECS[vt];
-        const slackPs = Number(cols[3]);
-        const holdPs = Number(cols[4] ?? 24);
-        const leakNw = Math.max(1, Number(cols[5] ?? 520));
-        const delayPs = Math.max(4, Number(cols[6] ?? 22));
-        const slewPs = Math.max(8, Number(cols[7] ?? 30));
+        const slackPs = clamp(slackRaw, -1e6, 1e6);
+        const holdPs = clamp(finiteOr(cols[4], 24), -1e6, 1e6);
+        const leakNw = clamp(finiteOr(cols[5], 520), 1, 1e9);
+        const delayPs = clamp(finiteOr(cols[6], 22), 4, 1e6);
+        const slewPs = clamp(finiteOr(cols[7], 30), 8, 1e5);
         const baseCell = rawCell.replace(/_(SLVT|ULVT|LVT|SVT|RVT|HVT)$/i, "");
         cells.push({
           inst,
@@ -544,8 +560,8 @@
           base_cell: baseCell,
           cell: `${baseCell}_${vt}`,
           vt,
-          slack_ps: Number.isFinite(slackPs) ? slackPs : 60,
-          hold_slack_ps: Number.isFinite(holdPs) ? holdPs : 24,
+          slack_ps: slackPs,
+          hold_slack_ps: holdPs,
           delay_ps: delayPs,
           slew_ps: slewPs,
           leakage_nw: leakNw,
@@ -554,7 +570,7 @@
           base_slew_ps: slewPs / (spec.slewMul * corner.slew_scale),
         });
       }
-      if (cells.length > 0) {
+      if (cells.length > 0 && numericRowHits > 0) {
         return {
           ok: true,
           file_kind: "csv",
@@ -619,7 +635,9 @@
 
     const cells = design.cells;
     const totalCells = cells.length;
-    const maxDowngradeCount = Math.floor((totalCells * maxDowngradePct) / 100);
+    const maxDowngradeCount = totalCells > 0 && maxDowngradePct > 0
+      ? Math.max(1, Math.floor((totalCells * maxDowngradePct) / 100))
+      : 0;
 
     // Evaluate pre-ECO baseline under selected PVT corner
     const preStates = new Array(totalCells);
@@ -719,17 +737,20 @@
           }
         }
         if (!recovered) {
-          // Drive-strength upsize (_X1 -> _X2 or _X4) in LVT to guarantee clean zero-violation closure
+          // Drive-strength upsize (_X1 -> _X2 or _X4) in LVT with physically bounded delay reduction
           nextVt = "LVT";
           const lvtSpec = VT_SPECS.LVT;
           nextBaseCell = c.base_cell.replace(/_X(\d+)$/, (_, d) => `_X${Math.min(16, Number(d) * 2)}`);
           if (nextBaseCell === c.base_cell) nextBaseCell = `${c.base_cell}_DRV2`;
-          const deficit = Math.abs(st.slackPs) + Math.min(guardbandPs, 8);
-          nextDelay = Math.max(5, st.delayPs - deficit);
+          const reqDeficit = Math.abs(st.slackPs) + Math.min(guardbandPs, 8);
+          const maxPhysReduction = Math.max(0, st.delayPs - 5);
+          const appliedReduction = Math.min(reqDeficit, maxPhysReduction);
+          const actualGain = Math.min(reqDeficit, appliedReduction * 1.45);
+          nextDelay = Math.max(5, st.delayPs - appliedReduction);
           nextLeak = c.base_leak_nw * lvtSpec.leakMul * corner.leak_scale * 1.28;
           nextSlew = st.slewPs * 0.78;
-          nextSlack = st.slackPs + deficit;
-          nextHold = Math.max(4, st.holdPs - deficit * 0.12);
+          nextSlack = st.slackPs + actualGain;
+          nextHold = Math.max(4, st.holdPs - actualGain * 0.12);
           action = "TIMING_FIX";
         }
         timingFixCount++;
@@ -793,15 +814,21 @@
       if (nextHold < holdWnsAfterPs) holdWnsAfterPs = nextHold;
     }
 
+    if (totalCells === 0) {
+      wnsBeforePs = 0;
+      wnsAfterPs = 0;
+      holdWnsBeforePs = 0;
+      holdWnsAfterPs = 0;
+    }
     const leakBeforeMw = leakBeforeNw / 1e6;
     const leakAfterMw = leakAfterNw / 1e6;
     const leakSavedMw = Math.max(0, leakBeforeMw - leakAfterMw);
-    const leakRedPct = roundTo((leakSavedMw / Math.max(1e-9, leakBeforeMw)) * 100, 2);
+    const leakRedPct = totalCells === 0 ? 0 : roundTo((leakSavedMw / Math.max(1e-9, leakBeforeMw)) * 100, 2);
     const wnsViolBeforeNs = wnsBeforePs < 0 ? roundTo(wnsBeforePs / 1000, 3) : 0;
     const tnsViolBeforeNs = tnsBeforePs < 0 ? roundTo(tnsBeforePs / 1000, 3) : 0;
     const wnsViolAfterNs = wnsAfterPs < 0 ? roundTo(wnsAfterPs / 1000, 3) : 0;
     const tnsViolAfterNs = tnsAfterPs < 0 ? roundTo(tnsAfterPs / 1000, 3) : 0;
-    const zeroViol = violAfterCount === 0 && wnsAfterPs >= 0 && tnsAfterPs === 0;
+    const zeroViol = totalCells > 0 && violAfterCount === 0 && wnsAfterPs >= 0 && tnsAfterPs === 0;
 
     return {
       engine: "Kova Silicon Deterministic Multi-Vt STA & Leakage ECO Solver",
@@ -873,6 +900,26 @@
     return points;
   }
 
+  function sanitizeTclToken(raw, fallback) {
+    const cleaned = String(raw ?? "")
+      .replace(/[\r\n\t;{}\[\]$"`\\]/g, "_")
+      .replace(/[^A-Za-z0-9_./:-]/g, "_")
+      .replace(/_+/g, "_")
+      .slice(0, 128);
+    return cleaned || fallback || "u_cell";
+  }
+
+  function sanitizeCommentLine(raw) {
+    return String(raw ?? "").replace(/[\r\n]+/g, " ").slice(0, 180);
+  }
+
+  function escapeCsvCell(raw) {
+    let s = String(raw ?? "").replace(/\r?\n/g, " ");
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    if (/[",]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
   // Industrial EDA ECO .tcl generator (PrimePower/PrimeTime size_cell, OpenROAD replace_cell, Tempus ecoChangeCell)
   function buildEcoTclScript(ecoResult, toolFlavor) {
     const flavor = String(toolFlavor || "primetime").toLowerCase();
@@ -889,7 +936,7 @@
       `# ==============================================================================`,
       `# Kova Silicon — Deterministic Multi-Vt Leakage ECO Signoff Script`,
       `# Target Flow     : ${flavorLabel}`,
-      `# Process / PDK   : ${ecoResult.pdk} (${ecoResult.node_nm}nm) | Corner: ${ecoResult.corner}`,
+      `# Process / PDK   : ${sanitizeCommentLine(ecoResult.pdk)} (${ecoResult.node_nm}nm) | Corner: ${sanitizeTclToken(ecoResult.corner, "TT_25C")}`,
       `# Guardband       : ${ecoResult.constraints.guardband_ps} ps | Max Slew: ${ecoResult.constraints.max_slew_ps} ps | Cap: ${ecoResult.constraints.max_downgrade_pct}%`,
       `# Leakage Result  : ${ecoResult.leakage_before_mw} mW -> ${ecoResult.leakage_after_mw} mW (-${ecoResult.leakage_reduction_pct}%)`,
       `# Timing Signoff  : WNS = ${ecoResult.timing_signoff.wns_after_ns.toFixed(3)} ns | TNS = ${ecoResult.timing_signoff.tns_after_ns.toFixed(3)} ns | Violations = ${ecoResult.timing_signoff.violating_paths_after}`,
@@ -913,12 +960,14 @@
     lines.push("", `# --- Deterministic Cell Swap Directives (${swaps.length} cells) ---`);
 
     for (const s of swaps) {
+      const safeInst = sanitizeTclToken(s.inst, "u_inst");
+      const safeCell = sanitizeTclToken(s.to_cell, "NAND2_SVT");
       if (flavor === "openroad") {
-        lines.push(`replace_cell ${s.inst} ${s.to_cell} ;# ${s.from_vt}->${s.to_vt} dLeak=-${s.leak_saved_uw}uW postSlack=${s.post_slack_ps}ps`);
+        lines.push(`replace_cell ${safeInst} ${safeCell} ;# ${s.from_vt}->${s.to_vt} dLeak=-${s.leak_saved_uw}uW postSlack=${s.post_slack_ps}ps`);
       } else if (flavor === "tempus" || flavor === "innovus") {
-        lines.push(`ecoChangeCell -inst ${s.inst} -cell ${s.to_cell} ;# ${s.from_vt}->${s.to_vt} dLeak=-${s.leak_saved_uw}uW`);
+        lines.push(`ecoChangeCell -inst ${safeInst} -cell ${safeCell} ;# ${s.from_vt}->${s.to_vt} dLeak=-${s.leak_saved_uw}uW`);
       } else {
-        lines.push(`size_cell {${s.inst}} ${s.to_cell} ;# ${s.from_vt}->${s.to_vt} dDelay=${s.delta_delay_ps}ps dLeak=-${s.leak_saved_uw}uW postSlack=${s.post_slack_ps}ps`);
+        lines.push(`size_cell {${safeInst}} ${safeCell} ;# ${s.from_vt}->${s.to_vt} dDelay=${s.delta_delay_ps}ps dLeak=-${s.leak_saved_uw}uW postSlack=${s.post_slack_ps}ps`);
       }
     }
 
@@ -950,7 +999,7 @@
         s.inst, s.block, s.from_cell, s.to_cell, s.from_vt, s.to_vt,
         s.pre_slack_ps, s.delta_delay_ps, s.post_slack_ps, s.post_slew_ps,
         s.leak_before_uw, s.leak_after_uw, s.leak_saved_uw, s.action,
-      ].join(",")
+      ].map(escapeCsvCell).join(",")
     );
     return [header, ...rows].join("\n") + "\n";
   }
@@ -995,7 +1044,7 @@
       `# ==============================================================================`,
       `# Kova Silicon — Formal Logic Equivalence Check (LEC) Script (Yosys / ABC)`,
       `# Proves functional equivalence between Golden Pre-ECO and Revised Post-ECO Netlists`,
-      `# Design: ${ecoResult.pdk} (${ecoResult.node_nm}nm) | Swapped Cells: ${ecoResult.swapped_cells}`,
+      `# Design: ${sanitizeCommentLine(ecoResult.pdk)} (${ecoResult.node_nm}nm) | Swapped Cells: ${ecoResult.swapped_cells}`,
       `# ==============================================================================`,
       "",
       `# 1. Read Golden (Pre-ECO) gate-level netlist`,

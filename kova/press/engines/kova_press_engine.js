@@ -549,7 +549,11 @@
     const tmp = new Float32Array(5);
     const allFour = p.showC && p.showM && p.showY && p.showK;
     const activeCount = (p.showC ? 1 : 0) + (p.showM ? 1 : 0) + (p.showY ? 1 : 0) + (p.showK ? 1 : 0);
-    const alpha = Math.max(0.15, Math.min(1, Number(p.tacOpacity) || 0.82));
+    const alpha = Number.isFinite(Number(p.tacOpacity)) ? Math.max(0.15, Math.min(1, Number(p.tacOpacity))) : 0.82;
+    const safeGcr = Number.isFinite(Number(p.gcrStrength)) ? Math.max(0.05, Math.min(0.95, Number(p.gcrStrength))) : 0.35;
+    const safeMaxBlack = Number.isFinite(Number(p.maxBlack)) ? Math.max(0.50, Math.min(1.0, Number(p.maxBlack))) : 0.95;
+    const safeTacLimit = Number.isFinite(Number(p.tacLimitPct)) ? Math.max(180, Math.min(380, Number(p.tacLimitPct))) : 300;
+    const safeWarnLimit = Number.isFinite(Number(p.warnLimitPct)) ? Math.max(160, Math.min(safeTacLimit, Number(p.warnLimitPct))) : 285;
 
     for (let i = 0; i < nPix; i++) {
       const off = i * 4;
@@ -559,7 +563,7 @@
       if (!p.showPantone && isPantoneGold) {
         r0 = 242; g0 = 240; b0 = 236; // Knockout to substrate paper white
       }
-      fastPixelCmyk(r0, g0, b0, p.gcrStrength, p.maxBlack, tmp);
+      fastPixelCmyk(r0, g0, b0, safeGcr, safeMaxBlack, tmp);
       const c = p.showC ? tmp[0] / 100 : 0;
       const m = p.showM ? tmp[1] / 100 : 0;
       const y = p.showY ? tmp[2] / 100 : 0;
@@ -588,15 +592,15 @@
       }
 
       if (p.showTacOverlay) {
-        if (tac > p.tacLimitPct) {
-          const sev = Math.min(1, (tac - p.tacLimitPct) / 50);
+        if (tac > safeTacLimit) {
+          const sev = Math.min(1, (tac - safeTacLimit) / 50);
           const hr = 242 + 13 * sev;
           const hg = 22 - 14 * sev;
           const hb = 84 + 38 * sev;
           rr = Math.round(rr * (1 - alpha) + hr * alpha);
           gg = Math.round(gg * (1 - alpha) + hg * alpha);
           bb = Math.round(bb * (1 - alpha) + hb * alpha);
-        } else if (tac > p.warnLimitPct) {
+        } else if (tac > safeWarnLimit) {
           const wa = alpha * 0.65;
           rr = Math.round(rr * (1 - wa) + 238 * wa);
           gg = Math.round(gg * (1 - wa) + 166 * wa);
@@ -721,14 +725,17 @@
     };
   }
 
-  // Extract first embedded JPEG stream inside a binary PDF (if any) for genuine visual rendering
+  // Extract first embedded JPEG stream inside a binary PDF (bounded scan to prevent O(N^2) DoS)
   function extractEmbeddedJpegFromPdf(inputBytes) {
     if (!(inputBytes instanceof Uint8Array) || inputBytes.length < 64) return null;
     const maxScan = Math.min(inputBytes.length, 16 * 1024 * 1024);
+    let soiHits = 0;
     for (let i = 0; i < maxScan - 4; i++) {
       if (inputBytes[i] === 0xFF && inputBytes[i + 1] === 0xD8 && inputBytes[i + 2] === 0xFF) {
-        // Scan forward for EOI marker FF D9
-        for (let j = i + 32; j < maxScan - 1; j++) {
+        soiHits++;
+        if (soiHits > 16) break;
+        const jLimit = Math.min(maxScan - 1, i + 4 * 1024 * 1024);
+        for (let j = i + 32; j < jLimit; j++) {
           if (inputBytes[j] === 0xFF && inputBytes[j + 1] === 0xD9) {
             const len = j + 2 - i;
             if (len >= 512) {
@@ -757,12 +764,16 @@
     const m = text.match(re);
     if (!m) return null;
     const x0 = Number(m[1]), y0 = Number(m[2]), x1 = Number(m[3]), y1 = Number(m[4]);
+    if (!Number.isFinite(x0) || !Number.isFinite(y0) || !Number.isFinite(x1) || !Number.isFinite(y1)) return null;
+    const wPt = x1 - x0;
+    const hPt = y1 - y0;
+    if (wPt <= 0 || hPt <= 0 || wPt > 100000 || hPt > 100000) return null;
     return {
       pt: [x0, y0, x1, y1],
-      width_pt: Number((x1 - x0).toFixed(2)),
-      height_pt: Number((y1 - y0).toFixed(2)),
-      width_mm: Number(((x1 - x0) * PT_TO_MM).toFixed(2)),
-      height_mm: Number(((y1 - y0) * PT_TO_MM).toFixed(2)),
+      width_pt: Number(wPt.toFixed(2)),
+      height_pt: Number(hPt.toFixed(2)),
+      width_mm: Number((wPt * PT_TO_MM).toFixed(2)),
+      height_mm: Number((hPt * PT_TO_MM).toFixed(2)),
     };
   }
 
@@ -1096,14 +1107,18 @@
       mode: "nup", // nup | booklet
     }, params || {});
 
-    const sw = Math.max(100, Number(p.sheetW_mm) || 640);
-    const sh = Math.max(100, Number(p.sheetH_mm) || 900);
-    const tw = Math.max(20, Number(p.trimW_mm) || 210);
-    const th = Math.max(20, Number(p.trimH_mm) || 297);
-    const bleed = Math.max(0, Number(p.bleed_mm) || 0);
-    const gut = Math.max(0, Number(p.gutter_mm) || 0);
-    const grip = Math.max(0, Number(p.gripper_mm) || 0);
-    const marg = Math.max(0, Number(p.margin_mm) || 0);
+    const clampNum = (v, lo, hi, def) => {
+      const n = Number(v);
+      return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : def;
+    };
+    const sw = clampNum(p.sheetW_mm, 100, 3000, 640);
+    const sh = clampNum(p.sheetH_mm, 100, 3000, 900);
+    const tw = clampNum(p.trimW_mm, 20, 2000, 210);
+    const th = clampNum(p.trimH_mm, 20, 2000, 297);
+    const bleed = clampNum(p.bleed_mm, 0, 50, 3);
+    const gut = clampNum(p.gutter_mm, 0, 100, 4);
+    const grip = clampNum(p.gripper_mm, 0, 100, 12);
+    const marg = clampNum(p.margin_mm, 0, 200, 10);
 
     const usableW = Math.max(10, sw - 2 * marg);
     const usableH = Math.max(10, sh - grip - marg);
@@ -1111,16 +1126,17 @@
     const unitH = th + 2 * bleed;
 
     function evalOrient(uw, uh, rotated) {
-      const cols = Math.max(0, Math.floor((usableW + gut) / (uw + gut)));
-      const rows = Math.max(0, Math.floor((usableH + gut) / (uh + gut)));
+      const cols = Math.max(0, Math.min(200, Math.floor((usableW + gut) / (uw + gut))));
+      const rows = Math.max(0, Math.min(200, Math.floor((usableH + gut) / (uh + gut))));
       const nUp = cols * rows;
       const trimEachArea = (p.mode === "booklet" ? tw * 2 : tw) * th;
       const usedArea = nUp * trimEachArea;
       const sheetArea = sw * sh;
       const slots = [];
+      const MAX_SLOTS = 2000;
       let idx = 1;
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
+      for (let r = 0; r < rows && slots.length < MAX_SLOTS; r++) {
+        for (let c = 0; c < cols && slots.length < MAX_SLOTS; c++) {
           slots.push({
             index: idx++,
             x_mm: Number((marg + c * (uw + gut)).toFixed(1)),
@@ -1139,7 +1155,7 @@
         cols: cols,
         rows: rows,
         n_up: nUp,
-        sheet_utilization_pct: sheetArea > 0 ? Number(((usedArea / sheetArea) * 100).toFixed(2)) : 0,
+        sheet_utilization_pct: sheetArea > 0 ? Number(Math.min(100, (usedArea / sheetArea) * 100).toFixed(2)) : 0,
         slots: slots,
       };
     }
@@ -1147,7 +1163,7 @@
     const normal = evalOrient(unitW, unitH, false);
     const rotated = evalOrient(unitH, unitW, true);
     const best = rotated.n_up > normal.n_up ? rotated : normal;
-    const qty = Math.max(1, Math.round(Number(p.quantity) || 1000));
+    const qty = Math.max(1, Math.min(10000000, Math.round(clampNum(p.quantity, 1, 10000000, 1000))));
     const pressSheetsNet = best.n_up > 0 ? Math.ceil(qty / best.n_up) : 0;
     const makeReadySpoilage = best.n_up > 0 ? Math.max(50, Math.ceil(pressSheetsNet * 0.04)) : 0;
 

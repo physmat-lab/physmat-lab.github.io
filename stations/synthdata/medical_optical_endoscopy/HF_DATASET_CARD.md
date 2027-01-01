@@ -23,7 +23,11 @@ language:
   - zh
 ---
 
-# PhysData Medical Optical & Endoscopy (Zero-PII HIPAA/GDPR-Safe)
+# Vero Optic — Medical Optical & Endoscopy (Zero-PII HIPAA/GDPR-Safe)
+
+![Vero Optic Biophotonics & Quad-Modality Endoscopy Preview](https://physmatlab.com/assets/showcase/quad_bio_4mod.png)
+
+> **10s Demo Loop Slot**: [Watch Analytic Optical Tissue Scattering Loop](https://physmatlab.com/assets/video/optics_magic_split_16x9.mp4) · [Open Interactive 24-Scenario Inspector](https://physmatlab.com/stations/synthdata/medical_optical_endoscopy/)
 
 > **100% Physics-Synthesized Endoscopic Tissue Optics Dataset — Zero Patients, Zero Clinical Records, Zero PII.**
 
@@ -77,7 +81,7 @@ node verifier.mjs
 
 ## Commercial Licensing & Custom Sensor Calibration
 
-This public 24-scene benchmark is released under **CC-BY-NC-4.0** for academic evaluation. Commercial R&D datasets (`10,000+` aligned 1080p frames with mucus speculars, motion blur, and fisheye calibration) and private endoscope-matched pipelines (`100,000+` frames) are available from **PhysMat Lab**.
+This public 24-scene benchmark is released under **CC-BY-NC-4.0** for academic evaluation. Commercial R&D datasets (`$11,500`, `10,000+` aligned 1080p frames with mucus speculars, motion blur, and fisheye calibration) and private endoscope-matched enterprise pipelines (`$39,000`, `100,000+` frames) are available from **PhysMat Lab**.
 
 - **Contact**: `hello@physmatlab.com`
-- **Website**: `https://physmatlab.com`
+- **Landing & Licensing**: [https://physmatlab.com/stations/synthdata/medical_optical_endoscopy/](https://physmatlab.com/stations/synthdata/medical_optical_endoscopy/)

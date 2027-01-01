@@ -2,7 +2,8 @@
   "schema_version": "physdata.storefront.v1",
   "sku_id": "PHYSDATA-AW-LIDAR-4DRADAR-V1",
   "slug": "adverse-weather-lidar-4dradar",
-  "brand": "PhysData by PhysMat Lab",
+  "brand": "Vero Radar by PhysMat Lab",
+  "family": "vero",
   "title_en": "PhysData Adverse-Weather LiDAR + 4D mmWave Radar",
   "title_zh": "PhysData 恶劣天气 LiDAR + 4D 毫米波雷达物理合成数据集",
   "category": "autonomous_driving_and_low_altitude_uav",
@@ -48,7 +49,7 @@
       "tier_id": "custom_poc_48h",
       "name_en": "Custom Extrinsics 48h PoC Pack",
       "name_zh": "定制传感器外参 48h PoC 数据包",
-      "price_usd": 2500,
+      "price_usd": 7500,
       "billing_cycle": "one_time",
       "deliverables": [
         "1,000 high-density frames matched to client LiDAR + 4D Radar extrinsics",
@@ -61,7 +62,7 @@
       "tier_id": "enterprise_airgapped",
       "name_en": "50,000+ Frame Enterprise Air-Gapped Factory",
       "name_zh": "50,000+ 帧企业级离线私有化数据工场",
-      "price_usd": 12000,
+      "price_usd": 24000,
       "billing_cycle": "perpetual_license",
       "deliverables": [
         "50,000+ multi-weather temporal frames",
@@ -80,7 +81,24 @@
     "dataset_summary": "dataset/summary.json"
   },
   "urls": {
+    "landing_page": "https://physmatlab.com/stations/synthdata/adverse_weather_lidar_4dradar/",
     "enterprise_portal": "https://physmatlab.com/enterprise.html?track=adverse_weather_lidar_4dradar",
     "homepage": "https://physmatlab.com/"
+  },
+  "media": {
+    "og_card_url": "https://physmatlab.com/stations/assets/station2_synthdata_hero.jpg",
+    "preview_loop_url": "https://physmatlab.com/assets/video/physmat_flagship_launch_16x9.mp4",
+    "demo_video": "https://physmatlab.com/assets/video/physmat_flagship_launch_16x9.mp4",
+    "screenshots": [
+      "https://physmatlab.com/stations/assets/station2_synthdata_hero.jpg",
+      "https://physmatlab.com/assets/hero/hero_physical_ai_4mod.jpg",
+      "https://physmatlab.com/assets/thumbnails/short_physical_ai_4mod_variant_a.png"
+    ],
+    "preview_loop_slot_10s": {
+      "archetype": "MA4_ENGINEER_BENCHMARK_DOSSIER",
+      "duration_sec": 10,
+      "live_workbench_url": "https://physmatlab.com/stations/synthdata/adverse_weather_lidar_4dradar/",
+      "asset_url": "https://physmatlab.com/assets/video/physmat_flagship_launch_16x9.mp4"
+    }
   }
 }

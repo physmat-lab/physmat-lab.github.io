@@ -19,10 +19,12 @@
   const ENGINE_VERSION = "3.0.0";
 
   function clamp01(v) {
+    if (!Number.isFinite(v)) return 0;
     return v <= 0 ? 0 : v >= 1 ? 1 : v;
   }
 
   function clamp(v, lo, hi) {
+    if (!Number.isFinite(v)) return lo;
     return v < lo ? lo : v > hi ? hi : v;
   }
 
@@ -1223,21 +1225,38 @@
       print2383: 0.0,
     }, params || {});
 
+    const safeNum = (v, lo, hi, def) => {
+      const n = Number(v);
+      return Number.isFinite(n) ? clamp(n, lo, hi) : def;
+    };
+    const safeSpace = (s, def) => String(s || def).replace(/[^a-zA-Z0-9_.\-]/g, "");
+    const threshold = safeNum(p.threshold, 0.10, 0.98, 0.72);
+    const strength = safeNum(p.strength, 0.00, 2.00, 0.68);
+    const radiusPct = safeNum(p.radiusPct, 0.002, 0.050, 0.018);
+    const orangeScatter = safeNum(p.orangeScatter, 0.00, 0.65, 0.26);
+    const exposureEv = safeNum(p.exposureEv, -3.00, 3.00, 0.0);
+    const contrast = safeNum(p.contrast, 0.50, 1.80, 1.06);
+    const saturation = safeNum(p.saturation, 0.00, 2.00, 1.04);
+    const shoulder = safeNum(p.shoulder, 0.60, 2.00, 1.0);
+    const temperature = safeNum(p.temperature, -1.00, 1.00, 0.0);
+    const tint = safeNum(p.tint, -1.00, 1.00, 0.0);
+    const print2383 = safeNum(p.print2383, 0.00, 1.00, 0.0);
+
     return [
       "// Kova Color — Physical Film Halation & ACES 2.0 Grading DCTL",
       "// Compatible with DaVinci Resolve Studio (CUDA / Metal / OpenCL)",
-      "// Pipeline: " + String(p.inputSpace) + " -> AP1 ACEScg -> 2-Scale Halation -> ACES 2.0 ODT (" + String(p.outputSpace) + ")",
-      "DEFINE_UI_PARAMS(p_threshold, Highlight Threshold, DCTLUI_SLIDER_FLOAT, " + Number(p.threshold).toFixed(3) + ", 0.10, 0.98, 0.01)",
-      "DEFINE_UI_PARAMS(p_strength, Halation Strength, DCTLUI_SLIDER_FLOAT, " + Number(p.strength).toFixed(3) + ", 0.00, 2.00, 0.02)",
-      "DEFINE_UI_PARAMS(p_radius_pct, Resolution-Invariant Radius, DCTLUI_SLIDER_FLOAT, " + Number(p.radiusPct).toFixed(4) + ", 0.002, 0.050, 0.001)",
-      "DEFINE_UI_PARAMS(p_orange, Red-Orange Emulsion Bleed, DCTLUI_SLIDER_FLOAT, " + Number(p.orangeScatter).toFixed(3) + ", 0.00, 0.65, 0.01)",
-      "DEFINE_UI_PARAMS(p_exposure, Exposure EV, DCTLUI_SLIDER_FLOAT, " + Number(p.exposureEv).toFixed(3) + ", -3.00, 3.00, 0.05)",
-      "DEFINE_UI_PARAMS(p_contrast, ACES 2.0 Contrast, DCTLUI_SLIDER_FLOAT, " + Number(p.contrast).toFixed(3) + ", 0.50, 1.80, 0.01)",
-      "DEFINE_UI_PARAMS(p_sat, AP1 Saturation, DCTLUI_SLIDER_FLOAT, " + Number(p.saturation).toFixed(3) + ", 0.00, 2.00, 0.01)",
-      "DEFINE_UI_PARAMS(p_shoulder, Shoulder Roll-Off, DCTLUI_SLIDER_FLOAT, " + Number(p.shoulder).toFixed(3) + ", 0.60, 2.00, 0.01)",
-      "DEFINE_UI_PARAMS(p_temp, Temperature, DCTLUI_SLIDER_FLOAT, " + Number(p.temperature).toFixed(3) + ", -1.00, 1.00, 0.01)",
-      "DEFINE_UI_PARAMS(p_tint, Tint, DCTLUI_SLIDER_FLOAT, " + Number(p.tint).toFixed(3) + ", -1.00, 1.00, 0.01)",
-      "DEFINE_UI_PARAMS(p_2383, Kodak 2383 Print Mix, DCTLUI_SLIDER_FLOAT, " + Number(p.print2383).toFixed(3) + ", 0.00, 1.00, 0.01)",
+      "// Pipeline: " + safeSpace(p.inputSpace, "srgb") + " -> AP1 ACEScg -> 2-Scale Halation -> ACES 2.0 ODT (" + safeSpace(p.outputSpace, "rec709") + ")",
+      "DEFINE_UI_PARAMS(p_threshold, Highlight Threshold, DCTLUI_SLIDER_FLOAT, " + threshold.toFixed(3) + ", 0.10, 0.98, 0.01)",
+      "DEFINE_UI_PARAMS(p_strength, Halation Strength, DCTLUI_SLIDER_FLOAT, " + strength.toFixed(3) + ", 0.00, 2.00, 0.02)",
+      "DEFINE_UI_PARAMS(p_radius_pct, Resolution-Invariant Radius, DCTLUI_SLIDER_FLOAT, " + radiusPct.toFixed(4) + ", 0.002, 0.050, 0.001)",
+      "DEFINE_UI_PARAMS(p_orange, Red-Orange Emulsion Bleed, DCTLUI_SLIDER_FLOAT, " + orangeScatter.toFixed(3) + ", 0.00, 0.65, 0.01)",
+      "DEFINE_UI_PARAMS(p_exposure, Exposure EV, DCTLUI_SLIDER_FLOAT, " + exposureEv.toFixed(3) + ", -3.00, 3.00, 0.05)",
+      "DEFINE_UI_PARAMS(p_contrast, ACES 2.0 Contrast, DCTLUI_SLIDER_FLOAT, " + contrast.toFixed(3) + ", 0.50, 1.80, 0.01)",
+      "DEFINE_UI_PARAMS(p_sat, AP1 Saturation, DCTLUI_SLIDER_FLOAT, " + saturation.toFixed(3) + ", 0.00, 2.00, 0.01)",
+      "DEFINE_UI_PARAMS(p_shoulder, Shoulder Roll-Off, DCTLUI_SLIDER_FLOAT, " + shoulder.toFixed(3) + ", 0.60, 2.00, 0.01)",
+      "DEFINE_UI_PARAMS(p_temp, Temperature, DCTLUI_SLIDER_FLOAT, " + temperature.toFixed(3) + ", -1.00, 1.00, 0.01)",
+      "DEFINE_UI_PARAMS(p_tint, Tint, DCTLUI_SLIDER_FLOAT, " + tint.toFixed(3) + ", -1.00, 1.00, 0.01)",
+      "DEFINE_UI_PARAMS(p_2383, Kodak 2383 Print Mix, DCTLUI_SLIDER_FLOAT, " + print2383.toFixed(3) + ", 0.00, 1.00, 0.01)",
       "",
       "__DEVICE__ inline float kc_aces2_rrt(float x, float contrast, float shoulder) {",
       "    float v = _fmaxf(0.0f, x);",

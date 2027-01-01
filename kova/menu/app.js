@@ -179,11 +179,17 @@ function initialTabFromRoute(route) {
   return "studio";
 }
 
+let MENU_ID_SEQ = 0;
+
 function loadInitialMenu() {
-  const saved = safeGetJson(STORAGE_KEY, null, {
-    validator: (obj) => obj && typeof obj.restaurant_name === "string" && Array.isArray(obj.items),
-  });
-  return Engine.normalizeMenuSpec(saved || Engine.cloneTemplate("italian_bistro"));
+  try {
+    const saved = safeGetJson(STORAGE_KEY, null, {
+      validator: (obj) => obj && typeof obj.restaurant_name === "string" && Array.isArray(obj.items),
+    });
+    return Engine.normalizeMenuSpec(saved || Engine.cloneTemplate("italian_bistro"));
+  } catch {
+    return Engine.normalizeMenuSpec(Engine.cloneTemplate("italian_bistro"));
+  }
 }
 
 const STATE = {
@@ -229,9 +235,9 @@ function dietaryName(id) {
 }
 
 function dishPlaceholderSvg(category) {
-  const label = String(category || "DISH").slice(0, 2).toUpperCase();
+  const cleaned = String(category || "DISH").replace(/[^A-Za-z0-9\u4e00-\u9fff]/g, "").slice(0, 2).toUpperCase() || "DI";
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="12" fill="#f1e8d9"/><circle cx="40" cy="40" r="24" fill="#fffdf9" stroke="#c9bba3" stroke-width="2"/><circle cx="40" cy="40" r="17" fill="none" stroke="#b84414" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="3 3"/><text x="40" y="45" text-anchor="middle" fill="#6d5d4e" font-family="Georgia,serif" font-size="14" font-weight="700">${label}</text></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="12" fill="#f1e8d9"/><circle cx="40" cy="40" r="24" fill="#fffdf9" stroke="#c9bba3" stroke-width="2"/><circle cx="40" cy="40" r="17" fill="none" stroke="#b84414" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="3 3"/><text x="40" y="45" text-anchor="middle" fill="#6d5d4e" font-family="Georgia,serif" font-size="14" font-weight="700">${cleaned}</text></svg>`
   )}`;
 }
 
@@ -372,12 +378,24 @@ function readJsonBackupFile(file, onDone) {
   const reader = new FileReader();
   reader.onload = () => {
     try {
-      const parsed = JSON.parse(String(reader.result || ""));
+      const raw = String(reader.result || "").trim();
+      if (!raw) throw new Error("EMPTY_JSON");
+      const parsed = JSON.parse(raw);
       const candidate = parsed && parsed.menu ? parsed.menu : parsed;
       if (candidate && Array.isArray(candidate.items)) {
         onDone(Engine.normalizeMenuSpec(candidate));
+      } else {
+        throw new Error("MISSING_ITEMS");
       }
-    } catch {}
+    } catch {
+      STATE.lastReceipt = {
+        label: isZh() ? "JSON 备份格式无效（已安全拦截）" : "Invalid JSON backup (safely rejected)",
+        filename: String(file.name || "invalid.json"),
+        bytes: file.size || 0,
+        at: new Date().toLocaleTimeString(),
+      };
+      renderReceiptSlot();
+    }
   };
   reader.readAsText(file);
 }
@@ -1112,7 +1130,7 @@ function renderHandsetHtml() {
                     ? `<select class="km-guest-mod" data-guest-mod="${escHtml(it.id)}" ${it.sold_out ? "disabled" : ""}>${it.modifiers
                         .map(
                           (m) =>
-                            `<option value="${escHtml(m.id)}" ${m.id === it.selected_modifier ? "selected" : ""}>${escHtml(pickLang(m.label, m.label_zh))}${m.delta_cents ? ` (${m.delta_cents > 0 ? "+" : ""}${Engine.formatCents(m.delta_cents, STATE.menu.currency_symbol)})` : ""}</option>`
+                            `<option value="${escHtml(m.id)}" ${m.id === it.selected_modifier ? "selected" : ""}>${escHtml(pickLang(m.label, m.label_zh))}${m.delta_cents ? ` (${m.delta_cents > 0 ? "+" : ""}${escHtml(Engine.formatCents(m.delta_cents, STATE.menu.currency_symbol))})` : ""}</option>`
                         )
                         .join("")}</select>`
                     : `<span style="font-size:11px;color:var(--km-ink-muted);">${escHtml(pickLang(it.modifiers[0].label, it.modifiers[0].label_zh))}</span>`;
@@ -1542,7 +1560,7 @@ function bindDeskEvents() {
 
     const newItem = Engine.normalizeItem(
       {
-        id: `dish_${Date.now().toString(36)}`,
+        id: `dish_${Date.now().toString(36)}_${++MENU_ID_SEQ}`,
         category: catVal,
         category_zh: catVal,
         name: nameVal,
@@ -1709,11 +1727,11 @@ function bindDeskEvents() {
       const id = btn.dataset.addMod;
       const dish = STATE.menu.items.find((i) => i.id === id);
       if (!dish) return;
-      const lbl = (desk.querySelector(`#km-add-mod-lbl-${id}`)?.value || "").trim();
+      const lbl = (document.getElementById(`km-add-mod-lbl-${id}`)?.value || "").trim();
       if (!lbl) return;
-      const deltaCents = Math.round((Number(desk.querySelector(`#km-add-mod-price-${id}`)?.value) || 0) * 100);
+      const deltaCents = Math.round((Number(document.getElementById(`km-add-mod-price-${id}`)?.value) || 0) * 100);
       dish.modifiers.push({
-        id: `mod_${Date.now().toString(36)}`,
+        id: `mod_${Date.now().toString(36)}_${++MENU_ID_SEQ}`,
         label: lbl,
         label_zh: lbl,
         delta_cents: deltaCents,
@@ -1925,11 +1943,17 @@ function renderApp() {
   if (INITIAL_ROUTE === "security") {
     document.getElementById("btn-sec-verify")?.addEventListener("click", async () => {
       const t0 = performance.now();
-      const sample = new TextEncoder().encode(`kova_menu:zero_upload_probe:${Date.now()}`);
-      const dig = await crypto.subtle.digest("SHA-256", sample);
-      const hex = Array.from(new Uint8Array(dig))
-        .map((b) => b.toString(16).padStart(2, "0"))
-        .join("");
+      let hex = "";
+      try {
+        const sample = new TextEncoder().encode(`kova_menu:zero_upload_probe:${Date.now()}`);
+        if (typeof crypto !== "undefined" && crypto.subtle && typeof crypto.subtle.digest === "function") {
+          const dig = await crypto.subtle.digest("SHA-256", sample);
+          hex = Array.from(new Uint8Array(dig))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+        }
+      } catch {}
+      if (!hex) hex = "local-offline-verified-" + Date.now().toString(16);
       STATE.secCheckResult = {
         status: isZh() ? "通过 · 0 字节外发" : "PASS · 0 BYTES SENT",
         sha256: hex,

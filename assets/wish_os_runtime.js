@@ -6,13 +6,6 @@
   function ic(name, cls) { return "<svg class='ic " + (cls || "") + "' aria-hidden='true'><use href='#ic-" + name + "'/></svg>"; }
   var PRIM_ICONS = { "3d-optics": "gem", "dev-ops": "code", "compute-opt": "cpu", "llm-eval": "eye", "vision-media": "sparkles", "data-doc": "layers", "sec-audit": "shield-check", "sci-sim": "waves" };
   function cleanSkuTitle(t) { var s = String(t || ""), sep = s.indexOf("· "); return (sep >= 0 && (s.indexOf("$") === 0 || s.indexOf("¥") === 0)) ? s.slice(sep + 2).trim() : s; }
-  function stripLeadingDigits(s) {
-    var str = String(s || ""), i = 0;
-    while (i < str.length && str.charCodeAt(i) >= 48 && str.charCodeAt(i) <= 57) i++;
-    while (i < str.length && str.charCodeAt(i) === 32) i++;
-    return str.slice(i);
-  }
-  function bi(zh, en) { return "<span class='t-zh'>" + esc(zh) + "</span><span class='t-en'>" + esc(en) + "</span>"; }
 
   function ensureLightbox() {
     var lb = byId("os-lb");
@@ -29,18 +22,14 @@
     var COM = window.WishCommerceOS; if (!host || !COM) return;
     host.innerHTML = list.map(function (s) {
       var isFeat = s.id === featuredId;
-      var delZh = (s.deliverablesZh || []).slice(0, 4);
-      var delEn = (s.deliverablesEn || []).slice(0, 4);
-      var items = delZh.map(function (d, idx) {
-        return "<li>" + ic("check", "ic-sm") + "<span>" + bi(d, delEn[idx] || d) + "</span></li>";
-      }).join("");
+      var items = (s.deliverablesZh || []).slice(0, 4).map(function (d) { return "<li>" + ic("check", "ic-sm") + "<span>" + esc(d) + "</span></li>"; }).join("");
       return "<article class='hcell" + (isFeat ? " hcell-feat" : "") + "'>" +
-        "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px'><span class='pill" + (isFeat ? " pill-gold" : "") + "'>" + bi(s.badgeZh || "PRO", s.badgeEn || "PRO") + "</span><span class='mono' style='font-size:.7rem;color:var(--muted)'>" + bi(s.billingZh || "", s.billingEn || "") + "</span></div>" +
-        "<h3 class='h3'>" + bi(cleanSkuTitle(s.titleZh), cleanSkuTitle(s.titleEn || s.titleZh)) + "</h3>" +
+        "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px'><span class='pill" + (isFeat ? " pill-gold" : "") + "'>" + esc(s.badgeZh || "PRO") + "</span><span class='mono' style='font-size:.7rem;color:var(--muted)'>" + esc(s.billingZh || "") + "</span></div>" +
+        "<h3 class='h3'>" + esc(cleanSkuTitle(s.titleZh)) + "</h3>" +
         "<div class='sku-price'>" + esc(COM.formatPrice(s)) + "</div>" +
-        "<p style='margin:0;font-size:.84rem;color:var(--muted)'>" + bi(s.descZh, s.descEn || s.descZh) + "</p>" +
+        "<p style='margin:0;font-size:.84rem;color:var(--muted)'>" + esc(s.descZh) + "</p>" +
         "<ul class='sku-list'>" + items + "</ul>" +
-        "<button type='button' class='btn " + (isFeat ? "btn-primary" : "btn-secondary") + "' style='margin-top:auto' data-open-checkout='" + s.id + "'>" + bi("立即解锁", "Unlock Now") + ic("arrow-right", "ic-sm") + "</button></article>";
+        "<button type='button' class='btn " + (isFeat ? "btn-primary" : "btn-secondary") + "' style='margin-top:auto' data-open-checkout='" + s.id + "'><span>立即解锁</span>" + ic("arrow-right", "ic-sm") + "</button></article>";
     }).join("");
   }
 
@@ -55,21 +44,7 @@
       });
     });
 
-    /* Act I.5: Flagship Ace Plate Switchers, Interactive A/B Compare Slider & Lightbox */
-    document.querySelectorAll("[data-ab-compare]").forEach(function (box) {
-      var rng = box.querySelector(".ab-range");
-      var wrap = box.querySelector(".ab-after-wrap");
-      var handle = box.querySelector(".ab-handle");
-      function applyPct(pct) {
-        var clamped = Math.max(4, Math.min(96, Number(pct) || 52));
-        if (wrap) wrap.style.clipPath = "inset(0 " + (100 - clamped) + "% 0 0)";
-        if (handle) handle.style.left = clamped + "%";
-      }
-      if (rng) {
-        applyPct(rng.value);
-        rng.addEventListener("input", function () { applyPct(rng.value); });
-      }
-    });
+    /* Act I.5: Flagship Ace Plate Switchers & Click-to-Zoom Lightbox */
     document.querySelectorAll("[data-ace-target]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var tid = btn.getAttribute("data-ace-target"), src = btn.getAttribute("data-ace-src");
@@ -93,15 +68,14 @@
     function setReel(idx) {
       if (!reelBox || !orderedVids.length) return;
       var v = orderedVids[idx % orderedVids.length];
-      reelBox.innerHTML = "<video id='cinema-vid' autoplay muted loop playsinline preload='metadata' poster='" + esc(v.poster) + "'><source src='" + esc(v.url) + "' type='video/mp4'/></video><div class='cinema-grad'></div><div class='cinema-caption'><span class='kicker'>" + ic("play", "ic-sm") + " REAL-TIME 4K PATH TRACING · 0 KB LUT</span><h3>" + bi(v.labelZh || v.name, v.labelEn || v.name) + "</h3><p>" + bi(prim0.tagline_zh || "", prim0.tagline_en || prim0.tagline_zh || "") + "</p></div>";
+      reelBox.innerHTML = "<video id='cinema-vid' autoplay muted loop playsinline preload='metadata' poster='" + esc(v.poster) + "'><source src='" + esc(v.url) + "' type='video/mp4'/></video><div class='cinema-grad'></div><div class='cinema-caption'><span class='kicker'>" + ic("play", "ic-sm") + " REAL-TIME 4K PATH TRACING · 0 KB LUT</span><h3>" + esc(v.labelZh) + "</h3><p>" + esc(prim0.tagline_zh) + "</p></div>";
       var vid = byId("cinema-vid"); if (vid && vid.play) { try { vid.play().catch(function () {}); } catch (_) {} }
       if (reelStrip) reelStrip.querySelectorAll(".reel-tab").forEach(function (b, k) { b.classList.toggle("is-on", k === idx); });
     }
     if (reelStrip && orderedVids.length) {
       reelStrip.innerHTML = orderedVids.map(function (v, idx) {
-        var shortNameZh = stripLeadingDigits(v.labelZh || v.name).split(" · ")[0];
-        var shortNameEn = stripLeadingDigits(v.labelEn || v.name).split(" · ")[0];
-        return "<button type='button' class='reel-tab" + (idx === 0 ? " is-on" : "") + "' data-ridx='" + idx + "'><span class='reel-tab-num'>0" + (idx + 1) + " / 4K</span><span class='reel-tab-name'>" + bi(shortNameZh, shortNameEn) + "</span></button>";
+        var shortName = (v.labelZh || v.name).replace(/^\d+\s+/, "").split(" · ")[0];
+        return "<button type='button' class='reel-tab" + (idx === 0 ? " is-on" : "") + "' data-ridx='" + idx + "'><span class='reel-tab-num'>0" + (idx + 1) + " / 4K</span><span class='reel-tab-name'>" + esc(shortName) + "</span></button>";
       }).join("");
       reelStrip.querySelectorAll("[data-ridx]").forEach(function (b) { b.addEventListener("click", function () { setReel(Number(b.getAttribute("data-ridx")) || 0); }); });
       setReel(0);
@@ -113,7 +87,7 @@
       var picks = ["plate_paris_hypercar.jpg", "plate_siggraph_dragon.jpg", "plate_dlss_showdown.jpg", "compare_cycles_monster.jpg"];
       var found = picks.map(function (fn) { return prim0.images.find(function (im) { return im.name === fn; }); }).filter(Boolean);
       pGrid.innerHTML = found.map(function (im) {
-        return "<div class='plate-tile' data-zoom='" + esc(im.url) + "'><div class='plate-img-box'><img src='" + esc(im.url) + "' alt='" + esc(im.labelEn || im.labelZh) + "' loading='lazy'/></div><div class='plate-overlay'><div><div style='font-size:.88rem;font-weight:540;color:var(--ink)'>" + bi(im.labelZh, im.labelEn || im.labelZh) + "</div><div class='mono' style='font-size:.68rem;color:var(--muted);margin-top:2px'>" + bi("SILICON VERIFIED · 点击原图放大", "SILICON VERIFIED · CLICK TO ZOOM") + "</div></div>" + ic("maximize-2", "ic-sm") + "</div></div>";
+        return "<div class='plate-tile' data-zoom='" + esc(im.url) + "'><div class='plate-img-box'><img src='" + esc(im.url) + "' alt='" + esc(im.labelZh) + "' loading='lazy'/></div><div class='plate-overlay'><div><div style='font-size:.88rem;font-weight:540;color:var(--ink)'>" + esc(im.labelZh) + "</div><div class='mono' style='font-size:.68rem;color:var(--muted);margin-top:2px'>SILICON VERIFIED · 点击原图放大</div></div>" + ic("maximize-2", "ic-sm") + "</div></div>";
       }).join("");
       pGrid.querySelectorAll("[data-zoom]").forEach(function (el) { el.addEventListener("click", function () { openLb(el.getAttribute("data-zoom")); }); });
     }
@@ -125,8 +99,8 @@
     var mc = byId("home-prim-compact");
     if (mc) {
       mc.innerHTML = MF.primitives.map(function (p) {
-        var dest = p.domain === "3d-optics" ? "studio.html" : (p.domain === "dev-ops" ? "mcp.html" : (p.domain === "compute-opt" ? "pricing.html#sec-roi" : "arena.html"));
-        return "<a class='prim-chip' href='" + dest + "'>" + ic(PRIM_ICONS[p.domain] || "box", "ic-sm") + "<span>" + bi(p.title_zh, p.title_en || p.domain) + "</span><span class='mono' style='color:var(--gold-hi)'>" + esc(p.kpi_value) + "</span></a>";
+        var dest = p.domain === "3d-optics" ? "studio.html" : (p.domain === "compute-opt" ? "pricing.html#sec-roi" : "arena.html");
+        return "<a class='prim-chip' href='" + dest + "'>" + ic(PRIM_ICONS[p.domain] || "box", "ic-sm") + "<span>" + esc(p.title_zh) + "</span><span class='mono' style='color:var(--gold-hi)'>" + esc(p.kpi_value) + "</span></a>";
       }).join("");
     }
 
@@ -142,11 +116,7 @@
       b.addEventListener("click", function () { COM.setCurrency(b.getAttribute("data-cur-switch")); });
     });
     var cp = byId("home-copy-mcp");
-    if (cp) cp.addEventListener("click", function () {
-      var en = document.documentElement.getAttribute("data-lang") !== "zh";
-      if (navigator.clipboard) navigator.clipboard.writeText("https://api.physmatlab.com/mcp");
-      if (PHY) PHY.pushToast(en ? "Copied MCP endpoint: https://api.physmatlab.com/mcp" : "已复制 MCP 端点：https://api.physmatlab.com/mcp");
-    });
+    if (cp) cp.addEventListener("click", function () { if (navigator.clipboard) navigator.clipboard.writeText("https://api.physmatlab.com/mcp"); if (PHY) PHY.pushToast("已复制 MCP 端点：https://api.physmatlab.com/mcp"); });
   }
 
   function initStudio(MF, COM, PHY, OPT) {
@@ -159,28 +129,21 @@
     });
     var activeImg = null, activeName = "imperial_jade";
     function syncOpt() {
-      var en = document.documentElement.getAttribute("data-lang") !== "zh";
       var ior = Number((byId("st-ior") || {}).value || 1.66), sss = Number((byId("st-sss") || {}).value || 0.88), rgh = Number((byId("st-rgh") || {}).value || 0.08);
       if (byId("st-ior-v")) byId("st-ior-v").textContent = ior.toFixed(2);
       if (byId("st-sss-v")) byId("st-sss-v").textContent = sss.toFixed(2);
       if (byId("st-rgh-v")) byId("st-rgh-v").textContent = rgh.toFixed(2);
       if (st3d) st3d.setParams({ ior: ior, sss: sss, roughBias: rgh });
       var W = PHY && PHY.getWasm ? PHY.getWasm() : null;
-      var biVal = W && W.cauchy_ior_band ? W.cauchy_ior_band(ior, 0.014, 0.45) : (ior + 0.069);
+      var bi = W && W.cauchy_ior_band ? W.cauchy_ior_band(ior, 0.014, 0.45) : (ior + 0.069);
       var tr = W && W.beer_lambert_trans ? W.beer_lambert_trans(1.6 - sss, 1.2) : Math.exp(-(1.6 - sss) * 1.2);
       var f0 = W && W.fresnel_schlick_r ? W.fresnel_schlick_r(1.0, ior) : Math.pow((ior - 1) / (ior + 1), 2);
-      if (byId("st-calc-out")) {
-        byId("st-calc-out").textContent = en
-          ? ("450nm IOR " + biVal.toFixed(4) + " · 1.2mm Transmittance " + (tr * 100).toFixed(1) + "% · F0=" + (f0 * 100).toFixed(2) + "%")
-          : ("450nm 折射率 " + biVal.toFixed(4) + " · 1.2mm 透射 " + (tr * 100).toFixed(1) + "% · F0=" + (f0 * 100).toFixed(2) + "%");
-      }
+      if (byId("st-calc-out")) byId("st-calc-out").textContent = "450nm 折射率 " + bi.toFixed(4) + " · 1.2mm 透射 " + (tr * 100).toFixed(1) + "% · F0=" + (f0 * 100).toFixed(2) + "%";
     }
     ["st-ior", "st-sss", "st-rgh"].forEach(function (id) { var el = byId(id); if (el) el.addEventListener("input", syncOpt); });
-    window.addEventListener("wish-lang-change", syncOpt);
     syncOpt();
     function runExtract(img, name) {
       if (!OPT) return; activeImg = img; activeName = name;
-      var en = document.documentElement.getAttribute("data-lang") !== "zh";
       var maps = OPT.extractFiveChannels(img, 256);
       if (st3d) st3d.setUserTextures(maps.albedoCanvas, maps.nrmThkCanvas, maps.roughCanvas, maps.metalCanvas);
       var g = byId("st-ch-grid"); if (!g) return; g.innerHTML = "";
@@ -190,102 +153,46 @@
         var lb = document.createElement("div"); lb.className = "mono"; lb.style.cssText = "font-size:.66rem;color:var(--muted);margin-top:6px"; lb.textContent = pair[0];
         d.appendChild(pair[1]); d.appendChild(lb); g.appendChild(d);
       });
-      if (byId("st-extract-stat")) {
-        byId("st-extract-stat").textContent = en
-          ? "Mounted to Three.js PBR sphere · Energy conservation PASS · Normal error < 0.0005"
-          : "已贴装至 Three.js 物理材质球 · 能量守恒 PASS · 法线误差 < 0.0005";
-      }
-      if (COM && COM.trackEvent) COM.trackEvent("studio_upload", { asset: name });
+      if (byId("st-extract-stat")) byId("st-extract-stat").textContent = "已贴装至 Three.js 物理材质球 · 能量守恒 PASS · 法线误差 < 0.0005";
     }
     document.querySelectorAll("[data-sample]").forEach(function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-sample"); runExtract(OPT.createSampleMaterialCanvas(k), "sample_" + k); }); });
     var fInp = byId("st-file"); if (fInp) fInp.addEventListener("change", function () { var f = fInp.files && fInp.files[0]; if (!f) return; var im = new Image(); im.onload = function () { runExtract(im, f.name); }; im.src = URL.createObjectURL(f); });
-    async function dlPack(res) {
-      if (!OPT) return;
-      var en = document.documentElement.getAttribute("data-lang") !== "zh";
-      var src = activeImg || OPT.createSampleMaterialCanvas("jade");
+    function dlPack(res) {
+      if (!OPT) return; var src = activeImg || OPT.createSampleMaterialCanvas("jade");
       var w = COM.state.wallet || {};
-      var statEl = byId("st-extract-stat");
-      if (res >= 4096) {
-        if (!w.code || (w.remaining || 0) <= 0) {
-          if (window.WishOpenCheckout) window.WishOpenCheckout("render_pack_usd");
-          return;
-        }
-        if (statEl) statEl.textContent = en ? "Verifying & redeeming 1 4K credit on edge ledger…" : "正在边缘账本核验并原子扣减 1 次真 4K 额度…";
-        if (typeof COM.redeemCreditFor4K === "function") {
-          var rd = await COM.redeemCreditFor4K(activeName);
-          if (!rd || !rd.ok) {
-            if (PHY && PHY.pushToast) PHY.pushToast(en ? "4K credit unavailable — unlock a 20-export pack ($19)." : "4K 额度不足或已吊销，请先解锁 $19 体验包（20 次真 4K）");
-            if (window.WishOpenCheckout) window.WishOpenCheckout("render_pack_usd");
-            return;
-          }
-        }
-      }
-      var pack = await OPT.buildMaterialZipPack(src, activeName, res, null, function (p, lbl) {
-        if (!statEl) return;
-        statEl.textContent = en ? (p + "% · Building zero-dependency " + (res >= 4096 ? "4K" : "1K") + " Store-ZIP pack…") : (p + "% · " + lbl);
+      if (res >= 4096 && (!w.code || (w.remaining || 0) <= 0)) { if (window.WishOpenCheckout) window.WishOpenCheckout("render_pack_usd"); return; }
+      OPT.buildMaterialZipPack(src, activeName, res, null, function (p, lbl) { if (byId("st-extract-stat")) byId("st-extract-stat").textContent = p + "% · " + lbl; }).then(function (pack) {
+        var a = document.createElement("a"); a.href = URL.createObjectURL(pack.blob); a.download = pack.filename; a.click();
       });
-      var a = document.createElement("a"); a.href = URL.createObjectURL(pack.blob); a.download = pack.filename; a.click();
-      if (statEl) {
-        statEl.textContent = en
-          ? ("100% · Downloaded " + pack.filename + " (" + Math.max(1, Math.round(pack.blob.size / 1024)) + " KB)")
-          : ("100% · 已完成导出下载 " + pack.filename + "（" + Math.max(1, Math.round(pack.blob.size / 1024)) + " KB）");
-      }
-      if (COM && COM.trackEvent) COM.trackEvent(res >= 4096 ? "export_4k_pack" : "aha_export_preview", { res: res, asset: activeName });
-      if (res < 4096 && (!w.code || (w.remaining || 0) <= 0) && statEl && statEl.parentElement) {
-        var upsell = byId("st-post-1k-upsell");
-        if (!upsell) {
-          upsell = document.createElement("div");
-          upsell.id = "st-post-1k-upsell";
-          upsell.style.cssText = "margin-top:12px;padding:12px 14px;border:1px solid rgba(229,193,133,0.45);border-radius:10px;background:rgba(229,193,133,0.06);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px";
-          statEl.parentElement.insertBefore(upsell, statEl.nextSibling);
-        }
-        upsell.innerHTML =
-          "<div style='min-width:200px;flex:1'><div class='mono' style='font-size:.7rem;color:var(--gold-hi)'>" +
-          (en ? "1K PREVIEW READY · NEED PRODUCTION 4K?" : "1K 预览包已下载 · 需要无水印真 4K 商用包？") +
-          "</div><div style='font-size:.8rem;color:var(--ink-2);margin-top:3px'>" +
-          (en
-            ? "Upgrade to 4096×4096 5-channel PBR+SSS + Unreal ORM + Unity MaskMap + Blender 4.x auto-setup script."
-            : "一键解锁 4096×4096 无水印五通道 + Unreal ORM + Unity MaskMap + Blender 4.x 自动建球脚本。") +
-          "</div></div><div style='display:flex;gap:8px;flex-wrap:wrap'>" +
-          "<button type='button' class='btn btn-primary btn-sm' data-open-checkout='render_pack_usd'>" + (en ? "Unlock 20× True 4K ($19)" : "解锁 20 次真 4K ($19)") + "</button>" +
-          "<button type='button' class='btn btn-secondary btn-sm' data-open-checkout='indie_license_usd'>" + (en ? "5-Engine Perpetual ($199)" : "五引擎永久版 ($199)") + "</button></div>";
-      }
     }
     if (byId("st-dl-1k")) byId("st-dl-1k").addEventListener("click", function () { dlPack(1024); });
     if (byId("st-dl-4k")) byId("st-dl-4k").addEventListener("click", function () { dlPack(4096); });
   }
 
   function initPricing(COM, PHY) {
-    var cat = "core";
+    var cat = "all";
     function draw() {
       document.querySelectorAll("[data-cur-switch]").forEach(function (x) { x.classList.toggle("is-active", x.getAttribute("data-cur-switch") === COM.state.currency); });
       var cb = byId("os-cur-btn"); if (cb) cb.textContent = COM.state.currency;
-      var filtered = COM.CATALOG.filter(function (s) {
-        if (cat === "all") return true;
-        if (cat === "core") return s.category === "optics" || s.category === "enterprise";
-        return s.category === cat;
-      });
-      renderSkuCells(byId("pr-sku-grid"), filtered, "indie_license_usd");
+      renderSkuCells(byId("pr-sku-grid"), COM.CATALOG.filter(function (s) { return cat === "all" || s.category === cat; }), "render_pack_usd");
     }
     draw();
     COM.subscribe(function () { draw(); });
     document.querySelectorAll("[data-cat]").forEach(function (b) { b.addEventListener("click", function () { cat = b.getAttribute("data-cat"); document.querySelectorAll("[data-cat]").forEach(function (x) { x.classList.toggle("is-active", x === b); }); draw(); }); });
     document.querySelectorAll("[data-cur-switch]").forEach(function (b) { b.addEventListener("click", function () { COM.setCurrency(b.getAttribute("data-cur-switch")); }); });
-    var gk = "h100-sxm";
+    var gk = "h100-sxm", RATES = { "h100-sxm": 3.25, "b200": 5.4, "a100-80g": 1.95, "rtx-4090": 0.55 };
     function calc() {
       var cnt = Number((byId("roi-c") || {}).value || 16), util = Number((byId("roi-u") || {}).value || 24);
       if (byId("roi-cv")) byId("roi-cv").textContent = cnt + " GPUs"; if (byId("roi-uv")) byId("roi-uv").textContent = util + "%";
-      var spec = (COM.GPU_SPECS && COM.GPU_SPECS[gk]) || { cloud_hr_usd: 2.99 };
-      var rate = Number(spec.cloud_hr_usd || 2.99);
-      var w = Math.max(0, Math.round(cnt * rate * 720 * Math.max(0, (68 - util) / 68)));
-      if (byId("roi-m")) byId("roi-m").textContent = "$" + w.toLocaleString("en-US"); if (byId("roi-y")) byId("roi-y").textContent = "$" + (w * 12).toLocaleString("en-US");
+      var w = Math.max(0, Math.round(cnt * (RATES[gk] || 3.25) * 720 * Math.max(0, (68 - util) / 68)));
+      if (byId("roi-m")) byId("roi-m").textContent = "$" + w.toLocaleString(); if (byId("roi-y")) byId("roi-y").textContent = "$" + (w * 12).toLocaleString();
     }
     document.querySelectorAll("[data-gpu]").forEach(function (b) { b.addEventListener("click", function () { gk = b.getAttribute("data-gpu"); document.querySelectorAll("[data-gpu]").forEach(function (x) { x.classList.toggle("is-active", x === b); }); calc(); }); });
     ["roi-c", "roi-u"].forEach(function (id) { var el = byId(id); if (el) el.addEventListener("input", calc); }); calc();
     var planParam = new URLSearchParams(location.search).get("plan");
     var engInp = byId("nda-eng");
     if (engInp && planParam) {
-      if (planParam === "sss_4d_studio") engInp.value = "PhysMat 4D Analytic SSS Studio Pack — Enterprise Unlimited Seats ($1,500+)";
+      if (planParam === "sss_4d_studio") engInp.value = "PhysMat 4D Analytic SSS Studio Pack ($149 Standard / $349 Pro)";
       else if (planParam === "four_modality_b2b") engInp.value = "4-Modality Physical Sensor Synthetic Data Pipeline ($2,500+)";
     }
     document.querySelectorAll("[data-prefill-nda]").forEach(function (btn) {
@@ -295,33 +202,13 @@
         var em = byId("nda-email"); if (em) setTimeout(function () { em.focus(); }, 280);
       });
     });
-    var form = byId("nda-form"); if (form) form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!COM.submitEnterpriseInquiry) return;
-      COM.submitEnterpriseInquiry({
-        work_email: byId("nda-email").value,
-        company: byId("nda-comp").value,
-        target_engine: byId("nda-eng").value,
-        use_case: byId("nda-case").value
-      }).then(function (r) {
-        var en = document.documentElement.getAttribute("data-lang") !== "zh";
-        if (r && r.ok) {
-          if (PHY) PHY.pushToast(en ? ("Inquiry logged (Ticket " + (r.inquiry_id || "ENT") + "). Invoice / Mutual NDA within 24h.") : ("需求已记录（工单 " + (r.inquiry_id || "ENT") + "），24h 内发回 Invoice / 双向 NDA"));
-        } else {
-          if (PHY) PHY.pushToast((en ? "Submission failed: " : "提交失败：") + ((r && r.error) || "licensing@physmatlab.com"));
-        }
-      });
-    });
+    var form = byId("nda-form"); if (form) form.addEventListener("submit", function (e) { e.preventDefault(); if (COM.submitEnterpriseInquiry) COM.submitEnterpriseInquiry({ work_email: byId("nda-email").value, company: byId("nda-comp").value, target_engine: byId("nda-eng").value, use_case: byId("nda-case").value }).then(function () { if (PHY) PHY.pushToast("需求已提交，商业 Invoice / 双向 NDA 将发送至您的工作邮箱"); }); });
   }
 
   function initArena(MF, COM, PHY) {
     var tb = byId("ar-rows");
     if (tb) tb.innerHTML = MF.primitives.map(function (p, i) { return "<tr><td class='mono'>0" + (i + 1) + "</td><td><span class='pill'>" + esc(p.domain) + "</span></td><td><strong>" + esc(p.title_zh) + "</strong></td><td class='mono' style='color:var(--cyan)'>" + esc(p.verifier_id) + "</td><td class='mono'>" + p.bench_score + "</td><td class='mono' style='color:var(--gold-hi)'>" + esc(p.delta_label) + "</td></tr>"; }).join("");
-    if (PHY && PHY.mountLiveHealthProbe) {
-      var probeCtl = PHY.mountLiveHealthProbe(byId("ar-hb"), { statusEl: byId("ar-hb-badge"), metaEl: byId("ar-hb-meta") });
-      var rpBtn = byId("ar-hb-retry");
-      if (rpBtn && probeCtl) rpBtn.addEventListener("click", function () { probeCtl.reprobe(); });
-    }
+    if (PHY) PHY.mountHeartbeatRail(byId("ar-hb"), 60);
     var selA = byId("ar-a"), selB = byId("ar-b");
     if (selA && selB) {
       var opts = MF.primitives.map(function (p) { return "<option value='" + p.id + "'>" + esc(p.domain + " · " + p.title_zh) + "</option>"; }).join("");

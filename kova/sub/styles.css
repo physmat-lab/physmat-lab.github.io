@@ -707,6 +707,7 @@ main.ttx-deck {
 
 .ttx-tool-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 3px;
   border-radius: var(--ttx-r-sm);

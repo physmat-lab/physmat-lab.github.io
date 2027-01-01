@@ -1192,11 +1192,34 @@
     const counts = {};
     const keyStats = {};
     const policies = keyPolicies || {};
+    const MAX_JSON_DEPTH = 64;
 
-    function walk(node, pathStr, keyName) {
+    function walk(node, pathStr, keyName, depth) {
       if (node === null || node === undefined) return { raw: node, clean: node, findings: [], path: pathStr, key: keyName, kind: "primitive" };
+      if (depth >= MAX_JSON_DEPTH && typeof node === "object") {
+        let previewRaw = "[Max Nesting Depth Reached]";
+        try {
+          const s = JSON.stringify(node);
+          previewRaw = s && s.length > 200 ? s.slice(0, 200) + "…" : (s || previewRaw);
+        } catch {}
+        const spans = detectCellPii(previewRaw, keyName || "");
+        const pol = policies[keyName] || (spans.length > 0 ? "hash" : "keep");
+        const cleanVal = pol !== "keep" && pol !== "drop"
+          ? scrubCellByPolicy(previewRaw, keyName || "", pol, salt).value
+          : "[Depth-Capped Nested Object]";
+        return {
+          kind: "primitive",
+          path: pathStr,
+          key: keyName,
+          raw: previewRaw,
+          clean: cleanVal,
+          policy: pol,
+          findings: spans,
+          depthCapped: true,
+        };
+      }
       if (Array.isArray(node)) {
-        const items = node.map((item, i) => walk(item, `${pathStr}[${i}]`, keyName));
+        const items = node.map((item, i) => walk(item, `${pathStr}[${i}]`, keyName, depth + 1));
         return {
           kind: "array",
           path: pathStr,
@@ -1211,7 +1234,7 @@
         for (const k of Object.keys(node)) {
           const childPath = pathStr ? `${pathStr}.${k}` : k;
           const pol = policies[k];
-          const child = walk(node[k], childPath, k);
+          const child = walk(node[k], childPath, k, depth + 1);
           if (pol === "drop") {
             child.dropped = true;
           } else {
@@ -1249,7 +1272,7 @@
       };
     }
 
-    const tree = walk(rootObj, "$", "");
+    const tree = walk(rootObj, "$", "", 0);
     for (const k of Object.keys(keyStats)) {
       const ks = keyStats[k];
       let best = null, bestN = 0;
@@ -1258,14 +1281,17 @@
       }
       ks.primaryPii = best;
     }
+    let srcJsonStr = "";
+    try { srcJsonStr = JSON.stringify(rootObj); } catch { srcJsonStr = "[DEEP_JSON]"; }
+    const cleanedJsonStr = JSON.stringify(tree.clean, null, 2);
     return {
       tree,
       cleanedObj: tree.clean,
-      cleanedJson: JSON.stringify(tree.clean, null, 2),
+      cleanedJson: cleanedJsonStr,
       counts,
       keyStats: Object.values(keyStats),
-      sourceSha256: sha256Hex(JSON.stringify(rootObj)),
-      cleanedSha256: sha256Hex(JSON.stringify(tree.clean, null, 2)),
+      sourceSha256: sha256Hex(srcJsonStr),
+      cleanedSha256: sha256Hex(cleanedJsonStr),
     };
   }
 

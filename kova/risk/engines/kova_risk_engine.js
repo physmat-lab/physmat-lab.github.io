@@ -235,7 +235,8 @@
   function round2(n) {
     const v = Number(n);
     if (!Number.isFinite(v)) return 0;
-    return Math.round(v * 100) / 100;
+    const clamped = Math.max(-1e12, Math.min(1e12, v));
+    return Math.round(clamped * 100) / 100;
   }
 
   function safeNum(v, fallback) {
@@ -469,7 +470,7 @@
   function buildFirmRules(firmId, accountBalance, overrides) {
     const key = String(firmId || "apex").toLowerCase();
     const preset = FIRM_PRESETS[key] || FIRM_PRESETS.apex;
-    const bal = Math.max(5000, safeNum(accountBalance, preset.default_balance));
+    const bal = Math.min(1e9, Math.max(5000, safeNum(accountBalance, preset.default_balance)));
     const scale = bal / 50000;
     const ov = overrides || {};
     return {
@@ -509,10 +510,11 @@
     const trades = rawTrades.map(normalizeTrade);
     const ctrl = controls || {};
     const maxRiskPct = safeNum(ctrl.max_risk_per_trade_pct, 5.0);
-    const unrestricted = maxRiskPct >= 4.95;
+    const zeroRiskCap = maxRiskPct <= 0;
+    const unrestricted = !zeroRiskCap && maxRiskPct >= 4.95;
     const cooldownLosses = Math.max(0, Math.round(safeNum(ctrl.cooldown_after_losses, 0)));
     const enforceDailyLock = Boolean(ctrl.enforce_daily_lock);
-    const riskCapUsd = unrestricted ? Infinity : rules.start_balance * (maxRiskPct / 100);
+    const riskCapUsd = unrestricted ? rules.start_balance : Math.max(0, rules.start_balance * (maxRiskPct / 100));
     const unitRisk = estimateBaselineUnitRisk(trades, rules.start_balance);
 
     const out = [];
@@ -552,7 +554,10 @@
       // Position scaling when trade's empirical risk exceeds selected Max Risk / Trade cap
       const empiricalRisk = Math.max(unitRisk * 0.85, Math.abs(tr.trough_unrealized_pnl), tr.realized_pnl < 0 ? Math.abs(tr.realized_pnl) : 0);
       let scale = 1.0;
-      if (!unrestricted && riskCapUsd > 0 && empiricalRisk > riskCapUsd) {
+      if (zeroRiskCap) {
+        scale = 0;
+        scaledCount++;
+      } else if (!unrestricted && riskCapUsd > 0 && empiricalRisk > riskCapUsd) {
         scale = Math.max(0.12, Math.min(1.0, riskCapUsd / empiricalRisk));
         scaledCount++;
       }
@@ -798,9 +803,26 @@
     const numPaths = Math.max(100, Math.min(5000, Math.round(safeNum(o.paths, 1000))));
     const seed = safeNum(o.seed, 20260301);
     const rng = createPrng(seed);
-    const active = trades.filter((t) => !t.blocked);
-    const pool = active.length ? active : trades;
-    const horizon = Math.max(36, Math.min(80, Math.round(safeNum(o.horizon, Math.max(40, trades.length * 2)))));
+    const active = (trades || []).filter((t) => t && !t.blocked);
+    const pool = active.length ? active : (trades || []).filter(Boolean);
+    const horizon = Math.max(36, Math.min(80, Math.round(safeNum(o.horizon, Math.max(40, (trades || []).length * 2)))));
+    if (pool.length === 0) {
+      const flatBand = Array.from({ length: horizon + 1 }, () => round2(rules.start_balance));
+      return {
+        paths: numPaths,
+        horizon,
+        pass_prob_pct: 0,
+        ruin_prob_pct: 0,
+        survival_prob_pct: 100,
+        median_terminal_pnl_usd: 0,
+        var95_usd: 0,
+        cvar95_usd: 0,
+        median_max_dd_usd: 0,
+        avg_steps_to_pass: 0,
+        bands: { p5: flatBand, p25: flatBand, p50: flatBand, p75: flatBand, p95: flatBand },
+        sample_paths: [flatBand],
+      };
+    }
     const tradesPerDay = Math.max(2, Math.min(6, Math.round(trades.length / Math.max(1, new Set(trades.map((t) => t.day)).size))));
     const cooldownLosses = Math.max(0, Math.round(safeNum(o.cooldown_after_losses, 0)));
     const enforceDailyLock = Boolean(o.enforce_daily_lock);
@@ -1082,12 +1104,12 @@
     const sharpe = stdDev > 1e-9 ? round2((meanRet / stdDev) * Math.sqrt(252)) : 0;
     const sortino = downDev > 1e-9 ? round2((meanRet / downDev) * Math.sqrt(252)) : (meanRet > 0 ? 5.0 : 0);
 
-    // Full & Fractional Kelly (prop-firm survival bounded)
+    // Full & Fractional Kelly (prop-firm survival bounded; strictly 0% when edge <= 0)
     const rawKelly = payoffRatio > 0 ? (winRate - (1 - winRate) / payoffRatio) : 0;
     const fullKellyPct = round2(Math.max(0, Math.min(25, rawKelly * 100)));
-    const ddBoundPct = (rules.max_trailing_dd / rules.start_balance) * 100 * 0.14; // <= 14% of trailing DD per trade
-    const quarterKellyPct = round2(Math.max(0.25, Math.min(ddBoundPct, fullKellyPct * 0.25 || 0.5)));
-    const halfKellyPct = round2(Math.max(0.35, Math.min(ddBoundPct * 1.35, fullKellyPct * 0.5 || 0.75)));
+    const ddBoundPct = rules.start_balance > 0 ? (rules.max_trailing_dd / rules.start_balance) * 100 * 0.14 : 0;
+    const quarterKellyPct = fullKellyPct > 0 ? round2(Math.max(0.25, Math.min(ddBoundPct, fullKellyPct * 0.25))) : 0;
+    const halfKellyPct = fullKellyPct > 0 ? round2(Math.max(0.35, Math.min(ddBoundPct * 1.35, fullKellyPct * 0.5))) : 0;
 
     // Playbook Setup & Mistake Breakdown
     const groupBreakdown = (field) => {
@@ -1317,7 +1339,12 @@
     const mc = analysis.mc;
     const m = analysis.metrics;
     const fmt = (v) => (v < 0 ? "-$" : "$") + Math.abs(Number(v || 0)).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const esc = (s) => String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
 
     const dayRows = m.daily_calendar.map((d) => `<tr>
       <td>${esc(d.day)}</td>
@@ -1521,7 +1548,8 @@
       consistency_cap_pct: input.consistency_cap_pct,
       trailing_mode: input.trailing_mode,
     });
-    const dailyLoss = Math.max(100, rules.daily_loss_limit || Math.round(rules.max_trailing_dd * 0.4));
+    const explicitZeroDaily = input.daily_loss_limit === 0;
+    const dailyLoss = explicitZeroDaily ? 0 : Math.max(100, rules.daily_loss_limit || Math.round(rules.max_trailing_dd * 0.4));
     const dailyProfitLock = Math.max(100, safeNum(input.daily_profit_lock_usd, Math.round(rules.profit_target * (rules.consistency_cap_pct / 100))));
     const maxContracts = Math.max(1, Math.round(safeNum(input.max_contracts, Math.min(4, rules.max_mini_contracts))));
     const cooldownLosses = Math.max(1, Math.round(safeNum(input.cooldown_after_losses, 2)));

@@ -1,8 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "sku_id": "kova_sky_0kb_atmosphere_underwater",
-  "product_name": "Kova Sky — 0 KB Analytic Rayleigh/Mie Atmosphere & Underwater Optics",
-  "product_name_zh": "Kova Sky — 0 KB 解析大气散射与 Jerlov 水下光学着色器套件",
+  "sku_id": "faro_sky_0kb_atmosphere_underwater",
+  "family": "faro",
+  "product_name": "Faro Sky — 0 KB Analytic Rayleigh/Mie Atmosphere & Underwater Optics",
+  "product_name_zh": "Faro Sky — 0 KB 解析大气散射与 Jerlov 水下光学着色器套件",
   "category": "Analytic Atmosphere & Simulation / Real-Time Shaders",
   "lut_footprint_bytes": 0,
   "engines": [
@@ -29,37 +30,53 @@
   ],
   "platforms": {
     "fab": {
-      "listing_title": "Kova Sky — 0 KB LUT Analytic Chapman Atmosphere, Aerial Fog & Jerlov Underwater Optics",
-      "personal_price_usd": 49,
-      "professional_price_usd": 149,
+      "listing_title": "Faro Sky — 0 KB LUT Analytic Chapman Atmosphere, Aerial Fog & Jerlov Underwater Optics",
+      "personal_price_usd": 109,
+      "professional_price_usd": 329,
       "license": "Standard / Professional Fab License",
       "revenue_share_pct": 88,
       "tags": ["atmosphere", "sky", "rayleigh", "mie", "chapman", "underwater", "jerlov", "drone-sim", "zero-lut"]
     },
     "superhive": {
-      "listing_title": "Kova Sky: 0 KB Analytic Rayleigh/Mie World OSL & Underwater Optics Pack",
-      "indie_price_usd": 49,
-      "studio_price_usd": 149,
+      "listing_title": "Faro Sky: 0 KB Analytic Rayleigh/Mie World OSL & Underwater Optics Pack",
+      "indie_price_usd": 109,
+      "studio_price_usd": 329,
       "license": "Commercial Royalty-Free (Blender World OSL + Cross-Engine Source)",
       "tags": ["blender", "osl", "sky", "atmosphere", "underwater", "world-shader"]
     },
     "booth": {
-      "listing_title": "Kova Sky 0KB 解析大気散乱・海中光学シェーダー (UE5 / Unity / Blender / Vulkan)",
-      "personal_price_jpy": 7400,
-      "studio_price_jpy": 22000,
+      "listing_title": "Faro Sky 0KB 解析大気散乱・海中光学シェーダー (UE5 / Unity / Blender / Vulkan)",
+      "personal_price_jpy": 16400,
+      "studio_price_jpy": 49400,
       "tags": ["Shader", "Sky", "Atmosphere", "Underwater", "Unity", "UE5"]
     },
     "gumroad": {
-      "listing_title": "Kova Sky — 0 KB Analytic Rayleigh/Mie Atmosphere & Jerlov Underwater Optics",
-      "indie_price_usd": 49,
-      "studio_price_usd": 149,
-      "creem_direct_checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+      "listing_title": "Faro Sky — 0 KB Analytic Rayleigh/Mie Atmosphere & Jerlov Underwater Optics",
+      "indie_price_usd": 109,
+      "studio_price_usd": 329,
+      "checkout_url": "https://physmatlab.com/stations/shaders/volumetric_atmosphere_fog/#pricing"
     },
     "afdian": {
-      "listing_title": "Kova Sky 0 KB 解析大气与水下光学 4 引擎源码包（开放世界 / 无人机仿真）",
-      "indie_price_cny": 299,
-      "studio_price_cny": 999,
+      "listing_title": "Faro Sky 0 KB 解析大气与水下光学 4 引擎源码包（开放世界 / 无人机仿真）",
+      "indie_price_cny": 788,
+      "studio_price_cny": 2388,
       "storefront_url": "https://ifdian.net/a/physmatlab"
+    }
+  },
+  "media": {
+    "og_card_url": "https://physmatlab.com/stations/assets/station1_shaders_hero.jpg",
+    "preview_loop_url": "https://physmatlab.com/assets/cinema_loops/loop_sponza_live.mp4",
+    "demo_video": "https://physmatlab.com/assets/cinema_loops/loop_sponza_live.mp4",
+    "screenshots": [
+      "https://physmatlab.com/stations/assets/station1_shaders_hero.jpg",
+      "https://physmatlab.com/assets/hero/hero_jade_cathedral.webp",
+      "https://physmatlab.com/assets/cinema/poster_jade_cathedral.webp"
+    ],
+    "preview_loop_slot_10s": {
+      "archetype": "MA2_REALTIME_3D_SPLIT",
+      "duration_sec": 10,
+      "live_workbench_url": "https://physmatlab.com/stations/shaders/volumetric_atmosphere_fog/",
+      "asset_url": "https://physmatlab.com/assets/cinema_loops/loop_sponza_live.mp4"
     }
   }
 }

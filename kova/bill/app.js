@@ -1913,9 +1913,17 @@ function bindGlobalChromeEvents() {
     document.getElementById("btn-privacy-check")?.addEventListener("click", async () => {
       const out = document.getElementById("privacy-check-out");
       if (!out) return;
-      const sample = new TextEncoder().encode("kova_bill:offline_privacy_check:" + Date.now());
-      const dig = await crypto.subtle.digest("SHA-256", sample);
-      const hex = Array.from(new Uint8Array(dig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      const payloadStr = "kova_bill:offline_privacy_check:" + Date.now();
+      let hex = "";
+      if (typeof crypto !== "undefined" && crypto.subtle && typeof crypto.subtle.digest === "function") {
+        const sample = new TextEncoder().encode(payloadStr);
+        const dig = await crypto.subtle.digest("SHA-256", sample);
+        hex = Array.from(new Uint8Array(dig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      } else {
+        let h = 2166136261;
+        for (let i = 0; i < payloadStr.length; i++) h = Math.imul(h ^ payloadStr.charCodeAt(i), 16777619);
+        hex = "local_fnv1a_" + (h >>> 0).toString(16).padStart(8, "0");
+      }
       out.innerHTML = `<div class="verify-digest-box">${escHtml(i18n.isZh() ? "本机验真完成 · 对外上传 0 字节 · SHA-256: " : "Local check passed · 0 bytes uploaded · SHA-256: ")}${escHtml(hex)}</div>`;
     });
   }

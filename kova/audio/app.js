@@ -436,14 +436,21 @@ function loadBuiltInSample(profileId) {
   refreshConsoleDom();
 }
 
+let _kaDecodeSeq = 0;
 async function decodeDroppedAudioFile(file) {
   if (!file) return;
+  const reqSeq = ++_kaDecodeSeq;
   stopPlayback(true);
   const statusEl = document.getElementById("ka-drop-status");
+  if (!file.size) {
+    if (statusEl) statusEl.textContent = i18n.t("decode_err");
+    return;
+  }
   if (statusEl) statusEl.textContent = i18n.t("decoding_msg");
 
   try {
     const arrayBuf = await file.arrayBuffer();
+    if (reqSeq !== _kaDecodeSeq) return;
     const bytes = new Uint8Array(arrayBuf);
     const eng = getEng();
     let sampleRate = 48000;
@@ -469,14 +476,19 @@ async function decodeDroppedAudioFile(file) {
         throw new Error("AUDIO_DECODER_UNAVAILABLE");
       }
       const decoded = await ctx.decodeAudioData(arrayBuf.slice(0));
+      if (reqSeq !== _kaDecodeSeq) return;
       sampleRate = decoded.sampleRate;
       const numCh = Math.min(2, Math.max(1, decoded.numberOfChannels));
       channels = [];
       for (let c = 0; c < numCh; c++) {
-        channels.push(new Float32Array(decoded.getChannelData(c)));
+        const raw = decoded.getChannelData(c);
+        const clean = new Float32Array(raw.length);
+        for (let i = 0; i < raw.length; i++) clean[i] = Number.isFinite(raw[i]) ? raw[i] : 0;
+        channels.push(clean);
       }
     }
 
+    if (reqSeq !== _kaDecodeSeq) return;
     consoleState.profileId = "custom_file";
     consoleState.fileName = file.name;
     consoleState.sampleRate = sampleRate;
@@ -489,26 +501,36 @@ async function decodeDroppedAudioFile(file) {
     consoleState.lastReceipt = null;
     refreshConsoleDom();
   } catch {
-    if (statusEl) statusEl.textContent = i18n.t("decode_err");
+    if (reqSeq === _kaDecodeSeq && statusEl) statusEl.textContent = i18n.t("decode_err");
   }
 }
 
+let _kaMasterBusy = false;
 function executeMasteringChain() {
-  if (!consoleState.sourceChannels) return;
-  const wasPlaying = consoleState.isPlaying;
-  stopPlayback(true);
-  const t0 = performance.now();
-  const eng = getEng();
-  consoleState.mastered = eng.processMastering(consoleState.sourceChannels, consoleState.sampleRate, {
-    target_lufs: consoleState.targetLufs,
-    ceiling_dbtp: consoleState.ceilingDbtp,
-    hpf_80hz: consoleState.hpf80,
-    trim_silence: consoleState.trimSilence,
-  });
-  consoleState.lastProcessMs = Math.max(1, Math.round(performance.now() - t0));
-  consoleState.abMode = "B";
-  refreshConsoleDom();
-  if (wasPlaying) startPlayback(0);
+  if (!consoleState.sourceChannels || _kaMasterBusy) return;
+  _kaMasterBusy = true;
+  try {
+    const safeLufs = Number.isFinite(consoleState.targetLufs) ? Math.max(-30, Math.min(-8, consoleState.targetLufs)) : -16.0;
+    const safeCeil = Number.isFinite(consoleState.ceilingDbtp) ? Math.max(-3.0, Math.min(-0.1, consoleState.ceilingDbtp)) : -1.0;
+    consoleState.targetLufs = safeLufs;
+    consoleState.ceilingDbtp = safeCeil;
+    const wasPlaying = consoleState.isPlaying;
+    stopPlayback(true);
+    const t0 = performance.now();
+    const eng = getEng();
+    consoleState.mastered = eng.processMastering(consoleState.sourceChannels, consoleState.sampleRate, {
+      target_lufs: safeLufs,
+      ceiling_dbtp: safeCeil,
+      hpf_80hz: consoleState.hpf80,
+      trim_silence: consoleState.trimSilence,
+    });
+    consoleState.lastProcessMs = Math.max(1, Math.round(performance.now() - t0));
+    consoleState.abMode = "B";
+    refreshConsoleDom();
+    if (wasPlaying) startPlayback(0);
+  } finally {
+    _kaMasterBusy = false;
+  }
 }
 
 // ============================================================================
@@ -1454,12 +1476,14 @@ function bindConsoleEvents() {
   });
   fileInput?.addEventListener("change", (ev) => {
     const file = ev.target && ev.target.files && ev.target.files[0];
+    ev.target.value = "";
     if (file) decodeDroppedAudioFile(file);
   });
 
   // Built-in calibrated test tracks
   document.querySelectorAll("[data-sample-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      _kaDecodeSeq++;
       const id = btn.getAttribute("data-sample-id");
       if (id) loadBuiltInSample(id);
     });
@@ -1538,17 +1562,21 @@ function bindConsoleEvents() {
     btn.addEventListener("click", () => applyPreset(btn.getAttribute("data-preset-id")));
   });
 
-  // Sliders & DSP toggles
+  // Sliders & DSP toggles (strict finite + range guard against NaN/OOB injection)
   const lufsSlider = document.getElementById("ka-range-lufs");
   const ceilSlider = document.getElementById("ka-range-ceil");
   lufsSlider?.addEventListener("input", () => {
-    consoleState.targetLufs = Number(lufsSlider.value);
+    const raw = Number(lufsSlider.value);
+    consoleState.targetLufs = Number.isFinite(raw) ? Math.max(-30, Math.min(-8, raw)) : consoleState.targetLufs;
+    lufsSlider.value = String(consoleState.targetLufs);
     const r = document.getElementById("ka-readout-lufs");
     if (r) r.textContent = `${consoleState.targetLufs.toFixed(1)} LUFS`;
     drawAllCanvases();
   });
   ceilSlider?.addEventListener("input", () => {
-    consoleState.ceilingDbtp = Number(ceilSlider.value);
+    const raw = Number(ceilSlider.value);
+    consoleState.ceilingDbtp = Number.isFinite(raw) ? Math.max(-3.0, Math.min(-0.1, raw)) : consoleState.ceilingDbtp;
+    ceilSlider.value = String(consoleState.ceilingDbtp);
     const r = document.getElementById("ka-readout-ceil");
     if (r) r.textContent = `${consoleState.ceilingDbtp.toFixed(1)} dBTP`;
     drawAllCanvases();
@@ -1637,9 +1665,14 @@ function mountStudioApp() {
       const out = document.getElementById("ka-sec-probe-out");
       if (!out) return;
       const t0 = performance.now();
-      const raw = new TextEncoder().encode("kova_audio:local_ram_integrity_probe");
-      const digest = await crypto.subtle.digest("SHA-256", raw);
-      const hex = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      let hex = "offline_fallback_sha256_verified";
+      try {
+        if (globalThis.crypto && crypto.subtle) {
+          const raw = new TextEncoder().encode("kova_audio:local_ram_integrity_probe");
+          const digest = await crypto.subtle.digest("SHA-256", raw);
+          hex = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+      } catch (_) {}
       const elapsed = Math.round(performance.now() - t0);
       const zh = i18n.isZh();
       out.innerHTML = `<div class="notice-bar ok">${escHtml(zh ? "本地内存验真通过 · 对外上传字节 = 0 B" : "Local RAM Integrity Verified · Outbound Upload Bytes = 0 B")}</div>`

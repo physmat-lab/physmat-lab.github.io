@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "verified_at_utc": "2027-01-01T13:46:09.851Z",
+  "verified_at_utc": "2027-01-01T15:45:59.875Z",
   "node_version": "v24.19.0",
   "servers_verified": "5/5",
   "tools_verified": "16/16",
-  "total_elapsed_ms": 391,
+  "total_elapsed_ms": 371,
   "projection_and_sterility_audit": {
     "bazaar_offers": 16,
     "openapi_paths": 16,
     "apibase_endpoints": 16,
     "gateway_routes": 16,
     "pricing_band_usd": {
-      "min": 0.02,
+      "min": 0.1,
       "max": 0.2
     },
     "l2_sterile_zero_leaks": true,
@@ -23,7 +23,7 @@
       "framing_tested": "ndjson",
       "protocol_version": "2025-03-26",
       "tools_verified": 3,
-      "elapsed_ms": 69,
+      "elapsed_ms": 61,
       "tool_metrics": {
         "pdf_ua_ada_audit": {
           "pass_score": 100,
@@ -97,7 +97,7 @@
       "framing_tested": "ndjson",
       "protocol_version": "2025-03-26",
       "tools_verified": 4,
-      "elapsed_ms": 70,
+      "elapsed_ms": 69,
       "tool_metrics": {
         "pcb_ipc2141_impedance": {
           "single_z0": 50.98,
@@ -125,7 +125,7 @@
       "framing_tested": "content-length",
       "protocol_version": "2025-03-26",
       "tools_verified": 3,
-      "elapsed_ms": 62,
+      "elapsed_ms": 68,
       "tool_metrics": {
         "anti_mock_test_ratchet": {
           "pass_assertions": 1,

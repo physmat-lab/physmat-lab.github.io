@@ -269,7 +269,19 @@
     }
 
     if (!Number.isFinite(minX) || entities.length === 0) {
-      return { ok: false, error: "No valid DXF entities (LINE/LWPOLYLINE/CIRCLE/ARC) found." };
+      return {
+        ok: false,
+        name: String(name || "invalid.dxf").slice(0, 64),
+        widthMm: 0,
+        heightMm: 0,
+        bboxAreaMm2: 0,
+        cutLengthMm: 0,
+        pierceCount: 0,
+        entityCount: 0,
+        segments: [],
+        circles: [],
+        error: "No valid DXF entities (LINE/LWPOLYLINE/CIRCLE/ARC) found.",
+      };
     }
 
     const widthMm = Number(Math.max(1, maxX - minX).toFixed(2));

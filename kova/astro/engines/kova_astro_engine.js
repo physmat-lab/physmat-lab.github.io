@@ -584,17 +584,26 @@
     const naxis1 = parseInt(headerMap.NAXIS1 || "0", 10);
     const naxis2 = parseInt(headerMap.NAXIS2 || "0", 10);
     const naxis3 = naxis >= 3 ? parseInt(headerMap.NAXIS3 || "1", 10) : 1;
-    const bzero = headerMap.BZERO !== undefined ? parseFloat(headerMap.BZERO) : 0;
-    const bscale = headerMap.BSCALE !== undefined ? parseFloat(headerMap.BSCALE) : 1;
+    const rawBzero = headerMap.BZERO !== undefined ? parseFloat(headerMap.BZERO) : 0;
+    const rawBscale = headerMap.BSCALE !== undefined ? parseFloat(headerMap.BSCALE) : 1;
+    const bzero = Number.isFinite(rawBzero) ? rawBzero : 0;
+    const bscale = (Number.isFinite(rawBscale) && rawBscale !== 0) ? rawBscale : 1;
 
-    if (naxis < 2 || naxis1 < 4 || naxis2 < 4) {
+    if (![8, 16, 32, -32, -64].includes(bitpix)) {
+      throw new Error(`Unsupported FITS BITPIX: ${headerMap.BITPIX}`);
+    }
+    if (
+      !Number.isFinite(naxis) || !Number.isFinite(naxis1) || !Number.isFinite(naxis2) ||
+      naxis < 2 || naxis1 < 4 || naxis2 < 4 ||
+      naxis1 > 8192 || naxis2 > 8192 || (naxis1 * naxis2) > 25000000
+    ) {
       throw new Error(`Unsupported FITS dimensions: NAXIS=${naxis} (${naxis1}x${naxis2})`);
     }
     const bytesPerSample = Math.abs(bitpix) / 8;
     const planePixels = naxis1 * naxis2;
     const planesToRead = naxis3 >= 3 ? 3 : 1;
     const neededBytes = planePixels * planesToRead * bytesPerSample;
-    if (dataOffset + neededBytes > bytes.byteLength) {
+    if (!Number.isFinite(neededBytes) || neededBytes <= 0 || dataOffset + neededBytes > bytes.byteLength) {
       throw new Error("Truncated FITS pixel payload.");
     }
 
@@ -618,7 +627,8 @@
           else if (bitpix === 32) raw = dv.getInt32(off, false);
           else if (bitpix === -32) raw = dv.getFloat32(off, false);
           else if (bitpix === -64) raw = dv.getFloat64(off, false);
-          const phys = Number.isFinite(raw) ? raw * bscale + bzero : 0;
+          const cand = Number.isFinite(raw) ? raw * bscale + bzero : 0;
+          const phys = Number.isFinite(cand) ? cand : 0;
           plane[dstRow + x] = phys;
           if (phys < minVal) minVal = phys;
           if (phys > maxVal) maxVal = phys;
@@ -627,6 +637,10 @@
       rawPlanes.push(plane);
     }
 
+    if (!Number.isFinite(minVal) || !Number.isFinite(maxVal)) {
+      minVal = 0;
+      maxVal = 1;
+    }
     const span = Math.max(1e-7, maxVal - minVal);
     for (let p = 0; p < rawPlanes.length; p++) {
       const arr = rawPlanes[p];
@@ -675,12 +689,14 @@
     if (!le && bom !== 0x4d4d) throw new Error("Not a TIFF header.");
     if (dv.getUint16(2, le) !== 42) throw new Error("Unsupported TIFF magic.");
     const ifdOff = dv.getUint32(4, le);
-    const entryCount = dv.getUint16(ifdOff, le);
+    if (ifdOff + 2 > dv.byteLength) throw new Error("Truncated TIFF IFD.");
+    const entryCount = Math.min(256, dv.getUint16(ifdOff, le));
     const tags = {};
     const typeSizes = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 11: 4, 12: 8 };
 
     for (let i = 0; i < entryCount; i++) {
       const eOff = ifdOff + 2 + i * 12;
+      if (eOff + 12 > dv.byteLength) break;
       const tag = dv.getUint16(eOff, le);
       const type = dv.getUint16(eOff + 2, le);
       const count = dv.getUint32(eOff + 4, le);
@@ -689,6 +705,7 @@
       const vals = [];
       for (let k = 0; k < Math.min(count, 4096); k++) {
         const p = valOff + k * tSize;
+        if (p + tSize > dv.byteLength) break;
         if (type === 3) vals.push(dv.getUint16(p, le));
         else if (type === 4) vals.push(dv.getUint32(p, le));
         else if (type === 1) vals.push(dv.getUint8(p));
@@ -709,7 +726,7 @@
     const stripOffsets = Array.isArray(tags[273]) ? tags[273] : [Number(tags[273] || 0)];
     const rowsPerStrip = Number(tags[278] || h);
 
-    if (w < 4 || h < 4 || (bps !== 8 && bps !== 16 && bps !== 32)) {
+    if (w < 4 || h < 4 || w > 8192 || h > 8192 || (w * h) > 25000000 || spp < 1 || spp > 4 || (bps !== 8 && bps !== 16 && bps !== 32)) {
       throw new Error("Unsupported TIFF geometry or bit depth.");
     }
 
@@ -728,6 +745,7 @@
           const chVals = [];
           for (let c = 0; c < spp; c++) {
             let v = 0;
+            if (ptr + bytesPerCh > dv.byteLength) throw new Error("Truncated TIFF strip payload.");
             if (bps === 8) v = dv.getUint8(ptr) / normMax;
             else if (bps === 16) v = dv.getUint16(ptr, le) / normMax;
             else if (bps === 32) v = sampleFormat === 3 ? dv.getFloat32(ptr, le) : dv.getUint32(ptr, le) / 4294967295;
@@ -1369,19 +1387,24 @@
   function deconvolveRgbFrame(frame, opts) {
     const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
     const cfg = opts || {};
-    const iterations = clamp(Math.round(Number(cfg.iterations) || 8), 1, 25);
-    const deringing = clamp(Number(cfg.deringing_lambda ?? 0.003), 0, 0.04);
+    const rawIt = Number(cfg.iterations);
+    const iterations = Number.isFinite(rawIt) ? clamp(Math.round(rawIt), 1, 25) : 8;
+    const rawDering = Number(cfg.deringing_lambda ?? 0.003);
+    const deringing = Number.isFinite(rawDering) ? clamp(rawDering, 0, 0.04) : 0.003;
+    const safeFwhm = Number.isFinite(Number(cfg.fwhm_px)) ? clamp(Number(cfg.fwhm_px), 1.2, 8.0) : 4.2;
+    const safeBeta = Number.isFinite(Number(cfg.beta)) ? clamp(Number(cfg.beta), 1.2, 8.0) : 2.6;
+    const safeEcc = Number.isFinite(Number(cfg.eccentricity)) ? clamp(Number(cfg.eccentricity), 0, 0.85) : 0;
     const w = frame.width;
     const h = frame.height;
     const n = w * h;
 
     const psfObj = buildPsfKernel2D({
       psf_model: cfg.psf_model || "moffat",
-      fwhm_px: cfg.fwhm_px || 4.2,
-      beta: cfg.beta || 2.6,
-      eccentricity: cfg.eccentricity || 0,
-      pa_deg: cfg.pa_deg || 0,
-      kernel_radius: cfg.kernel_radius || clamp(Math.ceil((Number(cfg.fwhm_px) || 4.2) * 1.25), 3, 6),
+      fwhm_px: safeFwhm,
+      beta: safeBeta,
+      eccentricity: safeEcc,
+      pa_deg: Number.isFinite(Number(cfg.pa_deg)) ? Number(cfg.pa_deg) : 0,
+      kernel_radius: cfg.kernel_radius || clamp(Math.ceil(safeFwhm * 1.25), 3, 6),
     });
     const psfFlip = flipKernel2D(psfObj.kernel);
 

@@ -1,6 +1,7 @@
 {
-  "sku_id": "kova-aniso-0kb",
-  "product_name": "Kova Aniso — 0 KB Anisotropic Brushed Metal & Charlie Velvet Sheen",
+  "sku_id": "faro-aniso-0kb",
+  "product_name": "Faro Aniso — 0 KB Anisotropic Brushed Metal & Charlie Velvet Sheen",
+  "family": "faro",
   "version": "1.0.0",
   "category": "Realtime PBR Shaders / Industrial Metals & Couture Fabrics",
   "lut_bytes": 0,
@@ -17,40 +18,56 @@
       "segment": "Fabric & Velvet Shader Packs (Fab / Unity Asset Store)",
       "typical_price_usd": 25,
       "weakness": "Rely on Kulla-Conty 64x64/256x256 Sheen LUT textures or fake Fresnel rim multipliers that violate energy conservation and wash out dark fabrics.",
-      "kova_advantage": "0 KB pure analytic Charlie + energy-coupled base attenuation, physically dark core with authentic micro-fiber grazing sheen."
+      "faro_advantage": "0 KB pure analytic Charlie + energy-coupled base attenuation, physically dark core with authentic micro-fiber grazing sheen."
     },
     {
       "segment": "Anisotropic Metal Shaders (Superhive / Gumroad)",
       "typical_price_usd": 29,
       "weakness": "Use separable Ward/Kajiya-Kay hacks that fail white-furnace energy conservation at high anisotropy ratios.",
-      "kova_advantage": "Heitz 2014 Smith-Joint height-correlated anisotropic GGX verified across 1,280+ angles and extreme ax/ay ratios."
+      "faro_advantage": "Heitz 2014 Smith-Joint height-correlated anisotropic GGX verified across 1,280+ angles and extreme ax/ay ratios."
     }
   ],
   "platforms": {
     "epic_fab": {
-      "personal_usd": 19,
-      "professional_usd": 59,
+      "personal_usd": 99,
+      "professional_usd": 299,
       "tags": ["Shader", "Anisotropic", "Brushed Metal", "Velvet", "Charlie Sheen", "PBR", "0KB"]
     },
     "superhive": {
-      "personal_usd": 18,
-      "studio_usd": 49,
+      "personal_usd": 99,
+      "studio_usd": 299,
       "tags": ["Blender", "Cycles", "OSL", "Anisotropic", "Velvet", "Fabric", "Metal"]
     },
     "booth": {
-      "personal_jpy": 1800,
-      "commercial_jpy": 4800,
+      "personal_jpy": 14800,
+      "commercial_jpy": 44800,
       "tags": ["Shader", "URP", "Unity", "Velvet", "Cloth", "Anisotropic", "Avatar"]
     },
     "gumroad": {
-      "indie_usd": 19,
-      "studio_usd": 49,
-      "checkout_creem_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+      "indie_usd": 99,
+      "studio_usd": 299,
+      "checkout_url": "https://physmatlab.com/stations/shaders/anisotropic_brushed_velvet/#pricing"
     },
     "afdian": {
-      "indie_cny": 68,
-      "studio_cny": 198,
-      "store_url": "https://afdian.com/a/kova"
+      "indie_cny": 718,
+      "studio_cny": 2148,
+      "store_url": "https://ifdian.net/a/physmatlab"
+    }
+  },
+  "media": {
+    "og_card_url": "https://physmatlab.com/stations/assets/station1_shaders_hero.jpg",
+    "preview_loop_url": "https://physmatlab.com/assets/cinema_loops/loop_jade_cathedral.mp4",
+    "demo_video": "https://physmatlab.com/assets/cinema_loops/loop_jade_cathedral.mp4",
+    "screenshots": [
+      "https://physmatlab.com/stations/assets/station1_shaders_hero.jpg",
+      "https://physmatlab.com/assets/showcase/ue5_material_morph.png",
+      "https://physmatlab.com/assets/hero/hero_sss_optics.jpg"
+    ],
+    "preview_loop_slot_10s": {
+      "archetype": "MA2_REALTIME_3D_SPLIT",
+      "duration_sec": 10,
+      "live_workbench_url": "https://physmatlab.com/stations/shaders/anisotropic_brushed_velvet/",
+      "asset_url": "https://physmatlab.com/assets/cinema_loops/loop_jade_cathedral.mp4"
     }
   },
   "package_manifest": [

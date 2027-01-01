@@ -426,22 +426,34 @@
       }
     }
 
-    return segs.filter((s) => segLen(s) > 1e-6);
+    return segs.filter((s) =>
+      Number.isFinite(s.x1) && Number.isFinite(s.y1) && Number.isFinite(s.x2) && Number.isFinite(s.y2) && segLen(s) > 1e-6
+    );
   }
 
   function sampleBulgeArc(p1, p2, bulge) {
+    if (!Number.isFinite(p1.x) || !Number.isFinite(p1.y) || !Number.isFinite(p2.x) || !Number.isFinite(p2.y)) return [];
     if (!Number.isFinite(bulge) || Math.abs(bulge) < 1e-6) {
       return [{ x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y }];
     }
+    const safeBulge = Math.max(-50, Math.min(50, bulge));
     const dx = p2.x - p1.x;
     const dy = p2.y - p1.y;
     const chord = Math.hypot(dx, dy);
-    if (chord < 1e-6) return [];
-    const theta = 4 * Math.atan(bulge);
-    const radius = chord / (2 * Math.sin(Math.abs(theta) / 2));
+    if (!Number.isFinite(chord) || chord < 1e-6) return [];
+    const theta = 4 * Math.atan(safeBulge);
+    const sinHalf = Math.sin(Math.abs(theta) / 2);
+    const tanHalf = Math.tan(theta / 2);
+    if (Math.abs(sinHalf) < 1e-4 || Math.abs(tanHalf) < 1e-4) {
+      return [{ x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y }];
+    }
+    const radius = chord / (2 * sinHalf);
+    const sagittaDist = (chord / 2) / tanHalf;
+    if (!Number.isFinite(radius) || !Number.isFinite(sagittaDist) || radius > 1e6 || Math.abs(sagittaDist) > 1e6) {
+      return [{ x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y }];
+    }
     const mx = (p1.x + p2.x) / 2;
     const my = (p1.y + p2.y) / 2;
-    const sagittaDist = (chord / 2) / Math.tan(theta / 2);
     const nx = -dy / chord;
     const ny = dx / chord;
     const cx = mx + nx * sagittaDist;
@@ -454,8 +466,10 @@
       const ang = a1 + (theta * i) / steps;
       const qx = cx + radius * Math.cos(ang);
       const qy = cy + radius * Math.sin(ang);
-      out.push({ x1: px, y1: py, x2: qx, y2: qy });
-      px = qx; py = qy;
+      if (Number.isFinite(qx) && Number.isFinite(qy)) {
+        out.push({ x1: px, y1: py, x2: qx, y2: qy });
+        px = qx; py = qy;
+      }
     }
     return out;
   }
@@ -520,16 +534,17 @@
           if (c === 8) layer = v;
           else if (c === 70) closed = (Number(v) & 1) === 1;
           else if (c === 10) {
-            if (cur && cur.y !== null) pts.push(cur);
-            cur = { x: Number(v), y: null, bulge: 0 };
+            if (cur && Number.isFinite(cur.x) && Number.isFinite(cur.y)) pts.push(cur);
+            cur = { x: Number(v), y: NaN, bulge: 0 };
           } else if (c === 20 && cur) {
             cur.y = Number(v);
           } else if (c === 42 && cur) {
-            cur.bulge = Number(v) || 0;
+            const bv = Number(v);
+            cur.bulge = Number.isFinite(bv) ? bv : 0;
           }
           i++;
         }
-        if (cur && cur.y !== null) pts.push(cur);
+        if (cur && Number.isFinite(cur.x) && Number.isFinite(cur.y)) pts.push(cur);
         for (let k = 0; k + 1 < pts.length; k++) {
           for (const bs of sampleBulgeArc(pts[k], pts[k + 1], pts[k].bulge)) {
             segs.push({ x1: bs.x1 * unitScale, y1: bs.y1 * unitScale, x2: bs.x2 * unitScale, y2: bs.y2 * unitScale, layer });
@@ -561,7 +576,7 @@
               else if (pairs[i].code === 42) bulge = Number(pairs[i].val) || 0;
               i++;
             }
-            if (vx !== null && vy !== null) pts.push({ x: vx, y: vy, bulge });
+            if (Number.isFinite(vx) && Number.isFinite(vy)) pts.push({ x: vx, y: vy, bulge: Number.isFinite(bulge) ? bulge : 0 });
             continue;
           }
           i++;
@@ -591,7 +606,7 @@
           else if (c === 51) ea = Number(v);
           i++;
         }
-        if (r > 1e-6) {
+        if (Number.isFinite(cx) && Number.isFinite(cy) && Number.isFinite(r) && r > 1e-6 && r < 1e7) {
           let sweep = etype === "CIRCLE" ? 360 : (ea - sa);
           if (etype === "ARC" && sweep <= 0) sweep += 360;
           const steps = Math.max(8, Math.min(48, Math.ceil(sweep / 10)));
@@ -618,9 +633,9 @@
           const c = pairs[i].code, v = pairs[i].val;
           if (c === 8) layer = v;
           else if (c === 11) fx = Number(v);
-          else if (c === 21 && fx !== null) { fitPts.push({ x: fx, y: Number(v) }); fx = null; }
+          else if (c === 21 && fx !== null) { const fy = Number(v); if (Number.isFinite(fx) && Number.isFinite(fy)) fitPts.push({ x: fx, y: fy }); fx = null; }
           else if (c === 10) cx = Number(v);
-          else if (c === 20 && cx !== null) { ctrlPts.push({ x: cx, y: Number(v) }); cx = null; }
+          else if (c === 20 && cx !== null) { const cy = Number(v); if (Number.isFinite(cx) && Number.isFinite(cy)) ctrlPts.push({ x: cx, y: cy }); cx = null; }
           i++;
         }
         const pts = fitPts.length >= 2 ? fitPts : ctrlPts;
@@ -637,7 +652,9 @@
       }
       i++;
     }
-    return segs.filter((s) => segLen(s) > 1e-6);
+    return segs.filter((s) =>
+      Number.isFinite(s.x1) && Number.isFinite(s.y1) && Number.isFinite(s.x2) && Number.isFinite(s.y2) && segLen(s) > 1e-6
+    );
   }
 
   function detectAndParseGeometry(payloadText) {
@@ -694,18 +711,22 @@
   }
 
   /**
-   * Collinear interval analysis: returns both deduplicated segments AND exact overlapping segments for CAD highlighting.
+   * Collinear interval analysis with angle+offset spatial hashing (O(N) average instead of O(N^2)).
    */
   function analyzeCollinearOverlaps(segments, tol) {
-    const eps = Math.max(1e-4, Number(tol) || 0.08);
+    const rawTol = Number(tol);
+    const eps = Number.isFinite(rawTol) ? Math.max(1e-4, Math.min(2.0, rawTol)) : 0.08;
     const angleTol = 5e-4;
     const groups = [];
+    const buckets = new Map();
+    const angCell = 0.005;
+    const distCell = Math.max(eps * 2, 0.05);
     let rawLength = 0;
 
     for (let idx = 0; idx < segments.length; idx++) {
       const s = segments[idx];
       const len = segLen(s);
-      if (len <= 1e-6) continue;
+      if (!Number.isFinite(len) || len <= 1e-6) continue;
       rawLength += len;
       let ux = (s.x2 - s.x1) / len;
       let uy = (s.y2 - s.y1) / len;
@@ -717,18 +738,32 @@
       const t1 = ux * s.x1 + uy * s.y1;
       const t2 = ux * s.x2 + uy * s.y2;
       const a = Math.min(t1, t2), b = Math.max(t1, t2);
+      const ang = Math.atan2(uy, ux);
+      const aBin = Math.floor(ang / angCell);
+      const dBin = Math.floor(dist / distCell);
 
       let placed = false;
-      for (const g of groups) {
-        const dot = g.ux * ux + g.uy * uy;
-        if (Math.abs(dot) >= 1 - angleTol && Math.abs(g.dist - dist) <= eps) {
-          g.items.push({ a, b, idx, seg: s });
-          placed = true;
-          break;
+      for (let da = -1; da <= 1 && !placed; da++) {
+        for (let dd = -1; dd <= 1 && !placed; dd++) {
+          const list = buckets.get(`${aBin + da}:${dBin + dd}`);
+          if (!list) continue;
+          for (const g of list) {
+            const dot = g.ux * ux + g.uy * uy;
+            if (Math.abs(dot) >= 1 - angleTol && Math.abs(g.dist - dist) <= eps) {
+              g.items.push({ a, b, idx, seg: s });
+              placed = true;
+              break;
+            }
+          }
         }
       }
       if (!placed) {
-        groups.push({ ux, uy, nx, ny, dist, layer: s.layer || "0", items: [{ a, b, idx, seg: s }] });
+        const g = { ux, uy, nx, ny, dist, layer: s.layer || "0", items: [{ a, b, idx, seg: s }] };
+        groups.push(g);
+        const key = `${aBin}:${dBin}`;
+        let list = buckets.get(key);
+        if (!list) { list = []; buckets.set(key, list); }
+        list.push(g);
       }
     }
 
@@ -985,7 +1020,8 @@
    * Detects micro-fragments, zero-area collapsed loops, and tiny self-intersecting debris.
    */
   function filterMicroFragments(segments, fragmentTolMm) {
-    const fTol = Math.max(0.02, Number(fragmentTolMm) || 0.5);
+    const rawTol = Number(fragmentTolMm);
+    const fTol = Number.isFinite(rawTol) ? Math.max(0.02, Math.min(2.0, rawTol)) : 0.5;
     const minArea = fTol * fTol * 0.35;
     const { chains, edges } = reconstructChains(segments, Math.min(0.04, fTol * 0.25));
     const droppedEdgeIds = new Set();
@@ -1376,13 +1412,19 @@
     const vh = round3(Math.max(1, (bb.height_mm + pad * 2) / div));
     const sw = round3(Math.max(0.15 / div, Math.max(vw, vh) * 0.0025));
 
+    const sanitizeLayerAttr = (val) => String(val ?? "CUT")
+      .replace(/[^a-zA-Z0-9\u4e00-\u9fa5 _.\-]/g, "_")
+      .replace(/_+/g, "_")
+      .replace(/^_+|_+$/g, "")
+      .slice(0, 48) || "CUT";
+
     const { chains } = reconstructChains(segments, 0.05);
     const pathLines = chains.map((ch, idx) => {
       if (!ch.points.length) return "";
       const cmds = ch.points.map((p, k) => `${k === 0 ? "M" : "L"}${round3(p.x / div)} ${round3(p.y / div)}`).join(" ");
       const d = ch.closed ? `${cmds} Z` : cmds;
       const col = ch.layer === "HEALED" ? "#10b981" : strokeColor;
-      return `  <path id="contour_${idx + 1}" data-layer="${ch.layer || "CUT"}" data-closed="${ch.closed ? "true" : "false"}" d="${d}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      return `  <path id="contour_${idx + 1}" data-layer="${sanitizeLayerAttr(ch.layer || "CUT")}" data-closed="${ch.closed ? "true" : "false"}" d="${d}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
     }).filter(Boolean).join("\n");
 
     return `<?xml version="1.0" encoding="UTF-8"?>\n`

@@ -1745,13 +1745,17 @@ function wireLinear1D() {
 
 function wireKerfYield() {
   const rerender = () => mount();
+  const clampNum = (v, min, max, fallback) => {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.min(max, Math.max(min, n));
+  };
   document.getElementById("ky-preset")?.addEventListener("change", (e) => { kerfState.presetKey = e.target.value; rerender(); });
-  const bind = (id, key) => document.getElementById(id)?.addEventListener("change", (e) => { kerfState[key] = Number(e.target.value) || 0; rerender(); });
-  bind("ky-dens", "densityKgM3");
-  bind("ky-eb", "edgePricePerM");
-  bind("ky-ka", "kerfA");
-  bind("ky-kb", "kerfB");
-  bind("ky-kc", "kerfC");
+  document.getElementById("ky-dens")?.addEventListener("change", (e) => { kerfState.densityKgM3 = clampNum(e.target.value, 50, 20000, 680); rerender(); });
+  document.getElementById("ky-eb")?.addEventListener("change", (e) => { kerfState.edgePricePerM = clampNum(e.target.value, 0, 500, 1.85); rerender(); });
+  document.getElementById("ky-ka")?.addEventListener("change", (e) => { kerfState.kerfA = clampNum(e.target.value, 0, 25, 2.4); rerender(); });
+  document.getElementById("ky-kb")?.addEventListener("change", (e) => { kerfState.kerfB = clampNum(e.target.value, 0, 25, 3.2); rerender(); });
+  document.getElementById("ky-kc")?.addEventListener("change", (e) => { kerfState.kerfC = clampNum(e.target.value, 0, 25, 4.8); rerender(); });
   document.getElementById("btn-ky-csv")?.addEventListener("click", () => {
     const runs = window.__KOVA_KERF_RUNS__ || [];
     const rows = ["Kerf_mm,SheetsUsed,YieldPct,SawDustKg,ScrapKg,MaterialCost,EdgeBandCost,TotalCost,CostPerPart"];
@@ -1788,29 +1792,48 @@ function wireDxfInspect() {
     });
   });
   document.getElementById("btn-insp-json")?.addEventListener("click", () => {
-    const p = inspectState.parsed;
-    const report = { schema: "KOVA_CUT_DXF_INSPECT_V1", file: p.name, ok: p.ok, widthMm: p.widthMm, heightMm: p.heightMm, bboxAreaMm2: p.bboxAreaMm2, cutLengthMm: p.cutLengthMm, pierces: p.pierceCount, entityCount: p.entityCount, breakdown: countDxfEntityBreakdown(inspectState.raw), uploadBytes: 0 };
-    downloadText(JSON.stringify(report, null, 2), `${p.name.replace(/\.dxf$/i, "")}-inspect.json`, "application/json");
+    const p = inspectState.parsed || { ok: false, error: "NO_FILE_LOADED" };
+    const safeName = String(p.name || inspectState.name || "dxf-inspect").replace(/[^a-zA-Z0-9._-]/g, "_");
+    const report = {
+      schema: "KOVA_CUT_DXF_INSPECT_V1",
+      file: p.name || inspectState.name || "dxf-inspect.dxf",
+      ok: Boolean(p.ok),
+      error: p.error || null,
+      widthMm: Number(p.widthMm) || 0,
+      heightMm: Number(p.heightMm) || 0,
+      bboxAreaMm2: Number(p.bboxAreaMm2) || 0,
+      cutLengthMm: Number(p.cutLengthMm) || 0,
+      pierces: Number(p.pierceCount) || 0,
+      entityCount: Number(p.entityCount) || 0,
+      breakdown: countDxfEntityBreakdown(inspectState.raw || ""),
+      uploadBytes: 0,
+    };
+    downloadText(JSON.stringify(report, null, 2), `${safeName.replace(/\.dxf$/i, "") || "dxf"}-inspect.json`, "application/json");
   });
 }
 
 function wireShopQuote() {
   const rerender = () => mount();
+  const clampQuoteNum = (v, min, max) => {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return min;
+    return Math.min(max, Math.max(min, n));
+  };
   document.getElementById("sq-title")?.addEventListener("change", (e) => { quoteState.jobTitle = e.target.value; });
   document.getElementById("sq-client")?.addEventListener("change", (e) => { quoteState.clientName = e.target.value; });
-  const bind = (id, key) => document.getElementById(id)?.addEventListener("change", (e) => { quoteState[key] = Number(e.target.value) || 0; rerender(); });
-  bind("sq-hrs", "laborHrs");
-  bind("sq-rate", "laborRate");
-  bind("sq-setup", "setupFee");
-  bind("sq-rush", "rushPct");
-  bind("sq-markup", "markupPct");
-  bind("sq-tax", "taxPct");
+  const bind = (id, key, maxVal = 1e6) => document.getElementById(id)?.addEventListener("change", (e) => { quoteState[key] = clampQuoteNum(e.target.value, 0, maxVal); rerender(); });
+  bind("sq-hrs", "laborHrs", 1e5);
+  bind("sq-rate", "laborRate", 1e5);
+  bind("sq-setup", "setupFee", 1e6);
+  bind("sq-rush", "rushPct", 500);
+  bind("sq-markup", "markupPct", 500);
+  bind("sq-tax", "taxPct", 50);
   document.querySelectorAll("tr[data-qrow]").forEach((tr) => {
     const idx = Number(tr.dataset.qrow);
     tr.querySelectorAll("[data-qf]").forEach((el) => {
       el.addEventListener("change", () => {
         const f = el.dataset.qf;
-        quoteState.lines[idx][f] = (f === "qty" || f === "unitCost") ? (Number(el.value) || 0) : el.value;
+        quoteState.lines[idx][f] = (f === "qty" || f === "unitCost") ? clampQuoteNum(el.value, 0, 1e6) : el.value;
         rerender();
       });
     });

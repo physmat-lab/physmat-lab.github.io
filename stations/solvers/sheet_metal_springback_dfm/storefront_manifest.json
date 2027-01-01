@@ -1,8 +1,9 @@
 {
   "schema": "PHYSMAT_STOREFRONT_MANIFEST_V1",
-  "product_id": "kova-form-sheet-metal-springback-dfm",
+  "product_id": "takt-form-sheet-metal-springback-dfm",
+  "family": "takt",
   "brand": "PhysMat Lab",
-  "product_name": "Kova Form",
+  "product_name": "Takt Form",
   "tagline_en": "Deterministic Offline Sheet Metal Springback, Overbend & Bending DFM Workbench",
   "tagline_zh": "离线确定性钣金折弯回弹、过弯补偿与冲压 DFM 体检工作台",
   "category": "CAE / Sheet Metal Forming & DFM Solver",
@@ -35,10 +36,29 @@
     "Interactive before/after springback SVG, through-thickness stress plot, CSV/JSON export, EN/ZH UI"
   ],
   "pricing_and_checkout": {
-    "creem_checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ",
+    "price_usd": 279,
+    "team_site_usd": 749,
+    "billing_unit": "yearly",
+    "checkout_url": "https://physmatlab.com/stations/solvers/sheet_metal_springback_dfm/#pricing",
     "afdian_cn_url": "https://ifdian.net/a/physmatlab",
-    "website": "https://physmatlab.com",
+    "website": "https://physmatlab.com/stations/solvers/sheet_metal_springback_dfm/",
     "support_email": "hello@physmatlab.com",
     "licensing_email": "licensing@physmatlab.com"
+  },
+  "media": {
+    "og_card_url": "https://physmatlab.com/stations/assets/station3_solvers_hero.jpg",
+    "preview_loop_url": "https://physmatlab.com/assets/media/physmat_15s_compare.mp4",
+    "demo_video": "https://physmatlab.com/assets/media/physmat_15s_compare.mp4",
+    "screenshots": [
+      "https://physmatlab.com/stations/assets/station3_solvers_hero.jpg",
+      "https://physmatlab.com/kova/cut/og_kova_cut.png",
+      "https://physmatlab.com/assets/media/physmat_4pillar_compare.jpg"
+    ],
+    "preview_loop_slot_10s": {
+      "archetype": "MA3_WORKSHOP_TO_SOFTWARE",
+      "duration_sec": 10,
+      "live_workbench_url": "https://physmatlab.com/stations/solvers/sheet_metal_springback_dfm/",
+      "asset_url": "https://physmatlab.com/assets/media/physmat_15s_compare.mp4"
+    }
   }
 }

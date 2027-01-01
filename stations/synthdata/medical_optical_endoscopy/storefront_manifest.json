@@ -1,7 +1,8 @@
 {
   "schema_version": "physdata.storefront_manifest.v1",
   "product_id": "physdata_medical_optical_endoscopy",
-  "brand": "PhysMat Lab / PhysData",
+  "brand": "Vero Optic by PhysMat Lab",
+  "family": "vero",
   "category": "Medical AI Synthetic Biophotonics & Endoscopy Data",
   "compliance": {
     "zero_pii": true,
@@ -48,8 +49,8 @@
       "sku_id": "med_optics_commercial_10k",
       "tier": "commercial_rd",
       "license": "Commercial Perpetual R&D License",
-      "price_usd": 4900,
-      "price_cny": 35800,
+      "price_usd": 11500,
+      "price_cny": 82800,
       "billing": "one_time",
       "deliverable_en": "10,000 aligned 1080p frames (WLI + NBI + Depth + Normals + Lesion Masks) + Zero-PII compliance attestation",
       "deliverable_zh": "10,000 帧对齐 1080p 多模态真值（WLI + NBI + 深度 + 法线 + 病灶掩码）+ 零 PII 合规声明"
@@ -58,8 +59,8 @@
       "sku_id": "med_optics_enterprise_custom",
       "tier": "enterprise_custom",
       "license": "Exclusive Enterprise Site License",
-      "price_usd": 18000,
-      "price_cny": 128000,
+      "price_usd": 39000,
+      "price_cny": 280800,
       "billing": "custom_milestone",
       "deliverable_en": "100,000+ exclusive frames matched to customer endoscope filter curves & fisheye calibration + air-gapped generator container",
       "deliverable_zh": "100,000+ 帧按客户真实镜头滤光片与鱼眼内参标定的独占语料 + 断网容器交付"
@@ -67,6 +68,22 @@
   ],
   "contact": {
     "email": "hello@physmatlab.com",
-    "website": "https://physmatlab.com"
+    "website": "https://physmatlab.com/stations/synthdata/medical_optical_endoscopy/"
+  },
+  "media": {
+    "og_card_url": "https://physmatlab.com/stations/assets/station2_synthdata_hero.jpg",
+    "preview_loop_url": "https://physmatlab.com/assets/video/optics_magic_split_16x9.mp4",
+    "demo_video": "https://physmatlab.com/assets/video/optics_magic_split_16x9.mp4",
+    "screenshots": [
+      "https://physmatlab.com/stations/assets/station2_synthdata_hero.jpg",
+      "https://physmatlab.com/assets/showcase/quad_bio_4mod.png",
+      "https://physmatlab.com/assets/hero/hero_sss_optics.jpg"
+    ],
+    "preview_loop_slot_10s": {
+      "archetype": "MA4_ENGINEER_BENCHMARK_DOSSIER",
+      "duration_sec": 10,
+      "live_workbench_url": "https://physmatlab.com/stations/synthdata/medical_optical_endoscopy/",
+      "asset_url": "https://physmatlab.com/assets/video/optics_magic_split_16x9.mp4"
+    }
   }
 }

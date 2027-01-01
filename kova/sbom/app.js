@@ -362,42 +362,62 @@ function triggerSafeDownload(contentStr, filename, mimeType, standardLabel) {
 // Multi-File & Binary Firmware (.bin / .elf) Ingestion (Zero f.text() on Binary)
 // ----------------------------------------------------------------------------
 const BINARY_EXT_RX = /\.(bin|elf|fw|img|hex|so|o|axf|out)$/i;
+let INGEST_SEQ = 0;
+
+function safeDownloadName(rawName, fallback = "firmware-sbom") {
+  const s = String(rawName || fallback).replace(/[^a-zA-Z0-9._-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 80);
+  return s || fallback;
+}
 
 async function ingestLocalFiles(fileList, targetSlot = "current") {
   const files = Array.from(fileList || []);
   if (!files.length) return;
+  const seq = ++INGEST_SEQ;
   const scans = [];
-  for (const file of files) {
-    const buf = await file.arrayBuffer();
-    const head = new Uint8Array(buf, 0, Math.min(4096, buf.byteLength));
-    let hasNul = false;
-    for (let i = 0; i < head.length; i++) {
-      if (head[i] === 0) { hasNul = true; break; }
+  try {
+    for (const file of files) {
+      const buf = await file.arrayBuffer();
+      if (buf.byteLength === 0) {
+        scans.push(ENG.parseDependencyInput("", file.name));
+        continue;
+      }
+      const head = new Uint8Array(buf, 0, Math.min(4096, buf.byteLength));
+      let hasNul = false;
+      for (let i = 0; i < head.length; i++) {
+        if (head[i] === 0) { hasNul = true; break; }
+      }
+      const isBinary = BINARY_EXT_RX.test(file.name) || hasNul;
+      if (isBinary) {
+        const binScan = await ENG.analyzeFirmwareBinary(buf, file.name);
+        scans.push(binScan);
+      } else {
+        const text = new TextDecoder("utf-8", { fatal: false }).decode(buf);
+        scans.push(ENG.parseDependencyInput(text, file.name));
+      }
     }
-    const isBinary = BINARY_EXT_RX.test(file.name) || hasNul;
-    if (isBinary) {
-      const binScan = await ENG.analyzeFirmwareBinary(buf, file.name);
-      scans.push(binScan);
+    if (seq !== INGEST_SEQ) return;
+    const combined = ENG.mergeParsedScans(scans);
+    if (targetSlot === "baseline") {
+      STATE.baselineScan = combined;
+    } else if (STATE.mergeMode) {
+      STATE.scan = ENG.mergeParsedScans([STATE.scan, combined]);
+      STATE.activeSample = "custom";
     } else {
-      const text = new TextDecoder("utf-8", { fatal: false }).decode(buf);
-      scans.push(ENG.parseDependencyInput(text, file.name));
+      STATE.scan = combined;
+      STATE.activeSample = "custom";
+      STATE.selectedRef = null;
     }
-  }
-  const combined = ENG.mergeParsedScans(scans);
-  if (targetSlot === "baseline") {
-    STATE.baselineScan = combined;
-  } else if (STATE.mergeMode) {
-    STATE.scan = ENG.mergeParsedScans([STATE.scan, combined]);
-    STATE.activeSample = "custom";
-  } else {
-    STATE.scan = combined;
+    STATE.expectedHashInput = "";
+    syncSelectedComponent();
+    syncIncidentFromScan();
+    renderApp();
+  } catch (err) {
+    if (seq !== INGEST_SEQ) return;
+    STATE.scan = ENG.parseDependencyInput("", (files[0] && files[0].name) || "error.bin");
     STATE.activeSample = "custom";
     STATE.selectedRef = null;
+    renderApp();
   }
-  STATE.expectedHashInput = "";
-  syncSelectedComponent();
-  syncIncidentFromScan();
-  renderApp();
 }
 
 function loadIndustrialSample(sampleId) {
@@ -428,8 +448,12 @@ function riskStrokeColor(level) {
 
 function renderDepGraphSvg(scan, selectedRef) {
   const comps = scan.components || [];
-  const d1 = comps.filter((c) => !c.parent_ref).slice(0, 8);
-  const d2 = comps.filter((c) => Boolean(c.parent_ref)).slice(0, 8);
+  let d1 = comps.filter((c) => !c.parent_ref).slice(0, 8);
+  let d2 = comps.filter((c) => Boolean(c.parent_ref)).slice(0, 8);
+  if (d1.length === 0 && comps.length > 0) {
+    d1 = comps.slice(0, Math.min(4, comps.length));
+    d2 = comps.slice(d1.length, d1.length + 8);
+  }
   const rows = Math.max(d1.length, d2.length, 3);
   const height = Math.max(250, rows * 44 + 46);
   const width = 820;
@@ -1037,7 +1061,7 @@ function renderRightInspector(selectedComp) {
       : "";
 
     const cveListHtml = (selectedComp.cves || []).length
-      ? selectedComp.cves.map((cv) => `<div class="cra-cve-box">
+      ? selectedComp.cves.map((cv, cveIdx) => `<div class="cra-cve-box">
           <div class="cra-cve-head">
             <span class="mono" style="font-weight:700;">${escHtml(cv.id)}</span>
             <span class="cra-badge ${cv.severity === "CRITICAL" ? "critical" : (cv.severity === "HIGH" ? "high" : "medium")}">${escHtml(cv.severity)} · CVSS ${escHtml(String(cv.cvss))}</span>
@@ -1045,7 +1069,7 @@ function renderRightInspector(selectedComp) {
           <p class="cra-cve-desc">${escHtml(zh ? cv.summary_zh : cv.summary_en)}</p>
           <div class="cra-vex-controls">
             <label style="font-size:12px;color:var(--ink-muted);">${escHtml(i18n.t("vex_status_lbl"))}</label>
-            <select class="cra-select cve-status-select" id="inspector-vex-select" data-vex-ref="${escHtml(selectedComp.bom_ref)}" data-vex-cve="${escHtml(cv.id)}">
+            <select class="cra-select cve-status-select" id="${cveIdx === 0 ? "inspector-vex-select" : `inspector-vex-select-${cveIdx}`}" data-vex-ref="${escHtml(selectedComp.bom_ref)}" data-vex-cve="${escHtml(cv.id)}">
               ${["affected", "not_affected", "fixed", "under_investigation"].map((st) => `<option value="${st}" ${cv.vex_state === st ? "selected" : ""}>${st}</option>`).join("")}
             </select>
             <label style="font-size:12px;color:var(--ink-muted);margin-top:4px;">${escHtml(i18n.t("vex_just_lbl"))}</label>
@@ -1158,7 +1182,7 @@ function renderConsoleMain() {
   const openCrit = STATE.scan.components.reduce((acc, c) => acc + (c.cves || []).filter((v) => v.severity === "CRITICAL" && v.vex_state !== "not_affected" && v.vex_state !== "fixed").length, 0);
   const openHigh = STATE.scan.components.reduce((acc, c) => acc + (c.cves || []).filter((v) => v.severity === "HIGH" && v.vex_state !== "not_affected" && v.vex_state !== "fixed").length, 0);
   const binCount = STATE.scan.components.filter((c) => c.hash_source === "BINARY_SHA256").length;
-  const shaAllOk = STATE.scan.components.every((c) => /^[0-9a-f]{64}$/i.test(c.sha256 || ""));
+  const shaAllOk = STATE.scan.components.length > 0 && STATE.scan.components.every((c) => /^[0-9a-f]{64}$/i.test(c.sha256 || ""));
   const totalCveCount = STATE.scan.components.reduce((acc, c) => acc + (c.cves || []).length, 0);
 
   let activeViewHtml = "";
@@ -1495,7 +1519,7 @@ function bindConsoleEvents() {
   });
   document.getElementById("btn-dl-diff")?.addEventListener("click", () => {
     const diff = ENG.sbomDiff(STATE.baselineScan, STATE.scan);
-    triggerSafeDownload(JSON.stringify(diff, null, 2) + "\n", `${STATE.scan.product_name}_sbom_diff.json`, "application/json;charset=utf-8", "SBOM Release Diff");
+    triggerSafeDownload(JSON.stringify(diff, null, 2) + "\n", `${safeDownloadName(STATE.scan.product_name)}_sbom_diff.json`, "application/json;charset=utf-8", "SBOM Release Diff");
   });
 
   // ENISA 24h structured form bindings
@@ -1532,19 +1556,19 @@ function bindConsoleEvents() {
   };
   const exportCdx = () => {
     const cdx = ENG.buildCycloneDx15(STATE.scan);
-    triggerSafeDownload(JSON.stringify(cdx, null, 2) + "\n", `${STATE.scan.product_name}.cdx.json`, "application/vnd.cyclonedx+json;charset=utf-8", "CycloneDX 1.5");
+    triggerSafeDownload(JSON.stringify(cdx, null, 2) + "\n", `${safeDownloadName(STATE.scan.product_name)}.cdx.json`, "application/vnd.cyclonedx+json;charset=utf-8", "CycloneDX 1.5");
   };
   const exportSpdx = () => {
     const spdx = ENG.buildSpdx23(STATE.scan);
-    triggerSafeDownload(JSON.stringify(spdx, null, 2) + "\n", `${STATE.scan.product_name}.spdx.json`, "application/spdx+json;charset=utf-8", "SPDX 2.3");
+    triggerSafeDownload(JSON.stringify(spdx, null, 2) + "\n", `${safeDownloadName(STATE.scan.product_name)}.spdx.json`, "application/spdx+json;charset=utf-8", "SPDX 2.3");
   };
   const exportEnisaJson = () => {
     const pack = ENG.buildEnisa24hPack(STATE.scan, STATE.incidentForm);
-    triggerSafeDownload(JSON.stringify(pack, null, 2) + "\n", `${STATE.scan.product_name}_enisa_24h_vex.json`, "application/json;charset=utf-8", "ENISA 24h + OpenVEX");
+    triggerSafeDownload(JSON.stringify(pack, null, 2) + "\n", `${safeDownloadName(STATE.scan.product_name)}_enisa_24h_vex.json`, "application/json;charset=utf-8", "ENISA 24h + OpenVEX");
   };
   const exportEnisaMd = () => {
     const md = ENG.buildEnisaMarkdownReport(STATE.scan, STATE.incidentForm);
-    triggerSafeDownload(md, `${STATE.scan.product_name}_cra_audit_report.md`, "text/markdown;charset=utf-8", "EU CRA Audit Markdown");
+    triggerSafeDownload(md, `${safeDownloadName(STATE.scan.product_name)}_cra_audit_report.md`, "text/markdown;charset=utf-8", "EU CRA Audit Markdown");
   };
 
   document.getElementById("btn-dl-cdx")?.addEventListener("click", exportCdx);

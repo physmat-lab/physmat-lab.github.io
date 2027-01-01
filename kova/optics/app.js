@@ -192,7 +192,7 @@ const DICT_EN = {
   sec_body: "Every pixel render, spectral curve, and shader file export executes strictly inside browser memory with zero remote API calls.",
   sec_btn: "Run Local SHA-256 Self-Check",
   footer_local: "100% Local Memory · 0 Bytes Uploaded",
-  footer_r2: "Creator Partner (R2)",
+  footer_r2: "Creator Partner",
   preset_human_skin: "Human Skin SSS",
   preset_jade_hetian: "Jadeite SSS",
   preset_pearl_carpaint: "Pearl Thin-Film",
@@ -274,7 +274,7 @@ const DICT_ZH = {
   sec_body: "光球像素级渲染、光谱能量计算与五引擎着色器导出全部在浏览器本地内存完成，绝不外发任何材质资产。",
   sec_btn: "运行本机 SHA-256 完整性自检",
   footer_local: "100% 本机内存运算 · 0 字节上传",
-  footer_r2: "创作者伙伴 (R2)",
+  footer_r2: "创作者伙伴",
   preset_human_skin: "人体皮肤 SSS",
   preset_jade_hetian: "玉石翡翠 SSS",
   preset_pearl_carpaint: "车漆珍珠干涉",
@@ -930,12 +930,19 @@ function syncSlidersFromState() {
   });
 }
 
+let _optImportSeq = 0;
 async function handleMaterialFileImport(file) {
   if (!file) return;
+  const reqSeq = ++_optImportSeq;
   const eng = getEngine();
   const statusEl = document.getElementById("od-import-status");
+  if (!file.size) {
+    if (statusEl) statusEl.textContent = i18n.isZh() ? `空文件无法导入: ${file.name}` : `Empty 0-byte file: ${file.name}`;
+    return;
+  }
   try {
     const text = await file.text();
+    if (reqSeq !== _optImportSeq) return;
     const parsed = /\.mtlx$|\.xml$/i.test(file.name) || /<materialx\b/i.test(text)
       ? eng.parseMaterialX(text)
       : eng.parseMaterialJson(text);
@@ -948,7 +955,9 @@ async function handleMaterialFileImport(file) {
     refreshDarkroomOutputs();
     if (statusEl) statusEl.textContent = i18n.isZh() ? `已导入: ${file.name}` : `Imported: ${file.name}`;
   } catch {
-    if (statusEl) statusEl.textContent = i18n.isZh() ? `读取失败: ${file.name}` : `Failed to read: ${file.name}`;
+    if (reqSeq === _optImportSeq && statusEl) {
+      statusEl.textContent = i18n.isZh() ? `读取失败: ${file.name}` : `Failed to read: ${file.name}`;
+    }
   }
 }
 
@@ -1032,12 +1041,32 @@ function bindDarkroomInteractions() {
     stage.addEventListener("pointercancel", stopOrbit);
   }
 
-  // 5. Real-time physics sliders
+  // 5. Real-time physics sliders (strict finite + physical range bounds against NaN/0/-1/OOB)
+  const OPT_BOUNDS = {
+    "ctrl-ior": [1.0, 2.5],
+    "ctrl-roughness": [0.02, 1.0],
+    "ctrl-thin-film": [0, 1200],
+    "ctrl-abbe": [15, 95],
+    "ctrl-metallic": [0, 1],
+    "ctrl-transmission": [0, 0.96],
+    "ctrl-mfp-r": [0.05, 40.0],
+    "ctrl-mfp-g": [0.05, 40.0],
+    "ctrl-mfp-b": [0.05, 40.0],
+    "ctrl-alb-r": [0.01, 1.0],
+    "ctrl-alb-g": [0.01, 1.0],
+    "ctrl-alb-b": [0.01, 1.0],
+    "ctrl-k2": [0, 10],
+  };
   const bindSlider = (id, setter) => {
     const el = document.getElementById(id);
     if (!el) return;
     el.addEventListener("input", () => {
-      setter(Number(el.value));
+      const [lo, hi] = OPT_BOUNDS[id] || [0, 1];
+      const raw = el.value === "" ? NaN : Number(el.value);
+      if (Number.isFinite(raw)) {
+        setter(Math.max(lo, Math.min(hi, raw)));
+      }
+      darkroomState.material = eng.resolveMaterial(darkroomState.material);
       syncSlidersFromState();
       refreshDarkroomOutputs();
     });
@@ -1058,10 +1087,12 @@ function bindDarkroomInteractions() {
 
   // Auto-normalize albedo when over-unity violation occurs
   document.getElementById("btn-normalize-energy")?.addEventListener("click", () => {
+    darkroomState.material = eng.resolveMaterial(darkroomState.material);
     const m = darkroomState.material;
-    const f0 = Math.pow((m.ior - 1) / (m.ior + 1), 2);
+    const safeIor = Math.max(1.0, Math.min(2.5, Number.isFinite(m.ior) ? m.ior : 1.5));
+    const f0 = Math.pow((safeIor - 1) / (safeIor + 1), 2);
     const ceil = Math.max(0.05, 0.99 - f0);
-    m.albedo = m.albedo.map((c) => Math.min(c, Number(ceil.toFixed(3))));
+    m.albedo = m.albedo.map((c) => Math.min(Number.isFinite(c) ? c : 0.5, Number(ceil.toFixed(3))));
     syncSlidersFromState();
     refreshDarkroomOutputs();
   });
@@ -1143,7 +1174,8 @@ function bindDarkroomInteractions() {
   document.getElementById("btn-dl-sphere-png")?.addEventListener("click", downloadSphereProofPng);
   document.getElementById("btn-quick-png")?.addEventListener("click", downloadSphereProofPng);
   document.getElementById("btn-dl-params-json")?.addEventListener("click", () => {
-    const m = darkroomState.material;
+    const m = eng.resolveMaterial(darkroomState.material);
+    darkroomState.material = m;
     const payload = {
       schema: "KOVA_OPTICS_MATERIAL_V2",
       preset: m.preset,

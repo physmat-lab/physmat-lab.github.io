@@ -506,16 +506,21 @@ function baseCleanSlug() {
 
 /* ========================== FILE INGESTION HANDLER (CSV/TSV/JSON/BINARY XLSX) ========================== */
 
+let _ingestSeq = 0;
 async function ingestLocalFile(file) {
   if (!file) return;
+  const seq = ++_ingestSeq;
   state.parseError = "";
   state.lastDownloadMsg = "";
   const lower = String(file.name || "").toLowerCase();
   try {
+    if (file.size === 0) throw new Error(i18n.isZh() ? "文件为空 (0 B)" : "File is empty (0 bytes)");
     if (lower.endsWith(".xlsx")) {
       // Binary XLSX strictly via ArrayBuffer -> native ZIP + deflate-raw + XML (never file.text()!)
       const ab = await file.arrayBuffer();
+      if (seq !== _ingestSeq) return;
       const parsed = await ENG.parseXlsxArrayBuffer(ab, file.name);
+      if (seq !== _ingestSeq) return;
       if (!parsed.headers.length) throw new Error("Empty worksheet");
       state.datasetId = "custom_upload";
       state.fileName = file.name;
@@ -533,7 +538,9 @@ async function ingestLocalFile(file) {
     }
 
     const txt = await file.text();
-    if (state.route === "json-masker" && (lower.endsWith(".json") || txt.trim().startsWith("{") || txt.trim().startsWith("["))) {
+    if (seq !== _ingestSeq) return;
+    if (state.route === "json-masker") {
+      if (!txt.trim()) throw new Error("Empty JSON input");
       const obj = JSON.parse(txt);
       state.jsonSourceObj = obj;
       state.jsonFileName = file.name;
@@ -543,6 +550,7 @@ async function ingestLocalFile(file) {
     }
 
     if (state.route === "schema-normalize") {
+      if (!txt.trim()) throw new Error("Empty CSV/TSV input");
       state.schemaFileName = file.name;
       state.schemaRawCsv = txt;
       recomputeSchema();
@@ -570,6 +578,7 @@ async function ingestLocalFile(file) {
     recomputeGrid();
     renderApp();
   } catch (err) {
+    if (seq !== _ingestSeq) return;
     state.parseError = i18n.t("err_parse") + String(err && err.message ? err.message : err);
     renderApp();
   }
@@ -773,7 +782,9 @@ function renderGridWorkbench(includePricingStrip) {
     })
     .join("");
 
-  const bodyRowsHtml = visibleRowIndices
+  const MAX_PREVIEW_ROWS = 250;
+  const previewRowIndices = visibleRowIndices.slice(0, MAX_PREVIEW_ROWS);
+  const bodyRowsHtml = previewRowIndices
     .map((rIdx) => {
       const rawRow = state.rows[rIdx];
       const cellsHtml = visibleCols
@@ -996,8 +1007,11 @@ function renderGridWorkbench(includePricingStrip) {
 
 /* ========================== NESTED JSON TREE WORKBENCH ========================== */
 
-function renderJsonTreeNode(node, mode) {
+function renderJsonTreeNode(node, mode, depth = 0) {
   if (!node) return "";
+  if (depth >= 48) {
+    return `<div class="cr-tree-leaf"><span class="cr-tree-k">"${escHtml(node.key || "…")}":</span> <span style="color:var(--cr-ink-3);">[Nested depth &gt; 48 — scrubbed in export]</span></div>`;
+  }
   if (node.kind === "object") {
     return `<div class="cr-tree-node">
       ${node.children.map((ch) => {
@@ -1005,11 +1019,11 @@ function renderJsonTreeNode(node, mode) {
           return `<div class="cr-tree-leaf"><span class="cr-tree-k">"${escHtml(ch.key)}":</span> <span class="cr-pii-chip pii-CARD_LUHN">${escHtml(i18n.t("col_dropped_tag"))}</span></div>`;
         }
         if (ch.kind === "primitive") {
-          return renderJsonTreeNode(ch, mode);
+          return renderJsonTreeNode(ch, mode, depth + 1);
         }
         return `<details open>
           <summary><span class="cr-tree-k">"${escHtml(ch.key)}"</span> <span style="color:var(--cr-ink-3);">${ch.kind === "array" ? `[${ch.children.length}]` : "{…}"}</span></summary>
-          ${renderJsonTreeNode(ch, mode)}
+          ${renderJsonTreeNode(ch, mode, depth + 1)}
         </details>`;
       }).join("")}
     </div>`;
@@ -1019,7 +1033,7 @@ function renderJsonTreeNode(node, mode) {
       ${node.children.map((ch, i) => `
         <details open>
           <summary><span class="cr-tree-k">[${i}]</span></summary>
-          ${renderJsonTreeNode(ch, mode)}
+          ${renderJsonTreeNode(ch, mode, depth + 1)}
         </details>
       `).join("")}
     </div>`;
@@ -1611,9 +1625,15 @@ function wireEvents() {
   // Security verification & live validator lab
   document.getElementById("btn-sec-verify")?.addEventListener("click", async () => {
     const t0 = performance.now();
-    const sample = new TextEncoder().encode("kova_clean:zero_upload_local_proof");
-    const dig = await crypto.subtle.digest("SHA-256", sample);
-    const hex = Array.from(new Uint8Array(dig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    const payload = "kova_clean:zero_upload_local_proof";
+    let hex = "";
+    if (typeof crypto !== "undefined" && crypto.subtle && typeof crypto.subtle.digest === "function") {
+      const sample = new TextEncoder().encode(payload);
+      const dig = await crypto.subtle.digest("SHA-256", sample);
+      hex = Array.from(new Uint8Array(dig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    } else {
+      hex = ENG.sha256Hex(payload);
+    }
     state.secVerifyData = { sha256_probe: hex, elapsed_ms: Math.max(1, Math.round(performance.now() - t0)) };
     renderApp();
   });

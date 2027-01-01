@@ -660,8 +660,9 @@
         if (gr > maxGrDb) maxGrDb = gr;
       }
       for (let c = 0; c < numCh; c++) {
-        const v = channels[c][i] * g;
-        out[c][i] = Math.max(-safeCeil, Math.min(safeCeil, v));
+        const rawV = channels[c][i];
+        const v = (Number.isFinite(rawV) ? rawV : 0) * g;
+        out[c][i] = Number.isFinite(v) ? Math.max(-safeCeil, Math.min(safeCeil, v)) : 0;
       }
     }
 
@@ -758,9 +759,11 @@
    */
   function processMastering(channels, sampleRate, options) {
     const o = options || {};
-    const sr = Math.max(8000, Math.round(Number(sampleRate) || 48000));
-    const targetLufs = Number.isFinite(Number(o.target_lufs)) ? Number(o.target_lufs) : -16.0;
-    const ceilingDbtp = Number.isFinite(Number(o.ceiling_dbtp)) ? Number(o.ceiling_dbtp) : -1.0;
+    const sr = Math.max(8000, Math.min(384000, Math.round(Number(sampleRate) || 48000)));
+    const rawTarget = Number(o.target_lufs);
+    const targetLufs = Number.isFinite(rawTarget) ? Math.max(-40.0, Math.min(-5.0, rawTarget)) : -16.0;
+    const rawCeil = Number(o.ceiling_dbtp);
+    const ceilingDbtp = Number.isFinite(rawCeil) ? Math.max(-6.0, Math.min(-0.1, rawCeil)) : -1.0;
     const enableHpf80 = Boolean(o.hpf_80hz);
     const enableTrimSilence = Boolean(o.trim_silence);
 
@@ -989,35 +992,50 @@
 
     let offset = 12;
     let audioFormat = 1, numChannels = 1, sampleRate = 48000, bitsPerSample = 16;
+    let hasFmt = false;
     let dataStart = -1, dataSize = 0;
 
     while (offset + 8 <= bytes.length) {
       const id = tag(offset);
       const size = view.getUint32(offset + 4, true);
       if (id === "fmt ") {
+        if (size < 16 || offset + 24 > bytes.length) throw new Error("WAV_TRUNCATED_FMT");
         audioFormat = view.getUint16(offset + 8, true);
         numChannels = view.getUint16(offset + 10, true);
         sampleRate = view.getUint32(offset + 12, true);
         bitsPerSample = view.getUint16(offset + 22, true);
+        hasFmt = true;
       } else if (id === "data") {
         dataStart = offset + 8;
         dataSize = Math.min(size, bytes.length - dataStart);
         break;
       }
-      offset += 8 + size + (size % 2);
+      const step = 8 + size + (size % 2);
+      if (step <= 8 || offset + step <= offset) break;
+      offset += step;
     }
-    if (dataStart < 0 || numChannels < 1) throw new Error("WAV_MISSING_DATA_CHUNK");
+    if (!hasFmt || dataStart < 0 || numChannels < 1 || numChannels > 8) throw new Error("WAV_INVALID_CHUNKS");
+    if (sampleRate < 4000 || sampleRate > 384000) throw new Error("WAV_UNSUPPORTED_SAMPLE_RATE");
+    if (![8, 16, 24, 32].includes(bitsPerSample)) throw new Error("WAV_UNSUPPORTED_BIT_DEPTH");
 
-    const bytesPerSample = Math.max(1, bitsPerSample / 8);
-    const numFrames = Math.floor(dataSize / (numChannels * bytesPerSample));
-    const channels = Array.from({ length: numChannels }, () => new Float32Array(numFrames));
+    const bytesPerSample = bitsPerSample / 8;
+    const frameStride = numChannels * bytesPerSample;
+    const numFrames = Math.floor(dataSize / frameStride);
+    if (numFrames <= 0) throw new Error("WAV_EMPTY_DATA");
+    const outCh = Math.min(2, numChannels);
+    const channels = Array.from({ length: outCh }, () => new Float32Array(numFrames));
 
     let ptr = dataStart;
+    const maxEnd = bytes.length;
     for (let i = 0; i < numFrames; i++) {
       for (let c = 0; c < numChannels; c++) {
+        if (ptr + bytesPerSample > maxEnd) break;
         let val = 0;
         if (audioFormat === 3 && bitsPerSample === 32) {
-          val = view.getFloat32(ptr, true);
+          const rawF = view.getFloat32(ptr, true);
+          val = Number.isFinite(rawF) ? Math.max(-4, Math.min(4, rawF)) : 0;
+        } else if (audioFormat === 1 && bitsPerSample === 32) {
+          val = view.getInt32(ptr, true) / 2147483648;
         } else if (bitsPerSample === 16) {
           val = view.getInt16(ptr, true) / 32768;
         } else if (bitsPerSample === 24) {
@@ -1027,7 +1045,7 @@
         } else if (bitsPerSample === 8) {
           val = (bytes[ptr] - 128) / 128;
         }
-        channels[c][i] = val;
+        if (c < outCh) channels[c][i] = Number.isFinite(val) ? val : 0;
         ptr += bytesPerSample;
       }
     }

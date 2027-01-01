@@ -242,7 +242,7 @@ const DICT_EN = {
   sec_probe_time: "Execution Latency",
   sec_probe_net: "Outbound Upload Bytes",
   footer_claim: "100% Browser RAM · 0 Bytes Uploaded",
-  footer_r2: "Offline Bundle (R2)",
+  footer_r2: "Offline Bundle",
   split_before: "BEFORE (RAW)",
   split_after: "AFTER (HEALED)",
 };
@@ -329,7 +329,7 @@ const DICT_ZH = {
   sec_probe_time: "本地计算耗时",
   sec_probe_net: "对外上传字节数",
   footer_claim: "100% 浏览器内存运行 · 0 字节上传",
-  footer_r2: "离线包通道 (R2)",
+  footer_r2: "离线包通道",
   split_before: "修复前（缺陷）",
   split_after: "修复后（洁净）",
 };
@@ -1506,18 +1506,51 @@ function bindStudioEvents() {
   const dropEl = document.getElementById("kv-dropzone");
   const fileInput = document.getElementById("kv-file-input");
 
+  let kvLoadSeq = 0;
   const handleFile = async (file) => {
     if (!file) return;
-    const txt = await file.text();
-    initGeometryFromContent(txt, file.name, "custom");
-    studio.lastReceipt = null;
-    refreshStudioHudAndTelemetry();
-    fitCameraToCanvas(document.getElementById("kv-cad-canvas"));
-    renderCadCanvas();
+    const reqSeq = ++kvLoadSeq;
+    const E = getEngine();
+    const showErr = (msg) => {
+      studio.lastReceipt = { ok: false, filename: file.name || "invalid", msg };
+      const chip = document.getElementById("kv-status-chip");
+      if (chip) {
+        chip.className = "kv-status-chip fault";
+        chip.textContent = msg;
+      }
+      const rc = document.getElementById("kv-download-receipt");
+      if (rc) {
+        rc.textContent = msg;
+        rc.style.display = "block";
+      }
+    };
+    try {
+      if (!file.size) {
+        showErr(i18n.isZh() ? "错误：空文件（0 字节），无法解析几何路径（已保留当前图纸）" : "Error: Empty 0-byte file — no geometry found (kept current drawing)");
+        return;
+      }
+      const txt = await file.text();
+      if (reqSeq !== kvLoadSeq) return;
+      const probe = E.detectAndParseGeometry(txt);
+      if (!probe || !Array.isArray(probe.segments) || probe.segments.length === 0) {
+        showErr(i18n.isZh() ? "错误：文件损坏或未检测到有效 SVG/DXF 路径（已保留当前图纸）" : "Error: Invalid or empty SVG/DXF geometry (kept current drawing)");
+        return;
+      }
+      initGeometryFromContent(txt, file.name, "custom");
+      studio.lastReceipt = null;
+      refreshStudioHudAndTelemetry();
+      fitCameraToCanvas(document.getElementById("kv-cad-canvas"));
+      renderCadCanvas();
+    } catch (_) {
+      if (reqSeq === kvLoadSeq) {
+        showErr(i18n.isZh() ? "错误：文件读取或解析失败（已保留当前图纸）" : "Error: Failed to parse file (kept current drawing)");
+      }
+    }
   };
 
   fileInput?.addEventListener("change", (ev) => {
     const f = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
     if (f) handleFile(f);
   });
 
@@ -1572,14 +1605,21 @@ function bindStudioEvents() {
     });
   });
 
-  // Parameter sliders + numeric boxes
+  // Parameter sliders + numeric boxes (strict physical bounds clamping against NaN/0/9999999)
+  const PARAM_BOUNDS = {
+    joinTolMm: [0.01, 2.00],
+    simplifyEpsMm: [0.00, 1.00],
+    dedupTolMm: [0.01, 0.50],
+    fragmentTolMm: [0.05, 2.00],
+  };
   const wireRangePair = (rngId, numId, lblId, key, unitSuffix) => {
     const rng = document.getElementById(rngId);
     const num = document.getElementById(numId);
     const lbl = document.getElementById(lblId);
     const applyVal = (v) => {
-      const n = Number(v);
-      if (!Number.isFinite(n)) return;
+      const [lo, hi] = PARAM_BOUNDS[key] || [0, 2];
+      const raw = v === "" ? NaN : Number(v);
+      const n = Number.isFinite(raw) ? Math.max(lo, Math.min(hi, raw)) : studio.params[key];
       studio.params[key] = n;
       if (rng) rng.value = String(n);
       if (num) num.value = String(n);

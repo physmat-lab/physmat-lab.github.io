@@ -687,6 +687,8 @@ img { max-width: 100%; display: block; }
   font-weight: 800;
   font-size: 15px;
   color: var(--km-ink);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .km-dish-cat-tag {
   font-size: 11px;
@@ -1148,9 +1150,9 @@ img { max-width: 100%; display: block; }
   align-items: baseline;
   gap: 6px;
 }
-.km-guest-name { font-size: 13.5px; font-weight: 800; line-height: 1.25; }
+.km-guest-name { font-size: 13.5px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; word-break: break-word; }
 .km-guest-price { font-family: var(--km-mono); font-size: 13px; font-weight: 800; color: var(--km-terracotta); white-space: nowrap; }
-.km-guest-desc { margin: 2px 0 0; font-size: 11.5px; color: var(--km-ink-muted); line-height: 1.35; }
+.km-guest-desc { margin: 2px 0 0; font-size: 11.5px; color: var(--km-ink-muted); line-height: 1.35; overflow-wrap: anywhere; }
 .km-guest-controls {
   display: flex;
   align-items: center;
@@ -1236,7 +1238,7 @@ img { max-width: 100%; display: block; }
   text-align: center;
 }
 .km-wa-cta:hover { background: #218050; }
-.km-wa-cta.is-empty { background: #4b443d; opacity: 0.85; }
+.km-wa-cta.is-empty { background: #4b443d; opacity: 0.85; pointer-events: none; }
 .km-wa-preview-box {
   padding: 8px 10px;
   border-radius: 8px;

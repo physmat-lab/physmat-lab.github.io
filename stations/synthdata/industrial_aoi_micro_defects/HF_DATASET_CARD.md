@@ -27,7 +27,11 @@ configs:
         path: dataset/scenes.ndjson
 ---
 
-# PhysData Industrial AOI Rare Micro-Defects
+# Vero Defect — Industrial AOI Rare Micro-Defects
+
+![Vero Defect Industrial AOI Rare Micro-Defects Optical Preview](https://physmatlab.com/assets/hero/hero_exactsynth_wafer.jpg)
+
+> **10s Demo Loop Slot**: [Watch Wafer & Optical Inspection Loop](https://physmatlab.com/assets/cinema_clips/exactsynth_wafer.mp4) · [Open Interactive 24-Defect Microscope](https://physmatlab.com/stations/synthdata/industrial_aoi_micro_defects/)
 
 **1-in-a-million rare factory micro-defect optical imagery with 100% pixel-exact binary masks (COCO RLE + boundary polygons) and calibrated micron metrology.**
 
@@ -118,6 +122,6 @@ Open `index.html` directly in any modern browser to launch the interactive AOI m
 ## 5. Licensing & B2B Factory-Line Commissioning
 
 - **Open 24-Defect Benchmark**: `CC-BY-NC-4.0` (free for research and evaluation).
-- **Single-Line Rare Defect Pack (`$3,500`)**: 2,000 1K/2K optical images calibrated to your AOI lens pitch and LED ring angles, delivered in 48 hours with YOLO-Seg / Mask2Former / COCO-RLE annotations and commercial rights.
-- **Enterprise Air-Gapped AOI Factory (`$18,000`)**: Perpetual on-prem deployment (zero factory data leaves cleanroom), 4K multi-lighting synthesis, golden-sample background blending, and IATF 16949 metrology audit receipts.
-- Commercial inquiries: [https://physmatlab.com/enterprise.html](https://physmatlab.com/enterprise.html)
+- **Single-Line Rare Defect Pack (`$8,900`)**: 2,000 1K/2K optical images calibrated to your AOI lens pitch and LED ring angles, delivered in 48 hours with YOLO-Seg / Mask2Former / COCO-RLE annotations and commercial rights.
+- **Enterprise Air-Gapped AOI Factory (`$29,000`)**: Perpetual on-prem deployment (zero factory data leaves cleanroom), 4K multi-lighting synthesis, golden-sample background blending, and IATF 16949 metrology audit receipts.
+- Commercial inquiries: [https://physmatlab.com/stations/synthdata/industrial_aoi_micro_defects/](https://physmatlab.com/stations/synthdata/industrial_aoi_micro_defects/) · [https://physmatlab.com/enterprise.html](https://physmatlab.com/enterprise.html)

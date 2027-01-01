@@ -21,12 +21,16 @@ tags:
 - physics-conservation
 ---
 
-# TactileVLA-Physics-50K
+# Vero Touch — TactileVLA-Physics-50K
+
+![Vero Touch TactileVLA-Physics 4-Modality Embodied Benchmark Preview](https://physmatlab.com/assets/hero/hero_physical_ai_4mod.jpg)
+
+> **10s Demo Loop Slot**: [Watch Multi-Modality Physical AI Benchmark Loop](https://physmatlab.com/assets/video/physmat_flagship_launch_16x9.mp4) · [Open Interactive 24-Scene Inspector](https://physmatlab.com/stations/synthdata/robotics_tactile_vla/)
 
 **Physics-Conservation-Verified Synthetic Tactile Arrays, 6-Axis Wrist Wrenches & XPBD Deformable Object Manipulation Data for Humanoid & Dexterous VLA Models.**
 
-> **Free 50K Open Benchmark Magnet (HuggingFace / ModelScope / GitHub)** + **B2B Enterprise Custom Synthetic Data Factory (`$3,900` / `$14,900` / `$48,000`)**  
-> Enterprise Custom Order / Deposit Portal: https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt
+> **Free 50K Open Benchmark Magnet (HuggingFace / ModelScope / GitHub)** + **B2B Enterprise Custom Synthetic Data Factory (`$11,900` / `$28,000` / `$48,000`)**  
+> Enterprise Custom Order & Evaluation Portal: https://physmatlab.com/stations/synthdata/robotics_tactile_vla/#pricing
 
 ---
 
@@ -101,11 +105,11 @@ node verifier.mjs --in ./sample_24_scenes.ndjson --out ./verification_receipt.js
 
 The open-access **50K Benchmark Release** (CC-BY-NC-4.0) is designed for academic validation and pre-procurement auditing on HuggingFace, ModelScope, and GitHub. Teams deploying commercial humanoid robots, dexterous hands, or industrial VLA policies can license full-scale custom factories:
 
-| Tier | Price (USD) | Volume & Scope | Delivery Formats & SLA | Checkout |
+| Tier | Price (USD) | Volume & Scope | Delivery Formats & SLA | Inquiry & Order |
 | :--- | :---: | :--- | :--- | :---: |
-| **Starter Validation Pack** | **`$3,900`** | `10,000` verified trajectories · custom `16×16` or `32×32` tactile pad · 8 custom tasks | NDJSON / Parquet + SHA-256 Conservation Receipt (5 business days) | [Order via Creem](https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt) |
-| **Production VLA Fleet** | **`$14,900`** | `100,000` trajectories · 24+ cloth/cable/elastomer scenes · incipient-slip negative perturbations | RLDS / LeRobot Parquet / HDF5 / NDJSON + Zero-Violation SLA (10 business days) | [Order via Creem](https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt) |
-| **Enterprise Custom Factory** | **`$48,000`** | `500,000+` custom trajectories · proprietary hand URDF & sensor calibration · unlimited offline generator buyout | On-premise sterile generator + automated verifier CI + dedicated physics support | [Order via Creem](https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt) |
+| **Starter Validation Pack** | **`$11,900`** | `10,000` verified trajectories · custom `16×16` or `32×32` tactile pad · 8 custom tasks | NDJSON / Parquet + SHA-256 Conservation Receipt (5 business days) | [Configure & Order](https://physmatlab.com/stations/synthdata/robotics_tactile_vla/#pricing) |
+| **Production VLA Fleet** | **`$28,000`** | `100,000` trajectories · 24+ cloth/cable/elastomer scenes · incipient-slip negative perturbations | RLDS / LeRobot Parquet / HDF5 / NDJSON + Zero-Violation SLA (10 business days) | [Configure & Order](https://physmatlab.com/stations/synthdata/robotics_tactile_vla/#pricing) |
+| **Enterprise Custom Factory** | **`$48,000`** | `500,000+` custom trajectories · proprietary hand URDF & sensor calibration · unlimited offline generator buyout | On-premise sterile generator + automated verifier CI + dedicated physics support | [Configure & Order](https://physmatlab.com/stations/synthdata/robotics_tactile_vla/#pricing) |
 
 ---
 

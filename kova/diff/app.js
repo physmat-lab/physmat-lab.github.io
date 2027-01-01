@@ -979,16 +979,21 @@ async function handleFileLoad(slot, file) {
   }
 }
 
+let _recomputeSeq = 0;
 async function recomputeAndRender() {
+  const seq = ++_recomputeSeq;
   if (INITIAL_ROUTE !== "pricing" && INITIAL_ROUTE !== "security") {
-    STATE.result = await ENGINE.compareDocuments(STATE.docA, STATE.docB, {
+    const res = await ENGINE.compareDocuments(STATE.docA, STATE.docB, {
       titleA: STATE.titleA,
       titleB: STATE.titleB,
       ignoreWhitespace: STATE.ignoreWhitespace,
       ignoreCase: STATE.ignoreCase,
       ignorePunctuation: STATE.ignorePunctuation,
     });
+    if (seq !== _recomputeSeq) return;
+    STATE.result = res;
   }
+  if (seq !== _recomputeSeq) return;
   renderApp();
 }
 

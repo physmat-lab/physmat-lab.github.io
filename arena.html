@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>White-Box Arena &amp; 17-Tool MCP Sandbox · PhysMat Lab</title>
   <meta name="description" content="8 verified physics and engineering primitives, live edge latency probe, 17-tool symmetric MCP sandbox &amp; PML license verifier."/>
-  <meta name="theme-color" content="#08090A"/>
+  <meta name="theme-color" content="#000000"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <link rel="preload" href="assets/wasm/wish_physics3d.wasm" as="fetch" crossorigin="anonymous"/>
   <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
@@ -17,12 +19,6 @@
   <script defer src="assets/wish_commerce_os.js"></script>
   <script defer src="assets/wish_shell.js"></script>
   <script defer src="assets/wish_os_runtime.js"></script>
-  <link rel="icon" href="favicon.ico" sizes="48x48"/>
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
-  <link rel="manifest" href="site.webmanifest"/>
-  <meta property="og:image" content="https://physmatlab.com/assets/og/og_agent.png"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_agent.png"/>
   <link rel="canonical" href="https://physmatlab.com/arena.html"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
@@ -32,6 +28,10 @@
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="White-Box Arena &amp; 17-Tool MCP Sandbox · PhysMat Lab"/>
+  <meta name="twitter:description" content="8 verified physics and engineering primitives, live edge latency probe, 17-tool symmetric MCP sandbox &amp; PML license verifier."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"White-Box Arena & 17-Tool MCP Sandbox · PhysMat Lab","description":"8 verified physics and engineering primitives, live edge latency probe, 17-tool symmetric MCP sandbox & PML license verifier.","url":"https://physmatlab.com/arena.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
@@ -50,22 +50,22 @@
   <div style="margin-bottom:36px;padding:18px 20px;border:1px solid var(--hairline);background:var(--surface)">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <span class="mono" style="font-size:12px;color:var(--muted)">LIVE EDGE HEALTH PROBE · GET /health · api.physmatlab.com</span>
+        <span class="mono" style="font-size:.72rem;color:var(--muted)">LIVE EDGE HEALTH PROBE · GET /health · api.physmatlab.com</span>
         <span id="ar-hb-badge" class="pill pill-muted"><span class="live-dot is-probing"></span> Probing…</span>
       </div>
       <button type="button" id="ar-hb-retry" class="btn btn-ghost btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-refresh-cw"/></svg><span class="t-zh">重测延迟</span><span class="t-en">Re-probe</span></button>
     </div>
     <div id="ar-hb" class="hb-rail"></div>
-    <div id="ar-hb-meta" class="mono" style="font-size:12px;color:var(--muted);margin-top:8px">正在向 https://api.physmatlab.com/health 发起实时探测…</div>
+    <div id="ar-hb-meta" class="mono" style="font-size:.72rem;color:var(--muted);margin-top:8px">正在向 https://api.physmatlab.com/health 发起实时探测…</div>
   </div>
   <div class="hairline-grid-2">
     <div id="sec-mcp" class="hcell">
-      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-terminal"/></svg><span>17-TOOL MCP SANDBOX</span></span><span class="mono" style="font-size:12px;color:var(--muted)">POST /mcp</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-terminal"/></svg><span>17-TOOL MCP SANDBOX</span></span><span class="mono" style="font-size:.72rem;color:var(--muted)">POST /mcp</span></div>
       <div style="display:flex;gap:8px"><select id="ar-mcp-sel" class="field mono" style="flex:1"></select><button type="button" id="ar-mcp-run" class="btn btn-primary btn-sm"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-play"/></svg><span class="t-zh">执行</span><span class="t-en">Run</span></button></div>
       <pre id="ar-mcp-out" class="os-code" style="min-height:160px;white-space:pre-wrap">Select any symmetric MCP tool and click Run to invoke POST /mcp live.</pre>
     </div>
     <div id="sec-verify" class="hcell">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span>CRYPTO LICENSE VERIFIER</span></span><a class="mono" style="font-size:12px;color:var(--gold-hi)" href="verify.html"><span class="t-zh">独立防伪页 →</span><span class="t-en">Full Verifier →</span></a></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="kicker"><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg><span>CRYPTO LICENSE VERIFIER</span></span><a class="mono" style="font-size:.72rem;color:var(--gold-hi)" href="verify.html"><span class="t-zh">独立防伪页 →</span><span class="t-en">Full Verifier →</span></a></div>
       <div style="display:flex;gap:8px"><input id="ar-ver-inp" class="field mono" style="flex:1" placeholder="Enter PML-CRD-… / PML-LIC-…" data-ph-en="Enter PML-CRD-… / PML-LIC-…" data-ph-zh="输入 PML-CRD-… / PML-LIC-…"/><button type="button" id="ar-ver-btn" class="btn btn-secondary btn-sm"><span class="t-zh">验真</span><span class="t-en">Verify</span></button></div>
       <pre id="ar-ver-out" class="os-code" style="min-height:160px;white-space:pre-wrap">{ "endpoint": "GET https://api.physmatlab.com/v1/verify?code=PML-...", "status": "READY" }</pre>
     </div>

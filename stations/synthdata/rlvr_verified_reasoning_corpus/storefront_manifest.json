@@ -1,7 +1,8 @@
 {
   "schema_version": "physdata.storefront_manifest.v1",
   "product_id": "physdata_rlvr_verified_reasoning_corpus",
-  "brand": "PhysMat Lab / PhysData",
+  "brand": "Vero Proof by PhysMat Lab",
+  "family": "vero",
   "category": "LLM Post-Training RLVR Formal Reasoning & Verifiable Rewards Data",
   "guarantees": {
     "verified_pct": 100.0,
@@ -52,8 +53,8 @@
       "sku_id": "rlvr_lab_pro_10k",
       "tier": "lab_pro",
       "license": "Commercial Post-Training License",
-      "price_usd": 5900,
-      "price_cny": 42800,
+      "price_usd": 14900,
+      "price_cny": 107000,
       "billing": "one_time",
       "deliverable_en": "10,000 private-seed uncontaminated RLVR tasks + curriculum L1-L5 + fast Reward Verifier CLI/HTTP sandbox",
       "deliverable_zh": "10,000 题私有种子防污染 RLVR 语料 + L1–L5 难度课程表 + 高并发 Reward Verifier 沙箱"
@@ -62,8 +63,8 @@
       "sku_id": "rlvr_enterprise_50k_exclusive",
       "tier": "enterprise_exclusive",
       "license": "Exclusive Non-Resale Foundation Model License",
-      "price_usd": 24000,
-      "price_cny": 168000,
+      "price_usd": 49000,
+      "price_cny": 352800,
       "billing": "custom_milestone",
       "deliverable_en": "50,000-500,000 exclusive zero-leakage RLVR tasks + custom formal domains + air-gapped verifier cluster",
       "deliverable_zh": "50,000–500,000 题全量独占防污染语料 + 定制形式化域 + 断网高并发校验集群"
@@ -71,6 +72,22 @@
   ],
   "contact": {
     "email": "hello@physmatlab.com",
-    "website": "https://physmatlab.com"
+    "website": "https://physmatlab.com/stations/synthdata/rlvr_verified_reasoning_corpus/"
+  },
+  "media": {
+    "og_card_url": "https://physmatlab.com/assets/og/og_benchmarks.png",
+    "preview_loop_url": "https://physmatlab.com/assets/media/physmat_15s_compare.mp4",
+    "demo_video": "https://physmatlab.com/assets/media/physmat_15s_compare.mp4",
+    "screenshots": [
+      "https://physmatlab.com/assets/og/og_benchmarks.png",
+      "https://physmatlab.com/stations/assets/station2_synthdata_hero.jpg",
+      "https://physmatlab.com/assets/og/og_veriseal.png"
+    ],
+    "preview_loop_slot_10s": {
+      "archetype": "MA4_ENGINEER_BENCHMARK_DOSSIER",
+      "duration_sec": 10,
+      "live_workbench_url": "https://physmatlab.com/stations/synthdata/rlvr_verified_reasoning_corpus/",
+      "asset_url": "https://physmatlab.com/assets/media/physmat_15s_compare.mp4"
+    }
   }
 }

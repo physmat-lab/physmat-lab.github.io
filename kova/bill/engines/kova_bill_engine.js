@@ -229,10 +229,25 @@
     },
   };
 
+  const MAX_SAFE_QTY = 1000000;
+  const MAX_SAFE_UNIT_AMOUNT = 999999999.99;
+
+  function clampSafeAmount(val, maxAbs) {
+    const n = Number(val);
+    if (!Number.isFinite(n) || n <= 0) return 0;
+    return Math.min(maxAbs, n);
+  }
+
+  function isSafeRasterDataUrl(raw) {
+    const s = String(raw || "").trim();
+    return /^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=\s]+$/i.test(s);
+  }
+
   function toCents(val) {
     const n = Number(val);
     if (!Number.isFinite(n)) return 0;
-    return Math.round(n * 100);
+    const clamped = Math.max(-MAX_SAFE_UNIT_AMOUNT, Math.min(MAX_SAFE_UNIT_AMOUNT, n));
+    return Math.round(clamped * 100);
   }
 
   function getCurrencyMeta(code) {
@@ -334,11 +349,10 @@
     let serviceCents = 0;
 
     const lines = rawItems.map(function (it, idx) {
-      const qtyNum = Number(it.qty);
-      const safeQty = Number.isFinite(qtyNum) && qtyNum >= 0 ? qtyNum : 0;
+      const safeQty = clampSafeAmount(it.qty, MAX_SAFE_QTY);
       const qtyMilli = Math.round(safeQty * 1000);
-      const unitCents = Math.max(0, toCents(it.unit_price));
-      const lineCents = Math.round((qtyMilli * unitCents) / 1000);
+      const unitCents = Math.max(0, toCents(clampSafeAmount(it.unit_price, MAX_SAFE_UNIT_AMOUNT)));
+      const lineCents = Math.min(90000000000000, Math.round((qtyMilli * unitCents) / 1000));
       const rawKind = String(it.kind || "labor").toLowerCase();
       const kind = rawKind === "material" ? "material" : rawKind === "service" ? "service" : "labor";
       if (kind === "labor") laborCents += lineCents;
@@ -976,7 +990,11 @@
     if (!parsed || typeof parsed !== "object") throw new Error("Invalid backup file");
     const doc = parsed.document && typeof parsed.document === "object" ? parsed.document : parsed;
     if (!Array.isArray(doc.items)) throw new Error("Backup file is missing line items");
-    return Object.assign({}, TRADE_PRESETS.electrician, doc);
+    const merged = Object.assign({}, TRADE_PRESETS.electrician, doc);
+    merged.logo_data_url = isSafeRasterDataUrl(merged.logo_data_url) ? merged.logo_data_url : "";
+    merged.logo_jpeg_data_url = isSafeRasterDataUrl(merged.logo_jpeg_data_url) ? merged.logo_jpeg_data_url : "";
+    merged.signature_data_url = isSafeRasterDataUrl(merged.signature_data_url) ? merged.signature_data_url : "";
+    return merged;
   }
 
   function parseJsonInput(payloadText, fallback) {
@@ -1039,14 +1057,17 @@
       currency: "USD",
     });
     const cur = inp.currency || "USD";
-    const matC = Math.max(0, toCents(inp.material_cost_usd));
-    const labC = Math.max(0, Math.round((Number(inp.labor_hours) || 0) * toCents(inp.burdened_labor_cost_hr)));
-    const ovhC = Math.max(0, toCents(inp.overhead_trip_usd));
-    const totalCostC = matC + labC + ovhC;
+    const matC = Math.max(0, toCents(clampSafeAmount(inp.material_cost_usd, MAX_SAFE_UNIT_AMOUNT)));
+    const safeHours = clampSafeAmount(inp.labor_hours, 100000);
+    const labRateC = Math.max(0, toCents(clampSafeAmount(inp.burdened_labor_cost_hr, MAX_SAFE_UNIT_AMOUNT)));
+    const labC = Math.min(90000000000000, Math.round(safeHours * labRateC));
+    const ovhC = Math.max(0, toCents(clampSafeAmount(inp.overhead_trip_usd, MAX_SAFE_UNIT_AMOUNT)));
+    const totalCostC = Math.min(90000000000000, matC + labC + ovhC);
     const margin = Math.max(1, Math.min(85, Number(inp.target_gross_margin_pct) || 35)) / 100;
     const preTaxQuoteC = Math.round(totalCostC / (1 - margin));
     const profitC = preTaxQuoteC - totalCostC;
-    const taxC = Math.round((preTaxQuoteC * Math.max(0, Number(inp.tax_rate_pct) || 0)) / 100);
+    const taxRateSafe = Math.max(0, Math.min(50, Number(inp.tax_rate_pct) || 0));
+    const taxC = Math.round((preTaxQuoteC * taxRateSafe) / 100);
     const customerTotalC = preTaxQuoteC + taxC;
     const denom = Math.max(1, customerTotalC);
     return {

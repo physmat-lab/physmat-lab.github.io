@@ -1,8 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "sku_id": "kova_lens_0kb_cinema_halation_dctl",
-  "product_name": "Kova Lens — 0 KB Analytic Cinema Halation, cos4 Vignette & Lateral CA",
-  "product_name_zh": "Kova Lens — 0 KB 解析电影红橙光晕、cos⁴ 渐晕与径向色差（含达芬奇 DCTL）",
+  "sku_id": "faro_lens_0kb_cinema_halation_dctl",
+  "family": "faro",
+  "product_name": "Faro Lens — 0 KB Analytic Cinema Halation, cos4 Vignette & Lateral CA",
+  "product_name_zh": "Faro Lens — 0 KB 解析电影红橙光晕、cos⁴ 渐晕与径向色差（含达芬奇 DCTL）",
   "category": "Cinema Post-Processing / DaVinci Resolve DCTL & Real-Time Shaders",
   "lut_footprint_bytes": 0,
   "engines": [
@@ -31,37 +32,53 @@
   ],
   "platforms": {
     "fab": {
-      "listing_title": "Kova Lens — 0 KB LUT Resolution-Invariant Cinema Halation, cos4 Vignette & DCTL Pack",
-      "personal_price_usd": 59,
-      "professional_price_usd": 179,
+      "listing_title": "Faro Lens — 0 KB LUT Resolution-Invariant Cinema Halation, cos4 Vignette & DCTL Pack",
+      "personal_price_usd": 149,
+      "professional_price_usd": 399,
       "license": "Standard / Professional Fab License",
       "revenue_share_pct": 88,
       "tags": ["halation", "cinema", "lens", "vignette", "dctl", "davinci", "post-process", "zero-lut"]
     },
     "superhive": {
-      "listing_title": "Kova Lens: Analytic Cinema Halation, cos4 Vignette & Lateral CA (OSL + DCTL + 4 Engines)",
-      "indie_price_usd": 59,
-      "studio_price_usd": 179,
+      "listing_title": "Faro Lens: Analytic Cinema Halation, cos4 Vignette & Lateral CA (OSL + DCTL + 4 Engines)",
+      "indie_price_usd": 149,
+      "studio_price_usd": 399,
       "license": "Commercial Royalty-Free (Blender OSL + DaVinci DCTL + Real-Time Source)",
       "tags": ["blender", "osl", "davinci", "dctl", "halation", "film", "lens"]
     },
     "booth": {
-      "listing_title": "Kova Lens 0KB 解析シネマハレーション・cos4ビネット・色収差 (DaVinci DCTL / UE5 / Unity / Blender)",
-      "personal_price_jpy": 8800,
-      "studio_price_jpy": 26800,
+      "listing_title": "Faro Lens 0KB 解析シネマハレーション・cos4ビネット・色収差 (DaVinci DCTL / UE5 / Unity / Blender)",
+      "personal_price_jpy": 22400,
+      "studio_price_jpy": 59800,
       "tags": ["DCTL", "DaVinci", "Halation", "Shader", "Unity", "Blender"]
     },
     "gumroad": {
-      "listing_title": "Kova Lens — 0 KB Analytic Cinema Halation, cos4 Vignette & Lateral CA (+ Native DaVinci DCTL)",
-      "indie_price_usd": 59,
-      "studio_price_usd": 179,
-      "creem_direct_checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+      "listing_title": "Faro Lens — 0 KB Analytic Cinema Halation, cos4 Vignette & Lateral CA (+ Native DaVinci DCTL)",
+      "indie_price_usd": 149,
+      "studio_price_usd": 399,
+      "checkout_url": "https://physmatlab.com/stations/shaders/cinema_lens_halation_vignette/#pricing"
     },
     "afdian": {
-      "listing_title": "Kova Lens 0 KB 解析电影光晕 + 物理渐晕全引擎套件（含达芬奇原生 .dctl 源码）",
-      "indie_price_cny": 399,
-      "studio_price_cny": 1299,
+      "listing_title": "Faro Lens 0 KB 解析电影光晕 + 物理渐晕全引擎套件（含达芬奇原生 .dctl 源码）",
+      "indie_price_cny": 1088,
+      "studio_price_cny": 2888,
       "storefront_url": "https://ifdian.net/a/physmatlab"
+    }
+  },
+  "media": {
+    "og_card_url": "https://physmatlab.com/kova/color/og_kova_color.png",
+    "preview_loop_url": "https://physmatlab.com/assets/video/optics_magic_split_16x9.mp4",
+    "demo_video": "https://physmatlab.com/assets/video/optics_magic_split_16x9.mp4",
+    "screenshots": [
+      "https://physmatlab.com/stations/assets/station1_shaders_hero.jpg",
+      "https://physmatlab.com/assets/dctl_plates/plate_neon_pavilion.jpg",
+      "https://physmatlab.com/assets/dctl_plates/plate_night_asphalt.jpg"
+    ],
+    "preview_loop_slot_10s": {
+      "archetype": "MA2_REALTIME_3D_SPLIT",
+      "duration_sec": 10,
+      "live_workbench_url": "https://physmatlab.com/stations/shaders/cinema_lens_halation_vignette/",
+      "asset_url": "https://physmatlab.com/assets/video/optics_magic_split_16x9.mp4"
     }
   }
 }

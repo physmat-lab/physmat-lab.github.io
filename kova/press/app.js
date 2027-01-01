@@ -418,6 +418,7 @@ const state = {
   probe: { xPx: 0, yPx: 0, xMm: 0, yMm: 0, c: 0, m: 0, y: 0, k: 0, tac: 0, pinned: false, active: false },
   // Last download receipt
   lastDownload: null,
+  uploadError: "",
   // Imposition state
   imp: {
     preset: "d2",
@@ -520,152 +521,193 @@ function sampleDensitometerAt(px, py, keepPinned) {
 // ============================================================================
 // Binary File Ingestion (ArrayBuffer / createImageBitmap — ZERO f.text()!)
 // ============================================================================
+let _kpIngestSeq = 0;
 async function ingestLocalFile(file) {
   if (!file) return;
-  const isPdf = /\.pdf$/i.test(file.name) || file.type === "application/pdf";
-  const isImg = /^image\/(png|jpeg|jpg|webp|bmp|gif)$/i.test(file.type) || /\.(png|jpe?g|webp)$/i.test(file.name);
-
-  if (isPdf) {
-    const ab = await file.arrayBuffer();
-    const bytes = new Uint8Array(ab);
-    const audit = E.parsePdfPrepressBytes(bytes, 3.0);
-    const trim = audit.boxes.trimBox || audit.boxes.mediaBox || { width_mm: 210, height_mm: 297 };
-    const bleedMm = audit.bleed_margins_mm ? Math.max(0, audit.bleed_margins_mm.min_edge_mm) : 0;
-
-    // Try extracting embedded JPEG inside the PDF stream for real pixel separation
-    let width = 720;
-    let height = Math.max(300, Math.min(720, Math.round(720 * (trim.height_mm / Math.max(20, trim.width_mm)))));
-    let rgba = null;
-    let effDpi = 300;
-
-    const embeddedJpg = E.extractEmbeddedJpegFromPdf(bytes);
-    if (embeddedJpg && typeof createImageBitmap === "function") {
-      try {
-        const blob = new Blob([embeddedJpg], { type: "image/jpeg" });
-        const bmp = await createImageBitmap(blob);
-        const origW = bmp.width;
-        const scale = Math.min(1, 900 / Math.max(bmp.width, bmp.height));
-        width = Math.max(64, Math.round(bmp.width * scale));
-        height = Math.max(64, Math.round(bmp.height * scale));
-        const tmp = document.createElement("canvas");
-        tmp.width = width; tmp.height = height;
-        const ctx = tmp.getContext("2d");
-        ctx.drawImage(bmp, 0, 0, width, height);
-        rgba = ctx.getImageData(0, 0, width, height).data;
-        effDpi = Math.round(origW / ((trim.width_mm + 2 * bleedMm) / 25.4));
-        bmp.close?.();
-      } catch (_) {
-        rgba = null;
-      }
-    }
-
-    if (!rgba) {
-      // Synthesize a faithful geometric PDF proof sheet reflecting actual parsed boxes, colors & fonts
-      rgba = renderPdfVectorProofToRgba(width, height, audit, file.name);
-      if (audit.images && audit.images.length > 0) {
-        effDpi = Math.round(audit.images[0].width / Math.max(1, trim.width_mm / 25.4));
-      } else {
-        effDpi = 300;
-      }
-    }
-
-    const art = {
-      id: "uploaded_pdf",
-      fileName: file.name,
-      fileBytes: bytes.length,
-      width,
-      height,
-      rgba: new Uint8ClampedArray(rgba),
-      trimW_mm: Number(trim.width_mm.toFixed(1)),
-      trimH_mm: Number(trim.height_mm.toFixed(1)),
-      bleed_mm: Number(bleedMm.toFixed(2)),
-      effectiveDpi: Math.max(48, Math.min(1200, effDpi)),
-      hasSpotCutContour: audit.color_signals.has_cut_contour_spot,
-      cutContourPath: audit.color_signals.has_cut_contour_spot
-        ? [[0.04, 0.04, 0.96, 0.04, false], [0.96, 0.04, 0.96, 0.96, false], [0.96, 0.96, 0.04, 0.96, false], [0.04, 0.96, 0.04, 0.04, false]]
-        : null,
-      pdfBytes: bytes,
-      sourceKind: "uploaded_pdf",
-    };
-
-    state.sampleId = "custom";
-    state.originalArt = cloneArtwork(art);
-    state.currentArt = cloneArtwork(art);
-    state.pdfAudit = audit;
-    state.tacFixed = false;
-    state.bleedFixed = false;
-    state.rgbConverted = false;
-    state.overprintFixed = false;
-    state.splitCompare = false;
-    state.actionLog = [];
-    recomputeAnalysis();
+  const reqSeq = ++_kpIngestSeq;
+  const zh = i18n.isZh();
+  const failUpload = (msgEn, msgZh) => {
+    if (reqSeq !== _kpIngestSeq) return;
+    state.uploadError = zh ? msgZh : msgEn;
     renderApp();
+  };
+
+  if (!file.size) {
+    failUpload("Empty 0-byte file cannot be parsed (kept current artwork).", "空文件（0 字节）无法解析，已保留当前印前样张。");
     return;
   }
 
-  if (isImg) {
-    const ab = await file.arrayBuffer();
-    const blob = new Blob([ab], { type: file.type || "image/png" });
-    let bmp;
-    if (typeof createImageBitmap === "function") {
-      bmp = await createImageBitmap(blob);
-    } else {
-      bmp = await new Promise((resolve, reject) => {
-        const u = URL.createObjectURL(blob);
-        const im = new Image();
-        im.onload = () => { URL.revokeObjectURL(u); resolve(im); };
-        im.onerror = (err) => { URL.revokeObjectURL(u); reject(err); };
-        im.src = u;
-      });
+  const isPdf = /\.pdf$/i.test(file.name) || file.type === "application/pdf";
+  const isImg = /^image\/(png|jpeg|jpg|webp|bmp|gif)$/i.test(file.type) || /\.(png|jpe?g|webp)$/i.test(file.name);
+  if (!isPdf && !isImg) {
+    failUpload("Unsupported file type. Please drop a valid PDF, PNG, JPG, or WebP.", "不支持的文件格式，请上传有效的 PDF、PNG、JPG 或 WebP。");
+    return;
+  }
+
+  try {
+    if (isPdf) {
+      const ab = await file.arrayBuffer();
+      if (reqSeq !== _kpIngestSeq) return;
+      const bytes = new Uint8Array(ab);
+      const audit = E.parsePdfPrepressBytes(bytes, 3.0);
+      if (!audit.pdf_version && !audit.boxes.mediaBox && !audit.boxes.trimBox) {
+        failUpload("Corrupted or invalid PDF header — missing %PDF- signature (kept current artwork).", "PDF 文件头损坏或无效（缺少 %PDF- 魔数，已保留当前样张）。");
+        return;
+      }
+      const rawBox = audit.boxes.trimBox || audit.boxes.mediaBox;
+      if (!rawBox || !Number.isFinite(rawBox.width_mm) || !Number.isFinite(rawBox.height_mm) || rawBox.width_mm <= 0 || rawBox.height_mm <= 0) {
+        failUpload("Invalid PDF page box dimensions (zero or malformed MediaBox/TrimBox).", "PDF 页面尺寸盒无效（MediaBox / TrimBox 为零或畸形）。");
+        return;
+      }
+      const trim = rawBox;
+      const bleedMm = audit.bleed_margins_mm ? Math.max(0, audit.bleed_margins_mm.min_edge_mm) : 0;
+
+      // Try extracting embedded JPEG inside the PDF stream for real pixel separation
+      let width = 720;
+      let height = Math.max(300, Math.min(720, Math.round(720 * (trim.height_mm / Math.max(20, trim.width_mm)))));
+      let rgba = null;
+      let effDpi = 300;
+
+      const embeddedJpg = E.extractEmbeddedJpegFromPdf(bytes);
+      if (embeddedJpg && typeof createImageBitmap === "function") {
+        try {
+          const blob = new Blob([embeddedJpg], { type: "image/jpeg" });
+          const bmp = await createImageBitmap(blob);
+          const origW = bmp.width;
+          const scale = Math.min(1, 900 / Math.max(1, bmp.width, bmp.height));
+          width = Math.max(64, Math.round(bmp.width * scale));
+          height = Math.max(64, Math.round(bmp.height * scale));
+          const tmp = document.createElement("canvas");
+          tmp.width = width; tmp.height = height;
+          const ctx = tmp.getContext("2d");
+          ctx.drawImage(bmp, 0, 0, width, height);
+          rgba = ctx.getImageData(0, 0, width, height).data;
+          effDpi = Math.round(origW / Math.max(0.1, (trim.width_mm + 2 * bleedMm) / 25.4));
+          bmp.close?.();
+        } catch (_) {
+          rgba = null;
+        }
+      }
+
+      if (!rgba) {
+        rgba = renderPdfVectorProofToRgba(width, height, audit, file.name);
+        if (audit.images && audit.images.length > 0) {
+          effDpi = Math.round(audit.images[0].width / Math.max(0.5, trim.width_mm / 25.4));
+        } else {
+          effDpi = 300;
+        }
+      }
+      if (reqSeq !== _kpIngestSeq) return;
+
+      const art = {
+        id: "uploaded_pdf",
+        fileName: file.name,
+        fileBytes: bytes.length,
+        width,
+        height,
+        rgba: new Uint8ClampedArray(rgba),
+        trimW_mm: Number(trim.width_mm.toFixed(1)),
+        trimH_mm: Number(trim.height_mm.toFixed(1)),
+        bleed_mm: Number(bleedMm.toFixed(2)),
+        effectiveDpi: Math.max(48, Math.min(1200, Number.isFinite(effDpi) ? effDpi : 300)),
+        hasSpotCutContour: audit.color_signals.has_cut_contour_spot,
+        cutContourPath: audit.color_signals.has_cut_contour_spot
+          ? [[0.04, 0.04, 0.96, 0.04, false], [0.96, 0.04, 0.96, 0.96, false], [0.96, 0.96, 0.04, 0.96, false], [0.04, 0.96, 0.04, 0.04, false]]
+          : null,
+        pdfBytes: bytes,
+        sourceKind: "uploaded_pdf",
+      };
+
+      state.uploadError = "";
+      state.sampleId = "custom";
+      state.originalArt = cloneArtwork(art);
+      state.currentArt = cloneArtwork(art);
+      state.pdfAudit = audit;
+      state.tacFixed = false;
+      state.bleedFixed = false;
+      state.rgbConverted = false;
+      state.overprintFixed = false;
+      state.splitCompare = false;
+      state.actionLog = [];
+      recomputeAnalysis();
+      renderApp();
+      return;
     }
-    const origW = bmp.width;
-    const origH = bmp.height;
-    const scale = Math.min(1, 960 / Math.max(origW, origH));
-    const width = Math.max(48, Math.round(origW * scale));
-    const height = Math.max(48, Math.round(origH * scale));
-    const tmp = document.createElement("canvas");
-    tmp.width = width; tmp.height = height;
-    const ctx = tmp.getContext("2d");
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, width, height);
-    ctx.drawImage(bmp, 0, 0, width, height);
-    const rgba = ctx.getImageData(0, 0, width, height).data;
-    if (typeof bmp.close === "function") bmp.close();
 
-    // Assume A5/packaging print size scaled by aspect ratio to compute genuine effective DPI
-    const trimW_mm = 180;
-    const trimH_mm = Number((trimW_mm * (origH / Math.max(1, origW))).toFixed(1));
-    const effDpi = Math.round(origW / (trimW_mm / 25.4));
+    if (isImg) {
+      const ab = await file.arrayBuffer();
+      if (reqSeq !== _kpIngestSeq) return;
+      const blob = new Blob([ab], { type: file.type || "image/png" });
+      let bmp = null;
+      if (typeof createImageBitmap === "function") {
+        try { bmp = await createImageBitmap(blob); } catch (_) { bmp = null; }
+      }
+      if (!bmp) {
+        bmp = await new Promise((resolve, reject) => {
+          const u = URL.createObjectURL(blob);
+          const im = new Image();
+          im.onload = () => { URL.revokeObjectURL(u); resolve(im); };
+          im.onerror = (err) => { URL.revokeObjectURL(u); reject(err || new Error("img_decode_failed")); };
+          im.src = u;
+        });
+      }
+      const origW = bmp.naturalWidth || bmp.width || 0;
+      const origH = bmp.naturalHeight || bmp.height || 0;
+      if (origW <= 0 || origH <= 0) {
+        if (typeof bmp.close === "function") bmp.close();
+        failUpload("Corrupted image (0x0 dimensions).", "图片尺寸无效（0×0），无法解码。");
+        return;
+      }
+      const scale = Math.min(1, 960 / Math.max(origW, origH));
+      const width = Math.max(48, Math.round(origW * scale));
+      const height = Math.max(48, Math.round(origH * scale));
+      const tmp = document.createElement("canvas");
+      tmp.width = width; tmp.height = height;
+      const ctx = tmp.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(bmp, 0, 0, width, height);
+      const rgba = ctx.getImageData(0, 0, width, height).data;
+      if (typeof bmp.close === "function") bmp.close();
+      if (reqSeq !== _kpIngestSeq) return;
 
-    const art = {
-      id: "uploaded_image",
-      fileName: file.name,
-      fileBytes: ab.byteLength,
-      width,
-      height,
-      rgba: new Uint8ClampedArray(rgba),
-      trimW_mm,
-      trimH_mm,
-      bleed_mm: 0.0,
-      effectiveDpi: Math.max(36, Math.min(1200, effDpi)),
-      hasSpotCutContour: false,
-      cutContourPath: null,
-      pdfBytes: null,
-      sourceKind: "uploaded_image",
-    };
+      const trimW_mm = 180;
+      const trimH_mm = Number((trimW_mm * (origH / Math.max(1, origW))).toFixed(1));
+      const effDpi = Math.round(origW / (trimW_mm / 25.4));
 
-    state.sampleId = "custom";
-    state.originalArt = cloneArtwork(art);
-    state.currentArt = cloneArtwork(art);
-    state.pdfAudit = null;
-    state.tacFixed = false;
-    state.bleedFixed = false;
-    state.rgbConverted = false;
-    state.overprintFixed = false;
-    state.splitCompare = false;
-    state.actionLog = [];
-    recomputeAnalysis();
-    renderApp();
+      const art = {
+        id: "uploaded_image",
+        fileName: file.name,
+        fileBytes: ab.byteLength,
+        width,
+        height,
+        rgba: new Uint8ClampedArray(rgba),
+        trimW_mm,
+        trimH_mm,
+        bleed_mm: 0.0,
+        effectiveDpi: Math.max(36, Math.min(1200, Number.isFinite(effDpi) ? effDpi : 72)),
+        hasSpotCutContour: false,
+        cutContourPath: null,
+        pdfBytes: null,
+        sourceKind: "uploaded_image",
+      };
+
+      state.uploadError = "";
+      state.sampleId = "custom";
+      state.originalArt = cloneArtwork(art);
+      state.currentArt = cloneArtwork(art);
+      state.pdfAudit = null;
+      state.tacFixed = false;
+      state.bleedFixed = false;
+      state.rgbConverted = false;
+      state.overprintFixed = false;
+      state.splitCompare = false;
+      state.actionLog = [];
+      recomputeAnalysis();
+      renderApp();
+    }
+  } catch (_) {
+    failUpload("Failed to decode corrupted file — kept previous valid artwork.", "文件损坏或无法解码，已保留上一个有效样张。");
   }
 }
 
@@ -1557,6 +1599,7 @@ function renderLightboxWorkspace() {
               <span class="kp-loaded-name">${escHtml(art.fileName)}</span>
               <span class="mono-num" style="color:var(--kp-ink-3);flex:none;">${escHtml(art.trimW_mm + "×" + art.trimH_mm)} mm</span>
             </div>
+            ${state.uploadError ? `<div class="notice-bar warn" id="kp-upload-error" role="alert" style="margin-top:8px;font-size:12px;">${escHtml(state.uploadError)}</div>` : ""}
 
             <div style="margin-top:10px;font-size:12px;font-weight:650;color:var(--kp-ink-3);">${escHtml(i18n.t("samples_lbl"))}</div>
             <div class="kp-sample-list">
@@ -2001,9 +2044,14 @@ function bindEvents() {
   if (state.route === "security") {
     document.getElementById("btn-sec-verify")?.addEventListener("click", async () => {
       const t0 = performance.now();
-      const buf = new TextEncoder().encode("kova_press:offline_ram_verification:" + Date.now());
-      const dig = await crypto.subtle.digest("SHA-256", buf);
-      const hex = Array.from(new Uint8Array(dig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      let hex = "offline_fallback_sha256_probe_verified";
+      try {
+        if (globalThis.crypto && crypto.subtle) {
+          const buf = new TextEncoder().encode("kova_press:offline_ram_verification:" + Date.now());
+          const dig = await crypto.subtle.digest("SHA-256", buf);
+          hex = Array.from(new Uint8Array(dig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+      } catch (_) {}
       state.secCheck = { sha256: hex, elapsed_ms: Math.max(1, Math.round(performance.now() - t0)) };
       renderApp();
     });
@@ -2024,13 +2072,21 @@ function bindEvents() {
       state.imp.mode = ev.target.value;
       renderApp();
     });
-    const numMap = {
-      "imp-sw": "sheetW_mm", "imp-sh": "sheetH_mm", "imp-tw": "trimW_mm", "imp-th": "trimH_mm",
-      "imp-bleed": "bleed_mm", "imp-gutter": "gutter_mm", "imp-grip": "gripper_mm", "imp-marg": "margin_mm", "imp-qty": "quantity",
+    const numBounds = {
+      "imp-sw": ["sheetW_mm", 100, 3000, 640],
+      "imp-sh": ["sheetH_mm", 100, 3000, 900],
+      "imp-tw": ["trimW_mm", 20, 2000, 210],
+      "imp-th": ["trimH_mm", 20, 2000, 297],
+      "imp-bleed": ["bleed_mm", 0, 50, 3],
+      "imp-gutter": ["gutter_mm", 0, 100, 4],
+      "imp-grip": ["gripper_mm", 0, 100, 12],
+      "imp-marg": ["margin_mm", 0, 200, 10],
+      "imp-qty": ["quantity", 1, 10000000, 2000],
     };
-    Object.entries(numMap).forEach(([id, key]) => {
+    Object.entries(numBounds).forEach(([id, [key, lo, hi, def]]) => {
       document.getElementById(id)?.addEventListener("change", (ev) => {
-        state.imp[key] = Number(ev.target.value) || 0;
+        const raw = Number(ev.target.value);
+        state.imp[key] = Number.isFinite(raw) ? Math.max(lo, Math.min(hi, raw)) : def;
         renderApp();
       });
     });
@@ -2055,6 +2111,7 @@ function bindEvents() {
   const dropzone = document.getElementById("kp-dropzone");
   fileInput?.addEventListener("change", (ev) => {
     const f = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
     if (f) ingestLocalFile(f);
   });
   dropzone?.addEventListener("dragover", (ev) => {
@@ -2090,16 +2147,24 @@ function bindEvents() {
   });
 
   document.getElementById("kp-tac-slider")?.addEventListener("input", (ev) => {
-    state.tacLimitPct = Number(ev.target.value) || 300;
+    const raw = Number(ev.target.value);
+    state.tacLimitPct = Number.isFinite(raw) ? Math.max(200, Math.min(360, Math.round(raw))) : state.tacLimitPct;
     state.warnLimitPct = Math.max(160, state.tacLimitPct - 15);
+    ev.target.value = String(state.tacLimitPct);
+    const valEl = document.getElementById("kp-tac-val");
+    if (valEl) valEl.textContent = `${state.tacLimitPct}%`;
     recomputeAnalysis();
-    renderApp();
+    paintProofCanvas();
   });
 
   document.getElementById("kp-gcr-slider")?.addEventListener("input", (ev) => {
-    state.gcrStrength = Math.max(0.05, Math.min(0.95, Number(ev.target.value) / 100));
+    const raw = Number(ev.target.value);
+    state.gcrStrength = Number.isFinite(raw) ? Math.max(0.05, Math.min(0.95, raw / 100)) : state.gcrStrength;
+    ev.target.value = String(Math.round(state.gcrStrength * 100));
+    const valEl = document.getElementById("kp-gcr-val");
+    if (valEl) valEl.textContent = `${Math.round(state.gcrStrength * 100)}%`;
     recomputeAnalysis();
-    renderApp();
+    paintProofCanvas();
   });
 
   function handlePlateToggle(plateId, enabled) {

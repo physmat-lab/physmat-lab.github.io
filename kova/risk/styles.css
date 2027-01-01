@@ -1069,8 +1069,19 @@ button, input, select { font-family: inherit; color: inherit; }
   gap: 6px 12px;
   font-size: 12.5px;
 }
-.kr-kv-k { color: var(--kr-ink-3); }
-.kr-kv-v { text-align: right; color: var(--kr-ink); font-weight: 600; }
+.kr-kv-k {
+  color: var(--kr-ink-3);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+}
+.kr-kv-v {
+  text-align: right;
+  color: var(--kr-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
 
 /* ── Pricing & Security Views (Compact First-Fold <=210px Hero) ─────────── */
 .kr-sub-hero {

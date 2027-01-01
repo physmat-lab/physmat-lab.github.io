@@ -442,6 +442,7 @@ button, input, select { font-family: inherit; color: inherit; }
 
 .drop-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -1146,6 +1147,7 @@ button, input, select { font-family: inherit; color: inherit; }
 }
 .bm-sig-item {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -1162,7 +1164,8 @@ button, input, select { font-family: inherit; color: inherit; }
   font-family: var(--font-mono);
   font-size: 11.5px;
   color: var(--ink-secondary);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* ============================================================================
@@ -1265,6 +1268,10 @@ button, input, select { font-family: inherit; color: inherit; }
   grid-template-columns: minmax(0, 1fr) minmax(320px, 1.1fr);
   gap: 12px;
   padding: 12px;
+}
+.dag-split > * {
+  min-width: 0;
+  overflow-x: auto;
 }
 .dag-svg-stage {
   background: #07080a;
@@ -1475,17 +1482,17 @@ button, input, select { font-family: inherit; color: inherit; }
  * 9. Responsive Breakpoints (1440px Desktop -> 390px Mobile · 0 Overflow)
  * ============================================================================ */
 @media (max-width: 1220px) {
-  .capture-strip { grid-template-columns: 1fr; }
-  .bench-matrix { grid-template-columns: 1fr; }
-  .inspector-split { grid-template-columns: 1fr; }
+  .capture-strip { grid-template-columns: minmax(0, 1fr); }
+  .bench-matrix { grid-template-columns: minmax(0, 1fr); }
+  .inspector-split { grid-template-columns: minmax(0, 1fr); }
   .telemetry-ledger { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 980px) {
   .osc-mode-tabs, .chrome-nav-link, .bus-live-pill { display: none; }
   .osc-mobile-btn { display: inline-flex; }
-  .preset-cards { grid-template-columns: 1fr; }
-  .pricing-grid, .sec-audit-grid, .dag-split { grid-template-columns: 1fr; }
+  .preset-cards { grid-template-columns: minmax(0, 1fr); }
+  .pricing-grid, .sec-audit-grid, .dag-split { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 640px) {

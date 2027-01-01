@@ -1,31 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="pm-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#14161B"/>
-      <stop offset="100%" stop-color="#08090A"/>
-    </linearGradient>
-    <linearGradient id="pm-prism-fill" x1="32" y1="13" x2="32" y2="49" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F7F8F8" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#D8BA84" stop-opacity="0.06"/>
-    </linearGradient>
-    <linearGradient id="pm-beam" x1="20" y1="33" x2="56" y2="25" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F7F8F8"/>
-      <stop offset="52%" stop-color="#D8BA84"/>
-      <stop offset="100%" stop-color="#EBD4A7"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#pm-bg)"/>
-  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#F7F8F8" stroke-opacity="0.16" stroke-width="1.5"/>
-  <path d="M16 1.5H48" stroke="#F7F8F8" stroke-opacity="0.22" stroke-width="1" stroke-linecap="round"/>
-  <!-- Collimated incident optical ray -->
-  <path d="M7 33.5H21.2" stroke="#B4B8C2" stroke-width="2.2" stroke-linecap="round"/>
-  <!-- Primary 4D optical prism silhouette -->
-  <path d="M32 12.5L51.5 48.5H12.5L32 12.5Z" fill="url(#pm-prism-fill)" stroke="#F7F8F8" stroke-width="2.6" stroke-linejoin="round"/>
-  <!-- Subsurface analytic scattering arc -->
-  <path d="M24.2 39.2C27.4 42.3 36.2 42.3 39.8 38.4" stroke="#D8BA84" stroke-opacity="0.62" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- Internal refraction & dual dispersion exit beams -->
-  <path d="M21.2 33.5L32 34.8L42.8 30.8L56.5 25.8" stroke="url(#pm-beam)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32 34.8L45.2 36.8L56.5 39.6" stroke="#5EBCB6" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Optical focal waist node -->
-  <circle cx="32" cy="34.8" r="2.7" fill="#D8BA84"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <rect width="1024" height="1024" rx="200" fill="#08090A"/>
+  <rect x="44" y="44" width="936" height="936" rx="176" fill="#111215" stroke="#D8BA84" stroke-opacity="0.24" stroke-width="10"/>
+  <path d="M124 538H340" stroke="#B4B8C2" stroke-width="32" stroke-linecap="round"/>
+  <polygon points="512,208 820,768 204,768" fill="#17181C" stroke="#F7F8F8" stroke-width="36" stroke-linejoin="round"/>
+  <path d="M388 626C442 678 584 678 640 616" stroke="#D8BA84" stroke-opacity="0.72" stroke-width="24" stroke-linecap="round"/>
+  <path d="M340 538L512 556L682 494L900 412" stroke="#D8BA84" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M512 556L722 588L900 634" stroke="#5EBCB6" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="512" cy="556" r="32" fill="#D8BA84"/>
+  <circle cx="512" cy="556" r="12" fill="#F7F8F8"/>
 </svg>

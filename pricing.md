@@ -143,9 +143,9 @@ All 5 engine sources + CI node
 
 3-rail instant delivery + 14d refund
 
-Pro-Forma Invoice · $799
+Buy Now · $799
 
-Or instant Base USDC (799 USDC) →
+Or 10s Corporate Pro-Forma Invoice →
 
 Enterprise
 
@@ -186,6 +186,22 @@ On-Chain · 0% Broker Cut
 14D REFUND
 
 All-Rail Verifiable Refund
+
+MCP · QED X402 FAST-TRACK
+
+Zero subscription · 0s Bearer Key
+
+AI Dev & QED Quant Fast-Track: $9 One-Time (200 Pro Calls)
+
+One instant PML-PRO key unlocks both 17-tool hosted /mcp guardrails and QED Live Shield via Card / Apple Pay / Base USDC — or claim 20 free zero-wallet live calls below.
+
+Buy $9 Starter (200 Calls)
+
+Unlimited Pro · $39/mo
+
+Zero-wallet 20-call QED Live Dev Key (72h TTL)
+
+Claim Key
 
 02 / 24H PRIORITY SLOT & QUOTE
 
@@ -264,19 +280,3 @@ Air-Gapped + Optional NDA (1.2×)
 Formula
 
 round_50(
-
-$450
-
-1.20
-
-× (1 + 0.42·ln(
-
-)) ×
-
-1.35
-
-1.0
-
-) =
-
-$950

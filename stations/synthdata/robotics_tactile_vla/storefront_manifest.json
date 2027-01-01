@@ -1,13 +1,15 @@
 {
   "manifest_version": "1.0.0",
-  "product_id": "tactile-vla-physics-factory-v1",
-  "product_name": "TactileVLA-Physics Synthetic Data Factory",
+  "product_id": "vero-touch-tactile-vla-v1",
+  "family": "vero",
+  "brand": "Vero Touch by PhysMat Lab",
+  "product_name": "Vero Touch — TactileVLA-Physics Synthetic Data Factory",
   "product_name_zh": "物理守恒机器人触觉与柔体 VLA 合成数据工厂",
   "tagline_en": "Conservation-verified 16x16 Hertz tactile fields, Cattaneo-Mindlin friction cones, 6-axis wrist wrenches, and XPBD deformable trajectories for humanoid and dexterous VLA training.",
   "tagline_zh": "100% 物理守恒验真的 16×16 Hertz 触觉压力阵、库仑摩擦锥、6 轴腕部力矩与 XPBD 柔体（布料/线缆/软硅胶）具身智能 VLA 合成数据产线。",
   "schema_version": "tactile_vla_physics_v1.0",
   "runtime_stack": "Pure Node.js ESM + Zero-Upload Offline HTML5 Canvas Workbench",
-  "checkout_url": "https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt",
+  "checkout_url": "https://physmatlab.com/stations/synthdata/robotics_tactile_vla/#pricing",
   "lead_magnet": {
     "name": "TactileVLA-Physics-50K Open Benchmark",
     "license": "CC-BY-NC-4.0 (Evaluation & Research)",
@@ -52,16 +54,16 @@
   ],
   "b2b_pricing_tiers": [
     {
-      "sku_id": "tactile-vla-starter-3900",
+      "sku_id": "vero-touch-starter-11900",
       "name_en": "Starter Validation Pack",
       "name_zh": "验证评测包",
-      "price_usd": 3900,
+      "price_usd": 11900,
       "billing_type": "one_time",
       "trajectories_included": 10000,
       "custom_scenarios": 8,
       "tactile_resolutions": ["16x16", "32x32"],
       "turnaround_business_days": 5,
-      "checkout_url": "https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt",
+      "checkout_url": "https://physmatlab.com/stations/synthdata/robotics_tactile_vla/#pricing",
       "deliverables": [
         "10,000 conservation-verified tactile + 6-axis wrench trajectories",
         "Custom contact material modulus and friction calibration",
@@ -70,17 +72,17 @@
       ]
     },
     {
-      "sku_id": "tactile-vla-production-14900",
+      "sku_id": "vero-touch-production-28000",
       "name_en": "Production VLA Fleet",
       "name_zh": "量产训练集群包",
-      "price_usd": 14900,
+      "price_usd": 28000,
       "billing_type": "one_time",
       "recommended": true,
       "trajectories_included": 100000,
       "custom_scenarios": 24,
       "tactile_resolutions": ["16x16", "32x32", "64x64"],
       "turnaround_business_days": 10,
-      "checkout_url": "https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt",
+      "checkout_url": "https://physmatlab.com/stations/synthdata/robotics_tactile_vla/#pricing",
       "deliverables": [
         "100,000 multi-material cloth, cable, and elastomer VLA trajectories",
         "Native LeRobot Parquet, RLDS, HDF5, and NDJSON exports",
@@ -89,7 +91,7 @@
       ]
     },
     {
-      "sku_id": "tactile-vla-enterprise-48000",
+      "sku_id": "vero-touch-enterprise-48000",
       "name_en": "Enterprise Custom Factory",
       "name_zh": "企业私有产线买断",
       "price_usd": 48000,
@@ -98,7 +100,7 @@
       "custom_scenarios": 60,
       "tactile_resolutions": ["16x16", "32x32", "64x64", "custom_taxel_geometry"],
       "turnaround_business_days": 20,
-      "checkout_url": "https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt",
+      "checkout_url": "https://physmatlab.com/stations/synthdata/robotics_tactile_vla/#pricing",
       "deliverables": [
         "500,000+ custom trajectories calibrated to client hand URDF & tactile pad",
         "On-premise sterile deterministic generator + automated conservation verifier CI",
@@ -122,5 +124,21 @@
     "index.html",
     "HF_DATASET_CARD.md",
     "storefront_manifest.json"
-  ]
+  ],
+  "media": {
+    "og_card_url": "https://physmatlab.com/stations/assets/station2_synthdata_hero.jpg",
+    "preview_loop_url": "https://physmatlab.com/assets/video/physmat_flagship_launch_16x9.mp4",
+    "demo_video": "https://physmatlab.com/assets/video/physmat_flagship_launch_16x9.mp4",
+    "screenshots": [
+      "https://physmatlab.com/stations/assets/station2_synthdata_hero.jpg",
+      "https://physmatlab.com/assets/hero/hero_physical_ai_4mod.jpg",
+      "https://physmatlab.com/assets/thumbnails/short_physical_ai_4mod_variant_b.png"
+    ],
+    "preview_loop_slot_10s": {
+      "archetype": "MA4_ENGINEER_BENCHMARK_DOSSIER",
+      "duration_sec": 10,
+      "live_workbench_url": "https://physmatlab.com/stations/synthdata/robotics_tactile_vla/",
+      "asset_url": "https://physmatlab.com/assets/video/physmat_flagship_launch_16x9.mp4"
+    }
+  }
 }

@@ -10,7 +10,24 @@
   for (let wl = 380; wl <= 780; wl += 5) WAVELENGTHS_NM.push(wl);
 
   function clamp(v, lo, hi) {
+    if (!Number.isFinite(v)) return lo;
     return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function safeNumClamp(v, lo, hi, fallback) {
+    if (v === null || v === undefined || v === "") return fallback;
+    const n = Number(v);
+    return Number.isFinite(n) ? clamp(n, lo, hi) : fallback;
+  }
+
+  function sanitizeCommentText(raw, isXml) {
+    // Take only the first line and strip all shader/XML injection metacharacters via strict allowlist
+    const firstLine = String(raw ?? "Calibrated Material").split(/[\r\n]/)[0];
+    let s = firstLine.replace(/\*\//g, "").replace(/-->/g, "").replace(/[^a-zA-Z0-9\u4e00-\u9fa5 _().+\-]/g, "");
+    if (isXml) {
+      s = s.replace(/--+/g, "-");
+    }
+    return s.replace(/\s+/g, " ").trim().slice(0, 64) || "Calibrated Material";
   }
 
   function roundTo(v, digits) {
@@ -183,7 +200,7 @@
       : Array.isArray(raw.base_color) ? raw.base_color
       : base.albedo_rgb;
     const albedo = albedoSrc.length === 3
-      ? albedoSrc.map((v) => clamp(Number(v), 0.01, 1.0))
+      ? albedoSrc.map((v, idx) => safeNumClamp(v, 0.01, 1.0, base.albedo_rgb[idx]))
       : [...base.albedo_rgb];
 
     const mfpSrc = Array.isArray(raw.mfp_mm) ? raw.mfp_mm
@@ -191,18 +208,18 @@
       : Array.isArray(raw.scatter_radius) ? raw.scatter_radius
       : base.mfp_mm;
     const mfp = mfpSrc.length === 3
-      ? mfpSrc.map((v) => clamp(Number(v), 0.05, 40.0))
+      ? mfpSrc.map((v, idx) => safeNumClamp(v, 0.05, 40.0, base.mfp_mm[idx]))
       : [...base.mfp_mm];
 
-    const ior = clamp(Number(raw.ior ?? base.ior), 1.0, 2.5);
-    const roughness = clamp(Number(raw.roughness ?? base.roughness), 0.02, 1.0);
-    const thin_film_nm = clamp(Number(raw.thin_film_nm ?? base.thin_film_nm), 0, 1200);
-    const film_ior = clamp(Number(raw.film_ior ?? base.film_ior), 1.1, 2.6);
-    const abbe_vd = clamp(Number(raw.abbe_vd ?? base.abbe_vd), 15, 95);
-    const metallic = clamp(Number(raw.metallic ?? base.metallic), 0, 1);
-    const transmission = clamp(Number(raw.transmission ?? base.transmission), 0, 0.96);
-    const anisotropy = clamp(Number(raw.anisotropy ?? base.anisotropy), 0, 1);
-    const k2 = clamp(Number(raw.k2 ?? base.k2), 0, 10);
+    const ior = safeNumClamp(raw.ior, 1.0, 2.5, base.ior);
+    const roughness = safeNumClamp(raw.roughness, 0.02, 1.0, base.roughness);
+    const thin_film_nm = safeNumClamp(raw.thin_film_nm, 0, 1200, base.thin_film_nm);
+    const film_ior = safeNumClamp(raw.film_ior, 1.1, 2.6, base.film_ior);
+    const abbe_vd = safeNumClamp(raw.abbe_vd, 15, 95, base.abbe_vd);
+    const metallic = safeNumClamp(raw.metallic, 0, 1, base.metallic);
+    const transmission = safeNumClamp(raw.transmission, 0, 0.96, base.transmission);
+    const anisotropy = safeNumClamp(raw.anisotropy, 0, 1, base.anisotropy);
+    const k2 = safeNumClamp(raw.k2, 0, 10, base.k2);
 
     return {
       preset: mappedKey,
@@ -583,10 +600,12 @@
     const metal = roundTo(mat.metallic, 4);
     const trans = roundTo(mat.transmission, 4);
     const safeId = mat.preset.replace(/[^a-z0-9_]/gi, "_");
+    const safeShaderName = sanitizeCommentText(mat.name, false);
+    const safeXmlName = sanitizeCommentText(mat.name, true);
 
     const ue5_hlsl = [
       `// Kova Optics — Unreal Engine 5 Custom HLSL (0 KB LUT Analytic SSS + Airy Thin-Film)`,
-      `// Material: ${mat.name} | IOR=${mat.ior} | Roughness=${rough} | Film=${filmNm}nm | Abbe Vd=${abbe}`,
+      `// Material: ${safeShaderName} | IOR=${mat.ior} | Roughness=${rough} | Film=${filmNm}nm | Abbe Vd=${abbe}`,
       `static const float3 KOVA_ALBEDO = float3(${aVec.join(", ")});`,
       `static const float3 KOVA_BURLEY_D = float3(${dVec.join(", ")});`,
       `static const float  KOVA_IOR = ${mat.ior.toFixed(4)};`,
@@ -624,7 +643,7 @@
 
     const unity_urp_hlsl = [
       `// Kova Optics — Unity URP / HDRP Analytic Optics Include (0 KB LUT)`,
-      `// Material: ${mat.name} | IOR=${mat.ior} | Film=${filmNm}nm | Abbe Vd=${abbe}`,
+      `// Material: ${safeShaderName} | IOR=${mat.ior} | Film=${filmNm}nm | Abbe Vd=${abbe}`,
       `#ifndef KOVA_OPTICS_${safeId.toUpperCase()}_INCLUDED`,
       `#define KOVA_OPTICS_${safeId.toUpperCase()}_INCLUDED`,
       ``,
@@ -653,7 +672,7 @@
 
     const blender_osl = [
       `// Kova Optics — Blender Cycles OSL Analytic Burley SSS & Thin-Film Shader`,
-      `// Material: ${mat.name} | IOR=${mat.ior} | Film=${filmNm}nm | Abbe Vd=${abbe}`,
+      `// Material: ${safeShaderName} | IOR=${mat.ior} | Film=${filmNm}nm | Abbe Vd=${abbe}`,
       `shader kova_optics_${safeId}(`,
       `  float RadiusMM = 1.0,`,
       `  float IOR = ${mat.ior.toFixed(4)},`,
@@ -691,7 +710,7 @@
 
     const webgl_glsl = [
       `// Kova Optics — Vulkan / WebGL2 GLSL 300 es Analytic PBR + SSS + Airy Film`,
-      `// Material: ${mat.name} | IOR=${mat.ior} | Roughness=${rough} | Film=${filmNm}nm`,
+      `// Material: ${safeShaderName} | IOR=${mat.ior} | Roughness=${rough} | Film=${filmNm}nm`,
       `#version 300 es`,
       `precision highp float;`,
       ``,
@@ -732,7 +751,7 @@
     const materialx_mtlx = [
       `<?xml version="1.0"?>`,
       `<materialx version="1.38" colorspace="lin_rec709">`,
-      `  <!-- Kova Optics Calibrated Physical Material (${mat.name}) -->`,
+      `  <!-- Kova Optics Calibrated Physical Material (${safeXmlName}) -->`,
       `  <standard_surface name="SR_${safeId}" type="surfaceshader">`,
       `    <input name="base" type="float" value="1.0" />`,
       `    <input name="base_color" type="color3" value="${aVec.join(", ")}" />`,
@@ -821,8 +840,10 @@
 
   function parseMaterialJson(jsonText) {
     const obj = safeJsonParse(jsonText);
-    if (!obj || typeof obj !== "object") return null;
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
     const src = obj.material && typeof obj.material === "object" ? obj.material : obj;
+    const knownKeys = ["ior", "roughness", "albedo", "albedo_rgb", "base_color", "mfp", "mfp_mm", "scatter_radius", "thin_film_nm", "metallic", "transmission", "preset", "name"];
+    if (!knownKeys.some((k) => Object.prototype.hasOwnProperty.call(src, k))) return null;
     return resolveMaterial(src);
   }
 

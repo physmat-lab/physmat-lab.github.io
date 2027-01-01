@@ -1275,34 +1275,45 @@ function renderSecurityRouteMain() {
 
 // ---------------- Event Binding & Live State Mutations ----------------
 
+let uploadSeq = 0;
+
 async function handleUploadedFile(file) {
   if (!file) return;
+  const seq = ++uploadSeq;
   const eng = getEngine();
-  const isPdf = /\.pdf$/i.test(file.name) || file.type === "application/pdf";
-  const isHtml = /\.html?$/i.test(file.name) || file.type === "text/html";
-  if (isPdf || (!isHtml && !file.type.startsWith("text/"))) {
-    // STRICT ArrayBuffer binary scan — never call file.text() on PDFs!
-    const buf = await file.arrayBuffer();
-    const parsed = await eng.parsePdfArrayBuffer(buf, file.name);
-    state.activeSpecimenId = "";
-    state.doc = parsed;
-    state.selectedNodeId = pickFirstDefectiveNode(parsed);
-    state.srStepIndex = 0;
-    state.changelog = [];
-    syncContrastLabFromDoc();
-    recordEdit(`Scanned binary PDF ${file.name} (${buf.byteLength} bytes)`, `完成二进制 PDF 扫描：${file.name}（${buf.byteLength} 字节）`);
-  } else {
-    const htmlTxt = await file.text();
-    const parsed = await eng.parseHtmlDocument(htmlTxt, file.name);
-    state.activeSpecimenId = "";
-    state.doc = parsed;
-    state.selectedNodeId = pickFirstDefectiveNode(parsed);
-    state.srStepIndex = 0;
-    state.changelog = [];
-    syncContrastLabFromDoc();
-    recordEdit(`Scanned HTML page ${file.name} (${parsed.raw_bytes_length} bytes)`, `完成 HTML 网页无障碍扫描：${file.name}`);
+  try {
+    const isPdf = /\.pdf$/i.test(file.name) || file.type === "application/pdf";
+    const isHtml = /\.html?$/i.test(file.name) || file.type === "text/html";
+    if (isPdf || (!isHtml && !file.type.startsWith("text/"))) {
+      // STRICT ArrayBuffer binary scan — never call file.text() on PDFs!
+      const buf = await file.arrayBuffer();
+      const parsed = await eng.parsePdfArrayBuffer(buf, file.name);
+      if (seq !== uploadSeq) return;
+      state.activeSpecimenId = "";
+      state.doc = parsed;
+      state.selectedNodeId = pickFirstDefectiveNode(parsed);
+      state.srStepIndex = 0;
+      state.changelog = [];
+      syncContrastLabFromDoc();
+      recordEdit(`Scanned binary PDF ${file.name} (${buf.byteLength} bytes)`, `完成二进制 PDF 扫描：${file.name}（${buf.byteLength} 字节）`);
+    } else {
+      const htmlTxt = await file.text();
+      const parsed = await eng.parseHtmlDocument(htmlTxt, file.name);
+      if (seq !== uploadSeq) return;
+      state.activeSpecimenId = "";
+      state.doc = parsed;
+      state.selectedNodeId = pickFirstDefectiveNode(parsed);
+      state.srStepIndex = 0;
+      state.changelog = [];
+      syncContrastLabFromDoc();
+      recordEdit(`Scanned HTML page ${file.name} (${parsed.raw_bytes_length} bytes)`, `完成 HTML 网页无障碍扫描：${file.name}`);
+    }
+    renderApp();
+  } catch (err) {
+    if (seq !== uploadSeq) return;
+    recordEdit(`Rejected malformed file ${file.name}`, `已安全拦截异常文件：${file.name}`);
+    renderApp();
   }
-  renderApp();
 }
 
 function applyPairColorUpdate(pairId, newFg, newBg, sourceLabel) {
@@ -1327,6 +1338,7 @@ function bindWorkbenchEvents() {
   const fileInput = document.getElementById("a11y-file-input");
   fileInput?.addEventListener("change", (ev) => {
     const f = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
     if (f) handleUploadedFile(f);
   });
 
@@ -1511,11 +1523,17 @@ function bindWorkbenchEvents() {
 
   // Screen Reader step buttons
   document.getElementById("btn-sr-prev")?.addEventListener("click", () => {
-    state.srStepIndex = Math.max(0, state.srStepIndex - 1);
+    const ev = eng.evaluateDocumentModel(doc);
+    const stream = eng.buildScreenReaderTranscript ? eng.buildScreenReaderTranscript(doc, ev, i18n.getLang()) : (doc.nodes || []);
+    const cur = Math.min(state.srStepIndex, Math.max(0, stream.length - 1));
+    state.srStepIndex = Math.max(0, cur - 1);
     renderApp();
   });
   document.getElementById("btn-sr-next")?.addEventListener("click", () => {
-    state.srStepIndex = state.srStepIndex + 1;
+    const ev = eng.evaluateDocumentModel(doc);
+    const stream = eng.buildScreenReaderTranscript ? eng.buildScreenReaderTranscript(doc, ev, i18n.getLang()) : (doc.nodes || []);
+    const maxIdx = Math.max(0, stream.length - 1);
+    state.srStepIndex = Math.min(maxIdx, state.srStepIndex + 1);
     renderApp();
   });
   document.querySelectorAll("[data-sr-jump]").forEach((btn) => {
@@ -1539,16 +1557,20 @@ function bindWorkbenchEvents() {
     }
     renderApp();
   };
-  document.getElementById("lab-fg-picker")?.addEventListener("input", (ev) => updateLabColor(ev.target.value, null));
-  document.getElementById("lab-bg-picker")?.addEventListener("input", (ev) => updateLabColor(null, ev.target.value));
+  document.getElementById("lab-fg-picker")?.addEventListener("change", (ev) => updateLabColor(ev.target.value, null));
+  document.getElementById("lab-bg-picker")?.addEventListener("change", (ev) => updateLabColor(null, ev.target.value));
   document.getElementById("lab-fg-hex")?.addEventListener("change", (ev) => updateLabColor(ev.target.value, null));
   document.getElementById("lab-bg-hex")?.addEventListener("change", (ev) => updateLabColor(null, ev.target.value));
   document.getElementById("lab-font-px")?.addEventListener("change", (ev) => {
     state.contrastLab.fontPx = Math.max(10, Math.min(48, Number(ev.target.value) || 15));
+    const cp = (doc.color_pairs || []).find((x) => x.id === state.contrastLab.pairId);
+    if (cp) cp.font_px = state.contrastLab.fontPx;
     renderApp();
   });
   document.getElementById("lab-font-weight")?.addEventListener("change", (ev) => {
     state.contrastLab.fontWeight = Number(ev.target.value) || 400;
+    const cp = (doc.color_pairs || []).find((x) => x.id === state.contrastLab.pairId);
+    if (cp) cp.font_weight = state.contrastLab.fontWeight;
     renderApp();
   });
   document.getElementById("btn-swap-colors")?.addEventListener("click", () => {

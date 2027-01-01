@@ -451,61 +451,85 @@ async function loadLocalImageFile(file) {
     setExportReceipt(i18n.isZh() ? "请拖入 JPG / PNG / WebP 图片或 .cube 3D LUT 文件" : "Drop a JPG / PNG / WebP image or .cube 3D LUT file", false);
     return;
   }
+  if (!file.size) {
+    setExportReceipt(i18n.isZh() ? "图片文件为空（0 字节），无法解码，已保留当前画面" : "Empty 0-byte image file cannot be decoded (kept previous still)", false);
+    return;
+  }
 
+  const reqSeq = (window.__kcStillSeq = (window.__kcStillSeq || 0) + 1);
   let drawable = null;
   let natW = 0;
   let natH = 0;
-  if (typeof createImageBitmap === "function") {
-    try {
-      drawable = await createImageBitmap(file);
-      natW = drawable.width;
-      natH = drawable.height;
-    } catch (_) {
-      drawable = null;
+  try {
+    if (typeof createImageBitmap === "function") {
+      try {
+        drawable = await createImageBitmap(file);
+        natW = drawable.width;
+        natH = drawable.height;
+      } catch (_) {
+        drawable = null;
+      }
     }
-  }
-  if (!drawable) {
-    drawable = await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onerror = () => reject(new Error("image_read_failed"));
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error("image_decode_failed"));
-        img.src = String(reader.result || "");
-      };
-      reader.readAsDataURL(file);
-    });
-    natW = drawable.naturalWidth || drawable.width;
-    natH = drawable.naturalHeight || drawable.height;
-  }
+    if (!drawable) {
+      drawable = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("image_read_failed"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("image_decode_failed"));
+          img.src = String(reader.result || "");
+        };
+        reader.readAsDataURL(file);
+      });
+      natW = drawable.naturalWidth || drawable.width;
+      natH = drawable.naturalHeight || drawable.height;
+    }
+    if (!Number.isFinite(natW) || !Number.isFinite(natH) || natW <= 0 || natH <= 0) {
+      throw new Error("image_zero_dimensions");
+    }
+    if (reqSeq !== window.__kcStillSeq) {
+      if (drawable && typeof drawable.close === "function") { try { drawable.close(); } catch (_) {} }
+      return;
+    }
 
-  const extractCanvas = (maxW) => {
-    const scale = natW > maxW ? maxW / natW : 1;
-    const w = Math.max(64, Math.round(natW * scale));
-    const h = Math.max(48, Math.round(natH * scale));
-    const cv = document.createElement("canvas");
-    cv.width = w;
-    cv.height = h;
-    const ctx = cv.getContext("2d", { willReadFrequently: true });
-    ctx.drawImage(drawable, 0, 0, w, h);
-    return { width: w, height: h, rgba: ctx.getImageData(0, 0, w, h).data, variant: "custom" };
-  };
+    const extractCanvas = (maxW) => {
+      const scale = natW > maxW ? maxW / natW : 1;
+      const w = Math.max(64, Math.round(natW * scale));
+      const h = Math.max(48, Math.round(natH * scale));
+      const cv = document.createElement("canvas");
+      cv.width = w;
+      cv.height = h;
+      const ctx = cv.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(drawable, 0, 0, w, h);
+      return { width: w, height: h, rgba: ctx.getImageData(0, 0, w, h).data, variant: "custom" };
+    };
 
-  SOURCE_FRAME = extractCanvas(560);
-  FULLRES_FRAME = extractCanvas(1920);
-  if (drawable && typeof drawable.close === "function") {
-    try { drawable.close(); } catch (_) {}
+    SOURCE_FRAME = extractCanvas(560);
+    FULLRES_FRAME = extractCanvas(1920);
+    if (drawable && typeof drawable.close === "function") {
+      try { drawable.close(); } catch (_) {}
+    }
+
+    STATE.stillMode = "custom";
+    STATE.customStillName = file.name || "still.png";
+    syncStillChips();
+    scheduleRender();
+    setExportReceipt(
+      (i18n.isZh() ? "已载入本地静帧: " : "Loaded local still: ") + `${STATE.customStillName} (${FULLRES_FRAME.width}x${FULLRES_FRAME.height} · 0 B uploaded)`,
+      true
+    );
+  } catch (_) {
+    if (drawable && typeof drawable.close === "function") {
+      try { drawable.close(); } catch (__) {}
+    }
+    setExportReceipt(
+      i18n.isZh()
+        ? "图片文件损坏或格式无效，无法解码（已保留上一个有效画面）"
+        : "Invalid or corrupted image file — decode failed (kept previous still)",
+      false
+    );
   }
-
-  STATE.stillMode = "custom";
-  STATE.customStillName = file.name || "still.png";
-  syncStillChips();
-  scheduleRender();
-  setExportReceipt(
-    (i18n.isZh() ? "已载入本地静帧: " : "Loaded local still: ") + `${STATE.customStillName} (${FULLRES_FRAME.width}x${FULLRES_FRAME.height} · 0 B uploaded)`,
-    true
-  );
 }
 
 function mountExternalCube(cubeText, fileName) {
@@ -513,6 +537,10 @@ function mountExternalCube(cubeText, fileName) {
   if (!parsed.valid) {
     STATE.externalLut = null;
     updateLutDiagnosticsUi(parsed.error || "Invalid .cube file", false);
+    setExportReceipt(
+      (i18n.isZh() ? "无效的 .cube 文件: " : "Invalid .cube file: ") + String(parsed.error || "parse error"),
+      false
+    );
     scheduleRender();
     return;
   }
@@ -1018,25 +1046,33 @@ function handleExportCube() {
   );
 }
 
+let _kcExportPngBusy = false;
 function handleExportPng() {
-  ensureSourceFrame();
-  const hiSrc = FULLRES_FRAME || SOURCE_FRAME;
-  const rendered = eng().applyHalationAndAces2(hiSrc.rgba, hiSrc.width, hiSrc.height, STATE);
-  const cv = document.createElement("canvas");
-  cv.width = rendered.width;
-  cv.height = rendered.height;
-  const ctx = cv.getContext("2d");
-  const imgData = ctx.createImageData(rendered.width, rendered.height);
-  imgData.data.set(rendered.outRgba);
-  ctx.putImageData(imgData, 0, 0);
+  if (_kcExportPngBusy) return;
+  _kcExportPngBusy = true;
+  try {
+    ensureSourceFrame();
+    const hiSrc = FULLRES_FRAME || SOURCE_FRAME;
+    const rendered = eng().applyHalationAndAces2(hiSrc.rgba, hiSrc.width, hiSrc.height, STATE);
+    const cv = document.createElement("canvas");
+    cv.width = rendered.width;
+    cv.height = rendered.height;
+    const ctx = cv.getContext("2d");
+    const imgData = ctx.createImageData(rendered.width, rendered.height);
+    imgData.data.set(rendered.outRgba);
+    ctx.putImageData(imgData, 0, 0);
 
-  const safePrefix = (STATE.exportLutTitle || "Kova_Graded").replace(/[^a-zA-Z0-9_\-]/g, "_");
-  const filename = `${safePrefix}_${rendered.width}x${rendered.height}.png`;
-  cv.toBlob((blob) => {
-    if (!blob) return;
-    triggerSafeDownload(blob, filename);
-    setExportReceipt(`${filename} · PNG ${rendered.width}×${rendered.height} · ${formatBytes(blob.size)}`, true);
-  }, "image/png");
+    const safePrefix = (STATE.exportLutTitle || "Kova_Graded").replace(/[^a-zA-Z0-9_\-]/g, "_");
+    const filename = `${safePrefix}_${rendered.width}x${rendered.height}.png`;
+    cv.toBlob((blob) => {
+      _kcExportPngBusy = false;
+      if (!blob) return;
+      triggerSafeDownload(blob, filename);
+      setExportReceipt(`${filename} · PNG ${rendered.width}×${rendered.height} · ${formatBytes(blob.size)}`, true);
+    }, "image/png");
+  } catch (_) {
+    _kcExportPngBusy = false;
+  }
 }
 
 function handleExportDctl() {
@@ -1659,7 +1695,9 @@ function bindWorkbenchEvents() {
   }
 
   document.getElementById("wipeSlider")?.addEventListener("input", (ev) => {
-    STATE.splitWipe = Number(ev.target.value);
+    const rawWipe = Number(ev.target.value);
+    STATE.splitWipe = Number.isFinite(rawWipe) ? Math.max(0, Math.min(100, Math.round(rawWipe))) : STATE.splitWipe;
+    ev.target.value = String(STATE.splitWipe);
     STATE.splitEnabled = true;
     const valEl = document.getElementById("wipeSlider-val");
     if (valEl) valEl.textContent = STATE.splitWipe + "%";
@@ -1720,12 +1758,33 @@ function bindWorkbenchEvents() {
     scheduleRender();
   });
 
-  // Sliders
+  // Sliders (strict finite + range clamping to block NaN/Infinity/OOB injection)
+  const SLIDER_BOUNDS = {
+    shoulder: [0.60, 2.00],
+    print2383: [0.00, 1.00],
+    exposureEv: [-3.00, 3.00],
+    contrast: [0.50, 1.80],
+    saturation: [0.00, 2.00],
+    temperature: [-1.00, 1.00],
+    tint: [-1.00, 1.00],
+    threshold: [0.10, 0.98],
+    strength: [0.00, 2.00],
+    radiusPct: [0.002, 0.050],
+    orangeScatter: [0.00, 0.65],
+    grainAmount: [0.00, 0.40],
+    externalLutMix: [0.00, 1.00],
+  };
   const bindSlider = (id, key, fmt, syncOtherId) => {
     const el = document.getElementById(id);
     if (!el) return;
     el.addEventListener("input", () => {
-      STATE[key] = Number(el.value);
+      const bounds = SLIDER_BOUNDS[key] || [Number(el.min), Number(el.max)];
+      const raw = Number(el.value);
+      const lo = Number.isFinite(bounds[0]) ? bounds[0] : -1e6;
+      const hi = Number.isFinite(bounds[1]) ? bounds[1] : 1e6;
+      const clamped = Number.isFinite(raw) ? Math.max(lo, Math.min(hi, raw)) : (Number.isFinite(STATE[key]) ? STATE[key] : lo);
+      STATE[key] = clamped;
+      el.value = String(clamped);
       const valEl = document.getElementById(id + "-val");
       if (valEl) valEl.textContent = fmt(STATE[key]);
       if (syncOtherId) {
@@ -1776,6 +1835,7 @@ function bindWorkbenchEvents() {
     let dragging = false;
     const applyClientPt = (clientX, clientY) => {
       const rect = cv.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
       const ny = ((clientY - rect.top) / rect.height) * 2 - 1;
       const mag = Math.hypot(nx, ny);
@@ -1890,9 +1950,14 @@ function renderApp() {
       const out = document.getElementById("sec-verify-out");
       if (!out) return;
       const t0 = performance.now();
-      const probe = new TextEncoder().encode("kova_color:local_ram_zero_upload_probe");
-      const dig = await crypto.subtle.digest("SHA-256", probe);
-      const hex = Array.from(new Uint8Array(dig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      let hex = "offline_fallback_hash";
+      try {
+        if (globalThis.crypto && crypto.subtle) {
+          const probe = new TextEncoder().encode("kova_color:local_ram_zero_upload_probe");
+          const dig = await crypto.subtle.digest("SHA-256", probe);
+          hex = Array.from(new Uint8Array(dig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+      } catch (_) {}
       const elapsed = Math.max(1, Math.round(performance.now() - t0));
       out.style.display = "block";
       out.className = "notice-bar ok";

@@ -1,7 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "slug": "kova-therm-heatsink-coldplate",
-  "product_name": "Kova Therm",
+  "slug": "takt-therm-heatsink-coldplate",
+  "family": "takt",
+  "product_name": "Takt Therm",
   "tagline_en": "Deterministic Offline Forced-Air Heatsink & Microchannel Liquid Cold-Plate Thermal Solver",
   "tagline_zh": "确定性离线风冷散热器与微通道液冷冷板热仿真求解器",
   "category": "Electronics Thermal CAE",
@@ -10,9 +11,28 @@
     { "name": "Ansys Icepak", "annual_cost_usd": 28000 }
   ],
   "pricing": {
-    "model": "one_time_perpetual",
-    "price_usd": 49,
-    "checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+    "model": "yearly_seat_and_team_license",
+    "currency": "USD",
+    "price_usd": 349,
+    "team_site_usd": 990,
+    "billing_unit": "yearly",
+    "checkout_url": "https://physmatlab.com/stations/solvers/thermal_heatsink_coldplate/#pricing"
+  },
+  "media": {
+    "og_card_url": "https://physmatlab.com/stations/assets/station3_solvers_hero.jpg",
+    "preview_loop_url": "https://physmatlab.com/assets/media/physmat_15s_compare.mp4",
+    "demo_video": "https://physmatlab.com/assets/media/physmat_15s_compare.mp4",
+    "screenshots": [
+      "https://physmatlab.com/stations/assets/station3_solvers_hero.jpg",
+      "https://physmatlab.com/assets/showcase/quad_thermal_valve.png",
+      "https://physmatlab.com/assets/og/og_benchmarks.png"
+    ],
+    "preview_loop_slot_10s": {
+      "archetype": "MA4_ENGINEER_BENCHMARK_DOSSIER",
+      "duration_sec": 10,
+      "live_workbench_url": "https://physmatlab.com/stations/solvers/thermal_heatsink_coldplate/",
+      "asset_url": "https://physmatlab.com/assets/media/physmat_15s_compare.mp4"
+    }
   },
   "privacy_guarantee": {
     "offline_execution": true,

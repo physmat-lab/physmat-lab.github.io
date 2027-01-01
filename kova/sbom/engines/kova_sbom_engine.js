@@ -105,10 +105,19 @@
     return h.slice(0, 8) + "-" + h.slice(8, 12) + "-4" + h.slice(13, 16) + "-a" + h.slice(17, 20) + "-" + h.slice(20, 32);
   }
 
+  function safeEncodeUri(str) {
+    const cleaned = String(str ?? "").replace(/[\uD800-\uDFFF]/g, "\uFFFD");
+    try {
+      return encodeURIComponent(cleaned);
+    } catch (_) {
+      return cleaned.replace(/[^a-zA-Z0-9._~-]/g, "_");
+    }
+  }
+
   function buildPurl(ecosystem, name, version) {
-    const eco = String(ecosystem || "generic").toLowerCase();
-    const encName = String(name || "unknown").split("/").map(encodeURIComponent).join("/");
-    const ver = encodeURIComponent(String(version || "0.0.0"));
+    const eco = String(ecosystem || "generic").toLowerCase().replace(/[^a-z0-9+.-]/g, "") || "generic";
+    const encName = String(name || "unknown").slice(0, 512).split("/").map(safeEncodeUri).join("/");
+    const ver = safeEncodeUri(String(version || "0.0.0").slice(0, 128));
     return "pkg:" + eco + "/" + encName + "@" + ver;
   }
 
@@ -324,11 +333,13 @@
     const productName = String(raw.product_name || "embedded-firmware").trim();
     const productVersion = String(raw.product_version || "1.0.0").trim();
     const supplier = String(raw.supplier || "EU OEM Hardware Systems GmbH").trim();
-    const rootRef = "pkg:generic/" + encodeURIComponent(productName) + "@" + encodeURIComponent(productVersion);
+    const rootRef = "pkg:generic/" + safeEncodeUri(productName) + "@" + safeEncodeUri(productVersion);
     const seenKeys = new Map();
     const normalized = [];
+    const origParentNames = [];
 
-    (raw.components || []).forEach(function (c, idx) {
+    (raw.components || []).forEach(function (c) {
+      if (!c || typeof c !== "object") return;
       const name = String(c.name || "unknown-component").trim();
       const version = String(c.version || "0.0.0").trim();
       const ecosystem = String(c.ecosystem || parseEcoFromPurl(c.purl) || "generic").toLowerCase();
@@ -375,19 +386,36 @@
       }
       compObj.risk_level = computeComponentRisk(compObj);
       normalized.push(compObj);
+      origParentNames.push(c.parent_name || null);
     });
 
-    // Resolve parent_ref by name if parent_name was specified
+    // Resolve parent_ref by name with cycle break so circular dependencies stay anchored to root
     const byName = new Map();
     normalized.forEach(function (c) { byName.set(c.name.toLowerCase(), c.bom_ref); });
     normalized.forEach(function (c, i) {
-      const orig = (raw.components || [])[i];
-      if (!c.parent_ref && orig && orig.parent_name) {
-        const found = byName.get(String(orig.parent_name).toLowerCase());
+      const pName = origParentNames[i];
+      if (!c.parent_ref && pName) {
+        const found = byName.get(String(pName).toLowerCase());
         if (found && found !== c.bom_ref) {
           c.parent_ref = found;
           if (c.depth < 2) c.depth = 2;
         }
+      }
+    });
+    // Break pure parent cycles (A -> B -> C -> A) by detaching the entry edge
+    const refMap = new Map();
+    normalized.forEach(function (c) { refMap.set(c.bom_ref, c); });
+    normalized.forEach(function (c) {
+      const visited = new Set([c.bom_ref]);
+      let cur = c;
+      while (cur && cur.parent_ref && refMap.has(cur.parent_ref)) {
+        if (visited.has(cur.parent_ref)) {
+          cur.parent_ref = null;
+          cur.depth = 1;
+          break;
+        }
+        visited.add(cur.parent_ref);
+        cur = refMap.get(cur.parent_ref);
       }
     });
 
@@ -400,6 +428,7 @@
       root_ref: rootRef,
       timestamp: raw.timestamp || new Date().toISOString(),
       incident: raw.incident || null,
+      parse_warning: raw.parse_warning || null,
       components: normalized,
     };
   }
@@ -538,8 +567,18 @@
   // --------------------------------------------------------------------------
   function parseDependencyInput(rawInput, filenameHint) {
     const text = String(rawInput || "").trim();
-    if (!text) return parseDependencyInput(SAMPLE_RED_ALERT_CRA, "red-alert-cra-sample.json");
     const fname = String(filenameHint || "");
+    if (!text) {
+      return normalizeParsedScan({
+        source_format: "empty_input",
+        source_files: [fname || "empty.txt"],
+        product_name: (fname.replace(/\.[^.]+$/, "") || "empty-artifact"),
+        product_version: "0.0.0",
+        supplier: "Unverified Input",
+        parse_warning: "EMPTY_INPUT",
+        components: [],
+      });
+    }
 
     // 4.1 JSON formats: CycloneDX, SPDX, package-lock.json, firmware manifest
     if (text.startsWith("{")) {
@@ -633,15 +672,16 @@
         }
 
         if (obj.packages && typeof obj.packages === "object" && !Array.isArray(obj.packages)) {
-          const rootMeta = obj.packages[""] || {};
+          const rootMeta = (obj.packages[""] && typeof obj.packages[""] === "object") ? obj.packages[""] : {};
           const directDeps = new Set(Object.keys(Object.assign({}, rootMeta.dependencies, rootMeta.devDependencies)));
           const parentLookup = new Map();
           Object.keys(obj.packages).forEach(function (k) {
             if (!k) return;
             const entry = obj.packages[k];
+            if (!entry || typeof entry !== "object") return;
             const parentName = k.replace(/^.*node_modules\//, "");
             Object.keys(entry.dependencies || {}).forEach(function (child) {
-              if (!directDeps.has(child) && !parentLookup.has(child)) {
+              if (!directDeps.has(child) && !parentLookup.has(child) && child !== parentName) {
                 parentLookup.set(child, parentName);
               }
             });
@@ -650,8 +690,9 @@
           Object.keys(obj.packages).forEach(function (k) {
             if (!k) return;
             const entry = obj.packages[k];
+            if (!entry || typeof entry !== "object") return;
             const name = k.replace(/^.*node_modules\//, "");
-            const ver = entry.version || "0.0.0";
+            const ver = String(entry.version || "0.0.0");
             const isDirect = directDeps.size === 0 || directDeps.has(name);
             comps.push({
               name: name,
@@ -674,6 +715,44 @@
           });
         }
 
+        if (obj.dependencies && typeof obj.dependencies === "object" && !Array.isArray(obj.dependencies)) {
+          const comps = [];
+          const visitedV1 = new Set();
+          const walkDeps = function (depMap, depth, parentName) {
+            if (!depMap || typeof depMap !== "object" || depth > 24) return;
+            Object.keys(depMap).forEach(function (name) {
+              const entry = depMap[name];
+              if (!entry || typeof entry !== "object") return;
+              const ver = String(entry.version || "0.0.0");
+              const key = name + "@" + ver;
+              if (visitedV1.has(key)) return;
+              visitedV1.add(key);
+              comps.push({
+                name: name,
+                version: ver,
+                ecosystem: "npm",
+                purl: buildPurl("npm", name, ver),
+                license: entry.license || "NOASSERTION",
+                resolved: entry.resolved || "",
+                depth: depth,
+                parent_name: parentName || null,
+              });
+              if (entry.dependencies && typeof entry.dependencies === "object") {
+                walkDeps(entry.dependencies, depth + 1, name);
+              }
+            });
+          };
+          walkDeps(obj.dependencies, 1, null);
+          return normalizeParsedScan({
+            source_format: "package-lock.json",
+            source_files: [fname || "package-lock.json"],
+            product_name: obj.name || "npm-project",
+            product_version: obj.version || "1.0.0",
+            supplier: "npm Registry Lockfile v1",
+            components: comps,
+          });
+        }
+
         if (Array.isArray(obj.components)) {
           return normalizeParsedScan({
             source_format: "firmware_manifest_json",
@@ -685,7 +764,17 @@
             components: obj.components,
           });
         }
-      } catch (_) {}
+      } catch (_) {
+        return normalizeParsedScan({
+          source_format: "malformed_json",
+          source_files: [fname || "malformed.json"],
+          product_name: fname.replace(/\.[^.]+$/, "") || "malformed-json",
+          product_version: "0.0.0",
+          supplier: "Unverified Input",
+          parse_warning: "INVALID_JSON",
+          components: [],
+        });
+      }
     }
 
     // 4.2 Cargo.lock parser
@@ -860,22 +949,24 @@
 
   function extractAsciiStrings(bytes, minLen, maxBytesScan) {
     const limit = Math.min(bytes.length, maxBytesScan || 2 * 1024 * 1024);
+    const minL = minLen || 6;
+    const maxSingleStr = 2048;
     const strings = [];
-    let cur = [];
+    let cur = "";
     for (let i = 0; i < limit; i++) {
       const b = bytes[i];
       if (b >= 32 && b <= 126) {
-        cur.push(b);
+        if (cur.length < maxSingleStr) cur += String.fromCharCode(b);
       } else {
-        if (cur.length >= (minLen || 6)) {
-          strings.push(String.fromCharCode.apply(null, cur));
+        if (cur.length >= minL) {
+          strings.push(cur);
           if (strings.length >= 4000) break;
         }
-        cur = [];
+        cur = "";
       }
     }
-    if (cur.length >= (minLen || 6)) {
-      strings.push(String.fromCharCode.apply(null, cur));
+    if (cur.length >= minL && strings.length < 4000) {
+      strings.push(cur);
     }
     return strings;
   }
@@ -1011,12 +1102,15 @@
       };
     });
 
-    const craScore = Math.max(0, 100 - summary.strong_copyleft * 22 - summary.unknown_noassertion * 10 - summary.weak_copyleft * 3);
+    const total = parsed.components.length;
+    const craScore = total === 0
+      ? 0
+      : Math.max(0, 100 - summary.strong_copyleft * 22 - summary.unknown_noassertion * 10 - summary.weak_copyleft * 3);
     return {
-      component_count: parsed.components.length,
+      component_count: total,
       summary: summary,
       cra_annex_i_license_score: craScore,
-      commercial_firmware_ready: summary.strong_copyleft === 0 && summary.unknown_noassertion === 0,
+      commercial_firmware_ready: total > 0 && summary.strong_copyleft === 0 && summary.unknown_noassertion === 0,
       findings: findings,
     };
   }
@@ -1047,7 +1141,7 @@
         framework: "NTIA",
         title_en: "Supplier & Manufacturer Metadata",
         title_zh: "供应商与制造商元数据",
-        status: (parsed.supplier && withSupplier >= Math.ceil(total * 0.7)) ? "PASS" : (parsed.supplier ? "WARN" : "FAIL"),
+        status: total > 0 && parsed.supplier && withSupplier >= Math.ceil(total * 0.7) ? "PASS" : (total > 0 && parsed.supplier ? "WARN" : "FAIL"),
         metric: withSupplier + "/" + total + " attributed",
       },
       {
@@ -1063,7 +1157,7 @@
         framework: "NTIA",
         title_en: "Component Version Pinning",
         title_zh: "组件精确版本号锁定",
-        status: total > 0 && validVers === total ? "PASS" : "WARN",
+        status: total === 0 ? "FAIL" : (validVers === total ? "PASS" : "WARN"),
         metric: validVers + "/" + total,
       },
       {
@@ -1087,7 +1181,7 @@
         framework: "NTIA",
         title_en: "SBOM Author & Deterministic Tool Provenance",
         title_zh: "SBOM 签发工具与确定性来源",
-        status: "PASS",
+        status: total > 0 ? "PASS" : "FAIL",
         metric: "Kova SBOM v" + ENGINE_VERSION,
       },
       {
@@ -1095,7 +1189,7 @@
         framework: "NTIA",
         title_en: "ISO-8601 UTC Generation Timestamp",
         title_zh: "ISO-8601 UTC 生成时间戳",
-        status: parsed.timestamp ? "PASS" : "FAIL",
+        status: total > 0 && parsed.timestamp ? "PASS" : "FAIL",
         metric: String(parsed.timestamp || "").slice(0, 19) + "Z",
       },
       {
@@ -1111,7 +1205,7 @@
         framework: "EU CRA Annex I",
         title_en: "Zero Unmitigated Critical/High Vulnerabilities (VEX)",
         title_zh: "无未研判/未缓解高危与严重 CVE（VEX 闭环）",
-        status: activeHighCves.length === 0 ? "PASS" : "FAIL",
+        status: total > 0 && activeHighCves.length === 0 ? "PASS" : "FAIL",
         metric: activeHighCves.length + " open Critical/High",
       },
       {
@@ -1119,7 +1213,7 @@
         framework: "EU CRA Annex I",
         title_en: "Commercial License & Copyleft Clearance",
         title_zh: "商业固件强传染 GPL/AGPL 与未知许可清零",
-        status: strongCopyleft > 0 ? "FAIL" : (unknownLic > 0 ? "WARN" : "PASS"),
+        status: total === 0 || strongCopyleft > 0 ? "FAIL" : (unknownLic > 0 ? "WARN" : "PASS"),
         metric: strongCopyleft + " copyleft · " + unknownLic + " unknown",
       },
       {
@@ -1227,7 +1321,7 @@
   // 7. Standard Exporters: CycloneDX 1.5, SPDX 2.3, ENISA 24h, Markdown, CI Policy
   // --------------------------------------------------------------------------
   function buildCycloneDx15(parsed) {
-    const rootRef = parsed.root_ref || ("pkg:generic/" + encodeURIComponent(parsed.product_name) + "@" + encodeURIComponent(parsed.product_version));
+    const rootRef = parsed.root_ref || ("pkg:generic/" + safeEncodeUri(parsed.product_name) + "@" + safeEncodeUri(parsed.product_version));
     const seed = parsed.product_name + "@" + parsed.product_version + ":" + parsed.components.length;
     const components = parsed.components.map(function (c) {
       return {
@@ -1454,6 +1548,15 @@
     return payload;
   }
 
+  function escMdCell(v) {
+    return String(v ?? "")
+      .replace(/[\r\n]+/g, " ")
+      .replace(/\|/g, "\\|")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/`/g, "'");
+  }
+
   function buildEnisaMarkdownReport(parsed, incidentMeta, scorecard, licenseAudit) {
     const pack = buildEnisa24hPack(parsed, incidentMeta);
     const sc = scorecard || evaluateNtiaCraScorecard(parsed);
@@ -1461,13 +1564,13 @@
     const lines = [
       "# EU CRA 2027 / ENISA 24h Early Warning & VEX Audit Report",
       "",
-      "- **Product**: `" + parsed.product_name + "` v`" + parsed.product_version + "`",
-      "- **Manufacturer**: " + pack.manufacturer.name,
-      "- **CSIRT Target**: " + pack.manufacturer.csirt_target,
-      "- **Generated (UTC)**: `" + pack.created_at_utc + "`",
-      "- **Art. 14 24h Early Warning Deadline**: `" + pack.deadlines_utc.art14_early_warning_24h + "`",
-      "- **Art. 14 72h Notification Deadline**: `" + pack.deadlines_utc.art14_vulnerability_notification_72h + "`",
-      "- **Evidence SHA-256**: `" + pack.evidence_sha256 + "`",
+      "- **Product**: `" + escMdCell(parsed.product_name) + "` v`" + escMdCell(parsed.product_version) + "`",
+      "- **Manufacturer**: " + escMdCell(pack.manufacturer.name),
+      "- **CSIRT Target**: " + escMdCell(pack.manufacturer.csirt_target),
+      "- **Generated (UTC)**: `" + escMdCell(pack.created_at_utc) + "`",
+      "- **Art. 14 24h Early Warning Deadline**: `" + escMdCell(pack.deadlines_utc.art14_early_warning_24h) + "`",
+      "- **Art. 14 72h Notification Deadline**: `" + escMdCell(pack.deadlines_utc.art14_vulnerability_notification_72h) + "`",
+      "- **Evidence SHA-256**: `" + escMdCell(pack.evidence_sha256) + "`",
       "",
       "## 1. Executive Compliance Summary",
       "",
@@ -1477,7 +1580,7 @@
       "| EU CRA + NTIA Readiness Score | " + sc.score + "% (" + sc.pass_count + " PASS / " + sc.warn_count + " WARN / " + sc.fail_count + " FAIL) |",
       "| Strong Copyleft (GPL/AGPL) | " + lic.summary.strong_copyleft + " |",
       "| Unknown / NOASSERTION Licenses | " + lic.summary.unknown_noassertion + " |",
-      "| Primary CVE Reference | " + pack.incident.cve_id + " (Actively Exploited: " + (pack.incident.actively_exploited ? "YES" : "NO") + ") |",
+      "| Primary CVE Reference | " + escMdCell(pack.incident.cve_id) + " (Actively Exploited: " + (pack.incident.actively_exploited ? "YES" : "NO") + ") |",
       "",
       "## 2. OpenVEX Vulnerability Statements",
       "",
@@ -1488,16 +1591,16 @@
       lines.push("| None | — | CLEAN | not_affected | No known advisories matched |");
     } else {
       pack.vex_statements.forEach(function (st) {
-        lines.push("| " + st.vulnerability + " | `" + st.product + "` | " + st.severity + " (" + st.cvss + ") | **" + st.status + "** | " + (st.justification || "—") + " |");
+        lines.push("| " + escMdCell(st.vulnerability) + " | `" + escMdCell(st.product) + "` | " + escMdCell(st.severity) + " (" + st.cvss + ") | **" + escMdCell(st.status) + "** | " + escMdCell(st.justification || "—") + " |");
       });
     }
     lines.push("", "## 3. NTIA & EU CRA Annex I Verification", "", "| Rule | Framework | Status | Measured Evidence |", "| :--- | :--- | :--- | :--- |");
     sc.checks.forEach(function (c) {
-      lines.push("| " + c.id + " | " + c.framework + " | " + c.status + " | " + c.metric + " |");
+      lines.push("| " + escMdCell(c.id) + " | " + escMdCell(c.framework) + " | " + escMdCell(c.status) + " | " + escMdCell(c.metric) + " |");
     });
     lines.push("", "## 4. Component Inventory (SHA-256 & PURL)", "", "| Component | Version | Ecosystem | License | Risk | SHA-256 (16-hex) |", "| :--- | :--- | :--- | :--- | :--- | :--- |");
     parsed.components.forEach(function (c) {
-      lines.push("| " + c.name + " | " + c.version + " | " + c.ecosystem + " | " + c.license + " | " + c.risk_level.toUpperCase() + " | `" + c.sha256.slice(0, 16) + "` |");
+      lines.push("| " + escMdCell(c.name) + " | " + escMdCell(c.version) + " | " + escMdCell(c.ecosystem) + " | " + escMdCell(c.license) + " | " + escMdCell(c.risk_level.toUpperCase()) + " | `" + escMdCell(c.sha256.slice(0, 16)) + "` |");
     });
     return lines.join("\n") + "\n";
   }
@@ -1575,7 +1678,7 @@
       "  cra-sbom-policy:",
       "    runs-on: ubuntu-latest",
       "    env:",
-      "      SBOM_PRODUCT: \"" + String(productName || "firmware-target").replace(/"/g, "") + "\"",
+      "      SBOM_PRODUCT: \"" + String(productName || "firmware-target").replace(/[\r\n\x00-\x1f"\\]/g, "_").slice(0, 128) + "\"",
       "      POLICY_BLOCK_STRONG_COPYLEFT: \"" + cfg.block_strong_copyleft + "\"",
       "      POLICY_BLOCK_UNKNOWN_LICENSE: \"" + cfg.block_unknown_license + "\"",
       "      POLICY_BLOCK_CRITICAL_CVE: \"" + cfg.block_critical_cve + "\"",

@@ -23,7 +23,11 @@ language:
   - zh
 ---
 
-# PhysData RLVR Ground-Truth Verified Reasoning Corpus
+# Vero Proof — RLVR Ground-Truth Verified Reasoning Corpus
+
+![Vero Proof Verifiable Formal Reasoning Benchmark Preview](https://physmatlab.com/assets/og/og_benchmarks.png)
+
+> **10s Demo Loop Slot**: [Watch Deterministic Verification Comparison Loop](https://physmatlab.com/assets/media/physmat_15s_compare.mp4) · [Open Interactive 100-Task Explorer](https://physmatlab.com/stations/synthdata/rlvr_verified_reasoning_corpus/)
 
 > **100% Machine-Verifiable Formal Reasoning Tasks with Zero-Hallucination Mathematical Witnesses — Built for GRPO / PPO / RLVR Post-Training.**
 
@@ -65,7 +69,7 @@ node generator.mjs --scale 50000 --seed 998244353 --out dataset/rlvr_50000.ndjso
 
 ## Commercial Licensing for Foundation Model Labs
 
-Private-seed non-leaked corpora (`10,000` to `500,000+` tasks), curriculum difficulty ladders (`L1–L5`), custom formal domains, and high-throughput GRPO/PPO Reward Verifier microservices are licensed by **PhysMat Lab**.
+Private-seed non-leaked corpora (`$14,900` Lab Pro 10,000 tasks · `$49,000` Enterprise Exclusive 50,000–500,000+ tasks), curriculum difficulty ladders (`Tier 1–5`), custom formal domains, and high-throughput GRPO/PPO Reward Verifier microservices are licensed by **PhysMat Lab**.
 
 - **Contact**: `hello@physmatlab.com`
-- **Website**: `https://physmatlab.com`
+- **Landing & Licensing**: [https://physmatlab.com/stations/synthdata/rlvr_verified_reasoning_corpus/](https://physmatlab.com/stations/synthdata/rlvr_verified_reasoning_corpus/)

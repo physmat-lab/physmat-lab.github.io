@@ -403,8 +403,26 @@
 
   async function parsePdfArrayBuffer(arrayBuffer) {
     const bytes = arrayBuffer instanceof Uint8Array ? arrayBuffer : new Uint8Array(arrayBuffer);
+    if (bytes.length === 0) throw new Error("EMPTY_PDF_FILE");
+    if (bytes.length > 35 * 1024 * 1024) throw new Error("PDF_TOO_LARGE_MAX_35MB");
     let latin = "";
-    for (let i = 0; i < bytes.length; i++) latin += String.fromCharCode(bytes[i]);
+    if (typeof TextDecoder !== "undefined") {
+      try {
+        latin = new TextDecoder("latin1").decode(bytes);
+      } catch {
+        const chunks = [];
+        for (let i = 0; i < bytes.length; i += 32768) {
+          chunks.push(String.fromCharCode.apply(null, bytes.subarray(i, i + 32768)));
+        }
+        latin = chunks.join("");
+      }
+    } else {
+      const chunks = [];
+      for (let i = 0; i < bytes.length; i += 32768) {
+        chunks.push(String.fromCharCode.apply(null, bytes.subarray(i, i + 32768)));
+      }
+      latin = chunks.join("");
+    }
     if (!latin.slice(0, 1024).includes("%PDF-")) {
       throw new Error("INVALID_PDF_SIGNATURE");
     }

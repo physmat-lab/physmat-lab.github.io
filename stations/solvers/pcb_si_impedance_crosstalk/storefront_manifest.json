@@ -1,8 +1,9 @@
 {
   "schema": "PHYSMAT_STOREFRONT_MANIFEST_V1",
-  "product_id": "kova-si-pcb-impedance-crosstalk",
+  "product_id": "takt-si-pcb-impedance-crosstalk",
+  "family": "takt",
   "brand": "PhysMat Lab",
-  "product_name": "Kova SI",
+  "product_name": "Takt SI",
   "tagline_en": "Deterministic Offline PCB Impedance, Crosstalk & 28 GHz Insertion Loss Workbench",
   "tagline_zh": "离线确定性 PCB 阻抗、串扰与 28 GHz 插入损耗求解工作台",
   "category": "EDA / Signal Integrity Solver",
@@ -34,10 +35,29 @@
     "Interactive SVG PCB stackup cross-section, 1-28 GHz loss chart, CSV/JSON export, EN/ZH UI"
   ],
   "pricing_and_checkout": {
-    "creem_checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ",
+    "price_usd": 299,
+    "team_site_usd": 799,
+    "billing_unit": "yearly",
+    "checkout_url": "https://physmatlab.com/stations/solvers/pcb_si_impedance_crosstalk/#pricing",
     "afdian_cn_url": "https://ifdian.net/a/physmatlab",
-    "website": "https://physmatlab.com",
+    "website": "https://physmatlab.com/stations/solvers/pcb_si_impedance_crosstalk/",
     "support_email": "hello@physmatlab.com",
     "licensing_email": "licensing@physmatlab.com"
+  },
+  "media": {
+    "og_card_url": "https://physmatlab.com/stations/assets/station3_solvers_hero.jpg",
+    "preview_loop_url": "https://physmatlab.com/assets/cinema_clips/exactsynth_wafer.mp4",
+    "demo_video": "https://physmatlab.com/assets/cinema_clips/exactsynth_wafer.mp4",
+    "screenshots": [
+      "https://physmatlab.com/stations/assets/station3_solvers_hero.jpg",
+      "https://physmatlab.com/kova/silicon/og_kova_silicon.png",
+      "https://physmatlab.com/assets/og/og_exactsynth.png"
+    ],
+    "preview_loop_slot_10s": {
+      "archetype": "MA3_WORKSHOP_TO_SOFTWARE",
+      "duration_sec": 10,
+      "live_workbench_url": "https://physmatlab.com/stations/solvers/pcb_si_impedance_crosstalk/",
+      "asset_url": "https://physmatlab.com/assets/cinema_clips/exactsynth_wafer.mp4"
+    }
   }
 }

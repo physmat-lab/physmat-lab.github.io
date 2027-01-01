@@ -1,8 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "sku_id": "kova_prism_0kb_dispersion_caustics",
-  "product_name": "Kova Prism — 0 KB Analytic Spectral Dispersion & Caustics",
-  "product_name_zh": "Kova Prism — 0 KB 解析光学玻璃色散与焦散着色器套件",
+  "sku_id": "faro_prism_0kb_dispersion_caustics",
+  "family": "faro",
+  "product_name": "Faro Prism — 0 KB Analytic Spectral Dispersion & Caustics",
+  "product_name_zh": "Faro Prism — 0 KB 解析光学玻璃色散与焦散着色器套件",
   "category": "Analytic Optics / Real-Time Shaders",
   "lut_footprint_bytes": 0,
   "engines": [
@@ -29,37 +30,53 @@
   ],
   "platforms": {
     "fab": {
-      "listing_title": "Kova Prism — 0 KB LUT Analytic Sellmeier Glass Dispersion & Caustics (UE5/Unity/Blender/Vulkan)",
-      "personal_price_usd": 39,
-      "professional_price_usd": 119,
+      "listing_title": "Faro Prism — 0 KB LUT Analytic Sellmeier Glass Dispersion & Caustics (UE5/Unity/Blender/Vulkan)",
+      "personal_price_usd": 89,
+      "professional_price_usd": 269,
       "license": "Standard / Professional Fab License",
       "revenue_share_pct": 88,
       "tags": ["glass", "dispersion", "caustics", "sellmeier", "jewelry", "shader", "hlsl", "zero-lut"]
     },
     "superhive": {
-      "listing_title": "Kova Prism: 0 KB Analytic Sellmeier Dispersion & Caustics OSL + 4-Engine Pack",
-      "indie_price_usd": 39,
-      "studio_price_usd": 119,
+      "listing_title": "Faro Prism: 0 KB Analytic Sellmeier Dispersion & Caustics OSL + 4-Engine Pack",
+      "indie_price_usd": 89,
+      "studio_price_usd": 269,
       "license": "Commercial Royalty-Free (Blender OSL + Cross-Engine Source)",
       "tags": ["blender", "osl", "cycles", "glass", "diamond", "perfume", "caustics"]
     },
     "booth": {
-      "listing_title": "Kova Prism 0KB 解析分光・コースティクス シェーダー (Unity / Blender / UE5 / Vulkan)",
-      "personal_price_jpy": 5800,
-      "studio_price_jpy": 17800,
+      "listing_title": "Faro Prism 0KB 解析分光・コースティクス シェーダー (Unity / Blender / UE5 / Vulkan)",
+      "personal_price_jpy": 13400,
+      "studio_price_jpy": 40400,
       "tags": ["Shader", "Unity", "Blender", "Dispersion", "Glass", "Caustics"]
     },
     "gumroad": {
-      "listing_title": "Kova Prism — 0 KB Analytic Spectral Glass Dispersion & Caustics",
-      "indie_price_usd": 39,
-      "studio_price_usd": 119,
-      "creem_direct_checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+      "listing_title": "Faro Prism — 0 KB Analytic Spectral Glass Dispersion & Caustics",
+      "indie_price_usd": 89,
+      "studio_price_usd": 269,
+      "checkout_url": "https://physmatlab.com/stations/shaders/dispersion_caustics_glass/#pricing"
     },
     "afdian": {
-      "listing_title": "Kova Prism 0 KB 解析色散玻璃与焦散 4 引擎源码包（UE5/Unity/Blender/Vulkan）",
-      "indie_price_cny": 249,
-      "studio_price_cny": 799,
+      "listing_title": "Faro Prism 0 KB 解析色散玻璃与焦散 4 引擎源码包（UE5/Unity/Blender/Vulkan）",
+      "indie_price_cny": 648,
+      "studio_price_cny": 1948,
       "storefront_url": "https://ifdian.net/a/physmatlab"
+    }
+  },
+  "media": {
+    "og_card_url": "https://physmatlab.com/kova/optics/og_kova_optics.png",
+    "preview_loop_url": "https://physmatlab.com/assets/cinema_clips/optics_jade_prism.mp4",
+    "demo_video": "https://physmatlab.com/assets/cinema_clips/optics_jade_prism.mp4",
+    "screenshots": [
+      "https://physmatlab.com/stations/assets/station1_shaders_hero.jpg",
+      "https://physmatlab.com/assets/hero/hero_optics_prism.webp",
+      "https://physmatlab.com/assets/cinema/poster_optics_jade_prism.webp"
+    ],
+    "preview_loop_slot_10s": {
+      "archetype": "MA2_REALTIME_3D_SPLIT",
+      "duration_sec": 10,
+      "live_workbench_url": "https://physmatlab.com/stations/shaders/dispersion_caustics_glass/",
+      "asset_url": "https://physmatlab.com/assets/cinema_clips/optics_jade_prism.mp4"
     }
   }
 }

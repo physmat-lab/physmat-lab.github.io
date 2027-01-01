@@ -20,9 +20,9 @@ import {
   ocrAndSearchablePdf,
   burnRedactedPdf,
   runCompliancePreflight,
-} from "./pdf_engine.js?v=94e0eed9";
+} from "./pdf_engine.js?v=83a36971";
 
-import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=4b8cf774";
+import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=88bbca17";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -251,6 +251,7 @@ const state = {
   route: INITIAL_ROUTE,
   files: [],
   result: null,
+  busy: false,
   previewSeq: 0,
   redactionBoxes: [
     { page: 1, x: 0.56, y: 0.16, w: 0.24, h: 0.036, reason: "FRCP 5.2" },
@@ -964,100 +965,109 @@ function wireSignaturePad() {
 }
 
 async function loadSampleForTool(tool, opts = {}) {
-  state.files = [];
+  if (!opts.internal && state.busy) return;
+  const created = [];
   if (tool.id === "merge-pdf") {
-    state.files.push({ ...(await generateSamplePdf("contract")), isSample: true });
-    state.files.push({ ...(await generateSamplePdf("appendix")), isSample: true });
+    created.push({ ...(await generateSamplePdf("contract")), isSample: true });
+    created.push({ ...(await generateSamplePdf("appendix")), isSample: true });
   } else if (tool.id === "compress-pdf") {
-    state.files.push({ ...(await generateSamplePdf("photo_report")), isSample: true });
+    created.push({ ...(await generateSamplePdf("photo_report")), isSample: true });
   } else if (tool.id === "pdf-to-excel") {
-    state.files.push({ ...(await generateSamplePdf("invoice_table")), isSample: true });
+    created.push({ ...(await generateSamplePdf("invoice_table")), isSample: true });
   } else if (tool.id === "compare-pdf") {
-    state.files.push({ ...(await generateSamplePdf("contract_v1")), isSample: true });
-    state.files.push({ ...(await generateSamplePdf("contract_v2")), isSample: true });
+    created.push({ ...(await generateSamplePdf("contract_v1")), isSample: true });
+    created.push({ ...(await generateSamplePdf("contract_v2")), isSample: true });
   } else if (tool.id === "ocr-pdf") {
-    state.files.push({ ...(await generateSamplePdf("scanned_memo")), isSample: true });
+    created.push({ ...(await generateSamplePdf("scanned_memo")), isSample: true });
   } else if (tool.id === "images-to-pdf") {
-    state.files.push({ ...(await generateSampleImagePng("Figure 1 — Kova Local Diagram")), isSample: true });
+    created.push({ ...(await generateSampleImagePng("Figure 1 — Kova Local Diagram")), isSample: true });
   } else if (tool.id === "redact-pdf") {
-    state.files.push({ ...(await generateSamplePdf("exhibit")), isSample: true });
+    created.push({ ...(await generateSamplePdf("exhibit")), isSample: true });
   } else {
-    state.files.push({ ...(await generateSamplePdf("contract")), isSample: true });
+    created.push({ ...(await generateSamplePdf("contract")), isSample: true });
   }
+  state.files = created;
   updateFileListUI();
   if (!opts.skipPreview) scheduleInteractivePreview(tool);
 }
 
 async function executeTool(tool) {
+  if (state.busy) return;
+  state.busy = true;
+  const runBtn = document.getElementById("btn-run-tool");
   const statusEl = document.getElementById("engine-status");
   const resultSlot = document.getElementById("result-slot");
   const zh = isZh();
   const t0 = performance.now();
+  if (runBtn) runBtn.disabled = true;
   if (statusEl) statusEl.textContent = t("status_processing");
   try {
     let usedAutoSample = false;
     if (!state.files.length) {
       usedAutoSample = true;
-      await loadSampleForTool(tool, { skipPreview: true });
+      await loadSampleForTool(tool, { skipPreview: true, internal: true });
     }
+    const workFiles = state.files.slice();
+    if (!workFiles.length) throw new Error(zh ? "未找到有效输入文件" : "No valid input file available");
     let outHtml = "";
-    const inBytes = state.files.reduce((a, b) => a + b.bytes.length, 0);
-    const zeroUp = zh ? "0 B 上传" : "0 B uploaded";
+    const inBytes = workFiles.reduce((a, b) => a + b.bytes.length, 0);
+    const localNote = zh ? "已在本机生成" : "Processed locally";
     const dlTxt = (fn) => (zh ? `立即下载 ${escHtml(fn)}` : `Download ${escHtml(fn)}`);
-    const elapsed = () => Math.round(performance.now() - t0);
 
     if (tool.id === "merge-pdf") {
-      const r = await mergePdfs(state.files);
+      const r = await mergePdfs(workFiles);
       state.result = r;
-      const title = zh ? `已合并 ${state.files.length} 份 PDF → ${r.pages} 页` : `Merged ${state.files.length} PDFs → ${r.pages} pages`;
-      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${elapsed()} ms · ${zeroUp}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
+      const title = zh ? `已合并 ${workFiles.length} 份 PDF → ${r.pages} 页` : `Merged ${workFiles.length} PDFs → ${r.pages} pages`;
+      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${localNote}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
     } else if (tool.id === "split-pdf") {
       const range = document.getElementById("opt-range")?.value || "1-2";
-      const r = await splitPdf(state.files[0], range);
+      const r = await splitPdf(workFiles[0], range);
       state.result = r;
       const title = zh ? `已提取 ${r.pages} 页（范围：${escHtml(range)}）` : `Extracted ${r.pages} page(s) (${escHtml(range)})`;
-      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${elapsed()} ms · ${zeroUp}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
+      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${localNote}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
     } else if (tool.id === "compress-pdf") {
       const mode = document.getElementById("opt-comp-mode")?.value || "balanced";
-      const r = await compressPdf(state.files[0], mode);
+      const r = await compressPdf(workFiles[0], mode);
       const savedPct = Math.round(((inBytes - r.bytes.length) / Math.max(1, inBytes)) * 100);
       state.result = r;
       const title = zh ? `已压缩 ${r.pages} 页（${escHtml(r.strategy)}）` : `Compressed ${r.pages} page(s) (${escHtml(r.strategy)})`;
-      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(inBytes)} → ${fmtBytes(r.bytes.length)} (-${Math.max(0, savedPct)}%) · ${elapsed()} ms · ${zeroUp}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
+      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(inBytes)} → ${fmtBytes(r.bytes.length)} (-${Math.max(0, savedPct)}%) · ${localNote}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
     } else if (tool.id === "pdf-to-word") {
-      const r = await pdfToWordDocx(state.files[0]);
+      const r = await pdfToWordDocx(workFiles[0]);
       state.result = r;
       const title = zh ? `已转换 ${r.pages} 页 → ${r.paragraphs} 个可编辑 Word 段落 (.docx)` : `Converted ${r.pages} pages → ${r.paragraphs} editable Word paragraphs (.docx)`;
-      const stats = zh ? `标准 .docx 验真通过 · ${fmtBytes(r.bytes.length)} · ${elapsed()} ms · ${zeroUp}` : `Valid .docx verified · ${fmtBytes(r.bytes.length)} · ${elapsed()} ms · ${zeroUp}`;
+      const stats = zh ? `Word 文档已就绪 · ${fmtBytes(r.bytes.length)} · ${localNote}` : `Ready for Word & LibreOffice · ${fmtBytes(r.bytes.length)} · ${localNote}`;
       outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${stats}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
     } else if (tool.id === "pdf-to-excel") {
-      const r = await pdfToExcelAndCsv(state.files[0]);
+      const r = await pdfToExcelAndCsv(workFiles[0]);
       state.result = { bytes: r.xlsxBytes, filename: r.xlsxFilename, mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", secondary: { bytes: r.csvBytes, filename: r.csvFilename, mime: "text/csv;charset=utf-8" } };
       const rowsHtml = r.previewRows.map((row, idx) => `<tr>${row.map((c) => idx === 0 ? `<th>${escHtml(c)}</th>` : `<td>${escHtml(c)}</td>`).join("")}</tr>`).join("");
       const title = zh ? `已提取 ${r.rowCount} 行 × ${r.colCount} 列（共 ${r.pages} 页）` : `Extracted ${r.rowCount} rows × ${r.colCount} columns across ${r.pages} page(s)`;
       const stats = zh
-        ? `标准 .xlsx (ZIP PK 验真=${r.zipMagicVerified}) ${fmtBytes(r.xlsxBytes.length)} + .csv ${fmtBytes(r.csvBytes.length)} · ${elapsed()} ms · ${zeroUp}`
-        : `Valid .xlsx (ZIP PK verified=${r.zipMagicVerified}) ${fmtBytes(r.xlsxBytes.length)} + .csv ${fmtBytes(r.csvBytes.length)} · ${elapsed()} ms · ${zeroUp}`;
+        ? `Excel (.xlsx) ${fmtBytes(r.xlsxBytes.length)} · CSV ${fmtBytes(r.csvBytes.length)} · ${localNote}`
+        : `Excel (.xlsx) ${fmtBytes(r.xlsxBytes.length)} · CSV ${fmtBytes(r.csvBytes.length)} · ${localNote}`;
       outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${stats}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${zh ? "立即下载 .xlsx" : "Download .xlsx"}</button><button class="btn-secondary" id="btn-dl-secondary" type="button">${zh ? "立即下载 .csv" : "Download .csv"}</button></div></div><div class="data-table-wrap"><table class="data-table"><tbody>${rowsHtml}</tbody></table></div>`;
     } else if (tool.id === "compare-pdf") {
-      if (state.files.length < 2) {
-        state.files.push({ ...(await generateSamplePdf("contract_v2")), isSample: true });
+      if (workFiles.length < 2) {
+        const extra = { ...(await generateSamplePdf("contract_v2")), isSample: true };
+        workFiles.push(extra);
+        state.files = workFiles.slice();
         updateFileListUI();
       }
-      const r = await compareTwoPdfs(state.files[0], state.files[1]);
+      const r = await compareTwoPdfs(workFiles[0], workFiles[1]);
       state.result = { bytes: r.reportHtmlBytes, filename: r.htmlFilename, mime: "text/html;charset=utf-8", secondary: { bytes: r.reportJsonBytes, filename: r.jsonFilename, mime: "application/json" } };
       const diffHtml = r.diffLines.map((ln) => `<div class="diff-line ${ln.type}"><span class="diff-sig">${ln.type === "added" ? "+" : ln.type === "removed" ? "−" : " "}</span><span class="diff-pg">p${ln.pageB || ln.pageA}</span><span>${escHtml(ln.text)}</span></div>`).join("");
       const title = zh
         ? `已比对 ${escHtml(r.filenameA)} 与 ${escHtml(r.filenameB)} · +${r.addedCount} 处新增 / −${r.removedCount} 处删除`
         : `Compared ${escHtml(r.filenameA)} vs ${escHtml(r.filenameB)} · +${r.addedCount} added / −${r.removedCount} removed`;
       const stats = zh
-        ? `SHA-256 ${r.sha256A.slice(0, 12)}… 对比 ${r.sha256B.slice(0, 12)}… · ${r.unchangedCount} 行未变 · ${elapsed()} ms · ${zeroUp}`
-        : `SHA-256 ${r.sha256A.slice(0, 12)}… vs ${r.sha256B.slice(0, 12)}… · ${r.unchangedCount} unchanged · ${elapsed()} ms · ${zeroUp}`;
+        ? `${r.unchangedCount} 行保持一致 · 完整校验摘要已写入导出报告 · ${localNote}`
+        : `${r.unchangedCount} unchanged lines · Integrity digest included in exported report · ${localNote}`;
       outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${stats}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${zh ? "立即下载 HTML 差异报告" : "Download HTML Diff"}</button><button class="btn-secondary" id="btn-dl-secondary" type="button">${zh ? "立即下载 JSON" : "Download JSON"}</button></div></div><div class="diff-ledger">${diffHtml}</div>`;
     } else if (tool.id === "ocr-pdf") {
       const cleanup = (document.getElementById("opt-ocr-cleanup")?.value || "true") === "true";
       const indexNote = document.getElementById("opt-ocr-note")?.value || "";
-      const r = await ocrAndSearchablePdf(state.files[0], { cleanup, indexNote });
+      const r = await ocrAndSearchablePdf(workFiles[0], { cleanup, indexNote });
       state.result = { bytes: r.bytes, filename: r.filename, mime: "application/pdf" };
       const diagRows = r.diagnostics.map((d) => `<tr><td>${zh ? `第 ${d.page} 页` : `Page ${d.page}`}</td><td>${escHtml(d.classification)}</td><td>${d.native_chars}</td><td>${d.ink_coverage_pct}%</td><td>${d.detected_line_bands}</td><td>${d.searchable_layer_added ? (zh ? "已清理并写入文字层" : "Added + Cleaned") : (zh ? "原生矢量完好" : "Native Vector Intact")}</td></tr>`).join("");
       const title = zh
@@ -1066,39 +1076,41 @@ async function executeTool(tool) {
       const thHtml = zh
         ? "<tr><th>页码</th><th>识别类型</th><th>原生字符</th><th>油墨覆盖</th><th>文本行带</th><th>处理结果</th></tr>"
         : "<tr><th>Page</th><th>Detected Type</th><th>Native Chars</th><th>Ink Coverage</th><th>Text Bands</th><th>Action</th></tr>";
-      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">SHA-256 ${r.sha256.slice(0, 16)}… · ${fmtBytes(r.bytes.length)} · ${elapsed()} ms · ${zeroUp}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div><div class="data-table-wrap"><table class="data-table"><thead>${thHtml}</thead><tbody>${diagRows}</tbody></table></div>`;
+      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${localNote}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div><div class="data-table-wrap"><table class="data-table"><thead>${thHtml}</thead><tbody>${diagRows}</tbody></table></div>`;
     } else if (tool.id === "protect-pdf") {
       const mode = document.getElementById("opt-prot-mode")?.value || "protect";
       const pwd = document.getElementById("opt-prot-pwd")?.value || "Kova-2027-Demo";
-      const r = await protectOrUnlockPdf(state.files[0], mode, pwd);
+      const r = await protectOrUnlockPdf(workFiles[0], mode, pwd);
       state.result = r;
       const title = zh
         ? `${mode === "protect" ? "已完成 AES-256 加密" : "已离线解锁 PDF"}（共 ${r.pages} 页）`
         : `${mode === "protect" ? "Encrypted with AES-256" : "Unlocked PDF"} (${r.pages} pages)`;
-      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${escHtml(r.cipher)} · ${fmtBytes(r.bytes.length)} · ${elapsed()} ms · ${zeroUp}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
+      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${escHtml(r.cipher)} · ${fmtBytes(r.bytes.length)} · ${localNote}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
     } else if (tool.id === "edit-pdf") {
       const txt = document.getElementById("opt-edit-text")?.value || "APPROVED";
-      const pg = Number(document.getElementById("opt-edit-page")?.value || 1);
-      const r = await annotatePdf(state.files[0], txt, pg, true);
+      const rawPg = Number(document.getElementById("opt-edit-page")?.value);
+      const pg = Number.isFinite(rawPg) && rawPg >= 1 ? Math.floor(rawPg) : 1;
+      const r = await annotatePdf(workFiles[0], txt, pg, true);
       state.result = r;
-      const title = zh ? `已在第 ${pg} 页嵌入矢量批注与高亮` : `Embedded vector annotation &amp; highlight on page ${pg}`;
-      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${elapsed()} ms · ${zeroUp}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
+      const shownPg = r.appliedPage || pg;
+      const title = zh ? `已在第 ${shownPg} 页嵌入矢量批注与高亮` : `Embedded vector annotation &amp; highlight on page ${shownPg}`;
+      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${localNote}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
     } else if (tool.id === "rotate-pdf") {
       const deg = document.getElementById("opt-rot-deg")?.value || 90;
       const del = document.getElementById("opt-del-pages")?.value || "";
-      const r = await rotatePdf(state.files[0], deg, del);
+      const r = await rotatePdf(workFiles[0], deg, del);
       state.result = r;
       const title = zh ? `已将 ${r.pages} 页旋转 ${deg}°` : `Rotated ${r.pages} page(s) by ${deg}°`;
-      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${elapsed()} ms · ${zeroUp}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
+      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${localNote}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
     } else if (tool.id === "images-to-pdf") {
-      const r = await imagesToPdf(state.files);
+      const r = await imagesToPdf(workFiles);
       state.result = r;
       const title = zh ? `已将本地图片打包为 ${r.pages} 页 A4 PDF` : `Built ${r.pages}-page A4 PDF from local images`;
-      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${elapsed()} ms · ${zeroUp}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
+      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${localNote}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
     } else if (tool.id === "pdf-to-jpg") {
       const fmt = document.getElementById("opt-img-fmt")?.value || "image/png";
       const dpi = Number(document.getElementById("opt-img-dpi")?.value || 2.0);
-      const r = await pdfToImages(state.files[0], fmt, dpi);
+      const r = await pdfToImages(workFiles[0], fmt, dpi);
       const decodedImgs = r.images.map((im) => ({
         ...im,
         bytes: Uint8Array.from(atob(im.dataUrl.split(",")[1]), (c) => c.charCodeAt(0)),
@@ -1109,35 +1121,37 @@ async function executeTool(tool) {
       const primaryBtn = decodedImgs[0]
         ? `<div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(decodedImgs[0].filename)}</button></div>`
         : "";
-      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${elapsed()} ms · ${zeroUp}</p></div>${primaryBtn}</div><div class="thumb-grid">${decodedImgs.map((im, idx) => `<div class="thumb-item"><img src="${im.dataUrl}" alt="${escHtml(im.filename)}"/><div class="thumb-cap"><span>${zh ? `第 ${im.pageNum} 页` : `Page ${im.pageNum}`}</span><a href="${im.dataUrl}" download="${escHtml(im.filename)}" data-dl-img-idx="${idx}" style="color:var(--accent);font-weight:700;">${zh ? "保存" : "Save"}</a></div></div>`).join("")}</div>`;
+      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${localNote}</p></div>${primaryBtn}</div><div class="thumb-grid">${decodedImgs.map((im, idx) => `<div class="thumb-item"><img src="${im.dataUrl}" alt="${escHtml(im.filename)}"/><div class="thumb-cap"><span>${zh ? `第 ${im.pageNum} 页` : `Page ${im.pageNum}`}</span><a href="${im.dataUrl}" download="${escHtml(im.filename)}" data-dl-img-idx="${idx}" style="color:var(--accent);font-weight:700;">${zh ? "保存" : "Save"}</a></div></div>`).join("")}</div>`;
     } else if (tool.id === "sign-pdf") {
       const pad = document.getElementById("sig-pad");
       const pngBytes = Uint8Array.from(atob(pad.toDataURL("image/png").split(",")[1]), (c) => c.charCodeAt(0));
-      const pNum = Number(document.getElementById("opt-sig-page")?.value || 1);
-      const r = await signPdf(state.files[0], pngBytes, pNum);
+      const rawPNum = Number(document.getElementById("opt-sig-page")?.value);
+      const pNum = Number.isFinite(rawPNum) && rawPNum >= 1 ? Math.floor(rawPNum) : 1;
+      const r = await signPdf(workFiles[0], pngBytes, pNum);
       state.result = r;
-      const title = zh ? `已嵌入签名（第 ${pNum} 页）` : `Signed PDF (Page ${pNum}) ready`;
-      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${elapsed()} ms · ${zeroUp}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
+      const shownPg = r.appliedPage || pNum;
+      const title = zh ? `已嵌入签名（第 ${shownPg} 页）` : `Signed PDF (Page ${shownPg}) ready`;
+      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${localNote}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
     } else if (tool.id === "watermark-pdf") {
-      const r = await watermarkPdf(state.files[0], document.getElementById("opt-wm-text")?.value, document.getElementById("opt-wm-op")?.value);
+      const r = await watermarkPdf(workFiles[0], document.getElementById("opt-wm-text")?.value, document.getElementById("opt-wm-op")?.value);
       state.result = r;
       const title = zh ? `已为 ${r.pages} 页加盖水印` : `Watermarked ${r.pages} page(s)`;
-      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${elapsed()} ms · ${zeroUp}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
+      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${localNote}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
     } else if (tool.id === "page-numbers") {
-      const r = await numberAndBatesPdf(state.files[0], document.getElementById("opt-num-mode")?.value, document.getElementById("opt-bates-prefix")?.value, document.getElementById("opt-bates-start")?.value);
+      const r = await numberAndBatesPdf(workFiles[0], document.getElementById("opt-num-mode")?.value, document.getElementById("opt-bates-prefix")?.value, document.getElementById("opt-bates-start")?.value);
       state.result = r;
       const title = zh ? `已为 ${r.pages} 页加盖编号` : `Stamped ${r.pages} page(s)`;
-      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${elapsed()} ms · ${zeroUp}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
+      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${localNote}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${dlTxt(r.filename)}</button></div></div>`;
     } else if (tool.id === "redact-pdf") {
-      const r = await burnRedactedPdf(state.files[0], state.redactionBoxes, document.getElementById("opt-red-reason")?.value || "FRCP 5.2");
+      const r = await burnRedactedPdf(workFiles[0], state.redactionBoxes, document.getElementById("opt-red-reason")?.value || "FRCP 5.2");
       state.result = r;
-      const title = zh ? `已像素烧录 ${r.boxesBurned} 处敏感区 · 零文字层验真=${r.zeroTextVerified}` : `Pixel-burned ${r.boxesBurned} box(es) · Zero-text verified=${r.zeroTextVerified}`;
-      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">SHA-256 ${r.sha256.slice(0, 16)}… · ${fmtBytes(r.bytes.length)} · ${elapsed()} ms · ${zeroUp}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${zh ? "立即下载不可逆涂黑 PDF" : "Download Flat Redacted PDF"}</button></div></div>`;
+      const title = zh ? `已永久烧录 ${r.boxesBurned} 处敏感区（底层文字已清除）` : `Permanently burned ${r.boxesBurned} redaction box(es) (underlying text removed)`;
+      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${fmtBytes(r.bytes.length)} · ${localNote}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${zh ? "立即下载不可逆涂黑 PDF" : "Download Flat Redacted PDF"}</button></div></div>`;
     } else if (tool.id === "preflight-pdf") {
-      const r = await runCompliancePreflight(state.files[0]);
-      state.result = { bytes: new TextEncoder().encode(JSON.stringify(r, null, 2)), filename: `preflight_${state.files[0].name}.json`, mime: "application/json" };
+      const r = await runCompliancePreflight(workFiles[0]);
+      state.result = { bytes: new TextEncoder().encode(JSON.stringify(r, null, 2)), filename: `preflight_${workFiles[0].name}.json`, mime: "application/json" };
       const title = zh ? `合规预检：通过 ${r.passed_checks}/${r.total_checks} 项（共 ${r.page_count} 页）` : `Compliance Audit: ${r.passed_checks}/${r.total_checks} checks passed (${r.page_count} pages)`;
-      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">SHA-256 ${r.sha256.slice(0, 16)}… · ${elapsed()} ms · ${zeroUp}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${zh ? "立即下载 JSON 审计单" : "Download JSON Audit"}</button></div></div><pre class="code-out">${JSON.stringify(r, null, 2).replace(/</g, "&lt;")}</pre>`;
+      outHtml = `<div class="result-panel"><div><p class="result-title">${title}</p><p class="result-stats">${zh ? "完整检验字段已包含在 JSON 审计单" : "Full audit fields included in JSON report"} · ${localNote}</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">${zh ? "立即下载 JSON 审计单" : "Download JSON Audit"}</button></div></div><pre class="code-out">${escHtml(JSON.stringify(r, null, 2))}</pre>`;
     }
 
     if (usedAutoSample) {
@@ -1174,13 +1188,16 @@ async function executeTool(tool) {
         });
       });
     }
-    if (statusEl) statusEl.textContent = `${t("status_done_prefix")}${elapsed()}${t("status_done_suffix")}`;
+    if (statusEl) statusEl.textContent = t("status_done");
   } catch (e) {
     const errMsg = e?.message || String(e);
     if (statusEl) statusEl.textContent = zh ? `处理失败：${errMsg}` : `Error: ${errMsg}`;
     if (resultSlot) {
       resultSlot.innerHTML = `<div class="notice-bar warn" data-tool-error="1" style="margin-top:14px;">${zh ? `文件解析或处理失败：${escHtml(errMsg)}。请确认文件未损坏且非 0 字节空文件。` : `Processing failed: ${escHtml(errMsg)}. Please verify the file is valid and non-empty.`}</div>`;
     }
+  } finally {
+    state.busy = false;
+    if (runBtn) runBtn.disabled = false;
   }
 }
 
@@ -1204,12 +1221,22 @@ async function addLocalFiles(fileList, tool) {
       continue;
     }
     let pages = 0;
-    const isPdfFile = f.name.toLowerCase().endsWith(".pdf");
-    if (isPdfFile) {
+    if (tool.id === "images-to-pdf") {
+      const isPngMagic = bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+      const isJpgMagic = bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+      if (!isPngMagic && !isJpgMagic) {
+        rejected.push(f.name || "unnamed");
+        continue;
+      }
+    } else {
       try {
         pages = await inspectPdfPageCount(bytes);
+        if (!pages || pages < 1) {
+          rejected.push(f.name || "unnamed");
+          continue;
+        }
       } catch {
-        rejected.push(f.name);
+        rejected.push(f.name || "unnamed");
         continue;
       }
     }
@@ -1414,7 +1441,17 @@ function mount() {
     dz?.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
     dz?.addEventListener("dragleave", () => dz.classList.remove("dragover"));
     dz?.addEventListener("drop", (e) => { e.preventDefault(); dz.classList.remove("dragover"); if (e.dataTransfer?.files?.length) addLocalFiles(e.dataTransfer.files, tool); });
-    document.getElementById("btn-load-sample")?.addEventListener("click", () => loadSampleForTool(tool));
+    document.getElementById("btn-load-sample")?.addEventListener("click", async () => {
+      try {
+        await loadSampleForTool(tool);
+      } catch (err) {
+        const statusEl = document.getElementById("engine-status");
+        const resultSlot = document.getElementById("result-slot");
+        const msg = err?.message || String(err);
+        if (statusEl) statusEl.textContent = isZh() ? `示例加载失败：${msg}` : `Sample load failed: ${msg}`;
+        if (resultSlot) resultSlot.innerHTML = `<div class="notice-bar warn" data-tool-error="1" style="margin-top:14px;">${escHtml(msg)}</div>`;
+      }
+    });
     document.getElementById("btn-run-tool")?.addEventListener("click", () => executeTool(tool));
     if (tool.id === "compress-pdf") {
       const hidden = document.getElementById("opt-comp-mode");

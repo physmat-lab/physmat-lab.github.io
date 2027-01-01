@@ -185,19 +185,27 @@
     return { valid: true, vat_id: cleaned, country: country, checksum: checksumVerified, reason: "PASS_EU_VAT_RULE" };
   }
 
+  const MAX_INV_EUR = 999999999.99;
+  const MAX_INV_QTY = 1000000;
+  const MAX_INV_CENTS = 90000000000000;
+
   function toCents(amount) {
+    let n = amount;
     if (typeof amount === "string") {
       const norm = amount.trim().replace(",", ".");
-      const n = Number(norm);
-      return Number.isFinite(n) ? Math.round(n * 100) : 0;
+      n = Number(norm);
+    } else {
+      n = Number(amount);
     }
-    const n = Number(amount);
-    return Number.isFinite(n) ? Math.round(n * 100) : 0;
+    if (!Number.isFinite(n)) return 0;
+    const clamped = Math.max(-MAX_INV_EUR, Math.min(MAX_INV_EUR, n));
+    return Math.round(clamped * 100);
   }
 
   function centsToAmount(cents) {
-    const sign = cents < 0 ? "-" : "";
-    const abs = Math.abs(Math.round(cents));
+    const safe = Number.isFinite(Number(cents)) ? Math.max(-MAX_INV_CENTS, Math.min(MAX_INV_CENTS, Math.round(Number(cents)))) : 0;
+    const sign = safe < 0 ? "-" : "";
+    const abs = Math.abs(safe);
     const whole = Math.floor(abs / 100);
     const frac = String(abs % 100).padStart(2, "0");
     return sign + whole + "." + frac;
@@ -298,13 +306,14 @@
 
     for (let i = 0; i < inv.lines.length; i++) {
       const ln = inv.lines[i];
-      const qtyMilli = Math.round((Number(ln.qty) || 0) * 1000);
-      const priceCents = toCents(ln.unit_price_eur);
-      const calcLineNetCents = Math.round((qtyMilli * priceCents) / 1000);
+      const safeQty = Number.isFinite(Number(ln.qty)) ? Math.max(0, Math.min(MAX_INV_QTY, Number(ln.qty))) : 0;
+      const qtyMilli = Math.round(safeQty * 1000);
+      const priceCents = Math.max(0, toCents(ln.unit_price_eur));
+      const calcLineNetCents = Math.min(MAX_INV_CENTS, Math.round((qtyMilli * priceCents) / 1000));
       const lineNetCents = ln.declared_line_net_cents !== undefined ? ln.declared_line_net_cents : calcLineNetCents;
-      const vatRate = Number.isFinite(Number(ln.vat_rate_pct)) ? Number(ln.vat_rate_pct) : 19;
+      const vatRate = Number.isFinite(Number(ln.vat_rate_pct)) ? Math.max(0, Math.min(50, Number(ln.vat_rate_pct))) : 19;
       const vatCat = String(ln.vat_category || (vatRate === 0 ? "Z" : "S")).toUpperCase();
-      bt106 += lineNetCents;
+      bt106 = Math.min(MAX_INV_CENTS, bt106 + lineNetCents);
 
       const key = vatCat + ":" + vatRate.toFixed(2);
       if (!vatBuckets.has(key)) {
@@ -336,8 +345,9 @@
       });
     }
 
-    const bt107 = toCents(inv.allowance_eur || 0);
-    const bt108 = toCents(inv.charge_eur || 0);
+    const bt108 = Math.max(0, toCents(inv.charge_eur || 0));
+    const rawBt107 = Math.max(0, toCents(inv.allowance_eur || 0));
+    const bt107 = inv.declared_totals ? rawBt107 : Math.min(bt106 + bt108, rawBt107);
     const bt109 = bt106 - bt107 + bt108;
 
     let bt110 = 0;
@@ -358,7 +368,7 @@
     });
 
     const bt112 = bt109 + bt110;
-    const bt113 = toCents(inv.paid_eur || 0);
+    const bt113 = Math.max(0, toCents(inv.paid_eur || 0));
     const bt115 = bt112 - bt113;
 
     const declared = inv.declared_totals || null;

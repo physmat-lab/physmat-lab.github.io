@@ -8,6 +8,7 @@
 
 let pdfjsPromise = null;
 const scriptPromises = new Map();
+const VENDOR_CACHE_VER = "20270420a";
 
 export function ensureScript(relPath, globalCheck) {
   if (typeof globalCheck === "function") {
@@ -15,44 +16,63 @@ export function ensureScript(relPath, globalCheck) {
     if (existing) return Promise.resolve(existing);
   }
   const cleanRel = String(relPath || "").replace(/^\.\//, "");
+  const versionedRel = cleanRel.includes("?") ? cleanRel : `${cleanRel}?v=${VENDOR_CACHE_VER}`;
   const baseAttr = typeof document !== "undefined" ? document.documentElement?.dataset?.base : "";
   const src = baseAttr
-    ? `${baseAttr.replace(/\/$/, "")}/${cleanRel}`
-    : new URL(`./${cleanRel}`, import.meta.url).href;
+    ? `${baseAttr.replace(/\/$/, "")}/${versionedRel}`
+    : new URL(`./${versionedRel}`, import.meta.url).href;
   const cacheKey = new URL(`./${cleanRel}`, import.meta.url).href;
   if (scriptPromises.has(cacheKey)) return scriptPromises.get(cacheKey);
 
   const p = new Promise((resolve, reject) => {
     const existingEl = typeof document !== "undefined"
-      ? Array.from(document.scripts).find((s) => s.src === cacheKey || s.getAttribute("src") === src)
+      ? Array.from(document.scripts).find((s) => (s.src || "").split("?")[0] === cacheKey || (s.getAttribute("src") || "").split("?")[0] === src.split("?")[0])
       : null;
-    const finalize = () => {
+    const finalize = (targetEl) => {
       const val = typeof globalCheck === "function" ? globalCheck() : true;
       if (val) {
         resolve(val);
       } else {
         scriptPromises.delete(cacheKey);
+        if (targetEl && targetEl.parentNode) targetEl.parentNode.removeChild(targetEl);
         reject(new Error(`Script loaded but global missing: ${cleanRel}`));
       }
     };
     if (existingEl && existingEl.dataset.kovaLoaded === "1") {
-      finalize();
+      finalize(existingEl);
       return;
     }
-    const el = existingEl || document.createElement("script");
+    if (existingEl && existingEl.parentNode) existingEl.parentNode.removeChild(existingEl);
+
+    const el = document.createElement("script");
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      el.dataset.kovaFailed = "1";
+      scriptPromises.delete(cacheKey);
+      if (el.parentNode) el.parentNode.removeChild(el);
+      reject(new Error(`Timed out loading local bundle: ${src}`));
+    }, 15000);
     el.addEventListener("load", () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
       el.dataset.kovaLoaded = "1";
-      finalize();
+      finalize(el);
     }, { once: true });
     el.addEventListener("error", () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      el.dataset.kovaFailed = "1";
       scriptPromises.delete(cacheKey);
+      if (el.parentNode) el.parentNode.removeChild(el);
       reject(new Error(`Failed to load local bundle: ${src}`));
     }, { once: true });
-    if (!existingEl) {
-      el.async = true;
-      el.src = src;
-      (document.head || document.body || document.documentElement).appendChild(el);
-    }
+    el.async = true;
+    el.src = src;
+    (document.head || document.body || document.documentElement).appendChild(el);
   });
   scriptPromises.set(cacheKey, p);
   return p;
@@ -65,12 +85,15 @@ export async function ensurePdfLib() {
 export async function getPdfJs() {
   if (!pdfjsPromise) {
     pdfjsPromise = (async () => {
-      const modUrl = new URL("./vendor/pdf.min.mjs", import.meta.url).href;
-      const workerUrl = new URL("./vendor/pdf.worker.min.mjs", import.meta.url).href;
+      const modUrl = new URL(`./vendor/pdf.min.mjs?v=${VENDOR_CACHE_VER}`, import.meta.url).href;
+      const workerUrl = new URL(`./vendor/pdf.worker.min.mjs?v=${VENDOR_CACHE_VER}`, import.meta.url).href;
       const mod = await import(modUrl);
       mod.GlobalWorkerOptions.workerSrc = workerUrl;
       return mod;
-    })();
+    })().catch((err) => {
+      pdfjsPromise = null;
+      throw err;
+    });
   }
   return pdfjsPromise;
 }
@@ -396,11 +419,13 @@ export async function generateSampleFigurePng(mode = "high_dpi") {
 /** ENGINE 1: Venue Format Preflight (real pdf-lib + pdf.js geometry, margins, fonts) */
 export async function runVenuePreflight(pdfBytes, venueKey = "neurips") {
   const spec = VENUE_SPECS[venueKey] || VENUE_SPECS.neurips;
-  const raw = pdfBytes instanceof Uint8Array ? pdfBytes : new Uint8Array(pdfBytes);
+  const raw = pdfBytes instanceof Uint8Array ? pdfBytes : new Uint8Array(pdfBytes || 0);
+  if (!raw.length) throw new Error("Empty PDF file (0 bytes)");
   await ensurePdfLib();
   const { PDFDocument, PDFName, PDFDict } = getPdfLib();
   const pdfLibDoc = await PDFDocument.load(raw, { ignoreEncryption: true });
   const pageCount = pdfLibDoc.getPageCount();
+  if (pageCount < 1) throw new Error("PDF contains 0 pages");
   const firstPage = pdfLibDoc.getPage(0);
   const { width, height } = firstPage.getSize();
   const widthIn = +(width / 72).toFixed(2);
@@ -2168,22 +2193,11 @@ function replaceBalancedCommand(input, cmd, renderFn) {
   return out;
 }
 
-/** Deterministic local LaTeX/Typst mathematical expression HTML previewer */
-export function renderMathExpressionHtml(expr) {
-  let s = String(expr || "").trim();
-  if (!s) return "";
-  // Normalize Typst shorthand symbols lightly if present
-  s = s
-    .replace(/\bargmin\b/g, "\\arg\\min")
-    .replace(/\bnabla\b/g, "\\nabla")
-    .replace(/\bdot\b/g, "\\cdot")
-    .replace(/<=/g, "\\le ")
-    .replace(/>=/g, "\\ge ")
-    .replace(/\|\|/g, "\\|");
-
-  s = escHtmlLocal(s);
-  s = replaceBalancedCommand(s, "\\frac", (num, den) => `<span class="math-frac"><span class="math-num">${renderMathExpressionHtml(num)}</span><span class="math-den">${renderMathExpressionHtml(den)}</span></span>`);
-  s = replaceBalancedCommand(s, "\\sqrt", (rad) => `<span class="math-sqrt">√<span class="math-rad">${renderMathExpressionHtml(rad)}</span></span>`);
+function renderMathEscapedInner(escapedStr, depth = 0) {
+  let s = String(escapedStr || "");
+  if (!s || depth > 16) return s;
+  s = replaceBalancedCommand(s, "\\frac", (num, den) => `<span class="math-frac"><span class="math-num">${renderMathEscapedInner(num, depth + 1)}</span><span class="math-den">${renderMathEscapedInner(den, depth + 1)}</span></span>`);
+  s = replaceBalancedCommand(s, "\\sqrt", (rad) => `<span class="math-sqrt">√<span class="math-rad">${renderMathEscapedInner(rad, depth + 1)}</span></span>`);
   s = replaceBalancedCommand(s, "\\text", (txt) => `<span class="math-rm">${txt}</span>`);
   s = replaceBalancedCommand(s, "\\mathrm", (txt) => `<span class="math-rm">${txt}</span>`);
   s = replaceBalancedCommand(s, "\\mathbf", (txt) => `<strong class="math-bf">${txt}</strong>`);
@@ -2202,6 +2216,22 @@ export function renderMathExpressionHtml(expr) {
   s = s.replace(/_([A-Za-z0-9θφ]+)/g, "<sub>$1</sub>");
   s = s.replace(/[{}]/g, "");
   return s;
+}
+
+/** Deterministic local LaTeX/Typst mathematical expression HTML previewer */
+export function renderMathExpressionHtml(expr) {
+  let s = String(expr || "").trim();
+  if (!s) return "";
+  // Normalize Typst shorthand symbols lightly if present
+  s = s
+    .replace(/\bargmin\b/g, "\\arg\\min")
+    .replace(/\bnabla\b/g, "\\nabla")
+    .replace(/\bdot\b/g, "\\cdot")
+    .replace(/<=/g, "\\le ")
+    .replace(/>=/g, "\\ge ")
+    .replace(/\|\|/g, "\\|");
+
+  return renderMathEscapedInner(escHtmlLocal(s), 0);
 }
 
 /** Build publication-ready Booktabs LaTeX table snippet from visual matrix editor */

@@ -557,7 +557,10 @@ button, input, select {
   font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   text-decoration: none;
   border: 1.5px solid transparent;
 }

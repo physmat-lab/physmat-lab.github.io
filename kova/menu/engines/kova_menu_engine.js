@@ -578,16 +578,23 @@
     return JSON.parse(JSON.stringify(src));
   }
 
+  function sanitizeCurrencySymbol(raw) {
+    const s = String(raw ?? "$").replace(/[<>"'`&;\\\r\n\t\x00-\x1f]/g, "").trim().slice(0, 6);
+    return s || "$";
+  }
+
   function normalizeItem(it, idx) {
-    const priceCents = Number.isFinite(Number(it.price_cents))
-      ? Math.max(0, Math.round(Number(it.price_cents)))
-      : Math.max(0, Math.round((Number(it.price) || 0) * 100));
-    const costCents = Number.isFinite(Number(it.cost_cents))
-      ? Math.max(0, Math.round(Number(it.cost_cents)))
+    const item = it && typeof it === "object" ? it : {};
+    const priceCents = Number.isFinite(Number(item.price_cents))
+      ? Math.max(0, Math.round(Number(item.price_cents)))
+      : Math.max(0, Math.round((Number(item.price) || 0) * 100));
+    const costCents = Number.isFinite(Number(item.cost_cents))
+      ? Math.max(0, Math.round(Number(item.cost_cents)))
       : Math.round(priceCents * 0.28);
 
-    let modifiers = Array.isArray(it.modifiers) && it.modifiers.length > 0
-      ? it.modifiers.map((m, mi) => ({
+    const rawMods = Array.isArray(item.modifiers) ? item.modifiers.filter((m) => m && typeof m === "object") : [];
+    let modifiers = rawMods.length > 0
+      ? rawMods.map((m, mi) => ({
           id: String(m.id || `mod_${mi + 1}`),
           label: String(m.label || "Standard"),
           label_zh: String(m.label_zh || m.label || "标准"),
@@ -596,43 +603,43 @@
       : null;
 
     if (!modifiers) {
-      const varLabel = String(it.variant || "Standard");
-      const varDelta = Number.isFinite(Number(it.variant_delta_cents))
-        ? Math.round(Number(it.variant_delta_cents))
+      const varLabel = String(item.variant || "Standard");
+      const varDelta = Number.isFinite(Number(item.variant_delta_cents))
+        ? Math.round(Number(item.variant_delta_cents))
         : 0;
       modifiers = [{ id: "std", label: varLabel, label_zh: varLabel, delta_cents: varDelta }];
     }
 
-    const selModId = String(it.selected_modifier || modifiers[0].id);
+    const selModId = String(item.selected_modifier || modifiers[0].id);
     const activeMod = modifiers.find((m) => m.id === selModId) || modifiers[0];
     const deltaCents = activeMod ? activeMod.delta_cents : 0;
     const unitCents = Math.max(0, priceCents + deltaCents);
     const validAllergenIds = new Set(EU_FDA_ALLERGENS.map((a) => a.id));
-    const allergens = Array.isArray(it.allergens)
-      ? Array.from(new Set(it.allergens.map((a) => String(a).toLowerCase()).filter((a) => validAllergenIds.has(a))))
+    const allergens = Array.isArray(item.allergens)
+      ? Array.from(new Set(item.allergens.map((a) => String(a).toLowerCase()).filter((a) => validAllergenIds.has(a))))
       : [];
     const validDietaryIds = new Set(DIETARY_TAGS.map((d) => d.id));
-    const dietary = Array.isArray(it.dietary)
-      ? Array.from(new Set(it.dietary.map((d) => String(d).toLowerCase()).filter((d) => validDietaryIds.has(d))))
+    const dietary = Array.isArray(item.dietary)
+      ? Array.from(new Set(item.dietary.map((d) => String(d).toLowerCase()).filter((d) => validDietaryIds.has(d))))
       : [];
-    const soldOut = Boolean(it.sold_out);
-    const qty = soldOut ? 0 : clamp(Math.round(Number(it.qty ?? 0)), 0, 999);
+    const soldOut = Boolean(item.sold_out);
+    const qty = soldOut ? 0 : clamp(Math.round(Number(item.qty ?? 0)), 0, 999);
 
     return {
-      id: String(it.id || `dish_${idx + 1}`),
-      category: String(it.category || "Mains"),
-      category_zh: String(it.category_zh || it.category || "主菜"),
-      name: String(it.name || `Dish ${idx + 1}`),
-      name_zh: String(it.name_zh || it.name || `菜品 ${idx + 1}`),
-      description: String(it.description || ""),
-      description_zh: String(it.description_zh || it.description || ""),
+      id: String(item.id || `dish_${idx + 1}`),
+      category: String(item.category || "Mains"),
+      category_zh: String(item.category_zh || item.category || "主菜"),
+      name: String(item.name || `Dish ${idx + 1}`),
+      name_zh: String(item.name_zh || item.name || `菜品 ${idx + 1}`),
+      description: String(item.description || ""),
+      description_zh: String(item.description_zh || item.description || ""),
       price_cents: priceCents,
       cost_cents: costCents,
       allergens,
       dietary,
-      chef_pick: Boolean(it.chef_pick),
+      chef_pick: Boolean(item.chef_pick),
       sold_out: soldOut,
-      photo_data_url: typeof it.photo_data_url === "string" && it.photo_data_url.startsWith("data:image/") ? it.photo_data_url : "",
+      photo_data_url: typeof item.photo_data_url === "string" && item.photo_data_url.startsWith("data:image/") ? item.photo_data_url : "",
       modifiers,
       selected_modifier: activeMod.id,
       variant: activeMod.label,
@@ -645,7 +652,7 @@
   function normalizeMenuSpec(payload) {
     const parsed = safeJsonParse(payload);
     const src = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : DEFAULT_MENU_SPEC;
-    const rawItems = Array.isArray(src.items) ? src.items : DEFAULT_MENU_SPEC.items;
+    const rawItems = Array.isArray(src.items) ? src.items.filter((x) => x && typeof x === "object") : DEFAULT_MENU_SPEC.items;
     const items = rawItems.map((it, idx) => normalizeItem(it, idx));
     return {
       template_id: String(src.template_id || "italian_bistro"),
@@ -657,7 +664,7 @@
       hours_zh: String(src.hours_zh || DEFAULT_MENU_SPEC.hours_zh),
       whatsapp_phone: String(src.whatsapp_phone || DEFAULT_MENU_SPEC.whatsapp_phone),
       menu_base_url: String(src.menu_base_url || DEFAULT_MENU_SPEC.menu_base_url),
-      currency_symbol: String(src.currency_symbol || "$"),
+      currency_symbol: sanitizeCurrencySymbol(src.currency_symbol || "$"),
       tax_bps: clamp(Math.round(Number(src.tax_bps ?? 875)), 0, 3000),
       table_label: String(src.table_label || "Table 07"),
       order_mode: String(src.order_mode || "dine_in"),
@@ -727,11 +734,14 @@
     let alertCount = 0;
 
     const dishRows = spec.items.map((it) => {
-      const price = Math.max(1, it.price_cents);
       const cost = Math.max(0, it.cost_cents);
       const marginCents = it.price_cents - cost;
-      const foodCostPct = Number(((cost / price) * 100).toFixed(1));
-      const grossMarginPct = Number((100 - foodCostPct).toFixed(1));
+      const foodCostPct = it.price_cents > 0
+        ? Number(Math.min(100, (cost / it.price_cents) * 100).toFixed(1))
+        : (cost > 0 ? 100 : 0);
+      const grossMarginPct = it.price_cents > 0
+        ? Number(Math.max(0, 100 - foodCostPct).toFixed(1))
+        : 0;
       let status = "healthy"; // <= 28% green
       if (foodCostPct > 35) {
         status = "reprice"; // > 35% red
@@ -768,12 +778,14 @@
       };
     });
 
-    const avgDishPriceCents = spec.items.length > 0 ? Math.round(sumPrice / spec.items.length) : 1800;
-    // Average order value defaults to ~2.4x average menu item price (or caller override)
-    const avgTicketCents = Number.isFinite(Number(ov.avg_ticket_cents))
-      ? Math.max(100, Math.round(Number(ov.avg_ticket_cents)))
-      : Math.max(1500, Math.round(avgDishPriceCents * 2.4));
-    const avgFoodCostPct = sumPrice > 0 ? Number(((sumCost / sumPrice) * 100).toFixed(1)) : 0;
+    const avgDishPriceCents = spec.items.length > 0 ? Math.round(sumPrice / spec.items.length) : 0;
+    // Average order value defaults to ~2.4x average menu item price (0 when empty menu)
+    const avgTicketCents = spec.items.length === 0
+      ? 0
+      : Number.isFinite(Number(ov.avg_ticket_cents))
+        ? Math.max(100, Math.round(Number(ov.avg_ticket_cents)))
+        : Math.max(1500, Math.round(avgDishPriceCents * 2.4));
+    const avgFoodCostPct = sumPrice > 0 ? Number(Math.min(100, (sumCost / sumPrice) * 100).toFixed(1)) : 0;
 
     const monthlyGrossCents = avgTicketCents * monthlyOrders;
     const platformCutPerOrderCents = Math.round((avgTicketCents * commissionPct) / 100);
@@ -1071,22 +1083,35 @@
   }
 
   function encodeQrMatrix(text) {
-    const utf8 = typeof TextEncoder !== "undefined"
-      ? Array.from(new TextEncoder().encode(String(text || "")))
-      : Array.from(String(text || ""), (ch) => ch.charCodeAt(0) & 0xff);
+    const rawStr = String(text || "");
+    const enc = typeof TextEncoder !== "undefined" ? new TextEncoder() : null;
+    const utf8Full = enc
+      ? Array.from(enc.encode(rawStr))
+      : Array.from(rawStr, (ch) => ch.charCodeAt(0) & 0xff);
+    const originalBytes = utf8Full.length;
 
     let spec = null;
     for (let v = 1; v <= 10; v++) {
       const lenFieldBytes = v >= 10 ? 2 : 1;
       const overheadBytes = lenFieldBytes + 1; // 4-bit mode + len bits + 4-bit terminator
-      if (utf8.length <= QR_VER_M[v].totalData - overheadBytes) {
+      if (utf8Full.length <= QR_VER_M[v].totalData - overheadBytes) {
         spec = QR_VER_M[v];
         break;
       }
     }
+    let truncated = false;
+    let utf8 = utf8Full;
     if (!spec) {
       spec = QR_VER_M[10];
-      utf8.length = spec.totalData - 3;
+      const maxCap = spec.totalData - 3;
+      truncated = true;
+      // Truncate cleanly on UTF-8 character boundaries (never split multi-byte chars)
+      utf8 = [];
+      for (const ch of rawStr) {
+        const chBytes = enc ? Array.from(enc.encode(ch)) : [ch.charCodeAt(0) & 0xff];
+        if (utf8.length + chBytes.length > maxCap) break;
+        for (const b of chBytes) utf8.push(b);
+      }
     }
 
     const bits = [];
@@ -1236,6 +1261,12 @@
       mask: bestMask,
       ec_codewords: spec.ecPerBlock * totalBlocks,
       modules: bestMod,
+      truncated,
+      original_bytes: originalBytes,
+      encoded_bytes: utf8.length,
+      warning: truncated
+        ? `Payload (${originalBytes} B) exceeded QR v10-M capacity (${spec.totalData - 3} B) and was safely truncated at UTF-8 boundary.`
+        : null,
     };
   }
 
@@ -1452,7 +1483,7 @@ h1{margin:0;font-family:Georgia,serif;font-size:22px;line-height:1.2}
 .thumb{width:76px;height:76px;border-radius:10px;object-fit:cover;flex:none;border:1px solid #dfd5c4}
 .dish-main{flex:1;min-width:0}
 .dish-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.dish-name{font-weight:800;font-size:15px}
+.dish-name{font-weight:800;font-size:15px;overflow-wrap:anywhere;word-break:break-word}
 .price{font-family:ui-monospace,Consolas,monospace;font-weight:800;color:#b84414;white-space:nowrap}
 .desc{margin:4px 0 8px;font-size:12.5px;color:#5c5248}
 .badges{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
@@ -1528,9 +1559,14 @@ function renderAll(){
   document.getElementById("m-pick").className="pill"+(DATA.order_mode==="pickup"?" active":"");
   const visible=DATA.items.filter(it=>!it.allergens.some(a=>excl.has(a)));
   const hidden=DATA.items.length-visible.length;
-  document.getElementById("filter-stat").textContent=hidden>0?(zh?("已安全隐藏 "+hidden+" 道含所选过敏原菜品"):("Safely hiding "+hidden+" dish(es) matching excluded allergens")):(zh?"当前展示全部菜品":"Showing all menu dishes");
+  document.getElementById("filter-stat").textContent=DATA.items.length===0?(zh?"当前菜单暂无菜品（0 道菜）":"Empty menu — no dishes listed yet"):(hidden>0?(zh?("已安全隐藏 "+hidden+" 道含所选过敏原菜品"):("Safely hiding "+hidden+" dish(es) matching excluded allergens")):(zh?"当前展示全部菜品":"Showing all menu dishes"));
   const cats=[...new Set(visible.map(i=>i.category))];
   const mount=document.getElementById("menu-mount");
+  if(visible.length===0){
+    mount.innerHTML='<div style="background:#fffdf9;border:1.5px solid #dfd5c4;border-radius:14px;padding:24px 16px;text-align:center;color:#5c5248;font-size:13.5px;">'+(DATA.items.length===0?(zh?"暂无菜品 — 请在菜单工作台添加菜品后重新导出。":"No dishes in this menu yet."):(zh?"当前过敏原筛选条件下暂无匹配菜品（0 道可点），请取消部分过敏原选项。":"No dishes match the active allergen filter (0 dishes). Clear a filter above."))+'</div>';
+    updateBar();
+    return;
+  }
   mount.innerHTML=cats.map(cat=>{
     const items=visible.filter(i=>i.category===cat);
     return '<h2 class="cat">'+esc(cat)+'</h2>'+items.map(it=>{
@@ -1538,8 +1574,8 @@ function renderAll(){
       const unit=Math.max(0,it.price_cents+(mod.delta_cents||0));
       const q=cart[it.id]||0;
       const allgBadges=it.allergens.map(aid=>{const f=DATA.allergens_catalog.find(x=>x.id===aid);return '<span class="b allg">'+esc(f?f.label:aid)+'</span>';}).join("");
-      const modHtml=it.modifiers.length>1?'<select class="mod-sel" data-mid="'+esc(it.id)+'">'+it.modifiers.map(m=>'<option value="'+esc(m.id)+'"'+(m.id===mod.id?' selected':'')+'>'+esc(m.label)+(m.delta_cents?(' ('+(m.delta_cents>0?'+':'')+fmt(m.delta_cents)+')'):'')+'</option>').join("")+'</select>':'<span></span>';
-      return '<article class="dish'+(it.sold_out?' out':'')+'">'+(it.photo_data_url?'<img class="thumb" src="'+esc(it.photo_data_url)+'" alt="'+esc(it.name)+'"/>':'')+'<div class="dish-main"><div class="dish-top"><span class="dish-name">'+esc(it.name)+'</span><span class="price">'+fmt(unit)+'</span></div><p class="desc">'+esc(it.description)+'</p><div class="badges">'+(it.chef_pick?'<span class="b pick">'+(zh?"主厨推荐":"Chef Pick")+'</span>':'')+(it.sold_out?'<span class="b sold">'+(zh?"已售罄":"86\\'d Sold Out")+'</span>':'')+allgBadges+'</div><div class="controls">'+modHtml+'<div class="qty-box"><button type="button" class="qbtn" data-d="-1" data-id="'+esc(it.id)+'"'+(it.sold_out||q<=0?' disabled':'')+'>−</button><span>'+q+'</span><button type="button" class="qbtn" data-d="1" data-id="'+esc(it.id)+'"'+(it.sold_out?' disabled':'')+'>+</button></div></div></div></article>';
+      const modHtml=it.modifiers.length>1?'<select class="mod-sel" data-mid="'+esc(it.id)+'">'+it.modifiers.map(m=>'<option value="'+esc(m.id)+'"'+(m.id===mod.id?' selected':'')+'>'+esc(m.label)+(m.delta_cents?(' ('+(m.delta_cents>0?'+':'')+esc(fmt(m.delta_cents))+')'):'')+'</option>').join("")+'</select>':'<span></span>';
+      return '<article class="dish'+(it.sold_out?' out':'')+'">'+(it.photo_data_url?'<img class="thumb" src="'+esc(it.photo_data_url)+'" alt="'+esc(it.name)+'"/>':'')+'<div class="dish-main"><div class="dish-top"><span class="dish-name">'+esc(it.name)+'</span><span class="price">'+esc(fmt(unit))+'</span></div><p class="desc">'+esc(it.description)+'</p><div class="badges">'+(it.chef_pick?'<span class="b pick">'+(zh?"主厨推荐":"Chef Pick")+'</span>':'')+(it.sold_out?'<span class="b sold">'+(zh?"已售罄":"86\\'d Sold Out")+'</span>':'')+allgBadges+'</div><div class="controls">'+modHtml+'<div class="qty-box"><button type="button" class="qbtn" data-d="-1" data-id="'+esc(it.id)+'"'+(it.sold_out||q<=0?' disabled':'')+'>−</button><span>'+q+'</span><button type="button" class="qbtn" data-d="1" data-id="'+esc(it.id)+'"'+(it.sold_out?' disabled':'')+'>+</button></div></div></div></article>';
     }).join("");
   }).join("");
   mount.querySelectorAll(".mod-sel").forEach(s=>s.onchange=()=>{mods[s.dataset.mid]=s.value;renderAll();});

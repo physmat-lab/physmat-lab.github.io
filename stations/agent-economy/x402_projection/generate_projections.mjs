@@ -413,7 +413,7 @@ export function buildAllProjections() {
       version: "1.0.0",
       summary: "16 deterministic verification & engineering computation endpoints backed by 5 specialized MCP servers.",
       description:
-        "Zero-dependency deterministic verification APIs mapped 1-to-1 from the 5 Kova vertical MCP servers. Supports Base Mainnet USDC (eip155:8453) pay-per-call via x402 v1/v2 ($0.02-$0.20/call) and instant human checkout via X-Payment-Checkout-Url.",
+        "Zero-dependency deterministic verification APIs mapped 1-to-1 from the 5 Kova vertical MCP servers. Supports Base Mainnet USDC (eip155:8453) pay-per-call via x402 v1/v2 ($0.10-$0.30/call) and instant human checkout via X-Payment-Checkout-Url.",
       contact: {
         name: "PhysMat Lab",
         url: X402_CONSTANTS.brandSite,

@@ -28,9 +28,13 @@ configs:
         path: dataset/scenes.ndjson
 ---
 
-# PhysData Adverse-Weather LiDAR + 4D mmWave Radar
+# Vero Radar — Adverse-Weather LiDAR + 4D mmWave Radar
 
-**Conservation-verified multi-sensor synthetic dataset for Autonomous Driving (L2–L4) and Low-Altitude UAV / eVTOL perception under extreme weather.**
+![Vero Radar Adverse-Weather LiDAR & 4D mmWave Radar Preview](https://physmatlab.com/stations/assets/station2_synthdata_hero.jpg)
+
+> **10s Demo Loop Slot**: [Watch Multi-Modality Physics Benchmark Loop](https://physmatlab.com/assets/video/physmat_flagship_launch_16x9.mp4) · [Open Interactive 24-Scene Inspector](https://physmatlab.com/stations/synthdata/adverse_weather_lidar_4dradar/)
+
+**Conservation-verified multi-sensor synthetic dataset for Autonomous Driving (SAE Level 2–4) and Low-Altitude UAV / eVTOL perception under extreme weather.**
 
 Real-world adverse weather (cloudbursts, dense radiation/advection fog, low-sun wet-asphalt glare, whiteout blizzards, haboob sandstorms, wildfire smoke, and offshore sea spray) is both dangerous and prohibitively expensive to collect with pixel-accurate 3D annotations. Naive synthetic point-cloud dropout breaks radiative physics and creates cross-modal inconsistencies between 905 nm LiDAR and 77 GHz 4D mmWave Radar.
 
@@ -121,6 +125,6 @@ Open `index.html` directly in any modern browser to inspect all 24 scenes intera
 ## 5. Licensing & Commercial B2B Commissioning
 
 - **Open 24-Scene Benchmark**: `CC-BY-NC-4.0` (free for research, evaluation, and non-commercial benchmarking).
-- **Custom 48h Sensor-Matched PoC Pack (`$2,500`)**: 1,000 dense synchronized frames calibrated to your vehicle/UAV LiDAR beam pattern and 77 GHz radar extrinsics, with KITTI / nuScenes exporters and full commercial rights.
-- **Enterprise Air-Gapped Factory (`$12,000`)**: 50,000+ temporal multi-weather frames, on-prem generator, automated CI conservation verifier, and NDA / SOTIF documentation.
-- Commercial inquiries: [https://physmatlab.com/enterprise.html](https://physmatlab.com/enterprise.html)
+- **Custom 48h Sensor-Matched PoC Pack (`$7,500`)**: 1,000 dense synchronized frames calibrated to your vehicle/UAV LiDAR beam pattern and 77 GHz radar extrinsics, with KITTI / nuScenes exporters and full commercial rights.
+- **Enterprise Air-Gapped Factory (`$24,000`)**: 50,000+ temporal multi-weather frames, on-prem generator, automated CI conservation verifier, and NDA / SOTIF documentation.
+- Commercial inquiries: [https://physmatlab.com/stations/synthdata/adverse_weather_lidar_4dradar/](https://physmatlab.com/stations/synthdata/adverse_weather_lidar_4dradar/) · [https://physmatlab.com/enterprise.html](https://physmatlab.com/enterprise.html)

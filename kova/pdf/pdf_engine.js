@@ -8,6 +8,7 @@
 
 let pdfjsPromise = null;
 const scriptPromises = new Map();
+const VENDOR_CACHE_VER = "20270420a";
 
 export function ensureScript(relPath, globalCheck) {
   if (typeof globalCheck === "function") {
@@ -15,44 +16,68 @@ export function ensureScript(relPath, globalCheck) {
     if (existing) return Promise.resolve(existing);
   }
   const cleanRel = String(relPath || "").replace(/^\.\//, "");
+  const versionedRel = cleanRel.includes("?") ? cleanRel : `${cleanRel}?v=${VENDOR_CACHE_VER}`;
   const baseAttr = typeof document !== "undefined" ? document.documentElement?.dataset?.base : "";
   const src = baseAttr
-    ? `${baseAttr.replace(/\/$/, "")}/${cleanRel}`
-    : new URL(`./${cleanRel}`, import.meta.url).href;
+    ? `${baseAttr.replace(/\/$/, "")}/${versionedRel}`
+    : new URL(`./${versionedRel}`, import.meta.url).href;
   const cacheKey = new URL(`./${cleanRel}`, import.meta.url).href;
   if (scriptPromises.has(cacheKey)) return scriptPromises.get(cacheKey);
 
   const p = new Promise((resolve, reject) => {
     const existingEl = typeof document !== "undefined"
-      ? Array.from(document.scripts).find((s) => s.src === cacheKey || s.getAttribute("src") === src)
+      ? Array.from(document.scripts).find((s) => (s.src || "").split("?")[0] === cacheKey || (s.getAttribute("src") || "").split("?")[0] === src.split("?")[0])
       : null;
-    const finalize = () => {
+    const finalize = (targetEl) => {
       const val = typeof globalCheck === "function" ? globalCheck() : true;
       if (val) {
         resolve(val);
       } else {
         scriptPromises.delete(cacheKey);
+        if (targetEl && targetEl.parentNode) targetEl.parentNode.removeChild(targetEl);
         reject(new Error(`Script loaded but global missing: ${cleanRel}`));
       }
     };
-    if (existingEl && existingEl.dataset.kovaLoaded === "1") {
-      finalize();
-      return;
+    if (existingEl && (existingEl.dataset.kovaLoaded === "1" || existingEl.dataset.kovaFailed === "1")) {
+      if (existingEl.dataset.kovaLoaded === "1") {
+        finalize(existingEl);
+        return;
+      }
+      if (existingEl.parentNode) existingEl.parentNode.removeChild(existingEl);
+    } else if (existingEl) {
+      // Existing unflagged script tag may already have finished loading or stalled; remove and inject fresh versioned script
+      if (existingEl.parentNode) existingEl.parentNode.removeChild(existingEl);
     }
-    const el = existingEl || document.createElement("script");
+
+    const el = document.createElement("script");
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      el.dataset.kovaFailed = "1";
+      scriptPromises.delete(cacheKey);
+      if (el.parentNode) el.parentNode.removeChild(el);
+      reject(new Error(`Timed out loading local bundle: ${src}`));
+    }, 15000);
     el.addEventListener("load", () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
       el.dataset.kovaLoaded = "1";
-      finalize();
+      finalize(el);
     }, { once: true });
     el.addEventListener("error", () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      el.dataset.kovaFailed = "1";
       scriptPromises.delete(cacheKey);
+      if (el.parentNode) el.parentNode.removeChild(el);
       reject(new Error(`Failed to load local bundle: ${src}`));
     }, { once: true });
-    if (!existingEl) {
-      el.async = true;
-      el.src = src;
-      (document.head || document.body || document.documentElement).appendChild(el);
-    }
+    el.async = true;
+    el.src = src;
+    (document.head || document.body || document.documentElement).appendChild(el);
   });
   scriptPromises.set(cacheKey, p);
   return p;
@@ -69,12 +94,15 @@ export async function ensureDocxLib() {
 export async function getPdfJs() {
   if (!pdfjsPromise) {
     pdfjsPromise = (async () => {
-      const modUrl = new URL("./vendor/pdf.min.mjs", import.meta.url).href;
-      const workerUrl = new URL("./vendor/pdf.worker.min.mjs", import.meta.url).href;
+      const modUrl = new URL(`./vendor/pdf.min.mjs?v=${VENDOR_CACHE_VER}`, import.meta.url).href;
+      const workerUrl = new URL(`./vendor/pdf.worker.min.mjs?v=${VENDOR_CACHE_VER}`, import.meta.url).href;
       const mod = await import(modUrl);
       mod.GlobalWorkerOptions.workerSrc = workerUrl;
       return mod;
-    })();
+    })().catch((err) => {
+      pdfjsPromise = null;
+      throw err;
+    });
   }
   return pdfjsPromise;
 }
@@ -419,19 +447,50 @@ export async function inspectPdfPageCount(bytes, password = "") {
   return doc.getPageCount();
 }
 
+let _rafDepth = 0;
+let _savedOrigRaf = null;
+let _savedOrigCancelRaf = null;
+
+function clampPageIndex(pageCount, rawPageNum) {
+  const maxIdx = Math.max(0, Number(pageCount) - 1);
+  const parsed = Number(rawPageNum);
+  if (!Number.isFinite(parsed) || parsed < 1) return 0;
+  return Math.max(0, Math.min(maxIdx, Math.floor(parsed) - 1));
+}
+
+function toSafeWinAnsiText(raw, fallback = "Reviewed") {
+  const s = String(raw ?? "").replace(/[\u0000-\u001F\u007F]/g, " ").trim();
+  if (!s) return fallback;
+  let out = "";
+  for (const ch of s) {
+    const cp = ch.codePointAt(0);
+    if (cp >= 0x20 && cp <= 0x7e) out += ch;
+    else if (ch === "—" || ch === "–") out += "-";
+    else if (ch === "“" || ch === "”") out += '"';
+    else if (ch === "‘" || ch === "’") out += "'";
+    else out += " ";
+  }
+  const clean = out.replace(/\s+/g, " ").trim();
+  return clean || fallback;
+}
+
 async function renderPageUnthrottled(page, ctx, viewport) {
-  const origRaf = globalThis.requestAnimationFrame;
-  const origCancelRaf = globalThis.cancelAnimationFrame;
-  if (typeof origRaf === "function") {
+  if (_rafDepth === 0 && typeof globalThis.requestAnimationFrame === "function") {
+    _savedOrigRaf = globalThis.requestAnimationFrame;
+    _savedOrigCancelRaf = globalThis.cancelAnimationFrame;
     globalThis.requestAnimationFrame = (cb) => setTimeout(() => cb(performance.now()), 0);
     globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
   }
+  _rafDepth++;
   try {
     await page.render({ canvasContext: ctx, viewport, intent: "print" }).promise;
   } finally {
-    if (typeof origRaf === "function") {
-      globalThis.requestAnimationFrame = origRaf;
-      globalThis.cancelAnimationFrame = origCancelRaf;
+    _rafDepth = Math.max(0, _rafDepth - 1);
+    if (_rafDepth === 0 && _savedOrigRaf) {
+      globalThis.requestAnimationFrame = _savedOrigRaf;
+      globalThis.cancelAnimationFrame = _savedOrigCancelRaf;
+      _savedOrigRaf = null;
+      _savedOrigCancelRaf = null;
     }
   }
 }
@@ -607,16 +666,18 @@ export async function annotatePdf(fileEntry, noteText = "APPROVED — Reviewed l
   await ensurePdfLib();
   const { PDFDocument, StandardFonts, rgb } = getPdfLib();
   const doc = await PDFDocument.load(fileEntry.bytes, { ignoreEncryption: true });
+  if (doc.getPageCount() < 1) throw new Error("PDF contains 0 pages");
   const font = await doc.embedFont(StandardFonts.HelveticaBold);
-  const idx = Math.max(0, Math.min(doc.getPageCount() - 1, Number(pageNum) - 1));
+  const idx = clampPageIndex(doc.getPageCount(), pageNum);
   const page = doc.getPage(idx);
   const { width, height } = page.getSize();
   if (addHighlight) {
     page.drawRectangle({ x: 46, y: height - 122, width: width - 92, height: 26, color: rgb(1.0, 0.94, 0.65), opacity: 0.55 });
   }
-  page.drawText(String(noteText || "Reviewed"), { x: 52, y: height - 113, size: 11.5, font, color: rgb(0.76, 0.16, 0.1) });
+  const safeText = toSafeWinAnsiText(noteText, "Reviewed");
+  page.drawText(safeText, { x: 52, y: height - 113, size: 11.5, font, color: rgb(0.76, 0.16, 0.1) });
   const bytes = await doc.save({ useObjectStreams: true });
-  return { bytes, filename: `edited_${fileEntry.name}`, pages: doc.getPageCount() };
+  return { bytes, filename: `edited_${fileEntry.name}`, pages: doc.getPageCount(), appliedPage: idx + 1 };
 }
 
 /** 7. Rotate & Delete */
@@ -624,13 +685,15 @@ export async function rotatePdf(fileEntry, degreesVal = 90, deletePagesStr = "")
   await ensurePdfLib();
   const { PDFDocument, degrees } = getPdfLib();
   const doc = await PDFDocument.load(fileEntry.bytes, { ignoreEncryption: true });
+  if (doc.getPageCount() < 1) throw new Error("PDF contains 0 pages");
+  const safeDeg = Number.isFinite(Number(degreesVal)) ? Math.round(Number(degreesVal)) : 90;
   const delSet = new Set(String(deletePagesStr || "").split(",").map((x) => parseInt(x.trim(), 10) - 1).filter((n) => Number.isFinite(n) && n >= 0));
   const keepIndices = doc.getPageIndices().filter((idx) => !delSet.has(idx));
   const outDoc = await PDFDocument.create();
   const copied = await outDoc.copyPages(doc, keepIndices.length ? keepIndices : [0]);
   copied.forEach((p) => {
     const cur = p.getRotation().angle || 0;
-    p.setRotation(degrees((cur + Number(degreesVal)) % 360));
+    p.setRotation(degrees((((cur + safeDeg) % 360) + 360) % 360));
     outDoc.addPage(p);
   });
   const bytes = await outDoc.save({ useObjectStreams: true });
@@ -643,8 +706,13 @@ export async function imagesToPdf(imgEntries, marginPt = 28) {
   const { PDFDocument } = getPdfLib();
   const doc = await PDFDocument.create();
   for (const img of imgEntries) {
-    const isPng = img.type === "image/png" || img.name.toLowerCase().endsWith(".png");
-    const embedded = isPng ? await doc.embedPng(img.bytes) : await doc.embedJpg(img.bytes);
+    const b = img.bytes;
+    const isPngMagic = b && b.length >= 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47;
+    const isJpgMagic = b && b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
+    if (!isPngMagic && !isJpgMagic) {
+      throw new Error(`Unsupported or corrupted image file: ${img.name}`);
+    }
+    const embedded = isPngMagic ? await doc.embedPng(b) : await doc.embedJpg(b);
     const pw = 595.28, ph = 841.89;
     const page = doc.addPage([pw, ph]);
     const ratio = Math.min((pw - marginPt * 2) / embedded.width, (ph - marginPt * 2) / embedded.height);
@@ -674,13 +742,14 @@ export async function signPdf(fileEntry, sigPngBytes, pageNum = 1) {
   await ensurePdfLib();
   const { PDFDocument } = getPdfLib();
   const doc = await PDFDocument.load(fileEntry.bytes, { ignoreEncryption: true });
+  if (doc.getPageCount() < 1) throw new Error("PDF contains 0 pages");
   const png = await doc.embedPng(sigPngBytes);
-  const idx = Math.max(0, Math.min(doc.getPageCount() - 1, Number(pageNum) - 1));
+  const idx = clampPageIndex(doc.getPageCount(), pageNum);
   const page = doc.getPage(idx);
-  const w = 180, h = (png.height / png.width) * w;
+  const w = 180, h = (png.height / Math.max(1, png.width)) * w;
   page.drawImage(png, { x: 64, y: 120, width: w, height: h });
   const bytes = await doc.save({ useObjectStreams: true });
-  return { bytes, filename: `signed_${fileEntry.name}`, pages: doc.getPageCount() };
+  return { bytes, filename: `signed_${fileEntry.name}`, pages: doc.getPageCount(), appliedPage: idx + 1 };
 }
 
 /** 11. Watermark PDF */
@@ -689,9 +758,11 @@ export async function watermarkPdf(fileEntry, text = "CONFIDENTIAL", opacity = 0
   const { PDFDocument, StandardFonts, rgb, degrees } = getPdfLib();
   const doc = await PDFDocument.load(fileEntry.bytes, { ignoreEncryption: true });
   const font = await doc.embedFont(StandardFonts.HelveticaBold);
+  const safeOp = Number.isFinite(Number(opacity)) ? Math.max(0.05, Math.min(0.95, Number(opacity))) : 0.22;
+  const safeText = toSafeWinAnsiText(text, "CONFIDENTIAL");
   for (const page of doc.getPages()) {
     const { width, height } = page.getSize();
-    page.drawText(String(text || "CONFIDENTIAL"), { x: width * 0.18, y: height * 0.42, size: 48, font, color: rgb(0.75, 0.18, 0.14), opacity: Number(opacity) || 0.22, rotate: degrees(35) });
+    page.drawText(safeText, { x: width * 0.18, y: height * 0.42, size: 48, font, color: rgb(0.75, 0.18, 0.14), opacity: safeOp, rotate: degrees(35) });
   }
   const bytes = await doc.save({ useObjectStreams: true });
   return { bytes, filename: `watermarked_${fileEntry.name}`, pages: doc.getPageCount() };
@@ -705,9 +776,11 @@ export async function numberAndBatesPdf(fileEntry, mode = "page_of", prefix = "D
   const font = await doc.embedFont(StandardFonts.CourierBold);
   const pages = doc.getPages();
   const total = pages.length;
+  const safeStart = Number.isFinite(Number(startNum)) && Number(startNum) >= 0 ? Math.floor(Number(startNum)) : 1;
+  const safePrefix = toSafeWinAnsiText(prefix, "DOC-");
   pages.forEach((page, i) => {
     const { width } = page.getSize();
-    const label = mode === "bates" ? `${prefix}${String(Number(startNum) + i).padStart(6, "0")}` : `Page ${i + 1} of ${total}`;
+    const label = mode === "bates" ? `${safePrefix}${String(safeStart + i).padStart(6, "0")}` : `Page ${i + 1} of ${total}`;
     const textW = font.widthOfTextAtSize(label, 10);
     page.drawText(label, { x: width - textW - 36, y: 24, size: 10, font, color: rgb(0.12, 0.15, 0.2) });
   });
@@ -1281,9 +1354,9 @@ export async function ocrAndSearchablePdf(fileEntry, options = {}) {
 
       // Embed real invisible searchable text layer so PDF readers/indexers find text on scanned pages
       const searchLines = [
-        `[KOVA LOCAL SEARCHABLE LAYER — PAGE ${p} OF ${maxPages}]`,
-        `Source: ${fileEntry.name} | Type: ${pageType} | Ink Coverage: ${inkCoveragePct}% | Detected Lines: ${lineBands}`,
-        indexNote ? `Document Index Terms: ${String(indexNote).trim()}` : `Indexed Locally: archival scan searchable verified offline`,
+        `[KOVA LOCAL SEARCHABLE LAYER -- PAGE ${p} OF ${maxPages}]`,
+        `Source: ${toSafeWinAnsiText(fileEntry.name, "document.pdf")} | Type: ${pageType} | Ink Coverage: ${inkCoveragePct}% | Detected Lines: ${lineBands}`,
+        indexNote ? `Document Index Terms: ${toSafeWinAnsiText(indexNote, "indexed")}` : `Indexed Locally: archival scan searchable verified offline`,
       ];
       let ty = ptH - 28;
       for (const sl of searchLines) {

@@ -204,11 +204,11 @@ const DICT_EN = {
   sec_c1_d: "All FITS binary buffers, RL convolutions, and exports remain strictly in browser RAM.",
   sec_c2_t: "Photometric Determinism",
   sec_c2_d: "Pure analytical Moffat/Gaussian/Airy math without generative star hallucination.",
-  sec_c3_t: "Offline Archive (R2)",
+  sec_c3_t: "Offline Archive",
   sec_c3_d: "Air-gapped static bundle verification channel for dome workstations with no internet.",
 
   foot_zero: "100% Local RAM · 0 Bytes Uploaded",
-  foot_r2: "Offline Archive (R2)",
+  foot_r2: "Offline Archive",
 };
 
 const DICT_ZH = {
@@ -319,11 +319,11 @@ const DICT_ZH = {
   sec_c1_d: "全部 FITS 二进制缓存、反卷积迭代与导出文件仅驻留本机浏览器内存。",
   sec_c2_t: "纯物理确定性光学",
   sec_c2_d: "基于解析 Moffat/Gaussian/Airy 物理方程，绝不生成 AI 幻觉假星。",
-  sec_c3_t: "离线归档通道 (R2)",
+  sec_c3_t: "离线归档通道",
   sec_c3_d: "面向无外网天文圆顶工作站的静态单包核验入口。",
 
   foot_zero: "100% 浏览器本机运行 · 0 字节上传",
-  foot_r2: "离线归档 (R2)",
+  foot_r2: "离线归档",
 };
 
 const ROUTE_META_ZH = {
@@ -536,19 +536,24 @@ function restoreHistoryIndex(idx) {
 // ============================================================================
 // Binary File Importer (.fits / .fit / .tif / .png / .jpg / .webp)
 // ============================================================================
+let _astroLoadSeq = 0;
 async function handleLocalFile(file) {
   if (!file) return;
+  const reqSeq = ++_astroLoadSeq;
   STATE.lastError = null;
   const name = String(file.name || "frame");
   const lower = name.toLowerCase();
   try {
+    if (!file.size) throw new Error("Empty 0-byte file cannot be decoded.");
     const ab = await file.arrayBuffer();
+    if (reqSeq !== _astroLoadSeq) return;
     const u8 = new Uint8Array(ab);
     const isFitsMagic = u8.length >= 6 && String.fromCharCode(u8[0], u8[1], u8[2], u8[3], u8[4], u8[5]) === "SIMPLE";
     const isTiffMagic = u8.length >= 4 && ((u8[0] === 0x49 && u8[1] === 0x49) || (u8[0] === 0x4d && u8[1] === 0x4d));
 
     if (isFitsMagic || /\.(fits|fit|fts)$/i.test(lower)) {
       const frame = E.parseFitsArrayBuffer(ab, name);
+      if (reqSeq !== _astroLoadSeq) return;
       initFromFrame(frame, "uploaded_fits");
       refreshConsoleUI();
       return;
@@ -557,6 +562,7 @@ async function handleLocalFile(file) {
     if (isTiffMagic || /\.(tif|tiff)$/i.test(lower)) {
       try {
         const frame = E.parseTiffArrayBuffer(ab, name);
+        if (reqSeq !== _astroLoadSeq) return;
         initFromFrame(frame, "uploaded_tiff");
         refreshConsoleUI();
         return;
@@ -574,10 +580,14 @@ async function handleLocalFile(file) {
         im.onerror = () => reject(new Error("Image decode failed"));
         im.src = blobUrl;
       });
+      if (reqSeq !== _astroLoadSeq) return;
+      const natW = img.naturalWidth || img.width || 0;
+      const natH = img.naturalHeight || img.height || 0;
+      if (natW <= 0 || natH <= 0) throw new Error("Image has zero dimensions");
       const maxDim = 320;
-      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
-      const w = Math.max(32, Math.round((img.naturalWidth || img.width) * scale));
-      const h = Math.max(32, Math.round((img.naturalHeight || img.height) * scale));
+      const scale = Math.min(1, maxDim / Math.max(natW, natH));
+      const w = Math.max(32, Math.round(natW * scale));
+      const h = Math.max(32, Math.round(natH * scale));
       const cv = document.createElement("canvas");
       cv.width = w;
       cv.height = h;
@@ -1872,6 +1882,7 @@ function wireConsoleInteractions() {
   const fileInput = document.getElementById("fits-file-input");
   fileInput?.addEventListener("change", (ev) => {
     const f = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
     if (f) handleLocalFile(f);
   });
   dropZone?.addEventListener("dragover", (ev) => {
@@ -1911,11 +1922,26 @@ function wireConsoleInteractions() {
     });
   });
 
+  const RANGE_BOUNDS = {
+    "sl-stf-shadows": [0, 0.98, 0.02],
+    "sl-stf-mid": [0.005, 0.995, 0.25],
+    "sl-stf-hi": [0.05, 1.0, 1.0],
+    "sl-abe-sigma": [1.0, 5.0, 2.5],
+    "sl-scnr-amt": [0.0, 1.0, 0.8],
+    "ctrl-rl-iter": [1, 20, 8],
+    "ctrl-rl-fwhm": [1.2, 7.5, 4.0],
+    "ctrl-rl-beta": [1.2, 6.0, 2.6],
+    "ctrl-rl-dering": [0.0, 0.04, 0.003],
+    "ctrl-rl-ecc": [0.0, 0.8, 0.1],
+  };
   const bindRange = (id, lblId, fmt, onChange) => {
     const el = document.getElementById(id);
     const lbl = document.getElementById(lblId);
     el?.addEventListener("input", () => {
-      const v = parseFloat(el.value);
+      const [lo, hi, def] = RANGE_BOUNDS[id] || [Number(el.min), Number(el.max), 0];
+      const raw = parseFloat(el.value);
+      const v = Number.isFinite(raw) ? Math.max(lo, Math.min(hi, raw)) : def;
+      el.value = String(v);
       if (lbl) lbl.textContent = fmt(v);
       onChange(v);
     });
@@ -2007,11 +2033,19 @@ function wireConsoleInteractions() {
     refreshConsoleUI();
   });
 
+  let rlBusy = false;
   document.getElementById("btn-run-rl")?.addEventListener("click", () => {
-    STATE.rlApplied = true;
-    STATE.blinkRaw = false;
-    executePipeline("rl");
-    refreshConsoleUI();
+    if (rlBusy) return;
+    rlBusy = true;
+    try {
+      STATE.rlIterations = Math.max(1, Math.min(20, Math.round(Number.isFinite(STATE.rlIterations) ? STATE.rlIterations : 8)));
+      STATE.rlApplied = true;
+      STATE.blinkRaw = false;
+      executePipeline("rl");
+      refreshConsoleUI();
+    } finally {
+      rlBusy = false;
+    }
   });
 
   // Process History Undo / Redo / Reset
@@ -2056,7 +2090,9 @@ function wireConsoleInteractions() {
     refreshConsoleUI();
   });
   document.getElementById("sl-split-ratio")?.addEventListener("input", (ev) => {
-    STATE.splitRatio = parseFloat(ev.target.value);
+    const raw = parseFloat(ev.target.value);
+    STATE.splitRatio = Number.isFinite(raw) ? Math.max(0.05, Math.min(0.95, raw)) : 0.5;
+    ev.target.value = String(STATE.splitRatio);
     if (STATE.viewMode !== "split") {
       STATE.viewMode = "split";
       STATE.blinkRaw = false;

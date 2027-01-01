@@ -4,7 +4,7 @@
     "title": "PhysMat Lab · Kova Deterministic x402 Oracle API Matrix",
     "version": "1.0.0",
     "summary": "16 deterministic verification & engineering computation endpoints backed by 5 specialized MCP servers.",
-    "description": "Zero-dependency deterministic verification APIs mapped 1-to-1 from the 5 Kova vertical MCP servers. Supports Base Mainnet USDC (eip155:8453) pay-per-call via x402 v1/v2 ($0.02-$0.20/call) and instant human checkout via X-Payment-Checkout-Url.",
+    "description": "Zero-dependency deterministic verification APIs mapped 1-to-1 from the 5 Kova vertical MCP servers. Supports Base Mainnet USDC (eip155:8453) pay-per-call via x402 v1/v2 ($0.10-$0.30/call) and instant human checkout via X-Payment-Checkout-Url.",
     "contact": {
       "name": "PhysMat Lab",
       "url": "https://physmatlab.com"
@@ -56,7 +56,7 @@
         "tags": [
           "kova-pdf-compliance-mcp"
         ],
-        "summary": "PDF/UA & ADA Accessibility Audit ($0.05 USDC via x402 on Base)",
+        "summary": "PDF/UA & ADA Accessibility Audit ($0.10 USDC via x402 on Base)",
         "description": "Deterministic ISO 14289-1 (PDF/UA) and WCAG 2.1 AA structural audit: checks MarkInfo, StructTreeRoot, Lang, Title, ViewerPreferences, XMP pdfuaid, Figure Alt text, table TH headers, and heading hierarchy.",
         "x-kova-mcp": {
           "server": "kova-pdf-compliance-mcp",
@@ -67,8 +67,8 @@
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
-          "price_usd": 0.05,
-          "price_usdc_units": "50000",
+          "price_usd": 0.1,
+          "price_usdc_units": "100000",
           "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
         },
         "requestBody": {
@@ -416,7 +416,7 @@
         "tags": [
           "kova-pdf-compliance-mcp"
         ],
-        "summary": "PDF/X-4 Prepress TAC, DPI & Bleed Preflight ($0.08 USDC via x402 on Base)",
+        "summary": "PDF/X-4 Prepress TAC, DPI & Bleed Preflight ($0.10 USDC via x402 on Base)",
         "description": "Deterministic ISO 15930-7 PDF/X-4 prepress preflight checking CMYK Total Area Coverage (TAC %), effective raster DPI, TrimBox vs BleedBox margins, unconverted DeviceRGB leaks, OutputIntents, and font embedding.",
         "x-kova-mcp": {
           "server": "kova-pdf-compliance-mcp",
@@ -427,8 +427,8 @@
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
-          "price_usd": 0.08,
-          "price_usdc_units": "80000",
+          "price_usd": 0.1,
+          "price_usdc_units": "100000",
           "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
         },
         "requestBody": {
@@ -1161,7 +1161,7 @@
         "tags": [
           "kova-cad-mfg-mcp"
         ],
-        "summary": "Sheet-Metal Bend Allowance & DFM Verifier ($0.06 USDC via x402 on Base)",
+        "summary": "Sheet-Metal Bend Allowance & DFM Verifier ($0.10 USDC via x402 on Base)",
         "description": "Deterministic DIN 6935 sheet-metal bending solver computing K-factor, Bend Allowance (BA), Outside Setback (OSSB), Bend Deduction (BD), flat pattern length, V-die opening, air-bend tonnage, and hole-distortion DFM.",
         "x-kova-mcp": {
           "server": "kova-cad-mfg-mcp",
@@ -1172,8 +1172,8 @@
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
-          "price_usd": 0.06,
-          "price_usdc_units": "60000",
+          "price_usd": 0.1,
+          "price_usdc_units": "100000",
           "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
         },
         "requestBody": {
@@ -1833,7 +1833,7 @@
         "tags": [
           "kova-eu-compliance-mcp"
         ],
-        "summary": "GDPR PII CSV/JSON Scrubber (Luhn + IBAN MOD-97) ($0.04 USDC via x402 on Base)",
+        "summary": "GDPR PII CSV/JSON Scrubber (Luhn + IBAN MOD-97) ($0.10 USDC via x402 on Base)",
         "description": "Deterministic zero-regex PII detector and redactor/pseudonymizer for CSV, JSON, and plain text featuring real Luhn card verification, ISO 13616 IBAN MOD-97 validation, Email, SSN, and IPv4 scrubbing.",
         "x-kova-mcp": {
           "server": "kova-eu-compliance-mcp",
@@ -1844,8 +1844,8 @@
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
-          "price_usd": 0.04,
-          "price_usdc_units": "40000",
+          "price_usd": 0.1,
+          "price_usdc_units": "100000",
           "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
         },
         "requestBody": {
@@ -2013,7 +2013,7 @@
         "tags": [
           "kova-engineering-oracle-mcp"
         ],
-        "summary": "PCB IPC-2141 / Hammerstad-Jensen Impedance Solver ($0.04 USDC via x402 on Base)",
+        "summary": "PCB IPC-2141 / Hammerstad-Jensen Impedance Solver ($0.10 USDC via x402 on Base)",
         "description": "Deterministic PCB controlled-impedance solver for microstrip, stripline, and differential microstrip topologies returning Z0, Zdiff, Er_eff, propagation delay (ps/mm), L/C parasitics, and trace-width tuning delta.",
         "x-kova-mcp": {
           "server": "kova-engineering-oracle-mcp",
@@ -2024,8 +2024,8 @@
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
-          "price_usd": 0.04,
-          "price_usdc_units": "40000",
+          "price_usd": 0.1,
+          "price_usdc_units": "100000",
           "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
         },
         "requestBody": {
@@ -2202,7 +2202,7 @@
         "tags": [
           "kova-engineering-oracle-mcp"
         ],
-        "summary": "Finned Heatsink Thermal Resistance & Junction Temp Solver ($0.06 USDC via x402 on Base)",
+        "summary": "Finned Heatsink Thermal Resistance & Junction Temp Solver ($0.10 USDC via x402 on Base)",
         "description": "Deterministic conjugate thermal network solver combining Elenbaas natural / Teertstra forced channel convection, hyperbolic-tangent fin efficiency, and Stefan-Boltzmann radiation to verify semiconductor junction temperature.",
         "x-kova-mcp": {
           "server": "kova-engineering-oracle-mcp",
@@ -2213,8 +2213,8 @@
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
-          "price_usd": 0.06,
-          "price_usdc_units": "60000",
+          "price_usd": 0.1,
+          "price_usdc_units": "100000",
           "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
         },
         "requestBody": {
@@ -2693,7 +2693,7 @@
         "tags": [
           "kova-engineering-oracle-mcp"
         ],
-        "summary": "2-RC Thevenin Battery ECM SoC & Thermal Stepper ($0.05 USDC via x402 on Base)",
+        "summary": "2-RC Thevenin Battery ECM SoC & Thermal Stepper ($0.10 USDC via x402 on Base)",
         "description": "Unconditionally stable exact-exponential 2-RC Thevenin Equivalent Circuit Model (NMC/LFP/NCA) with Arrhenius R0(T) correction computing SoC, OCV, polarization voltages, terminal voltage, Joule heat loss, and cutoff flags.",
         "x-kova-mcp": {
           "server": "kova-engineering-oracle-mcp",
@@ -2704,8 +2704,8 @@
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
-          "price_usd": 0.05,
-          "price_usdc_units": "50000",
+          "price_usd": 0.1,
+          "price_usdc_units": "100000",
           "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
         },
         "requestBody": {
@@ -2936,7 +2936,7 @@
         "tags": [
           "kova-code-academic-mcp"
         ],
-        "summary": "Anti-Mock & Fake-Green Test Ratchet ($0.05 USDC via x402 on Base)",
+        "summary": "Anti-Mock & Fake-Green Test Ratchet ($0.10 USDC via x402 on Base)",
         "description": "Deterministic zero-regex static ratchet detecting AI test-weakening shortcuts (assert True, 1==1, silent except:pass, skipped tests, zero-assertion tests, mock-only suites, TODO stubs, and test-count regressions).",
         "x-kova-mcp": {
           "server": "kova-code-academic-mcp",
@@ -2947,8 +2947,8 @@
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
-          "price_usd": 0.05,
-          "price_usdc_units": "50000",
+          "price_usd": 0.1,
+          "price_usdc_units": "100000",
           "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
         },
         "requestBody": {
@@ -3122,7 +3122,7 @@
         "tags": [
           "kova-code-academic-mcp"
         ],
-        "summary": "BibTeX Structure & ISO 26324 DOI Auditor ($0.02 USDC via x402 on Base)",
+        "summary": "BibTeX Structure & ISO 26324 DOI Auditor ($0.10 USDC via x402 on Base)",
         "description": "Deterministic brace-balanced BibTeX parser verifying citation key uniqueness, entry-type required fields, publication year validity, author list syntax, and ISO 26324 DOI registrant/suffix syntax.",
         "x-kova-mcp": {
           "server": "kova-code-academic-mcp",
@@ -3133,8 +3133,8 @@
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
-          "price_usd": 0.02,
-          "price_usdc_units": "20000",
+          "price_usd": 0.1,
+          "price_usdc_units": "100000",
           "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
         },
         "requestBody": {
@@ -3292,7 +3292,7 @@
         "tags": [
           "kova-code-academic-mcp"
         ],
-        "summary": "Double-Blind Peer-Review Anonymity Scanner ($0.05 USDC via x402 on Base)",
+        "summary": "Double-Blind Peer-Review Anonymity Scanner ($0.10 USDC via x402 on Base)",
         "description": "Deterministic LaTeX/Markdown manuscript anonymity scanner catching deanonymizing GitHub/GitLab links, ORCIDs, emails, grant acknowledgments, first-person self-citations, local paths, and PDF author metadata.",
         "x-kova-mcp": {
           "server": "kova-code-academic-mcp",
@@ -3303,8 +3303,8 @@
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
-          "price_usd": 0.05,
-          "price_usdc_units": "50000",
+          "price_usd": 0.1,
+          "price_usdc_units": "100000",
           "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
         },
         "requestBody": {

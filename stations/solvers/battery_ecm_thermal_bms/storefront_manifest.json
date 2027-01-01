@@ -1,7 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "slug": "kova-cell",
-  "product_name": "Kova Cell",
+  "slug": "takt-cell",
+  "family": "takt",
+  "product_name": "Takt Cell",
   "tagline_zh": "纯离线锂电池电化学-热耦合与 BMS 算法内核：2-RC ECM × Bernardi 产热 × EKF SOC × SEI 老化",
   "tagline_en": "Offline Lithium-Ion Electro-Thermal & BMS Kernel: 2-RC ECM, Bernardi Heat, EKF SOC & SEI Aging",
   "category": "Industrial Solvers / Battery & Electrochemistry",
@@ -16,9 +17,28 @@
     }
   ],
   "pricing": {
-    "model": "one_time_commercial_license",
+    "model": "yearly_seat_and_team_license",
     "currency": "USD",
-    "checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+    "price_usd": 449,
+    "team_site_usd": 1290,
+    "billing_unit": "yearly",
+    "checkout_url": "https://physmatlab.com/stations/solvers/battery_ecm_thermal_bms/#pricing"
+  },
+  "media": {
+    "og_card_url": "https://physmatlab.com/stations/assets/station3_solvers_hero.jpg",
+    "preview_loop_url": "https://physmatlab.com/assets/media/physmat_15s_compare.mp4",
+    "demo_video": "https://physmatlab.com/assets/media/physmat_15s_compare.mp4",
+    "screenshots": [
+      "https://physmatlab.com/stations/assets/station3_solvers_hero.jpg",
+      "https://physmatlab.com/assets/og/og_exactsynth.png",
+      "https://physmatlab.com/assets/showcase/quad_thermal_valve.png"
+    ],
+    "preview_loop_slot_10s": {
+      "archetype": "MA4_ENGINEER_BENCHMARK_DOSSIER",
+      "duration_sec": 10,
+      "live_workbench_url": "https://physmatlab.com/stations/solvers/battery_ecm_thermal_bms/",
+      "asset_url": "https://physmatlab.com/assets/media/physmat_15s_compare.mp4"
+    }
   },
   "privacy_architecture": {
     "offline_first": true,

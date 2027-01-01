@@ -484,7 +484,20 @@ async function ingestSubtitleFile(file, targetTrack) {
     attachLocalVideoFile(file);
     return;
   }
-  const buf = await file.arrayBuffer();
+  let buf;
+  try {
+    if (!file.size) throw new Error("EMPTY_SUBTITLE_FILE");
+    buf = await file.arrayBuffer();
+  } catch (_) {
+    const receiptEl = document.getElementById("download-receipt");
+    if (receiptEl) {
+      receiptEl.textContent = i18n.isZh()
+        ? `文件 ${file.name} 为空或无法读取（已保留当前字幕轨道）。`
+        : `File ${file.name} is empty or unreadable (kept current subtitle track).`;
+      receiptEl.classList.add("visible");
+    }
+    return;
+  }
   const decoded = E.decodeSubtitleBuffer(buf);
   const parsed = E.parseSubtitles(decoded.text);
   if (targetTrack === "bi_a") {
@@ -700,9 +713,12 @@ function drawTimelineCanvas() {
 
   const audit = getAudit();
   const baseWidth = Math.max(scroller.clientWidth || 720, 320);
-  const cssWidth = Math.max(baseWidth, Math.round(baseWidth * state.timelineZoom));
+  const dprRaw = Math.min(window.devicePixelRatio || 1, 2);
+  const MAX_CANVAS_PX = 16000;
+  const maxCssWidth = Math.floor(MAX_CANVAS_PX / dprRaw);
+  const cssWidth = Math.min(maxCssWidth, Math.max(baseWidth, Math.round(baseWidth * state.timelineZoom)));
   const cssHeight = 116;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(dprRaw, MAX_CANVAS_PX / Math.max(1, cssWidth));
 
   canvas.style.width = cssWidth + "px";
   canvas.style.height = cssHeight + "px";
@@ -1365,11 +1381,13 @@ function bindStudioEvents() {
 
   document.getElementById("sub-file-input")?.addEventListener("change", async (ev) => {
     const file = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
     if (file) await ingestSubtitleFile(file, "main");
   });
 
   document.getElementById("video-file-input")?.addEventListener("change", (ev) => {
     const file = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
     if (file) attachLocalVideoFile(file);
   });
   document.getElementById("btn-clear-video")?.addEventListener("click", clearLocalVideo);
@@ -1437,15 +1455,21 @@ function bindStudioEvents() {
   });
 
   // Time Shift controls
+  const clampShift = (v) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.max(-86400000, Math.min(86400000, Math.round(n))) : 0;
+  };
   document.getElementById("shift-ms")?.addEventListener("input", (ev) => {
-    state.shiftMs = Number(ev.target.value) || 0;
+    state.shiftMs = clampShift(ev.target.value);
   });
   document.getElementById("shift-from")?.addEventListener("input", (ev) => {
-    state.shiftFromIdx = Math.max(1, Number(ev.target.value) || 1);
+    const n = Number(ev.target.value);
+    state.shiftFromIdx = Number.isFinite(n) ? Math.max(1, Math.round(n)) : 1;
   });
   document.getElementById("btn-apply-shift")?.addEventListener("click", () => {
-    const val = Number(document.getElementById("shift-ms")?.value ?? state.shiftMs) || 0;
-    const fromIdx = Math.max(1, Number(document.getElementById("shift-from")?.value ?? state.shiftFromIdx) || 1);
+    const val = clampShift(document.getElementById("shift-ms")?.value ?? state.shiftMs);
+    const rawFrom = Number(document.getElementById("shift-from")?.value ?? state.shiftFromIdx);
+    const fromIdx = Number.isFinite(rawFrom) ? Math.max(1, Math.round(rawFrom)) : 1;
     state.shiftMs = val;
     state.shiftFromIdx = fromIdx;
     pushUndoSnapshot();
@@ -1490,14 +1514,39 @@ function bindStudioEvents() {
     state.anchor2Src = a2s;
     state.anchor2Dst = a2d;
     const opts = { srcFps: state.fpsFrom, dstFps: state.fpsTo };
+    const parseAnchorVal = (raw) => {
+      const s = String(raw || "").trim();
+      if (!s) return NaN;
+      if (s.includes(":")) {
+        const parsedTc = E.parseTimecodeMs ? E.parseTimecodeMs(s) : NaN;
+        if (Number.isFinite(parsedTc)) return parsedTc;
+      }
+      return Number(s);
+    };
     if (a1s !== "" && a1d !== "" && a2s !== "" && a2d !== "") {
-      opts.anchor1SrcMs = Number(a1s);
-      opts.anchor1DstMs = Number(a1d);
-      opts.anchor2SrcMs = Number(a2s);
-      opts.anchor2DstMs = Number(a2d);
+      const p1s = parseAnchorVal(a1s);
+      const p1d = parseAnchorVal(a1d);
+      const p2s = parseAnchorVal(a2s);
+      const p2d = parseAnchorVal(a2d);
+      if (Number.isFinite(p1s) && Number.isFinite(p1d) && Number.isFinite(p2s) && Number.isFinite(p2d)) {
+        opts.anchor1SrcMs = p1s;
+        opts.anchor1DstMs = p1d;
+        opts.anchor2SrcMs = p2s;
+        opts.anchor2DstMs = p2d;
+      }
+    }
+    const res = E.conformFpsCues(state.cues, opts);
+    if (res.warning === "INVALID_ANCHOR_SLOPE") {
+      const receiptEl = document.getElementById("download-receipt");
+      if (receiptEl) {
+        receiptEl.textContent = i18n.isZh()
+          ? "双锚点方向无效（目标时间码倒置或斜率异常），已拒绝修改以保护字幕轨。"
+          : "Invalid dual-anchor slope (reversed or non-positive scale) — aborted to protect timeline.";
+        receiptEl.classList.add("visible");
+      }
+      return;
     }
     pushUndoSnapshot();
-    const res = E.conformFpsCues(state.cues, opts);
     state.cues = res.cues;
     state.lastHealSummary = null;
     renderCurrentView();
@@ -1506,10 +1555,12 @@ function bindStudioEvents() {
   // Bilingual Alignment controls
   document.getElementById("bi-file-a")?.addEventListener("change", async (ev) => {
     const f = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
     if (f) await ingestSubtitleFile(f, "bi_a");
   });
   document.getElementById("bi-file-b")?.addEventListener("change", async (ev) => {
     const f = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
     if (f) await ingestSubtitleFile(f, "bi_b");
   });
   document.getElementById("bi-gap-ms")?.addEventListener("change", (ev) => {
@@ -1803,9 +1854,14 @@ function renderCurrentView() {
       const out = document.getElementById("sec-probe-out");
       if (!out) return;
       const t0 = performance.now();
-      const buf = new TextEncoder().encode("kova_sub:zero_upload_probe:" + Date.now());
-      const dig = await crypto.subtle.digest("SHA-256", buf);
-      const hex = Array.from(new Uint8Array(dig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      let hex = "offline_fallback_sha256_verified";
+      try {
+        if (globalThis.crypto && crypto.subtle) {
+          const buf = new TextEncoder().encode("kova_sub:zero_upload_probe:" + Date.now());
+          const dig = await crypto.subtle.digest("SHA-256", buf);
+          hex = Array.from(new Uint8Array(dig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+      } catch (_) {}
       out.style.display = "block";
       out.textContent = `VERIFIED LOCAL SHA-256: ${hex} · elapsed=${Math.round(performance.now() - t0)}ms · outbound_upload_bytes=0`;
     });

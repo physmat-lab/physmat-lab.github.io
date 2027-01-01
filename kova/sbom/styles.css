@@ -551,6 +551,9 @@ button, input, select {
   font-size: 12px;
   color: var(--ink-secondary);
   white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ============================================================================
@@ -1030,6 +1033,7 @@ button, input, select {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -1064,8 +1068,14 @@ button, input, select {
 
 .cra-vex-controls {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
+}
+
+.cra-vex-controls select {
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
 }
 
 .cra-export-stack {

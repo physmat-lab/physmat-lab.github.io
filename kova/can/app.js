@@ -390,81 +390,98 @@ recomputeDag();
 // ============================================================================
 // File Ingestion (Binary .blf via ArrayBuffer, Text .dbc / .asc / .trc / .csv)
 // ============================================================================
+let canIngestSeq = 0;
+
 async function ingestDroppedFiles(fileList) {
   const zh = i18n.isZh();
   const files = Array.from(fileList || []);
   if (!files.length) return;
+  const seq = ++canIngestSeq;
 
   const msgs = [];
   let statusKind = "ok";
 
-  for (const f of files) {
-    const name = String(f.name || "unnamed");
-    const ext = name.split(".").pop().toLowerCase();
+  try {
+    for (const f of files) {
+      const name = String(f.name || "unnamed");
+      const ext = name.split(".").pop().toLowerCase();
 
-    if (ext === "blf") {
-      // Strictly binary ArrayBuffer ingestion — NEVER call f.text()!
-      const buf = await f.arrayBuffer();
-      const parsed = await E.parseBlfBinary(buf);
-      STATE.blfMeta = parsed;
-      if (!parsed.valid_magic) {
-        statusKind = "warn";
-        msgs.push(
-          zh
-            ? `${name}: 非标准 BLF 头（前 16B: ${parsed.preview_hex}）`
-            : `${name}: Invalid BLF magic (head: ${parsed.preview_hex})`
-        );
-      } else {
-        if (parsed.frames.length > 0) {
+      if (ext === "blf") {
+        // Strictly binary ArrayBuffer ingestion — NEVER call f.text()!
+        const buf = await f.arrayBuffer();
+        if (seq !== canIngestSeq) return;
+        const parsed = await E.parseBlfBinary(buf);
+        if (seq !== canIngestSeq) return;
+        STATE.blfMeta = parsed;
+        if (!parsed.valid_magic) {
+          statusKind = "warn";
+          msgs.push(
+            zh
+              ? `${name}: 非标准 BLF 头（前 16B: ${parsed.preview_hex}）`
+              : `${name}: Invalid BLF magic (head: ${parsed.preview_hex})`
+          );
+        } else if (parsed.frames.length === 0) {
+          statusKind = "warn";
+          msgs.push(
+            zh
+              ? `${name}: BLF 容器已截断或无有效 CAN 帧（${parsed.byte_length} B, LOBJ=${parsed.lobj_blocks}）`
+              : `${name}: Truncated or empty BLF container (${parsed.byte_length} B, LOBJ=${parsed.lobj_blocks}, 0 frames)`
+          );
+        } else {
           STATE.rawFrames = parsed.frames;
           STATE.captureName = name.replace(/\.[^.]+$/, "");
           STATE.presetId = "custom";
+          msgs.push(
+            zh
+              ? `${name}: 验真 LOGG 头 (${parsed.byte_length} B, LOBJ=${parsed.lobj_blocks}, 解析帧=${parsed.frames.length})`
+              : `${name}: Verified LOGG header (${parsed.byte_length} B, LOBJ=${parsed.lobj_blocks}, frames=${parsed.frames.length})`
+          );
         }
-        msgs.push(
-          zh
-            ? `${name}: 验真 LOGG 头 (${parsed.byte_length} B, LOBJ=${parsed.lobj_blocks}, 解析帧=${parsed.frames.length})`
-            : `${name}: Verified LOGG header (${parsed.byte_length} B, LOBJ=${parsed.lobj_blocks}, frames=${parsed.frames.length})`
-        );
+        continue;
       }
-      continue;
-    }
 
-    const txt = await f.text();
-    if (ext === "dbc" || (/^\s*BO_\s+\d+/m.test(txt) && /^\s*SG_\s+/m.test(txt))) {
-      const m = E.parseDbcModel(txt);
-      if (m.messages.size === 0) {
-        statusKind = "warn";
-        msgs.push(zh ? `${name}: 未检出有效 BO_/SG_ 信号定义` : `${name}: No valid BO_/SG_ message definitions found`);
+      const txt = await f.text();
+      if (seq !== canIngestSeq) return;
+      if (ext === "dbc" || (/^\s*BO_\s+\d+/m.test(txt) && /^\s*SG_\s+/m.test(txt))) {
+        const m = E.parseDbcModel(txt);
+        if (m.messages.size === 0) {
+          statusKind = "warn";
+          msgs.push(zh ? `${name}: 未检出有效 BO_/SG_ 信号定义` : `${name}: No valid BO_/SG_ message definitions found`);
+        } else {
+          STATE.dbcText = txt;
+          STATE.presetId = "custom";
+          const totalSigs = Array.from(m.messages.values()).reduce((acc, x) => acc + x.signals.length, 0);
+          const firstMsg = Array.from(m.messages.values())[0];
+          STATE.matrixCanId = firstMsg.can_id;
+          STATE.dbcEditorCanId = firstMsg.can_id;
+          msgs.push(
+            zh
+              ? `${name}: 已载入 ${m.messages.size} 条报文 / ${totalSigs} 个信号`
+              : `${name}: Loaded ${m.messages.size} messages / ${totalSigs} signals`
+          );
+        }
       } else {
-        STATE.dbcText = txt;
-        STATE.presetId = "custom";
-        const totalSigs = Array.from(m.messages.values()).reduce((acc, x) => acc + x.signals.length, 0);
-        const firstMsg = Array.from(m.messages.values())[0];
-        STATE.matrixCanId = firstMsg.can_id;
-        STATE.dbcEditorCanId = firstMsg.can_id;
-        msgs.push(
-          zh
-            ? `${name}: 已载入 ${m.messages.size} 条报文 / ${totalSigs} 个信号`
-            : `${name}: Loaded ${m.messages.size} messages / ${totalSigs} signals`
-        );
-      }
-    } else {
-      const parsedFrames = E.parseCanLogLines(txt);
-      if (parsedFrames.length === 0) {
-        statusKind = "warn";
-        msgs.push(zh ? `${name}: 未识别出有效 CAN 帧（支持 .asc/.trc/.csv/candump）` : `${name}: No CAN frames parsed (.asc/.trc/.csv/candump)`);
-      } else {
-        STATE.rawFrames = parsedFrames;
-        STATE.captureName = name.replace(/\.[^.]+$/, "");
-        STATE.presetId = "custom";
-        STATE.blfMeta = null;
-        msgs.push(
-          zh
-            ? `${name}: 已解析 ${parsedFrames.length} 帧总线日志`
-            : `${name}: Parsed ${parsedFrames.length} bus frames`
-        );
+        const parsedFrames = E.parseCanLogLines(txt);
+        if (parsedFrames.length === 0) {
+          statusKind = "warn";
+          msgs.push(zh ? `${name}: 未识别出有效 CAN 帧（支持 .asc/.trc/.csv/candump）` : `${name}: No CAN frames parsed (.asc/.trc/.csv/candump)`);
+        } else {
+          STATE.rawFrames = parsedFrames;
+          STATE.captureName = name.replace(/\.[^.]+$/, "");
+          STATE.presetId = "custom";
+          STATE.blfMeta = null;
+          msgs.push(
+            zh
+              ? `${name}: 已解析 ${parsedFrames.length} 帧总线日志`
+              : `${name}: Parsed ${parsedFrames.length} bus frames`
+          );
+        }
       }
     }
+  } catch {
+    if (seq !== canIngestSeq) return;
+    statusKind = "warn";
+    msgs.push(zh ? "文件解析失败：输入可能损坏或被截断。" : "File parse error: input may be corrupted or truncated.");
   }
 
   STATE.ingestNote = { kind: statusKind, text: msgs.join(" · ") };
@@ -1693,7 +1710,7 @@ function renderSecurityRoute() {
       ${pr ? `<div class="telemetry-ledger" style="margin-top:14px;">
         <div class="tel-cell has-ok"><span class="tel-lbl">Status</span><span class="tel-val">PASS</span><span class="tel-meta">0 B outbound</span></div>
         <div class="tel-cell"><span class="tel-lbl">Latency</span><span class="tel-val">${pr.elapsed_ms} ms</span><span class="tel-meta">WebCrypto</span></div>
-        <div class="tel-cell" style="grid-column:span 4;"><span class="tel-lbl">SHA-256 Digest</span><span class="tel-val" style="font-size:13px;word-break:break-all;">${escHtml(pr.sha256)}</span><span class="tel-meta">Local RAM verified</span></div>
+        <div class="tel-cell" style="grid-column:1 / -1;"><span class="tel-lbl">SHA-256 Digest</span><span class="tel-val" style="font-size:13px;word-break:break-all;">${escHtml(pr.sha256)}</span><span class="tel-meta">Local RAM verified</span></div>
       </div>` : ""}
     </section>
   </main>`;

@@ -1,6 +1,7 @@
 {
-  "sku_id": "kova-iridescence-0kb",
-  "product_name": "Kova Iridescence — 0 KB Analytic Thin-Film Interference",
+  "sku_id": "faro-film-0kb",
+  "family": "faro",
+  "product_name": "Faro Film — 0 KB Analytic Thin-Film Interference",
   "version": "1.0.0",
   "category": "Realtime PBR Shaders / Automotive & Optical Coatings",
   "lut_bytes": 0,
@@ -17,40 +18,56 @@
       "segment": "LUT-based Iridescence Packs (Fab / Unity Asset Store)",
       "typical_price_usd": 29,
       "weakness": "Fixed 256x256–1024x1024 LUT textures lock IOR ratios, consume VRAM/samplers, and break energy conservation on rough surfaces.",
-      "kova_advantage": "0 KB pure analytic formula, continuous real-time n0/n1/n2/k2/d controls, mathematically energy-conserving."
+      "faro_advantage": "0 KB pure analytic formula, continuous real-time n0/n1/n2/k2/d controls, mathematically energy-conserving."
     },
     {
       "segment": "Automotive Material Libraries (BlenderMarket / Superhive)",
       "typical_price_usd": 39,
       "weakness": "Single-engine node spaghetti; fake color ramps driven by Layer Weight instead of physical optical path difference.",
-      "kova_advantage": "Cross-engine parity (UE5 + Unity URP + Blender OSL + Vulkan) from one unified Airy optical kernel."
+      "faro_advantage": "Cross-engine parity (UE5 + Unity URP + Blender OSL + Vulkan) from one unified Airy optical kernel."
     }
   ],
   "platforms": {
     "epic_fab": {
-      "personal_usd": 19,
-      "professional_usd": 59,
+      "personal_usd": 99,
+      "professional_usd": 299,
       "tags": ["Shader", "Iridescence", "Thin-Film", "Automotive", "HLSL", "PBR", "0KB"]
     },
     "superhive": {
-      "personal_usd": 18,
-      "studio_usd": 49,
+      "personal_usd": 99,
+      "studio_usd": 299,
       "tags": ["Blender", "Cycles", "OSL", "Iridescence", "Car Paint", "Optical"]
     },
     "booth": {
-      "personal_jpy": 1800,
-      "commercial_jpy": 4800,
+      "personal_jpy": 14800,
+      "commercial_jpy": 44800,
       "tags": ["Shader", "URP", "Unity", "Iridescence", "Metallic", "PBR"]
     },
     "gumroad": {
-      "indie_usd": 19,
-      "studio_usd": 49,
-      "checkout_creem_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+      "indie_usd": 99,
+      "studio_usd": 299,
+      "checkout_url": "https://physmatlab.com/stations/shaders/thin_film_iridescence/#pricing"
     },
     "afdian": {
-      "indie_cny": 68,
-      "studio_cny": 198,
-      "store_url": "https://afdian.com/a/kova"
+      "indie_cny": 718,
+      "studio_cny": 2148,
+      "store_url": "https://ifdian.net/a/physmatlab"
+    }
+  },
+  "media": {
+    "og_card_url": "https://physmatlab.com/stations/assets/station1_shaders_hero.jpg",
+    "preview_loop_url": "https://physmatlab.com/assets/cinema_loops/loop_jade_sanctuary.mp4",
+    "demo_video": "https://physmatlab.com/assets/cinema_loops/loop_jade_sanctuary.mp4",
+    "screenshots": [
+      "https://physmatlab.com/stations/assets/station1_shaders_hero.jpg",
+      "https://physmatlab.com/assets/hero/hero_physical_ai_prism.jpg",
+      "https://physmatlab.com/assets/showcase/quad_jade_4mod.png"
+    ],
+    "preview_loop_slot_10s": {
+      "archetype": "MA2_REALTIME_3D_SPLIT",
+      "duration_sec": 10,
+      "live_workbench_url": "https://physmatlab.com/stations/shaders/thin_film_iridescence/",
+      "asset_url": "https://physmatlab.com/assets/cinema_loops/loop_jade_sanctuary.mp4"
     }
   },
   "package_manifest": [

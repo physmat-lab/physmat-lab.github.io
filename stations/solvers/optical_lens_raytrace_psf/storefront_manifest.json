@@ -1,7 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "slug": "kova-ray-optical-raytrace-psf",
-  "product_name": "Kova Ray",
+  "slug": "takt-ray-optical-raytrace-psf",
+  "family": "takt",
+  "product_name": "Takt Ray",
   "tagline_en": "Deterministic Offline Non-Paraxial Lens Ray Tracing, Spot Diagram & MTF Optical Solver",
   "tagline_zh": "确定性离线非近轴光学镜头光线追迹、点列图与 MTF 衍射求解器",
   "category": "Optical Design & Photonics CAE",
@@ -10,9 +11,28 @@
     { "name": "Synopsys CODE V", "annual_cost_usd": 12000 }
   ],
   "pricing": {
-    "model": "one_time_perpetual",
-    "price_usd": 49,
-    "checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+    "model": "yearly_seat_and_team_license",
+    "currency": "USD",
+    "price_usd": 399,
+    "team_site_usd": 1090,
+    "billing_unit": "yearly",
+    "checkout_url": "https://physmatlab.com/stations/solvers/optical_lens_raytrace_psf/#pricing"
+  },
+  "media": {
+    "og_card_url": "https://physmatlab.com/kova/optics/og_kova_optics.png",
+    "preview_loop_url": "https://physmatlab.com/assets/video/optics_magic_split_16x9.mp4",
+    "demo_video": "https://physmatlab.com/assets/video/optics_magic_split_16x9.mp4",
+    "screenshots": [
+      "https://physmatlab.com/kova/optics/og_kova_optics.png",
+      "https://physmatlab.com/stations/assets/station3_solvers_hero.jpg",
+      "https://physmatlab.com/assets/hero/hero_optics_prism.webp"
+    ],
+    "preview_loop_slot_10s": {
+      "archetype": "MA4_ENGINEER_BENCHMARK_DOSSIER",
+      "duration_sec": 10,
+      "live_workbench_url": "https://physmatlab.com/stations/solvers/optical_lens_raytrace_psf/",
+      "asset_url": "https://physmatlab.com/assets/video/optics_magic_split_16x9.mp4"
+    }
   },
   "privacy_guarantee": {
     "offline_execution": true,

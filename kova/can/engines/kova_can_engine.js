@@ -149,7 +149,10 @@
     if (len === 0) return;
     const factor = Number(sig.factor) || 1;
     const offset = Number(sig.offset) || 0;
-    let rawNum = Math.round((Number(physVal) - offset) / factor);
+    const pVal = Number(physVal);
+    if (!Number.isFinite(pVal) || !Number.isFinite(factor) || factor === 0 || !Number.isFinite(offset)) return;
+    let rawNum = Math.round((pVal - offset) / factor);
+    if (!Number.isFinite(rawNum)) return;
     const mask = (1n << BigInt(len)) - 1n;
     let rawBig = BigInt(rawNum);
     if (sig.signed) {
@@ -357,24 +360,30 @@
     ];
     const cmLines = [];
 
+    const cleanDbcStr = (v) => String(v ?? "").replace(/[\r\n\x00-\x1f"]+/g, " ").trim().slice(0, 128);
+    const cleanDbcId = (v, fb) => String(v ?? fb).replace(/[^A-Za-z0-9_]/g, "_").slice(0, 64) || fb;
     const sorted = messages.slice().sort((a, b) => a.can_id - b.can_id);
     for (const msg of sorted) {
       const rawId = msg.extended ? ((msg.can_id | 0x80000000) >>> 0) : msg.can_id;
-      lines.push(`BO_ ${rawId} ${msg.name}: ${msg.dlc} ${msg.sender || "Vector__XXX"}`);
+      const msgName = cleanDbcId(msg.name, "MSG_" + msg.can_id);
+      const sender = cleanDbcId(msg.sender || "Vector__XXX", "Vector__XXX");
+      lines.push(`BO_ ${rawId} ${msgName}: ${msg.dlc} ${sender}`);
       for (const sig of msg.signals || []) {
+        const sigName = cleanDbcId(sig.name, "Sig");
         const boCode = sig.byte_order === "motorola" ? "0" : "1";
         const signCode = sig.signed ? "-" : "+";
-        const muxPart = sig.mux ? ` ${sig.mux}` : "";
-        const recvs = (sig.receivers && sig.receivers.length ? sig.receivers.join(",") : "Vector__XXX");
+        const muxPart = sig.mux ? ` ${cleanDbcId(sig.mux, "")}` : "";
+        const recvs = (sig.receivers && sig.receivers.length ? sig.receivers.map((r) => cleanDbcId(r, "Vector__XXX")).join(",") : "Vector__XXX");
+        const safeUnit = cleanDbcStr(sig.unit || "");
         lines.push(
-          ` SG_ ${sig.name}${muxPart} : ${sig.start_bit}|${sig.length}@${boCode}${signCode} (${sig.factor},${sig.offset}) [${sig.min}|${sig.max}] "${sig.unit || ""}" ${recvs}`
+          ` SG_ ${sigName}${muxPart} : ${sig.start_bit}|${sig.length}@${boCode}${signCode} (${sig.factor},${sig.offset}) [${sig.min}|${sig.max}] "${safeUnit}" ${recvs}`
         );
         if (sig.values && Object.keys(sig.values).length > 0) {
-          const pairs = Object.entries(sig.values).map(([k, v]) => `${k} "${v}"`).join(" ");
-          valLines.push(`VAL_ ${rawId} ${sig.name} ${pairs} ;`);
+          const pairs = Object.entries(sig.values).map(([k, v]) => `${Number(k) || 0} "${cleanDbcStr(v)}"`).join(" ");
+          valLines.push(`VAL_ ${rawId} ${sigName} ${pairs} ;`);
         }
         if (sig.comment) {
-          cmLines.push(`CM_ SG_ ${rawId} ${sig.name} "${sig.comment.replace(/"/g, "'")}";`);
+          cmLines.push(`CM_ SG_ ${rawId} ${sigName} "${cleanDbcStr(sig.comment).replace(/'/g, " ")}";`);
         }
       }
       lines.push("");
@@ -644,10 +653,10 @@
     try {
       const ds = new DecompressionStream("deflate");
       const writer = ds.writable.getWriter();
-      writer.write(u8);
-      writer.close();
-      const out = await new Response(ds.readable).arrayBuffer();
-      return new Uint8Array(out);
+      const readP = new Response(ds.readable).arrayBuffer().catch(() => null);
+      const writeP = writer.write(u8).then(() => writer.close()).catch(() => null);
+      const [out] = await Promise.all([readP, writeP]);
+      return out ? new Uint8Array(out) : null;
     } catch {
       return null;
     }
@@ -1364,9 +1373,10 @@
       }
     }
 
-    const tMin = decodedFrames.length ? decodedFrames[0].timestamp_s : 0;
-    const tMax = decodedFrames.length ? decodedFrames[decodedFrames.length - 1].timestamp_s : 0;
-    const durationS = Math.max(0.001, tMax - tMin);
+    const tMin = decodedFrames.length ? decodedFrames.reduce((m, f) => Math.min(m, f.timestamp_s), Infinity) : 0;
+    const tMax = decodedFrames.length ? decodedFrames.reduce((m, f) => Math.max(m, f.timestamp_s), -Infinity) : 0;
+    const spanS = Number.isFinite(tMax - tMin) ? (tMax - tMin) : 0;
+    const durationS = spanS > 0.0001 ? spanS : Math.max(0.05, rawFrames.length * 0.01);
     const fps = roundTo(rawFrames.length / durationS, 1);
     const busLoadPct = roundTo(Math.min(100, (totalBitsOnWire / (durationS * busBps)) * 100), 2);
 
@@ -1577,6 +1587,12 @@
     if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
       cells = parsed.cells && typeof parsed.cells === "object" ? parsed.cells : parsed;
     }
+    if (Array.isArray(payload)) {
+      cells = {};
+      for (const item of payload) {
+        if (item && item.cell) cells[String(item.cell).trim().toUpperCase()] = String(item.formula ?? item.expr ?? "");
+      }
+    }
     if (!cells || Object.keys(cells).length === 0) {
       cells = {
         A1: "768.4",
@@ -1608,37 +1624,49 @@
       }
     }
 
-    const state = new Map();
-    const stack = [];
-    const cycles = [];
-    const cycleSet = new Set();
+    // Tarjan Strongly Connected Components to catch EVERY node in shared / intersecting cycles
+    const indexMap = new Map();
+    const lowlinkMap = new Map();
+    const onStack = new Set();
+    const tarjanStack = [];
+    let nextIdx = 0;
+    const sccs = [];
 
-    function dfs(u) {
-      state.set(u, 1);
-      stack.push(u);
-      for (const v of adj.get(u) || []) {
-        const st = state.get(v) || 0;
-        if (st === 1) {
-          const idx = stack.indexOf(v);
-          const cyc = [...stack.slice(idx), v];
-          const sig = [...cyc.slice(0, -1)].sort().join("->");
-          if (!cycleSet.has(sig)) {
-            cycleSet.add(sig);
-            cycles.push(cyc);
-          }
-        } else if (st === 0 && adj.has(v)) {
-          dfs(v);
+    function strongConnect(v) {
+      indexMap.set(v, nextIdx);
+      lowlinkMap.set(v, nextIdx);
+      nextIdx++;
+      tarjanStack.push(v);
+      onStack.add(v);
+      for (const w of adj.get(v) || []) {
+        if (!adj.has(w)) continue;
+        if (!indexMap.has(w)) {
+          strongConnect(w);
+          lowlinkMap.set(v, Math.min(lowlinkMap.get(v), lowlinkMap.get(w)));
+        } else if (onStack.has(w)) {
+          lowlinkMap.set(v, Math.min(lowlinkMap.get(v), indexMap.get(w)));
         }
       }
-      stack.pop();
-      state.set(u, 2);
+      if (lowlinkMap.get(v) === indexMap.get(v)) {
+        const comp = [];
+        let w;
+        do {
+          w = tarjanStack.pop();
+          onStack.delete(w);
+          comp.push(w);
+        } while (w !== v);
+        if (comp.length > 1 || (comp.length === 1 && (adj.get(comp[0]) || []).includes(comp[0]))) {
+          sccs.push(comp.reverse());
+        }
+      }
     }
 
     for (const k of adj.keys()) {
-      if (!state.get(k)) dfs(k);
+      if (!indexMap.has(k)) strongConnect(k);
     }
 
-    const cycNodes = new Set(cycles.flat());
+    const cycles = sccs.map((comp) => [...comp, comp[0]]);
+    const cycNodes = new Set(sccs.flat());
     const memoDepth = new Map();
     function nodeDepth(u) {
       if (cycNodes.has(u) || !adj.has(u)) return 0;

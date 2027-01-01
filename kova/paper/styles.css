@@ -1,12 +1,12 @@
 @font-face {
   font-family: "Geist";
-  src: url("./fonts/geist-sans.woff2") format("woff2");
+  src: url("./fonts/geist-sans.woff2?v=67bf41ef") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: "Geist Mono";
-  src: url("./fonts/geist-mono.woff2") format("woff2");
+  src: url("./fonts/geist-mono.woff2?v=a3046bc7") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }

@@ -944,7 +944,7 @@ function updateDynamicPanels() {
         <span class="si-hud-sub">${escHtml(
           deckState.showPreBaseline
             ? (zh ? `优化前违例路径：${eco.timing_signoff.violating_paths_before} 条` : `Pre-ECO violating paths: ${eco.timing_signoff.violating_paths_before}`)
-            : `${clean ? i18n.t("zero_viol_badge") : i18n.t("viol_badge")} · min +${eco.timing_signoff.wns_after_ps} ps`
+            : `${clean ? i18n.t("zero_viol_badge") : i18n.t("viol_badge")} · min ${eco.timing_signoff.wns_after_ps >= 0 ? "+" : ""}${eco.timing_signoff.wns_after_ps} ps`
         )}</span>
       </div>
       <div class="si-hud-card">
@@ -1459,11 +1459,15 @@ function renderSecurityMain() {
 // ============================================================================
 // File Drop & Workbench Event Wiring
 // ============================================================================
+let siliconIngestSeq = 0;
+
 async function ingestLocalFile(file) {
   if (!file) return;
+  const seq = ++siliconIngestSeq;
   const zh = i18n.isZh();
   try {
     const text = await file.text();
+    if (seq !== siliconIngestSeq) return;
     const res = eng.parseUploadedEdaFile(file.name, text, { corner: deckState.corner });
     if (!res.ok) {
       deckState.uploadIsError = true;
@@ -1481,6 +1485,7 @@ async function ingestLocalFile(file) {
       recomputeAll();
     } else {
       deckState.design = res.design;
+      deckState.irVddMv = res.design.vdd_mv || 750;
       deckState.showPreBaseline = false;
       deckState.page = 0;
       deckState.uploadIsError = false;
@@ -1490,6 +1495,7 @@ async function ingestLocalFile(file) {
       recomputeAll();
     }
   } catch {
+    if (seq !== siliconIngestSeq) return;
     deckState.uploadIsError = true;
     deckState.uploadMsg = zh ? `读取文件 ${file.name} 失败。` : `Failed to read ${file.name}.`;
   }
