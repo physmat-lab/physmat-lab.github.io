@@ -2263,7 +2263,10 @@ function renderApp() {
   } else if (INITIAL_ROUTE === "security") {
     mainHtml = renderSecurityPage();
   } else if (isEntryState) {
-    mainHtml = renderObservatoryEntryStage();
+    if (!STATE.rawFrame) {
+      initFromFrame(E.generatePresetField("m42_orion", 256, 192), "m42_orion");
+    }
+    mainHtml = renderObservatoryEntryStage() + `<div class="kova-below-fold-workbench" id="ka-astro-below-fold-workbench">${renderDarkroomConsole(INITIAL_ROUTE)}</div>`;
   } else {
     if (!STATE.rawFrame) {
       initFromFrame(E.generatePresetField("m42_orion", 256, 192), "m42_orion");
@@ -2293,7 +2296,7 @@ function renderApp() {
     drawerBtn.setAttribute("aria-expanded", String(Boolean(isOpen)));
   });
 
-  if (INITIAL_ROUTE === "pricing" || (INITIAL_ROUTE === "home" && !isEntryState)) {
+  if (INITIAL_ROUTE === "pricing" || INITIAL_ROUTE === "home") {
     bindLicenseActivator({
       storageKey: "kova_astro_license_v1",
       productName: "Kova Astro",
@@ -2343,6 +2346,7 @@ function renderApp() {
       initFromFrame(E.generatePresetField(pid, 256, 192), pid);
       renderApp();
     });
+    wireConsoleInteractions();
   } else if (INITIAL_ROUTE !== "pricing") {
     wireConsoleInteractions();
   }

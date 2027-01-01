@@ -1656,7 +1656,7 @@ function mountOpticalDarkroom() {
   let bodyMarkup = "";
   if (ACTIVE_ROUTE === "pricing") bodyMarkup = buildPricingChamber();
   else if (ACTIVE_ROUTE === "security") bodyMarkup = buildSecurityChamber();
-  else if (isEntryState) bodyMarkup = buildOpticalEntryStage();
+  else if (isEntryState) bodyMarkup = buildOpticalEntryStage() + `<div class="kova-below-fold-workbench" id="od-below-fold-workbench">${buildWorkbenchStage(ACTIVE_ROUTE)}</div>`;
   else bodyMarkup = buildWorkbenchStage(ACTIVE_ROUTE);
 
   rootEl.innerHTML = buildRailMarkup(ACTIVE_ROUTE) + bodyMarkup + buildDarkroomFooter();
@@ -1799,6 +1799,7 @@ function mountOpticalDarkroom() {
         triggerOpticalDownload(`kova_optics_${mat.preset || "sss"}_ue5.hlsl`, shaders.ue5_hlsl, "text/plain;charset=utf-8");
       }
     });
+    bindDarkroomInteractions();
   } else {
     bindDarkroomInteractions();
   }

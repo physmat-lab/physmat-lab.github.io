@@ -775,8 +775,7 @@ function drawHealedBridges(ctx, bridges) {
   ctx.restore();
 }
 
-function renderCadCanvas() {
-  const canvas = document.getElementById("kv-cad-canvas");
+function renderCadCanvasOn(canvas, useIsolatedFit) {
   if (!canvas) return;
   const rect = canvas.getBoundingClientRect();
   const w = Math.max(200, Math.round(rect.width));
@@ -787,12 +786,16 @@ function renderCadCanvas() {
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
   }
-  if (!studio.camera.initialized) {
+  const savedCam = useIsolatedFit ? { ...studio.camera } : null;
+  if (useIsolatedFit || !studio.camera.initialized) {
     fitCameraToCanvas(canvas);
   }
 
   const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+  if (!ctx) {
+    if (savedCam) Object.assign(studio.camera, savedCam);
+    return;
+  }
   ctx.save();
   ctx.scale(dpr, dpr);
   ctx.fillStyle = "#141E2C";
@@ -886,11 +889,23 @@ function renderCadCanvas() {
 
   ctx.restore();
 
+  if (savedCam) {
+    Object.assign(studio.camera, savedCam);
+    return;
+  }
+
   const zEl = document.getElementById("kv-zoom-readout");
   if (zEl) {
     const baseZoom = Math.max(0.25, studio.camera.zoom);
     zEl.textContent = `${Math.round((baseZoom / 3.2) * 100)}%`;
   }
+}
+
+function renderCadCanvas() {
+  const mainCanvas = document.getElementById("kv-cad-canvas");
+  if (mainCanvas) renderCadCanvasOn(mainCanvas, false);
+  const entryCanvas = document.getElementById("kv-entry-cad-canvas");
+  if (entryCanvas) renderCadCanvasOn(entryCanvas, true);
 }
 
 /* ======================== Page Renderers ======================== */
@@ -1121,7 +1136,7 @@ function renderEntryBlueprintView() {
       </div>
     </div>
     <figure class="kv-entry-viewport" id="kv-entry-dropzone">
-      <canvas id="kv-cad-canvas" aria-label="Live Blueprint Vector CAD Preview"></canvas>
+      <canvas id="kv-entry-cad-canvas" aria-label="Live Blueprint Vector CAD Preview"></canvas>
       <figcaption class="kv-entry-hud">${escHtml(studio.filename)} · ${escHtml(chip.txt)}</figcaption>
     </figure>
   </main>`;
@@ -1822,7 +1837,7 @@ function renderApp() {
   let bodyHtml = "";
   if (INITIAL_ROUTE === "pricing") bodyHtml = renderPricingPage();
   else if (INITIAL_ROUTE === "security") bodyHtml = renderSecurityPage();
-  else if (INITIAL_ROUTE === "home" && !studio.workbenchExpanded) bodyHtml = renderEntryBlueprintView();
+  else if (INITIAL_ROUTE === "home" && !studio.workbenchExpanded) bodyHtml = renderEntryBlueprintView() + `<div class="kova-below-fold-workbench" id="kv-below-fold-workbench">${renderStudioView(INITIAL_ROUTE)}</div>`;
   else bodyHtml = renderStudioView(INITIAL_ROUTE);
 
   app.innerHTML = renderChrome(INITIAL_ROUTE) + bodyHtml + renderFooter();
@@ -1949,10 +1964,12 @@ function renderApp() {
       const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
       if (f) ingestEntryFile(f);
     });
+    bindStudioEvents();
     requestAnimationFrame(() => {
       studio.camera.initialized = false;
       fitCameraToCanvas(document.getElementById("kv-cad-canvas"));
       renderCadCanvas();
+      updateReceiptDom();
     });
   } else {
     bindStudioEvents();

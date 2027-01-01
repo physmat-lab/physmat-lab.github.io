@@ -2127,7 +2127,7 @@ function renderApp() {
   const isEntryState = INITIAL_ROUTE === "home" && !STATE.workbenchOpen;
   if (INITIAL_ROUTE === "pricing") bodyHtml = renderPricingPage();
   else if (INITIAL_ROUTE === "security") bodyHtml = renderSecurityPage();
-  else if (isEntryState) bodyHtml = renderEntryStage();
+  else if (isEntryState) bodyHtml = renderEntryStage() + `<div class="kova-below-fold-workbench" id="kc-below-fold-workbench">${renderDarkroomWorkbench(INITIAL_ROUTE)}</div>`;
   else bodyHtml = renderDarkroomWorkbench(INITIAL_ROUTE);
 
   const quickLinks = [
@@ -2241,9 +2241,10 @@ function renderApp() {
     document.getElementById("btn-export-entry-cube")?.addEventListener("click", () => {
       const stockId = STATE.entryStock || "kodak_2383";
       const pr = eng().FILM_STOCK_PRESETS[stockId] || eng().FILM_STOCK_PRESETS.kodak_2383;
-      const cubeStr = eng().generateCubeLut3D({ ...STATE, ...pr, inputSpace: "logc3", halationEnabled: STATE.entryHalation !== false }, 33, `Kova_${stockId}`);
-      triggerSafeDownload(new Blob([cubeStr], { type: "text/plain;charset=utf-8" }), `kova_${stockId}_33.cube`);
+      const lut = eng().generateCubeLut({ ...STATE, ...pr, inputSpace: "logc3", halationEnabled: STATE.entryHalation !== false, size: 33, title: `Kova_${stockId}` });
+      triggerSafeDownload(new Blob([lut.cubeText], { type: "text/plain;charset=utf-8" }), `kova_${stockId}_33.cube`);
     });
+    bindWorkbenchEvents();
   } else {
     bindWorkbenchEvents();
   }

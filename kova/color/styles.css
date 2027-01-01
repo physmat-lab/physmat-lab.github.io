@@ -1543,3 +1543,15 @@ input[type="range"]::-moz-range-thumb {
     scroll-behavior: auto !important;
   }
 }
+
+.kova-below-fold-workbench {
+  width: 100%;
+  overflow-x: clip;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+@media (min-width: 960px) {
+  .kc-cinema-stage {
+    min-height: calc(100vh - 44px);
+    flex: 0 0 auto;
+  }
+}

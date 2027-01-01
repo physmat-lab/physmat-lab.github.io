@@ -478,7 +478,7 @@ function renderEntryMain() {
         </div>
         <div class="kd-tele-actions">
           <button type="button" class="kd-win-btn" id="kd-hero-toggle-edit">${escHtml(STATE.heroEditMode ? (zh ? "应用标红" : "Apply Redline") : (zh ? "编辑双稿" : "Edit Drafts"))}</button>
-          <button type="button" class="kd-win-btn-primary" id="kd-hero-export-html">${escHtml(zh ? "导出红线" : "Export Redline")}</button>
+          <button type="button" class="kd-win-btn-primary" id="kd-dl-html">${escHtml(zh ? "导出红线" : "Export Redline")}</button>
           <button type="button" class="kd-win-btn" id="kd-btn-open-workbench">${escHtml(zh ? `全部 ${res.rows.length} 条 →` : `All ${res.rows.length} Clauses →`)}</button>
         </div>
       </div>
@@ -514,7 +514,10 @@ function renderEntryMain() {
           <span>${escHtml(i18n.t("prov_title"))}</span>
           <span class="kd-badge kd-badge-move kd-mono">${escHtml(i18n.t("prov_verified"))}</span>
         </h2>
-        <button type="button" class="kd-util-btn" id="kd-hero-copy-prov">${escHtml(i18n.t("prov_copy"))}</button>
+        <div class="kd-tele-actions">
+          <button type="button" class="kd-util-btn" id="kd-dl-csv">${escHtml(i18n.t("exp_csv"))}</button>
+          <button type="button" class="kd-util-btn" id="kd-hero-copy-prov">${escHtml(i18n.t("prov_copy"))}</button>
+        </div>
       </div>
       <div class="kd-prov-grid">
         <div class="kd-hash-box">
@@ -1474,10 +1477,15 @@ function renderApp() {
         renderApp();
       }
     });
-    document.getElementById("kd-hero-export-html")?.addEventListener("click", () => {
+    document.getElementById("kd-dl-html")?.addEventListener("click", () => {
       if (!STATE.result) return;
-      const html = ENGINE.buildStandaloneRedlineHtml(STATE.result, STATE.titleA, STATE.titleB, i18n.isZh() ? "zh" : "en");
+      const html = ENGINE.buildStandaloneHtmlReport(STATE.result, i18n.getLang());
       triggerVerifiedDownload(html, "text/html;charset=utf-8", "kova_diff_redline_report.html", STATE.result.hashes.bundle_sha256);
+    });
+    document.getElementById("kd-dl-csv")?.addEventListener("click", () => {
+      if (!STATE.result) return;
+      const csv = ENGINE.buildAuditCsv(STATE.result);
+      triggerVerifiedDownload(csv, "text/csv;charset=utf-8", "kova_diff_changes.csv", STATE.result.hashes.diff_patch_sha256);
     });
     document.getElementById("kd-btn-open-workbench")?.addEventListener("click", () => {
       STATE.workspaceActive = true;

@@ -2263,7 +2263,6 @@ function bindEvents() {
         ingestLocalFile(f);
       }
     });
-    return;
   }
 
   // Lightbox bindings
@@ -2476,7 +2475,7 @@ function renderApp() {
   if (state.route === "imposition-calc") bodyHtml = renderImpositionPage();
   else if (state.route === "pricing") bodyHtml = renderPricingPage();
   else if (state.route === "security") bodyHtml = renderSecurityPage();
-  else if (state.route === "home" && !state.workbenchExpanded) bodyHtml = renderEntryStage();
+  else if (state.route === "home" && !state.workbenchExpanded) bodyHtml = renderEntryStage() + `<div class="kova-below-fold-workbench" id="kp-below-fold-workbench">${renderLightboxWorkspace()}</div>`;
   else bodyHtml = renderLightboxWorkspace();
 
   const quickLinks = [

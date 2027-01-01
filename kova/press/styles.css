@@ -1709,3 +1709,15 @@ h1, h2 {
     page-break-inside: avoid;
   }
 }
+
+.kova-below-fold-workbench {
+  width: 100%;
+  overflow-x: clip;
+  border-top: 1px solid rgba(20, 23, 26, 0.12);
+}
+@media (min-width: 960px) {
+  .kp-swiss-entry {
+    min-height: calc(100vh - 44px);
+    flex: 0 0 auto;
+  }
+}

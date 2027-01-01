@@ -1994,7 +1994,7 @@ function renderEntryHero() {
           </div>
 
           <div class="kb-calc-actions">
-            <button type="button" class="kb-entry-btn-primary" id="kb-q-download-pdf">${escHtml(zh ? "导出 PDF 1.4 发票" : "Export PDF 1.4")}</button>
+            <button type="button" class="kb-entry-btn-primary" id="btn-download-pdf">${escHtml(zh ? "导出 PDF 1.4 发票" : "Export PDF 1.4")}</button>
             <button type="button" class="kb-entry-btn-secondary" id="btn-enter-workbench">${escHtml(zh ? "手签与更多明细 →" : "Sign & Full Editor →")}</button>
           </div>
 
@@ -2175,7 +2175,7 @@ function renderDesk() {
         renderDesk();
       });
     });
-    document.getElementById("kb-q-download-pdf")?.addEventListener("click", () => {
+    document.getElementById("btn-download-pdf")?.addEventListener("click", () => {
       handleDownloadPdf();
     });
     document.getElementById("btn-enter-workbench")?.addEventListener("click", () => {

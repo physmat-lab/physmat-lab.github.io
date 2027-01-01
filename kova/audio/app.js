@@ -629,8 +629,8 @@ function prepCanvas(canvas) {
   return { ctx, w, h };
 }
 
-function drawWaveformCanvas() {
-  const canvas = document.getElementById("ka-waveform-canvas");
+function drawWaveformCanvas(canvasId = "ka-waveform-canvas") {
+  const canvas = document.getElementById(canvasId);
   const pack = prepCanvas(canvas);
   const analysis = getActiveAnalysis();
   if (!pack || !analysis) return;
@@ -886,8 +886,8 @@ function drawLoudnessGraph() {
   ctx.stroke();
 }
 
-function drawMeterBridgeCanvas() {
-  const canvas = document.getElementById("ka-meter-bridge-canvas");
+function drawMeterBridgeCanvas(canvasId = "ka-meter-bridge-canvas") {
+  const canvas = document.getElementById(canvasId);
   const pack = prepCanvas(canvas);
   const analysis = getActiveAnalysis();
   if (!pack || !analysis) return;
@@ -1005,9 +1005,11 @@ function drawMeterBridgeCanvas() {
 }
 
 function drawAllCanvases() {
-  drawWaveformCanvas();
+  drawWaveformCanvas("ka-waveform-canvas");
+  drawWaveformCanvas("ka-entry-waveform-canvas");
   drawLoudnessGraph();
-  drawMeterBridgeCanvas();
+  drawMeterBridgeCanvas("ka-meter-bridge-canvas");
+  drawMeterBridgeCanvas("ka-entry-meter-bridge-canvas");
 }
 
 function syncTransportUi() {
@@ -1132,11 +1134,11 @@ function renderEntryConsoleStage() {
           <span class="ka-num">${escHtml(consoleState.fileName || "48kHz_stereo.wav")} · ${Math.round(consoleState.sampleRate / 1000)}kHz Stereo</span>
           <span class="ka-num ${lufsOk ? "ok" : "warn"}">${escHtml(lufsOk ? (zh ? "符合目标响度标准" : "WITHIN TARGET SPEC") : (zh ? "需响度归一化校正" : "NORMALIZATION ADVISED"))}</span>
         </div>
-        <canvas id="ka-waveform-canvas" class="ka-hero-wave-cv" aria-label="${escHtml(zh ? "实时音频波形与真峰值削波监测画布" : "Live Audio Waveform and True Peak Clip Canvas")}"></canvas>
+        <canvas id="ka-entry-waveform-canvas" class="ka-hero-wave-cv" aria-label="${escHtml(zh ? "实时音频波形与真峰值削波监测画布" : "Live Audio Waveform and True Peak Clip Canvas")}"></canvas>
       </div>
       <div class="ka-rack-bridge-pane">
         <div class="ka-pane-bar"><span class="ka-num">LUFS · L/R dBTP</span></div>
-        <canvas id="ka-meter-bridge-canvas" class="ka-hero-meter-cv" aria-label="${escHtml(zh ? "立体声 EBU R128 LUFS 与双通道真峰值表头" : "Stereo EBU R128 LUFS and Dual-Channel True Peak Meter Bridge")}"></canvas>
+        <canvas id="ka-entry-meter-bridge-canvas" class="ka-hero-meter-cv" aria-label="${escHtml(zh ? "立体声 EBU R128 LUFS 与双通道真峰值表头" : "Stereo EBU R128 LUFS and Dual-Channel True Peak Meter Bridge")}"></canvas>
       </div>
     </section>
 
@@ -1736,7 +1738,7 @@ function mountStudioApp() {
   let bodyHtml = "";
   if (ROUTE === "pricing") bodyHtml = renderPricingView();
   else if (ROUTE === "security") bodyHtml = renderSecurityView();
-  else if (ROUTE === "home" && !consoleState.workbenchExpanded) bodyHtml = renderEntryConsoleStage();
+  else if (ROUTE === "home" && !consoleState.workbenchExpanded) bodyHtml = renderEntryConsoleStage() + `<div class="kova-below-fold-workbench" id="ka-below-fold-workbench">${renderConsoleView()}</div>`;
   else bodyHtml = renderConsoleView();
 
   const quickLinks = [
@@ -1812,8 +1814,7 @@ function mountStudioApp() {
     });
   } else if (ROUTE === "home" && !consoleState.workbenchExpanded) {
     requestAnimationFrame(() => {
-      drawWaveformCanvas();
-      drawMeterBridgeCanvas();
+      drawAllCanvases();
     });
     const enterBtn = document.getElementById("ka-enter-console");
     const pickBtn = document.getElementById("ka-entry-pick-file");
@@ -1866,6 +1867,7 @@ function mountStudioApp() {
         if (f) decodeDroppedAudioFile(f);
       });
     });
+    bindConsoleEvents();
   } else {
     bindConsoleEvents();
   }
