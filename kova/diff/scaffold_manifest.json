@@ -1,0 +1,20 @@
+{
+  "schema": "KOVA_FLAGSHIP_SCAFFOLD_MANIFEST_V1",
+  "product_slug": "kova_diff",
+  "product_name": "Kova Diff",
+  "category_id": "contract_redline_diff",
+  "archetype": "oxford_monograph",
+  "svg_primitives": 8,
+  "routes_count": 7,
+  "tools_count": 4,
+  "hashes": {
+    "styles_css": "40618977",
+    "runtime_core_js": "36b9e6d1",
+    "app_js": "c5d0649a",
+    "favicon_svg": "64f99f64",
+    "assets/hero.jpg": "cd489a2b",
+    "engines": {
+      "kova_diff_engine.js": "fa1eaa43"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "physdata.storefront_manifest.v1",
+  "product_id": "physdata_medical_optical_endoscopy",
+  "brand": "PhysMat Lab / PhysData",
+  "category": "Medical AI Synthetic Biophotonics & Endoscopy Data",
+  "compliance": {
+    "zero_pii": true,
+    "hipaa_safe_harbor_pii_fields": 0,
+    "gdpr_personal_data_fields": 0,
+    "irb_required": false
+  },
+  "title": {
+    "en": "PhysData Medical Optical & Endoscopy (Zero-PII HIPAA/GDPR-Safe)",
+    "zh": "PhysData 医疗光学与内窥镜无隐私物理真值库 (HIPAA/GDPR 零 PII)"
+  },
+  "tagline": {
+    "en": "Beer-Lambert hemoglobin spectra, 2-layer Two-Flux Radiative reflectance, NBI 415/540nm simulation, exact depth maps, and lesion masks across 24 clinical scenarios.",
+    "zh": "真实 Beer-Lambert 血红蛋白光谱、双层 Two-Flux Radiative 漫反射、NBI 415/540nm 窄带模拟、毫米级深度图与 24 种临床病灶真值。"
+  },
+  "artifacts": {
+    "generator": "generator.mjs",
+    "verifier": "verifier.mjs",
+    "interactive_inspector": "index.html",
+    "dataset_ndjson": "dataset/endoscopy_24_scenes.ndjson",
+    "verification_receipt": "verification_receipt.json",
+    "hf_dataset_card": "HF_DATASET_CARD.md"
+  },
+  "technical_specs": {
+    "clinical_scenarios": 24,
+    "anatomy_domains": ["upper_gi", "lower_gi", "airway", "surgical_path"],
+    "spectral_range_nm": [400, 700],
+    "spectral_bands": 61,
+    "nbi_bands_nm": [415, 540],
+    "modalities": ["WLI_RGB", "NBI_415_540", "Depth_Map_mm", "Irradiance_1_over_r2", "5_Class_Lesion_Mask", "61_Band_Reflectance"]
+  },
+  "skus": [
+    {
+      "sku_id": "med_optics_public_24",
+      "tier": "public_evaluation",
+      "license": "CC-BY-NC-4.0",
+      "price_usd": 0,
+      "price_cny": 0,
+      "billing": "free",
+      "deliverable_en": "24-scene Zero-PII physical endoscopy dataset + standalone verifier + quad-view web inspector",
+      "deliverable_zh": "24 场景零隐私物理内窥镜数据集 + 独立物理验真器 + 四视图检视台"
+    },
+    {
+      "sku_id": "med_optics_commercial_10k",
+      "tier": "commercial_rd",
+      "license": "Commercial Perpetual R&D License",
+      "price_usd": 4900,
+      "price_cny": 35800,
+      "billing": "one_time",
+      "deliverable_en": "10,000 aligned 1080p frames (WLI + NBI + Depth + Normals + Lesion Masks) + Zero-PII compliance attestation",
+      "deliverable_zh": "10,000 帧对齐 1080p 多模态真值（WLI + NBI + 深度 + 法线 + 病灶掩码）+ 零 PII 合规声明"
+    },
+    {
+      "sku_id": "med_optics_enterprise_custom",
+      "tier": "enterprise_custom",
+      "license": "Exclusive Enterprise Site License",
+      "price_usd": 18000,
+      "price_cny": 128000,
+      "billing": "custom_milestone",
+      "deliverable_en": "100,000+ exclusive frames matched to customer endoscope filter curves & fisheye calibration + air-gapped generator container",
+      "deliverable_zh": "100,000+ 帧按客户真实镜头滤光片与鱼眼内参标定的独占语料 + 断网容器交付"
+    }
+  ],
+  "contact": {
+    "email": "hello@physmatlab.com",
+    "website": "https://physmatlab.com"
+  }
+}

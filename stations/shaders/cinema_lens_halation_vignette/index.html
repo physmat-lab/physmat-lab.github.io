@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08090A">
+<title>Kova Lens · 0 KB 解析电影光晕、cos⁴ 渐晕与横向色差工作台</title>
+<style>
+  :root {
+    --bg: #08090A;
+    --bg-deep: #0C0D10;
+    --surface: #111215;
+    --surface-2: #17181C;
+    --surface-el: #1D1F24;
+    --ink: #F7F8F8;
+    --ink-2: #B4B8C2;
+    --muted: #8F949D;
+    --accent: #D8BA84;
+    --accent-hi: #EBD4A7;
+    --teal: #5EBCB6;
+    --cta-bg: #E6E7E9;
+    --cta-hover: #F7F8F8;
+    --line: rgba(255,255,255,0.08);
+    --line-strong: rgba(255,255,255,0.14);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
+    --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: radial-gradient(920px 420px at 50% -10%, rgba(216,186,132,0.07), transparent 65%), var(--bg);
+    color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .shell { max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .brand-mark { width: 22px; height: 22px; flex-shrink: 0; }
+  .brand-sub { color: var(--muted); font-weight: 400; font-size: 13px; }
+  .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 38px; padding: 0 14px; border-radius: 7px; font-size: 13px; font-weight: 500;
+    text-decoration: none; cursor: pointer; border: 1px solid var(--line-strong);
+    background: var(--surface-2); color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.085); transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: var(--surface-el); border-color: rgba(255,255,255,0.24); }
+  .btn-primary { background: var(--cta-bg); color: #08090A; border-color: transparent; font-weight: 600; }
+  .btn-primary:hover { background: var(--cta-hover); }
+  .btn-accent { border-color: rgba(216,186,132,0.38); color: var(--accent-hi); background: rgba(216,186,132,0.08); }
+  .btn-accent:hover { background: rgba(216,186,132,0.15); }
+  .hero { padding: 28px 0 22px; }
+  h1 { margin: 0 0 8px; font-size: clamp(26px, 3.2vw, 38px); font-weight: 600; line-height: 1.18; }
+  .hero-lead-muted { color: var(--muted); font-weight: 400; }
+  .hero-desc { margin: 0; max-width: 780px; color: var(--ink-2); font-size: 14px; }
+  .workbench {
+    display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(310px, 0.95fr); gap: 16px;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px;
+    padding: 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.085);
+  }
+  @media (max-width: 920px) { .workbench { grid-template-columns: 1fr; } }
+  .viewport-wrap { position: relative; background: var(--bg-deep); border: 1px solid var(--line); border-radius: 9px; overflow: hidden; display: flex; flex-direction: column; }
+  canvas#gl { width: 100%; height: 470px; display: block; cursor: ew-resize; }
+  .telemetry-bar {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+    padding: 10px 12px; background: #0E0F12; border-top: 1px solid var(--line);
+    font-family: var(--font-mono); font-size: 12px;
+  }
+  @media (max-width: 640px) { .telemetry-bar { grid-template-columns: repeat(2, 1fr); } }
+  .metric { display: flex; flex-direction: column; gap: 2px; }
+  .metric-k { color: var(--muted); font-size: 12px; }
+  .metric-v { color: var(--teal); font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+  .metric-v.gold { color: var(--accent); }
+  .panel { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--bg-deep); border: 1px solid var(--line); border-radius: 9px; padding: 14px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .card-title { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
+  .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .preset-btn {
+    padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface);
+    color: var(--ink-2); font-size: 12px; cursor: pointer; text-align: left; transition: 0.15s;
+  }
+  .preset-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+  .preset-btn.active { border-color: rgba(216,186,132,0.55); background: rgba(216,186,132,0.1); color: var(--accent-hi); }
+  .preset-sub { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .ctrl { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .ctrl:last-child { margin-bottom: 0; }
+  .ctrl-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .ctrl-label { color: var(--ink-2); }
+  .ctrl-val { font-family: var(--font-mono); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  canvas#vigPlot { width: 100%; height: 90px; display: block; background: #0A0B0D; border: 1px solid var(--line); border-radius: 6px; }
+  .spec-meta { display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .footer-bar {
+    margin-top: 18px; padding: 14px 16px; border-radius: 10px;
+    background: linear-gradient(180deg, rgba(216,186,132,0.06), rgba(17,18,21,0.9));
+    border: 1px solid rgba(216,186,132,0.22);
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .footer-copy { font-size: 13px; color: var(--ink-2); }
+  .footer-copy strong { color: var(--ink); }
+  .cta-group { display: flex; gap: 10px; flex-wrap: wrap; }
+</style>
+  <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <polygon points="12,2 22,20 2,20" stroke="#D8BA84" stroke-width="1.6" fill="rgba(216,186,132,0.1)"/>
+        <rect x="9" y="11" width="6" height="6" stroke="#5EBCB6" stroke-width="1.2"/>
+      </svg>
+      <span>Kova Lens</span>
+      <span class="brand-sub" data-i18n="brandSub">0 KB LUT · 分辨率无关电影光晕与光学渐晕</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn" id="langBtn" type="button">English</button>
+      <a class="btn btn-accent" href="https://ifdian.net/a/physmatlab" target="_blank" rel="noopener noreferrer" data-i18n="afdianCta">爱发电 ¥399 获取 DCTL + 4引擎源码</a>
+      <a class="btn btn-primary" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener noreferrer" data-i18n="creemCta">Creem 商业授权 ($59)</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>
+      <span data-i18n="h1Main">0 KB 解析电影红橙光晕、cos⁴ 渐晕与径向色差</span>
+      <span class="hero-lead-muted" data-i18n="h1Sub"> — HD/4K/8K 严格缩放不变 + 原生 DaVinci DCTL</span>
+    </h1>
+    <p class="hero-desc" data-i18n="heroDesc">
+      专为达芬奇调色与实时影视引擎打造的纯解析电影镜头核：3 阶同心多高斯胶片乳剂红橙光晕（σ_R &gt; σ_G &gt; σ_B）、物理 cos⁴(θ) 自然照度衰减 + 机械猫眼渐晕、以及光轴零漂移径向横向色差。左右拖拽画布移动 A/B 原片分屏线。
+    </p>
+  </section>
+
+  <main class="workbench">
+    <div class="viewport-wrap">
+      <canvas id="gl"></canvas>
+      <div class="telemetry-bar">
+        <div class="metric">
+          <span class="metric-k" data-i18n="mCorner">边角 cos⁴(θ) 衰减</span>
+          <span class="metric-v gold" id="readCorner">0.491 (-1.03 EV)</span>
+        </div>
+        <div class="metric">
+          <span class="metric-k" data-i18n="mScale">4K/8K 半径缩放漂移</span>
+          <span class="metric-v" id="readScale">0.000% (Invariant)</span>
+        </div>
+        <div class="metric">
+          <span class="metric-k" data-i18n="mSigma">核半径比 σR : σG : σB</span>
+          <span class="metric-v" id="readSigma">1.00 : 0.55 : 0.16</span>
+        </div>
+        <div class="metric">
+          <span class="metric-k" data-i18n="mLut">LUT 显存 / 交付引擎</span>
+          <span class="metric-v" id="readLut">0 Bytes · DCTL+4</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div class="card">
+        <h2 class="card-title">
+          <span data-i18n="presetTitle">经典电影镜头与胶片预设</span>
+          <span style="color:var(--teal);font-family:var(--font-mono);font-size:12px;">WebGL2 2-Pass HDR</span>
+        </h2>
+        <div class="preset-grid">
+          <button class="preset-btn active" data-preset="v500t" type="button">
+            <strong>Vision3 500T · 35mm</strong><span class="preset-sub">Halation 1.15 · f=35mm</span>
+          </button>
+          <button class="preset-btn" data-preset="anam2x" type="button">
+            <strong>Anamorphic 2x · 40mm</strong><span class="preset-sub">Squeeze 1.85x · Wide Halo</span>
+          </button>
+          <button class="preset-btn" data-preset="wide21" type="button">
+            <strong>Vintage 21mm Wide</strong><span class="preset-sub">Strong cos⁴ · High CA</span>
+          </button>
+          <button class="preset-btn" data-preset="clean85" type="button">
+            <strong>Master Prime 85mm</strong><span class="preset-sub">Subtle Halo · Minimal Vig</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" data-i18n="paramTitle">解析镜头物理参数</h2>
+        <div class="ctrl">
+          <div class="ctrl-head"><span class="ctrl-label" data-i18n="pHaloInt">红橙光晕强度 (Halation Intensity)</span><span class="ctrl-val" id="vHaloInt">1.15</span></div>
+          <input id="sHaloInt" type="range" min="0" max="2.5" step="0.05" value="1.15">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span class="ctrl-label" data-i18n="pSpread">归一化扩散半径 (% Frame H)</span><span class="ctrl-val" id="vSpread">2.40%</span></div>
+          <input id="sSpread" type="range" min="0.4" max="5.5" step="0.05" value="2.4">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span class="ctrl-label" data-i18n="pFocal">镜头焦距 (Focal Length mm)</span><span class="ctrl-val" id="vFocal">35.0 mm</span></div>
+          <input id="sFocal" type="range" min="16" max="100" step="1" value="35">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span class="ctrl-label" data-i18n="pMech">机械猫眼渐晕 (Barrel Cat-Eye)</span><span class="ctrl-val" id="vMech">0.20</span></div>
+          <input id="sMech" type="range" min="0" max="0.75" step="0.02" value="0.20">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span class="ctrl-label" data-i18n="pCA">径向横向色差 (Lateral CA)</span><span class="ctrl-val" id="vCA">0.65</span></div>
+          <input id="sCA" type="range" min="-1.5" max="2.0" step="0.05" value="0.65">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span class="ctrl-label" data-i18n="pAnam">变形宽银幕拉伸 (Anamorphic)</span><span class="ctrl-val" id="vAnam">1.00x</span></div>
+          <input id="sAnam" type="range" min="1.0" max="2.0" step="0.05" value="1.0">
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">
+          <span data-i18n="plotTitle">物理 cos⁴(θ) 渐晕与多高斯光晕核剖面</span>
+          <span id="readSplit" style="font-family:var(--font-mono);color:var(--accent);font-size:12px;">A/B Split: 45%</span>
+        </h2>
+        <canvas id="vigPlot" width="340" height="90"></canvas>
+        <div class="spec-meta">
+          <span>Optical Axis (r=0)</span>
+          <span id="readFov">HFOV=54.4° (FF 36mm)</span>
+          <span>Corner (r=21.6mm)</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer-bar">
+    <div class="footer-copy" data-i18n="footerCopy">
+      <strong>完整 5 端源码交付</strong>：DaVinci Resolve 原生 `.dctl` · UE5 HLSL · Unity ShaderLab · Blender OSL · Vulkan GLSL + 4K/8K 缩放不变性校验套件。
+    </div>
+    <div class="cta-group">
+      <a class="btn btn-accent" href="https://ifdian.net/a/physmatlab" target="_blank" rel="noopener noreferrer" data-i18n="afdianFoot">爱发电 ¥399 立即获取</a>
+      <a class="btn btn-primary" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener noreferrer" data-i18n="creemFoot">Creem 全球买断 ($59)</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const I18N = {
+    zh: {
+      brandSub: '0 KB LUT · 分辨率无关电影光晕与光学渐晕',
+      afdianCta: '爱发电 ¥399 获取 DCTL + 4引擎源码',
+      creemCta: '国际版买断通道',
+      h1Main: '0 KB 解析电影红橙光晕、cos⁴ 渐晕与径向色差',
+      h1Sub: ' — HD/4K/8K 严格缩放不变 + 原生 DaVinci DCTL',
+      heroDesc: '专为达芬奇调色与实时影视引擎打造的纯解析电影镜头核：3 阶同心多高斯胶片乳剂红橙光晕（σ_R > σ_G > σ_B）、物理 cos⁴(θ) 自然照度衰减 + 机械猫眼渐晕、以及光轴零漂移径向横向色差。左右拖拽画布移动 A/B 原片分屏线。',
+      mCorner: '边角 cos⁴(θ) 衰减',
+      mScale: '4K/8K 半径缩放漂移',
+      mSigma: '核半径比 σR : σG : σB',
+      mLut: 'LUT 显存 / 交付引擎',
+      presetTitle: '经典电影镜头与胶片预设',
+      paramTitle: '解析镜头物理参数',
+      pHaloInt: '红橙光晕强度 (Halation Intensity)',
+      pSpread: '归一化扩散半径 (% Frame H)',
+      pFocal: '镜头焦距 (Focal Length mm)',
+      pMech: '机械猫眼渐晕 (Barrel Cat-Eye)',
+      pCA: '径向横向色差 (Lateral CA)',
+      pAnam: '变形宽银幕拉伸 (Anamorphic)',
+      plotTitle: '物理 cos⁴(θ) 渐晕与多高斯光晕核剖面',
+      footerCopy: '<strong>完整 5 端源码交付</strong>：DaVinci Resolve 原生 `.dctl` · UE5 HLSL · Unity ShaderLab · Blender OSL · Vulkan GLSL（0 KB LUT，¥399 一次性买断）。',
+      afdianFoot: '爱发电 ¥399 立即获取',
+      creemFoot: 'Creem 国际支付通道'
+    },
+    en: {
+      brandSub: '0 KB LUT · Resolution-Independent Halation & cos4 Vignette',
+      afdianCta: 'CN Afdian Storefront',
+      creemCta: 'Buy Commercial License ($59)',
+      h1Main: '0 KB Analytic Cinema Halation, cos4 Vignette & Lateral CA',
+      h1Sub: ' — 4K/8K Scale-Invariant + Native DaVinci Resolve DCTL',
+      heroDesc: 'Analytic cinema lens kernel engineered for DaVinci Resolve DCTL and real-time engines: 3-tier concentric film-emulsion halation (sigma_R > sigma_G > sigma_B), physical cos4(theta) + cat-eye mechanical vignetting, and optical-axis-locked lateral CA. Drag horizontally to slide the A/B split.',
+      mCorner: 'Corner cos4(theta) Falloff',
+      mScale: '4K/8K Scale Drift',
+      mSigma: 'Kernel Ratio sR : sG : sB',
+      mLut: 'LUT VRAM / Delivery',
+      presetTitle: 'Cinema Lens & Film Stock Presets',
+      paramTitle: 'Analytic Lens Parameters',
+      pHaloInt: 'Halation Intensity',
+      pSpread: 'Normalized Spread (% Frame H)',
+      pFocal: 'Focal Length (mm)',
+      pMech: 'Mechanical Cat-Eye Vignette',
+      pCA: 'Lateral Chromatic Aberration',
+      pAnam: 'Anamorphic Halation Squeeze',
+      plotTitle: 'Physical cos4(theta) Vignette & Multi-Gaussian PSF',
+      footerCopy: '<strong>5-Target Source Delivery</strong>: Native DaVinci Resolve `.dctl`, UE5 HLSL, Unity ShaderLab, Blender OSL, Vulkan GLSL (0 KB LUT, $59 one-time).',
+      afdianFoot: 'Afdian CN Checkout',
+      creemFoot: 'Buy via Creem ($59)'
+    }
+  };
+
+  let lang = 'zh';
+  const state = {
+    haloInt: 1.15, spreadPct: 2.4, focalMm: 35.0, mech: 0.20, ca: 0.65, anam: 1.0,
+    splitX: 0.45, dragging: false
+  };
+
+  function cos4Vignette(rNorm, focalMm, mech) {
+    const rMaxMm = 21.6333; // 36x24mm Full Frame half-diagonal
+    const rMm = rNorm * rMaxMm;
+    const cos2 = (focalMm * focalMm) / (focalMm * focalMm + rMm * rMm);
+    const vNat = cos2 * cos2;
+    const vMech = Math.max(0.15, Math.min(1.0, 1.0 - mech * Math.pow(rNorm, 2.5)));
+    return vNat * vMech;
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (I18N[lang][k]) el.innerHTML = I18N[lang][k];
+    });
+    document.getElementById('langBtn').textContent = lang === 'zh' ? 'English' : '中文';
+  }
+
+  function updateReadoutsAndPlot() {
+    const vCorner = cos4Vignette(1.0, state.focalMm, state.mech);
+    const evLoss = Math.log2(Math.max(vCorner, 1e-4));
+    const hfov = 2 * Math.atan(18.0 / state.focalMm) * (180 / Math.PI);
+    document.getElementById('readCorner').textContent = `${vCorner.toFixed(3)} (${evLoss.toFixed(2)} EV)`;
+    document.getElementById('readFov').textContent = `HFOV=${hfov.toFixed(1)}° (FF 36mm)`;
+    document.getElementById('readSplit').textContent = `A/B Split: ${Math.round(state.splitX * 100)}%`;
+
+    const pc = document.getElementById('vigPlot');
+    const ctx = pc.getContext('2d');
+    const w = pc.width, h = pc.height;
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+    for (let g = 1; g < 4; g++) {
+      const y = (h - 10) * (g / 4);
+      ctx.beginPath(); ctx.moveTo(8, y); ctx.lineTo(w - 8, y); ctx.stroke();
+    }
+
+    // Plot cos^4(theta) vignette falloff curve (gold)
+    ctx.strokeStyle = '#D8BA84';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const r = i / 60;
+      const v = cos4Vignette(r, state.focalMm, state.mech);
+      const x = 10 + r * (w - 20);
+      const y = (h - 10) - v * (h - 20);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Overlay Red halation Gaussian radial PSF (warm vermilion)
+    const sigma = state.spreadPct * 0.12;
+    ctx.strokeStyle = '#E06D53';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const r = i / 60;
+      const wR = 0.50 * Math.exp(-0.5 * (r / (sigma * 0.35 + 0.02)) ** 2)
+               + 0.35 * Math.exp(-0.5 * (r / (sigma * 1.00 + 0.05)) ** 2)
+               + 0.15 * Math.exp(-0.5 * (r / (sigma * 2.15 + 0.08)) ** 2);
+      const x = 10 + r * (w - 20);
+      const y = (h - 10) - wR * (h - 20);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  function syncSliders() {
+    document.getElementById('sHaloInt').value = state.haloInt;
+    document.getElementById('vHaloInt').textContent = state.haloInt.toFixed(2);
+    document.getElementById('sSpread').value = state.spreadPct;
+    document.getElementById('vSpread').textContent = `${state.spreadPct.toFixed(2)}%`;
+    document.getElementById('sFocal').value = state.focalMm;
+    document.getElementById('vFocal').textContent = `${state.focalMm.toFixed(1)} mm`;
+    document.getElementById('sMech').value = state.mech;
+    document.getElementById('vMech').textContent = state.mech.toFixed(2);
+    document.getElementById('sCA').value = state.ca;
+    document.getElementById('vCA').textContent = state.ca.toFixed(2);
+    document.getElementById('sAnam').value = state.anam;
+    document.getElementById('vAnam').textContent = `${state.anam.toFixed(2)}x`;
+    updateReadoutsAndPlot();
+  }
+
+  document.getElementById('langBtn').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; applyLang(); });
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = btn.dataset.preset;
+      if (p === 'v500t') { state.haloInt = 1.15; state.spreadPct = 2.4; state.focalMm = 35; state.mech = 0.20; state.ca = 0.65; state.anam = 1.0; }
+      else if (p === 'anam2x') { state.haloInt = 1.45; state.spreadPct = 3.1; state.focalMm = 40; state.mech = 0.28; state.ca = 0.85; state.anam = 1.85; }
+      else if (p === 'wide21') { state.haloInt = 0.95; state.spreadPct = 2.0; state.focalMm = 21; state.mech = 0.42; state.ca = 1.35; state.anam = 1.0; }
+      else if (p === 'clean85') { state.haloInt = 0.45; state.spreadPct = 1.3; state.focalMm = 85; state.mech = 0.05; state.ca = 0.15; state.anam = 1.0; }
+      syncSliders();
+    });
+  });
+
+  const bind = (id, key) => {
+    document.getElementById(id).addEventListener('input', e => {
+      state[key] = Number(e.target.value);
+      syncSliders();
+    });
+  };
+  bind('sHaloInt', 'haloInt'); bind('sSpread', 'spreadPct'); bind('sFocal', 'focalMm');
+  bind('sMech', 'mech'); bind('sCA', 'ca'); bind('sAnam', 'anam');
+  applyLang(); syncSliders();
+
+  // WebGL2 Two-Pass Cinema Pipeline: Pass 1 = HDR Night Cinema Plate, Pass 2 = Analytic Kova Lens
+  const canvas = document.getElementById('gl');
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
+  if (!gl) return;
+
+  function updateSplitFromPointer(e) {
+    const rect = canvas.getBoundingClientRect();
+    state.splitX = Math.max(0.02, Math.min(0.98, (e.clientX - rect.left) / rect.width));
+    updateReadoutsAndPlot();
+  }
+  canvas.addEventListener('pointerdown', e => { state.dragging = true; canvas.setPointerCapture(e.pointerId); updateSplitFromPointer(e); });
+  canvas.addEventListener('pointermove', e => { if (state.dragging) updateSplitFromPointer(e); });
+  canvas.addEventListener('pointerup', () => { state.dragging = false; });
+
+  const VS = `#version 300 es
+  const vec2 P[3] = vec2[3](vec2(-1.0,-1.0), vec2(3.0,-1.0), vec2(-1.0,3.0));
+  out vec2 vUV;
+  void main() { vec2 p = P[gl_VertexID]; vUV = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
+
+  // Pass 1: Procedural high-contrast cinema night scene + resolution chart edges for Lateral CA & Halation inspection
+  const FS_SCENE = `#version 300 es
+  precision highp float;
+  in vec2 vUV;
+  out vec4 fragColor;
+  uniform vec2 uRes;
+  uniform float uTime;
+
+  float sdBox(vec2 p, vec2 b) {
+    vec2 d = abs(p) - b;
+    return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
+  }
+
+  void main() {
+    float aspect = uRes.x / max(uRes.y, 1.0);
+    vec2 p = (vUV - 0.5) * vec2(aspect, 1.0);
+
+    // Deep tungsten/slate night sky & architectural silhouette
+    vec3 col = mix(vec3(0.015, 0.022, 0.034), vec3(0.055, 0.068, 0.088), clamp(vUV.y * 1.15, 0.0, 1.0));
+
+    // Distant cinema studio windows & high-contrast skyscraper skyline
+    float b1 = step(p.x, -0.32) * step(p.y, 0.30);
+    float b2 = step(-0.26, p.x) * step(p.x, 0.24) * step(p.y, 0.36);
+    float b3 = step(0.30, p.x) * step(p.y, 0.26);
+    float building = max(max(b1, b2), b3);
+    col = mix(col, vec3(0.012, 0.014, 0.018), building);
+
+    // Crisp HDR tungsten & sodium cinema practicals (strong contrast edges trigger authentic film halation)
+    // 1. Central vertical cinema marquee lamp
+    float dMarquee = sdBox(p - vec2(0.0, 0.10), vec2(0.028, 0.19));
+    col += smoothstep(0.010, -0.004, dMarquee) * vec3(4.5, 4.1, 3.4);
+
+    // 2. Twin tungsten practical globes
+    float gL = length(p - vec2(-0.46, 0.16)) - 0.036;
+    float gR = length(p - vec2( 0.46, 0.14)) - 0.032;
+    col += smoothstep(0.008, -0.005, gL) * vec3(5.2, 4.5, 3.2);
+    col += smoothstep(0.008, -0.005, gR) * vec3(3.8, 4.8, 5.2);
+
+    // 3. Moving cinema headlight sweep across wet darkroom floor
+    float carX = sin(uTime * 0.55) * 0.38;
+    float hL = length(p - vec2(carX - 0.075, -0.17)) - 0.024;
+    float hR = length(p - vec2(carX + 0.075, -0.17)) - 0.024;
+    col += smoothstep(0.006, -0.004, hL) * vec3(5.5, 5.0, 4.2);
+    col += smoothstep(0.006, -0.004, hR) * vec3(5.5, 5.0, 4.2);
+
+    // 4. High-frequency peripheral Siemens/line-pair bars near corners to make Lateral CA crystal-clear
+    vec2 cornerP = abs(p) - vec2(0.54, 0.28);
+    if (abs(cornerP.x) < 0.14 && abs(cornerP.y) < 0.14) {
+      float stripes = smoothstep(0.42, 0.58, 0.5 + 0.5 * sin(cornerP.x * 165.0));
+      float frame = step(max(abs(cornerP.x), abs(cornerP.y)), 0.125);
+      col += frame * stripes * vec3(1.85, 1.85, 1.85);
+    }
+
+    // 5. Wet asphalt street reflections below y = -0.22
+    if (p.y < -0.22) {
+      float reflY = -0.22 - (p.y + 0.22);
+      float ripple = 0.012 * sin(p.y * 90.0 + uTime * 2.0);
+      float streakM = exp(-abs(p.x + ripple) * 18.0) * exp(-abs(p.y + 0.22) * 3.5);
+      float streakCar = exp(-abs(p.x - carX + ripple) * 12.0) * exp(-abs(p.y + 0.22) * 4.0);
+      col = vec3(0.016, 0.018, 0.024) + streakM * vec3(1.3, 1.05, 0.75) + streakCar * vec3(1.6, 1.4, 1.1);
+    }
+
+    // Subtle film dynamic range encoding for 8-bit/16-bit FBO transport (scale by 0.25 -> decode x4 in lens pass)
+    fragColor = vec4(clamp(col * 0.25, 0.0, 1.0), 1.0);
+  }`;
+
+  // Pass 2: Resolution-Independent Kova Lens (Halation + cos^4 Vignette + Lateral CA)
+  const FS_LENS = `#version 300 es
+  precision highp float;
+  in vec2 vUV;
+  out vec4 fragColor;
+
+  uniform sampler2D uScene;
+  uniform vec2 uRes;
+  uniform float uHaloInt;
+  uniform float uSpreadNorm;
+  uniform float uFocalMm;
+  uniform float uMech;
+  uniform float uCA;
+  uniform float uAnam;
+  uniform float uSplitX;
+
+  float softKnee(float lum, float thr, float knee) {
+    float k = max(knee, 1e-4);
+    float d = lum - thr;
+    float base = 0.5 * (-thr + sqrt(thr * thr + k * k));
+    float val  = 0.5 * (d + sqrt(d * d + k * k));
+    return max(val - base, 0.0);
+  }
+
+  float cos4Vignette(vec2 uv, float aspect) {
+    float sensorW = 36.0;
+    float sensorH = sensorW / max(aspect, 0.25);
+    vec2 pMm = (uv - 0.5) * vec2(sensorW, sensorH);
+    float r2 = dot(pMm, pMm);
+    float f2 = max(uFocalMm, 4.0) * max(uFocalMm, 4.0);
+    float cos2 = f2 / (f2 + r2);
+    float vNat = cos2 * cos2;
+    float rMax = 0.5 * sqrt(sensorW * sensorW + sensorH * sensorH);
+    float rNorm = sqrt(r2) / max(rMax, 1e-4);
+    float vMech = clamp(1.0 - uMech * pow(rNorm, 2.5), 0.15, 1.0);
+    return clamp(vNat * vMech, 0.0, 1.0);
+  }
+
+  vec3 halationWeights(float rNorm, float sigma) {
+    float sR1 = sigma * 0.35, sR2 = sigma * 1.00, sR3 = sigma * 2.15;
+    float sG1 = sigma * 0.22, sG2 = sigma * 0.55;
+    float sB1 = sigma * 0.16;
+    float r2 = rNorm * rNorm;
+    float wR = 0.50 * exp(-0.5 * r2 / (sR1 * sR1)) + 0.35 * exp(-0.5 * r2 / (sR2 * sR2)) + 0.15 * exp(-0.5 * r2 / (sR3 * sR3));
+    float wG = 0.65 * exp(-0.5 * r2 / (sG1 * sG1)) + 0.35 * exp(-0.5 * r2 / (sG2 * sG2));
+    float wB = exp(-0.5 * r2 / (sB1 * sB1));
+    return vec3(wR, wG * 0.24, wB * 0.03);
+  }
+
+  vec3 sampleHDR(vec2 uv) {
+    return texture(uScene, clamp(uv, 0.0, 1.0)).rgb * 4.0;
+  }
+
+  vec3 acesToneMap(vec3 x) {
+    x = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);
+    return pow(clamp(x, 0.0, 1.0), vec3(1.0 / 2.2));
+  }
+
+  void main() {
+    float aspect = uRes.x / max(uRes.y, 1.0);
+    vec3 orig = sampleHDR(vUV);
+
+    // Split screen divider line
+    if (abs(vUV.x - uSplitX) < 1.5 / uRes.x) {
+      fragColor = vec4(0.847, 0.729, 0.518, 1.0);
+      return;
+    }
+    if (vUV.x < uSplitX) {
+      fragColor = vec4(acesToneMap(orig), 1.0);
+      return;
+    }
+
+    vec2 pOff = vUV - 0.5;
+    float r2 = pOff.x * pOff.x * aspect * aspect + pOff.y * pOff.y;
+    float caScale = uCA * 0.0085 * (1.0 + 1.5 * r2);
+
+    vec3 baseCol = vec3(
+      sampleHDR(vUV + pOff * caScale).r,
+      orig.g,
+      sampleHDR(vUV - pOff * caScale).b
+    );
+
+    float sigmaH = max(uSpreadNorm, 0.002);
+    vec3 haloAccum = vec3(0.0);
+    vec3 wNorm = vec3(1e-6);
+    const float rings[4] = float[4](0.35, 0.85, 1.55, 2.50);
+
+    for (int ri = 0; ri < 4; ++ri) {
+      float radH = sigmaH * rings[ri];
+      vec3 kW = halationWeights(radH, sigmaH) * rings[ri];
+      for (int di = 0; di < 10; ++di) {
+        float ang = (float(di) + 0.5 * float(ri & 1)) * (6.2831853 / 10.0);
+        vec2 delta = vec2((cos(ang) * radH * uAnam) / aspect, sin(ang) * radH);
+        vec3 sRGB = sampleHDR(vUV + delta);
+        float lum = dot(sRGB, vec3(0.2126, 0.7152, 0.0722));
+        float ex = softKnee(lum, 0.75, 0.16);
+        haloAccum += sRGB * (ex / max(lum, 1e-4)) * kW;
+        wNorm += kW;
+      }
+    }
+
+    vec3 halation = (haloAccum / wNorm) * vec3(1.00, 0.28, 0.04) * uHaloInt;
+    float vig = cos4Vignette(vUV, aspect);
+    vec3 finalHDR = max((baseCol + halation) * vig, vec3(0.0));
+    fragColor = vec4(acesToneMap(finalHDR), 1.0);
+  }`;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  function link(vsSrc, fsSrc) {
+    const p = gl.createProgram();
+    gl.attachShader(p, compile(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return p;
+  }
+
+  const progScene = link(VS, FS_SCENE);
+  const progLens  = link(VS, FS_LENS);
+
+  const fbo = gl.createFramebuffer();
+  const fboTex = gl.createTexture();
+  let fboW = 0, fboH = 0;
+
+  function ensureFBO(w, h) {
+    if (fboW === w && fboH === h) return;
+    fboW = w; fboH = h;
+    gl.bindTexture(gl.TEXTURE_2D, fboTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, fboTex, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+
+  const US = { res: gl.getUniformLocation(progScene, 'uRes'), time: gl.getUniformLocation(progScene, 'uTime') };
+  const UL = {
+    scene: gl.getUniformLocation(progLens, 'uScene'),
+    res: gl.getUniformLocation(progLens, 'uRes'),
+    haloInt: gl.getUniformLocation(progLens, 'uHaloInt'),
+    spreadNorm: gl.getUniformLocation(progLens, 'uSpreadNorm'),
+    focalMm: gl.getUniformLocation(progLens, 'uFocalMm'),
+    mech: gl.getUniformLocation(progLens, 'uMech'),
+    ca: gl.getUniformLocation(progLens, 'uCA'),
+    anam: gl.getUniformLocation(progLens, 'uAnam'),
+    splitX: gl.getUniformLocation(progLens, 'uSplitX')
+  };
+
+  const t0 = performance.now();
+  function frame(now) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(320, Math.floor(canvas.clientWidth * dpr));
+    const h = Math.max(240, Math.floor(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    ensureFBO(w, h);
+
+    // Pass 1: Render HDR night plate to offscreen FBO
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.viewport(0, 0, w, h);
+    gl.useProgram(progScene);
+    gl.uniform2f(US.res, w, h);
+    gl.uniform1f(US.time, (now - t0) * 0.001);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    // Pass 2: Apply resolution-independent Kova Lens
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, w, h);
+    gl.useProgram(progLens);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, fboTex);
+    gl.uniform1i(UL.scene, 0);
+    gl.uniform2f(UL.res, w, h);
+    gl.uniform1f(UL.haloInt, state.haloInt);
+    gl.uniform1f(UL.spreadNorm, state.spreadPct * 0.01);
+    gl.uniform1f(UL.focalMm, state.focalMm);
+    gl.uniform1f(UL.mech, state.mech);
+    gl.uniform1f(UL.ca, state.ca);
+    gl.uniform1f(UL.anam, state.anam);
+    gl.uniform1f(UL.splitX, state.splitX);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

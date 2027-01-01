@@ -1,0 +1,48 @@
+{
+  "schema": "KOVA_BRANDED_HOUSE_PRICING_SSOT_V1",
+  "master_brand": "Kova",
+  "product": "Kova Optics",
+  "product_slug": "kova_optics",
+  "category_id": "analytic_sss_pbr_optics",
+  "archetype": "industrial_darkroom",
+  "sibling_suite": [
+    "Kova PDF",
+    "Kova Cut",
+    "Kova Paper",
+    "Kova Optics"
+  ],
+  "tool_count": 4,
+  "industrial_engines": [
+    "KovaOpticsEngine (Christensen-Burley 0 KB SSS + PBR Energy + Complex Fresnel Core)"
+  ],
+  "currency": "USD",
+  "business_model": "freemium_saas_subscription_with_signed_license_entitlement",
+  "checkout_channels": {
+    "pro_creem": "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
+    "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    "cn_afdian": "https://ifdian.net/item/ad5dfb9c04f011f298a252540083324c"
+  },
+  "tiers": [
+    {
+      "id": "starter_free",
+      "name": "Starter LookDev",
+      "price_usd": 0,
+      "billing": "forever",
+      "upload_bytes": 0
+    },
+    {
+      "id": "pro_annual",
+      "name": "Kova Optics Pro",
+      "price_usd": 49,
+      "billing": "annual",
+      "upload_bytes": 0
+    },
+    {
+      "id": "team_annual",
+      "name": "Studio LookDev & Kova Pass",
+      "price_usd": 129,
+      "billing": "annual_per_seat",
+      "upload_bytes": 0
+    }
+  ]
+}

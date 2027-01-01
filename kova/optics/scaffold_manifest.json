@@ -1,0 +1,20 @@
+{
+  "schema": "KOVA_FLAGSHIP_SCAFFOLD_MANIFEST_V1",
+  "product_slug": "kova_optics",
+  "product_name": "Kova Optics",
+  "category_id": "analytic_sss_pbr_optics",
+  "archetype": "industrial_darkroom",
+  "svg_primitives": 6,
+  "routes_count": 7,
+  "tools_count": 4,
+  "hashes": {
+    "styles_css": "27b4100d",
+    "runtime_core_js": "36b9e6d1",
+    "app_js": "482524cb",
+    "favicon_svg": "8bfaef8b",
+    "assets/hero.jpg": "92bdfa4b",
+    "engines": {
+      "kova_optics_engine.js": "70a899a7"
+    }
+  }
+}

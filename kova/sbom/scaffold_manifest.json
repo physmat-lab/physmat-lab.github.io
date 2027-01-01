@@ -1,0 +1,20 @@
+{
+  "schema": "KOVA_FLAGSHIP_SCAFFOLD_MANIFEST_V1",
+  "product_slug": "kova_sbom",
+  "product_name": "Kova SBOM",
+  "category_id": "eu_cra_sbom_suite",
+  "archetype": "cleanroom_compliance",
+  "svg_primitives": 9,
+  "routes_count": 7,
+  "tools_count": 4,
+  "hashes": {
+    "styles_css": "1442da23",
+    "runtime_core_js": "36b9e6d1",
+    "app_js": "757b6ffc",
+    "favicon_svg": "77cc7e72",
+    "assets/hero.jpg": "f1f9c2f1",
+    "engines": {
+      "kova_sbom_engine.js": "3c0cdd15"
+    }
+  }
+}

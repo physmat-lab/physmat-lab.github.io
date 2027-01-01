@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090A">
+<title>Kova Strand — 0 KB Analytic Marschner / Chiang Hair &amp; Fur Workbench</title>
+<style>
+:root {
+  --bg-0: #08090A;
+  --bg-1: #0C0D10;
+  --bg-2: #111215;
+  --bg-3: #17181C;
+  --bg-4: #1D1F24;
+  --fg-0: #F7F8F8;
+  --fg-1: #B4B8C2;
+  --fg-2: #8A8F98;
+  --accent: #D8BA84;
+  --ok: #5EBCB6;
+  --line: rgba(255,255,255,0.07);
+  --line-strong: rgba(255,255,255,0.13);
+  --font-sans: "Inter", "SF Pro Text", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg-0); color: var(--fg-0); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+body { display: flex; flex-direction: column; min-height: 100vh; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px 24px; background: var(--bg-1); border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 28px; height: 28px; border-radius: 6px; background: var(--bg-3);
+  border: 1px solid var(--line-strong); display: grid; place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.brand-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg-0); }
+.brand-sub { font-size: 12px; color: var(--fg-2); margin-left: 8px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  background: var(--bg-2); border: 1px solid var(--line); font-size: 12px; color: var(--fg-1);
+  white-space: nowrap;
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); display: inline-block; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 14px; border-radius: 7px; font-size: 13px; font-weight: 500;
+  cursor: pointer; text-decoration: none; white-space: nowrap; border: 1px solid var(--line-strong);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn-ghost { background: var(--bg-3); color: var(--fg-0); }
+.btn-ghost:hover { background: var(--bg-4); border-color: rgba(255,255,255,0.2); }
+.btn-primary {
+  background: linear-gradient(180deg, #ECEEEF 0%, #DCDFE3 100%);
+  color: #0C0D10; border-color: rgba(255,255,255,0.3); font-weight: 600;
+}
+.btn-primary:hover { background: linear-gradient(180deg, #F5F6F7 0%, #E4E6E9 100%); }
+.btn-accent { background: var(--bg-3); color: var(--accent); border-color: rgba(216,186,132,0.35); }
+.btn-accent:hover { background: var(--bg-4); border-color: rgba(216,186,132,0.6); }
+
+.workspace { flex: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) 390px; min-height: 0; }
+@media (max-width: 980px) { .workspace { grid-template-columns: 1fr; } }
+
+.stage {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--bg-0); border-right: 1px solid var(--line); min-height: 520px;
+}
+.stage-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--bg-1);
+  flex-wrap: wrap;
+}
+.seg { display: inline-flex; background: var(--bg-2); border: 1px solid var(--line); border-radius: 7px; padding: 2px; gap: 2px; }
+.seg button {
+  background: transparent; border: none; color: var(--fg-2); font-family: var(--font-sans);
+  font-size: 12px; padding: 5px 11px; border-radius: 5px; cursor: pointer; white-space: nowrap;
+}
+.seg button.active { background: var(--bg-4); color: var(--fg-0); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+.canvas-wrap { position: relative; flex: 1; min-height: 440px; overflow: hidden; }
+canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+canvas:active { cursor: grabbing; }
+
+.hud-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+  padding: 12px 20px; border-top: 1px solid var(--line); background: var(--bg-1);
+}
+@media (max-width: 680px) { .hud-strip { grid-template-columns: repeat(2, 1fr); } }
+.metric-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.metric-label { font-size: 12px; color: var(--fg-2); margin-bottom: 4px; }
+.metric-val { font-size: 15px; font-weight: 600; color: var(--fg-0); }
+.metric-val.ok { color: var(--ok); }
+.metric-val.accent { color: var(--accent); }
+
+.panel { background: var(--bg-1); padding: 18px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+}
+.card-title { font-size: 12px; font-weight: 600; color: var(--fg-1); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+.presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.preset-btn {
+  background: var(--bg-3); border: 1px solid var(--line); color: var(--fg-1);
+  border-radius: 7px; padding: 8px 10px; font-size: 12px; cursor: pointer; text-align: left;
+  font-family: var(--font-sans); transition: border-color 0.15s ease, color 0.15s ease;
+}
+.preset-btn:hover, .preset-btn.active { border-color: rgba(216,186,132,0.55); color: var(--fg-0); background: var(--bg-4); }
+
+.lobe-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+.lobe-toggle {
+  background: var(--bg-3); border: 1px solid var(--line); color: var(--fg-2);
+  border-radius: 6px; padding: 6px 8px; font-size: 12px; cursor: pointer; text-align: center;
+}
+.lobe-toggle.on { border-color: rgba(94,188,182,0.55); color: var(--fg-0); background: var(--bg-4); }
+
+.ctrl { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.ctrl:last-child { margin-bottom: 0; }
+.ctrl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ctrl-name { font-size: 12px; color: var(--fg-1); }
+.ctrl-val { font-size: 12px; color: var(--accent); }
+input[type="range"] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+  background: var(--bg-4); border-radius: 999px; outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--fg-0); border: 2px solid var(--bg-1); cursor: pointer;
+}
+.footer-note { font-size: 12px; color: var(--fg-2); line-height: 1.6; }
+.cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.err-banner {
+  display: none; position: absolute; inset: 16px; padding: 16px; border-radius: 8px;
+  background: var(--bg-2); border: 1px solid rgba(255,100,100,0.4); color: var(--fg-0);
+  font-size: 13px; overflow: auto;
+}
+</style>
+  <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <polygon points="8,2 14,13 2,13" stroke="#D8BA84" stroke-width="1.4" fill="none"/>
+        <path d="M5 12 C6.5 8, 9.5 8, 11 12" stroke="#F7F8F8" stroke-width="1.1" fill="none"/>
+      </svg>
+    </div>
+    <div>
+      <span class="brand-title">Kova Strand</span>
+      <span class="brand-sub" data-i18n="subtitle">0 KB 解析 Marschner / Chiang 毛发散射工作台</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="pill"><span class="dot"></span><span class="mono">0 B LUT</span></span>
+    <span class="pill"><span data-i18n="localOnly">0 B 上传 · 纯离线 WebGL2</span></span>
+    <button class="btn btn-ghost" id="langBtn" type="button">EN / 中文</button>
+    <a class="btn btn-primary" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener" data-i18n="buyCreem">Creem 立即购买</a>
+    <a class="btn btn-accent" href="https://afdian.com/a/kova" target="_blank" rel="noopener" data-i18n="buyAfdian">爱发电支持</a>
+  </div>
+</header>
+
+<main class="workspace">
+  <section class="stage">
+    <div class="stage-toolbar">
+      <div class="seg" role="group" aria-label="Geometry">
+        <button type="button" class="active" data-geo="sphere" data-i18n="geoSphere">发冠球体</button>
+        <button type="button" data-geo="cylinder" data-i18n="geoCylinder">发束圆柱</button>
+        <button type="button" data-geo="cloth" data-i18n="geoCloth">波浪发帘</button>
+      </div>
+      <div class="pill"><span data-i18n="dragHint">拖拽旋转视角 · R / TT / TRT 解析三瓣散射</span></div>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="glCanvas"></canvas>
+      <div class="err-banner" id="errBanner"></div>
+    </div>
+    <div class="hud-strip">
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="mEnergy">4π 球面总反照率</div>
+        <div class="metric-val ok mono" id="mEnergy">0.0000</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="mLobes">R / TT / TRT 能量分配</div>
+        <div class="metric-val accent mono" id="mLobes">0.06 / 0.20 / 0.02</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="mSigma">黑色素吸收 σa</div>
+        <div class="metric-val mono" id="mSigma">0.25, 0.44, 0.92</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="mLut">纹理查表开销</div>
+        <div class="metric-val mono" id="mLut">0 Bytes</div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="card">
+      <div class="card-title"><span data-i18n="presetsTitle">角色发质与兽毛预设</span><span class="mono">4 SKUs</span></div>
+      <div class="presets">
+        <button type="button" class="preset-btn active" data-preset="ebony" data-i18n="pEbony">乌黑丝滑直发</button>
+        <button type="button" class="preset-btn" data-preset="blonde" data-i18n="pBlonde">北欧香槟金发</button>
+        <button type="button" class="preset-btn" data-preset="auburn" data-i18n="pAuburn">红铜波浪卷发</button>
+        <button type="button" class="preset-btn" data-preset="silver" data-i18n="pSilver">极地白银兽毛</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span data-i18n="paramsTitle">纤维光学与散射瓣</span><span class="mono">Chiang 2016</span></div>
+      <div class="lobe-row">
+        <button type="button" class="lobe-toggle on mono" data-lobe="r">R (Surface)</button>
+        <button type="button" class="lobe-toggle on mono" data-lobe="tt">TT (Backlit)</button>
+        <button type="button" class="lobe-toggle on mono" data-lobe="trt">TRT (2nd)</button>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-name" data-i18n="lblMel">黑色素浓度 Melanin</span><span class="ctrl-val mono" id="vMel">0.82</span></div>
+        <input id="pMel" type="range" min="0.00" max="0.99" step="0.01" value="0.82">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-name" data-i18n="lblRed">褐黑素红度 Redness</span><span class="ctrl-val mono" id="vRed">0.20</span></div>
+        <input id="pRed" type="range" min="0.00" max="1.00" step="0.01" value="0.20">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-name" data-i18n="lblAlpha">角质层倾角 α (deg)</span><span class="ctrl-val mono" id="vAlpha">2.5°</span></div>
+        <input id="pAlpha" type="range" min="0.0" max="9.0" step="0.1" value="2.5">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-name" data-i18n="lblBM">纵向粗糙度 βm</span><span class="ctrl-val mono" id="vBM">0.25</span></div>
+        <input id="pBM" type="range" min="0.10" max="0.90" step="0.01" value="0.25">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-name" data-i18n="lblBN">方位粗糙度 βn</span><span class="ctrl-val mono" id="vBN">0.32</span></div>
+        <input id="pBN" type="range" min="0.10" max="0.95" step="0.01" value="0.32">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-name" data-i18n="lblIOR">角蛋白折射率 IOR</span><span class="ctrl-val mono" id="vIOR">1.55</span></div>
+        <input id="pIOR" type="range" min="1.25" max="1.85" step="0.01" value="1.55">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span data-i18n="pkgTitle">跨引擎源码包交付</span><span class="mono">UE5 · Unity · OSL · Vk</span></div>
+      <p class="footer-note" data-i18n="pkgDesc">
+        针对 UE5、Unity URP、VRChat/BOOTH 角色与 Blender Cycles 打造：纯解析 d'Eon 球面高斯 + Chiang 截断 Logistic 方位分布，0 KB LUT 零查表，天然防止掠射发散。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener" data-i18n="buyCreemShort">Creem 授权</a>
+        <a class="btn btn-accent" href="https://afdian.com/a/kova" target="_blank" rel="noopener" data-i18n="buyAfdianShort">爱发电赞助</a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const I18N = {
+    zh: {
+      subtitle: "0 KB 解析 Marschner / Chiang 毛发散射工作台",
+      localOnly: "0 B 上传 · 纯离线 WebGL2",
+      buyCreem: "Creem 立即购买",
+      buyAfdian: "爱发电支持",
+      buyCreemShort: "Creem 授权",
+      buyAfdianShort: "爱发电赞助",
+      geoSphere: "发冠球体",
+      geoCylinder: "发束圆柱",
+      geoCloth: "波浪发帘",
+      dragHint: "拖拽旋转视角 · R / TT / TRT 解析三瓣散射",
+      mEnergy: "4π 球面总反照率",
+      mLobes: "R / TT / TRT 能量分配",
+      mSigma: "黑色素吸收 σa",
+      mLut: "纹理查表开销",
+      presetsTitle: "角色发质与兽毛预设",
+      pEbony: "乌黑丝滑直发",
+      pBlonde: "北欧香槟金发",
+      pAuburn: "红铜波浪卷发",
+      pSilver: "极地白银兽毛",
+      paramsTitle: "纤维光学与散射瓣",
+      lblMel: "黑色素浓度 Melanin",
+      lblRed: "褐黑素红度 Redness",
+      lblAlpha: "角质层倾角 α (deg)",
+      lblBM: "纵向粗糙度 βm",
+      lblBN: "方位粗糙度 βn",
+      lblIOR: "角蛋白折射率 IOR",
+      pkgTitle: "跨引擎源码包交付",
+      pkgDesc: "针对 UE5、Unity URP、VRChat/BOOTH 角色与 Blender Cycles 打造：纯解析 d'Eon 球面高斯 + Chiang 截断 Logistic 方位分布，0 KB LUT 零查表，天然防止掠射发散。"
+    },
+    en: {
+      subtitle: "0 KB Analytic Marschner / Chiang Hair & Fur Workbench",
+      localOnly: "0 B Upload · Offline WebGL2",
+      buyCreem: "Buy via Creem",
+      buyAfdian: "Support on Afdian",
+      buyCreemShort: "Creem License",
+      buyAfdianShort: "Afdian",
+      geoSphere: "Hair Crown Sphere",
+      geoCylinder: "Strand Cylinder",
+      geoCloth: "Wavy Hair Curtain",
+      dragHint: "Drag to orbit · Analytic R / TT / TRT Lobe Scattering",
+      mEnergy: "4π Spherical Albedo",
+      mLobes: "R / TT / TRT Energy Split",
+      mSigma: "Melanin Absorption σa",
+      mLut: "LUT Memory Footprint",
+      presetsTitle: "Hair & Fur Presets",
+      pEbony: "Ebony Straight Hair",
+      pBlonde: "Nordic Blonde",
+      pAuburn: "Copper Auburn Waves",
+      pSilver: "Arctic Silver Fur",
+      paramsTitle: "Fiber Optics & Lobes",
+      lblMel: "Melanin Concentration",
+      lblRed: "Pheomelanin Redness",
+      lblAlpha: "Cuticle Tilt α (deg)",
+      lblBM: "Longitudinal Roughness βm",
+      lblBN: "Azimuthal Roughness βn",
+      lblIOR: "Keratin IOR",
+      pkgTitle: "Cross-Engine Source Pack",
+      pkgDesc: "Built for UE5, Unity URP, VRChat/BOOTH avatars, and Blender Cycles: pure analytic d'Eon spherical Gaussian + Chiang trimmed logistic lobes with 0 KB LUTs and overflow-proof grazing stability."
+    }
+  };
+  let lang = "zh";
+  function applyLang() {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (I18N[lang][k]) el.textContent = I18N[lang][k];
+    });
+  }
+  document.getElementById("langBtn").addEventListener("click", () => {
+    lang = lang === "zh" ? "en" : "zh";
+    applyLang();
+  });
+
+  const PRESETS = {
+    ebony:  { mel: 0.86, red: 0.15, alpha: 2.5, bm: 0.22, bn: 0.30, ior: 1.55 },
+    blonde: { mel: 0.26, red: 0.45, alpha: 2.8, bm: 0.28, bn: 0.36, ior: 1.55 },
+    auburn: { mel: 0.54, red: 0.88, alpha: 3.0, bm: 0.32, bn: 0.38, ior: 1.55 },
+    silver: { mel: 0.04, red: 0.10, alpha: 3.5, bm: 0.38, bn: 0.46, ior: 1.52 }
+  };
+  const state = { ...PRESETS.ebony, geo: "sphere", rOn: 1, ttOn: 1, trtOn: 1, yaw: 0.6, pitch: 0.2 };
+  const PI = Math.PI;
+
+  function fresnelHairJS(cosI, eta) {
+    const cI = Math.min(1, Math.max(0, Math.abs(cosI)));
+    const sin2T = Math.max(0, 1 - cI * cI) / (eta * eta);
+    if (sin2T >= 1) return 1;
+    const cT = Math.sqrt(Math.max(0, 1 - sin2T));
+    const rs = (cI - eta * cT) / Math.max(cI + eta * cT, 1e-6);
+    const rp = (eta * cI - cT) / Math.max(eta * cI + cT, 1e-6);
+    return Math.min(1, Math.max(0, 0.5 * (rs * rs + rp * rp)));
+  }
+
+  function updateTelemetry() {
+    const conc = -Math.log(Math.max(1 - state.mel, 1e-4));
+    const sR = conc * ((1 - state.red) * 0.419 + state.red * 0.187);
+    const sG = conc * ((1 - state.red) * 0.697 + state.red * 0.400);
+    const sB = conc * ((1 - state.red) * 1.370 + state.red * 1.050);
+
+    // Compute exact 4-pt GL fiber-averaged lobe energy split at normal incidence (thetaD=0)
+    const HN = [-0.86113631, -0.33998104, 0.33998104, 0.86113631];
+    const HW = [ 0.17392742,  0.32607258, 0.32607258, 0.17392742];
+    let eR = 0, eTT = [0, 0, 0], eTRT = [0, 0, 0];
+    for (let k = 0; k < 4; k++) {
+      const gI = Math.asin(HN[k]);
+      const gT = Math.asin(Math.min(1, Math.max(-1, HN[k] / state.ior)));
+      const F = fresnelHairJS(Math.cos(gI), state.ior);
+      const tr = [Math.exp(-2 * sR * Math.cos(gT)), Math.exp(-2 * sG * Math.cos(gT)), Math.exp(-2 * sB * Math.cos(gT))];
+      const omF = 1 - F;
+      eR += HW[k] * F * state.rOn;
+      for (let c = 0; c < 3; c++) {
+        eTT[c] += HW[k] * omF * omF * tr[c] * state.ttOn;
+        eTRT[c] += HW[k] * omF * omF * F * tr[c] * tr[c] * state.trtOn;
+      }
+    }
+    const maxTotal = Math.max(eR + eTT[0] + eTRT[0], eR + eTT[1] + eTRT[1], eR + eTT[2] + eTRT[2]);
+    const ttAvg = (eTT[0] + eTT[1] + eTT[2]) / 3;
+    const trtAvg = (eTRT[0] + eTRT[1] + eTRT[2]) / 3;
+
+    document.getElementById("mEnergy").textContent = `${maxTotal.toFixed(4)} <= 1.0`;
+    document.getElementById("mLobes").textContent = `${eR.toFixed(2)} / ${ttAvg.toFixed(2)} / ${trtAvg.toFixed(2)}`;
+    document.getElementById("mSigma").textContent = `${sR.toFixed(2)}, ${sG.toFixed(2)}, ${sB.toFixed(2)}`;
+  }
+
+  function buildMesh(kind) {
+    const pos = [], nrm = [], tan = [], uv = [], idx = [];
+    if (kind === "sphere") {
+      const segU = 72, segV = 54;
+      for (let v = 0; v <= segV; v++) {
+        const phi = 0.04 + (v / segV) * (PI - 0.08);
+        const sp = Math.sin(phi), cp = Math.cos(phi);
+        for (let u = 0; u <= segU; u++) {
+          const th = (u / segU) * 2 * PI, ct = Math.cos(th), st = Math.sin(th);
+          // Micro-groove bump along strands for visual hair realism
+          const strandWave = 1.0 + 0.012 * Math.sin(th * 42.0 + Math.sin(phi * 6.0) * 1.5);
+          pos.push(strandWave * sp * ct, strandWave * cp, strandWave * sp * st);
+          nrm.push(sp * ct, cp, sp * st);
+          // Tangent flows root (top pole) -> tip (bottom pole) along meridian dP/dphi
+          tan.push(cp * ct, -sp, cp * st);
+          uv.push(u / segU, v / segV);
+        }
+      }
+      for (let v = 0; v < segV; v++) for (let u = 0; u < segU; u++) {
+        const a = v * (segU + 1) + u, b = a + segU + 1;
+        idx.push(a, b, a + 1, b, b + 1, a + 1);
+      }
+    } else if (kind === "cylinder") {
+      const segU = 84, segV = 32, r = 0.72, h = 1.80;
+      for (let v = 0; v <= segV; v++) {
+        const y = (v / segV - 0.5) * h;
+        for (let u = 0; u <= segU; u++) {
+          const th = (u / segU) * 2 * PI, ct = Math.cos(th), st = Math.sin(th);
+          const rr = r * (1.0 + 0.016 * Math.sin(th * 36.0));
+          pos.push(rr * ct, y, rr * st);
+          nrm.push(ct, 0, st);
+          tan.push(0, -1, 0); // Root at top -> tip at bottom
+          uv.push(u / segU, v / segV);
+        }
+      }
+      for (let v = 0; v < segV; v++) for (let u = 0; u < segU; u++) {
+        const a = v * (segU + 1) + u, b = a + segU + 1;
+        idx.push(a, b, a + 1, b, b + 1, a + 1);
+      }
+    } else {
+      const seg = 72, eps = 1e-3;
+      const f = (u, v) => {
+        const x = (u - 0.5) * 2.1, y = (0.5 - v) * 2.1;
+        const z = 0.24 * Math.sin(y * 3.6 + 0.4) + 0.08 * Math.cos(x * 2.8) + 0.015 * Math.sin(x * 48.0);
+        return [x, y, z];
+      };
+      for (let j = 0; j <= seg; j++) for (let i = 0; i <= seg; i++) {
+        const u = i / seg, v = j / seg;
+        const p = f(u, v), pu = f(u + eps, v), pv = f(u, v + eps);
+        const du = [pu[0] - p[0], pu[1] - p[1], pu[2] - p[2]];
+        const dv = [pv[0] - p[0], pv[1] - p[1], pv[2] - p[2]];
+        const dvl = Math.hypot(...dv) || 1;
+        const nx = dv[1] * du[2] - dv[2] * du[1], ny = dv[2] * du[0] - dv[0] * du[2], nz = dv[0] * du[1] - dv[1] * du[0];
+        const nl = Math.hypot(nx, ny, nz) || 1;
+        pos.push(...p); nrm.push(nx / nl, ny / nl, nz / nl); tan.push(dv[0] / dvl, dv[1] / dvl, dv[2] / dvl);
+        uv.push(u, v);
+      }
+      for (let j = 0; j < seg; j++) for (let i = 0; i < seg; i++) {
+        const a = j * (seg + 1) + i, b = a + seg + 1;
+        idx.push(a, a + 1, b, a + 1, b + 1, b);
+      }
+    }
+    return { pos: new Float32Array(pos), nrm: new Float32Array(nrm), tan: new Float32Array(tan), uv: new Float32Array(uv), idx: new Uint16Array(idx) };
+  }
+
+  const canvas = document.getElementById("glCanvas");
+  const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+  const errBanner = document.getElementById("errBanner");
+  function showErr(msg) { errBanner.style.display = "block"; errBanner.textContent = msg; }
+  if (!gl) { showErr("WebGL2 unavailable"); return; }
+
+  const VS_SRC = `#version 300 es
+  layout(location = 0) in vec3 aPos;
+  layout(location = 1) in vec3 aNrm;
+  layout(location = 2) in vec3 aTan;
+  layout(location = 3) in vec2 aUV;
+  uniform mat4 uProj;
+  uniform mat4 uView;
+  out vec3 vPos;
+  out vec3 vNrm;
+  out vec3 vTan;
+  out vec2 vUV;
+  void main() {
+    vPos = aPos; vNrm = aNrm; vTan = aTan; vUV = aUV;
+    gl_Position = uProj * uView * vec4(aPos, 1.0);
+  }`;
+
+  const FS_SRC = `#version 300 es
+  precision highp float;
+  in vec3 vPos;
+  in vec3 vNrm;
+  in vec3 vTan;
+  in vec2 vUV;
+  out vec4 fragColor;
+
+  uniform vec3  uCamPos;
+  uniform float uMel;
+  uniform float uRed;
+  uniform float uAlpha;
+  uniform float uBM;
+  uniform float uBN;
+  uniform float uIOR;
+  uniform vec3  uLobeMask;
+
+  const float PI = 3.14159265358979323846;
+  const float TWO_PI = 6.28318530717958647692;
+  const float HALF_PI = 1.57079632679489661923;
+
+  float besselI0e(float x) {
+    float ax = abs(x);
+    if (ax <= 3.75) {
+      float y = (ax / 3.75) * (ax / 3.75);
+      float i0 = 1.0 + y * (3.5156229 + y * (3.0899424 + y * (1.2067492
+               + y * (0.2659732 + y * (0.0360768 + y * 0.0045813)))));
+      return exp(-ax) * i0;
+    }
+    float y = 3.75 / ax;
+    float poly = 0.39894228 + y * (0.01328592 + y * (0.00225319 + y * (-0.00157565
+               + y * (0.00916281 + y * (-0.02057706 + y * (0.02635537
+               + y * (-0.01647633 + y * 0.00392377)))))));
+    return poly / sqrt(ax);
+  }
+  float wrapToPi(float a) {
+    return mod(a + PI, TWO_PI) - PI;
+  }
+  float fresnelHair(float cosI, float eta) {
+    float cI = clamp(abs(cosI), 0.0, 1.0);
+    float sin2T = max(0.0, 1.0 - cI * cI) / max(eta * eta, 1.0e-4);
+    if (sin2T >= 1.0) return 1.0;
+    float cT = sqrt(max(0.0, 1.0 - sin2T));
+    float rs = (cI - eta * cT) / max(cI + eta * cT, 1.0e-6);
+    float rp = (eta * cI - cT) / max(eta * cI + cT, 1.0e-6);
+    return clamp(0.5 * (rs * rs + rp * rp), 0.0, 1.0);
+  }
+  float longitudinalM(float v, float thetaI, float thetaO, float alphaShift) {
+    float halfA = 0.5 * alphaShift;
+    float ti = clamp(thetaI - halfA, -HALF_PI, HALF_PI);
+    float to = clamp(thetaO - halfA, -HALF_PI, HALF_PI);
+    float sTi = sin(ti), cTi = cos(ti), sTo = sin(to), cTo = cos(to);
+    float vSafe = max(v, 1.0e-4);
+    float invV = 1.0 / vSafe;
+    float denom = (invV < 1.0e-3) ? 2.0 : (vSafe * (1.0 - exp(-2.0 * invV)));
+    float u = (cTi * cTo) * invV;
+    float w = (cTi * cTo - sTi * sTo - 1.0) * invV;
+    float tiltNorm = 1.0 / max(cos(halfA) + abs(sin(halfA)), 1.0e-4);
+    return (tiltNorm / max(denom, 1.0e-6)) * exp(w) * besselI0e(u);
+  }
+  float trimmedLogistic(float dPhi, float s) {
+    float x = abs(wrapToPi(dPhi));
+    float sSafe = max(s, 0.015);
+    float e = exp(-x / sSafe);
+    float pdf = e / (sSafe * (1.0 + e) * (1.0 + e));
+    float ePi = exp(-PI / sSafe);
+    return pdf / max((1.0 - ePi) / (1.0 + ePi), 1.0e-6);
+  }
+  vec3 melaninSigmaA(float mel, float red) {
+    float conc = -log(max(1.0 - clamp(mel, 0.0, 0.9999), 1.0e-4));
+    return conc * ((1.0 - red) * vec3(0.419, 0.697, 1.370) + red * vec3(0.187, 0.400, 1.050));
+  }
+  vec3 evalStrand(vec3 T, vec3 V, vec3 L) {
+    float sinTi = clamp(dot(T, L), -0.9999, 0.9999);
+    float sinTo = clamp(dot(T, V), -0.9999, 0.9999);
+    float thetaI = asin(sinTi), thetaO = asin(sinTo);
+    float thetaD = 0.5 * (thetaO - thetaI);
+    float cosTd = max(cos(thetaD), 1.0e-4), sinTd = sin(thetaD);
+    vec3 Lp = L - sinTi * T, Vp = V - sinTo * T;
+    float lpLen = length(Lp), vpLen = length(Vp);
+    float cosPhi = (lpLen > 1.0e-5 && vpLen > 1.0e-5) ? clamp(dot(Lp, Vp) / (lpLen * vpLen), -1.0, 1.0) : 1.0;
+    float phi = acos(cosPhi);
+
+    float bm = clamp(uBM, 0.08, 1.0);
+    float bm2 = bm * bm, bm4 = bm2 * bm2, bm20 = bm4 * bm4 * bm4 * bm4 * bm4;
+    float vBase = 0.726 * bm + 0.812 * bm2 + 3.7 * bm20;
+    float v0 = vBase * vBase;
+
+    float aRad = uAlpha * (PI / 180.0);
+    float M0 = longitudinalM(v0,        thetaI, thetaO, -2.0 * aRad);
+    float M1 = longitudinalM(0.25 * v0, thetaI, thetaO,  1.0 * aRad);
+    float M2 = longitudinalM(4.0  * v0, thetaI, thetaO,  4.0 * aRad);
+
+    float bn = clamp(uBN, 0.08, 1.0);
+    float bn2 = bn * bn, bn4 = bn2 * bn2, bn22 = bn4 * bn4 * bn4 * bn4 * bn4 * bn2;
+    float s = max(0.015, 0.62665707 * (0.265 * bn + 1.194 * bn2 + 5.372 * bn22));
+
+    float eta = clamp(uIOR, 1.1, 2.2);
+    float etaP = sqrt(max(eta * eta - sinTd * sinTd, 1.0e-4)) / cosTd;
+    float sinTt = sinTd / eta;
+    float cosTt = sqrt(max(1.0 - sinTt * sinTt, 1.0e-4));
+    vec3 sigmaA = melaninSigmaA(uMel, uRed);
+
+    const float HN[4] = float[4](-0.86113631, -0.33998104, 0.33998104, 0.86113631);
+    const float HW[4] = float[4]( 0.17392742,  0.32607258, 0.32607258, 0.17392742);
+    vec3 N0 = vec3(0.0), N1 = vec3(0.0), N2 = vec3(0.0);
+    for (int k = 0; k < 4; ++k) {
+      float gI = asin(HN[k]);
+      float gT = asin(clamp(HN[k] / max(etaP, 1.0e-4), -1.0, 1.0));
+      float F = fresnelHair(cosTd * cos(gI), eta);
+      vec3 Tr = exp(-sigmaA * (2.0 * cos(gT) / cosTt));
+      float omF = 1.0 - F;
+      vec3 A0 = vec3(F);
+      vec3 A1 = (omF * omF) * Tr;
+      vec3 A2 = A1 * F * Tr;
+      N0 += HW[k] * A0 * trimmedLogistic(phi + 2.0 * gI, s);
+      N1 += HW[k] * A1 * trimmedLogistic(phi - (2.0 * gT - 2.0 * gI + PI), s);
+      N2 += HW[k] * A2 * trimmedLogistic(phi - (4.0 * gT - 2.0 * gI + TWO_PI), s);
+    }
+    return uLobeMask.x * (M0 * N0) + uLobeMask.y * (M1 * N1) + uLobeMask.z * (M2 * N2);
+  }
+  vec3 aces(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
+
+  void main() {
+    vec3 N = normalize(vNrm);
+    if (!gl_FrontFacing) N = -N;
+    // Procedural micro-strand jitter along tangent for authentic hair clump sheen
+    float strandId = sin(vUV.x * 240.0 + sin(vUV.y * 14.0) * 1.4);
+    vec3 T = normalize(vTan + N * (0.045 * strandId));
+    vec3 V = normalize(uCamPos - vPos);
+
+    vec3 L1 = normalize(vec3(2.0, 2.4, 2.0));   // Key front-top
+    vec3 L2 = normalize(vec3(-1.6, 1.2, -2.5)); // Backlit rim to showcase TT lobe!
+    vec3 L3 = normalize(vec3(-2.4, -0.5, 1.5)); // Fill
+
+    // Soft wrap visibility for dense hair volume
+    float vis1 = smoothstep(-0.25, 0.35, dot(N, L1));
+    float vis2 = smoothstep(-0.85, 0.55, -dot(N, L2)) * 0.85 + 0.15;
+    float vis3 = smoothstep(-0.25, 0.35, dot(N, L3));
+
+    vec3 col = vec3(0.0);
+    col += evalStrand(T, V, L1) * vec3(3.4, 3.3, 3.15) * vis1;
+    col += evalStrand(T, V, L2) * vec3(2.6, 2.35, 2.05) * vis2;
+    col += evalStrand(T, V, L3) * vec3(1.1, 1.15, 1.25) * vis3;
+
+    vec3 baseScatter = exp(-melaninSigmaA(uMel, uRed) * 1.45);
+    float microShade = 0.88 + 0.12 * strandId;
+    col = col * microShade + baseScatter * 0.05;
+    col = aces(col);
+    fragColor = vec4(pow(col, vec3(1.0 / 2.2)), 1.0);
+  }`;
+
+  function compile(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh) || "compile error");
+    return sh;
+  }
+
+  let prog;
+  try {
+    prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS_SRC));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS_SRC));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || "link error");
+    window.__KOVA_SHADER_READY__ = true;
+  } catch (e) {
+    window.__KOVA_SHADER_READY__ = false;
+    showErr(String(e));
+    return;
+  }
+
+  const vaos = {};
+  for (const kind of ["sphere", "cylinder", "cloth"]) {
+    const m = buildMesh(kind);
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    const bindBuf = (loc, arr, size) => {
+      const b = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+    };
+    bindBuf(0, m.pos, 3); bindBuf(1, m.nrm, 3); bindBuf(2, m.tan, 3); bindBuf(3, m.uv, 2);
+    const bi = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bi);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
+    vaos[kind] = { vao, count: m.idx.length };
+  }
+
+  const locs = {};
+  ["uProj","uView","uCamPos","uMel","uRed","uAlpha","uBM","uBN","uIOR","uLobeMask"].forEach(n => locs[n] = gl.getUniformLocation(prog, n));
+
+  function perspective(fov, aspect, near, far) {
+    const f = 1 / Math.tan(fov / 2), nf = 1 / (near - far);
+    return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+  }
+  function lookAt(eye, target, up) {
+    let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+    const zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
+    let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+    const xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+    const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0,
+      -(xx * eye[0] + xy * eye[1] + xz * eye[2]), -(yx * eye[0] + yy * eye[1] + yz * eye[2]), -(zx * eye[0] + zy * eye[1] + zz * eye[2]), 1]);
+  }
+
+  let dragging = false, lx = 0, ly = 0;
+  canvas.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointerup", () => { dragging = false; });
+  canvas.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    state.yaw -= (e.clientX - lx) * 0.008;
+    state.pitch = Math.max(-1.25, Math.min(1.25, state.pitch + (e.clientY - ly) * 0.008));
+    lx = e.clientX; ly = e.clientY;
+  });
+
+  function syncUI() {
+    document.getElementById("pMel").value = state.mel;
+    document.getElementById("pRed").value = state.red;
+    document.getElementById("pAlpha").value = state.alpha;
+    document.getElementById("pBM").value = state.bm;
+    document.getElementById("pBN").value = state.bn;
+    document.getElementById("pIOR").value = state.ior;
+
+    document.getElementById("vMel").textContent = state.mel.toFixed(2);
+    document.getElementById("vRed").textContent = state.red.toFixed(2);
+    document.getElementById("vAlpha").textContent = `${state.alpha.toFixed(1)}°`;
+    document.getElementById("vBM").textContent = state.bm.toFixed(2);
+    document.getElementById("vBN").textContent = state.bn.toFixed(2);
+    document.getElementById("vIOR").textContent = state.ior.toFixed(2);
+    updateTelemetry();
+  }
+
+  [["pMel","mel"],["pRed","red"],["pAlpha","alpha"],["pBM","bm"],["pBN","bn"],["pIOR","ior"]].forEach(([id, k]) => {
+    document.getElementById(id).addEventListener("input", e => { state[k] = parseFloat(e.target.value); syncUI(); });
+  });
+  document.querySelectorAll("[data-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      Object.assign(state, PRESETS[btn.getAttribute("data-preset")]);
+      syncUI();
+    });
+  });
+  document.querySelectorAll("[data-geo]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-geo]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.geo = btn.getAttribute("data-geo");
+    });
+  });
+  document.querySelectorAll("[data-lobe]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = btn.getAttribute("data-lobe") + "On";
+      state[k] = state[k] ? 0 : 1;
+      btn.classList.toggle("on", !!state[k]);
+      updateTelemetry();
+    });
+  });
+
+  function render() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cw = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+    const ch = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+    gl.viewport(0, 0, cw, ch);
+    gl.clearColor(0.031, 0.035, 0.039, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+
+    if (!dragging) state.yaw += 0.0025;
+    const dist = 3.15;
+    const eye = [dist * Math.cos(state.pitch) * Math.sin(state.yaw), dist * Math.sin(state.pitch), dist * Math.cos(state.pitch) * Math.cos(state.yaw)];
+
+    gl.useProgram(prog);
+    gl.uniformMatrix4fv(locs.uProj, false, perspective(0.75, cw / ch, 0.1, 20.0));
+    gl.uniformMatrix4fv(locs.uView, false, lookAt(eye, [0, 0, 0], [0, 1, 0]));
+    gl.uniform3fv(locs.uCamPos, eye);
+    gl.uniform1f(locs.uMel, state.mel);
+    gl.uniform1f(locs.uRed, state.red);
+    gl.uniform1f(locs.uAlpha, state.alpha);
+    gl.uniform1f(locs.uBM, state.bm);
+    gl.uniform1f(locs.uBN, state.bn);
+    gl.uniform1f(locs.uIOR, state.ior);
+    gl.uniform3f(locs.uLobeMask, state.rOn, state.ttOn, state.trtOn);
+
+    const g = vaos[state.geo];
+    gl.bindVertexArray(g.vao);
+    gl.drawElements(gl.TRIANGLES, g.count, gl.UNSIGNED_SHORT, 0);
+    requestAnimationFrame(render);
+  }
+
+  applyLang();
+  syncUI();
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

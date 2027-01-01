@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "sku_id": "kova_lens_0kb_cinema_halation_dctl",
+  "product_name": "Kova Lens — 0 KB Analytic Cinema Halation, cos4 Vignette & Lateral CA",
+  "product_name_zh": "Kova Lens — 0 KB 解析电影红橙光晕、cos⁴ 渐晕与径向色差（含达芬奇 DCTL）",
+  "category": "Cinema Post-Processing / DaVinci Resolve DCTL & Real-Time Shaders",
+  "lut_footprint_bytes": 0,
+  "engines": [
+    "DaVinci Resolve Studio (Native .dctl — CUDA / Metal / OpenCL)",
+    "Unreal Engine 5 Post-Process (HLSL)",
+    "Unity Built-in / URP Fullscreen (ShaderLab)",
+    "Blender Cycles / Compositor (OSL)",
+    "Vulkan 1.3 Post-Process (GLSL 450 SPIR-V)",
+    "WebGL2 Interactive Workbench (Offline HTML)"
+  ],
+  "physics_guarantees": {
+    "resolution_invariance": "Normalized frame-height multi-Gaussian halation kernel (< 0.5% drift across 1080p, 4K DCI, 8K)",
+    "halation_optics": "3-tier concentric film-emulsion backscatter (sigma_R > sigma_G > sigma_B) with C-infinity soft knee",
+    "vignetting_law": "Exact physical cos^4(theta) illumination falloff for arbitrary focal length & sensor size + mechanical cat-eye",
+    "lateral_ca": "Optical-axis-locked radial magnification chromatic aberration with exact R/B anti-symmetry"
+  },
+  "deliverables": [
+    "davinci/Kova_Lens.dctl",
+    "ue5/Kova_Lens.hlsl",
+    "unity/Kova_Lens.shader",
+    "blender/Kova_Lens.osl",
+    "vulkan/Kova_Lens.frag",
+    "index.html",
+    "verify.mjs",
+    "storefront_manifest.json"
+  ],
+  "platforms": {
+    "fab": {
+      "listing_title": "Kova Lens — 0 KB LUT Resolution-Invariant Cinema Halation, cos4 Vignette & DCTL Pack",
+      "personal_price_usd": 59,
+      "professional_price_usd": 179,
+      "license": "Standard / Professional Fab License",
+      "revenue_share_pct": 88,
+      "tags": ["halation", "cinema", "lens", "vignette", "dctl", "davinci", "post-process", "zero-lut"]
+    },
+    "superhive": {
+      "listing_title": "Kova Lens: Analytic Cinema Halation, cos4 Vignette & Lateral CA (OSL + DCTL + 4 Engines)",
+      "indie_price_usd": 59,
+      "studio_price_usd": 179,
+      "license": "Commercial Royalty-Free (Blender OSL + DaVinci DCTL + Real-Time Source)",
+      "tags": ["blender", "osl", "davinci", "dctl", "halation", "film", "lens"]
+    },
+    "booth": {
+      "listing_title": "Kova Lens 0KB 解析シネマハレーション・cos4ビネット・色収差 (DaVinci DCTL / UE5 / Unity / Blender)",
+      "personal_price_jpy": 8800,
+      "studio_price_jpy": 26800,
+      "tags": ["DCTL", "DaVinci", "Halation", "Shader", "Unity", "Blender"]
+    },
+    "gumroad": {
+      "listing_title": "Kova Lens — 0 KB Analytic Cinema Halation, cos4 Vignette & Lateral CA (+ Native DaVinci DCTL)",
+      "indie_price_usd": 59,
+      "studio_price_usd": 179,
+      "creem_direct_checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+    },
+    "afdian": {
+      "listing_title": "Kova Lens 0 KB 解析电影光晕 + 物理渐晕全引擎套件（含达芬奇原生 .dctl 源码）",
+      "indie_price_cny": 399,
+      "studio_price_cny": 1299,
+      "storefront_url": "https://ifdian.net/a/physmatlab"
+    }
+  }
+}

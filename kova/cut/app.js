@@ -20,7 +20,11 @@ const IOS_CAD_ACCEPT = ".dxf,.svg,.step,.stp,image/svg+xml,application/dxf,appli
 const IOS_DXF_ACCEPT = ".dxf,application/dxf,text/plain,application/octet-stream,*/*";
 const IOS_BEND_ACCEPT = ".step,.stp,.svg,image/svg+xml,application/step,text/plain,application/octet-stream,*/*";
 
-const BRAND_MARK_SVG = `<svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#181d25" stroke="rgba(255,255,255,0.14)" stroke-width="2"/><polygon points="10,10 35,10 10,35" fill="#f3f5f8"/><polygon points="41,10 54,10 54,23 45,32 45,19 32,19" fill="#f3f5f8"/><polygon points="10,41 19,32 19,45 32,45 23,54 10,54" fill="#f3f5f8"/><polygon points="29,54 54,29 54,54" fill="#f3f5f8"/><polygon points="22,22 42,22 42,30 30,42 22,42" fill="#94a0b2"/><polygon points="42,34 42,42 34,42" fill="#e8732a"/></svg>`;
+const BRAND_MARK_SVG = `<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#161a21" stroke="rgba(255,255,255,0.14)" stroke-width="2"/><polygon points="10,10 35,10 10,35" fill="#f3f5f8"/><polygon points="41,10 54,10 54,23 45,32 45,19 32,19" fill="#f3f5f8"/><polygon points="10,41 19,32 19,45 32,45 23,54 10,54" fill="#f3f5f8"/><polygon points="29,54 54,29 54,54" fill="#f3f5f8"/><polygon points="22,22 42,22 42,30 30,42 22,42" fill="#8f9aa9"/><polygon points="42,34 42,42 34,42" fill="#d9531e"/></svg>`;
+
+const MENU_ICON_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>`;
+
+const DROP_ICON_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>`;
 
 const ICONS = {
   "cutlist-2d": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 11h11M14 4v16M14 14h7"/></svg>`,
@@ -32,8 +36,8 @@ const ICONS = {
   "shop-quote": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>`,
 };
 
-const PALETTE = ["#f4ece4", "#e7efe9", "#efe9df", "#eceef2", "#f6e7dc", "#e8eeec"];
-const STROKE_PALETTE = ["#9e4b1c", "#236b48", "#805a28", "#434c59", "#c95012", "#2f645d"];
+const PALETTE = ["#f7f7f5", "#eff0f2", "#f3f2ee", "#ebeef2", "#f5f4f0", "#eceee9"];
+const STROKE_PALETTE = ["#1f252e", "#36404d", "#2b323d", "#454f5d", "#1c222b", "#3d4754"];
 
 const SHORT_MAT_LABELS = {
   mild_steel: "Mild Steel A36",
@@ -76,10 +80,13 @@ function downloadText(content, filename, mime = "text/plain;charset=utf-8") {
   const a = document.createElement("a");
   a.href = url;
   a.download = filename;
+  a.style.display = "none";
   document.body.appendChild(a);
   a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  setTimeout(() => {
+    a.remove();
+    URL.revokeObjectURL(url);
+  }, 15000);
 }
 
 function saveBomSnapshot(source, lines, meta) {
@@ -113,29 +120,29 @@ function verifyKovaLicenseKey(rawKey) {
 
 function renderToolBannerArt(toolId) {
   if (toolId === "cutlist-2d") {
-    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="3" y="4" width="78" height="44" rx="4" fill="#fff" stroke="#aeb3bc" stroke-width="1.4"/><rect x="7" y="8" width="42" height="19" fill="#f4ece4" stroke="#9e4b1c" stroke-width="1.2"/><rect x="52" y="8" width="25" height="27" fill="#e7efe9" stroke="#0d6b3f" stroke-width="1.2"/><rect x="7" y="30" width="28" height="14" fill="#f6ebd9" stroke="#8c4f06" stroke-width="1.2"/><rect x="38" y="30" width="11" height="14" fill="#eef1f5" stroke="#525b68" stroke-width="1" stroke-dasharray="2 2"/><path d="M49 4v44" stroke="#c95012" stroke-width="1" stroke-dasharray="3 2"/></svg>`;
+    return `<svg class="tool-art-svg" width="68" height="42" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="3" y="4" width="78" height="44" rx="2" fill="#fff" stroke="#aeb3bc" stroke-width="1.3"/><rect x="7" y="8" width="42" height="19" fill="#f4f4f2" stroke="#2c333d" stroke-width="1.2"/><rect x="52" y="8" width="25" height="27" fill="#eceef1" stroke="#2c333d" stroke-width="1.2"/><rect x="7" y="30" width="28" height="14" fill="#f4f4f2" stroke="#525b68" stroke-width="1.2"/><rect x="38" y="30" width="11" height="14" fill="#fafafa" stroke="#7a8391" stroke-width="1" stroke-dasharray="2 2"/><path d="M49 4v44" stroke="#d9531e" stroke-width="1.2" stroke-dasharray="3 2"/></svg>`;
   }
   if (toolId === "laser-dxf-nest") {
-    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="3" y="4" width="78" height="44" rx="4" fill="#fff" stroke="#aeb3bc" stroke-width="1.4"/><path d="M10 12h24v28H10z" fill="#f5f3ef" stroke="#1f2733" stroke-width="1.3"/><circle cx="22" cy="26" r="6" fill="#fff" stroke="#1f2733" stroke-width="1.2"/><path d="M40 12h34L54 40H40z" fill="#eaf6f0" stroke="#0d6b3f" stroke-width="1.3"/><circle cx="48" cy="20" r="2.2" fill="#fff" stroke="#0d6b3f" stroke-width="1.1"/><circle cx="67" cy="14" r="3" fill="#e8732a"/></svg>`;
+    return `<svg class="tool-art-svg" width="68" height="42" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="3" y="4" width="78" height="44" rx="2" fill="#fff" stroke="#aeb3bc" stroke-width="1.3"/><path d="M10 12h24v28H10z" fill="#f4f4f2" stroke="#1f2733" stroke-width="1.3"/><circle cx="22" cy="26" r="6" fill="#fff" stroke="#1f2733" stroke-width="1.2"/><path d="M40 12h34L54 40H40z" fill="#eceef1" stroke="#1f2733" stroke-width="1.3"/><circle cx="48" cy="20" r="2.2" fill="#fff" stroke="#1f2733" stroke-width="1.1"/><circle cx="67" cy="14" r="3" fill="#d9531e"/></svg>`;
   }
   if (toolId === "linear-1d") {
-    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="3" y="9" width="78" height="12" rx="2" fill="#fafaf8" stroke="#aeb3bc" stroke-width="1.2"/><rect x="6" y="10" width="28" height="10" fill="#f4ece4" stroke="#9e4b1c" stroke-width="1"/><rect x="36" y="10" width="23" height="10" fill="#e7efe9" stroke="#0d6b3f" stroke-width="1"/><rect x="61" y="10" width="16" height="10" fill="#fbf2e1" stroke="#8c4f06" stroke-width="1" stroke-dasharray="2 2"/><rect x="3" y="29" width="78" height="12" rx="2" fill="#fafaf8" stroke="#aeb3bc" stroke-width="1.2"/><rect x="6" y="30" width="38" height="10" fill="#f4ece4" stroke="#9e4b1c" stroke-width="1"/><rect x="46" y="30" width="22" height="10" fill="#eceef2" stroke="#475569" stroke-width="1"/></svg>`;
+    return `<svg class="tool-art-svg" width="68" height="42" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="3" y="9" width="78" height="12" rx="1" fill="#fafafa" stroke="#aeb3bc" stroke-width="1.2"/><rect x="6" y="10" width="28" height="10" fill="#f2f3f5" stroke="#2c333d" stroke-width="1"/><rect x="36" y="10" width="23" height="10" fill="#e8eaee" stroke="#2c333d" stroke-width="1"/><rect x="61" y="10" width="16" height="10" fill="#fafafa" stroke="#7a8391" stroke-width="1" stroke-dasharray="2 2"/><rect x="3" y="29" width="78" height="12" rx="1" fill="#fafafa" stroke="#aeb3bc" stroke-width="1.2"/><rect x="6" y="30" width="38" height="10" fill="#f2f3f5" stroke="#2c333d" stroke-width="1"/><rect x="46" y="30" width="22" height="10" fill="#e8eaee" stroke="#475569" stroke-width="1"/></svg>`;
   }
   if (toolId === "kerf-yield") {
-    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="8" y="10" width="28" height="32" rx="2" fill="#f4ece4" stroke="#9e4b1c" stroke-width="1.3"/><rect x="36" y="10" width="8" height="32" fill="#fbf2e1" stroke="#8c4f06" stroke-width="1.2" stroke-dasharray="2 2"/><rect x="44" y="10" width="30" height="32" rx="2" fill="#e7efe9" stroke="#0d6b3f" stroke-width="1.3"/><path d="M36 6h8M40 3v6" stroke="#c95012" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+    return `<svg class="tool-art-svg" width="68" height="42" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="8" y="10" width="28" height="32" rx="1" fill="#f4f4f2" stroke="#2c333d" stroke-width="1.3"/><rect x="36" y="10" width="8" height="32" fill="#fafafa" stroke="#7a8391" stroke-width="1.2" stroke-dasharray="2 2"/><rect x="44" y="10" width="30" height="32" rx="1" fill="#eceef1" stroke="#2c333d" stroke-width="1.3"/><path d="M36 6h8M40 3v6" stroke="#d9531e" stroke-width="1.4" stroke-linecap="round"/></svg>`;
   }
   if (toolId === "dxf-inspect") {
-    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="10" y="7" width="64" height="38" rx="4" fill="#fff" stroke="#bcc2cc" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="34" cy="26" r="11" fill="#f5f3ef" stroke="#1f2733" stroke-width="1.5"/><circle cx="34" cy="26" r="4" fill="#fff" stroke="#1f2733" stroke-width="1.2"/><circle cx="58" cy="18" r="2.5" fill="#e8732a"/><circle cx="58" cy="34" r="2.5" fill="#e8732a"/><path d="M23 26h22M34 15v22" stroke="#1f2733" stroke-width="0.9" stroke-dasharray="2 2"/></svg>`;
+    return `<svg class="tool-art-svg" width="68" height="42" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="10" y="7" width="64" height="38" rx="2" fill="#fff" stroke="#bcc2cc" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="34" cy="26" r="11" fill="#f4f4f2" stroke="#1f2733" stroke-width="1.5"/><circle cx="34" cy="26" r="4" fill="#fff" stroke="#1f2733" stroke-width="1.2"/><circle cx="58" cy="18" r="2.5" fill="#d9531e"/><circle cx="58" cy="34" r="2.5" fill="#d9531e"/><path d="M23 26h22M34 15v22" stroke="#1f2733" stroke-width="0.9" stroke-dasharray="2 2"/></svg>`;
   }
   if (toolId === "bend-dfm") {
-    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><path d="M16 8v26a8 8 0 0 0 8 8h44v-7H26a3 3 0 0 1-3-3V8h-7z" fill="#f4ece4" stroke="#1f2733" stroke-width="1.4"/><path d="M19.5 8v24a6.5 6.5 0 0 0 6.5 6.5h42" stroke="#e8732a" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="52" cy="38.5" r="2.2" fill="#fff" stroke="#0d6b3f" stroke-width="1.2"/></svg>`;
+    return `<svg class="tool-art-svg" width="68" height="42" viewBox="0 0 84 52" fill="none" aria-hidden="true"><path d="M16 8v26a8 8 0 0 0 8 8h44v-7H26a3 3 0 0 1-3-3V8h-7z" fill="#f2f3f5" stroke="#1f2733" stroke-width="1.4"/><path d="M19.5 8v24a6.5 6.5 0 0 0 6.5 6.5h42" stroke="#d9531e" stroke-width="1.3" stroke-dasharray="3 2"/><circle cx="52" cy="38.5" r="2.2" fill="#fff" stroke="#1f2733" stroke-width="1.2"/></svg>`;
   }
-  return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="14" y="6" width="56" height="40" rx="4" fill="#fff" stroke="#aeb3bc" stroke-width="1.4"/><path d="M22 15h40M22 23h26M54 23h8M22 30h22M54 30h8" stroke="#525b68" stroke-width="1.4" stroke-linecap="round"/><path d="M22 38h40" stroke="#c95012" stroke-width="2" stroke-linecap="round"/></svg>`;
+  return `<svg class="tool-art-svg" width="68" height="42" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="14" y="6" width="56" height="40" rx="2" fill="#fff" stroke="#aeb3bc" stroke-width="1.3"/><path d="M22 15h40M22 23h26M54 23h8M22 30h22M54 30h8" stroke="#525b68" stroke-width="1.4" stroke-linecap="round"/><path d="M22 38h40" stroke="#d9531e" stroke-width="2" stroke-linecap="round"/></svg>`;
 }
 
 const TOOLS = [
   {
-    id: "cutlist-2d", code: "01", meta: "2D · CSV", nav: "2D Cutlist", name: "2D Panel Cutlist",
+    id: "cutlist-2d", code: "01", spec: "GUILLOTINE · KERF · CSV", meta: "2D · CSV", nav: "Cutlist", name: "2D Panel Cutlist",
     short: "Pack plywood & MDF sheets with kerf, grain & rip sequence.",
     steps: [
       ["1. Set Stock Sheet & Blade Kerf", "Define sheet dimensions, edge trim, saw blade kerf mm, and optional edge-banding deduction mode (finished vs net cut sizes)."],
@@ -144,7 +151,7 @@ const TOOLS = [
     ],
   },
   {
-    id: "laser-dxf-nest", code: "02", meta: "DXF · QUOTE", nav: "DXF Laser", name: "DXF Laser Nest & Quote",
+    id: "laser-dxf-nest", code: "02", spec: "ASCII DXF · COMMON-LINE · QUOTE", meta: "DXF · QUOTE", nav: "Laser DXF", name: "DXF Laser Nest & Quote",
     short: "Parse local DXFs, nest sheets, count pierces & export .dxf.",
     steps: [
       ["1. Drop ASCII DXF Parts Locally", "Select one or more .dxf files from disk or load our flange, gusset, lid, and motor-mount samples with zero bytes leaving your machine."],
@@ -153,7 +160,7 @@ const TOOLS = [
     ],
   },
   {
-    id: "bend-dfm", code: "03", meta: "STEP · SVG · DFM", nav: "Bend DFM", name: "Sheet-Metal Bend & DFM",
+    id: "bend-dfm", code: "03", spec: "STEP AP214 · K-FACTOR · ISO 2768-mK", meta: "STEP · SVG · DFM", nav: "Bend DFM", name: "Sheet-Metal Bend & DFM",
     short: "Parse .STEP/.SVG contours, K-factor flat blanks & DFM.",
     steps: [
       ["1. Drop ISO .STEP (AP203/AP214) or .SVG", "Parse CARTESIAN_POINT 3D bounding envelopes, inferred sheet thickness, and contour holes strictly inside local browser RAM."],
@@ -162,7 +169,7 @@ const TOOLS = [
     ],
   },
   {
-    id: "linear-1d", code: "04", meta: "1D · BAR", nav: "1D Bar", name: "1D Bar & Pipe Cut",
+    id: "linear-1d", code: "04", spec: "FFD / BFD · ±0.000 MM DRIFT", meta: "1D · BAR", nav: "1D Bar", name: "1D Bar & Pipe Cut",
     short: "Optimize steel tubes, extrusions & lumber with end trims.",
     steps: [
       ["1. Define Stock Bar Length & End Trim", "Enter raw bar length (e.g., 6000 mm RHS tube or 2440 mm hardwood), saw kerf, both-end squaring trim, and unit bar price."],
@@ -171,7 +178,7 @@ const TOOLS = [
     ],
   },
   {
-    id: "kerf-yield", code: "05", meta: "KERF · COST", nav: "Kerf Cost", name: "Kerf & Yield Cost",
+    id: "kerf-yield", code: "05", spec: "3-BLADE SWEEP · SCRAP KG", meta: "KERF · COST", nav: "Kerf Cost", name: "Kerf & Yield Cost",
     short: "Compare saw kerfs, dust loss, scrap weight & part cost.",
     steps: [
       ["1. Pick a Base Cutlist & Material Density", "Select stock dimensions, thickness mm, panel density kg/m³, and sheet price to ground every metric in real physics."],
@@ -180,7 +187,7 @@ const TOOLS = [
     ],
   },
   {
-    id: "dxf-inspect", code: "06", meta: "ENTITY · QA", nav: "DXF QA", name: "DXF Entity Inspector",
+    id: "dxf-inspect", code: "06", spec: "CONTOURS · PIERCES · JSON", meta: "ENTITY · QA", nav: "DXF QA", name: "DXF Entity Inspector",
     short: "Check contours, pierces, bounding boxes & cut meters.",
     steps: [
       ["1. Load Any ASCII DXF Drawing", "Drag a vendor .dxf file into browser RAM or choose a sample geometry to audit it before quoting or sending to production."],
@@ -189,7 +196,7 @@ const TOOLS = [
     ],
   },
   {
-    id: "shop-quote", code: "07", meta: "BOM · JSON", nav: "Shop BOM", name: "Shop BOM & Quote Sheet",
+    id: "shop-quote", code: "07", spec: "BOM ROLLUP · LABOR · JSON / CSV", meta: "BOM · JSON", nav: "Shop BOM", name: "Shop BOM & Quote Sheet",
     short: "Roll material runs, labor & markup into quote JSON/CSV.",
     steps: [
       ["1. Pull Active Material Runs", "Import the latest snapshot saved by 2D Cutlist, DXF Laser Nest, Bend DFM, or 1D Bar Cut, or load a combined demo job instantly."],
@@ -322,6 +329,7 @@ function ensureInitialQuoteLines() {
 
 function renderTopbar(active) {
   const locTools = TOOLS.map(localizeTool);
+  const topNavItems = [locTools[0], locTools[1], locTools[2]];
   return `
     <header class="topbar">
       <div class="topbar-inner">
@@ -330,16 +338,12 @@ function renderTopbar(active) {
           <span>Kova<span class="brand-sub">Cut</span></span>
         </a>
         <nav class="nav-links" aria-label="Primary CAD & Cutlist Tools">
-          ${locTools.slice(0, 4).map((tl) => `<a class="nav-link" href="${routeHref(tl.id)}" ${active === tl.id ? 'aria-current="page"' : ""}>${tl.nav}</a>`).join("")}
+          ${topNavItems.map((tl) => `<a class="nav-link" href="${routeHref(tl.id)}" ${active === tl.id ? 'aria-current="page"' : ""}>${tl.nav}</a>`).join("")}
           <a class="nav-link" href="${routeHref("pricing")}" ${active === "pricing" ? 'aria-current="page"' : ""}>${t("nav_pricing")}</a>
-          <a class="nav-link" href="${routeHref("security")}" ${active === "security" ? 'aria-current="page"' : ""}>${t("nav_security")}</a>
         </nav>
         <div class="nav-right">
           ${renderLangSwitchHtml()}
-          <a class="nav-suite-link" href="${suiteHref("index.html")}">${t("nav_suite")}</a>
-          <a class="btn-signin" href="${routeHref("pricing")}#license-activate">${t("nav_signin")}</a>
-          <a class="btn-nav-pro" href="${routeHref("pricing")}">${t("nav_pro")}</a>
-          <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false">${t("nav_tools_btn")}</button>
+          <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-label="${t("nav_tools_btn")}">${MENU_ICON_SVG}</button>
         </div>
       </div>
       <div class="mobile-drawer" id="mobile-drawer">
@@ -358,6 +362,8 @@ function renderFooter() {
       <div class="footer-inner">
         <div><strong>Kova Cut</strong> · ${t("footer_tagline")}</div>
         <div class="footer-links" aria-label="Kova Suite Navigation">
+          <a href="${routeHref("security")}">${t("nav_security")}</a>
+          <span class="family-sep">·</span>
           <a href="${suiteHref("index.html")}">${t("nav_suite")}</a>
           <span class="family-sep">·</span>
           <a href="${suiteHref("pdf/index.html")}">Kova PDF</a>
@@ -371,7 +377,7 @@ function renderFooter() {
   `;
 }
 
-/* Unobstructed Darkroom Fiber-Laser Homepage (7614/7615: Pure Metal Photo, Zero Clutter Above Fold) */
+/* Full-Bleed Darkroom Documentary Hero (Zero Clutter, Spark Composition, Swiss Hairline Directory Below Fold) */
 function renderHome() {
   const cutRes = window.CutSheetCore.packCutList(cutState.sheet, cutState.parts);
   const linRes = window.LinearCutCore.packLinear(linState.stock, linState.cuts);
@@ -380,26 +386,53 @@ function renderHome() {
   return `
     ${renderTopbar("home")}
     <section class="hero-workshop-dark">
-      <img class="hero-bg-photo" src="./assets/hero_laser_pure.jpg" alt="CNC fiber laser cutting 304 stainless steel bracket with precision sparks on dark steel slats" loading="eager" decoding="sync"/>
+      <img class="hero-bg-photo" src="./assets/hero_laser_pure.jpg" alt="CNC fiber laser cutting 304 stainless steel bracket with glowing spark stream on dark slats" loading="eager" decoding="sync"/>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-inner">
-        <div class="hero-copy">
+        <div class="hero-head-block">
           <h1>${t("hero_h1")}</h1>
           <p class="lead">${t("hero_lead")}</p>
+        </div>
 
-          <div class="hero-dropzone" id="hero-dropzone">
-            <div class="hero-cta-row">
-              <input type="file" id="hero-file-input" accept="${IOS_CAD_ACCEPT}" multiple style="display:none"/>
-              <button class="btn-hero-primary" id="btn-hero-file-pick" type="button"><span class="link-desk">${t("hero_cta")}</span><span class="link-mob">${t("hero_cta_mob")}</span></button>
+        <div class="hero-action-block">
+          <div class="hero-glass-drop" id="hero-dropzone">
+            <input type="file" id="hero-file-input" accept="${IOS_CAD_ACCEPT}" multiple style="display:none"/>
+            <div class="hero-drop-meta">
+              <span class="hero-drop-ico" aria-hidden="true">${DROP_ICON_SVG}</span>
+              <div class="hero-drop-text">
+                <strong class="drop-copy-desk">${t("hero_drop_title_desk")}</strong>
+                <strong class="drop-copy-mob">${t("hero_drop_title_mob")}</strong>
+                <span class="drop-copy-desk">${t("hero_drop_sub_desk")}</span>
+                <span class="drop-copy-mob">${t("hero_drop_sub_mob")}</span>
+              </div>
             </div>
-            <p class="hero-drop-caption">${t("hero_drop_hint")}</p>
-            <nav class="hero-inline-links" aria-label="Direct CAD & Cutlist Workbenches">
-              <a href="${routeHref("cutlist-2d")}"><span class="link-desk">${t("hero_link_2d_desk")}</span><span class="link-mob">${t("hero_link_2d_mob")}</span> →</a>
-              <span class="hero-link-sep" aria-hidden="true">·</span>
-              <a href="${routeHref("linear-1d")}">${t("hero_link_1d")} →</a>
-              <span class="hero-link-sep" aria-hidden="true">·</span>
-              <a href="${routeHref("bend-dfm")}"><span class="link-desk">${t("hero_link_bend_desk")}</span><span class="link-mob">${t("hero_link_bend_mob")}</span> →</a>
-            </nav>
+            <button class="btn-hero-primary" id="btn-hero-file-pick" type="button"><span class="link-desk">${t("hero_cta")}</span><span class="link-mob">${t("hero_cta_mob")}</span></button>
+          </div>
+
+          <nav class="hero-inline-links" aria-label="Direct CAD & Cutlist Workbenches">
+            <a href="${routeHref("cutlist-2d")}"><span class="link-desk">${t("hero_link_2d_desk")}</span><span class="link-mob">${t("hero_link_2d_mob")}</span><span class="link-arrow" aria-hidden="true">→</span></a>
+            <span class="hero-link-sep" aria-hidden="true">·</span>
+            <a href="${routeHref("linear-1d")}"><span>${t("hero_link_1d")}</span><span class="link-arrow" aria-hidden="true">→</span></a>
+            <span class="hero-link-sep" aria-hidden="true">·</span>
+            <a href="${routeHref("bend-dfm")}"><span class="link-desk">${t("hero_link_bend_desk")}</span><span class="link-mob">${t("hero_link_bend_mob")}</span><span class="link-arrow" aria-hidden="true">→</span></a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="hero-standards-bar" aria-label="Shop engineering standards">
+        <div class="hero-standards-inner">
+          <div class="hs-group">
+            <span>ISO 2768-mK</span>
+            <span class="hs-dot" aria-hidden="true">·</span>
+            <span>ASTM A240</span>
+            <span class="hs-dot" aria-hidden="true">·</span>
+            <span>DXF R2018</span>
+          </div>
+          <span class="hs-dot hs-dot-mid" aria-hidden="true">·</span>
+          <div class="hs-group">
+            <span>STEP AP214</span>
+            <span class="hs-dot" aria-hidden="true">·</span>
+            <span>0 B CLOUD UPLOAD</span>
           </div>
         </div>
       </div>
@@ -410,30 +443,17 @@ function renderHome() {
         <h2>${t("sec_engines_h2")}</h2>
         <p>${t("sec_engines_p")}</p>
       </div>
-      <div class="engine-index-grid">
-        ${locTools.map((tl, idx) => `
-          <a class="engine-cell ${idx < 3 ? "engine-cell-lead" : "engine-cell-sub"}" href="${routeHref(tl.id)}">
-            <div class="engine-cell-top">
-              <span class="engine-icon" aria-hidden="true">${ICONS[tl.id]}</span>
-              <span class="engine-code">${tl.code}</span>
-            </div>
-            <div class="engine-cell-body">
-              <h3>${tl.name}</h3>
-              <p>${tl.short}</p>
-            </div>
+      <div class="engine-ledger">
+        ${locTools.map((tl) => `
+          <a class="engine-row" href="${routeHref(tl.id)}">
+            <span class="engine-row-name">${tl.name}</span>
+            <span class="engine-row-desc">${tl.short}</span>
+            <span class="engine-row-spec"><span>${tl.spec || tl.meta}</span><span class="link-arrow" aria-hidden="true">→</span></span>
           </a>
         `).join("")}
       </div>
 
-      <section class="shop-standards-band" aria-label="Shop engineering standards and tolerance benchmarks">
-        <div class="std-item">
-          <span class="std-item-val">${t("spec_1_k")}</span>
-          <span class="std-item-lbl">${t("spec_1_v")}</span>
-        </div>
-        <div class="std-item">
-          <span class="std-item-val">${t("spec_2_k")}</span>
-          <span class="std-item-lbl">${t("spec_2_v")}</span>
-        </div>
+      <section class="shop-standards-band" aria-label="Verified live browser benchmark readings">
         <div class="std-item">
           <span class="std-item-val">±${linRes.conservationErrorMm.toFixed(3)} mm</span>
           <span class="std-item-lbl">${t("spec_3_v")}</span>
@@ -441,6 +461,14 @@ function renderHome() {
         <div class="std-item">
           <span class="std-item-val">${cutRes.overallUtilizationPct}% yield</span>
           <span class="std-item-lbl">${t("spec_4_v")}</span>
+        </div>
+        <div class="std-item">
+          <span class="std-item-val">${t("spec_1_k")}</span>
+          <span class="std-item-lbl">${t("spec_1_v")}</span>
+        </div>
+        <div class="std-item">
+          <span class="std-item-val">${t("spec_2_k")}</span>
+          <span class="std-item-lbl">${t("spec_2_v")}</span>
         </div>
       </section>
 
@@ -535,34 +563,42 @@ function renderToolChrome(tool, topActionsHtml, innerHtml) {
 function buildFullCutlistSvg(sh, showSeq) {
   const vbW = sh.width;
   const vbH = sh.height;
-  const fs = Math.max(22, Math.round(Math.min(sh.width, sh.height) * 0.024));
-  const rems = (sh.remnants || []).map((r) => `
+  const baseFs = Math.max(46, Math.round(Math.min(sh.width, sh.height) * 0.044));
+  const rems = (sh.remnants || []).map((r) => {
+    const rFs = Math.max(26, Math.min(Math.round(baseFs * 0.8), Math.floor(r.w * 0.075), Math.floor(r.h * 0.24)));
+    return `
     <g>
-      <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#fbf2e1" stroke="#8c4f06" stroke-width="3" stroke-dasharray="18 12"/>
-      <text x="${r.x + r.w / 2}" y="${r.y + r.h / 2}" text-anchor="middle" dominant-baseline="middle" fill="#8c4f06" font-family="Geist Mono,monospace" font-size="${Math.round(fs * 0.8)}">${esc(r.tag)} (${r.w}×${r.h})</text>
+      <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#f9f9f7" stroke="#8a929e" stroke-width="3" stroke-dasharray="18 12"/>
+      ${r.w > 220 && r.h > 85 ? `<text x="${r.x + r.w / 2}" y="${r.y + r.h / 2}" text-anchor="middle" dominant-baseline="middle" fill="#525b68" font-family="Geist Mono,monospace" font-weight="600" font-size="${rFs}">DROP ${esc(r.tag)} · ${r.w}×${r.h}</text>` : ""}
     </g>
-  `).join("");
+  `;
+  }).join("");
   const parts = sh.placed.map((p) => {
     const c = PALETTE[p.groupIndex % PALETTE.length];
     const s = STROKE_PALETTE[p.groupIndex % STROKE_PALETTE.length];
-    const showText = p.w > 160 && p.h > 75;
+    const showText = p.w > 110 && p.h > 60;
+    const pFs = Math.max(26, Math.min(baseFs, Math.floor(p.w * 0.22), Math.floor(p.h * 0.34)));
+    const dimFs = Math.max(22, Math.min(Math.round(pFs * 0.82), Math.floor(p.w * 0.145)));
     const rot = p.rotated ? " ↻" : "";
     return `
       <g>
-        <rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${c}" stroke="${s}" stroke-width="3"/>
-        ${showText ? `<text x="${p.x + p.w / 2}" y="${p.y + p.h / 2 - fs * 0.35}" text-anchor="middle" fill="#111317" font-family="Geist Mono,monospace" font-weight="700" font-size="${fs}">${esc(p.partId)}${rot}</text>
-        <text x="${p.x + p.w / 2}" y="${p.y + p.h / 2 + fs * 0.85}" text-anchor="middle" fill="#323a46" font-family="Geist Mono,monospace" font-size="${Math.round(fs * 0.78)}">${p.w}×${p.h}</text>` : ""}
+        <rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${c}" stroke="${s}" stroke-width="3.5"/>
+        ${showText ? `<text x="${p.x + p.w / 2}" y="${p.y + p.h / 2 - pFs * 0.24}" text-anchor="middle" fill="#111317" font-family="Geist Mono,monospace" font-weight="700" font-size="${pFs}">${esc(p.partId)}${rot}</text>
+        <text x="${p.x + p.w / 2}" y="${p.y + p.h / 2 + dimFs * 0.96}" text-anchor="middle" fill="#363e4a" font-family="Geist Mono,monospace" font-weight="600" font-size="${dimFs}">${p.w}×${p.h}</text>` : ""}
       </g>
     `;
   }).join("");
-  const seqLines = showSeq ? (sh.cutSequence || []).map((st) => `
+  const seqLines = showSeq ? (sh.cutSequence || []).map((st) => {
+    const rBadge = Math.max(24, Math.round(baseFs * 0.56));
+    return `
     <g>
-      <line x1="${st.x1}" y1="${st.y1}" x2="${st.x2}" y2="${st.y2}" stroke="#d9531e" stroke-width="4" stroke-dasharray="16 10" opacity="0.86"/>
-      <circle cx="${(st.x1 + st.x2) / 2}" cy="${(st.y1 + st.y2) / 2}" r="${Math.round(fs * 0.78)}" fill="#d9531e"/>
-      <text x="${(st.x1 + st.x2) / 2}" y="${(st.y1 + st.y2) / 2}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Geist Mono,monospace" font-weight="700" font-size="${Math.round(fs * 0.72)}">${st.step}</text>
+      <line x1="${st.x1}" y1="${st.y1}" x2="${st.x2}" y2="${st.y2}" stroke="#d9531e" stroke-width="4.5" stroke-dasharray="18 12" opacity="0.9"/>
+      <circle cx="${(st.x1 + st.x2) / 2}" cy="${(st.y1 + st.y2) / 2}" r="${rBadge}" fill="#d9531e"/>
+      <text x="${(st.x1 + st.x2) / 2}" y="${(st.y1 + st.y2) / 2}" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-family="Geist Mono,monospace" font-weight="700" font-size="${Math.round(rBadge * 1.1)}">${st.step}</text>
     </g>
-  `).join("") : "";
-  return `<svg viewBox="0 0 ${vbW} ${vbH}" preserveAspectRatio="xMidYMid meet" aria-label="Sheet ${sh.index} cut layout"><rect x="0" y="0" width="${vbW}" height="${vbH}" fill="#ffffff" stroke="#5b6270" stroke-width="6"/><rect x="${sh.trim}" y="${sh.trim}" width="${vbW - sh.trim * 2}" height="${vbH - sh.trim * 2}" fill="none" stroke="#7a8391" stroke-width="2" stroke-dasharray="14 10" opacity="0.65"/>${rems}${parts}${seqLines}</svg>`;
+  `;
+  }).join("") : "";
+  return `<svg viewBox="0 0 ${vbW} ${vbH}" preserveAspectRatio="xMidYMid meet" aria-label="Sheet ${sh.index} cut layout"><rect x="0" y="0" width="${vbW}" height="${vbH}" fill="#ffffff" stroke="#363e4a" stroke-width="6"/><rect x="${sh.trim}" y="${sh.trim}" width="${vbW - sh.trim * 2}" height="${vbH - sh.trim * 2}" fill="none" stroke="#8a929e" stroke-width="2" stroke-dasharray="14 10" opacity="0.65"/>${rems}${parts}${seqLines}</svg>`;
 }
 
 function renderCutlist2D(tool) {
@@ -656,10 +692,12 @@ function renderCutlist2D(tool) {
               <span>Kerf ${sh.kerf} mm · Trim ${sh.trim} mm · ${sh.utilizationPct}%</span>
             </div>
             ${buildFullCutlistSvg(sh, cutState.showCutSeq)}
-            <div class="sheet-pills">
-              ${(sh.cutSequence || []).map((st) => `<span class="cut-chip">#${st.step} ${esc(st.label)}</span>`).join("")}
-              ${(sh.remnants || []).map((r) => `<span class="remnant-chip">DROP ${esc(r.tag)}: ${r.w}×${r.h} mm (${r.areaM2} m²)</span>`).join("")}
-            </div>
+            ${(sh.cutSequence?.length || sh.remnants?.length) ? `
+              <div class="sheet-svg-foot">
+                ${sh.cutSequence?.length ? `<span>${sh.cutSequence.map((st) => `#${st.step} ${esc(st.label)}`).join(" · ")}</span>` : ""}
+                ${sh.remnants?.length ? `<span>${sh.remnants.map((r) => `DROP ${esc(r.tag)} ${r.w}×${r.h} mm (${r.areaM2} m²)`).join(" · ")}</span>` : ""}
+              </div>
+            ` : ""}
           </div>
         ` : `<div class="notice-bar warn">${t("add_valid_part")}</div>`}
       </div>
@@ -682,9 +720,9 @@ function buildFullLaserSvg(sh) {
     }).join("");
     const circs = pl.circles.map((cr) => {
       const p = tx(cr.cx, cr.cy);
-      return `<circle cx="${p[0]}" cy="${p[1]}" r="${cr.r}" fill="#ffffff" stroke="#0d6b3f" stroke-width="2.2"/>`;
+      return `<circle cx="${p[0]}" cy="${p[1]}" r="${cr.r}" fill="#ffffff" stroke="#d9531e" stroke-width="2.2"/>`;
     }).join("");
-    return `<g><rect x="${pl.x}" y="${pl.y}" width="${pl.w}" height="${pl.h}" fill="${c}" opacity="0.48"/>${segs}${circs}</g>`;
+    return `<g><rect x="${pl.x}" y="${pl.y}" width="${pl.w}" height="${pl.h}" fill="${c}" opacity="0.65"/>${segs}${circs}</g>`;
   }).join("");
   return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" aria-label="Laser sheet ${sh.index} nested DXF"><rect x="0" y="0" width="${sh.widthMm}" height="${sh.heightMm}" fill="#ffffff" stroke="#5b6270" stroke-width="5"/>${content}</svg>`;
 }
@@ -799,11 +837,11 @@ function buildLinearSvg(res) {
       const pw = Math.max(3, sc(p.lenMm));
       const c = PALETTE[p.groupIndex % PALETTE.length];
       const s = STROKE_PALETTE[p.groupIndex % STROKE_PALETTE.length];
-      const showLbl = pw > 46;
-      return `<g><rect x="${px}" y="${y}" width="${pw}" height="32" fill="${c}" stroke="${s}" stroke-width="1.3"/>${showLbl ? `<text x="${px + pw / 2}" y="${y + 13}" text-anchor="middle" fill="#111317" font-family="Geist Mono,monospace" font-weight="700" font-size="10">${esc(p.id)}</text><text x="${px + pw / 2}" y="${y + 25}" text-anchor="middle" fill="#374151" font-family="Geist Mono,monospace" font-size="9.5">${p.lenMm}</text>` : ""}</g>`;
+      const showLbl = pw > 44;
+      return `<g><rect x="${px}" y="${y}" width="${pw}" height="32" fill="${c}" stroke="${s}" stroke-width="1.3"/>${showLbl ? `<text x="${px + pw / 2}" y="${y + 13}" text-anchor="middle" fill="#111317" font-family="Geist Mono,monospace" font-weight="700" font-size="11.5">${esc(p.id)}</text><text x="${px + pw / 2}" y="${y + 26}" text-anchor="middle" fill="#374151" font-family="Geist Mono,monospace" font-size="10.5">${p.lenMm}</text>` : ""}</g>`;
     }).join("");
-    const rem = bar.remnantMm > 0.5 ? `<rect x="${padL + sc(bar.remnantStartMm)}" y="${y}" width="${Math.max(2, sc(bar.remnantMm))}" height="32" fill="#fbf2e1" stroke="#8c4f06" stroke-width="1.2" stroke-dasharray="4 3"/>${sc(bar.remnantMm) > 48 ? `<text x="${padL + sc(bar.remnantStartMm) + sc(bar.remnantMm) / 2}" y="${y + 20}" text-anchor="middle" fill="#8c4f06" font-family="Geist Mono,monospace" font-size="9.5">drop ${Math.round(bar.remnantMm)}</text>` : ""}` : "";
-    return `<g><text x="8" y="${y + 20}" fill="#3d4552" font-family="Geist Mono,monospace" font-weight="700" font-size="11">B${bar.index}</text><rect x="${padL}" y="${y}" width="${barW}" height="32" fill="#f3f4f6" stroke="#8a929e" stroke-width="1.2"/>${trimL}${trimR}${cuts}${rem}<text x="${padL}" y="${y + 44}" fill="#525b68" font-family="Geist Mono,monospace" font-size="9.5">${bar.utilizationPct}% used · kerf ${bar.kerfLossMm} mm · rem ${bar.remnantMm} mm · ${bar.sawCuts} saw cuts</text></g>`;
+    const rem = bar.remnantMm > 0.5 ? `<rect x="${padL + sc(bar.remnantStartMm)}" y="${y}" width="${Math.max(2, sc(bar.remnantMm))}" height="32" fill="#fafafa" stroke="#8a929e" stroke-width="1.2" stroke-dasharray="4 3"/>${sc(bar.remnantMm) > 52 ? `<text x="${padL + sc(bar.remnantStartMm) + sc(bar.remnantMm) / 2}" y="${y + 20}" text-anchor="middle" fill="#525b68" font-family="Geist Mono,monospace" font-size="10.5">drop ${Math.round(bar.remnantMm)}</text>` : ""}` : "";
+    return `<g><text x="8" y="${y + 20}" fill="#1f252e" font-family="Geist Mono,monospace" font-weight="700" font-size="12">B${bar.index}</text><rect x="${padL}" y="${y}" width="${barW}" height="32" fill="#f7f7f5" stroke="#5b6270" stroke-width="1.2"/>${trimL}${trimR}${cuts}${rem}<text x="${padL}" y="${y + 46}" fill="#525b68" font-family="Geist Mono,monospace" font-size="10.5">${bar.utilizationPct}% used · kerf ${bar.kerfLossMm} mm · rem ${bar.remnantMm} mm · ${bar.sawCuts} saw cuts</text></g>`;
   }).join("");
 
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-label="1D stock bar cut layout">${rows}</svg>`;
@@ -874,9 +912,11 @@ function renderLinear1D(tool) {
             <span>${t("cons_drift")}${res.conservationErrorMm.toFixed(3)} mm</span>
           </div>
           ${buildLinearSvg(res)}
-          <div class="sheet-pills">
-            ${res.usableRemnants.map((r) => `<span class="remnant-chip">${esc(r.tag)}: ${r.lengthMm} mm (est. $${r.valueEst.toFixed(2)})</span>`).join("")}
-          </div>
+          ${res.usableRemnants.length ? `
+            <div class="sheet-svg-foot">
+              <span>${res.usableRemnants.map((r) => `${esc(r.tag)}: ${r.lengthMm} mm (est. $${r.valueEst.toFixed(2)})`).join(" · ")}</span>
+            </div>
+          ` : ""}
         </div>
       </div>
     </div>
@@ -1195,14 +1235,14 @@ function buildBendDfmSvg(res) {
   const bendCtrX = bendStartX + baPx / 2;
 
   const holePass = res.checks[0].pass && res.checks[1].pass;
-  const holeColor = holePass ? "#0d6b3f" : "#c2410c";
-  const holeFill = holePass ? "#eaf6f0" : "#fff1e6";
+  const holeColor = holePass ? "#1f2733" : "#d9531e";
+  const holeFill = holePass ? "#f4f5f7" : "#ffffff";
   const holeR = Math.max(5.5, Math.min(18, (inp.holeDiaMm / 2) * scaleMm * 1.15));
   const holeDistPx = Math.max(holeR + 8, Math.min(bendStartX - flatX - holeR - 14, inp.holeToBendMm * scaleMm));
   const holeCx = bendStartX - holeDistPx;
   const holeCy = flatY + flatH / 2;
 
-  const dfmColor = res.dfmStatus === "PASS" ? "#0d6b3f" : "#b45309";
+  const dfmColor = res.dfmStatus === "PASS" ? "#111317" : "#d9531e";
   const dfmText = res.dfmStatus === "PASS" ? "DFM PASS (4/4)" : `DFM REVIEW (${res.passedChecks}/${res.totalChecks})`;
 
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-label="Sheet-metal bend cross-section and unfolded flat-pattern blank diagram">
@@ -1210,14 +1250,14 @@ function buildBendDfmSvg(res) {
     <line x1="20" y1="196" x2="${W - 20}" y2="196" stroke="#e2e5eb" stroke-width="1" stroke-dasharray="5 4"/>
 
     <!-- Section 1: Bend Cross-Section -->
-    <text x="24" y="24" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11" font-weight="700">1. BEND CROSS-SECTION (${esc(res.material.shortName)} · t=${inp.thicknessMm} mm · R=${inp.insideRadiusMm} mm · ${inp.bendAngleDeg}°)</text>
-    <path d="${sheetPath}" fill="#f4ece4" stroke="#1f2733" stroke-width="2"/>
-    <path d="${neutralPath}" fill="none" stroke="#e8732a" stroke-width="1.8" stroke-dasharray="6 4"/>
-    <circle cx="${cx}" cy="${cy}" r="2.6" fill="#c95012"/>
+    <text x="24" y="24" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11.5" font-weight="700">1. BEND CROSS-SECTION (${esc(res.material.shortName)} · t=${inp.thicknessMm} mm · R=${inp.insideRadiusMm} mm · ${inp.bendAngleDeg}°)</text>
+    <path d="${sheetPath}" fill="#f2f3f5" stroke="#1f2733" stroke-width="2"/>
+    <path d="${neutralPath}" fill="none" stroke="#d9531e" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <circle cx="${cx}" cy="${cy}" r="2.6" fill="#d9531e"/>
     <line x1="${cx}" y1="${cy}" x2="${pIn1[0].toFixed(1)}" y2="${pIn1[1].toFixed(1)}" stroke="#525b68" stroke-width="1" stroke-dasharray="3 3"/>
 
     <!-- Cross-section callouts -->
-    <rect x="476" y="42" width="256" height="128" rx="6" fill="#f7f8fa" stroke="#d5dae2" stroke-width="1"/>
+    <rect x="476" y="42" width="256" height="128" rx="2" fill="#fafafa" stroke="#d5dae2" stroke-width="1"/>
     <text x="492" y="64" fill="#111317" font-family="Geist Mono,monospace" font-size="11" font-weight="700">NEUTRAL AXIS &amp; BRAKE SPEC</text>
     <text x="492" y="86" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11">K-Factor:     ${inp.kFactor.toFixed(2)} (R_n = ${res.neutralRadiusMm.toFixed(2)} mm)</text>
     <text x="492" y="104" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11">Bend Allow:   BA = ${res.bendAllowanceMm.toFixed(3)} mm</text>
@@ -1225,27 +1265,27 @@ function buildBendDfmSvg(res) {
     <text x="492" y="140" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11">V-Die / Ton:  V${Math.round(res.vDieMm)} · ${res.estPressTons.toFixed(1)} t (${inp.partWidthMm} mm W)</text>
     <text x="492" y="158" fill="${dfmColor}" font-family="Geist Mono,monospace" font-size="11" font-weight="700">Status:       ${dfmText}</text>
 
-    <text x="${(cx + legAVis * 0.5).toFixed(1)}" y="185" text-anchor="middle" fill="#1f2733" font-family="Geist Mono,monospace" font-size="11" font-weight="700">Flange A = ${inp.flangeAMm} mm</text>
-    <text x="${Math.max(76, pOutEndB[0] - 12).toFixed(1)}" y="${Math.max(48, pOutEndB[1] + 18).toFixed(1)}" text-anchor="end" fill="#1f2733" font-family="Geist Mono,monospace" font-size="11" font-weight="700">B = ${inp.flangeBMm} mm</text>
+    <text x="${(cx + legAVis * 0.5).toFixed(1)}" y="185" text-anchor="middle" fill="#1f2733" font-family="Geist Mono,monospace" font-size="11.5" font-weight="700">Flange A = ${inp.flangeAMm} mm</text>
+    <text x="${Math.max(76, pOutEndB[0] - 12).toFixed(1)}" y="${Math.max(48, pOutEndB[1] + 18).toFixed(1)}" text-anchor="end" fill="#1f2733" font-family="Geist Mono,monospace" font-size="11.5" font-weight="700">B = ${inp.flangeBMm} mm</text>
 
     <!-- Section 2: Unfolded Flat-Pattern Blank -->
-    <text x="24" y="220" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11" font-weight="700">2. UNFOLDED FLAT-PATTERN BLANK (L_flat = ${res.flatLengthMm.toFixed(2)} mm × W = ${res.blankWidthMm} mm · ${inp.bendCount} bend${inp.bendCount > 1 ? "s" : ""})</text>
-    <rect x="${flatX}" y="${flatY}" width="${flatW}" height="${flatH}" fill="#faf8f5" stroke="#1f2733" stroke-width="2"/>
-    <rect x="${bendStartX.toFixed(1)}" y="${flatY + 1}" width="${baPx.toFixed(1)}" height="${flatH - 2}" fill="rgba(232,115,42,0.16)" stroke="#e8732a" stroke-width="1.2" stroke-dasharray="4 3"/>
-    <line x1="${bendCtrX.toFixed(1)}" y1="${flatY - 8}" x2="${bendCtrX.toFixed(1)}" y2="${flatY + flatH + 8}" stroke="#e8732a" stroke-width="1.6" stroke-dasharray="6 3"/>
+    <text x="24" y="220" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11.5" font-weight="700">2. UNFOLDED FLAT-PATTERN BLANK (L_flat = ${res.flatLengthMm.toFixed(2)} mm × W = ${res.blankWidthMm} mm · ${inp.bendCount} bend${inp.bendCount > 1 ? "s" : ""})</text>
+    <rect x="${flatX}" y="${flatY}" width="${flatW}" height="${flatH}" fill="#f7f7f5" stroke="#1f2733" stroke-width="2"/>
+    <rect x="${bendStartX.toFixed(1)}" y="${flatY + 1}" width="${baPx.toFixed(1)}" height="${flatH - 2}" fill="rgba(217,83,30,0.12)" stroke="#d9531e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="${bendCtrX.toFixed(1)}" y1="${flatY - 8}" x2="${bendCtrX.toFixed(1)}" y2="${flatY + flatH + 8}" stroke="#d9531e" stroke-width="1.6" stroke-dasharray="6 3"/>
 
     <!-- Sample hole & clearance indicator -->
     <circle cx="${holeCx.toFixed(1)}" cy="${holeCy.toFixed(1)}" r="${holeR.toFixed(1)}" fill="${holeFill}" stroke="${holeColor}" stroke-width="2"/>
     <line x1="${(holeCx + holeR).toFixed(1)}" y1="${holeCy.toFixed(1)}" x2="${bendStartX.toFixed(1)}" y2="${holeCy.toFixed(1)}" stroke="${holeColor}" stroke-width="1.5" stroke-dasharray="3 2"/>
-    <text x="${Math.max(flatX + 64, holeCx).toFixed(1)}" y="${(flatY - 9).toFixed(1)}" text-anchor="middle" fill="${holeColor}" font-family="Geist Mono,monospace" font-size="10.5" font-weight="700">Ø${inp.holeDiaMm} mm · clr ${inp.holeToBendMm} mm</text>
+    <text x="${Math.max(flatX + 64, holeCx).toFixed(1)}" y="${(flatY - 9).toFixed(1)}" text-anchor="middle" fill="${holeColor}" font-family="Geist Mono,monospace" font-size="11" font-weight="700">Ø${inp.holeDiaMm} mm · clr ${inp.holeToBendMm} mm</text>
 
     <!-- Flat blank total dimension line -->
     <line x1="${flatX}" y1="344" x2="${flatX + flatW}" y2="344" stroke="#111317" stroke-width="1.2"/>
     <line x1="${flatX}" y1="338" x2="${flatX}" y2="350" stroke="#111317" stroke-width="1.2"/>
     <line x1="${flatX + flatW}" y1="338" x2="${flatX + flatW}" y2="350" stroke="#111317" stroke-width="1.2"/>
     <rect x="${(flatX + flatW / 2 - 96).toFixed(1)}" y="334" width="192" height="19" fill="#ffffff"/>
-    <text x="${(flatX + flatW / 2).toFixed(1)}" y="348" text-anchor="middle" fill="#111317" font-family="Geist Mono,monospace" font-size="11.5" font-weight="700">FLAT BLANK: ${res.flatLengthMm.toFixed(2)} mm</text>
-    <text x="${bendCtrX.toFixed(1)}" y="${(flatY + flatH / 2 + 4).toFixed(1)}" text-anchor="middle" fill="#9a3412" font-family="Geist Mono,monospace" font-size="10" font-weight="700">BA ${res.bendAllowanceMm.toFixed(1)}</text>
+    <text x="${(flatX + flatW / 2).toFixed(1)}" y="348" text-anchor="middle" fill="#111317" font-family="Geist Mono,monospace" font-size="12" font-weight="700">FLAT BLANK: ${res.flatLengthMm.toFixed(2)} mm</text>
+    <text x="${bendCtrX.toFixed(1)}" y="${(flatY + flatH / 2 + 4).toFixed(1)}" text-anchor="middle" fill="#a83b10" font-family="Geist Mono,monospace" font-size="10.5" font-weight="700">BA ${res.bendAllowanceMm.toFixed(1)}</text>
   </svg>`;
 }
 
@@ -1342,10 +1382,8 @@ function renderBendDfm(tool) {
             <span>${t("bend_legend")}</span>
           </div>
           ${buildBendDfmSvg(res)}
-          <div class="sheet-pills">
-            <span class="cut-chip">${esc(parsed?.format || "CAD")} · ${parsed?.entityCount || 0} entities</span>
-            <span class="cut-chip">BA = (π/180)·${res.inputs.bendAngleDeg}°·(${res.inputs.insideRadiusMm}+${res.inputs.kFactor}×${res.inputs.thicknessMm})</span>
-            ${parsed?.minHoleDiaMm ? `<span class="remnant-chip">Ø ${parsed.minHoleDiaMm} mm</span>` : ""}
+          <div class="sheet-svg-foot">
+            <span>${esc(parsed?.format || "CAD")} · ${parsed?.entityCount || 0} entities · BA = (π/180)·${res.inputs.bendAngleDeg}°·(${res.inputs.insideRadiusMm}+${res.inputs.kFactor}×${res.inputs.thicknessMm})${parsed?.minHoleDiaMm ? ` · Ø ${parsed.minHoleDiaMm} mm` : ""}</span>
           </div>
         </div>
       </div>

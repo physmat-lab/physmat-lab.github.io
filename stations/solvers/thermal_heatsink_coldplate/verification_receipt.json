@@ -1,0 +1,116 @@
+{
+  "product": "Kova Therm",
+  "solver": "thermal_heatsink_coldplate",
+  "version": "1.0.0",
+  "timestampUtc": "2027-01-01T13:12:47.662Z",
+  "nodeVersion": "v24.19.0",
+  "overallStatus": "PASS",
+  "passedCount": 6,
+  "totalChecks": 6,
+  "checks": [
+    {
+      "id": "T01_FIN_EFFICIENCY_IDENTITY",
+      "description": "Fin efficiency eta_f = tanh(mL)/(mL) matches exact analytical reference",
+      "status": "PASS",
+      "metrics": {
+        "maxAbsError": 0
+      }
+    },
+    {
+      "id": "T02_AIR_HEATSINK_CONSERVATION_AND_MONOTONICITY",
+      "description": "Forced-air heatsink satisfies Q_in == Q_fluid == Q_conv and R_th strictly decreases as air velocity rises",
+      "status": "PASS",
+      "metrics": {
+        "RthSA_1to14ms": [
+          0.7837,
+          0.5415,
+          0.4136,
+          0.2803,
+          0.2227
+        ],
+        "dP_Pa_1to14ms": [
+          1.84,
+          3.96,
+          9.37,
+          35.24,
+          98.52
+        ],
+        "maxEnthalpyErr": 1.8947806286936006e-16,
+        "maxConvErr": 5.684341886080802e-16
+      }
+    },
+    {
+      "id": "T03_COLDPLATE_LAMINAR_TURBULENT_AND_FLUIDS",
+      "description": "Liquid cold plate spans laminar-to-turbulent, enforces Q_in==Q_out, monotonic R_th/dP, and Water outperforms 50% Glycol",
+      "status": "PASS",
+      "metrics": {
+        "regimes": [
+          "120(laminar)",
+          "418(laminar)",
+          "1016(laminar)",
+          "2809(transitional)",
+          "4403(turbulent)"
+        ],
+        "RthSA_water": [
+          0.09257,
+          0.06334,
+          0.05216,
+          0.03438,
+          0.02622
+        ],
+        "dP_kPa_water": [
+          0.038,
+          0.197,
+          0.615,
+          3.442,
+          8.212
+        ],
+        "waterVsEgwRth": [
+          0.05216,
+          0.06137
+        ],
+        "turbGnielinskiVsDB": [
+          35.68,
+          38.89
+        ],
+        "maxConservationErr": 2.0842586915629606e-15
+      }
+    },
+    {
+      "id": "T04_COPPER_VS_ALUMINUM_PHYSICS",
+      "description": "Copper C11000 achieves higher fin efficiency and lower R_th than Al-6063-T5 under identical geometry",
+      "status": "PASS",
+      "metrics": {
+        "etaFinAl": 0.9264,
+        "etaFinCu": 0.9613,
+        "RthAl": 0.4138,
+        "RthCu": 0.3397
+      }
+    },
+    {
+      "id": "T05_2D_FDM_UNIFORM_EXACT_LIMIT",
+      "description": "2D SOR baseplate solver reproduces exact uniform-flux analytical equilibrium T = T_sink + q\"/h",
+      "status": "PASS",
+      "metrics": {
+        "exactT": 55,
+        "TmaxC": 55.00000000000029,
+        "TminC": 55.00000000000016,
+        "maxTempErr": 2.913225216616411e-13
+      }
+    },
+    {
+      "id": "T06_COUPLED_2D_MULTIDIE_CONSERVATION",
+      "description": "Coupled multi-die 2D SOR thermal spreading achieves flux residual <1e-4 and Q_in == Q_out",
+      "status": "PASS",
+      "metrics": {
+        "Q_in_W": 540,
+        "Q_out_W": 540.000029,
+        "fluxResidualRel": 2.895e-9,
+        "energyBalanceRelError": 5.34e-8,
+        "iterations": 120,
+        "solveTimeMs": 3.58,
+        "maxTjC": 77.64
+      }
+    }
+  ]
+}

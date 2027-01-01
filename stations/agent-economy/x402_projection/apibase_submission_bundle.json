@@ -1,0 +1,2473 @@
+{
+  "bundle_schema": "apibase.x402.submission.v1",
+  "provider": {
+    "name": "PhysMat Lab",
+    "product_suite": "Kova Vertical Deterministic Oracle Mesh",
+    "website": "https://physmatlab.com",
+    "api_origin": "https://api.physmatlab.com",
+    "docs_url": "https://physmatlab.com/docs.html",
+    "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+  },
+  "settlement": {
+    "protocol": "x402",
+    "supported_versions": [
+      1,
+      2
+    ],
+    "network": "base",
+    "network_caip2": "eip155:8453",
+    "token_symbol": "USDC",
+    "asset_contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "token_decimals": 6,
+    "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+    "facilitator": "https://facilitator.payai.network",
+    "headers": {
+      "checkout_fallback_header": "X-Payment-Checkout-Url",
+      "checkout_fallback_value": "https://physmatlab.com/pricing.html#sec-pricing",
+      "challenge_headers": [
+        "PAYMENT-REQUIRED",
+        "X-Payment-Required"
+      ],
+      "payment_proof_headers": [
+        "X-PAYMENT",
+        "PAYMENT-SIGNATURE",
+        "X-USDC-Tx-Hash"
+      ]
+    }
+  },
+  "sla": {
+    "deterministic_output": true,
+    "zero_external_llm_calls": true,
+    "p95_latency_ms": 80,
+    "max_response_bytes": 65536,
+    "charge_on_error": false
+  },
+  "vertical_servers": [
+    {
+      "name": "kova-pdf-compliance-mcp",
+      "registry_id": "io.github.physmat-lab/kova-pdf-compliance-mcp",
+      "npm_package": "@physmat-lab/kova-pdf-compliance-mcp",
+      "category": "document-compliance",
+      "tool_count": 3,
+      "tools": [
+        "pdf_ua_ada_audit",
+        "frcp_redaction_verify",
+        "pdf_x4_prepress_tac_check"
+      ]
+    },
+    {
+      "name": "kova-cad-mfg-mcp",
+      "registry_id": "io.github.physmat-lab/kova-cad-mfg-mcp",
+      "npm_package": "@physmat-lab/kova-cad-mfg-mcp",
+      "category": "cad-manufacturing",
+      "tool_count": 3,
+      "tools": [
+        "cutlist_2d_guillotine",
+        "dxf_laser_pierce_quote",
+        "sheet_metal_bend_dfm"
+      ]
+    },
+    {
+      "name": "kova-eu-compliance-mcp",
+      "registry_id": "io.github.physmat-lab/kova-eu-compliance-mcp",
+      "npm_package": "@physmat-lab/kova-eu-compliance-mcp",
+      "category": "eu-regulatory-compliance",
+      "tool_count": 3,
+      "tools": [
+        "einvoice_en16931_validate",
+        "cra_sbom_cyclonedx_audit",
+        "pii_csv_json_scrub"
+      ]
+    },
+    {
+      "name": "kova-engineering-oracle-mcp",
+      "registry_id": "io.github.physmat-lab/kova-engineering-oracle-mcp",
+      "npm_package": "@physmat-lab/kova-engineering-oracle-mcp",
+      "category": "engineering-physics-oracle",
+      "tool_count": 4,
+      "tools": [
+        "pcb_ipc2141_impedance",
+        "heatsink_thermal_rth",
+        "pack_3d_bin_verify",
+        "battery_ecm_soc_step"
+      ]
+    },
+    {
+      "name": "kova-code-academic-mcp",
+      "registry_id": "io.github.physmat-lab/kova-code-academic-mcp",
+      "npm_package": "@physmat-lab/kova-code-academic-mcp",
+      "category": "code-academic-verification",
+      "tool_count": 3,
+      "tools": [
+        "anti_mock_test_ratchet",
+        "bibtex_doi_syntax_audit",
+        "double_blind_leak_scan"
+      ]
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "kova-pdf-compliance-mcp:pdf_ua_ada_audit",
+      "server": "kova-pdf-compliance-mcp",
+      "category": "document-compliance",
+      "tool_name": "pdf_ua_ada_audit",
+      "title": "PDF/UA & ADA Accessibility Audit",
+      "description": "Deterministic ISO 14289-1 (PDF/UA) and WCAG 2.1 AA structural audit: checks MarkInfo, StructTreeRoot, Lang, Title, ViewerPreferences, XMP pdfuaid, Figure Alt text, table TH headers, and heading hierarchy.",
+      "method": "POST",
+      "path": "/v1/x402/kova/pdf-ua-ada-audit",
+      "url": "https://api.physmatlab.com/v1/x402/kova/pdf-ua-ada-audit",
+      "price_usd": 0.05,
+      "price_usdc_units": "50000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pdf_text": {
+            "type": "string",
+            "description": "Raw PDF source or ASCII object dump starting with %PDF-."
+          },
+          "pdf_base64": {
+            "type": "string",
+            "description": "Base64-encoded PDF bytes (alternative to pdf_text)."
+          },
+          "standard": {
+            "type": "string",
+            "enum": [
+              "PDF/UA-1",
+              "PDF/UA-2",
+              "WCAG-2.1-AA"
+            ],
+            "default": "PDF/UA-1"
+          },
+          "strict_mode": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "compliant": {
+            "type": "boolean"
+          },
+          "score_0_100": {
+            "type": "number"
+          },
+          "pdf_version": {
+            "type": "string"
+          },
+          "violations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "compliant",
+          "score_0_100",
+          "violations",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "pdf_text": "%PDF-1.7\n1 0 obj << /Type /Catalog /Lang (en-US) /MarkInfo << /Marked true >> /StructTreeRoot 2 0 R /ViewerPreferences << /DisplayDocTitle true >> >> endobj\n2 0 obj << /Title (Annual Accessibility Report) /S /Figure /Alt (Revenue chart 2026) /TH 1 /H1 1 /H2 1 /ToUnicode 3 0 R >> endobj\npdfuaid:part=1\n%%EOF",
+        "standard": "PDF/UA-1",
+        "strict_mode": true
+      },
+      "example_response": {
+        "ok": true,
+        "compliant": true,
+        "score_0_100": 100,
+        "pdf_version": "1.7",
+        "violations": []
+      }
+    },
+    {
+      "id": "kova-pdf-compliance-mcp:frcp_redaction_verify",
+      "server": "kova-pdf-compliance-mcp",
+      "category": "document-compliance",
+      "tool_name": "frcp_redaction_verify",
+      "title": "FRCP Legal Redaction Leak Verifier",
+      "description": "Deterministic FRCP Rule 26 redaction verifier that detects overlay-only black boxes over live text, unflattened /Redact annotations, incremental %%EOF history leaks, invisible 3 Tr text, and recoverable forbidden terms.",
+      "method": "POST",
+      "path": "/v1/x402/kova/frcp-redaction-verify",
+      "url": "https://api.physmatlab.com/v1/x402/kova/frcp-redaction-verify",
+      "price_usd": 0.12,
+      "price_usdc_units": "120000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pdf_text": {
+            "type": "string",
+            "description": "Raw redacted PDF source or ASCII object dump."
+          },
+          "pdf_base64": {
+            "type": "string",
+            "description": "Base64-encoded PDF bytes."
+          },
+          "forbidden_terms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sensitive strings that must be completely absent."
+          },
+          "bates_prefix": {
+            "type": "string",
+            "description": "Optional Bates stamp prefix (e.g. 'ACME-')."
+          },
+          "require_zero_hidden_text": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "redaction_safe": {
+            "type": "boolean"
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "HIGH",
+              "CRITICAL"
+            ]
+          },
+          "leaked_terms_count": {
+            "type": "integer"
+          },
+          "fake_blackout_rects_detected": {
+            "type": "integer"
+          },
+          "violations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "redaction_safe",
+          "risk_level",
+          "leaked_terms_count",
+          "violations",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "pdf_text": "%PDF-1.7\n1 0 obj << /Type /Page >> stream\nBT (ACME-000142) Tj ET\nendstream endobj\n%%EOF",
+        "forbidden_terms": [
+          "123-45-6789",
+          "ConfidentialSettlement"
+        ],
+        "bates_prefix": "ACME-",
+        "require_zero_hidden_text": true
+      },
+      "example_response": {
+        "ok": true,
+        "redaction_safe": true,
+        "risk_level": "PASS",
+        "leaked_terms_count": 0,
+        "fake_blackout_rects_detected": 0,
+        "violations": []
+      }
+    },
+    {
+      "id": "kova-pdf-compliance-mcp:pdf_x4_prepress_tac_check",
+      "server": "kova-pdf-compliance-mcp",
+      "category": "document-compliance",
+      "tool_name": "pdf_x4_prepress_tac_check",
+      "title": "PDF/X-4 Prepress TAC, DPI & Bleed Preflight",
+      "description": "Deterministic ISO 15930-7 PDF/X-4 prepress preflight checking CMYK Total Area Coverage (TAC %), effective raster DPI, TrimBox vs BleedBox margins, unconverted DeviceRGB leaks, OutputIntents, and font embedding.",
+      "method": "POST",
+      "path": "/v1/x402/kova/pdf-x4-prepress-tac-check",
+      "url": "https://api.physmatlab.com/v1/x402/kova/pdf-x4-prepress-tac-check",
+      "price_usd": 0.08,
+      "price_usdc_units": "80000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pdf_text": {
+            "type": "string",
+            "description": "Optional raw PDF stream for automatic CMYK operator & box extraction."
+          },
+          "pdf_base64": {
+            "type": "string",
+            "description": "Optional Base64-encoded PDF bytes."
+          },
+          "prepress_spec": {
+            "type": "object",
+            "properties": {
+              "trim_box_mm": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "bleed_box_mm": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "min_bleed_mm": {
+                "type": "number",
+                "default": 3
+              },
+              "tac_limit_pct": {
+                "type": "number",
+                "default": 300
+              },
+              "min_image_dpi": {
+                "type": "number",
+                "default": 300
+              },
+              "has_output_intent": {
+                "type": "boolean",
+                "default": true
+              },
+              "cmyk_samples": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "c": {
+                      "type": "number"
+                    },
+                    "m": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "k": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "images": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "width_px": {
+                      "type": "number"
+                    },
+                    "height_px": {
+                      "type": "number"
+                    },
+                    "placed_w_mm": {
+                      "type": "number"
+                    },
+                    "placed_h_mm": {
+                      "type": "number"
+                    },
+                    "color_space": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "fonts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "embedded": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "press_ready": {
+            "type": "boolean"
+          },
+          "max_tac_pct": {
+            "type": "number"
+          },
+          "min_effective_dpi": {
+            "type": "number"
+          },
+          "bleed_ok": {
+            "type": "boolean"
+          },
+          "violations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "press_ready",
+          "max_tac_pct",
+          "min_effective_dpi",
+          "bleed_ok",
+          "violations",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "prepress_spec": {
+          "trim_box_mm": [
+            210,
+            297
+          ],
+          "bleed_box_mm": [
+            216,
+            303
+          ],
+          "min_bleed_mm": 3,
+          "tac_limit_pct": 300,
+          "min_image_dpi": 300,
+          "cmyk_samples": [
+            {
+              "label": "rich_black_banner",
+              "c": 60,
+              "m": 40,
+              "y": 40,
+              "k": 100
+            },
+            {
+              "label": "brand_navy",
+              "c": 100,
+              "m": 75,
+              "y": 10,
+              "k": 35
+            }
+          ],
+          "images": [
+            {
+              "name": "cover_hero",
+              "width_px": 2550,
+              "height_px": 3570,
+              "placed_w_mm": 210,
+              "placed_h_mm": 297,
+              "color_space": "CMYK"
+            }
+          ],
+          "fonts": [
+            {
+              "name": "Inter-SemiBold",
+              "embedded": true
+            }
+          ]
+        }
+      },
+      "example_response": {
+        "ok": true,
+        "press_ready": true,
+        "max_tac_pct": 240,
+        "min_effective_dpi": 305.31,
+        "bleed_ok": true,
+        "violations": []
+      }
+    },
+    {
+      "id": "kova-cad-mfg-mcp:cutlist_2d_guillotine",
+      "server": "kova-cad-mfg-mcp",
+      "category": "cad-manufacturing",
+      "tool_name": "cutlist_2d_guillotine",
+      "title": "2D Guillotine Panel Cutlist Optimizer",
+      "description": "Deterministic 2D guillotine nesting for wood/sheet-metal panels with saw kerf, trim margins, grain-lock rotation control, cut-line list, and formal zero-overlap verification.",
+      "method": "POST",
+      "path": "/v1/x402/kova/cutlist-2d-guillotine",
+      "url": "https://api.physmatlab.com/v1/x402/kova/cutlist-2d-guillotine",
+      "price_usd": 0.1,
+      "price_usdc_units": "100000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "stock_sheet": {
+            "type": "object",
+            "properties": {
+              "width_mm": {
+                "type": "number"
+              },
+              "height_mm": {
+                "type": "number"
+              },
+              "cost_per_sheet_usd": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "width_mm",
+              "height_mm"
+            ]
+          },
+          "kerf_mm": {
+            "type": "number",
+            "default": 3
+          },
+          "trim_margin_mm": {
+            "type": "number",
+            "default": 5
+          },
+          "allow_rotation": {
+            "type": "boolean",
+            "default": true
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "width_mm": {
+                  "type": "number"
+                },
+                "height_mm": {
+                  "type": "number"
+                },
+                "qty": {
+                  "type": "integer",
+                  "default": 1
+                },
+                "grain_locked": {
+                  "type": "boolean",
+                  "default": false
+                }
+              },
+              "required": [
+                "width_mm",
+                "height_mm"
+              ]
+            }
+          }
+        },
+        "required": [
+          "stock_sheet",
+          "parts"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "sheets_used": {
+            "type": "integer"
+          },
+          "total_parts_placed": {
+            "type": "integer"
+          },
+          "material_utilization_pct": {
+            "type": "number"
+          },
+          "overlap_verified_zero": {
+            "type": "boolean"
+          },
+          "placements": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "sheets_used",
+          "total_parts_placed",
+          "material_utilization_pct",
+          "overlap_verified_zero",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "stock_sheet": {
+          "width_mm": 2440,
+          "height_mm": 1220,
+          "cost_per_sheet_usd": 58
+        },
+        "kerf_mm": 3.2,
+        "trim_margin_mm": 10,
+        "allow_rotation": true,
+        "parts": [
+          {
+            "id": "side_panel",
+            "width_mm": 800,
+            "height_mm": 550,
+            "qty": 2
+          },
+          {
+            "id": "shelf",
+            "width_mm": 760,
+            "height_mm": 400,
+            "qty": 3
+          }
+        ]
+      },
+      "example_response": {
+        "ok": true,
+        "sheets_used": 1,
+        "total_parts_placed": 5,
+        "material_utilization_pct": 60.19,
+        "overlap_verified_zero": true
+      }
+    },
+    {
+      "id": "kova-cad-mfg-mcp:dxf_laser_pierce_quote",
+      "server": "kova-cad-mfg-mcp",
+      "category": "cad-manufacturing",
+      "tool_name": "dxf_laser_pierce_quote",
+      "title": "DXF Fiber-Laser Pierce & Cost Quoter",
+      "description": "Deterministic ASCII DXF entity parser (LINE, CIRCLE, ARC, LWPOLYLINE with bulge) calculating exact cut perimeter, contour pierce count, bounding box, cycle time, and unit price.",
+      "method": "POST",
+      "path": "/v1/x402/kova/dxf-laser-pierce-quote",
+      "url": "https://api.physmatlab.com/v1/x402/kova/dxf-laser-pierce-quote",
+      "price_usd": 0.15,
+      "price_usdc_units": "150000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "dxf_text": {
+            "type": "string",
+            "description": "ASCII DXF file text containing ENTITIES section."
+          },
+          "geometry_summary": {
+            "type": "object",
+            "properties": {
+              "total_cut_length_mm": {
+                "type": "number"
+              },
+              "pierce_count": {
+                "type": "integer"
+              },
+              "width_mm": {
+                "type": "number"
+              },
+              "height_mm": {
+                "type": "number"
+              }
+            }
+          },
+          "material": {
+            "type": "string",
+            "enum": [
+              "mild_steel",
+              "stainless_304",
+              "aluminum_5052",
+              "brass"
+            ],
+            "default": "mild_steel"
+          },
+          "thickness_mm": {
+            "type": "number",
+            "default": 2
+          },
+          "laser_power_kw": {
+            "type": "number",
+            "default": 6
+          },
+          "quantity": {
+            "type": "integer",
+            "default": 10
+          },
+          "shop_rate_usd_per_hr": {
+            "type": "number",
+            "default": 95
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "total_cut_length_mm": {
+            "type": "number"
+          },
+          "pierce_count": {
+            "type": "integer"
+          },
+          "cycle_time_sec_per_part": {
+            "type": "number"
+          },
+          "unit_price_usd": {
+            "type": "number"
+          },
+          "total_price_usd": {
+            "type": "number"
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "total_cut_length_mm",
+          "pierce_count",
+          "unit_price_usd",
+          "total_price_usd",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "dxf_text": "0\nSECTION\n2\nENTITIES\n0\nLWPOLYLINE\n70\n1\n10\n0\n20\n0\n10\n150\n20\n0\n10\n150\n20\n100\n10\n0\n20\n100\n0\nCIRCLE\n10\n75\n20\n50\n40\n12\n0\nENDSEC\n0\nEOF",
+        "material": "stainless_304",
+        "thickness_mm": 2,
+        "laser_power_kw": 6,
+        "quantity": 25
+      },
+      "example_response": {
+        "ok": true,
+        "total_cut_length_mm": 575.398,
+        "pierce_count": 2,
+        "unit_price_usd": 2.41,
+        "total_price_usd": 60.25
+      }
+    },
+    {
+      "id": "kova-cad-mfg-mcp:sheet_metal_bend_dfm",
+      "server": "kova-cad-mfg-mcp",
+      "category": "cad-manufacturing",
+      "tool_name": "sheet_metal_bend_dfm",
+      "title": "Sheet-Metal Bend Allowance & DFM Verifier",
+      "description": "Deterministic DIN 6935 sheet-metal bending solver computing K-factor, Bend Allowance (BA), Outside Setback (OSSB), Bend Deduction (BD), flat pattern length, V-die opening, air-bend tonnage, and hole-distortion DFM.",
+      "method": "POST",
+      "path": "/v1/x402/kova/sheet-metal-bend-dfm",
+      "url": "https://api.physmatlab.com/v1/x402/kova/sheet-metal-bend-dfm",
+      "price_usd": 0.06,
+      "price_usdc_units": "60000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "material": {
+            "type": "string",
+            "enum": [
+              "mild_steel",
+              "stainless_304",
+              "aluminum_5052",
+              "aluminum_6061_t6",
+              "copper"
+            ],
+            "default": "mild_steel"
+          },
+          "thickness_mm": {
+            "type": "number"
+          },
+          "bend_angle_deg": {
+            "type": "number",
+            "default": 90
+          },
+          "inside_radius_mm": {
+            "type": "number"
+          },
+          "flange_lengths_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          },
+          "bend_length_mm": {
+            "type": "number",
+            "default": 100
+          },
+          "holes_near_bend": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "diameter_mm": {
+                  "type": "number"
+                },
+                "edge_distance_mm": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "k_factor_override": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "thickness_mm",
+          "inside_radius_mm",
+          "flange_lengths_mm"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "dfm_pass": {
+            "type": "boolean"
+          },
+          "k_factor": {
+            "type": "number"
+          },
+          "bend_allowance_mm": {
+            "type": "number"
+          },
+          "bend_deduction_mm": {
+            "type": "number"
+          },
+          "flat_length_mm": {
+            "type": "number"
+          },
+          "required_tonnage_metric_tons": {
+            "type": "number"
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "dfm_pass",
+          "bend_allowance_mm",
+          "bend_deduction_mm",
+          "flat_length_mm",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "material": "mild_steel",
+        "thickness_mm": 2,
+        "bend_angle_deg": 90,
+        "inside_radius_mm": 2,
+        "flange_lengths_mm": [
+          50,
+          30
+        ],
+        "bend_length_mm": 200,
+        "holes_near_bend": [
+          {
+            "id": "M5_mount",
+            "diameter_mm": 5.5,
+            "edge_distance_mm": 8
+          }
+        ]
+      },
+      "example_response": {
+        "ok": true,
+        "dfm_pass": true,
+        "k_factor": 0.38,
+        "bend_allowance_mm": 4.335,
+        "bend_deduction_mm": 3.665,
+        "flat_length_mm": 76.335,
+        "required_tonnage_metric_tons": 4.054
+      }
+    },
+    {
+      "id": "kova-eu-compliance-mcp:einvoice_en16931_validate",
+      "server": "kova-eu-compliance-mcp",
+      "category": "eu-regulatory-compliance",
+      "tool_name": "einvoice_en16931_validate",
+      "title": "EU EN 16931 / Factur-X E-Invoice Validator",
+      "description": "Deterministic EN 16931-1 & Peppol BIS 3.0 invoice validator executing BR-02..BR-16 mandatory field checks, EU VAT ID checks, and BR-CO-10/13/14/15/16 arithmetic verification on JSON or UBL XML.",
+      "method": "POST",
+      "path": "/v1/x402/kova/einvoice-en16931-validate",
+      "url": "https://api.physmatlab.com/v1/x402/kova/einvoice-en16931-validate",
+      "price_usd": 0.1,
+      "price_usdc_units": "100000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "invoice_xml": {
+            "type": "string",
+            "description": "Optional UBL 2.1 / CII XML invoice text."
+          },
+          "invoice": {
+            "type": "object",
+            "properties": {
+              "invoice_id": {
+                "type": "string"
+              },
+              "issue_date": {
+                "type": "string"
+              },
+              "currency_code": {
+                "type": "string"
+              },
+              "seller": {
+                "type": "object"
+              },
+              "buyer": {
+                "type": "object"
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "totals": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "rules_checked": {
+            "type": "integer"
+          },
+          "rules_failed": {
+            "type": "integer"
+          },
+          "computed_totals": {
+            "type": "object"
+          },
+          "violations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "valid",
+          "rules_checked",
+          "rules_failed",
+          "computed_totals",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "invoice": {
+          "invoice_id": "INV-2026-0042",
+          "issue_date": "2026-06-15",
+          "currency_code": "EUR",
+          "seller": {
+            "name": "Kova Precision GmbH",
+            "vat_id": "DE123456789",
+            "country_code": "DE"
+          },
+          "buyer": {
+            "name": "Nordic Robotics AB",
+            "vat_id": "SE556677889901",
+            "country_code": "SE"
+          },
+          "lines": [
+            {
+              "id": "1",
+              "description": "CNC Bracket",
+              "quantity": 10,
+              "unit_price": 45,
+              "line_net_amount": 450,
+              "vat_category": "S",
+              "vat_rate_pct": 19
+            },
+            {
+              "id": "2",
+              "description": "Calibration",
+              "quantity": 1,
+              "unit_price": 150,
+              "line_net_amount": 150,
+              "vat_category": "S",
+              "vat_rate_pct": 19
+            }
+          ],
+          "totals": {
+            "sum_line_net": 600,
+            "allowance_total": 0,
+            "charge_total": 0,
+            "tax_exclusive_amount": 600,
+            "tax_total_amount": 114,
+            "tax_inclusive_amount": 714,
+            "prepaid_amount": 0,
+            "payable_amount": 714
+          }
+        }
+      },
+      "example_response": {
+        "ok": true,
+        "valid": true,
+        "rules_checked": 15,
+        "rules_failed": 0,
+        "computed_totals": {
+          "sum_line_net": 600,
+          "tax_exclusive_amount": 600,
+          "tax_total_amount": 114,
+          "tax_inclusive_amount": 714,
+          "payable_amount": 714
+        }
+      }
+    },
+    {
+      "id": "kova-eu-compliance-mcp:cra_sbom_cyclonedx_audit",
+      "server": "kova-eu-compliance-mcp",
+      "category": "eu-regulatory-compliance",
+      "tool_name": "cra_sbom_cyclonedx_audit",
+      "title": "EU CRA 2027 & NTIA CycloneDX SBOM Auditor",
+      "description": "Deterministic CycloneDX 1.4-1.6 SBOM auditor verifying NTIA Minimum Elements, SHA-256 component integrity hashes, dependency graph DAG acyclicity, copyleft flags, and EU CRA Art. 14 24h ENISA CVE alert triggers.",
+      "method": "POST",
+      "path": "/v1/x402/kova/cra-sbom-cyclonedx-audit",
+      "url": "https://api.physmatlab.com/v1/x402/kova/cra-sbom-cyclonedx-audit",
+      "price_usd": 0.2,
+      "price_usdc_units": "200000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sbom": {
+            "description": "CycloneDX JSON object or serialized JSON string."
+          },
+          "strict_eu_cra": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "sbom"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "compliant": {
+            "type": "boolean"
+          },
+          "ntia_score_0_100": {
+            "type": "number"
+          },
+          "cra_readiness_grade": {
+            "type": "string"
+          },
+          "component_count": {
+            "type": "integer"
+          },
+          "enisa_24h_alert_required": {
+            "type": "boolean"
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "compliant",
+          "ntia_score_0_100",
+          "cra_readiness_grade",
+          "component_count",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "strict_eu_cra": true,
+        "sbom": {
+          "bomFormat": "CycloneDX",
+          "specVersion": "1.5",
+          "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79",
+          "metadata": {
+            "timestamp": "2026-06-15T10:00:00Z",
+            "tools": [
+              {
+                "name": "kova-sbom-cli",
+                "version": "1.0.0"
+              }
+            ],
+            "component": {
+              "name": "smart-plc-firmware",
+              "version": "2.4.1"
+            }
+          },
+          "components": [
+            {
+              "bom-ref": "pkg:c/mbedtls@3.6.0",
+              "name": "mbedtls",
+              "version": "3.6.0",
+              "supplier": {
+                "name": "TrustedFirmware"
+              },
+              "purl": "pkg:generic/mbedtls@3.6.0",
+              "hashes": [
+                {
+                  "alg": "SHA-256",
+                  "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+              ],
+              "licenses": [
+                {
+                  "license": {
+                    "id": "Apache-2.0"
+                  }
+                }
+              ]
+            }
+          ],
+          "dependencies": [
+            {
+              "ref": "pkg:c/mbedtls@3.6.0",
+              "dependsOn": []
+            }
+          ]
+        }
+      },
+      "example_response": {
+        "ok": true,
+        "compliant": true,
+        "ntia_score_0_100": 100,
+        "cra_readiness_grade": "A",
+        "component_count": 1,
+        "enisa_24h_alert_required": false
+      }
+    },
+    {
+      "id": "kova-eu-compliance-mcp:pii_csv_json_scrub",
+      "server": "kova-eu-compliance-mcp",
+      "category": "eu-regulatory-compliance",
+      "tool_name": "pii_csv_json_scrub",
+      "title": "GDPR PII CSV/JSON Scrubber (Luhn + IBAN MOD-97)",
+      "description": "Deterministic zero-regex PII detector and redactor/pseudonymizer for CSV, JSON, and plain text featuring real Luhn card verification, ISO 13616 IBAN MOD-97 validation, Email, SSN, and IPv4 scrubbing.",
+      "method": "POST",
+      "path": "/v1/x402/kova/pii-csv-json-scrub",
+      "url": "https://api.physmatlab.com/v1/x402/kova/pii-csv-json-scrub",
+      "price_usd": 0.04,
+      "price_usdc_units": "40000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "string",
+            "enum": [
+              "csv",
+              "json",
+              "text"
+            ],
+            "default": "csv"
+          },
+          "payload": {
+            "description": "Raw CSV string, text string, or JSON object/array."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "redact",
+              "pseudonymize",
+              "detect_only"
+            ],
+            "default": "redact"
+          },
+          "salt": {
+            "type": "string",
+            "default": "kova-gdpr-salt"
+          },
+          "enable_luhn_pan": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "payload"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "pii_found_count": {
+            "type": "integer"
+          },
+          "luhn_verified_cards": {
+            "type": "integer"
+          },
+          "iban_mod97_verified": {
+            "type": "integer"
+          },
+          "gdpr_art32_clean": {
+            "type": "boolean"
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "pii_found_count",
+          "luhn_verified_cards",
+          "iban_mod97_verified",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "format": "csv",
+        "mode": "redact",
+        "payload": "name,email,iban,card,ip\nAlice,alice@example.eu,DE89370400440532013000,4532015112830366,192.168.1.44"
+      },
+      "example_response": {
+        "ok": true,
+        "pii_found_count": 4,
+        "luhn_verified_cards": 1,
+        "iban_mod97_verified": 1,
+        "gdpr_art32_clean": true
+      }
+    },
+    {
+      "id": "kova-engineering-oracle-mcp:pcb_ipc2141_impedance",
+      "server": "kova-engineering-oracle-mcp",
+      "category": "engineering-physics-oracle",
+      "tool_name": "pcb_ipc2141_impedance",
+      "title": "PCB IPC-2141 / Hammerstad-Jensen Impedance Solver",
+      "description": "Deterministic PCB controlled-impedance solver for microstrip, stripline, and differential microstrip topologies returning Z0, Zdiff, Er_eff, propagation delay (ps/mm), L/C parasitics, and trace-width tuning delta.",
+      "method": "POST",
+      "path": "/v1/x402/kova/pcb-ipc2141-impedance",
+      "url": "https://api.physmatlab.com/v1/x402/kova/pcb-ipc2141-impedance",
+      "price_usd": 0.04,
+      "price_usdc_units": "40000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "topology": {
+            "type": "string",
+            "enum": [
+              "microstrip",
+              "stripline",
+              "diff_microstrip"
+            ],
+            "default": "microstrip"
+          },
+          "trace_width_mm": {
+            "type": "number"
+          },
+          "dielectric_height_mm": {
+            "type": "number"
+          },
+          "total_dielectric_mm": {
+            "type": "number"
+          },
+          "copper_thickness_mm": {
+            "type": "number",
+            "default": 0.035
+          },
+          "er": {
+            "type": "number",
+            "default": 4.2
+          },
+          "trace_spacing_mm": {
+            "type": "number"
+          },
+          "target_impedance_ohm": {
+            "type": "number",
+            "default": 50
+          }
+        },
+        "required": [
+          "trace_width_mm",
+          "dielectric_height_mm"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "z0_ohm": {
+            "type": "number"
+          },
+          "er_effective": {
+            "type": "number"
+          },
+          "prop_delay_ps_per_mm": {
+            "type": "number"
+          },
+          "within_10pct_tolerance": {
+            "type": "boolean"
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "z0_ohm",
+          "er_effective",
+          "prop_delay_ps_per_mm",
+          "within_10pct_tolerance",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "topology": "microstrip",
+        "trace_width_mm": 0.35,
+        "dielectric_height_mm": 0.2,
+        "copper_thickness_mm": 0.035,
+        "er": 4.2,
+        "target_impedance_ohm": 50
+      },
+      "example_response": {
+        "ok": true,
+        "z0_ohm": 50.62,
+        "er_effective": 3.19,
+        "prop_delay_ps_per_mm": 5.96,
+        "within_10pct_tolerance": true
+      }
+    },
+    {
+      "id": "kova-engineering-oracle-mcp:heatsink_thermal_rth",
+      "server": "kova-engineering-oracle-mcp",
+      "category": "engineering-physics-oracle",
+      "tool_name": "heatsink_thermal_rth",
+      "title": "Finned Heatsink Thermal Resistance & Junction Temp Solver",
+      "description": "Deterministic conjugate thermal network solver combining Elenbaas natural / Teertstra forced channel convection, hyperbolic-tangent fin efficiency, and Stefan-Boltzmann radiation to verify semiconductor junction temperature.",
+      "method": "POST",
+      "path": "/v1/x402/kova/heatsink-thermal-rth",
+      "url": "https://api.physmatlab.com/v1/x402/kova/heatsink-thermal-rth",
+      "price_usd": 0.06,
+      "price_usdc_units": "60000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "power_w": {
+            "type": "number"
+          },
+          "ambient_temp_c": {
+            "type": "number",
+            "default": 25
+          },
+          "max_junction_temp_c": {
+            "type": "number",
+            "default": 100
+          },
+          "r_jc_c_per_w": {
+            "type": "number",
+            "default": 0.5
+          },
+          "r_cs_c_per_w": {
+            "type": "number",
+            "default": 0.2
+          },
+          "airflow_m_per_s": {
+            "type": "number",
+            "default": 1.5
+          },
+          "heatsink": {
+            "type": "object",
+            "properties": {
+              "base_width_mm": {
+                "type": "number"
+              },
+              "base_length_mm": {
+                "type": "number"
+              },
+              "fin_count": {
+                "type": "integer"
+              },
+              "fin_height_mm": {
+                "type": "number"
+              },
+              "fin_thickness_mm": {
+                "type": "number"
+              },
+              "material": {
+                "type": "string",
+                "enum": [
+                  "al_6063",
+                  "al_6061",
+                  "copper_c110"
+                ],
+                "default": "al_6063"
+              },
+              "emissivity": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "base_width_mm",
+              "base_length_mm",
+              "fin_count",
+              "fin_height_mm",
+              "fin_thickness_mm"
+            ]
+          }
+        },
+        "required": [
+          "power_w",
+          "heatsink"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "thermal_pass": {
+            "type": "boolean"
+          },
+          "r_sa_c_per_w": {
+            "type": "number"
+          },
+          "t_junction_c": {
+            "type": "number"
+          },
+          "thermal_margin_c": {
+            "type": "number"
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "thermal_pass",
+          "r_sa_c_per_w",
+          "t_junction_c",
+          "thermal_margin_c",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "power_w": 35,
+        "ambient_temp_c": 30,
+        "max_junction_temp_c": 105,
+        "r_jc_c_per_w": 0.4,
+        "r_cs_c_per_w": 0.2,
+        "airflow_m_per_s": 2,
+        "heatsink": {
+          "base_width_mm": 80,
+          "base_length_mm": 100,
+          "fin_count": 14,
+          "fin_height_mm": 30,
+          "fin_thickness_mm": 1.5,
+          "material": "al_6063"
+        }
+      },
+      "example_response": {
+        "ok": true,
+        "thermal_pass": true,
+        "r_sa_c_per_w": 0.58,
+        "t_junction_c": 71.3,
+        "thermal_margin_c": 33.7
+      }
+    },
+    {
+      "id": "kova-engineering-oracle-mcp:pack_3d_bin_verify",
+      "server": "kova-engineering-oracle-mcp",
+      "category": "engineering-physics-oracle",
+      "tool_name": "pack_3d_bin_verify",
+      "title": "3D Bin Packing & Static Stability Physics Verifier",
+      "description": "Deterministic 3D Extreme-Point container packing solver and zero-tolerance AABB verifier checking collisions, wall boundaries, >=60% bottom gravity support, payload limits, and 3D Center-of-Gravity balance.",
+      "method": "POST",
+      "path": "/v1/x402/kova/pack-3d-bin-verify",
+      "url": "https://api.physmatlab.com/v1/x402/kova/pack-3d-bin-verify",
+      "price_usd": 0.18,
+      "price_usdc_units": "180000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "container": {
+            "type": "object",
+            "properties": {
+              "length_mm": {
+                "type": "number"
+              },
+              "width_mm": {
+                "type": "number"
+              },
+              "height_mm": {
+                "type": "number"
+              },
+              "max_payload_kg": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "length_mm",
+              "width_mm",
+              "height_mm",
+              "max_payload_kg"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "length_mm": {
+                  "type": "number"
+                },
+                "width_mm": {
+                  "type": "number"
+                },
+                "height_mm": {
+                  "type": "number"
+                },
+                "weight_kg": {
+                  "type": "number"
+                },
+                "qty": {
+                  "type": "integer",
+                  "default": 1
+                },
+                "upright_only": {
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            }
+          },
+          "placements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "z": {
+                  "type": "number"
+                },
+                "l": {
+                  "type": "number"
+                },
+                "w": {
+                  "type": "number"
+                },
+                "h": {
+                  "type": "number"
+                },
+                "weight_kg": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "container"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "valid_pack": {
+            "type": "boolean"
+          },
+          "items_packed": {
+            "type": "integer"
+          },
+          "volume_utilization_pct": {
+            "type": "number"
+          },
+          "collisions_count": {
+            "type": "integer"
+          },
+          "floating_items_count": {
+            "type": "integer"
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "valid_pack",
+          "items_packed",
+          "volume_utilization_pct",
+          "collisions_count",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "container": {
+          "length_mm": 1200,
+          "width_mm": 800,
+          "height_mm": 1000,
+          "max_payload_kg": 500
+        },
+        "items": [
+          {
+            "id": "motor_crate",
+            "length_mm": 600,
+            "width_mm": 400,
+            "height_mm": 400,
+            "weight_kg": 45,
+            "qty": 4,
+            "upright_only": true
+          },
+          {
+            "id": "controller_box",
+            "length_mm": 400,
+            "width_mm": 400,
+            "height_mm": 300,
+            "weight_kg": 12,
+            "qty": 4,
+            "upright_only": true
+          }
+        ]
+      },
+      "example_response": {
+        "ok": true,
+        "valid_pack": true,
+        "items_packed": 8,
+        "volume_utilization_pct": 60,
+        "collisions_count": 0,
+        "floating_items_count": 0
+      }
+    },
+    {
+      "id": "kova-engineering-oracle-mcp:battery_ecm_soc_step",
+      "server": "kova-engineering-oracle-mcp",
+      "category": "engineering-physics-oracle",
+      "tool_name": "battery_ecm_soc_step",
+      "title": "2-RC Thevenin Battery ECM SoC & Thermal Stepper",
+      "description": "Unconditionally stable exact-exponential 2-RC Thevenin Equivalent Circuit Model (NMC/LFP/NCA) with Arrhenius R0(T) correction computing SoC, OCV, polarization voltages, terminal voltage, Joule heat loss, and cutoff flags.",
+      "method": "POST",
+      "path": "/v1/x402/kova/battery-ecm-soc-step",
+      "url": "https://api.physmatlab.com/v1/x402/kova/battery-ecm-soc-step",
+      "price_usd": 0.05,
+      "price_usdc_units": "50000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "chemistry": {
+            "type": "string",
+            "enum": [
+              "NMC",
+              "LFP",
+              "NCA"
+            ],
+            "default": "NMC"
+          },
+          "nominal_capacity_ah": {
+            "type": "number"
+          },
+          "soc_init": {
+            "type": "number",
+            "default": 0.85
+          },
+          "v_rc1_init_v": {
+            "type": "number",
+            "default": 0
+          },
+          "v_rc2_init_v": {
+            "type": "number",
+            "default": 0
+          },
+          "r0_ohm": {
+            "type": "number",
+            "default": 0.025
+          },
+          "r1_ohm": {
+            "type": "number",
+            "default": 0.015
+          },
+          "c1_f": {
+            "type": "number",
+            "default": 1500
+          },
+          "r2_ohm": {
+            "type": "number",
+            "default": 0.01
+          },
+          "c2_f": {
+            "type": "number",
+            "default": 12000
+          },
+          "temperature_c": {
+            "type": "number",
+            "default": 25
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "current_a": {
+                  "type": "number"
+                },
+                "dt_s": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "current_a",
+                "dt_s"
+              ]
+            }
+          }
+        },
+        "required": [
+          "nominal_capacity_ah",
+          "steps"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "soc_final": {
+            "type": "number"
+          },
+          "terminal_voltage_final_v": {
+            "type": "number"
+          },
+          "net_energy_wh": {
+            "type": "number"
+          },
+          "heat_loss_wh": {
+            "type": "number"
+          },
+          "voltage_cutoff_triggered": {
+            "type": "boolean"
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "soc_final",
+          "terminal_voltage_final_v",
+          "net_energy_wh",
+          "heat_loss_wh",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "chemistry": "NMC",
+        "nominal_capacity_ah": 5,
+        "soc_init": 0.9,
+        "r0_ohm": 0.025,
+        "r1_ohm": 0.012,
+        "c1_f": 1800,
+        "r2_ohm": 0.008,
+        "c2_f": 15000,
+        "temperature_c": 25,
+        "steps": [
+          {
+            "current_a": 5,
+            "dt_s": 120
+          },
+          {
+            "current_a": 10,
+            "dt_s": 60
+          },
+          {
+            "current_a": 0,
+            "dt_s": 120
+          }
+        ]
+      },
+      "example_response": {
+        "ok": true,
+        "soc_final": 0.83333,
+        "terminal_voltage_final_v": 4.051,
+        "net_energy_wh": 1.29,
+        "heat_loss_wh": 0.068,
+        "voltage_cutoff_triggered": false
+      }
+    },
+    {
+      "id": "kova-code-academic-mcp:anti_mock_test_ratchet",
+      "server": "kova-code-academic-mcp",
+      "category": "code-academic-verification",
+      "tool_name": "anti_mock_test_ratchet",
+      "title": "Anti-Mock & Fake-Green Test Ratchet",
+      "description": "Deterministic zero-regex static ratchet detecting AI test-weakening shortcuts (assert True, 1==1, silent except:pass, skipped tests, zero-assertion tests, mock-only suites, TODO stubs, and test-count regressions).",
+      "method": "POST",
+      "path": "/v1/x402/kova/anti-mock-test-ratchet",
+      "url": "https://api.physmatlab.com/v1/x402/kova/anti-mock-test-ratchet",
+      "price_usd": 0.05,
+      "price_usdc_units": "50000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Single-file source or test code."
+          },
+          "filename": {
+            "type": "string",
+            "default": "test_suite.py"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "filename": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ]
+            }
+          },
+          "strict_mode": {
+            "type": "boolean",
+            "default": true
+          },
+          "baseline_test_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "ratchet_pass": {
+            "type": "boolean"
+          },
+          "files_audited": {
+            "type": "integer"
+          },
+          "effective_tests_found": {
+            "type": "integer"
+          },
+          "effective_assertions_found": {
+            "type": "integer"
+          },
+          "total_violations": {
+            "type": "integer"
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "ratchet_pass",
+          "files_audited",
+          "effective_tests_found",
+          "total_violations",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "filename": "test_solver.mjs",
+        "strict_mode": true,
+        "baseline_test_count": 1,
+        "code": "test('computes resistance', () => {\n  const r = 10 + 5;\n  assert.strictEqual(r, 15);\n});"
+      },
+      "example_response": {
+        "ok": true,
+        "ratchet_pass": true,
+        "files_audited": 1,
+        "effective_tests_found": 1,
+        "effective_assertions_found": 1,
+        "total_violations": 0
+      }
+    },
+    {
+      "id": "kova-code-academic-mcp:bibtex_doi_syntax_audit",
+      "server": "kova-code-academic-mcp",
+      "category": "code-academic-verification",
+      "tool_name": "bibtex_doi_syntax_audit",
+      "title": "BibTeX Structure & ISO 26324 DOI Auditor",
+      "description": "Deterministic brace-balanced BibTeX parser verifying citation key uniqueness, entry-type required fields, publication year validity, author list syntax, and ISO 26324 DOI registrant/suffix syntax.",
+      "method": "POST",
+      "path": "/v1/x402/kova/bibtex-doi-syntax-audit",
+      "url": "https://api.physmatlab.com/v1/x402/kova/bibtex-doi-syntax-audit",
+      "price_usd": 0.02,
+      "price_usdc_units": "20000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "bibtex": {
+            "type": "string",
+            "description": "Raw BibTeX bibliography content."
+          },
+          "require_doi_or_url": {
+            "type": "boolean",
+            "default": true
+          },
+          "check_duplicate_keys": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "bibtex"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "entries_parsed": {
+            "type": "integer"
+          },
+          "doi_valid_count": {
+            "type": "integer"
+          },
+          "doi_invalid_count": {
+            "type": "integer"
+          },
+          "violations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "valid",
+          "entries_parsed",
+          "doi_valid_count",
+          "doi_invalid_count",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "bibtex": "@article{vaswani2017attention,\n  author = {Vaswani, Ashish and Shazeer, Noam},\n  title = {Attention Is All You Need},\n  journal = {NeurIPS},\n  year = {2017},\n  doi = {10.48550/arXiv.1706.03762}\n}",
+        "require_doi_or_url": true
+      },
+      "example_response": {
+        "ok": true,
+        "valid": true,
+        "entries_parsed": 1,
+        "doi_valid_count": 1,
+        "doi_invalid_count": 0,
+        "violations": []
+      }
+    },
+    {
+      "id": "kova-code-academic-mcp:double_blind_leak_scan",
+      "server": "kova-code-academic-mcp",
+      "category": "code-academic-verification",
+      "tool_name": "double_blind_leak_scan",
+      "title": "Double-Blind Peer-Review Anonymity Scanner",
+      "description": "Deterministic LaTeX/Markdown manuscript anonymity scanner catching deanonymizing GitHub/GitLab links, ORCIDs, emails, grant acknowledgments, first-person self-citations, local paths, and PDF author metadata.",
+      "method": "POST",
+      "path": "/v1/x402/kova/double-blind-leak-scan",
+      "url": "https://api.physmatlab.com/v1/x402/kova/double-blind-leak-scan",
+      "price_usd": 0.05,
+      "price_usdc_units": "50000",
+      "network": "base",
+      "network_caip2": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+      "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+      "deterministic": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "manuscript_text": {
+            "type": "string",
+            "description": "LaTeX or Markdown manuscript text."
+          },
+          "author_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "affiliations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "forbidden_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "venue_policy": {
+            "type": "string",
+            "enum": [
+              "neurips",
+              "icml",
+              "iclr",
+              "ieee_cvpr",
+              "generic"
+            ],
+            "default": "neurips"
+          }
+        },
+        "required": [
+          "manuscript_text"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "blind_safe": {
+            "type": "boolean"
+          },
+          "risk_score_0_100": {
+            "type": "number"
+          },
+          "total_findings": {
+            "type": "integer"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "audit_digest_sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "blind_safe",
+          "risk_score_0_100",
+          "total_findings",
+          "audit_digest_sha256"
+        ]
+      },
+      "example_request": {
+        "venue_policy": "neurips",
+        "author_names": [
+          "Jane Researcher"
+        ],
+        "affiliations": [
+          "Quantum Institute"
+        ],
+        "manuscript_text": "\\title{Deterministic Kernel Verification}\n\\author{Anonymous Author(s)}\nCode available at https://anonymous.4open.science/r/demo-1234.\nPrior work [1] established baseline convergence bounds."
+      },
+      "example_response": {
+        "ok": true,
+        "blind_safe": true,
+        "risk_score_0_100": 0,
+        "total_findings": 0,
+        "findings": []
+      }
+    }
+  ],
+  "cloud_worker_gateway_dropin": {
+    "target_module": "cloud_worker/src/x402_gateway.mjs",
+    "integration_mode": "route_table_projection",
+    "route_count": 16,
+    "routes": [
+      {
+        "path": "/v1/x402/kova/pdf-ua-ada-audit",
+        "method": "POST",
+        "mcp_server": "kova-pdf-compliance-mcp",
+        "mcp_tool": "pdf_ua_ada_audit",
+        "amount_units": "50000",
+        "price_usd": 0.05,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      },
+      {
+        "path": "/v1/x402/kova/frcp-redaction-verify",
+        "method": "POST",
+        "mcp_server": "kova-pdf-compliance-mcp",
+        "mcp_tool": "frcp_redaction_verify",
+        "amount_units": "120000",
+        "price_usd": 0.12,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      },
+      {
+        "path": "/v1/x402/kova/pdf-x4-prepress-tac-check",
+        "method": "POST",
+        "mcp_server": "kova-pdf-compliance-mcp",
+        "mcp_tool": "pdf_x4_prepress_tac_check",
+        "amount_units": "80000",
+        "price_usd": 0.08,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      },
+      {
+        "path": "/v1/x402/kova/cutlist-2d-guillotine",
+        "method": "POST",
+        "mcp_server": "kova-cad-mfg-mcp",
+        "mcp_tool": "cutlist_2d_guillotine",
+        "amount_units": "100000",
+        "price_usd": 0.1,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      },
+      {
+        "path": "/v1/x402/kova/dxf-laser-pierce-quote",
+        "method": "POST",
+        "mcp_server": "kova-cad-mfg-mcp",
+        "mcp_tool": "dxf_laser_pierce_quote",
+        "amount_units": "150000",
+        "price_usd": 0.15,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      },
+      {
+        "path": "/v1/x402/kova/sheet-metal-bend-dfm",
+        "method": "POST",
+        "mcp_server": "kova-cad-mfg-mcp",
+        "mcp_tool": "sheet_metal_bend_dfm",
+        "amount_units": "60000",
+        "price_usd": 0.06,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      },
+      {
+        "path": "/v1/x402/kova/einvoice-en16931-validate",
+        "method": "POST",
+        "mcp_server": "kova-eu-compliance-mcp",
+        "mcp_tool": "einvoice_en16931_validate",
+        "amount_units": "100000",
+        "price_usd": 0.1,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      },
+      {
+        "path": "/v1/x402/kova/cra-sbom-cyclonedx-audit",
+        "method": "POST",
+        "mcp_server": "kova-eu-compliance-mcp",
+        "mcp_tool": "cra_sbom_cyclonedx_audit",
+        "amount_units": "200000",
+        "price_usd": 0.2,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      },
+      {
+        "path": "/v1/x402/kova/pii-csv-json-scrub",
+        "method": "POST",
+        "mcp_server": "kova-eu-compliance-mcp",
+        "mcp_tool": "pii_csv_json_scrub",
+        "amount_units": "40000",
+        "price_usd": 0.04,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      },
+      {
+        "path": "/v1/x402/kova/pcb-ipc2141-impedance",
+        "method": "POST",
+        "mcp_server": "kova-engineering-oracle-mcp",
+        "mcp_tool": "pcb_ipc2141_impedance",
+        "amount_units": "40000",
+        "price_usd": 0.04,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      },
+      {
+        "path": "/v1/x402/kova/heatsink-thermal-rth",
+        "method": "POST",
+        "mcp_server": "kova-engineering-oracle-mcp",
+        "mcp_tool": "heatsink_thermal_rth",
+        "amount_units": "60000",
+        "price_usd": 0.06,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      },
+      {
+        "path": "/v1/x402/kova/pack-3d-bin-verify",
+        "method": "POST",
+        "mcp_server": "kova-engineering-oracle-mcp",
+        "mcp_tool": "pack_3d_bin_verify",
+        "amount_units": "180000",
+        "price_usd": 0.18,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      },
+      {
+        "path": "/v1/x402/kova/battery-ecm-soc-step",
+        "method": "POST",
+        "mcp_server": "kova-engineering-oracle-mcp",
+        "mcp_tool": "battery_ecm_soc_step",
+        "amount_units": "50000",
+        "price_usd": 0.05,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      },
+      {
+        "path": "/v1/x402/kova/anti-mock-test-ratchet",
+        "method": "POST",
+        "mcp_server": "kova-code-academic-mcp",
+        "mcp_tool": "anti_mock_test_ratchet",
+        "amount_units": "50000",
+        "price_usd": 0.05,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      },
+      {
+        "path": "/v1/x402/kova/bibtex-doi-syntax-audit",
+        "method": "POST",
+        "mcp_server": "kova-code-academic-mcp",
+        "mcp_tool": "bibtex_doi_syntax_audit",
+        "amount_units": "20000",
+        "price_usd": 0.02,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      },
+      {
+        "path": "/v1/x402/kova/double-blind-leak-scan",
+        "method": "POST",
+        "mcp_server": "kova-code-academic-mcp",
+        "mcp_tool": "double_blind_leak_scan",
+        "amount_units": "50000",
+        "price_usd": 0.05,
+        "checkout_header": "https://physmatlab.com/pricing.html#sec-pricing",
+        "payment_headers_accepted": [
+          "X-PAYMENT",
+          "PAYMENT-SIGNATURE",
+          "X-USDC-Tx-Hash",
+          "X-API-Key"
+        ]
+      }
+    ]
+  }
+}

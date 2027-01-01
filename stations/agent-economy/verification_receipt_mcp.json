@@ -1,0 +1,146 @@
+{
+  "ok": true,
+  "verified_at_utc": "2027-01-01T13:12:48.107Z",
+  "node_version": "v24.19.0",
+  "servers_verified": "5/5",
+  "tools_verified": "16/16",
+  "total_elapsed_ms": 372,
+  "projection_and_sterility_audit": {
+    "bazaar_offers": 16,
+    "openapi_paths": 16,
+    "apibase_endpoints": 16,
+    "gateway_routes": 16,
+    "pricing_band_usd": {
+      "min": 0.02,
+      "max": 0.2
+    },
+    "l2_sterile_zero_leaks": true,
+    "zero_python_files": true
+  },
+  "servers": [
+    {
+      "server": "kova-pdf-compliance-mcp",
+      "framing_tested": "ndjson",
+      "protocol_version": "2025-03-26",
+      "tools_verified": 3,
+      "elapsed_ms": 61,
+      "tool_metrics": {
+        "pdf_ua_ada_audit": {
+          "pass_score": 100,
+          "fail_score": 0,
+          "fail_violations": 8
+        },
+        "frcp_redaction_verify": {
+          "safe_bates": [
+            "ACME-000142"
+          ],
+          "leak_risk": "CRITICAL",
+          "leaked_count": 2
+        },
+        "pdf_x4_prepress_tac_check": {
+          "pass_max_tac": 240,
+          "pass_dpi": 305.31,
+          "fail_max_tac": 340
+        }
+      }
+    },
+    {
+      "server": "kova-cad-mfg-mcp",
+      "framing_tested": "ndjson",
+      "protocol_version": "2025-03-26",
+      "tools_verified": 3,
+      "elapsed_ms": 65,
+      "tool_metrics": {
+        "cutlist_2d_guillotine": {
+          "sheets_used": 1,
+          "placed": 5,
+          "utilization_pct": 60.2
+        },
+        "dxf_laser_pierce_quote": {
+          "cut_length_mm": 575.398,
+          "pierce_count": 2,
+          "unit_price_usd": 2.17
+        },
+        "sheet_metal_bend_dfm": {
+          "flat_length_mm": 76.335,
+          "tonnage_t": 4.054,
+          "fail_violations": 3
+        }
+      }
+    },
+    {
+      "server": "kova-eu-compliance-mcp",
+      "framing_tested": "ndjson",
+      "protocol_version": "2025-03-26",
+      "tools_verified": 3,
+      "elapsed_ms": 59,
+      "tool_metrics": {
+        "einvoice_en16931_validate": {
+          "rules_checked": 15,
+          "computed_payable": 714,
+          "caught_brco16": true
+        },
+        "cra_sbom_cyclonedx_audit": {
+          "pass_grade": "A",
+          "alert_cycle": true,
+          "alert_enisa": true
+        },
+        "pii_csv_json_scrub": {
+          "pii_found": 4,
+          "luhn_cards": 1,
+          "iban_mod97": 1
+        }
+      }
+    },
+    {
+      "server": "kova-engineering-oracle-mcp",
+      "framing_tested": "ndjson",
+      "protocol_version": "2025-03-26",
+      "tools_verified": 4,
+      "elapsed_ms": 67,
+      "tool_metrics": {
+        "pcb_ipc2141_impedance": {
+          "single_z0": 50.98,
+          "diff_z": 98.703
+        },
+        "heatsink_thermal_rth": {
+          "pass_tj_c": 67.98,
+          "pass_r_sa": 0.4851,
+          "fail_tj_c": 573
+        },
+        "pack_3d_bin_verify": {
+          "packed": 8,
+          "vol_util_pct": 60,
+          "caught_bad_pack": true
+        },
+        "battery_ecm_soc_step": {
+          "soc_final": 0.83333,
+          "v_term_final_v": 4.039,
+          "heat_loss_wh": 0.0997
+        }
+      }
+    },
+    {
+      "server": "kova-code-academic-mcp",
+      "framing_tested": "content-length",
+      "protocol_version": "2025-03-26",
+      "tools_verified": 3,
+      "elapsed_ms": 62,
+      "tool_metrics": {
+        "anti_mock_test_ratchet": {
+          "pass_assertions": 1,
+          "fail_violations": 6
+        },
+        "bibtex_doi_syntax_audit": {
+          "pass_doi_valid": 1,
+          "fail_dupes": 1,
+          "fail_bad_dois": 1
+        },
+        "double_blind_leak_scan": {
+          "pass_findings": 0,
+          "fail_findings": 7
+        }
+      }
+    }
+  ]
+}

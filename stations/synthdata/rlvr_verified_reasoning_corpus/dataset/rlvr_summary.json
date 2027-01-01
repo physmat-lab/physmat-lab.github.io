@@ -1,0 +1,12 @@
+{
+  "generated_at": "2027-01-01T13:02:28.905Z",
+  "dataset_sha256": "04465f128c5409ec6d505a6d553c3f5d931c683c647b66d50455659b197d4286",
+  "total_samples": 100,
+  "scalable_to": 50000,
+  "counts": {
+    "boolean_sat_equiv": 25,
+    "lp_ip_kkt_duality": 25,
+    "accounting_tax_conservation": 25,
+    "physics_ode_conservation": 25
+  }
+}

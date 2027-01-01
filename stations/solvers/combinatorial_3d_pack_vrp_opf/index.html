@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090A" />
+  <title>Kova Opt — 离线确定性工业运筹求解器 | Offline Operations Research Engine</title>
+  <style>
+    :root {
+      --bg-l0: #08090A;
+      --bg-l1: #0C0D10;
+      --bg-l2: #111215;
+      --bg-l3: #17181C;
+      --bg-l4: #1D1F24;
+      --text-primary: #F7F8F8;
+      --text-secondary: #8A8F98;
+      --text-muted: #626772;
+      --border-hairline: rgba(255, 255, 255, 0.075);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --accent: #D8BA84;
+      --accent-soft: rgba(216, 186, 132, 0.14);
+      --teal: #5EBCB6;
+      --teal-soft: rgba(94, 188, 182, 0.14);
+      --danger: #E06C75;
+      --danger-soft: rgba(224, 108, 117, 0.16);
+      --surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+      --font-sans: "Inter", "SF Pro Display", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-l0);
+      background-image: radial-gradient(900px 420px at 50% -80px, rgba(216, 186, 132, 0.065), transparent 70%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 9, 10, 0.84);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-l3);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-pill {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(216, 186, 132, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--bg-l2);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 8px rgba(94, 188, 182, 0.65);
+    }
+
+    .btn-ghost {
+      background: var(--bg-l2);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover {
+      background: var(--bg-l3);
+      border-color: var(--border-strong);
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: linear-gradient(180deg, #ECEEEF 0%, #D9DCE0 100%);
+      color: #0A0B0D;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.35);
+      transition: filter 0.15s;
+    }
+    .btn-cta:hover { filter: brightness(1.04); }
+
+    main.shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+
+    .hero-strip {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      max-width: 760px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--bg-l1);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active {
+      background: var(--bg-l3);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-l2);
+      background-image: var(--surface-sheen);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .kpi-val.accent { color: var(--accent); }
+    .kpi-val.teal { color: var(--teal); }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-l2);
+      background-image: var(--surface-sheen);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ctrl-group {
+      margin-bottom: 14px;
+    }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      background: var(--bg-l1);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 8px 10px;
+      outline: none;
+    }
+    select:focus, input[type="number"]:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(216, 186, 132, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: rgba(216, 186, 132, 0.22); }
+
+    .canvas-stage {
+      position: relative;
+      background: var(--bg-l1);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    #packCanvas {
+      display: block;
+      width: 100%;
+      height: 500px;
+      cursor: grab;
+    }
+    #packCanvas:active { cursor: grabbing; }
+
+    .canvas-hud {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(12, 13, 16, 0.88);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+    }
+
+    .audit-list {
+      display: grid;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .audit-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: var(--bg-l1);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+    }
+
+    .badge-pass {
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .badge-warn {
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .svg-box {
+      background: var(--bg-l1);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 12px;
+    }
+    table.data-table th {
+      text-align: left;
+      color: var(--text-secondary);
+      font-weight: 500;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    table.data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+
+    .opf-split {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 900px) { .opf-split { grid-template-columns: 1fr; } }
+
+    .util-bar-wrap {
+      background: var(--bg-l3);
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      width: 100%;
+      margin-top: 4px;
+    }
+    .util-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .tooltip {
+      position: fixed;
+      z-index: 60;
+      background: rgba(17, 18, 21, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 12px;
+      color: var(--text-primary);
+      pointer-events: none;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    footer.foot {
+      max-width: 1400px;
+      margin: 24px auto 0;
+      padding: 18px 24px 32px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <polygon points="12,2 22,20 2,20" stroke="#D8BA84" stroke-width="2" fill="rgba(216,186,132,0.12)" />
+            <polygon points="12,8 17,18 7,18" fill="#D8BA84" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            <span>Kova Opt</span>
+            <span class="brand-pill" data-i18n="replaces">替代 Gurobi / CPLEX</span>
+          </div>
+          <div class="brand-sub" data-i18n="subtitle">纯离线确定性组合优化内核 · 3D 装箱 × 车间排产 × 电网 DC-OPF</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="privacy-badge">
+          <span class="dot-live"></span>
+          <span data-i18n="zeroUpload">100% 本地离线运算 · 零云端上传</span>
+        </span>
+        <button class="btn-ghost" id="langToggle">EN / 中文</button>
+        <a class="btn-cta" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener noreferrer" data-i18n="buyBtn">
+          获取商业永久授权
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="hero-strip">
+      <div>
+        <h1 class="hero-title" data-i18n="heroTitle">确定性工业运筹求解工作台</h1>
+        <p class="hero-desc" data-i18n="heroDesc">零许可订阅墙、零数据出境。在浏览器与 Node CLI 中原生执行 3D 极点法集装箱装载、关键路径车间作业排产与 IEEE 节点直流最优潮流计算。</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="pack3d" data-i18n="tabPack">3D 集装箱装箱</button>
+        <button class="tab-btn" data-tab="jssp" data-i18n="tabJssp">车间作业排产</button>
+        <button class="tab-btn" data-tab="opf" data-i18n="tabOpf">电网 DC-OPF</button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: 3D BIN PACKING ==================== -->
+    <section id="panel-pack3d" class="panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-i18n="kVolUtil">容积利用率</span><span class="mono">40ft</span></div>
+          <div class="kpi-val accent mono" id="p-kpi-util">--</div>
+          <div class="kpi-sub mono" id="p-kpi-count">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-i18n="kSupport">最低重力支撑比</span><span class="mono">&ge; 70%</span></div>
+          <div class="kpi-val teal mono" id="p-kpi-support">--</div>
+          <div class="kpi-sub" data-i18n="kZeroOverlap">零重叠 · 零出界硬约束</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-i18n="kCog">重心横向偏心度</span><span class="mono">CoG</span></div>
+          <div class="kpi-val mono" id="p-kpi-cog">--</div>
+          <div class="kpi-sub mono" id="p-kpi-cogxyz">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-i18n="kRuntime">单次求解耗时</span><span class="mono">EP-3DBP</span></div>
+          <div class="kpi-val mono" id="p-kpi-time">--</div>
+          <div class="kpi-sub mono" id="p-kpi-weight">--</div>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="card">
+          <div class="card-header">
+            <span class="card-title" data-i18n="pCtrlTitle">装载参数与视角控制</span>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span data-i18n="pPresetLabel">工业装箱预设</span></div>
+            <select id="p-preset">
+              <option value="200">200 箱全满载 40ft 压测 (1200×235×239 cm)</option>
+              <option value="120">120 箱混装工业纸箱 (40ft 标准柜)</option>
+              <option value="60">60 箱重型托盘精装 (20ft 标准柜)</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span data-i18n="pMinSupport">最小底部支撑比</span>
+              <span class="mono" id="p-sup-val">70%</span>
+            </div>
+            <input type="range" id="p-sup-slider" min="60" max="95" step="5" value="70" />
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span data-i18n="pReplay">逐箱装载回放</span>
+              <span class="mono" id="p-replay-val">100%</span>
+            </div>
+            <input type="range" id="p-replay-slider" min="1" max="200" value="200" />
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span data-i18n="pYaw">水平方位角</span>
+              <span class="mono" id="p-yaw-val">38°</span>
+            </div>
+            <input type="range" id="p-yaw-slider" min="-180" max="180" value="38" />
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span data-i18n="pPitch">俯视仰角</span>
+              <span class="mono" id="p-pitch-val">26°</span>
+            </div>
+            <input type="range" id="p-pitch-slider" min="8" max="72" value="26" />
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-primary" id="p-run-btn" data-i18n="btnResolve">重新确定性求解</button>
+            <button class="btn-ghost" id="p-export-btn" data-i18n="btnExport">导出 JSON</button>
+          </div>
+
+          <div class="audit-list" id="p-audit-list"></div>
+        </aside>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title" data-i18n="pCanvasTitle">等轴测 3D 集装箱装载透视图（可拖拽旋转）</span>
+            <span class="mono" style="font-size:12px;color:var(--text-secondary)" id="p-dim-tag">1200 × 235 × 239 cm</span>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="packCanvas" width="960" height="500"></canvas>
+            <div class="canvas-hud" id="p-hud">拖拽画布旋转视角 · 底部十字准星标注货物质量重心 (CoG)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: JOB-SHOP SCHEDULING ==================== -->
+    <section id="panel-jssp" class="panel">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-i18n="jCmax">最小完工时间</span><span class="mono">C_max</span></div>
+          <div class="kpi-val accent mono" id="j-kpi-cmax">--</div>
+          <div class="kpi-sub mono" id="j-kpi-rule">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-i18n="jUtil">平均设备利用率</span><span class="mono">OEE</span></div>
+          <div class="kpi-val teal mono" id="j-kpi-util">--</div>
+          <div class="kpi-sub" data-i18n="jNoConflict">零机器冲突 · 零前置违约</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-i18n="jCrit">关键路径工序数</span><span class="mono">CPM</span></div>
+          <div class="kpi-val mono" id="j-kpi-cp">--</div>
+          <div class="kpi-sub mono" id="j-kpi-ls">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-i18n="jTime">求解耗时</span><span class="mono">N5-LS</span></div>
+          <div class="kpi-val mono" id="j-kpi-time">--</div>
+          <div class="kpi-sub mono" id="j-kpi-tardy">--</div>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="card">
+          <div class="card-header">
+            <span class="card-title" data-i18n="jCtrlTitle">排产算例与派工规则</span>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span data-i18n="jScenario">车间算例规模</span></div>
+            <select id="j-scenario">
+              <option value="6x6">精密 CNC 6 工件 × 6 机台 (36 工序)</option>
+              <option value="10x8">柔性制造 10 工件 × 8 机台 (80 工序)</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span data-i18n="jRuleLabel">派工启发式规则</span></div>
+            <select id="j-rule">
+              <option value="AUTO">多规则择优 + 关键路径 N5 邻域搜索 (推荐)</option>
+              <option value="MWKR">MWKR (剩余工时最长优先)</option>
+              <option value="MOPNR">MOPNR (剩余工序最多优先)</option>
+              <option value="SPT">SPT (最短加工时间优先)</option>
+              <option value="LPT">LPT (最长加工时间优先)</option>
+              <option value="EDD">EDD (交期松弛最小优先)</option>
+            </select>
+          </div>
+
+          <div class="card-header" style="margin-top:16px">
+            <span class="card-title" data-i18n="jMachUtil">单台设备负荷利用率</span>
+          </div>
+          <div id="j-mach-bars" style="display:grid;gap:10px;"></div>
+        </aside>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title" data-i18n="jGanttTitle">车间作业甘特图（金色边框 = 关键路径工序）</span>
+            <span class="badge-pass" id="j-audit-badge">AUDIT PASS</span>
+          </div>
+          <div class="svg-box">
+            <svg id="jsspSvg" width="940" height="420" viewBox="0 0 940 420" style="width:100%;height:auto;display:block;"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DC-OPF ==================== -->
+    <section id="panel-opf" class="panel">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-i18n="oCost">最优发电总成本</span><span class="mono">$/h</span></div>
+          <div class="kpi-val accent mono" id="o-kpi-cost">--</div>
+          <div class="kpi-sub mono" id="o-kpi-load">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-i18n="oLmp">系统边际电价</span><span class="mono">λ / LMP</span></div>
+          <div class="kpi-val mono" id="o-kpi-lam">--</div>
+          <div class="kpi-sub mono" id="o-kpi-spread">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-i18n="oBalance">潮流功率守恒残差</span><span class="mono">|ΣPg-ΣPd|</span></div>
+          <div class="kpi-val teal mono" id="o-kpi-bal">--</div>
+          <div class="kpi-sub mono" id="o-kpi-kcl">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-i18n="oThermal">支路热极限违约</span><span class="mono">Thermal</span></div>
+          <div class="kpi-val mono" id="o-kpi-therm">--</div>
+          <div class="kpi-sub mono" id="o-kpi-time">--</div>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="card">
+          <div class="card-header">
+            <span class="card-title" data-i18n="oCtrlTitle">IEEE 5-Bus 实时潮流与阻塞仿真</span>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span data-i18n="oLoadScale">全网负荷水平倍率</span>
+              <span class="mono" id="o-load-val">100% (1000 MW)</span>
+            </div>
+            <input type="range" id="o-load-slider" min="50" max="115" step="5" value="100" />
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span data-i18n="oLim14">关键联络线 L1-4 热极限</span>
+              <span class="mono" id="o-lim14-val">240 MW</span>
+            </div>
+            <input type="range" id="o-lim14-slider" min="150" max="360" step="10" value="240" />
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span data-i18n="oLim45">关键联络线 L4-5 热极限</span>
+              <span class="mono" id="o-lim45-val">240 MW</span>
+            </div>
+            <input type="range" id="o-lim45-slider" min="150" max="360" step="10" value="240" />
+          </div>
+
+          <div class="card-header" style="margin-top:14px">
+            <span class="card-title" data-i18n="oGenTable">机组经济调度出力</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>机组</th>
+                <th>节点</th>
+                <th>出力 (MW)</th>
+                <th>利用率</th>
+              </tr>
+            </thead>
+            <tbody id="o-gen-tbody"></tbody>
+          </table>
+        </aside>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title" data-i18n="oTopoTitle">IEEE 节点网络潮流拓扑 × 节点边际电价 (LMP) 分解</span>
+            <span class="badge-pass" id="o-audit-badge">KKT EXACT</span>
+          </div>
+          <div class="opf-split">
+            <div class="svg-box">
+              <svg id="opfTopoSvg" width="520" height="360" viewBox="0 0 520 360" style="width:100%;height:auto;display:block;"></svg>
+            </div>
+            <div class="svg-box">
+              <svg id="opfLmpSvg" width="380" height="360" viewBox="0 0 380 360" style="width:100%;height:auto;display:block;"></svg>
+            </div>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>支路</th>
+                <th>起止节点</th>
+                <th>实际潮流 (MW)</th>
+                <th>热极限 (MW)</th>
+                <th>负载率</th>
+                <th>阻塞影子电价</th>
+              </tr>
+            </thead>
+            <tbody id="o-line-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span data-i18n="footLeft">Kova Opt · 纯离线零依赖工业运筹引擎 · 确定性可复现计算，无任何遥测或外部网络请求</span>
+    <span><a href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;" data-i18n="footLink">商业授权与 CLI 完整源码包 →</a></span>
+  </footer>
+
+  <div id="tooltip" class="tooltip"></div>
+
+  <script>
+  (() => {
+    'use strict';
+    const EPS = 1e-9;
+
+    /* ==================== I18N DICTIONARY ==================== */
+    const I18N = {
+      zh: {
+        replaces: '替代 Gurobi / CPLEX',
+        subtitle: '纯离线确定性组合优化内核 · 3D 装箱 × 车间排产 × 电网 DC-OPF',
+        zeroUpload: '100% 本地离线运算 · 零云端上传',
+        buyBtn: '获取商业永久授权',
+        heroTitle: '确定性工业运筹求解工作台',
+        heroDesc: '零许可订阅墙、零数据出境。在浏览器与 Node CLI 中原生执行 3D 极点法集装箱装载、关键路径车间作业排产与 IEEE 节点直流最优潮流计算。',
+        tabPack: '3D 集装箱装箱',
+        tabJssp: '车间作业排产',
+        tabOpf: '电网 DC-OPF',
+        kVolUtil: '容积利用率',
+        kSupport: '最低重力支撑比',
+        kZeroOverlap: '零重叠 · 零出界硬约束',
+        kCog: '重心横向偏心度',
+        kRuntime: '单次求解耗时',
+        pCtrlTitle: '装载参数与视角控制',
+        pPresetLabel: '工业装箱预设',
+        pMinSupport: '最小底部支撑比',
+        pReplay: '逐箱装载回放',
+        pYaw: '水平方位角',
+        pPitch: '俯视仰角',
+        btnResolve: '重新确定性求解',
+        btnExport: '导出 JSON',
+        pCanvasTitle: '等轴测 3D 集装箱装载透视图（可拖拽旋转）',
+        jCmax: '最小完工时间',
+        jUtil: '平均设备利用率',
+        jNoConflict: '零机器冲突 · 零前置违约',
+        jCrit: '关键路径工序数',
+        jTime: '求解耗时',
+        jCtrlTitle: '排产算例与派工规则',
+        jScenario: '车间算例规模',
+        jRuleLabel: '派工启发式规则',
+        jMachUtil: '单台设备负荷利用率',
+        jGanttTitle: '车间作业甘特图（金色边框 = 关键路径工序）',
+        oCost: '最优发电总成本',
+        oLmp: '系统边际电价',
+        oBalance: '潮流功率守恒残差',
+        oThermal: '支路热极限违约',
+        oCtrlTitle: 'IEEE 5-Bus 实时潮流与阻塞仿真',
+        oLoadScale: '全网负荷水平倍率',
+        oLim14: '关键联络线 L1-4 热极限',
+        oLim45: '关键联络线 L4-5 热极限',
+        oGenTable: '机组经济调度出力',
+        oTopoTitle: 'IEEE 节点网络潮流拓扑 × 节点边际电价 (LMP) 分解',
+        footLeft: 'Kova Opt · 纯离线零依赖工业运筹引擎 · 确定性可复现计算，无任何遥测或外部网络请求',
+        footLink: '商业授权与 CLI 完整源码包 →',
+      },
+      en: {
+        replaces: 'Replaces Gurobi / CPLEX',
+        subtitle: 'Offline Deterministic OR Kernel · 3D Bin Packing × Job-Shop × DC-OPF',
+        zeroUpload: '100% Local Offline · Zero Cloud Upload',
+        buyBtn: 'Get Commercial License',
+        heroTitle: 'Deterministic Industrial Optimization Workbench',
+        heroDesc: 'Zero annual license lock-in, zero data leaves your machine. Execute Extreme-Point 3D container packing, Critical-Path Job-Shop scheduling, and IEEE DC-OPF locally.',
+        tabPack: '3D Bin Packing',
+        tabJssp: 'Job-Shop Scheduling',
+        tabOpf: 'Grid DC-OPF',
+        kVolUtil: 'Volume Utilization',
+        kSupport: 'Min Gravity Support',
+        kZeroOverlap: '0 Overlaps · 0 Out-of-Bounds',
+        kCog: 'Lateral CoG Eccentricity',
+        kRuntime: 'Solve Latency',
+        pCtrlTitle: 'Packing Constraints & Camera',
+        pPresetLabel: 'Industrial Preset',
+        pMinSupport: 'Min Bottom Support Ratio',
+        pReplay: 'Step-by-Step Load Replay',
+        pYaw: 'Azimuth Angle',
+        pPitch: 'Elevation Angle',
+        btnResolve: 'Re-Solve Deterministically',
+        btnExport: 'Export JSON',
+        pCanvasTitle: 'Isometric 3D Container Load View (Drag to Orbit)',
+        jCmax: 'Optimal Makespan',
+        jUtil: 'Mean Machine Utilization',
+        jNoConflict: '0 Conflicts · 0 Precedence Violations',
+        jCrit: 'Critical-Path Operations',
+        jTime: 'Solve Latency',
+        jCtrlTitle: 'Shop-Floor Scenario & Dispatch Rule',
+        jScenario: 'Instance Scale',
+        jRuleLabel: 'Dispatching Heuristic',
+        jMachUtil: 'Per-Machine Utilization',
+        jGanttTitle: 'Job-Shop Gantt Chart (Gold Outline = Critical Path)',
+        oCost: 'Optimal Dispatch Cost',
+        oLmp: 'System Energy Price',
+        oBalance: 'Power Balance Residual',
+        oThermal: 'Max Thermal Violation',
+        oCtrlTitle: 'IEEE 5-Bus Dispatch & Congestion Control',
+        oLoadScale: 'System Load Multiplier',
+        oLim14: 'Corridor L1-4 Thermal Limit',
+        oLim45: 'Corridor L4-5 Thermal Limit',
+        oGenTable: 'Generator Economic Dispatch',
+        oTopoTitle: 'IEEE Grid Power Flow Topology & Nodal LMP Breakdown',
+        footLeft: 'Kova Opt · Zero-Dependency Offline OR Engine · Deterministic & Air-Gap Ready',
+        footLink: 'Commercial License & Full CLI Package →',
+      }
+    };
+
+    let currentLang = 'zh';
+    function applyLang() {
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+    }
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      applyLang();
+    });
+
+    /* ==================== EMBEDDED DETERMINISTIC SOLVERS (IDENTICAL TO solver.mjs) ==================== */
+    function getUniqueOrientations(l, w, h, allowRotate = true, uprightOnly = false) {
+      const raw = !allowRotate ? [[l, w, h]] : uprightOnly ? [[l, w, h], [w, l, h]]
+        : [[l, w, h], [l, h, w], [w, l, h], [w, h, l], [h, l, w], [h, w, l]];
+      const seen = new Set();
+      const out = [];
+      for (const o of raw) {
+        const key = `${o[0].toFixed(3)}_${o[1].toFixed(3)}_${o[2].toFixed(3)}`;
+        if (!seen.has(key)) { seen.add(key); out.push(o); }
+      }
+      return out;
+    }
+
+    function solvePacking3D(problem) {
+      const t0 = performance.now();
+      const { L, W, H, maxWeight = 28000 } = problem.container;
+      const minSupportRatio = problem.options?.minSupportRatio ?? 0.70;
+      const maxEPPool = 240;
+      const cgWeight = 0.65;
+      const items = problem.items.slice().sort((a, b) => {
+        if (a.fragile !== b.fragile) return a.fragile ? 1 : -1;
+        const dv = b.l * b.w * b.h - a.l * a.w * a.h;
+        if (Math.abs(dv) > EPS) return dv;
+        return b.weight - a.weight;
+      });
+
+      const nMax = items.length;
+      const suffixMinDim = new Float64Array(nMax + 1);
+      suffixMinDim[nMax] = Infinity;
+      for (let i = nMax - 1; i >= 0; i--) {
+        const md = Math.min(items[i].l, items[i].w, items[i].h);
+        suffixMinDim[i] = md < suffixMinDim[i + 1] ? md : suffixMinDim[i + 1];
+      }
+
+      const px = new Float64Array(nMax), py = new Float64Array(nMax), pz = new Float64Array(nMax);
+      const px2 = new Float64Array(nMax), py2 = new Float64Array(nMax), pz2 = new Float64Array(nMax);
+      const pFragile = new Uint8Array(nMax);
+      let placedCount = 0;
+      const placements = [];
+      let eps = [{ x: 0, y: 0, z: 0, rsX: L, rsY: W, rsZ: H }];
+      const epSet = new Set(['0_0_0']);
+
+      const computeRS = (rx, ry, rz) => {
+        let rsX = L - rx, rsY = W - ry, rsZ = H - rz;
+        for (let i = 0; i < placedCount; i++) {
+          if (rx >= px[i] - 1e-7 && rx < px2[i] - 1e-7 && ry >= py[i] - 1e-7 && ry < py2[i] - 1e-7 && rz >= pz[i] - 1e-7 && rz < pz2[i] - 1e-7) return null;
+          if (px[i] >= rx - 1e-7 && ry >= py[i] - 1e-7 && ry < py2[i] - 1e-7 && rz >= pz[i] - 1e-7 && rz < pz2[i] - 1e-7) rsX = Math.min(rsX, px[i] - rx);
+          if (py[i] >= ry - 1e-7 && rx >= px[i] - 1e-7 && rx < px2[i] - 1e-7 && rz >= pz[i] - 1e-7 && rz < pz2[i] - 1e-7) rsY = Math.min(rsY, py[i] - ry);
+          if (pz[i] >= rz - 1e-7 && rx >= px[i] - 1e-7 && rx < px2[i] - 1e-7 && ry >= py[i] - 1e-7 && ry < py2[i] - 1e-7) rsZ = Math.min(rsZ, pz[i] - rz);
+        }
+        return { rsX, rsY, rsZ };
+      };
+      const addEP = (x, y, z, minDim) => {
+        if (x < -1e-7 || y < -1e-7 || z < -1e-7) return;
+        const rx = Math.abs(x) < 1e-7 ? 0 : x, ry = Math.abs(y) < 1e-7 ? 0 : y, rz = Math.abs(z) < 1e-7 ? 0 : z;
+        if (L - rx + 1e-6 < minDim || W - ry + 1e-6 < minDim || H - rz + 1e-6 < minDim) return;
+        const key = `${Math.round(rx * 1000)}_${Math.round(ry * 1000)}_${Math.round(rz * 1000)}`;
+        if (epSet.has(key)) return;
+        const rs = computeRS(rx, ry, rz);
+        if (!rs || rs.rsX + 1e-6 < minDim || rs.rsY + 1e-6 < minDim || rs.rsZ + 1e-6 < minDim) return;
+        epSet.add(key);
+        eps.push({ x: rx, y: ry, z: rz, rsX: rs.rsX, rsY: rs.rsY, rsZ: rs.rsZ });
+      };
+
+      let totalWeight = 0, totalVolume = 0, momentX = 0, momentY = 0, momentZ = 0;
+      const halfL = L * 0.5, halfW = W * 0.5;
+
+      for (let idx = 0; idx < nMax; idx++) {
+        const item = items[idx];
+        if (totalWeight + item.weight > maxWeight + EPS) continue;
+        const orientations = getUniqueOrientations(item.l, item.w, item.h, item.allowRotate, item.uprightOnly);
+        const minRemDimCur = suffixMinDim[idx];
+        let bestScore = Infinity, bestPlacement = null;
+
+        const evalCand = (ex, ey, ez, dl, dw, dh, rsX, rsY, rsZ) => {
+          const ex2 = ex + dl, ey2 = ey + dw, ez2 = ez + dh;
+          if (ex < -1e-7 || ey < -1e-7 || ez < -1e-7 || ex2 > L + 1e-7 || ey2 > W + 1e-7 || ez2 > H + 1e-7) return;
+          let collided = false, supportArea = 0, fragileViol = false, contactArea = 0;
+          for (let i = 0; i < placedCount; i++) {
+            const bx = px[i], bx2 = px2[i], by = py[i], by2 = py2[i], bz = pz[i], bz2 = pz2[i];
+            if (ex2 <= bx + 1e-7 || ex >= bx2 - 1e-7) {
+              if (Math.abs(ex - bx2) < 1e-6 || Math.abs(ex2 - bx) < 1e-6) {
+                const cy = Math.min(ey2, by2) - Math.max(ey, by);
+                const cz = Math.min(ez2, bz2) - Math.max(ez, bz);
+                if (cy > 1e-7 && cz > 1e-7) contactArea += cy * cz;
+              }
+              continue;
+            }
+            if (ey2 <= by + 1e-7 || ey >= by2 - 1e-7) {
+              if (Math.abs(ey - by2) < 1e-6 || Math.abs(ey2 - by) < 1e-6) {
+                const ox = Math.min(ex2, bx2) - Math.max(ex, bx);
+                const cz = Math.min(ez2, bz2) - Math.max(ez, bz);
+                if (cz > 1e-7) contactArea += ox * cz;
+              }
+              continue;
+            }
+            if (ez2 > bz + 1e-7 && ez < bz2 - 1e-7) { collided = true; break; }
+            if (ez > 1e-7 && Math.abs(bz2 - ez) < 1e-6) {
+              const area = (Math.min(ex2, bx2) - Math.max(ex, bx)) * (Math.min(ey2, by2) - Math.max(ey, by));
+              supportArea += area; contactArea += area;
+              if (pFragile[i] && !item.fragile && item.weight > 2) fragileViol = true;
+            }
+          }
+          if (collided || fragileViol) return;
+          const baseArea = dl * dw;
+          const supportRatio = ez <= 1e-7 ? 1.0 : supportArea / baseArea;
+          if (supportRatio + 1e-9 < minSupportRatio) return;
+          if (ez <= 1e-7) contactArea += baseArea;
+          if (ex <= 1e-7 || Math.abs(ex2 - L) < 1e-6) contactArea += dw * dh;
+          if (ey <= 1e-7 || Math.abs(ey2 - W) < 1e-6) contactArea += dl * dh;
+          const contactRatio = contactArea / (2 * (dl * dw + dl * dh + dw * dh));
+          const newW = totalWeight + item.weight;
+          const eccY = Math.abs(((momentY + item.weight * (ey + dw * 0.5)) / newW) - halfW) / halfW;
+          const eccX = Math.abs(((momentX + item.weight * (ex + dl * 0.5)) / newW) - halfL) / halfL;
+          const remY = rsY - dw, remZ = rsZ - dh;
+          let gapScore = 0;
+          if (remY < 1e-4) gapScore -= 0.38; else if (remY < minRemDimCur - 1e-4) gapScore += 0.95 * (remY / W);
+          if (remZ < 1e-4) gapScore -= 0.30; else if (remZ < minRemDimCur - 1e-4) gapScore += 0.70 * (remZ / H);
+          const score = (ez / H) * 1.40 + (ex / L) * 1.75 + gapScore - contactRatio * 1.30 - supportRatio * 0.25 + cgWeight * (eccY * 2.1 + eccX * 0.15);
+          if (score < bestScore) { bestScore = score; bestPlacement = { x: ex, y: ey, z: ez, dl, dw, dh, supportRatio }; }
+        };
+
+        for (let eIdx = 0; eIdx < eps.length; eIdx++) {
+          const ep = eps[eIdx];
+          for (let oIdx = 0; oIdx < orientations.length; oIdx++) {
+            const [dl, dw, dh] = orientations[oIdx];
+            if (dl <= ep.rsX + 1e-6 && dw <= ep.rsY + 1e-6 && dh <= ep.rsZ + 1e-6) evalCand(ep.x, ep.y, ep.z, dl, dw, dh, ep.rsX, ep.rsY, ep.rsZ);
+            if (ep.y <= 1e-6 && dl <= ep.rsX + 1e-6 && dh <= ep.rsZ + 1e-6 && W - dw > 1e-4) evalCand(ep.x, W - dw, ep.z, dl, dw, dh, ep.rsX, dw, ep.rsZ);
+          }
+        }
+        if (!bestPlacement) continue;
+
+        const { x, y, z, dl, dw, dh, supportRatio } = bestPlacement;
+        const x2 = x + dl, y2 = y + dw, z2 = z + dh;
+        px[placedCount] = x; py[placedCount] = y; pz[placedCount] = z;
+        px2[placedCount] = x2; py2[placedCount] = y2; pz2[placedCount] = z2;
+        pFragile[placedCount] = item.fragile ? 1 : 0;
+        placedCount++;
+        totalWeight += item.weight; totalVolume += dl * dw * dh;
+        momentX += item.weight * (x + dl * 0.5); momentY += item.weight * (y + dw * 0.5); momentZ += item.weight * (z + dh * 0.5);
+        placements.push({ id: item.id, sku: item.sku, x, y, z, dl, dw, dh, weight: item.weight, fragile: item.fragile, supportRatio, color: item.color });
+
+        const minRemDim = suffixMinDim[idx + 1];
+        const nextEps = [];
+        for (const p of eps) {
+          if (p.x >= x - 1e-7 && p.x < x2 - 1e-7 && p.y >= y - 1e-7 && p.y < y2 - 1e-7 && p.z >= z - 1e-7 && p.z < z2 - 1e-7) {
+            epSet.delete(`${Math.round(p.x * 1000)}_${Math.round(p.y * 1000)}_${Math.round(p.z * 1000)}`);
+            continue;
+          }
+          if (x >= p.x - 1e-7 && p.y >= y - 1e-7 && p.y < y2 - 1e-7 && p.z >= z - 1e-7 && p.z < z2 - 1e-7) p.rsX = Math.min(p.rsX, x - p.x);
+          if (y >= p.y - 1e-7 && p.x >= x - 1e-7 && p.x < x2 - 1e-7 && p.z >= z - 1e-7 && p.z < z2 - 1e-7) p.rsY = Math.min(p.rsY, y - p.y);
+          if (z >= p.z - 1e-7 && p.x >= x - 1e-7 && p.x < x2 - 1e-7 && p.y >= y - 1e-7 && p.y < y2 - 1e-7) p.rsZ = Math.min(p.rsZ, z - p.z);
+          if (p.rsX + 1e-6 < minRemDim || p.rsY + 1e-6 < minRemDim || p.rsZ + 1e-6 < minRemDim) {
+            epSet.delete(`${Math.round(p.x * 1000)}_${Math.round(p.y * 1000)}_${Math.round(p.z * 1000)}`);
+            continue;
+          }
+          nextEps.push(p);
+        }
+        eps = nextEps;
+
+        let maxYX = 0, maxZX = 0, maxXY = 0, maxZY = 0, maxXZ = 0, maxYZ = 0;
+        for (let i = 0; i < placedCount - 1; i++) {
+          if (px[i] < x2 + 1e-7 && px2[i] > x2 - 1e-7) {
+            if (pz[i] < z2 - 1e-7 && pz2[i] > z + 1e-7 && py2[i] <= y + 1e-7) maxYX = Math.max(maxYX, py2[i]);
+            if (py[i] < y2 - 1e-7 && py2[i] > y + 1e-7 && pz2[i] <= z + 1e-7) maxZX = Math.max(maxZX, pz2[i]);
+          }
+          if (py[i] < y2 + 1e-7 && py2[i] > y2 - 1e-7) {
+            if (pz[i] < z2 - 1e-7 && pz2[i] > z + 1e-7 && px2[i] <= x + 1e-7) maxXY = Math.max(maxXY, px2[i]);
+            if (px[i] < x2 - 1e-7 && px2[i] > x + 1e-7 && pz2[i] <= z + 1e-7) maxZY = Math.max(maxZY, pz2[i]);
+          }
+          if (pz[i] < z2 + 1e-7 && pz2[i] > z2 - 1e-7) {
+            if (py[i] < y2 - 1e-7 && py2[i] > y + 1e-7 && px2[i] <= x + 1e-7) maxXZ = Math.max(maxXZ, px2[i]);
+            if (px[i] < x2 - 1e-7 && px2[i] > x + 1e-7 && py2[i] <= y + 1e-7) maxYZ = Math.max(maxYZ, py2[i]);
+          }
+        }
+        if (minRemDim < Infinity) {
+          addEP(x2, y, z, minRemDim); addEP(x, y2, z, minRemDim); addEP(x, y, z2, minRemDim);
+          addEP(x2, maxYX, z, minRemDim); addEP(x2, y, maxZX, minRemDim);
+          addEP(maxXY, y2, z, minRemDim); addEP(x, y2, maxZY, minRemDim);
+          addEP(maxXZ, y, z2, minRemDim); addEP(x, maxYZ, z2, minRemDim);
+        }
+        eps.sort((a, b) => (a.x - b.x) || (a.z - b.z) || (a.y - b.y));
+        if (eps.length > maxEPPool) {
+          eps = eps.slice(0, maxEPPool);
+          epSet.clear();
+          eps.forEach(p => epSet.add(`${Math.round(p.x * 1000)}_${Math.round(p.y * 1000)}_${Math.round(p.z * 1000)}`));
+        }
+      }
+
+      // Independent post-audit
+      let overlaps = 0, oob = 0, minSup = 1.0;
+      for (let i = 0; i < placements.length; i++) {
+        const a = placements[i];
+        if (a.x < -1e-6 || a.y < -1e-6 || a.z < -1e-6 || a.x + a.dl > L + 1e-6 || a.y + a.dw > W + 1e-6 || a.z + a.dh > H + 1e-6) oob++;
+        minSup = Math.min(minSup, a.supportRatio);
+        for (let j = i + 1; j < placements.length; j++) {
+          const b = placements[j];
+          const ox = Math.min(a.x + a.dl, b.x + b.dl) - Math.max(a.x, b.x);
+          const oy = Math.min(a.y + a.dw, b.y + b.dw) - Math.max(a.y, b.y);
+          const oz = Math.min(a.z + a.dh, b.z + b.dh) - Math.max(a.z, b.z);
+          if (ox > 1e-6 && oy > 1e-6 && oz > 1e-6) overlaps++;
+        }
+      }
+
+      const cgX = totalWeight > 0 ? momentX / totalWeight : halfL;
+      const cgY = totalWeight > 0 ? momentY / totalWeight : halfW;
+      const cgZ = totalWeight > 0 ? momentZ / totalWeight : 0;
+      return {
+        container: { L, W, H, maxWeight },
+        placedCount, totalInputCount: nMax,
+        volumeUtilization: totalVolume / (L * W * H),
+        totalWeight,
+        cg: { x: cgX, y: cgY, z: cgZ },
+        eccX: Math.abs(cgX - halfL) / halfL,
+        eccY: Math.abs(cgY - halfW) / halfW,
+        placements,
+        runtimeMs: Number((performance.now() - t0).toFixed(2)),
+        audit: { overlaps, oob, minSup, passed: overlaps === 0 && oob === 0 && minSup + 1e-6 >= minSupportRatio }
+      };
+    }
+
+    function createPackingPreset(count) {
+      let seed = 20270319;
+      const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      const palette = ['#D8BA84', '#5EBCB6', '#6F89AE', '#B28A67', '#5E8E7E', '#8F829D'];
+      const templates = [
+        { sku: 'CRT-A', l: 100, w: 78, h: 78, weight: 95 },
+        { sku: 'CRT-B', l: 100, w: 58, h: 59, weight: 72 },
+        { sku: 'CRT-C', l: 80,  w: 58, h: 59, weight: 58 },
+        { sku: 'CRT-D', l: 60,  w: 58, h: 59, weight: 44 },
+        { sku: 'CRT-E', l: 60,  w: 47, h: 59, weight: 36 },
+        { sku: 'CRT-F', l: 50,  w: 47, h: 47, weight: 25 },
+      ];
+      const container = count === 60
+        ? { L: 590, W: 235, H: 239, maxWeight: 22000 }
+        : { L: 1200, W: 235, H: 239, maxWeight: 28000 };
+      const items = [];
+      for (let i = 0; i < count; i++) {
+        const t = templates[Math.floor(rand() * templates.length)];
+        items.push({ id: `BOX-${String(i + 1).padStart(3, '0')}`, sku: t.sku, l: t.l, w: t.w, h: t.h, weight: t.weight, allowRotate: true, uprightOnly: i % 5 === 0, fragile: i % 19 === 0, color: palette[i % palette.length] });
+      }
+      return { container, items };
+    }
+
+    /* --- JSSP Solver --- */
+    function findGap(ivs, ready, dur) {
+      let c = ready;
+      for (let i = 0; i < ivs.length; i++) {
+        if (c + dur <= ivs[i].start + EPS) return { start: c, idx: i };
+        if (ivs[i].end > c) c = ivs[i].end;
+      }
+      return { start: c, idx: ivs.length };
+    }
+    function evalDAG(jobs, machOrder) {
+      const nodes = new Map(), adj = new Map(), rev = new Map(), indeg = new Map();
+      jobs.forEach((job, j) => job.ops.forEach((op, k) => {
+        const uid = `${j}_${k}`;
+        nodes.set(uid, { uid, j, jobId: job.id, k, machine: op.machine, duration: op.duration, start: 0, end: 0, ls: 0, lf: 0, slack: 0, isCritical: false });
+        adj.set(uid, []); rev.set(uid, []); indeg.set(uid, 0);
+      }));
+      const addE = (u, v) => { adj.get(u).push(v); rev.get(v).push(u); indeg.set(v, indeg.get(v) + 1); };
+      jobs.forEach((job, j) => { for (let k = 0; k + 1 < job.ops.length; k++) addE(`${j}_${k}`, `${j}_${k + 1}`); });
+      for (const seq of machOrder.values()) for (let i = 0; i + 1 < seq.length; i++) addE(seq[i], seq[i + 1]);
+      const q = [], topo = [];
+      for (const [u, d] of indeg) if (d === 0) q.push(u);
+      for (let h = 0; h < q.length; h++) {
+        const u = q[h]; topo.push(u);
+        for (const v of adj.get(u)) { const nd = indeg.get(v) - 1; indeg.set(v, nd); if (nd === 0) q.push(v); }
+      }
+      if (topo.length !== nodes.size) return null;
+      let makespan = 0;
+      for (const u of topo) {
+        const n = nodes.get(u);
+        let es = 0;
+        for (const p of rev.get(u)) es = Math.max(es, nodes.get(p).end);
+        n.start = es; n.end = es + n.duration;
+        if (n.end > makespan) makespan = n.end;
+      }
+      for (let i = topo.length - 1; i >= 0; i--) {
+        const n = nodes.get(topo[i]);
+        let lf = makespan;
+        for (const s of adj.get(n.uid)) lf = Math.min(lf, nodes.get(s).ls);
+        n.lf = lf; n.ls = lf - n.duration; n.slack = Math.max(0, n.ls - n.start); n.isCritical = n.slack <= 1e-7;
+      }
+      return { makespan, nodes };
+    }
+    function solveJobShop(problem, ruleOpt = 'AUTO') {
+      const t0 = performance.now();
+      const { jobs, machines } = problem;
+      const rules = ruleOpt === 'AUTO' ? ['MWKR', 'MOPNR', 'HYBRID', 'SPT', 'LPT', 'EDD'] : [ruleOpt];
+      let bestEval = null, bestOrder = null, bestRule = rules[0];
+
+      for (const rule of rules) {
+        const nJ = jobs.length;
+        const nextOp = new Int32Array(nJ), jobReady = new Float64Array(nJ), remW = new Float64Array(nJ), remO = new Int32Array(nJ);
+        let totalOps = 0;
+        jobs.forEach((jb, j) => { remW[j] = jb.ops.reduce((a, b) => a + b.duration, 0); remO[j] = jb.ops.length; totalOps += jb.ops.length; });
+        const mIvs = new Map(machines.map(m => [m, []]));
+        for (let step = 0; step < totalOps; step++) {
+          let minC = Infinity, confM = null;
+          const cands = [];
+          for (let j = 0; j < nJ; j++) {
+            const k = nextOp[j]; if (k >= jobs[j].ops.length) continue;
+            const op = jobs[j].ops[k];
+            const { start, idx } = findGap(mIvs.get(op.machine), jobReady[j], op.duration);
+            const end = start + op.duration;
+            cands.push({ j, k, op, start, end, idx });
+            if (end < minC - EPS) { minC = end; confM = op.machine; }
+          }
+          const pool = cands.filter(c => c.op.machine === confM && c.start < minC - EPS);
+          const pick = pool.length ? pool : cands;
+          pick.sort((a, b) => {
+            if (rule === 'MWKR') return (remW[b.j] - remW[a.j]) || (a.start - b.start);
+            if (rule === 'MOPNR') return (remO[b.j] - remO[a.j]) || (remW[b.j] - remW[a.j]);
+            if (rule === 'SPT') return (a.op.duration - b.op.duration) || (remW[b.j] - remW[a.j]);
+            if (rule === 'LPT') return (b.op.duration - a.op.duration) || (remW[b.j] - remW[a.j]);
+            if (rule === 'EDD') return ((jobs[a.j].dueDate - remW[a.j]) - (jobs[b.j].dueDate - remW[b.j]));
+            return (a.start - remW[a.j] * 0.65) - (b.start - remW[b.j] * 0.65);
+          });
+          const ch = pick[0];
+          mIvs.get(ch.op.machine).splice(ch.idx, 0, { uid: `${ch.j}_${ch.k}`, start: ch.start, end: ch.end });
+          nextOp[ch.j]++; jobReady[ch.j] = ch.end; remW[ch.j] -= ch.op.duration; remO[ch.j]--;
+        }
+        const mOrd = new Map();
+        for (const [m, ivs] of mIvs) mOrd.set(m, ivs.map(x => x.uid));
+        const ev = evalDAG(jobs, mOrd);
+        if (ev && (!bestEval || ev.makespan < bestEval.makespan - EPS)) { bestEval = ev; bestOrder = mOrd; bestRule = rule; }
+      }
+
+      let lsImpr = 0;
+      if (ruleOpt === 'AUTO') {
+        for (let it = 0; it < 80; it++) {
+          let improved = false, bestCand = bestEval, bestSwap = null;
+          for (const [m, seq] of bestOrder) {
+            for (let i = 0; i + 1 < seq.length; i++) {
+              const u = bestEval.nodes.get(seq[i]), v = bestEval.nodes.get(seq[i + 1]);
+              if (!u.isCritical || !v.isCritical || Math.abs(u.end - v.start) > 1e-6) continue;
+              const tr = new Map(bestOrder);
+              const ns = seq.slice(); ns[i] = seq[i + 1]; ns[i + 1] = seq[i]; tr.set(m, ns);
+              const ev = evalDAG(jobs, tr);
+              if (ev && ev.makespan < bestCand.makespan - EPS) { bestCand = ev; bestSwap = tr; improved = true; }
+            }
+          }
+          if (!improved) break;
+          bestEval = bestCand; bestOrder = bestSwap; lsImpr++;
+        }
+      }
+
+      const schedule = Array.from(bestEval.nodes.values());
+      const makespan = bestEval.makespan;
+      const machineStats = machines.map(m => {
+        const busy = schedule.filter(s => s.machine === m).reduce((a, s) => a + s.duration, 0);
+        return { machine: m, busy, utilization: makespan > 0 ? busy / makespan : 0 };
+      });
+      const avgUtil = machineStats.reduce((a, s) => a + s.utilization, 0) / machines.length;
+      let tardy = 0;
+      jobs.forEach((jb, j) => { const ln = bestEval.nodes.get(`${j}_${jb.ops.length - 1}`); tardy += Math.max(0, ln.end - jb.dueDate); });
+      return {
+        makespan, selectedRule: bestRule, lsImpr, avgUtil, tardy, machines, machineStats,
+        criticalCount: schedule.filter(s => s.isCritical).length,
+        schedule, runtimeMs: Number((performance.now() - t0).toFixed(2))
+      };
+    }
+
+    /* --- DC-OPF Solver (PTDF + ALM + Exact Active-Set KKT Polish) --- */
+    function solveLinSys(A, b) {
+      const n = b.length;
+      const M = A.map((r, i) => Float64Array.from([...r, b[i]]));
+      for (let col = 0; col < n; col++) {
+        let piv = col, mx = Math.abs(M[col][col]);
+        for (let r = col + 1; r < n; r++) if (Math.abs(M[r][col]) > mx) { mx = Math.abs(M[r][col]); piv = r; }
+        if (mx < 1e-13) return null;
+        if (piv !== col) [M[col], M[piv]] = [M[piv], M[col]];
+        const d = M[col][col];
+        for (let j = col; j <= n; j++) M[col][j] /= d;
+        for (let r = 0; r < n; r++) if (r !== col) {
+          const f = M[r][col]; if (Math.abs(f) < 1e-16) continue;
+          for (let j = col; j <= n; j++) M[r][j] -= f * M[col][j];
+        }
+      }
+      return Float64Array.from(M, r => r[n]);
+    }
+    function invertMat(A) {
+      const n = A.length;
+      const M = A.map((r, i) => { const row = new Float64Array(2 * n); row.set(r, 0); row[n + i] = 1; return row; });
+      for (let c = 0; c < n; c++) {
+        let p = c, mx = Math.abs(M[c][c]);
+        for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > mx) { mx = Math.abs(M[r][c]); p = r; }
+        if (p !== c) [M[c], M[p]] = [M[p], M[c]];
+        const d = M[c][c];
+        for (let j = 0; j < 2 * n; j++) M[c][j] /= d;
+        for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; for (let j = 0; j < 2 * n; j++) M[r][j] -= f * M[c][j]; }
+      }
+      return M.map(r => r.slice(n));
+    }
+    function projBoxSimplex(v, pMin, pMax, target) {
+      let lo = Infinity, hi = -Infinity;
+      for (let i = 0; i < v.length; i++) { lo = Math.min(lo, pMin[i] - v[i]); hi = Math.max(hi, pMax[i] - v[i]); }
+      lo -= 1; hi += 1;
+      for (let it = 0; it < 75; it++) {
+        const mid = 0.5 * (lo + hi);
+        let s = 0;
+        for (let i = 0; i < v.length; i++) s += Math.min(pMax[i], Math.max(pMin[i], v[i] + mid));
+        if (s < target) lo = mid; else hi = mid;
+      }
+      const lam = 0.5 * (lo + hi);
+      return Float64Array.from(v, (x, i) => Math.min(pMax[i], Math.max(pMin[i], x + lam)));
+    }
+    function solveDCOPF(prob) {
+      const t0 = performance.now();
+      const { buses, generators, lines, baseMVA = 100 } = prob;
+      const N = buses.length, G = generators.length, M = lines.length;
+      const bMap = new Map(buses.map((b, i) => [b.id, i]));
+      const slackIdx = Math.max(0, buses.findIndex(b => b.isSlack));
+      const loadVec = Float64Array.from(buses, b => b.loadMW);
+      const totalLoad = loadVec.reduce((a, b) => a + b, 0);
+
+      const pMin = Float64Array.from(generators, g => g.pMin);
+      const pMax = Float64Array.from(generators, g => g.pMax);
+      const c2 = Float64Array.from(generators, g => g.c2 > 0 ? g.c2 : 1e-7);
+      const c1 = Float64Array.from(generators, g => g.c1);
+      const c0 = Float64Array.from(generators, g => g.c0 || 0);
+      const gBus = Int32Array.from(generators, g => bMap.get(g.busId));
+
+      const Bfull = Array.from({ length: N }, () => new Float64Array(N));
+      const lU = new Int32Array(M), lV = new Int32Array(M), lB = new Float64Array(M), lLim = new Float64Array(M);
+      lines.forEach((ln, e) => {
+        const u = bMap.get(ln.from), v = bMap.get(ln.to), b = baseMVA / ln.reactance;
+        lU[e] = u; lV[e] = v; lB[e] = b; lLim[e] = ln.limitMW;
+        Bfull[u][u] += b; Bfull[v][v] += b; Bfull[u][v] -= b; Bfull[v][u] -= b;
+      });
+      const nonSlack = [];
+      const f2r = new Int32Array(N).fill(-1);
+      for (let i = 0; i < N; i++) if (i !== slackIdx) { f2r[i] = nonSlack.length; nonSlack.push(i); }
+      const BredInv = invertMat(nonSlack.map(r => Float64Array.from(nonSlack, c => Bfull[r][c])));
+
+      const PTDF = Array.from({ length: M }, () => new Float64Array(N));
+      const fBase = new Float64Array(M);
+      for (let e = 0; e < M; e++) {
+        const ru = f2r[lU[e]], rv = f2r[lV[e]], b = lB[e];
+        let lf = 0;
+        for (let k = 0; k < N; k++) {
+          const rk = f2r[k];
+          PTDF[e][k] = rk === -1 ? 0 : b * ((ru === -1 ? 0 : BredInv[ru][rk]) - (rv === -1 ? 0 : BredInv[rv][rk]));
+          lf -= PTDF[e][k] * loadVec[k];
+        }
+        fBase[e] = lf;
+      }
+      const S = Array.from({ length: M }, (_, e) => Float64Array.from({ length: G }, (_, g) => PTDF[e][gBus[g]]));
+
+      let p = projBoxSimplex(Float64Array.from({ length: G }, (_, g) => 0.5 * (pMin[g] + pMax[g])), pMin, pMax, totalLoad);
+      const muP = new Float64Array(M), muN = new Float64Array(M);
+      let rho = 1.0, sFrob2 = 0, mx2c2 = 0;
+      for (let e = 0; e < M; e++) for (let g = 0; g < G; g++) sFrob2 += S[e][g] * S[e][g];
+      for (let g = 0; g < G; g++) mx2c2 = Math.max(mx2c2, 2 * c2[g]);
+      const flows = new Float64Array(M), grad = new Float64Array(G);
+
+      for (let out = 0; out < 32; out++) {
+        const step = 1 / Math.max(1e-3, mx2c2 + rho * (sFrob2 + 1e-6));
+        let y = p.slice(), tN = 1;
+        for (let inn = 0; inn < 140; inn++) {
+          for (let e = 0; e < M; e++) { let f = fBase[e]; for (let g = 0; g < G; g++) f += S[e][g] * y[g]; flows[e] = f; }
+          for (let g = 0; g < G; g++) grad[g] = 2 * c2[g] * y[g] + c1[g];
+          for (let e = 0; e < M; e++) {
+            const c = Math.max(0, muP[e] + rho * (flows[e] - lLim[e])) - Math.max(0, muN[e] + rho * (-flows[e] - lLim[e]));
+            if (Math.abs(c) > 1e-14) for (let g = 0; g < G; g++) grad[g] += c * S[e][g];
+          }
+          const z = Float64Array.from({ length: G }, (_, g) => y[g] - step * grad[g]);
+          const pN = projBoxSimplex(z, pMin, pMax, totalLoad);
+          let dn = 0, rdot = 0;
+          for (let g = 0; g < G; g++) { const d = pN[g] - p[g]; dn += d * d; rdot += (y[g] - pN[g]) * d; }
+          const tNext = 0.5 * (1 + Math.sqrt(1 + 4 * tN * tN));
+          if (rdot > 0) { y = pN.slice(); tN = 1; } else { const b = (tN - 1) / tNext; for (let g = 0; g < G; g++) y[g] = pN[g] + b * (pN[g] - p[g]); tN = tNext; }
+          p = pN; if (dn < 1e-17) break;
+        }
+        let maxV = 0;
+        for (let e = 0; e < M; e++) {
+          let f = fBase[e]; for (let g = 0; g < G; g++) f += S[e][g] * p[g]; flows[e] = f;
+          muP[e] = Math.max(0, muP[e] + rho * (f - lLim[e]));
+          muN[e] = Math.max(0, muN[e] + rho * (-f - lLim[e]));
+          maxV = Math.max(maxV, f - lLim[e], -f - lLim[e]);
+        }
+        if (maxV < 1e-8 && out >= 8) break;
+        rho = Math.min(1e5, rho * 2.2);
+      }
+
+      const active = [];
+      for (let e = 0; e < M; e++) {
+        if (muP[e] > 1e-6 || flows[e] >= lLim[e] - 1e-4) active.push({ e, s: 1 });
+        else if (muN[e] > 1e-6 || -flows[e] >= lLim[e] - 1e-4) active.push({ e, s: -1 });
+      }
+      const freeG = [], fixP = new Float64Array(G), isFix = new Uint8Array(G);
+      for (let g = 0; g < G; g++) {
+        if (p[g] <= pMin[g] + 1e-4) { isFix[g] = 1; fixP[g] = pMin[g]; }
+        else if (p[g] >= pMax[g] - 1e-4) { isFix[g] = 2; fixP[g] = pMax[g]; }
+        else freeG.push(g);
+      }
+      let lamSys = 0;
+      const muNet = Float64Array.from({ length: M }, (_, e) => muP[e] - muN[e]);
+      let polished = false;
+      if (freeG.length >= 1 + active.length) {
+        const nF = freeG.length, nA = active.length, dim = nF + 1 + nA;
+        const K = Array.from({ length: dim }, () => new Float64Array(dim)), rhs = new Float64Array(dim);
+        for (let i = 0; i < nF; i++) {
+          const g = freeG[i]; K[i][i] = 2 * c2[g]; K[i][nF] = -1;
+          for (let a = 0; a < nA; a++) K[i][nF + 1 + a] = active[a].s * S[active[a].e][g];
+          rhs[i] = -c1[g];
+        }
+        let fSum = 0; for (let g = 0; g < G; g++) if (isFix[g]) fSum += fixP[g];
+        for (let i = 0; i < nF; i++) K[nF][i] = 1; rhs[nF] = totalLoad - fSum;
+        for (let a = 0; a < nA; a++) {
+          const { e, s } = active[a];
+          let ff = fBase[e]; for (let g = 0; g < G; g++) if (isFix[g]) ff += S[e][g] * fixP[g];
+          for (let i = 0; i < nF; i++) K[nF + 1 + a][i] = s * S[e][freeG[i]];
+          rhs[nF + 1 + a] = lLim[e] - s * ff;
+        }
+        const sol = solveLinSys(K, rhs);
+        if (sol) {
+          let ok = true;
+          const pt = p.slice();
+          for (let g = 0; g < G; g++) if (isFix[g]) pt[g] = fixP[g];
+          for (let i = 0; i < nF; i++) { const g = freeG[i]; if (sol[i] < pMin[g] - 1e-5 || sol[i] > pMax[g] + 1e-5) ok = false; pt[g] = Math.min(pMax[g], Math.max(pMin[g], sol[i])); }
+          for (let a = 0; a < nA; a++) if (sol[nF + 1 + a] < -1e-5) ok = false;
+          if (ok) {
+            for (let e = 0; e < M; e++) { let f = fBase[e]; for (let g = 0; g < G; g++) f += S[e][g] * pt[g]; if (Math.abs(f) > lLim[e] + 1e-4) ok = false; }
+          }
+          if (ok) { p = pt; lamSys = sol[nF]; muNet.fill(0); active.forEach((a, idx) => { muNet[a.e] = a.s * Math.max(0, sol[nF + 1 + idx]); }); polished = true; }
+        }
+      }
+      if (!polished) {
+        let ls = 0, lc = 0;
+        for (let g = 0; g < G; g++) if (p[g] > pMin[g] + 1e-3 && p[g] < pMax[g] - 1e-3) {
+          let cg = 0; for (let e = 0; e < M; e++) cg += muNet[e] * S[e][g];
+          ls += 2 * c2[g] * p[g] + c1[g] + cg; lc++;
+        }
+        lamSys = lc ? ls / lc : 25;
+      }
+
+      const pGenBus = new Float64Array(N);
+      let totalGen = 0, totalCost = 0;
+      for (let g = 0; g < G; g++) { pGenBus[gBus[g]] += p[g]; totalGen += p[g]; totalCost += generators[g].c2 * p[g] * p[g] + c1[g] * p[g] + c0[g]; }
+      const pNet = Float64Array.from({ length: N }, (_, i) => pGenBus[i] - loadVec[i]);
+      const theta = new Float64Array(N);
+      nonSlack.forEach((origR, r) => { let v = 0; for (let c = 0; c < nonSlack.length; c++) v += BredInv[r][c] * pNet[nonSlack[c]]; theta[origR] = v; });
+
+      let maxNodalRes = 0;
+      for (let i = 0; i < N; i++) { let fo = 0; for (let j = 0; j < N; j++) fo += Bfull[i][j] * theta[j]; maxNodalRes = Math.max(maxNodalRes, Math.abs(fo - pNet[i])); }
+      const busOut = buses.map((b, i) => {
+        let cong = 0; for (let e = 0; e < M; e++) cong -= muNet[e] * PTDF[e][i];
+        return { ...b, genMW: pGenBus[i], angleDeg: theta[i] * 180 / Math.PI, energyPrice: lamSys, congestionPrice: cong, lmp: lamSys + cong };
+      });
+      let maxThermViol = 0;
+      const lineOut = lines.map((ln, e) => {
+        const flow = lB[e] * (theta[lU[e]] - theta[lV[e]]);
+        const viol = Math.max(0, Math.abs(flow) - lLim[e]);
+        maxThermViol = Math.max(maxThermViol, viol);
+        return { ...ln, flowMW: flow, loadingPct: Math.abs(flow) / lLim[e] * 100, congested: Math.abs(muNet[e]) > 1e-4 || Math.abs(flow) >= lLim[e] - 0.1, shadowPrice: muNet[e] };
+      });
+      const genOut = generators.map((g, idx) => ({ ...g, dispatchMW: p[idx], utilization: p[idx] / g.pMax }));
+      const lmps = busOut.map(b => b.lmp);
+      return {
+        totalLoad, totalGen, totalCost, lamSys,
+        lmpSpread: Math.max(...lmps) - Math.min(...lmps),
+        balanceRes: Math.abs(totalGen - totalLoad),
+        maxNodalRes, maxThermViol, polished,
+        buses: busOut, generators: genOut, lines: lineOut,
+        runtimeMs: Number((performance.now() - t0).toFixed(2))
+      };
+    }
+
+    /* ==================== TAB SWITCHING ==================== */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'pack3d') renderPack3DCanvas();
+      });
+    });
+
+    /* ==================== PANEL 1: 3D PACKING UI & CANVAS ==================== */
+    let packResult = null;
+    let camYaw = 38, camPitch = 26, replayN = 200;
+    const canvas = document.getElementById('packCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function hexShade(hex, factor) {
+      const n = parseInt(hex.slice(1), 16);
+      const r = Math.min(255, Math.max(0, Math.round(((n >> 16) & 255) * factor)));
+      const g = Math.min(255, Math.max(0, Math.round(((n >> 8) & 255) * factor)));
+      const b = Math.min(255, Math.max(0, Math.round((n & 255) * factor)));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function project3D(x, y, z, L, W, H, scale, cx, cy, yawRad, pitchRad) {
+      const nx = x - L * 0.5, ny = y - W * 0.5, nz = z - H * 0.5;
+      const cosY = Math.cos(yawRad), sinY = Math.sin(yawRad);
+      const cosP = Math.cos(pitchRad), sinP = Math.sin(pitchRad);
+      const rx = nx * cosY - ny * sinY;
+      const ry = nx * sinY + ny * cosY;
+      const rz = nz * cosP + ry * sinP;
+      const depth = ry * cosP - nz * sinP;
+      return { sx: cx + rx * scale, sy: cy - rz * scale, depth };
+    }
+
+    function renderPack3DCanvas() {
+      if (!packResult) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(500 * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const cw = canvas.width / dpr, ch = canvas.height / dpr;
+
+      ctx.fillStyle = '#0C0D10';
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Subtle architectural grid
+      ctx.strokeStyle = 'rgba(255,255,255,0.025)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < cw; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, ch); ctx.stroke(); }
+      for (let gy = 0; gy < ch; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(cw, gy); ctx.stroke(); }
+
+      const { L, W, H } = packResult.container;
+      const yawRad = (camYaw * Math.PI) / 180;
+      const pitchRad = (camPitch * Math.PI) / 180;
+      const diag = Math.hypot(L, W, H);
+      const scale = Math.min(cw, ch) * 0.72 / diag;
+      const cx = cw * 0.5, cy = ch * 0.54;
+      const P = (x, y, z) => project3D(x, y, z, L, W, H, scale, cx, cy, yawRad, pitchRad);
+
+      // Draw container floor fill
+      const fl = [P(0,0,0), P(L,0,0), P(L,W,0), P(0,W,0)];
+      ctx.beginPath();
+      ctx.moveTo(fl[0].sx, fl[0].sy);
+      fl.slice(1).forEach(pt => ctx.lineTo(pt.sx, pt.sy));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(255,255,255,0.028)';
+      ctx.fill();
+
+      // Container back wireframe edges
+      const corners = [
+        P(0,0,0), P(L,0,0), P(L,W,0), P(0,W,0),
+        P(0,0,H), P(L,0,H), P(L,W,H), P(0,W,H)
+      ];
+      const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 1.1;
+      for (const [a, b] of edges) {
+        ctx.beginPath(); ctx.moveTo(corners[a].sx, corners[a].sy); ctx.lineTo(corners[b].sx, corners[b].sy); ctx.stroke();
+      }
+
+      // Draw boxes with painter's depth sort
+      const visible = packResult.placements.slice(0, replayN);
+      const drawList = visible.map((box) => {
+        const ctr = P(box.x + box.dl * 0.5, box.y + box.dw * 0.5, box.z + box.dh * 0.5);
+        return { box, depth: ctr.depth };
+      }).sort((a, b) => a.depth - b.depth);
+
+      const cosY = Math.cos(yawRad), sinY = Math.sin(yawRad);
+      for (const { box } of drawList) {
+        const x1 = box.x, y1 = box.y, z1 = box.z;
+        const x2 = x1 + box.dl, y2 = y1 + box.dw, z2 = z1 + box.dh;
+        const v000 = P(x1,y1,z1), v100 = P(x2,y1,z1), v110 = P(x2,y2,z1), v010 = P(x1,y2,z1);
+        const v001 = P(x1,y1,z2), v101 = P(x2,y1,z2), v111 = P(x2,y2,z2), v011 = P(x1,y2,z2);
+        const col = box.color || '#D8BA84';
+
+        const drawQuad = (pts, fill) => {
+          ctx.beginPath();
+          ctx.moveTo(pts[0].sx, pts[0].sy);
+          for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].sx, pts[i].sy);
+          ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(8,9,10,0.65)';
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        };
+
+        // Visible side faces depending on camera azimuth
+        if (sinY >= 0) drawQuad([v100, v110, v111, v101], hexShade(col, 0.72));
+        else drawQuad([v000, v010, v011, v001], hexShade(col, 0.72));
+
+        if (cosY >= 0) drawQuad([v010, v110, v111, v011], hexShade(col, 0.56));
+        else drawQuad([v000, v100, v101, v001], hexShade(col, 0.56));
+
+        // Top face always visible for positive pitch
+        drawQuad([v001, v101, v111, v011], hexShade(col, 0.96));
+      }
+
+      // Draw CoG crosshair projected onto floor and vertical plumb line
+      const cg = packResult.cg;
+      const cgFloor = P(cg.x, cg.y, 0);
+      const cgPt = P(cg.x, cg.y, cg.z);
+      const idealFloor = P(L * 0.5, W * 0.5, 0);
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = '#5EBCB6';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(cgFloor.sx, cgFloor.sy); ctx.lineTo(cgPt.sx, cgPt.sy); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(idealFloor.sx, idealFloor.sy, 5, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cgFloor.sx, cgFloor.sy, 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#D8BA84'; ctx.fill();
+      ctx.fillStyle = '#F7F8F8';
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.fillText('CoG', cgFloor.sx + 8, cgFloor.sy + 4);
+    }
+
+    function runPackingUI() {
+      const count = Number(document.getElementById('p-preset').value);
+      const minSup = Number(document.getElementById('p-sup-slider').value) / 100;
+      const preset = createPackingPreset(count);
+      preset.options = { minSupportRatio: minSup };
+      packResult = solvePacking3D(preset);
+
+      const repSlider = document.getElementById('p-replay-slider');
+      repSlider.max = Math.max(1, packResult.placedCount);
+      repSlider.value = packResult.placedCount;
+      replayN = packResult.placedCount;
+      document.getElementById('p-replay-val').textContent = `${replayN}/${packResult.placedCount}`;
+
+      document.getElementById('p-kpi-util').textContent = `${(packResult.volumeUtilization * 100).toFixed(2)}%`;
+      document.getElementById('p-kpi-count').textContent = `${packResult.placedCount} / ${packResult.totalInputCount} boxes`;
+      document.getElementById('p-kpi-support').textContent = `${(packResult.audit.minSup * 100).toFixed(1)}%`;
+      document.getElementById('p-kpi-cog').textContent = `${(packResult.eccY * 100).toFixed(2)}%`;
+      document.getElementById('p-kpi-cogxyz').textContent = `X=${packResult.cg.x.toFixed(0)} Y=${packResult.cg.y.toFixed(0)} Z=${packResult.cg.z.toFixed(0)} cm`;
+      document.getElementById('p-kpi-time').textContent = `${packResult.runtimeMs} ms`;
+      document.getElementById('p-kpi-weight').textContent = `${packResult.totalWeight.toFixed(0)} / ${packResult.container.maxWeight} kg`;
+      document.getElementById('p-dim-tag').textContent = `${packResult.container.L} × ${packResult.container.W} × ${packResult.container.H} cm`;
+
+      const al = document.getElementById('p-audit-list');
+      al.innerHTML = `
+        <div class="audit-item"><span>几何重叠检查</span><span class="${packResult.audit.overlaps === 0 ? 'badge-pass' : 'badge-warn'} mono">${packResult.audit.overlaps} overlaps</span></div>
+        <div class="audit-item"><span>集装箱出界检查</span><span class="${packResult.audit.oob === 0 ? 'badge-pass' : 'badge-warn'} mono">${packResult.audit.oob} OOB</span></div>
+        <div class="audit-item"><span>重力底面支撑 &ge; ${(minSup*100).toFixed(0)}%</span><span class="${packResult.audit.passed ? 'badge-pass' : 'badge-warn'} mono">min ${(packResult.audit.minSup*100).toFixed(1)}%</span></div>
+        <div class="audit-item"><span>横向重心平衡 (eccY &le; 15%)</span><span class="${packResult.eccY <= 0.15 ? 'badge-pass' : 'badge-warn'} mono">${(packResult.eccY*100).toFixed(2)}%</span></div>
+      `;
+      renderPack3DCanvas();
+    }
+
+    document.getElementById('p-preset').addEventListener('change', runPackingUI);
+    document.getElementById('p-sup-slider').addEventListener('input', (e) => {
+      document.getElementById('p-sup-val').textContent = e.target.value + '%';
+      runPackingUI();
+    });
+    document.getElementById('p-replay-slider').addEventListener('input', (e) => {
+      replayN = Number(e.target.value);
+      document.getElementById('p-replay-val').textContent = `${replayN}/${packResult.placedCount}`;
+      renderPack3DCanvas();
+    });
+    document.getElementById('p-yaw-slider').addEventListener('input', (e) => {
+      camYaw = Number(e.target.value);
+      document.getElementById('p-yaw-val').textContent = camYaw + '°';
+      renderPack3DCanvas();
+    });
+    document.getElementById('p-pitch-slider').addEventListener('input', (e) => {
+      camPitch = Number(e.target.value);
+      document.getElementById('p-pitch-val').textContent = camPitch + '°';
+      renderPack3DCanvas();
+    });
+    document.getElementById('p-run-btn').addEventListener('click', runPackingUI);
+    document.getElementById('p-export-btn').addEventListener('click', () => {
+      if (!packResult) return;
+      const blob = new Blob([JSON.stringify(packResult, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'kova_opt_3d_packing_plan.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Pointer drag orbit on 3D Canvas
+    let dragging = false, lastX = 0, lastY = 0;
+    canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      camYaw = ((camYaw + (e.clientX - lastX) * 0.55 + 540) % 360) - 180;
+      camPitch = Math.max(8, Math.min(72, camPitch + (e.clientY - lastY) * 0.35));
+      lastX = e.clientX; lastY = e.clientY;
+      document.getElementById('p-yaw-slider').value = Math.round(camYaw);
+      document.getElementById('p-pitch-slider').value = Math.round(camPitch);
+      document.getElementById('p-yaw-val').textContent = Math.round(camYaw) + '°';
+      document.getElementById('p-pitch-val').textContent = Math.round(camPitch) + '°';
+      renderPack3DCanvas();
+    });
+
+    /* ==================== PANEL 2: JOB-SHOP GANTT SVG ==================== */
+    const JOB_COLORS = ['#6E84A3', '#539994', '#9A7D56', '#7F6E96', '#5F8D6F', '#A36B6E', '#758A60', '#5E7C99', '#8E7968', '#6B8B8C'];
+    function getJsspProblem(kind) {
+      if (kind === '6x6') {
+        return {
+          machines: ['CNC-M1', 'MILL-M2', 'LATHE-M3', 'GRIND-M4', 'HEAT-M5', 'CMM-M6'],
+          jobs: [
+            { id: 'J1-Turbine', dueDate: 58, ops: [{ machine: 'GRIND-M4', duration: 6 }, { machine: 'CNC-M1', duration: 8 }, { machine: 'MILL-M2', duration: 7 }, { machine: 'HEAT-M5', duration: 5 }, { machine: 'LATHE-M3', duration: 6 }, { machine: 'CMM-M6', duration: 4 }] },
+            { id: 'J2-Gearbox', dueDate: 62, ops: [{ machine: 'MILL-M2', duration: 9 }, { machine: 'LATHE-M3', duration: 7 }, { machine: 'HEAT-M5', duration: 10 }, { machine: 'CNC-M1', duration: 6 }, { machine: 'GRIND-M4', duration: 5 }, { machine: 'CMM-M6', duration: 5 }] },
+            { id: 'J3-Spindle', dueDate: 55, ops: [{ machine: 'LATHE-M3', duration: 8 }, { machine: 'GRIND-M4', duration: 6 }, { machine: 'CNC-M1', duration: 9 }, { machine: 'MILL-M2', duration: 5 }, { machine: 'CMM-M6', duration: 6 }, { machine: 'HEAT-M5', duration: 4 }] },
+            { id: 'J4-Valve',   dueDate: 64, ops: [{ machine: 'CNC-M1', duration: 7 }, { machine: 'HEAT-M5', duration: 8 }, { machine: 'GRIND-M4', duration: 7 }, { machine: 'LATHE-M3', duration: 6 }, { machine: 'MILL-M2', duration: 8 }, { machine: 'CMM-M6', duration: 5 }] },
+            { id: 'J5-Housing', dueDate: 66, ops: [{ machine: 'HEAT-M5', duration: 5 }, { machine: 'MILL-M2', duration: 8 }, { machine: 'LATHE-M3', duration: 9 }, { machine: 'GRIND-M4', duration: 6 }, { machine: 'CNC-M1', duration: 7 }, { machine: 'CMM-M6', duration: 4 }] },
+            { id: 'J6-Impeller',dueDate: 60, ops: [{ machine: 'MILL-M2', duration: 6 }, { machine: 'CNC-M1', duration: 7 }, { machine: 'GRIND-M4', duration: 8 }, { machine: 'HEAT-M5', duration: 7 }, { machine: 'LATHE-M3', duration: 5 }, { machine: 'CMM-M6', duration: 6 }] },
+          ]
+        };
+      }
+      return {
+        machines: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8'],
+        jobs: Array.from({ length: 10 }, (_, j) => ({
+          id: `JOB-${j + 1}`,
+          dueDate: 110 + j * 5,
+          ops: Array.from({ length: 8 }, (_, k) => ({
+            machine: `M${((j * 3 + k * 5) % 8) + 1}`,
+            duration: 4 + ((j * 7 + k * 3) % 11)
+          }))
+        }))
+      };
+    }
+
+    const tip = document.getElementById('tooltip');
+    function showTip(e, html) {
+      tip.innerHTML = html; tip.style.display = 'block';
+      tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+    }
+    function hideTip() { tip.style.display = 'none'; }
+
+    function runJsspUI() {
+      const kind = document.getElementById('j-scenario').value;
+      const rule = document.getElementById('j-rule').value;
+      const res = solveJobShop(getJsspProblem(kind), rule);
+
+      document.getElementById('j-kpi-cmax').textContent = `${res.makespan} h`;
+      document.getElementById('j-kpi-rule').textContent = `Rule: ${res.selectedRule}`;
+      document.getElementById('j-kpi-util').textContent = `${(res.avgUtil * 100).toFixed(1)}%`;
+      document.getElementById('j-kpi-cp').textContent = `${res.criticalCount} ops`;
+      document.getElementById('j-kpi-ls').textContent = `N5 swaps: ${res.lsImpr}`;
+      document.getElementById('j-kpi-time').textContent = `${res.runtimeMs} ms`;
+      document.getElementById('j-kpi-tardy').textContent = `Total tardiness: ${res.tardy.toFixed(1)} h`;
+
+      const bars = document.getElementById('j-mach-bars');
+      bars.innerHTML = res.machineStats.map(s => `
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <span class="mono">${s.machine}</span>
+            <span class="mono" style="color:var(--text-secondary)">${(s.utilization * 100).toFixed(1)}% (${s.busy}h)</span>
+          </div>
+          <div class="util-bar-wrap"><div class="util-bar-fill" style="width:${(s.utilization * 100).toFixed(1)}%"></div></div>
+        </div>
+      `).join('');
+
+      const svg = document.getElementById('jsspSvg');
+      const padL = 92, padR = 24, padT = 30, rowH = Math.min(48, Math.floor(350 / res.machines.length));
+      const W = 940, H = padT + res.machines.length * rowH + 36;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const plotW = W - padL - padR;
+      const sx = (t) => padL + (t / res.makespan) * plotW;
+
+      let html = '';
+      // Time gridlines
+      const ticks = 8;
+      for (let i = 0; i <= ticks; i++) {
+        const t = (res.makespan * i) / ticks;
+        const x = sx(t);
+        html += `<line x1="${x}" y1="${padT - 6}" x2="${x}" y2="${H - 28}" stroke="rgba(255,255,255,0.06)" />`;
+        html += `<text x="${x}" y="${H - 10}" fill="#8A8F98" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">${t.toFixed(0)}h</text>`;
+      }
+
+      // Machine swimlanes
+      res.machines.forEach((m, idx) => {
+        const y = padT + idx * rowH;
+        html += `<rect x="${padL}" y="${y + 2}" width="${plotW}" height="${rowH - 4}" rx="4" fill="${idx % 2 ? 'rgba(255,255,255,0.015)' : 'rgba(255,255,255,0.03)'}" />`;
+        html += `<text x="${padL - 12}" y="${y + rowH / 2 + 4}" fill="#F7F8F8" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="end">${m}</text>`;
+      });
+
+      // Operation blocks
+      res.schedule.forEach(op => {
+        const rIdx = res.machines.indexOf(op.machine);
+        const x = sx(op.start), w = Math.max(4, sx(op.end) - x - 1.5);
+        const y = padT + rIdx * rowH + 6, h = rowH - 12;
+        const col = JOB_COLORS[op.j % JOB_COLORS.length];
+        const stroke = op.isCritical ? '#D8BA84' : 'rgba(8,9,10,0.75)';
+        const sw = op.isCritical ? 2 : 1;
+        html += `<g class="gantt-op" data-tip="${op.jobId} · O${op.k + 1} (${op.machine})<br/>[${op.start}h → ${op.end}h] · dur=${op.duration}h · slack=${op.slack.toFixed(1)}h${op.isCritical ? '<br/><span style=&quot;color:#D8BA84&quot;>★ 关键路径 (Critical Path)</span>' : ''}">`;
+        html += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${col}" fill-opacity="0.86" stroke="${stroke}" stroke-width="${sw}" />`;
+        if (w > 34) {
+          html += `<text x="${x + w / 2}" y="${y + h / 2 + 4}" fill="#F7F8F8" font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="middle">${op.jobId.split('-')[0]}.${op.k + 1}</text>`;
+        }
+        html += `</g>`;
+      });
+
+      // Makespan marker
+      const mx = sx(res.makespan);
+      html += `<line x1="${mx}" y1="${padT - 8}" x2="${mx}" y2="${H - 26}" stroke="#D8BA84" stroke-dasharray="4 3" stroke-width="1.5" />`;
+      html += `<text x="${mx - 4}" y="${padT - 12}" fill="#D8BA84" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="end">C_max=${res.makespan}h</text>`;
+      svg.innerHTML = html;
+
+      svg.querySelectorAll('.gantt-op').forEach(g => {
+        g.addEventListener('mousemove', e => showTip(e, g.getAttribute('data-tip')));
+        g.addEventListener('mouseleave', hideTip);
+      });
+    }
+
+    document.getElementById('j-scenario').addEventListener('change', runJsspUI);
+    document.getElementById('j-rule').addEventListener('change', runJsspUI);
+
+    /* ==================== PANEL 3: DC-OPF TOPOLOGY & LMP SVG ==================== */
+    function runOpfUI() {
+      const loadScale = Number(document.getElementById('o-load-slider').value) / 100;
+      const lim14 = Number(document.getElementById('o-lim14-slider').value);
+      const lim45 = Number(document.getElementById('o-lim45-slider').value);
+
+      document.getElementById('o-load-val').textContent = `${Math.round(loadScale * 100)}% (${Math.round(1000 * loadScale)} MW)`;
+      document.getElementById('o-lim14-val').textContent = `${lim14} MW`;
+      document.getElementById('o-lim45-val').textContent = `${lim45} MW`;
+
+      const prob = {
+        baseMVA: 100,
+        buses: [
+          { id: 'B1', name: 'West Hydro', loadMW: 0, isSlack: true, x: 95, y: 120 },
+          { id: 'B2', name: 'North Metro', loadMW: 300 * loadScale, x: 255, y: 60 },
+          { id: 'B3', name: 'East Ind.', loadMW: 300 * loadScale, x: 425, y: 135 },
+          { id: 'B4', name: 'South Hub', loadMW: 400 * loadScale, x: 345, y: 285 },
+          { id: 'B5', name: 'Central Wind', loadMW: 0, x: 135, y: 280 },
+        ],
+        generators: [
+          { id: 'G1-Alta', busId: 'B1', pMin: 0, pMax: 110, c2: 0.015, c1: 14.0, c0: 120 },
+          { id: 'G2-ParkCity', busId: 'B1', pMin: 0, pMax: 170, c2: 0.018, c1: 15.0, c0: 140 },
+          { id: 'G3-Solitude', busId: 'B3', pMin: 0, pMax: 520, c2: 0.022, c1: 30.0, c0: 210 },
+          { id: 'G4-Sundance', busId: 'B4', pMin: 0, pMax: 200, c2: 0.035, c1: 40.0, c0: 260 },
+          { id: 'G5-Brighton', busId: 'B5', pMin: 0, pMax: 600, c2: 0.010, c1: 10.0, c0: 100 },
+        ],
+        lines: [
+          { id: 'L1-2', from: 'B1', to: 'B2', reactance: 0.0281, limitMW: 400 },
+          { id: 'L1-4', from: 'B1', to: 'B4', reactance: 0.0304, limitMW: lim14 },
+          { id: 'L1-5', from: 'B1', to: 'B5', reactance: 0.0064, limitMW: 420 },
+          { id: 'L2-3', from: 'B2', to: 'B3', reactance: 0.0108, limitMW: 360 },
+          { id: 'L3-4', from: 'B3', to: 'B4', reactance: 0.0297, limitMW: 240 },
+          { id: 'L4-5', from: 'B4', to: 'B5', reactance: 0.0297, limitMW: lim45 },
+        ]
+      };
+
+      const res = solveDCOPF(prob);
+      document.getElementById('o-kpi-cost').textContent = `$${res.totalCost.toLocaleString('en-US', { maximumFractionDigits: 1 })}/h`;
+      document.getElementById('o-kpi-load').textContent = `Gen ${res.totalGen.toFixed(1)} = Load ${res.totalLoad.toFixed(1)} MW`;
+      document.getElementById('o-kpi-lam').textContent = `$${res.lamSys.toFixed(2)}/MWh`;
+      document.getElementById('o-kpi-spread').textContent = `LMP spread: $${res.lmpSpread.toFixed(2)}/MWh`;
+      document.getElementById('o-kpi-bal').textContent = `${res.balanceRes.toExponential(1)} MW`;
+      document.getElementById('o-kpi-kcl').textContent = `KCL max: ${res.maxNodalRes.toExponential(1)} MW`;
+      document.getElementById('o-kpi-therm').textContent = `${res.maxThermViol.toExponential(1)} MW`;
+      document.getElementById('o-kpi-time').textContent = `${res.runtimeMs} ms · ${res.polished ? 'KKT Exact' : 'ALM'}`;
+
+      document.getElementById('o-gen-tbody').innerHTML = res.generators.map(g => `
+        <tr>
+          <td class="mono">${g.id}</td>
+          <td class="mono">${g.busId}</td>
+          <td class="mono">${g.dispatchMW.toFixed(1)} / ${g.pMax}</td>
+          <td class="mono" style="color:${g.utilization > 0.99 ? 'var(--accent)' : 'var(--teal)'}">${(g.utilization * 100).toFixed(0)}%</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('o-line-tbody').innerHTML = res.lines.map(ln => `
+        <tr>
+          <td class="mono">${ln.id}</td>
+          <td class="mono">${ln.from} → ${ln.to}</td>
+          <td class="mono">${ln.flowMW >= 0 ? '+' : ''}${ln.flowMW.toFixed(1)}</td>
+          <td class="mono">${ln.limitMW}</td>
+          <td class="mono"><span class="${ln.congested ? 'badge-warn' : 'badge-pass'}">${ln.loadingPct.toFixed(1)}%</span></td>
+          <td class="mono" style="color:${Math.abs(ln.shadowPrice) > 0.01 ? 'var(--danger)' : 'var(--text-muted)'}">${Math.abs(ln.shadowPrice) > 0.01 ? '$' + Math.abs(ln.shadowPrice).toFixed(2) + '/MWh' : '$0.00'}</td>
+        </tr>
+      `).join('');
+
+      // Draw IEEE 5-bus Topology SVG
+      const pos = new Map(res.buses.map(b => [b.id, b]));
+      let topoHtml = '';
+      res.lines.forEach(ln => {
+        const u = pos.get(ln.from), v = pos.get(ln.to);
+        const stroke = ln.congested ? '#E06C75' : ln.loadingPct > 80 ? '#D8BA84' : '#5EBCB6';
+        const sw = ln.congested ? 3.5 : 2.2;
+        topoHtml += `<line x1="${u.x}" y1="${u.y}" x2="${v.x}" y2="${v.y}" stroke="${stroke}" stroke-width="${sw}" stroke-opacity="0.88" />`;
+        const mx = (u.x + v.x) / 2, my = (u.y + v.y) / 2;
+        // Direction arrow along flow
+        const dir = ln.flowMW >= 0 ? 1 : -1;
+        const ang = Math.atan2((v.y - u.y) * dir, (v.x - u.x) * dir);
+        const ax = mx + Math.cos(ang) * 14, ay = my + Math.sin(ang) * 14;
+        const a1x = ax - Math.cos(ang - 0.5) * 9, a1y = ay - Math.sin(ang - 0.5) * 9;
+        const a2x = ax - Math.cos(ang + 0.5) * 9, a2y = ay - Math.sin(ang + 0.5) * 9;
+        topoHtml += `<polygon points="${ax},${ay} ${a1x},${a1y} ${a2x},${a2y}" fill="${stroke}" />`;
+        topoHtml += `<rect x="${mx - 32}" y="${my - 11}" width="64" height="20" rx="4" fill="#111215" stroke="rgba(255,255,255,0.12)" />`;
+        topoHtml += `<text x="${mx}" y="${my + 3}" fill="${stroke}" font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="middle">${Math.abs(ln.flowMW).toFixed(0)} MW</text>`;
+      });
+
+      res.buses.forEach(b => {
+        topoHtml += `<circle cx="${b.x}" cy="${b.y}" r="26" fill="#17181C" stroke="${b.isSlack ? '#D8BA84' : 'rgba(255,255,255,0.28)'}" stroke-width="${b.isSlack ? 2.4 : 1.5}" />`;
+        topoHtml += `<text x="${b.x}" y="${b.y - 3}" fill="#F7F8F8" font-size="12" font-weight="600" font-family="JetBrains Mono, monospace" text-anchor="middle">${b.id}</text>`;
+        topoHtml += `<text x="${b.x}" y="${b.y + 12}" fill="#D8BA84" font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="middle">$${b.lmp.toFixed(1)}</text>`;
+        topoHtml += `<text x="${b.x}" y="${b.y + 42}" fill="#8A8F98" font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="middle">G:${b.genMW.toFixed(0)} / L:${b.loadMW.toFixed(0)}</text>`;
+      });
+      document.getElementById('opfTopoSvg').innerHTML = topoHtml;
+
+      // Draw Nodal LMP Bar Chart SVG
+      const maxLmp = Math.max(45, ...res.buses.map(b => b.lmp * 1.18), res.lamSys * 1.15);
+      let lmpHtml = `<text x="16" y="22" fill="#F7F8F8" font-size="12.5" font-weight="600">${currentLang === 'zh' ? '节点边际电价 LMP ($/MWh)' : 'Nodal LMP ($/MWh)'}</text>`;
+      const padT = 46, barGap = 54, baseY = 310, plotH = 240;
+      const sy = (v) => baseY - (Math.max(0, v) / maxLmp) * plotH;
+
+      // System energy price reference line
+      const yLam = sy(res.lamSys);
+      lmpHtml += `<line x1="36" y1="${yLam}" x2="365" y2="${yLam}" stroke="#5EBCB6" stroke-dasharray="4 3" stroke-width="1.3" />`;
+      lmpHtml += `<text x="362" y="${yLam - 5}" fill="#5EBCB6" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="end">Energy λ=$${res.lamSys.toFixed(1)}</text>`;
+
+      res.buses.forEach((b, i) => {
+        const x = 52 + i * 62;
+        const yTop = sy(b.lmp);
+        const h = baseY - yTop;
+        const col = b.congestionPrice > 0.5 ? '#E06C75' : b.congestionPrice < -0.5 ? '#5EBCB6' : '#D8BA84';
+        lmpHtml += `<rect x="${x}" y="${yTop}" width="36" height="${Math.max(2, h)}" rx="4" fill="${col}" fill-opacity="0.82" />`;
+        lmpHtml += `<text x="${x + 18}" y="${yTop - 6}" fill="#F7F8F8" font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="middle">$${b.lmp.toFixed(1)}</text>`;
+        lmpHtml += `<text x="${x + 18}" y="${baseY + 18}" fill="#8A8F98" font-size="11.5" font-family="JetBrains Mono, monospace" text-anchor="middle">${b.id}</text>`;
+      });
+      lmpHtml += `<line x1="36" y1="${baseY}" x2="365" y2="${baseY}" stroke="rgba(255,255,255,0.16)" />`;
+      document.getElementById('opfLmpSvg').innerHTML = lmpHtml;
+    }
+
+    ['o-load-slider', 'o-lim14-slider', 'o-lim45-slider'].forEach(id => {
+      document.getElementById(id).addEventListener('input', runOpfUI);
+    });
+
+    /* ==================== INITIALIZE ALL WORKBENCHES ==================== */
+    applyLang();
+    runPackingUI();
+    runJsspUI();
+    runOpfUI();
+    window.addEventListener('resize', renderPack3DCanvas);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090A" />
+  <title>Kova Ray — 离线非近轴光学镜头光线追迹与 MTF 求解器</title>
+  <style>
+    :root {
+      --bg-0: #08090A;
+      --bg-1: #0C0D10;
+      --bg-2: #111215;
+      --bg-3: #17181C;
+      --bg-4: #1D1F24;
+      --text-primary: #F7F8F8;
+      --text-secondary: #8A8F98;
+      --text-muted: #626770;
+      --border-hair: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.13);
+      --accent: #D8BA84;
+      --cta-bg: linear-gradient(180deg, #F0F1F3 0%, #DCDDE0 100%);
+      --cta-text: #0C0D10;
+      --wave-F: #4DA3FF;
+      --wave-d: #D8BA84;
+      --wave-C: #E66464;
+      --mtf-s: #5EBCB6;
+      --status-ok: #4CC38A;
+      --status-warn: #E5A93C;
+      --font-sans: "Inter", "SF Pro Display", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(920px 400px at 50% -130px, rgba(216, 186, 132, 0.055), transparent 70%),
+        var(--bg-0);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 24px;
+      background: rgba(8, 9, 10, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hair);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .brand-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .brand-title h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 12px; color: var(--text-secondary); }
+
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--bg-2);
+      border: 1px solid var(--border-hair);
+      white-space: nowrap;
+    }
+
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--status-ok); }
+
+    .btn-ghost {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-2);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .btn-ghost:hover { background: var(--bg-3); }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 420px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 24px 28px;
+      max-width: 1660px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1180px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.038), rgba(255, 255, 255, 0.01)), var(--bg-2);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-lg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+      padding: 15px 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .card-sub { font-size: 12px; color: var(--text-secondary); }
+
+    .sidebar { display: flex; flex-direction: column; gap: 14px; }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .preset-btn {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hair);
+      background: var(--bg-1);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--bg-3);
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .preset-btn .p-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 12px; color: var(--text-secondary); }
+    .field input, .field select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hair);
+      background: var(--bg-1);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hair);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Lens Data Editor Table */
+    .lde-wrap { overflow-x: auto; }
+    table.lde {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.lde th {
+      color: var(--text-secondary);
+      font-weight: 500;
+      text-align: left;
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--border-hair);
+      white-space: nowrap;
+    }
+    table.lde td {
+      padding: 5px 3px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    table.lde input, table.lde select {
+      width: 100%;
+      padding: 4px 5px;
+      border-radius: 5px;
+      border: 1px solid var(--border-hair);
+      background: var(--bg-1);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    table.lde select { font-family: var(--font-sans); }
+
+    .btn-del {
+      background: transparent;
+      border: 1px solid var(--border-hair);
+      color: var(--text-secondary);
+      border-radius: 5px;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+    .btn-del:hover { color: var(--wave-C); border-color: var(--wave-C); }
+
+    /* Glass Dispersion Mini Table */
+    .glass-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .glass-chip {
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-1);
+      border: 1px solid var(--border-hair);
+    }
+    .glass-chip .gn { font-weight: 600; color: var(--text-primary); font-size: 12px; }
+    .glass-chip .gv { color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
+
+    /* Right Main Pane */
+    .main-pane { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .kpi-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)), var(--bg-2);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-md);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+      padding: 13px 14px;
+    }
+    .kpi-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+    .kpi-val { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+    .kpi-val.accent { color: var(--accent); }
+    .kpi-val.ok { color: var(--status-ok); }
+    .kpi-sub { margin-top: 5px; font-size: 12px; color: var(--text-secondary); }
+
+    /* Ray Layout SVG Box */
+    .stage-box {
+      background: var(--bg-1);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      position: relative;
+    }
+
+    #layoutSvg {
+      width: 100%;
+      height: 320px;
+      display: block;
+    }
+
+    .wave-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .w-dot {
+      display: inline-block;
+      width: 9px;
+      height: 3px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* Bottom Two Analysis Panels */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 14px;
+    }
+    @media (max-width: 960px) { .bottom-grid { grid-template-columns: 1fr; } }
+
+    .spot-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #spotCanvas {
+      width: 100%;
+      height: 265px;
+      display: block;
+      background: var(--bg-1);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-md);
+    }
+
+    .tab-mini {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 7px;
+      background: var(--bg-1);
+      border: 1px solid var(--border-hair);
+    }
+    .tab-mini button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .tab-mini button.active {
+      background: var(--bg-4);
+      color: var(--text-primary);
+    }
+
+    #mtfSvg {
+      width: 100%;
+      height: 265px;
+      display: block;
+      background: var(--bg-1);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-md);
+    }
+
+    .bench-strip {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .bench-cell {
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-1);
+      border: 1px solid var(--border-hair);
+    }
+    .bench-cell .k { font-size: 12px; color: var(--text-secondary); }
+    .bench-cell .v { font-size: 12px; font-weight: 600; color: var(--text-primary); margin-top: 2px; }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3L21 19H3L12 3Z" stroke="#D8BA84" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M3 12H9.5M14.5 12L21 9.5M14.5 12L21 14.5" stroke="#F7F8F8" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-title">
+        <h1>Kova Ray</h1>
+        <span class="brand-sub" data-i18n="subtitle">离线非近轴光学镜头追迹、点列图与 MTF 求解器 · 平替 Zemax OpticStudio</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill"><span class="dot"></span><span data-i18n="offlineBadge">100% 本地离线 · 零数据上传</span></span>
+      <button class="btn-ghost" id="btnExport" data-i18n="exportJson">导出光学报告</button>
+      <button class="btn-ghost" id="btnLang">EN / 中文</button>
+      <a class="btn-cta" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener noreferrer" data-i18n="buyLicense">获取永久离线版 $49</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Sidebar: Presets & Lens Data Editor -->
+    <aside class="sidebar">
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title" data-i18n="presetsTitle">经典光学镜头预设与孔径视场</div>
+        </div>
+        <div class="preset-grid" id="presetGrid">
+          <button class="preset-btn active" data-preset="achromat_doublet">
+            <span data-i18n="pDoublet">双胶合消色差透镜</span>
+            <span class="p-sub mono">N-BK7 + N-SF11 · F/4</span>
+          </button>
+          <button class="preset-btn" data-preset="singlet_nbk7">
+            <span data-i18n="pSinglet">N-BK7 单透镜对照</span>
+            <span class="p-sub mono">Bi-Convex · f=100mm</span>
+          </button>
+          <button class="preset-btn" data-preset="cooke_triplet">
+            <span data-i18n="pTriplet">三片式 Cooke Triplet</span>
+            <span class="p-sub mono">N-LAK9 / N-SF11 · F/4</span>
+          </button>
+          <button class="preset-btn" data-preset="asphere_fused_silica">
+            <span data-i18n="pAsphere">F/2 非球面石英镜</span>
+            <span class="p-sub mono">Fused Silica · Conic k</span>
+          </button>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label data-i18n="lblEpd">入瞳直径 (mm)</label>
+            <input type="number" id="inEpd" value="25" step="1" min="2" max="100" />
+          </div>
+          <div class="field">
+            <label data-i18n="lblField">视场角 (°)</label>
+            <input type="number" id="inField" value="0" step="0.5" min="0" max="20" />
+          </div>
+          <div class="field">
+            <label data-i18n="lblDefocus">离焦微调 (mm)</label>
+            <input type="number" id="inDefocus" value="0" step="0.05" min="-15" max="15" />
+          </div>
+        </div>
+
+        <div class="check-row">
+          <label style="display:flex;align-items:center;gap:7px;cursor:pointer">
+            <input type="checkbox" id="inAutoBfl" checked />
+            <span data-i18n="lblAutoBfl">自动对焦至 d 线近轴像面 (Auto BFL)</span>
+          </label>
+          <span class="mono" id="abcdDetTag">det(ABCD) = 1.000000</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title" data-i18n="ldeTitle">光学面处方表 (Lens Data Editor)</div>
+          <button class="btn-ghost" id="btnAddSurf" data-i18n="addSurf">+ 添加面</button>
+        </div>
+        <div class="lde-wrap">
+          <table class="lde">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>R (mm)</th>
+                <th>d (mm)</th>
+                <th data-i18n="thGlass">玻璃介质</th>
+                <th>Semi-D</th>
+                <th>Conic k</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="ldeBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title" data-i18n="glassTitle">Schott Sellmeier 实测色散库 (F/d/C)</div>
+        </div>
+        <div class="glass-grid" id="glassGrid"></div>
+      </section>
+    </aside>
+
+    <!-- Right Main Optical Workbench -->
+    <section class="main-pane">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiEfl">近轴焦距 EFL / 后截距 BFL</div>
+          <div class="kpi-val mono accent" id="kpiEflVal">--</div>
+          <div class="kpi-sub mono" id="kpiEflSub">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiChrom">轴向色差 LCA (F−C) / 球差 LSA</div>
+          <div class="kpi-val mono" id="kpiChromVal">--</div>
+          <div class="kpi-sub mono" id="kpiChromSub">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiSpot">多色 RMS 光斑 / 衍射艾里斑</div>
+          <div class="kpi-val mono" id="kpiSpotVal">--</div>
+          <div class="kpi-sub mono" id="kpiSpotSub">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiMtf">MTF @ 50 lp/mm / 截止频率</div>
+          <div class="kpi-val mono" id="kpiMtfVal">--</div>
+          <div class="kpi-sub mono" id="kpiMtfSub">--</div>
+        </div>
+      </div>
+
+      <!-- Ray-Trace Cross Section SVG -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title" data-i18n="layoutTitle">多片镜头 F / d / C 三色精确非近轴光线追迹光路图</div>
+            <div class="card-sub" data-i18n="layoutHint">逐面严格求解三次/二次曲面矢量 Snell 折射，真实呈现色散聚焦与球差</div>
+          </div>
+          <div class="wave-legend mono">
+            <span><i class="w-dot" style="background:#4DA3FF"></i>F 486.1nm</span>
+            <span><i class="w-dot" style="background:#D8BA84"></i>d 587.6nm</span>
+            <span><i class="w-dot" style="background:#E66464"></i>C 656.3nm</span>
+          </div>
+        </div>
+        <div class="stage-box">
+          <svg id="layoutSvg" viewBox="0 0 920 320"></svg>
+        </div>
+      </section>
+
+      <!-- Bottom Split: Spot Diagram + MTF / LSA -->
+      <div class="bottom-grid">
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title" data-i18n="spotTitle">像面多色点列图 (Spot Diagram) & 艾里斑</div>
+            <span class="pill mono" id="diffBadge">--</span>
+          </div>
+          <div class="spot-wrap">
+            <canvas id="spotCanvas" width="420" height="270"></canvas>
+            <div class="bench-strip" id="spotMetrics"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title" data-i18n="mtfTitle">1D 调制传递函数 (MTF) 与轴向球差 (LSA)</div>
+            <div class="tab-mini">
+              <button class="active" id="btnViewMtf">MTF</button>
+              <button id="btnViewLsa">LSA 球差</button>
+            </div>
+          </div>
+          <svg id="mtfSvg" viewBox="0 0 500 265"></svg>
+          <div class="bench-strip" id="mtfMetrics"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // Inline Deterministic Optical Kernel (identical to solver.mjs for 100% file:// offline use)
+    // =========================================================================
+    const WAVELENGTHS_NM = { F: 486.1327, d: 587.5618, C: 656.2725 };
+
+    const GLASS_CATALOG = {
+      AIR:           { isAir: true },
+      'N-BK7':       { B1: 1.03961212, B2: 0.231792344, B3: 1.01046945, C1: 0.00600069867, C2: 0.0200179144, C3: 103.560653 },
+      'N-SF11':      { B1: 1.73759695, B2: 0.313747346, B3: 1.89878101, C1: 0.0131887070,  C2: 0.0623068142, C3: 155.236290 },
+      'N-LAK9':      { B1: 1.46231905, B2: 0.344399589, B3: 1.15508372, C1: 0.00724270156, C2: 0.0243353131, C3: 85.4686868 },
+      'Fused Silica':{ B1: 0.69616630, B2: 0.407942600, B3: 0.89747940, C1: 0.00467914826, C2: 0.0135120631, C3: 97.9340025 },
+      'N-SF2':       { B1: 1.47343127, B2: 0.163681849, B3: 1.36920899, C1: 0.0109019098,  C2: 0.0585683687, C3: 127.404933 },
+      'N-SK16':      { B1: 1.34317774, B2: 0.241144399, B3: 0.99431797, C1: 0.00704687339, C2: 0.0229005000, C3: 92.7508526 },
+    };
+
+    const GLASS_NAMES = Object.keys(GLASS_CATALOG);
+
+    function refractiveIndex(glass, nm = WAVELENGTHS_NM.d) {
+      const g = GLASS_CATALOG[glass];
+      if (!g || g.isAir) return 1.0;
+      const l = nm * 1e-3, l2 = l * l;
+      return Math.sqrt(1 + (g.B1 * l2) / (l2 - g.C1) + (g.B2 * l2) / (l2 - g.C2) + (g.B3 * l2) / (l2 - g.C3));
+    }
+
+    function abbeNumber(glass) {
+      const nd = refractiveIndex(glass, WAVELENGTHS_NM.d);
+      const nF = refractiveIndex(glass, WAVELENGTHS_NM.F);
+      const nC = refractiveIndex(glass, WAVELENGTHS_NM.C);
+      return nF === nC ? Infinity : (nd - 1) / (nF - nC);
+    }
+
+    function surfCurv(r) {
+      if (!Number.isFinite(r) || Math.abs(r) < 1e-12 || Math.abs(r) > 1e12) return 0;
+      return 1 / r;
+    }
+
+    function surfaceSag(surf, r) {
+      const c = surfCurv(surf.radius), k = surf.conic || 0, r2 = r * r;
+      let z = 0;
+      if (c !== 0) {
+        const d = 1 - (1 + k) * c * c * r2;
+        if (d < 0) return NaN;
+        z = (c * r2) / (1 + Math.sqrt(d));
+      }
+      if (surf.A4) z += surf.A4 * r2 * r2;
+      return z;
+    }
+
+    function computeParaxialABCD(sys, nm = WAVELENGTHS_NM.d) {
+      let A = 1, B = 0, C = 0, D = 1, nPrev = 1, track = 0;
+      const surfs = sys.surfaces;
+      for (let i = 0; i < surfs.length; i++) {
+        const s = surfs[i], nNext = refractiveIndex(s.glass, nm);
+        const phi = (nNext - nPrev) * surfCurv(s.radius);
+        const nC = -phi * A + C, nD = -phi * B + D;
+        C = nC; D = nD;
+        if (i < surfs.length - 1) {
+          const d = s.thickness || 0;
+          track += d;
+          A += (d / nNext) * C;
+          B += (d / nNext) * D;
+        }
+        nPrev = nNext;
+      }
+      const efl = Math.abs(C) > 1e-15 ? -nPrev / C : Infinity;
+      const bfl = Math.abs(C) > 1e-15 ? -(nPrev * A) / C : Infinity;
+      const fNumber = Number.isFinite(efl) ? Math.abs(efl) / (sys.entrancePupilDiameter || 20) : Infinity;
+      return { A, B, C, D, det: A * D - B * C, efl, bfl, track, fNumber };
+    }
+
+    function traceRay3D(sys, rayIn, nm, imageDistMm, enforceAperture = true) {
+      const surfs = sys.surfaces;
+      let x = rayIn.x, y = rayIn.y, zLocal = rayIn.z;
+      let ux = rayIn.ux || 0, uy = rayIn.uy || 0, uz = rayIn.uz ?? Math.sqrt(Math.max(0, 1 - ux * ux - uy * uy));
+      const ln = Math.hypot(ux, uy, uz); ux /= ln; uy /= ln; uz /= ln;
+
+      const pts = [{ x, y, z: rayIn.z }];
+      let nPrev = 1.0, zAcc = 0.0, status = 'ok';
+
+      for (let i = 0; i < surfs.length; i++) {
+        const s = surfs[i], c = surfCurv(s.radius), k = s.conic || 0;
+        const nNext = refractiveIndex(s.glass, nm), mu = nPrev / nNext;
+        const thick = (i === surfs.length - 1 && imageDistMm !== null) ? imageDistMm : (s.thickness || 0);
+        if (Math.abs(uz) < 1e-14) { status = 'miss'; break; }
+        const t0 = -zLocal / uz;
+        const x1 = x + ux * t0, y1 = y + uy * t0;
+        let dt = 0;
+        if (c !== 0) {
+          const A = c * (ux * ux + uy * uy + (1 + k) * uz * uz);
+          const B = c * (x1 * ux + y1 * uy) - uz;
+          const C = c * (x1 * x1 + y1 * y1);
+          const disc = B * B - A * C;
+          if (disc < 0) { status = 'miss'; break; }
+          dt = C / (-B + Math.sqrt(disc));
+        }
+        let xi = x1 + ux * dt, yi = y1 + uy * dt, zi = uz * dt;
+        const rHit = Math.hypot(xi, yi);
+        if (enforceAperture && rHit > (s.semiDiameter || 1e6) + 1e-9) {
+          pts.push({ x: xi, y: yi, z: zAcc + zi });
+          status = 'vignetted';
+          break;
+        }
+        pts.push({ x: xi, y: yi, z: zAcc + zi });
+
+        let nx = c * xi, ny = c * yi, nz = c * (1 + k) * zi - 1;
+        const nl = Math.hypot(nx, ny, nz); nx /= nl; ny /= nl; nz /= nl;
+        let cos1 = -(ux * nx + uy * ny + uz * nz);
+        if (cos1 < 0) { nx = -nx; ny = -ny; nz = -nz; cos1 = -cos1; }
+        const cos2Sq = 1 - mu * mu * (1 - cos1 * cos1);
+        if (cos2Sq < 0) { status = 'tir'; break; }
+        const kf = mu * cos1 - Math.sqrt(cos2Sq);
+        ux = mu * ux + kf * nx; uy = mu * uy + kf * ny; uz = mu * uz + kf * nz;
+        const ul = Math.hypot(ux, uy, uz); ux /= ul; uy /= ul; uz /= ul;
+
+        x = xi; y = yi; zLocal = zi - thick;
+        zAcc += thick;
+        nPrev = nNext;
+      }
+
+      let imageHit = null;
+      if (status === 'ok' && Math.abs(uz) > 1e-14) {
+        const ti = -zLocal / uz;
+        const xi = x + ux * ti, yi = y + uy * ti;
+        pts.push({ x: xi, y: yi, z: zAcc });
+        imageHit = { x: xi, y: yi, z: zAcc, ux, uy, uz };
+      }
+      return { status, points: pts, imageHit };
+    }
+
+    function analyzeSystem(sys, fieldDeg, defocusMm) {
+      const t0 = performance.now();
+      const abcdF = computeParaxialABCD(sys, WAVELENGTHS_NM.F);
+      const abcdD = computeParaxialABCD(sys, WAVELENGTHS_NM.d);
+      const abcdC = computeParaxialABCD(sys, WAVELENGTHS_NM.C);
+      const imgDist = (sys.autoFocusBFL ? abcdD.bfl : sys.surfaces[sys.surfaces.length - 1].thickness) + defocusMm;
+      const epR = (sys.entrancePupilDiameter || 20) * 0.5;
+
+      // LSA zones
+      const lsaZones = [];
+      for (const frac of [0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 0.92, 1.0]) {
+        const rt = traceRay3D(sys, { x: 0, y: frac * epR, z: -10, ux: 0, uy: 0, uz: 1 }, WAVELENGTHS_NM.d, imgDist, false);
+        if (rt.status === 'ok' && rt.imageHit && Math.abs(rt.imageHit.uy) > 1e-12) {
+          const zCross = rt.imageHit.z - (rt.imageHit.y / rt.imageHit.uy) * rt.imageHit.uz;
+          lsaZones.push({ frac, lsaMm: zCross - abcdD.track - abcdD.bfl });
+        }
+      }
+
+      // Fibonacci disk spot diagram (240 rays/wavelength)
+      const nRays = 240;
+      const rad = (fieldDeg * Math.PI) / 180, uy = Math.sin(rad), uz = Math.cos(rad);
+      const ga = Math.PI * (3 - Math.sqrt(5));
+      const waves = [
+        { k: 'F', nm: WAVELENGTHS_NM.F, w: 0.25 },
+        { k: 'd', nm: WAVELENGTHS_NM.d, w: 0.50 },
+        { k: 'C', nm: WAVELENGTHS_NM.C, w: 0.25 },
+      ];
+      const spots = { F: [], d: [], C: [] };
+      const allX = [], allY = [], allW = [];
+
+      for (const wv of waves) {
+        for (let i = 0; i < nRays; i++) {
+          const rho = Math.sqrt((i + 0.5) / nRays) * epR;
+          const th = i * ga;
+          const x0 = rho * Math.cos(th);
+          const y0 = rho * Math.sin(th) + (-10 / uz) * uy;
+          const rt = traceRay3D(sys, { x: x0, y: y0, z: -10, ux: 0, uy, uz }, wv.nm, imgDist, true);
+          if (rt.status === 'ok' && rt.imageHit) {
+            spots[wv.k].push([rt.imageHit.x, rt.imageHit.y]);
+            allX.push(rt.imageHit.x); allY.push(rt.imageHit.y); allW.push(wv.w);
+          }
+        }
+      }
+
+      let wSum = 0, cx = 0, cy = 0;
+      for (let i = 0; i < allX.length; i++) { cx += allX[i] * allW[i]; cy += allY[i] * allW[i]; wSum += allW[i]; }
+      if (wSum > 0) { cx /= wSum; cy /= wSum; }
+      let r2Sum = 0, rMax = 0;
+      for (let i = 0; i < allX.length; i++) {
+        const dx = allX[i] - cx, dy = allY[i] - cy, r2 = dx * dx + dy * dy;
+        r2Sum += r2 * allW[i];
+        const r = Math.sqrt(r2);
+        if (r > rMax) rMax = r;
+      }
+      const rmsUm = wSum > 0 ? Math.sqrt(r2Sum / wSum) * 1e3 : 0;
+      const geoUm = rMax * 1e3;
+
+      const lamMm = WAVELENGTHS_NM.d * 1e-6;
+      const airyUm = 1.22 * lamMm * abcdD.fNumber * 1e3;
+      const cutoff = 1 / (lamMm * abcdD.fNumber);
+      const maxF = Math.min(200, Math.max(80, Math.round(cutoff)));
+
+      const mtf = [];
+      for (let s = 0; s <= 40; s++) {
+        const f = (s / 40) * maxF;
+        const nu = Math.min(1, f / cutoff);
+        const diff = nu >= 1 ? 0 : (2 / Math.PI) * (Math.acos(nu) - nu * Math.sqrt(1 - nu * nu));
+        let cT = 0, sT = 0, cS = 0, sS = 0;
+        const kp = 2 * Math.PI * f;
+        for (let i = 0; i < allX.length; i++) {
+          const wt = allW[i];
+          const py = kp * (allY[i] - cy), px = kp * (allX[i] - cx);
+          cT += wt * Math.cos(py); sT += wt * Math.sin(py);
+          cS += wt * Math.cos(px); sS += wt * Math.sin(px);
+        }
+        const gT = wSum > 0 ? Math.hypot(cT, sT) / wSum : 0;
+        const gS = wSum > 0 ? Math.hypot(cS, sS) / wSum : 0;
+        mtf.push({ f, diff, t: diff * gT, s: diff * gS });
+      }
+
+      // Fan rays for cross-section plot
+      const fans = {};
+      for (const wv of waves) {
+        fans[wv.k] = [-1, -0.5, 0, 0.5, 1].map((frac) => {
+          const y0 = frac * epR + (-14 / uz) * uy;
+          return traceRay3D(sys, { x: 0, y: y0, z: -14, ux: 0, uy, uz }, wv.nm, imgDist, true);
+        });
+      }
+
+      return {
+        abcdF, abcdD, abcdC, imgDist,
+        lcaUm: (abcdF.bfl - abcdC.bfl) * 1e3,
+        marginalLsaUm: lsaZones.length ? lsaZones[lsaZones.length - 1].lsaMm * 1e3 : 0,
+        lsaZones, spots, cx, cy, rmsUm, geoUm, airyUm, cutoff, mtf, fans,
+        validRays: allX.length,
+        solveMs: performance.now() - t0,
+      };
+    }
+
+    // =========================================================================
+    // Presets, i18n, Interactive Editors & SVG/Canvas Renderers
+    // =========================================================================
+    const PRESETS = {
+      achromat_doublet: {
+        entrancePupilDiameter: 25,
+        autoFocusBFL: true,
+        surfaces: [
+          { radius: 58.00,   thickness: 5.5,  glass: 'N-BK7',  semiDiameter: 15, conic: 0 },
+          { radius: -62.00,  thickness: 2.5,  glass: 'N-SF11', semiDiameter: 15, conic: 0 },
+          { radius: -140.00, thickness: 96.0, glass: 'AIR',    semiDiameter: 15, conic: 0 },
+        ],
+      },
+      singlet_nbk7: {
+        entrancePupilDiameter: 25,
+        autoFocusBFL: true,
+        surfaces: [
+          { radius: 102.5,  thickness: 5.0,  glass: 'N-BK7', semiDiameter: 15, conic: 0 },
+          { radius: -102.5, thickness: 98.0, glass: 'AIR',   semiDiameter: 15, conic: 0 },
+        ],
+      },
+      cooke_triplet: {
+        entrancePupilDiameter: 12.5,
+        autoFocusBFL: true,
+        surfaces: [
+          { radius: 22.01,   thickness: 3.26, glass: 'N-LAK9', semiDiameter: 9.5, conic: 0 },
+          { radius: -435.76, thickness: 6.01, glass: 'AIR',    semiDiameter: 9.5, conic: 0 },
+          { radius: -22.21,  thickness: 1.00, glass: 'N-SF11', semiDiameter: 6.5, conic: 0 },
+          { radius: 20.29,   thickness: 4.75, glass: 'AIR',    semiDiameter: 6.5, conic: 0 },
+          { radius: 79.68,   thickness: 2.95, glass: 'N-LAK9', semiDiameter: 8.5, conic: 0 },
+          { radius: -18.40,  thickness: 42.0, glass: 'AIR',    semiDiameter: 8.5, conic: 0 },
+        ],
+      },
+      asphere_fused_silica: {
+        entrancePupilDiameter: 25,
+        autoFocusBFL: true,
+        surfaces: [
+          { radius: 22.923,   thickness: 7.5,  glass: 'Fused Silica', semiDiameter: 15, conic: -0.577 },
+          { radius: Infinity, thickness: 45.0, glass: 'AIR',          semiDiameter: 15, conic: 0 },
+        ],
+      },
+    };
+
+    const I18N = {
+      zh: {
+        subtitle: '离线非近轴光学镜头追迹、点列图与 MTF 求解器 · 平替 Zemax OpticStudio',
+        offlineBadge: '100% 本地离线 · 零数据上传',
+        exportJson: '导出光学报告',
+        buyLicense: '获取永久离线版 $49',
+        presetsTitle: '经典光学镜头预设与孔径视场',
+        pDoublet: '双胶合消色差透镜',
+        pSinglet: 'N-BK7 单透镜对照',
+        pTriplet: '三片式 Cooke Triplet',
+        pAsphere: 'F/2 非球面石英镜',
+        lblEpd: '入瞳直径 (mm)',
+        lblField: '视场角 (°)',
+        lblDefocus: '离焦微调 (mm)',
+        lblAutoBfl: '自动对焦至 d 线近轴像面 (Auto BFL)',
+        ldeTitle: '光学面处方表 (Lens Data Editor)',
+        addSurf: '+ 添加面',
+        thGlass: '玻璃介质',
+        glassTitle: 'Schott Sellmeier 实测色散库 (F/d/C)',
+        kpiEfl: '近轴焦距 EFL / 后截距 BFL',
+        kpiChrom: '轴向色差 LCA (F−C) / 球差 LSA',
+        kpiSpot: '多色 RMS 光斑 / 衍射艾里斑',
+        kpiMtf: 'MTF @ 50 lp/mm / 截止频率',
+        layoutTitle: '多片镜头 F / d / C 三色精确非近轴光线追迹光路图',
+        layoutHint: '逐面严格求解二次/非球面矢量 Snell 折射，真实呈现多色聚焦与球差',
+        spotTitle: '像面多色点列图 (Spot Diagram) & 艾里斑',
+        mtfTitle: '1D 调制传递函数 (MTF) 与轴向球差 (LSA)',
+      },
+      en: {
+        subtitle: 'Offline Non-Paraxial Lens Ray Tracing, Spot Diagram & MTF Solver · Zemax OpticStudio Alternative',
+        offlineBadge: '100% Offline · Zero Cloud Upload',
+        exportJson: 'Export Report',
+        buyLicense: 'Perpetual License $49',
+        presetsTitle: 'Optical Presets, Aperture & Field',
+        pDoublet: 'Achromatic Doublet',
+        pSinglet: 'N-BK7 Singlet Ref',
+        pTriplet: 'Cooke Triplet Objective',
+        pAsphere: 'F/2 Aspheric Condenser',
+        lblEpd: 'Entrance Pupil (mm)',
+        lblField: 'Field Angle (°)',
+        lblDefocus: 'Defocus (mm)',
+        lblAutoBfl: 'Auto-Focus to d-line Paraxial BFL',
+        ldeTitle: 'Lens Data Editor (Surfaces)',
+        addSurf: '+ Add Surface',
+        thGlass: 'Glass Medium',
+        glassTitle: 'Schott Sellmeier Dispersion Catalog (F/d/C)',
+        kpiEfl: 'Paraxial EFL / Back Focal Length',
+        kpiChrom: 'Axial Chrom (F−C) / Spherical LSA',
+        kpiSpot: 'Polychromatic RMS / Airy Disk',
+        kpiMtf: 'MTF @ 50 lp/mm / Cutoff Freq',
+        layoutTitle: 'Multi-Element F / d / C Exact Non-Paraxial Ray Layout',
+        layoutHint: 'Exact 3D vector Snell refraction through spherical & conic aspheric surfaces',
+        spotTitle: 'Image-Plane Spot Diagram & Airy Disk',
+        mtfTitle: '1D Modulation Transfer Function (MTF) & LSA',
+      },
+    };
+
+    let lang = 'zh';
+    let currentSys = structuredClone(PRESETS.achromat_doublet);
+    let chartMode = 'mtf';
+    let lastRes = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function renderGlassCatalog() {
+      const box = $('glassGrid');
+      const featured = ['N-BK7', 'N-SF11', 'N-LAK9', 'Fused Silica'];
+      box.innerHTML = featured.map((g) => {
+        const nd = refractiveIndex(g, WAVELENGTHS_NM.d);
+        const nF = refractiveIndex(g, WAVELENGTHS_NM.F);
+        const nC = refractiveIndex(g, WAVELENGTHS_NM.C);
+        const vd = abbeNumber(g);
+        return `
+          <div class="glass-chip">
+            <div class="gn">${g} <span class="mono" style="color:var(--accent);float:right">Vd ${vd.toFixed(2)}</span></div>
+            <div class="gv mono">nd ${nd.toFixed(5)} · F ${nF.toFixed(4)} · C ${nC.toFixed(4)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLDE() {
+      const tb = $('ldeBody');
+      tb.innerHTML = '';
+      currentSys.surfaces.forEach((s, idx) => {
+        const tr = document.createElement('tr');
+        const rStr = Number.isFinite(s.radius) && Math.abs(s.radius) < 1e8 ? s.radius : 'Inf';
+        const opts = GLASS_NAMES.map((g) => `<option value="${g}" ${s.glass === g ? 'selected' : ''}>${g}</option>`).join('');
+        tr.innerHTML = `
+          <td class="mono" style="color:var(--text-secondary)">S${idx + 1}</td>
+          <td><input data-idx="${idx}" data-f="radius" value="${rStr}" style="width:66px"/></td>
+          <td><input type="number" step="0.5" data-idx="${idx}" data-f="thickness" value="${s.thickness}" style="width:54px"/></td>
+          <td><select data-idx="${idx}" data-f="glass" style="width:94px">${opts}</select></td>
+          <td><input type="number" step="0.5" min="1" data-idx="${idx}" data-f="semiDiameter" value="${s.semiDiameter}" style="width:50px"/></td>
+          <td><input type="number" step="0.05" data-idx="${idx}" data-f="conic" value="${s.conic || 0}" style="width:54px"/></td>
+          <td>${currentSys.surfaces.length > 2 ? `<button class="btn-del" data-del="${idx}">×</button>` : ''}</td>
+        `;
+        tb.appendChild(tr);
+      });
+    }
+
+    function drawLayoutSVG(sys, res) {
+      const svg = $('layoutSvg');
+      const W = 920, H = 320, padL = 36, padR = 36, padY = 26;
+      const surfs = sys.surfaces;
+
+      // Compute vertex Z positions
+      const zVerts = [];
+      let zAcc = 0;
+      for (let i = 0; i < surfs.length; i++) {
+        zVerts.push(zAcc);
+        const thick = (i === surfs.length - 1) ? res.imgDist : (surfs[i].thickness || 0);
+        zAcc += thick;
+      }
+      const zMin = -15;
+      const zMax = Math.max(zAcc + 6, 30);
+      const maxSemi = Math.max(
+        sys.entrancePupilDiameter * 0.65,
+        ...surfs.map((s) => s.semiDiameter || 12)
+      );
+
+      // Keep clean isotropic-ish scaling with moderate vertical boost for legibility if focal length is long
+      const zSpan = zMax - zMin;
+      const scaleX = (W - padL - padR) / zSpan;
+      const scaleY = Math.min(scaleX * 2.1, (H - 2 * padY) / (2.35 * maxSemi));
+      const sx = (z) => padL + (z - zMin) * scaleX;
+      const sy = (y) => H / 2 - y * scaleY;
+
+      let html = '';
+
+      // Subtle optical axis & image plane
+      html += `<line x1="${padL}" y1="${H / 2}" x2="${W - padR}" y2="${H / 2}" stroke="rgba(255,255,255,0.14)" stroke-dasharray="6 4"/>`;
+      html += `<line x1="${sx(zAcc).toFixed(1)}" y1="${padY}" x2="${sx(zAcc).toFixed(1)}" y2="${H - padY}" stroke="#D8BA84" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+      html += `<text x="${(sx(zAcc) - 4).toFixed(1)}" y="${padY - 7}" text-anchor="end" fill="#D8BA84" font-size="11" font-family="JetBrains Mono, monospace">Image Plane (z=${zAcc.toFixed(1)} mm)</text>`;
+
+      // Render glass elements between surface i (glass != AIR) and i+1
+      for (let i = 0; i < surfs.length - 1; i++) {
+        if (!surfs[i].glass || surfs[i].glass === 'AIR') continue;
+        const sA = surfs[i], sB = surfs[i + 1];
+        const zA = zVerts[i], zB = zVerts[i + 1];
+        const rMax = Math.min(sA.semiDiameter || 15, sB.semiDiameter || 15);
+        const steps = 28;
+        const pts = [];
+        for (let k = 0; k <= steps; k++) {
+          const y = -rMax + (2 * rMax * k) / steps;
+          const sag = surfaceSag(sA, Math.abs(y));
+          if (Number.isFinite(sag)) pts.push(`${sx(zA + sag).toFixed(1)},${sy(y).toFixed(1)}`);
+        }
+        for (let k = steps; k >= 0; k--) {
+          const y = -rMax + (2 * rMax * k) / steps;
+          const sag = surfaceSag(sB, Math.abs(y));
+          if (Number.isFinite(sag)) pts.push(`${sx(zB + sag).toFixed(1)},${sy(y).toFixed(1)}`);
+        }
+        const isFlint = sA.glass.includes('SF');
+        const fill = isFlint ? 'rgba(216, 186, 132, 0.14)' : 'rgba(94, 188, 182, 0.14)';
+        const stroke = isFlint ? 'rgba(216, 186, 132, 0.58)' : 'rgba(130, 210, 210, 0.58)';
+        html += `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>`;
+        const midZ = 0.5 * (zA + zB);
+        html += `<text x="${sx(midZ).toFixed(1)}" y="${(sy(rMax) - 7).toFixed(1)}" text-anchor="middle" fill="#8A8F98" font-size="10" font-family="JetBrains Mono, monospace">${sA.glass}</text>`;
+      }
+
+      // Draw F, C, d ray fans (d on top)
+      const waveOrder = [
+        { k: 'F', color: '#4DA3FF', op: 0.78 },
+        { k: 'C', color: '#E66464', op: 0.78 },
+        { k: 'd', color: '#D8BA84', op: 0.92 },
+      ];
+      for (const wv of waveOrder) {
+        for (const ray of res.fans[wv.k]) {
+          const poly = ray.points.map((p) => `${sx(p.z).toFixed(1)},${sy(p.y).toFixed(1)}`).join(' ');
+          html += `<polyline points="${poly}" fill="none" stroke="${wv.color}" stroke-opacity="${wv.op}" stroke-width="1.25"/>`;
+        }
+      }
+
+      // Scale bar
+      html += `<text x="${padL}" y="${H - 8}" fill="#8A8F98" font-size="11" font-family="JetBrains Mono, monospace">EFL = ${res.abcdD.efl.toFixed(2)} mm · BFL = ${res.abcdD.bfl.toFixed(2)} mm · F/${res.abcdD.fNumber.toFixed(2)}</text>`;
+      svg.innerHTML = html;
+    }
+
+    function drawSpotCanvas(res) {
+      const canvas = $('spotCanvas');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const cw = Math.max(300, Math.round(rect.width * dpr));
+      const ch = Math.max(220, Math.round(rect.height * dpr));
+      canvas.width = cw; canvas.height = ch;
+
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, cw, ch);
+
+      const cxPix = cw / 2, cyPix = ch / 2;
+      const maxSpanUm = Math.max(res.geoUm * 1.35, res.airyUm * 2.5, 5.0);
+      const radPix = Math.min(cw, ch) * 0.40;
+      const scale = radPix / maxSpanUm; // px per um
+
+      // Crosshair & reference rings
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 1 * dpr;
+      ctx.beginPath();
+      ctx.moveTo(20 * dpr, cyPix); ctx.lineTo(cw - 20 * dpr, cyPix);
+      ctx.moveTo(cxPix, 20 * dpr); ctx.lineTo(cxPix, ch - 20 * dpr);
+      ctx.stroke();
+
+      // Plot F, C, d spots
+      const layers = [
+        { k: 'F', col: 'rgba(77, 163, 255, 0.78)' },
+        { k: 'C', col: 'rgba(230, 100, 100, 0.78)' },
+        { k: 'd', col: 'rgba(216, 186, 132, 0.88)' },
+      ];
+      for (const lay of layers) {
+        ctx.fillStyle = lay.col;
+        for (const p of res.spots[lay.k]) {
+          const dxUm = (p[0] - res.cx) * 1e3;
+          const dyUm = (p[1] - res.cy) * 1e3;
+          const px = cxPix + dxUm * scale;
+          const py = cyPix - dyUm * scale;
+          ctx.beginPath();
+          ctx.arc(px, py, 1.9 * dpr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Airy disk circle (dashed white)
+      const airyPix = res.airyUm * scale;
+      ctx.strokeStyle = '#F7F8F8';
+      ctx.lineWidth = 1.4 * dpr;
+      ctx.setLineDash([4 * dpr, 3 * dpr]);
+      ctx.beginPath();
+      ctx.arc(cxPix, cyPix, Math.max(2 * dpr, airyPix), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Scale bar
+      const barUm = maxSpanUm >= 200 ? 100 : (maxSpanUm >= 50 ? 25 : (maxSpanUm >= 15 ? 10 : 2));
+      const barPx = barUm * scale;
+      ctx.strokeStyle = '#D8BA84';
+      ctx.lineWidth = 2 * dpr;
+      ctx.beginPath();
+      ctx.moveTo(16 * dpr, ch - 18 * dpr);
+      ctx.lineTo(16 * dpr + barPx, ch - 18 * dpr);
+      ctx.stroke();
+
+      ctx.fillStyle = '#8A8F98';
+      ctx.font = `${11 * dpr}px "JetBrains Mono", monospace`;
+      ctx.fillText(`${barUm} μm`, 16 * dpr, ch - 25 * dpr);
+      const airyLbl = `Airy r = ${res.airyUm.toFixed(2)} μm`;
+      ctx.fillText(airyLbl, cw - ctx.measureText(airyLbl).width - 14 * dpr, 22 * dpr);
+    }
+
+    function drawRightChart(res) {
+      const svg = $('mtfSvg');
+      const W = 500, H = 265, pL = 46, pR = 20, pT = 22, pB = 34;
+      const pw = W - pL - pR, ph = H - pT - pB;
+
+      if (chartMode === 'mtf') {
+        const maxF = res.mtf[res.mtf.length - 1].f;
+        const sx = (f) => pL + (f / maxF) * pw;
+        const sy = (m) => pT + ph - m * ph;
+        const mkPath = (key) => res.mtf.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.f).toFixed(1)},${sy(p[key]).toFixed(1)}`).join(' ');
+
+        let grid = '';
+        for (const v of [0, 0.25, 0.5, 0.75, 1.0]) {
+          const y = sy(v).toFixed(1);
+          grid += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="rgba(255,255,255,0.07)"/>`;
+          grid += `<text x="${pL - 7}" y="${Number(y) + 4}" text-anchor="end" fill="#8A8F98" font-size="10" font-family="JetBrains Mono, monospace">${v.toFixed(2)}</text>`;
+        }
+        for (let k = 0; k <= 4; k++) {
+          const fv = (k / 4) * maxF;
+          const x = sx(fv).toFixed(1);
+          grid += `<line x1="${x}" y1="${pT}" x2="${x}" y2="${pT + ph}" stroke="rgba(255,255,255,0.05)"/>`;
+          grid += `<text x="${x}" y="${H - 12}" text-anchor="middle" fill="#8A8F98" font-size="10" font-family="JetBrains Mono, monospace">${fv.toFixed(0)}</text>`;
+        }
+
+        svg.innerHTML = `
+          ${grid}
+          <path d="${mkPath('diff')}" fill="none" stroke="rgba(247,248,248,0.55)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="${mkPath('s')}" fill="none" stroke="#5EBCB6" stroke-width="1.8" stroke-dasharray="5 2"/>
+          <path d="${mkPath('t')}" fill="none" stroke="#D8BA84" stroke-width="2.1"/>
+          <text x="${pL + 6}" y="14" fill="#F7F8F8" font-size="11" font-family="JetBrains Mono, monospace">--- Diff Limit</text>
+          <text x="${pL + 112}" y="14" fill="#D8BA84" font-size="11" font-family="JetBrains Mono, monospace">— MTF T</text>
+          <text x="${pL + 186}" y="14" fill="#5EBCB6" font-size="11" font-family="JetBrains Mono, monospace">-- MTF S</text>
+          <text x="${W - pR}" y="${H - 12}" text-anchor="end" fill="#8A8F98" font-size="10" font-family="JetBrains Mono, monospace">lp/mm</text>
+        `;
+      } else {
+        // Longitudinal Spherical Aberration (LSA vs normalized pupil height)
+        const maxAbs = Math.max(0.05, ...res.lsaZones.map((z) => Math.abs(z.lsaMm))) * 1.15;
+        const sx = (v) => pL + ((v + maxAbs) / (2 * maxAbs)) * pw;
+        const sy = (frac) => pT + ph - frac * ph;
+        const path = res.lsaZones.map((z, i) => `${i === 0 ? 'M' : 'L'}${sx(z.lsaMm).toFixed(1)},${sy(z.frac).toFixed(1)}`).join(' ');
+        const xZero = sx(0).toFixed(1);
+
+        svg.innerHTML = `
+          <line x1="${xZero}" y1="${pT}" x2="${xZero}" y2="${pT + ph}" stroke="rgba(255,255,255,0.2)" stroke-dasharray="4 3"/>
+          <line x1="${pL}" y1="${pT + ph}" x2="${W - pR}" y2="${pT + ph}" stroke="rgba(255,255,255,0.12)"/>
+          <path d="${path}" fill="none" stroke="#D8BA84" stroke-width="2.2"/>
+          ${res.lsaZones.map((z) => `<circle cx="${sx(z.lsaMm).toFixed(1)}" cy="${sy(z.frac).toFixed(1)}" r="3.2" fill="#D8BA84"/>`).join('')}
+          <text x="${pL}" y="14" fill="#D8BA84" font-size="11" font-family="JetBrains Mono, monospace">Longitudinal Spherical Aberration (d-line, mm)</text>
+          <text x="${pL}" y="${H - 10}" fill="#8A8F98" font-size="10" font-family="JetBrains Mono, monospace">${(-maxAbs).toFixed(3)}</text>
+          <text x="${xZero}" y="${H - 10}" text-anchor="middle" fill="#8A8F98" font-size="10" font-family="JetBrains Mono, monospace">0.000 mm</text>
+          <text x="${W - pR}" y="${H - 10}" text-anchor="end" fill="#8A8F98" font-size="10" font-family="JetBrains Mono, monospace">+${maxAbs.toFixed(3)}</text>
+          <text x="${pL - 6}" y="${pT + 8}" text-anchor="end" fill="#8A8F98" font-size="10" font-family="JetBrains Mono, monospace">1.0</text>
+          <text x="${pL - 6}" y="${pT + ph}" text-anchor="end" fill="#8A8F98" font-size="10" font-family="JetBrains Mono, monospace">0.0</text>
+        `;
+      }
+    }
+
+    function recompute() {
+      currentSys.entrancePupilDiameter = Math.max(1, parseFloat($('inEpd').value) || 20);
+      currentSys.autoFocusBFL = $('inAutoBfl').checked;
+      const fieldDeg = parseFloat($('inField').value) || 0;
+      const defocusMm = parseFloat($('inDefocus').value) || 0;
+
+      const res = analyzeSystem(currentSys, fieldDeg, defocusMm);
+      lastRes = res;
+
+      $('abcdDetTag').textContent = `det(ABCD) = ${res.abcdD.det.toFixed(6)}`;
+      $('kpiEflVal').textContent = `${res.abcdD.efl.toFixed(2)} mm`;
+      $('kpiEflSub').textContent = `BFL ${res.abcdD.bfl.toFixed(2)} mm · F/${res.abcdD.fNumber.toFixed(2)}`;
+
+      $('kpiChromVal').textContent = `${res.lcaUm.toFixed(1)} μm`;
+      $('kpiChromSub').textContent = `Marginal LSA ${res.marginalLsaUm.toFixed(1)} μm`;
+
+      const diffLim = res.rmsUm <= res.airyUm * 1.15;
+      $('kpiSpotVal').textContent = `${res.rmsUm.toFixed(2)} μm`;
+      $('kpiSpotVal').className = `kpi-val mono ${diffLim ? 'ok' : ''}`;
+      $('kpiSpotSub').textContent = `Airy ${res.airyUm.toFixed(2)} μm · GEO ${res.geoUm.toFixed(1)} μm`;
+
+      const m50 = res.mtf.find((p) => p.f >= 50) || res.mtf[Math.floor(res.mtf.length / 2)];
+      $('kpiMtfVal').textContent = `${(m50.t * 100).toFixed(1)}%`;
+      $('kpiMtfSub').textContent = `S ${(m50.s * 100).toFixed(1)}% · Cutoff ${res.cutoff.toFixed(0)} lp/mm`;
+
+      $('diffBadge').textContent = diffLim ? 'DIFFRACTION LIMITED' : `${(res.rmsUm / res.airyUm).toFixed(1)}× AIRY`;
+
+      $('spotMetrics').innerHTML = `
+        <div class="bench-cell"><div class="k">RMS Radius</div><div class="v mono">${res.rmsUm.toFixed(2)} μm</div></div>
+        <div class="bench-cell"><div class="k">GEO Radius</div><div class="v mono">${res.geoUm.toFixed(2)} μm</div></div>
+        <div class="bench-cell"><div class="k">Centroid Y</div><div class="v mono">${res.cy.toFixed(4)} mm</div></div>
+      `;
+      $('mtfMetrics').innerHTML = `
+        <div class="bench-cell"><div class="k">BFL (F / d / C)</div><div class="v mono">${res.abcdF.bfl.toFixed(2)} / ${res.abcdD.bfl.toFixed(2)} / ${res.abcdC.bfl.toFixed(2)}</div></div>
+        <div class="bench-cell"><div class="k">Valid Rays</div><div class="v mono">${res.validRays} (3-Wave)</div></div>
+        <div class="bench-cell"><div class="k">Compute Time</div><div class="v mono">${res.solveMs.toFixed(1)} ms</div></div>
+      `;
+
+      drawLayoutSVG(currentSys, res);
+      drawSpotCanvas(res);
+      drawRightChart(res);
+    }
+
+    // Bindings
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSys = structuredClone(PRESETS[btn.dataset.preset]);
+        $('inEpd').value = currentSys.entrancePupilDiameter;
+        $('inField').value = 0;
+        $('inDefocus').value = 0;
+        $('inAutoBfl').checked = true;
+        renderLDE();
+        recompute();
+      });
+    });
+
+    ['inEpd', 'inField', 'inDefocus', 'inAutoBfl'].forEach((id) => {
+      $(id).addEventListener('input', recompute);
+    });
+
+    $('ldeBody').addEventListener('input', (e) => {
+      const idx = parseInt(e.target.dataset.idx, 10);
+      const f = e.target.dataset.f;
+      if (Number.isNaN(idx) || !f) return;
+      if (f === 'glass') {
+        currentSys.surfaces[idx].glass = e.target.value;
+      } else if (f === 'radius') {
+        const v = e.target.value.trim().toLowerCase();
+        currentSys.surfaces[idx].radius = (v === '' || v === 'inf' || v === 'infinity' || v === '0') ? Infinity : parseFloat(v);
+      } else {
+        currentSys.surfaces[idx][f] = parseFloat(e.target.value) || 0;
+      }
+      recompute();
+    });
+
+    $('ldeBody').addEventListener('click', (e) => {
+      const del = e.target.dataset.del;
+      if (del !== undefined && currentSys.surfaces.length > 2) {
+        currentSys.surfaces.splice(parseInt(del, 10), 1);
+        renderLDE();
+        recompute();
+      }
+    });
+
+    $('btnAddSurf').addEventListener('click', () => {
+      const last = currentSys.surfaces[currentSys.surfaces.length - 1];
+      currentSys.surfaces.push({ radius: Infinity, thickness: 20, glass: 'AIR', semiDiameter: last.semiDiameter || 15, conic: 0 });
+      renderLDE();
+      recompute();
+    });
+
+    $('btnViewMtf').addEventListener('click', () => {
+      chartMode = 'mtf';
+      $('btnViewMtf').classList.add('active');
+      $('btnViewLsa').classList.remove('active');
+      if (lastRes) drawRightChart(lastRes);
+    });
+
+    $('btnViewLsa').addEventListener('click', () => {
+      chartMode = 'lsa';
+      $('btnViewLsa').classList.add('active');
+      $('btnViewMtf').classList.remove('active');
+      if (lastRes) drawRightChart(lastRes);
+    });
+
+    $('btnLang').addEventListener('click', () => {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    });
+
+    $('btnExport').addEventListener('click', () => {
+      if (!lastRes) return;
+      const out = {
+        product: 'Kova Ray',
+        exportedAt: new Date().toISOString(),
+        prescription: currentSys,
+        paraxialD: lastRes.abcdD,
+        lcaFC_um: lastRes.lcaUm,
+        marginalLsa_um: lastRes.marginalLsaUm,
+        rmsSpot_um: lastRes.rmsUm,
+        airyRadius_um: lastRes.airyUm,
+        cutoffLpMm: lastRes.cutoff,
+        mtfCurve: lastRes.mtf,
+      };
+      const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'kova-ray-optical-report.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    window.addEventListener('resize', () => { if (lastRes) drawSpotCanvas(lastRes); });
+
+    renderGlassCatalog();
+    renderLDE();
+    recompute();
+  </script>
+</body>
+</html>

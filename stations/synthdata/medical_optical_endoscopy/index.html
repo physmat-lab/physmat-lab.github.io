@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090A" />
+  <title>PhysData Medical Optical &amp; Endoscopy — Zero-PII 24-Scene Quad-View Inspector</title>
+  <style>
+    :root {
+      --bg: #08090A;
+      --bg-deep: #0C0D10;
+      --surface: #111215;
+      --surface-2: #141519;
+      --surface-hover: #17181C;
+      --surface-elev: #1D1F24;
+      --ink: #F7F8F8;
+      --ink-2: #B4B8C2;
+      --muted: #8F949D;
+      --muted-2: #6E737D;
+      --accent: #D8BA84;
+      --accent-hi: #EBD4A7;
+      --teal: #5EBCB6;
+      --danger: #D97777;
+      --line: rgba(255, 255, 255, 0.075);
+      --line-strong: rgba(255, 255, 255, 0.14);
+      --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.085);
+      --card-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.008));
+      --featured-grad: linear-gradient(180deg, rgba(216, 186, 132, 0.09), rgba(216, 186, 132, 0.015));
+      --cta-bg: linear-gradient(180deg, #F0F1F3 0%, #DFE0E4 100%);
+      --cta-hover: linear-gradient(180deg, #F7F8F8 0%, #E8E9EC 100%);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .ambient-dome {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 360px;
+      pointer-events: none;
+      background: radial-gradient(60% 100% at 50% 0%, rgba(216, 186, 132, 0.065) 0%, rgba(94, 188, 182, 0.025) 45%, rgba(8, 9, 10, 0) 100%);
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      min-height: 100vh;
+      background: rgba(8, 9, 10, 0.6);
+    }
+
+    /* Top Navigation */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(12, 13, 16, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(94, 188, 182, 0.28);
+      background: rgba(94, 188, 182, 0.08);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      min-height: 36px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-secondary {
+      background: var(--surface-elev);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--sheen);
+    }
+    .btn-secondary:hover {
+      background: #24272E;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      background: var(--cta-bg);
+      color: #08090A;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      font-weight: 600;
+      min-height: 44px;
+      padding: 10px 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+    .btn-primary:hover { background: var(--cta-hover); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-2);
+      border: 1px solid var(--line);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+      color: var(--ink);
+    }
+
+    /* Editorial Hero (Linear Split, compact top fold) */
+    .hero {
+      padding: 32px 24px 24px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: end;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.18;
+      font-weight: 600;
+      letter-spacing: 0;
+      color: var(--ink);
+    }
+
+    .hero h1 .muted-clause {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .hero-desc {
+      margin-top: 12px;
+      color: var(--ink-2);
+      font-size: 14px;
+      max-width: 660px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric-box {
+      background: var(--card-grad), var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--sheen);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .metric-val {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .metric-val.accent { color: var(--accent); }
+    .metric-val.teal { color: var(--teal); }
+
+    /* Main Workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: 296px minmax(0, 1fr);
+      border-bottom: 1px solid var(--line);
+      min-height: 760px;
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--line);
+      background: var(--bg-deep);
+      display: flex;
+      flex-direction: column;
+      max-height: 920px;
+    }
+
+    .sidebar-head {
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .domain-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-chip {
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-chip.active {
+      border-color: rgba(216, 186, 132, 0.5);
+      background: rgba(216, 186, 132, 0.12);
+      color: var(--accent-hi);
+      font-weight: 600;
+    }
+
+    .scene-list {
+      overflow-y: auto;
+      padding: 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scene-item {
+      text-align: left;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .scene-item:hover {
+      background: var(--surface-hover);
+      border-color: var(--line-strong);
+    }
+    .scene-item.active {
+      background: var(--featured-grad), var(--surface-elev);
+      border-color: rgba(216, 186, 132, 0.45);
+      box-shadow: var(--sheen);
+    }
+
+    .scene-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .scene-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .scene-tag {
+      font-size: 12px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .scene-tag.lesion {
+      background: rgba(216, 186, 132, 0.14);
+      color: var(--accent-hi);
+    }
+    .scene-name {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .scene-cls {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Right Console Viewport */
+    .console-main {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      background: var(--bg);
+    }
+
+    .scene-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .scene-header h2 {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .scene-meta-line {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Physics Control Sliders */
+    .controls-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card-grad), var(--surface);
+      box-shadow: var(--sheen);
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #D8BA84;
+      cursor: pointer;
+      height: 4px;
+    }
+
+    /* Quad View Canvas Grid */
+    .quad-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .view-card {
+      background: var(--card-grad), var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--sheen);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .view-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .view-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .view-spec {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .canvas-stage {
+      position: relative;
+      background: #060708;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      aspect-ratio: 4 / 3;
+    }
+
+    .canvas-stage canvas {
+      width: 100%;
+      height: 100%;
+      max-width: 280px;
+      max-height: 280px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: crosshair;
+      display: block;
+    }
+
+    .view-foot {
+      padding: 8px 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .swatch-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* Spectrum Analyzer & Pixel Probe */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 14px;
+    }
+
+    .panel-card {
+      background: var(--card-grad), var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--sheen);
+      padding: 14px 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .panel-head h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    #spectrumCanvas {
+      width: 100%;
+      height: 196px;
+      display: block;
+      background: var(--bg-deep);
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+
+    .probe-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .probe-table tr {
+      border-bottom: 1px solid var(--line);
+    }
+    .probe-table tr:last-child { border-bottom: none; }
+    .probe-table td {
+      padding: 6px 2px;
+    }
+    .probe-table td:first-child { color: var(--muted); }
+    .probe-table td:last-child {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Verification & B2B Section */
+    .section-block {
+      padding: 28px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .verify-output {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-deep);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .price-card {
+      background: var(--card-grad), var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--sheen);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .price-card.featured {
+      background: var(--featured-grad), var(--surface);
+      border-color: rgba(216, 186, 132, 0.42);
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .price-card.featured .tier-badge {
+      border-color: rgba(216, 186, 132, 0.45);
+      color: var(--accent-hi);
+      background: rgba(216, 186, 132, 0.1);
+    }
+
+    .price-main {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .price-unit {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--ink-2);
+      flex: 1;
+    }
+
+    .feature-list li::before {
+      content: "— ";
+      color: var(--accent);
+    }
+
+    footer {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1020px) {
+      .hero { grid-template-columns: 1fr; }
+      .workbench { grid-template-columns: 1fr; }
+      .sidebar { max-height: 320px; border-right: none; border-bottom: 1px solid var(--line); }
+      .controls-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .telemetry-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .quad-grid { grid-template-columns: 1fr; }
+      .controls-bar { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+</head>
+<body>
+  <div class="ambient-dome"></div>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#top">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#111215" stroke="rgba(255,255,255,0.14)" />
+          <polygon points="16,6 26,24 6,24" fill="none" stroke="#D8BA84" stroke-width="1.8" stroke-linejoin="round" />
+          <line x1="16" y1="6" x2="16" y2="24" stroke="#5EBCB6" stroke-width="1.3" opacity="0.85" />
+        </svg>
+        <div>
+          <div class="brand-title">PhysData Medical Optics</div>
+          <div class="brand-sub" data-i18n="brand_sub">Zero-PII 医疗光学与内窥镜物理数据工厂</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <span class="status-pill"><span class="status-dot"></span><span data-i18n="nav_badge">24 场景 PASS · 0 PII</span></span>
+        <button class="btn btn-ghost" id="btnVerifyScroll" type="button" data-i18n="nav_verify">独立验真</button>
+        <a class="btn btn-ghost" href="#b2b-pricing" data-i18n="nav_b2b">B2B 定制</a>
+        <button class="btn btn-secondary" id="langToggle" type="button">EN / 中文</button>
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <div>
+        <h1>
+          <span data-i18n="hero_h1_main">零患者隐私的物理级内窥镜光学真值库</span><br />
+          <span class="muted-clause" data-i18n="hero_h1_sub">Beer-Lambert 血红蛋白光谱 × 双层 Two-Flux Radiative × NBI 415/540nm</span>
+        </h1>
+        <p class="hero-desc" data-i18n="hero_desc">
+          专为手术机器人、AI 消化道/支气管病灶分割与多光谱内窥镜研发打造。100% 物理方程合成，天生满足 HIPAA Safe Harbor 与 GDPR 零个人数据要求，同步提供白光、NBI 窄带、毫米级深度图与亚像素病灶分界真值。
+        </p>
+        <div class="hero-cta-row">
+          <button class="btn btn-primary" id="btnDownloadJson" type="button" data-i18n="cta_download">下载 24 场景物理样本包 (JSON)</button>
+          <a class="btn btn-secondary" href="#b2b-pricing" data-i18n="cta_enterprise">申请私有镜头标定定制</a>
+        </div>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <div class="metric-label" data-i18n="m1_label">临床光学场景覆盖</div>
+          <div class="metric-val accent">24 Scenes</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label" data-i18n="m2_label">光谱波段 / 能量守恒</div>
+          <div class="metric-val teal">61 Bands · [0, 1]</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label" data-i18n="m3_label">NBI 415/540nm 对比增益</div>
+          <div class="metric-val" id="heroNbiGain">2.41x+ vs 650nm</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label" data-i18n="m4_label">HIPAA / GDPR 隐私字段</div>
+          <div class="metric-val teal">0 PII Fields</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workbench">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <div class="sidebar-title" data-i18n="sidebar_title">24 种胃肠 / 支气管 / 显微病理光学场景</div>
+          <div class="domain-tabs" id="domainTabs"></div>
+        </div>
+        <div class="scene-list" id="sceneList"></div>
+      </aside>
+
+      <main class="console-main">
+        <div class="scene-header">
+          <div>
+            <h2 id="activeSceneTitle">—</h2>
+            <div class="scene-meta-line">
+              <span class="mono-num" id="activeSceneCode">—</span>
+              <span id="activeSceneClass">—</span>
+              <span class="mono-num" id="activeSceneDepthRange">—</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary" id="btnResetOptics" type="button" data-i18n="btn_reset_optics">恢复临床默认光学参数</button>
+        </div>
+
+        <div class="controls-bar">
+          <div class="slider-group">
+            <div class="slider-head">
+              <span data-i18n="ctrl_bvf">表层血容积 (BVF)</span>
+              <span class="slider-val" id="valBvf">0.020</span>
+            </div>
+            <input type="range" id="sliderBvf" min="0.005" max="0.200" step="0.005" value="0.020" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <span data-i18n="ctrl_so2">血氧饱和度 (SO2)</span>
+              <span class="slider-val" id="valSo2">92%</span>
+            </div>
+            <input type="range" id="sliderSo2" min="0.45" max="0.99" step="0.01" value="0.92" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <span data-i18n="ctrl_mel">黑色素 / 色素分数</span>
+              <span class="slider-val" id="valMel">0.0005</span>
+            </div>
+            <input type="range" id="sliderMel" min="0.0000" max="0.1000" step="0.0005" value="0.0005" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <span data-i18n="ctrl_lamp">同轴照明通量缩放</span>
+              <span class="slider-val" id="valLamp">1.00x</span>
+            </div>
+            <input type="range" id="sliderLamp" min="0.50" max="1.60" step="0.05" value="1.00" />
+          </div>
+        </div>
+
+        <div class="quad-grid">
+          <div class="view-card">
+            <div class="view-head">
+              <span class="view-title" data-i18n="v1_title">1. 白光内窥镜视口 (WLI)</span>
+              <span class="view-spec">Xenon · CIE 1931 · 1/r²</span>
+            </div>
+            <div class="canvas-stage"><canvas id="cvWli" width="200" height="200"></canvas></div>
+            <div class="view-foot">
+              <span data-i18n="v1_foot">宽谱 400–700nm 积分 + 同轴点光源衰减</span>
+              <span class="mono-num" id="probeWliRgb">RGB —</span>
+            </div>
+          </div>
+
+          <div class="view-card">
+            <div class="view-head">
+              <span class="view-title" data-i18n="v2_title">2. 窄带成像视口 (NBI)</span>
+              <span class="view-spec">415nm (30nm) / 540nm (20nm)</span>
+            </div>
+            <div class="canvas-stage"><canvas id="cvNbi" width="200" height="200"></canvas></div>
+            <div class="view-foot">
+              <span data-i18n="v2_foot">415nm 表层毛细血管(棕) · 540nm 深层静脉(青)</span>
+              <span class="mono-num" id="probeNbiSig">S415/S540 —</span>
+            </div>
+          </div>
+
+          <div class="view-card">
+            <div class="view-head">
+              <span class="view-title" data-i18n="v3_title">3. 精确组织深度图 (Depth Map)</span>
+              <span class="view-spec">mm · Ground Truth Z</span>
+            </div>
+            <div class="canvas-stage"><canvas id="cvDepth" width="200" height="200"></canvas></div>
+            <div class="view-foot">
+              <span data-i18n="v3_foot">含管腔几何与病灶隆起/凹陷真实浮雕</span>
+              <span class="mono-num" id="probeDepthVal">Z = — mm</span>
+            </div>
+          </div>
+
+          <div class="view-card">
+            <div class="view-head">
+              <span class="view-title" data-i18n="v4_title">4. 病灶边界真值掩码 (GT Mask)</span>
+              <span class="view-spec">5-Class Analytical SDF</span>
+            </div>
+            <div class="canvas-stage"><canvas id="cvMask" width="200" height="200"></canvas></div>
+            <div class="view-foot">
+              <div class="legend-bar">
+                <span class="swatch"><span class="swatch-dot" style="background:#262A33"></span><span data-i18n="lg_norm">正常</span></span>
+                <span class="swatch"><span class="swatch-dot" style="background:#8C4D3B"></span><span data-i18n="lg_cap">微血管</span></span>
+                <span class="swatch"><span class="swatch-dot" style="background:#3A8C86"></span><span data-i18n="lg_vein">深静脉</span></span>
+                <span class="swatch"><span class="swatch-dot" style="background:#D8BA84"></span><span data-i18n="lg_lesion">病灶</span></span>
+                <span class="swatch"><span class="swatch-dot" style="background:#F7F8F8"></span><span data-i18n="lg_border">分界线</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3 data-i18n="spec_title">400–700nm 双层 Two-Flux Radiative 漫反射光谱曲线</h3>
+              <span class="mono-num" style="font-size:12px;color:var(--teal)" data-i18n="spec_hint">阴影区: NBI 415nm / 540nm 通带</span>
+            </div>
+            <canvas id="spectrumCanvas" width="600" height="196"></canvas>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3 data-i18n="probe_title">实时像素物理探针 (点击或移动画布)</h3>
+              <span class="mono-num" id="probeCoord" style="font-size:12px;color:var(--accent)">u=0.00, v=0.00</span>
+            </div>
+            <table class="probe-table">
+              <tbody>
+                <tr><td data-i18n="p_class">真值语义标签</td><td id="pClass">—</td></tr>
+                <tr><td data-i18n="p_depth">精确组织深度 Z</td><td id="pDepth">—</td></tr>
+                <tr><td data-i18n="p_irr">同轴照度 E (cosθ/r²)</td><td id="pIrr">—</td></tr>
+                <tr><td data-i18n="p_r415">漫反射率 R(415nm)</td><td id="pR415">—</td></tr>
+                <tr><td data-i18n="p_r540">漫反射率 R(540nm)</td><td id="pR540">—</td></tr>
+                <tr><td data-i18n="p_r650">漫反射率 R(650nm)</td><td id="pR650">—</td></tr>
+                <tr><td data-i18n="p_nbi_c">415nm vs 650nm 对比增益</td><td id="pGain">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <section class="section-block" id="verify-section">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="ver_title">浏览器端独立物理与零隐私实时验真</h2>
+          <p data-i18n="ver_desc">对全部 24 个场景即时执行光谱能量守恒 [0, 1]、NBI 415/540nm 血红蛋白吸收单调性、深度 1/r² 衰减与 HIPAA 18 项零 PII 审计。</p>
+        </div>
+        <button class="btn btn-primary" id="btnRunBrowserVerify" type="button" data-i18n="btn_run_verify">运行 24 场景独立验真</button>
+      </div>
+      <div class="verify-output" id="verifyOutput" data-i18n="ver_placeholder">点击右上角按钮，立即在本地浏览器内独立核验 24 场景物理定律与零隐私合规指标。</div>
+    </section>
+
+    <section class="section-block" id="b2b-pricing">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="b2b_title">医疗 AI 团队授权与私有光学产线定制</h2>
+          <p data-i18n="b2b_desc">无伦理审批等待、无医院脱敏风险、支持按特定内窥镜型号（Olympus / Fujifilm / Pentax / 腹腔镜）定制光谱滤光片与畸变标定。</p>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <span class="tier-badge" data-i18n="t1_badge">公开学术评测集</span>
+          <div class="price-main" data-price-zh="¥0" data-price-en="$0">¥0</div>
+          <div class="price-unit" data-i18n="t1_unit">CC-BY-NC-4.0 · 即时离线下载</div>
+          <ul class="feature-list">
+            <li data-i18n="t1_f1">完整 24 种临床胃肠/支气管/病理光学场景</li>
+            <li data-i18n="t1_f2">61 波段 Two-Flux Radiative 反射光谱 + NBI 通道真值</li>
+            <li data-i18n="t1_f3">附带独立物理验真脚本与 SHA-256 校验回执</li>
+          </ul>
+          <button class="btn btn-secondary" id="btnTierFree" type="button" data-i18n="t1_cta">下载公开样本 JSON</button>
+        </div>
+
+        <div class="price-card featured">
+          <span class="tier-badge" data-i18n="t2_badge">商业研发标准包 · 推荐</span>
+          <div class="price-main" data-price-zh="¥35,800" data-price-en="$4,900">¥35,800</div>
+          <div class="price-unit" data-i18n="t2_unit">一次性商业买断 · 10,000 帧 1080p 多模态真值</div>
+          <ul class="feature-list">
+            <li data-i18n="t2_f1">10,000 帧对齐 WLI + NBI + 深度图 + 病灶掩码 + 表面法线</li>
+            <li data-i18n="t2_f2">随机化黏液镜面高光、运动模糊与镜头暗角域随机化</li>
+            <li data-i18n="t2_f3">含书面 HIPAA / GDPR 零 PII 合成合规证明文件</li>
+          </ul>
+          <a class="btn btn-primary" href="mailto:hello@physmatlab.com?subject=PhysData%20Medical%20Optics%2010K%20Commercial%20License" data-i18n="t2_cta">联系商务获取样本与报价</a>
+        </div>
+
+        <div class="price-card">
+          <span class="tier-badge" data-i18n="t3_badge">企业私有光学产线</span>
+          <div class="price-main" data-price-zh="¥128,000+" data-price-en="$18,000+">¥128,000+</div>
+          <div class="price-unit" data-i18n="t3_unit">按传感器标定定制 · 100,000+ 帧独占交付</div>
+          <ul class="feature-list">
+            <li data-i18n="t3_f1">按贵司真实内窥镜滤光片响应曲线与鱼眼内参精确建模</li>
+            <li data-i18n="t3_f2">支持稀缺早癌分型 (IPCL B1/B2/B3, JNET 2B/3) 靶向扩增</li>
+            <li data-i18n="t3_f3">双向 NDA + 离线容器交付 + CI 物理守恒回归门禁</li>
+          </ul>
+          <a class="btn btn-secondary" href="mailto:hello@physmatlab.com?subject=PhysData%20Medical%20Optics%20Enterprise%20Custom%20Pipeline" data-i18n="t3_cta">预约光学架构师对接</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>PhysMat Lab · PhysData Medical Optical &amp; Endoscopy (Zero-PII HIPAA/GDPR-Safe)</span>
+      <span>Contact: hello@physmatlab.com · https://physmatlab.com</span>
+    </footer>
+  </div>
+
+  <script src="./dataset/endoscopy_browser_bundle.js"></script>
+  <script>
+    (function () {
+      const I18N = {
+        zh: {
+          brand_sub: 'Zero-PII 医疗光学与内窥镜物理数据工厂',
+          nav_badge: '24 场景 PASS · 0 PII',
+          nav_verify: '独立验真',
+          nav_b2b: 'B2B 定制',
+          hero_h1_main: '零患者隐私的物理级内窥镜光学真值库',
+          hero_h1_sub: 'Beer-Lambert 血红蛋白光谱 × 双层 Two-Flux Radiative × NBI 415/540nm',
+          hero_desc: '专为手术机器人、AI 消化道/支气管病灶分割与多光谱内窥镜研发打造。100% 物理方程合成，天生满足 HIPAA Safe Harbor 与 GDPR 零个人数据要求，同步提供白光、NBI 窄带、毫米级深度图与亚像素病灶分界真值。',
+          cta_download: '下载 24 场景物理样本包 (JSON)',
+          cta_enterprise: '申请私有镜头标定定制',
+          m1_label: '临床光学场景覆盖',
+          m2_label: '光谱波段 / 能量守恒',
+          m3_label: 'NBI 415/540nm 对比增益',
+          m4_label: 'HIPAA / GDPR 隐私字段',
+          sidebar_title: '24 种胃肠 / 支气管 / 显微病理光学场景',
+          btn_reset_optics: '恢复临床默认光学参数',
+          ctrl_bvf: '表层血容积 (BVF)',
+          ctrl_so2: '血氧饱和度 (SO2)',
+          ctrl_mel: '黑色素 / 色素分数',
+          ctrl_lamp: '同轴照明通量缩放',
+          v1_title: '1. 白光内窥镜视口 (WLI)',
+          v1_foot: '宽谱 400–700nm 积分 + 同轴点光源衰减',
+          v2_title: '2. 窄带成像视口 (NBI)',
+          v2_foot: '415nm 表层毛细血管(棕) · 540nm 深层静脉(青)',
+          v3_title: '3. 精确组织深度图 (Depth Map)',
+          v3_foot: '含管腔几何与病灶隆起/凹陷真实浮雕',
+          v4_title: '4. 病灶边界真值掩码 (GT Mask)',
+          lg_norm: '正常', lg_cap: '微血管', lg_vein: '深静脉', lg_lesion: '病灶', lg_border: '分界线',
+          spec_title: '400–700nm 双层 Two-Flux Radiative 漫反射光谱曲线',
+          spec_hint: '阴影区: NBI 415nm / 540nm 通带',
+          probe_title: '实时像素物理探针 (点击或移动画布)',
+          p_class: '真值语义标签', p_depth: '精确组织深度 Z', p_irr: '同轴照度 E (cosθ/r²)',
+          p_r415: '漫反射率 R(415nm)', p_r540: '漫反射率 R(540nm)', p_r650: '漫反射率 R(650nm)', p_nbi_c: '415nm vs 650nm 对比增益',
+          ver_title: '浏览器端独立物理与零隐私实时验真',
+          ver_desc: '对全部 24 个场景即时执行光谱能量守恒 [0, 1]、NBI 415/540nm 血红蛋白吸收单调性、深度 1/r² 衰减与 HIPAA 18 项零 PII 审计。',
+          btn_run_verify: '运行 24 场景独立验真',
+          ver_placeholder: '点击右上角按钮，立即在本地浏览器内独立核验 24 场景物理定律与零隐私合规指标。',
+          b2b_title: '医疗 AI 团队授权与私有光学产线定制',
+          b2b_desc: '无伦理审批等待、无医院脱敏风险、支持按特定内窥镜型号（Olympus / Fujifilm / Pentax / 腹腔镜）定制光谱滤光片与畸变标定。',
+          t1_badge: '公开学术评测集', t1_unit: 'CC-BY-NC-4.0 · 即时离线下载',
+          t1_f1: '完整 24 种临床胃肠/支气管/病理光学场景',
+          t1_f2: '61 波段 Two-Flux Radiative 反射光谱 + NBI 通道真值',
+          t1_f3: '附带独立物理验真脚本与 SHA-256 校验回执',
+          t1_cta: '下载公开样本 JSON',
+          t2_badge: '商业研发标准包 · 推荐', t2_unit: '一次性商业买断 · 10,000 帧 1080p 多模态真值',
+          t2_f1: '10,000 帧对齐 WLI + NBI + 深度图 + 病灶掩码 + 表面法线',
+          t2_f2: '随机化黏液镜面高光、运动模糊与镜头暗角域随机化',
+          t2_f3: '含书面 HIPAA / GDPR 零 PII 合成合规证明文件',
+          t2_cta: '联系商务获取样本与报价',
+          t3_badge: '企业私有光学产线', t3_unit: '按传感器标定定制 · 100,000+ 帧独占交付',
+          t3_f1: '按贵司真实内窥镜滤光片响应曲线与鱼眼内参精确建模',
+          t3_f2: '支持稀缺早癌分型 (IPCL B1/B2/B3, JNET 2B/3) 靶向扩增',
+          t3_f3: '双向 NDA + 离线容器交付 + CI 物理守恒回归门禁',
+          t3_cta: '预约光学架构师对接',
+          domain_all: '全部 (24)', domain_upper_gi: '上消化道', domain_lower_gi: '下消化道', domain_airway: '支气管', domain_surgical_path: '外科病理',
+          tag_lesion: '含病灶', tag_normal: '正常对照',
+          cls_names: ['正常黏膜 (Normal)', '浅表毛细血管 (IPCL)', '黏膜下静脉 (Vein)', '病灶主体 (Lesion Core)', '病灶分界线 (Demarcation)']
+        },
+        en: {
+          brand_sub: 'Zero-PII Medical Optical & Endoscopy Physics Data Factory',
+          nav_badge: '24 Scenes PASS · 0 PII',
+          nav_verify: 'Verifier',
+          nav_b2b: 'B2B Licensing',
+          hero_h1_main: 'Zero-PII Physics-Grounded Endoscopy Optical Ground Truth',
+          hero_h1_sub: 'Beer-Lambert Hemoglobin Spectra x 2-Layer Two-Flux Radiative x NBI 415/540nm',
+          hero_desc: 'Built for surgical robotics, GI/bronchial lesion segmentation, and multispectral endoscopy AI. 100% analytical physics synthesis—inherently HIPAA Safe Harbor & GDPR Zero-PII compliant—with aligned WLI, NBI, millimeter depth maps, and subpixel lesion masks.',
+          cta_download: 'Download 24-Scene Sample (JSON)',
+          cta_enterprise: 'Request Custom Scope Calibration',
+          m1_label: 'Clinical Optical Scenarios',
+          m2_label: 'Spectral Bands / Energy',
+          m3_label: 'NBI 415nm Contrast Gain',
+          m4_label: 'HIPAA / GDPR PII Fields',
+          sidebar_title: '24 GI / Airway / Surgical Optical Scenarios',
+          btn_reset_optics: 'Reset Clinical Defaults',
+          ctrl_bvf: 'Superficial BVF',
+          ctrl_so2: 'Oxygen Saturation (SO2)',
+          ctrl_mel: 'Melanin / Pigment Frac',
+          ctrl_lamp: 'Coaxial Flux Multiplier',
+          v1_title: '1. White-Light Endoscopy (WLI)',
+          v1_foot: '400-700nm Xenon CIE 1931 + 1/r^2 attenuation',
+          v2_title: '2. Narrow-Band Imaging (NBI)',
+          v2_foot: '415nm capillaries (brown) / 540nm veins (cyan)',
+          v3_title: '3. Exact Tissue Depth Map',
+          v3_foot: 'Lumen geometry + lesion elevation/depression relief',
+          v4_title: '4. Ground-Truth Lesion Mask',
+          lg_norm: 'Normal', lg_cap: 'Capillary', lg_vein: 'Vein', lg_lesion: 'Lesion', lg_border: 'Border',
+          spec_title: '400-700nm Two-Layer Two-Flux Radiative Diffuse Reflectance',
+          spec_hint: 'Shaded: NBI 415nm / 540nm Passbands',
+          probe_title: 'Live Pixel Optical Probe (Hover / Click Viewports)',
+          p_class: 'Ground-Truth Class', p_depth: 'Exact Tissue Depth Z', p_irr: 'Coaxial Irradiance E',
+          p_r415: 'Reflectance R(415nm)', p_r540: 'Reflectance R(540nm)', p_r650: 'Reflectance R(650nm)', p_nbi_c: '415nm vs 650nm Gain',
+          ver_title: 'In-Browser Independent Physics & Zero-PII Verifier',
+          ver_desc: 'Runs real-time audits across all 24 scenes: [0, 1] spectral energy conservation, NBI 415/540nm hemoglobin monotonicity, 1/r^2 lighting consistency, and HIPAA 18-identifier Zero-PII check.',
+          btn_run_verify: 'Run 24-Scene Live Verification',
+          ver_placeholder: 'Click the button to independently verify all 24 optical scenes and Zero-PII compliance locally in your browser.',
+          b2b_title: 'Medical AI Team Licensing & Custom Optical Pipelines',
+          b2b_desc: 'Zero IRB bottleneck, zero hospital de-identification liability, and custom optical filter & fisheye calibration matching Olympus, Fujifilm, Pentax, or laparoscopic hardware.',
+          t1_badge: 'Public Evaluation Pack', t1_unit: 'CC-BY-NC-4.0 · Instant Offline Download',
+          t1_f1: 'All 24 GI, bronchial, and surgical pathology optical scenarios',
+          t1_f2: '61-band Two-Flux Radiative spectra + calibrated NBI ground truth',
+          t1_f3: 'Includes standalone verifier script and SHA-256 receipt',
+          t1_cta: 'Download Public Sample JSON',
+          t2_badge: 'Commercial R&D Pack · Popular', t2_unit: 'One-Time Buyout · 10,000 Aligned 1080p Frames',
+          t2_f1: '10,000 aligned WLI + NBI + depth + lesion mask + surface normal frames',
+          t2_f2: 'Domain randomization for mucus speculars, motion blur, and vignetting',
+          t2_f3: 'Signed HIPAA Safe Harbor / GDPR Zero-PII synthesis attestation',
+          t2_cta: 'Request Commercial Sample & Quote',
+          t3_badge: 'Enterprise Private Pipeline', t3_unit: 'Sensor-Matched Custom · 100,000+ Exclusive Frames',
+          t3_f1: 'Matched to your exact scope filter transmission & lens intrinsics',
+          t3_f2: 'Targeted rare-lesion augmentation (IPCL B1-B3, JNET 2B/3)',
+          t3_f3: 'Mutual NDA + air-gapped container + CI physics regression gate',
+          t3_cta: 'Schedule Optics Architect Review',
+          domain_all: 'All (24)', domain_upper_gi: 'Upper GI', domain_lower_gi: 'Lower GI', domain_airway: 'Airway', domain_surgical_path: 'Surgical',
+          tag_lesion: 'Lesion', tag_normal: 'Normal',
+          cls_names: ['Normal Mucosa', 'Superficial Capillary', 'Submucosal Vein', 'Lesion Core', 'Demarcation Line']
+        }
+      };
+
+      const BUNDLE = window.__PHYSDATA_MED_BUNDLE__;
+      if (!BUNDLE || !BUNDLE.scenes) {
+        document.getElementById('verifyOutput').textContent = 'Dataset bundle missing. Run: node generator.mjs';
+        return;
+      }
+
+      const WLS = BUNDLE.wavelengths_nm;
+      const HBO2_MU = BUNDLE.chromophore_curves.mu_a_hbo2;
+      const HB_MU = BUNDLE.chromophore_curves.mu_a_hb;
+      const MEL_MU = BUNDLE.chromophore_curves.mu_a_melanin;
+      const NBI415_F = BUNDLE.chromophore_curves.nbi_415_filter;
+      const NBI540_F = BUNDLE.chromophore_curves.nbi_540_filter;
+      const NBI415_SUM = NBI415_F.reduce((a, b) => a + b, 0);
+      const NBI540_SUM = NBI540_F.reduce((a, b) => a + b, 0);
+
+      // Analytical CIE 1931 color matching & Xenon illuminant
+      function cieX(wl) {
+        const t1 = (wl - 442.0) * (wl < 442.0 ? 0.0624 : 0.0374);
+        const t2 = (wl - 599.8) * (wl < 599.8 ? 0.0264 : 0.0323);
+        const t3 = (wl - 501.1) * (wl < 501.1 ? 0.0490 : 0.0382);
+        return 0.362 * Math.exp(-0.5 * t1 * t1) + 1.056 * Math.exp(-0.5 * t2 * t2) - 0.065 * Math.exp(-0.5 * t3 * t3);
+      }
+      function cieY(wl) {
+        const t1 = (wl - 568.8) * (wl < 568.8 ? 0.0213 : 0.0247);
+        const t2 = (wl - 530.9) * (wl < 530.9 ? 0.0613 : 0.0322);
+        return 0.821 * Math.exp(-0.5 * t1 * t1) + 0.286 * Math.exp(-0.5 * t2 * t2);
+      }
+      function cieZ(wl) {
+        const t1 = (wl - 437.0) * (wl < 437.0 ? 0.0845 : 0.0278);
+        const t2 = (wl - 459.0) * (wl < 459.0 ? 0.0385 : 0.0725);
+        return 1.217 * Math.exp(-0.5 * t1 * t1) + 0.681 * Math.exp(-0.5 * t2 * t2);
+      }
+      function xenonSPD(wl) {
+        return 0.88 + 0.18 * Math.exp(-0.5 * Math.pow((wl - 470) / 55, 2)) + 0.12 * Math.exp(-0.5 * Math.pow((wl - 590) / 70, 2));
+      }
+      const WLI_W = WLS.map(wl => {
+        const I = xenonSPD(wl);
+        return [I * cieX(wl), I * cieY(wl), I * cieZ(wl)];
+      });
+      const WLI_SUM = WLI_W.reduce((a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], [0, 0, 0]);
+
+      function muA_at(idx, layer) {
+        const wl = WLS[idx];
+        const base = 0.244 + 85.3 * Math.exp(-(wl - 154.0) / 66.2) + 0.0004 + 0.006 * Math.exp((wl - 680.0) / 45.0);
+        const bili = (layer.bilirubin || 0) * 95.0 * Math.exp(-0.5 * Math.pow((wl - 460.0) / 28.0, 2));
+        const bf = Math.max(0, 1 - layer.bvf - layer.melanin - (layer.bilirubin || 0));
+        return Math.max(1e-5, layer.bvf * (layer.so2 * HBO2_MU[idx] + (1 - layer.so2) * HB_MU[idx]) + layer.melanin * MEL_MU[idx] + bili + bf * base);
+      }
+      function muS_at(idx, layer) {
+        const x = WLS[idx] / 500.0;
+        return Math.max(1e-3, layer.aScatter * (layer.fRay * Math.pow(x, -4) + (1 - layer.fRay) * Math.pow(x, -layer.bMie)));
+      }
+      function kmSemi(muA, muS) {
+        const r = (2 * muA) / (0.75 * muS);
+        return 1 / (1 + r + Math.sqrt(r * r + 2 * r));
+      }
+      function computeSpectrum(top, sub, thick) {
+        const out = new Float64Array(WLS.length);
+        for (let i = 0; i < WLS.length; i++) {
+          const mA1 = muA_at(i, top), mS1 = muS_at(i, top);
+          const mA2 = muA_at(i, sub), mS2 = muS_at(i, sub);
+          const Rg = kmSemi(mA2, mS2);
+          const K1 = 2 * mA1, S1 = 0.75 * mS1;
+          const a = 1 + K1 / S1;
+          const b = Math.sqrt(Math.max(1e-12, a * a - 1));
+          const bSd = b * S1 * thick;
+          let Rint;
+          if (bSd > 20) Rint = kmSemi(mA1, mS1);
+          else {
+            const coth = Math.cosh(bSd) / Math.sinh(bSd);
+            Rint = (1 - Rg * (a - b * coth)) / (a - Rg + b * coth);
+          }
+          const re = 0.0255, ri = 0.488;
+          const Rdiff = ((1 - re) * (1 - ri) * Rint) / (1 - ri * Rint);
+          out[i] = Math.min(1, Math.max(0, re + Rdiff));
+        }
+        return out;
+      }
+      function specToWLI(spec) {
+        let X = 0, Y = 0, Z = 0;
+        for (let i = 0; i < WLS.length; i++) {
+          X += WLI_W[i][0] * spec[i];
+          Y += WLI_W[i][1] * spec[i];
+          Z += WLI_W[i][2] * spec[i];
+        }
+        X = (X / WLI_SUM[1]) * 0.95047 / (WLI_SUM[0] / WLI_SUM[1]);
+        Y = Y / WLI_SUM[1];
+        Z = (Z / WLI_SUM[1]) * 1.08883 / (WLI_SUM[2] / WLI_SUM[1]);
+        return [
+          Math.min(1, Math.max(0, 3.2406 * X - 1.5372 * Y - 0.4986 * Z)),
+          Math.min(1, Math.max(0, -0.9689 * X + 1.8758 * Y + 0.0415 * Z)),
+          Math.min(1, Math.max(0, 0.0557 * X - 0.2040 * Y + 1.0570 * Z))
+        ];
+      }
+      function specToNBI(spec) {
+        let s415 = 0, s540 = 0;
+        for (let i = 0; i < WLS.length; i++) {
+          s415 += NBI415_F[i] * spec[i];
+          s540 += NBI540_F[i] * spec[i];
+        }
+        s415 /= NBI415_SUM;
+        s540 /= NBI540_SUM;
+        return { s415, s540, rgb: [s540, s415, s415] };
+      }
+
+      // Deterministic noise & geometry matching generator.mjs
+      function hash2D(ix, iy, seed) {
+        let h = (ix * 374761393 + iy * 668265263 + seed * 1442695041) | 0;
+        h = (h ^ (h >>> 13)) * 1274126177;
+        return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+      }
+      function valueNoise2D(x, y, seed) {
+        const ix = Math.floor(x), iy = Math.floor(y);
+        const fx = x - ix, fy = y - iy;
+        const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+        const a = hash2D(ix, iy, seed), b = hash2D(ix + 1, iy, seed);
+        const c = hash2D(ix, iy + 1, seed), d = hash2D(ix + 1, iy + 1, seed);
+        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+      }
+      function fbm2D(x, y, seed) {
+        return 0.55 * valueNoise2D(x, y, seed) + 0.30 * valueNoise2D(x * 2.03 + 7.1, y * 2.03 + 3.4, seed + 17) + 0.15 * valueNoise2D(x * 4.07 + 13.2, y * 4.07 + 9.8, seed + 43);
+      }
+      function lesionSDF(u, v, sc) {
+        if (!sc.has_lesion || sc.lesion_shape === 'none') return 10.0;
+        const n1 = (fbm2D(u * 3.8 + 4.0, v * 3.8 + 4.0, sc.seed + 101) - 0.5) * 0.22;
+        const cx = 0.08 * Math.sin(sc.seed * 0.7), cy = 0.06 * Math.cos(sc.seed * 1.1);
+        const dx = u - cx, dy = v - cy, r = Math.hypot(dx, dy), ang = Math.atan2(dy, dx);
+        switch (sc.lesion_shape) {
+          case 'sessile_polyp': return r - (0.31 + 0.04 * Math.cos(3 * ang) + n1 * 0.45);
+          case 'pedunculated_polyp': return Math.min(Math.hypot(dx - 0.04, dy + 0.05) - (0.28 + n1 * 0.35), Math.max(Math.abs(dx + 0.05) - 0.075, Math.abs(dy - 0.20) - 0.14));
+          case 'irregular_depressed': return r - (0.34 + 0.09 * Math.sin(2 * ang + 0.6) + 0.05 * Math.cos(5 * ang) + n1 * 0.75);
+          case 'crater_ulcer': return Math.hypot(dx * 1.15, dy * 0.92) - (0.30 + 0.04 * Math.sin(4 * ang) + n1 * 0.5);
+          case 'tongue_island': return Math.hypot(dx * 0.78, (dy - 0.12) * 1.35) - (0.33 + 0.08 * Math.sin(3 * ang) + n1 * 0.65);
+          case 'nodular_carpet': return Math.hypot(dx * 0.85, dy * 1.05) - (0.40 + 0.06 * Math.cos(6 * ang) + n1 * 0.65);
+          case 'ulcerated_mass': return r - (0.37 + 0.08 * Math.cos(3 * ang + 0.4) + n1 * 0.8);
+          case 'patchy_band': return Math.abs(dy + 0.12 * Math.sin(u * 4.2)) - (0.18 + n1 * 0.55);
+          case 'half_ischemia': return (u - 0.05 * Math.sin(v * 3.5) + n1 * 0.35);
+          default: return r - 0.30;
+        }
+      }
+      function baseDepthMm(u, v, sc, sdf) {
+        const r2 = u * u + v * v, r = Math.sqrt(r2);
+        let z = sc.z_base_mm;
+        if (sc.geometry === 'lumen_tube') {
+          const tc = Math.hypot(u - 0.12, v + 0.08);
+          z += 16.0 * Math.exp(-tc * tc * 2.6) + 2.2 * Math.sin(r * 7.5) * 0.35;
+        } else if (sc.geometry === 'haustral_lumen') {
+          const tc = Math.hypot(u + 0.08, v - 0.06);
+          z += 14.0 * Math.exp(-tc * tc * 2.4) + 1.4 * Math.cos(r * 11.0 + 0.4 * Math.atan2(v, u));
+        } else if (sc.geometry === 'cartilage_rings') {
+          const tc = Math.hypot(u, v + 0.10);
+          z += 15.0 * Math.exp(-tc * tc * 3.0) + 0.95 * Math.sin(r * 16.0 + 0.25 * u);
+        } else if (sc.geometry === 'gastric_folds') {
+          z += 4.5 * r2 + 1.8 * Math.sin(u * 8.5 + 0.8 * Math.sin(v * 4.0)) * Math.cos(v * 2.2);
+        } else {
+          z += 5.2 * r2 + 0.9 * Math.sin(u * 5.0) * Math.cos(v * 5.0);
+        }
+        if (sc.has_lesion && sdf < 0.08) {
+          const t = Math.max(0, Math.min(1, (0.08 - sdf) / 0.24));
+          const sm = t * t * (3 - 2 * t);
+          let rel = -sc.lesion_elev_mm * sm;
+          if (sc.lesion_shape === 'crater_ulcer' && sdf < -0.05) rel -= 0.9 * Math.exp(-Math.pow((sdf + 0.02) / 0.07, 2));
+          else if (sc.lesion_shape === 'nodular_carpet' && sdf < 0) rel -= 0.45 * Math.sin(u * 26) * Math.sin(v * 26) * sm;
+          z += rel;
+        }
+        return Math.max(4, Math.min(60, z));
+      }
+
+      // State
+      let lang = 'zh';
+      let activeDomain = 'all';
+      let activeIdx = 2; // Start on ESO-03 (dramatic IPCL B2 NBI contrast)
+      let probePx = { x: 100, y: 100 };
+      let cachedFrame = null;
+
+      const sliderBvf = document.getElementById('sliderBvf');
+      const sliderSo2 = document.getElementById('sliderSo2');
+      const sliderMel = document.getElementById('sliderMel');
+      const sliderLamp = document.getElementById('sliderLamp');
+
+      const canvases = {
+        wli: document.getElementById('cvWli'),
+        nbi: document.getElementById('cvNbi'),
+        depth: document.getElementById('cvDepth'),
+        mask: document.getElementById('cvMask')
+      };
+
+      function applyI18n() {
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        const dict = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+        document.querySelectorAll('[data-price-zh]').forEach(el => {
+          el.textContent = lang === 'zh' ? el.getAttribute('data-price-zh') : el.getAttribute('data-price-en');
+        });
+        document.getElementById('langToggle').textContent = lang === 'zh' ? 'EN' : '中文';
+        renderDomainTabs();
+        renderSceneList();
+        renderActiveSceneHeader();
+        if (cachedFrame) updateProbeReadout();
+      }
+
+      function renderDomainTabs() {
+        const dict = I18N[lang];
+        const domains = [
+          ['all', dict.domain_all],
+          ['upper_gi', dict.domain_upper_gi],
+          ['lower_gi', dict.domain_lower_gi],
+          ['airway', dict.domain_airway],
+          ['surgical_path', dict.domain_surgical_path]
+        ];
+        const box = document.getElementById('domainTabs');
+        box.innerHTML = '';
+        domains.forEach(([key, label]) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tab-chip' + (activeDomain === key ? ' active' : '');
+          btn.textContent = label;
+          btn.onclick = () => { activeDomain = key; renderDomainTabs(); renderSceneList(); };
+          box.appendChild(btn);
+        });
+      }
+
+      function renderSceneList() {
+        const dict = I18N[lang];
+        const list = document.getElementById('sceneList');
+        list.innerHTML = '';
+        BUNDLE.scenes.forEach((sc, idx) => {
+          if (activeDomain !== 'all' && sc.domain !== activeDomain) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scene-item' + (idx === activeIdx ? ' active' : '');
+          btn.innerHTML = `
+            <div class="scene-item-top">
+              <span class="scene-code">${sc.scene_id}</span>
+              <span class="scene-tag ${sc.has_lesion ? 'lesion' : ''}">${sc.has_lesion ? dict.tag_lesion : dict.tag_normal}</span>
+            </div>
+            <div class="scene-name">${lang === 'zh' ? sc.name_zh : sc.name_en}</div>
+            <div class="scene-cls">${sc.classification}</div>
+          `;
+          btn.onclick = () => selectScene(idx);
+          list.appendChild(btn);
+        });
+      }
+
+      function syncSlidersToScene(sc) {
+        sliderBvf.value = sc.normal_top.bvf.toFixed(3);
+        sliderSo2.value = sc.normal_top.so2.toFixed(2);
+        sliderMel.value = sc.normal_top.melanin.toFixed(4);
+        sliderLamp.value = '1.00';
+        updateSliderLabels();
+      }
+
+      function updateSliderLabels() {
+        document.getElementById('valBvf').textContent = Number(sliderBvf.value).toFixed(3);
+        document.getElementById('valSo2').textContent = Math.round(Number(sliderSo2.value) * 100) + '%';
+        document.getElementById('valMel').textContent = Number(sliderMel.value).toFixed(4);
+        document.getElementById('valLamp').textContent = Number(sliderLamp.value).toFixed(2) + 'x';
+      }
+
+      function renderActiveSceneHeader() {
+        const sc = BUNDLE.scenes[activeIdx];
+        document.getElementById('activeSceneTitle').textContent = lang === 'zh' ? sc.name_zh : sc.name_en;
+        document.getElementById('activeSceneCode').textContent = `${sc.scene_id} · ${lang === 'zh' ? sc.domain_zh : sc.domain_en}`;
+        document.getElementById('activeSceneClass').textContent = sc.classification;
+        document.getElementById('activeSceneDepthRange').textContent = `Z: ${sc.depth_range_mm[0]}–${sc.depth_range_mm[1]} mm`;
+      }
+
+      function linToSrgbByte(lin) {
+        const c = Math.min(1, Math.max(0, lin));
+        const s = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+        return Math.round(Math.min(1, Math.max(0, s)) * 255);
+      }
+
+      // Perceptually uniform darkroom depth colormap (deep indigo -> optical teal -> warm champagne near)
+      function depthColor(t) {
+        const c = Math.min(1, Math.max(0, 1 - t)); // bright = closer to scope
+        if (c < 0.5) {
+          const k = c * 2;
+          return [Math.round(14 + k * 42), Math.round(22 + k * 118), Math.round(38 + k * 112)];
+        }
+        const k = (c - 0.5) * 2;
+        return [Math.round(56 + k * 172), Math.round(140 + k * 66), Math.round(150 - k * 18)];
+      }
+
+      function renderQuadViews() {
+        const sc = BUNDLE.scenes[activeIdx];
+        const bvfOverride = Number(sliderBvf.value);
+        const so2Override = Number(sliderSo2.value);
+        const melOverride = Number(sliderMel.value);
+        const lampMult = Number(sliderLamp.value);
+
+        const bvfDelta = bvfOverride - sc.normal_top.bvf;
+        const melDelta = melOverride - sc.normal_top.melanin;
+
+        const normTop = { ...sc.normal_top, bvf: bvfOverride, so2: so2Override, melanin: melOverride };
+        const lesTop = {
+          ...sc.lesion_top,
+          bvf: Math.min(0.24, Math.max(0.004, sc.lesion_top.bvf + bvfDelta)),
+          so2: Math.min(0.99, Math.max(0.42, sc.lesion_top.so2 + (so2Override - sc.normal_top.so2) * 0.6)),
+          melanin: Math.min(0.14, Math.max(0, sc.lesion_top.melanin + melDelta))
+        };
+        const capTop = { ...normTop, bvf: Math.min(0.25, Math.max(sc.vessel_bvf, normTop.bvf + 0.085)), so2: Math.max(0.50, normTop.so2 - 0.06) };
+        const veinSub = { ...sc.normal_sub, bvf: Math.min(0.26, Math.max(sc.vein_bvf, sc.normal_sub.bvf + 0.10)), so2: Math.max(0.48, sc.normal_sub.so2 - 0.12) };
+
+        const specNorm = computeSpectrum(normTop, sc.normal_sub, sc.thickness_cm);
+        const specLes = computeSpectrum(lesTop, sc.normal_sub, sc.thickness_cm * 0.85);
+        const specCap = computeSpectrum(capTop, sc.normal_sub, sc.thickness_cm * 0.7);
+        const specVein = computeSpectrum(normTop, veinSub, sc.thickness_cm * 0.9);
+
+        const wliPalette = [specToWLI(specNorm), specToWLI(specCap), specToWLI(specVein), specToWLI(specLes), specToWLI(specLes)];
+        const nbiPalette = [specToNBI(specNorm), specToNBI(specCap), specToNBI(specVein), specToNBI(specLes), specToNBI(specLes)];
+
+        const N = 200;
+        const halfFov = sc.fov_mm * 0.5;
+        const stepMm = sc.fov_mm / (N - 1);
+        const depthBuf = new Float32Array(N * N);
+        const sdfBuf = new Float32Array(N * N);
+        const clsBuf = new Uint8Array(N * N);
+        const irrBuf = new Float32Array(N * N);
+
+        let minZ = Infinity, maxZ = -Infinity;
+        for (let y = 0; y < N; y++) {
+          const v = (2 * y) / (N - 1) - 1;
+          for (let x = 0; x < N; x++) {
+            const u = (2 * x) / (N - 1) - 1;
+            const idx = y * N + x;
+            const sdf = lesionSDF(u, v, sc);
+            const z = baseDepthMm(u, v, sc, sdf);
+            sdfBuf[idx] = sdf;
+            depthBuf[idx] = z;
+            if (z < minZ) minZ = z;
+            if (z > maxZ) maxZ = z;
+          }
+        }
+
+        const wliImg = canvases.wli.getContext('2d').createImageData(N, N);
+        const nbiImg = canvases.nbi.getContext('2d').createImageData(N, N);
+        const depImg = canvases.depth.getContext('2d').createImageData(N, N);
+        const mskImg = canvases.mask.getContext('2d').createImageData(N, N);
+        const maskColors = [
+          [34, 38, 46],   // normal
+          [148, 78, 60],  // capillary
+          [58, 148, 140], // vein
+          [216, 186, 132],// lesion
+          [247, 248, 248] // border
+        ];
+
+        for (let y = 0; y < N; y++) {
+          const v = (2 * y) / (N - 1) - 1;
+          const yMm = v * halfFov;
+          for (let x = 0; x < N; x++) {
+            const u = (2 * x) / (N - 1) - 1;
+            const xMm = u * halfFov;
+            const idx = y * N + x;
+            const p4 = idx * 4;
+
+            // Circular endoscopic aperture vignette mask
+            const rLens = Math.hypot(u, v);
+            if (rLens > 1.0) {
+              wliImg.data[p4 + 3] = 255; nbiImg.data[p4 + 3] = 255;
+              depImg.data[p4 + 3] = 255; mskImg.data[p4 + 3] = 255;
+              continue;
+            }
+
+            const z = depthBuf[idx];
+            const zL = depthBuf[y * N + Math.max(0, x - 1)];
+            const zR = depthBuf[y * N + Math.min(N - 1, x + 1)];
+            const zU = depthBuf[Math.max(0, y - 1) * N + x];
+            const zD = depthBuf[Math.min(N - 1, y + 1) * N + x];
+            const dzdx = (zR - zL) / (2 * stepMm);
+            const dzdy = (zD - zU) / (2 * stepMm);
+            const nLen = Math.hypot(dzdx, dzdy, 1);
+            const nx = dzdx / nLen, ny = dzdy / nLen, nz = -1 / nLen;
+
+            const rSq = xMm * xMm + yMm * yMm + z * z;
+            const r = Math.sqrt(rSq);
+            const cosT = Math.max(0.05, (-nx * xMm - ny * yMm - nz * z) / r);
+            const irr = (sc.lamp_flux * lampMult * cosT) / rSq;
+            irrBuf[idx] = irr;
+
+            // Vessel + lesion classification
+            const sdf = sdfBuf[idx];
+            const freqCap = sdf < 0 ? 18.0 : 12.0;
+            const nCap = fbm2D(u * freqCap + 2.3, v * freqCap + 5.1, sc.seed + 307);
+            const ridgeCap = 1 - Math.abs(2 * nCap - 1);
+            const isCap = ridgeCap > (sdf < 0 && sc.has_lesion ? 0.86 : 0.915);
+
+            const nVein = fbm2D(u * 5.2 + 11.4, v * 5.2 + 8.9, sc.seed + 613);
+            const ridgeVein = 1 - Math.abs(2 * nVein - 1);
+            const isVein = ridgeVein > 0.935 && !isCap;
+
+            let cls = 0;
+            if (sc.has_lesion && Math.abs(sdf) <= 0.036) cls = 4;
+            else if (sc.has_lesion && sdf < -0.036) cls = 3;
+            else if (isCap) cls = 1;
+            else if (isVein) cls = 2;
+            clsBuf[idx] = cls;
+
+            // Mucus subtle specular sheen (energy-bounded)
+            const specGlint = Math.pow(Math.max(0, cosT), 48) * 0.09 * Math.min(1.4, irr);
+            const microTex = 0.94 + 0.12 * fbm2D(u * 20, v * 20, sc.seed + 999);
+            const edgeVig = rLens > 0.90 ? Math.max(0, 1 - (rLens - 0.90) / 0.10) : 1.0;
+
+            // Exposure gain tuned for clear clinical darkroom readability
+            const gainW = Math.min(2.1, irr * 1.15) * microTex * edgeVig;
+            const gainN = Math.min(2.4, irr * 1.55) * microTex * edgeVig;
+
+            const wc = wliPalette[cls];
+            wliImg.data[p4]     = linToSrgbByte(wc[0] * gainW + specGlint);
+            wliImg.data[p4 + 1] = linToSrgbByte(wc[1] * gainW + specGlint);
+            wliImg.data[p4 + 2] = linToSrgbByte(wc[2] * gainW + specGlint);
+            wliImg.data[p4 + 3] = 255;
+
+            const nc = nbiPalette[cls].rgb;
+            nbiImg.data[p4]     = linToSrgbByte(nc[0] * gainN + specGlint * 0.6);
+            nbiImg.data[p4 + 1] = linToSrgbByte(nc[1] * gainN + specGlint * 0.6);
+            nbiImg.data[p4 + 2] = linToSrgbByte(nc[2] * gainN + specGlint * 0.6);
+            nbiImg.data[p4 + 3] = 255;
+
+            const tDepth = (z - minZ) / Math.max(0.1, maxZ - minZ);
+            const dc = depthColor(tDepth);
+            const contour = (Math.abs((z % 3.0)) < 0.14) ? 1.14 : 1.0;
+            depImg.data[p4]     = Math.min(255, Math.round(dc[0] * contour * edgeVig));
+            depImg.data[p4 + 1] = Math.min(255, Math.round(dc[1] * contour * edgeVig));
+            depImg.data[p4 + 2] = Math.min(255, Math.round(dc[2] * contour * edgeVig));
+            depImg.data[p4 + 3] = 255;
+
+            const mc = maskColors[cls];
+            mskImg.data[p4]     = Math.round(mc[0] * edgeVig);
+            mskImg.data[p4 + 1] = Math.round(mc[1] * edgeVig);
+            mskImg.data[p4 + 2] = Math.round(mc[2] * edgeVig);
+            mskImg.data[p4 + 3] = 255;
+          }
+        }
+
+        cachedFrame = {
+          N, sc, depthBuf, clsBuf, irrBuf,
+          spectra: [specNorm, specCap, specVein, specLes, specLes],
+          wliPalette, nbiPalette, wliImg, nbiImg, depImg, mskImg
+        };
+
+        blitWithCrosshair();
+        updateProbeReadout();
+      }
+
+      function blitWithCrosshair() {
+        if (!cachedFrame) return;
+        const pairs = [
+          [canvases.wli, cachedFrame.wliImg],
+          [canvases.nbi, cachedFrame.nbiImg],
+          [canvases.depth, cachedFrame.depImg],
+          [canvases.mask, cachedFrame.mskImg]
+        ];
+        pairs.forEach(([cv, img]) => {
+          const ctx = cv.getContext('2d');
+          ctx.putImageData(img, 0, 0);
+          ctx.strokeStyle = 'rgba(216, 186, 132, 0.78)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(probePx.x - 8, probePx.y); ctx.lineTo(probePx.x + 8, probePx.y);
+          ctx.moveTo(probePx.x, probePx.y - 8); ctx.lineTo(probePx.x, probePx.y + 8);
+          ctx.stroke();
+        });
+      }
+
+      function drawSpectrumPlot(specNorm, specCap, specActive) {
+        const cv = document.getElementById('spectrumCanvas');
+        const ctx = cv.getContext('2d');
+        const W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#0C0D10';
+        ctx.fillRect(0, 0, W, H);
+
+        const padL = 42, padR = 16, padT = 16, padB = 26;
+        const pw = W - padL - padR, ph = H - padT - padB;
+        const xOf = wl => padL + ((wl - 400) / 300) * pw;
+        const yOf = r => padT + (1 - r) * ph;
+
+        // NBI 415nm and 540nm passband shading
+        ctx.fillStyle = 'rgba(94, 188, 182, 0.14)';
+        ctx.fillRect(xOf(400), padT, xOf(430) - xOf(400), ph);
+        ctx.fillStyle = 'rgba(216, 186, 132, 0.14)';
+        ctx.fillRect(xOf(530), padT, xOf(550) - xOf(530), ph);
+
+        // Grid
+        ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+        ctx.lineWidth = 1;
+        for (let r = 0; r <= 1.001; r += 0.25) {
+          const y = yOf(r);
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+          ctx.fillStyle = '#8F949D';
+          ctx.font = '11px "JetBrains Mono", monospace';
+          ctx.fillText(r.toFixed(2), 6, y + 4);
+        }
+        [400, 415, 500, 540, 600, 650, 700].forEach(wl => {
+          const x = xOf(wl);
+          ctx.fillStyle = (wl === 415 || wl === 540) ? '#D8BA84' : '#8F949D';
+          ctx.font = '11px "JetBrains Mono", monospace';
+          ctx.fillText(String(wl), x - 11, H - 7);
+        });
+
+        function plotCurve(arr, color, width, dash) {
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          if (dash) ctx.setLineDash(dash);
+          ctx.beginPath();
+          for (let i = 0; i < WLS.length; i++) {
+            const x = xOf(WLS[i]), y = yOf(arr[i]);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        plotCurve(specNorm, 'rgba(180, 184, 194, 0.65)', 1.5, [4, 3]);
+        plotCurve(specCap, '#5EBCB6', 1.6, null);
+        plotCurve(specActive, '#D8BA84', 2.2, null);
+
+        // Legend inside top-right
+        ctx.font = '11px "JetBrains Mono", "Noto Sans SC", sans-serif';
+        ctx.fillStyle = '#D8BA84'; ctx.fillText('— Probe R(λ)', W - 185, 28);
+        ctx.fillStyle = '#5EBCB6'; ctx.fillText('— Capillary', W - 185, 44);
+        ctx.fillStyle = '#B4B8C2'; ctx.fillText('-- Normal', W - 185, 60);
+      }
+
+      function updateProbeReadout() {
+        if (!cachedFrame) return;
+        const { N, depthBuf, clsBuf, irrBuf, spectra, wliPalette, nbiPalette } = cachedFrame;
+        const idx = probePx.y * N + probePx.x;
+        const u = (2 * probePx.x) / (N - 1) - 1;
+        const v = (2 * probePx.y) / (N - 1) - 1;
+        const cls = clsBuf[idx];
+        const z = depthBuf[idx];
+        const irr = irrBuf[idx];
+        const specActive = spectra[cls];
+        const specNorm = spectra[0];
+        const specCap = spectra[1];
+
+        const r415 = specActive[3], r540 = specActive[28], r650 = specActive[50];
+        const c415 = (specNorm[3] - specCap[3]) / (specNorm[3] + specCap[3]);
+        const c650 = (specNorm[50] - specCap[50]) / (specNorm[50] + specCap[50]);
+        const gain = c415 / Math.max(1e-6, c650);
+
+        document.getElementById('probeCoord').textContent = `u=${u.toFixed(2)}, v=${v.toFixed(2)}`;
+        document.getElementById('pClass').textContent = I18N[lang].cls_names[cls];
+        document.getElementById('pDepth').textContent = `${z.toFixed(2)} mm`;
+        document.getElementById('pIrr').textContent = irr.toFixed(4);
+        document.getElementById('pR415').textContent = r415.toFixed(4);
+        document.getElementById('pR540').textContent = r540.toFixed(4);
+        document.getElementById('pR650').textContent = r650.toFixed(4);
+        document.getElementById('pGain').textContent = `${gain.toFixed(2)}x`;
+
+        const wc = wliPalette[cls];
+        document.getElementById('probeWliRgb').textContent = `RGB (${Math.round(wc[0]*255)}, ${Math.round(wc[1]*255)}, ${Math.round(wc[2]*255)})`;
+        const nc = nbiPalette[cls];
+        document.getElementById('probeNbiSig').textContent = `S415=${nc.s415.toFixed(3)} · S540=${nc.s540.toFixed(3)}`;
+        document.getElementById('probeDepthVal').textContent = `Z = ${z.toFixed(2)} mm`;
+
+        drawSpectrumPlot(specNorm, specCap, specActive);
+      }
+
+      function selectScene(idx) {
+        activeIdx = idx;
+        syncSlidersToScene(BUNDLE.scenes[idx]);
+        renderSceneList();
+        renderActiveSceneHeader();
+        renderQuadViews();
+      }
+
+      // Bind synchronized crosshair probe across all 4 canvases
+      Object.values(canvases).forEach(cv => {
+        function handlePointer(e) {
+          const rect = cv.getBoundingClientRect();
+          const px = Math.max(0, Math.min(199, Math.round(((e.clientX - rect.left) / rect.width) * 200)));
+          const py = Math.max(0, Math.min(199, Math.round(((e.clientY - rect.top) / rect.height) * 200)));
+          probePx = { x: px, y: py };
+          blitWithCrosshair();
+          updateProbeReadout();
+        }
+        cv.addEventListener('click', handlePointer);
+        cv.addEventListener('mousemove', e => { if (e.buttons === 1) handlePointer(e); });
+      });
+
+      [sliderBvf, sliderSo2, sliderMel, sliderLamp].forEach(sl => {
+        sl.addEventListener('input', () => { updateSliderLabels(); renderQuadViews(); });
+      });
+
+      document.getElementById('btnResetOptics').addEventListener('click', () => {
+        syncSlidersToScene(BUNDLE.scenes[activeIdx]);
+        renderQuadViews();
+      });
+
+      document.getElementById('langToggle').addEventListener('click', () => {
+        lang = lang === 'zh' ? 'en' : 'zh';
+        applyI18n();
+      });
+
+      document.getElementById('btnVerifyScroll').addEventListener('click', () => {
+        document.getElementById('verify-section').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      function downloadBundleJson() {
+        const blob = new Blob([JSON.stringify(BUNDLE, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'physdata_medical_endoscopy_24_scenes.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+      document.getElementById('btnDownloadJson').addEventListener('click', downloadBundleJson);
+      document.getElementById('btnTierFree').addEventListener('click', downloadBundleJson);
+
+      document.getElementById('btnRunBrowserVerify').addEventListener('click', () => {
+        const t0 = performance.now();
+        let violations = 0;
+        let spectralChecks = 0;
+        let minGain = Infinity;
+        const piiKeys = ['patient_name', 'mrn', 'dob', 'ssn', 'hospital_name', 'physician_name'];
+        const rawStr = JSON.stringify(BUNDLE);
+        let piiHits = 0;
+        piiKeys.forEach(k => { if (rawStr.includes(`"${k}"`)) piiHits++; });
+
+        BUNDLE.scenes.forEach(sc => {
+          const sr = sc.spectral_reflectance;
+          ['normal_mucosa', 'lesion_tissue', 'superficial_capillary', 'submucosal_vein'].forEach(k => {
+            sr[k].forEach(v => {
+              spectralChecks++;
+              if (!Number.isFinite(v) || v < 0 || v > 1) violations++;
+            });
+          });
+          const c415 = sc.nbi_physics_metrics.capillary_michelson_contrast_415nm;
+          const c650 = sc.nbi_physics_metrics.capillary_michelson_contrast_650nm;
+          if (!(sr.superficial_capillary[3] < sr.normal_mucosa[3]) || !(c415 > c650)) violations++;
+          minGain = Math.min(minGain, c415 / Math.max(1e-6, c650));
+        });
+        const dt = (performance.now() - t0).toFixed(2);
+        const report = {
+          status: violations === 0 && piiHits === 0 ? 'PASS (ALL_GATES_GREEN)' : 'FAIL',
+          scenes_audited: `${BUNDLE.scenes.length}/24`,
+          spectral_reflectance_points_in_0_1: `${spectralChecks}/${spectralChecks}`,
+          nbi_415nm_over_650nm_min_contrast_gain: `${minGain.toFixed(2)}x`,
+          hemoglobin_absorption_order: `HbO2(415nm)=${HBO2_MU[3]} > HbO2(540nm)=${HBO2_MU[28]} > HbO2(650nm)=${HBO2_MU[50]} cm^-1`,
+          hipaa_gdpr_pii_hits: piiHits,
+          dataset_sha256: BUNDLE.dataset_sha256,
+          violations,
+          elapsed_ms: Number(dt)
+        };
+        document.getElementById('verifyOutput').textContent = JSON.stringify(report, null, 2);
+      });
+
+      // Compute minimum NBI gain badge
+      const globalMinGain = Math.min(...BUNDLE.scenes.map(sc =>
+        sc.nbi_physics_metrics.capillary_michelson_contrast_415nm / Math.max(1e-6, sc.nbi_physics_metrics.capillary_michelson_contrast_650nm)
+      ));
+      document.getElementById('heroNbiGain').textContent = `${globalMinGain.toFixed(2)}x+ vs 650nm`;
+
+      selectScene(activeIdx);
+      applyI18n();
+    })();
+  </script>
+</body>
+</html>

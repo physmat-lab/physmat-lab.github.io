@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "kova-opt",
+  "product_name": "Kova Opt",
+  "tagline_zh": "纯离线确定性工业运筹求解器：3D 集装箱装箱 × 车间作业排产 × 电网 DC-OPF",
+  "tagline_en": "Offline Deterministic Operations Research Solver: 3D Bin Packing, Job-Shop Scheduling & DC-OPF",
+  "category": "Industrial Solvers / Operations Research",
+  "replaces_incumbents": [
+    {
+      "name": "Gurobi Optimizer",
+      "typical_annual_price_usd": "10000-50000"
+    },
+    {
+      "name": "IBM ILOG CPLEX",
+      "typical_annual_price_usd": "12000-45000"
+    }
+  ],
+  "pricing": {
+    "model": "one_time_commercial_license",
+    "currency": "USD",
+    "checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+  },
+  "privacy_architecture": {
+    "offline_first": true,
+    "zero_cloud_upload": true,
+    "zero_external_dependencies": true,
+    "deterministic_reproducible": true
+  },
+  "capabilities": [
+    "Extreme-Point 3D Bin Packing (0 overlaps, 0 out-of-bounds, >=70% gravity support, CoG balance)",
+    "Job-Shop Scheduling (Giffler-Thompson active schedule + Critical-Path N5 block search, 0 machine conflicts)",
+    "DC Optimal Power Flow (Exact B-Bus PTDF + Augmented Lagrangian + KKT Active-Set polish, nodal LMPs)"
+  ],
+  "artifacts": {
+    "solver_module": "solver.mjs",
+    "verification_script": "verify.mjs",
+    "verification_receipt": "verification_receipt.json",
+    "interactive_workbench": "index.html"
+  },
+  "languages": ["zh-CN", "en-US"]
+}

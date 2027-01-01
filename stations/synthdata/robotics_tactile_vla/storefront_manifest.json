@@ -1,0 +1,126 @@
+{
+  "manifest_version": "1.0.0",
+  "product_id": "tactile-vla-physics-factory-v1",
+  "product_name": "TactileVLA-Physics Synthetic Data Factory",
+  "product_name_zh": "物理守恒机器人触觉与柔体 VLA 合成数据工厂",
+  "tagline_en": "Conservation-verified 16x16 Hertz tactile fields, Cattaneo-Mindlin friction cones, 6-axis wrist wrenches, and XPBD deformable trajectories for humanoid and dexterous VLA training.",
+  "tagline_zh": "100% 物理守恒验真的 16×16 Hertz 触觉压力阵、库仑摩擦锥、6 轴腕部力矩与 XPBD 柔体（布料/线缆/软硅胶）具身智能 VLA 合成数据产线。",
+  "schema_version": "tactile_vla_physics_v1.0",
+  "runtime_stack": "Pure Node.js ESM + Zero-Upload Offline HTML5 Canvas Workbench",
+  "checkout_url": "https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt",
+  "lead_magnet": {
+    "name": "TactileVLA-Physics-50K Open Benchmark",
+    "license": "CC-BY-NC-4.0 (Evaluation & Research)",
+    "open_frames_target": 50000,
+    "distribution_channels": [
+      "HuggingFace Datasets",
+      "ModelScope Datasets",
+      "GitHub Releases"
+    ],
+    "dataset_card": "HF_DATASET_CARD.md",
+    "offline_inspector": "index.html",
+    "sample_bundle": {
+      "file": "sample_24_scenes.ndjson",
+      "scenes": 24,
+      "frames_per_scene": 24,
+      "total_frames": 576,
+      "sampling_hz": 50,
+      "seed": 20260420,
+      "dataset_sha256": "6f8677000d6c634fb7d8bddfd25e783b178f724cbacd06a0951c8ee648b1ebb6",
+      "verification_receipt": "verification_receipt.json"
+    }
+  },
+  "physics_guarantees": {
+    "scenes_verified": "24/24",
+    "frames_verified": 576,
+    "conservation_violations": 0,
+    "hertz_integral_max_rel_err": 7.7015e-8,
+    "hertz_profile_max_rel_err": 4.8479e-7,
+    "coulomb_global_max_excess_n": 0,
+    "coulomb_local_max_excess_pa": 9.2667e-7,
+    "wrist_force_max_residual_n": 8.6603e-9,
+    "wrist_torque_max_residual_nm": 1.2231e-8,
+    "xpbd_lagrange_max_rms_m": 4.5054e-8,
+    "xpbd_energy_monotonic_dissipation": true
+  },
+  "supported_export_formats": [
+    "NDJSON",
+    "LeRobot Parquet",
+    "RLDS (TFRecord)",
+    "HDF5",
+    "CSV Telemetry"
+  ],
+  "b2b_pricing_tiers": [
+    {
+      "sku_id": "tactile-vla-starter-3900",
+      "name_en": "Starter Validation Pack",
+      "name_zh": "验证评测包",
+      "price_usd": 3900,
+      "billing_type": "one_time",
+      "trajectories_included": 10000,
+      "custom_scenarios": 8,
+      "tactile_resolutions": ["16x16", "32x32"],
+      "turnaround_business_days": 5,
+      "checkout_url": "https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt",
+      "deliverables": [
+        "10,000 conservation-verified tactile + 6-axis wrench trajectories",
+        "Custom contact material modulus and friction calibration",
+        "Independent SHA-256 verification receipt with zero violations",
+        "Commercial evaluation & fine-tuning rights"
+      ]
+    },
+    {
+      "sku_id": "tactile-vla-production-14900",
+      "name_en": "Production VLA Fleet",
+      "name_zh": "量产训练集群包",
+      "price_usd": 14900,
+      "billing_type": "one_time",
+      "recommended": true,
+      "trajectories_included": 100000,
+      "custom_scenarios": 24,
+      "tactile_resolutions": ["16x16", "32x32", "64x64"],
+      "turnaround_business_days": 10,
+      "checkout_url": "https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt",
+      "deliverables": [
+        "100,000 multi-material cloth, cable, and elastomer VLA trajectories",
+        "Native LeRobot Parquet, RLDS, HDF5, and NDJSON exports",
+        "Incipient-slip negative perturbation & domain randomization pack",
+        "Zero-violation physics conservation SLA & full commercial training license"
+      ]
+    },
+    {
+      "sku_id": "tactile-vla-enterprise-48000",
+      "name_en": "Enterprise Custom Factory",
+      "name_zh": "企业私有产线买断",
+      "price_usd": 48000,
+      "billing_type": "enterprise_buyout",
+      "trajectories_included": 500000,
+      "custom_scenarios": 60,
+      "tactile_resolutions": ["16x16", "32x32", "64x64", "custom_taxel_geometry"],
+      "turnaround_business_days": 20,
+      "checkout_url": "https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt",
+      "deliverables": [
+        "500,000+ custom trajectories calibrated to client hand URDF & tactile pad",
+        "On-premise sterile deterministic generator + automated conservation verifier CI",
+        "Unlimited offline seed expansion license for proprietary model training",
+        "Dedicated physics modeling support for industrial assembly & dexterous manipulation"
+      ]
+    }
+  ],
+  "scenario_domains": {
+    "cloth_manipulation": 6,
+    "cable_manipulation": 6,
+    "elastomer_and_compliant": 12,
+    "total_canonical_scenes": 24
+  },
+  "artifacts": [
+    "generator.mjs",
+    "verifier.mjs",
+    "sample_24_scenes.ndjson",
+    "sample_24_scenes.data.js",
+    "verification_receipt.json",
+    "index.html",
+    "HF_DATASET_CARD.md",
+    "storefront_manifest.json"
+  ]
+}

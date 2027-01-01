@@ -1,0 +1,86 @@
+{
+  "schema_version": "physdata.storefront.v1",
+  "sku_id": "PHYSDATA-AW-LIDAR-4DRADAR-V1",
+  "slug": "adverse-weather-lidar-4dradar",
+  "brand": "PhysData by PhysMat Lab",
+  "title_en": "PhysData Adverse-Weather LiDAR + 4D mmWave Radar",
+  "title_zh": "PhysData 恶劣天气 LiDAR + 4D 毫米波雷达物理合成数据集",
+  "category": "autonomous_driving_and_low_altitude_uav",
+  "tagline_en": "Conservation-verified 905 nm LiDAR + 77 GHz 4D mmWave Radar synthetic scenes across 24 extreme weather scenarios.",
+  "tagline_zh": "24 种极端天气与低空场景下的 Beer-Lambert 衰减、Mie 雨雾散射与 4D 多普勒守恒同步物理合成数据。",
+  "license_open": "CC-BY-NC-4.0",
+  "license_commercial": "PhysData Commercial / Enterprise Air-Gapped License",
+  "verification_summary": {
+    "status": "PASS",
+    "passed_scenes": 24,
+    "total_scenes": 24,
+    "violations": 0,
+    "nan_count": 0,
+    "monotonicity_pass_rate": 1.0,
+    "max_beer_lambert_rel_err": 1.825e-11,
+    "max_doppler_residual_mps": 1.192e-9,
+    "max_extrinsic_error_m": 4.011e-9,
+    "dataset_sha256": "827baef9b9dafc968c319beb7ca228a5c8df816b8a0b373b0485d1f1b029ac71"
+  },
+  "dataset_stats": {
+    "scene_count": 24,
+    "autonomous_driving_scenes": 14,
+    "low_altitude_uav_scenes": 10,
+    "lidar_points": 5455,
+    "mie_clutter_points": 1441,
+    "radar_4d_points": 1194,
+    "ground_truth_3d_boxes": 75
+  },
+  "pricing_tiers": [
+    {
+      "tier_id": "open_eval_24",
+      "name_en": "24-Scene Open Eval Pack",
+      "name_zh": "24 场景开源验证包",
+      "price_usd": 0,
+      "billing_cycle": "free_cc_by_nc",
+      "deliverables": [
+        "24 adverse-weather synced frames (NDJSON)",
+        "Independent zero-dependency physics verifier",
+        "Interactive BEV + 4D Doppler browser inspector"
+      ]
+    },
+    {
+      "tier_id": "custom_poc_48h",
+      "name_en": "Custom Extrinsics 48h PoC Pack",
+      "name_zh": "定制传感器外参 48h PoC 数据包",
+      "price_usd": 2500,
+      "billing_cycle": "one_time",
+      "deliverables": [
+        "1,000 high-density frames matched to client LiDAR + 4D Radar extrinsics",
+        "Targeted adverse-weather corner-case scenarios",
+        "KITTI / nuScenes format export + SHA-256 verification receipts",
+        "Full commercial training rights"
+      ]
+    },
+    {
+      "tier_id": "enterprise_airgapped",
+      "name_en": "50,000+ Frame Enterprise Air-Gapped Factory",
+      "name_zh": "50,000+ 帧企业级离线私有化数据工场",
+      "price_usd": 12000,
+      "billing_cycle": "perpetual_license",
+      "deliverables": [
+        "50,000+ multi-weather temporal frames",
+        "On-prem air-gapped generator & automated CI physics verifier",
+        "NDA / SOTIF conservation traceability documentation"
+      ]
+    }
+  ],
+  "files": {
+    "generator": "generator.mjs",
+    "verifier": "verifier.mjs",
+    "inspector_ui": "index.html",
+    "dataset_card": "HF_DATASET_CARD.md",
+    "verification_receipt": "verification_receipt.json",
+    "dataset_ndjson": "dataset/scenes.ndjson",
+    "dataset_summary": "dataset/summary.json"
+  },
+  "urls": {
+    "enterprise_portal": "https://physmatlab.com/enterprise.html?track=adverse_weather_lidar_4dradar",
+    "homepage": "https://physmatlab.com/"
+  }
+}

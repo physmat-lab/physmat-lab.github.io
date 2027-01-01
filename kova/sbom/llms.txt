@@ -1,0 +1,12 @@
+# Kova SBOM (Kova Branded House)
+
+Archetype: cleanroom_compliance
+Category: eu_cra_sbom_suite
+Local Tools (4, 0 bytes uploaded):
+- CycloneDX 1.5 Generator (/cyclonedx-gen/): Parse npm, Cargo, Python, or firmware manifests into schema-valid CycloneDX 1.5 JSON with PURL & SHA-256.
+- SPDX 2.3 Validator (/spdx-validator/): Emit and verify ISO/IEC 5962 SPDX 2.3 JSON packages, SHA-256 checksums, and PURL externalRefs.
+- ENISA 24h Report Pack (/enisa-24h-pack/): Compile EU CRA Art. 14 24h Early Warning & 72h CSIRT notification JSON with SHA-256 evidence digest.
+- CRA License Risk Audit (/license-risk-audit/): Classify strong copyleft (GPL/AGPL), weak copyleft, permissive, and NOASSERTION firmware dependencies.
+
+Engines: KovaSbomEngine (Lockfile Parser + FIPS SHA-256 + CycloneDX 1.5 / SPDX 2.3 / ENISA)
+Pricing: $0 Starter Cleanroom | $59 Kova SBOM Pro | $149 OEM Security Team & Kova Pass

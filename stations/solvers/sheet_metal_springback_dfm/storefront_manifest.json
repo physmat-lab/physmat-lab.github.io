@@ -1,0 +1,44 @@
+{
+  "schema": "PHYSMAT_STOREFRONT_MANIFEST_V1",
+  "product_id": "kova-form-sheet-metal-springback-dfm",
+  "brand": "PhysMat Lab",
+  "product_name": "Kova Form",
+  "tagline_en": "Deterministic Offline Sheet Metal Springback, Overbend & Bending DFM Workbench",
+  "tagline_zh": "离线确定性钣金折弯回弹、过弯补偿与冲压 DFM 体检工作台",
+  "category": "CAE / Sheet Metal Forming & DFM Solver",
+  "replaces_incumbents": [
+    {
+      "name": "AutoForm Forming",
+      "typical_annual_usd": 25000
+    },
+    {
+      "name": "Ansys Mechanical",
+      "typical_annual_usd": 20000
+    }
+  ],
+  "runtime": {
+    "mode": "100% Air-Gapped / Offline Browser + Node ESM CLI",
+    "zero_upload": true,
+    "dependencies": 0,
+    "entrypoint_html": "index.html",
+    "entrypoint_cli": "solver.mjs",
+    "verifier": "verify.mjs",
+    "verification_receipt": "verification_receipt.json"
+  },
+  "capabilities": [
+    "64-pt Gauss-Legendre plane-strain elasto-plastic pure bending moment integration (Hollomon sigma = K * eps^n)",
+    "Built-in AISI 304 SS, 5052-H32 Al, 6061-T6 Al, CRS 1018 & AHSS DP980 constitutive constants",
+    "Exact elastic unloading springback delta_theta, final inside radius R_f & CNC overbend angle",
+    "Hill neutral-axis K-factor, Bend Allowance (BA), Bend Deduction (BD), OSSB & flat pattern length",
+    "Air-bending press brake tonnage (kN/m & metric tons) strictly proportional to UTS * t^2 / V",
+    "SendCutSend & ISO 2768-mK DFM checks: min bend radius, min flange, hole tear-out < 2t + R, V-die ratio",
+    "Interactive before/after springback SVG, through-thickness stress plot, CSV/JSON export, EN/ZH UI"
+  ],
+  "pricing_and_checkout": {
+    "creem_checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ",
+    "afdian_cn_url": "https://ifdian.net/a/physmatlab",
+    "website": "https://physmatlab.com",
+    "support_email": "hello@physmatlab.com",
+    "licensing_email": "licensing@physmatlab.com"
+  }
+}

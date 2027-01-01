@@ -1,0 +1,20 @@
+{
+  "schema": "KOVA_FLAGSHIP_SCAFFOLD_MANIFEST_V1",
+  "product_slug": "kova_astro",
+  "product_name": "Kova Astro",
+  "category_id": "astro_psf_deconvolution",
+  "archetype": "industrial_darkroom",
+  "svg_primitives": 6,
+  "routes_count": 7,
+  "tools_count": 4,
+  "hashes": {
+    "styles_css": "27b4100d",
+    "runtime_core_js": "36b9e6d1",
+    "app_js": "86edf036",
+    "favicon_svg": "e452eed5",
+    "assets/hero.jpg": "8107683c",
+    "engines": {
+      "kova_astro_engine.js": "4ddc272b"
+    }
+  }
+}

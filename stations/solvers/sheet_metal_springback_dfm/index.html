@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090A">
+<title>Kova Form — 离线钣金折弯回弹、过弯补偿与 DFM 体检工作台 | PhysMat Lab</title>
+<style>
+:root {
+  --bg-0: #08090A;
+  --bg-1: #0C0D10;
+  --bg-2: #111215;
+  --bg-3: #17181C;
+  --bg-4: #1D1F24;
+  --text-0: #F7F8F8;
+  --text-1: #B4B8C2;
+  --text-2: #8A8F98;
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --accent: #D8BA84;
+  --accent-soft: rgba(216, 186, 132, 0.14);
+  --ok: #3ECF8E;
+  --ok-soft: rgba(62, 207, 142, 0.14);
+  --warn: #E5A93C;
+  --warn-soft: rgba(229, 169, 60, 0.14);
+  --err: #E5534B;
+  --err-soft: rgba(229, 83, 75, 0.15);
+  --font-sans: "Inter", "SF Pro Display", "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg-0);
+  color: var(--text-0);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+body {
+  background-image: radial-gradient(ellipse 70% 32% at 50% -6%, rgba(216, 186, 132, 0.07), transparent 65%);
+}
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 22px 42px;
+}
+header.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.038), rgba(255,255,255,0.01));
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  margin-bottom: 16px;
+}
+.brand-group { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: var(--bg-3); border: 1px solid var(--border-strong);
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.brand-title {
+  font-size: 16px; font-weight: 600; letter-spacing: -0.01em;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.brand-sub { font-size: 12px; color: var(--text-2); }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500;
+  white-space: nowrap; background: var(--bg-3); border: 1px solid var(--border); color: var(--text-1);
+}
+.pill-accent { background: var(--accent-soft); border-color: rgba(216,186,132,0.32); color: var(--accent); }
+.pill-ok { background: var(--ok-soft); border-color: rgba(62,207,142,0.35); color: var(--ok); }
+.pill-warn { background: var(--warn-soft); border-color: rgba(229,169,60,0.38); color: var(--warn); }
+.pill-err { background: var(--err-soft); border-color: rgba(229,83,75,0.42); color: #FF8E87; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
+.top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+button, .btn-link {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+  padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg-3); color: var(--text-0); cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  white-space: nowrap; transition: background 0.15s ease, border-color 0.15s ease;
+}
+button:hover, .btn-link:hover { background: var(--bg-4); border-color: var(--border-strong); }
+.btn-primary {
+  background: linear-gradient(180deg, #ECEEEF 0%, #D4D7DC 100%);
+  color: #08090A; border-color: rgba(255,255,255,0.28); font-weight: 600;
+}
+.btn-primary:hover { background: linear-gradient(180deg, #F5F6F7 0%, #DFE2E6 100%); }
+.btn-gold { background: var(--accent-soft); border-color: rgba(216,186,132,0.35); color: var(--accent); }
+.btn-gold:hover { background: rgba(216,186,132,0.22); }
+.preset-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.preset-label { font-size: 12px; color: var(--text-2); margin-right: 4px; }
+.preset-btn.active { background: var(--accent-soft); border-color: rgba(216,186,132,0.45); color: var(--accent); }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
+}
+@media (max-width: 1180px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.036), rgba(255,255,255,0.01));
+  background-color: var(--bg-2); border: 1px solid var(--border);
+  border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+}
+.kpi-card { padding: 13px 15px; display: flex; flex-direction: column; gap: 4px; }
+.kpi-label { font-size: 12px; color: var(--text-2); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.kpi-val { font-size: 23px; font-weight: 600; letter-spacing: -0.02em; color: var(--text-0); }
+.kpi-val.accent { color: var(--accent); }
+.kpi-sub { font-size: 12px; color: var(--text-1); }
+.main-grid { display: grid; grid-template-columns: 375px minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; } }
+.panel { padding: 16px 18px; }
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.panel-title { font-size: 14px; font-weight: 600; color: var(--text-0); }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+.field label { font-size: 12px; color: var(--text-1); display: flex; justify-content: space-between; align-items: center; }
+.field input[type="number"], .field select {
+  width: 100%; background: var(--bg-1); border: 1px solid var(--border);
+  color: var(--text-0); border-radius: 8px; padding: 7px 10px; font-size: 13px; outline: none;
+}
+.field input[type="number"] { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.field input[type="number"]:focus, .field select:focus { border-color: rgba(216,186,132,0.55); }
+.mat-props {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  margin-bottom: 12px;
+}
+.mat-chip {
+  background: var(--bg-1); border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 8px;
+}
+.mat-chip .k { font-size: 12px; color: var(--text-2); }
+.mat-chip .v { font-size: 12px; font-weight: 600; color: var(--text-0); }
+.quick-row { display: flex; gap: 6px; margin-top: 2px; }
+.quick-row button { flex: 1; justify-content: center; padding: 4px 6px; font-size: 12px; }
+.section-divider {
+  font-size: 12px; color: var(--accent); font-weight: 600;
+  margin: 12px 0 8px; padding-top: 10px; border-top: 1px solid var(--border);
+}
+.viz-stack { display: flex; flex-direction: column; gap: 16px; }
+.viz-row { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 16px; }
+@media (max-width: 1220px) { .viz-row { grid-template-columns: 1fr; } }
+.svg-box { width: 100%; background: var(--bg-1); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.svg-box svg { display: block; width: 100%; height: auto; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--text-1); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 14px; height: 3px; border-radius: 2px; }
+.metric-pairs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+@media (max-width: 820px) { .metric-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mini-stat { background: var(--bg-1); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; }
+.mini-stat .k { font-size: 12px; color: var(--text-2); }
+.mini-stat .v { font-size: 14px; font-weight: 600; color: var(--text-0); margin-top: 2px; }
+.dfm-list { display: flex; flex-direction: column; gap: 10px; }
+.dfm-item {
+  padding: 11px 14px; border-radius: 10px; background: var(--bg-1);
+  border: 1px solid var(--border); display: flex; flex-direction: column; gap: 5px;
+}
+.dfm-item.err { border-color: rgba(229,83,75,0.4); background: rgba(229,83,75,0.06); }
+.dfm-item.warn { border-color: rgba(229,169,60,0.36); background: rgba(229,169,60,0.06); }
+.dfm-item.ok { border-color: rgba(62,207,142,0.35); background: rgba(62,207,142,0.06); }
+.dfm-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.dfm-msg { font-size: 13px; color: var(--text-0); }
+.dfm-rec { font-size: 12px; color: var(--text-1); }
+footer.commerce-bar {
+  margin-top: 18px; padding: 16px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+}
+.commerce-copy h3 { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+.commerce-copy p { font-size: 12px; color: var(--text-1); }
+.commerce-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>
+  <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M4 18 L11 18 Q14 18 15.5 15 L20 6" stroke="#D8BA84" stroke-width="2" stroke-linecap="round"/>
+          <path d="M4 18 L11 18 Q14.5 18 16.5 15.5 L21.5 9" stroke="#F7F8F8" stroke-width="1.3" stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">
+          <span>Kova Form</span>
+          <span class="pill pill-accent" data-i18n="badge_alt">替代 AutoForm / Ansys Mechanical · 离线工作台</span>
+          <span class="pill"><span class="dot"></span><span data-i18n="badge_offline">100% 本地求解 · 零上传</span></span>
+          <span class="pill mono" id="solveTimeBadge">0.02 ms</span>
+        </div>
+        <div class="brand-sub" data-i18n="subtitle">64 点高斯-勒让德弹塑性弯矩积分 (Hollomon σ = K·ε^n) · 折弯回弹 Δθ · 过弯补偿 · BA/BD 展开长 · 折弯机吨位 · SendCutSend / ISO-2768 DFM</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="langToggle" type="button">EN / 中文</button>
+      <button id="exportCsvBtn" type="button" data-i18n="btn_csv">导出 CSV</button>
+      <button id="exportJsonBtn" type="button" data-i18n="btn_json">导出 JSON</button>
+      <a class="btn-link btn-gold" href="https://ifdian.net/a/physmatlab" target="_blank" rel="noopener" data-i18n="btn_afdian">爱发电商业版</a>
+      <a class="btn-link btn-primary" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener" data-i18n="btn_creem">Creem 商业授权</a>
+    </div>
+  </header>
+
+  <div class="preset-bar">
+    <span class="preset-label" data-i18n="presets_label">典型钣金工艺预设：</span>
+    <div id="presetButtons" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+  </div>
+
+  <section class="kpi-grid">
+    <div class="card kpi-card">
+      <div class="kpi-label"><span data-i18n="kpi_sb">回弹偏移角 Δθ</span><span class="mono" id="kpiKs">Ks 0.97</span></div>
+      <div class="kpi-val accent mono" id="kpiSbDeg">2.00°</div>
+      <div class="kpi-sub"><span data-i18n="kpi_released">无补偿弹回至</span>: <span class="mono" id="kpiReleasedDeg">88.00°</span></div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-label"><span data-i18n="kpi_overbend">CNC 过弯目标角</span><span class="mono" style="color:var(--text-2)">Press</span></div>
+      <div class="kpi-val mono" id="kpiOverbend">92.05°</div>
+      <div class="kpi-sub"><span data-i18n="kpi_comp">需过弯补偿</span>: <span class="mono" id="kpiCompDeg">+2.05°</span></div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-label"><span data-i18n="kpi_rf">回弹后内半径 R_f</span><span class="mono" id="kpiRt">R/t 1.25</span></div>
+      <div class="kpi-val mono" id="kpiRf">2.60 mm</div>
+      <div class="kpi-sub"><span data-i18n="kpi_ri">加载模角 R_i</span>: <span class="mono" id="kpiRi">2.50 mm</span></div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-label"><span data-i18n="kpi_k">中性层 K 系数</span><span class="mono" style="color:var(--text-2)">Hill</span></div>
+      <div class="kpi-val mono" id="kpiK">0.427</div>
+      <div class="kpi-sub"><span class="mono" id="kpiBaBd">BA 5.27 / BD 3.73 mm</span></div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-label"><span data-i18n="kpi_flat">展开下料长度 L_flat</span><span class="mono" style="color:var(--text-2)">DIN 6935</span></div>
+      <div class="kpi-val mono" id="kpiFlat">76.27 mm</div>
+      <div class="kpi-sub"><span data-i18n="kpi_ossb">外退量 OSSB</span>: <span class="mono" id="kpiOssb">4.50 mm</span></div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-label"><span data-i18n="kpi_ton">折弯机所需吨位</span><span class="mono" id="kpiVratio">V=8t</span></div>
+      <div class="kpi-val mono" id="kpiTonKnM">206.2 kN/m</div>
+      <div class="kpi-sub"><span data-i18n="kpi_total_f">整件总压力</span>: <span class="mono" id="kpiTotalTon">24.7 kN (2.5 t)</span></div>
+    </div>
+  </section>
+
+  <main class="main-grid">
+    <aside class="card panel">
+      <div class="panel-head">
+        <span class="panel-title" data-i18n="panel_params">材料本构与折弯几何参数</span>
+        <span class="pill mono">mm · MPa</span>
+      </div>
+
+      <div class="field">
+        <label for="matSelect"><span data-i18n="lbl_mat">金属牌号 (Hollomon 本构库)</span></label>
+        <select id="matSelect"></select>
+      </div>
+
+      <div class="mat-props mono" id="matPropsGrid"></div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="inT"><span data-i18n="lbl_t">板厚 t</span><span class="mono">mm</span></label>
+          <input id="inT" type="number" step="0.1" min="0.2" max="20" value="2.0">
+        </div>
+        <div class="field">
+          <label for="inRi"><span data-i18n="lbl_ri">内折弯半径 R_i</span><span class="mono">mm</span></label>
+          <input id="inRi" type="number" step="0.1" min="0.2" max="100" value="2.5">
+        </div>
+        <div class="field">
+          <label for="inAngle"><span data-i18n="lbl_angle">目标折弯角 θ</span><span class="mono">deg</span></label>
+          <input id="inAngle" type="number" step="1" min="10" max="170" value="90">
+        </div>
+        <div class="field">
+          <label for="inWidth"><span data-i18n="lbl_width">折弯线宽度 W</span><span class="mono">mm</span></label>
+          <input id="inWidth" type="number" step="10" min="5" max="4000" value="120">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="inVdie"><span data-i18n="lbl_vdie">下模 V 槽开口宽度 V</span><span class="mono">mm</span></label>
+        <input id="inVdie" type="number" step="1" min="2" max="200" value="16">
+        <div class="quick-row">
+          <button type="button" id="btnV6">6t</button>
+          <button type="button" id="btnV8">8t (标准)</button>
+          <button type="button" id="btnV10">10t</button>
+          <button type="button" id="btnV12">12t</button>
+        </div>
+      </div>
+
+      <div class="section-divider" data-i18n="sec_dfm">翻边尺寸与孔边距 DFM 体检输入</div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="inF1"><span data-i18n="lbl_f1">翻边长度 L1</span><span class="mono">mm</span></label>
+          <input id="inF1" type="number" step="1" min="1" value="35">
+        </div>
+        <div class="field">
+          <label for="inF2"><span data-i18n="lbl_f2">翻边长度 L2</span><span class="mono">mm</span></label>
+          <input id="inF2" type="number" step="1" min="1" value="45">
+        </div>
+      </div>
+      <div class="field">
+        <label for="inHole"><span data-i18n="lbl_hole">孔边至折弯线距离 d_hole</span><span class="mono" id="holeMinHint">≥ 2t+R</span></label>
+        <input id="inHole" type="number" step="0.5" min="0" value="8.5">
+      </div>
+    </aside>
+
+    <section class="viz-stack">
+      <div class="viz-row">
+        <div class="card panel">
+          <div class="panel-head">
+            <span class="panel-title" data-i18n="viz_bend">折弯截面前后回弹对比 SVG</span>
+            <span class="pill mono" id="bendBadge">Loaded vs Released</span>
+          </div>
+          <div class="svg-box" id="bendSvgWrap"></div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch" style="background:#D8BA84"></span><span data-i18n="leg_overbend">过弯加载态 (CNC 目标)</span></span>
+            <span class="legend-item"><span class="swatch" style="background:#E6E7E9"></span><span data-i18n="leg_final">回弹成形终态 (目标 θ)</span></span>
+            <span class="legend-item"><span class="swatch" style="background:#3ECF8E"></span><span data-i18n="leg_neutral">中性层 (K 系数)</span></span>
+            <span class="legend-item"><span class="swatch" style="background:#E5534B"></span><span data-i18n="leg_holezone">孔边距撕裂红区 (2t+R)</span></span>
+          </div>
+        </div>
+
+        <div class="card panel">
+          <div class="panel-head">
+            <span class="panel-title" data-i18n="viz_stress">沿板厚弹塑性弯矩应力剖面 σ_θ(y)</span>
+            <span class="pill mono" id="momentBadge">M = 510 N·mm/mm</span>
+          </div>
+          <div class="svg-box" id="stressSvgWrap"></div>
+          <div class="metric-pairs" style="grid-template-columns:1fr 1fr;">
+            <div class="mini-stat"><div class="k" data-i18n="ms_strain">外表面对数真应变 ε_out</div><div class="v mono" id="statOuterStrain">0.294</div></div>
+            <div class="mini-stat"><div class="k" data-i18n="ms_stress">外表面峰值应力 σ_max</div><div class="v mono" id="statMaxStress">685 MPa</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <div class="panel-head">
+          <span class="panel-title" data-i18n="dfm_title">钣金冲压 / 折弯 DFM 体检中心 (SendCutSend & ISO 2768-mK)</span>
+          <span class="pill" id="dfmStatusPill">PASS</span>
+        </div>
+        <div class="metric-pairs" style="margin-top:0;margin-bottom:14px;">
+          <div class="mini-stat"><div class="k" data-i18n="lim_rmin">最小安全折弯半径</div><div class="v mono" id="limRmin">2.00 mm</div></div>
+          <div class="mini-stat"><div class="k" data-i18n="lim_flange">最小安全翻边长度</div><div class="v mono" id="limFlange">13.31 mm</div></div>
+          <div class="mini-stat"><div class="k" data-i18n="lim_hole">孔边距防撕裂红线 (2t+R)</div><div class="v mono" id="limHole">6.50 mm</div></div>
+          <div class="mini-stat"><div class="k" data-i18n="lim_iso">ISO 2768-m 角度公差</div><div class="v mono" id="limIso">±0.50°</div></div>
+        </div>
+        <div class="dfm-list" id="dfmList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="card commerce-bar">
+    <div class="commerce-copy">
+      <h3 data-i18n="cta_title">Kova Form 商业离线套件 — PhysMat Lab</h3>
+      <p data-i18n="cta_desc">纯本地零上传弹塑性弯矩积分求解器，取代年费 $20,000+ 的 AutoForm / Ansys Mechanical 日常折弯回弹预算与 DFM 审核。支持批量 CLI 集成与永久离线授权。</p>
+    </div>
+    <div class="commerce-btns">
+      <a class="btn-link btn-gold" href="https://ifdian.net/a/physmatlab" target="_blank" rel="noopener" data-i18n="cta_afdian">国内爱发电直购 →</a>
+      <a class="btn-link btn-primary" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener" data-i18n="cta_creem">国际 Creem 商业授权 →</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const MATERIALS = {
+    crs_1018: { id: 'crs_1018', name_en: 'CRS 1018 Mild Carbon Steel', name_zh: 'CRS 1018 冷轧低碳钢', E_mpa: 205000, nu: 0.29, ys_mpa: 250, uts_mpa: 440, K_mpa: 600, n: 0.20, min_r_over_t: 0.8, max_outer_strain: 0.45 },
+    ss_304: { id: 'ss_304', name_en: 'AISI 304 Stainless Steel (2B)', name_zh: '304 不锈钢 (2B 冷轧板)', E_mpa: 193000, nu: 0.29, ys_mpa: 275, uts_mpa: 620, K_mpa: 1275, n: 0.45, min_r_over_t: 1.0, max_outer_strain: 0.50 },
+    al_5052: { id: 'al_5052', name_en: '5052-H32 Aluminum Alloy', name_zh: '5052-H32 铝合金 (折弯主力)', E_mpa: 70300, nu: 0.33, ys_mpa: 193, uts_mpa: 228, K_mpa: 320, n: 0.13, min_r_over_t: 1.0, max_outer_strain: 0.35 },
+    al_6061_t6: { id: 'al_6061_t6', name_en: '6061-T6 Aluminum Alloy', name_zh: '6061-T6 航空铝合金 (高回弹易裂)', E_mpa: 68900, nu: 0.33, ys_mpa: 276, uts_mpa: 310, K_mpa: 410, n: 0.05, min_r_over_t: 2.0, max_outer_strain: 0.22 },
+    ahss_dp980: { id: 'ahss_dp980', name_en: 'AHSS DP980 High-Strength Steel', name_zh: 'DP980 高强双相钢 (汽车结构件)', E_mpa: 207000, nu: 0.30, ys_mpa: 650, uts_mpa: 980, K_mpa: 1480, n: 0.14, min_r_over_t: 2.5, max_outer_strain: 0.24 },
+  };
+
+  const PRESETS = [
+    { id: 'ss304_bracket', name_en: '304 SS Bracket (2mm)', name_zh: '304 不锈钢支架 (2mm)', material_id: 'ss_304', thickness_mm: 2.0, inside_radius_mm: 2.5, bend_angle_deg: 90, bend_width_mm: 120, v_die_mm: 16, flange_1_mm: 35, flange_2_mm: 45, hole_to_bend_mm: 8.5 },
+    { id: 'al5052_enclosure', name_en: '5052-H32 Enclosure (1.5mm)', name_zh: '5052-H32 机箱外壳 (1.5mm)', material_id: 'al_5052', thickness_mm: 1.5, inside_radius_mm: 2.0, bend_angle_deg: 90, bend_width_mm: 250, v_die_mm: 12, flange_1_mm: 22, flange_2_mm: 60, hole_to_bend_mm: 6.0 },
+    { id: 'al6061_rib_warn', name_en: '6061-T6 Rib (DFM Audit)', name_zh: '6061-T6 航空肋板 (DFM 预警)', material_id: 'al_6061_t6', thickness_mm: 2.5, inside_radius_mm: 3.0, bend_angle_deg: 90, bend_width_mm: 180, v_die_mm: 20, flange_1_mm: 28, flange_2_mm: 50, hole_to_bend_mm: 6.5 },
+    { id: 'crs1018_chassis', name_en: 'CRS 1018 Chassis (3mm)', name_zh: 'CRS 1018 碳钢底座 (3mm)', material_id: 'crs_1018', thickness_mm: 3.0, inside_radius_mm: 3.0, bend_angle_deg: 90, bend_width_mm: 400, v_die_mm: 24, flange_1_mm: 40, flange_2_mm: 80, hole_to_bend_mm: 12.0 },
+    { id: 'dp980_rail', name_en: 'DP980 Auto Rail (High SB)', name_zh: 'DP980 高强防撞梁 (超大回弹)', material_id: 'ahss_dp980', thickness_mm: 1.6, inside_radius_mm: 5.0, bend_angle_deg: 90, bend_width_mm: 300, v_die_mm: 16, flange_1_mm: 30, flange_2_mm: 55, hole_to_bend_mm: 11.0 },
+  ];
+
+  const I18N = {
+    zh: {
+      badge_alt: '替代 AutoForm / Ansys Mechanical · 离线工作台',
+      badge_offline: '100% 本地求解 · 零上传',
+      subtitle: '64 点高斯-勒让德弹塑性弯矩积分 (Hollomon σ = K·ε^n) · 折弯回弹 Δθ · 过弯补偿 · BA/BD 展开长 · 折弯机吨位 · SendCutSend / ISO-2768 DFM',
+      btn_csv: '导出 CSV',
+      btn_json: '导出 JSON',
+      btn_afdian: '爱发电商业版',
+      btn_creem: 'Creem 商业授权',
+      presets_label: '典型钣金工艺预设：',
+      kpi_sb: '回弹偏移角 Δθ',
+      kpi_released: '无补偿弹回至',
+      kpi_overbend: 'CNC 过弯目标角',
+      kpi_comp: '需过弯补偿',
+      kpi_rf: '回弹后内半径 R_f',
+      kpi_ri: '加载模角 R_i',
+      kpi_k: '中性层 K 系数',
+      kpi_flat: '展开下料长度 L_flat',
+      kpi_ossb: '外退量 OSSB',
+      kpi_ton: '折弯机所需吨位',
+      kpi_total_f: '整件总压力',
+      panel_params: '材料本构与折弯几何参数',
+      lbl_mat: '金属牌号 (Hollomon 本构库)',
+      lbl_t: '板厚 t',
+      lbl_ri: '内折弯半径 R_i',
+      lbl_angle: '目标折弯角 θ',
+      lbl_width: '折弯线宽度 W',
+      lbl_vdie: '下模 V 槽开口宽度 V',
+      sec_dfm: '翻边尺寸与孔边距 DFM 体检输入',
+      lbl_f1: '翻边长度 L1',
+      lbl_f2: '翻边长度 L2',
+      lbl_hole: '孔边至折弯线距离 d_hole',
+      viz_bend: '折弯截面前后回弹对比 SVG',
+      viz_stress: '沿板厚弹塑性弯矩应力剖面 σ_θ(y)',
+      leg_overbend: '过弯加载态 (CNC 目标)',
+      leg_final: '回弹成形终态 (目标 θ)',
+      leg_neutral: '中性层 (K 系数)',
+      leg_holezone: '孔边距撕裂红区 (2t+R)',
+      ms_strain: '外表面对数真应变 ε_out',
+      ms_stress: '外表面峰值应力 σ_max',
+      dfm_title: '钣金冲压 / 折弯 DFM 体检中心 (SendCutSend & ISO 2768-mK)',
+      lim_rmin: '最小安全折弯半径',
+      lim_flange: '最小安全翻边长度',
+      lim_hole: '孔边距防撕裂红线 (2t+R)',
+      lim_iso: 'ISO 2768-m 角度公差',
+      cta_title: 'Kova Form 商业离线套件 — PhysMat Lab',
+      cta_desc: '纯本地零上传弹塑性弯矩积分求解器，取代年费 $20,000+ 的 AutoForm / Ansys Mechanical 日常折弯回弹预算与 DFM 审核。支持批量 CLI 集成与永久离线授权。',
+      cta_afdian: '国内爱发电直购 →',
+      cta_creem: '国际 Creem 商业授权 →',
+      dfm_all_pass: '全部 SendCutSend 与 ISO 2768-mK 制造性红线通过，可直接下发数控折弯机生产。',
+      inner_comp: '内表面受压',
+      outer_tens: '外表面受拉',
+      vdie_lbl: '下模 V 槽',
+    },
+    en: {
+      badge_alt: 'Replaces AutoForm / Ansys Mechanical · Offline',
+      badge_offline: '100% Air-Gapped · Zero Upload',
+      subtitle: '64-pt Gauss-Legendre Plane-Strain Hollomon Moment Integration · Springback Δθ · CNC Overbend · BA/BD Flat Pattern · Press Tonnage · DFM',
+      btn_csv: 'Export CSV',
+      btn_json: 'Export JSON',
+      btn_afdian: 'Afdian (CN)',
+      btn_creem: 'Creem Commercial License',
+      presets_label: 'Reference Sheet Metal Parts:',
+      kpi_sb: 'Springback Δθ',
+      kpi_released: 'Uncompensated Angle',
+      kpi_overbend: 'CNC Overbend Target',
+      kpi_comp: 'Overbend Comp',
+      kpi_rf: 'Final Radius R_f',
+      kpi_ri: 'Loaded Punch R_i',
+      kpi_k: 'Neutral K-Factor',
+      kpi_flat: 'Flat Pattern L_flat',
+      kpi_ossb: 'Outside Setback',
+      kpi_ton: 'Press Brake Tonnage',
+      kpi_total_f: 'Total Part Force',
+      panel_params: 'Material Constitutive & Bend Geometry',
+      lbl_mat: 'Alloy Preset (Hollomon Library)',
+      lbl_t: 'Thickness t',
+      lbl_ri: 'Inside Radius R_i',
+      lbl_angle: 'Target Angle θ',
+      lbl_width: 'Bend Width W',
+      lbl_vdie: 'V-Die Opening V',
+      sec_dfm: 'Flange & Hole-to-Bend DFM Inputs',
+      lbl_f1: 'Flange Length L1',
+      lbl_f2: 'Flange Length L2',
+      lbl_hole: 'Hole Edge to Bend d_hole',
+      viz_bend: 'Before vs After Springback Cross-Section SVG',
+      viz_stress: 'Through-Thickness Stress Profile σ_θ(y)',
+      leg_overbend: 'Loaded / Overbent (CNC)',
+      leg_final: 'Released Final (Target θ)',
+      leg_neutral: 'Neutral Axis (K-Factor)',
+      leg_holezone: 'Hole Tear-Out Zone (2t+R)',
+      ms_strain: 'Outer Log Strain ε_out',
+      ms_stress: 'Peak Outer Stress σ_max',
+      dfm_title: 'Sheet Metal Stamping / Bending DFM Audit (SendCutSend & ISO 2768-mK)',
+      lim_rmin: 'Min Safe Bend Radius',
+      lim_flange: 'Min Safe Flange Length',
+      lim_hole: 'Hole Tear Limit (2t+R)',
+      lim_iso: 'ISO 2768-m Angle Tol',
+      cta_title: 'Kova Form Commercial Offline Suite — PhysMat Lab',
+      cta_desc: 'Zero-upload elasto-plastic bending solver replacing $20,000+/yr AutoForm & Ansys Mechanical for press-brake overbend, tonnage, and DFM sign-off.',
+      cta_afdian: 'China Afdian Store →',
+      cta_creem: 'Global Creem License →',
+      dfm_all_pass: 'All SendCutSend and ISO 2768-mK manufacturability checks passed with zero blocking errors.',
+      inner_comp: 'Inner Compression',
+      outer_tens: 'Outer Tension',
+      vdie_lbl: 'V-Die Opening',
+    },
+  };
+
+  // --- Exact Embedded Physics Core (Parity with solver.mjs) ---
+  const PLANE_STRAIN_FACTOR = 2.0 / Math.sqrt(3.0);
+  const DIE_TONNAGE_FACTOR = 1.33;
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function buildGL(n) {
+    const x = new Float64Array(n), w = new Float64Array(n), m = Math.floor((n + 1) / 2);
+    for (let i = 0; i < m; i++) {
+      let z = Math.cos((Math.PI * (i + 0.75)) / (n + 0.5)), pp = 0.0;
+      for (let it = 0; it < 16; it++) {
+        let p1 = 1.0, p2 = 0.0;
+        for (let j = 1; j <= n; j++) { const p3 = p2; p2 = p1; p1 = ((2.0 * j - 1.0) * z * p2 - (j - 1.0) * p3) / j; }
+        pp = (n * (z * p1 - p2)) / (z * z - 1.0);
+        const z1 = z; z = z1 - p1 / pp;
+        if (Math.abs(z - z1) < 1e-15) break;
+      }
+      x[i] = -z; x[n - 1 - i] = z;
+      const wi = 2.0 / ((1.0 - z * z) * pp * pp);
+      w[i] = wi; w[n - 1 - i] = wi;
+    }
+    return { x, w, n };
+  }
+  const GL64 = buildGL(64);
+
+  function planeStrainStressMpa(eps, mat) {
+    const EPrime = mat.E_mpa / (1.0 - mat.nu * mat.nu);
+    const ysPrime = PLANE_STRAIN_FACTOR * mat.ys_mpa;
+    const epsY = ysPrime / EPrime;
+    const absE = Math.abs(eps), sgn = eps >= 0 ? 1.0 : -1.0;
+    if (absE <= epsY) return EPrime * eps;
+    const epsP = PLANE_STRAIN_FACTOR * (absE - epsY);
+    const eps0 = Math.pow(mat.ys_mpa / mat.K_mpa, 1.0 / mat.n);
+    return sgn * PLANE_STRAIN_FACTOR * mat.K_mpa * Math.pow(eps0 + epsP, mat.n);
+  }
+  function iso2768mTol(leg) {
+    if (leg <= 10.0) return 1.0;
+    if (leg <= 50.0) return 0.5;
+    if (leg <= 120.0) return 1.0 / 3.0;
+    if (leg <= 400.0) return 1.0 / 6.0;
+    return 1.0 / 12.0;
+  }
+  function solveForm(inp) {
+    const mat = MATERIALS[inp.material_id] || MATERIALS.ss_304;
+    const t = clamp(inp.thickness_mm, 0.1, 30.0);
+    const ri = clamp(inp.inside_radius_mm, 0.1, 500.0);
+    const thetaDeg = clamp(inp.bend_angle_deg, 5.0, 175.0);
+    const wBend = clamp(inp.bend_width_mm, 1.0, 10000.0);
+    const vDie = clamp(inp.v_die_mm, 1.0, 500.0);
+    const f1 = Math.max(inp.flange_1_mm, 0.5);
+    const f2 = Math.max(inp.flange_2_mm, 0.5);
+    const hole = Math.max(inp.hole_to_bend_mm, 0.0);
+    const thetaRad = (thetaDeg * Math.PI) / 180.0;
+
+    const rnLoaded = Math.sqrt(ri * (ri + t));
+    const kFactor = (rnLoaded - ri) / t;
+    const EPrime = mat.E_mpa / (1.0 - mat.nu * mat.nu);
+    const IPerMm = (t * t * t) / 12.0;
+
+    const mid = ri + 0.5 * t, half = 0.5 * t;
+    let momentPerMm = 0.0;
+    for (let i = 0; i < GL64.n; i++) {
+      const r = mid + half * GL64.x[i];
+      momentPerMm += planeStrainStressMpa(Math.log(r / rnLoaded), mat) * (r - rnLoaded) * (half * GL64.w[i]);
+    }
+
+    const ksRatio = clamp(1.0 - (rnLoaded * momentPerMm) / (EPrime * IPerMm), 0.05, 0.99999);
+    const rnFinal = rnLoaded / ksRatio;
+    const rfInside = Math.max(ri, rnFinal - kFactor * t);
+    const sbDeg = thetaDeg * (1.0 - ksRatio);
+    const releasedDeg = thetaDeg * ksRatio;
+    const overbendDeg = thetaDeg / ksRatio;
+    const overbendComp = overbendDeg - thetaDeg;
+    const outerStrain = Math.log((ri + t) / rnLoaded);
+    const maxStress = planeStrainStressMpa(outerStrain, mat);
+
+    const ba = thetaRad * (ri + kFactor * t);
+    const ossb = Math.tan(0.5 * thetaRad) * (ri + t);
+    const bd = 2.0 * ossb - ba;
+    const flatLen = f1 + f2 - bd;
+
+    const tonKnM = (DIE_TONNAGE_FACTOR * mat.uts_mpa * t * t) / vDie;
+    const totalKn = tonKnM * (wBend * 1e-3);
+    const totalMetricTon = totalKn / 9.80665;
+
+    // DFM audit
+    const violations = [];
+    const minR = mat.min_r_over_t * t;
+    if (ri < minR - 1e-6) {
+      violations.push({
+        rule_id: 'DFM_MIN_BEND_RADIUS', severity: 'ERROR', actual: ri, limit: minR,
+        message_en: `Inside radius R=${ri.toFixed(2)} mm < min ${minR.toFixed(2)} mm (${mat.min_r_over_t}t) for ${mat.name_en}; outer-fiber cracking risk.`,
+        message_zh: `内折弯半径 R=${ri.toFixed(2)} mm 小于 ${mat.name_zh} 最小安全半径 ${minR.toFixed(2)} mm (${mat.min_r_over_t}t)，外表面极易爆裂。`,
+        rec_en: `Increase inside bend radius to >= ${minR.toFixed(2)} mm or choose 5052-H32.`,
+        rec_zh: `请将上模圆角增至 >= ${minR.toFixed(2)} mm，或改选延展性更佳的 5052-H32。`,
+      });
+    } else if (outerStrain > mat.max_outer_strain) {
+      violations.push({
+        rule_id: 'DFM_OUTER_STRAIN_LIMIT', severity: 'WARNING', actual: outerStrain * 100, limit: mat.max_outer_strain * 100,
+        message_en: `Outer log strain ${(outerStrain * 100).toFixed(1)}% approaches fracture limit ${(mat.max_outer_strain * 100).toFixed(0)}%.`,
+        message_zh: `外表面真应变 ${(outerStrain * 100).toFixed(1)}% 接近材料断裂极限 ${(mat.max_outer_strain * 100).toFixed(0)}%。`,
+        rec_en: 'Bend perpendicular to rolling grain direction or enlarge inside radius.',
+        rec_zh: '确保折弯线垂直轧制方向，或适当放大内折弯半径。',
+      });
+    }
+    const holeMin = 2.0 * t + ri, holeRec = 2.5 * t + ri;
+    if (hole < holeMin - 1e-6) {
+      violations.push({
+        rule_id: 'DFM_HOLE_TO_BEND_TEAR', severity: 'ERROR', actual: hole, limit: holeMin,
+        message_en: `Hole edge distance ${hole.toFixed(2)} mm < 2t + R (${holeMin.toFixed(2)} mm); hole deformation/tear-out guaranteed.`,
+        message_zh: `孔边距 ${hole.toFixed(2)} mm 小于硬红线 2t + R (${holeMin.toFixed(2)} mm)，折弯必然导致孔拉长变形或撕裂。`,
+        rec_en: `Relocate hole to >= ${holeMin.toFixed(2)} mm (ideally >= ${holeRec.toFixed(2)} mm) or add a relief slot.`,
+        rec_zh: `请将孔移至 >= ${holeMin.toFixed(2)} mm（推荐 >= ${holeRec.toFixed(2)} mm）或加开折弯止裂槽。`,
+      });
+    } else if (hole < holeRec - 1e-6) {
+      violations.push({
+        rule_id: 'DFM_HOLE_TO_BEND_MARGIN', severity: 'WARNING', actual: hole, limit: holeRec,
+        message_en: `Hole distance ${hole.toFixed(2)} mm passes 2t+R (${holeMin.toFixed(2)} mm) but is tight for precision/threaded holes (${holeRec.toFixed(2)} mm).`,
+        message_zh: `孔边距 ${hole.toFixed(2)} mm 虽过 2t+R (${holeMin.toFixed(2)} mm) 底线，但对定位/攻牙孔偏紧（推荐 >= ${holeRec.toFixed(2)} mm）。`,
+        rec_en: `Increase to >= ${holeRec.toFixed(2)} mm or ream/tap after bending.`,
+        rec_zh: `建议放宽至 >= ${holeRec.toFixed(2)} mm 或折弯后再二次攻牙。`,
+      });
+    }
+    const halfCompl = Math.max(0.25, Math.sin(0.5 * (Math.PI - clamp(thetaRad, 0.05, Math.PI - 0.05))));
+    const minFlange = Math.max((0.5 * vDie) / halfCompl + t, 4.0 * t + ri);
+    const shortF = Math.min(f1, f2);
+    if (shortF < minFlange - 1e-6) {
+      violations.push({
+        rule_id: 'DFM_MIN_FLANGE', severity: 'ERROR', actual: shortF, limit: minFlange,
+        message_en: `Shortest flange ${shortF.toFixed(2)} mm < min air-bend flange ${minFlange.toFixed(2)} mm; sheet will slip into V-die.`,
+        message_zh: `最短翻边 ${shortF.toFixed(2)} mm 小于下模跨距安全值 ${minFlange.toFixed(2)} mm，板料会滑入 V 槽。`,
+        rec_en: `Extend flange to >= ${minFlange.toFixed(2)} mm or select a narrower V-die (>= 6t).`,
+        rec_zh: `将翻边加长至 >= ${minFlange.toFixed(2)} mm，或在满足 V >= 6t 前提下更换窄下模。`,
+      });
+    }
+    const vRatio = vDie / t;
+    if (vRatio < 6.0 - 1e-6) {
+      violations.push({
+        rule_id: 'DFM_VDIE_TOO_NARROW', severity: 'WARNING', actual: vRatio, limit: 6.0,
+        message_en: `V/t = ${vRatio.toFixed(2)} < 6.0; excessive press tonnage and die marking expected.`,
+        message_zh: `V 槽宽厚比 V/t = ${vRatio.toFixed(2)} < 6.0，所需吨位激增且板面压痕严重。`,
+        rec_en: `Select V-die in 6t–10t (${(6 * t).toFixed(1)}–${(10 * t).toFixed(1)} mm).`,
+        rec_zh: `推荐选用 6t–10t 标准下模（${(6 * t).toFixed(1)}–${(10 * t).toFixed(1)} mm）。`,
+      });
+    } else if (vRatio > 12.0 + 1e-6) {
+      violations.push({
+        rule_id: 'DFM_VDIE_TOO_WIDE', severity: 'WARNING', actual: vRatio, limit: 12.0,
+        message_en: `V/t = ${vRatio.toFixed(2)} > 12.0; natural air-bend radius (~${(0.16 * vDie).toFixed(2)} mm) may overshoot R=${ri.toFixed(2)} mm.`,
+        message_zh: `V 槽宽厚比 V/t = ${vRatio.toFixed(2)} > 12.0，自由折弯自然圆角 (~${(0.16 * vDie).toFixed(2)} mm) 易超差。`,
+        rec_en: `Use V-die <= ${(12 * t).toFixed(1)} mm.`,
+        rec_zh: `改用 <= ${(12 * t).toFixed(1)} mm 下模。`,
+      });
+    }
+    const isoTol = iso2768mTol(shortF);
+    if (sbDeg > isoTol) {
+      violations.push({
+        rule_id: 'DFM_ISO2768_SPRINGBACK_COMP', severity: 'WARNING', actual: sbDeg, limit: isoTol,
+        message_en: `Springback Δθ=${sbDeg.toFixed(2)}° exceeds ISO 2768-m tolerance ±${isoTol.toFixed(2)}°; CNC overbend to ${overbendDeg.toFixed(2)}° required.`,
+        message_zh: `弹性回弹 Δθ=${sbDeg.toFixed(2)}° 超出 ISO 2768-m 角度公差 ±${isoTol.toFixed(2)}°，必须在 CNC 设过弯角 ${overbendDeg.toFixed(2)}°。`,
+        rec_en: `Program press brake overbend to ${overbendDeg.toFixed(2)}° (+${overbendComp.toFixed(2)}°).`,
+        rec_zh: `折弯机数控编程请设目标角 ${overbendDeg.toFixed(2)}°（过弯补偿 +${overbendComp.toFixed(2)}°）。`,
+      });
+    }
+
+    const profile = [];
+    for (let i = 0; i < 33; i++) {
+      const frac = i / 32;
+      const y = frac * t;
+      const eps = Math.log((ri + y) / rnLoaded);
+      profile.push({ y_frac: frac, y_mm: y, strain: eps, stress_mpa: planeStrainStressMpa(eps, mat) });
+    }
+    const errCount = violations.filter((v) => v.severity === 'ERROR').length;
+    const warnCount = violations.filter((v) => v.severity === 'WARNING').length;
+
+    return {
+      solver: 'Kova Form', version: '1.0.0', material: mat,
+      inputs: { thickness_mm: t, inside_radius_mm: ri, r_over_t: ri / t, bend_angle_deg: thetaDeg, bend_width_mm: wBend, v_die_mm: vDie, v_over_t: vRatio, flange_1_mm: f1, flange_2_mm: f2, hole_to_bend_mm: hole },
+      springback: { k_factor: kFactor, neutral_radius_loaded_mm: rnLoaded, neutral_radius_final_mm: rnFinal, final_inside_radius_mm: rfInside, springback_factor_ks: ksRatio, springback_angle_deg: sbDeg, released_angle_deg: releasedDeg, overbend_compensation_deg: overbendComp, overbend_target_angle_deg: overbendDeg, bending_moment_Nmm_per_mm: momentPerMm, outer_true_strain: outerStrain, max_outer_stress_mpa: maxStress },
+      flat_pattern: { bend_allowance_mm: ba, outside_setback_mm: ossb, bend_deduction_mm: bd, flat_length_mm: flatLen },
+      tonnage: { die_factor: DIE_TONNAGE_FACTOR, force_kN_per_m: tonKnM, force_metric_ton_per_m: tonKnM / 9.80665, total_force_kN: totalKn, total_force_metric_ton: totalMetricTon },
+      dfm: { status: errCount > 0 ? 'FAIL' : (warnCount > 0 ? 'WARN' : 'PASS'), error_count: errCount, warning_count: warnCount, limits: { min_bend_radius_mm: minR, min_flange_mm: minFlange, min_hole_to_bend_mm: holeMin, recommended_hole_to_bend_mm: holeRec, iso2768m_angular_tol_deg: isoTol }, violations },
+      stress_profile: profile,
+    };
+  }
+
+  // --- UI State & Rendering ---
+  let lang = 'zh';
+  let activePreset = 'ss304_bracket';
+  let state = { ...PRESETS[0] };
+  let lastResult = null;
+  const el = (id) => document.getElementById(id);
+
+  function buildSelectors() {
+    const pWrap = el('presetButtons');
+    pWrap.innerHTML = '';
+    PRESETS.forEach((p) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'preset-btn' + (p.id === activePreset ? ' active' : '');
+      b.textContent = lang === 'zh' ? p.name_zh : p.name_en;
+      b.onclick = () => {
+        activePreset = p.id;
+        state = { ...p };
+        syncInputsFromState();
+        buildSelectors();
+        recompute();
+      };
+      pWrap.appendChild(b);
+    });
+
+    const mSel = el('matSelect');
+    mSel.innerHTML = '';
+    Object.values(MATERIALS).forEach((m) => {
+      const o = document.createElement('option');
+      o.value = m.id;
+      o.textContent = lang === 'zh' ? m.name_zh : m.name_en;
+      mSel.appendChild(o);
+    });
+    mSel.value = state.material_id;
+  }
+
+  function applyI18n() {
+    const dict = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach((node) => {
+      const key = node.getAttribute('data-i18n');
+      if (dict[key]) node.textContent = dict[key];
+    });
+    buildSelectors();
+  }
+
+  function syncInputsFromState() {
+    el('matSelect').value = state.material_id;
+    el('inT').value = state.thickness_mm;
+    el('inRi').value = state.inside_radius_mm;
+    el('inAngle').value = state.bend_angle_deg;
+    el('inWidth').value = state.bend_width_mm;
+    el('inVdie').value = state.v_die_mm;
+    el('inF1').value = state.flange_1_mm;
+    el('inF2').value = state.flange_2_mm;
+    el('inHole').value = state.hole_to_bend_mm;
+  }
+
+  function readInputs() {
+    state.material_id = el('matSelect').value;
+    state.thickness_mm = Math.max(0.1, parseFloat(el('inT').value) || 1.0);
+    state.inside_radius_mm = Math.max(0.1, parseFloat(el('inRi').value) || 1.0);
+    state.bend_angle_deg = clamp(parseFloat(el('inAngle').value) || 90, 5, 175);
+    state.bend_width_mm = Math.max(1, parseFloat(el('inWidth').value) || 100);
+    state.v_die_mm = Math.max(1, parseFloat(el('inVdie').value) || 8 * state.thickness_mm);
+    state.flange_1_mm = Math.max(1, parseFloat(el('inF1').value) || 20);
+    state.flange_2_mm = Math.max(1, parseFloat(el('inF2').value) || 20);
+    state.hole_to_bend_mm = Math.max(0, parseFloat(el('inHole').value) || 0);
+  }
+
+  function renderBendSvg(res) {
+    const dict = I18N[lang];
+    const W = 560, H = 280;
+    const cx = 195, cy = 195;
+    const thickPx = clamp(10 + res.inputs.thickness_mm * 3.2, 10, 26);
+    const riPx = clamp(16 + res.inputs.r_over_t * 14, 14, 62);
+    const leg1Px = 138;
+    const leg2Px = 128;
+
+    // Bend arc helper: horizontal left flange from (cx - leg1, cy) to (cx, cy), then bends upward CCW by bendDeg
+    function buildSheetPath(bendDeg, rInnerPx, tPx, exaggerateRad) {
+      const rad = ((bendDeg + exaggerateRad) * Math.PI) / 180.0;
+      const arcCx = cx;
+      const arcCy = cy - rInnerPx;
+      // Inner arc: from angle +pi/2 (bottom, (cx, cy)) sweeping CCW by rad to +pi/2 - rad
+      const a0 = Math.PI * 0.5;
+      const a1 = a0 - rad;
+      const xIn1 = arcCx + rInnerPx * Math.cos(a1);
+      const yIn1 = arcCy + rInnerPx * Math.sin(a1);
+      // Tangent direction along rising flange (perpendicular to radius a1, CCW): (sin(a1), -cos(a1))?
+      // Check at rad=90 deg -> a1 = 0 -> point is (arcCx+r, arcCy), rising straight UP (0, -1): (sin(0), -cos(0)) = (0, -1)! Exact!
+      const tx = Math.sin(a1), ty = -Math.cos(a1);
+      const nx = Math.cos(a1), ny = Math.sin(a1); // outward normal (pointing to outer surface of sheet)
+
+      const xIn2 = xIn1 + tx * leg2Px;
+      const yIn2 = yIn1 + ty * leg2Px;
+      const rOutPx = rInnerPx + tPx;
+      const xOut1 = arcCx + rOutPx * Math.cos(a1);
+      const yOut1 = arcCy + rOutPx * Math.sin(a1);
+      const xOut2 = xOut1 + tx * leg2Px;
+      const yOut2 = yOut1 + ty * leg2Px;
+
+      const largeArc = rad > Math.PI ? 1 : 0;
+      const d = [
+        `M ${cx - leg1Px} ${cy}`,
+        `L ${cx} ${cy}`,
+        `A ${rInnerPx.toFixed(1)} ${rInnerPx.toFixed(1)} 0 ${largeArc} 0 ${xIn1.toFixed(1)} ${yIn1.toFixed(1)}`,
+        `L ${xIn2.toFixed(1)} ${yIn2.toFixed(1)}`,
+        `L ${xOut2.toFixed(1)} ${yOut2.toFixed(1)}`,
+        `L ${xOut1.toFixed(1)} ${yOut1.toFixed(1)}`,
+        `A ${rOutPx.toFixed(1)} ${rOutPx.toFixed(1)} 0 ${largeArc} 1 ${cx} ${(cy + tPx).toFixed(1)}`,
+        `L ${cx - leg1Px} ${(cy + tPx).toFixed(1)}`,
+        'Z'
+      ].join(' ');
+
+      const rNeutral = rInnerPx + res.springback.k_factor * tPx;
+      const xN1 = arcCx + rNeutral * Math.cos(a1);
+      const yN1 = arcCy + rNeutral * Math.sin(a1);
+      const neutralD = `M ${cx - leg1Px} ${(cy + res.springback.k_factor * tPx).toFixed(1)} L ${cx} ${(cy + res.springback.k_factor * tPx).toFixed(1)} A ${rNeutral.toFixed(1)} ${rNeutral.toFixed(1)} 0 ${largeArc} 0 ${xN1.toFixed(1)} ${yN1.toFixed(1)} L ${(xN1 + tx * leg2Px).toFixed(1)} ${(yN1 + ty * leg2Px).toFixed(1)}`;
+
+      return { d, neutralD, xIn2, yIn2, xOut2, yOut2, tx, ty, nx, ny, a1, arcCx, arcCy };
+    }
+
+    // Visual exaggeration of springback angle (2.5x so a 2°-6° delta is clearly visible on screen, labeled with exact deg!)
+    const visualDelta = clamp(res.springback.springback_angle_deg * 2.4, 4.0, 22.0);
+    const finalSheet = buildSheetPath(res.inputs.bend_angle_deg, riPx, thickPx, 0);
+    const overbendSheet = buildSheetPath(res.inputs.bend_angle_deg, riPx * 0.94, thickPx, visualDelta);
+
+    // Hole-to-bend indicator on horizontal flange
+    const maxHoleScale = Math.max(res.dfm.limits.min_hole_to_bend_mm * 2.2, res.inputs.hole_to_bend_mm * 1.35, 10.0);
+    const holeZonePx = clamp((res.dfm.limits.min_hole_to_bend_mm / maxHoleScale) * (leg1Px - 14), 16, leg1Px - 24);
+    const holePx = clamp((res.inputs.hole_to_bend_mm / maxHoleScale) * (leg1Px - 14), 6, leg1Px - 12);
+    const holeX = cx - holePx;
+    const holeBad = res.inputs.hole_to_bend_mm < res.dfm.limits.min_hole_to_bend_mm - 1e-6;
+
+    // V-die shoulders below sheet
+    const vHalfPx = clamp(24 + res.inputs.v_over_t * 3.2, 34, 72);
+    const dieTopY = cy + thickPx + 8;
+
+    el('bendSvgWrap').innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="fGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="${W}" height="${H}" fill="#0C0D10"/>
+        <rect width="${W}" height="${H}" fill="url(#fGrid)"/>
+
+        <!-- Subtle V-die anvil reference -->
+        <path d="M ${cx - vHalfPx - 26} ${H - 12} L ${cx - vHalfPx - 26} ${dieTopY} L ${cx - vHalfPx} ${dieTopY} L ${cx} ${dieTopY + 34} L ${cx + vHalfPx} ${dieTopY} L ${cx + vHalfPx + 26} ${dieTopY} L ${cx + vHalfPx + 26} ${H - 12} Z" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+        <text x="${cx + vHalfPx + 32}" y="${dieTopY + 22}" fill="#8A8F98" font-size="11" font-family="var(--font-mono)">${dict.vdie_lbl} V=${res.inputs.v_die_mm.toFixed(1)}mm</text>
+
+        <!-- Hole tear-out danger zone (2t + R) -->
+        <rect x="${(cx - holeZonePx).toFixed(1)}" y="${cy - 8}" width="${holeZonePx.toFixed(1)}" height="${thickPx + 16}" rx="3" fill="rgba(229,83,75,0.15)" stroke="rgba(229,83,75,0.55)" stroke-width="1" stroke-dasharray="3 2"/>
+
+        <!-- Overbent loaded state (dashed Champagne Gold) -->
+        <path d="${overbendSheet.d}" fill="rgba(216,186,132,0.10)" stroke="#D8BA84" stroke-width="1.6" stroke-dasharray="5 3"/>
+
+        <!-- Final released sheet metal (solid metallic silver) -->
+        <path d="${finalSheet.d}" fill="rgba(230,231,233,0.18)" stroke="#E6E7E9" stroke-width="1.8"/>
+
+        <!-- Neutral Axis K-factor line -->
+        <path d="${finalSheet.neutralD}" fill="none" stroke="#3ECF8E" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+        <!-- Hole marker on flange -->
+        <line x1="${holeX.toFixed(1)}" y1="${cy - 18}" x2="${holeX.toFixed(1)}" y2="${cy + thickPx + 6}" stroke="${holeBad ? '#E5534B' : '#3ECF8E'}" stroke-width="1.8"/>
+        <circle cx="${holeX.toFixed(1)}" cy="${cy + thickPx * 0.5}" r="4.5" fill="#0C0D10" stroke="${holeBad ? '#E5534B' : '#3ECF8E'}" stroke-width="1.8"/>
+        <text x="${Math.max(18, holeX - 4).toFixed(1)}" y="${cy - 24}" text-anchor="middle" fill="${holeBad ? '#FF8E87' : '#3ECF8E'}" font-size="11" font-family="var(--font-mono)">d=${res.inputs.hole_to_bend_mm.toFixed(1)}mm</text>
+
+        <!-- Springback Delta Callout Box -->
+        <rect x="${W - 196}" y="18" width="178" height="92" rx="9" fill="#111215" stroke="rgba(216,186,132,0.35)" stroke-width="1"/>
+        <text x="${W - 184}" y="38" fill="#D8BA84" font-size="12" font-weight="600" font-family="var(--font-mono)">Δθ = ${res.springback.springback_angle_deg.toFixed(2)}°</text>
+        <text x="${W - 184}" y="58" fill="#F7F8F8" font-size="11" font-family="var(--font-mono)">Overbend: ${res.springback.overbend_target_angle_deg.toFixed(2)}°</text>
+        <text x="${W - 184}" y="76" fill="#B4B8C2" font-size="11" font-family="var(--font-mono)">R_i ${res.inputs.inside_radius_mm.toFixed(2)} → R_f ${res.springback.final_inside_radius_mm.toFixed(2)}mm</text>
+        <text x="${W - 184}" y="94" fill="#3ECF8E" font-size="11" font-family="var(--font-mono)">K = ${res.springback.k_factor.toFixed(3)} · BA=${res.flat_pattern.bend_allowance_mm.toFixed(2)}</text>
+
+        <!-- Label on overbend tip vs final tip -->
+        <circle cx="${overbendSheet.xIn2.toFixed(1)}" cy="${overbendSheet.yIn2.toFixed(1)}" r="3.2" fill="#D8BA84"/>
+        <circle cx="${finalSheet.xIn2.toFixed(1)}" cy="${finalSheet.yIn2.toFixed(1)}" r="3.2" fill="#E6E7E9"/>
+        <path d="M ${overbendSheet.xIn2.toFixed(1)} ${overbendSheet.yIn2.toFixed(1)} Q ${((overbendSheet.xIn2 + finalSheet.xIn2) * 0.5).toFixed(1)} ${(Math.min(overbendSheet.yIn2, finalSheet.yIn2) - 16).toFixed(1)} ${finalSheet.xIn2.toFixed(1)} ${finalSheet.yIn2.toFixed(1)}" fill="none" stroke="#D8BA84" stroke-width="1.3"/>
+      </svg>
+    `;
+  }
+
+  function renderStressSvg(res) {
+    const dict = I18N[lang];
+    const W = 440, H = 280;
+    const padL = 56, padR = 24, padT = 26, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const pts = res.stress_profile;
+    const maxAbsS = Math.max(100, ...pts.map((p) => Math.abs(p.stress_mpa))) * 1.12;
+
+    const xOf = (s) => padL + ((s + maxAbsS) / (2.0 * maxAbsS)) * plotW;
+    const yOf = (frac) => padT + (1.0 - frac) * plotH; // frac=0 inner (bottom), frac=1 outer (top)
+    const xZero = xOf(0);
+    const yNeutral = yOf(res.springback.k_factor);
+    const ysPrime = PLANE_STRAIN_FACTOR * res.material.ys_mpa;
+
+    const curvePts = pts.map((p) => `${xOf(p.stress_mpa).toFixed(1)},${yOf(p.y_frac).toFixed(1)}`).join(' ');
+    const fillPts = `${xZero.toFixed(1)},${yOf(0).toFixed(1)} ${curvePts} ${xZero.toFixed(1)},${yOf(1).toFixed(1)}`;
+
+    el('stressSvgWrap').innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+        <rect width="${W}" height="${H}" fill="#0C0D10"/>
+        <!-- Axes -->
+        <line x1="${xZero.toFixed(1)}" y1="${padT}" x2="${xZero.toFixed(1)}" y2="${H - padB}" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <line x1="${padL}" y1="${yNeutral.toFixed(1)}" x2="${W - padR}" y2="${yNeutral.toFixed(1)}" stroke="#3ECF8E" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+        <!-- Yield stress guides +-ys' -->
+        <line x1="${xOf(ysPrime).toFixed(1)}" y1="${padT}" x2="${xOf(ysPrime).toFixed(1)}" y2="${H - padB}" stroke="rgba(216,186,132,0.26)" stroke-dasharray="3 3"/>
+        <line x1="${xOf(-ysPrime).toFixed(1)}" y1="${padT}" x2="${xOf(-ysPrime).toFixed(1)}" y2="${H - padB}" stroke="rgba(216,186,132,0.26)" stroke-dasharray="3 3"/>
+
+        <!-- Stress area & curve -->
+        <polygon points="${fillPts}" fill="rgba(216,186,132,0.16)"/>
+        <polyline points="${curvePts}" fill="none" stroke="#D8BA84" stroke-width="2.4"/>
+
+        <!-- Labels -->
+        <text x="${padL - 8}" y="${padT + 8}" text-anchor="end" fill="#8A8F98" font-size="11" font-family="var(--font-mono)">y=t</text>
+        <text x="${padL - 8}" y="${yNeutral.toFixed(1)}" text-anchor="end" fill="#3ECF8E" font-size="11" font-family="var(--font-mono)">K·t</text>
+        <text x="${padL - 8}" y="${H - padB}" text-anchor="end" fill="#8A8F98" font-size="11" font-family="var(--font-mono)">y=0</text>
+
+        <text x="${padL + 4}" y="${H - 12}" fill="#6BA6FF" font-size="11">−${Math.round(maxAbsS)} MPa (${dict.inner_comp})</text>
+        <text x="${W - padR}" y="${H - 12}" text-anchor="end" fill="#D8BA84" font-size="11">+${Math.round(maxAbsS)} MPa (${dict.outer_tens})</text>
+        <text x="${xOf(ysPrime).toFixed(1)}" y="${padT - 8}" text-anchor="middle" fill="#B4B8C2" font-size="11" font-family="var(--font-mono)">+σy'</text>
+        <text x="${xOf(-ysPrime).toFixed(1)}" y="${padT - 8}" text-anchor="middle" fill="#B4B8C2" font-size="11" font-family="var(--font-mono)">−σy'</text>
+      </svg>
+    `;
+  }
+
+  function recompute() {
+    readInputs();
+    const t0 = performance.now();
+    const res = solveForm(state);
+    const dt = performance.now() - t0;
+    lastResult = res;
+    const dict = I18N[lang];
+    const m = res.material;
+
+    el('solveTimeBadge').textContent = `${dt < 0.01 ? '<0.01' : dt.toFixed(2)} ms`;
+    el('matPropsGrid').innerHTML = `
+      <div class="mat-chip"><div class="k">E / ν</div><div class="v">${(m.E_mpa / 1000).toFixed(1)}G / ${m.nu}</div></div>
+      <div class="mat-chip"><div class="k">σy / UTS</div><div class="v">${m.ys_mpa} / ${m.uts_mpa}</div></div>
+      <div class="mat-chip"><div class="k">K / n</div><div class="v">${m.K_mpa} / ${m.n}</div></div>
+    `;
+
+    el('kpiSbDeg').textContent = `${res.springback.springback_angle_deg.toFixed(2)}°`;
+    el('kpiKs').textContent = `Ks ${res.springback.springback_factor_ks.toFixed(4)}`;
+    el('kpiReleasedDeg').textContent = `${res.springback.released_angle_deg.toFixed(2)}°`;
+    el('kpiOverbend').textContent = `${res.springback.overbend_target_angle_deg.toFixed(2)}°`;
+    el('kpiCompDeg').textContent = `+${res.springback.overbend_compensation_deg.toFixed(2)}°`;
+    el('kpiRf').textContent = `${res.springback.final_inside_radius_mm.toFixed(2)} mm`;
+    el('kpiRi').textContent = `${res.inputs.inside_radius_mm.toFixed(2)} mm`;
+    el('kpiRt').textContent = `R/t ${res.inputs.r_over_t.toFixed(2)}`;
+    el('kpiK').textContent = res.springback.k_factor.toFixed(3);
+    el('kpiBaBd').textContent = `BA ${res.flat_pattern.bend_allowance_mm.toFixed(2)} / BD ${res.flat_pattern.bend_deduction_mm.toFixed(2)} mm`;
+    el('kpiFlat').textContent = `${res.flat_pattern.flat_length_mm.toFixed(2)} mm`;
+    el('kpiOssb').textContent = `${res.flat_pattern.outside_setback_mm.toFixed(2)} mm`;
+    el('kpiTonKnM').textContent = `${res.tonnage.force_kN_per_m.toFixed(1)} kN/m`;
+    el('kpiVratio').textContent = `V=${res.inputs.v_over_t.toFixed(1)}t`;
+    el('kpiTotalTon').textContent = `${res.tonnage.total_force_kN.toFixed(1)} kN (${res.tonnage.total_force_metric_ton.toFixed(2)} t)`;
+
+    el('holeMinHint').textContent = `≥ ${res.dfm.limits.min_hole_to_bend_mm.toFixed(2)} mm (2t+R)`;
+    el('bendBadge').textContent = `θ=${res.inputs.bend_angle_deg}° → CNC ${res.springback.overbend_target_angle_deg.toFixed(2)}°`;
+    el('momentBadge').textContent = `M = ${res.springback.bending_moment_Nmm_per_mm.toFixed(1)} N·mm/mm`;
+    el('statOuterStrain').textContent = `${(res.springback.outer_true_strain * 100).toFixed(2)} %`;
+    el('statMaxStress').textContent = `${res.springback.max_outer_stress_mpa.toFixed(1)} MPa`;
+
+    el('limRmin').textContent = `${res.dfm.limits.min_bend_radius_mm.toFixed(2)} mm`;
+    el('limFlange').textContent = `${res.dfm.limits.min_flange_mm.toFixed(2)} mm`;
+    el('limHole').textContent = `${res.dfm.limits.min_hole_to_bend_mm.toFixed(2)} mm`;
+    el('limIso').textContent = `±${res.dfm.limits.iso2768m_angular_tol_deg.toFixed(2)}°`;
+
+    const pill = el('dfmStatusPill');
+    pill.textContent = res.dfm.status === 'PASS' ? 'DFM PASS' : (res.dfm.status === 'WARN' ? `WARN (${res.dfm.warning_count})` : `FAIL (${res.dfm.error_count} ERR / ${res.dfm.warning_count} WARN)`);
+    pill.className = 'pill ' + (res.dfm.status === 'PASS' ? 'pill-ok' : (res.dfm.status === 'WARN' ? 'pill-warn' : 'pill-err'));
+
+    const listEl = el('dfmList');
+    if (res.dfm.violations.length === 0) {
+      listEl.innerHTML = `<div class="dfm-item ok"><div class="dfm-msg">${dict.dfm_all_pass}</div></div>`;
+    } else {
+      listEl.innerHTML = res.dfm.violations.map((v) => `
+        <div class="dfm-item ${v.severity === 'ERROR' ? 'err' : 'warn'}">
+          <div class="dfm-head">
+            <span class="pill ${v.severity === 'ERROR' ? 'pill-err' : 'pill-warn'} mono">${v.severity} · ${v.rule_id}</span>
+            <span class="mono" style="font-size:12px;color:var(--text-1)">${v.actual.toFixed(2)} vs ${v.limit.toFixed(2)}</span>
+          </div>
+          <div class="dfm-msg">${lang === 'zh' ? v.message_zh : v.message_en}</div>
+          <div class="dfm-rec">${lang === 'zh' ? v.rec_zh : v.rec_en}</div>
+        </div>
+      `).join('');
+    }
+
+    renderBendSvg(res);
+    renderStressSvg(res);
+  }
+
+  function downloadBlob(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  el('langToggle').onclick = () => { lang = lang === 'zh' ? 'en' : 'zh'; applyI18n(); recompute(); };
+  el('matSelect').onchange = recompute;
+  ['inT', 'inRi', 'inAngle', 'inWidth', 'inVdie', 'inF1', 'inF2', 'inHole'].forEach((id) => {
+    el(id).addEventListener('input', recompute);
+  });
+  [6, 8, 10, 12].forEach((m) => {
+    el(`btnV${m}`).onclick = () => {
+      const t = Math.max(0.1, parseFloat(el('inT').value) || 2.0);
+      el('inVdie').value = Number((t * m).toFixed(1));
+      recompute();
+    };
+  });
+  el('exportJsonBtn').onclick = () => {
+    if (!lastResult) return;
+    downloadBlob(`kova-form-${state.material_id}-report.json`, JSON.stringify(lastResult, null, 2), 'application/json');
+  };
+  el('exportCsvBtn').onclick = () => {
+    if (!lastResult) return;
+    const header = 'y_frac,y_mm,log_strain,stress_mpa';
+    const rows = lastResult.stress_profile.map((p) => `${p.y_frac.toFixed(4)},${p.y_mm.toFixed(4)},${p.strain.toFixed(6)},${p.stress_mpa.toFixed(3)}`);
+    const meta = [
+      `# Kova Form Report | Material: ${lastResult.material.id} | t=${lastResult.inputs.thickness_mm}mm | R_i=${lastResult.inputs.inside_radius_mm}mm | Angle=${lastResult.inputs.bend_angle_deg}deg`,
+      `# Springback=${lastResult.springback.springback_angle_deg.toFixed(3)}deg | Overbend=${lastResult.springback.overbend_target_angle_deg.toFixed(3)}deg | R_f=${lastResult.springback.final_inside_radius_mm.toFixed(3)}mm | K=${lastResult.springback.k_factor.toFixed(4)} | BA=${lastResult.flat_pattern.bend_allowance_mm.toFixed(3)}mm | BD=${lastResult.flat_pattern.bend_deduction_mm.toFixed(3)}mm | Flat=${lastResult.flat_pattern.flat_length_mm.toFixed(3)}mm | Tonnage=${lastResult.tonnage.force_kN_per_m.toFixed(2)}kN/m`,
+    ];
+    downloadBlob(`kova-form-${state.material_id}-stress-profile.csv`, [...meta, header, ...rows].join('\n') + '\n', 'text/csv;charset=utf-8');
+  };
+
+  applyI18n();
+  syncInputsFromState();
+  recompute();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+{
+  "schema_version": "physdata.storefront.v1",
+  "sku_id": "PHYSDATA-INDUSTRIAL-AOI-DEFECTS-V1",
+  "slug": "industrial-aoi-micro-defects",
+  "brand": "PhysData by PhysMat Lab",
+  "title_en": "PhysData Industrial AOI Rare Micro-Defects",
+  "title_zh": "PhysData 工业 AOI 稀缺微缺陷物理光学合成数据集",
+  "category": "industrial_aoi_quality_inspection",
+  "tagline_en": "1-in-a-million PCB, semiconductor wafer, EV battery electrode, and laser weld micro-defects with pixel-exact COCO RLE masks and micron metrology.",
+  "tagline_zh": "覆盖 PCB/SMT、晶圆半导体、动力锂电极片与精密激光焊缝的百万件级稀缺微缺陷物理合成数据集，100% 像素级 RLE 掩码与微米尺寸真值。",
+  "license_open": "CC-BY-NC-4.0",
+  "license_commercial": "PhysData Commercial / Air-Gapped Fab License",
+  "verification_summary": {
+    "status": "PASS",
+    "passed_scenes": 24,
+    "total_scenes": 24,
+    "violations": 0,
+    "nan_count": 0,
+    "empty_masks": 0,
+    "oob_errors": 0,
+    "max_area_rel_err": 1.892e-16,
+    "max_snr_residual_db": 4.72e-7,
+    "measured_snr_db_min": 13.964,
+    "measured_snr_db_max": 36.38,
+    "dataset_sha256": "4851c5f7449ef47ecc4e8f767337e60528f80d0c7c1e1cea1351cea9c2416a2c"
+  },
+  "dataset_stats": {
+    "scene_count": 24,
+    "image_resolution_px": [256, 256],
+    "category_counts": {
+      "pcb_smt": 6,
+      "semiconductor_wafer": 6,
+      "lithium_battery": 6,
+      "precision_weld": 6
+    },
+    "pixel_pitch_um_range": [0.4, 5.0]
+  },
+  "pricing_tiers": [
+    {
+      "tier_id": "open_eval_24",
+      "name_en": "24-Defect Open Benchmark",
+      "name_zh": "24 缺陷开源基准包",
+      "price_usd": 0,
+      "billing_cycle": "free_cc_by_nc",
+      "deliverables": [
+        "24 balanced factory defects across 4 domains (256x256)",
+        "Pixel-exact COCO RLE masks, boundary polygons & micron metrology",
+        "Interactive browser microscope & zero-dep verification suite"
+      ]
+    },
+    {
+      "tier_id": "factory_line_poc_48h",
+      "name_en": "Single-Line Rare Defect Pack",
+      "name_zh": "单产线稀缺缺陷定向增广包",
+      "price_usd": 3500,
+      "billing_cycle": "one_time",
+      "deliverables": [
+        "2,000 1K/2K optical images matched to client camera pitch & LED lighting",
+        "Drop-in COCO JSON / PNG masks for YOLO-Seg & Mask2Former",
+        "48-hour deterministic delivery with metrology audit receipts",
+        "Full commercial production rights"
+      ]
+    },
+    {
+      "tier_id": "enterprise_airgapped_fab",
+      "name_en": "Enterprise Air-Gapped AOI Factory",
+      "name_zh": "企业级全产线离线私有化 AOI 数据工场",
+      "price_usd": 18000,
+      "billing_cycle": "perpetual_license",
+      "deliverables": [
+        "Unlimited 4K multi-lighting (brightfield + darkfield + coaxial) synthesis",
+        "Golden-sample real-board background blending pipeline",
+        "Perpetual air-gapped on-prem deployment (zero data leaves fab) + NDA",
+        "IATF 16949 metrology verification receipts"
+      ]
+    }
+  ],
+  "files": {
+    "generator": "generator.mjs",
+    "verifier": "verifier.mjs",
+    "inspector_ui": "index.html",
+    "dataset_card": "HF_DATASET_CARD.md",
+    "verification_receipt": "verification_receipt.json",
+    "dataset_ndjson": "dataset/scenes.ndjson",
+    "dataset_summary": "dataset/summary.json"
+  },
+  "urls": {
+    "enterprise_portal": "https://physmatlab.com/enterprise.html?track=industrial_aoi_micro_defects",
+    "homepage": "https://physmatlab.com/"
+  }
+}

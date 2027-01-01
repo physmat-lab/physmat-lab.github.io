@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090A" />
+  <title>TactileVLA-Physics · 24 场景触觉与柔体 VLA 物理守恒数据检视台</title>
+  <style>
+    :root {
+      --bg-l0: #08090A;
+      --bg-l1: #0C0D10;
+      --bg-l2: #111215;
+      --bg-l3: #17181C;
+      --bg-l4: #1D1F24;
+      --border-hairline: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.13);
+      --text-primary: #F7F8F8;
+      --text-secondary: #B4B8C2;
+      --text-muted: #8A8F98;
+      --accent-gold: #D8BA84;
+      --accent-gold-dim: rgba(216, 186, 132, 0.14);
+      --accent-teal: #5EBCB6;
+      --accent-teal-dim: rgba(94, 188, 182, 0.14);
+      --status-ok: #4ADE80;
+      --status-warn: #EAB308;
+      --status-danger: #F87171;
+      --cta-bg: linear-gradient(180deg, #EFEFF1 0%, #D9DBDF 100%);
+      --cta-text: #0A0B0D;
+      --surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+      --surface-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --font-sans: "Inter", "SF Pro Display", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-l0);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 420px;
+      background: radial-gradient(60% 100% at 50% -20%, rgba(216, 186, 132, 0.075), transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px 20px 56px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-l2);
+      background-image: var(--surface-sheen);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--surface-bevel);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--bg-l3);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .brand-titles p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--bg-l3);
+      border: 1px solid var(--border-hairline);
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--status-ok);
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.55);
+      flex-shrink: 0;
+    }
+
+    .dot.warn { background: var(--status-warn); box-shadow: 0 0 8px rgba(234, 179, 8, 0.55); }
+    .dot.danger { background: var(--status-danger); box-shadow: 0 0 8px rgba(248, 113, 113, 0.55); }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-l3);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-l4);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      border-color: rgba(255, 255, 255, 0.35);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #F7F8F9 0%, #E3E5E8 100%);
+      color: #060708;
+    }
+
+    .btn-gold {
+      background: var(--accent-gold-dim);
+      border-color: rgba(216, 186, 132, 0.42);
+      color: var(--accent-gold);
+    }
+
+    .btn-gold:hover {
+      background: rgba(216, 186, 132, 0.22);
+      border-color: rgba(216, 186, 132, 0.65);
+    }
+
+    /* Compact KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-l2);
+      background-image: var(--surface-sheen);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--surface-bevel);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-value {
+      margin-top: 4px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--accent-gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Workbench Grid */
+    .workbench {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-l2);
+      background-image: var(--surface-sheen);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--surface-bevel);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .panel-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Scene Sidebar */
+    .filter-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      padding: 10px 10px 8px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-l1);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      padding: 5px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-gold-dim);
+      border-color: rgba(216, 186, 132, 0.45);
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .scene-list {
+      max-height: 672px;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .scene-list::-webkit-scrollbar { width: 6px; }
+    .scene-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 3px; }
+
+    .scene-item {
+      text-align: left;
+      width: 100%;
+      border: 1px solid transparent;
+      background: var(--bg-l1);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .scene-item:hover {
+      background: var(--bg-l3);
+      border-color: var(--border-hairline);
+    }
+
+    .scene-item.active {
+      background: var(--bg-l3);
+      border-color: rgba(216, 186, 132, 0.55);
+      box-shadow: inset 2px 0 0 var(--accent-gold);
+    }
+
+    .scene-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .scene-id {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+
+    .body-tag {
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-l2);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .scene-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .scene-sub {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Right Visualization Stage */
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    /* Active Scene Header & Controls */
+    .scene-banner {
+      padding: 12px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .scene-banner-left {
+      min-width: 240px;
+      flex: 1;
+    }
+
+    .scene-banner-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .scene-banner-title h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .vla-prompt-box {
+      margin-top: 6px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-l1);
+      border: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .scene-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Timeline Bar */
+    .timeline-bar {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-l1);
+    }
+
+    .timeline-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-gold);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* 2x2 Canvas Telemetry Grid */
+    .canvas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .viz-card {
+      background: var(--bg-l2);
+      background-image: var(--surface-sheen);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--surface-bevel);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .viz-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .canvas-frame {
+      position: relative;
+      background: var(--bg-l0);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .canvas-frame canvas {
+      display: block;
+      width: 100%;
+      height: 256px;
+    }
+
+    .taxel-readout {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(8, 9, 10, 0.84);
+      border: 1px solid var(--border-hairline);
+      font-size: 12px;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mini-metric {
+      background: var(--bg-l1);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+      min-width: 0;
+    }
+
+    .mini-metric .lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-metric .val {
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Live Conservation Audit Bar */
+    .audit-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px 14px;
+    }
+
+    .audit-cell {
+      background: var(--bg-l1);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      min-width: 0;
+    }
+
+    .audit-cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .audit-pass {
+      color: var(--status-ok);
+      font-weight: 600;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .audit-val {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* B2B Pricing Section */
+    .commerce-section {
+      margin-top: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .price-card {
+      background: var(--bg-l2);
+      background-image: var(--surface-sheen);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--surface-bevel);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .price-card.featured {
+      border-color: rgba(216, 186, 132, 0.45);
+      background: linear-gradient(180deg, rgba(216, 186, 132, 0.06) 0%, rgba(17, 18, 21, 0.96) 55%);
+    }
+
+    .price-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-tier {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .badge-rec {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-gold-dim);
+      color: var(--accent-gold);
+      border: 1px solid rgba(216, 186, 132, 0.42);
+      white-space: nowrap;
+    }
+
+    .price-amount {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .price-cycle {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .price-features {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .check-mark {
+      color: var(--accent-gold);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .magnet-banner {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-l2);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .magnet-copy h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .magnet-copy p {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .drop-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 9, 10, 0.86);
+      z-index: 999;
+      place-items: center;
+      border: 2px dashed var(--accent-gold);
+      margin: 16px;
+      border-radius: var(--radius-lg);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+
+    .drop-overlay.visible { display: grid; }
+
+    @media (max-width: 1180px) {
+      .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .workbench { grid-template-columns: 1fr; }
+      .scene-list { max-height: 280px; }
+      .audit-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 780px) {
+      .canvas-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline-bar { grid-template-columns: 1fr; gap: 10px; }
+      .slider-scale { flex-wrap: wrap; gap: 6px; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+</head>
+<body>
+  <div id="dropOverlay" class="drop-overlay" data-i18n="drop_hint">释放本地 .ndjson 文件以执行 100% 离线物理守恒验真与可视化</div>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <polygon points="12,3 21,19 3,19" stroke="#D8BA84" stroke-width="1.8" fill="rgba(216,186,132,0.12)" />
+            <circle cx="12" cy="14" r="2.6" fill="#5EBCB6" />
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <h1 data-i18n="brand_title">TactileVLA-Physics · 物理守恒触觉与柔体 VLA 合成数据检视台</h1>
+          <p data-i18n="brand_sub">纯离线零上传 · 16×16 Hertz 接触压力阵 · Cattaneo-Mindlin 摩擦锥 · 6 轴腕部力矩平衡 · XPBD 柔体耗散</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="pill-status" id="globalVerifyPill">
+          <span class="dot" id="globalVerifyDot"></span>
+          <span id="globalVerifyText" class="mono">24/24 VERIFIED · 0 VIOLATIONS</span>
+        </div>
+        <label class="btn" for="ndjsonFileInput" data-i18n="btn_load_ndjson">载入本地 .ndjson</label>
+        <input id="ndjsonFileInput" type="file" accept=".ndjson,.jsonl,.json" hidden />
+        <button class="btn" id="langToggleBtn" type="button">EN / 中文</button>
+        <a class="btn btn-primary" href="#b2b-pricing" data-i18n="btn_b2b_quote">B2B 定制报价</a>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section class="kpi-strip" aria-label="Dataset Physics KPI">
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpi_scenes">已验真具身场景</div>
+        <div class="kpi-value mono" id="kpiScenes">24 / 24</div>
+        <div class="kpi-sub mono" id="kpiFrames">576 frames @ 50 Hz</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpi_hertz">Hertz 积分最大相对误差</div>
+        <div class="kpi-value mono" id="kpiHertz">7.70e-8</div>
+        <div class="kpi-sub" data-i18n="kpi_hertz_sub">门禁红线 &lt; 1.0e-4</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpi_coulomb">库仑摩擦锥违背帧数</div>
+        <div class="kpi-value mono" id="kpiCoulomb">0 / 576</div>
+        <div class="kpi-sub" data-i18n="kpi_coulomb_sub">全像素 ||q|| &le; &mu;p 守恒</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpi_wrist">6 轴腕部力矩平衡残差</div>
+        <div class="kpi-value mono" id="kpiWrist">1.22e-8 N·m</div>
+        <div class="kpi-sub" data-i18n="kpi_wrist_sub">Newton-Euler 闭环验真</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpi_xpbd">XPBD 柔体拉格朗日残差</div>
+        <div class="kpi-value mono" id="kpiXpbd">4.51e-8 m</div>
+        <div class="kpi-sub" data-i18n="kpi_xpbd_sub">机械能 100% 单调耗散</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpi_privacy">运行模式与数据隐私</div>
+        <div class="kpi-value" data-i18n="kpi_offline">100% 纯离线</div>
+        <div class="kpi-sub" data-i18n="kpi_offline_sub">零服务器上传 · 本地解析</div>
+      </div>
+    </section>
+
+    <!-- Main Workbench -->
+    <main class="workbench">
+      <!-- Left: 24 Scene Catalog -->
+      <aside class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="catalog_title">24 个典型具身操作场景</h2>
+          <span class="panel-meta mono" id="sceneCountBadge">24</span>
+        </div>
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-btn active" data-filter="all" type="button" data-i18n="flt_all">全部</button>
+          <button class="filter-btn" data-filter="cloth" type="button" data-i18n="flt_cloth">布料</button>
+          <button class="filter-btn" data-filter="cable" type="button" data-i18n="flt_cable">线缆</button>
+          <button class="filter-btn" data-filter="elastomer" type="button" data-i18n="flt_elastomer">软硅胶</button>
+        </div>
+        <div class="scene-list" id="sceneList"></div>
+      </aside>
+
+      <!-- Right: 4-Panel Physics Telemetry + Controls -->
+      <div class="stage-col">
+        <!-- Scene Header & Timeline -->
+        <section class="panel">
+          <div class="scene-banner">
+            <div class="scene-banner-left">
+              <div class="scene-banner-title">
+                <span class="scene-id mono" id="activeSceneId">S01</span>
+                <h2 id="activeSceneTitle">—</h2>
+                <span class="body-tag" id="activeSceneBodyTag">—</span>
+                <span class="body-tag mono" id="activeSceneMu">mu=0.30</span>
+              </div>
+              <div class="vla-prompt-box" id="activeVlaPrompt">—</div>
+            </div>
+            <div class="scene-banner-actions">
+              <button class="btn" id="dlJsonBtn" type="button" data-i18n="btn_dl_json">下载场景 JSON</button>
+              <button class="btn" id="dlCsvBtn" type="button" data-i18n="btn_dl_csv">下载场景 CSV</button>
+              <a class="btn btn-gold" href="https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy_custom">定制专属数据</a>
+            </div>
+          </div>
+
+          <div class="timeline-bar">
+            <div class="timeline-controls">
+              <button class="btn" id="playPauseBtn" type="button">播放</button>
+              <button class="btn mono" id="prevFrameBtn" type="button" aria-label="Previous Frame">&lt;</button>
+              <button class="btn mono" id="nextFrameBtn" type="button" aria-label="Next Frame">&gt;</button>
+            </div>
+            <div class="slider-wrap">
+              <div class="slider-scale mono">
+                <span>t = <strong id="timeReadout">0.00 s</strong></span>
+                <span id="frameReadout">Frame 1 / 24</span>
+                <span id="slipStateReadout">STICK</span>
+              </div>
+              <input id="frameSlider" type="range" min="0" max="23" value="0" />
+            </div>
+            <div class="pill-status mono" id="frameAuditBadge">
+              <span class="dot"></span>
+              <span>PASS</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2x2 Interactive Canvases -->
+        <section class="canvas-grid">
+          <!-- 1. 16x16 Hertz Tactile Heatmap -->
+          <article class="viz-card">
+            <div class="panel-head">
+              <h3 class="panel-title" data-i18n="viz_hertz_title">16×16 Hertz 触觉法向压力热力图</h3>
+              <span class="panel-meta mono" id="hertzMeta">16 mm × 16 mm</span>
+            </div>
+            <div class="viz-body">
+              <div class="canvas-frame">
+                <canvas id="tactileCanvas" width="520" height="256"></canvas>
+                <div class="taxel-readout mono" id="taxelHoverReadout">Hover taxel (r, c) for local p &amp; q</div>
+              </div>
+              <div class="mini-metrics">
+                <div class="mini-metric">
+                  <div class="lbl" data-i18n="m_peak_p">峰值压力 p0</div>
+                  <div class="val mono" id="mPeakP">—</div>
+                </div>
+                <div class="mini-metric">
+                  <div class="lbl" data-i18n="m_fn">法向合力 Fn</div>
+                  <div class="val mono" id="mFn">—</div>
+                </div>
+                <div class="mini-metric">
+                  <div class="lbl" data-i18n="m_radius">接触半径 a / 粘着核 c</div>
+                  <div class="val mono" id="mRadius">—</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Coulomb Friction Cone & 6-Axis Wrist Wrench -->
+          <article class="viz-card">
+            <div class="panel-head">
+              <h3 class="panel-title" data-i18n="viz_cone_title">库仑摩擦锥矢量与 6 轴腕部力矩平衡</h3>
+              <span class="panel-meta mono" id="coneMeta">||Ft|| &le; &mu;Fn</span>
+            </div>
+            <div class="viz-body">
+              <div class="canvas-frame">
+                <canvas id="coneCanvas" width="520" height="256"></canvas>
+              </div>
+              <div class="mini-metrics">
+                <div class="mini-metric">
+                  <div class="lbl" data-i18n="m_eta">摩擦锥利用率 &eta;</div>
+                  <div class="val mono" id="mEta">—</div>
+                </div>
+                <div class="mini-metric">
+                  <div class="lbl" data-i18n="m_fwrist">腕部 3 轴力 |Fw|</div>
+                  <div class="val mono" id="mFwrist">—</div>
+                </div>
+                <div class="mini-metric">
+                  <div class="lbl" data-i18n="m_twrist">腕部 3 轴矩 |&tau;w|</div>
+                  <div class="val mono" id="mTwrist">—</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. XPBD Soft-Body Mesh Deformation -->
+          <article class="viz-card">
+            <div class="panel-head">
+              <h3 class="panel-title" data-i18n="viz_xpbd_title">XPBD 柔体网格三维形变与阻抗锚点</h3>
+              <span class="panel-meta mono" id="xpbdMeta">substeps=10</span>
+            </div>
+            <div class="viz-body">
+              <div class="canvas-frame">
+                <canvas id="softBodyCanvas" width="520" height="256"></canvas>
+              </div>
+              <div class="mini-metrics">
+                <div class="mini-metric">
+                  <div class="lbl" data-i18n="m_strain">弹性应变能 U_strain</div>
+                  <div class="val mono" id="mStrain">—</div>
+                </div>
+                <div class="mini-metric">
+                  <div class="lbl" data-i18n="m_total_e">总机械能 E_total</div>
+                  <div class="val mono" id="mTotalE">—</div>
+                </div>
+                <div class="mini-metric">
+                  <div class="lbl" data-i18n="m_xpbd_res">拉格朗日残差 RMS</div>
+                  <div class="val mono" id="mXpbdRes">—</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Monotonic Energy Dissipation & Friction Curve -->
+          <article class="viz-card">
+            <div class="panel-head">
+              <h3 class="panel-title" data-i18n="viz_curve_title">全轨迹能量单调耗散与微滑移演化曲线</h3>
+              <span class="panel-meta mono">dE/dt &le; 0</span>
+            </div>
+            <div class="viz-body">
+              <div class="canvas-frame">
+                <canvas id="energyCurveCanvas" width="520" height="256"></canvas>
+              </div>
+              <div class="mini-metrics">
+                <div class="mini-metric">
+                  <div class="lbl" data-i18n="m_diss">累计耗散能 D(t)</div>
+                  <div class="val mono" id="mDiss">—</div>
+                </div>
+                <div class="mini-metric">
+                  <div class="lbl" data-i18n="m_aper">夹爪开度</div>
+                  <div class="val mono" id="mAper">—</div>
+                </div>
+                <div class="mini-metric">
+                  <div class="lbl" data-i18n="m_gain">VLA 抗滑移增益</div>
+                  <div class="val mono" id="mGain">—</div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Real-Time Independent Conservation Check Bar -->
+        <section class="panel">
+          <div class="panel-head">
+            <h3 class="panel-title" data-i18n="audit_title">当前帧浏览器端独立物理守恒实时重算核验</h3>
+            <span class="panel-meta mono" id="datasetShaShort">SHA-256: —</span>
+          </div>
+          <div class="audit-strip">
+            <div class="audit-cell">
+              <div class="audit-cell-top">
+                <span data-i18n="chk_hertz">Hertz 积分误差</span>
+                <span class="audit-pass mono" id="chkHertzStatus">PASS</span>
+              </div>
+              <div class="audit-val mono" id="chkHertzVal">—</div>
+            </div>
+            <div class="audit-cell">
+              <div class="audit-cell-top">
+                <span data-i18n="chk_coulomb">库仑锥裕度</span>
+                <span class="audit-pass mono" id="chkCoulombStatus">PASS</span>
+              </div>
+              <div class="audit-val mono" id="chkCoulombVal">—</div>
+            </div>
+            <div class="audit-cell">
+              <div class="audit-cell-top">
+                <span data-i18n="chk_force">腕部力平衡残差</span>
+                <span class="audit-pass mono" id="chkForceStatus">PASS</span>
+              </div>
+              <div class="audit-val mono" id="chkForceVal">—</div>
+            </div>
+            <div class="audit-cell">
+              <div class="audit-cell-top">
+                <span data-i18n="chk_torque">腕部力矩平衡残差</span>
+                <span class="audit-pass mono" id="chkTorqueStatus">PASS</span>
+              </div>
+              <div class="audit-val mono" id="chkTorqueVal">—</div>
+            </div>
+            <div class="audit-cell">
+              <div class="audit-cell-top">
+                <span data-i18n="chk_energy">XPBD 能量耗散</span>
+                <span class="audit-pass mono" id="chkEnergyStatus">PASS</span>
+              </div>
+              <div class="audit-val mono" id="chkEnergyVal">—</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- B2B Enterprise Pricing & Lead Magnet -->
+    <section class="commerce-section" id="b2b-pricing">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="pricing_title">B2B 具身智能触觉与柔体 VLA 合成数据定制方案</h2>
+          <p data-i18n="pricing_sub">全量轨迹交付独立物理守恒验真收据（0 NaN/Inf · 0 摩擦锥违背 · 0 牛顿-欧拉不守恒），支持 RLDS / LeRobot Parquet / HDF5 / NDJSON 直出。</p>
+        </div>
+        <a class="btn btn-primary" href="https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt" target="_blank" rel="noopener noreferrer" data-i18n="pricing_cta_top">前往 Creem 锁定企业定制排期</a>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="price-head">
+            <span class="price-tier" data-i18n="tier1_name">验证评测包 · Starter Validation</span>
+          </div>
+          <div>
+            <div class="price-amount mono">$3,900</div>
+            <div class="price-cycle" data-i18n="tier1_cycle">一次性商业授权 · 5 个工作日交付</div>
+          </div>
+          <ul class="price-features">
+            <li><span class="check-mark">&#10003;</span><span data-i18n="t1_f1">10,000 条物理守恒触觉 + 6 轴力矩轨迹</span></li>
+            <li><span class="check-mark">&#10003;</span><span data-i18n="t1_f2">自定义 16×16 或 32×32 触觉阵列与材质摩擦系数</span></li>
+            <li><span class="check-mark">&#10003;</span><span data-i18n="t1_f3">覆盖布料 / 线缆 / 软硅胶任选 8 个专属操作工况</span></li>
+            <li><span class="check-mark">&#10003;</span><span data-i18n="t1_f4">随包附带 SHA-256 签名与独立物理验真收据</span></li>
+          </ul>
+          <a class="btn" href="https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt" target="_blank" rel="noopener noreferrer" data-i18n="tier_cta_order">通过 Creem 下单启动</a>
+        </article>
+
+        <article class="price-card featured">
+          <div class="price-head">
+            <span class="price-tier" data-i18n="tier2_name">量产训练集群包 · Production VLA Fleet</span>
+            <span class="badge-rec" data-i18n="badge_popular">具身团队首选</span>
+          </div>
+          <div>
+            <div class="price-amount mono">$14,900</div>
+            <div class="price-cycle" data-i18n="tier2_cycle">商业训练全权授权 · 10 个工作日交付</div>
+          </div>
+          <ul class="price-features">
+            <li><span class="check-mark">&#10003;</span><span data-i18n="t2_f1">100,000 条多材质多形态触觉 + 柔体 VLA 轨迹</span></li>
+            <li><span class="check-mark">&#10003;</span><span data-i18n="t2_f2">原生导出 LeRobot Parquet / RLDS / HDF5 / NDJSON</span></li>
+            <li><span class="check-mark">&#10003;</span><span data-i18n="t2_f3">涵盖 24+ 复杂灵巧手操作 + 抗微滑移负样本扰动</span></li>
+            <li><span class="check-mark">&#10003;</span><span data-i18n="t2_f4">100% 零违背物理守恒 SLA 协议与域随机化扩展</span></li>
+          </ul>
+          <a class="btn btn-primary" href="https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt" target="_blank" rel="noopener noreferrer" data-i18n="tier_cta_primary">立即锁定 Production 方案</a>
+        </article>
+
+        <article class="price-card">
+          <div class="price-head">
+            <span class="price-tier" data-i18n="tier3_name">企业私有产线 · Enterprise Custom Factory</span>
+          </div>
+          <div>
+            <div class="price-amount mono">$48,000</div>
+            <div class="price-cycle" data-i18n="tier3_cycle">私有部署买断 · 专属物理仿真工程对接</div>
+          </div>
+          <ul class="price-features">
+            <li><span class="check-mark">&#10003;</span><span data-i18n="t3_f1">500,000+ 轨迹定制工厂与无限种子离线生成权</span></li>
+            <li><span class="check-mark">&#10003;</span><span data-i18n="t3_f2">精准标定客户自研灵巧手 URDF / 视触觉传感器模型</span></li>
+            <li><span class="check-mark">&#10003;</span><span data-i18n="t3_f3">交付离线纯净生成器 + 独立数学验真 CI 流水线</span></li>
+            <li><span class="check-mark">&#10003;</span><span data-i18n="t3_f4">含工业级柔顺装配、线束插接、织物折叠全栈定制</span></li>
+          </ul>
+          <a class="btn btn-gold" href="https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt" target="_blank" rel="noopener noreferrer" data-i18n="tier_cta_ent">预订企业私有产线席位</a>
+        </article>
+      </div>
+
+      <div class="magnet-banner">
+        <div class="magnet-copy">
+          <h3 data-i18n="magnet_title">50,000 帧公开评测基准（HuggingFace / ModelScope / GitHub 免费开源样例）</h3>
+          <p data-i18n="magnet_desc">随本检视台附带确定性种子生成器（generator.mjs）与独立数学验真器（verifier.mjs），可直接在本地离线复现全部 24 场景物理守恒真值。</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn" id="dlAllSummaryBtn" type="button" data-i18n="btn_dl_audit">导出 24 场景验真摘要 JSON</button>
+          <a class="btn btn-gold" href="https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt" target="_blank" rel="noopener noreferrer" data-i18n="btn_creem_direct">Creem 企业定制入口</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span data-i18n="footer_left">TactileVLA-Physics Synthetic Data Factory · 纯离线本地物理检视台 · 不向任何远程服务器上传本地数据</span>
+      <span class="mono">Schema: tactile_vla_physics_v1.0 · Conservation Gate: 0 Violations</span>
+    </footer>
+  </div>
+
+  <!-- Pure offline local dataset bundle (no fetch / zero CORS issues under file://) -->
+  <script src="./sample_24_scenes.data.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const I18N = {
+        zh: {
+          drop_hint: "释放本地 .ndjson 文件以执行 100% 离线物理守恒验真与可视化",
+          brand_title: "TactileVLA-Physics · 物理守恒触觉与柔体 VLA 合成数据检视台",
+          brand_sub: "纯离线零上传 · 16×16 Hertz 接触压力阵 · Cattaneo-Mindlin 摩擦锥 · 6 轴腕部力矩平衡 · XPBD 柔体耗散",
+          btn_load_ndjson: "载入本地 .ndjson",
+          btn_b2b_quote: "B2B 定制报价",
+          kpi_scenes: "已验真具身场景",
+          kpi_hertz: "Hertz 积分最大相对误差",
+          kpi_hertz_sub: "门禁红线 < 1.0e-4",
+          kpi_coulomb: "库仑摩擦锥违背帧数",
+          kpi_coulomb_sub: "全像素 ||q|| ≤ μp 守恒",
+          kpi_wrist: "6 轴腕部力矩平衡残差",
+          kpi_wrist_sub: "Newton-Euler 闭环验真",
+          kpi_xpbd: "XPBD 柔体拉格朗日残差",
+          kpi_xpbd_sub: "机械能 100% 单调耗散",
+          kpi_privacy: "运行模式与数据隐私",
+          kpi_offline: "100% 纯离线",
+          kpi_offline_sub: "零服务器上传 · 本地解析",
+          catalog_title: "24 个典型具身操作场景",
+          flt_all: "全部",
+          flt_cloth: "布料",
+          flt_cable: "线缆",
+          flt_elastomer: "软硅胶",
+          btn_dl_json: "下载场景 JSON",
+          btn_dl_csv: "下载场景 CSV",
+          btn_buy_custom: "定制专属数据",
+          viz_hertz_title: "16×16 Hertz 触觉法向压力热力图",
+          viz_cone_title: "库仑摩擦锥矢量与 6 轴腕部力矩平衡",
+          viz_xpbd_title: "XPBD 柔体网格三维形变与阻抗锚点",
+          viz_curve_title: "全轨迹能量单调耗散与微滑移演化曲线",
+          m_peak_p: "峰值压力 p0",
+          m_fn: "法向合力 Fn",
+          m_radius: "接触半径 a / 粘着核 c",
+          m_eta: "摩擦锥利用率 η",
+          m_fwrist: "腕部 3 轴力 |Fw|",
+          m_twrist: "腕部 3 轴矩 |τw|",
+          m_strain: "弹性应变能 U_strain",
+          m_total_e: "总机械能 E_total",
+          m_xpbd_res: "拉格朗日残差 RMS",
+          m_diss: "累计耗散能 D(t)",
+          m_aper: "夹爪开度",
+          m_gain: "VLA 抗滑移增益",
+          audit_title: "当前帧浏览器端独立物理守恒实时重算核验",
+          chk_hertz: "Hertz 积分误差",
+          chk_coulomb: "库仑锥裕度",
+          chk_force: "腕部力平衡残差",
+          chk_torque: "腕部力矩平衡残差",
+          chk_energy: "XPBD 能量耗散",
+          pricing_title: "B2B 具身智能触觉与柔体 VLA 合成数据定制方案",
+          pricing_sub: "全量轨迹交付独立物理守恒验真收据（0 NaN/Inf · 0 摩擦锥违背 · 0 牛顿-欧拉不守恒），支持 RLDS / LeRobot Parquet / HDF5 / NDJSON 直出。",
+          pricing_cta_top: "前往 Creem 锁定企业定制排期",
+          tier1_name: "验证评测包 · Starter Validation",
+          tier1_cycle: "一次性商业授权 · 5 个工作日交付",
+          t1_f1: "10,000 条物理守恒触觉 + 6 轴力矩轨迹",
+          t1_f2: "自定义 16×16 或 32×32 触觉阵列与材质摩擦系数",
+          t1_f3: "覆盖布料 / 线缆 / 软硅胶任选 8 个专属操作工况",
+          t1_f4: "随包附带 SHA-256 签名与独立物理验真收据",
+          tier2_name: "量产训练集群包 · Production VLA Fleet",
+          badge_popular: "具身团队首选",
+          tier2_cycle: "商业训练全权授权 · 10 个工作日交付",
+          t2_f1: "100,000 条多材质多形态触觉 + 柔体 VLA 轨迹",
+          t2_f2: "原生导出 LeRobot Parquet / RLDS / HDF5 / NDJSON",
+          t2_f3: "涵盖 24+ 复杂灵巧手操作 + 抗微滑移负样本扰动",
+          t2_f4: "100% 零违背物理守恒 SLA 协议与域随机化扩展",
+          tier3_name: "企业私有产线 · Enterprise Custom Factory",
+          tier3_cycle: "私有部署买断 · 专属物理仿真工程对接",
+          t3_f1: "500,000+ 轨迹定制工厂与无限种子离线生成权",
+          t3_f2: "精准标定客户自研灵巧手 URDF / 视触觉传感器模型",
+          t3_f3: "交付离线纯净生成器 + 独立数学验真 CI 流水线",
+          t3_f4: "含工业级柔顺装配、线束插接、织物折叠全栈定制",
+          tier_cta_order: "通过 Creem 下单启动",
+          tier_cta_primary: "立即锁定 Production 方案",
+          tier_cta_ent: "预订企业私有产线席位",
+          magnet_title: "50,000 帧公开评测基准（HuggingFace / ModelScope / GitHub 免费开源样例）",
+          magnet_desc: "随本检视台附带确定性种子生成器（generator.mjs）与独立数学验真器（verifier.mjs），可直接在本地离线复现全部 24 场景物理守恒真值。",
+          btn_dl_audit: "导出 24 场景验真摘要 JSON",
+          btn_creem_direct: "Creem 企业定制入口",
+          footer_left: "TactileVLA-Physics Synthetic Data Factory · 纯离线本地物理检视台 · 不向任何远程服务器上传本地数据",
+          play: "播放",
+          pause: "暂停",
+          body_cloth: "布料",
+          body_cable: "线缆",
+          body_elastomer: "软硅胶",
+          slip_stick: "静摩擦 STICK",
+          slip_incipient: "临界微滑 INCIPIENT SLIP",
+          slip_limit: "摩擦锥极值 SLIP LIMIT",
+        },
+        en: {
+          drop_hint: "Drop a local .ndjson file for 100% offline physics conservation verification",
+          brand_title: "TactileVLA-Physics · Conservation-Verified Tactile & Soft-Body VLA Inspector",
+          brand_sub: "100% Offline Zero-Upload · 16×16 Hertz Tactile Array · Cattaneo-Mindlin Friction Cone · 6-Axis Wrist Wrench · XPBD Soft-Body",
+          btn_load_ndjson: "Load Local .ndjson",
+          btn_b2b_quote: "B2B Custom Pricing",
+          kpi_scenes: "Verified Manipulation Scenes",
+          kpi_hertz: "Max Hertz Integral Error",
+          kpi_hertz_sub: "Gate threshold < 1.0e-4",
+          kpi_coulomb: "Coulomb Cone Violations",
+          kpi_coulomb_sub: "Per-taxel ||q|| ≤ μp verified",
+          kpi_wrist: "Max 6-Axis Torque Residual",
+          kpi_wrist_sub: "Newton-Euler closed balance",
+          kpi_xpbd: "Max XPBD Lagrange Residual",
+          kpi_xpbd_sub: "100% monotonic dissipation",
+          kpi_privacy: "Runtime & Privacy Mode",
+          kpi_offline: "100% Offline",
+          kpi_offline_sub: "Zero upload · Local browser audit",
+          catalog_title: "24 Canonical Embodied Scenarios",
+          flt_all: "All",
+          flt_cloth: "Cloth",
+          flt_cable: "Cable",
+          flt_elastomer: "Elastomer",
+          btn_dl_json: "Download Scene JSON",
+          btn_dl_csv: "Download Scene CSV",
+          btn_buy_custom: "Order Custom Data",
+          viz_hertz_title: "16×16 Hertz Normal Tactile Pressure Field",
+          viz_cone_title: "Coulomb Friction Cone & 6-Axis Wrist Wrench",
+          viz_xpbd_title: "XPBD Soft-Body 3D Mesh & Impedance Anchors",
+          viz_curve_title: "Monotonic Energy Dissipation & Friction Curve",
+          m_peak_p: "Peak Pressure p0",
+          m_fn: "Normal Force Fn",
+          m_radius: "Contact a / Stick c",
+          m_eta: "Friction Ratio η",
+          m_fwrist: "Wrist Force |Fw|",
+          m_twrist: "Wrist Torque |τw|",
+          m_strain: "Strain Energy U_strain",
+          m_total_e: "Total Energy E_total",
+          m_xpbd_res: "Lagrange Residual RMS",
+          m_diss: "Dissipated Energy D(t)",
+          m_aper: "Gripper Aperture",
+          m_gain: "VLA Anti-Slip Gain",
+          audit_title: "Live Client-Side Independent Conservation Audit (Current Frame)",
+          chk_hertz: "Hertz Integral Err",
+          chk_coulomb: "Coulomb Margin",
+          chk_force: "Wrist Force Res.",
+          chk_torque: "Wrist Torque Res.",
+          chk_energy: "XPBD Dissipation",
+          pricing_title: "B2B Custom Tactile & Deformable VLA Dataset Tiers",
+          pricing_sub: "Every delivery ships with an independent conservation verification receipt (0 NaN/Inf · 0 Coulomb violations · 0 Newton-Euler residuals) in RLDS, LeRobot Parquet, HDF5, or NDJSON.",
+          pricing_cta_top: "Book Enterprise Slot via Creem",
+          tier1_name: "Starter Validation Pack",
+          tier1_cycle: "One-time commercial license · 5-day turnaround",
+          t1_f1: "10,000 physics-verified tactile + 6-axis wrench trajectories",
+          t1_f2: "Custom 16×16 or 32×32 tactile pad & friction parameters",
+          t1_f3: "8 custom manipulation tasks across cloth, cable, or elastomer",
+          t1_f4: "SHA-256 dataset digest + independent mathematical receipt",
+          tier2_name: "Production VLA Fleet",
+          badge_popular: "Most Popular",
+          tier2_cycle: "Full commercial training license · 10-day turnaround",
+          t2_f1: "100,000 multi-material tactile & deformable VLA trajectories",
+          t2_f2: "Native LeRobot Parquet, RLDS, HDF5, and NDJSON export",
+          t2_f3: "24+ dexterous manipulation scenes + incipient-slip perturbations",
+          t2_f4: "100% zero-violation conservation SLA + domain randomization",
+          tier3_name: "Enterprise Custom Factory",
+          tier3_cycle: "On-premise buyout · Dedicated physics engineering",
+          t3_f1: "500,000+ custom trajectories & unlimited offline seed generation",
+          t3_f2: "Calibrated to your proprietary hand URDF & tactile sensor pad",
+          t3_f3: "Sterile offline generator + automated conservation CI pipeline",
+          t3_f4: "Full industrial assembly, harness routing & garment workflows",
+          tier_cta_order: "Start via Creem",
+          tier_cta_primary: "Lock Production Tier",
+          tier_cta_ent: "Reserve Enterprise Factory",
+          magnet_title: "50,000-Frame Open Benchmark Magnet (HuggingFace / ModelScope / GitHub)",
+          magnet_desc: "Includes deterministic generator.mjs & independent verifier.mjs so robotics teams can reproduce all 24 conservation-verified scenarios locally offline.",
+          btn_dl_audit: "Export 24-Scene Audit Summary JSON",
+          btn_creem_direct: "Creem Checkout",
+          footer_left: "TactileVLA-Physics Synthetic Data Factory · 100% Offline Local Inspector · Zero Remote Data Uploads",
+          play: "Play",
+          pause: "Pause",
+          body_cloth: "Cloth",
+          body_cable: "Cable",
+          body_elastomer: "Elastomer",
+          slip_stick: "STICK",
+          slip_incipient: "INCIPIENT SLIP",
+          slip_limit: "SLIP LIMIT",
+        },
+      };
+
+      const state = {
+        lang: "zh",
+        filter: "all",
+        dataset: null,
+        sceneIds: [],
+        activeSceneId: null,
+        frameIdx: 0,
+        playing: false,
+        timer: null,
+        globalAudit: null,
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function vec3Sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+      function vec3Add(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+      function vec3Scale(a, s) { return [a[0] * s, a[1] * s, a[2] * s]; }
+      function vec3Cross(a, b) {
+        return [
+          a[1] * b[2] - a[2] * b[1],
+          a[2] * b[0] - a[0] * b[2],
+          a[0] * b[1] - a[1] * b[0],
+        ];
+      }
+      function vec3Norm(a) { return Math.hypot(a[0], a[1], a[2]); }
+
+      function auditFrameClient(fr, prevFr) {
+        const tc = fr.tactile_contact;
+        const dA = tc.grid_pitch_m * tc.grid_pitch_m;
+        const FnHertz = (4 / 3) * tc.E_star_pa * Math.sqrt(tc.R_star_m) * Math.pow(tc.indentation_m, 1.5);
+        let sumFn = 0;
+        let minP = Infinity;
+        for (let r = 0; r < 16; r++) {
+          for (let c = 0; c < 16; c++) {
+            const p = tc.pressure_pa_16x16[r][c];
+            if (p < minP) minP = p;
+            sumFn += p * dA;
+          }
+        }
+        const hertzErr = Math.abs(sumFn - FnHertz) / Math.max(FnHertz, 1e-12);
+
+        const FtNorm = Math.hypot(tc.tangential_force_n[0], tc.tangential_force_n[1]);
+        const coneLimit = tc.friction_coeff_mu * FnHertz;
+        const coulombMargin = coneLimit - FtNorm;
+
+        const wb = fr.wrist_6axis_wrench;
+        const Fg = vec3Scale(wb.gravity_mps2, wb.mass_total_kg);
+        const Fma = vec3Scale(fr.proprioception.linear_acceleration_mps2, wb.mass_total_kg);
+        const forceRes = vec3Norm(vec3Sub(vec3Add(vec3Add(wb.F_wrist_n, wb.F_left_n), vec3Add(wb.F_right_n, Fg)), Fma));
+
+        const I = wb.inertia_diag_kgm2;
+        const w = fr.proprioception.angular_velocity_radps;
+        const a = fr.proprioception.angular_acceleration_radps2;
+        const Iw = [I[0] * w[0], I[1] * w[1], I[2] * w[2]];
+        const gyro = vec3Cross(w, Iw);
+        const tauInertial = [I[0] * a[0] + gyro[0], I[1] * a[1] + gyro[1], I[2] * a[2] + gyro[2]];
+        const tauMoments = vec3Add(
+          vec3Add(vec3Cross(wb.r_left_contact_m, wb.F_left_n), vec3Cross(wb.r_right_contact_m, wb.F_right_n)),
+          vec3Add(vec3Cross(wb.r_com_m, Fg), wb.tau_ext_contact_nm)
+        );
+        const torqueRes = vec3Norm(vec3Sub(vec3Add(wb.tau_wrist_nm, tauMoments), tauInertial));
+
+        const sb = fr.xpbd_soft_body;
+        let sumRes2 = 0;
+        for (let k = 0; k < sb.edges.length; k++) {
+          const e = sb.edges[k];
+          const d = vec3Norm(vec3Sub(sb.node_positions_m[e.i], sb.node_positions_m[e.j]));
+          const C = d - e.rest_length_m;
+          const alphaEff = (1 / e.stiffness_n_m) / (sb.sub_dt_s * sb.sub_dt_s);
+          const res = C + alphaEff * sb.lambdas[k];
+          sumRes2 += res * res;
+        }
+        const xpbdRms = Math.sqrt(sumRes2 / sb.edges.length);
+        const dE = prevFr ? sb.total_mechanical_energy_j - prevFr.xpbd_soft_body.total_mechanical_energy_j : 0;
+
+        const okHertz = minP >= 0 && hertzErr < 1e-4;
+        const okCoulomb = coulombMargin >= -1e-6;
+        const okForce = forceRes < 1e-4;
+        const okTorque = torqueRes < 1e-4;
+        const okEnergy = xpbdRms < 1e-4 && dE <= 1e-7;
+
+        return {
+          ok: okHertz && okCoulomb && okForce && okTorque && okEnergy,
+          okHertz, okCoulomb, okForce, okTorque, okEnergy,
+          hertzErr, coulombMargin, forceRes, torqueRes, xpbdRms, dE,
+        };
+      }
+
+      function auditWholeDataset(ds) {
+        let maxHertz = 0, maxTorque = 0, maxXpbd = 0, violations = 0, totalFrames = 0, verifiedScenes = 0;
+        const sceneIds = Object.keys(ds.scenes);
+        for (const sid of sceneIds) {
+          const frames = ds.scenes[sid];
+          let sViol = 0;
+          for (let i = 0; i < frames.length; i++) {
+            totalFrames++;
+            const a = auditFrameClient(frames[i], i > 0 ? frames[i - 1] : null);
+            if (a.hertzErr > maxHertz) maxHertz = a.hertzErr;
+            if (a.torqueRes > maxTorque) maxTorque = a.torqueRes;
+            if (a.xpbdRms > maxXpbd) maxXpbd = a.xpbdRms;
+            if (!a.ok) { sViol++; violations++; }
+          }
+          if (sViol === 0) verifiedScenes++;
+        }
+        return {
+          scenesTotal: sceneIds.length,
+          scenesVerified: verifiedScenes,
+          totalFrames,
+          violations,
+          maxHertz,
+          maxTorque,
+          maxXpbd,
+        };
+      }
+
+      function heatColor(norm) {
+        const t = Math.max(0, Math.min(1, norm));
+        // Optical darkroom palette: obsidian -> deep slate -> teal -> champagne gold -> bright ivory
+        const stops = [
+          [0.00, [10, 12, 16]],
+          [0.25, [22, 54, 66]],
+          [0.55, [76, 160, 156]],
+          [0.82, [216, 186, 132]],
+          [1.00, [247, 240, 224]],
+        ];
+        for (let i = 0; i < stops.length - 1; i++) {
+          const [t0, c0] = stops[i];
+          const [t1, c1] = stops[i + 1];
+          if (t >= t0 && t <= t1) {
+            const f = (t - t0) / (t1 - t0 || 1);
+            const r = Math.round(c0[0] + (c1[0] - c0[0]) * f);
+            const g = Math.round(c0[1] + (c1[1] - c0[1]) * f);
+            const b = Math.round(c0[2] + (c1[2] - c0[2]) * f);
+            return `rgb(${r},${g},${b})`;
+          }
+        }
+        return "rgb(247,240,224)";
+      }
+
+      function setupHiDPI(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(300, Math.round(rect.width || 520));
+        const h = Math.max(220, Math.round(rect.height || 256));
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      // 1. Draw 16x16 Hertz Pressure Heatmap + Contact Circle + Cattaneo-Mindlin Stick Core
+      let tactileGeom = null;
+      function drawTactileHeatmap(fr) {
+        const canvas = $("tactileCanvas");
+        const { ctx, w, h } = setupHiDPI(canvas);
+        ctx.fillStyle = "#08090A";
+        ctx.fillRect(0, 0, w, h);
+
+        const tc = fr.tactile_contact;
+        const padSize = Math.min(w - 150, h - 28);
+        const ox = 22;
+        const oy = Math.round((h - padSize) / 2);
+        const cell = padSize / 16;
+        tactileGeom = { ox, oy, padSize, cell };
+
+        const pMax = Math.max(tc.peak_pressure_pa, 1);
+
+        // Draw 16x16 cells
+        for (let r = 0; r < 16; r++) {
+          for (let c = 0; c < 16; c++) {
+            const p = tc.pressure_pa_16x16[r][c];
+            ctx.fillStyle = heatColor(p / pMax);
+            ctx.fillRect(ox + c * cell, oy + r * cell, cell - 0.6, cell - 0.6);
+
+            // Draw micro shear arrow on active taxels
+            if (p > pMax * 0.08) {
+              const qx = tc.shear_x_pa_16x16[r][c];
+              const qy = tc.shear_y_pa_16x16[r][c];
+              const qMag = Math.hypot(qx, qy);
+              if (qMag > 1) {
+                const len = Math.min(cell * 0.44, (qMag / (tc.friction_coeff_mu * pMax)) * cell * 0.55);
+                const cxCell = ox + (c + 0.5) * cell;
+                const cyCell = oy + (r + 0.5) * cell;
+                const ux = (qx / qMag) * len;
+                const uy = (qy / qMag) * len;
+                ctx.strokeStyle = "rgba(8, 9, 10, 0.72)";
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.moveTo(cxCell - ux * 0.35, cyCell - uy * 0.35);
+                ctx.lineTo(cxCell + ux, cyCell + uy);
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        // Pad frame
+        ctx.strokeStyle = "rgba(255,255,255,0.16)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(ox, oy, padSize, padSize);
+
+        // Overlay Hertz contact radius a and Cattaneo-Mindlin stick core radius c
+        const pxPerM = padSize / 0.016;
+        const cxPx = ox + padSize / 2 + tc.contact_center_m[0] * pxPerM;
+        const cyPx = oy + padSize / 2 + tc.contact_center_m[1] * pxPerM;
+        const aPx = tc.contact_radius_m * pxPerM;
+        const cPx = tc.stick_radius_m * pxPerM;
+
+        ctx.save();
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = "#F7F8F8";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(cxPx, cyPx, aPx, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+        ctx.strokeStyle = "#5EBCB6";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(cxPx, cyPx, cPx, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Crosshair
+        ctx.strokeStyle = "#D8BA84";
+        ctx.beginPath();
+        ctx.moveTo(cxPx - 5, cyPx); ctx.lineTo(cxPx + 5, cyPx);
+        ctx.moveTo(cxPx, cyPx - 5); ctx.lineTo(cxPx, cyPx + 5);
+        ctx.stroke();
+        ctx.restore();
+
+        // Right-side optical colorbar & legend
+        const barX = ox + padSize + 24;
+        const barY = oy + 12;
+        const barW = 12;
+        const barH = padSize - 68;
+        for (let y = 0; y < barH; y++) {
+          ctx.fillStyle = heatColor(1 - y / Math.max(1, barH));
+          ctx.fillRect(barX, barY + y, barW, 1.5);
+        }
+        ctx.strokeStyle = "rgba(255,255,255,0.16)";
+        ctx.strokeRect(barX, barY, barW, barH);
+
+        ctx.fillStyle = "#B4B8C2";
+        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.fillText(`${(pMax / 1000).toFixed(1)} kPa`, barX + 18, barY + 9);
+        ctx.fillText(`${(pMax / 2000).toFixed(1)} kPa`, barX + 18, barY + barH / 2 + 4);
+        ctx.fillText("0.0 kPa", barX + 18, barY + barH);
+
+        const legY = barY + barH + 22;
+        ctx.fillStyle = "#F7F8F8";
+        ctx.fillText(`--- a=${(tc.contact_radius_m * 1000).toFixed(2)}mm`, barX - 2, legY);
+        ctx.fillStyle = "#5EBCB6";
+        ctx.fillText(`─── c=${(tc.stick_radius_m * 1000).toFixed(2)}mm`, barX - 2, legY + 16);
+        ctx.fillStyle = "#8A8F98";
+        ctx.fillText(`active: ${tc.active_taxels}/256`, barX - 2, legY + 32);
+      }
+
+      // 2. Draw Coulomb Friction Cone Polar Plot & 6-Axis Wrist Wrench Bars
+      function drawFrictionConeAndWrench(fr) {
+        const canvas = $("coneCanvas");
+        const { ctx, w, h } = setupHiDPI(canvas);
+        ctx.fillStyle = "#08090A";
+        ctx.fillRect(0, 0, w, h);
+
+        const tc = fr.tactile_contact;
+        const wb = fr.wrist_6axis_wrench;
+
+        const rOuter = Math.min(h * 0.37, w * 0.21);
+        const cx = rOuter + 30;
+        const cy = h * 0.52;
+
+        // Concentric cone boundaries: mu*Fn (1.0), incipient slip (0.72), 0.36
+        const rings = [
+          { r: rOuter, stroke: "rgba(216,186,132,0.72)", dash: [], label: "1.00 μFn" },
+          { r: rOuter * 0.72, stroke: "rgba(94,188,182,0.5)", dash: [4, 3], label: "0.72" },
+          { r: rOuter * 0.36, stroke: "rgba(255,255,255,0.12)", dash: [2, 3], label: "" },
+        ];
+        ctx.save();
+        for (const rg of rings) {
+          ctx.setLineDash(rg.dash);
+          ctx.strokeStyle = rg.stroke;
+          ctx.lineWidth = rg.r === rOuter ? 1.5 : 1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rg.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        // Cross axes
+        ctx.strokeStyle = "rgba(255,255,255,0.1)";
+        ctx.beginPath();
+        ctx.moveTo(cx - rOuter - 8, cy); ctx.lineTo(cx + rOuter + 8, cy);
+        ctx.moveTo(cx, cy - rOuter - 8); ctx.lineTo(cx, cy + rOuter + 8);
+        ctx.stroke();
+
+        // Tangential vector Ft
+        const limit = Math.max(tc.friction_coeff_mu * tc.normal_force_n, 1e-9);
+        const vx = (tc.tangential_force_n[0] / limit) * rOuter;
+        const vy = -(tc.tangential_force_n[1] / limit) * rOuter;
+        const vecColor = tc.slip_state === "macro_slip_limit" ? "#F87171" : tc.slip_state === "incipient_slip" ? "#EAB308" : "#5EBCB6";
+
+        ctx.strokeStyle = vecColor;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + vx, cy + vy);
+        ctx.stroke();
+
+        ctx.fillStyle = vecColor;
+        ctx.beginPath();
+        ctx.arc(cx + vx, cy + vy, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#8A8F98";
+        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.fillText("Ft_x", cx + rOuter - 12, cy - 5);
+        ctx.fillText("Ft_y", cx + 5, cy - rOuter - 4);
+        ctx.fillStyle = "#D8BA84";
+        ctx.fillText(`μFn=${limit.toFixed(2)}N`, cx - rOuter, h - 10);
+        ctx.restore();
+
+        // Right half: 6-axis Wrist Wrench horizontal bars
+        const bx = cx + rOuter + 36;
+        const bw = Math.max(90, w - bx - 18);
+        const items = [
+          { lbl: "Fx", val: wb.F_wrist_n[0], max: 14, unit: "N", color: "#5EBCB6" },
+          { lbl: "Fy", val: wb.F_wrist_n[1], max: 14, unit: "N", color: "#5EBCB6" },
+          { lbl: "Fz", val: wb.F_wrist_n[2], max: 14, unit: "N", color: "#5EBCB6" },
+          { lbl: "τx", val: wb.tau_wrist_nm[0], max: 1.8, unit: "N·m", color: "#D8BA84" },
+          { lbl: "τy", val: wb.tau_wrist_nm[1], max: 1.8, unit: "N·m", color: "#D8BA84" },
+          { lbl: "τz", val: wb.tau_wrist_nm[2], max: 1.8, unit: "N·m", color: "#D8BA84" },
+        ];
+
+        ctx.fillStyle = "#B4B8C2";
+        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.fillText("6-AXIS WRIST F/T BALANCE", bx, 24);
+
+        const startY = 42;
+        const stepY = 32;
+        for (let i = 0; i < items.length; i++) {
+          const it = items[i];
+          const y = startY + i * stepY;
+          ctx.fillStyle = "#8A8F98";
+          ctx.fillText(it.lbl, bx, y + 10);
+
+          const trackX = bx + 26;
+          const trackW = Math.max(50, bw - 96);
+          const midX = trackX + trackW / 2;
+          ctx.fillStyle = "#17181C";
+          ctx.fillRect(trackX, y + 2, trackW, 10);
+          ctx.fillStyle = "rgba(255,255,255,0.2)";
+          ctx.fillRect(midX, y + 1, 1, 12);
+
+          const frac = Math.max(-1, Math.min(1, it.val / it.max));
+          const barLen = frac * (trackW / 2);
+          ctx.fillStyle = it.color;
+          ctx.fillRect(barLen >= 0 ? midX : midX + barLen, y + 2, Math.abs(barLen), 10);
+
+          ctx.fillStyle = "#F7F8F8";
+          ctx.fillText(`${it.val >= 0 ? "+" : ""}${it.val.toFixed(2)}`, trackX + trackW + 6, y + 11);
+        }
+      }
+
+      // 3. Draw XPBD Soft-Body 3D Isometric Projection
+      function drawSoftBody(fr) {
+        const canvas = $("softBodyCanvas");
+        const { ctx, w, h } = setupHiDPI(canvas);
+        ctx.fillStyle = "#08090A";
+        ctx.fillRect(0, 0, w, h);
+
+        const sb = fr.xpbd_soft_body;
+        const nodes = sb.node_positions_m;
+        const pins = sb.target_pins;
+
+        // Compute dynamic centroid for clean framing
+        let cx = 0, cy = 0, cz = 0;
+        for (const p of nodes) { cx += p[0]; cy += p[1]; cz += p[2]; }
+        cx /= nodes.length; cy /= nodes.length; cz /= nodes.length;
+
+        const scale = sb.body_type === "cable" ? 2100 : 2500;
+        const yaw = 0.62;
+        const pitch = 0.42;
+
+        function project(pt) {
+          const x = pt[0] - cx;
+          const y = pt[1] - cy;
+          const z = pt[2] - cz;
+          const rx = x * Math.cos(yaw) - y * Math.sin(yaw);
+          const ry = x * Math.sin(yaw) + y * Math.cos(yaw);
+          const pz = z * Math.cos(pitch) - ry * Math.sin(pitch);
+          return [w * 0.5 + rx * scale, h * 0.55 - pz * scale];
+        }
+
+        // Subtle reference floor grid
+        ctx.strokeStyle = "rgba(255,255,255,0.05)";
+        ctx.lineWidth = 1;
+        for (let g = -3; g <= 3; g++) {
+          const a = project([cx + g * 0.02, cy - 0.06, cz - 0.025]);
+          const b = project([cx + g * 0.02, cy + 0.06, cz - 0.025]);
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+          const c = project([cx - 0.06, cy + g * 0.02, cz - 0.025]);
+          const d = project([cx + 0.06, cy + g * 0.02, cz - 0.025]);
+          ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.stroke();
+        }
+
+        // Draw edges color-coded by elastic strain |d - L0| / L0
+        for (const e of sb.edges) {
+          const p1 = project(nodes[e.i]);
+          const p2 = project(nodes[e.j]);
+          const d = vec3Norm(vec3Sub(nodes[e.i], nodes[e.j]));
+          const strainRatio = Math.min(1, Math.abs(d - e.rest_length_m) / (e.rest_length_m * 0.05));
+          ctx.strokeStyle = strainRatio > 0.35 ? "#D8BA84" : "#5EBCB6";
+          ctx.lineWidth = sb.body_type === "cable" ? 2.4 : 1.7;
+          ctx.beginPath();
+          ctx.moveTo(p1[0], p1[1]);
+          ctx.lineTo(p2[0], p2[1]);
+          ctx.stroke();
+        }
+
+        // Draw impedance target anchors
+        for (const pin of pins) {
+          const pt = project(pin.target_m);
+          const pn = project(nodes[pin.node]);
+          ctx.save();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = "rgba(216,186,132,0.55)";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(pn[0], pn[1]); ctx.lineTo(pt[0], pt[1]); ctx.stroke();
+          ctx.restore();
+
+          ctx.strokeStyle = "#D8BA84";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(pt[0], pt[1], 5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Draw nodes
+        for (let i = 0; i < nodes.length; i++) {
+          const p = project(nodes[i]);
+          const isPin = pins.some((pin) => pin.node === i);
+          ctx.fillStyle = isPin ? "#D8BA84" : "#F7F8F8";
+          ctx.beginPath();
+          ctx.arc(p[0], p[1], isPin ? 4.2 : 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = "#8A8F98";
+        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.fillText(`TOPOLOGY: ${sb.body_type.toUpperCase()} (${nodes.length} nodes / ${sb.edges.length} constraints)`, 12, 20);
+        ctx.fillStyle = "#D8BA84";
+        ctx.fillText("○ Impedance target pin", 12, h - 10);
+        ctx.fillStyle = "#5EBCB6";
+        ctx.fillText("─── XPBD constraint", 172, h - 10);
+      }
+
+      // 4. Draw Full-Trajectory Monotonic Energy Dissipation + Friction Utilization Curve
+      function drawEnergyCurve(frames, activeIdx) {
+        const canvas = $("energyCurveCanvas");
+        const { ctx, w, h } = setupHiDPI(canvas);
+        ctx.fillStyle = "#08090A";
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 52, padR = 46, padT = 28, padB = 30;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        const energies = frames.map((f) => f.xpbd_soft_body.total_mechanical_energy_j * 1000); // mJ
+        const strains = frames.map((f) => f.xpbd_soft_body.strain_energy_j * 1000); // mJ
+        const etas = frames.map((f) => f.tactile_contact.friction_utilization);
+
+        const eMin = Math.min(...energies) * 0.96;
+        const eMax = Math.max(...energies) * 1.02 + 1e-6;
+        const sMax = Math.max(...strains, 1e-6);
+
+        // Grid lines
+        ctx.strokeStyle = "rgba(255,255,255,0.06)";
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 4; i++) {
+          const y = padT + (plotH * i) / 4;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        }
+
+        const xOf = (i) => padL + (frames.length > 1 ? (i / (frames.length - 1)) * plotW : 0);
+        const yEnergy = (val) => padT + plotH * (1 - (val - eMin) / (eMax - eMin));
+        const yEta = (val) => padT + plotH * (1 - Math.max(0, Math.min(1, val)));
+
+        // Plot Eta curve (teal)
+        ctx.strokeStyle = "rgba(94,188,182,0.85)";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        for (let i = 0; i < frames.length; i++) {
+          const x = xOf(i), y = yEta(etas[i]);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Plot Total Mechanical Energy curve (champagne gold - strictly monotonic non-increasing)
+        ctx.strokeStyle = "#D8BA84";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let i = 0; i < frames.length; i++) {
+          const x = xOf(i), y = yEnergy(energies[i]);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Plot Strain Energy scaled area fill (subtle)
+        ctx.fillStyle = "rgba(216,186,132,0.10)";
+        ctx.beginPath();
+        ctx.moveTo(xOf(0), padT + plotH);
+        for (let i = 0; i < frames.length; i++) {
+          ctx.lineTo(xOf(i), padT + plotH * (1 - (strains[i] / sMax) * 0.45));
+        }
+        ctx.lineTo(xOf(frames.length - 1), padT + plotH);
+        ctx.closePath();
+        ctx.fill();
+
+        // Active cursor vertical guide line (kept cleanly separated from top legend)
+        const cx = xOf(activeIdx);
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = "rgba(247,248,248,0.65)";
+        ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, padT + plotH); ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = "#D8BA84";
+        ctx.beginPath(); ctx.arc(cx, yEnergy(energies[activeIdx]), 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#5EBCB6";
+        ctx.beginPath(); ctx.arc(cx, yEta(etas[activeIdx]), 3.8, 0, Math.PI * 2); ctx.fill();
+
+        // Axis labels
+        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.fillStyle = "#D8BA84";
+        ctx.fillText(`${eMax.toFixed(1)}mJ`, 4, padT + 6);
+        ctx.fillText(`${eMin.toFixed(1)}mJ`, 4, padT + plotH);
+        ctx.fillStyle = "#5EBCB6";
+        ctx.fillText("η=1.0", w - padR + 5, padT + 6);
+        ctx.fillText("η=0.0", w - padR + 5, padT + plotH);
+
+        // Top separated legend row (responsive, zero edge clipping at any width)
+        ctx.fillStyle = "#D8BA84";
+        ctx.fillText("─── E_total (mJ, dE/dt ≤ 0)", padL, 16);
+        ctx.fillStyle = "#5EBCB6";
+        ctx.fillText("─── η = ||Ft||/(μFn)", Math.max(padL + 178, w - padR - 142), 16);
+
+        ctx.fillStyle = "#8A8F98";
+        ctx.fillText("t=0.00s", padL, h - 9);
+        ctx.fillText(`t=${frames[frames.length - 1].timestamp_s.toFixed(2)}s`, w - padR - 46, h - 9);
+      }
+
+      function applyLanguage() {
+        const dict = I18N[state.lang];
+        document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (dict[k]) el.textContent = dict[k];
+        });
+        $("playPauseBtn").textContent = state.playing ? dict.pause : dict.play;
+        renderSceneList();
+        renderActiveFrame();
+      }
+
+      function renderSceneList() {
+        const ds = state.dataset;
+        if (!ds) return;
+        const dict = I18N[state.lang];
+        const list = $("sceneList");
+        list.innerHTML = "";
+
+        const filtered = ds.summaries.filter((s) => state.filter === "all" || s.body_type === state.filter);
+        $("sceneCountBadge").textContent = String(filtered.length);
+
+        for (const s of filtered) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "scene-item" + (s.scene_id === state.activeSceneId ? " active" : "");
+          const title = state.lang === "zh" ? s.title_zh : s.title_en;
+          const bodyLabel = dict[`body_${s.body_type}`] || s.body_type;
+          btn.innerHTML = `
+            <div class="scene-row-top">
+              <span class="scene-id mono">${s.scene_id}</span>
+              <span class="body-tag">${bodyLabel}</span>
+            </div>
+            <div class="scene-name">${title}</div>
+            <div class="scene-sub mono">
+              <span>μ=${s.mu.toFixed(2)}</span>
+              <span>p0=${s.peak_pressure_kpa.toFixed(1)} kPa</span>
+            </div>
+          `;
+          btn.addEventListener("click", () => {
+            state.activeSceneId = s.scene_id;
+            state.frameIdx = 0;
+            $("frameSlider").value = "0";
+            renderSceneList();
+            renderActiveFrame();
+          });
+          list.appendChild(btn);
+        }
+      }
+
+      function renderActiveFrame() {
+        const ds = state.dataset;
+        if (!ds || !state.activeSceneId) return;
+        const frames = ds.scenes[state.activeSceneId];
+        if (!frames || frames.length === 0) return;
+
+        const dict = I18N[state.lang];
+        const idx = Math.max(0, Math.min(frames.length - 1, state.frameIdx));
+        state.frameIdx = idx;
+        const fr = frames[idx];
+        const prevFr = idx > 0 ? frames[idx - 1] : null;
+        const tc = fr.tactile_contact;
+        const wb = fr.wrist_6axis_wrench;
+        const sb = fr.xpbd_soft_body;
+
+        $("frameSlider").max = String(frames.length - 1);
+        $("frameSlider").value = String(idx);
+
+        $("activeSceneId").textContent = fr.scene_id;
+        $("activeSceneTitle").textContent = state.lang === "zh" ? fr.scene_title_zh : fr.scene_title_en;
+        $("activeSceneBodyTag").textContent = dict[`body_${sb.body_type}`] || sb.body_type;
+        $("activeSceneMu").textContent = `μ=${tc.friction_coeff_mu.toFixed(2)} · ${fr.material}`;
+        $("activeVlaPrompt").textContent = `VLA Instruction: ${fr.vla_prompt}`;
+
+        $("timeReadout").textContent = `${fr.timestamp_s.toFixed(2)} s`;
+        $("frameReadout").textContent = `Frame ${idx + 1} / ${frames.length}`;
+        const slipLabel = tc.slip_state === "macro_slip_limit"
+          ? dict.slip_limit
+          : tc.slip_state === "incipient_slip"
+            ? dict.slip_incipient
+            : dict.slip_stick;
+        $("slipStateReadout").textContent = slipLabel;
+
+        // Telemetry metrics
+        $("mPeakP").textContent = `${(tc.peak_pressure_pa / 1000).toFixed(2)} kPa`;
+        $("mFn").textContent = `${tc.normal_force_n.toFixed(3)} N`;
+        $("mRadius").textContent = `${(tc.contact_radius_m * 1000).toFixed(2)} / ${(tc.stick_radius_m * 1000).toFixed(2)} mm`;
+
+        $("mEta").textContent = `${(tc.friction_utilization * 100).toFixed(1)}%`;
+        $("mFwrist").textContent = `${vec3Norm(wb.F_wrist_n).toFixed(3)} N`;
+        $("mTwrist").textContent = `${vec3Norm(wb.tau_wrist_nm).toFixed(4)} N·m`;
+
+        $("mStrain").textContent = `${(sb.strain_energy_j * 1000).toFixed(3)} mJ`;
+        $("mTotalE").textContent = `${(sb.total_mechanical_energy_j * 1000).toFixed(3)} mJ`;
+        $("mXpbdRes").textContent = `${sb.lagrange_residual_rms_m.toExponential(2)} m`;
+
+        $("mDiss").textContent = `${(sb.dissipated_energy_cumulative_j * 1000).toFixed(3)} mJ`;
+        $("mAper").textContent = `${(fr.proprioception.gripper_aperture_m * 1000).toFixed(2)} mm`;
+        $("mGain").textContent = `${fr.vla_action.anti_slip_gain.toFixed(2)}x`;
+
+        // Live independent audit
+        const audit = auditFrameClient(fr, prevFr);
+        $("chkHertzVal").textContent = audit.hertzErr.toExponential(2);
+        $("chkCoulombVal").textContent = `+${Math.max(0, audit.coulombMargin).toFixed(4)} N`;
+        $("chkForceVal").textContent = `${audit.forceRes.toExponential(2)} N`;
+        $("chkTorqueVal").textContent = `${audit.torqueRes.toExponential(2)} N·m`;
+        $("chkEnergyVal").textContent = `ΔE = ${audit.dE.toExponential(2)} J`;
+
+        const setChk = (id, ok) => {
+          const el = $(id);
+          el.textContent = ok ? "PASS" : "FAIL";
+          el.style.color = ok ? "var(--status-ok)" : "var(--status-danger)";
+        };
+        setChk("chkHertzStatus", audit.okHertz);
+        setChk("chkCoulombStatus", audit.okCoulomb);
+        setChk("chkForceStatus", audit.okForce);
+        setChk("chkTorqueStatus", audit.okTorque);
+        setChk("chkEnergyStatus", audit.okEnergy);
+
+        const badge = $("frameAuditBadge");
+        badge.innerHTML = `<span class="dot ${audit.ok ? "" : "danger"}"></span><span>${audit.ok ? "CONSERVED" : "VIOLATION"}</span>`;
+
+        // Render all 4 Canvases
+        drawTactileHeatmap(fr);
+        drawFrictionConeAndWrench(fr);
+        drawSoftBody(fr);
+        drawEnergyCurve(frames, idx);
+      }
+
+      function loadDatasetObject(ds) {
+        state.dataset = ds;
+        state.sceneIds = Object.keys(ds.scenes);
+        state.activeSceneId = state.sceneIds[0] || null;
+        state.frameIdx = 0;
+
+        const ga = auditWholeDataset(ds);
+        state.globalAudit = ga;
+
+        $("kpiScenes").textContent = `${ga.scenesVerified} / ${ga.scenesTotal}`;
+        $("kpiFrames").textContent = `${ga.totalFrames} frames @ 50 Hz`;
+        $("kpiHertz").textContent = ga.maxHertz.toExponential(2);
+        $("kpiCoulomb").textContent = `${ga.violations} / ${ga.totalFrames}`;
+        $("kpiWrist").textContent = `${ga.maxTorque.toExponential(2)} N·m`;
+        $("kpiXpbd").textContent = `${ga.maxXpbd.toExponential(2)} m`;
+        $("datasetShaShort").textContent = `SHA-256: ${(ds.dataset_sha256 || "LOCAL_NDJSON").slice(0, 16)}…`;
+
+        const dot = $("globalVerifyDot");
+        dot.className = ga.violations === 0 ? "dot" : "dot danger";
+        $("globalVerifyText").textContent = `${ga.scenesVerified}/${ga.scenesTotal} VERIFIED · ${ga.violations} VIOLATIONS`;
+
+        renderSceneList();
+        renderActiveFrame();
+      }
+
+      function parseNdjsonText(text) {
+        const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
+        const scenes = {};
+        const summaries = [];
+        for (const line of lines) {
+          const fr = JSON.parse(line);
+          if (!scenes[fr.scene_id]) scenes[fr.scene_id] = [];
+          scenes[fr.scene_id].push(fr);
+        }
+        for (const [sid, frames] of Object.entries(scenes)) {
+          frames.sort((a, b) => a.frame_idx - b.frame_idx);
+          const f0 = frames[0];
+          const maxP = Math.max(...frames.map((x) => x.tactile_contact.peak_pressure_pa));
+          summaries.push({
+            scene_id: sid,
+            slug: f0.scene_slug,
+            title_zh: f0.scene_title_zh,
+            title_en: f0.scene_title_en,
+            category: f0.category,
+            body_type: f0.xpbd_soft_body.body_type,
+            material: f0.material,
+            mu: f0.tactile_contact.friction_coeff_mu,
+            frames: frames.length,
+            peak_pressure_kpa: maxP / 1000,
+          });
+        }
+        return {
+          schema_version: "tactile_vla_physics_v1.0",
+          dataset_sha256: "LOCAL_UPLOADED_FILE",
+          scenes_count: Object.keys(scenes).length,
+          total_frames: lines.length,
+          summaries,
+          scenes,
+        };
+      }
+
+      function triggerDownload(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function bindEvents() {
+        $("langToggleBtn").addEventListener("click", () => {
+          state.lang = state.lang === "zh" ? "en" : "zh";
+          applyLanguage();
+        });
+
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            state.filter = btn.getAttribute("data-filter");
+            renderSceneList();
+          });
+        });
+
+        $("frameSlider").addEventListener("input", (e) => {
+          state.frameIdx = parseInt(e.target.value, 10) || 0;
+          renderActiveFrame();
+        });
+
+        $("prevFrameBtn").addEventListener("click", () => {
+          const frames = state.dataset?.scenes[state.activeSceneId] || [];
+          state.frameIdx = (state.frameIdx - 1 + frames.length) % Math.max(1, frames.length);
+          renderActiveFrame();
+        });
+
+        $("nextFrameBtn").addEventListener("click", () => {
+          const frames = state.dataset?.scenes[state.activeSceneId] || [];
+          state.frameIdx = (state.frameIdx + 1) % Math.max(1, frames.length);
+          renderActiveFrame();
+        });
+
+        $("playPauseBtn").addEventListener("click", () => {
+          state.playing = !state.playing;
+          $("playPauseBtn").textContent = state.playing ? I18N[state.lang].pause : I18N[state.lang].play;
+          if (state.playing) {
+            state.timer = setInterval(() => {
+              const frames = state.dataset?.scenes[state.activeSceneId] || [];
+              if (!frames.length) return;
+              state.frameIdx = (state.frameIdx + 1) % frames.length;
+              renderActiveFrame();
+            }, 140);
+          } else {
+            clearInterval(state.timer);
+            state.timer = null;
+          }
+        });
+
+        // Hover readout on 16x16 tactile pad
+        $("tactileCanvas").addEventListener("mousemove", (ev) => {
+          if (!tactileGeom || !state.dataset || !state.activeSceneId) return;
+          const rect = ev.currentTarget.getBoundingClientRect();
+          const x = ev.clientX - rect.left;
+          const y = ev.clientY - rect.top;
+          const c = Math.floor((x - tactileGeom.ox) / tactileGeom.cell);
+          const r = Math.floor((y - tactileGeom.oy) / tactileGeom.cell);
+          if (r >= 0 && r < 16 && c >= 0 && c < 16) {
+            const fr = state.dataset.scenes[state.activeSceneId][state.frameIdx];
+            const p = fr.tactile_contact.pressure_pa_16x16[r][c];
+            const qx = fr.tactile_contact.shear_x_pa_16x16[r][c];
+            const qy = fr.tactile_contact.shear_y_pa_16x16[r][c];
+            $("taxelHoverReadout").textContent =
+              `taxel(${r},${c}) p=${(p / 1000).toFixed(2)} kPa | q=(${(qx / 1000).toFixed(2)}, ${(qy / 1000).toFixed(2)}) kPa`;
+          }
+        });
+
+        // Scene JSON download
+        $("dlJsonBtn").addEventListener("click", () => {
+          if (!state.dataset || !state.activeSceneId) return;
+          const frames = state.dataset.scenes[state.activeSceneId];
+          triggerDownload(
+            `${state.activeSceneId}_${frames[0].scene_slug}.json`,
+            JSON.stringify({ scene_id: state.activeSceneId, frames }, null, 2),
+            "application/json"
+          );
+        });
+
+        // Scene CSV download
+        $("dlCsvBtn").addEventListener("click", () => {
+          if (!state.dataset || !state.activeSceneId) return;
+          const frames = state.dataset.scenes[state.activeSceneId];
+          const headers = [
+            "scene_id", "frame_idx", "timestamp_s", "slip_state", "mu", "eta",
+            "normal_force_n", "tangential_fx_n", "tangential_fy_n", "peak_pressure_pa",
+            "contact_radius_m", "stick_radius_m",
+            "wrist_fx_n", "wrist_fy_n", "wrist_fz_n", "wrist_tx_nm", "wrist_ty_nm", "wrist_tz_nm",
+            "force_res_n", "torque_res_nm", "xpbd_strain_j", "xpbd_total_j", "xpbd_rms_res_m"
+          ];
+          const rows = [headers.join(",")];
+          for (const fr of frames) {
+            const tc = fr.tactile_contact, wb = fr.wrist_6axis_wrench, sb = fr.xpbd_soft_body;
+            rows.push([
+              fr.scene_id, fr.frame_idx, fr.timestamp_s, tc.slip_state, tc.friction_coeff_mu, tc.friction_utilization,
+              tc.normal_force_n, tc.tangential_force_n[0], tc.tangential_force_n[1], tc.peak_pressure_pa,
+              tc.contact_radius_m, tc.stick_radius_m,
+              wb.F_wrist_n[0], wb.F_wrist_n[1], wb.F_wrist_n[2], wb.tau_wrist_nm[0], wb.tau_wrist_nm[1], wb.tau_wrist_nm[2],
+              wb.force_balance_residual_n, wb.torque_balance_residual_nm,
+              sb.strain_energy_j, sb.total_mechanical_energy_j, sb.lagrange_residual_rms_m
+            ].join(","));
+          }
+          triggerDownload(
+            `${state.activeSceneId}_${frames[0].scene_slug}.csv`,
+            rows.join("\n") + "\n",
+            "text/csv"
+          );
+        });
+
+        // Audit summary JSON export
+        $("dlAllSummaryBtn").addEventListener("click", () => {
+          if (!state.dataset) return;
+          triggerDownload(
+            "tactile_vla_24scenes_audit_summary.json",
+            JSON.stringify({
+              dataset_sha256: state.dataset.dataset_sha256,
+              client_audit: state.globalAudit,
+              summaries: state.dataset.summaries,
+            }, null, 2),
+            "application/json"
+          );
+        });
+
+        // Local .ndjson file picker & drag-and-drop
+        const handleFile = (file) => {
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = parseNdjsonText(String(reader.result || ""));
+              loadDatasetObject(parsed);
+            } catch (err) {
+              alert("Failed to parse NDJSON: " + err.message);
+            }
+          };
+          reader.readAsText(file);
+        };
+
+        $("ndjsonFileInput").addEventListener("change", (e) => handleFile(e.target.files?.[0]));
+
+        window.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          $("dropOverlay").classList.add("visible");
+        });
+        window.addEventListener("dragleave", (e) => {
+          if (e.target === $("dropOverlay")) $("dropOverlay").classList.remove("visible");
+        });
+        window.addEventListener("drop", (e) => {
+          e.preventDefault();
+          $("dropOverlay").classList.remove("visible");
+          handleFile(e.dataTransfer?.files?.[0]);
+        });
+
+        window.addEventListener("resize", () => renderActiveFrame());
+      }
+
+      bindEvents();
+      if (window.__TACTILE_VLA_DATASET__) {
+        loadDatasetObject(window.__TACTILE_VLA_DATASET__);
+      } else {
+        $("globalVerifyText").textContent = "DROP .NDJSON TO INSPECT";
+      }
+      applyLanguage();
+    })();
+  </script>
+</body>
+</html>

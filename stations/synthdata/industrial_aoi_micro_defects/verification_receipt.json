@@ -1,0 +1,541 @@
+{
+  "verifier_version": "physdata-aoi-verifier.v1",
+  "verified_at_utc": "2027-01-01T13:12:46.652Z",
+  "dataset_file": "dataset/scenes.ndjson",
+  "dataset_sha256": "4851c5f7449ef47ecc4e8f767337e60528f80d0c7c1e1cea1351cea9c2416a2c",
+  "total_scenes": 24,
+  "passed_scenes": 24,
+  "status": "PASS",
+  "violations": 0,
+  "balance_violations": [],
+  "category_counts": {
+    "pcb_smt": 6,
+    "semiconductor_wafer": 6,
+    "lithium_battery": 6,
+    "precision_weld": 6
+  },
+  "tolerances": {
+    "metrology_rel_err_max": 1e-7,
+    "snr_residual_db_max": 0.001,
+    "snr_physical_range_db": [
+      6,
+      48
+    ]
+  },
+  "global_metrics": {
+    "nan_count": 0,
+    "empty_masks": 0,
+    "oob_errors": 0,
+    "max_area_rel_err": 1.892e-16,
+    "max_equiv_diameter_rel_err": 2.248e-12,
+    "max_snr_residual_db": 4.72e-7,
+    "measured_snr_db_min": 13.964,
+    "measured_snr_db_max": 36.38
+  },
+  "scenes": [
+    {
+      "scene_id": "AOI-01",
+      "category": "pcb_smt",
+      "defect_class": "cold_solder_joint",
+      "illumination_mode": "dome_diffuse",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 2379,
+        "area_um2": 14868.75,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 1.673e-13,
+        "polygon_vertices": 98,
+        "snr_db_measured": 31.3044,
+        "snr_residual_db": 8.165e-8
+      }
+    },
+    {
+      "scene_id": "AOI-02",
+      "category": "pcb_smt",
+      "defect_class": "micro_solder_ball",
+      "illumination_mode": "high_angle_ring",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 577,
+        "area_um2": 2308,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 8.387e-13,
+        "polygon_vertices": 76,
+        "snr_db_measured": 29.6163,
+        "snr_residual_db": 3.683e-7
+      }
+    },
+    {
+      "scene_id": "AOI-03",
+      "category": "pcb_smt",
+      "defect_class": "bga_micro_crack",
+      "illumination_mode": "high_angle_ring",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 532,
+        "area_um2": 1723.68,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 3.12e-13,
+        "polygon_vertices": 119,
+        "snr_db_measured": 30.6965,
+        "snr_residual_db": 3.309e-7
+      }
+    },
+    {
+      "scene_id": "AOI-04",
+      "category": "pcb_smt",
+      "defect_class": "enig_black_pad_pit",
+      "illumination_mode": "coaxial_brightfield",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 674,
+        "area_um2": 1516.5,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 7.978e-13,
+        "polygon_vertices": 85,
+        "snr_db_measured": 22.8429,
+        "snr_residual_db": 1.185e-7
+      }
+    },
+    {
+      "scene_id": "AOI-05",
+      "category": "pcb_smt",
+      "defect_class": "tin_whisker_bridge",
+      "illumination_mode": "low_angle_ring_darkfield",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 464,
+        "area_um2": 668.16,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 5.763e-13,
+        "polygon_vertices": 103,
+        "snr_db_measured": 32.8883,
+        "snr_residual_db": 7.268e-8
+      }
+    },
+    {
+      "scene_id": "AOI-06",
+      "category": "pcb_smt",
+      "defect_class": "solder_mask_pinhole",
+      "illumination_mode": "high_angle_ring",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 381,
+        "area_um2": 1844.04,
+        "area_rel_err": 1.233e-16,
+        "equiv_diameter_rel_err": 1.553e-13,
+        "polygon_vertices": 62,
+        "snr_db_measured": 33.5268,
+        "snr_residual_db": 5.162e-8
+      }
+    },
+    {
+      "scene_id": "AOI-07",
+      "category": "semiconductor_wafer",
+      "defect_class": "cmp_micro_scratch",
+      "illumination_mode": "low_angle_ring_darkfield",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 742,
+        "area_um2": 185.5,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 1.879e-12,
+        "polygon_vertices": 106,
+        "snr_db_measured": 35.4824,
+        "snr_residual_db": 4.014e-7
+      }
+    },
+    {
+      "scene_id": "AOI-08",
+      "category": "semiconductor_wafer",
+      "defect_class": "photoresist_particle",
+      "illumination_mode": "low_angle_ring_darkfield",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 349,
+        "area_um2": 55.84,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 1.568e-12,
+        "polygon_vertices": 56,
+        "snr_db_measured": 36.3802,
+        "snr_residual_db": 3.054e-7
+      }
+    },
+    {
+      "scene_id": "AOI-09",
+      "category": "semiconductor_wafer",
+      "defect_class": "wafer_edge_chipping",
+      "illumination_mode": "coaxial_brightfield",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 740,
+        "area_um2": 473.6,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 1.07e-12,
+        "polygon_vertices": 120,
+        "snr_db_measured": 13.9636,
+        "snr_residual_db": 4.72e-7
+      }
+    },
+    {
+      "scene_id": "AOI-10",
+      "category": "semiconductor_wafer",
+      "defect_class": "cu_damascene_void",
+      "illumination_mode": "coaxial_brightfield",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 370,
+        "area_um2": 74.925,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 2.248e-12,
+        "polygon_vertices": 62,
+        "snr_db_measured": 20.5096,
+        "snr_residual_db": 4.204e-7
+      }
+    },
+    {
+      "scene_id": "AOI-11",
+      "category": "semiconductor_wafer",
+      "defect_class": "epi_stacking_fault",
+      "illumination_mode": "low_angle_ring_darkfield",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 1009,
+        "area_um2": 363.24,
+        "area_rel_err": 1.565e-16,
+        "equiv_diameter_rel_err": 1.979e-12,
+        "polygon_vertices": 129,
+        "snr_db_measured": 34.2622,
+        "snr_residual_db": 9.556e-8
+      }
+    },
+    {
+      "scene_id": "AOI-12",
+      "category": "semiconductor_wafer",
+      "defect_class": "wirebond_heel_crack",
+      "illumination_mode": "high_angle_ring",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 378,
+        "area_um2": 212.625,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 1.262e-12,
+        "polygon_vertices": 83,
+        "snr_db_measured": 31.0454,
+        "snr_residual_db": 1.481e-7
+      }
+    },
+    {
+      "scene_id": "AOI-13",
+      "category": "lithium_battery",
+      "defect_class": "cathode_slitting_burr",
+      "illumination_mode": "low_angle_ring_darkfield",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 538,
+        "area_um2": 2152,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 4.291e-13,
+        "polygon_vertices": 116,
+        "snr_db_measured": 32.3739,
+        "snr_residual_db": 2.651e-7
+      }
+    },
+    {
+      "scene_id": "AOI-14",
+      "category": "lithium_battery",
+      "defect_class": "anode_coating_pinhole",
+      "illumination_mode": "coaxial_brightfield",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 602,
+        "area_um2": 5418,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 4.19e-13,
+        "polygon_vertices": 80,
+        "snr_db_measured": 22.5052,
+        "snr_residual_db": 2.515e-7
+      }
+    },
+    {
+      "scene_id": "AOI-15",
+      "category": "lithium_battery",
+      "defect_class": "die_slot_coating_streak",
+      "illumination_mode": "high_angle_ring",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 1116,
+        "area_um2": 13671,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 1.099e-14,
+        "polygon_vertices": 195,
+        "snr_db_measured": 24.7348,
+        "snr_residual_db": 3.039e-10
+      }
+    },
+    {
+      "scene_id": "AOI-16",
+      "category": "lithium_battery",
+      "defect_class": "separator_micro_puncture",
+      "illumination_mode": "dome_diffuse",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 343,
+        "area_um2": 878.08,
+        "area_rel_err": 1.295e-16,
+        "equiv_diameter_rel_err": 7.674e-13,
+        "polygon_vertices": 58,
+        "snr_db_measured": 30.1722,
+        "snr_residual_db": 1.427e-7
+      }
+    },
+    {
+      "scene_id": "AOI-17",
+      "category": "lithium_battery",
+      "defect_class": "tab_weld_spatter",
+      "illumination_mode": "coaxial_brightfield",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 613,
+        "area_um2": 4805.92,
+        "area_rel_err": 1.892e-16,
+        "equiv_diameter_rel_err": 3.414e-13,
+        "polygon_vertices": 76,
+        "snr_db_measured": 20.9928,
+        "snr_residual_db": 4.259e-7
+      }
+    },
+    {
+      "scene_id": "AOI-18",
+      "category": "lithium_battery",
+      "defect_class": "foil_micro_crease",
+      "illumination_mode": "low_angle_ring_darkfield",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 780,
+        "area_um2": 4492.8,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 9.319e-14,
+        "polygon_vertices": 102,
+        "snr_db_measured": 35.6974,
+        "snr_residual_db": 3.521e-7
+      }
+    },
+    {
+      "scene_id": "AOI-19",
+      "category": "precision_weld",
+      "defect_class": "laser_weld_porosity",
+      "illumination_mode": "high_angle_ring",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 682,
+        "area_um2": 10912,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 7.764e-14,
+        "polygon_vertices": 82,
+        "snr_db_measured": 19.7507,
+        "snr_residual_db": 4.386e-8
+      }
+    },
+    {
+      "scene_id": "AOI-20",
+      "category": "precision_weld",
+      "defect_class": "haz_solidification_crack",
+      "illumination_mode": "low_angle_ring_darkfield",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 698,
+        "area_um2": 7147.52,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 4.557e-13,
+        "polygon_vertices": 111,
+        "snr_db_measured": 30.7743,
+        "snr_residual_db": 1.435e-7
+      }
+    },
+    {
+      "scene_id": "AOI-21",
+      "category": "precision_weld",
+      "defect_class": "lack_of_fusion_slit",
+      "illumination_mode": "coaxial_brightfield",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 809,
+        "area_um2": 10484.64,
+        "area_rel_err": 1.735e-16,
+        "equiv_diameter_rel_err": 1.98e-13,
+        "polygon_vertices": 88,
+        "snr_db_measured": 20.7391,
+        "snr_residual_db": 1.603e-7
+      }
+    },
+    {
+      "scene_id": "AOI-22",
+      "category": "precision_weld",
+      "defect_class": "hermetic_seal_pinhole",
+      "illumination_mode": "coaxial_brightfield",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 356,
+        "area_um2": 1424,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 9.216e-13,
+        "polygon_vertices": 60,
+        "snr_db_measured": 21.6317,
+        "snr_residual_db": 4.085e-7
+      }
+    },
+    {
+      "scene_id": "AOI-23",
+      "category": "precision_weld",
+      "defect_class": "tbc_spallation_pit",
+      "illumination_mode": "dome_diffuse",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 1869,
+        "area_um2": 46725,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 7.691e-15,
+        "polygon_vertices": 149,
+        "snr_db_measured": 30.7003,
+        "snr_residual_db": 4.002e-7
+      }
+    },
+    {
+      "scene_id": "AOI-24",
+      "category": "precision_weld",
+      "defect_class": "bearing_raceway_spalling",
+      "illumination_mode": "low_angle_ring_darkfield",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "empty_mask": false,
+        "oob_errors": 0,
+        "area_px": 567,
+        "area_um2": 3543.75,
+        "area_rel_err": 0,
+        "equiv_diameter_rel_err": 3.093e-13,
+        "polygon_vertices": 102,
+        "snr_db_measured": 26.0996,
+        "snr_residual_db": 3.475e-7
+      }
+    }
+  ]
+}

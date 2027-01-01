@@ -1,0 +1,48 @@
+{
+  "schema": "KOVA_BRANDED_HOUSE_PRICING_SSOT_V1",
+  "master_brand": "Kova",
+  "product": "Kova CAN",
+  "product_slug": "kova_can",
+  "category_id": "automotive_can_dbc_audit",
+  "archetype": "cleanroom_compliance",
+  "sibling_suite": [
+    "Kova PDF",
+    "Kova Cut",
+    "Kova Paper",
+    "Kova CAN"
+  ],
+  "tool_count": 4,
+  "industrial_engines": [
+    "KovaCanEngine (Vector DBC Intel/Motorola Bit Extractor + Spreadsheet DFS DAG Auditor)"
+  ],
+  "currency": "USD",
+  "business_model": "freemium_saas_subscription_with_signed_license_entitlement",
+  "checkout_channels": {
+    "pro_creem": "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
+    "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    "cn_afdian": "https://ifdian.net/item/805c44e404f211f29733525400c8052f"
+  },
+  "tiers": [
+    {
+      "id": "starter_free",
+      "name": "Starter Diagnostics",
+      "price_usd": 0,
+      "billing": "forever",
+      "upload_bytes": 0
+    },
+    {
+      "id": "pro_annual",
+      "name": "Kova CAN Pro",
+      "price_usd": 49,
+      "billing": "annual",
+      "upload_bytes": 0
+    },
+    {
+      "id": "team_annual",
+      "name": "Powertrain Team & Kova Pass",
+      "price_usd": 99,
+      "billing": "annual_per_seat",
+      "upload_bytes": 0
+    }
+  ]
+}

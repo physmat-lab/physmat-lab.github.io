@@ -1,0 +1,12 @@
+# Kova Vector (Kova Branded House)
+
+Archetype: swiss_atelier
+Category: cnc_vector_contour_heal
+Local Tools (4, 0 bytes uploaded):
+- Open Contour Healer (/open-contour-heal/): Cluster nearby endpoints by tolerance and bridge micro-gaps so CAM/laser toolpaths close cleanly.
+- Duplicate Line Dedup (/duplicate-line-dedup/): Merge exact, reversed, and partially overlapping collinear segments to prevent laser double-burns.
+- Cut Length & Time Meter (/cut-length-meter/): Compute exact mm bounding box, deduplicated cut perimeter, rapid jump travel, pierces, and machine time.
+- DXF ↔ SVG Clean Converter (/dxf-svg-convert/): Parse ASCII DXF LINE/LWPOLYLINE or SVG paths, heal & deduplicate geometry, and export clean DXF & SVG.
+
+Engines: KovaVectorEngine (SVG/ASCII DXF Parser, Contour Snap Healer & Collinear Interval Deduplicator)
+Pricing: $0 Starter Local | $39 Kova Vector Pro | $79 Fab Shop Team & Kova Pass

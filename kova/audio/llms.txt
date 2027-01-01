@@ -1,0 +1,12 @@
+# Kova Audio (Kova Branded House)
+
+Archetype: industrial_darkroom
+Category: broadcast_lufs_meter
+Local Tools (4, 0 bytes uploaded):
+- EBU R128 LUFS Meter (/lufs-loudness-meter/): Measure Integrated LUFS, Short-Term Max, Momentary Max, LRA, and RMS via exact BS.1770-4 K-weighting.
+- True Peak dBTP Check (/true-peak-check/): Run 4x polyphase Sinc oversampling to expose hidden inter-sample clipping above -1.0 dBTP.
+- WAV LUFS Normalizer (/wav-normalizer/): Normalize local 48kHz audio to -14, -16, or -23 LUFS with true-peak guard and download a real PCM 16-bit .wav.
+- Broadcast & Podcast Audit (/podcast-spec-audit/): Grade loudness and True Peak against Spotify, Apple Podcasts, YouTube, EBU R128, and ATSC A/85 targets.
+
+Engines: KovaAudioEngine (ITU-R BS.1770-4 K-Weighting, 4x Sinc True Peak & RIFF PCM16 WAV Encoder)
+Pricing: $0 Starter Local | $29 Kova Audio Pro | $69 Audio Team & Kova Pass

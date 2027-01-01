@@ -1,0 +1,12 @@
+# Kova Optics (Kova Branded House)
+
+Archetype: industrial_darkroom
+Category: analytic_sss_pbr_optics
+Local Tools (4, 0 bytes uploaded):
+- 4D Analytic SSS Preview (/sss-4d-preview/): Compute Christensen-Burley normalized diffusion profiles with live Canvas sphere rendering for jade, skin, beeswax, and marble.
+- PBR Energy Conservation Audit (/pbr-energy-check/): Verify albedo + F0 <= 1.0 per channel, detect overbright non-physical materials, and compute Turquin multi-scattering gain.
+- Zero-LUT HLSL & OSL Exporter (/hlsl-osl-export/): Emit drop-in Unreal Engine 5 Custom HLSL, Unity URP/HDRP include, and Blender Cycles OSL analytic SSS code with 0 KB LUTs.
+- Complex IOR & Fresnel Lab (/ior-fresnel-lab/): Solve exact complex Fresnel Rs/Rp reflectance curves (0-90 deg), Brewster angle, critical TIR angle, and Schlick error.
+
+Engines: KovaOpticsEngine (Christensen-Burley 0 KB SSS + PBR Energy + Complex Fresnel Core)
+Pricing: $0 Starter LookDev | $49 Kova Optics Pro | $129 Studio LookDev & Kova Pass

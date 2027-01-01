@@ -1,0 +1,65 @@
+{
+  "sku_id": "kova-aniso-0kb",
+  "product_name": "Kova Aniso — 0 KB Anisotropic Brushed Metal & Charlie Velvet Sheen",
+  "version": "1.0.0",
+  "category": "Realtime PBR Shaders / Industrial Metals & Couture Fabrics",
+  "lut_bytes": 0,
+  "physical_model": "Burley (2012) Anisotropic GGX + Heitz (2014) Smith-Joint Height-Correlated Visibility + Estevez & Kulla (SIGGRAPH 2017) Charlie Microfiber Sheen",
+  "key_selling_points": [
+    "Dual-domain 0 KB analytic kernel: handles CNC-brushed steel/titanium AND couture velvet/silk satin in one unified BRDF.",
+    "True height-correlated anisotropic Smith-Joint masking-shadowing eliminates white-furnace brightening on steep brushed highlights.",
+    "Exact Estevez-Kulla Charlie inverted-sine fiber distribution with analytic 5-parameter Lambda shadowing and grazing terminator softening.",
+    "Zero LUT textures: uses an analytic directional albedo coupling envelope guaranteeing hemispherical reflectance <= 1.0 and Helmholtz reciprocity < 1e-5.",
+    "Ships production source for UE5 (HLSL Custom Node), Unity URP (ShaderLab), Blender Cycles (OSL), Vulkan (GLSL 450), and offline WebGL2 preview."
+  ],
+  "competitor_benchmarks": [
+    {
+      "segment": "Fabric & Velvet Shader Packs (Fab / Unity Asset Store)",
+      "typical_price_usd": 25,
+      "weakness": "Rely on Kulla-Conty 64x64/256x256 Sheen LUT textures or fake Fresnel rim multipliers that violate energy conservation and wash out dark fabrics.",
+      "kova_advantage": "0 KB pure analytic Charlie + energy-coupled base attenuation, physically dark core with authentic micro-fiber grazing sheen."
+    },
+    {
+      "segment": "Anisotropic Metal Shaders (Superhive / Gumroad)",
+      "typical_price_usd": 29,
+      "weakness": "Use separable Ward/Kajiya-Kay hacks that fail white-furnace energy conservation at high anisotropy ratios.",
+      "kova_advantage": "Heitz 2014 Smith-Joint height-correlated anisotropic GGX verified across 1,280+ angles and extreme ax/ay ratios."
+    }
+  ],
+  "platforms": {
+    "epic_fab": {
+      "personal_usd": 19,
+      "professional_usd": 59,
+      "tags": ["Shader", "Anisotropic", "Brushed Metal", "Velvet", "Charlie Sheen", "PBR", "0KB"]
+    },
+    "superhive": {
+      "personal_usd": 18,
+      "studio_usd": 49,
+      "tags": ["Blender", "Cycles", "OSL", "Anisotropic", "Velvet", "Fabric", "Metal"]
+    },
+    "booth": {
+      "personal_jpy": 1800,
+      "commercial_jpy": 4800,
+      "tags": ["Shader", "URP", "Unity", "Velvet", "Cloth", "Anisotropic", "Avatar"]
+    },
+    "gumroad": {
+      "indie_usd": 19,
+      "studio_usd": 49,
+      "checkout_creem_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+    },
+    "afdian": {
+      "indie_cny": 68,
+      "studio_cny": 198,
+      "store_url": "https://afdian.com/a/kova"
+    }
+  },
+  "package_manifest": [
+    "ue5/Kova_Aniso.hlsl",
+    "unity/Kova_Aniso.shader",
+    "blender/Kova_Aniso.osl",
+    "vulkan/Kova_Aniso.frag",
+    "index.html",
+    "verify.mjs",
+    "storefront_manifest.json"
+  ]
+}

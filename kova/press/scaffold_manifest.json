@@ -1,0 +1,20 @@
+{
+  "schema": "KOVA_FLAGSHIP_SCAFFOLD_MANIFEST_V1",
+  "product_slug": "kova_press",
+  "product_name": "Kova Press",
+  "category_id": "pdf_prepress_suite",
+  "archetype": "swiss_atelier",
+  "svg_primitives": 8,
+  "routes_count": 7,
+  "tools_count": 4,
+  "hashes": {
+    "styles_css": "893ecce4",
+    "runtime_core_js": "36b9e6d1",
+    "app_js": "9f7cd9a6",
+    "favicon_svg": "26dfd6a0",
+    "assets/hero.jpg": "83e5fab0",
+    "engines": {
+      "kova_press_engine.js": "1f9bb017"
+    }
+  }
+}

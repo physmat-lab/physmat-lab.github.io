@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090A" />
+  <title>Kova Therm — 离线电子散热与微通道液冷仿真求解器</title>
+  <style>
+    :root {
+      --bg-0: #08090A;
+      --bg-1: #0C0D10;
+      --bg-2: #111215;
+      --bg-3: #17181C;
+      --bg-4: #1D1F24;
+      --text-primary: #F7F8F8;
+      --text-secondary: #8A8F98;
+      --text-muted: #626770;
+      --border-hair: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.13);
+      --accent: #D8BA84;
+      --accent-soft: rgba(216, 186, 132, 0.14);
+      --cta-bg: linear-gradient(180deg, #F0F1F3 0%, #DCDDE0 100%);
+      --cta-text: #0C0D10;
+      --status-ok: #4CC38A;
+      --status-warn: #E5A93C;
+      --status-danger: #E5534B;
+      --font-sans: "Inter", "SF Pro Display", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(900px 420px at 50% -120px, rgba(216, 186, 132, 0.06), transparent 70%),
+        var(--bg-0);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 24px;
+      background: rgba(8, 9, 10, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hair);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title h1 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--bg-2);
+      border: 1px solid var(--border-hair);
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--status-ok);
+      flex-shrink: 0;
+    }
+
+    .dot.warn { background: var(--status-warn); }
+    .dot.danger { background: var(--status-danger); }
+
+    .btn-ghost {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-2);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-3);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: filter 0.15s ease;
+    }
+
+    .btn-cta:hover { filter: brightness(1.05); }
+
+    /* Safety Alert Strip */
+    .alert-bar {
+      margin: 14px 24px 0;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+      border: 1px solid var(--border-hair);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .alert-bar.state-ok { border-left: 3px solid var(--status-ok); }
+    .alert-bar.state-warn { border-left: 3px solid var(--status-warn); }
+    .alert-bar.state-danger { border-left: 3px solid var(--status-danger); }
+
+    .alert-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .alert-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    /* Main Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 16px;
+      padding: 14px 24px 28px;
+      max-width: 1640px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1120px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.038), rgba(255, 255, 255, 0.01)), var(--bg-2);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-lg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+      padding: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Controls Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      background: var(--bg-1);
+      border: 1px solid var(--border-hair);
+    }
+
+    .seg-btn {
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-4);
+      color: var(--text-primary);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .preset-btn {
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hair);
+      background: var(--bg-1);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .preset-btn:hover {
+      background: var(--bg-3);
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field.full { grid-column: span 2; }
+
+    .field label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hair);
+      background: var(--bg-1);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field select { font-family: var(--font-sans); }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--accent);
+    }
+
+    .section-divider {
+      height: 1px;
+      background: var(--border-hair);
+      margin: 12px 0;
+    }
+
+    /* Heat source rows */
+    .source-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .source-item {
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-1);
+      border: 1px solid var(--border-hair);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .source-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .source-name-in {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 12px;
+      width: 150px;
+      outline: none;
+    }
+
+    .source-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .source-mini-grid label {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .source-mini-grid input {
+      width: 100%;
+      padding: 4px 5px;
+      border-radius: 5px;
+      border: 1px solid var(--border-hair);
+      background: var(--bg-2);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .btn-del {
+      background: transparent;
+      border: 1px solid var(--border-hair);
+      color: var(--text-secondary);
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-del:hover { color: var(--status-danger); border-color: var(--status-danger); }
+
+    /* Right Visualization Pane */
+    .main-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)), var(--bg-2);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-md);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+      padding: 13px 14px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .kpi-val.accent { color: var(--accent); }
+    .kpi-val.danger { color: var(--status-danger); }
+    .kpi-val.ok { color: var(--status-ok); }
+
+    .kpi-sub {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Heatmap Stage */
+    .heatmap-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 74px;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .canvas-box {
+      position: relative;
+      background: var(--bg-1);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    #thermalCanvas {
+      width: 100%;
+      height: 340px;
+      display: block;
+      cursor: crosshair;
+      border-radius: 6px;
+    }
+
+    .probe-badge {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(8, 9, 10, 0.86);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      color: var(--text-primary);
+      pointer-events: none;
+    }
+
+    .colorbar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      padding: 12px 0;
+    }
+
+    .colorbar-grad {
+      flex: 1;
+      width: 18px;
+      margin: 8px auto;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(180deg, #FBF2D5 0%, #E8964A 28%, #B73752 58%, #4C2368 82%, #13162A 100%);
+    }
+
+    .cb-tick {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* Bottom Two Columns */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Resistance Breakdown */
+    .r-stack {
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg-1);
+      border: 1px solid var(--border-hair);
+      margin: 8px 0 12px;
+    }
+
+    .r-legend {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .r-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: var(--bg-1);
+      border: 1px solid var(--border-hair);
+      font-size: 12px;
+    }
+
+    .r-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 7px;
+      display: inline-block;
+    }
+
+    .sweep-box {
+      background: var(--bg-1);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+
+    #sweepSvg {
+      width: 100%;
+      height: 185px;
+      display: block;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    table.data-table th, table.data-table td {
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--border-hair);
+      text-align: left;
+    }
+
+    table.data-table th {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    table.data-table td.num, table.data-table th.num {
+      text-align: right;
+    }
+
+    .audit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .audit-cell {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-1);
+      border: 1px solid var(--border-hair);
+    }
+
+    .audit-cell .k { font-size: 12px; color: var(--text-secondary); }
+    .audit-cell .v { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-top: 2px; }
+
+    .error-banner {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(229, 83, 75, 0.12);
+      border: 1px solid rgba(229, 83, 75, 0.45);
+      color: #FFD2CF;
+      font-size: 12px;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3L21 19H3L12 3Z" stroke="#D8BA84" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M8.5 14.5H15.5" stroke="#F7F8F8" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-title">
+        <h1>Kova Therm</h1>
+        <span class="brand-sub" data-i18n="subtitle">离线电子散热器与微通道液冷冷板热仿真求解器 · 平替 FloTHERM / Icepak</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill"><span class="dot"></span><span data-i18n="offlineBadge">100% 本地离线 · 零数据上传</span></span>
+      <button class="btn-ghost" id="btnExport" data-i18n="exportJson">导出计算单</button>
+      <button class="btn-ghost" id="btnLang">EN / 中文</button>
+      <a class="btn-cta" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener noreferrer" data-i18n="buyLicense">获取永久离线版 $49</a>
+    </div>
+  </header>
+
+  <section class="alert-bar state-ok" id="alertBar">
+    <div class="alert-left">
+      <span class="dot" id="alertDot"></span>
+      <strong id="alertTitle">热安全与压降均在红线内</strong>
+      <span id="alertDetail" style="color:var(--text-secondary)"></span>
+    </div>
+    <div class="alert-meta mono" id="alertMeta">Tj Limit: 95.0 °C | ΔP Limit: 35.0 kPa</div>
+  </section>
+
+  <main class="workspace">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title" data-i18n="modeTitle">散热架构与工程预设</div>
+        </div>
+        <div class="segmented" role="tablist">
+          <button class="seg-btn active" id="tabAir" data-mode="air" data-i18n="modeAir">强迫风冷翅片</button>
+          <button class="seg-btn" id="tabLiquid" data-mode="liquid" data-i18n="modeLiquid">微通道液冷冷板</button>
+        </div>
+        <div class="preset-row">
+          <button class="preset-btn" data-preset="serverAir" data-i18n="presetAir">服务器风冷</button>
+          <button class="preset-btn" data-preset="gpuLiquid" data-i18n="presetGpu">GPU 水冷板</button>
+          <button class="preset-btn" data-preset="evGlycol" data-i18n="presetEv">车载乙二醇</button>
+        </div>
+        <div class="error-banner" id="errorBanner"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title" data-i18n="geomTitle">材料、几何与流体工况</div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label data-i18n="lblMaterial">基板/翅片材料</label>
+            <select id="inMaterial">
+              <option value="Al-6063-T5">Al-6063-T5 (200 W/mK)</option>
+              <option value="Al-6061-T6">Al-6061-T6 (167 W/mK)</option>
+              <option value="Cu-C11000">Cu-C11000 (398 W/mK)</option>
+              <option value="AlSiC-9">AlSiC-9 (180 W/mK)</option>
+            </select>
+          </div>
+          <div class="field" id="wrapFluid" style="display:none">
+            <label data-i18n="lblFluid">冷却工质</label>
+            <select id="inFluid">
+              <option value="water">DI Water (去离子水)</option>
+              <option value="egw50">50% Water / Glycol (乙二醇)</option>
+            </select>
+          </div>
+          <div class="field" id="wrapAirVel">
+            <label><span data-i18n="lblAirVel">通道风速</span><span class="mono">m/s</span></label>
+            <input type="number" id="inAirVel" value="4.2" step="0.2" min="0.2" max="30" />
+          </div>
+          <div class="field" id="wrapFlowLpm" style="display:none">
+            <label><span data-i18n="lblFlow">冷却液流量</span><span class="mono">L/min</span></label>
+            <input type="number" id="inFlowLpm" value="3.5" step="0.2" min="0.1" max="30" />
+          </div>
+          <div class="field">
+            <label><span data-i18n="lblLen">流向长度 L</span><span class="mono">mm</span></label>
+            <input type="number" id="inLen" value="120" step="5" min="20" max="400" />
+          </div>
+          <div class="field">
+            <label><span data-i18n="lblWid">基板宽度 W</span><span class="mono">mm</span></label>
+            <input type="number" id="inWid" value="100" step="5" min="20" max="400" />
+          </div>
+          <div class="field">
+            <label><span data-i18n="lblTb">基板厚度 tb</span><span class="mono">mm</span></label>
+            <input type="number" id="inTb" value="6.0" step="0.5" min="1" max="30" />
+          </div>
+          <div class="field">
+            <label><span data-i18n="lblTint">入口/环境温度</span><span class="mono">°C</span></label>
+            <input type="number" id="inTemp" value="25.0" step="1" min="-10" max="75" />
+          </div>
+
+          <!-- Air-specific -->
+          <div class="field air-only">
+            <label><span data-i18n="lblFinCount">翅片数量 N</span><span class="mono">pcs</span></label>
+            <input type="number" id="inFinN" value="20" step="1" min="4" max="120" />
+          </div>
+          <div class="field air-only">
+            <label><span data-i18n="lblFinH">翅片高度 H</span><span class="mono">mm</span></label>
+            <input type="number" id="inFinH" value="38" step="1" min="5" max="120" />
+          </div>
+          <div class="field air-only">
+            <label><span data-i18n="lblFinT">翅片厚度 tf</span><span class="mono">mm</span></label>
+            <input type="number" id="inFinT" value="1.4" step="0.1" min="0.3" max="8" />
+          </div>
+
+          <!-- Liquid-specific -->
+          <div class="field liquid-only" style="display:none">
+            <label><span data-i18n="lblChCount">微通道数 Nch</span><span class="mono">pcs</span></label>
+            <input type="number" id="inChN" value="40" step="2" min="4" max="160" />
+          </div>
+          <div class="field liquid-only" style="display:none">
+            <label><span data-i18n="lblChW">通道宽 w_ch</span><span class="mono">mm</span></label>
+            <input type="number" id="inChW" value="1.0" step="0.1" min="0.2" max="8" />
+          </div>
+          <div class="field liquid-only" style="display:none">
+            <label><span data-i18n="lblChH">通道深 H_ch</span><span class="mono">mm</span></label>
+            <input type="number" id="inChH" value="4.0" step="0.2" min="0.5" max="20" />
+          </div>
+
+          <!-- Safety Redlines -->
+          <div class="field">
+            <label><span data-i18n="lblTjMax">结温红线 Tj</span><span class="mono">°C</span></label>
+            <input type="number" id="inTjLim" value="95" step="5" min="45" max="175" />
+          </div>
+          <div class="field">
+            <label><span data-i18n="lblDpMax">压降红线 ΔP</span><span class="mono">kPa</span></label>
+            <input type="number" id="inDpLim" value="0.25" step="0.05" min="0.01" max="300" />
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title" data-i18n="sourcesTitle">多热源芯片布局 (2D 基板)</div>
+          <button class="btn-ghost" id="btnAddDie" data-i18n="addDie">+ 添加热源</button>
+        </div>
+        <div class="source-list" id="sourceList"></div>
+      </section>
+    </aside>
+
+    <!-- Right Visualization Pane -->
+    <section class="main-pane">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiTj">最高芯片结温 T_j</div>
+          <div class="kpi-val mono accent" id="kpiTjVal">--</div>
+          <div class="kpi-sub mono" id="kpiTjSub">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiRth">系统总热阻 R_th,ja</div>
+          <div class="kpi-val mono" id="kpiRthVal">--</div>
+          <div class="kpi-sub mono" id="kpiRthSub">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiConv">对流换热系数 h / 翅片效率 η_f</div>
+          <div class="kpi-val mono" id="kpiHVal">--</div>
+          <div class="kpi-sub mono" id="kpiHSub">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiDp">流动压降 ΔP / 泵(风)功</div>
+          <div class="kpi-val mono" id="kpiDpVal">--</div>
+          <div class="kpi-sub mono" id="kpiDpSub">--</div>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title" data-i18n="heatmapTitle">2D 稳态导热基板温度场云图 (Gauss-Seidel SOR 有限体积法)</div>
+            <div class="card-sub" data-i18n="heatmapHint">移动鼠标探测任意位置基板温度，白框标示多芯片热源封装投影与最高温热点</div>
+          </div>
+          <span class="pill mono" id="gridBadge">48 × 36 FVM</span>
+        </div>
+        <div class="heatmap-wrap">
+          <div class="canvas-box">
+            <canvas id="thermalCanvas" width="760" height="360"></canvas>
+            <div class="probe-badge mono" id="probeBadge">Hover baseplate to inspect T(x, y)</div>
+          </div>
+          <div class="colorbar-col">
+            <div class="cb-tick mono" id="cbMax">-- °C</div>
+            <div class="colorbar-grad"></div>
+            <div class="cb-tick mono" id="cbMid">-- °C</div>
+            <div class="cb-tick mono" id="cbMin">-- °C</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="bottom-grid">
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title" data-i18n="breakdownTitle">热阻网络分解与风速/流量扫描曲线</div>
+            <span class="card-sub mono" id="regimeTag">--</span>
+          </div>
+          <div class="r-stack" id="rStack"></div>
+          <div class="r-legend" id="rLegend"></div>
+          <div class="sweep-box">
+            <svg id="sweepSvg" viewBox="0 0 520 185"></svg>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title" data-i18n="dieTableTitle">芯片逐颗结温与守恒残差审计</div>
+            <span class="pill mono" id="convBadge">PASS</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="thDie">热源名称</th>
+                <th class="num" data-i18n="thPower">功耗 (W)</th>
+                <th class="num" data-i18n="thBaseMax">基板峰值 (°C)</th>
+                <th class="num" data-i18n="thTj">结温 T_j (°C)</th>
+              </tr>
+            </thead>
+            <tbody id="dieTableBody"></tbody>
+          </table>
+          <div class="audit-grid" id="auditGrid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // Inline Deterministic Physics Kernel (identical to solver.mjs for 100% file:// offline use)
+    // =========================================================================
+    const MATERIALS = {
+      'Al-6063-T5': { k: 200.0 },
+      'Al-6061-T6': { k: 167.0 },
+      'Cu-C11000':  { k: 398.0 },
+      'AlSiC-9':    { k: 180.0 },
+    };
+
+    function getFluidProperties(fluidId, tempC = 25) {
+      const T = Math.max(-20, Math.min(120, tempC));
+      const TK = T + 273.15;
+      if (fluidId === 'air') {
+        const rho = 1.184 * (298.15 / TK);
+        const mu = 1.716e-5 * Math.pow(TK / 273.15, 1.5) * ((273.15 + 110.4) / (TK + 110.4));
+        const k = 0.0241 + 7.5e-5 * T;
+        const cp = 1005.0 + 0.05 * T;
+        return { id: 'air', rho, mu, k, cp, Pr: (mu * cp) / k, tempC: T };
+      }
+      if (fluidId === 'water') {
+        const rho = 1000.3 - 0.044 * T - 0.0044 * T * T;
+        const mu = 2.414e-5 * Math.pow(10, 247.8 / (TK - 140.0));
+        const k = 0.569 + 0.00188 * T - 7.7e-6 * T * T;
+        const cp = 4182.0 + 0.12 * Math.abs(T - 35);
+        return { id: 'water', rho, mu, k, cp, Pr: (mu * cp) / k, tempC: T };
+      }
+      const rho = 1078.0 - 0.58 * T;
+      const mu = 0.00385 * Math.exp(-0.0265 * (T - 25.0));
+      const k = 0.382 + 0.00072 * T;
+      const cp = 3285.0 + 3.2 * T;
+      return { id: 'egw50', rho, mu, k, cp, Pr: (mu * cp) / k, tempC: T };
+    }
+
+    function smoothstep(e0, e1, x) {
+      const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function rectangularDuctLaminar(a) {
+      const c = Math.max(0, Math.min(1, a));
+      const c2 = c * c, c3 = c2 * c, c4 = c3 * c, c5 = c4 * c;
+      return {
+        po: 96.0 * (1 - 1.3553 * c + 1.9467 * c2 - 1.7012 * c3 + 0.9564 * c4 - 0.2537 * c5),
+        nuH1: 8.235 * (1 - 2.0421 * c + 3.0853 * c2 - 2.4765 * c3 + 1.0578 * c4 - 0.1861 * c5),
+      };
+    }
+
+    function turbulentFrictionFactor(Re, relRough = 1.5e-5) {
+      const sRe = Math.max(2300, Re);
+      const inv = -1.8 * Math.log10(Math.pow(relRough / 3.7, 1.11) + 6.9 / sRe);
+      return 1.0 / (inv * inv);
+    }
+
+    function gnielinskiNu(Re, Pr, f, DhOverL) {
+      const num = (f / 8.0) * (Re - 1000.0) * Pr;
+      const den = 1.0 + 12.7 * Math.sqrt(f / 8.0) * (Math.pow(Pr, 2 / 3) - 1.0);
+      return (num / den) * (1.0 + Math.pow(Math.max(0, DhOverL), 2 / 3));
+    }
+
+    function computeFinEfficiency(mL) {
+      return mL <= 1e-6 ? 1.0 - (mL * mL) / 3.0 : Math.tanh(mL) / mL;
+    }
+
+    function computeSpreadingResistance(dieA, plateA, tb, ks, hEff) {
+      if (dieA >= plateA || plateA <= 0 || dieA <= 0 || ks <= 0) return 0;
+      const a = Math.sqrt(dieA / Math.PI);
+      const b = Math.sqrt(plateA / Math.PI);
+      const eps = a / b, tau = tb / b, Bi = (hEff * b) / ks;
+      const lam = Math.PI + 1.0 / (Math.sqrt(Math.PI) * eps);
+      const th = Math.tanh(lam * tau);
+      const phi = (th + lam / Bi) / (1.0 + (lam / Bi) * th);
+      return Math.max(0, ((1 - eps) * (1 - eps) * phi / Math.sqrt(Math.PI)) / (ks * Math.sqrt(dieA)));
+    }
+
+    function solveAirFinHeatsink(input) {
+      const ks = (MATERIALS[input.material] || MATERIALS['Al-6063-T5']).k;
+      const L = input.lengthMm * 1e-3, W = input.widthMm * 1e-3, tb = input.baseThicknessMm * 1e-3;
+      const H = input.finHeightMm * 1e-3, tf = input.finThicknessMm * 1e-3;
+      const N = Math.max(2, Math.round(input.finCount));
+      const vCh = Math.max(0.05, input.airVelocityMs);
+      const Tamb = input.ambientTempC, Q = Math.max(0.1, input.powerW);
+      const dieArea = input.dieAreaM2, rTimArea = 0.25e-4, rJc = 0.08;
+      const s = (W - N * tf) / (N - 1);
+      if (s <= 1e-4) throw new Error(`Invalid fin spacing s = ${(s * 1e3).toFixed(2)} mm (reduce N or tf)`);
+
+      const Dh = (2 * s * H) / (s + H);
+      const aspect = Math.min(s, H) / Math.max(s, H);
+      const Aflow = (N - 1) * s * H, Vdot = Aflow * vCh;
+
+      let Tbulk = Tamb + 5, props, mdot, Tout, ReDh, NuDh, h, etaFin, eta0, UA, RconvEff, dP, regime;
+      for (let it = 0; it < 6; it++) {
+        props = getFluidProperties('air', Tbulk);
+        mdot = props.rho * Vdot;
+        Tout = Tamb + Q / (mdot * props.cp);
+        const nextT = 0.5 * (Tamb + Tout);
+        ReDh = (props.rho * vCh * Dh) / props.mu;
+        const Reb = ((props.rho * vCh * s) / props.mu) * (s / L);
+        const nuGap = Math.pow(
+          Math.pow((Reb * props.Pr) / 2, -3) +
+          Math.pow(0.664 * Math.sqrt(Reb) * Math.pow(props.Pr, 1 / 3) * Math.sqrt(1 + 3.65 / Math.sqrt(Reb)), -3),
+          -1 / 3
+        );
+        const nuLam = nuGap * (Dh / s);
+        const fTurb = turbulentFrictionFactor(Math.max(ReDh, 2300), 2e-5 / Dh);
+        const nuTurb = gnielinskiNu(Math.max(ReDh, 3000), props.Pr, fTurb, Dh / L);
+        if (ReDh < 2300) { NuDh = nuLam; regime = 'laminar'; }
+        else if (ReDh > 4000) { NuDh = nuTurb; regime = 'turbulent'; }
+        else {
+          const w = smoothstep(2300, 4000, ReDh);
+          const nuRef = gnielinskiNu(4000, props.Pr, turbulentFrictionFactor(4000, 2e-5 / Dh), Dh / L);
+          NuDh = (1 - w) * nuLam + w * Math.max(nuLam, nuRef);
+          regime = 'transitional';
+        }
+        h = (NuDh * props.k) / Dh;
+        const Lc = H + 0.5 * tf;
+        const m = Math.sqrt((2 * h * (L + tf)) / (ks * L * tf));
+        etaFin = computeFinEfficiency(m * Lc);
+        const Af = 2 * Lc * L, Ab = (N - 1) * s * L, Atot = N * Af + Ab;
+        eta0 = 1 - ((N * Af) / Atot) * (1 - etaFin);
+        UA = eta0 * h * Atot;
+        const Cair = mdot * props.cp, NTU = UA / Cair;
+        const eff = NTU > 1e-6 ? 1 - Math.exp(-NTU) : NTU * (1 - 0.5 * NTU);
+        RconvEff = 1 / (Cair * eff);
+
+        const { po } = rectangularDuctLaminar(aspect);
+        const xp = Math.max(1e-7, L / (Dh * Math.max(1, ReDh)));
+        const fLam = Math.sqrt(Math.pow(3.2 / Math.sqrt(xp), 2) + po * po) / Math.max(1, ReDh);
+        const fD = ReDh < 2300 ? fLam : (ReDh > 4000 ? fTurb : (1 - smoothstep(2300, 4000, ReDh)) * fLam + smoothstep(2300, 4000, ReDh) * fTurb);
+        const sig = Aflow / (W * H);
+        dP = (fD * (L / Dh) + 0.42 * (1 - sig * sig) + (1 - sig) * (1 - sig)) * 0.5 * props.rho * vCh * vCh;
+        if (Math.abs(nextT - Tbulk) < 1e-7) break;
+        Tbulk = nextT;
+      }
+
+      const plateA = W * L;
+      const hProj = 1 / (plateA * RconvEff);
+      const Rbase = tb / (ks * plateA);
+      const Rspread = computeSpreadingResistance(dieArea, plateA, tb, ks, hProj);
+      const Rtim = rTimArea / dieArea;
+      return {
+        mode: 'air', kSolid: ks, sinkTempC: Tamb, outletTempC: Tout,
+        hydraulics: { Re: ReDh, regime, pressureDropKPa: dP * 1e-3, pumpPowerW: Vdot * dP, flowLabel: `${(Vdot * 2118.88).toFixed(1)} CFM` },
+        thermal: { Nu: NuDh, hWm2K: h, finEfficiency: etaFin, hProj, Rconv: RconvEff, Rbase, Rspread, Rtim, Rjc: rJc, RthSA: Rbase + Rspread + RconvEff },
+        geometry: { lengthMm: input.lengthMm, widthMm: input.widthMm, baseThicknessMm: input.baseThicknessMm, finGapMm: s * 1e3, DhMm: Dh * 1e3 },
+      };
+    }
+
+    function solveLiquidColdPlate(input) {
+      const ks = (MATERIALS[input.material] || MATERIALS['Cu-C11000']).k;
+      const L = input.lengthMm * 1e-3, W = input.widthMm * 1e-3, tb = input.baseThicknessMm * 1e-3;
+      const Nch = Math.max(2, Math.round(input.channelCount));
+      const wCh = input.channelWidthMm * 1e-3, hCh = input.channelHeightMm * 1e-3;
+      const flowLPM = Math.max(0.05, input.flowRateLPM);
+      const Vdot = flowLPM / 60000.0;
+      const Tin = input.inletTempC, Q = Math.max(0.1, input.powerW);
+      const dieArea = input.dieAreaM2, rTimArea = 0.20e-4, rJc = 0.04;
+      const tw = (W - Nch * wCh) / (Nch + 1);
+      if (tw <= 5e-5) throw new Error(`Invalid wall thickness tw = ${(tw * 1e3).toFixed(2)} mm (reduce Nch or w_ch)`);
+
+      const Dh = (2 * wCh * hCh) / (wCh + hCh);
+      const aspect = Math.min(wCh, hCh) / Math.max(wCh, hCh);
+      const u = Vdot / (Nch * wCh * hCh);
+
+      let Tbulk = Tin + 2, props, mdot, Tout, Re, Nu, h, etaFin, RconvEff, dP, regime;
+      for (let it = 0; it < 6; it++) {
+        props = getFluidProperties(input.fluid || 'water', Tbulk);
+        mdot = props.rho * Vdot;
+        Tout = Tin + Q / (mdot * props.cp);
+        const nextT = 0.5 * (Tin + Tout);
+        Re = (props.rho * u * Dh) / props.mu;
+        const { po, nuH1 } = rectangularDuctLaminar(aspect);
+        const xp = Math.max(1e-7, L / (Dh * Math.max(1, Re)));
+        const fLam = Math.sqrt(Math.pow(3.2 / Math.sqrt(xp), 2) + po * po) / Math.max(1, Re);
+        const fTurb = turbulentFrictionFactor(Math.max(Re, 2300), 1.5e-6 / Dh);
+        const Gz = (Re * props.Pr * Dh) / L;
+        const nuLam = Math.pow(Math.pow(nuH1, 3) + Math.pow(1.953 * Math.pow(Gz, 1 / 3), 3), 1 / 3);
+        const nuGn = gnielinskiNu(Math.max(Re, 3000), props.Pr, fTurb, Dh / L);
+        let fD;
+        if (Re < 2300) { fD = fLam; Nu = nuLam; regime = 'laminar'; }
+        else if (Re >= 3000) { fD = fTurb; Nu = nuGn; regime = 'turbulent'; }
+        else {
+          const w = smoothstep(2300, 3000, Re);
+          const nu3000 = gnielinskiNu(3000, props.Pr, turbulentFrictionFactor(3000, 1.5e-6 / Dh), Dh / L);
+          fD = (1 - w) * fLam + w * fTurb;
+          Nu = (1 - w) * nuLam + w * Math.max(nuLam, nu3000);
+          regime = 'transitional';
+        }
+        h = (Nu * props.k) / Dh;
+        const m = Math.sqrt((2 * h) / (ks * tw));
+        etaFin = computeFinEfficiency(m * hCh);
+        const Aeff = Nch * L * (wCh + 2 * etaFin * hCh);
+        const UA = h * Aeff, Cf = mdot * props.cp, NTU = UA / Cf;
+        const eff = NTU > 1e-6 ? 1 - Math.exp(-NTU) : NTU * (1 - 0.5 * NTU);
+        RconvEff = 1 / (Cf * eff);
+        const dynP = 0.5 * props.rho * u * u;
+        dP = (fD * (L / Dh) + 1.5) * dynP;
+        if (Math.abs(nextT - Tbulk) < 1e-7) break;
+        Tbulk = nextT;
+      }
+
+      const plateA = W * L;
+      const hProj = 1 / (plateA * RconvEff);
+      const Rbase = tb / (ks * plateA);
+      const Rspread = computeSpreadingResistance(dieArea, plateA, tb, ks, hProj);
+      const Rtim = rTimArea / dieArea;
+      return {
+        mode: 'liquid', kSolid: ks, sinkTempC: Tin, outletTempC: Tout,
+        hydraulics: { Re, regime, pressureDropKPa: dP * 1e-3, pumpPowerW: (Vdot * dP) / 0.6, flowLabel: `${flowLPM.toFixed(2)} L/min (${u.toFixed(2)} m/s)` },
+        thermal: { Nu, hWm2K: h, finEfficiency: etaFin, hProj, Rconv: RconvEff, Rbase, Rspread, Rtim, Rjc: rJc, RthSA: Rbase + Rspread + RconvEff },
+        geometry: { lengthMm: input.lengthMm, widthMm: input.widthMm, baseThicknessMm: input.baseThicknessMm, wallThicknessMm: tw * 1e3, DhMm: Dh * 1e3 },
+      };
+    }
+
+    function solveBaseplate2DFDM(cfg) {
+      const t0 = performance.now();
+      const Lx = cfg.lengthMm * 1e-3, Ly = cfg.widthMm * 1e-3, tb = cfg.baseThicknessMm * 1e-3;
+      const ks = cfg.kSolid, hEff = Math.max(1, cfg.hEffWm2K), Tsink = cfg.sinkTempC;
+      const nx = cfg.nx || 48, ny = cfg.ny || 36;
+      const dx = Lx / nx, dy = Ly / ny, cellA = dx * dy;
+      const Qcell = new Float64Array(nx * ny);
+      const maps = [];
+      let Qin = 0;
+
+      for (const s of cfg.sources) {
+        const cx = s.xMm * 1e-3, cy = s.yMm * 1e-3;
+        const sw = Math.max(dx * 0.5, s.wMm * 1e-3), sh = Math.max(dy * 0.5, s.hMm * 1e-3);
+        const P = Math.max(0, s.powerW);
+        const x0 = Math.max(0, cx - sw / 2), x1 = Math.min(Lx, cx + sw / 2);
+        const y0 = Math.max(0, cy - sh / 2), y1 = Math.min(Ly, cy + sh / 2);
+        const ovs = []; let ovSum = 0;
+        for (let j = 0; j < ny; j++) {
+          const oy = Math.max(0, Math.min(y1, (j + 1) * dy) - Math.max(y0, j * dy));
+          if (oy <= 0) continue;
+          for (let i = 0; i < nx; i++) {
+            const ox = Math.max(0, Math.min(x1, (i + 1) * dx) - Math.max(x0, i * dx));
+            if (ox <= 0) continue;
+            const a = ox * oy;
+            ovs.push({ idx: j * nx + i, a });
+            ovSum += a;
+          }
+        }
+        if (ovSum > 0 && P > 0) {
+          for (const o of ovs) Qcell[o.idx] += P * (o.a / ovSum);
+          Qin += P;
+        }
+        maps.push({ ...s, areaM2: Math.max(ovSum, sw * sh), ovs, ovSum });
+      }
+
+      const gx = (ks * tb * dy) / dx, gy = (ks * tb * dx) / dy, gh = hEff * cellA;
+      const T = new Float64Array(nx * ny);
+      T.fill(Tsink + (Qin > 0 ? Qin / (hEff * Lx * Ly) : 0));
+      const omega = 1.72;
+      let iters = 0, resRel = Infinity, converged = false;
+
+      for (let it = 1; it <= 3000; it++) {
+        iters = it;
+        for (let j = 0; j < ny; j++) {
+          const r = j * nx, sOk = j > 0, nOk = j < ny - 1;
+          for (let i = 0; i < nx; i++) {
+            const idx = r + i;
+            let nb = 0, dg = gh;
+            if (i > 0) { nb += gx * T[idx - 1]; dg += gx; }
+            if (i < nx - 1) { nb += gx * T[idx + 1]; dg += gx; }
+            if (sOk) { nb += gy * T[idx - nx]; dg += gy; }
+            if (nOk) { nb += gy * T[idx + nx]; dg += gy; }
+            const tgs = (nb + Qcell[idx] + gh * Tsink) / dg;
+            T[idx] += omega * (tgs - T[idx]);
+          }
+        }
+        if (it % 20 === 0 || it === 3000) {
+          let ss = 0;
+          for (let j = 0; j < ny; j++) {
+            const r = j * nx, sOk = j > 0, nOk = j < ny - 1;
+            for (let i = 0; i < nx; i++) {
+              const idx = r + i, tc = T[idx];
+              let out = gh * (tc - Tsink);
+              if (i > 0) out += gx * (tc - T[idx - 1]);
+              if (i < nx - 1) out += gx * (tc - T[idx + 1]);
+              if (sOk) out += gy * (tc - T[idx - nx]);
+              if (nOk) out += gy * (tc - T[idx + nx]);
+              const diff = out - Qcell[idx];
+              ss += diff * diff;
+            }
+          }
+          resRel = Qin > 0 ? Math.sqrt(ss) / Qin : Math.sqrt(ss);
+          if (resRel < 1e-8) { converged = true; break; }
+        }
+      }
+
+      let Tmax = -Infinity, Tmin = Infinity, Tsum = 0, Qout = 0, maxIdx = 0;
+      for (let k = 0; k < nx * ny; k++) {
+        const v = T[k];
+        if (v > Tmax) { Tmax = v; maxIdx = k; }
+        if (v < Tmin) Tmin = v;
+        Tsum += v;
+        Qout += gh * (v - Tsink);
+      }
+
+      const sources = maps.map((m) => {
+        let sMax = -Infinity, sSum = 0;
+        for (const o of m.ovs) {
+          if (T[o.idx] > sMax) sMax = T[o.idx];
+          sSum += T[o.idx] * o.a;
+        }
+        const bAvg = m.ovSum > 0 ? sSum / m.ovSum : Tsum / (nx * ny);
+        const bMax = sMax > -Infinity ? sMax : Tmax;
+        const Rtim = (m.timM2KW || 0.22e-4) / m.areaM2;
+        const Tj = bMax + m.powerW * (Rtim + (m.rJcKW || 0.06));
+        return { ...m, baseAvgC: bAvg, baseMaxC: bMax, TjC: Tj };
+      });
+
+      return {
+        nx, ny, T, Tmax, Tmin, Tavg: Tsum / (nx * ny),
+        hotspotMm: { x: ((maxIdx % nx) + 0.5) * dx * 1e3, y: (Math.floor(maxIdx / nx) + 0.5) * dy * 1e3 },
+        sources, Qin, Qout,
+        energyErr: Qin > 0 ? Math.abs(Qin - Qout) / Qin : 0,
+        resRel, iters, converged,
+        solveMs: performance.now() - t0,
+      };
+    }
+
+    // =========================================================================
+    // UI State, i18n, Presets & High-Precision Visualization
+    // =========================================================================
+    const I18N = {
+      zh: {
+        subtitle: '离线电子散热器与微通道液冷冷板热仿真求解器 · 平替 FloTHERM / Icepak',
+        offlineBadge: '100% 本地离线 · 零数据上传',
+        exportJson: '导出计算单',
+        buyLicense: '获取永久离线版 $49',
+        modeTitle: '散热架构与工程预设',
+        modeAir: '强迫风冷翅片',
+        modeLiquid: '微通道液冷冷板',
+        presetAir: '服务器风冷',
+        presetGpu: 'GPU 水冷板',
+        presetEv: '车载乙二醇',
+        geomTitle: '材料、几何与流体工况',
+        lblMaterial: '基板/翅片材料',
+        lblFluid: '冷却工质',
+        lblAirVel: '通道风速',
+        lblFlow: '冷却液流量',
+        lblLen: '流向长度 L',
+        lblWid: '基板宽度 W',
+        lblTb: '基板厚度 tb',
+        lblTint: '入口/环境温度',
+        lblFinCount: '翅片数量 N',
+        lblFinH: '翅片高度 H',
+        lblFinT: '翅片厚度 tf',
+        lblChCount: '微通道数 Nch',
+        lblChW: '通道宽 w_ch',
+        lblChH: '通道深 H_ch',
+        lblTjMax: '结温红线 Tj',
+        lblDpMax: '压降红线 ΔP',
+        sourcesTitle: '多热源芯片布局 (2D 基板)',
+        addDie: '+ 添加热源',
+        kpiTj: '最高芯片结温 T_j',
+        kpiRth: '系统总热阻 R_th,ja',
+        kpiConv: '对流换热系数 h / 翅片效率 η_f',
+        kpiDp: '流动压降 ΔP / 泵(风)功',
+        heatmapTitle: '2D 稳态导热基板温度场云图 (Gauss-Seidel SOR 有限体积法)',
+        heatmapHint: '移动鼠标探测任意位置基板温度，白框标示多芯片热源封装投影与最高温热点',
+        breakdownTitle: '热阻网络分解与风速/流量扫描曲线',
+        dieTableTitle: '芯片逐颗结温与守恒残差审计',
+        thDie: '热源名称',
+        thPower: '功耗 (W)',
+        thBaseMax: '基板峰值 (°C)',
+        thTj: '结温 T_j (°C)',
+        okTitle: '热安全与压降均处于安全红线内',
+        warnTitle: '接近安全余量警戒线（余量 < 10%）',
+        dangerTitle: '触发安全红线预警！请优化流道或加大换热能力',
+      },
+      en: {
+        subtitle: 'Offline Forced-Air Heatsink & Microchannel Liquid Cold-Plate Solver · FloTHERM / Icepak Alternative',
+        offlineBadge: '100% Offline · Zero Cloud Upload',
+        exportJson: 'Export JSON',
+        buyLicense: 'Perpetual License $49',
+        modeTitle: 'Cooling Architecture & Presets',
+        modeAir: 'Forced-Air Fin Sink',
+        modeLiquid: 'Microchannel Cold Plate',
+        presetAir: 'Server Air',
+        presetGpu: 'GPU Cold Plate',
+        presetEv: 'EV Glycol',
+        geomTitle: 'Material, Geometry & Flow Conditions',
+        lblMaterial: 'Solid Material',
+        lblFluid: 'Coolant Fluid',
+        lblAirVel: 'Channel Air Velocity',
+        lblFlow: 'Coolant Flow Rate',
+        lblLen: 'Flow Length L',
+        lblWid: 'Base Width W',
+        lblTb: 'Base Thickness tb',
+        lblTint: 'Inlet / Ambient Temp',
+        lblFinCount: 'Fin Count N',
+        lblFinH: 'Fin Height H',
+        lblFinT: 'Fin Thickness tf',
+        lblChCount: 'Channel Count Nch',
+        lblChW: 'Channel Width w_ch',
+        lblChH: 'Channel Height H_ch',
+        lblTjMax: 'Junction Limit Tj',
+        lblDpMax: 'Pressure Limit ΔP',
+        sourcesTitle: 'Multi-Die Heat Sources (2D Baseplate)',
+        addDie: '+ Add Die',
+        kpiTj: 'Peak Junction Temp T_j',
+        kpiRth: 'Total Thermal Resistance R_th,ja',
+        kpiConv: 'Convection h / Fin Efficiency η_f',
+        kpiDp: 'Pressure Drop ΔP / Pump Power',
+        heatmapTitle: '2D Steady-State Baseplate Thermal Field (Gauss-Seidel SOR FVM)',
+        heatmapHint: 'Hover canvas to probe exact baseplate T(x, y); white boxes mark die footprints & peak hotspot',
+        breakdownTitle: 'Thermal Resistance Stack & Flow Sensitivity Sweep',
+        dieTableTitle: 'Per-Die Junction Temperatures & Conservation Audit',
+        thDie: 'Heat Source',
+        thPower: 'Power (W)',
+        thBaseMax: 'Base Peak (°C)',
+        thTj: 'Junction T_j (°C)',
+        okTitle: 'All junction temperatures and pressure drops are within safety limits',
+        warnTitle: 'Approaching thermal or hydraulic redline (< 10% margin)',
+        dangerTitle: 'SAFETY REDLINE EXCEEDED — Increase flow, widen channels, or upgrade material',
+      },
+    };
+
+    const PRESETS = {
+      serverAir: {
+        mode: 'air', material: 'Al-6063-T5', fluid: 'water', airVel: 4.5, flowLpm: 3.0,
+        len: 120, wid: 100, tb: 6.0, temp: 25, finN: 20, finH: 38, finT: 1.4,
+        chN: 40, chW: 1.0, chH: 4.0, tjLim: 95, dpLim: 0.25,
+        sources: [
+          { name: 'CPU Compute', xMm: 46, yMm: 50, wMm: 28, hMm: 28, powerW: 135, rJcKW: 0.06, timM2KW: 0.22e-4 },
+          { name: 'VRM Stage',   xMm: 94, yMm: 50, wMm: 16, hMm: 42, powerW: 38,  rJcKW: 0.14, timM2KW: 0.28e-4 },
+        ],
+      },
+      gpuLiquid: {
+        mode: 'liquid', material: 'Cu-C11000', fluid: 'water', airVel: 4.5, flowLpm: 3.5,
+        len: 100, wid: 80, tb: 3.5, temp: 25, finN: 20, finH: 38, finT: 1.4,
+        chN: 40, chW: 1.0, chH: 4.0, tjLim: 85, dpLim: 35.0,
+        sources: [
+          { name: 'AI GPU Core', xMm: 42, yMm: 40, wMm: 28, hMm: 28, powerW: 450, rJcKW: 0.03, timM2KW: 0.18e-4 },
+          { name: 'HBM3E North', xMm: 76, yMm: 25, wMm: 12, hMm: 18, powerW: 48,  rJcKW: 0.08, timM2KW: 0.25e-4 },
+          { name: 'HBM3E South', xMm: 76, yMm: 55, wMm: 12, hMm: 18, powerW: 48,  rJcKW: 0.08, timM2KW: 0.25e-4 },
+        ],
+      },
+      evGlycol: {
+        mode: 'liquid', material: 'Al-6061-T6', fluid: 'egw50', airVel: 4.5, flowLpm: 6.0,
+        len: 160, wid: 110, tb: 4.5, temp: 45, finN: 20, finH: 38, finT: 1.4,
+        chN: 36, chW: 1.6, chH: 5.0, tjLim: 125, dpLim: 25.0,
+        sources: [
+          { name: 'SiC Phase U', xMm: 40,  yMm: 55, wMm: 24, hMm: 30, powerW: 220, rJcKW: 0.09, timM2KW: 0.30e-4 },
+          { name: 'SiC Phase V', xMm: 80,  yMm: 55, wMm: 24, hMm: 30, powerW: 220, rJcKW: 0.09, timM2KW: 0.30e-4 },
+          { name: 'SiC Phase W', xMm: 120, yMm: 55, wMm: 24, hMm: 30, powerW: 220, rJcKW: 0.09, timM2KW: 0.30e-4 },
+        ],
+      },
+    };
+
+    let lang = 'zh';
+    let mode = 'air';
+    let sources = structuredClone(PRESETS.serverAir.sources);
+    let lastResult = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function applyLang() {
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      if (lastResult) renderAll(lastResult);
+    }
+
+    function setMode(newMode) {
+      mode = newMode;
+      $('tabAir').classList.toggle('active', mode === 'air');
+      $('tabLiquid').classList.toggle('active', mode === 'liquid');
+      $('wrapAirVel').style.display = mode === 'air' ? 'flex' : 'none';
+      $('wrapFluid').style.display = mode === 'liquid' ? 'flex' : 'none';
+      $('wrapFlowLpm').style.display = mode === 'liquid' ? 'flex' : 'none';
+      document.querySelectorAll('.air-only').forEach((el) => { el.style.display = mode === 'air' ? 'flex' : 'none'; });
+      document.querySelectorAll('.liquid-only').forEach((el) => { el.style.display = mode === 'liquid' ? 'flex' : 'none'; });
+    }
+
+    function loadPreset(key) {
+      const p = PRESETS[key];
+      setMode(p.mode);
+      $('inMaterial').value = p.material;
+      $('inFluid').value = p.fluid;
+      $('inAirVel').value = p.airVel;
+      $('inFlowLpm').value = p.flowLpm;
+      $('inLen').value = p.len;
+      $('inWid').value = p.wid;
+      $('inTb').value = p.tb;
+      $('inTemp').value = p.temp;
+      $('inFinN').value = p.finN;
+      $('inFinH').value = p.finH;
+      $('inFinT').value = p.finT;
+      $('inChN').value = p.chN;
+      $('inChW').value = p.chW;
+      $('inChH').value = p.chH;
+      $('inTjLim').value = p.tjLim;
+      $('inDpLim').value = p.dpLim;
+      sources = structuredClone(p.sources);
+      renderSourceEditor();
+      recompute();
+    }
+
+    function renderSourceEditor() {
+      const box = $('sourceList');
+      box.innerHTML = '';
+      sources.forEach((s, idx) => {
+        const div = document.createElement('div');
+        div.className = 'source-item';
+        div.innerHTML = `
+          <div class="source-head">
+            <input class="source-name-in" data-idx="${idx}" data-field="name" value="${s.name}" />
+            ${sources.length > 1 ? `<button class="btn-del" data-del="${idx}">×</button>` : ''}
+          </div>
+          <div class="source-mini-grid">
+            <label>P(W)<input type="number" step="5" min="1" data-idx="${idx}" data-field="powerW" value="${s.powerW}"/></label>
+            <label>X(mm)<input type="number" step="2" min="2" data-idx="${idx}" data-field="xMm" value="${s.xMm}"/></label>
+            <label>Y(mm)<input type="number" step="2" min="2" data-idx="${idx}" data-field="yMm" value="${s.yMm}"/></label>
+            <label>W(mm)<input type="number" step="2" min="4" data-idx="${idx}" data-field="wMm" value="${s.wMm}"/></label>
+            <label>H(mm)<input type="number" step="2" min="4" data-idx="${idx}" data-field="hMm" value="${s.hMm}"/></label>
+          </div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function readInputs() {
+      return {
+        mode,
+        material: $('inMaterial').value,
+        fluid: $('inFluid').value,
+        airVelocityMs: parseFloat($('inAirVel').value) || 3.5,
+        flowRateLPM: parseFloat($('inFlowLpm').value) || 3.0,
+        lengthMm: parseFloat($('inLen').value) || 120,
+        widthMm: parseFloat($('inWid').value) || 100,
+        baseThicknessMm: parseFloat($('inTb').value) || 6,
+        ambientTempC: parseFloat($('inTemp').value) || 25,
+        inletTempC: parseFloat($('inTemp').value) || 25,
+        finCount: parseInt($('inFinN').value, 10) || 18,
+        finHeightMm: parseFloat($('inFinH').value) || 35,
+        finThicknessMm: parseFloat($('inFinT').value) || 1.5,
+        channelCount: parseInt($('inChN').value, 10) || 40,
+        channelWidthMm: parseFloat($('inChW').value) || 1.0,
+        channelHeightMm: parseFloat($('inChH').value) || 4.0,
+        tjLimitC: parseFloat($('inTjLim').value) || 95,
+        dpLimitKPa: parseFloat($('inDpLim').value) || 35,
+      };
+    }
+
+    // Scientific Inferno-Obsidian thermal color ramp (perceptually monotonic, high contrast in dark room)
+    function thermalColor(tNorm) {
+      const t = Math.max(0, Math.min(1, tNorm));
+      const stops = [
+        [0.00, [19, 22, 42]],
+        [0.25, [76, 35, 104]],
+        [0.52, [183, 55, 82]],
+        [0.78, [232, 150, 74]],
+        [1.00, [251, 242, 213]],
+      ];
+      for (let i = 1; i < stops.length; i++) {
+        if (t <= stops[i][0]) {
+          const f = (t - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]);
+          const a = stops[i - 1][1], b = stops[i][1];
+          return [
+            Math.round(a[0] + (b[0] - a[0]) * f),
+            Math.round(a[1] + (b[1] - a[1]) * f),
+            Math.round(a[2] + (b[2] - a[2]) * f),
+          ];
+        }
+      }
+      return [251, 242, 213];
+    }
+
+    function drawHeatmap(res) {
+      const canvas = $('thermalCanvas');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const cw = Math.max(360, Math.round(rect.width * dpr));
+      const ch = Math.max(240, Math.round(rect.height * dpr));
+      canvas.width = cw;
+      canvas.height = ch;
+
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, cw, ch);
+
+      const { nx, ny, T, Tmax, Tmin } = res.field2D;
+      const span = Math.max(0.05, Tmax - Tmin);
+      const padL = 44 * dpr, padR = 16 * dpr, padT = 16 * dpr, padB = 30 * dpr;
+      const plotW = cw - padL - padR;
+      const plotH = ch - padT - padB;
+
+      // Preserve aspect ratio inside plot area
+      const aspect = res.inputs.lengthMm / res.inputs.widthMm;
+      let drawW = plotW, drawH = plotW / aspect;
+      if (drawH > plotH) { drawH = plotH; drawW = plotH * aspect; }
+      const ox = padL + (plotW - drawW) / 2;
+      const oy = padT + (plotH - drawH) / 2;
+
+      res._canvasRect = { ox: ox / dpr, oy: oy / dpr, w: drawW / dpr, h: drawH / dpr };
+
+      // Bilinear smooth field image
+      const off = document.createElement('canvas');
+      off.width = Math.max(1, Math.round(drawW));
+      off.height = Math.max(1, Math.round(drawH));
+      const octx = off.getContext('2d');
+      const img = octx.createImageData(off.width, off.height);
+      const data = img.data;
+
+      for (let py = 0; py < off.height; py++) {
+        // Flip Y so y=0 is bottom
+        const fy = (1 - (py + 0.5) / off.height) * (ny - 1);
+        const j0 = Math.max(0, Math.min(ny - 1, Math.floor(fy)));
+        const j1 = Math.min(ny - 1, j0 + 1);
+        const wy = fy - j0;
+        for (let px = 0; px < off.width; px++) {
+          const fx = ((px + 0.5) / off.width) * (nx - 1);
+          const i0 = Math.max(0, Math.min(nx - 1, Math.floor(fx)));
+          const i1 = Math.min(nx - 1, i0 + 1);
+          const wx = fx - i0;
+          const t00 = T[j0 * nx + i0], t10 = T[j0 * nx + i1];
+          const t01 = T[j1 * nx + i0], t11 = T[j1 * nx + i1];
+          const val = (t00 * (1 - wx) + t10 * wx) * (1 - wy) + (t01 * (1 - wx) + t11 * wx) * wy;
+          const [r, g, b] = thermalColor((val - Tmin) / span);
+          const p = (py * off.width + px) * 4;
+          data[p] = r; data[p + 1] = g; data[p + 2] = b; data[p + 3] = 255;
+        }
+      }
+      octx.putImageData(img, 0, 0);
+      ctx.drawImage(off, ox, oy);
+
+      // Subtle isotherm contours (8 levels)
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+      ctx.lineWidth = 1 * dpr;
+      const levels = 7;
+      for (let lv = 1; lv < levels; lv++) {
+        const thresh = Tmin + (lv / levels) * span;
+        ctx.beginPath();
+        for (let j = 0; j < ny - 1; j++) {
+          for (let i = 0; i < nx - 1; i++) {
+            const v0 = T[j * nx + i], v1 = T[j * nx + i + 1], v2 = T[(j + 1) * nx + i];
+            if ((v0 < thresh) !== (v1 < thresh)) {
+              const x = ox + ((i + 0.5) / nx) * drawW;
+              const y = oy + (1 - (j + 0.5) / ny) * drawH;
+              ctx.moveTo(x, y - 2 * dpr);
+              ctx.lineTo(x, y + 2 * dpr);
+            }
+            if ((v0 < thresh) !== (v2 < thresh)) {
+              const x = ox + ((i + 0.5) / nx) * drawW;
+              const y = oy + (1 - (j + 0.5) / ny) * drawH;
+              ctx.moveTo(x - 2 * dpr, y);
+              ctx.lineTo(x + 2 * dpr, y);
+            }
+          }
+        }
+        ctx.stroke();
+      }
+
+      // Outer border
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      ctx.lineWidth = 1.2 * dpr;
+      ctx.strokeRect(ox, oy, drawW, drawH);
+
+      // Die footprints & labels
+      for (const s of res.field2D.sources) {
+        const x0 = ox + ((s.xMm - s.wMm / 2) / res.inputs.lengthMm) * drawW;
+        const y0 = oy + (1 - (s.yMm + s.hMm / 2) / res.inputs.widthMm) * drawH;
+        const sw = (s.wMm / res.inputs.lengthMm) * drawW;
+        const sh = (s.hMm / res.inputs.widthMm) * drawH;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.lineWidth = 1.5 * dpr;
+        ctx.setLineDash([4 * dpr, 3 * dpr]);
+        ctx.strokeRect(x0, y0, sw, sh);
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = 'rgba(8, 9, 10, 0.72)';
+        const lbl = `${s.name} · ${s.TjC.toFixed(1)}°C`;
+        ctx.font = `${11 * dpr}px "JetBrains Mono", "Microsoft YaHei UI", monospace`;
+        const tw = ctx.measureText(lbl).width + 10 * dpr;
+        const lx = Math.max(ox + 4 * dpr, Math.min(ox + drawW - tw - 4 * dpr, x0 + sw / 2 - tw / 2));
+        const ly = Math.max(oy + 4 * dpr, y0 - 20 * dpr);
+        ctx.fillRect(lx, ly, tw, 17 * dpr);
+        ctx.fillStyle = '#F7F8F8';
+        ctx.fillText(lbl, lx + 5 * dpr, ly + 12.5 * dpr);
+      }
+
+      // Peak hotspot reticle
+      const hx = ox + (res.field2D.hotspotMm.x / res.inputs.lengthMm) * drawW;
+      const hy = oy + (1 - res.field2D.hotspotMm.y / res.inputs.widthMm) * drawH;
+      ctx.strokeStyle = '#D8BA84';
+      ctx.lineWidth = 1.6 * dpr;
+      ctx.beginPath();
+      ctx.arc(hx, hy, 5 * dpr, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Axis labels
+      ctx.fillStyle = '#8A8F98';
+      ctx.font = `${11 * dpr}px "JetBrains Mono", monospace`;
+      ctx.fillText('0 mm', ox, oy + drawH + 17 * dpr);
+      const xEnd = `L = ${res.inputs.lengthMm.toFixed(0)} mm (Flow →)`;
+      ctx.fillText(xEnd, ox + drawW - ctx.measureText(xEnd).width, oy + drawH + 17 * dpr);
+      ctx.fillText(`${res.inputs.widthMm.toFixed(0)}`, ox - 30 * dpr, oy + 10 * dpr);
+      ctx.fillText('0', ox - 16 * dpr, oy + drawH);
+
+      $('cbMax').textContent = `${Tmax.toFixed(1)} °C`;
+      $('cbMid').textContent = `${((Tmax + Tmin) / 2).toFixed(1)} °C`;
+      $('cbMin').textContent = `${Tmin.toFixed(1)} °C`;
+    }
+
+    function drawSweepChart(res) {
+      const svg = $('sweepSvg');
+      const inp = res.inputs;
+      const totalP = sources.reduce((a, b) => a + b.powerW, 0);
+      const dieA = sources.reduce((a, b) => a + b.wMm * b.hMm * 1e-6, 0);
+
+      const xVals = mode === 'air'
+        ? [1.0, 2.0, 3.0, 4.5, 6.0, 8.0, 10.0, 12.0]
+        : [0.6, 1.2, 2.0, 3.0, 4.5, 6.0, 8.0, 10.0];
+      const curX = mode === 'air' ? inp.airVelocityMs : inp.flowRateLPM;
+
+      const pts = xVals.map((xv) => {
+        const s = mode === 'air'
+          ? solveAirFinHeatsink({ ...inp, airVelocityMs: xv, powerW: totalP, dieAreaM2: dieA })
+          : solveLiquidColdPlate({ ...inp, flowRateLPM: xv, powerW: totalP, dieAreaM2: dieA });
+        return { x: xv, rth: s.thermal.RthSA, dp: s.hydraulics.pressureDropKPa };
+      });
+
+      const W = 520, H = 185, pL = 46, pR = 46, pT = 20, pB = 30;
+      const pw = W - pL - pR, ph = H - pT - pB;
+      const xMin = xVals[0], xMax = xVals[xVals.length - 1];
+      const rMax = Math.max(...pts.map((p) => p.rth)) * 1.1;
+      const dMax = Math.max(...pts.map((p) => p.dp)) * 1.12;
+
+      const sx = (x) => pL + ((x - xMin) / (xMax - xMin)) * pw;
+      const syR = (r) => pT + ph - (r / rMax) * ph;
+      const syD = (d) => pT + ph - (d / dMax) * ph;
+
+      const pathR = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.x).toFixed(1)},${syR(p.rth).toFixed(1)}`).join(' ');
+      const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.x).toFixed(1)},${syD(p.dp).toFixed(1)}`).join(' ');
+      const cxClamped = Math.max(xMin, Math.min(xMax, curX));
+
+      svg.innerHTML = `
+        <line x1="${pL}" y1="${pT + ph}" x2="${W - pR}" y2="${pT + ph}" stroke="rgba(255,255,255,0.12)" />
+        <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + ph}" stroke="rgba(255,255,255,0.12)" />
+        <line x1="${W - pR}" y1="${pT}" x2="${W - pR}" y2="${pT + ph}" stroke="rgba(255,255,255,0.12)" />
+        <line x1="${sx(cxClamped).toFixed(1)}" y1="${pT}" x2="${sx(cxClamped).toFixed(1)}" y2="${pT + ph}" stroke="rgba(255,255,255,0.22)" stroke-dasharray="3 3" />
+        <path d="${pathR}" fill="none" stroke="#D8BA84" stroke-width="2" />
+        <path d="${pathD}" fill="none" stroke="#6FA8DC" stroke-width="1.8" stroke-dasharray="5 3" />
+        <circle cx="${sx(cxClamped).toFixed(1)}" cy="${syR(Math.min(rMax, res.stage1.thermal.RthSA)).toFixed(1)}" r="4" fill="#D8BA84" />
+        <circle cx="${sx(cxClamped).toFixed(1)}" cy="${syD(Math.min(dMax, res.stage1.hydraulics.pressureDropKPa)).toFixed(1)}" r="4" fill="#6FA8DC" />
+        <text x="${pL}" y="13" fill="#D8BA84" font-size="11" font-family="JetBrains Mono, monospace">R_th,sa (K/W)</text>
+        <text x="${W - pR}" y="13" text-anchor="end" fill="#6FA8DC" font-size="11" font-family="JetBrains Mono, monospace">ΔP (kPa)</text>
+        <text x="${pL}" y="${H - 8}" fill="#8A8F98" font-size="11" font-family="JetBrains Mono, monospace">${xMin}</text>
+        <text x="${(pL + W - pR) / 2}" y="${H - 8}" text-anchor="middle" fill="#8A8F98" font-size="11" font-family="JetBrains Mono, monospace">${mode === 'air' ? 'Air Velocity (m/s)' : 'Coolant Flow (L/min)'}</text>
+        <text x="${W - pR}" y="${H - 8}" text-anchor="end" fill="#8A8F98" font-size="11" font-family="JetBrains Mono, monospace">${xMax}</text>
+        <text x="${pL - 6}" y="${pT + 9}" text-anchor="end" fill="#8A8F98" font-size="10" font-family="JetBrains Mono, monospace">${rMax.toFixed(2)}</text>
+        <text x="${W - pR + 6}" y="${pT + 9}" fill="#8A8F98" font-size="10" font-family="JetBrains Mono, monospace">${dMax.toFixed(2)}</text>
+      `;
+    }
+
+    function renderAll(res) {
+      const s1 = res.stage1, f2 = res.field2D, inp = res.inputs;
+      const peakTj = Math.max(...f2.sources.map((d) => d.TjC));
+      const totalP = f2.Qin;
+      const RthSys = totalP > 0 ? (peakTj - s1.sinkTempC) / totalP : 0;
+      const dpKPa = s1.hydraulics.pressureDropKPa;
+
+      // Safety alert bar
+      const tjRatio = peakTj / inp.tjLimitC;
+      const dpRatio = dpKPa / inp.dpLimitKPa;
+      const alertBar = $('alertBar'), alertDot = $('alertDot');
+      alertBar.classList.remove('state-ok', 'state-warn', 'state-danger');
+      alertDot.classList.remove('warn', 'danger');
+      const dict = I18N[lang];
+
+      if (peakTj > inp.tjLimitC || dpKPa > inp.dpLimitKPa) {
+        alertBar.classList.add('state-danger');
+        alertDot.classList.add('danger');
+        $('alertTitle').textContent = dict.dangerTitle;
+      } else if (tjRatio > 0.9 || dpRatio > 0.9) {
+        alertBar.classList.add('state-warn');
+        alertDot.classList.add('warn');
+        $('alertTitle').textContent = dict.warnTitle;
+      } else {
+        alertBar.classList.add('state-ok');
+        $('alertTitle').textContent = dict.okTitle;
+      }
+      $('alertDetail').textContent = `Tj = ${peakTj.toFixed(1)} °C (${(inp.tjLimitC - peakTj).toFixed(1)} °C margin) · ΔP = ${dpKPa.toFixed(3)} kPa`;
+      $('alertMeta').textContent = `Tj Limit: ${inp.tjLimitC.toFixed(1)} °C | ΔP Limit: ${inp.dpLimitKPa.toFixed(2)} kPa`;
+
+      // KPIs
+      const tjEl = $('kpiTjVal');
+      tjEl.textContent = `${peakTj.toFixed(2)} °C`;
+      tjEl.className = `kpi-val mono ${peakTj > inp.tjLimitC ? 'danger' : (tjRatio > 0.9 ? 'accent' : 'ok')}`;
+      $('kpiTjSub').textContent = `Base Max ${f2.Tmax.toFixed(1)} °C · Fluid Out ${s1.outletTempC.toFixed(1)} °C`;
+
+      $('kpiRthVal').textContent = `${RthSys.toFixed(4)} K/W`;
+      $('kpiRthSub').textContent = `R_th,sa ${s1.thermal.RthSA.toFixed(4)} K/W · Q = ${totalP.toFixed(0)} W`;
+
+      $('kpiHVal').textContent = `${s1.thermal.hWm2K.toFixed(0)} W/m²K`;
+      $('kpiHSub').textContent = `η_f ${(s1.thermal.finEfficiency * 100).toFixed(1)}% · Re ${s1.hydraulics.Re.toFixed(0)} · Nu ${s1.thermal.Nu.toFixed(1)}`;
+
+      $('kpiDpVal').textContent = dpKPa < 1 ? `${(dpKPa * 1e3).toFixed(1)} Pa` : `${dpKPa.toFixed(2)} kPa`;
+      $('kpiDpSub').textContent = `Power ${s1.hydraulics.pumpPowerW.toFixed(2)} W · ${s1.hydraulics.flowLabel}`;
+
+      $('regimeTag').textContent = `Re = ${s1.hydraulics.Re.toFixed(0)} (${s1.hydraulics.regime})`;
+
+      // Resistance breakdown
+      const parts = [
+        { k: 'R_conv', v: s1.thermal.Rconv, c: '#D8BA84' },
+        { k: 'R_base+spread', v: s1.thermal.Rbase + s1.thermal.Rspread, c: '#7D9EC0' },
+        { k: 'R_tim', v: s1.thermal.Rtim, c: '#5EBCB6' },
+        { k: 'R_jc', v: s1.thermal.Rjc, c: '#5B6270' },
+      ];
+      const rSum = parts.reduce((a, b) => a + b.v, 0) || 1;
+      $('rStack').innerHTML = parts.map((p) => `<div style="width:${(p.v / rSum * 100).toFixed(2)}%;background:${p.c}"></div>`).join('');
+      $('rLegend').innerHTML = parts.map((p) => `
+        <div class="r-item">
+          <span><span class="r-swatch" style="background:${p.c}"></span><span class="mono">${p.k}</span></span>
+          <span class="mono">${p.v.toFixed(4)} (${(p.v / rSum * 100).toFixed(0)}%)</span>
+        </div>
+      `).join('');
+
+      // Die table
+      $('dieTableBody').innerHTML = f2.sources.map((d) => `
+        <tr>
+          <td>${d.name}</td>
+          <td class="num mono">${d.powerW.toFixed(1)}</td>
+          <td class="num mono">${d.baseMaxC.toFixed(2)}</td>
+          <td class="num mono" style="color:${d.TjC > inp.tjLimitC ? '#E5534B' : '#F7F8F8'};font-weight:600">${d.TjC.toFixed(2)}</td>
+        </tr>
+      `).join('');
+
+      // Conservation audit
+      const passConv = f2.resRel < 1e-4 && f2.energyErr < 1e-5;
+      $('convBadge').textContent = passConv ? 'FLUX CONSERVED' : 'CHECK';
+      $('auditGrid').innerHTML = `
+        <div class="audit-cell"><div class="k">Q_in / Q_out</div><div class="v mono">${f2.Qin.toFixed(2)} / ${f2.Qout.toFixed(2)} W</div></div>
+        <div class="audit-cell"><div class="k">2D SOR Flux Residual</div><div class="v mono">${f2.resRel.toExponential(2)}</div></div>
+        <div class="audit-cell"><div class="k">Energy Balance Err</div><div class="v mono">${f2.energyErr.toExponential(2)}</div></div>
+        <div class="audit-cell"><div class="k">SOR Convergence</div><div class="v mono">${f2.iters} iters · ${f2.solveMs.toFixed(1)} ms</div></div>
+      `;
+
+      drawHeatmap(res);
+      drawSweepChart(res);
+    }
+
+    function recompute() {
+      const errBox = $('errorBanner');
+      errBox.style.display = 'none';
+      try {
+        const inp = readInputs();
+        const totalP = sources.reduce((a, b) => a + (b.powerW || 0), 0);
+        const dieAreaM2 = sources.reduce((a, b) => a + ((b.wMm || 15) * (b.hMm || 15) * 1e-6), 0);
+        const stage1 = mode === 'air'
+          ? solveAirFinHeatsink({ ...inp, powerW: totalP, dieAreaM2 })
+          : solveLiquidColdPlate({ ...inp, powerW: totalP, dieAreaM2 });
+        const field2D = solveBaseplate2DFDM({
+          lengthMm: inp.lengthMm,
+          widthMm: inp.widthMm,
+          baseThicknessMm: inp.baseThicknessMm,
+          kSolid: stage1.kSolid,
+          hEffWm2K: stage1.thermal.hProj,
+          sinkTempC: stage1.sinkTempC,
+          nx: 48,
+          ny: 36,
+          sources,
+        });
+        lastResult = { inputs: inp, stage1, field2D };
+        renderAll(lastResult);
+      } catch (e) {
+        errBox.textContent = e.message;
+        errBox.style.display = 'block';
+      }
+    }
+
+    // Event bindings
+    $('tabAir').addEventListener('click', () => { setMode('air'); $('inDpLim').value = 0.25; recompute(); });
+    $('tabLiquid').addEventListener('click', () => { setMode('liquid'); $('inDpLim').value = 35.0; recompute(); });
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => loadPreset(btn.dataset.preset));
+    });
+    document.querySelectorAll('input, select').forEach((el) => {
+      if (!el.closest('#sourceList')) el.addEventListener('input', recompute);
+    });
+
+    $('sourceList').addEventListener('input', (e) => {
+      const idx = parseInt(e.target.dataset.idx, 10);
+      const field = e.target.dataset.field;
+      if (Number.isNaN(idx) || !field) return;
+      sources[idx][field] = field === 'name' ? e.target.value : (parseFloat(e.target.value) || 0);
+      recompute();
+    });
+
+    $('sourceList').addEventListener('click', (e) => {
+      const del = e.target.dataset.del;
+      if (del !== undefined && sources.length > 1) {
+        sources.splice(parseInt(del, 10), 1);
+        renderSourceEditor();
+        recompute();
+      }
+    });
+
+    $('btnAddDie').addEventListener('click', () => {
+      const inp = readInputs();
+      sources.push({
+        name: `Die #${sources.length + 1}`,
+        xMm: Math.round(inp.lengthMm * 0.65),
+        yMm: Math.round(inp.widthMm * 0.5),
+        wMm: 16, hMm: 16, powerW: 40, rJcKW: 0.1, timM2KW: 0.25e-4,
+      });
+      renderSourceEditor();
+      recompute();
+    });
+
+    $('thermalCanvas').addEventListener('mousemove', (e) => {
+      if (!lastResult || !lastResult._canvasRect) return;
+      const rect = $('thermalCanvas').getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      const cr = lastResult._canvasRect;
+      const u = (mx - cr.ox) / cr.w, v = 1 - (my - cr.oy) / cr.h;
+      if (u < 0 || u > 1 || v < 0 || v > 1) return;
+      const { nx, ny, T } = lastResult.field2D;
+      const i = Math.min(nx - 1, Math.max(0, Math.floor(u * nx)));
+      const j = Math.min(ny - 1, Math.max(0, Math.floor(v * ny)));
+      const xMm = u * lastResult.inputs.lengthMm;
+      const yMm = v * lastResult.inputs.widthMm;
+      $('probeBadge').textContent = `Probe (${xMm.toFixed(1)}, ${yMm.toFixed(1)}) mm → T_base = ${T[j * nx + i].toFixed(2)} °C`;
+    });
+
+    $('btnLang').addEventListener('click', () => {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      applyLang();
+    });
+
+    $('btnExport').addEventListener('click', () => {
+      if (!lastResult) return;
+      const payload = {
+        product: 'Kova Therm',
+        exportedAt: new Date().toISOString(),
+        inputs: lastResult.inputs,
+        stage1: lastResult.stage1,
+        field2D: {
+          nx: lastResult.field2D.nx,
+          ny: lastResult.field2D.ny,
+          Tmax: lastResult.field2D.Tmax,
+          Tmin: lastResult.field2D.Tmin,
+          Tavg: lastResult.field2D.Tavg,
+          Qin: lastResult.field2D.Qin,
+          Qout: lastResult.field2D.Qout,
+          fluxResidualRel: lastResult.field2D.resRel,
+          sources: lastResult.field2D.sources.map(({ ovs, ...rest }) => rest),
+        },
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kova-therm-report-${mode}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    window.addEventListener('resize', () => { if (lastResult) drawHeatmap(lastResult); });
+
+    // Initialize
+    loadPreset('gpuLiquid');
+    applyLang();
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "schema": "KOVA_BRANDED_HOUSE_PRICING_SSOT_V1",
+  "master_brand": "Kova",
+  "product": "Kova Silicon",
+  "product_slug": "kova_silicon",
+  "category_id": "multi_vt_leakage_eco",
+  "archetype": "cleanroom_compliance",
+  "sibling_suite": [
+    "Kova PDF",
+    "Kova Cut",
+    "Kova Paper",
+    "Kova Silicon"
+  ],
+  "tool_count": 4,
+  "industrial_engines": [
+    "KovaSiliconEngine (ExactSynth Multi-Vt ECO + Slack Audit + OpenROAD Tcl + 2D IR Drop)"
+  ],
+  "currency": "USD",
+  "business_model": "freemium_saas_subscription_with_signed_license_entitlement",
+  "checkout_channels": {
+    "pro_creem": "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
+    "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    "cn_afdian": "https://ifdian.net/item/ac285e5c04f011f2b858525400c8052f"
+  },
+  "tiers": [
+    {
+      "id": "starter_free",
+      "name": "Starter Cleanroom",
+      "price_usd": 0,
+      "billing": "forever",
+      "upload_bytes": 0
+    },
+    {
+      "id": "pro_annual",
+      "name": "Kova Silicon Pro",
+      "price_usd": 79,
+      "billing": "annual",
+      "upload_bytes": 0
+    },
+    {
+      "id": "team_annual",
+      "name": "SoC Team & Kova Pass",
+      "price_usd": 199,
+      "billing": "annual_per_seat",
+      "upload_bytes": 0
+    }
+  ]
+}

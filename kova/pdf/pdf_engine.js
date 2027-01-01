@@ -359,6 +359,23 @@ export async function inspectPdfPageCount(bytes, password = "") {
   return doc.getPageCount();
 }
 
+async function renderPageUnthrottled(page, ctx, viewport) {
+  const origRaf = globalThis.requestAnimationFrame;
+  const origCancelRaf = globalThis.cancelAnimationFrame;
+  if (typeof origRaf === "function") {
+    globalThis.requestAnimationFrame = (cb) => setTimeout(() => cb(performance.now()), 0);
+    globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
+  }
+  try {
+    await page.render({ canvasContext: ctx, viewport, intent: "print" }).promise;
+  } finally {
+    if (typeof origRaf === "function") {
+      globalThis.requestAnimationFrame = origRaf;
+      globalThis.cancelAnimationFrame = origCancelRaf;
+    }
+  }
+}
+
 export async function renderPdfPagesToCanvases(bytes, scale = 0.65, maxPages = 12) {
   const pdfjs = await getPdfJs();
   const loadingTask = pdfjs.getDocument({ data: bytes.slice(0), isEvalSupported: false, useSystemFonts: true, verbosity: 0 });
@@ -372,7 +389,7 @@ export async function renderPdfPagesToCanvases(bytes, scale = 0.65, maxPages = 1
     canvas.width = Math.round(vp.width);
     canvas.height = Math.round(vp.height);
     const ctx = canvas.getContext("2d");
-    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    await renderPageUnthrottled(page, ctx, vp);
     out.push({ pageNum: i, canvas, width: canvas.width, height: canvas.height, totalPages: pdf.numPages });
   }
   return out;
@@ -1125,7 +1142,7 @@ export async function ocrAndSearchablePdf(fileEntry, options = {}) {
     canvas.width = Math.round(vp.width);
     canvas.height = Math.round(vp.height);
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    await renderPageUnthrottled(page, ctx, vp);
 
     const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
     const d = imgData.data;

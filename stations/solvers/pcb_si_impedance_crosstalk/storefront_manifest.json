@@ -1,0 +1,43 @@
+{
+  "schema": "PHYSMAT_STOREFRONT_MANIFEST_V1",
+  "product_id": "kova-si-pcb-impedance-crosstalk",
+  "brand": "PhysMat Lab",
+  "product_name": "Kova SI",
+  "tagline_en": "Deterministic Offline PCB Impedance, Crosstalk & 28 GHz Insertion Loss Workbench",
+  "tagline_zh": "离线确定性 PCB 阻抗、串扰与 28 GHz 插入损耗求解工作台",
+  "category": "EDA / Signal Integrity Solver",
+  "replaces_incumbents": [
+    {
+      "name": "Ansys SIwave",
+      "typical_annual_usd": 18000
+    },
+    {
+      "name": "Siemens HyperLynx SI",
+      "typical_annual_usd": 15000
+    }
+  ],
+  "runtime": {
+    "mode": "100% Air-Gapped / Offline Browser + Node ESM CLI",
+    "zero_upload": true,
+    "dependencies": 0,
+    "entrypoint_html": "index.html",
+    "entrypoint_cli": "solver.mjs",
+    "verifier": "verify.mjs",
+    "verification_receipt": "verification_receipt.json"
+  },
+  "capabilities": [
+    "IPC-2141A & Hammerstad-Jensen finite-thickness Microstrip / Stripline Z0 & eps_eff",
+    "Kirschning-Jansen & Cohn AGM edge-coupled differential pair Z_odd, Z_even, Z_diff",
+    "Modal mutual L/C crosstalk coefficients (Kb, Kf, NEXT, FEXT) & saturation length",
+    "Wheeler skin-effect + Hammerstad-Morgan roughness + dielectric tan(delta) 1-28 GHz loss sweep",
+    "Via stub quarter-wave resonance f_res = c / (4 * L_stub * sqrt(eps_r)) & backdrill check",
+    "Interactive SVG PCB stackup cross-section, 1-28 GHz loss chart, CSV/JSON export, EN/ZH UI"
+  ],
+  "pricing_and_checkout": {
+    "creem_checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ",
+    "afdian_cn_url": "https://ifdian.net/a/physmatlab",
+    "website": "https://physmatlab.com",
+    "support_email": "hello@physmatlab.com",
+    "licensing_email": "licensing@physmatlab.com"
+  }
+}

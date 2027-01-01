@@ -1,0 +1,12 @@
+# Kova Access (Kova Branded House)
+
+Archetype: oxford_monograph
+Category: pdf_ua_ada_accessibility
+Local Tools (4, 0 bytes uploaded):
+- PDF/UA-1 Structure Audit (/pdfua-audit/): Scan raw PDF bytes for /StructTreeRoot, /MarkInfo, /Lang, /Title, /Alt coverage, table /TH headers, and heading skips.
+- WCAG 2.2 & APCA Contrast Lab (/wcag-contrast-lab/): Compute exact WCAG 2.2 relative luminance ratios, APCA W3 perceptual Lc scores, and minimal-shift AA/AAA color fixes.
+- Alt-Text & Artifact Matrix (/alt-text-matrix/): Detect missing /Alt text, raw filename placeholders, redundant prefixes, and untagged decorative artifacts.
+- ADA Title II Remediation Pack (/ada-remediation-pack/): Compile PDF/UA defects, contrast audits, and effort estimates into downloadable standalone HTML & JSON remediation reports.
+
+Engines: KovaAccessEngine (PDF/UA-1 Binary Scanner + WCAG 2.2 / APCA Contrast Core)
+Pricing: $0 Starter Local | $49 Kova Access Pro | $99 Compliance Team & Kova Pass

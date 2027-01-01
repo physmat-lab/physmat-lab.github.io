@@ -1,0 +1,3572 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PhysMat Lab · Kova Deterministic x402 Oracle API Matrix",
+    "version": "1.0.0",
+    "summary": "16 deterministic verification & engineering computation endpoints backed by 5 specialized MCP servers.",
+    "description": "Zero-dependency deterministic verification APIs mapped 1-to-1 from the 5 Kova vertical MCP servers. Supports Base Mainnet USDC (eip155:8453) pay-per-call via x402 v1/v2 ($0.02-$0.20/call) and instant human checkout via X-Payment-Checkout-Url.",
+    "contact": {
+      "name": "PhysMat Lab",
+      "url": "https://physmatlab.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.physmatlab.com",
+      "description": "Production Edge Gateway"
+    }
+  ],
+  "x-x402": {
+    "version": 2,
+    "network": "eip155:8453",
+    "network_legacy": "base",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+    "facilitator": "https://facilitator.payai.network",
+    "checkout_url_header": "X-Payment-Checkout-Url",
+    "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing",
+    "charge_policy": "Only valid 200 JSON responses are settled. 400 validation errors and 5xx errors are never charged."
+  },
+  "tags": [
+    {
+      "name": "kova-pdf-compliance-mcp",
+      "description": "Deterministic local verification for PDF/UA & ADA accessibility, FRCP legal redaction leak detection, and PDF/X-4 prepress TAC/DPI/bleed preflight."
+    },
+    {
+      "name": "kova-cad-mfg-mcp",
+      "description": "Deterministic 2D guillotine sheet cutlist optimization, ASCII DXF laser pierce/cut-length quoting, and DIN 6935 sheet-metal bend DFM calculations."
+    },
+    {
+      "name": "kova-eu-compliance-mcp",
+      "description": "Deterministic EU compliance verification: EN 16931 e-invoice BR-CO rules, CycloneDX NTIA/EU CRA 2027 SBOM auditing, and Luhn/IBAN-verified GDPR PII scrubbing."
+    },
+    {
+      "name": "kova-engineering-oracle-mcp",
+      "description": "Deterministic hardware physics verifiers for PCB IPC-2141 controlled impedance, heatsink thermal resistance, 3D container load stability, and 2-RC battery ECM simulation."
+    },
+    {
+      "name": "kova-code-academic-mcp",
+      "description": "Deterministic code test-integrity ratchet catching fake-green shortcuts, BibTeX & ISO 26324 DOI syntax auditing, and double-blind manuscript leak scanning."
+    }
+  ],
+  "paths": {
+    "/v1/x402/kova/pdf-ua-ada-audit": {
+      "post": {
+        "operationId": "x402KovaPdfUaAdaAudit",
+        "tags": [
+          "kova-pdf-compliance-mcp"
+        ],
+        "summary": "PDF/UA & ADA Accessibility Audit ($0.05 USDC via x402 on Base)",
+        "description": "Deterministic ISO 14289-1 (PDF/UA) and WCAG 2.1 AA structural audit: checks MarkInfo, StructTreeRoot, Lang, Title, ViewerPreferences, XMP pdfuaid, Figure Alt text, table TH headers, and heading hierarchy.",
+        "x-kova-mcp": {
+          "server": "kova-pdf-compliance-mcp",
+          "registry_id": "io.github.physmat-lab/kova-pdf-compliance-mcp",
+          "tool": "pdf_ua_ada_audit"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.05,
+          "price_usdc_units": "50000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pdf_text": {
+                    "type": "string",
+                    "description": "Raw PDF source or ASCII object dump starting with %PDF-."
+                  },
+                  "pdf_base64": {
+                    "type": "string",
+                    "description": "Base64-encoded PDF bytes (alternative to pdf_text)."
+                  },
+                  "standard": {
+                    "type": "string",
+                    "enum": [
+                      "PDF/UA-1",
+                      "PDF/UA-2",
+                      "WCAG-2.1-AA"
+                    ],
+                    "default": "PDF/UA-1"
+                  },
+                  "strict_mode": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                }
+              },
+              "example": {
+                "pdf_text": "%PDF-1.7\n1 0 obj << /Type /Catalog /Lang (en-US) /MarkInfo << /Marked true >> /StructTreeRoot 2 0 R /ViewerPreferences << /DisplayDocTitle true >> >> endobj\n2 0 obj << /Title (Annual Accessibility Report) /S /Figure /Alt (Revenue chart 2026) /TH 1 /H1 1 /H2 1 /ToUnicode 3 0 R >> endobj\npdfuaid:part=1\n%%EOF",
+                "standard": "PDF/UA-1",
+                "strict_mode": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "compliant": {
+                      "type": "boolean"
+                    },
+                    "score_0_100": {
+                      "type": "number"
+                    },
+                    "pdf_version": {
+                      "type": "string"
+                    },
+                    "violations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "compliant",
+                    "score_0_100",
+                    "violations",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "compliant": true,
+                  "score_0_100": 100,
+                  "pdf_version": "1.7",
+                  "violations": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/x402/kova/frcp-redaction-verify": {
+      "post": {
+        "operationId": "x402KovaFrcpRedactionVerify",
+        "tags": [
+          "kova-pdf-compliance-mcp"
+        ],
+        "summary": "FRCP Legal Redaction Leak Verifier ($0.12 USDC via x402 on Base)",
+        "description": "Deterministic FRCP Rule 26 redaction verifier that detects overlay-only black boxes over live text, unflattened /Redact annotations, incremental %%EOF history leaks, invisible 3 Tr text, and recoverable forbidden terms.",
+        "x-kova-mcp": {
+          "server": "kova-pdf-compliance-mcp",
+          "registry_id": "io.github.physmat-lab/kova-pdf-compliance-mcp",
+          "tool": "frcp_redaction_verify"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.12,
+          "price_usdc_units": "120000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pdf_text": {
+                    "type": "string",
+                    "description": "Raw redacted PDF source or ASCII object dump."
+                  },
+                  "pdf_base64": {
+                    "type": "string",
+                    "description": "Base64-encoded PDF bytes."
+                  },
+                  "forbidden_terms": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Sensitive strings that must be completely absent."
+                  },
+                  "bates_prefix": {
+                    "type": "string",
+                    "description": "Optional Bates stamp prefix (e.g. 'ACME-')."
+                  },
+                  "require_zero_hidden_text": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                }
+              },
+              "example": {
+                "pdf_text": "%PDF-1.7\n1 0 obj << /Type /Page >> stream\nBT (ACME-000142) Tj ET\nendstream endobj\n%%EOF",
+                "forbidden_terms": [
+                  "123-45-6789",
+                  "ConfidentialSettlement"
+                ],
+                "bates_prefix": "ACME-",
+                "require_zero_hidden_text": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "redaction_safe": {
+                      "type": "boolean"
+                    },
+                    "risk_level": {
+                      "type": "string",
+                      "enum": [
+                        "PASS",
+                        "HIGH",
+                        "CRITICAL"
+                      ]
+                    },
+                    "leaked_terms_count": {
+                      "type": "integer"
+                    },
+                    "fake_blackout_rects_detected": {
+                      "type": "integer"
+                    },
+                    "violations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "redaction_safe",
+                    "risk_level",
+                    "leaked_terms_count",
+                    "violations",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "redaction_safe": true,
+                  "risk_level": "PASS",
+                  "leaked_terms_count": 0,
+                  "fake_blackout_rects_detected": 0,
+                  "violations": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/x402/kova/pdf-x4-prepress-tac-check": {
+      "post": {
+        "operationId": "x402KovaPdfX4PrepressTacCheck",
+        "tags": [
+          "kova-pdf-compliance-mcp"
+        ],
+        "summary": "PDF/X-4 Prepress TAC, DPI & Bleed Preflight ($0.08 USDC via x402 on Base)",
+        "description": "Deterministic ISO 15930-7 PDF/X-4 prepress preflight checking CMYK Total Area Coverage (TAC %), effective raster DPI, TrimBox vs BleedBox margins, unconverted DeviceRGB leaks, OutputIntents, and font embedding.",
+        "x-kova-mcp": {
+          "server": "kova-pdf-compliance-mcp",
+          "registry_id": "io.github.physmat-lab/kova-pdf-compliance-mcp",
+          "tool": "pdf_x4_prepress_tac_check"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.08,
+          "price_usdc_units": "80000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pdf_text": {
+                    "type": "string",
+                    "description": "Optional raw PDF stream for automatic CMYK operator & box extraction."
+                  },
+                  "pdf_base64": {
+                    "type": "string",
+                    "description": "Optional Base64-encoded PDF bytes."
+                  },
+                  "prepress_spec": {
+                    "type": "object",
+                    "properties": {
+                      "trim_box_mm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "bleed_box_mm": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "min_bleed_mm": {
+                        "type": "number",
+                        "default": 3
+                      },
+                      "tac_limit_pct": {
+                        "type": "number",
+                        "default": 300
+                      },
+                      "min_image_dpi": {
+                        "type": "number",
+                        "default": 300
+                      },
+                      "has_output_intent": {
+                        "type": "boolean",
+                        "default": true
+                      },
+                      "cmyk_samples": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "c": {
+                              "type": "number"
+                            },
+                            "m": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "k": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      },
+                      "images": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "width_px": {
+                              "type": "number"
+                            },
+                            "height_px": {
+                              "type": "number"
+                            },
+                            "placed_w_mm": {
+                              "type": "number"
+                            },
+                            "placed_h_mm": {
+                              "type": "number"
+                            },
+                            "color_space": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "fonts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "embedded": {
+                              "type": "boolean"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "example": {
+                "prepress_spec": {
+                  "trim_box_mm": [
+                    210,
+                    297
+                  ],
+                  "bleed_box_mm": [
+                    216,
+                    303
+                  ],
+                  "min_bleed_mm": 3,
+                  "tac_limit_pct": 300,
+                  "min_image_dpi": 300,
+                  "cmyk_samples": [
+                    {
+                      "label": "rich_black_banner",
+                      "c": 60,
+                      "m": 40,
+                      "y": 40,
+                      "k": 100
+                    },
+                    {
+                      "label": "brand_navy",
+                      "c": 100,
+                      "m": 75,
+                      "y": 10,
+                      "k": 35
+                    }
+                  ],
+                  "images": [
+                    {
+                      "name": "cover_hero",
+                      "width_px": 2550,
+                      "height_px": 3570,
+                      "placed_w_mm": 210,
+                      "placed_h_mm": 297,
+                      "color_space": "CMYK"
+                    }
+                  ],
+                  "fonts": [
+                    {
+                      "name": "Inter-SemiBold",
+                      "embedded": true
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "press_ready": {
+                      "type": "boolean"
+                    },
+                    "max_tac_pct": {
+                      "type": "number"
+                    },
+                    "min_effective_dpi": {
+                      "type": "number"
+                    },
+                    "bleed_ok": {
+                      "type": "boolean"
+                    },
+                    "violations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "press_ready",
+                    "max_tac_pct",
+                    "min_effective_dpi",
+                    "bleed_ok",
+                    "violations",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "press_ready": true,
+                  "max_tac_pct": 240,
+                  "min_effective_dpi": 305.31,
+                  "bleed_ok": true,
+                  "violations": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/x402/kova/cutlist-2d-guillotine": {
+      "post": {
+        "operationId": "x402KovaCutlist2dGuillotine",
+        "tags": [
+          "kova-cad-mfg-mcp"
+        ],
+        "summary": "2D Guillotine Panel Cutlist Optimizer ($0.10 USDC via x402 on Base)",
+        "description": "Deterministic 2D guillotine nesting for wood/sheet-metal panels with saw kerf, trim margins, grain-lock rotation control, cut-line list, and formal zero-overlap verification.",
+        "x-kova-mcp": {
+          "server": "kova-cad-mfg-mcp",
+          "registry_id": "io.github.physmat-lab/kova-cad-mfg-mcp",
+          "tool": "cutlist_2d_guillotine"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.1,
+          "price_usdc_units": "100000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "stock_sheet": {
+                    "type": "object",
+                    "properties": {
+                      "width_mm": {
+                        "type": "number"
+                      },
+                      "height_mm": {
+                        "type": "number"
+                      },
+                      "cost_per_sheet_usd": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "width_mm",
+                      "height_mm"
+                    ]
+                  },
+                  "kerf_mm": {
+                    "type": "number",
+                    "default": 3
+                  },
+                  "trim_margin_mm": {
+                    "type": "number",
+                    "default": 5
+                  },
+                  "allow_rotation": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "parts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "width_mm": {
+                          "type": "number"
+                        },
+                        "height_mm": {
+                          "type": "number"
+                        },
+                        "qty": {
+                          "type": "integer",
+                          "default": 1
+                        },
+                        "grain_locked": {
+                          "type": "boolean",
+                          "default": false
+                        }
+                      },
+                      "required": [
+                        "width_mm",
+                        "height_mm"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "stock_sheet",
+                  "parts"
+                ]
+              },
+              "example": {
+                "stock_sheet": {
+                  "width_mm": 2440,
+                  "height_mm": 1220,
+                  "cost_per_sheet_usd": 58
+                },
+                "kerf_mm": 3.2,
+                "trim_margin_mm": 10,
+                "allow_rotation": true,
+                "parts": [
+                  {
+                    "id": "side_panel",
+                    "width_mm": 800,
+                    "height_mm": 550,
+                    "qty": 2
+                  },
+                  {
+                    "id": "shelf",
+                    "width_mm": 760,
+                    "height_mm": 400,
+                    "qty": 3
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "sheets_used": {
+                      "type": "integer"
+                    },
+                    "total_parts_placed": {
+                      "type": "integer"
+                    },
+                    "material_utilization_pct": {
+                      "type": "number"
+                    },
+                    "overlap_verified_zero": {
+                      "type": "boolean"
+                    },
+                    "placements": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "sheets_used",
+                    "total_parts_placed",
+                    "material_utilization_pct",
+                    "overlap_verified_zero",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "sheets_used": 1,
+                  "total_parts_placed": 5,
+                  "material_utilization_pct": 60.19,
+                  "overlap_verified_zero": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/x402/kova/dxf-laser-pierce-quote": {
+      "post": {
+        "operationId": "x402KovaDxfLaserPierceQuote",
+        "tags": [
+          "kova-cad-mfg-mcp"
+        ],
+        "summary": "DXF Fiber-Laser Pierce & Cost Quoter ($0.15 USDC via x402 on Base)",
+        "description": "Deterministic ASCII DXF entity parser (LINE, CIRCLE, ARC, LWPOLYLINE with bulge) calculating exact cut perimeter, contour pierce count, bounding box, cycle time, and unit price.",
+        "x-kova-mcp": {
+          "server": "kova-cad-mfg-mcp",
+          "registry_id": "io.github.physmat-lab/kova-cad-mfg-mcp",
+          "tool": "dxf_laser_pierce_quote"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.15,
+          "price_usdc_units": "150000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "dxf_text": {
+                    "type": "string",
+                    "description": "ASCII DXF file text containing ENTITIES section."
+                  },
+                  "geometry_summary": {
+                    "type": "object",
+                    "properties": {
+                      "total_cut_length_mm": {
+                        "type": "number"
+                      },
+                      "pierce_count": {
+                        "type": "integer"
+                      },
+                      "width_mm": {
+                        "type": "number"
+                      },
+                      "height_mm": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "material": {
+                    "type": "string",
+                    "enum": [
+                      "mild_steel",
+                      "stainless_304",
+                      "aluminum_5052",
+                      "brass"
+                    ],
+                    "default": "mild_steel"
+                  },
+                  "thickness_mm": {
+                    "type": "number",
+                    "default": 2
+                  },
+                  "laser_power_kw": {
+                    "type": "number",
+                    "default": 6
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "default": 10
+                  },
+                  "shop_rate_usd_per_hr": {
+                    "type": "number",
+                    "default": 95
+                  }
+                }
+              },
+              "example": {
+                "dxf_text": "0\nSECTION\n2\nENTITIES\n0\nLWPOLYLINE\n70\n1\n10\n0\n20\n0\n10\n150\n20\n0\n10\n150\n20\n100\n10\n0\n20\n100\n0\nCIRCLE\n10\n75\n20\n50\n40\n12\n0\nENDSEC\n0\nEOF",
+                "material": "stainless_304",
+                "thickness_mm": 2,
+                "laser_power_kw": 6,
+                "quantity": 25
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "total_cut_length_mm": {
+                      "type": "number"
+                    },
+                    "pierce_count": {
+                      "type": "integer"
+                    },
+                    "cycle_time_sec_per_part": {
+                      "type": "number"
+                    },
+                    "unit_price_usd": {
+                      "type": "number"
+                    },
+                    "total_price_usd": {
+                      "type": "number"
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "total_cut_length_mm",
+                    "pierce_count",
+                    "unit_price_usd",
+                    "total_price_usd",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "total_cut_length_mm": 575.398,
+                  "pierce_count": 2,
+                  "unit_price_usd": 2.41,
+                  "total_price_usd": 60.25
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/x402/kova/sheet-metal-bend-dfm": {
+      "post": {
+        "operationId": "x402KovaSheetMetalBendDfm",
+        "tags": [
+          "kova-cad-mfg-mcp"
+        ],
+        "summary": "Sheet-Metal Bend Allowance & DFM Verifier ($0.06 USDC via x402 on Base)",
+        "description": "Deterministic DIN 6935 sheet-metal bending solver computing K-factor, Bend Allowance (BA), Outside Setback (OSSB), Bend Deduction (BD), flat pattern length, V-die opening, air-bend tonnage, and hole-distortion DFM.",
+        "x-kova-mcp": {
+          "server": "kova-cad-mfg-mcp",
+          "registry_id": "io.github.physmat-lab/kova-cad-mfg-mcp",
+          "tool": "sheet_metal_bend_dfm"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.06,
+          "price_usdc_units": "60000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "material": {
+                    "type": "string",
+                    "enum": [
+                      "mild_steel",
+                      "stainless_304",
+                      "aluminum_5052",
+                      "aluminum_6061_t6",
+                      "copper"
+                    ],
+                    "default": "mild_steel"
+                  },
+                  "thickness_mm": {
+                    "type": "number"
+                  },
+                  "bend_angle_deg": {
+                    "type": "number",
+                    "default": 90
+                  },
+                  "inside_radius_mm": {
+                    "type": "number"
+                  },
+                  "flange_lengths_mm": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2
+                  },
+                  "bend_length_mm": {
+                    "type": "number",
+                    "default": 100
+                  },
+                  "holes_near_bend": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "diameter_mm": {
+                          "type": "number"
+                        },
+                        "edge_distance_mm": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  },
+                  "k_factor_override": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "thickness_mm",
+                  "inside_radius_mm",
+                  "flange_lengths_mm"
+                ]
+              },
+              "example": {
+                "material": "mild_steel",
+                "thickness_mm": 2,
+                "bend_angle_deg": 90,
+                "inside_radius_mm": 2,
+                "flange_lengths_mm": [
+                  50,
+                  30
+                ],
+                "bend_length_mm": 200,
+                "holes_near_bend": [
+                  {
+                    "id": "M5_mount",
+                    "diameter_mm": 5.5,
+                    "edge_distance_mm": 8
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "dfm_pass": {
+                      "type": "boolean"
+                    },
+                    "k_factor": {
+                      "type": "number"
+                    },
+                    "bend_allowance_mm": {
+                      "type": "number"
+                    },
+                    "bend_deduction_mm": {
+                      "type": "number"
+                    },
+                    "flat_length_mm": {
+                      "type": "number"
+                    },
+                    "required_tonnage_metric_tons": {
+                      "type": "number"
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "dfm_pass",
+                    "bend_allowance_mm",
+                    "bend_deduction_mm",
+                    "flat_length_mm",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "dfm_pass": true,
+                  "k_factor": 0.38,
+                  "bend_allowance_mm": 4.335,
+                  "bend_deduction_mm": 3.665,
+                  "flat_length_mm": 76.335,
+                  "required_tonnage_metric_tons": 4.054
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/x402/kova/einvoice-en16931-validate": {
+      "post": {
+        "operationId": "x402KovaEinvoiceEn16931Validate",
+        "tags": [
+          "kova-eu-compliance-mcp"
+        ],
+        "summary": "EU EN 16931 / Factur-X E-Invoice Validator ($0.10 USDC via x402 on Base)",
+        "description": "Deterministic EN 16931-1 & Peppol BIS 3.0 invoice validator executing BR-02..BR-16 mandatory field checks, EU VAT ID checks, and BR-CO-10/13/14/15/16 arithmetic verification on JSON or UBL XML.",
+        "x-kova-mcp": {
+          "server": "kova-eu-compliance-mcp",
+          "registry_id": "io.github.physmat-lab/kova-eu-compliance-mcp",
+          "tool": "einvoice_en16931_validate"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.1,
+          "price_usdc_units": "100000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "invoice_xml": {
+                    "type": "string",
+                    "description": "Optional UBL 2.1 / CII XML invoice text."
+                  },
+                  "invoice": {
+                    "type": "object",
+                    "properties": {
+                      "invoice_id": {
+                        "type": "string"
+                      },
+                      "issue_date": {
+                        "type": "string"
+                      },
+                      "currency_code": {
+                        "type": "string"
+                      },
+                      "seller": {
+                        "type": "object"
+                      },
+                      "buyer": {
+                        "type": "object"
+                      },
+                      "lines": {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        }
+                      },
+                      "totals": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              },
+              "example": {
+                "invoice": {
+                  "invoice_id": "INV-2026-0042",
+                  "issue_date": "2026-06-15",
+                  "currency_code": "EUR",
+                  "seller": {
+                    "name": "Kova Precision GmbH",
+                    "vat_id": "DE123456789",
+                    "country_code": "DE"
+                  },
+                  "buyer": {
+                    "name": "Nordic Robotics AB",
+                    "vat_id": "SE556677889901",
+                    "country_code": "SE"
+                  },
+                  "lines": [
+                    {
+                      "id": "1",
+                      "description": "CNC Bracket",
+                      "quantity": 10,
+                      "unit_price": 45,
+                      "line_net_amount": 450,
+                      "vat_category": "S",
+                      "vat_rate_pct": 19
+                    },
+                    {
+                      "id": "2",
+                      "description": "Calibration",
+                      "quantity": 1,
+                      "unit_price": 150,
+                      "line_net_amount": 150,
+                      "vat_category": "S",
+                      "vat_rate_pct": 19
+                    }
+                  ],
+                  "totals": {
+                    "sum_line_net": 600,
+                    "allowance_total": 0,
+                    "charge_total": 0,
+                    "tax_exclusive_amount": 600,
+                    "tax_total_amount": 114,
+                    "tax_inclusive_amount": 714,
+                    "prepaid_amount": 0,
+                    "payable_amount": 714
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "valid": {
+                      "type": "boolean"
+                    },
+                    "rules_checked": {
+                      "type": "integer"
+                    },
+                    "rules_failed": {
+                      "type": "integer"
+                    },
+                    "computed_totals": {
+                      "type": "object"
+                    },
+                    "violations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "valid",
+                    "rules_checked",
+                    "rules_failed",
+                    "computed_totals",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "valid": true,
+                  "rules_checked": 15,
+                  "rules_failed": 0,
+                  "computed_totals": {
+                    "sum_line_net": 600,
+                    "tax_exclusive_amount": 600,
+                    "tax_total_amount": 114,
+                    "tax_inclusive_amount": 714,
+                    "payable_amount": 714
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/x402/kova/cra-sbom-cyclonedx-audit": {
+      "post": {
+        "operationId": "x402KovaCraSbomCyclonedxAudit",
+        "tags": [
+          "kova-eu-compliance-mcp"
+        ],
+        "summary": "EU CRA 2027 & NTIA CycloneDX SBOM Auditor ($0.20 USDC via x402 on Base)",
+        "description": "Deterministic CycloneDX 1.4-1.6 SBOM auditor verifying NTIA Minimum Elements, SHA-256 component integrity hashes, dependency graph DAG acyclicity, copyleft flags, and EU CRA Art. 14 24h ENISA CVE alert triggers.",
+        "x-kova-mcp": {
+          "server": "kova-eu-compliance-mcp",
+          "registry_id": "io.github.physmat-lab/kova-eu-compliance-mcp",
+          "tool": "cra_sbom_cyclonedx_audit"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.2,
+          "price_usdc_units": "200000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sbom": {
+                    "description": "CycloneDX JSON object or serialized JSON string."
+                  },
+                  "strict_eu_cra": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                },
+                "required": [
+                  "sbom"
+                ]
+              },
+              "example": {
+                "strict_eu_cra": true,
+                "sbom": {
+                  "bomFormat": "CycloneDX",
+                  "specVersion": "1.5",
+                  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79",
+                  "metadata": {
+                    "timestamp": "2026-06-15T10:00:00Z",
+                    "tools": [
+                      {
+                        "name": "kova-sbom-cli",
+                        "version": "1.0.0"
+                      }
+                    ],
+                    "component": {
+                      "name": "smart-plc-firmware",
+                      "version": "2.4.1"
+                    }
+                  },
+                  "components": [
+                    {
+                      "bom-ref": "pkg:c/mbedtls@3.6.0",
+                      "name": "mbedtls",
+                      "version": "3.6.0",
+                      "supplier": {
+                        "name": "TrustedFirmware"
+                      },
+                      "purl": "pkg:generic/mbedtls@3.6.0",
+                      "hashes": [
+                        {
+                          "alg": "SHA-256",
+                          "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                        }
+                      ],
+                      "licenses": [
+                        {
+                          "license": {
+                            "id": "Apache-2.0"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "dependencies": [
+                    {
+                      "ref": "pkg:c/mbedtls@3.6.0",
+                      "dependsOn": []
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "compliant": {
+                      "type": "boolean"
+                    },
+                    "ntia_score_0_100": {
+                      "type": "number"
+                    },
+                    "cra_readiness_grade": {
+                      "type": "string"
+                    },
+                    "component_count": {
+                      "type": "integer"
+                    },
+                    "enisa_24h_alert_required": {
+                      "type": "boolean"
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "compliant",
+                    "ntia_score_0_100",
+                    "cra_readiness_grade",
+                    "component_count",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "compliant": true,
+                  "ntia_score_0_100": 100,
+                  "cra_readiness_grade": "A",
+                  "component_count": 1,
+                  "enisa_24h_alert_required": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/x402/kova/pii-csv-json-scrub": {
+      "post": {
+        "operationId": "x402KovaPiiCsvJsonScrub",
+        "tags": [
+          "kova-eu-compliance-mcp"
+        ],
+        "summary": "GDPR PII CSV/JSON Scrubber (Luhn + IBAN MOD-97) ($0.04 USDC via x402 on Base)",
+        "description": "Deterministic zero-regex PII detector and redactor/pseudonymizer for CSV, JSON, and plain text featuring real Luhn card verification, ISO 13616 IBAN MOD-97 validation, Email, SSN, and IPv4 scrubbing.",
+        "x-kova-mcp": {
+          "server": "kova-eu-compliance-mcp",
+          "registry_id": "io.github.physmat-lab/kova-eu-compliance-mcp",
+          "tool": "pii_csv_json_scrub"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.04,
+          "price_usdc_units": "40000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "csv",
+                      "json",
+                      "text"
+                    ],
+                    "default": "csv"
+                  },
+                  "payload": {
+                    "description": "Raw CSV string, text string, or JSON object/array."
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "redact",
+                      "pseudonymize",
+                      "detect_only"
+                    ],
+                    "default": "redact"
+                  },
+                  "salt": {
+                    "type": "string",
+                    "default": "kova-gdpr-salt"
+                  },
+                  "enable_luhn_pan": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                },
+                "required": [
+                  "payload"
+                ]
+              },
+              "example": {
+                "format": "csv",
+                "mode": "redact",
+                "payload": "name,email,iban,card,ip\nAlice,alice@example.eu,DE89370400440532013000,4532015112830366,192.168.1.44"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "pii_found_count": {
+                      "type": "integer"
+                    },
+                    "luhn_verified_cards": {
+                      "type": "integer"
+                    },
+                    "iban_mod97_verified": {
+                      "type": "integer"
+                    },
+                    "gdpr_art32_clean": {
+                      "type": "boolean"
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "pii_found_count",
+                    "luhn_verified_cards",
+                    "iban_mod97_verified",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "pii_found_count": 4,
+                  "luhn_verified_cards": 1,
+                  "iban_mod97_verified": 1,
+                  "gdpr_art32_clean": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/x402/kova/pcb-ipc2141-impedance": {
+      "post": {
+        "operationId": "x402KovaPcbIpc2141Impedance",
+        "tags": [
+          "kova-engineering-oracle-mcp"
+        ],
+        "summary": "PCB IPC-2141 / Hammerstad-Jensen Impedance Solver ($0.04 USDC via x402 on Base)",
+        "description": "Deterministic PCB controlled-impedance solver for microstrip, stripline, and differential microstrip topologies returning Z0, Zdiff, Er_eff, propagation delay (ps/mm), L/C parasitics, and trace-width tuning delta.",
+        "x-kova-mcp": {
+          "server": "kova-engineering-oracle-mcp",
+          "registry_id": "io.github.physmat-lab/kova-engineering-oracle-mcp",
+          "tool": "pcb_ipc2141_impedance"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.04,
+          "price_usdc_units": "40000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "topology": {
+                    "type": "string",
+                    "enum": [
+                      "microstrip",
+                      "stripline",
+                      "diff_microstrip"
+                    ],
+                    "default": "microstrip"
+                  },
+                  "trace_width_mm": {
+                    "type": "number"
+                  },
+                  "dielectric_height_mm": {
+                    "type": "number"
+                  },
+                  "total_dielectric_mm": {
+                    "type": "number"
+                  },
+                  "copper_thickness_mm": {
+                    "type": "number",
+                    "default": 0.035
+                  },
+                  "er": {
+                    "type": "number",
+                    "default": 4.2
+                  },
+                  "trace_spacing_mm": {
+                    "type": "number"
+                  },
+                  "target_impedance_ohm": {
+                    "type": "number",
+                    "default": 50
+                  }
+                },
+                "required": [
+                  "trace_width_mm",
+                  "dielectric_height_mm"
+                ]
+              },
+              "example": {
+                "topology": "microstrip",
+                "trace_width_mm": 0.35,
+                "dielectric_height_mm": 0.2,
+                "copper_thickness_mm": 0.035,
+                "er": 4.2,
+                "target_impedance_ohm": 50
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "z0_ohm": {
+                      "type": "number"
+                    },
+                    "er_effective": {
+                      "type": "number"
+                    },
+                    "prop_delay_ps_per_mm": {
+                      "type": "number"
+                    },
+                    "within_10pct_tolerance": {
+                      "type": "boolean"
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "z0_ohm",
+                    "er_effective",
+                    "prop_delay_ps_per_mm",
+                    "within_10pct_tolerance",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "z0_ohm": 50.62,
+                  "er_effective": 3.19,
+                  "prop_delay_ps_per_mm": 5.96,
+                  "within_10pct_tolerance": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/x402/kova/heatsink-thermal-rth": {
+      "post": {
+        "operationId": "x402KovaHeatsinkThermalRth",
+        "tags": [
+          "kova-engineering-oracle-mcp"
+        ],
+        "summary": "Finned Heatsink Thermal Resistance & Junction Temp Solver ($0.06 USDC via x402 on Base)",
+        "description": "Deterministic conjugate thermal network solver combining Elenbaas natural / Teertstra forced channel convection, hyperbolic-tangent fin efficiency, and Stefan-Boltzmann radiation to verify semiconductor junction temperature.",
+        "x-kova-mcp": {
+          "server": "kova-engineering-oracle-mcp",
+          "registry_id": "io.github.physmat-lab/kova-engineering-oracle-mcp",
+          "tool": "heatsink_thermal_rth"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.06,
+          "price_usdc_units": "60000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "power_w": {
+                    "type": "number"
+                  },
+                  "ambient_temp_c": {
+                    "type": "number",
+                    "default": 25
+                  },
+                  "max_junction_temp_c": {
+                    "type": "number",
+                    "default": 100
+                  },
+                  "r_jc_c_per_w": {
+                    "type": "number",
+                    "default": 0.5
+                  },
+                  "r_cs_c_per_w": {
+                    "type": "number",
+                    "default": 0.2
+                  },
+                  "airflow_m_per_s": {
+                    "type": "number",
+                    "default": 1.5
+                  },
+                  "heatsink": {
+                    "type": "object",
+                    "properties": {
+                      "base_width_mm": {
+                        "type": "number"
+                      },
+                      "base_length_mm": {
+                        "type": "number"
+                      },
+                      "fin_count": {
+                        "type": "integer"
+                      },
+                      "fin_height_mm": {
+                        "type": "number"
+                      },
+                      "fin_thickness_mm": {
+                        "type": "number"
+                      },
+                      "material": {
+                        "type": "string",
+                        "enum": [
+                          "al_6063",
+                          "al_6061",
+                          "copper_c110"
+                        ],
+                        "default": "al_6063"
+                      },
+                      "emissivity": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "base_width_mm",
+                      "base_length_mm",
+                      "fin_count",
+                      "fin_height_mm",
+                      "fin_thickness_mm"
+                    ]
+                  }
+                },
+                "required": [
+                  "power_w",
+                  "heatsink"
+                ]
+              },
+              "example": {
+                "power_w": 35,
+                "ambient_temp_c": 30,
+                "max_junction_temp_c": 105,
+                "r_jc_c_per_w": 0.4,
+                "r_cs_c_per_w": 0.2,
+                "airflow_m_per_s": 2,
+                "heatsink": {
+                  "base_width_mm": 80,
+                  "base_length_mm": 100,
+                  "fin_count": 14,
+                  "fin_height_mm": 30,
+                  "fin_thickness_mm": 1.5,
+                  "material": "al_6063"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "thermal_pass": {
+                      "type": "boolean"
+                    },
+                    "r_sa_c_per_w": {
+                      "type": "number"
+                    },
+                    "t_junction_c": {
+                      "type": "number"
+                    },
+                    "thermal_margin_c": {
+                      "type": "number"
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "thermal_pass",
+                    "r_sa_c_per_w",
+                    "t_junction_c",
+                    "thermal_margin_c",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "thermal_pass": true,
+                  "r_sa_c_per_w": 0.58,
+                  "t_junction_c": 71.3,
+                  "thermal_margin_c": 33.7
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/x402/kova/pack-3d-bin-verify": {
+      "post": {
+        "operationId": "x402KovaPack3dBinVerify",
+        "tags": [
+          "kova-engineering-oracle-mcp"
+        ],
+        "summary": "3D Bin Packing & Static Stability Physics Verifier ($0.18 USDC via x402 on Base)",
+        "description": "Deterministic 3D Extreme-Point container packing solver and zero-tolerance AABB verifier checking collisions, wall boundaries, >=60% bottom gravity support, payload limits, and 3D Center-of-Gravity balance.",
+        "x-kova-mcp": {
+          "server": "kova-engineering-oracle-mcp",
+          "registry_id": "io.github.physmat-lab/kova-engineering-oracle-mcp",
+          "tool": "pack_3d_bin_verify"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.18,
+          "price_usdc_units": "180000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "container": {
+                    "type": "object",
+                    "properties": {
+                      "length_mm": {
+                        "type": "number"
+                      },
+                      "width_mm": {
+                        "type": "number"
+                      },
+                      "height_mm": {
+                        "type": "number"
+                      },
+                      "max_payload_kg": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "length_mm",
+                      "width_mm",
+                      "height_mm",
+                      "max_payload_kg"
+                    ]
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "length_mm": {
+                          "type": "number"
+                        },
+                        "width_mm": {
+                          "type": "number"
+                        },
+                        "height_mm": {
+                          "type": "number"
+                        },
+                        "weight_kg": {
+                          "type": "number"
+                        },
+                        "qty": {
+                          "type": "integer",
+                          "default": 1
+                        },
+                        "upright_only": {
+                          "type": "boolean",
+                          "default": false
+                        }
+                      }
+                    }
+                  },
+                  "placements": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "z": {
+                          "type": "number"
+                        },
+                        "l": {
+                          "type": "number"
+                        },
+                        "w": {
+                          "type": "number"
+                        },
+                        "h": {
+                          "type": "number"
+                        },
+                        "weight_kg": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "container"
+                ]
+              },
+              "example": {
+                "container": {
+                  "length_mm": 1200,
+                  "width_mm": 800,
+                  "height_mm": 1000,
+                  "max_payload_kg": 500
+                },
+                "items": [
+                  {
+                    "id": "motor_crate",
+                    "length_mm": 600,
+                    "width_mm": 400,
+                    "height_mm": 400,
+                    "weight_kg": 45,
+                    "qty": 4,
+                    "upright_only": true
+                  },
+                  {
+                    "id": "controller_box",
+                    "length_mm": 400,
+                    "width_mm": 400,
+                    "height_mm": 300,
+                    "weight_kg": 12,
+                    "qty": 4,
+                    "upright_only": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "valid_pack": {
+                      "type": "boolean"
+                    },
+                    "items_packed": {
+                      "type": "integer"
+                    },
+                    "volume_utilization_pct": {
+                      "type": "number"
+                    },
+                    "collisions_count": {
+                      "type": "integer"
+                    },
+                    "floating_items_count": {
+                      "type": "integer"
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "valid_pack",
+                    "items_packed",
+                    "volume_utilization_pct",
+                    "collisions_count",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "valid_pack": true,
+                  "items_packed": 8,
+                  "volume_utilization_pct": 60,
+                  "collisions_count": 0,
+                  "floating_items_count": 0
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/x402/kova/battery-ecm-soc-step": {
+      "post": {
+        "operationId": "x402KovaBatteryEcmSocStep",
+        "tags": [
+          "kova-engineering-oracle-mcp"
+        ],
+        "summary": "2-RC Thevenin Battery ECM SoC & Thermal Stepper ($0.05 USDC via x402 on Base)",
+        "description": "Unconditionally stable exact-exponential 2-RC Thevenin Equivalent Circuit Model (NMC/LFP/NCA) with Arrhenius R0(T) correction computing SoC, OCV, polarization voltages, terminal voltage, Joule heat loss, and cutoff flags.",
+        "x-kova-mcp": {
+          "server": "kova-engineering-oracle-mcp",
+          "registry_id": "io.github.physmat-lab/kova-engineering-oracle-mcp",
+          "tool": "battery_ecm_soc_step"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.05,
+          "price_usdc_units": "50000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "chemistry": {
+                    "type": "string",
+                    "enum": [
+                      "NMC",
+                      "LFP",
+                      "NCA"
+                    ],
+                    "default": "NMC"
+                  },
+                  "nominal_capacity_ah": {
+                    "type": "number"
+                  },
+                  "soc_init": {
+                    "type": "number",
+                    "default": 0.85
+                  },
+                  "v_rc1_init_v": {
+                    "type": "number",
+                    "default": 0
+                  },
+                  "v_rc2_init_v": {
+                    "type": "number",
+                    "default": 0
+                  },
+                  "r0_ohm": {
+                    "type": "number",
+                    "default": 0.025
+                  },
+                  "r1_ohm": {
+                    "type": "number",
+                    "default": 0.015
+                  },
+                  "c1_f": {
+                    "type": "number",
+                    "default": 1500
+                  },
+                  "r2_ohm": {
+                    "type": "number",
+                    "default": 0.01
+                  },
+                  "c2_f": {
+                    "type": "number",
+                    "default": 12000
+                  },
+                  "temperature_c": {
+                    "type": "number",
+                    "default": 25
+                  },
+                  "steps": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "current_a": {
+                          "type": "number"
+                        },
+                        "dt_s": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "current_a",
+                        "dt_s"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "nominal_capacity_ah",
+                  "steps"
+                ]
+              },
+              "example": {
+                "chemistry": "NMC",
+                "nominal_capacity_ah": 5,
+                "soc_init": 0.9,
+                "r0_ohm": 0.025,
+                "r1_ohm": 0.012,
+                "c1_f": 1800,
+                "r2_ohm": 0.008,
+                "c2_f": 15000,
+                "temperature_c": 25,
+                "steps": [
+                  {
+                    "current_a": 5,
+                    "dt_s": 120
+                  },
+                  {
+                    "current_a": 10,
+                    "dt_s": 60
+                  },
+                  {
+                    "current_a": 0,
+                    "dt_s": 120
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "soc_final": {
+                      "type": "number"
+                    },
+                    "terminal_voltage_final_v": {
+                      "type": "number"
+                    },
+                    "net_energy_wh": {
+                      "type": "number"
+                    },
+                    "heat_loss_wh": {
+                      "type": "number"
+                    },
+                    "voltage_cutoff_triggered": {
+                      "type": "boolean"
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "soc_final",
+                    "terminal_voltage_final_v",
+                    "net_energy_wh",
+                    "heat_loss_wh",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "soc_final": 0.83333,
+                  "terminal_voltage_final_v": 4.051,
+                  "net_energy_wh": 1.29,
+                  "heat_loss_wh": 0.068,
+                  "voltage_cutoff_triggered": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/x402/kova/anti-mock-test-ratchet": {
+      "post": {
+        "operationId": "x402KovaAntiMockTestRatchet",
+        "tags": [
+          "kova-code-academic-mcp"
+        ],
+        "summary": "Anti-Mock & Fake-Green Test Ratchet ($0.05 USDC via x402 on Base)",
+        "description": "Deterministic zero-regex static ratchet detecting AI test-weakening shortcuts (assert True, 1==1, silent except:pass, skipped tests, zero-assertion tests, mock-only suites, TODO stubs, and test-count regressions).",
+        "x-kova-mcp": {
+          "server": "kova-code-academic-mcp",
+          "registry_id": "io.github.physmat-lab/kova-code-academic-mcp",
+          "tool": "anti_mock_test_ratchet"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.05,
+          "price_usdc_units": "50000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "description": "Single-file source or test code."
+                  },
+                  "filename": {
+                    "type": "string",
+                    "default": "test_suite.py"
+                  },
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "code": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code"
+                      ]
+                    }
+                  },
+                  "strict_mode": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "baseline_test_count": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "filename": "test_solver.mjs",
+                "strict_mode": true,
+                "baseline_test_count": 1,
+                "code": "test('computes resistance', () => {\n  const r = 10 + 5;\n  assert.strictEqual(r, 15);\n});"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "ratchet_pass": {
+                      "type": "boolean"
+                    },
+                    "files_audited": {
+                      "type": "integer"
+                    },
+                    "effective_tests_found": {
+                      "type": "integer"
+                    },
+                    "effective_assertions_found": {
+                      "type": "integer"
+                    },
+                    "total_violations": {
+                      "type": "integer"
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "ratchet_pass",
+                    "files_audited",
+                    "effective_tests_found",
+                    "total_violations",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "ratchet_pass": true,
+                  "files_audited": 1,
+                  "effective_tests_found": 1,
+                  "effective_assertions_found": 1,
+                  "total_violations": 0
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/x402/kova/bibtex-doi-syntax-audit": {
+      "post": {
+        "operationId": "x402KovaBibtexDoiSyntaxAudit",
+        "tags": [
+          "kova-code-academic-mcp"
+        ],
+        "summary": "BibTeX Structure & ISO 26324 DOI Auditor ($0.02 USDC via x402 on Base)",
+        "description": "Deterministic brace-balanced BibTeX parser verifying citation key uniqueness, entry-type required fields, publication year validity, author list syntax, and ISO 26324 DOI registrant/suffix syntax.",
+        "x-kova-mcp": {
+          "server": "kova-code-academic-mcp",
+          "registry_id": "io.github.physmat-lab/kova-code-academic-mcp",
+          "tool": "bibtex_doi_syntax_audit"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.02,
+          "price_usdc_units": "20000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "bibtex": {
+                    "type": "string",
+                    "description": "Raw BibTeX bibliography content."
+                  },
+                  "require_doi_or_url": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "check_duplicate_keys": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                },
+                "required": [
+                  "bibtex"
+                ]
+              },
+              "example": {
+                "bibtex": "@article{vaswani2017attention,\n  author = {Vaswani, Ashish and Shazeer, Noam},\n  title = {Attention Is All You Need},\n  journal = {NeurIPS},\n  year = {2017},\n  doi = {10.48550/arXiv.1706.03762}\n}",
+                "require_doi_or_url": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "valid": {
+                      "type": "boolean"
+                    },
+                    "entries_parsed": {
+                      "type": "integer"
+                    },
+                    "doi_valid_count": {
+                      "type": "integer"
+                    },
+                    "doi_invalid_count": {
+                      "type": "integer"
+                    },
+                    "violations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "valid",
+                    "entries_parsed",
+                    "doi_valid_count",
+                    "doi_invalid_count",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "valid": true,
+                  "entries_parsed": 1,
+                  "doi_valid_count": 1,
+                  "doi_invalid_count": 0,
+                  "violations": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/x402/kova/double-blind-leak-scan": {
+      "post": {
+        "operationId": "x402KovaDoubleBlindLeakScan",
+        "tags": [
+          "kova-code-academic-mcp"
+        ],
+        "summary": "Double-Blind Peer-Review Anonymity Scanner ($0.05 USDC via x402 on Base)",
+        "description": "Deterministic LaTeX/Markdown manuscript anonymity scanner catching deanonymizing GitHub/GitLab links, ORCIDs, emails, grant acknowledgments, first-person self-citations, local paths, and PDF author metadata.",
+        "x-kova-mcp": {
+          "server": "kova-code-academic-mcp",
+          "registry_id": "io.github.physmat-lab/kova-code-academic-mcp",
+          "tool": "double_blind_leak_scan"
+        },
+        "x-x402-pricing": {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x7dF40EBE039ceE520ee17061c8d3DD4c80DC774a",
+          "price_usd": 0.05,
+          "price_usdc_units": "50000",
+          "checkout_url": "https://physmatlab.com/pricing.html#sec-pricing"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "manuscript_text": {
+                    "type": "string",
+                    "description": "LaTeX or Markdown manuscript text."
+                  },
+                  "author_names": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "affiliations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "forbidden_urls": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "venue_policy": {
+                    "type": "string",
+                    "enum": [
+                      "neurips",
+                      "icml",
+                      "iclr",
+                      "ieee_cvpr",
+                      "generic"
+                    ],
+                    "default": "neurips"
+                  }
+                },
+                "required": [
+                  "manuscript_text"
+                ]
+              },
+              "example": {
+                "venue_policy": "neurips",
+                "author_names": [
+                  "Jane Researcher"
+                ],
+                "affiliations": [
+                  "Quantum Institute"
+                ],
+                "manuscript_text": "\\title{Deterministic Kernel Verification}\n\\author{Anonymous Author(s)}\nCode available at https://anonymous.4open.science/r/demo-1234.\nPrior work [1] established baseline convergence bounds."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic verification result (JSON, finite numbers, SHA-256 audit digest).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "blind_safe": {
+                      "type": "boolean"
+                    },
+                    "risk_score_0_100": {
+                      "type": "number"
+                    },
+                    "total_findings": {
+                      "type": "integer"
+                    },
+                    "findings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "audit_digest_sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "blind_safe",
+                    "risk_score_0_100",
+                    "total_findings",
+                    "audit_digest_sha256"
+                  ]
+                },
+                "example": {
+                  "ok": true,
+                  "blind_safe": true,
+                  "risk_score_0_100": 0,
+                  "total_findings": 0,
+                  "findings": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input payload. Never settled or charged under x402.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Base Mainnet USDC x402 v1/v2 challenge with human checkout fallback header.",
+            "headers": {
+              "X-Payment-Checkout-Url": {
+                "description": "Human card / subscription checkout fallback URL.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri",
+                  "example": "https://physmatlab.com/pricing.html#sec-pricing"
+                }
+              },
+              "PAYMENT-REQUIRED": {
+                "description": "Base64-encoded x402 v2 payment challenge payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Payment-Required": {
+                "description": "Base64-encoded x402 v1 accepts offer payload.",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/X402PaymentRequired"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "X402PaymentHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-PAYMENT",
+        "description": "Base64 EIP-3009 x402 authorization payload or Base Mainnet USDC tx_hash."
+      },
+      "PaymentSignatureV2": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "PAYMENT-SIGNATURE",
+        "description": "x402 v2 payment signature header."
+      },
+      "UsdcTxHash": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-USDC-Tx-Hash",
+        "description": "Direct Base Mainnet USDC ERC-20 transfer transaction hash."
+      },
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Human Pro / Starter API key unlocked via X-Payment-Checkout-Url."
+      }
+    },
+    "schemas": {
+      "X402PaymentRequired": {
+        "type": "object",
+        "properties": {
+          "x402Version": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ]
+          },
+          "error": {
+            "type": "string"
+          },
+          "checkout_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "accepts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "type": "string",
+                  "const": "exact"
+                },
+                "network": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "string"
+                },
+                "maxAmountRequired": {
+                  "type": "string"
+                },
+                "asset": {
+                  "type": "string"
+                },
+                "payTo": {
+                  "type": "string"
+                },
+                "maxTimeoutSeconds": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "scheme",
+                "network",
+                "asset",
+                "payTo"
+              ]
+            }
+          }
+        },
+        "required": [
+          "x402Version",
+          "error",
+          "accepts"
+        ]
+      }
+    }
+  }
+}

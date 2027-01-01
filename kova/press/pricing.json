@@ -1,0 +1,48 @@
+{
+  "schema": "KOVA_BRANDED_HOUSE_PRICING_SSOT_V1",
+  "master_brand": "Kova",
+  "product": "Kova Press",
+  "product_slug": "kova_press",
+  "category_id": "pdf_prepress_suite",
+  "archetype": "swiss_atelier",
+  "sibling_suite": [
+    "Kova PDF",
+    "Kova Cut",
+    "Kova Paper",
+    "Kova Press"
+  ],
+  "tool_count": 4,
+  "industrial_engines": [
+    "KovaPressEngine (CMYK GCR TAC 300% + Binary PDF Boxes + Imposition)"
+  ],
+  "currency": "USD",
+  "business_model": "freemium_saas_subscription_with_signed_license_entitlement",
+  "checkout_channels": {
+    "pro_creem": "https://www.creem.io/product/prod_6i7oLA66jeyrBILpkCfT7b",
+    "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    "cn_afdian": "https://ifdian.net/item/62adf70a04f011f293a7525400c8052f"
+  },
+  "tiers": [
+    {
+      "id": "starter_free",
+      "name": "Starter Prepress",
+      "price_usd": 0,
+      "billing": "forever",
+      "upload_bytes": 0
+    },
+    {
+      "id": "pro_annual",
+      "name": "Kova Press Pro",
+      "price_usd": 49,
+      "billing": "annual",
+      "upload_bytes": 0
+    },
+    {
+      "id": "team_annual",
+      "name": "Print House Team & Kova Pass",
+      "price_usd": 89,
+      "billing": "annual_per_seat",
+      "upload_bytes": 0
+    }
+  ]
+}

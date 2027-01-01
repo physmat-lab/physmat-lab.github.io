@@ -1,0 +1,530 @@
+{
+  "verifier_version": "physdata-aw-verifier.v1",
+  "verified_at_utc": "2027-01-01T13:12:46.549Z",
+  "dataset_file": "dataset/scenes.ndjson",
+  "dataset_sha256": "827baef9b9dafc968c319beb7ca228a5c8df816b8a0b373b0485d1f1b029ac71",
+  "total_scenes": 24,
+  "passed_scenes": 24,
+  "status": "PASS",
+  "violations": 0,
+  "tolerances": {
+    "beer_lambert_rel_err_max": 0.000001,
+    "doppler_residual_mps_max": 0.00001,
+    "extrinsic_rigid_error_m_max": 0.000001,
+    "so3_ortho_max": 1e-8
+  },
+  "global_metrics": {
+    "nan_count": 0,
+    "monotonicity_pass_rate": 1,
+    "max_beer_lambert_rel_err": 1.825e-11,
+    "max_doppler_residual_mps": 1.192e-9,
+    "max_extrinsic_error_m": 4.011e-9,
+    "max_so3_ortho_err": 2.132e-10
+  },
+  "scenes": [
+    {
+      "scene_id": "AW-01",
+      "domain": "autonomous_driving",
+      "weather_type": "heavy_rain",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.004e-11,
+        "max_doppler_residual_mps": 9.153e-11,
+        "max_extrinsic_error_m": 3.192e-9,
+        "so3_ortho_err": 1.183e-10,
+        "so3_det_err": 2.824e-11,
+        "lidar_points": 262,
+        "mie_clutter_points": 58,
+        "radar_4d_points": 62,
+        "boxes_3d": 4
+      }
+    },
+    {
+      "scene_id": "AW-02",
+      "domain": "autonomous_driving",
+      "weather_type": "dense_fog",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.825e-11,
+        "max_doppler_residual_mps": 7.298e-10,
+        "max_extrinsic_error_m": 4.011e-9,
+        "so3_ortho_err": 1.655e-10,
+        "so3_det_err": 7.181e-11,
+        "lidar_points": 276,
+        "mie_clutter_points": 72,
+        "radar_4d_points": 62,
+        "boxes_3d": 4
+      }
+    },
+    {
+      "scene_id": "AW-03",
+      "domain": "autonomous_driving",
+      "weather_type": "solar_glare",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 8.808e-12,
+        "max_doppler_residual_mps": 7.461e-10,
+        "max_extrinsic_error_m": 2.471e-9,
+        "so3_ortho_err": 1.384e-10,
+        "so3_det_err": 4.475e-11,
+        "lidar_points": 234,
+        "mie_clutter_points": 30,
+        "radar_4d_points": 62,
+        "boxes_3d": 4
+      }
+    },
+    {
+      "scene_id": "AW-04",
+      "domain": "autonomous_driving",
+      "weather_type": "blizzard",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.462e-11,
+        "max_doppler_residual_mps": 1.916e-10,
+        "max_extrinsic_error_m": 3.25e-9,
+        "so3_ortho_err": 1.307e-10,
+        "so3_det_err": 1.006e-12,
+        "lidar_points": 230,
+        "mie_clutter_points": 68,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-05",
+      "domain": "autonomous_driving",
+      "weather_type": "monsoon_spray",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.117e-11,
+        "max_doppler_residual_mps": 3.036e-10,
+        "max_extrinsic_error_m": 1.936e-9,
+        "so3_ortho_err": 8.167e-11,
+        "so3_det_err": 3.78e-11,
+        "lidar_points": 236,
+        "mie_clutter_points": 74,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-06",
+      "domain": "autonomous_driving",
+      "weather_type": "sandstorm",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.301e-11,
+        "max_doppler_residual_mps": 1.192e-9,
+        "max_extrinsic_error_m": 3.688e-9,
+        "so3_ortho_err": 1.246e-10,
+        "so3_det_err": 4.282e-12,
+        "lidar_points": 224,
+        "mie_clutter_points": 62,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-07",
+      "domain": "autonomous_driving",
+      "weather_type": "night_rain_glare",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.153e-11,
+        "max_doppler_residual_mps": 2.355e-10,
+        "max_extrinsic_error_m": 2.637e-9,
+        "so3_ortho_err": 9.504e-11,
+        "so3_det_err": 4.192e-11,
+        "lidar_points": 216,
+        "mie_clutter_points": 54,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-08",
+      "domain": "autonomous_driving",
+      "weather_type": "tunnel_portal_glare",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.149e-11,
+        "max_doppler_residual_mps": 3.919e-10,
+        "max_extrinsic_error_m": 1.137e-9,
+        "so3_ortho_err": 6.119e-11,
+        "so3_det_err": 4.327e-11,
+        "lidar_points": 204,
+        "mie_clutter_points": 42,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-09",
+      "domain": "autonomous_driving",
+      "weather_type": "freezing_sleet",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.135e-11,
+        "max_doppler_residual_mps": 2.905e-10,
+        "max_extrinsic_error_m": 3.71e-9,
+        "so3_ortho_err": 1.765e-10,
+        "so3_det_err": 1.45e-11,
+        "lidar_points": 222,
+        "mie_clutter_points": 60,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-10",
+      "domain": "autonomous_driving",
+      "weather_type": "sea_fog",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.561e-11,
+        "max_doppler_residual_mps": 3.349e-10,
+        "max_extrinsic_error_m": 2.549e-9,
+        "so3_ortho_err": 1.106e-10,
+        "so3_det_err": 7.823e-11,
+        "lidar_points": 228,
+        "mie_clutter_points": 66,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-11",
+      "domain": "autonomous_driving",
+      "weather_type": "exhaust_steam_fog",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.569e-11,
+        "max_doppler_residual_mps": 2.239e-10,
+        "max_extrinsic_error_m": 3.682e-9,
+        "so3_ortho_err": 1.944e-10,
+        "so3_det_err": 3.558e-11,
+        "lidar_points": 232,
+        "mie_clutter_points": 70,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-12",
+      "domain": "autonomous_driving",
+      "weather_type": "wildfire_smoke",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.398e-11,
+        "max_doppler_residual_mps": 7.708e-10,
+        "max_extrinsic_error_m": 2.766e-9,
+        "so3_ortho_err": 1.655e-10,
+        "so3_det_err": 1.606e-12,
+        "lidar_points": 226,
+        "mie_clutter_points": 64,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-13",
+      "domain": "autonomous_driving",
+      "weather_type": "hailstorm",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.266e-11,
+        "max_doppler_residual_mps": 1.805e-10,
+        "max_extrinsic_error_m": 1.529e-9,
+        "so3_ortho_err": 7.923e-11,
+        "so3_det_err": 3.402e-11,
+        "lidar_points": 232,
+        "mie_clutter_points": 70,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-14",
+      "domain": "autonomous_driving",
+      "weather_type": "heavy_rain_mine",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 9.733e-12,
+        "max_doppler_residual_mps": 3.421e-10,
+        "max_extrinsic_error_m": 2.417e-9,
+        "so3_ortho_err": 1.26e-10,
+        "so3_det_err": 7.406e-11,
+        "lidar_points": 227,
+        "mie_clutter_points": 65,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-15",
+      "domain": "low_altitude_uav",
+      "weather_type": "uav_fog_powerline",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.442e-11,
+        "max_doppler_residual_mps": 7.449e-11,
+        "max_extrinsic_error_m": 2.735e-9,
+        "so3_ortho_err": 1.151e-11,
+        "so3_det_err": 8.139e-12,
+        "lidar_points": 220,
+        "mie_clutter_points": 58,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-16",
+      "domain": "low_altitude_uav",
+      "weather_type": "uav_storm_vertiport",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.105e-11,
+        "max_doppler_residual_mps": 7.883e-11,
+        "max_extrinsic_error_m": 3.517e-9,
+        "so3_ortho_err": 1.328e-10,
+        "so3_det_err": 5.903e-11,
+        "lidar_points": 218,
+        "mie_clutter_points": 56,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-17",
+      "domain": "low_altitude_uav",
+      "weather_type": "uav_canyon_squall",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 8.06e-12,
+        "max_doppler_residual_mps": 9.118e-10,
+        "max_extrinsic_error_m": 2.921e-9,
+        "so3_ortho_err": 1.392e-10,
+        "so3_det_err": 5.826e-11,
+        "lidar_points": 214,
+        "mie_clutter_points": 52,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-18",
+      "domain": "low_altitude_uav",
+      "weather_type": "uav_sea_spray",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.106e-11,
+        "max_doppler_residual_mps": 6.225e-10,
+        "max_extrinsic_error_m": 3.234e-9,
+        "so3_ortho_err": 9.017e-11,
+        "so3_det_err": 2.172e-11,
+        "lidar_points": 220,
+        "mie_clutter_points": 58,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-19",
+      "domain": "low_altitude_uav",
+      "weather_type": "uav_sunset_glare",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 7.86e-12,
+        "max_doppler_residual_mps": 8.083e-10,
+        "max_extrinsic_error_m": 1.082e-9,
+        "so3_ortho_err": 5.422e-11,
+        "so3_det_err": 3.834e-11,
+        "lidar_points": 188,
+        "mie_clutter_points": 26,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-20",
+      "domain": "low_altitude_uav",
+      "weather_type": "uav_mountain_snow",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.456e-11,
+        "max_doppler_residual_mps": 1.102e-10,
+        "max_extrinsic_error_m": 2.834e-9,
+        "so3_ortho_err": 1.414e-10,
+        "so3_det_err": 4.557e-11,
+        "lidar_points": 228,
+        "mie_clutter_points": 66,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-21",
+      "domain": "low_altitude_uav",
+      "weather_type": "uav_night_downpour",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 9.179e-12,
+        "max_doppler_residual_mps": 6.708e-10,
+        "max_extrinsic_error_m": 3.703e-9,
+        "so3_ortho_err": 2.016e-10,
+        "so3_det_err": 1.234e-10,
+        "lidar_points": 222,
+        "mie_clutter_points": 60,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-22",
+      "domain": "low_altitude_uav",
+      "weather_type": "uav_industrial_steam",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.601e-11,
+        "max_doppler_residual_mps": 9.607e-11,
+        "max_extrinsic_error_m": 2.395e-9,
+        "so3_ortho_err": 1.34e-10,
+        "so3_det_err": 3.31e-11,
+        "lidar_points": 238,
+        "mie_clutter_points": 76,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-23",
+      "domain": "low_altitude_uav",
+      "weather_type": "uav_agri_dust",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.218e-11,
+        "max_doppler_residual_mps": 2.603e-10,
+        "max_extrinsic_error_m": 1.785e-9,
+        "so3_ortho_err": 6.604e-11,
+        "so3_det_err": 4.67e-11,
+        "lidar_points": 224,
+        "mie_clutter_points": 62,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    },
+    {
+      "scene_id": "AW-24",
+      "domain": "low_altitude_uav",
+      "weather_type": "uav_typhoon_coastal",
+      "status": "PASS",
+      "violation_count": 0,
+      "violations": [],
+      "metrics": {
+        "nan_count": 0,
+        "beer_lambert_monotonic": true,
+        "max_beer_lambert_rel_err": 1.138e-11,
+        "max_doppler_residual_mps": 2.963e-10,
+        "max_extrinsic_error_m": 3.893e-9,
+        "so3_ortho_err": 2.132e-10,
+        "so3_det_err": 2.189e-12,
+        "lidar_points": 234,
+        "mie_clutter_points": 72,
+        "radar_4d_points": 48,
+        "boxes_3d": 3
+      }
+    }
+  ]
+}

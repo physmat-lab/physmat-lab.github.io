@@ -1,0 +1,48 @@
+{
+  "schema": "KOVA_BRANDED_HOUSE_PRICING_SSOT_V1",
+  "master_brand": "Kova",
+  "product": "Kova Vector",
+  "product_slug": "kova_vector",
+  "category_id": "cnc_vector_contour_heal",
+  "archetype": "swiss_atelier",
+  "sibling_suite": [
+    "Kova PDF",
+    "Kova Cut",
+    "Kova Paper",
+    "Kova Vector"
+  ],
+  "tool_count": 4,
+  "industrial_engines": [
+    "KovaVectorEngine (SVG/ASCII DXF Parser, Contour Snap Healer & Collinear Interval Deduplicator)"
+  ],
+  "currency": "USD",
+  "business_model": "freemium_saas_subscription_with_signed_license_entitlement",
+  "checkout_channels": {
+    "pro_creem": "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
+    "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    "cn_afdian": "https://ifdian.net/item/14705ee804f011f2be95525400c8052f"
+  },
+  "tiers": [
+    {
+      "id": "starter_free",
+      "name": "Starter Local",
+      "price_usd": 0,
+      "billing": "forever",
+      "upload_bytes": 0
+    },
+    {
+      "id": "pro_annual",
+      "name": "Kova Vector Pro",
+      "price_usd": 39,
+      "billing": "annual",
+      "upload_bytes": 0
+    },
+    {
+      "id": "team_annual",
+      "name": "Fab Shop Team & Kova Pass",
+      "price_usd": 79,
+      "billing": "annual_per_seat",
+      "upload_bytes": 0
+    }
+  ]
+}

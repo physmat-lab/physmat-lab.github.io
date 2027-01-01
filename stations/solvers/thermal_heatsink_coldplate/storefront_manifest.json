@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "kova-therm-heatsink-coldplate",
+  "product_name": "Kova Therm",
+  "tagline_en": "Deterministic Offline Forced-Air Heatsink & Microchannel Liquid Cold-Plate Thermal Solver",
+  "tagline_zh": "确定性离线风冷散热器与微通道液冷冷板热仿真求解器",
+  "category": "Electronics Thermal CAE",
+  "replaces": [
+    { "name": "Siemens Simcenter FloTHERM", "annual_cost_usd": 25000 },
+    { "name": "Ansys Icepak", "annual_cost_usd": 28000 }
+  ],
+  "pricing": {
+    "model": "one_time_perpetual",
+    "price_usd": 49,
+    "checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+  },
+  "privacy_guarantee": {
+    "offline_execution": true,
+    "zero_data_upload": true,
+    "external_network_calls": 0
+  },
+  "physics_models": [
+    "Teertstra-Yovanovich-Culham forced-convection plate-fin Nusselt correlation",
+    "Shah-London developing laminar & Gnielinski/Dittus-Boelter turbulent microchannel heat transfer",
+    "Darcy-Weisbach hydraulic pressure drop & pump power (Water / 50% Water-Glycol)",
+    "Epsilon-NTU bulk fluid enthalpy coupling & Lee-Song-Au spreading resistance",
+    "2D cell-centered FVM/FDM Gauss-Seidel SOR multi-die baseplate heat spreading"
+  ],
+  "entrypoints": {
+    "ui": "index.html",
+    "solver_module": "solver.mjs",
+    "verifier": "verify.mjs",
+    "verification_receipt": "verification_receipt.json"
+  },
+  "languages": ["zh-CN", "en-US"],
+  "version": "1.0.0"
+}

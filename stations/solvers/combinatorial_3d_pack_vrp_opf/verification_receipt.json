@@ -1,0 +1,120 @@
+{
+  "product": "Kova Opt",
+  "suite": "combinatorial_3d_pack_vrp_opf",
+  "status": "PASS",
+  "verifiedAtUtc": "2027-01-01T13:12:47.338Z",
+  "nodeVersion": "v24.19.0",
+  "summary": {
+    "totalChecks": 14,
+    "passedChecks": 14,
+    "pack3d_200boxes": {
+      "placed": "183/200",
+      "volumeUtilizationPct": 79.25,
+      "minSupportPct": 70,
+      "cogEccentricityY": 3.25,
+      "coldMs": 39.559,
+      "warmMs": 24.196
+    },
+    "jobShop_6x6": {
+      "makespan": 66,
+      "rule": "MWKR",
+      "avgUtilizationPct": 59.34,
+      "runtimeMs": 8.192
+    },
+    "dcOpf_5bus": {
+      "totalCostPerHr": 21854.34,
+      "systemEnergyPrice": 25.5795,
+      "lmpSpread": 26.9306,
+      "powerBalanceResidualMW": 2.2737367544323206e-13,
+      "maxThermalViolationMW": 2.842170943040401e-14,
+      "runtimeMs": 5.124
+    }
+  },
+  "checks": [
+    {
+      "id": "pack3d_zero_overlaps",
+      "passed": true,
+      "metric": 0,
+      "threshold": "== 0"
+    },
+    {
+      "id": "pack3d_zero_out_of_bounds",
+      "passed": true,
+      "metric": 0,
+      "threshold": "== 0"
+    },
+    {
+      "id": "pack3d_gravity_support_ge_70pct",
+      "passed": true,
+      "metric": "70.00% (violations=0)",
+      "threshold": ">= 70.0%"
+    },
+    {
+      "id": "pack3d_high_volume_utilization",
+      "passed": true,
+      "metric": "79.25% (183/200 boxes)",
+      "threshold": ">= 65% & >= 180 boxes"
+    },
+    {
+      "id": "pack3d_cog_lateral_balance",
+      "passed": true,
+      "metric": "eccY=3.25%, eccX=0.70%",
+      "threshold": "eccY <= 15%"
+    },
+    {
+      "id": "pack3d_latency_lt_150ms",
+      "passed": true,
+      "metric": "cold=39.559ms, warm=24.196ms",
+      "threshold": "< 150ms"
+    },
+    {
+      "id": "jssp_6x6_zero_conflicts_and_precedence",
+      "passed": true,
+      "metric": "C_max=66, conflicts=0, precViol=0",
+      "threshold": "0 conflicts & 0 precedence violations"
+    },
+    {
+      "id": "jssp_10x8_zero_conflicts_and_precedence",
+      "passed": true,
+      "metric": "C_max=125, avgUtil=72.10%",
+      "threshold": "0 conflicts & 0 precedence violations"
+    },
+    {
+      "id": "jssp_critical_path_nonempty",
+      "passed": true,
+      "metric": "cp6=22, cp10=10",
+      "threshold": ">= 6 ops"
+    },
+    {
+      "id": "opf_5bus_power_balance",
+      "passed": true,
+      "metric": "2.274e-13 MW",
+      "threshold": "< 1e-6 MW"
+    },
+    {
+      "id": "opf_5bus_nodal_kcl_residual",
+      "passed": true,
+      "metric": "2.274e-13 MW",
+      "threshold": "< 1e-6 MW"
+    },
+    {
+      "id": "opf_5bus_thermal_limits",
+      "passed": true,
+      "metric": "2.842e-14 MW",
+      "threshold": "< 1e-4 MW"
+    },
+    {
+      "id": "opf_5bus_congestion_lmp_separation",
+      "passed": true,
+      "metric": "congestedSpread=$26.93/MWh, lightSpread=$0.0000/MWh",
+      "threshold": "congested > $1 & light < $0.001"
+    },
+    {
+      "id": "opf_9bus_power_and_thermal_audit",
+      "passed": true,
+      "metric": "balance=0.00e+0MW, cost=$16020.50/h",
+      "threshold": "audit.passed == true"
+    }
+  ],
+  "sha256": "3f3c28a858506d07dc416f9c8b3008752e192f8814ebf19176304e05cc7869c8"
+}

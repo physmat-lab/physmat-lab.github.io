@@ -1,0 +1,48 @@
+{
+  "schema": "KOVA_BRANDED_HOUSE_PRICING_SSOT_V1",
+  "master_brand": "Kova",
+  "product": "Kova Menu",
+  "product_slug": "kova_menu",
+  "category_id": "whatsapp_zero_commission_menu",
+  "archetype": "field_terminal",
+  "sibling_suite": [
+    "Kova PDF",
+    "Kova Cut",
+    "Kova Paper",
+    "Kova Menu"
+  ],
+  "tool_count": 4,
+  "industrial_engines": [
+    "KovaMenuEngine (Integer-Cent Cart + wa.me Link + ISO/IEC 18004 QR SVG + Offline HTML Export)"
+  ],
+  "currency": "USD",
+  "business_model": "freemium_saas_subscription_with_signed_license_entitlement",
+  "checkout_channels": {
+    "pro_creem": "https://www.creem.io/product/prod_6ZtvsXY62AdaN0ROcU11Cp",
+    "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    "cn_afdian": "https://ifdian.net/item/ac285e5c04f011f2b858525400c8052f"
+  },
+  "tiers": [
+    {
+      "id": "starter_free",
+      "name": "Starter Shop",
+      "price_usd": 0,
+      "billing": "forever",
+      "upload_bytes": 0
+    },
+    {
+      "id": "pro_annual",
+      "name": "Kova Menu Pro",
+      "price_usd": 29,
+      "billing": "annual",
+      "upload_bytes": 0
+    },
+    {
+      "id": "team_annual",
+      "name": "Multi-Location & Kova Pass",
+      "price_usd": 59,
+      "billing": "annual_per_seat",
+      "upload_bytes": 0
+    }
+  ]
+}

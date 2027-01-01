@@ -1,0 +1,12 @@
+# Kova Menu (Kova Branded House)
+
+Archetype: field_terminal
+Category: whatsapp_zero_commission_menu
+Local Tools (4, 0 bytes uploaded):
+- Menu & Cart Builder (/menu-builder/): Edit dishes, variant upcharges, and tax rates with integer-cent accuracy and 30% commission savings readout.
+- WhatsApp Order Link (/whatsapp-order-link/): Compile structured itemized orders into E.164 https://wa.me/<phone>?text=... URLs for instant 0%-fee checkout.
+- Table QR Printer (/table-qr-print/): Generate pure-JS ISO/IEC 18004 Reed-Solomon QR Code vector SVGs per table with zero external QR APIs.
+- Offline HTML Export (/offline-menu-export/): Bundle your full interactive cart and WhatsApp checkout into a single zero-dependency HTML file ready to host anywhere.
+
+Engines: KovaMenuEngine (Integer-Cent Cart + wa.me Link + ISO/IEC 18004 QR SVG + Offline HTML Export)
+Pricing: $0 Starter Shop | $29 Kova Menu Pro | $59 Multi-Location & Kova Pass

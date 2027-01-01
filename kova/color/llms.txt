@@ -1,0 +1,12 @@
+# Kova Color (Kova Branded House)
+
+Archetype: industrial_darkroom
+Category: dctl_color_suite
+Local Tools (4, 0 bytes uploaded):
+- Halation DCTL Lab (/halation-dctl/): Run pixel-level separable Gaussian red-channel halation on Canvas and export native DaVinci .dctl GPU code.
+- ACES 2.0 Transform (/aces2-transform/): Transform linear sRGB to AP1 ACEScg and evaluate ACES 2.0 RRT/ODT highlight roll-off curves locally.
+- 3D .cube LUT Builder (/cube-lut-builder/): Compile deterministic 17x17x17 or 33x33x33 Adobe/Resolve .cube 3D LUTs directly in browser RAM.
+- Film Grain Lab (/film-grain-lab/): Synthesize deterministic midtone-peaked photochemical grain combined with physical halation optics.
+
+Engines: KovaColorEngine (Separable Gaussian Halation + ACES 2.0 + DCTL/Cube)
+Pricing: $0 Starter Darkroom | $39 Kova Color Pro | $79 Post-House Team & Kova Pass

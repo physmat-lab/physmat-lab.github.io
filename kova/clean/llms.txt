@@ -1,0 +1,12 @@
+# Kova Clean (Kova Branded House)
+
+Archetype: swiss_atelier
+Category: offline_pii_data_clean
+Local Tools (4, 0 bytes uploaded):
+- CSV PII Scrubber (/csv-pii-scrub/): Scrub emails, phones, Luhn cards, Mod-97 IBANs, SSNs & CN IDs via pseudonymization, masking, or column drop.
+- Nested JSON Masker (/json-masker/): Recursively traverse nested JSON objects and arrays to mask validated PII and sensitive keys without breaking structure.
+- Schema Normalizer (/schema-normalize/): Standardize currency strings, ISO-8601 dates, null tokens, duplicate rows, and infer clean column types offline.
+- Privacy Audit Receipt (/audit-receipt/): Emit a dual SHA-256 GDPR/PIPL compliance receipt proving source vs sanitized digests and scrubbed token counts.
+
+Engines: KovaCleanEngine (RFC-4180 CSV & Nested JSON Validator-Backed PII Scrubber)
+Pricing: $0 Starter Local | $39 Kova Clean Pro | $79 Data Team & Kova Pass

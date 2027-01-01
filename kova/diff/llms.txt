@@ -1,0 +1,12 @@
+# Kova Diff (Kova Branded House)
+
+Archetype: oxford_monograph
+Category: contract_redline_diff
+Local Tools (4, 0 bytes uploaded):
+- Clause Redline Audit (/clause-redline/): Compare contract drafts paragraph by paragraph and flag hidden amount, term, and liability-cap alterations.
+- Word-Level LCS Diff (/word-diff-view/): Run bilingual English/CJK token LCS diffing with visual red deletions and green insertions locally.
+- SHA-256 Provenance (/hash-provenance/): Generate cross-verified WebCrypto SHA-256 fingerprints for original draft, revised draft, and diff bundle.
+- Printable Redline Export (/redline-export/): Export a self-contained, zero-dependency printable HTML redline sheet with embedded SHA-256 provenance header.
+
+Engines: KovaDiffEngine (Word/Line LCS Contract Differ, Legal Risk Detector & SHA-256 Provenance)
+Pricing: $0 Starter Local | $39 Kova Diff Pro | $79 Legal Team & Kova Pass

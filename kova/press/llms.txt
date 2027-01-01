@@ -1,0 +1,12 @@
+# Kova Press (Kova Branded House)
+
+Archetype: swiss_atelier
+Category: pdf_prepress_suite
+Local Tools (4, 0 bytes uploaded):
+- TAC 300% Heatmap (/tac-heatmap/): Convert RGB proofs via GCR to CMYK and render per-pixel >300% ink overload hotspots locally.
+- PDF/X-4 Preflight (/pdfx4-preflight/): Inspect binary PDF OutputIntent, font embedding, DeviceRGB leaks, and CutContour spots offline.
+- Bleed & Trim Box Check (/bleed-trim-check/): Parse /MediaBox, /TrimBox, and /BleedBox pt coordinates into exact millimeter bleed margins.
+- Sheet Imposition Calc (/imposition-calc/): Compute optimal 0° vs 90° n-up sheet layout, gripper reserve, paper yield, and press spoilage.
+
+Engines: KovaPressEngine (CMYK GCR TAC 300% + Binary PDF Boxes + Imposition)
+Pricing: $0 Starter Prepress | $49 Kova Press Pro | $89 Print House Team & Kova Pass

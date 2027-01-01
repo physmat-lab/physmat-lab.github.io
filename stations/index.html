@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>PhysMat Five Families — Kova · Faro · Vero · Takt · Pact</title>
+  <meta name="description" content="Five deterministic, zero-upload sovereign product families spanning 20 web flagships, 7 analytic shaders, 6 physics synthetic data factories, 7 offline industrial solvers, and 6 AI Agent revenue rails."/>
+  <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <meta property="og:title" content="PhysMat Five Families — Kova · Faro · Vero · Takt · Pact"/>
+  <meta property="og:description" content="Five deterministic, zero-upload sovereign product families spanning 20 web flagships, 7 analytic shaders, 6 physics synthetic data factories, 7 offline industrial solvers, and 6 AI Agent revenue rails."/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+  <style>
+  @font-face{font-family:"Geist";src:url("/kova/pdf/fonts/geist-sans.woff2") format("woff2");font-weight:100 900;font-display:swap}
+  @font-face{font-family:"Geist Mono";src:url("/kova/pdf/fonts/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
+  :root{
+    --font-sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",sans-serif;
+    --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --bg:#fafaf8;--surface:#ffffff;--ink:#111317;--muted:#525b68;--line:#e4e2dc;--accent:#111317;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  header{position:sticky;top:0;z-index:30;background:rgba(250,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1160px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;font-size:17px;letter-spacing:-0.025em;white-space:nowrap}
+  .nav-links{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:520;color:var(--muted)}
+  .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
+  .lang-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:36px;white-space:nowrap}
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);min-height:460px;display:flex;align-items:center;background:#101216;color:#f5f6f8}
+  .hero.light-hero{background:#f3f1ec;color:#111317}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% center;opacity:.92}
+  .hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,18,.94) 0%,rgba(12,14,18,.78) 44%,rgba(12,14,18,.12) 100%)}
+  .hero.light-hero .hero-scrim{background:linear-gradient(90deg,rgba(245,244,240,.96) 0%,rgba(245,244,240,.82) 45%,rgba(245,244,240,.08) 100%)}
+  .hero-inner{position:relative;z-index:2;max-width:1160px;width:100%;margin:0 auto;padding:56px 24px}
+  .hero-copy{max-width:560px}
+  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin:0 0 12px}
+  .hero h1{margin:0 0 14px;font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-0.035em}
+  .hero p{margin:0 0 24px;font-size:16.5px;line-height:1.58;opacity:.88}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:8px;background:#d9531e;color:#fff;font-size:14.5px;font-weight:650;min-height:44px}
+  .hero.light-hero .btn-primary{background:#111317;color:#fff}
+  .btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.32);color:#fff;font-size:14.5px;font-weight:580;min-height:44px}
+  .hero.light-hero .btn-ghost{border-color:rgba(17,19,23,.25);color:#111317}
+  main{max-width:1160px;margin:0 auto;padding:48px 24px 72px}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:24px;flex-wrap:wrap}
+  .section-head h2{margin:0;font-size:22px;letter-spacing:-0.025em}
+  .section-head span{font-family:var(--font-mono);font-size:12.5px;color:var(--muted)}
+  .ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+  .card:hover{border-color:#111317}
+  .card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+  .card h3{margin:2px 0 0;font-size:20px;letter-spacing:-0.02em}
+  .card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.58}
+  .card-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:620;flex-wrap:wrap}
+  .card-foot a.open{color:#c93d12}
+  .specs-strip{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .specs-strip strong{display:block;font-size:14.5px;margin-bottom:4px}
+  .specs-strip span{font-size:13.5px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:13px;color:var(--muted)}
+  @media (max-width:860px){.nav-links{display:none}.ledger,.specs-strip{grid-template-columns:1fr}.hero{min-height:420px}.hero-inner{padding:40px 16px}main{padding:32px 16px 56px}}
+</style>
+</head>
+<body>
+  <header><div class="nav">
+    <a class="brand" href="./index.html"><span>PhysMat · Five Families</span></a>
+    <nav class="nav-links" aria-label="Production Stations">
+      <a href="./index.html" aria-current="page" data-en="All 5 Families" data-zh="五大家族总览">All 5 Families</a><a href="./../kova/index.html"  data-en="Kova (20 Web)" data-zh="Kova (20 旗舰)">Kova (20 Web)</a><a href="./shaders/index.html"  data-en="Faro Shaders" data-zh="Faro 着色器">Faro Shaders</a><a href="./synthdata/index.html"  data-en="Vero Data" data-zh="Vero 合成数据">Vero Data</a><a href="./solvers/index.html"  data-en="Takt Solvers" data-zh="Takt 求解器">Takt Solvers</a><a href="./agent-economy/index.html"  data-en="Pact Agent" data-zh="Pact 机器经济">Pact Agent</a>
+    </nav>
+    <button class="lang-btn" id="lang-toggle" type="button">EN / 中文</button>
+  </div></header>
+  <section class="hero ">
+    <img class="hero-bg" src="./assets/station3_solvers_hero.jpg" alt="PhysMat Five Families — Kova · Faro · Vero · Takt · Pact"/>
+    <div class="hero-scrim"></div>
+    <div class="hero-inner"><div class="hero-copy">
+      <p class="eyebrow" data-en="FIVE-FAMILY SOVEREIGN PRODUCTION MATRIX" data-zh="五大主权工业级产品家族总矩阵">FIVE-FAMILY SOVEREIGN PRODUCTION MATRIX</p>
+      <h1 data-en="Five Families.&lt;br/&gt;46 deterministic products." data-zh="五大工业家族。&lt;br/&gt;46 款确定性零上传产品。">Five Families.&lt;br/&gt;46 deterministic products.</h1>
+      <p data-en="Built on one non-degrading chip-enforced factory: Kova (20 web suites), Faro (7 zero-LUT shaders), Vero (6 physics synthetic data lines), Takt (7 offline CAE/EDA/OR solvers), and Pact (6 AI Agent revenue rails)." data-zh="全部由同一套防退化硬件芯片工厂统一铸造与验收：Kova 20 旗舰、Faro 7 着色器、Vero 6 合成数据、Takt 7 离线求解器与 Pact 6 轨 Agent 机器经济。">Built on one non-degrading chip-enforced factory: Kova (20 web suites), Faro (7 zero-LUT shaders), Vero (6 physics synthetic data lines), Takt (7 offline CAE/EDA/OR solvers), and Pact (6 AI Agent revenue rails).</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="../kova/index.html" data-en="Open Kova 20 Flagships →" data-zh="进入 Kova 20 旗舰矩阵 →">Open Kova 20 Flagships →</a>
+        <a class="btn-ghost" href="./../kova/index.html" data-en="Explore Kova 20 Flagships →" data-zh="查看 Kova 20 旗舰 →">Explore Kova 20 Flagships →</a>
+      </div>
+    </div></div>
+  </section>
+  <main>
+    <div class="section-head">
+      <h2 data-en="Explore All Five Sovereign Families" data-zh="五大产品家族入口（全部实测零上传 · 独立验收通关）">Explore All Five Sovereign Families</h2>
+      <span>5 FAMILIES · 46 PRODUCTS · MF-G09-8600 LOCKED</span>
+    </div>
+    <div class="ledger">
+      <article class="card">
+        <div class="card-meta"><span>FAMILY 01 · KOVA</span><span>20 STANDALONE WEB SUITES</span></div>
+        <h3 data-en="Kova — 20 Local-First Industrial Web Flagships" data-zh="Kova — 20 座本地优先工业网页旗舰矩阵">Kova — 20 Local-First Industrial Web Flagships</h3>
+        <p data-en="PDF, CAD nesting, academic LaTeX, DaVinci DCTL color, CMYK prepress, EU EN16931 e-invoice, CRA SBOM, trades quoting, ADA accessibility, astro PSF, EDA ECO, CAN/Excel, QR menus, prop risk, subtitles, legal diff, PII scrub, broadcast loudness &amp; SVG/DXF repair." data-zh="覆盖 PDF、CAD 开料、学术论文、电影调色、印前、欧盟发票、CRA SBOM、工匠报价、无障碍、天文、EDA、车规 CAN、餐饮、风控、字幕、合同比对、脱敏、音频响度与矢量修复 20 座独立旗舰。">PDF, CAD nesting, academic LaTeX, DaVinci DCTL color, CMYK prepress, EU EN16931 e-invoice, CRA SBOM, trades quoting, ADA accessibility, astro PSF, EDA ECO, CAN/Excel, QR menus, prop risk, subtitles, legal diff, PII scrub, broadcast loudness &amp; SVG/DXF repair.</p>
+        <div class="card-foot">
+          <span data-en="$0 Free · $29–$79/yr Pass" data-zh="$0 免费 · $29–$79/年 通行证">$0 Free · $29–$79/yr Pass</span>
+          <a class="open" href="../kova/index.html"  data-en="Open Kova 20 Hub →" data-zh="进入 Kova 20 旗舰总控 →">Open Kova 20 Hub →</a>
+        </div>
+      </article><article class="card">
+        <div class="card-meta"><span>FAMILY 02 · FARO</span><span>7 SHADERS × 5 ENGINES</span></div>
+        <h3 data-en="Faro — 0 KB Analytic Real-Time Shaders" data-zh="Faro — 0 KB 解析实时图形着色器家族">Faro — 0 KB Analytic Real-Time Shaders</h3>
+        <p data-en="4D SSS, thin-film iridescence, anisotropic brushed metal/velvet, Marschner hair/fur, Sellmeier dispersion/caustics, volumetric atmosphere &amp; cinema halation DCTL." data-zh="4D 次表面散射、薄膜虹彩、各向异性/绒毛、发丝散射、色散焦散、大气水下与电影光晕 DCTL，五引擎原生源码零查表。">4D SSS, thin-film iridescence, anisotropic brushed metal/velvet, Marschner hair/fur, Sellmeier dispersion/caustics, volumetric atmosphere &amp; cinema halation DCTL.</p>
+        <div class="card-foot">
+          <span data-en="$39 – $199 Perpetual" data-zh="$39 – $199 买断源码">$39 – $199 Perpetual</span>
+          <a class="open" href="./shaders/index.html"  data-en="Enter Faro Station →" data-zh="进入 Faro 着色器站 →">Enter Faro Station →</a>
+        </div>
+      </article><article class="card">
+        <div class="card-meta"><span>FAMILY 03 · VERO</span><span>6 B2B DATA LINES</span></div>
+        <h3 data-en="Vero — Physics-Conserving Synthetic Data" data-zh="Vero — 物理守恒 AI 合成数据家族">Vero — Physics-Conserving Synthetic Data</h3>
+        <p data-en="4-modality sensors, robotics tactile VLA, adverse-weather LiDAR+4D radar, industrial AOI micro-defects, zero-PII medical optics &amp; machine-verified RLVR reasoning corpora." data-zh="4 模态物理传感器、机器人触觉 VLA、极端天气雷达、工业 AOI 微缺陷、零隐私医疗光学与 RLVR 100% 机器验真推理语料。">4-modality sensors, robotics tactile VLA, adverse-weather LiDAR+4D radar, industrial AOI micro-defects, zero-PII medical optics &amp; machine-verified RLVR reasoning corpora.</p>
+        <div class="card-foot">
+          <span data-en="$0 Eval · $3,900–$48k B2B" data-zh="$0 样库 · $3,900–$48k 定制">$0 Eval · $3,900–$48k B2B</span>
+          <a class="open" href="./synthdata/index.html"  data-en="Enter Vero Station →" data-zh="进入 Vero 合成数据站 →">Enter Vero Station →</a>
+        </div>
+      </article><article class="card">
+        <div class="card-meta"><span>FAMILY 04 · TAKT</span><span>7 OFFLINE SOLVERS</span></div>
+        <h3 data-en="Takt — Deterministic Offline Industrial Solvers" data-zh="Takt — 确定性离线工业仿真与求解器家族">Takt — Deterministic Offline Industrial Solvers</h3>
+        <p data-en="IC leakage ECO, PCB IPC-2141A impedance/crosstalk, sheet-metal springback DFM, heatsink/liquid cold-plate thermal, optical raytrace MTF, 3D bin packing/OPF &amp; Li-ion EKF/SOH." data-zh="IC 漏电 ECO、PCB 信号完整性、钣金回弹、散热与液冷冷板、光学镜头追迹、3D 装箱排产与锂电热电老化 7 大离线平替求解器。">IC leakage ECO, PCB IPC-2141A impedance/crosstalk, sheet-metal springback DFM, heatsink/liquid cold-plate thermal, optical raytrace MTF, 3D bin packing/OPF &amp; Li-ion EKF/SOH.</p>
+        <div class="card-foot">
+          <span data-en="$79 – $2,400/yr Air-Gapped" data-zh="$79 – $2,400/年 断网授权">$79 – $2,400/yr Air-Gapped</span>
+          <a class="open" href="./solvers/index.html"  data-en="Enter Takt Station →" data-zh="进入 Takt 求解器站 →">Enter Takt Station →</a>
+        </div>
+      </article><article class="card">
+        <div class="card-meta"><span>FAMILY 05 · PACT</span><span>6 AUTOMATED AGENT RAILS</span></div>
+        <h3 data-en="Pact — AI Agent Machine Economy &amp; Dev Oracles" data-zh="Pact — AI Agent 六轨机器经济与开发者神谕">Pact — AI Agent Machine Economy &amp; Dev Oracles</h3>
+        <p data-en="5 vertical zero-dep MCP servers (16 tools), 16 Base USDC x402 endpoints, 4 GitHub Actions compliance gates, VS Code/JetBrains plugins, n8n/Apify/Zapier nodes &amp; `kova` CLI." data-zh="5 台专项 MCP 服务器（16 工具）、16 条 Base USDC x402 端点、4 个 GitHub Actions、IDE 插件、n8n/Apify 节点与离线商业 CLI。">5 vertical zero-dep MCP servers (16 tools), 16 Base USDC x402 endpoints, 4 GitHub Actions compliance gates, VS Code/JetBrains plugins, n8n/Apify/Zapier nodes &amp; `kova` CLI.</p>
+        <div class="card-foot">
+          <span data-en="$0.02/call USDC · $19–$499" data-zh="$0.02/次 USDC · 企业订阅">$0.02/call USDC · $19–$499</span>
+          <a class="open" href="./agent-economy/index.html"  data-en="Enter Pact Station →" data-zh="进入 Pact 机器经济站 →">Enter Pact Station →</a>
+        </div>
+      </article>
+    </div>
+    <section class="specs-strip">
+      <div><strong data-en="8 Hardware-Locked Quality Gates" data-zh="8 道硬件级芯片门禁永不退化">8 Hardware-Locked Quality Gates</strong><span data-en="Every release must clear competitor genome pricing, anti-template craft, stress tests, real disk-download chaos, and zero-leak audits." data-zh="每次出厂强制过竞品基因组定价、反模板审美、压测、真人落盘下载混沌与零泄漏审计。">Every release must clear competitor genome pricing, anti-template craft, stress tests, real disk-download chaos, and zero-leak audits.</span></div><div><strong data-en="0 Bytes Uploaded Architecture" data-zh="全系 0 字节云端上传架构">0 Bytes Uploaded Architecture</strong><span data-en="Documents, CAD models, PCB stackups, medical data, and firmware SBOMs run deterministically in local RAM." data-zh="合同、CAD 图纸、PCB 叠层、医疗数据与固件 SBOM 全部在本地内存完成，绝不上云。">Documents, CAD models, PCB stackups, medical data, and firmware SBOMs run deterministically in local RAM.</span></div><div><strong data-en="Global Card + CN Payment + USDC" data-zh="国际卡 + 微信支付宝 + Base USDC 三轨收银">Global Card + CN Payment + USDC</strong><span data-en="Instant Creem checkout, Afdian CN access, and automated HTTP 402 Base USDC agent micropayments." data-zh="全面打通 Creem 国际卡、爱发电国内快捷支付与 Base USDC 机器微支付三轨自动履约。">Instant Creem checkout, Afdian CN access, and automated HTTP 402 Base USDC agent micropayments.</span></div>
+    </section>
+  </main>
+  <footer data-en="PhysMat Sovereign Production Matrix — Kova · Faro · Vero · Takt · Pact · 0 bytes uploaded." data-zh="PhysMat 五大主权生产矩阵 — Kova · Faro · Vero · Takt · Pact · 全程 0 字节云端上传。">PhysMat Sovereign Production Matrix — Kova · Faro · Vero · Takt · Pact · 0 bytes uploaded.</footer>
+  <script>
+  (function(){
+    var KEY="kova_lang";
+    function getLang(){try{var v=localStorage.getItem(KEY);if(v==="zh"||v==="en")return v;}catch(e){}return String(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";}
+    var lang=getLang();
+    function apply(){
+      document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+      document.querySelectorAll("[data-en][data-zh]").forEach(function(el){
+        var txt=lang==="zh"?el.getAttribute("data-zh"):el.getAttribute("data-en");
+        if(el.tagName==="H1") el.innerHTML=txt;
+        else el.textContent=txt;
+      });
+      var b=document.getElementById("lang-toggle");
+      if(b) b.textContent=lang==="zh"?"中文 / EN":"EN / 中文";
+    }
+    apply();
+    var btn=document.getElementById("lang-toggle");
+    if(btn) btn.addEventListener("click",function(){lang=lang==="zh"?"en":"zh";try{localStorage.setItem(KEY,lang);}catch(e){}apply();});
+  })();
+  </script>
+</body></html>

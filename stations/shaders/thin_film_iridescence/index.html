@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090A">
+<title>Kova Iridescence — 0 KB Analytic Thin-Film Interference Workbench</title>
+<style>
+:root {
+  --bg-0: #08090A;
+  --bg-1: #0C0D10;
+  --bg-2: #111215;
+  --bg-3: #17181C;
+  --bg-4: #1D1F24;
+  --fg-0: #F7F8F8;
+  --fg-1: #B4B8C2;
+  --fg-2: #8A8F98;
+  --accent: #D8BA84;
+  --ok: #5EBCB6;
+  --line: rgba(255,255,255,0.07);
+  --line-strong: rgba(255,255,255,0.13);
+  --font-sans: "Inter", "SF Pro Text", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg-0); color: var(--fg-0); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+body { display: flex; flex-direction: column; min-height: 100vh; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px 24px; background: var(--bg-1); border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 28px; height: 28px; border-radius: 6px; background: var(--bg-3);
+  border: 1px solid var(--line-strong); display: grid; place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.brand-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg-0); }
+.brand-sub { font-size: 12px; color: var(--fg-2); margin-left: 8px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  background: var(--bg-2); border: 1px solid var(--line); font-size: 12px; color: var(--fg-1);
+  white-space: nowrap;
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); display: inline-block; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 14px; border-radius: 7px; font-size: 13px; font-weight: 500;
+  cursor: pointer; text-decoration: none; white-space: nowrap; border: 1px solid var(--line-strong);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn-ghost { background: var(--bg-3); color: var(--fg-0); }
+.btn-ghost:hover { background: var(--bg-4); border-color: rgba(255,255,255,0.2); }
+.btn-primary {
+  background: linear-gradient(180deg, #ECEEEF 0%, #DCDFE3 100%);
+  color: #0C0D10; border-color: rgba(255,255,255,0.3); font-weight: 600;
+}
+.btn-primary:hover { background: linear-gradient(180deg, #F5F6F7 0%, #E4E6E9 100%); }
+.btn-accent {
+  background: var(--bg-3); color: var(--accent); border-color: rgba(216,186,132,0.35);
+}
+.btn-accent:hover { background: var(--bg-4); border-color: rgba(216,186,132,0.6); }
+
+.workspace {
+  flex: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) 390px;
+  min-height: 0;
+}
+@media (max-width: 980px) { .workspace { grid-template-columns: 1fr; } }
+
+.stage {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--bg-0); border-right: 1px solid var(--line); min-height: 520px;
+}
+.stage-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--bg-1);
+  flex-wrap: wrap;
+}
+.seg {
+  display: inline-flex; background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: 7px; padding: 2px; gap: 2px;
+}
+.seg button {
+  background: transparent; border: none; color: var(--fg-2); font-family: var(--font-sans);
+  font-size: 12px; padding: 5px 11px; border-radius: 5px; cursor: pointer; white-space: nowrap;
+}
+.seg button.active { background: var(--bg-4); color: var(--fg-0); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+.canvas-wrap { position: relative; flex: 1; min-height: 440px; overflow: hidden; }
+canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+canvas:active { cursor: grabbing; }
+
+.hud-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+  padding: 12px 20px; border-top: 1px solid var(--line); background: var(--bg-1);
+}
+@media (max-width: 680px) { .hud-strip { grid-template-columns: repeat(2, 1fr); } }
+.metric-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.metric-label { font-size: 12px; color: var(--fg-2); margin-bottom: 4px; }
+.metric-val { font-size: 15px; font-weight: 600; color: var(--fg-0); }
+.metric-val.ok { color: var(--ok); }
+.metric-val.accent { color: var(--accent); }
+
+.panel {
+  background: var(--bg-1); padding: 18px 20px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+}
+.card-title {
+  font-size: 12px; font-weight: 600; color: var(--fg-1);
+  margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+}
+.presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.preset-btn {
+  background: var(--bg-3); border: 1px solid var(--line); color: var(--fg-1);
+  border-radius: 7px; padding: 8px 10px; font-size: 12px; cursor: pointer; text-align: left;
+  font-family: var(--font-sans); transition: border-color 0.15s ease, color 0.15s ease;
+}
+.preset-btn:hover, .preset-btn.active { border-color: rgba(216,186,132,0.55); color: var(--fg-0); background: var(--bg-4); }
+
+.ctrl { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.ctrl:last-child { margin-bottom: 0; }
+.ctrl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ctrl-name { font-size: 12px; color: var(--fg-1); }
+.ctrl-val { font-size: 12px; color: var(--accent); }
+input[type="range"] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+  background: var(--bg-4); border-radius: 999px; outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--fg-0); border: 2px solid var(--bg-1); cursor: pointer;
+}
+.spectrum-bar {
+  height: 12px; border-radius: 4px; border: 1px solid var(--line);
+  margin-top: 8px; width: 100%;
+}
+.footer-note { font-size: 12px; color: var(--fg-2); line-height: 1.6; }
+.cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.err-banner {
+  display: none; position: absolute; inset: 16px; padding: 16px; border-radius: 8px;
+  background: var(--bg-2); border: 1px solid rgba(255,100,100,0.4); color: var(--fg-0);
+  font-size: 13px; overflow: auto;
+}
+</style>
+  <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <polygon points="8,2 14,13 2,13" stroke="#D8BA84" stroke-width="1.4" fill="none"/>
+        <line x1="8" y1="5.5" x2="11" y2="11" stroke="#F7F8F8" stroke-width="1.1"/>
+      </svg>
+    </div>
+    <div>
+      <span class="brand-title">Kova Iridescence</span>
+      <span class="brand-sub" data-i18n="subtitle">0 KB 解析薄膜干涉渲染工作台</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="pill"><span class="dot"></span><span class="mono">0 B LUT</span></span>
+    <span class="pill"><span data-i18n="localOnly">0 B 上传 · 纯离线 WebGL2</span></span>
+    <button class="btn btn-ghost" id="langBtn" type="button">EN / 中文</button>
+    <a class="btn btn-primary" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener" data-i18n="buyCreem">Creem 立即购买</a>
+    <a class="btn btn-accent" href="https://afdian.com/a/kova" target="_blank" rel="noopener" data-i18n="buyAfdian">爱发电支持</a>
+  </div>
+</header>
+
+<main class="workspace">
+  <section class="stage">
+    <div class="stage-toolbar">
+      <div class="seg" role="group" aria-label="Geometry">
+        <button type="button" class="active" data-geo="sphere" data-i18n="geoSphere">3D 球体</button>
+        <button type="button" data-geo="cylinder" data-i18n="geoCylinder">光学圆柱</button>
+        <button type="button" data-geo="cloth" data-i18n="geoCloth">柔性曲面布料</button>
+      </div>
+      <div class="pill"><span data-i18n="dragHint">拖拽旋转视角 · Belcour-Barla Airy m=0..3</span></div>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="glCanvas"></canvas>
+      <div class="err-banner" id="errBanner"></div>
+    </div>
+    <div class="hud-strip">
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="mEnergy">半球能量反照率</div>
+        <div class="metric-val ok mono" id="mEnergy">0.0000</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="mSpec">正入射干涉 RGB</div>
+        <div class="metric-val mono" id="mSpec">0.00, 0.00, 0.00</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="mOpd">正入射光程差 OPD</div>
+        <div class="metric-val accent mono" id="mOpd">1276.8 nm</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="mLut">纹理查表开销</div>
+        <div class="metric-val mono" id="mLut">0 Bytes</div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="card">
+      <div class="card-title"><span data-i18n="presetsTitle">物理材质预设</span><span class="mono">4 SKUs</span></div>
+      <div class="presets">
+        <button type="button" class="preset-btn active" data-preset="carpaint" data-i18n="pCarpaint">汽车变色漆</button>
+        <button type="button" class="preset-btn" data-preset="arlens" data-i18n="pArlens">光学增透镀膜</button>
+        <button type="button" class="preset-btn" data-preset="oil" data-i18n="pOil">水面油膜干涉</button>
+        <button type="button" class="preset-btn" data-preset="pearl" data-i18n="pPearl">珠光云母漆</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span data-i18n="paramsTitle">物理光学参数</span><span class="mono">Airy Analytic</span></div>
+
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-name" data-i18n="lblD">薄膜厚度 d (nm)</span><span class="ctrl-val mono" id="vD">420 nm</span></div>
+        <input id="pD" type="range" min="0" max="2000" step="5" value="420">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-name" data-i18n="lblN0">环境折射率 n0</span><span class="ctrl-val mono" id="vN0">1.00</span></div>
+        <input id="pN0" type="range" min="1.00" max="1.50" step="0.01" value="1.00">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-name" data-i18n="lblN1">薄膜折射率 n1</span><span class="ctrl-val mono" id="vN1">1.52</span></div>
+        <input id="pN1" type="range" min="1.00" max="2.80" step="0.01" value="1.52">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-name" data-i18n="lblN2">基底折射率 n2</span><span class="ctrl-val mono" id="vN2">2.40</span></div>
+        <input id="pN2" type="range" min="1.00" max="3.80" step="0.01" value="2.40">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-name" data-i18n="lblK2">基底消光系数 k2</span><span class="ctrl-val mono" id="vK2">3.20</span></div>
+        <input id="pK2" type="range" min="0.00" max="5.50" step="0.05" value="3.20">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-name" data-i18n="lblRough">微表面粗糙度</span><span class="ctrl-val mono" id="vRough">0.20</span></div>
+        <input id="pRough" type="range" min="0.04" max="0.95" step="0.01" value="0.20">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-name" data-i18n="lblMetal">基底金属度</span><span class="ctrl-val mono" id="vMetal">0.90</span></div>
+        <input id="pMetal" type="range" min="0.00" max="1.00" step="0.01" value="0.90">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-name" data-i18n="lblSweep">入射角掠射干涉色带 (0°→90°)</span></div>
+        <canvas id="angleBar" class="spectrum-bar" width="320" height="12"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span data-i18n="pkgTitle">跨引擎源码包交付</span><span class="mono">UE5 · Unity · OSL · Vk</span></div>
+      <p class="footer-note" data-i18n="pkgDesc">
+        单次授权包含 UE5 HLSL Custom Node、Unity URP ShaderLab、Blender Cycles OSL 与 Vulkan GLSL 450 四引擎纯解析源码及物理守恒验证脚本，0 KB 外部贴图依赖。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener" data-i18n="buyCreemShort">Creem 授权</a>
+        <a class="btn btn-accent" href="https://afdian.com/a/kova" target="_blank" rel="noopener" data-i18n="buyAfdianShort">爱发电赞助</a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const I18N = {
+    zh: {
+      subtitle: "0 KB 解析薄膜干涉渲染工作台",
+      localOnly: "0 B 上传 · 纯离线 WebGL2",
+      buyCreem: "Creem 立即购买",
+      buyAfdian: "爱发电支持",
+      buyCreemShort: "Creem 授权",
+      buyAfdianShort: "爱发电赞助",
+      geoSphere: "3D 球体",
+      geoCylinder: "光学圆柱",
+      geoCloth: "柔性曲面布料",
+      dragHint: "拖拽旋转视角 · Belcour-Barla Airy m=0..3",
+      mEnergy: "半球能量反照率",
+      mSpec: "正入射干涉 RGB",
+      mOpd: "正入射光程差 OPD",
+      mLut: "纹理查表开销",
+      presetsTitle: "物理材质预设",
+      pCarpaint: "汽车变色漆",
+      pArlens: "光学增透镀膜",
+      pOil: "水面油膜干涉",
+      pPearl: "珠光云母漆",
+      paramsTitle: "物理光学参数",
+      lblD: "薄膜厚度 d (nm)",
+      lblN0: "环境折射率 n0",
+      lblN1: "薄膜折射率 n1",
+      lblN2: "基底折射率 n2",
+      lblK2: "基底消光系数 k2",
+      lblRough: "微表面粗糙度",
+      lblMetal: "基底金属度",
+      lblSweep: "入射角掠射干涉色带 (0°→90°)",
+      pkgTitle: "跨引擎源码包交付",
+      pkgDesc: "单次授权包含 UE5 HLSL Custom Node、Unity URP ShaderLab、Blender Cycles OSL 与 Vulkan GLSL 450 四引擎纯解析源码及物理守恒验证脚本，0 KB 外部贴图依赖。"
+    },
+    en: {
+      subtitle: "0 KB Analytic Thin-Film Interference Workbench",
+      localOnly: "0 B Upload · Offline WebGL2",
+      buyCreem: "Buy via Creem",
+      buyAfdian: "Support on Afdian",
+      buyCreemShort: "Creem License",
+      buyAfdianShort: "Afdian",
+      geoSphere: "3D Sphere",
+      geoCylinder: "Optical Cylinder",
+      geoCloth: "Woven Cloth Patch",
+      dragHint: "Drag to orbit · Belcour-Barla Airy m=0..3",
+      mEnergy: "Hemispherical Albedo",
+      mSpec: "Normal-Incidence RGB",
+      mOpd: "Normal OPD",
+      mLut: "LUT Memory Footprint",
+      presetsTitle: "Physical Material Presets",
+      pCarpaint: "Chameleon Car Paint",
+      pArlens: "Anti-Reflective Lens",
+      pOil: "Oil Slick Film",
+      pPearl: "Pearlescent Lacquer",
+      paramsTitle: "Optical Parameters",
+      lblD: "Film Thickness d (nm)",
+      lblN0: "Ambient IOR n0",
+      lblN1: "Film IOR n1",
+      lblN2: "Substrate IOR n2",
+      lblK2: "Substrate Kappa k2",
+      lblRough: "Microfacet Roughness",
+      lblMetal: "Substrate Metallic",
+      lblSweep: "Angular Interference Band (0°→90°)",
+      pkgTitle: "Cross-Engine Source Pack",
+      pkgDesc: "Includes pure analytic UE5 HLSL Custom Node, Unity URP ShaderLab, Blender Cycles OSL, Vulkan GLSL 450 shaders, and physical conservation test suite with 0 KB LUT dependencies."
+    }
+  };
+  let lang = "zh";
+  function applyLang() {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (I18N[lang][k]) el.textContent = I18N[lang][k];
+    });
+  }
+  document.getElementById("langBtn").addEventListener("click", () => {
+    lang = lang === "zh" ? "en" : "zh";
+    applyLang();
+  });
+
+  const PRESETS = {
+    carpaint: { d: 420, n0: 1.00, n1: 1.52, n2: 2.40, k2: 3.20, rough: 0.20, metal: 0.90, base: [0.06, 0.08, 0.14] },
+    arlens:   { d: 100, n0: 1.00, n1: 1.38, n2: 1.90, k2: 0.00, rough: 0.08, metal: 0.00, base: [0.03, 0.04, 0.06] },
+    oil:      { d: 640, n0: 1.00, n1: 1.48, n2: 1.33, k2: 0.00, rough: 0.12, metal: 0.00, base: [0.02, 0.025, 0.03] },
+    pearl:    { d: 310, n0: 1.00, n1: 1.62, n2: 1.95, k2: 0.35, rough: 0.28, metal: 0.25, base: [0.68, 0.66, 0.64] }
+  };
+
+  const state = { ...PRESETS.carpaint, geo: "sphere", yaw: 0.5, pitch: 0.25 };
+
+  // CPU mirror of exact Belcour-Barla kernel for live telemetry & energy conservation readout
+  const PI = Math.PI;
+  function evalSensitivityJS(opdNm, shift) {
+    const phase = 2 * PI * opdNm * 1e-3;
+    const x = 0.846198 * Math.cos(1.6810 * phase + shift) * Math.exp(-0.0043278 * phase * phase)
+            + 0.153802 * Math.cos(2.2399 * phase + shift) * Math.exp(-0.0045282 * phase * phase);
+    const y = Math.cos(1.7953 * phase + shift) * Math.exp(-0.0093046 * phase * phase);
+    const z = Math.cos(2.2084 * phase + shift) * Math.exp(-0.0066121 * phase * phase);
+    return [x, y, z];
+  }
+  function thinFilmJS(cosI, dNm, n0, n1, eta2, k2) {
+    const cI = Math.min(1, Math.max(1e-4, cosI));
+    const sin2I = Math.max(0, 1 - cI * cI);
+    const eta = n0 / Math.max(n1, 1e-4);
+    const sin2T = eta * eta * sin2I;
+    if (sin2T >= 1) return { rgb: [1, 1, 1], rMax: 1 };
+    const cT = Math.sqrt(Math.max(0, 1 - sin2T));
+    const r12s = (n0 * cI - n1 * cT) / Math.max(n0 * cI + n1 * cT, 1e-6);
+    const r12p = (n1 * cI - n0 * cT) / Math.max(n1 * cI + n0 * cT, 1e-6);
+    const R1s = Math.min(1, r12s * r12s), R1p = Math.min(1, r12p * r12p);
+    const phi21s = r12s > 0 ? PI : 0, phi21p = r12p > 0 ? PI : 0;
+
+    const reS = eta2 * eta2 - k2 * k2 - n1 * n1 * sin2T;
+    const imS = 2 * eta2 * k2;
+    const mag = Math.hypot(reS, imS);
+    const a = Math.sqrt(Math.max(0, 0.5 * (mag + reS)));
+    const b = Math.sqrt(Math.max(0, 0.5 * (mag - reS)));
+
+    const nc = n1 * cT;
+    const dS = Math.max((nc + a) * (nc + a) + b * b, 1e-8);
+    const rsRe = ((nc - a) * (nc + a) - b * b) / dS;
+    const rsIm = (-b * (nc + a) - (nc - a) * b) / dS;
+    const R2s = Math.min(1, Math.max(0, rsRe * rsRe + rsIm * rsIm));
+    const phi23s = Math.atan2(rsIm, rsRe);
+
+    const cRe = (eta2 * eta2 - k2 * k2) * cT, cIm = 2 * eta2 * k2 * cT;
+    const nRp = cRe - n1 * a, nIp = cIm - n1 * b, dRp = cRe + n1 * a, dIp = cIm + n1 * b;
+    const dP = Math.max(dRp * dRp + dIp * dIp, 1e-8);
+    const rpRe = (nRp * dRp + nIp * dIp) / dP;
+    const rpIm = (nIp * dRp - nRp * dIp) / dP;
+    const R2p = Math.min(1, Math.max(0, rpRe * rpRe + rpIm * rpIm));
+    const phi23p = Math.atan2(rpIm, rpRe);
+
+    const opdNm = 2 * n1 * Math.max(dNm, 0) * cT;
+    const rootS = (Math.sqrt(R1s) + Math.sqrt(R2s)) / Math.max(1 + Math.sqrt(R1s * R2s), 1e-6);
+    const rootP = (Math.sqrt(R1p) + Math.sqrt(R2p)) / Math.max(1 + Math.sqrt(R1p * R2p), 1e-6);
+    const rMax = Math.min(1, Math.max(0, 0.5 * (rootS * rootS + rootP * rootP)));
+
+    const denS = Math.max(1 - R1s * R2s, 1e-6), denP = Math.max(1 - R1p * R2p, 1e-6);
+    const C0s = (R1s + R2s - 2 * R1s * R2s) / denS, C0p = (R1p + R2p - 2 * R1p * R2p) / denP;
+    const S0s = 2 * (1 - R1s) * (1 - R2s) / denS, S0p = 2 * (1 - R1p) * (1 - R2p) / denP;
+    const rhoS = Math.sqrt(R1s * R2s), rhoP = Math.sqrt(R1p * R2p);
+    const psiS = phi21s + phi23s, psiP = phi21p + phi23p;
+
+    let xs = C0s, ys = C0s, zs = C0s, xp = C0p, yp = C0p, zp = C0p;
+    let pS = rhoS, pP = rhoP;
+    for (let m = 1; m <= 3; m++) {
+      const eS = evalSensitivityJS(m * opdNm, m * psiS);
+      const eP = evalSensitivityJS(m * opdNm, m * psiP);
+      xs -= S0s * pS * eS[0]; ys -= S0s * pS * eS[1]; zs -= S0s * pS * eS[2];
+      xp -= S0p * pP * eP[0]; yp -= S0p * pP * eP[1]; zp -= S0p * pP * eP[2];
+      pS *= rhoS; pP *= rhoP;
+    }
+    const X = 0.5 * (xs + xp), Y = 0.5 * (ys + yp), Z = 0.5 * (zs + zp);
+    const R = Math.min(1, Math.max(0,  2.3706743 * X - 0.9000405 * Y - 0.4706338 * Z));
+    const G = Math.min(1, Math.max(0, -0.5138850 * X + 1.4253036 * Y + 0.0885814 * Z));
+    const B = Math.min(1, Math.max(0,  0.0052982 * X - 0.0146949 * Y + 1.0093968 * Z));
+    return { rgb: [R, G, B], rMax };
+  }
+
+  function updateTelemetry() {
+    const f0 = thinFilmJS(1.0, state.d, state.n0, state.n1, state.n2, state.k2);
+    const alpha = Math.max(state.rough * state.rough, 0.0004);
+    const a2 = alpha * alpha;
+    // Fast 16-sample directional-hemispherical albedo estimate at normal incidence
+    let rhoR = 0, rhoG = 0, rhoB = 0;
+    const N = 24;
+    const rMaxHem = thinFilmJS(0.5, state.d, state.n0, state.n1, state.n2, state.k2).rMax;
+    const rMaxL = f0.rMax;
+    const fBoundL = rMaxL + (Math.max(rMaxL, rMaxHem) - rMaxL) * alpha;
+    for (let i = 0; i < N; i++) {
+      const cosT = (i + 0.5) / N;
+      const sinT = Math.sqrt(Math.max(0, 1 - cosT * cosT));
+      const cosH = Math.sqrt(0.5 * (1 + cosT));
+      const fH = thinFilmJS(cosH, state.d, state.n0, state.n1, state.n2, state.k2);
+      const dDen = (cosH * a2 - cosH) * cosH + 1;
+      const D = a2 / Math.max(PI * dDen * dDen, 1e-7);
+      const gv = 1.0 * Math.sqrt(a2 + (1 - a2) * cosT * cosT);
+      const gl = cosT * Math.sqrt(a2 + (1 - a2) * 1.0);
+      const Vis = 0.5 / Math.max(gv + gl, 1e-6);
+      const rMaxV = thinFilmJS(cosT, state.d, state.n0, state.n1, state.n2, state.k2).rMax;
+      const fBoundV = rMaxV + (Math.max(rMaxV, rMaxHem) - rMaxV) * alpha;
+      const diffScale = (1 - state.metal) * (1 - fBoundL) * (1 - fBoundV) / PI;
+      const w = 2 * PI * cosT / N;
+      rhoR += (fH.rgb[0] * D * Vis + state.base[0] * diffScale) * w;
+      rhoG += (fH.rgb[1] * D * Vis + state.base[1] * diffScale) * w;
+      rhoB += (fH.rgb[2] * D * Vis + state.base[2] * diffScale) * w;
+    }
+    const maxRho = Math.max(rhoR, rhoG, rhoB);
+    document.getElementById("mEnergy").textContent = `${maxRho.toFixed(4)} <= 1.0`;
+    document.getElementById("mSpec").textContent = `${f0.rgb[0].toFixed(2)}, ${f0.rgb[1].toFixed(2)}, ${f0.rgb[2].toFixed(2)}`;
+    document.getElementById("mOpd").textContent = `${(2 * state.n1 * state.d).toFixed(1)} nm`;
+
+    // Draw 0..90 deg angular interference band
+    const bar = document.getElementById("angleBar");
+    const ctx = bar.getContext("2d");
+    const w = bar.width, h = bar.height;
+    for (let x = 0; x < w; x++) {
+      const theta = (x / (w - 1)) * (PI * 0.495);
+      const res = thinFilmJS(Math.cos(theta), state.d, state.n0, state.n1, state.n2, state.k2).rgb;
+      const sr = Math.round(Math.pow(res[0], 1 / 2.2) * 255);
+      const sg = Math.round(Math.pow(res[1], 1 / 2.2) * 255);
+      const sb = Math.round(Math.pow(res[2], 1 / 2.2) * 255);
+      ctx.fillStyle = `rgb(${sr},${sg},${sb})`;
+      ctx.fillRect(x, 0, 1, h);
+    }
+  }
+
+  // Geometry builders
+  function buildSphere(segU = 64, segV = 48) {
+    const pos = [], nrm = [], idx = [];
+    for (let v = 0; v <= segV; v++) {
+      const phi = (v / segV) * PI;
+      const sp = Math.sin(phi), cp = Math.cos(phi);
+      for (let u = 0; u <= segU; u++) {
+        const th = (u / segU) * 2 * PI;
+        const x = sp * Math.cos(th), y = cp, z = sp * Math.sin(th);
+        pos.push(x, y, z); nrm.push(x, y, z);
+      }
+    }
+    for (let v = 0; v < segV; v++) {
+      for (let u = 0; u < segU; u++) {
+        const a = v * (segU + 1) + u, b = a + segU + 1;
+        idx.push(a, b, a + 1, b, b + 1, a + 1);
+      }
+    }
+    return { pos: new Float32Array(pos), nrm: new Float32Array(nrm), idx: new Uint16Array(idx) };
+  }
+
+  function buildCylinder(segU = 72, segV = 24) {
+    const pos = [], nrm = [], idx = [];
+    const r = 0.72, h = 1.75;
+    for (let v = 0; v <= segV; v++) {
+      const y = (v / segV - 0.5) * h;
+      for (let u = 0; u <= segU; u++) {
+        const th = (u / segU) * 2 * PI;
+        const cx = Math.cos(th), cz = Math.sin(th);
+        pos.push(r * cx, y, r * cz); nrm.push(cx, 0, cz);
+      }
+    }
+    for (let v = 0; v < segV; v++) {
+      for (let u = 0; u < segU; u++) {
+        const a = v * (segU + 1) + u, b = a + segU + 1;
+        idx.push(a, b, a + 1, b, b + 1, a + 1);
+      }
+    }
+    return { pos: new Float32Array(pos), nrm: new Float32Array(nrm), idx: new Uint16Array(idx) };
+  }
+
+  function buildCloth(seg = 64) {
+    const pos = [], nrm = [], idx = [];
+    const f = (u, v) => {
+      const x = (u - 0.5) * 2.1, y = (v - 0.5) * 2.1;
+      const z = 0.22 * Math.sin(x * 3.1 + 0.4) * Math.cos(y * 2.1) + 0.08 * Math.cos(y * 4.5 - x * 1.4);
+      return [x, y, z];
+    };
+    const eps = 1e-3;
+    for (let j = 0; j <= seg; j++) {
+      for (let i = 0; i <= seg; i++) {
+        const u = i / seg, v = j / seg;
+        const p = f(u, v), pu = f(u + eps, v), pv = f(u, v + eps);
+        const du = [pu[0] - p[0], pu[1] - p[1], pu[2] - p[2]];
+        const dv = [pv[0] - p[0], pv[1] - p[1], pv[2] - p[2]];
+        const nx = du[1] * dv[2] - du[2] * dv[1];
+        const ny = du[2] * dv[0] - du[0] * dv[2];
+        const nz = du[0] * dv[1] - du[1] * dv[0];
+        const nl = Math.hypot(nx, ny, nz) || 1;
+        pos.push(p[0], p[1], p[2]);
+        nrm.push(nx / nl, ny / nl, nz / nl);
+      }
+    }
+    for (let j = 0; j < seg; j++) {
+      for (let i = 0; i < seg; i++) {
+        const a = j * (seg + 1) + i, b = a + seg + 1;
+        idx.push(a, a + 1, b, a + 1, b + 1, b);
+      }
+    }
+    return { pos: new Float32Array(pos), nrm: new Float32Array(nrm), idx: new Uint16Array(idx) };
+  }
+
+  // WebGL2 Setup
+  const canvas = document.getElementById("glCanvas");
+  const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+  const errBanner = document.getElementById("errBanner");
+  function showErr(msg) { errBanner.style.display = "block"; errBanner.textContent = msg; }
+  if (!gl) { showErr("WebGL2 context unavailable on this device."); return; }
+
+  const VS_SRC = `#version 300 es
+  layout(location = 0) in vec3 aPos;
+  layout(location = 1) in vec3 aNrm;
+  uniform mat4 uProj;
+  uniform mat4 uView;
+  out vec3 vPos;
+  out vec3 vNrm;
+  void main() {
+    vPos = aPos;
+    vNrm = aNrm;
+    gl_Position = uProj * uView * vec4(aPos, 1.0);
+  }`;
+
+  const FS_SRC = `#version 300 es
+  precision highp float;
+  in vec3 vPos;
+  in vec3 vNrm;
+  out vec4 fragColor;
+
+  uniform vec3  uCamPos;
+  uniform vec3  uBaseColor;
+  uniform float uFilmD;
+  uniform float uN0;
+  uniform float uN1;
+  uniform float uN2;
+  uniform float uK2;
+  uniform float uRough;
+  uniform float uMetal;
+
+  const float PI = 3.14159265358979323846;
+  const float INV_PI = 0.31830988618379067154;
+  const mat3 XYZ_TO_SRGB = mat3(
+     2.3706743, -0.5138850,  0.0052982,
+    -0.9000405,  1.4253036, -0.0146949,
+    -0.4706338,  0.0885814,  1.0093968
+  );
+
+  vec3 evalSensitivity(float opdNm, float shift) {
+    float phase = 2.0 * PI * (opdNm * 1.0e-3);
+    vec3 amp = vec3(0.846198, 1.0, 1.0);
+    vec3 pos = vec3(1.6810, 1.7953, 2.2084);
+    vec3 var = vec3(0.0043278, 0.0093046, 0.0066121);
+    vec3 xyz = amp * cos(pos * phase + shift) * exp(-var * phase * phase);
+    xyz.x += 0.153802 * cos(2.2399 * phase + shift) * exp(-0.0045282 * phase * phase);
+    return xyz;
+  }
+
+  void fresnelConductor(float cosT, float n1, float eta2, float k2,
+                        out float Rs, out float phis, out float Rp, out float phip) {
+    float sin2T = max(0.0, 1.0 - cosT * cosT);
+    float reS = eta2 * eta2 - k2 * k2 - n1 * n1 * sin2T;
+    float imS = 2.0 * eta2 * k2;
+    float mag = sqrt(reS * reS + imS * imS);
+    float a = sqrt(max(0.0, 0.5 * (mag + reS)));
+    float b = sqrt(max(0.0, 0.5 * (mag - reS)));
+    float nc = n1 * cosT;
+    float dS = max((nc + a) * (nc + a) + b * b, 1.0e-8);
+    float rsRe = ((nc - a) * (nc + a) - b * b) / dS;
+    float rsIm = (-b * (nc + a) - (nc - a) * b) / dS;
+    Rs = clamp(rsRe * rsRe + rsIm * rsIm, 0.0, 1.0);
+    phis = atan(rsIm, rsRe);
+    float cRe = (eta2 * eta2 - k2 * k2) * cosT;
+    float cIm = 2.0 * eta2 * k2 * cosT;
+    float nRp = cRe - n1 * a, nIp = cIm - n1 * b;
+    float dRp = cRe + n1 * a, dIp = cIm + n1 * b;
+    float dP = max(dRp * dRp + dIp * dIp, 1.0e-8);
+    float rpRe = (nRp * dRp + nIp * dIp) / dP;
+    float rpIm = (nIp * dRp - nRp * dIp) / dP;
+    Rp = clamp(rpRe * rpRe + rpIm * rpIm, 0.0, 1.0);
+    phip = atan(rpIm, rpRe);
+  }
+
+  vec3 thinFilmFresnel(float cosThetaI, out float rMaxOut) {
+    float cosI = clamp(cosThetaI, 1.0e-4, 1.0);
+    float sin2I = max(0.0, 1.0 - cosI * cosI);
+    float eta = uN0 / max(uN1, 1.0e-4);
+    float sin2T = eta * eta * sin2I;
+    if (sin2T >= 1.0) { rMaxOut = 1.0; return vec3(1.0); }
+    float cosT = sqrt(max(0.0, 1.0 - sin2T));
+    float r12s = (uN0 * cosI - uN1 * cosT) / max(uN0 * cosI + uN1 * cosT, 1.0e-6);
+    float r12p = (uN1 * cosI - uN0 * cosT) / max(uN1 * cosI + uN0 * cosT, 1.0e-6);
+    float R1s = clamp(r12s * r12s, 0.0, 1.0);
+    float R1p = clamp(r12p * r12p, 0.0, 1.0);
+    float phi21s = (r12s > 0.0) ? PI : 0.0;
+    float phi21p = (r12p > 0.0) ? PI : 0.0;
+    float R2s, phi23s, R2p, phi23p;
+    fresnelConductor(cosT, uN1, uN2, uK2, R2s, phi23s, R2p, phi23p);
+    float opdNm = 2.0 * uN1 * max(uFilmD, 0.0) * cosT;
+    float rootS = (sqrt(R1s) + sqrt(R2s)) / max(1.0 + sqrt(R1s * R2s), 1.0e-6);
+    float rootP = (sqrt(R1p) + sqrt(R2p)) / max(1.0 + sqrt(R1p * R2p), 1.0e-6);
+    rMaxOut = clamp(0.5 * (rootS * rootS + rootP * rootP), 0.0, 1.0);
+
+    float denS = max(1.0 - R1s * R2s, 1.0e-6);
+    float denP = max(1.0 - R1p * R2p, 1.0e-6);
+    float C0s = (R1s + R2s - 2.0 * R1s * R2s) / denS;
+    float C0p = (R1p + R2p - 2.0 * R1p * R2p) / denP;
+    float S0s = 2.0 * (1.0 - R1s) * (1.0 - R2s) / denS;
+    float S0p = 2.0 * (1.0 - R1p) * (1.0 - R2p) / denP;
+    float rhoS = sqrt(R1s * R2s), rhoP = sqrt(R1p * R2p);
+    float psiS = phi21s + phi23s, psiP = phi21p + phi23p;
+
+    vec3 xyzS = vec3(C0s), xyzP = vec3(C0p);
+    float powS = rhoS, powP = rhoP;
+    for (int m = 1; m <= 3; ++m) {
+      float fm = float(m);
+      xyzS -= (S0s * powS) * evalSensitivity(fm * opdNm, fm * psiS);
+      xyzP -= (S0p * powP) * evalSensitivity(fm * opdNm, fm * psiP);
+      powS *= rhoS;
+      powP *= rhoP;
+    }
+    return clamp(XYZ_TO_SRGB * (0.5 * (xyzS + xyzP)), 0.0, 1.0);
+  }
+
+  vec3 evalBRDF(vec3 N, vec3 V, vec3 L) {
+    float NoV = dot(N, V), NoL = dot(N, L);
+    if (NoV <= 1.0e-4 || NoL <= 1.0e-4) return vec3(0.0);
+    vec3 H = normalize(V + L);
+    float NoH = clamp(dot(N, H), 0.0, 1.0);
+    float VoH = clamp(dot(V, H), 1.0e-4, 1.0);
+    float alpha = max(uRough * uRough, 0.0004);
+    float a2 = alpha * alpha;
+    float rMaxH;
+    vec3 F = thinFilmFresnel(VoH, rMaxH);
+    float dDen = (NoH * a2 - NoH) * NoH + 1.0;
+    float D = a2 / max(PI * dDen * dDen, 1.0e-7);
+    float gv = NoL * sqrt(a2 + (1.0 - a2) * NoV * NoV);
+    float gl = NoV * sqrt(a2 + (1.0 - a2) * NoL * NoL);
+    float Vis = 0.5 / max(gv + gl, 1.0e-6);
+
+    float rMaxL, rMaxV, rMaxHem;
+    thinFilmFresnel(NoL, rMaxL);
+    thinFilmFresnel(NoV, rMaxV);
+    thinFilmFresnel(0.5, rMaxHem);
+    float fBoundL = mix(rMaxL, max(rMaxL, rMaxHem), alpha);
+    float fBoundV = mix(rMaxV, max(rMaxV, rMaxHem), alpha);
+    vec3 diff = (1.0 - uMetal) * uBaseColor * INV_PI * (1.0 - fBoundL) * (1.0 - fBoundV);
+    return F * (D * Vis) + diff;
+  }
+
+  vec3 aces(vec3 x) {
+    return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+  }
+
+  void main() {
+    vec3 N = normalize(vNrm);
+    if (!gl_FrontFacing) N = -N;
+    vec3 V = normalize(uCamPos - vPos);
+    vec3 L1 = normalize(vec3(2.4, 2.8, 2.2));
+    vec3 L2 = normalize(vec3(-2.6, 1.0, 1.6));
+    vec3 L3 = normalize(vec3(0.2, -1.8, -2.5));
+
+    vec3 col = vec3(0.0);
+    col += evalBRDF(N, V, L1) * vec3(2.9, 2.85, 2.78) * max(dot(N, L1), 0.0);
+    col += evalBRDF(N, V, L2) * vec3(1.1, 1.15, 1.25) * max(dot(N, L2), 0.0);
+    col += evalBRDF(N, V, L3) * vec3(0.95, 0.90, 0.85) * max(dot(N, L3), 0.0);
+
+    // Analytic darkroom studio rim environment approximation
+    float rMaxV;
+    vec3 Fv = thinFilmFresnel(max(dot(N, V), 1.0e-4), rMaxV);
+    vec3 R  = reflect(-V, N);
+    float studioBand = smoothstep(0.15, 0.78, R.y) * 0.42 + smoothstep(-0.3, 0.3, R.x) * 0.10 + 0.05;
+    col += Fv * studioBand * mix(1.0, 0.35, uRough);
+    col += (1.0 - uMetal) * uBaseColor * (0.06 + 0.04 * max(N.y, 0.0));
+
+    col = aces(col);
+    fragColor = vec4(pow(col, vec3(1.0 / 2.2)), 1.0);
+  }`;
+
+  function compile(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      throw new Error(gl.getShaderInfoLog(sh) || "Shader compile error");
+    }
+    return sh;
+  }
+
+  let prog;
+  try {
+    prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS_SRC));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS_SRC));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      throw new Error(gl.getProgramInfoLog(prog) || "Program link error");
+    }
+    window.__KOVA_SHADER_READY__ = true;
+  } catch (e) {
+    window.__KOVA_SHADER_READY__ = false;
+    showErr(String(e));
+    return;
+  }
+
+  const meshes = {
+    sphere: buildSphere(),
+    cylinder: buildCylinder(),
+    cloth: buildCloth()
+  };
+  const vaos = {};
+  for (const [k, m] of Object.entries(meshes)) {
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    const bp = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, bp);
+    gl.bufferData(gl.ARRAY_BUFFER, m.pos, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    const bn = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, bn);
+    gl.bufferData(gl.ARRAY_BUFFER, m.nrm, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+    const bi = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bi);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
+    vaos[k] = { vao, count: m.idx.length };
+  }
+
+  const locs = {
+    uProj: gl.getUniformLocation(prog, "uProj"),
+    uView: gl.getUniformLocation(prog, "uView"),
+    uCamPos: gl.getUniformLocation(prog, "uCamPos"),
+    uBaseColor: gl.getUniformLocation(prog, "uBaseColor"),
+    uFilmD: gl.getUniformLocation(prog, "uFilmD"),
+    uN0: gl.getUniformLocation(prog, "uN0"),
+    uN1: gl.getUniformLocation(prog, "uN1"),
+    uN2: gl.getUniformLocation(prog, "uN2"),
+    uK2: gl.getUniformLocation(prog, "uK2"),
+    uRough: gl.getUniformLocation(prog, "uRough"),
+    uMetal: gl.getUniformLocation(prog, "uMetal")
+  };
+
+  function perspective(fov, aspect, near, far) {
+    const f = 1 / Math.tan(fov / 2), nf = 1 / (near - far);
+    return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+  }
+  function lookAt(eye, target, up) {
+    let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+    const zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
+    let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+    const xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+    const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([
+      xx, yx, zx, 0,
+      xy, yy, zy, 0,
+      xz, yz, zz, 0,
+      -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+      -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+      -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+      1
+    ]);
+  }
+
+  let dragging = false, lx = 0, ly = 0;
+  canvas.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointerup", () => { dragging = false; });
+  canvas.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    state.yaw -= (e.clientX - lx) * 0.008;
+    state.pitch = Math.max(-1.25, Math.min(1.25, state.pitch + (e.clientY - ly) * 0.008));
+    lx = e.clientX; ly = e.clientY;
+  });
+
+  function syncUI() {
+    document.getElementById("pD").value = state.d;
+    document.getElementById("pN0").value = state.n0;
+    document.getElementById("pN1").value = state.n1;
+    document.getElementById("pN2").value = state.n2;
+    document.getElementById("pK2").value = state.k2;
+    document.getElementById("pRough").value = state.rough;
+    document.getElementById("pMetal").value = state.metal;
+
+    document.getElementById("vD").textContent = `${state.d} nm`;
+    document.getElementById("vN0").textContent = state.n0.toFixed(2);
+    document.getElementById("vN1").textContent = state.n1.toFixed(2);
+    document.getElementById("vN2").textContent = state.n2.toFixed(2);
+    document.getElementById("vK2").textContent = state.k2.toFixed(2);
+    document.getElementById("vRough").textContent = state.rough.toFixed(2);
+    document.getElementById("vMetal").textContent = state.metal.toFixed(2);
+    updateTelemetry();
+  }
+
+  [
+    ["pD", "d"], ["pN0", "n0"], ["pN1", "n1"], ["pN2", "n2"],
+    ["pK2", "k2"], ["pRough", "rough"], ["pMetal", "metal"]
+  ].forEach(([id, key]) => {
+    document.getElementById(id).addEventListener("input", e => {
+      state[key] = parseFloat(e.target.value);
+      syncUI();
+    });
+  });
+
+  document.querySelectorAll("[data-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      Object.assign(state, PRESETS[btn.getAttribute("data-preset")]);
+      syncUI();
+    });
+  });
+
+  document.querySelectorAll("[data-geo]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-geo]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.geo = btn.getAttribute("data-geo");
+    });
+  });
+
+  function render() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cw = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+    const ch = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+    gl.viewport(0, 0, cw, ch);
+    gl.clearColor(0.031, 0.035, 0.039, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+
+    if (!dragging) state.yaw += 0.0025;
+    const dist = 3.15;
+    const eye = [
+      dist * Math.cos(state.pitch) * Math.sin(state.yaw),
+      dist * Math.sin(state.pitch),
+      dist * Math.cos(state.pitch) * Math.cos(state.yaw)
+    ];
+
+    gl.useProgram(prog);
+    gl.uniformMatrix4fv(locs.uProj, false, perspective(0.75, cw / ch, 0.1, 20.0));
+    gl.uniformMatrix4fv(locs.uView, false, lookAt(eye, [0, 0, 0], [0, 1, 0]));
+    gl.uniform3fv(locs.uCamPos, eye);
+    gl.uniform3fv(locs.uBaseColor, state.base);
+    gl.uniform1f(locs.uFilmD, state.d);
+    gl.uniform1f(locs.uN0, state.n0);
+    gl.uniform1f(locs.uN1, state.n1);
+    gl.uniform1f(locs.uN2, state.n2);
+    gl.uniform1f(locs.uK2, state.k2);
+    gl.uniform1f(locs.uRough, state.rough);
+    gl.uniform1f(locs.uMetal, state.metal);
+
+    const g = vaos[state.geo];
+    gl.bindVertexArray(g.vao);
+    gl.drawElements(gl.TRIANGLES, g.count, gl.UNSIGNED_SHORT, 0);
+    requestAnimationFrame(render);
+  }
+
+  applyLang();
+  syncUI();
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

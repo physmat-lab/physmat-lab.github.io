@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "kova-ray-optical-raytrace-psf",
+  "product_name": "Kova Ray",
+  "tagline_en": "Deterministic Offline Non-Paraxial Lens Ray Tracing, Spot Diagram & MTF Optical Solver",
+  "tagline_zh": "确定性离线非近轴光学镜头光线追迹、点列图与 MTF 衍射求解器",
+  "category": "Optical Design & Photonics CAE",
+  "replaces": [
+    { "name": "Ansys Zemax OpticStudio", "annual_cost_usd": 10000 },
+    { "name": "Synopsys CODE V", "annual_cost_usd": 12000 }
+  ],
+  "pricing": {
+    "model": "one_time_perpetual",
+    "price_usd": 49,
+    "checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+  },
+  "privacy_guarantee": {
+    "offline_execution": true,
+    "zero_data_upload": true,
+    "external_network_calls": 0
+  },
+  "physics_models": [
+    "Exact 3D non-paraxial sequential Snell refraction (spherical, conic & even asphere A4/A6/A8)",
+    "Real Schott / Corning 3-term Sellmeier dispersion (N-BK7, N-SF11, N-LAK9, Fused Silica, N-SF2, N-SK16)",
+    "Fraunhofer F (486.1nm), d (587.6nm) & C (656.3nm) multi-spectral ray tracing",
+    "Gaussian paraxial ABCD matrix analysis (EFL, BFL, FFL, F/#, det=1 verification)",
+    "Polychromatic spot diagram RMS/GEO, longitudinal spherical & chromatic aberration, Airy disk & 1D MTF"
+  ],
+  "entrypoints": {
+    "ui": "index.html",
+    "solver_module": "solver.mjs",
+    "verifier": "verify.mjs",
+    "verification_receipt": "verification_receipt.json"
+  },
+  "languages": ["zh-CN", "en-US"],
+  "version": "1.0.0"
+}

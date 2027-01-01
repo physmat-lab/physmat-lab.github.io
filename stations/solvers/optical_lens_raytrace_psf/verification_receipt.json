@@ -1,0 +1,122 @@
+{
+  "product": "Kova Ray",
+  "solver": "optical_lens_raytrace_psf",
+  "version": "1.0.0",
+  "timestampUtc": "2027-01-01T13:12:47.434Z",
+  "nodeVersion": "v24.19.0",
+  "overallStatus": "PASS",
+  "passedCount": 7,
+  "totalChecks": 7,
+  "checks": [
+    {
+      "id": "O01_SCHOTT_SELLMEIER_CATALOG",
+      "description": "Sellmeier refractive indices n_d and Abbe numbers V_d match official Schott/Corning datasheets",
+      "status": "PASS",
+      "metrics": {
+        "maxNdErr": 0.00000369,
+        "maxVdErr": 0.0027,
+        "computed": {
+          "N-BK7": {
+            "nd": 1.5168,
+            "Vd": 64.17
+          },
+          "N-SF11": {
+            "nd": 1.78472,
+            "Vd": 25.68
+          },
+          "N-LAK9": {
+            "nd": 1.691,
+            "Vd": 54.71
+          },
+          "Fused Silica": {
+            "nd": 1.45846,
+            "Vd": 67.82
+          }
+        }
+      }
+    },
+    {
+      "id": "O02_THIN_AND_THICK_LENS_ABCD_EXACT",
+      "description": "Gaussian ABCD EFL matches analytical thin & thick Lensmaker formulas and det(M)===1 (<1e-5)",
+      "status": "PASS",
+      "metrics": {
+        "thinEFL": 96.74922,
+        "thinRelErr": 0,
+        "thickEFL": 97.748356,
+        "thickRelErr": 0,
+        "detErr": 1.1102230246251565e-16
+      }
+    },
+    {
+      "id": "O03_RAYTRACE_VS_ABCD_PARAXIAL_LIMIT",
+      "description": "Non-paraxial 3D Snell raytracer agrees with paraxial ABCD EFL & BFL to <1e-5 across singlet, doublet & triplet",
+      "status": "PASS",
+      "metrics": {
+        "maxBflRelErr": 4.02e-10,
+        "maxEflRelErr": 1.89e-10,
+        "details": {
+          "singlet_nbk7": {
+            "eflAbcd": 99.999,
+            "bflRelErr": 1.61e-10,
+            "eflRelErr": 1.44e-10
+          },
+          "achromat_doublet": {
+            "eflAbcd": 98.8573,
+            "bflRelErr": 5.6e-11,
+            "eflRelErr": 1.05e-10
+          },
+          "cooke_triplet": {
+            "eflAbcd": 55.5401,
+            "bflRelErr": 4.02e-10,
+            "eflRelErr": 1.89e-10
+          }
+        }
+      }
+    },
+    {
+      "id": "O04_ACHROMATIC_DOUBLET_VS_SINGLET",
+      "description": "Cemented N-BK7/N-SF11 achromatic doublet slashes F-C axial chromatic aberration by >90% and shrinks RMS spot vs singlet",
+      "status": "PASS",
+      "metrics": {
+        "singletLCA_um": -1531.99,
+        "doubletLCA_um": 13.9,
+        "lcaReductionPct": 99.09,
+        "singletRMS_um": 180.17,
+        "doubletRMS_um": 47.62
+      }
+    },
+    {
+      "id": "O05_ASPHERE_SPHERICAL_ABERRATION_SUPPRESSION",
+      "description": "Conic+A4 aspheric Fused Silica F/2 lens suppresses marginal spherical aberration by >85% vs spherical reference",
+      "status": "PASS",
+      "metrics": {
+        "sphereLSA_um": -4631,
+        "asphereLSA_um": -6.7,
+        "sphereDLineRMS_um": 642.01,
+        "asphereDLineRMS_um": 1.48
+      }
+    },
+    {
+      "id": "O06_MTF_BOUNDS_AND_AIRY_PHYSICS",
+      "description": "MTF satisfies MTF(0)===1 and 0<=MTF_T/S<=MTF_diff; Airy radius matches 1.22*lambda*F/#",
+      "status": "PASS",
+      "metrics": {
+        "tripletEFL_mm": 55.54,
+        "airyRadiusUm": 3.185,
+        "cutoffLpMm": 383,
+        "mtfAt50LpMm": 0.104
+      }
+    },
+    {
+      "id": "O07_10K_RAYS_SPEED_BENCHMARK",
+      "description": "10,000 exact 3D non-paraxial rays through 6-surface Cooke Triplet complete in < 120 ms",
+      "status": "PASS",
+      "metrics": {
+        "totalRays": 10000,
+        "validRays": 10000,
+        "elapsedMs": 3.16,
+        "raysPerSecond": 3165459
+      }
+    }
+  ]
+}

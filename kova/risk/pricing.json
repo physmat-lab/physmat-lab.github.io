@@ -1,0 +1,48 @@
+{
+  "schema": "KOVA_BRANDED_HOUSE_PRICING_SSOT_V1",
+  "master_brand": "Kova",
+  "product": "Kova Risk",
+  "product_slug": "kova_risk",
+  "category_id": "prop_firm_risk_guard",
+  "archetype": "industrial_darkroom",
+  "sibling_suite": [
+    "Kova PDF",
+    "Kova Cut",
+    "Kova Paper",
+    "Kova Risk"
+  ],
+  "tool_count": 4,
+  "industrial_engines": [
+    "KovaRiskEngine (Apex/Topstep/FTMO Dual-Track Drawdown & CME Risk Compiler)"
+  ],
+  "currency": "USD",
+  "business_model": "freemium_saas_subscription_with_signed_license_entitlement",
+  "checkout_channels": {
+    "pro_creem": "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
+    "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    "cn_afdian": "https://ifdian.net/item/8010c5c804f211f2b47f52540083324c"
+  },
+  "tiers": [
+    {
+      "id": "starter_free",
+      "name": "Starter Local",
+      "price_usd": 0,
+      "billing": "forever",
+      "upload_bytes": 0
+    },
+    {
+      "id": "pro_annual",
+      "name": "Kova Risk Pro",
+      "price_usd": 49,
+      "billing": "annual",
+      "upload_bytes": 0
+    },
+    {
+      "id": "team_annual",
+      "name": "Prop Desk Team & Kova Pass",
+      "price_usd": 119,
+      "billing": "annual_per_seat",
+      "upload_bytes": 0
+    }
+  ]
+}

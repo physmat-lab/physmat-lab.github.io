@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-route="home" data-base="." data-archetype="industrial_darkroom">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#08090a"/>
+  <title>Kova Color — Physical Film Halation &amp; ACES 2.0 DCTL Suite</title>
+  <meta name="description" content="Run resolution-independent Gaussian red-channel halation, ACES 2.0 RRT/ODT mapping, and 3D .cube LUT generation directly in browser RAM with 0 bytes uploaded — at $39/yr vs Dehancer $199–$449/yr."/>
+  <meta property="og:image" content="https://physmatlab.com/kova/color/assets/hero.jpg?v=f5eabe28"/>
+  <link rel="canonical" href="https://physmatlab.com/kova/color/"/>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=1cad5947"/>
+  <link rel="stylesheet" href="./styles.css?v=27b4100d"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kova Color","brand":{"@type":"Brand","name":"Kova"},"applicationCategory":"UtilitiesApplication","operatingSystem":"Web Browser (Windows, macOS, Linux, iOS, iPadOS, Android)","inLanguage":["en","zh-CN"],"url":"https://physmatlab.com/kova/color/","description":"Run resolution-independent Gaussian red-channel halation, ACES 2.0 RRT/ODT mapping, and 3D .cube LUT generation directly in browser RAM with 0 bytes uploaded — at $39/yr vs Dehancer $199–$449/yr.","featureList":["Halation DCTL Lab: Run pixel-level separable Gaussian red-channel halation on Canvas and export native DaVinci .dctl GPU code.","ACES 2.0 Transform: Transform linear sRGB to AP1 ACEScg and evaluate ACES 2.0 RRT/ODT highlight roll-off curves locally.","3D .cube LUT Builder: Compile deterministic 17x17x17 or 33x33x33 Adobe/Resolve .cube 3D LUTs directly in browser RAM.","Film Grain Lab: Synthesize deterministic midtone-peaked photochemical grain combined with physical halation optics."],"offers":[{"@type":"Offer","name":"Starter Darkroom","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Kova Color Pro","price":"39","priceCurrency":"USD","billingIncrement":"P1Y"},{"@type":"Offer","name":"Post-House Team & Kova Pass","price":"79","priceCurrency":"USD","billingIncrement":"P1Y"}]}</script>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+</head>
+<body>
+  <div id="app"></div>
+  <noscript><p style="padding:24px;font-family:sans-serif;">Kova Color executes 100% locally inside browser RAM with 0 bytes uploaded. Enable JavaScript to launch the workbench.</p></noscript>
+  <script src="./engines/kova_color_engine.js?v=b4492946"></script>
+  <script type="module" src="./app.js?v=ba57e834"></script>
+</body>
+</html>

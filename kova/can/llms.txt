@@ -1,0 +1,12 @@
+# Kova CAN (Kova Branded House)
+
+Archetype: cleanroom_compliance
+Category: automotive_can_dbc_audit
+Local Tools (4, 0 bytes uploaded):
+- CAN DBC Frame Bit-Decoder (/dbc-frame-decoder/): Parse BO_/SG_ DBC specs and extract Intel (@1) & Motorola (@0) signed/unsigned bitfields from .asc or HEX logs.
+- CAN Log Regression Diff (/can-log-diff/): Compare baseline vs candidate CAN captures in physical units to pinpoint mean drift and changed signals.
+- Excel Formula DAG Cycle Audit (/excel-dag-audit/): Build a spreadsheet dependency graph and run 3-color DFS to expose circular reference loops, dangling refs, and volatile functions.
+- Decoded Physical Signal CSV Export (/signal-csv-export/): Flatten decoded DBC time-series frames into RFC-4180 wide-table CSV with units for MATLAB, Excel, or Python analysis.
+
+Engines: KovaCanEngine (Vector DBC Intel/Motorola Bit Extractor + Spreadsheet DFS DAG Auditor)
+Pricing: $0 Starter Diagnostics | $49 Kova CAN Pro | $99 Powertrain Team & Kova Pass

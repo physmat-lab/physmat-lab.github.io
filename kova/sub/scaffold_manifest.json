@@ -1,0 +1,20 @@
+{
+  "schema": "KOVA_FLAGSHIP_SCAFFOLD_MANIFEST_V1",
+  "product_slug": "kova_sub",
+  "product_name": "Kova Sub",
+  "category_id": "subtitle_timing_qc",
+  "archetype": "industrial_darkroom",
+  "svg_primitives": 7,
+  "routes_count": 7,
+  "tools_count": 4,
+  "hashes": {
+    "styles_css": "27b4100d",
+    "runtime_core_js": "36b9e6d1",
+    "app_js": "7596211e",
+    "favicon_svg": "5fba5599",
+    "assets/hero.jpg": "76ed75e7",
+    "engines": {
+      "kova_sub_engine.js": "45fedfc3"
+    }
+  }
+}

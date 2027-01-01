@@ -109,8 +109,13 @@ function ensureHostAndMount() {
     const a = document.createElement("a");
     a.href = url;
     a.download = "kova-cut-verified-quote.pdf";
+    a.style.display = "none";
+    document.body.appendChild(a);
     a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    setTimeout(() => {
+      a.remove();
+      URL.revokeObjectURL(url);
+    }, 10000);
   });
 }
 

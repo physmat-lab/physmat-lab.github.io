@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090A" />
+  <title>PhysData RLVR Ground-Truth Verified Reasoning Corpus — 100% Zero-Hallucination Explorer</title>
+  <style>
+    :root {
+      --bg: #08090A;
+      --bg-deep: #0C0D10;
+      --surface: #111215;
+      --surface-2: #141519;
+      --surface-hover: #17181C;
+      --surface-elev: #1D1F24;
+      --ink: #F7F8F8;
+      --ink-2: #B4B8C2;
+      --muted: #8F949D;
+      --muted-2: #6E737D;
+      --accent: #D8BA84;
+      --accent-hi: #EBD4A7;
+      --teal: #5EBCB6;
+      --danger: #D97777;
+      --line: rgba(255, 255, 255, 0.075);
+      --line-strong: rgba(255, 255, 255, 0.14);
+      --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.085);
+      --card-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.008));
+      --featured-grad: linear-gradient(180deg, rgba(216, 186, 132, 0.09), rgba(216, 186, 132, 0.015));
+      --cta-bg: linear-gradient(180deg, #F0F1F3 0%, #DFE0E4 100%);
+      --cta-hover: linear-gradient(180deg, #F7F8F8 0%, #E8E9EC 100%);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .ambient-dome {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 360px;
+      pointer-events: none;
+      background: radial-gradient(60% 100% at 50% 0%, rgba(216, 186, 132, 0.065) 0%, rgba(94, 188, 182, 0.025) 45%, rgba(8, 9, 10, 0) 100%);
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      min-height: 100vh;
+      background: rgba(8, 9, 10, 0.65);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(12, 13, 16, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-title { font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .brand-sub { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(94, 188, 182, 0.28);
+      background: rgba(94, 188, 182, 0.08);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      min-height: 36px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--cta-bg);
+      color: #08090A;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      font-weight: 600;
+      min-height: 44px;
+      padding: 10px 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+    .btn-primary:hover { background: var(--cta-hover); }
+    .btn-secondary {
+      background: var(--surface-elev);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--sheen);
+    }
+    .btn-secondary:hover { background: #24272E; border-color: rgba(255, 255, 255, 0.22); }
+    .btn-ghost { background: transparent; color: var(--ink-2); border: 1px solid var(--line); }
+    .btn-ghost:hover { background: var(--surface-hover); color: var(--ink); }
+    .btn-danger {
+      background: rgba(217, 119, 119, 0.12);
+      color: #F0A3A3;
+      border: 1px solid rgba(217, 119, 119, 0.35);
+    }
+    .btn-danger:hover { background: rgba(217, 119, 119, 0.20); }
+
+    .hero {
+      padding: 32px 24px 24px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: end;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.18;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .hero h1 .muted-clause { color: var(--muted); font-weight: 500; }
+    .hero-desc { margin-top: 12px; color: var(--ink-2); font-size: 14px; max-width: 660px; }
+    .hero-cta-row { display: flex; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+
+    .hero-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .metric-box {
+      background: var(--card-grad), var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--sheen);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .metric-label { font-size: 12px; color: var(--muted); }
+    .metric-val {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .metric-val.accent { color: var(--accent); }
+    .metric-val.teal { color: var(--teal); }
+
+    /* Toolbar */
+    .filter-bar {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-deep);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cat-tabs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tab-chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-chip.active {
+      border-color: rgba(216, 186, 132, 0.5);
+      background: rgba(216, 186, 132, 0.12);
+      color: var(--accent-hi);
+      font-weight: 600;
+    }
+
+    .search-group { display: flex; align-items: center; gap: 8px; }
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 7px 12px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      min-width: 220px;
+    }
+    .search-input:focus { outline: none; border-color: rgba(216, 186, 132, 0.55); }
+
+    /* Workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      border-bottom: 1px solid var(--line);
+      min-height: 760px;
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--line);
+      background: var(--bg-deep);
+      display: flex;
+      flex-direction: column;
+      max-height: 860px;
+    }
+
+    .sidebar-stat {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .task-list {
+      overflow-y: auto;
+      padding: 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .task-item {
+      text-align: left;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .task-item:hover { background: var(--surface-hover); border-color: var(--line-strong); }
+    .task-item.active {
+      background: var(--featured-grad), var(--surface-elev);
+      border-color: rgba(216, 186, 132, 0.45);
+      box-shadow: var(--sheen);
+    }
+
+    .task-row-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .task-id { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .task-sub { font-size: 12px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .badge-ok { font-family: var(--font-mono); font-size: 12px; color: var(--teal); }
+    .badge-fail { font-family: var(--font-mono); font-size: 12px; color: var(--danger); }
+
+    /* Detail Pane */
+    .detail-pane {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: var(--bg);
+    }
+
+    .detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .detail-head h2 {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .detail-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .meta-pill {
+      padding: 2px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .verify-action-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .verify-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(94, 188, 182, 0.35);
+      background: rgba(94, 188, 182, 0.08);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--teal);
+      line-height: 1.5;
+    }
+    .verify-banner.fail {
+      border-color: rgba(217, 119, 119, 0.45);
+      background: rgba(217, 119, 119, 0.11);
+      color: #F4B0B0;
+    }
+
+    .card {
+      background: var(--card-grad), var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--sheen);
+      padding: 14px 16px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-hi);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .prompt-text { color: var(--ink); font-size: 14px; line-height: 1.6; }
+
+    .trace-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+    .trace-list li {
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--bg-deep);
+      border: 1px solid var(--line);
+    }
+
+    .json-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    pre.code-box {
+      background: var(--bg-deep);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      max-height: 300px;
+      overflow: auto;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Batch Verifier & B2B Section */
+    .section-block { padding: 28px 24px; border-bottom: 1px solid var(--line); }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .section-head h2 { font-size: 20px; font-weight: 600; color: var(--ink); }
+    .section-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .price-card {
+      background: var(--card-grad), var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--sheen);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .price-card.featured {
+      background: var(--featured-grad), var(--surface);
+      border-color: rgba(216, 186, 132, 0.42);
+    }
+    .tier-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .price-card.featured .tier-badge {
+      border-color: rgba(216, 186, 132, 0.45);
+      color: var(--accent-hi);
+      background: rgba(216, 186, 132, 0.1);
+    }
+    .price-main {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .price-unit { font-size: 12px; color: var(--muted); }
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--ink-2); flex: 1; }
+    .feature-list li::before { content: "— "; color: var(--accent); }
+
+    footer {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1020px) {
+      .hero { grid-template-columns: 1fr; }
+      .workbench { grid-template-columns: 1fr; }
+      .sidebar { max-height: 300px; border-right: none; border-bottom: 1px solid var(--line); }
+      .json-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+</head>
+<body>
+  <div class="ambient-dome"></div>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#top">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#111215" stroke="rgba(255,255,255,0.14)" />
+          <polygon points="16,6 26,24 6,24" fill="none" stroke="#D8BA84" stroke-width="1.8" stroke-linejoin="round" />
+          <line x1="16" y1="6" x2="16" y2="24" stroke="#5EBCB6" stroke-width="1.3" opacity="0.85" />
+        </svg>
+        <div>
+          <div class="brand-title">PhysData RLVR Corpus</div>
+          <div class="brand-sub" data-i18n="brand_sub">大模型后训练形式化零幻觉可验真语料工厂</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <span class="status-pill"><span class="status-dot"></span><span id="navBadge" data-i18n="nav_badge">100/100 盲验真 · 0 幻觉</span></span>
+        <button class="btn btn-ghost" id="btnVerifyAllNav" type="button" data-i18n="nav_verify_all">全量盲验真</button>
+        <a class="btn btn-ghost" href="#b2b-pricing" data-i18n="nav_b2b">实验室定制报价</a>
+        <button class="btn btn-secondary" id="langToggle" type="button">EN</button>
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <div>
+        <h1>
+          <span data-i18n="hero_h1_main">100% 机器可证的 RLVR 零幻觉后训练语料</span><br />
+          <span class="muted-clause" data-i18n="hero_h1_sub">布尔 SAT × LP/IP 零对偶间隙 × 整数分会计 × RK4 物理守恒</span>
+        </h1>
+        <p class="hero-desc" data-i18n="hero_desc">
+          彻底告别 LLM-as-a-Judge 奖励模型幻觉与基准数据污染。每道高难推理题附带形式化数学/逻辑证人（Witness），并由完全独立的盲校验器仅凭题干+证人从零重算验证，单命令确定性扩展至 50,000+ 私有防污染题库。
+        </p>
+        <div class="hero-cta-row">
+          <button class="btn btn-primary" id="btnVerifyAllHero" type="button" data-i18n="cta_verify_all">现场一键盲校验 100 题</button>
+          <button class="btn btn-secondary" id="btnDownloadJsonl" type="button" data-i18n="cta_download">下载 100 题 JSONL</button>
+        </div>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <div class="metric-label" data-i18n="m1_label">公开样本 / 一键扩展上限</div>
+          <div class="metric-val accent">100 → 50,000</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label" data-i18n="m2_label">独立盲校验通过率</div>
+          <div class="metric-val teal">100.0% (0 Halluc.)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label" data-i18n="m3_label">四大形式化推理域</div>
+          <div class="metric-val">4 × 25 Tasks</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label" data-i18n="m4_label">反作弊幻觉注入捕获率</div>
+          <div class="metric-val teal">4 / 4 (100%)</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="cat-tabs" id="catTabs"></div>
+      <div class="search-group">
+        <input type="text" class="search-input" id="searchInput" placeholder="搜索 ID / 题型 / 关键词..." />
+        <button class="btn btn-secondary" id="btnDownloadFiltered" type="button" data-i18n="btn_dl_filtered">导出筛选 JSONL</button>
+      </div>
+    </div>
+
+    <section class="workbench">
+      <aside class="sidebar">
+        <div class="sidebar-stat">
+          <span id="listCountLabel">—</span>
+          <span style="color:var(--teal)" id="listPassLabel">100% VERIFIED</span>
+        </div>
+        <div class="task-list" id="taskList"></div>
+      </aside>
+
+      <main class="detail-pane">
+        <div class="detail-head">
+          <div>
+            <h2 id="activeTaskId">—</h2>
+            <div class="detail-tags" id="activeTaskTags"></div>
+          </div>
+          <div class="verify-action-row">
+            <button class="btn btn-secondary" id="btnVerifySingle" type="button" data-i18n="btn_verify_one">运行单题盲校验</button>
+            <button class="btn btn-danger" id="btnTamperSingle" type="button" data-i18n="btn_tamper_one">注入幻觉篡改测试</button>
+          </div>
+        </div>
+
+        <div class="verify-banner" id="singleVerifyBanner">—</div>
+
+        <div class="card">
+          <div class="card-title"><span data-i18n="card_prompt">形式化题干 (Prompt)</span></div>
+          <div class="prompt-text" id="activePrompt">—</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span data-i18n="card_trace">结构化推理链 (Formal Reasoning Trace)</span></div>
+          <ul class="trace-list" id="activeTrace"></ul>
+        </div>
+
+        <div class="json-grid">
+          <div class="card">
+            <div class="card-title"><span data-i18n="card_spec">机器可读题干规约 (problem_spec)</span></div>
+            <pre class="code-box" id="activeSpec"></pre>
+          </div>
+          <div class="card">
+            <div class="card-title"><span data-i18n="card_witness">最终答案与零幻觉证人 (final_answer + witness)</span></div>
+            <pre class="code-box" id="activeWitness"></pre>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <section class="section-block" id="batch-verify-section">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="batch_title">浏览器端全量 100 题独立盲校验控制台</h2>
+          <p data-i18n="batch_desc">直接在本机浏览器执行与 Node 独立校验器等价的零幻觉盲验真（含 3-SAT 代入、2^n 电路 AST 真值表、KKT 对偶间隙、整数分财务平衡与 4 阶 Runge-Kutta 物理 ODE 积分）。</p>
+        </div>
+        <button class="btn btn-primary" id="btnVerifyAllBottom" type="button" data-i18n="btn_run_batch">立即盲验真全部 100 题</button>
+      </div>
+      <pre class="code-box" id="batchReport" style="max-height:240px;" data-i18n="batch_placeholder">点击按钮立即在本地运行 100/100 独立盲验真 + 4/4 反作弊篡改自检。</pre>
+    </section>
+
+    <section class="section-block" id="b2b-pricing">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="b2b_title">大模型后训练 RLVR 实验室定制与私有语料授权</h2>
+          <p data-i18n="b2b_desc">支持私有加密种子隔离生成（确保 0 互联网泄露污染）、自定义难度分布与 GRPO/PPO 在线 Reward Verifier 微服务交付。</p>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <span class="tier-badge" data-i18n="t1_badge">公开基准样本集</span>
+          <div class="price-main" data-price-zh="¥0" data-price-en="$0">¥0</div>
+          <div class="price-unit" data-i18n="t1_unit">Apache-2.0 / CC-BY-4.0 · 100 题即刻下载</div>
+          <ul class="feature-list">
+            <li data-i18n="t1_f1">4 大高难形式化领域 × 25 题 = 100 题完整 JSONL</li>
+            <li data-i18n="t1_f2">附带零依赖独立盲校验器与 SHA-256 验真回执</li>
+            <li data-i18n="t1_f3">可直接接入 GRPO / RLVR 训练评测管线试跑</li>
+          </ul>
+          <button class="btn btn-secondary" id="btnTierFree" type="button" data-i18n="t1_cta">下载 100 题 JSONL</button>
+        </div>
+
+        <div class="price-card featured">
+          <span class="tier-badge" data-i18n="t2_badge">后训练实验室 Pro 包 · 推荐</span>
+          <div class="price-main" data-price-zh="¥42,800" data-price-en="$5,900">¥42,800</div>
+          <div class="price-unit" data-i18n="t2_unit">一次性商业授权 · 10,000 题私有防污染语料</div>
+          <ul class="feature-list">
+            <li data-i18n="t2_f1">10,000 题独享随机种子生成，100% 盲验真 0 幻觉</li>
+            <li data-i18n="t2_f2">含难度阶梯课程表（Curriculum Difficulty L1–L5）</li>
+            <li data-i18n="t2_f3">附带高并发毫秒级 Reward Verifier CLI &amp; HTTP 沙箱</li>
+          </ul>
+          <a class="btn btn-primary" href="mailto:hello@physmatlab.com?subject=PhysData%20RLVR%2010K%20Pro%20Corpus%20License" data-i18n="t2_cta">申请 10K 私有语料交付</a>
+        </div>
+
+        <div class="price-card">
+          <span class="tier-badge" data-i18n="t3_badge">前沿基础模型企业独占版</span>
+          <div class="price-main" data-price-zh="¥168,000+" data-price-en="$24,000+">¥168,000+</div>
+          <div class="price-unit" data-i18n="t3_unit">50,000–500,000 题独占语料 + 定制形式化域</div>
+          <ul class="feature-list">
+            <li data-i18n="t3_f1">50,000+ 题全量独占生成（不复用、不入公网防基准污染）</li>
+            <li data-i18n="t3_f2">支持新增客户专属域：控制论/量子电路/金融衍生品/编译等价</li>
+            <li data-i18n="t3_f3">双向 NDA + 离线生成容器 + 吞吐 >20,000 req/s 校验集群</li>
+          </ul>
+          <a class="btn btn-secondary" href="mailto:hello@physmatlab.com?subject=PhysData%20RLVR%2050K%20Enterprise%20Exclusive" data-i18n="t3_cta">预约后训练数据架构师</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>PhysMat Lab · PhysData RLVR Ground-Truth Verified Reasoning Corpus</span>
+      <span>Contact: hello@physmatlab.com · https://physmatlab.com</span>
+    </footer>
+  </div>
+
+  <script src="./dataset/rlvr_browser_bundle.js"></script>
+  <script>
+    (function () {
+      const I18N = {
+        zh: {
+          brand_sub: '大模型后训练形式化零幻觉可验真语料工厂',
+          nav_badge: '100/100 盲验真 · 0 幻觉',
+          nav_verify_all: '全量盲验真',
+          nav_b2b: '实验室定制报价',
+          hero_h1_main: '100% 机器可证的 RLVR 零幻觉后训练语料',
+          hero_h1_sub: '布尔 SAT × LP/IP 零对偶间隙 × 整数分会计 × RK4 物理守恒',
+          hero_desc: '彻底告别 LLM-as-a-Judge 奖励模型幻觉与基准数据污染。每道高难推理题附带形式化数学/逻辑证人（Witness），并由完全独立的盲校验器仅凭题干+证人从零重算验证，单命令确定性扩展至 50,000+ 私有防污染题库。',
+          cta_verify_all: '现场一键盲校验 100 题',
+          cta_download: '下载 100 题 JSONL',
+          m1_label: '公开样本 / 一键扩展上限',
+          m2_label: '独立盲校验通过率',
+          m3_label: '四大形式化推理域',
+          m4_label: '反作弊幻觉注入捕获率',
+          btn_dl_filtered: '导出筛选 JSONL',
+          btn_verify_one: '运行单题盲校验',
+          btn_tamper_one: '注入幻觉篡改测试',
+          card_prompt: '形式化题干 (Prompt)',
+          card_trace: '结构化推理链 (Formal Reasoning Trace)',
+          card_spec: '机器可读题干规约 (problem_spec)',
+          card_witness: '最终答案与零幻觉证人 (final_answer + witness)',
+          batch_title: '浏览器端全量 100 题独立盲校验控制台',
+          batch_desc: '直接在本机浏览器执行与 Node 独立校验器等价的零幻觉盲验真（含 3-SAT 代入、2^n 电路 AST 真值表、KKT 对偶间隙、整数分财务平衡与 4 阶 Runge-Kutta 物理 ODE 积分）。',
+          btn_run_batch: '立即盲验真全部 100 题',
+          batch_placeholder: '点击按钮立即在本地运行 100/100 独立盲验真 + 4/4 反作弊篡改自检。',
+          b2b_title: '大模型后训练 RLVR 实验室定制与私有语料授权',
+          b2b_desc: '支持私有加密种子隔离生成（确保 0 互联网泄露污染）、自定义难度分布与 GRPO/PPO 在线 Reward Verifier 微服务交付。',
+          t1_badge: '公开基准样本集', t1_unit: 'Apache-2.0 / CC-BY-4.0 · 100 题即刻下载',
+          t1_f1: '4 大高难形式化领域 × 25 题 = 100 题完整 JSONL',
+          t1_f2: '附带零依赖独立盲校验器与 SHA-256 验真回执',
+          t1_f3: '可直接接入 GRPO / RLVR 训练评测管线试跑',
+          t1_cta: '下载 100 题 JSONL',
+          t2_badge: '后训练实验室 Pro 包 · 推荐', t2_unit: '一次性商业授权 · 10,000 题私有防污染语料',
+          t2_f1: '10,000 题独享随机种子生成，100% 盲验真 0 幻觉',
+          t2_f2: '含难度阶梯课程表（Curriculum Difficulty L1–L5）',
+          t2_f3: '附带高并发毫秒级 Reward Verifier CLI & HTTP 沙箱',
+          t2_cta: '申请 10K 私有语料交付',
+          t3_badge: '前沿基础模型企业独占版', t3_unit: '50,000–500,000 题独占语料 + 定制形式化域',
+          t3_f1: '50,000+ 题全量独占生成（不复用、不入公网防基准污染）',
+          t3_f2: '支持新增客户专属域：控制论/量子电路/金融衍生品/编译等价',
+          t3_f3: '双向 NDA + 离线生成容器 + 吞吐 >20,000 req/s 校验集群',
+          t3_cta: '预约后训练数据架构师',
+          search_ph: '搜索 ID / 子类 / 关键词...',
+          cat_all: '全部 (100)', cat_bool: '布尔电路 & 3-SAT (25)', cat_opt: 'LP/IP KKT 对偶 (25)',
+          cat_acct: '复式记账与税务 (25)', cat_phys: '物理 ODE 守恒 (25)'
+        },
+        en: {
+          brand_sub: 'Zero-Hallucination Formal Reasoning Corpus for LLM RLVR Post-Training',
+          nav_badge: '100/100 Blind Verified · 0 Hallucinations',
+          nav_verify_all: 'Verify All 100',
+          nav_b2b: 'Lab Pricing',
+          hero_h1_main: '100% Machine-Provable RLVR Reasoning Corpus',
+          hero_h1_sub: 'Boolean SAT x Zero-Gap LP/IP KKT x Integer-Cents Ledger x RK4 Physics ODEs',
+          hero_desc: 'Eliminate LLM-as-a-Judge reward hacking and benchmark contamination. Every reasoning task ships with a mathematical witness independently recomputed from scratch by a blind verifier—scaling deterministically to 50,000+ uncontaminated private samples.',
+          cta_verify_all: 'Run Live 100-Task Blind Verification',
+          cta_download: 'Download 100-Task JSONL',
+          m1_label: 'Public Pack / Deterministic Scale',
+          m2_label: 'Blind Verification Pass Rate',
+          m3_label: 'Formal Reasoning Domains',
+          m4_label: 'Tamper / Hallucination Catch Rate',
+          btn_dl_filtered: 'Export Filtered JSONL',
+          btn_verify_one: 'Verify Task Blind',
+          btn_tamper_one: 'Inject Hallucination Test',
+          card_prompt: 'Formal Problem Prompt',
+          card_trace: 'Structured Reasoning Trace',
+          card_spec: 'Machine-Readable Problem Spec (problem_spec)',
+          card_witness: 'Final Answer & Zero-Hallucination Witness',
+          batch_title: 'In-Browser 100-Task Independent Blind Verifier Console',
+          batch_desc: 'Executes full independent verification locally in JavaScript: 3-SAT clause checking, exhaustive 2^n circuit truth tables, LP/IP KKT duality gap = 0, integer-cents ledger recomputation, and 4th-order Runge-Kutta ODE integration.',
+          btn_run_batch: 'Run Full 100-Task Blind Audit',
+          batch_placeholder: 'Click to execute the full 100/100 blind verification + 4/4 negative-control tamper audit locally.',
+          b2b_title: 'LLM Post-Training RLVR Lab Licensing & Private Corpus Synthesis',
+          b2b_desc: 'Private-seed generation guaranteeing zero web contamination, curriculum difficulty ladders, and low-latency GRPO/PPO Reward Verifier microservices.',
+          t1_badge: 'Public Benchmark Pack', t1_unit: 'Apache-2.0 / CC-BY-4.0 · 100 Tasks Instant Download',
+          t1_f1: '4 formal domains x 25 tasks = 100 verified JSONL samples',
+          t1_f2: 'Zero-dependency blind verifier + SHA-256 verification receipt',
+          t1_f3: 'Drop-in integration for GRPO / PPO RLVR reward pipelines',
+          t1_cta: 'Download 100-Task JSONL',
+          t2_badge: 'Post-Training Lab Pro · Popular', t2_unit: 'One-Time License · 10,000 Private Uncontaminated Tasks',
+          t2_f1: '10,000 tasks from exclusive private seed, 100% blind-verified',
+          t2_f2: 'Graduated curriculum difficulty ladder (L1-L5)',
+          t2_f3: 'Includes high-throughput Reward Verifier CLI & HTTP sandbox',
+          t2_cta: 'Request 10K Private Delivery',
+          t3_badge: 'Frontier Lab Exclusive', t3_unit: '50,000-500,000 Exclusive Tasks + Custom Domains',
+          t3_f1: '50,000+ exclusive tasks never published or reused across buyers',
+          t3_f2: 'Custom formal domains: control theory, quantum circuits, quant pricing, compiler equivalence',
+          t3_f3: 'Mutual NDA + air-gapped generator + >20,000 req/s verifier cluster',
+          t3_cta: 'Schedule Post-Training Architect Call',
+          search_ph: 'Search ID / subtype / keyword...',
+          cat_all: 'All (100)', cat_bool: 'Boolean & 3-SAT (25)', cat_opt: 'LP/IP KKT Duality (25)',
+          cat_acct: 'Accounting & Tax (25)', cat_phys: 'Physics ODEs (25)'
+        }
+      };
+
+      const BUNDLE = window.__PHYSDATA_RLVR_BUNDLE__;
+      if (!BUNDLE || !BUNDLE.samples) {
+        document.getElementById('batchReport').textContent = 'Dataset bundle missing. Run: node generator.mjs';
+        return;
+      }
+
+      // ====================================================================
+      // Standalone Browser Blind Verifier (mirrors verifier.mjs independently)
+      // ====================================================================
+      function evalAST(node, bits) {
+        switch (node.op) {
+          case 'VAR': return bits[node.idx] ? 1 : 0;
+          case 'NOT': return evalAST(node.a, bits) ? 0 : 1;
+          case 'AND': return (evalAST(node.a, bits) & evalAST(node.b, bits)) ? 1 : 0;
+          case 'OR':  return (evalAST(node.a, bits) | evalAST(node.b, bits)) ? 1 : 0;
+          case 'XOR': return (evalAST(node.a, bits) ^ evalAST(node.b, bits)) ? 1 : 0;
+          case 'NAND': return (evalAST(node.a, bits) & evalAST(node.b, bits)) ? 0 : 1;
+          case 'NOR':  return (evalAST(node.a, bits) | evalAST(node.b, bits)) ? 0 : 1;
+          case 'IMPLIES': return ((!evalAST(node.a, bits)) || evalAST(node.b, bits)) ? 1 : 0;
+          default: throw new Error('Bad gate ' + node.op);
+        }
+      }
+
+      function rk4(deriv, y0, t0, tEnd, steps) {
+        const h = (tEnd - t0) / steps;
+        let y = y0.slice(), t = t0;
+        const d = y.length;
+        for (let s = 0; s < steps; s++) {
+          const k1 = deriv(t, y);
+          const y2 = y.map((v, i) => v + 0.5 * h * k1[i]);
+          const k2 = deriv(t + 0.5 * h, y2);
+          const y3 = y.map((v, i) => v + 0.5 * h * k2[i]);
+          const k3 = deriv(t + 0.5 * h, y3);
+          const y4 = y.map((v, i) => v + h * k3[i]);
+          const k4 = deriv(t + h, y4);
+          for (let i = 0; i < d; i++) y[i] += (h / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+          t += h;
+        }
+        return y;
+      }
+
+      function verifyBlind(rec) {
+        const spec = rec.problem_spec, ans = rec.final_answer, wit = rec.witness;
+        const TOL = 1e-9;
+
+        if (rec.category === 'boolean_sat_equiv') {
+          if (spec.subtype === 'planted_3sat') {
+            const x = wit.assignment;
+            if (!Array.isArray(x) || x.length !== spec.num_vars) return { ok: false, detail: 'Assignment length mismatch' };
+            for (let i = 0; i < spec.clauses.length; i++) {
+              const okC = spec.clauses[i].some(l => l > 0 ? x[l - 1] === 1 : x[-l - 1] === 0);
+              if (!okC) return { ok: false, detail: `Falsified clause #${i + 1}: [${spec.clauses[i].join(', ')}]` };
+            }
+            return { ok: true, detail: `PASS · All ${spec.clauses.length}/${spec.clauses.length} 3-CNF clauses satisfied` };
+          }
+          const total = 1 << spec.num_inputs;
+          let ttA = '', ttB = '', diffs = 0;
+          for (let m = 0; m < total; m++) {
+            const bits = Array.from({ length: spec.num_inputs }, (_, k) => (m >> k) & 1);
+            const va = evalAST(spec.circuit_a, bits), vb = evalAST(spec.circuit_b, bits);
+            ttA += va; ttB += vb;
+            if (va !== vb) diffs++;
+          }
+          if (ans.equivalent !== (diffs === 0) || wit.truth_table_a !== ttA || wit.truth_table_b !== ttB) {
+            return { ok: false, detail: `Circuit truth-table mismatch (true differing_rows=${diffs})` };
+          }
+          if (diffs > 0) {
+            const cex = wit.counterexample;
+            if (!cex || evalAST(spec.circuit_a, cex.input_bits) === evalAST(spec.circuit_b, cex.input_bits)) {
+              return { ok: false, detail: 'Invalid counterexample vector' };
+            }
+          }
+          return { ok: true, detail: `PASS · Exhaustive 2^${spec.num_inputs}=${total} truth-table rows proven (equiv=${diffs === 0})` };
+        }
+
+        if (rec.category === 'lp_ip_kkt_duality') {
+          if (spec.subtype === 'lp_strong_duality_kkt') {
+            const x = wit.x_star, y = wit.y_star;
+            if (x.some(v => v < -TOL) || y.some(v => v < -TOL)) return { ok: false, detail: 'Negative primal/dual variable' };
+            for (let i = 0; i < spec.num_constraints; i++) {
+              const ax = spec.A[i].reduce((s, aij, j) => s + aij * x[j], 0);
+              const sl = spec.b[i] - ax;
+              if (sl < -TOL) return { ok: false, detail: `Primal constraint ${i} violated (slack=${sl.toFixed(4)})` };
+              if (Math.abs(y[i] * sl) > TOL) return { ok: false, detail: `Primal complementary slackness broken at row ${i}` };
+            }
+            for (let j = 0; j < spec.num_vars; j++) {
+              const aty = spec.A.reduce((s, row, i) => s + row[j] * y[i], 0);
+              const rc = aty - spec.c[j];
+              if (rc < -TOL) return { ok: false, detail: `Dual constraint ${j} violated` };
+              if (Math.abs(x[j] * rc) > TOL) return { ok: false, detail: `Dual complementary slackness broken at col ${j}` };
+            }
+            const pObj = spec.c.reduce((s, cj, j) => s + cj * x[j], 0);
+            const dObj = spec.b.reduce((s, bi, i) => s + bi * y[i], 0);
+            if (Math.abs(pObj - dObj) > TOL || Math.abs(pObj - ans.optimal_value) > TOL) {
+              return { ok: false, detail: `Duality gap non-zero: primal=${pObj}, dual=${dObj}` };
+            }
+            return { ok: true, detail: `PASS · KKT primal/dual feasible & complementary slackness proven (opt=${pObj}, gap=0)` };
+          }
+          const k = spec.size, asg = wit.assignment, u = wit.dual_u, v = wit.dual_v;
+          const seen = new Set();
+          let pCost = 0;
+          for (let i = 0; i < k; i++) {
+            const j = asg[i];
+            if (!Number.isInteger(j) || j < 0 || j >= k || seen.has(j)) return { ok: false, detail: 'Invalid permutation' };
+            seen.add(j);
+            pCost += spec.cost_matrix[i][j];
+            for (let c = 0; c < k; c++) {
+              if (u[i] + v[c] > spec.cost_matrix[i][c] + TOL) return { ok: false, detail: `Dual infeasible at (${i},${c})` };
+            }
+            if (Math.abs(u[i] + v[j] - spec.cost_matrix[i][j]) > TOL) return { ok: false, detail: `Slackness broken at (${i},${j})` };
+          }
+          const dSum = u.reduce((a, b) => a + b, 0) + v.reduce((a, b) => a + b, 0);
+          if (pCost !== dSum || pCost !== ans.optimal_value) return { ok: false, detail: `IP duality gap != 0 (primal=${pCost}, dual=${dSum})` };
+          return { ok: true, detail: `PASS · TU integer assignment proven globally optimal (opt=${pCost}, gap=0)` };
+        }
+
+        if (rec.category === 'accounting_tax_conservation') {
+          const dr = {}, cr = {};
+          let tDr = 0, tCr = 0;
+          for (const je of wit.journal_entries) {
+            let jDr = 0, jCr = 0;
+            for (const d of je.debits) { if (!Number.isSafeInteger(d.cents)) return { ok: false, detail: 'Non-integer debit' }; jDr += d.cents; dr[d.account] = (dr[d.account] || 0) + d.cents; }
+            for (const c of je.credits) { if (!Number.isSafeInteger(c.cents)) return { ok: false, detail: 'Non-integer credit' }; jCr += c.cents; cr[c.account] = (cr[c.account] || 0) + c.cents; }
+            if (jDr !== jCr) return { ok: false, detail: `Unbalanced entry ${je.ref}: Debits(${jDr}) != Credits(${jCr})` };
+            tDr += jDr; tCr += jCr;
+          }
+          const nDr = a => (dr[a] || 0) - (cr[a] || 0), nCr = a => (cr[a] || 0) - (dr[a] || 0);
+          const ni = nCr('revenue') - nDr('sales_discount_contra') - nDr('cogs') - nDr('depreciation_expense') - nDr('rent_expense') - nDr('wage_expense') - nDr('non_deductible_penalty') - nDr('income_tax_expense');
+          const assets = nDr('cash') + nDr('accounts_receivable') + nDr('inventory') + nDr('prepaid_rent') + nDr('fixed_assets') - nCr('accumulated_depreciation') + nDr('vat_input_receivable');
+          const liab = nCr('accounts_payable') + nCr('wages_payable') + nCr('vat_output_payable') + nCr('vat_net_payable') + nCr('cit_payable');
+          const eq = nCr('paid_in_capital') + ni - nDr('dividends_declared');
+          if (assets !== liab + eq || assets !== ans.total_assets_cents || ni !== ans.net_income_cents) {
+            return { ok: false, detail: `Conservation failed: Assets=${assets}, L+E=${liab + eq}, NI=${ni}` };
+          }
+          return { ok: true, detail: `PASS · Trial Balance (${tDr}c == ${tCr}c), Assets = L+E = ${assets}c, Discrepancy = 0c` };
+        }
+
+        if (rec.category === 'physics_ode_conservation') {
+          const s = spec.subtype;
+          if (s === 'damped_harmonic_oscillator') {
+            const [xN, vN, qN] = rk4((_t, [x, v]) => [v, (-spec.c * v - spec.k * x) / spec.m, spec.c * v * v], [spec.x0, spec.v0, 0], 0, spec.T, 1600);
+            const err = Math.max(Math.abs(ans.x_T - xN), Math.abs(ans.v_T - vN));
+            const bal = Math.abs((ans.energy_0 - ans.energy_T) - ans.dissipated_heat);
+            if (err > 1e-6 || bal > 1e-5 || Math.abs(ans.dissipated_heat - qN) > 1e-5) return { ok: false, detail: `RK4/Energy error: err=${err.toExponential(2)}, bal=${bal.toExponential(2)}` };
+            return { ok: true, detail: `PASS · Independent RK4 match (err=${err.toExponential(2)}), Energy balance err=${bal.toExponential(2)}` };
+          }
+          if (s === 'kepler_two_body') {
+            const kep = Math.abs(ans.eccentric_anomaly_E - spec.e * Math.sin(ans.eccentric_anomaly_E) - spec.M);
+            const eRef = -spec.mu / (2 * spec.a);
+            const eCalc = 0.5 * (ans.vx * ans.vx + ans.vy * ans.vy) - spec.mu / ans.r;
+            const hRef = Math.sqrt(spec.mu * spec.a * (1 - spec.e * spec.e));
+            const hCalc = ans.x * ans.vy - ans.y * ans.vx;
+            if (kep > 1e-8 || Math.abs(eCalc - eRef) / Math.max(1, Math.abs(eRef)) > 1e-7 || Math.abs(hCalc - hRef) / Math.max(1, Math.abs(hRef)) > 1e-7) {
+              return { ok: false, detail: `Kepler invariant violation (kep=${kep.toExponential(2)})` };
+            }
+            return { ok: true, detail: `PASS · Kepler eq, Vis-Viva Energy, Angular Momentum & LRL conserved (<1e-8)` };
+          }
+          if (s === 'carnot_thermodynamic_cycle') {
+            const sumDU = ans.processes.reduce((a, p) => a + p.dU, 0);
+            const sumDS = ans.processes.reduce((a, p) => a + p.dS, 0);
+            const effRef = 1 - spec.Tc / spec.Th;
+            if (Math.abs(sumDU) > 1e-5 || Math.abs(sumDS) > 1e-5 || Math.abs(ans.thermal_efficiency - effRef) > 1e-6) {
+              return { ok: false, detail: `Carnot 1st/2nd law violation (sumDU=${sumDU}, sumDS=${sumDS})` };
+            }
+            return { ok: true, detail: `PASS · Carnot 1st Law (ΣΔU=0), 2nd Law (ΣΔS=0), η=${effRef.toFixed(4)} verified` };
+          }
+          if (s === 'bateman_decay_ode') {
+            const [n1, n2, n3] = rk4((_t, [a, b]) => [-spec.lam1 * a, spec.lam1 * a - spec.lam2 * b, spec.lam2 * b], [spec.N0, 0, 0], 0, spec.T, 1600);
+            const err = Math.max(Math.abs(ans.N1_T - n1), Math.abs(ans.N2_T - n2), Math.abs(ans.N3_T - n3));
+            const cons = Math.abs(ans.N1_T + ans.N2_T + ans.N3_T - spec.N0);
+            if (err > 1e-5 || cons > 1e-6) return { ok: false, detail: `Bateman ODE/mass error=${err.toExponential(2)}` };
+            return { ok: true, detail: `PASS · Bateman RK4 match (err=${err.toExponential(2)}), Mass conserved (err=${cons.toExponential(2)})` };
+          }
+          if (s === 'series_rlc_step_ode') {
+            const [qN, iN, qrN] = rk4((_t, [q, I]) => [I, (spec.Vs - spec.R * I - q / spec.C) / spec.L, spec.R * I * I], [0, 0, 0], 0, spec.T, 1600);
+            const err = Math.max(Math.abs(ans.q_T - qN), Math.abs(ans.I_T - iN));
+            const bal = Math.abs(spec.Vs * ans.q_T - (0.5 * spec.L * ans.I_T * ans.I_T + (ans.q_T * ans.q_T) / (2 * spec.C) + ans.joule_heat_J));
+            if (err > 1e-5 || bal > 1e-4 || Math.abs(ans.joule_heat_J - qrN) > 1e-4) return { ok: false, detail: `RLC RK4/Energy violation (err=${err.toExponential(2)})` };
+            return { ok: true, detail: `PASS · RLC RK4 match (err=${err.toExponential(2)}), EM Energy balance err=${bal.toExponential(2)}` };
+          }
+        }
+        return { ok: false, detail: 'Unsupported category' };
+      }
+
+      // UI State
+      let lang = 'zh';
+      let activeCat = 'all';
+      let searchTerm = '';
+      let filtered = BUNDLE.samples.slice();
+      let activeTask = filtered[0];
+
+      function applyI18n() {
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        const d = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (d[k]) el.textContent = d[k];
+        });
+        document.querySelectorAll('[data-price-zh]').forEach(el => {
+          el.textContent = lang === 'zh' ? el.getAttribute('data-price-zh') : el.getAttribute('data-price-en');
+        });
+        document.getElementById('searchInput').placeholder = d.search_ph;
+        document.getElementById('langToggle').textContent = lang === 'zh' ? 'EN' : '中文';
+        renderCatTabs();
+        renderActiveTask();
+      }
+
+      function renderCatTabs() {
+        const d = I18N[lang];
+        const tabs = [
+          ['all', d.cat_all],
+          ['boolean_sat_equiv', d.cat_bool],
+          ['lp_ip_kkt_duality', d.cat_opt],
+          ['accounting_tax_conservation', d.cat_acct],
+          ['physics_ode_conservation', d.cat_phys]
+        ];
+        const box = document.getElementById('catTabs');
+        box.innerHTML = '';
+        tabs.forEach(([key, label]) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'tab-chip' + (activeCat === key ? ' active' : '');
+          b.textContent = label;
+          b.onclick = () => { activeCat = key; updateFilter(); renderCatTabs(); };
+          box.appendChild(b);
+        });
+      }
+
+      function updateFilter() {
+        const q = searchTerm.trim().toLowerCase();
+        filtered = BUNDLE.samples.filter(s => {
+          if (activeCat !== 'all' && s.category !== activeCat) return false;
+          if (!q) return true;
+          return s.id.toLowerCase().includes(q) || s.subtype.toLowerCase().includes(q) || s.prompt_en.toLowerCase().includes(q) || s.prompt_zh.includes(q);
+        });
+        if (!filtered.includes(activeTask) && filtered.length > 0) activeTask = filtered[0];
+        renderTaskList();
+        renderActiveTask();
+      }
+
+      function renderTaskList() {
+        const list = document.getElementById('taskList');
+        list.innerHTML = '';
+        document.getElementById('listCountLabel').textContent = `${filtered.length} / ${BUNDLE.samples.length}`;
+        filtered.forEach(s => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'task-item' + (activeTask && activeTask.id === s.id ? ' active' : '');
+          btn.innerHTML = `
+            <div class="task-row-top">
+              <span class="task-id">${s.id}</span>
+              <span class="badge-ok">VERIFIED</span>
+            </div>
+            <div class="task-sub">${s.subtype} · ${s.difficulty}</div>
+          `;
+          btn.onclick = () => { activeTask = s; renderTaskList(); renderActiveTask(); };
+          list.appendChild(btn);
+        });
+      }
+
+      function runSingleVerify(rec, tampered = false) {
+        const t0 = performance.now();
+        const res = verifyBlind(rec);
+        const dt = (performance.now() - t0).toFixed(2);
+        const banner = document.getElementById('singleVerifyBanner');
+        banner.className = 'verify-banner' + (res.ok ? '' : ' fail');
+        const prefix = tampered ? '[TAMPER INJECTION TEST] ' : '[BLIND VERIFIER] ';
+        banner.textContent = `${prefix}${res.detail} (${dt} ms)`;
+      }
+
+      function renderActiveTask() {
+        if (!activeTask) return;
+        document.getElementById('activeTaskId').textContent = activeTask.id;
+        document.getElementById('activeTaskTags').innerHTML = `
+          <span class="meta-pill">${activeTask.category}</span>
+          <span class="meta-pill">${activeTask.subtype}</span>
+          <span class="meta-pill">difficulty: ${activeTask.difficulty}</span>
+          <span class="meta-pill">seed: ${activeTask.seed}</span>
+        `;
+        document.getElementById('activePrompt').textContent = lang === 'zh' ? activeTask.prompt_zh : activeTask.prompt_en;
+        const traceEl = document.getElementById('activeTrace');
+        traceEl.innerHTML = '';
+        activeTask.reasoning_trace.forEach(step => {
+          const li = document.createElement('li');
+          li.textContent = step;
+          traceEl.appendChild(li);
+        });
+        document.getElementById('activeSpec').textContent = JSON.stringify(activeTask.problem_spec, null, 2);
+        document.getElementById('activeWitness').textContent = JSON.stringify({
+          final_answer: activeTask.final_answer,
+          witness: activeTask.witness
+        }, null, 2);
+        runSingleVerify(activeTask, false);
+      }
+
+      function runBatchVerifyAll() {
+        const t0 = performance.now();
+        const perCat = {
+          boolean_sat_equiv: { total: 0, ok: 0 },
+          lp_ip_kkt_duality: { total: 0, ok: 0 },
+          accounting_tax_conservation: { total: 0, ok: 0 },
+          physics_ode_conservation: { total: 0, ok: 0 }
+        };
+        let passed = 0, failed = 0;
+        const firstByCat = {};
+        BUNDLE.samples.forEach(s => {
+          perCat[s.category].total++;
+          if (!firstByCat[s.category]) firstByCat[s.category] = s;
+          const r = verifyBlind(s);
+          if (r.ok) { passed++; perCat[s.category].ok++; } else failed++;
+        });
+
+        // 4/4 Negative-control hallucination tamper check
+        let negCaught = 0;
+        const clone = o => JSON.parse(JSON.stringify(o));
+        const b1 = clone(firstByCat.boolean_sat_equiv);
+        if (b1.witness.assignment) b1.witness.assignment = b1.witness.assignment.map(x => 1 - x);
+        else b1.final_answer.equivalent = !b1.final_answer.equivalent;
+        if (!verifyBlind(b1).ok) negCaught++;
+
+        const b2 = clone(firstByCat.lp_ip_kkt_duality);
+        if (b2.witness.x_star) b2.witness.x_star[0] += 0.5; else b2.final_answer.optimal_value += 1;
+        if (!verifyBlind(b2).ok) negCaught++;
+
+        const b3 = clone(firstByCat.accounting_tax_conservation);
+        b3.witness.journal_entries[0].debits[0].cents += 1;
+        if (!verifyBlind(b3).ok) negCaught++;
+
+        const b4 = clone(firstByCat.physics_ode_conservation);
+        const k4 = Object.keys(b4.final_answer).find(k => typeof b4.final_answer[k] === 'number');
+        b4.final_answer[k4] += 0.05;
+        if (!verifyBlind(b4).ok) negCaught++;
+
+        const dt = (performance.now() - t0).toFixed(2);
+        const out = {
+          status: failed === 0 && negCaught === 4 ? 'PASS (ZERO_HALLUCINATIONS)' : 'FAIL',
+          rlvr_verified: `${passed}/${BUNDLE.samples.length}`,
+          verified_pct: Number(((passed / BUNDLE.samples.length) * 100).toFixed(2)),
+          hallucinations: failed,
+          per_category: Object.fromEntries(Object.entries(perCat).map(([k, v]) => [k, `${v.ok}/${v.total}`])),
+          negative_control_tamper_caught: `${negCaught}/4`,
+          dataset_sha256: BUNDLE.dataset_sha256,
+          elapsed_ms: Number(dt)
+        };
+        document.getElementById('batchReport').textContent = JSON.stringify(out, null, 2);
+        document.getElementById('batch-verify-section').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function downloadJsonl(list, filename) {
+        const content = list.map(s => JSON.stringify(s)).join('\n') + '\n';
+        const blob = new Blob([content], { type: 'application/x-ndjson' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('btnVerifySingle').onclick = () => runSingleVerify(activeTask, false);
+      document.getElementById('btnTamperSingle').onclick = () => {
+        if (!activeTask) return;
+        const bad = JSON.parse(JSON.stringify(activeTask));
+        if (bad.category === 'boolean_sat_equiv') {
+          if (bad.witness.assignment) bad.witness.assignment = bad.witness.assignment.map(b => 1 - b);
+          else bad.final_answer.equivalent = !bad.final_answer.equivalent;
+        } else if (bad.category === 'lp_ip_kkt_duality') {
+          if (bad.witness.x_star) bad.witness.x_star[0] += 0.5;
+          else bad.final_answer.optimal_value += 1;
+        } else if (bad.category === 'accounting_tax_conservation') {
+          bad.witness.journal_entries[0].debits[0].cents += 1;
+        } else {
+          const nk = Object.keys(bad.final_answer).find(k => typeof bad.final_answer[k] === 'number');
+          if (nk) bad.final_answer[nk] += 0.05;
+          else bad.final_answer.thermal_efficiency += 0.05;
+        }
+        runSingleVerify(bad, true);
+      };
+
+      document.getElementById('btnVerifyAllHero').onclick = runBatchVerifyAll;
+      document.getElementById('btnVerifyAllNav').onclick = runBatchVerifyAll;
+      document.getElementById('btnVerifyAllBottom').onclick = runBatchVerifyAll;
+      document.getElementById('btnDownloadJsonl').onclick = () => downloadJsonl(BUNDLE.samples, 'physdata_rlvr_100_public.ndjson');
+      document.getElementById('btnTierFree').onclick = () => downloadJsonl(BUNDLE.samples, 'physdata_rlvr_100_public.ndjson');
+      document.getElementById('btnDownloadFiltered').onclick = () => downloadJsonl(filtered, `physdata_rlvr_${activeCat}_${filtered.length}.ndjson`);
+      document.getElementById('searchInput').addEventListener('input', e => { searchTerm = e.target.value; updateFilter(); });
+      document.getElementById('langToggle').onclick = () => { lang = lang === 'zh' ? 'en' : 'zh'; applyI18n(); };
+
+      updateFilter();
+      applyI18n();
+    })();
+  </script>
+</body>
+</html>

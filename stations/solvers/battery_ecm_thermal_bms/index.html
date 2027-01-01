@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090A" />
+  <title>Kova Cell — 离线锂电池电化学-热耦合与 BMS 求解器 | Offline Electro-Thermal & BMS Engine</title>
+  <style>
+    :root {
+      --bg-l0: #08090A;
+      --bg-l1: #0C0D10;
+      --bg-l2: #111215;
+      --bg-l3: #17181C;
+      --bg-l4: #1D1F24;
+      --text-primary: #F7F8F8;
+      --text-secondary: #8A8F98;
+      --text-muted: #626772;
+      --border-hairline: rgba(255, 255, 255, 0.075);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --accent: #D8BA84;
+      --accent-soft: rgba(216, 186, 132, 0.14);
+      --teal: #5EBCB6;
+      --teal-soft: rgba(94, 188, 182, 0.14);
+      --danger: #E06C75;
+      --danger-soft: rgba(224, 108, 117, 0.16);
+      --surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+      --font-sans: "Inter", "SF Pro Display", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-l0);
+      background-image: radial-gradient(900px 420px at 50% -80px, rgba(216, 186, 132, 0.06), transparent 70%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 9, 10, 0.85);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--bg-l3); border: 1px solid var(--border-strong);
+      display: grid; place-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+    .brand-title { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .brand-pill {
+      font-size: 12px; font-weight: 500; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid rgba(216, 186, 132, 0.25);
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .brand-sub { font-size: 12px; color: var(--text-secondary); }
+
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .privacy-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 999px;
+      background: var(--bg-l2); border: 1px solid var(--border-hairline);
+      color: var(--text-secondary); font-size: 12px; white-space: nowrap;
+    }
+    .dot-live {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--teal); box-shadow: 0 0 8px rgba(94, 188, 182, 0.65);
+    }
+    .btn-ghost {
+      background: var(--bg-l2); color: var(--text-primary);
+      border: 1px solid var(--border-hairline); border-radius: var(--radius-sm);
+      padding: 7px 12px; font-family: var(--font-sans); font-size: 12.5px;
+      font-weight: 500; cursor: pointer; white-space: nowrap;
+    }
+    .btn-ghost:hover { background: var(--bg-l3); border-color: var(--border-strong); }
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      background: linear-gradient(180deg, #ECEEEF 0%, #D9DCE0 100%);
+      color: #0A0B0D; border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: var(--radius-sm); padding: 7px 14px;
+      font-size: 12.5px; font-weight: 600; white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    .btn-cta:hover { filter: brightness(1.04); }
+
+    main.shell {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+
+    .hero-strip {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .hero-title { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .hero-desc { color: var(--text-secondary); font-size: 13.5px; max-width: 820px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--bg-l2); background-image: var(--surface-sheen);
+      border: 1px solid var(--border-hairline); border-radius: var(--radius-md);
+      padding: 14px 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .kpi-label { font-size: 12px; color: var(--text-secondary); display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .kpi-val { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+    .kpi-val.accent { color: var(--accent); }
+    .kpi-val.teal { color: var(--teal); }
+    .kpi-val.danger { color: var(--danger); }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1080px) { .workspace-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--bg-l2); background-image: var(--surface-sheen);
+      border: 1px solid var(--border-hairline); border-radius: var(--radius-lg);
+      padding: 16px 18px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border-hairline);
+    }
+    .card-title { font-size: 13.5px; font-weight: 600; }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+
+    .svg-box {
+      background: var(--bg-l1);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+
+    .ctrl-group { margin-bottom: 13px; }
+    .ctrl-label { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 5px; }
+
+    select {
+      width: 100%; background: var(--bg-l1); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm); color: var(--text-primary);
+      font-family: var(--font-sans); font-size: 13px; padding: 8px 10px; outline: none;
+    }
+    select:focus { border-color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-primary {
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(216, 186, 132, 0.35); border-radius: var(--radius-sm);
+      padding: 8px 12px; font-family: var(--font-sans); font-size: 13px;
+      font-weight: 600; cursor: pointer; flex: 1;
+    }
+    .btn-primary:hover { background: rgba(216, 186, 132, 0.22); }
+
+    .audit-list { display: grid; gap: 7px; margin-top: 14px; }
+    .audit-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 10px; background: var(--bg-l1);
+      border: 1px solid var(--border-hairline); border-radius: var(--radius-sm);
+      font-size: 12px;
+    }
+    .badge-pass { color: var(--teal); background: var(--teal-soft); padding: 2px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+    .badge-warn { color: var(--danger); background: var(--danger-soft); padding: 2px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+    .badge-gold { color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+
+    .legend-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--text-secondary); margin-top: 8px; }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-swatch { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
+
+    footer.foot {
+      max-width: 1420px; margin: 24px auto 0; padding: 18px 24px 32px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; color: var(--text-muted); font-size: 12px;
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <polygon points="12,2 22,20 2,20" stroke="#D8BA84" stroke-width="2" fill="rgba(216,186,132,0.12)" />
+            <polygon points="12,8 17,18 7,18" fill="#D8BA84" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            <span>Kova Cell</span>
+            <span class="brand-pill" data-i18n="replaces">替代 COMSOL Battery / GT-AutoLion</span>
+          </div>
+          <div class="brand-sub" data-i18n="subtitle">纯离线锂电池电化学-热耦合与 BMS 算法工作台 · 2-RC ECM × Bernardi 产热 × EKF × SEI 老化</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="privacy-badge">
+          <span class="dot-live"></span>
+          <span data-i18n="zeroUpload">100% 本地离线运算 · 零云端上传</span>
+        </span>
+        <button class="btn-ghost" id="langToggle">EN / 中文</button>
+        <a class="btn-cta" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener noreferrer" data-i18n="buyBtn">
+          获取商业永久授权
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="hero-strip">
+      <div>
+        <h1 class="hero-title" data-i18n="heroTitle">锂电池电化学-热耦合与 BMS 在线仿真工作台</h1>
+        <p class="hero-desc" data-i18n="heroDesc">内置 PCHIP 实测级 OCV-SOC 曲线、Arrhenius 温度内阻修正、RK4 耦合 ODE 积分器、Joseph 稳健 3 态 EKF 在线 SOC 估计器与 Arrhenius SEI 日历/循环寿命预测。</p>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label"><span data-i18n="kPeakTemp">4C 峰值电芯温度</span><span class="mono">Bernardi</span></div>
+        <div class="kpi-val accent mono" id="kpi-peak-t">--</div>
+        <div class="kpi-sub mono" id="kpi-t-status">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span data-i18n="kEkfConv">EKF SOC 收敛时间</span><span class="mono">&lt; 1.5%</span></div>
+        <div class="kpi-val teal mono" id="kpi-ekf-conv">--</div>
+        <div class="kpi-sub mono" id="kpi-ekf-err">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span data-i18n="kEol">80% SOH 预测循环寿命</span><span class="mono">SEI EOL</span></div>
+        <div class="kpi-val mono" id="kpi-eol">--</div>
+        <div class="kpi-sub mono" id="kpi-eol-sub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span data-i18n="kR0">当前环境欧姆内阻</span><span class="mono">R0(T)</span></div>
+        <div class="kpi-val mono" id="kpi-r0">--</div>
+        <div class="kpi-sub mono" id="kpi-cons">--</div>
+      </div>
+    </div>
+
+    <div class="workspace-grid">
+      <aside class="card">
+        <div class="card-header">
+          <span class="card-title" data-i18n="ctrlTitle">电芯体系与工况参数</span>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span data-i18n="lblPreset">电芯化学体系预设</span></div>
+          <select id="sel-preset">
+            <option value="nmc811_21700">NMC811 21700 高比能电芯 (5.0 Ah)</option>
+            <option value="lfp_prismatic_100ah">LFP 车规方形磷酸铁锂电芯 (100 Ah)</option>
+            <option value="nca_18650_3500">NCA 18650 高倍率动力电芯 (3.5 Ah)</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span data-i18n="lblTamb">环境温度 T_amb</span>
+            <span class="mono" id="val-tamb">25 °C</span>
+          </div>
+          <input type="range" id="sl-tamb" min="-10" max="45" step="5" value="25" />
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span data-i18n="lblHconv">表面对流散热系数 h</span>
+            <span class="mono" id="val-hconv">24 W/(m²·K)</span>
+          </div>
+          <input type="range" id="sl-hconv" min="8" max="60" step="2" value="24" />
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span data-i18n="lblBias">EKF 初始 SOC 偏差</span>
+            <span class="mono" id="val-bias">-15%</span>
+          </div>
+          <input type="range" id="sl-bias" min="-25" max="25" step="5" value="-15" />
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span data-i18n="lblNoise">BMS 电压采样噪声 σ_V</span>
+            <span class="mono" id="val-noise">3.0 mV</span>
+          </div>
+          <input type="range" id="sl-noise" min="1" max="10" step="0.5" value="3" />
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span data-i18n="lblAgeC">循环老化倍率 C-Rate</span>
+            <span class="mono" id="val-agec">1.0 C</span>
+          </div>
+          <input type="range" id="sl-agec" min="0.5" max="3.0" step="0.25" value="1.0" />
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label">
+            <span data-i18n="lblDod">放电深度 DoD</span>
+            <span class="mono" id="val-dod">80%</span>
+          </div>
+          <input type="range" id="sl-dod" min="40" max="100" step="10" value="80" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="btn-run" data-i18n="btnRun">重算耦合仿真</button>
+          <button class="btn-ghost" id="btn-export" data-i18n="btnExport">导出 JSON</button>
+        </div>
+
+        <div class="audit-list" id="audit-list"></div>
+      </aside>
+
+      <section class="charts-grid">
+        <!-- Chart 1: Multi C-Rate Voltage Curves -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title" data-i18n="c1Title">多倍率放电端电压曲线 (0.5C – 4C)</span>
+            <span class="mono" style="font-size:11.5px;color:var(--text-secondary)">2-RC RK4</span>
+          </div>
+          <div class="svg-box">
+            <svg id="svgVoltage" width="520" height="270" viewBox="0 0 520 270" style="width:100%;height:auto;display:block;"></svg>
+          </div>
+          <div class="legend-row" id="leg-voltage"></div>
+        </div>
+
+        <!-- Chart 2: Bernardi Thermal Rise & Safety Boundaries -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title" data-i18n="c2Title">Bernardi 电芯温升 &amp; 热失控预警边界</span>
+            <span class="mono" style="font-size:11.5px;color:var(--text-secondary)">45 / 60 / 80 °C</span>
+          </div>
+          <div class="svg-box">
+            <svg id="svgThermal" width="520" height="270" viewBox="0 0 520 270" style="width:100%;height:auto;display:block;"></svg>
+          </div>
+          <div class="legend-row" id="leg-thermal"></div>
+        </div>
+
+        <!-- Chart 3: EKF SOC Convergence & Error Envelope -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title" data-i18n="c3Title">EKF SOC 在线估计收敛与 ±1.5% 误差带</span>
+            <span class="badge-pass mono" id="badge-ekf">CONVERGED</span>
+          </div>
+          <div class="svg-box">
+            <svg id="svgEkf" width="520" height="290" viewBox="0 0 520 290" style="width:100%;height:auto;display:block;"></svg>
+          </div>
+          <div class="legend-row">
+            <span class="leg-item"><span class="leg-swatch" style="background:#F7F8F8"></span><span data-i18n="legTrue">真实 SOC</span></span>
+            <span class="leg-item"><span class="leg-swatch" style="background:#D8BA84"></span><span data-i18n="legEkf">EKF 在线估计</span></span>
+            <span class="leg-item"><span class="leg-swatch" style="background:#626772"></span><span data-i18n="legOpen">开环库仑积分</span></span>
+            <span class="leg-item"><span class="leg-swatch" style="background:#5EBCB6"></span><span data-i18n="legErr">实时误差 (%)</span></span>
+          </div>
+        </div>
+
+        <!-- Chart 4: Arrhenius SEI SOH Lifetime Curves -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title" data-i18n="c4Title">Arrhenius SEI 日历+循环老化 SOH 寿命预测</span>
+            <span class="mono" style="font-size:11.5px;color:var(--text-secondary)">25°C / 35°C / 45°C</span>
+          </div>
+          <div class="svg-box">
+            <svg id="svgAging" width="520" height="290" viewBox="0 0 520 290" style="width:100%;height:auto;display:block;"></svg>
+          </div>
+          <div class="legend-row" id="leg-aging"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span data-i18n="footLeft">Kova Cell · 纯离线零依赖锂电池电化学-热耦合与 BMS 求解器 · 确定性物理守恒验真</span>
+    <span><a href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;" data-i18n="footLink">商业授权与完整 Node CLI 引擎包 →</a></span>
+  </footer>
+
+  <script>
+  (() => {
+    'use strict';
+    const R_GAS = 8.314462618;
+    const T_REF = 298.15;
+
+    const I18N = {
+      zh: {
+        replaces: '替代 COMSOL Battery / GT-AutoLion',
+        subtitle: '纯离线锂电池电化学-热耦合与 BMS 算法工作台 · 2-RC ECM × Bernardi 产热 × EKF × SEI 老化',
+        zeroUpload: '100% 本地离线运算 · 零云端上传',
+        buyBtn: '获取商业永久授权',
+        heroTitle: '锂电池电化学-热耦合与 BMS 在线仿真工作台',
+        heroDesc: '内置 PCHIP 实测级 OCV-SOC 曲线、Arrhenius 温度内阻修正、RK4 耦合 ODE 积分器、Joseph 稳健 3 态 EKF 在线 SOC 估计器与 Arrhenius SEI 日历/循环寿命预测。',
+        kPeakTemp: '4C 峰值电芯温度',
+        kEkfConv: 'EKF SOC 收敛时间',
+        kEol: '80% SOH 预测循环寿命',
+        kR0: '当前环境欧姆内阻',
+        ctrlTitle: '电芯体系与工况参数',
+        lblPreset: '电芯化学体系预设',
+        lblTamb: '环境温度 T_amb',
+        lblHconv: '表面对流散热系数 h',
+        lblBias: 'EKF 初始 SOC 偏差',
+        lblNoise: 'BMS 电压采样噪声 σ_V',
+        lblAgeC: '循环老化倍率 C-Rate',
+        lblDod: '放电深度 DoD',
+        btnRun: '重算耦合仿真',
+        btnExport: '导出 JSON',
+        c1Title: '多倍率放电端电压曲线 (0.5C – 4C)',
+        c2Title: 'Bernardi 电芯温升 & 热失控预警边界',
+        c3Title: 'EKF SOC 在线估计收敛与 ±1.5% 误差带',
+        c4Title: 'Arrhenius SEI 日历+循环老化 SOH 寿命预测',
+        legTrue: '真实 SOC',
+        legEkf: 'EKF 在线估计',
+        legOpen: '开环库仑积分',
+        legErr: '实时误差 (%)',
+        footLeft: 'Kova Cell · 纯离线零依赖锂电池电化学-热耦合与 BMS 求解器 · 确定性物理守恒验真',
+        footLink: '商业授权与完整 Node CLI 引擎包 →',
+      },
+      en: {
+        replaces: 'Replaces COMSOL Battery / GT-AutoLion',
+        subtitle: 'Offline Li-Ion Electro-Thermal & BMS Workbench · 2-RC ECM × Bernardi Heat × EKF × SEI Aging',
+        zeroUpload: '100% Local Offline · Zero Cloud Upload',
+        buyBtn: 'Get Commercial License',
+        heroTitle: 'Lithium-Ion Electro-Thermal & BMS Simulation Workbench',
+        heroDesc: 'PCHIP monotone OCV-SOC curves, Arrhenius R(T) law, coupled RK4 ODE solver, Joseph-form 3-state EKF SOC estimator, and Arrhenius SEI calendar/cycle lifetime modeling.',
+        kPeakTemp: '4C Peak Cell Temp',
+        kEkfConv: 'EKF SOC Convergence',
+        kEol: 'Predicted 80% SOH Life',
+        kR0: 'Ambient Ohmic Resistance',
+        ctrlTitle: 'Cell Chemistry & Operating Point',
+        lblPreset: 'Cell Chemistry Preset',
+        lblTamb: 'Ambient Temp T_amb',
+        lblHconv: 'Convective Cooling h',
+        lblBias: 'EKF Initial SOC Bias',
+        lblNoise: 'BMS Voltage Noise σ_V',
+        lblAgeC: 'Aging Cycle C-Rate',
+        lblDod: 'Depth of Discharge DoD',
+        btnRun: 'Re-Run Coupled Sim',
+        btnExport: 'Export JSON',
+        c1Title: 'Multi C-Rate Terminal Voltage (0.5C – 4C)',
+        c2Title: 'Bernardi Thermal Rise & Runaway Boundaries',
+        c3Title: 'EKF SOC Convergence & ±1.5% Error Envelope',
+        c4Title: 'Arrhenius SEI Calendar + Cycle SOH Projection',
+        legTrue: 'True SOC',
+        legEkf: 'EKF Estimate',
+        legOpen: 'Open-Loop Coulomb',
+        legErr: 'SOC Error (%)',
+        footLeft: 'Kova Cell · Zero-Dependency Offline Electro-Thermal & BMS Kernel · Physics-Verified',
+        footLink: 'Commercial License & Node CLI Package →',
+      }
+    };
+
+    let lang = 'zh';
+    function applyLang() {
+      const d = I18N[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (d[k]) el.textContent = d[k];
+      });
+    }
+    document.getElementById('langToggle').addEventListener('click', () => {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      applyLang();
+    });
+
+    /* ==================== EMBEDDED ELECTRO-THERMAL & BMS KERNEL ==================== */
+    const PRESETS = {
+      nmc811_21700: {
+        id: 'nmc811_21700', chemistry: 'NMC811', qNomAh: 5.0, vMin: 2.80, vMax: 4.20,
+        massKg: 0.069, cpJkgK: 950, areaM2: 0.00496, hConvWm2K: 24.0,
+        r0Ref: 0.018, r1Ref: 0.012, c1F: 1800, r2Ref: 0.016, c2F: 12000,
+        eaR0: 24000, eaR1: 22000, eaR2: 22000, coulombEff: 1.0,
+        ocvSoc: [0.00, 0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 0.95, 1.00],
+        ocvVolt: [2.95, 3.30, 3.44, 3.56, 3.63, 3.68, 3.73, 3.80, 3.89, 3.99, 4.09, 4.145, 4.20],
+        entSoc: [0.00, 0.15, 0.35, 0.55, 0.75, 1.00],
+        entVK: [-0.00028, -0.00018, -0.00005, 0.00008, 0.00010, 0.00006],
+        aging: { kCyc: 480.0, eaCyc: 31500, alphaCrate: 1150, zExp: 0.55, kCal: 1150.0, eaCal: 34500, gammaR: 2.2 },
+      },
+      lfp_prismatic_100ah: {
+        id: 'lfp_prismatic_100ah', chemistry: 'LFP', qNomAh: 100.0, vMin: 2.50, vMax: 3.65,
+        massKg: 1.98, cpJkgK: 1050, areaM2: 0.068, hConvWm2K: 22.0,
+        r0Ref: 0.00055, r1Ref: 0.00040, c1F: 45000, r2Ref: 0.00050, c2F: 280000,
+        eaR0: 21000, eaR1: 20000, eaR2: 20000, coulombEff: 1.0,
+        ocvSoc: [0.00, 0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 0.95, 1.00],
+        ocvVolt: [2.65, 3.12, 3.21, 3.255, 3.285, 3.298, 3.306, 3.314, 3.324, 3.336, 3.352, 3.395, 3.58],
+        entSoc: [0.00, 0.20, 0.50, 0.80, 1.00],
+        entVK: [-0.00016, -0.00006, 0.00004, 0.00007, 0.00005],
+        aging: { kCyc: 720.0, eaCyc: 33000, alphaCrate: 900, zExp: 0.52, kCal: 1400.0, eaCal: 36000, gammaR: 1.6 },
+      },
+      nca_18650_3500: {
+        id: 'nca_18650_3500', chemistry: 'NCA', qNomAh: 3.5, vMin: 2.75, vMax: 4.20,
+        massKg: 0.048, cpJkgK: 920, areaM2: 0.00419, hConvWm2K: 25.0,
+        r0Ref: 0.025, r1Ref: 0.015, c1F: 1500, r2Ref: 0.020, c2F: 10000,
+        eaR0: 25000, eaR1: 23000, eaR2: 23000, coulombEff: 1.0,
+        ocvSoc: [0.00, 0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 0.95, 1.00],
+        ocvVolt: [2.90, 3.28, 3.42, 3.55, 3.62, 3.68, 3.74, 3.82, 3.91, 4.00, 4.09, 4.145, 4.20],
+        entSoc: [0.00, 0.20, 0.50, 0.80, 1.00],
+        entVK: [-0.00025, -0.00012, 0.00005, 0.00009, 0.00004],
+        aging: { kCyc: 460.0, eaCyc: 31000, alphaCrate: 1250, zExp: 0.56, kCal: 1100.0, eaCal: 34000, gammaR: 2.4 },
+      }
+    };
+
+    function buildPchip(xs, ys) {
+      const n = xs.length, h = new Float64Array(n - 1), d = new Float64Array(n - 1), m = new Float64Array(n);
+      for (let i = 0; i < n - 1; i++) { h[i] = xs[i + 1] - xs[i]; d[i] = (ys[i + 1] - ys[i]) / h[i]; }
+      m[0] = d[0]; m[n - 1] = d[n - 2];
+      for (let i = 1; i < n - 1; i++) {
+        if (d[i - 1] * d[i] <= 0) m[i] = 0;
+        else { const w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1]; m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]); }
+      }
+      return { xs, ys, h, m };
+    }
+    function evalPchip(sp, xRaw) {
+      const { xs, ys, h, m } = sp, n = xs.length;
+      const x = Math.min(xs[n - 1], Math.max(xs[0], xRaw));
+      let i = n - 2;
+      for (let k = 0; k < n - 1; k++) if (x <= xs[k + 1]) { i = k; break; }
+      const hi = h[i], t = (x - xs[i]) / hi, t2 = t * t, t3 = t2 * t;
+      const val = (2*t3 - 3*t2 + 1)*ys[i] + (t3 - 2*t2 + t)*hi*m[i] + (-2*t3 + 3*t2)*ys[i+1] + (t3 - t2)*hi*m[i+1];
+      const deriv = ((6*t2 - 6*t)/hi)*ys[i] + (3*t2 - 4*t + 1)*m[i] + ((-6*t2 + 6*t)/hi)*ys[i+1] + (3*t2 - 2*t)*m[i+1];
+      return { val, deriv };
+    }
+    function evalLin(xs, ys, xRaw) {
+      const n = xs.length, x = Math.min(xs[n - 1], Math.max(xs[0], xRaw));
+      for (let i = 0; i < n - 1; i++) if (x <= xs[i + 1]) return ys[i] + ((x - xs[i]) / (xs[i + 1] - xs[i])) * (ys[i + 1] - ys[i]);
+      return ys[n - 1];
+    }
+    function evalParams(cell, zRaw, T) {
+      const z = Math.min(1, Math.max(0, zRaw)), invD = (1 / Math.max(220, T)) - (1 / T_REF);
+      const sf = 1 + 0.30 * Math.exp(-14 * z) + 0.14 * Math.exp(-14 * (1 - z));
+      const dsf = -4.2 * Math.exp(-14 * z) + 1.96 * Math.exp(-14 * (1 - z));
+      const a0 = Math.exp((cell.eaR0 / R_GAS) * invD);
+      return {
+        r0: cell.r0Ref * a0 * sf,
+        dr0: cell.r0Ref * a0 * dsf,
+        r1: cell.r1Ref * Math.exp((cell.eaR1 / R_GAS) * invD),
+        r2: cell.r2Ref * Math.exp((cell.eaR2 / R_GAS) * invD),
+      };
+    }
+
+    function simThermal(cell, cRate, tAmbC, hConv, currentFn = null, durationOverride = null, dtOverride = null) {
+      const sp = buildPchip(cell.ocvSoc, cell.ocvVolt);
+      const dt = dtOverride ?? (cRate >= 3 ? 0.5 : 1.0);
+      const tAmbK = tAmbC + 273.15;
+      const socInit = currentFn ? 0.80 : 0.98;
+      const dur = durationOverride ?? Math.ceil((3600 / Math.max(0.1, cRate)) * 1.04);
+      const iFn = currentFn ?? (() => cRate * cell.qNomAh);
+      const stride = currentFn ? 1 : Math.max(1, Math.floor(dur / (dt * 120)));
+
+      let st = [socInit, 0, 0, tAmbK, 0, 0, 0, 0, 0];
+      let ah = 0, maxTempC = tAmbC;
+      const rhs = (t, y) => {
+        const I = iFn(t);
+        const { r0, r1, r2 } = evalParams(cell, y[0], y[3]);
+        const { val: ocv } = evalPchip(sp, y[0]);
+        const vt = ocv - I * r0 - y[1] - y[2];
+        const qIrr = I * I * r0 + (y[1] * y[1]) / r1 + (y[2] * y[2]) / r2;
+        const qRev = -I * y[3] * evalLin(cell.entSoc, cell.entVK, y[0]);
+        const qCool = hConv * cell.areaM2 * (y[3] - tAmbK);
+        return [
+          -(cell.coulombEff * I) / (3600 * cell.qNomAh),
+          -y[1] / (r1 * cell.c1F) + I / cell.c1F,
+          -y[2] / (r2 * cell.c2F) + I / cell.c2F,
+          (qIrr + qRev - qCool) / (cell.massKg * cell.cpJkgK),
+          I * ocv, I * vt, qIrr, qRev, qCool
+        ];
+      };
+
+      const trace = [];
+      const pushPt = (tSec, y) => {
+        const I = iFn(tSec);
+        const { r0 } = evalParams(cell, y[0], y[3]);
+        const { val: ocv } = evalPchip(sp, y[0]);
+        const vt = ocv - I * r0 - y[1] - y[2];
+        const tempC = y[3] - 273.15;
+        if (tempC > maxTempC) maxTempC = tempC;
+        trace.push({ t: tSec, soc: y[0], vt, ocv, currentA: I, tempC, r0mOhm: r0 * 1000 });
+      };
+      pushPt(0, st);
+
+      const steps = Math.floor(dur / dt);
+      for (let s = 1; s <= steps; s++) {
+        const tp = (s - 1) * dt;
+        const k1 = rhs(tp, st);
+        const s2 = st.map((v, i) => v + 0.5 * dt * k1[i]);
+        const k2 = rhs(tp + 0.5 * dt, s2);
+        const s3 = st.map((v, i) => v + 0.5 * dt * k2[i]);
+        const k3 = rhs(tp + 0.5 * dt, s3);
+        const s4 = st.map((v, i) => v + dt * k3[i]);
+        const k4 = rhs(tp + dt, s4);
+        const next = st.map((v, i) => v + (dt / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+        const dAh = ((iFn(tp) + 2 * iFn(tp + 0.5 * dt) + 2 * iFn(tp + 0.5 * dt) + iFn(tp + dt)) / 6) * (dt / 3600);
+        const tn = s * dt;
+        if (!currentFn) {
+          const { r0 } = evalParams(cell, Math.max(0, next[0]), next[3]);
+          const vtN = evalPchip(sp, Math.max(0, next[0])).val - iFn(tn) * r0 - next[1] - next[2];
+          if (next[0] < 0.005 || vtN < cell.vMin) break;
+        }
+        st = next; ah += dAh;
+        if (s % stride === 0 || s === steps) pushPt(tn, st);
+      }
+
+      const coulErr = Math.abs((socInit - st[0]) - ah / cell.qNomAh);
+      const dECap = 0.5 * cell.c1F * st[1] * st[1] + 0.5 * cell.c2F * st[2] * st[2];
+      const elecRelErr = Math.abs(st[4]) > 1e-6 ? Math.abs(st[4] - (st[5] + st[6] + dECap)) / Math.abs(st[4]) : 0;
+      const dU = cell.massKg * cell.cpJkgK * (st[3] - tAmbK);
+      const thermRelErr = (Math.abs(dU) + Math.abs(st[6])) > 1e-6 ? Math.abs(dU - (st[6] + st[7] - st[8])) / (Math.abs(dU) + Math.abs(st[6])) : 0;
+
+      return { cRate, maxTempC, coulErr, elecRelErr, thermRelErr, trace };
+    }
+
+    function runEKF(cell, tAmbC, hConv, initBias, vNoiseMv) {
+      const sp = buildPchip(cell.ocvSoc, cell.ocvVolt);
+      const qN = cell.qNomAh;
+      const driveI = (t) => {
+        const ph = t % 60;
+        if (ph < 18) return 1.5 * qN;
+        if (ph < 26) return 0.2 * qN;
+        if (ph < 38) return 2.2 * qN;
+        if (ph < 46) return -0.8 * qN;
+        if (ph < 54) return 0.9 * qN;
+        return 0;
+      };
+      const truth = simThermal(cell, 1.0, tAmbC, hConv, driveI, 300, 1.0);
+      let seed = 20270518;
+      const uRand = () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const randn = () => Math.sqrt(-2 * Math.log(Math.max(1e-12, uRand()))) * Math.cos(2 * Math.PI * uRand());
+      const vStd = vNoiseMv / 1000, iStd = 0.004 * qN;
+
+      let xH = [Math.min(0.999, Math.max(0.001, 0.80 + initBias)), 0, 0];
+      let openSoc = xH[0];
+      let P = [[0.05, 0, 0], [0, 1e-3, 0], [0, 0, 1e-3]];
+      const Qp = [1.5e-7, 2.5e-6, 2.5e-6], Rm = Math.max(1e-6, (vStd * 1.6) ** 2);
+      const mul3 = (A, B) => A.map((_, i) => [0, 1, 2].map(j => A[i][0]*B[0][j] + A[i][1]*B[1][j] + A[i][2]*B[2][j]));
+      const tr3 = (A) => [[A[0][0], A[1][0], A[2][0]], [A[0][1], A[1][1], A[2][1]], [A[0][2], A[1][2], A[2][2]]];
+
+      const trace = [];
+      let prevIMeas = 0;
+      for (let k = 0; k < truth.trace.length; k++) {
+        const pt = truth.trace[k];
+        const iM = pt.currentA + randn() * iStd;
+        const vM = pt.vt + randn() * vStd;
+        if (k > 0) {
+          const { r1, r2 } = evalParams(cell, xH[0], truth.trace[k - 1].tempC + 273.15);
+          const a1 = Math.exp(-1 / (r1 * cell.c1F)), a2 = Math.exp(-1 / (r2 * cell.c2F));
+          xH = [
+            Math.min(0.9999, Math.max(0.0001, xH[0] - prevIMeas / (3600 * qN))),
+            a1 * xH[1] + r1 * (1 - a1) * prevIMeas,
+            a2 * xH[2] + r2 * (1 - a2) * prevIMeas,
+          ];
+          openSoc = Math.min(1, Math.max(0, openSoc - prevIMeas / (3600 * qN)));
+          const A = [[1, 0, 0], [0, a1, 0], [0, 0, a2]];
+          const Pp = mul3(mul3(A, P), tr3(A));
+          Pp[0][0] += Qp[0]; Pp[1][1] += Qp[1]; Pp[2][2] += Qp[2];
+          const { r0, dr0 } = evalParams(cell, xH[0], pt.tempC + 273.15);
+          const { val: ocv, deriv: dOcv } = evalPchip(sp, xH[0]);
+          const inn = vM - (ocv - iM * r0 - xH[1] - xH[2]);
+          const H = [dOcv - iM * dr0, -1, -1];
+          const PHt = [0, 1, 2].map(i => Pp[i][0]*H[0] + Pp[i][1]*H[1] + Pp[i][2]*H[2]);
+          const S = H[0]*PHt[0] + H[1]*PHt[1] + H[2]*PHt[2] + Rm;
+          const K = PHt.map(v => v / S);
+          xH[0] = Math.min(0.9999, Math.max(0.0001, xH[0] + K[0] * inn));
+          xH[1] += K[1] * inn; xH[2] += K[2] * inn;
+          const IKH = [[1-K[0]*H[0], -K[0]*H[1], -K[0]*H[2]], [-K[1]*H[0], 1-K[1]*H[1], -K[1]*H[2]], [-K[2]*H[0], -K[2]*H[1], 1-K[2]*H[2]]];
+          const Pt = mul3(mul3(IKH, Pp), tr3(IKH));
+          for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) P[i][j] = Pt[i][j] + K[i] * Rm * K[j];
+        }
+        prevIMeas = iM;
+        trace.push({ t: pt.t, socTrue: pt.soc * 100, socEst: xH[0] * 100, socOpen: openSoc * 100, errPct: (xH[0] - pt.soc) * 100 });
+      }
+      let tConv = Infinity;
+      for (let i = 0; i < trace.length; i++) {
+        if (trace.slice(i).every(p => Math.abs(p.errPct) < 1.5)) { tConv = trace[i].t; break; }
+      }
+      const steady = trace.filter(p => p.t >= 60);
+      const maxSteady = Math.max(...steady.map(p => Math.abs(p.errPct)));
+      const rmse = Math.sqrt(steady.reduce((a, p) => a + p.errPct * p.errPct, 0) / steady.length);
+      return { tConv, err60: Math.abs(trace[60]?.errPct ?? 0), maxSteady, rmse, trace };
+    }
+
+    function simAging(cell, tempC, cRate, dod) {
+      const ag = cell.aging, T = tempC + 273.15;
+      const cf = ag.kCyc * Math.exp(-(ag.eaCyc - ag.alphaCrate * cRate) / (R_GAS * T)) * Math.pow(dod, 0.25);
+      const calF = ag.kCal * Math.exp(1.25 * (0.60 - 0.5)) * Math.exp(-ag.eaCal / (R_GAS * T));
+      const evalN = (N) => Math.max(5, (1 - Math.min(0.95, cf * Math.pow(Math.max(0, 2 * N * dod), ag.zExp) + calF * Math.sqrt(Math.max(0, N)))) * 100);
+      const maxN = cell.chemistry === 'LFP' ? 5000 : 2500;
+      const step = maxN / 80;
+      const curve = [];
+      let eol = null;
+      for (let n = 0; n <= maxN; n += step) {
+        const soh = evalN(n);
+        curve.push({ n, soh });
+        if (eol === null && soh <= 80) {
+          const prev = curve[curve.length - 2];
+          eol = prev ? Math.round(prev.n + ((prev.soh - 80) / (prev.soh - soh)) * (n - prev.n)) : n;
+        }
+      }
+      if (eol === null) {
+        let lo = maxN, hi = 25000;
+        for (let i = 0; i < 28; i++) { const m = 0.5 * (lo + hi); if (evalN(m) > 80) lo = m; else hi = m; }
+        eol = Math.round(0.5 * (lo + hi));
+      }
+      return { tempC, eol, maxN, curve };
+    }
+
+    /* ==================== SVG CHART RENDERERS ==================== */
+    const RATE_COLORS = ['#5EBCB6', '#7F9BC4', '#D8BA84', '#D98E54', '#E06C75'];
+
+    function pathFromPoints(pts, sx, sy) {
+      return pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(' ');
+    }
+
+    let lastExportData = null;
+
+    function renderAll() {
+      const presetKey = document.getElementById('sel-preset').value;
+      const cell = PRESETS[presetKey];
+      const tAmbC = Number(document.getElementById('sl-tamb').value);
+      const hConv = Number(document.getElementById('sl-hconv').value);
+      const biasPct = Number(document.getElementById('sl-bias').value);
+      const noiseMv = Number(document.getElementById('sl-noise').value);
+      const ageC = Number(document.getElementById('sl-agec').value);
+      const dodPct = Number(document.getElementById('sl-dod').value);
+
+      document.getElementById('val-tamb').textContent = `${tAmbC} °C`;
+      document.getElementById('val-hconv').textContent = `${hConv} W/(m²·K)`;
+      document.getElementById('val-bias').textContent = `${biasPct > 0 ? '+' : ''}${biasPct}%`;
+      document.getElementById('val-noise').textContent = `${noiseMv.toFixed(1)} mV`;
+      document.getElementById('val-agec').textContent = `${ageC.toFixed(2)} C`;
+      document.getElementById('val-dod').textContent = `${dodPct}%`;
+
+      const rates = [0.5, 1.0, 2.0, 3.0, 4.0];
+      const sweep = rates.map(r => simThermal(cell, r, tAmbC, hConv));
+      const ekf = runEKF(cell, tAmbC, hConv, biasPct / 100, noiseMv);
+      const ages = [25, 35, 45].map(tc => simAging(cell, tc, ageC, dodPct / 100));
+
+      lastExportData = { preset: presetKey, tAmbC, hConv, sweep, ekfSummary: { tConv: ekf.tConv, err60: ekf.err60, maxSteady: ekf.maxSteady, rmse: ekf.rmse }, aging: ages.map(a => ({ tempC: a.tempC, eolCycles: a.eol })) };
+
+      const peak4C = sweep[4].maxTempC;
+      const statusText = peak4C >= 80 ? 'THERMAL RUNAWAY RISK' : peak4C >= 60 ? 'DERATE REQUIRED (>=60°C)' : peak4C >= 45 ? 'ELEVATED AGING (>=45°C)' : 'SAFE WINDOW (<45°C)';
+      const kPeak = document.getElementById('kpi-peak-t');
+      kPeak.textContent = `${peak4C.toFixed(1)} °C`;
+      kPeak.className = `kpi-val mono ${peak4C >= 80 ? 'danger' : 'accent'}`;
+      document.getElementById('kpi-t-status').textContent = statusText;
+
+      document.getElementById('kpi-ekf-conv').textContent = isFinite(ekf.tConv) ? `${ekf.tConv} s` : '>300 s';
+      document.getElementById('kpi-ekf-err').textContent = `@60s: ${ekf.err60.toFixed(2)}% · RMSE: ${ekf.rmse.toFixed(2)}%`;
+      document.getElementById('kpi-eol').textContent = `${ages[0].eol.toLocaleString()} cyc`;
+      document.getElementById('kpi-eol-sub').textContent = `25°C: ${ages[0].eol} · 45°C: ${ages[2].eol} cyc`;
+      const r0Amb = evalParams(cell, 0.5, tAmbC + 273.15).r0 * 1000;
+      document.getElementById('kpi-r0').textContent = `${r0Amb.toFixed(2)} mΩ`;
+      document.getElementById('kpi-cons').textContent = `Coulomb err: ${sweep[1].coulErr.toExponential(1)}`;
+
+      const ekfOk = ekf.tConv <= 60 && ekf.maxSteady < 1.5;
+      const bEkf = document.getElementById('badge-ekf');
+      bEkf.className = ekfOk ? 'badge-pass mono' : 'badge-warn mono';
+      bEkf.textContent = ekfOk ? `PASS (${ekf.tConv}s)` : `CHECK (${ekf.maxSteady.toFixed(2)}%)`;
+
+      document.getElementById('audit-list').innerHTML = `
+        <div class="audit-item"><span>库仑积分守恒 (1C)</span><span class="badge-pass mono">${sweep[1].coulErr.toExponential(1)}</span></div>
+        <div class="audit-item"><span>电回路能量守恒</span><span class="badge-pass mono">${sweep[1].elecRelErr.toExponential(1)}</span></div>
+        <div class="audit-item"><span>热平衡第一定律</span><span class="badge-pass mono">${sweep[3].thermRelErr.toExponential(1)}</span></div>
+        <div class="audit-item"><span>EKF 60s 内收敛 &lt;1.5%</span><span class="${ekfOk ? 'badge-pass' : 'badge-warn'} mono">${ekf.tConv}s / ${ekf.maxSteady.toFixed(2)}%</span></div>
+      `;
+
+      // --- SVG 1: Multi C-Rate Voltage vs DoD (%) ---
+      {
+        const W = 520, H = 270, pL = 48, pR = 18, pT = 18, pB = 34;
+        const vMin = cell.vMin - 0.1, vMax = cell.vMax + 0.08;
+        const sx = (dod) => pL + (dod / 100) * (W - pL - pR);
+        const sy = (v) => pT + (1 - (v - vMin) / (vMax - vMin)) * (H - pT - pB);
+        let h = '';
+        for (let i = 0; i <= 5; i++) {
+          const v = vMin + ((vMax - vMin) * i) / 5;
+          const y = sy(v);
+          h += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="rgba(255,255,255,0.06)" />`;
+          h += `<text x="${pL - 7}" y="${y + 3}" fill="#8A8F98" font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="end">${v.toFixed(2)}V</text>`;
+        }
+        for (let d = 0; d <= 100; d += 20) {
+          const x = sx(d);
+          h += `<line x1="${x}" y1="${pT}" x2="${x}" y2="${H - pB}" stroke="rgba(255,255,255,0.04)" />`;
+          h += `<text x="${x}" y="${H - 12}" fill="#8A8F98" font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="middle">${d}%</text>`;
+        }
+        // Cutoff voltage line
+        const yCut = sy(cell.vMin);
+        h += `<line x1="${pL}" y1="${yCut}" x2="${W - pR}" y2="${yCut}" stroke="#E06C75" stroke-dasharray="4 3" stroke-width="1.2" />`;
+        // OCV dashed reference from 0.5C trace
+        const ocvPts = sweep[0].trace.map(p => [(0.98 - p.soc) * 100, p.ocv]);
+        h += `<path d="${pathFromPoints(ocvPts, sx, sy)}" fill="none" stroke="rgba(247,248,248,0.35)" stroke-dasharray="3 3" stroke-width="1.3" />`;
+        sweep.forEach((run, idx) => {
+          const pts = run.trace.map(p => [(0.98 - p.soc) * 100, p.vt]);
+          h += `<path d="${pathFromPoints(pts, sx, sy)}" fill="none" stroke="${RATE_COLORS[idx]}" stroke-width="2" />`;
+        });
+        h += `<text x="${W / 2}" y="${H - 1}" fill="#626772" font-size="10" text-anchor="middle">Discharged Capacity / ΔSOC (%)</text>`;
+        document.getElementById('svgVoltage').innerHTML = h;
+        document.getElementById('leg-voltage').innerHTML =
+          rates.map((r, i) => `<span class="leg-item"><span class="leg-swatch" style="background:${RATE_COLORS[i]}"></span><span class="mono">${r}C</span></span>`).join('') +
+          `<span class="leg-item"><span class="leg-swatch" style="background:rgba(247,248,248,0.45)"></span><span class="mono">OCV</span></span>`;
+      }
+
+      // --- SVG 2: Bernardi Thermal Rise vs Normalized Discharge Progress ---
+      {
+        const W = 520, H = 270, pL = 48, pR = 18, pT = 18, pB = 34;
+        const tMin = Math.min(tAmbC - 4, 0), tMax = Math.max(90, peak4C + 8);
+        const sx = (dod) => pL + (dod / 100) * (W - pL - pR);
+        const sy = (t) => pT + (1 - (t - tMin) / (tMax - tMin)) * (H - pT - pB);
+        let h = '';
+        // Thermal runaway danger band >= 80C
+        const y80 = sy(80), y60 = sy(60), y45 = sy(45);
+        h += `<rect x="${pL}" y="${pT}" width="${W - pL - pR}" height="${Math.max(0, y80 - pT)}" fill="rgba(224,108,117,0.12)" />`;
+        for (let i = 0; i <= 5; i++) {
+          const tv = tMin + ((tMax - tMin) * i) / 5;
+          const y = sy(tv);
+          h += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="rgba(255,255,255,0.06)" />`;
+          h += `<text x="${pL - 7}" y="${y + 3}" fill="#8A8F98" font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="end">${tv.toFixed(0)}°C</text>`;
+        }
+        // Warning boundaries
+        [
+          { y: y45, col: '#D8BA84', lbl: '45°C Aging' },
+          { y: y60, col: '#D98E54', lbl: '60°C Derate' },
+          { y: y80, col: '#E06C75', lbl: '80°C Runaway' },
+        ].forEach(b => {
+          if (b.y >= pT && b.y <= H - pB) {
+            h += `<line x1="${pL}" y1="${b.y}" x2="${W - pR}" y2="${b.y}" stroke="${b.col}" stroke-dasharray="4 3" stroke-width="1.1" />`;
+            h += `<text x="${W - pR - 4}" y="${b.y - 3}" fill="${b.col}" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="end">${b.lbl}</text>`;
+          }
+        });
+        sweep.forEach((run, idx) => {
+          const pts = run.trace.map(p => [(0.98 - p.soc) * 100, p.tempC]);
+          h += `<path d="${pathFromPoints(pts, sx, sy)}" fill="none" stroke="${RATE_COLORS[idx]}" stroke-width="2" />`;
+        });
+        for (let d = 0; d <= 100; d += 20) {
+          h += `<text x="${sx(d)}" y="${H - 12}" fill="#8A8F98" font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="middle">${d}%</text>`;
+        }
+        h += `<text x="${W / 2}" y="${H - 1}" fill="#626772" font-size="10" text-anchor="middle">Discharge Depth ΔSOC (%)</text>`;
+        document.getElementById('svgThermal').innerHTML = h;
+        document.getElementById('leg-thermal').innerHTML = sweep.map((r, i) =>
+          `<span class="leg-item"><span class="leg-swatch" style="background:${RATE_COLORS[i]}"></span><span class="mono">${r.cRate}C (${r.maxTempC.toFixed(1)}°C)</span></span>`
+        ).join('');
+      }
+
+      // --- SVG 3: Dual-Track EKF SOC Tracking (Top) + Error Convergence (Bottom) ---
+      {
+        const W = 520, H = 290, pL = 48, pR = 16;
+        const sx = (t) => pL + (t / 300) * (W - pL - pR);
+        // Top track: SOC 50%..100%
+        const topT = 14, topB = 142;
+        const minSoc = Math.max(0, Math.min(...ekf.trace.map(p => Math.min(p.socTrue, p.socEst, p.socOpen))) - 4);
+        const maxSoc = Math.min(100, Math.max(...ekf.trace.map(p => Math.max(p.socTrue, p.socEst, p.socOpen))) + 4);
+        const syTop = (s) => topT + (1 - (s - minSoc) / Math.max(5, maxSoc - minSoc)) * (topB - topT);
+
+        // Bottom track: Error -18%..+18%
+        const botT = 166, botB = 262;
+        const errLim = Math.max(5, Math.abs(biasPct) + 3);
+        const syBot = (e) => botT + (1 - (e + errLim) / (2 * errLim)) * (botB - botT);
+
+        let h = '';
+        // Top grid
+        for (let i = 0; i <= 3; i++) {
+          const sv = minSoc + ((maxSoc - minSoc) * i) / 3;
+          const y = syTop(sv);
+          h += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="rgba(255,255,255,0.06)" />`;
+          h += `<text x="${pL - 6}" y="${y + 3}" fill="#8A8F98" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="end">${sv.toFixed(0)}%</text>`;
+        }
+        h += `<path d="${pathFromPoints(ekf.trace.map(p => [p.t, p.socOpen]), sx, syTop)}" fill="none" stroke="#626772" stroke-dasharray="3 3" stroke-width="1.5" />`;
+        h += `<path d="${pathFromPoints(ekf.trace.map(p => [p.t, p.socTrue]), sx, syTop)}" fill="none" stroke="#F7F8F8" stroke-width="2" />`;
+        h += `<path d="${pathFromPoints(ekf.trace.map(p => [p.t, p.socEst]), sx, syTop)}" fill="none" stroke="#D8BA84" stroke-width="2" />`;
+
+        // Bottom error envelope (+/- 1.5%)
+        const yP15 = syBot(1.5), yM15 = syBot(-1.5), yZero = syBot(0);
+        h += `<rect x="${pL}" y="${yP15}" width="${W - pL - pR}" height="${Math.max(2, yM15 - yP15)}" fill="rgba(94,188,182,0.16)" />`;
+        h += `<line x1="${pL}" y1="${yZero}" x2="${W - pR}" y2="${yZero}" stroke="rgba(255,255,255,0.14)" />`;
+        h += `<text x="${pL - 6}" y="${yZero + 3}" fill="#8A8F98" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="end">0%</text>`;
+        h += `<text x="${pL - 6}" y="${botT + 5}" fill="#8A8F98" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="end">+${errLim.toFixed(0)}%</text>`;
+        h += `<text x="${pL - 6}" y="${botB}" fill="#8A8F98" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="end">-${errLim.toFixed(0)}%</text>`;
+        h += `<path d="${pathFromPoints(ekf.trace.map(p => [p.t, p.errPct]), sx, syBot)}" fill="none" stroke="#5EBCB6" stroke-width="1.9" />`;
+
+        // 60s gate & convergence marker
+        const x60 = sx(60);
+        h += `<line x1="${x60}" y1="${topT}" x2="${x60}" y2="${botB}" stroke="rgba(255,255,255,0.16)" stroke-dasharray="3 3" />`;
+        h += `<text x="${x60 + 3}" y="${botT + 10}" fill="#8A8F98" font-size="9.5" font-family="JetBrains Mono, monospace">60s</text>`;
+        if (isFinite(ekf.tConv) && ekf.tConv <= 300) {
+          const xc = sx(ekf.tConv);
+          h += `<line x1="${xc}" y1="${botT}" x2="${xc}" y2="${botB}" stroke="#D8BA84" stroke-width="1.4" />`;
+          h += `<text x="${xc + 3}" y="${botB - 5}" fill="#D8BA84" font-size="9.5" font-family="JetBrains Mono, monospace">t=${ekf.tConv}s</text>`;
+        }
+        for (let t = 0; t <= 300; t += 60) {
+          h += `<text x="${sx(t)}" y="${H - 8}" fill="#8A8F98" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle">${t}s</text>`;
+        }
+        document.getElementById('svgEkf').innerHTML = h;
+      }
+
+      // --- SVG 4: Arrhenius SEI SOH Lifetime Curves (25C / 35C / 45C) ---
+      {
+        const W = 520, H = 290, pL = 48, pR = 18, pT = 18, pB = 34;
+        const maxN = ages[0].maxN;
+        const sx = (n) => pL + (n / maxN) * (W - pL - pR);
+        const sy = (soh) => pT + (1 - (soh - 60) / 42) * (H - pT - pB);
+        const aCols = ['#5EBCB6', '#D8BA84', '#E06C75'];
+        let h = '';
+        for (let s = 60; s <= 100; s += 10) {
+          const y = sy(s);
+          h += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="rgba(255,255,255,0.06)" />`;
+          h += `<text x="${pL - 7}" y="${y + 3}" fill="#8A8F98" font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="end">${s}%</text>`;
+        }
+        // EOL 80% line
+        const y80 = sy(80);
+        h += `<line x1="${pL}" y1="${y80}" x2="${W - pR}" y2="${y80}" stroke="#D8BA84" stroke-dasharray="4 3" stroke-width="1.3" />`;
+        h += `<text x="${W - pR - 4}" y="${y80 - 4}" fill="#D8BA84" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="end">EOL 80% SOH</text>`;
+
+        ages.forEach((ag, idx) => {
+          const pts = ag.curve.filter(p => p.soh >= 60).map(p => [p.n, p.soh]);
+          h += `<path d="${pathFromPoints(pts, sx, sy)}" fill="none" stroke="${aCols[idx]}" stroke-width="2.2" />`;
+          if (ag.eol <= maxN) {
+            const xe = sx(ag.eol);
+            h += `<circle cx="${xe}" cy="${y80}" r="4" fill="${aCols[idx]}" stroke="#0C0D10" stroke-width="1.5" />`;
+            h += `<text x="${xe}" y="${y80 + 15}" fill="${aCols[idx]}" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle">${ag.eol}</text>`;
+          }
+        });
+        for (let i = 0; i <= 5; i++) {
+          const n = (maxN * i) / 5;
+          h += `<text x="${sx(n)}" y="${H - 12}" fill="#8A8F98" font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="middle">${n}</text>`;
+        }
+        h += `<text x="${W / 2}" y="${H - 1}" fill="#626772" font-size="10" text-anchor="middle">Cycle Count (N)</text>`;
+        document.getElementById('svgAging').innerHTML = h;
+        document.getElementById('leg-aging').innerHTML = ages.map((ag, i) =>
+          `<span class="leg-item"><span class="leg-swatch" style="background:${aCols[i]}"></span><span class="mono">${ag.tempC}°C → EOL ${ag.eol} cyc</span></span>`
+        ).join('');
+      }
+    }
+
+    ['sel-preset', 'sl-tamb', 'sl-hconv', 'sl-bias', 'sl-noise', 'sl-agec', 'sl-dod'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderAll);
+    });
+    document.getElementById('btn-run').addEventListener('click', renderAll);
+    document.getElementById('btn-export').addEventListener('click', () => {
+      if (!lastExportData) return;
+      const blob = new Blob([JSON.stringify(lastExportData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'kova_cell_bms_simulation.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    applyLang();
+    renderAll();
+  })();
+  </script>
+</body>
+</html>

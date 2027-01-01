@@ -1,0 +1,105 @@
+{
+  "schema": "KOVA_SI_VERIFICATION_RECEIPT_V1",
+  "solver": "Kova SI",
+  "version": "1.0.0",
+  "verified_at_utc": "2027-01-01T13:12:47.511Z",
+  "node_version": "v24.19.0",
+  "overall_status": "PASS",
+  "passed_checks": 9,
+  "total_checks": 9,
+  "checks": [
+    {
+      "id": "fr4_50ohm_microstrip_4mil",
+      "status": "PASS",
+      "z0_hj_ohm": 49.6708,
+      "z0_ipc2141a_ohm": 47.1859,
+      "target_ohm": 50,
+      "rel_error_pct": 0.658,
+      "eps_eff": 3.0712
+    },
+    {
+      "id": "fr4_50ohm_microstrip_10mil_1oz",
+      "status": "PASS",
+      "z0_hj_ohm": 49.5149,
+      "target_ohm": 50,
+      "rel_error_pct": 0.97,
+      "eps_eff": 3.2127
+    },
+    {
+      "id": "fr4_100ohm_diff_microstrip",
+      "status": "PASS",
+      "z_diff_ohm": 100.2528,
+      "z_odd_ohm": 50.1264,
+      "z_even_ohm": 62.1705,
+      "z0_single_ohm": 56.6221,
+      "target_z_diff_ohm": 100,
+      "rel_error_pct": 0.253,
+      "ordering_ok": true
+    },
+    {
+      "id": "fr4_50ohm_stripline_and_zero_fext",
+      "status": "PASS",
+      "z0_cohn_ohm": 50.4396,
+      "z0_ipc2141a_ohm": 47.8213,
+      "target_ohm": 50,
+      "rel_error_pct": 0.879,
+      "homogeneous_stripline_fext": 0
+    },
+    {
+      "id": "fr4_100ohm_diff_stripline",
+      "status": "PASS",
+      "z_diff_ohm": 99.5756,
+      "z_odd_ohm": 49.7878,
+      "z_even_ohm": 59.233,
+      "z0_single_ohm": 55.2399,
+      "target_z_diff_ohm": 100,
+      "rel_error_pct": 0.424
+    },
+    {
+      "id": "crosstalk_spacing_monotonicity_and_fext",
+      "status": "PASS",
+      "kb_by_gap": [
+        0.0654,
+        0.03111,
+        0.01115,
+        0.00355
+      ],
+      "next_pct_by_gap": [
+        6.54,
+        3.111,
+        1.115,
+        0.355
+      ],
+      "fext_signed_at_4mil": -0.29515
+    },
+    {
+      "id": "loss_1_to_28ghz_monotonicity",
+      "status": "PASS",
+      "mono_low_loss": true,
+      "mono_high_loss": true,
+      "megtron6_28ghz_db_per_in": 0.901,
+      "fr4_28ghz_db_per_in": 2.984,
+      "fr4_10ghz_db_per_in": 1.2642
+    },
+    {
+      "id": "via_stub_resonance_exact",
+      "status": "PASS",
+      "computed_ghz": 24.380623,
+      "expected_ghz": 24.380623,
+      "rel_err": 0
+    },
+    {
+      "id": "sweep_1000_zero_nan_under_150ms",
+      "status": "PASS",
+      "cases_count": 1000,
+      "non_finite_count": 0,
+      "deterministic": true,
+      "elapsed_ms": 11.921,
+      "budget_ms": 150,
+      "z0_range_ohm": [
+        13.88,
+        125.85
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "KOVA_BRANDED_HOUSE_PRICING_SSOT_V1",
+  "master_brand": "Kova",
+  "product": "Kova Color",
+  "product_slug": "kova_color",
+  "category_id": "dctl_color_suite",
+  "archetype": "industrial_darkroom",
+  "sibling_suite": [
+    "Kova PDF",
+    "Kova Cut",
+    "Kova Paper",
+    "Kova Color"
+  ],
+  "tool_count": 4,
+  "industrial_engines": [
+    "KovaColorEngine (Separable Gaussian Halation + ACES 2.0 + DCTL/Cube)"
+  ],
+  "currency": "USD",
+  "business_model": "freemium_saas_subscription_with_signed_license_entitlement",
+  "checkout_channels": {
+    "pro_creem": "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
+    "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    "cn_afdian": "https://ifdian.net/item/609010f204f011f2acdf52540083324c"
+  },
+  "tiers": [
+    {
+      "id": "starter_free",
+      "name": "Starter Darkroom",
+      "price_usd": 0,
+      "billing": "forever",
+      "upload_bytes": 0
+    },
+    {
+      "id": "pro_annual",
+      "name": "Kova Color Pro",
+      "price_usd": 39,
+      "billing": "annual",
+      "upload_bytes": 0
+    },
+    {
+      "id": "team_annual",
+      "name": "Post-House Team & Kova Pass",
+      "price_usd": 79,
+      "billing": "annual_per_seat",
+      "upload_bytes": 0
+    }
+  ]
+}

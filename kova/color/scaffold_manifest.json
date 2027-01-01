@@ -1,0 +1,20 @@
+{
+  "schema": "KOVA_FLAGSHIP_SCAFFOLD_MANIFEST_V1",
+  "product_slug": "kova_color",
+  "product_name": "Kova Color",
+  "category_id": "dctl_color_suite",
+  "archetype": "industrial_darkroom",
+  "svg_primitives": 7,
+  "routes_count": 7,
+  "tools_count": 4,
+  "hashes": {
+    "styles_css": "27b4100d",
+    "runtime_core_js": "36b9e6d1",
+    "app_js": "ba57e834",
+    "favicon_svg": "1cad5947",
+    "assets/hero.jpg": "f5eabe28",
+    "engines": {
+      "kova_color_engine.js": "b4492946"
+    }
+  }
+}

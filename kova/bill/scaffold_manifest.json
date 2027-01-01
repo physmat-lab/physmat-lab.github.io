@@ -1,0 +1,20 @@
+{
+  "schema": "KOVA_FLAGSHIP_SCAFFOLD_MANIFEST_V1",
+  "product_slug": "kova_bill",
+  "product_name": "Kova Bill",
+  "category_id": "trades_field_invoice_suite",
+  "archetype": "field_terminal",
+  "svg_primitives": 7,
+  "routes_count": 7,
+  "tools_count": 4,
+  "hashes": {
+    "styles_css": "4d48e37e",
+    "runtime_core_js": "36b9e6d1",
+    "app_js": "94cdff21",
+    "favicon_svg": "50420861",
+    "assets/hero.jpg": "6bcfb65a",
+    "engines": {
+      "kova_bill_engine.js": "a22016a9"
+    }
+  }
+}

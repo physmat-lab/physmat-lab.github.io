@@ -1,0 +1,106 @@
+{
+  "product": "Kova Cell",
+  "suite": "battery_ecm_thermal_bms",
+  "status": "PASS",
+  "verifiedAtUtc": "2027-01-01T13:12:47.186Z",
+  "nodeVersion": "v24.19.0",
+  "summary": {
+    "totalChecks": 11,
+    "passedChecks": 11,
+    "coulombErr1C": 9.736655925962623e-14,
+    "electricalEnergyRelErr1C": 3.045117188264404e-13,
+    "thermalEnergyRelErr3C": 7.0097239298966244e-15,
+    "cRatePeakTempsC": {
+      "0.5C": 28.72,
+      "1C": 34.98,
+      "2C": 49.02,
+      "3C": 62.03,
+      "4C": 73.41
+    },
+    "ekfMinus15": {
+      "convergeTimeSec": 10,
+      "errAt60sPct": 0.6959,
+      "steadyMaxErrPct": 0.8991,
+      "steadyRmsePct": 0.4166
+    },
+    "ekfPlus15": {
+      "convergeTimeSec": 1,
+      "errAt60sPct": 0.0996,
+      "steadyMaxErrPct": 0.5045
+    },
+    "agingEolCycles": {
+      "nmc25C_1C": 1449,
+      "nmc45C_1C": 331,
+      "lfp25C_1C": 3853
+    }
+  },
+  "checks": [
+    {
+      "id": "coulomb_conservation_1C_nmc",
+      "passed": true,
+      "metric": "9.737e-14",
+      "threshold": "< 1e-5"
+    },
+    {
+      "id": "coulomb_conservation_3C_nmc",
+      "passed": true,
+      "metric": "2.209e-14",
+      "threshold": "< 1e-5"
+    },
+    {
+      "id": "electrical_energy_balance_1C",
+      "passed": true,
+      "metric": "relErr=3.045e-13 (res=2.00e-8 J)",
+      "threshold": "< 1e-5"
+    },
+    {
+      "id": "thermal_first_law_energy_balance",
+      "passed": true,
+      "metric": "relErr=7.010e-15 (res=5.78e-11 J)",
+      "threshold": "< 1e-5"
+    },
+    {
+      "id": "lfp_100ah_conservation",
+      "passed": true,
+      "metric": "coulErr=1.20e-13, elecRel=6.46e-12",
+      "threshold": "< 1e-5"
+    },
+    {
+      "id": "thermal_crate_monotonicity_0.5C_to_4C",
+      "passed": true,
+      "metric": "peakTemps(C)=[28.72, 34.98, 49.02, 62.03, 73.41]",
+      "threshold": "strictly increasing & 4C rise > +15C over 0.5C"
+    },
+    {
+      "id": "arrhenius_cold_resistance_increase",
+      "passed": true,
+      "metric": "R0(-10C)=72.14mOhm vs R0(25C)=19.90mOhm",
+      "threshold": "> 2.5x increase"
+    },
+    {
+      "id": "ekf_converge_minus15pct_within_60s",
+      "passed": true,
+      "metric": "tConv=10s, err@60s=0.696%, maxSteady=0.899%, rmse=0.417%",
+      "threshold": "tConv <= 60s & err < 1.5%"
+    },
+    {
+      "id": "ekf_converge_plus15pct_within_60s",
+      "passed": true,
+      "metric": "tConv=1s, err@60s=0.100%, maxSteady=0.505%, rmse=0.289%",
+      "threshold": "tConv <= 60s & err < 1.5%"
+    },
+    {
+      "id": "aging_arrhenius_temp_acceleration",
+      "passed": true,
+      "metric": "EOL@25C=1449, EOL@45C=331, EOL@2.5C=502",
+      "threshold": "EOL(45C) < EOL(25C) & EOL(2.5C) < EOL(1C)"
+    },
+    {
+      "id": "aging_lfp_outlasts_nmc",
+      "passed": true,
+      "metric": "LFP_EOL=3853 vs NMC_EOL=1449",
+      "threshold": "> 1.8x longer cycle life"
+    }
+  ],
+  "sha256": "50f00d66dca049b480208c6f92e44364f5eef430b08bb1b79938e17719d7bd70"
+}

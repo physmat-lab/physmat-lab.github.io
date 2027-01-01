@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090A">
+<title>Kova SI — 离线 PCB 阻抗、串扰与 28 GHz 插入损耗求解器 | PhysMat Lab</title>
+<style>
+:root {
+  --bg-0: #08090A;
+  --bg-1: #0C0D10;
+  --bg-2: #111215;
+  --bg-3: #17181C;
+  --bg-4: #1D1F24;
+  --text-0: #F7F8F8;
+  --text-1: #B4B8C2;
+  --text-2: #8A8F98;
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --accent: #D8BA84;
+  --accent-soft: rgba(216, 186, 132, 0.14);
+  --ok: #3ECF8E;
+  --warn: #E5A93C;
+  --err: #E5534B;
+  --copper: #C88A52;
+  --copper-hi: #E3AC75;
+  --dielectric: #1B2822;
+  --font-sans: "Inter", "SF Pro Display", "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg-0);
+  color: var(--text-0);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+body {
+  background-image: radial-gradient(ellipse 70% 32% at 50% -6%, rgba(216, 186, 132, 0.07), transparent 65%);
+}
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 22px 42px;
+}
+header.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.038), rgba(255,255,255,0.01));
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  margin-bottom: 16px;
+}
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--bg-3);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.brand-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.brand-sub {
+  font-size: 12px;
+  color: var(--text-2);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+}
+.pill-accent {
+  background: var(--accent-soft);
+  border-color: rgba(216, 186, 132, 0.32);
+  color: var(--accent);
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  flex-shrink: 0;
+}
+.dot.warn { background: var(--warn); }
+.dot.err { background: var(--err); }
+.top-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+button, .btn-link {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-3);
+  color: var(--text-0);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+button:hover, .btn-link:hover {
+  background: var(--bg-4);
+  border-color: var(--border-strong);
+}
+.btn-primary {
+  background: linear-gradient(180deg, #ECEEEF 0%, #D4D7DC 100%);
+  color: #08090A;
+  border-color: rgba(255,255,255,0.28);
+  font-weight: 600;
+}
+.btn-primary:hover {
+  background: linear-gradient(180deg, #F5F6F7 0%, #DFE2E6 100%);
+}
+.btn-gold {
+  background: var(--accent-soft);
+  border-color: rgba(216, 186, 132, 0.35);
+  color: var(--accent);
+}
+.btn-gold:hover {
+  background: rgba(216, 186, 132, 0.22);
+}
+.preset-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.preset-label {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-right: 4px;
+}
+.preset-btn.active {
+  background: var(--accent-soft);
+  border-color: rgba(216, 186, 132, 0.45);
+  color: var(--accent);
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+@media (max-width: 1180px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.036), rgba(255,255,255,0.01));
+  background-color: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+}
+.kpi-card {
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kpi-label {
+  font-size: 12px;
+  color: var(--text-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.kpi-val {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-0);
+}
+.kpi-val.accent { color: var(--accent); }
+.kpi-sub {
+  font-size: 12px;
+  color: var(--text-1);
+}
+.main-grid {
+  display: grid;
+  grid-template-columns: 370px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 1024px) {
+  .main-grid { grid-template-columns: 1fr; }
+}
+.panel {
+  padding: 16px 18px;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-0);
+}
+.seg-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.seg-btn {
+  justify-content: center;
+  padding: 7px 10px;
+  background: var(--bg-1);
+  color: var(--text-1);
+}
+.seg-btn.active {
+  background: var(--bg-4);
+  border-color: rgba(216, 186, 132, 0.42);
+  color: var(--text-0);
+}
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.field label {
+  font-size: 12px;
+  color: var(--text-1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.field input[type="number"], .field select {
+  width: 100%;
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  color: var(--text-0);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  outline: none;
+}
+.field input[type="number"] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.field input[type="number"]:focus, .field select:focus {
+  border-color: rgba(216, 186, 132, 0.55);
+}
+.field input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 4px;
+  cursor: pointer;
+}
+.section-divider {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 12px 0 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.viz-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.viz-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 1220px) { .viz-row { grid-template-columns: 1fr; } }
+.svg-box {
+  width: 100%;
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.svg-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-1);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.swatch {
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-1);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+th, td {
+  padding: 8px 11px;
+  text-align: right;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  white-space: nowrap;
+}
+th {
+  color: var(--text-2);
+  font-weight: 500;
+  background: var(--bg-2);
+}
+td { color: var(--text-0); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+.metric-pairs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+@media (max-width: 820px) { .metric-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mini-stat {
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 11px;
+}
+.mini-stat .k { font-size: 12px; color: var(--text-2); }
+.mini-stat .v { font-size: 14px; font-weight: 600; color: var(--text-0); margin-top: 2px; }
+footer.commerce-bar {
+  margin-top: 18px;
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.commerce-copy h3 { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+.commerce-copy p { font-size: 12px; color: var(--text-1); }
+.commerce-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.hidden { display: none !important; }
+</style>
+  <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <polygon points="12,2.5 21.5,19.5 2.5,19.5" stroke="#D8BA84" stroke-width="1.7" fill="rgba(216,186,132,0.14)"/>
+          <line x1="7" y1="14.5" x2="17" y2="14.5" stroke="#F7F8F8" stroke-width="1.5"/>
+          <circle cx="12" cy="10" r="1.6" fill="#D8BA84"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">
+          <span>Kova SI</span>
+          <span class="pill pill-accent" data-i18n="badge_alt">替代 SIwave / HyperLynx · 离线工作台</span>
+          <span class="pill"><span class="dot"></span><span data-i18n="badge_offline">100% 本地求解 · 零上传</span></span>
+          <span class="pill mono" id="solveTimeBadge">0.02 ms</span>
+        </div>
+        <div class="brand-sub" data-i18n="subtitle">Hammerstad-Jensen · IPC-2141A · Kirschning-Jansen 差分奇偶模 · Wheeler 趋肤损耗 · 1–28 GHz 频响与过孔残桩谐振</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="langToggle" type="button">EN / 中文</button>
+      <button id="exportCsvBtn" type="button" data-i18n="btn_csv">导出 CSV</button>
+      <button id="exportJsonBtn" type="button" data-i18n="btn_json">导出 JSON</button>
+      <a class="btn-link btn-gold" href="https://ifdian.net/a/physmatlab" target="_blank" rel="noopener" data-i18n="btn_afdian">爱发电商业版</a>
+      <a class="btn-link btn-primary" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener" data-i18n="btn_creem">Creem 商业授权</a>
+    </div>
+  </header>
+
+  <div class="preset-bar">
+    <span class="preset-label" data-i18n="presets_label">权威工程预设：</span>
+    <div id="presetButtons" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+  </div>
+
+  <section class="kpi-grid">
+    <div class="card kpi-card">
+      <div class="kpi-label"><span data-i18n="kpi_z0">单端特征阻抗 Z0</span><span class="mono" style="color:var(--text-2)">HJ / Cohn</span></div>
+      <div class="kpi-val accent mono" id="kpiZ0">50.00 Ω</div>
+      <div class="kpi-sub"><span data-i18n="kpi_ipc_ref">IPC-2141A 参考</span>: <span class="mono" id="kpiZ0Ipc">47.19 Ω</span></div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-label"><span data-i18n="kpi_zdiff">差分阻抗 Z_diff</span><span class="mono" style="color:var(--text-2)">2·Z_odd</span></div>
+      <div class="kpi-val mono" id="kpiZdiff">100.00 Ω</div>
+      <div class="kpi-sub"><span class="mono" id="kpiZoddEven">Z_odd 50.0 / Z_even 60.0 Ω</span></div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-label"><span data-i18n="kpi_epseff">有效介电常数 ε_eff</span><span class="mono" style="color:var(--text-2)">TEM</span></div>
+      <div class="kpi-val mono" id="kpiEpsEff">3.071</div>
+      <div class="kpi-sub"><span data-i18n="kpi_delay">延时</span>: <span class="mono" id="kpiDelay">148.5 ps/in</span></div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-label"><span data-i18n="kpi_next">近端串扰 NEXT</span><span class="mono" id="kpiKb">Kb 0.031</span></div>
+      <div class="kpi-val mono" id="kpiNext">3.11 %</div>
+      <div class="kpi-sub"><span class="mono" id="kpiNextDb">-30.1 dB</span> · <span id="kpiNextSat">饱和</span></div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-label"><span data-i18n="kpi_fext">远端串扰 FEXT</span><span class="mono" style="color:var(--text-2)">Modal</span></div>
+      <div class="kpi-val mono" id="kpiFext">0.00 %</div>
+      <div class="kpi-sub"><span class="mono" id="kpiFextDb">-240 dB</span> · <span class="mono" id="kpiSkew">0.0 ps</span></div>
+    </div>
+    <div class="card kpi-card">
+      <div class="kpi-label"><span data-i18n="kpi_stub">过孔残桩谐振 f_res</span><span id="stubStatusDot" class="dot"></span></div>
+      <div class="kpi-val mono" id="kpiStubFres">41.14 GHz</div>
+      <div class="kpi-sub" id="kpiStubAdvice">28 GHz 频段安全</div>
+    </div>
+  </section>
+
+  <main class="main-grid">
+    <aside class="card panel">
+      <div class="panel-head">
+        <span class="panel-title" data-i18n="panel_params">叠层几何与材料参数</span>
+        <span class="pill mono" id="unitTag">mil</span>
+      </div>
+
+      <div class="seg-row">
+        <button type="button" class="seg-btn active" id="topoMs" data-i18n="topo_ms">微带线 Microstrip</button>
+        <button type="button" class="seg-btn" id="topoSl" data-i18n="topo_sl">带状线 Stripline</button>
+      </div>
+      <div class="seg-row">
+        <button type="button" class="seg-btn active" id="unitMil">mil (1/1000 in)</button>
+        <button type="button" class="seg-btn" id="unitMm">mm (毫米)</button>
+      </div>
+
+      <div class="field">
+        <label for="substrateSelect"><span data-i18n="lbl_substrate">板材预设</span></label>
+        <select id="substrateSelect"></select>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="inW"><span data-i18n="lbl_w">线宽 W</span><span class="mono unit-lbl">mil</span></label>
+          <input id="inW" type="number" step="0.1" min="0.1" value="7.4">
+        </div>
+        <div class="field">
+          <label for="inS"><span data-i18n="lbl_s">差分间距 S</span><span class="mono unit-lbl">mil</span></label>
+          <input id="inS" type="number" step="0.1" min="0.1" value="8.0">
+        </div>
+        <div class="field">
+          <label for="inH"><span data-i18n="lbl_h">介质高 H1</span><span class="mono unit-lbl">mil</span></label>
+          <input id="inH" type="number" step="0.1" min="0.1" value="4.0">
+        </div>
+        <div class="field" id="fieldH2">
+          <label for="inH2"><span data-i18n="lbl_h2">上介质高 H2</span><span class="mono unit-lbl">mil</span></label>
+          <input id="inH2" type="number" step="0.1" min="0.1" value="4.0">
+        </div>
+        <div class="field">
+          <label for="inT"><span data-i18n="lbl_t">铜厚 T</span><span class="mono unit-lbl">mil</span></label>
+          <input id="inT" type="number" step="0.05" min="0.01" value="0.7">
+        </div>
+        <div class="field">
+          <label for="inEr"><span data-i18n="lbl_er">介电常数 ε_r</span><span class="mono">Dk</span></label>
+          <input id="inEr" type="number" step="0.05" min="1.1" max="20" value="4.2">
+        </div>
+      </div>
+
+      <div class="section-divider" data-i18n="sec_loss_xtalk">高频损耗、串扰与过孔残桩</div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="inTanD"><span data-i18n="lbl_tand">介质损耗 tan(δ)</span><span class="mono">Df</span></label>
+          <input id="inTanD" type="number" step="0.001" min="0" max="0.1" value="0.018">
+        </div>
+        <div class="field">
+          <label for="inRough"><span data-i18n="lbl_rough">铜箔粗糙度 Rq</span><span class="mono">μm</span></label>
+          <input id="inRough" type="number" step="0.05" min="0" max="5" value="0.85">
+        </div>
+        <div class="field">
+          <label for="inLen"><span data-i18n="lbl_len">走线总长</span><span class="mono">inch</span></label>
+          <input id="inLen" type="number" step="0.5" min="0.1" value="4.0">
+        </div>
+        <div class="field">
+          <label for="inCoupLen"><span data-i18n="lbl_clen">并行耦合长度</span><span class="mono">inch</span></label>
+          <input id="inCoupLen" type="number" step="0.2" min="0.05" value="2.0">
+        </div>
+        <div class="field">
+          <label for="inTr"><span data-i18n="lbl_tr">信号上升沿 t_r</span><span class="mono">ps</span></label>
+          <input id="inTr" type="number" step="5" min="5" value="100">
+        </div>
+        <div class="field">
+          <label for="inStub"><span data-i18n="lbl_stub">过孔残桩 L_stub</span><span class="mono unit-lbl">mil</span></label>
+          <input id="inStub" type="number" step="1" min="1" value="35">
+        </div>
+      </div>
+    </aside>
+
+    <section class="viz-stack">
+      <div class="viz-row">
+        <div class="card panel">
+          <div class="panel-head">
+            <span class="panel-title" data-i18n="viz_stackup">交互式 PCB 叠层与差分场剖面</span>
+            <span class="pill mono" id="stackupBadge">Microstrip · Edge-Coupled</span>
+          </div>
+          <div class="svg-box" id="stackupSvgWrap"></div>
+          <div class="metric-pairs">
+            <div class="mini-stat"><div class="k" data-i18n="ms_zcomm">共模阻抗 Z_comm</div><div class="v mono" id="statZcomm">26.2 Ω</div></div>
+            <div class="mini-stat"><div class="k" data-i18n="ms_k">耦合系数 k</div><div class="v mono" id="statK">0.060</div></div>
+            <div class="mini-stat"><div class="k" data-i18n="ms_l11">自感 / 互感</div><div class="v mono" id="statLm">7.4 / 0.5 nH/in</div></div>
+            <div class="mini-stat"><div class="k" data-i18n="ms_c11">自容 / 互容</div><div class="v mono" id="statCm">3.0 / 0.2 pF/in</div></div>
+          </div>
+        </div>
+
+        <div class="card panel">
+          <div class="panel-head">
+            <span class="panel-title" data-i18n="viz_loss">1–28 GHz 插入损耗频响与残桩谐振</span>
+            <span class="pill mono" id="loss28Badge">28 GHz: 2.50 dB/in</span>
+          </div>
+          <div class="svg-box" id="lossSvgWrap"></div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch" style="background:#D8BA84"></span><span data-i18n="leg_total">总损耗 α_total (dB/in)</span></span>
+            <span class="legend-item"><span class="swatch" style="background:#6BA6FF"></span><span data-i18n="leg_cond">导体趋肤+粗糙度 α_c</span></span>
+            <span class="legend-item"><span class="swatch" style="background:#3ECF8E"></span><span data-i18n="leg_diel">介质损耗 α_d</span></span>
+            <span class="legend-item"><span class="swatch" style="background:#E5534B"></span><span data-i18n="leg_stub">过孔残桩谐振 f_res</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <div class="panel-head">
+          <span class="panel-title" data-i18n="tbl_title">1–28 GHz 频响插入损耗明细表</span>
+          <span class="pill mono" id="ilSummaryBadge">4.0 in Total IL @ 14 GHz</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_freq">频率 (GHz)</th>
+                <th data-i18n="th_skin">趋肤深度 (μm)</th>
+                <th data-i18n="th_ksr">粗糙度因子 K_sr</th>
+                <th data-i18n="th_epseff">ε_eff(f)</th>
+                <th data-i18n="th_ac">导体损耗 (dB/in)</th>
+                <th data-i18n="th_ad">介质损耗 (dB/in)</th>
+                <th data-i18n="th_atot">总损耗 (dB/in)</th>
+                <th data-i18n="th_il">总插损 IL (dB)</th>
+              </tr>
+            </thead>
+            <tbody id="lossTableBody" class="mono"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="card commerce-bar">
+    <div class="commerce-copy">
+      <h3 data-i18n="cta_title">Kova SI 商业离线套件 — PhysMat Lab</h3>
+      <p data-i18n="cta_desc">纯本地零上传引擎，取代年费 $15,000+ 的 Ansys SIwave / HyperLynx 日常叠层与高速通道预算。支持 CLI 批量 CI 扫描与永久离线授权。</p>
+    </div>
+    <div class="commerce-btns">
+      <a class="btn-link btn-gold" href="https://ifdian.net/a/physmatlab" target="_blank" rel="noopener" data-i18n="cta_afdian">国内爱发电直购 →</a>
+      <a class="btn-link btn-primary" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" target="_blank" rel="noopener" data-i18n="cta_creem">国际 Creem 商业授权 →</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const CONSTANTS = {
+    C0: 299792458.0,
+    MU0: 4.0 * Math.PI * 1e-7,
+    EPS0: 8.8541878128e-12,
+    ETA0: 376.730313668,
+    SIGMA_CU: 5.8e7,
+    NP_TO_DB: 8.685889638065037,
+    INCH_TO_M: 0.0254,
+    MIL_TO_MM: 0.0254,
+    MM_TO_M: 1e-3,
+  };
+
+  const SUBSTRATES = [
+    { id: 'fr4_std', name_en: 'Standard FR-4 (Isola 370HR)', name_zh: '标准 FR-4 (Isola 370HR)', er: 4.2, tan_d: 0.018, roughness_um: 0.85 },
+    { id: 'fr4_high_tg', name_en: 'High-Tg FR-4 (Tu-768)', name_zh: '高 Tg FR-4 (Tu-768)', er: 4.4, tan_d: 0.020, roughness_um: 1.0 },
+    { id: 'megtron6', name_en: 'Panasonic Megtron-6 (Low-Loss)', name_zh: '松下 Megtron-6 (高速低损)', er: 3.4, tan_d: 0.002, roughness_um: 0.40 },
+    { id: 'rogers4350b', name_en: 'Rogers RO4350B (RF/mmWave)', name_zh: '罗杰斯 RO4350B (射频毫米波)', er: 3.66, tan_d: 0.0037, roughness_um: 0.45 },
+    { id: 'tachyon100g', name_en: 'Isola Tachyon 100G (Ultra-Low)', name_zh: 'Isola Tachyon 100G (超低损)', er: 3.02, tan_d: 0.0021, roughness_um: 0.30 },
+  ];
+
+  const PRESETS = [
+    { id: 'fr4_50_ms', name_en: 'FR-4 50Ω Microstrip', name_zh: 'FR-4 50Ω 微带线', topology: 'microstrip', unit: 'mil', w: 7.4, h: 4.0, h2: 4.0, t: 0.7, s: 8.0, er: 4.2, tan_d: 0.018, roughness_um: 0.85, trace_length_in: 4.0, coupled_length_in: 2.0, rise_time_ps: 100, via_stub: 35 },
+    { id: 'usb4_100_diff_ms', name_en: 'USB4 100Ω Diff Microstrip', name_zh: 'USB4 100Ω 差分微带', topology: 'microstrip', unit: 'mil', w: 5.8, h: 4.0, h2: 4.0, t: 0.7, s: 5.0, er: 4.2, tan_d: 0.018, roughness_um: 0.85, trace_length_in: 5.0, coupled_length_in: 3.0, rise_time_ps: 35, via_stub: 24 },
+    { id: 'pcie5_85_diff_sl', name_en: 'PCIe5 85Ω Diff Stripline', name_zh: 'PCIe5 85Ω 差分带状线', topology: 'stripline', unit: 'mil', w: 4.8, h: 4.0, h2: 4.0, t: 0.7, s: 5.5, er: 3.4, tan_d: 0.002, roughness_um: 0.40, trace_length_in: 8.0, coupled_length_in: 6.0, rise_time_ps: 18, via_stub: 18 },
+    { id: 'backplane_28g_sl', name_en: '28G SerDes 100Ω + Long Stub', name_zh: '28G 背板 100Ω (长残桩)', topology: 'stripline', unit: 'mil', w: 4.2, h: 5.0, h2: 5.0, t: 0.7, s: 6.5, er: 3.66, tan_d: 0.0037, roughness_um: 0.45, trace_length_in: 10.0, coupled_length_in: 6.0, rise_time_ps: 20, via_stub: 85 },
+  ];
+
+  const I18N = {
+    zh: {
+      badge_alt: '替代 SIwave / HyperLynx · 离线工作台',
+      badge_offline: '100% 本地求解 · 零上传',
+      subtitle: 'Hammerstad-Jensen · IPC-2141A · Kirschning-Jansen 差分奇偶模 · Wheeler 趋肤损耗 · 1–28 GHz 频响与过孔残桩谐振',
+      btn_csv: '导出 CSV',
+      btn_json: '导出 JSON',
+      btn_afdian: '爱发电商业版',
+      btn_creem: 'Creem 商业授权',
+      presets_label: '权威工程预设：',
+      kpi_z0: '单端特征阻抗 Z0',
+      kpi_ipc_ref: 'IPC-2141A 参考',
+      kpi_zdiff: '差分阻抗 Z_diff',
+      kpi_epseff: '有效介电常数 ε_eff',
+      kpi_delay: '传输延时',
+      kpi_next: '近端串扰 NEXT',
+      kpi_fext: '远端串扰 FEXT',
+      kpi_stub: '过孔残桩谐振 f_res',
+      panel_params: '叠层几何与材料参数',
+      topo_ms: '微带线 Microstrip',
+      topo_sl: '带状线 Stripline',
+      lbl_substrate: '板材预设',
+      lbl_w: '线宽 W',
+      lbl_s: '差分间距 S',
+      lbl_h: '下介质高 H1',
+      lbl_h2: '上介质高 H2',
+      lbl_t: '铜厚 T',
+      lbl_er: '介电常数 ε_r',
+      sec_loss_xtalk: '高频损耗、串扰与过孔残桩',
+      lbl_tand: '介质损耗 tan(δ)',
+      lbl_rough: '铜箔粗糙度 Rq',
+      lbl_len: '走线总长',
+      lbl_clen: '并行耦合长度',
+      lbl_tr: '信号上升沿 t_r',
+      lbl_stub: '过孔残桩 L_stub',
+      viz_stackup: '交互式 PCB 叠层与差分场剖面',
+      viz_loss: '1–28 GHz 插入损耗频响与残桩谐振',
+      ms_zcomm: '共模阻抗 Z_comm',
+      ms_k: '耦合系数 k',
+      ms_l11: '自感 / 互感',
+      ms_c11: '自容 / 互容',
+      leg_total: '总损耗 α_total (dB/in)',
+      leg_cond: '导体趋肤+粗糙度 α_c',
+      leg_diel: '介质损耗 α_d',
+      leg_stub: '过孔残桩谐振 f_res',
+      tbl_title: '1–28 GHz 频响插入损耗明细表',
+      th_freq: '频率 (GHz)',
+      th_skin: '趋肤深度 (μm)',
+      th_ksr: '粗糙度因子 K_sr',
+      th_epseff: 'ε_eff(f)',
+      th_ac: '导体损耗 (dB/in)',
+      th_ad: '介质损耗 (dB/in)',
+      th_atot: '总损耗 (dB/in)',
+      th_il: '总插损 IL (dB)',
+      cta_title: 'Kova SI 商业离线套件 — PhysMat Lab',
+      cta_desc: '纯本地零上传引擎，取代年费 $15,000+ 的 Ansys SIwave / HyperLynx 日常叠层与高速通道预算。支持 CLI 批量 CI 扫描与永久离线授权。',
+      cta_afdian: '国内爱发电直购 →',
+      cta_creem: '国际 Creem 商业授权 →',
+      sat_yes: '已饱和',
+      sat_no: '未饱和',
+      stub_ok: '28 GHz 频段安全',
+      stub_warn: '建议背钻 (落入 28G 频段)',
+      stub_err: '严重谐振 (落入 14G 频段，必背钻)',
+      gnd_plane: '参考地平面 GND',
+      air_region: '空气 / 阻焊层',
+      diel_region: '介质层',
+    },
+    en: {
+      badge_alt: 'Replaces SIwave / HyperLynx · Offline',
+      badge_offline: '100% Air-Gapped · Zero Upload',
+      subtitle: 'Hammerstad-Jensen · IPC-2141A · Kirschning-Jansen Differential Modes · Wheeler Skin Loss · 1–28 GHz Sweep & Via Stub Resonance',
+      btn_csv: 'Export CSV',
+      btn_json: 'Export JSON',
+      btn_afdian: 'Afdian (CN)',
+      btn_creem: 'Creem Commercial License',
+      presets_label: 'Reference Stackups:',
+      kpi_z0: 'Single-Ended Z0',
+      kpi_ipc_ref: 'IPC-2141A Ref',
+      kpi_zdiff: 'Differential Z_diff',
+      kpi_epseff: 'Effective Dk ε_eff',
+      kpi_delay: 'Prop Delay',
+      kpi_next: 'Near-End NEXT',
+      kpi_fext: 'Far-End FEXT',
+      kpi_stub: 'Via Stub f_res',
+      panel_params: 'Stackup Geometry & Material',
+      topo_ms: 'Microstrip',
+      topo_sl: 'Stripline',
+      lbl_substrate: 'Laminate Preset',
+      lbl_w: 'Trace Width W',
+      lbl_s: 'Diff Spacing S',
+      lbl_h: 'Dielectric H1',
+      lbl_h2: 'Upper Diel H2',
+      lbl_t: 'Copper Thick T',
+      lbl_er: 'Permittivity ε_r',
+      sec_loss_xtalk: 'HF Loss, Crosstalk & Via Stub',
+      lbl_tand: 'Loss Tangent tan(δ)',
+      lbl_rough: 'Cu Roughness Rq',
+      lbl_len: 'Trace Length',
+      lbl_clen: 'Coupled Length',
+      lbl_tr: 'Rise Time t_r',
+      lbl_stub: 'Via Stub L_stub',
+      viz_stackup: 'Interactive PCB Stackup & Field Cross-Section',
+      viz_loss: '1–28 GHz Insertion Loss & Via Stub Notch',
+      ms_zcomm: 'Common-Mode Z_comm',
+      ms_k: 'Coupling Factor k',
+      ms_l11: 'Self / Mutual L',
+      ms_c11: 'Self / Mutual C',
+      leg_total: 'Total α_total (dB/in)',
+      leg_cond: 'Conductor Skin+Rq α_c',
+      leg_diel: 'Dielectric α_d',
+      leg_stub: 'Via Stub f_res',
+      tbl_title: '1–28 GHz Frequency Sweep Table',
+      th_freq: 'Freq (GHz)',
+      th_skin: 'Skin Depth (μm)',
+      th_ksr: 'Roughness K_sr',
+      th_epseff: 'ε_eff(f)',
+      th_ac: 'Cond Loss (dB/in)',
+      th_ad: 'Diel Loss (dB/in)',
+      th_atot: 'Total (dB/in)',
+      th_il: 'Channel IL (dB)',
+      cta_title: 'Kova SI Commercial Offline Suite — PhysMat Lab',
+      cta_desc: 'Zero-upload air-gapped deterministic solver replacing $15,000+/yr Ansys SIwave & HyperLynx for daily stackup, crosstalk, and 28G loss budgets.',
+      cta_afdian: 'China Afdian Store →',
+      cta_creem: 'Global Creem License →',
+      sat_yes: 'Saturated',
+      sat_no: 'Unsaturated',
+      stub_ok: 'Clear above 28 GHz',
+      stub_warn: 'Backdrill advised (<28 GHz)',
+      stub_err: 'Critical notch (<14 GHz, Backdrill)',
+      gnd_plane: 'Reference Plane GND',
+      air_region: 'Air / Soldermask',
+      diel_region: 'Dielectric',
+    },
+  };
+
+  // --- Exact Embedded Deterministic Physics Core (Parity with solver.mjs) ---
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function toMm(val, unit) { return unit === 'mil' ? val * CONSTANTS.MIL_TO_MM : val; }
+  function agm(a, b) {
+    let x = Math.max(a, 1e-30), y = Math.max(b, 1e-30);
+    for (let i = 0; i < 12; i++) {
+      const nx = 0.5 * (x + y), ny = Math.sqrt(x * y);
+      if (Math.abs(nx - ny) <= 1e-15 * nx) return nx;
+      x = nx; y = ny;
+    }
+    return 0.5 * (x + y);
+  }
+  function ellipticRatioKPrimeOverK(k, kPrime) {
+    return agm(1.0, clamp(kPrime, 1e-15, 1.0 - 1e-15)) / agm(1.0, clamp(k, 1e-15, 1.0 - 1e-15));
+  }
+  function hjZ01(u) {
+    const uc = Math.max(u, 1e-6);
+    const fu = 6.0 + (2.0 * Math.PI - 6.0) * Math.exp(-Math.pow(30.666 / uc, 0.7528));
+    return (CONSTANTS.ETA0 / (2.0 * Math.PI)) * Math.log(fu / uc + Math.sqrt(1.0 + Math.pow(2.0 / uc, 2)));
+  }
+  function hjEpsEff0(u, er) {
+    const uc = Math.max(u, 1e-6);
+    const u4 = Math.pow(uc, 4);
+    const a = 1.0 + (1.0 / 49.0) * Math.log((u4 + Math.pow(uc / 52.0, 2)) / (u4 + 0.432)) + (1.0 / 18.7) * Math.log(1.0 + Math.pow(uc / 18.1, 3));
+    const b = 0.564 * Math.pow((er - 0.9) / (er + 3.0), 0.053);
+    return 0.5 * (er + 1.0) + 0.5 * (er - 1.0) * Math.pow(1.0 + 10.0 / uc, -a * b);
+  }
+  function solveMicrostripSingle(wMm, hMm, tMm, er) {
+    const u = Math.max(wMm / hMm, 1e-4), tNorm = Math.max(tMm / hMm, 0.0);
+    let du1 = 0.0, dur = 0.0;
+    if (tNorm > 1e-9) {
+      const cothVal = 1.0 / Math.tanh(Math.min(Math.sqrt(6.517 * u), 20.0));
+      du1 = (tNorm / Math.PI) * Math.log(1.0 + (4.0 * Math.E) / (tNorm * cothVal * cothVal));
+      const coshTerm = er > 1.0001 ? Math.cosh(Math.min(Math.sqrt(er - 1.0), 20.0)) : 1.0;
+      dur = 0.5 * (1.0 + 1.0 / coshTerm) * du1;
+    }
+    const u1 = u + du1, ur = u + dur;
+    const z01_u1 = hjZ01(u1), z01_ur = hjZ01(ur), epsEffUr = hjEpsEff0(ur, er);
+    const z0 = z01_ur / Math.sqrt(epsEffUr);
+    const epsEff = epsEffUr * Math.pow(z01_u1 / z01_ur, 2);
+    const ipcArg = (5.98 * hMm) / Math.max(0.8 * wMm + tMm, 1e-6);
+    const z0Ipc = ipcArg > 1.0 ? (87.0 / Math.sqrt(er + 1.41)) * Math.log(ipcArg) : z0;
+    return { z0_ohm: z0, z0_air_ohm: z01_u1, eps_eff: clamp(epsEff, 1.0, er), z0_ipc2141a_ohm: z0Ipc, u_eff: ur };
+  }
+  function cohnFringing(x) {
+    const xc = clamp(x, 0.0, 0.85);
+    if (xc < 1e-9) return (2.0 / Math.PI) * Math.log(2.0);
+    const inv = 1.0 / (1.0 - xc);
+    return (2.0 / Math.PI) * Math.log(inv + 1.0) - (xc / Math.PI) * Math.log(inv * inv - 1.0);
+  }
+  function striplineAirZ01Symmetric(wMm, bMm, tMm) {
+    const bSafe = Math.max(bMm, tMm + 1e-4);
+    const a = (Math.PI * wMm) / (2.0 * bSafe);
+    let k, kPrime;
+    if (a > 18.0) { k = 1.0 - 2.0 * Math.exp(-2.0 * a); kPrime = 2.0 * Math.exp(-a); }
+    else { k = Math.tanh(a); kPrime = 1.0 / Math.cosh(a); }
+    const cNormZero = 4.0 / ellipticRatioKPrimeOverK(k, kPrime);
+    const x = clamp(tMm / bSafe, 0.0, 0.8);
+    const cf0 = (2.0 / Math.PI) * Math.log(2.0);
+    const cNormThick = cNormZero + (4.0 * wMm * tMm) / (bSafe * (bSafe - tMm)) + 4.0 * (cohnFringing(x) - cf0);
+    return CONSTANTS.ETA0 / cNormThick;
+  }
+  function solveStriplineSingle(wMm, h1Mm, h2Mm, tMm, er) {
+    const bTotal = h1Mm + h2Mm + tMm;
+    let z0Air;
+    if (Math.abs(h1Mm - h2Mm) <= 1e-6 * bTotal) z0Air = striplineAirZ01Symmetric(wMm, bTotal, tMm);
+    else {
+      const z1 = striplineAirZ01Symmetric(wMm, 2.0 * h1Mm + tMm, tMm);
+      const z2 = striplineAirZ01Symmetric(wMm, 2.0 * h2Mm + tMm, tMm);
+      z0Air = (2.0 * z1 * z2) / (z1 + z2);
+    }
+    const z0 = z0Air / Math.sqrt(er);
+    const ipcArg = (1.9 * bTotal) / Math.max(0.8 * wMm + tMm, 1e-6);
+    const z0Ipc = ipcArg > 1.0 ? (60.0 / Math.sqrt(er)) * Math.log(ipcArg) : z0;
+    return { z0_ohm: z0, z0_air_ohm: z0Air, eps_eff: er, z0_ipc2141a_ohm: z0Ipc, b_mm: bTotal };
+  }
+  function solveMicrostripCoupled(wMm, hMm, tMm, sMm, er) {
+    const single = solveMicrostripSingle(wMm, hMm, tMm, er);
+    const u = Math.max(single.u_eff, 0.05), g = Math.max(sMm / hMm, 0.05);
+    const v = (u * (20.0 + g * g)) / (10.0 + g * g) + g * Math.exp(-g);
+    const v4 = Math.pow(v, 4);
+    const ae = 1.0 + (1.0 / 49.0) * Math.log((v4 + Math.pow(v / 52.0, 2)) / (v4 + 0.432)) + (1.0 / 18.7) * Math.log(1.0 + Math.pow(v / 18.1, 3));
+    const be = 0.564 * Math.pow((er - 0.9) / (er + 3.0), 0.053);
+    const epsEffE0 = 0.5 * (er + 1.0) + 0.5 * (er - 1.0) * Math.pow(1.0 + 10.0 / v, -ae * be);
+    const epsSingleZero = hjEpsEff0(u, er);
+    const epsScale = single.eps_eff / epsSingleZero;
+    const epsEffE = clamp(epsEffE0 * epsScale, 1.0, er);
+    const ao = 0.7287 * (epsSingleZero - 0.5 * (er + 1.0)) * (1.0 - Math.exp(-0.179 * u));
+    const bo = (0.747 * er) / (0.15 + er);
+    const co = bo - (bo - 0.207) * Math.exp(-0.414 * u);
+    const d0 = 0.593 + 0.694 * Math.exp(-0.562 * u);
+    const epsEffO0 = (0.5 * (er + 1.0) + ao - epsSingleZero) * Math.exp(-co * Math.pow(g, d0)) + epsSingleZero;
+    const epsEffO = clamp(epsEffO0 * epsScale, 1.0, epsEffE);
+    const q1 = 0.8695 * Math.pow(u, 0.194);
+    const q2 = 1.0 + 0.7519 * g + 0.189 * Math.pow(g, 2.31);
+    const q3 = 0.1975 + Math.pow(16.6 + Math.pow(8.4 / g, 6), -0.387) + (1.0 / 241.0) * Math.log(Math.pow(g, 10) / (1.0 + Math.pow(g / 3.4, 10)));
+    const expMg = Math.exp(-g);
+    const q4 = (2.0 * q1) / (q2 * (expMg * Math.pow(u, q3) + (2.0 - expMg) * Math.pow(u, -q3)));
+    const z0 = single.z0_ohm, sqrtEps0 = Math.sqrt(single.eps_eff);
+    const zEven = (z0 * Math.sqrt(single.eps_eff / epsEffE)) / Math.max(0.15, 1.0 - (z0 / CONSTANTS.ETA0) * sqrtEps0 * q4);
+    const q5 = 1.794 + 1.14 * Math.log(1.0 + 0.638 / (g + 0.517 * Math.pow(g, 2.43)));
+    const q6 = 0.2305 + (1.0 / 281.3) * Math.log(Math.pow(g, 10) / (1.0 + Math.pow(g / 5.8, 10))) + (1.0 / 5.1) * Math.log(1.0 + 0.598 * Math.pow(g, 1.154));
+    const q7 = (10.0 + 190.0 * g * g) / (1.0 + 82.3 * Math.pow(g, 3));
+    const q8 = Math.exp(-6.5 - 0.95 * Math.log(g) - Math.pow(Math.min(g / 0.15, 5.0), 5));
+    const q9 = Math.log(q7) * (q8 + 1.0 / 16.5);
+    const q10 = (1.0 / q2) * (q2 * q4 - q5 * Math.exp(Math.log(u) * q6 * Math.pow(u, -q9)));
+    let zOdd = (z0 * Math.sqrt(single.eps_eff / epsEffO)) / Math.max(0.25, 1.0 - (z0 / CONSTANTS.ETA0) * sqrtEps0 * q10);
+    let epsEffOFinal = epsEffO;
+    if (tMm > 1e-6 && sMm > 1e-6) {
+      const vO0 = CONSTANTS.C0 / Math.sqrt(epsEffO);
+      const lOdd0 = zOdd / vO0, cOdd0 = 1.0 / (zOdd * vO0);
+      const cOddNew = cOdd0 + 2.0 * CONSTANTS.EPS0 * (tMm / sMm);
+      zOdd = Math.sqrt(lOdd0 / cOddNew);
+      epsEffOFinal = clamp(CONSTANTS.C0 * CONSTANTS.C0 * lOdd0 * cOddNew, 1.0, epsEffE);
+    }
+    return { single, z_even_ohm: zEven, z_odd_ohm: zOdd, z_diff_ohm: 2.0 * zOdd, z_comm_ohm: 0.5 * zEven, eps_eff_even: epsEffE, eps_eff_odd: epsEffOFinal, coupling_k: (zEven - zOdd) / (zEven + zOdd) };
+  }
+  function striplineCoupledAirSymmetric(wMm, bMm, tMm, sMm) {
+    const bSafe = Math.max(bMm, tMm + 1e-4);
+    const a = (Math.PI * wMm) / (2.0 * bSafe), b = (Math.PI * (wMm + sMm)) / (2.0 * bSafe), d = b - a;
+    const tanhA = Math.tanh(Math.min(a, 20.0)), tanhB = Math.tanh(Math.min(b, 20.0));
+    const ke = tanhA * tanhB;
+    const e2a = Math.exp(-2.0 * a), e2b = Math.exp(-2.0 * b), e2ab = Math.exp(-2.0 * (a + b)), e2d = Math.exp(-2.0 * d);
+    const kePrime = (2.0 * Math.sqrt((1.0 + e2ab) * (e2a + e2b))) / ((1.0 + e2a) * (1.0 + e2b));
+    const ko = tanhA / Math.max(tanhB, 1e-12);
+    const koPrime = (2.0 * Math.exp(-a) * Math.sqrt(Math.max(1e-30, (1.0 - e2d) * (1.0 - e2ab)))) / ((1.0 + e2a) * Math.max(1e-15, 1.0 - e2b));
+    const cNormE0 = 4.0 / ellipticRatioKPrimeOverK(ke, kePrime);
+    const cNormO0 = 4.0 / ellipticRatioKPrimeOverK(ko, koPrime);
+    const x = clamp(tMm / bSafe, 0.0, 0.8), dCf = cohnFringing(x) - (2.0 / Math.PI) * Math.log(2.0);
+    const dCParallel = (4.0 * wMm * tMm) / (bSafe * (bSafe - tMm));
+    const innerMask = Math.tanh(Math.min(d, 20.0));
+    const cNormE = cNormE0 + dCParallel + 2.0 * dCf * (1.0 + innerMask);
+    const wallOdd = sMm > 1e-6 ? (2.0 * tMm) / sMm : 0.0;
+    const cNormO = cNormO0 + dCParallel + 2.0 * dCf * (1.0 + innerMask) + wallOdd * (1.0 / (1.0 + Math.pow(sMm / bSafe, 2)));
+    return { z_even_air: CONSTANTS.ETA0 / cNormE, z_odd_air: CONSTANTS.ETA0 / cNormO };
+  }
+  function solveStriplineCoupled(wMm, h1Mm, h2Mm, tMm, sMm, er) {
+    const single = solveStriplineSingle(wMm, h1Mm, h2Mm, tMm, er);
+    const bTotal = h1Mm + h2Mm + tMm;
+    let zea, zoa;
+    if (Math.abs(h1Mm - h2Mm) <= 1e-6 * bTotal) { const r = striplineCoupledAirSymmetric(wMm, bTotal, tMm, sMm); zea = r.z_even_air; zoa = r.z_odd_air; }
+    else {
+      const r1 = striplineCoupledAirSymmetric(wMm, 2.0 * h1Mm + tMm, tMm, sMm);
+      const r2 = striplineCoupledAirSymmetric(wMm, 2.0 * h2Mm + tMm, tMm, sMm);
+      zea = (2.0 * r1.z_even_air * r2.z_even_air) / (r1.z_even_air + r2.z_even_air);
+      zoa = (2.0 * r1.z_odd_air * r2.z_odd_air) / (r1.z_odd_air + r2.z_odd_air);
+    }
+    const sq = Math.sqrt(er), zEven = zea / sq, zOdd = zoa / sq;
+    return { single, z_even_ohm: zEven, z_odd_ohm: zOdd, z_diff_ohm: 2.0 * zOdd, z_comm_ohm: 0.5 * zEven, eps_eff_even: er, eps_eff_odd: er, coupling_k: (zEven - zOdd) / (zEven + zOdd) };
+  }
+  function microstripDispersionEpsEff(fHz, wMm, hMm, er, epsEff0) {
+    const fGhz = fHz * 1e-9, u = Math.max(wMm / hMm, 0.05), hCm = hMm * 0.1;
+    const p1 = 0.27488 + (0.6315 + 0.525 / Math.pow(1.0 + 0.157 * fGhz * hCm, 20)) * u - 0.065683 * Math.exp(-8.7513 * u);
+    const p2 = 0.33622 * (1.0 - Math.exp(-0.03442 * er));
+    const p3 = 0.0363 * Math.exp(-4.6 * u) * (1.0 - Math.exp(-Math.pow((fGhz * hCm) / 3.87, 4.97)));
+    const p4 = 1.0 + 2.751 * (1.0 - Math.exp(-Math.pow(er / 15.916, 8)));
+    const p = p1 * p2 * Math.pow((0.1844 + p3 * p4) * 10.0 * fGhz * hCm, 1.5763);
+    return er - (er - epsEff0) / (1.0 + p);
+  }
+  function wheelerGeometricFactorPerM(topology, wMm, h1Mm, h2Mm, tMm) {
+    const dMm = Math.max(1e-5, 1e-4 * Math.min(wMm, h1Mm, tMm > 0 ? tMm : h1Mm));
+    const dM = dMm * CONSTANTS.MM_TO_M;
+    if (topology === 'microstrip') {
+      const za = (w, h, t) => solveMicrostripSingle(w, h, t, 1.0).z0_air_ohm;
+      const dH = (za(wMm, h1Mm + dMm, tMm) - za(wMm, Math.max(1e-4, h1Mm - dMm), tMm)) / (2.0 * dM);
+      const dW = (za(wMm + dMm, h1Mm, tMm) - za(Math.max(1e-4, wMm - dMm), h1Mm, tMm)) / (2.0 * dM);
+      const tl = Math.max(0.0, tMm - dMm);
+      const dT = (za(wMm, h1Mm, tMm + dMm) - za(wMm, h1Mm, tl)) / ((tMm + dMm - tl) * CONSTANTS.MM_TO_M);
+      return Math.max(1.0, dH - dW - dT);
+    }
+    const zs = (w, h1, h2, t) => solveStriplineSingle(w, h1, h2, t, 1.0).z0_air_ohm;
+    const dH1 = (zs(wMm, h1Mm + dMm, h2Mm, tMm) - zs(wMm, Math.max(1e-4, h1Mm - dMm), h2Mm, tMm)) / (2.0 * dM);
+    const dH2 = (zs(wMm, h1Mm, h2Mm + dMm, tMm) - zs(wMm, h1Mm, Math.max(1e-4, h2Mm - dMm), tMm)) / (2.0 * dM);
+    const dW = (zs(wMm + dMm, h1Mm, h2Mm, tMm) - zs(Math.max(1e-4, wMm - dMm), h1Mm, h2Mm, tMm)) / (2.0 * dM);
+    const tl = Math.max(0.0, tMm - dMm);
+    const dT = (zs(wMm, h1Mm, h2Mm, tMm + dMm) - zs(wMm, h1Mm, h2Mm, tl)) / ((tMm + dMm - tl) * CONSTANTS.MM_TO_M);
+    return Math.max(1.0, dH1 + dH2 - dW - dT);
+  }
+  function solvePcbSI(inp) {
+    const wMm = toMm(inp.w, inp.unit), hMm = toMm(inp.h, inp.unit), h2Mm = toMm(inp.h2, inp.unit);
+    const tMm = toMm(inp.t, inp.unit), sMm = toMm(inp.s, inp.unit), stubMm = toMm(inp.via_stub, inp.unit);
+    const coupled = inp.topology === 'microstrip'
+      ? solveMicrostripCoupled(wMm, hMm, tMm, sMm, inp.er)
+      : solveStriplineCoupled(wMm, hMm, h2Mm, tMm, sMm, inp.er);
+    const ve = CONSTANTS.C0 / Math.sqrt(coupled.eps_eff_even), vo = CONSTANTS.C0 / Math.sqrt(coupled.eps_eff_odd);
+    const lE = coupled.z_even_ohm / ve, lO = coupled.z_odd_ohm / vo;
+    const cE = 1.0 / (coupled.z_even_ohm * ve), cO = 1.0 / (coupled.z_odd_ohm * vo);
+    const l11 = 0.5 * (lE + lO), lm = 0.5 * (lE - lO), c11 = 0.5 * (cE + cO), cm = 0.5 * (cO - cE);
+    const kl = lm / l11, kc = cm / c11, kb = 0.25 * (kc + kl), kf = 0.5 * (kc - kl);
+    const lenM = Math.max(0.0, inp.coupled_length_in) * CONSTANTS.INCH_TO_M;
+    const trS = Math.max(1e-12, inp.rise_time_ps * 1e-12);
+    const tdE = lenM / ve, tdO = lenM / vo, tdAvg = 0.5 * (tdE + tdO);
+    const nextRatio = Math.max(0.0, kb * Math.min(1.0, (2.0 * tdAvg) / trS));
+    const deltaTd = tdE - tdO;
+    const fextSigned = -0.5 * Math.sign(deltaTd) * Math.min(1.0, Math.abs(deltaTd) / trS);
+    const fextMag = Math.abs(fextSigned);
+    const toDb = (r) => (r > 1e-12 ? 20.0 * Math.log10(r) : -240.0);
+    const fResGhz = (CONSTANTS.C0 / (4.0 * Math.max(stubMm, 1e-6) * CONSTANTS.MM_TO_M * Math.sqrt(inp.er))) * 1e-9;
+
+    const dZdN = wheelerGeometricFactorPerM(inp.topology, wMm, hMm, h2Mm, tMm);
+    const rqM = Math.max(0.0, inp.roughness_um) * 1e-6;
+    const rDc = 1.0 / (CONSTANTS.SIGMA_CU * Math.max(wMm * CONSTANTS.MM_TO_M, 1e-7) * Math.max(tMm * CONSTANTS.MM_TO_M, 1e-7));
+    const freqs = [1, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28];
+    const sweep = freqs.map((fGhz) => {
+      const fHz = fGhz * 1e9;
+      const skinM = 1.0 / Math.sqrt(Math.PI * fHz * CONSTANTS.MU0 * CONSTANTS.SIGMA_CU);
+      const rs = 1.0 / (CONSTANTS.SIGMA_CU * skinM);
+      const kSr = 1.0 + (2.0 / Math.PI) * Math.atan(1.4 * Math.pow(rqM / skinM, 2));
+      const epsF = inp.topology === 'microstrip' ? microstripDispersionEpsEff(fHz, wMm, hMm, inp.er, coupled.single.eps_eff) : inp.er;
+      const rAc = (2.0 * rs * kSr / CONSTANTS.ETA0) * dZdN;
+      const alphaC = (Math.sqrt(rDc * rDc + rAc * rAc) / (2.0 * coupled.single.z0_ohm)) * CONSTANTS.NP_TO_DB * CONSTANTS.INCH_TO_M;
+      const fill = inp.er > 1.0001 ? (inp.er / Math.sqrt(epsF)) * ((epsF - 1.0) / (inp.er - 1.0)) : 0.0;
+      const alphaD = ((Math.PI * fHz / CONSTANTS.C0) * fill * Math.max(0.0, inp.tan_d)) * CONSTANTS.NP_TO_DB * CONSTANTS.INCH_TO_M;
+      const alphaTot = alphaC + alphaD;
+      return { freq_ghz: fGhz, skin_depth_um: skinM * 1e6, roughness_factor: kSr, eps_eff_f: epsF, alpha_c_db_per_in: alphaC, alpha_d_db_per_in: alphaD, alpha_total_db_per_in: alphaTot, insertion_loss_db: alphaTot * inp.trace_length_in };
+    });
+    const delayPsIn = (CONSTANTS.INCH_TO_M / (CONSTANTS.C0 / Math.sqrt(coupled.single.eps_eff))) * 1e12;
+    return {
+      solver: 'Kova SI', version: '1.0.0', inputs: { ...inp, w_mm: wMm, h_mm: hMm, h2_mm: h2Mm, t_mm: tMm, s_mm: sMm, via_stub_mm: stubMm },
+      single_ended: { z0_ohm: coupled.single.z0_ohm, z0_ipc2141a_ohm: coupled.single.z0_ipc2141a_ohm, eps_eff: coupled.single.eps_eff, propagation_delay_ps_per_in: delayPsIn },
+      differential: { z_odd_ohm: coupled.z_odd_ohm, z_even_ohm: coupled.z_even_ohm, z_diff_ohm: coupled.z_diff_ohm, z_comm_ohm: coupled.z_comm_ohm, coupling_k: coupled.coupling_k },
+      crosstalk: { l11_nH_per_in: l11 * CONSTANTS.INCH_TO_M * 1e9, lm_nH_per_in: lm * CONSTANTS.INCH_TO_M * 1e9, c11_pF_per_in: c11 * CONSTANTS.INCH_TO_M * 1e12, cm_pF_per_in: cm * CONSTANTS.INCH_TO_M * 1e12, kb, kf, modal_skew_ps: deltaTd * 1e12, is_next_saturated: 2.0 * tdAvg >= trS, next_pct: nextRatio * 100.0, next_db: toDb(nextRatio), fext_pct: fextMag * 100.0, fext_signed_ratio: fextSigned, fext_db: toDb(fextMag) },
+      via_stub: { stub_mm: stubMm, f_res_ghz: fResGhz, backdrill_recommended_28g: fResGhz < 28.0, backdrill_recommended_14g: fResGhz < 14.0 },
+      loss_sweep: sweep,
+    };
+  }
+
+  // --- UI State & Rendering ---
+  let lang = 'zh';
+  let activePreset = 'fr4_50_ms';
+  let state = { ...PRESETS[0] };
+  let lastResult = null;
+
+  const el = (id) => document.getElementById(id);
+
+  function buildSelectors() {
+    const pWrap = el('presetButtons');
+    pWrap.innerHTML = '';
+    PRESETS.forEach((p) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'preset-btn' + (p.id === activePreset ? ' active' : '');
+      b.textContent = lang === 'zh' ? p.name_zh : p.name_en;
+      b.onclick = () => {
+        activePreset = p.id;
+        state = { ...p };
+        syncInputsFromState();
+        buildSelectors();
+        recompute();
+      };
+      pWrap.appendChild(b);
+    });
+
+    const subSel = el('substrateSelect');
+    const curVal = subSel.value || 'fr4_std';
+    subSel.innerHTML = '';
+    SUBSTRATES.forEach((s) => {
+      const o = document.createElement('option');
+      o.value = s.id;
+      o.textContent = `${lang === 'zh' ? s.name_zh : s.name_en} (εr=${s.er}, Df=${s.tan_d})`;
+      subSel.appendChild(o);
+    });
+    subSel.value = curVal;
+  }
+
+  function applyI18n() {
+    const dict = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach((node) => {
+      const key = node.getAttribute('data-i18n');
+      if (dict[key]) node.textContent = dict[key];
+    });
+    buildSelectors();
+  }
+
+  function syncInputsFromState() {
+    el('inW').value = Number(state.w.toFixed(3));
+    el('inS').value = Number(state.s.toFixed(3));
+    el('inH').value = Number(state.h.toFixed(3));
+    el('inH2').value = Number(state.h2.toFixed(3));
+    el('inT').value = Number(state.t.toFixed(3));
+    el('inEr').value = Number(state.er.toFixed(3));
+    el('inTanD').value = Number(state.tan_d.toFixed(4));
+    el('inRough').value = Number(state.roughness_um.toFixed(2));
+    el('inLen').value = Number(state.trace_length_in.toFixed(2));
+    el('inCoupLen').value = Number(state.coupled_length_in.toFixed(2));
+    el('inTr').value = Number(state.rise_time_ps.toFixed(1));
+    el('inStub').value = Number(state.via_stub.toFixed(2));
+
+    el('topoMs').classList.toggle('active', state.topology === 'microstrip');
+    el('topoSl').classList.toggle('active', state.topology === 'stripline');
+    el('unitMil').classList.toggle('active', state.unit === 'mil');
+    el('unitMm').classList.toggle('active', state.unit === 'mm');
+    el('fieldH2').classList.toggle('hidden', state.topology === 'microstrip');
+    el('unitTag').textContent = state.unit;
+    document.querySelectorAll('.unit-lbl').forEach((n) => { n.textContent = state.unit; });
+  }
+
+  function readInputsToState() {
+    state.w = Math.max(0.01, parseFloat(el('inW').value) || 0.1);
+    state.s = Math.max(0.01, parseFloat(el('inS').value) || 0.1);
+    state.h = Math.max(0.01, parseFloat(el('inH').value) || 0.1);
+    state.h2 = Math.max(0.01, parseFloat(el('inH2').value) || state.h);
+    state.t = Math.max(0.005, parseFloat(el('inT').value) || 0.01);
+    state.er = clamp(parseFloat(el('inEr').value) || 4.2, 1.05, 25.0);
+    state.tan_d = clamp(parseFloat(el('inTanD').value) || 0.0, 0.0, 0.1);
+    state.roughness_um = clamp(parseFloat(el('inRough').value) || 0.0, 0.0, 10.0);
+    state.trace_length_in = Math.max(0.05, parseFloat(el('inLen').value) || 1.0);
+    state.coupled_length_in = Math.max(0.05, parseFloat(el('inCoupLen').value) || 1.0);
+    state.rise_time_ps = Math.max(1.0, parseFloat(el('inTr').value) || 20.0);
+    state.via_stub = Math.max(0.05, parseFloat(el('inStub').value) || 10.0);
+  }
+
+  function renderStackupSvg(res) {
+    const dict = I18N[lang];
+    const isSl = state.topology === 'stripline';
+    const W = 520, H = 264;
+    const u = state.unit;
+
+    // Proportional visual clamping so extreme geometries stay clear & readable
+    const ratioS = clamp(state.s / Math.max(state.w, 0.1), 0.35, 2.2);
+    const traceW = clamp(68 * Math.pow(state.w / Math.max(state.h, 0.1), 0.25), 48, 92);
+    const gapW = clamp(traceW * ratioS * 0.72, 24, 110);
+    const traceT = clamp(12 + (state.t / Math.max(state.h, 0.1)) * 22, 10, 24);
+    const dielH1 = clamp(56 + (state.h / Math.max(state.w, 0.1)) * 22, 46, 86);
+    const dielH2 = isSl ? clamp(52 + (state.h2 / Math.max(state.w, 0.1)) * 20, 42, 74) : 0;
+
+    const cx = W * 0.5;
+    const xL = cx - gapW * 0.5 - traceW;
+    const xR = cx + gapW * 0.5;
+    const gndH = 18;
+    const gndBotY = H - 30;
+    const traceBotY = gndBotY - dielH1;
+    const traceTopY = traceBotY - traceT;
+    const topGndY = isSl ? Math.max(22, traceTopY - dielH2 - gndH) : 0;
+    const dielTopY = isSl ? topGndY + gndH : traceBotY;
+
+    const eFieldArcs = `
+      <path d="M ${xL + traceW} ${traceTopY + traceT * 0.5} Q ${cx} ${traceTopY - 12} ${xR} ${traceTopY + traceT * 0.5}" fill="none" stroke="#D8BA84" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.85"/>
+      <path d="M ${xL + traceW * 0.5} ${traceBotY} L ${xL + traceW * 0.5} ${gndBotY}" stroke="#6BA6FF" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.65"/>
+      <path d="M ${xR + traceW * 0.5} ${traceBotY} L ${xR + traceW * 0.5} ${gndBotY}" stroke="#6BA6FF" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.65"/>
+      ${isSl ? `<path d="M ${xL + traceW * 0.5} ${traceTopY} L ${xL + traceW * 0.5} ${topGndY + gndH}" stroke="#6BA6FF" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.65"/>
+      <path d="M ${xR + traceW * 0.5} ${traceTopY} L ${xR + traceW * 0.5} ${topGndY + gndH}" stroke="#6BA6FF" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.65"/>` : ''}
+    `;
+
+    el('stackupSvgWrap').innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cuGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E5B07A"/>
+            <stop offset="100%" stop-color="#A86934"/>
+          </linearGradient>
+          <linearGradient id="dielGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1A2C25"/>
+            <stop offset="100%" stop-color="#111D18"/>
+          </linearGradient>
+          <pattern id="gridPat" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="${W}" height="${H}" fill="#0C0D10"/>
+        <rect width="${W}" height="${H}" fill="url(#gridPat)"/>
+
+        <!-- Dielectric core -->
+        <rect x="28" y="${dielTopY}" width="${W - 56}" height="${gndBotY - dielTopY}" fill="url(#dielGrad)" stroke="rgba(62,207,142,0.22)" stroke-width="1"/>
+
+        <!-- Top GND plane for Stripline -->
+        ${isSl ? `
+          <rect x="28" y="${topGndY}" width="${W - 56}" height="${gndH}" rx="2" fill="url(#cuGrad)" opacity="0.88"/>
+          <text x="40" y="${topGndY + 13}" fill="#08090A" font-size="11" font-weight="600">${dict.gnd_plane} (Upper)</text>
+        ` : `
+          <text x="40" y="${Math.max(26, traceTopY - 20)}" fill="#8A8F98" font-size="11">${dict.air_region} (εr ≈ 1.0)</text>
+        `}
+
+        <!-- Bottom GND plane -->
+        <rect x="28" y="${gndBotY}" width="${W - 56}" height="${gndH}" rx="2" fill="url(#cuGrad)" opacity="0.88"/>
+        <text x="40" y="${gndBotY + 13}" fill="#08090A" font-size="11" font-weight="600">${dict.gnd_plane}</text>
+
+        <!-- Field lines -->
+        ${eFieldArcs}
+
+        <!-- Differential Traces (+) and (-) -->
+        <rect x="${xL}" y="${traceTopY}" width="${traceW}" height="${traceT}" rx="2" fill="url(#cuGrad)" stroke="#F3C997" stroke-width="0.9"/>
+        <rect x="${xR}" y="${traceTopY}" width="${traceW}" height="${traceT}" rx="2" fill="url(#cuGrad)" stroke="#F3C997" stroke-width="0.9"/>
+        <text x="${xL + traceW * 0.5}" y="${traceTopY + traceT * 0.5 + 4}" text-anchor="middle" fill="#08090A" font-size="11" font-weight="700" font-family="var(--font-mono)">D+</text>
+        <text x="${xR + traceW * 0.5}" y="${traceTopY + traceT * 0.5 + 4}" text-anchor="middle" fill="#08090A" font-size="11" font-weight="700" font-family="var(--font-mono)">D−</text>
+
+        <!-- Dimension Callouts -->
+        <line x1="${xL}" y1="${traceTopY - 12}" x2="${xL + traceW}" y2="${traceTopY - 12}" stroke="#F7F8F8" stroke-width="1"/>
+        <text x="${xL + traceW * 0.5}" y="${traceTopY - 17}" text-anchor="middle" fill="#F7F8F8" font-size="11" font-family="var(--font-mono)">W=${state.w.toFixed(2)} ${u}</text>
+
+        <line x1="${xL + traceW}" y1="${traceTopY - 12}" x2="${xR}" y2="${traceTopY - 12}" stroke="#D8BA84" stroke-width="1.2"/>
+        <text x="${cx}" y="${traceTopY - 29}" text-anchor="middle" fill="#D8BA84" font-size="11" font-family="var(--font-mono)">S=${state.s.toFixed(2)} ${u}</text>
+
+        <!-- H1 callout -->
+        <line x1="${W - 58}" y1="${traceBotY}" x2="${W - 58}" y2="${gndBotY}" stroke="#3ECF8E" stroke-width="1.2"/>
+        <text x="${W - 64}" y="${(traceBotY + gndBotY) * 0.5 + 4}" text-anchor="end" fill="#3ECF8E" font-size="11" font-family="var(--font-mono)">H1=${state.h.toFixed(2)} ${u}</text>
+
+        ${isSl ? `
+          <line x1="${W - 58}" y1="${topGndY + gndH}" x2="${W - 58}" y2="${traceTopY}" stroke="#3ECF8E" stroke-width="1.2"/>
+          <text x="${W - 64}" y="${(topGndY + gndH + traceTopY) * 0.5 + 4}" text-anchor="end" fill="#3ECF8E" font-size="11" font-family="var(--font-mono)">H2=${state.h2.toFixed(2)} ${u}</text>
+        ` : ''}
+
+        <!-- T callout -->
+        <text x="${xR + traceW + 8}" y="${traceTopY + traceT * 0.5 + 4}" fill="#E3AC75" font-size="11" font-family="var(--font-mono)">T=${state.t.toFixed(2)} ${u}</text>
+
+        <!-- Dielectric material label -->
+        <text x="40" y="${gndBotY - 10}" fill="#8FD6B5" font-size="11" font-family="var(--font-mono)">εr=${state.er.toFixed(2)} · tanδ=${state.tan_d.toFixed(4)} · Zdiff=${res.differential.z_diff_ohm.toFixed(1)}Ω</text>
+      </svg>
+    `;
+  }
+
+  function renderLossSvg(res) {
+    const W = 520, H = 264;
+    const padL = 52, padR = 20, padT = 22, padB = 36;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const sweep = res.loss_sweep;
+    const maxF = 28.0;
+    const maxYRaw = Math.max(0.5, sweep[sweep.length - 1].alpha_total_db_per_in * 1.15);
+    const yStep = maxYRaw <= 1.2 ? 0.2 : (maxYRaw <= 2.5 ? 0.5 : (maxYRaw <= 5.0 ? 1.0 : 2.0));
+    const maxY = Math.ceil(maxYRaw / yStep) * yStep;
+
+    const xOf = (f) => padL + ((f - 1.0) / (maxF - 1.0)) * plotW;
+    const yOf = (v) => padT + plotH - clamp(v / maxY, 0, 1) * plotH;
+    const poly = (key) => sweep.map((p) => `${xOf(p.freq_ghz).toFixed(1)},${yOf(p[key]).toFixed(1)}`).join(' ');
+
+    let yGrid = '';
+    for (let yv = 0; yv <= maxY + 1e-6; yv += yStep) {
+      const yy = yOf(yv);
+      yGrid += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <text x="${padL - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" fill="#8A8F98" font-size="11" font-family="var(--font-mono)">${yv.toFixed(1)}</text>`;
+    }
+    const xTicks = [1, 4, 8, 12, 16, 20, 24, 28];
+    let xGrid = '';
+    xTicks.forEach((f) => {
+      const xx = xOf(f);
+      xGrid += `<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${H - padB}" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <text x="${xx.toFixed(1)}" y="${H - 14}" text-anchor="middle" fill="#8A8F98" font-size="11" font-family="var(--font-mono)">${f}G</text>`;
+    });
+
+    let stubLine = '';
+    const fRes = res.via_stub.f_res_ghz;
+    if (fRes >= 1.0 && fRes <= maxF) {
+      const sx = xOf(fRes);
+      const labelAnchor = sx > W - 120 ? 'end' : 'start';
+      const labelDx = sx > W - 120 ? -6 : 6;
+      stubLine = `
+        <line x1="${sx.toFixed(1)}" y1="${padT}" x2="${sx.toFixed(1)}" y2="${H - padB}" stroke="#E5534B" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <rect x="${(sx + (labelAnchor === 'end' ? -104 : 4)).toFixed(1)}" y="${padT + 4}" width="100" height="20" rx="4" fill="rgba(229,83,75,0.18)" stroke="rgba(229,83,75,0.55)" stroke-width="1"/>
+        <text x="${(sx + labelDx).toFixed(1)}" y="${padT + 18}" text-anchor="${labelAnchor}" fill="#FF928B" font-size="11" font-family="var(--font-mono)">f_res ${fRes.toFixed(1)}G</text>
+      `;
+    }
+
+    const totalPts = poly('alpha_total_db_per_in');
+    const areaPts = `${xOf(1).toFixed(1)},${(H - padB).toFixed(1)} ${totalPts} ${xOf(maxF).toFixed(1)},${(H - padB).toFixed(1)}`;
+
+    el('lossSvgWrap').innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lossFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(216,186,132,0.22)"/>
+            <stop offset="100%" stop-color="rgba(216,186,132,0.01)"/>
+          </linearGradient>
+        </defs>
+        <rect width="${W}" height="${H}" fill="#0C0D10"/>
+        ${yGrid}
+        ${xGrid}
+        <polygon points="${areaPts}" fill="url(#lossFill)"/>
+        <polyline points="${poly('alpha_c_db_per_in')}" fill="none" stroke="#6BA6FF" stroke-width="1.8"/>
+        <polyline points="${poly('alpha_d_db_per_in')}" fill="none" stroke="#3ECF8E" stroke-width="1.8"/>
+        <polyline points="${totalPts}" fill="none" stroke="#D8BA84" stroke-width="2.4"/>
+        ${sweep.filter((_, idx) => idx % 2 === 0 || idx === sweep.length - 1).map((p) => `<circle cx="${xOf(p.freq_ghz).toFixed(1)}" cy="${yOf(p.alpha_total_db_per_in).toFixed(1)}" r="2.8" fill="#D8BA84"/>`).join('')}
+        ${stubLine}
+        <text x="12" y="${padT + 10}" fill="#B4B8C2" font-size="11" font-family="var(--font-mono)">dB/in</text>
+      </svg>
+    `;
+  }
+
+  function recompute() {
+    readInputsToState();
+    const t0 = performance.now();
+    const res = solvePcbSI(state);
+    const dt = performance.now() - t0;
+    lastResult = res;
+    const dict = I18N[lang];
+
+    el('solveTimeBadge').textContent = `${dt < 0.01 ? '<0.01' : dt.toFixed(2)} ms`;
+    el('kpiZ0').textContent = `${res.single_ended.z0_ohm.toFixed(2)} Ω`;
+    el('kpiZ0Ipc').textContent = `${res.single_ended.z0_ipc2141a_ohm.toFixed(2)} Ω`;
+    el('kpiZdiff').textContent = `${res.differential.z_diff_ohm.toFixed(2)} Ω`;
+    el('kpiZoddEven').textContent = `Z_odd ${res.differential.z_odd_ohm.toFixed(1)} / Z_even ${res.differential.z_even_ohm.toFixed(1)} Ω`;
+    el('kpiEpsEff').textContent = res.single_ended.eps_eff.toFixed(3);
+    el('kpiDelay').textContent = `${res.single_ended.propagation_delay_ps_per_in.toFixed(1)} ps/in`;
+    el('kpiKb').textContent = `Kb ${res.crosstalk.kb.toFixed(4)}`;
+    el('kpiNext').textContent = `${res.crosstalk.next_pct.toFixed(2)} %`;
+    el('kpiNextDb').textContent = `${res.crosstalk.next_db.toFixed(1)} dB`;
+    el('kpiNextSat').textContent = res.crosstalk.is_next_saturated ? dict.sat_yes : dict.sat_no;
+    el('kpiFext').textContent = `${res.crosstalk.fext_pct.toFixed(2)} %`;
+    el('kpiFextDb').textContent = res.crosstalk.fext_pct < 1e-6 ? '−∞ dB' : `${res.crosstalk.fext_db.toFixed(1)} dB`;
+    el('kpiSkew').textContent = `${res.crosstalk.modal_skew_ps.toFixed(2)} ps`;
+    el('kpiStubFres').textContent = `${res.via_stub.f_res_ghz.toFixed(2)} GHz`;
+
+    const dot = el('stubStatusDot');
+    dot.className = 'dot' + (res.via_stub.backdrill_recommended_14g ? ' err' : (res.via_stub.backdrill_recommended_28g ? ' warn' : ''));
+    el('kpiStubAdvice').textContent = res.via_stub.backdrill_recommended_14g ? dict.stub_err : (res.via_stub.backdrill_recommended_28g ? dict.stub_warn : dict.stub_ok);
+
+    el('stackupBadge').textContent = `${state.topology === 'microstrip' ? 'Microstrip' : 'Stripline'} · W/H=${(state.w / state.h).toFixed(2)}`;
+    el('statZcomm').textContent = `${res.differential.z_comm_ohm.toFixed(2)} Ω`;
+    el('statK').textContent = res.differential.coupling_k.toFixed(4);
+    el('statLm').textContent = `${res.crosstalk.l11_nH_per_in.toFixed(2)} / ${res.crosstalk.lm_nH_per_in.toFixed(2)} nH/in`;
+    el('statCm').textContent = `${res.crosstalk.c11_pF_per_in.toFixed(2)} / ${res.crosstalk.cm_pF_per_in.toFixed(2)} pF/in`;
+
+    const pt28 = res.loss_sweep[res.loss_sweep.length - 1];
+    const pt14 = res.loss_sweep.find((p) => p.freq_ghz === 14) || pt28;
+    el('loss28Badge').textContent = `28 GHz: ${pt28.alpha_total_db_per_in.toFixed(3)} dB/in`;
+    el('ilSummaryBadge').textContent = `${state.trace_length_in.toFixed(1)} in IL @ 14G: −${pt14.insertion_loss_db.toFixed(2)} dB`;
+
+    el('lossTableBody').innerHTML = res.loss_sweep.map((p) => `
+      <tr>
+        <td>${p.freq_ghz.toFixed(0)}</td>
+        <td>${p.skin_depth_um.toFixed(3)}</td>
+        <td>${p.roughness_factor.toFixed(3)}</td>
+        <td>${p.eps_eff_f.toFixed(3)}</td>
+        <td>${p.alpha_c_db_per_in.toFixed(4)}</td>
+        <td>${p.alpha_d_db_per_in.toFixed(4)}</td>
+        <td style="color:var(--accent);font-weight:600">${p.alpha_total_db_per_in.toFixed(4)}</td>
+        <td>−${p.insertion_loss_db.toFixed(2)}</td>
+      </tr>
+    `).join('');
+
+    renderStackupSvg(res);
+    renderLossSvg(res);
+  }
+
+  function downloadBlob(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  // Event bindings
+  el('langToggle').onclick = () => {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    applyI18n();
+    recompute();
+  };
+  el('topoMs').onclick = () => { state.topology = 'microstrip'; syncInputsFromState(); recompute(); };
+  el('topoSl').onclick = () => { state.topology = 'stripline'; syncInputsFromState(); recompute(); };
+  el('unitMil').onclick = () => {
+    if (state.unit === 'mil') return;
+    const f = 1.0 / CONSTANTS.MIL_TO_MM;
+    ['w', 's', 'h', 'h2', 't', 'via_stub'].forEach((k) => { state[k] *= f; });
+    state.unit = 'mil';
+    syncInputsFromState();
+    recompute();
+  };
+  el('unitMm').onclick = () => {
+    if (state.unit === 'mm') return;
+    const f = CONSTANTS.MIL_TO_MM;
+    ['w', 's', 'h', 'h2', 't', 'via_stub'].forEach((k) => { state[k] *= f; });
+    state.unit = 'mm';
+    syncInputsFromState();
+    recompute();
+  };
+  el('substrateSelect').onchange = (e) => {
+    const s = SUBSTRATES.find((x) => x.id === e.target.value);
+    if (!s) return;
+    state.er = s.er; state.tan_d = s.tan_d; state.roughness_um = s.roughness_um;
+    syncInputsFromState();
+    recompute();
+  };
+  ['inW', 'inS', 'inH', 'inH2', 'inT', 'inEr', 'inTanD', 'inRough', 'inLen', 'inCoupLen', 'inTr', 'inStub'].forEach((id) => {
+    el(id).addEventListener('input', recompute);
+  });
+  el('exportJsonBtn').onclick = () => {
+    if (!lastResult) return;
+    downloadBlob(`kova-si-${state.topology}-report.json`, JSON.stringify(lastResult, null, 2), 'application/json');
+  };
+  el('exportCsvBtn').onclick = () => {
+    if (!lastResult) return;
+    const header = 'freq_ghz,skin_depth_um,roughness_factor,eps_eff_f,alpha_c_db_per_in,alpha_d_db_per_in,alpha_total_db_per_in,insertion_loss_db';
+    const rows = lastResult.loss_sweep.map((p) => [
+      p.freq_ghz, p.skin_depth_um.toFixed(4), p.roughness_factor.toFixed(4), p.eps_eff_f.toFixed(4),
+      p.alpha_c_db_per_in.toFixed(5), p.alpha_d_db_per_in.toFixed(5), p.alpha_total_db_per_in.toFixed(5), p.insertion_loss_db.toFixed(4)
+    ].join(','));
+    downloadBlob(`kova-si-${state.topology}-sweep.csv`, [header, ...rows].join('\n') + '\n', 'text/csv;charset=utf-8');
+  };
+
+  applyI18n();
+  syncInputsFromState();
+  recompute();
+})();
+</script>
+</body>
+</html>

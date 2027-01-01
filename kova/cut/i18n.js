@@ -108,9 +108,10 @@ export function applyDocumentMeta(routeId) {
 
 export const TOOLS_ZH = {
   "cutlist-2d": {
-    nav: "2D 开料",
+    nav: "开料",
     name: "2D 板材开料优化",
     short: "胶合板与密度板排料，支持锯路、木纹锁与锯切序。",
+    spec: "GUILLOTINE · KERF · CSV",
     meta: "2D · CSV",
     steps: [
       ["1. 设定母板尺寸与锯路", "输入整板长宽、四边修边量、锯片宽度 (mm) 以及封边扣尺模式（成品尺或净切尺）。"],
@@ -119,9 +120,10 @@ export const TOOLS_ZH = {
     ],
   },
   "laser-dxf-nest": {
-    nav: "DXF 激光",
+    nav: "激光 DXF",
     name: "DXF 激光排料与报价",
     short: "本地解析 DXF、共边排料、统计穿孔并导出 .dxf。",
+    spec: "ASCII DXF · COMMON-LINE · QUOTE",
     meta: "DXF · QUOTE",
     steps: [
       ["1. 本地导入 ASCII DXF 零件", "从本机或 iOS「文件」App 选取 .dxf 文件，或载入法兰、加强筋、盖板与电机座示例，图纸零上传。"],
@@ -133,6 +135,7 @@ export const TOOLS_ZH = {
     nav: "折弯 DFM",
     name: "钣金折弯 K 系数与 DFM",
     short: "解析 .STEP/.SVG 轮廓，计算展开下料与折弯工艺校核。",
+    spec: "STEP AP214 · K-FACTOR · ISO 2768-mK",
     meta: "STEP · SVG · DFM",
     steps: [
       ["1. 导入 ISO .STEP 或 .SVG", "在本地浏览器内存中解析 CARTESIAN_POINT 三维包围盒、推断板厚并识别轮廓孔径。"],
@@ -144,6 +147,7 @@ export const TOOLS_ZH = {
     nav: "1D 型材",
     name: "1D 管材与型材下料",
     short: "方管、铝型材与木方下料优化，严格守恒锯路与修边。",
+    spec: "FFD / BFD · ±0.000 MM DRIFT",
     meta: "1D · BAR",
     steps: [
       ["1. 设定母材长度与端头修边", "输入整支型材长度（如 6000 mm 方钢或 2440 mm 实木）、锯缝宽度、两端修齐余量与单支价格。"],
@@ -155,6 +159,7 @@ export const TOOLS_ZH = {
     nav: "锯路成本",
     name: "锯路损耗与材料成本",
     short: "横向对比三种锯片宽度的锯屑损耗、废料重与单件成本。",
+    spec: "3-BLADE SWEEP · SCRAP KG",
     meta: "KERF · COST",
     steps: [
       ["1. 选择开料方案与板材密度", "设定基准开料预设、板材密度 (kg/m³) 与封边单价，使全部重量与成本有据可依。"],
@@ -166,6 +171,7 @@ export const TOOLS_ZH = {
     nav: "DXF 核查",
     name: "DXF 图元核查器",
     short: "离线检查轮廓封闭性、穿孔数、外框尺寸与切割米数。",
+    spec: "CONTOURS · PIERCES · JSON",
     meta: "DXF · QA",
     steps: [
       ["1. 载入任意 ASCII DXF 图纸", "拖入外协或客户发来的 .dxf 图纸，或切换内置样品，报价投产前先做本地几何体检。"],
@@ -177,6 +183,7 @@ export const TOOLS_ZH = {
     nav: "车间报价",
     name: "车间 BOM 与报价单",
     short: "汇总材料、工时、利润与税率，导出客户级 JSON/CSV。",
+    spec: "BOM ROLLUP · LABOR · JSON / CSV",
     meta: "BOM · JSON",
     steps: [
       ["1. 拉取当前排料材料清单", "一键导入来自 2D 开料、DXF 激光、钣金折弯或 1D 下料的最新快照，或直接编辑组合示例订单。"],
@@ -229,17 +236,21 @@ const DICT_ZH = {
   lang_switch_aria: "切换中英文界面",
   footer_tagline: "浏览器本地内存制造引擎 · 图纸零上传。",
 
-  // Homepage Hero (7614/7615 refined: darkroom calm, zero duplicate micro-tags, authoritative industrial specs)
+  // Homepage Hero (Darkroom Documentary Calm)
   hero_kicker: "ISO 2768-mK · ASME Y14.5 · 本地几何内核",
-  hero_h1: "板材开料、DXF 激光排料与钣金折弯 DFM。",
-  hero_lead: "直接在浏览器中完成板材排料、激光穿孔报价与 STEP/SVG 折弯校核。",
-  hero_cta: "选择 .DXF / .STEP / .SVG",
-  hero_cta_mob: "选择 CAD 图纸",
-  hero_drop_hint: "拖放或选取图纸 · 0 B 上传，图纸不离本机",
+  hero_h1: "板材开料、DXF 与折弯 DFM。",
+  hero_lead: "在浏览器本地内存中完成板材排料、激光穿孔报价与 STEP/SVG 折弯校核。",
+  hero_drop_title_desk: "拖放 DXF、STEP 或 SVG — 0 B 上传",
+  hero_drop_sub_desk: ".dxf, .step, .stp, .svg · 浏览器本地内存计算",
+  hero_drop_title_mob: "选择 DXF、STEP 或 SVG",
+  hero_drop_sub_mob: "0 B 上传 · 本机离线计算",
+  hero_cta: "选择文件",
+  hero_cta_mob: "选择图纸",
+  hero_drop_hint: "0 B 上传，图纸不离本机",
   hero_link_2d_desk: "2D 板材开料",
   hero_link_2d_mob: "2D 开料",
   hero_link_1d: "1D 型材下料",
-  hero_link_bend_desk: "钣金折弯 & STEP DFM",
+  hero_link_bend_desk: "钣金折弯 DFM",
   hero_link_bend_mob: "折弯 DFM",
 
   // Machined benchmark rail (4 clean specs, zero bloat)
@@ -525,15 +536,19 @@ const DICT_EN = {
   footer_tagline: "Local browser RAM fabrication engines · Zero CAD uploads.",
 
   hero_kicker: "ISO 2768-mK · ASME Y14.5 · Local CAD Geometry",
-  hero_h1: "Cutlists, DXF nesting & bend DFM.",
-  hero_lead: "Nest plywood sheets, quote laser DXFs, and verify sheet-metal bends directly in your browser.",
-  hero_cta: "Choose .DXF / .STEP / .SVG",
-  hero_cta_mob: "Choose CAD Files",
-  hero_drop_hint: "Drop files anywhere or browse · 0 B uploaded",
-  hero_link_2d_desk: "2D Panel Cutlist",
+  hero_h1: "Cutlists, DXF & bend DFM.",
+  hero_lead: "Nest plywood sheets, quote laser DXFs, and verify sheet-metal bends in browser RAM.",
+  hero_drop_title_desk: "Drop DXF, STEP, or SVG — 0 B uploaded",
+  hero_drop_sub_desk: ".dxf, .step, .stp, .svg · Local browser RAM",
+  hero_drop_title_mob: "Select DXF, STEP, or SVG",
+  hero_drop_sub_mob: "0 B uploaded · Local browser RAM",
+  hero_cta: "Choose files",
+  hero_cta_mob: "Choose files",
+  hero_drop_hint: "0 B uploaded · Local browser RAM",
+  hero_link_2d_desk: "2D Cutlist",
   hero_link_2d_mob: "2D Cutlist",
   hero_link_1d: "1D Bar Cut",
-  hero_link_bend_desk: "Bend & STEP DFM",
+  hero_link_bend_desk: "Bend DFM",
   hero_link_bend_mob: "Bend DFM",
 
   spec_1_k: "ISO 2768-mK · ASME Y14.5",
@@ -810,5 +825,5 @@ export function localizeTool(tool) {
 
 export function renderLangSwitchHtml() {
   const zh = currentLang === "zh";
-  return `<button class="lang-switch" id="kova-lang-toggle" type="button" title="${t("lang_switch_aria")}"><span class="${zh ? "active" : ""}">中文</span><span class="lang-sep">/</span><span class="${!zh ? "active" : ""}">EN</span></button>`;
+  return `<button class="lang-switch" id="kova-lang-toggle" type="button" title="${t("lang_switch_aria")}"><span class="${!zh ? "active" : ""}">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="${zh ? "active" : ""}">中文</span></button>`;
 }

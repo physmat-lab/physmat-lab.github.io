@@ -1,0 +1,12 @@
+# Kova Silicon (Kova Branded House)
+
+Archetype: cleanroom_compliance
+Category: multi_vt_leakage_eco
+Local Tools (4, 0 bytes uploaded):
+- Multi-Vt Leakage ECO Solver (/vt-leakage-eco/): Deterministically swap SLVT -> LVT -> RVT cells under strict setup slack >= guardband with 0 timing violations.
+- Setup & Hold Slack Margin Audit (/slack-margin-audit/): Parse gate-level CSV/JSON timing reports to compute WNS, TNS, slack distribution buckets, and reclaimable low-Vt cells.
+- OpenROAD & Innovus .tcl Generator (/openroad-tcl-gen/): Emit syntax-clean replace_cell / ecoChangeCell .tcl ECO scripts with pre- and post-ECO timing and power checks.
+- 2D Power-Grid IR Drop Estimator (/ir-drop-estimator/): Solve a 2D resistive power-mesh Gauss-Seidel system to find peak static IR drop (mV / %), worst hotspot, and signoff status.
+
+Engines: KovaSiliconEngine (ExactSynth Multi-Vt ECO + Slack Audit + OpenROAD Tcl + 2D IR Drop)
+Pricing: $0 Starter Cleanroom | $79 Kova Silicon Pro | $199 SoC Team & Kova Pass

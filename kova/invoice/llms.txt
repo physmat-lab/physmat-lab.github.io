@@ -1,0 +1,12 @@
+# Kova Invoice (Kova Branded House)
+
+Archetype: cleanroom_compliance
+Category: eu_einvoice_suite
+Local Tools (4, 0 bytes uploaded):
+- EN 16931 Validator (/en16931-validator/): Reconcile integer-cent BT-106..BT-115 invoice totals and audit BR-CO arithmetic conservation offline.
+- Factur-X XML Builder (/facturx-xml-builder/): Emit standard UN/CEFACT CrossIndustryInvoice XML ready for Factur-X 1.07 & ZUGFeRD 2.3.
+- IBAN & EU VAT Check (/iban-vat-check/): Validate SEPA IBAN accounts via ISO 13616 Mod-97 and verify DE/FR/BE/EU VAT check digits offline.
+- XRechnung 3.0 Audit (/xrechnung-audit/): Check KoSIT XRechnung 3.0 German public-sector rules including BR-DE-1 Leitweg-ID & BT-43 contact.
+
+Engines: KovaInvoiceEngine (EN 16931 Cents + IBAN Mod-97 + Factur-X CII XML)
+Pricing: $0 Starter Compliance | $49 Kova Invoice Pro | $99 Accounting Team & Kova Pass

@@ -1,0 +1,12 @@
+# Kova Astro (Kova Branded House)
+
+Archetype: industrial_darkroom
+Category: astro_psf_deconvolution
+Local Tools (4, 0 bytes uploaded):
+- Richardson-Lucy Deconvolution (/rl-deconvolution/): Run true 2D iterative Richardson-Lucy deconvolution with Tikhonov deringing, Before/After Canvas view, and FWHM gain.
+- FWHM & HFR Star Meter (/fwhm-star-meter/): Detect stars with MAD sky noise clipping and measure sub-pixel centroid, FWHM (px & arcsec), HFR, and ellipticity.
+- 2D PSF Kernel Synthesizer (/psf-kernel-synth/): Construct unit-normalized 2D Moffat, Gaussian, and Airy PSF kernels with encircled energy radii EE50/EE80/EE90.
+- Quadratic Gradient Flattener (/gradient-flat-fix/): Fit a sigma-clipped 2D quadratic surface via 6x6 normal equations to subtract urban skyglow and optical vignetting.
+
+Engines: KovaAstroEngine (2D Moffat/Gaussian PSF + Iterative Richardson-Lucy Solver)
+Pricing: $0 Starter Darkroom | $39 Kova Astro Pro | $79 Observatory & Kova Pass

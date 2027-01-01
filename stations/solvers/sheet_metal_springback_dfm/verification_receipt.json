@@ -1,0 +1,79 @@
+{
+  "schema": "KOVA_FORM_VERIFICATION_RECEIPT_V1",
+  "solver": "Kova Form",
+  "version": "1.0.0",
+  "verified_at_utc": "2027-01-01T13:12:47.591Z",
+  "node_version": "v24.19.0",
+  "overall_status": "PASS",
+  "passed_checks": 6,
+  "total_checks": 6,
+  "checks": [
+    {
+      "id": "material_yield_springback_ordering",
+      "status": "PASS",
+      "crs_1018_deg": 1.8898,
+      "ss_304_deg": 2.7013,
+      "ahss_dp980_deg": 5.1269,
+      "al_5052_deg": 3.3473,
+      "al_6061_t6_deg": 5.1193,
+      "steel_order_ok": true,
+      "aluminum_order_ok": true,
+      "arc_conservation_ok": true
+    },
+    {
+      "id": "springback_and_kfactor_vs_r_over_t",
+      "status": "PASS",
+      "springback_deg_by_rt": [
+        1.5778,
+        2.1733,
+        3.6691,
+        5.8756
+      ],
+      "k_factor_by_rt": [
+        0.4142,
+        0.4495,
+        0.4772,
+        0.4881
+      ]
+    },
+    {
+      "id": "tonnage_strict_t2_over_v_proportionality",
+      "status": "PASS",
+      "base_kN_per_m": 146.3,
+      "double_t_ratio": 4,
+      "double_v_ratio": 0.5,
+      "scaled_3mm_24v_ratio": 1.5,
+      "expected_scaled_ratio": 1.5
+    },
+    {
+      "id": "flat_pattern_ba_bd_conservation",
+      "status": "PASS",
+      "k_factor": 0.414214,
+      "ba_mm": 4.4429,
+      "bd_mm": 3.5571,
+      "flat_length_mm": 76.4429
+    },
+    {
+      "id": "sendcutsend_and_iso2768_dfm_rules",
+      "status": "PASS",
+      "hole_tear_detected": true,
+      "min_radius_6061_detected": true,
+      "min_flange_detected": true,
+      "iso2768_springback_warning": true,
+      "clean_part_errors": 0
+    },
+    {
+      "id": "sweep_1000_parts_zero_nan_under_100ms",
+      "status": "PASS",
+      "parts_count": 1000,
+      "non_finite_count": 0,
+      "deterministic": true,
+      "elapsed_ms": 8.159,
+      "budget_ms": 100,
+      "springback_range_deg": [
+        0.275,
+        12.875
+      ]
+    }
+  ]
+}

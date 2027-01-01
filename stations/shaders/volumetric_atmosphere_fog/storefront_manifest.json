@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "sku_id": "kova_sky_0kb_atmosphere_underwater",
+  "product_name": "Kova Sky — 0 KB Analytic Rayleigh/Mie Atmosphere & Underwater Optics",
+  "product_name_zh": "Kova Sky — 0 KB 解析大气散射与 Jerlov 水下光学着色器套件",
+  "category": "Analytic Atmosphere & Simulation / Real-Time Shaders",
+  "lut_footprint_bytes": 0,
+  "engines": [
+    "Unreal Engine 5 (HLSL)",
+    "Unity Skybox / URP (ShaderLab)",
+    "Blender Cycles World (OSL)",
+    "Vulkan 1.3 (GLSL 450 SPIR-V)",
+    "WebGL2 Interactive Workbench (Offline HTML)"
+  ],
+  "physics_guarantees": {
+    "optical_depth": "Closed-form overflow-free erfcx Chapman spherical-shell airmass (0..80km, 0..105 deg twilight)",
+    "phase_functions": "4*pi solid-angle conserved Rayleigh & Analytic Anisotropic Mie Mie (error < 1e-3)",
+    "ozone_layer": "Chappuis band spectral absorption at 25km altitude for accurate blue-hour twilight",
+    "underwater_optics": "Jerlov (1976) Type I / II / III / 1C / 3C spectral attenuation + 48.6 deg Snell window"
+  },
+  "deliverables": [
+    "ue5/Kova_Sky.hlsl",
+    "unity/Kova_Sky.shader",
+    "blender/Kova_Sky.osl",
+    "vulkan/Kova_Sky.frag",
+    "index.html",
+    "verify.mjs",
+    "storefront_manifest.json"
+  ],
+  "platforms": {
+    "fab": {
+      "listing_title": "Kova Sky — 0 KB LUT Analytic Chapman Atmosphere, Aerial Fog & Jerlov Underwater Optics",
+      "personal_price_usd": 49,
+      "professional_price_usd": 149,
+      "license": "Standard / Professional Fab License",
+      "revenue_share_pct": 88,
+      "tags": ["atmosphere", "sky", "rayleigh", "mie", "chapman", "underwater", "jerlov", "drone-sim", "zero-lut"]
+    },
+    "superhive": {
+      "listing_title": "Kova Sky: 0 KB Analytic Rayleigh/Mie World OSL & Underwater Optics Pack",
+      "indie_price_usd": 49,
+      "studio_price_usd": 149,
+      "license": "Commercial Royalty-Free (Blender World OSL + Cross-Engine Source)",
+      "tags": ["blender", "osl", "sky", "atmosphere", "underwater", "world-shader"]
+    },
+    "booth": {
+      "listing_title": "Kova Sky 0KB 解析大気散乱・海中光学シェーダー (UE5 / Unity / Blender / Vulkan)",
+      "personal_price_jpy": 7400,
+      "studio_price_jpy": 22000,
+      "tags": ["Shader", "Sky", "Atmosphere", "Underwater", "Unity", "UE5"]
+    },
+    "gumroad": {
+      "listing_title": "Kova Sky — 0 KB Analytic Rayleigh/Mie Atmosphere & Jerlov Underwater Optics",
+      "indie_price_usd": 49,
+      "studio_price_usd": 149,
+      "creem_direct_checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+    },
+    "afdian": {
+      "listing_title": "Kova Sky 0 KB 解析大气与水下光学 4 引擎源码包（开放世界 / 无人机仿真）",
+      "indie_price_cny": 299,
+      "studio_price_cny": 999,
+      "storefront_url": "https://ifdian.net/a/physmatlab"
+    }
+  }
+}

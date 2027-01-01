@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "sku_id": "kova_prism_0kb_dispersion_caustics",
+  "product_name": "Kova Prism — 0 KB Analytic Spectral Dispersion & Caustics",
+  "product_name_zh": "Kova Prism — 0 KB 解析光学玻璃色散与焦散着色器套件",
+  "category": "Analytic Optics / Real-Time Shaders",
+  "lut_footprint_bytes": 0,
+  "engines": [
+    "Unreal Engine 5 (HLSL)",
+    "Unity Built-in / URP (ShaderLab)",
+    "Blender Cycles (OSL)",
+    "Vulkan 1.3 (GLSL 450 SPIR-V)",
+    "WebGL2 Interactive Workbench (Offline HTML)"
+  ],
+  "physics_guarantees": {
+    "dispersion_model": "Exact 3-term Schott/NIST Sellmeier (N-BK7, Diamond, Fused Silica, SF11) + Cauchy fallback",
+    "energy_conservation": "Exact Dielectric Schlick-Fresnel & Exact Unpolarized Fresnel R + T == 1.0 with TIR",
+    "caustic_model": "Closed-form Wavefront-Jacobian Inverse Determinant Kernel (0 Texture Lookups)",
+    "birefringence": "Uniaxial extraordinary index n_e(theta_c) + optical path phase retardation"
+  },
+  "deliverables": [
+    "ue5/Kova_Prism.hlsl",
+    "unity/Kova_Prism.shader",
+    "blender/Kova_Prism.osl",
+    "vulkan/Kova_Prism.frag",
+    "index.html",
+    "verify.mjs",
+    "storefront_manifest.json"
+  ],
+  "platforms": {
+    "fab": {
+      "listing_title": "Kova Prism — 0 KB LUT Analytic Sellmeier Glass Dispersion & Caustics (UE5/Unity/Blender/Vulkan)",
+      "personal_price_usd": 39,
+      "professional_price_usd": 119,
+      "license": "Standard / Professional Fab License",
+      "revenue_share_pct": 88,
+      "tags": ["glass", "dispersion", "caustics", "sellmeier", "jewelry", "shader", "hlsl", "zero-lut"]
+    },
+    "superhive": {
+      "listing_title": "Kova Prism: 0 KB Analytic Sellmeier Dispersion & Caustics OSL + 4-Engine Pack",
+      "indie_price_usd": 39,
+      "studio_price_usd": 119,
+      "license": "Commercial Royalty-Free (Blender OSL + Cross-Engine Source)",
+      "tags": ["blender", "osl", "cycles", "glass", "diamond", "perfume", "caustics"]
+    },
+    "booth": {
+      "listing_title": "Kova Prism 0KB 解析分光・コースティクス シェーダー (Unity / Blender / UE5 / Vulkan)",
+      "personal_price_jpy": 5800,
+      "studio_price_jpy": 17800,
+      "tags": ["Shader", "Unity", "Blender", "Dispersion", "Glass", "Caustics"]
+    },
+    "gumroad": {
+      "listing_title": "Kova Prism — 0 KB Analytic Spectral Glass Dispersion & Caustics",
+      "indie_price_usd": 39,
+      "studio_price_usd": 119,
+      "creem_direct_checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+    },
+    "afdian": {
+      "listing_title": "Kova Prism 0 KB 解析色散玻璃与焦散 4 引擎源码包（UE5/Unity/Blender/Vulkan）",
+      "indie_price_cny": 249,
+      "studio_price_cny": 799,
+      "storefront_url": "https://ifdian.net/a/physmatlab"
+    }
+  }
+}

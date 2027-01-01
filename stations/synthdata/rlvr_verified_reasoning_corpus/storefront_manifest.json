@@ -1,0 +1,76 @@
+{
+  "schema_version": "physdata.storefront_manifest.v1",
+  "product_id": "physdata_rlvr_verified_reasoning_corpus",
+  "brand": "PhysMat Lab / PhysData",
+  "category": "LLM Post-Training RLVR Formal Reasoning & Verifiable Rewards Data",
+  "guarantees": {
+    "verified_pct": 100.0,
+    "hallucinations": 0,
+    "blind_verifier_independent": true,
+    "negative_control_tamper_catch_rate": 100.0,
+    "deterministic_scale_capacity": 50000
+  },
+  "title": {
+    "en": "PhysData RLVR Ground-Truth Verified Reasoning Corpus",
+    "zh": "PhysData RLVR 形式化零幻觉可验真推理语料库"
+  },
+  "tagline": {
+    "en": "100% machine-provable Boolean SAT/circuits, zero-duality-gap LP/IP KKT witnesses, integer-cents double-entry tax chains, and RK4-verified physics ODEs.",
+    "zh": "100% 机器可证的布尔电路/3-SAT、LP/IP 零对偶间隙 KKT、整数分复式记账税务守恒与 RK4 物理 ODE 推理链，支持一键扩至 50,000 题。"
+  },
+  "artifacts": {
+    "generator": "generator.mjs",
+    "verifier": "verifier.mjs",
+    "interactive_explorer": "index.html",
+    "dataset_ndjson": "dataset/rlvr_100_public.ndjson",
+    "verification_receipt": "verification_receipt.json",
+    "hf_dataset_card": "HF_DATASET_CARD.md"
+  },
+  "technical_specs": {
+    "public_sample_count": 100,
+    "scalable_sample_count": 50000,
+    "domains": [
+      "boolean_sat_equiv",
+      "lp_ip_kkt_duality",
+      "accounting_tax_conservation",
+      "physics_ode_conservation"
+    ],
+    "samples_per_domain_public": 25
+  },
+  "skus": [
+    {
+      "sku_id": "rlvr_public_100",
+      "tier": "public_benchmark",
+      "license": "Apache-2.0",
+      "price_usd": 0,
+      "price_cny": 0,
+      "billing": "free",
+      "deliverable_en": "100 public verified RLVR JSONL tasks (4x25) + standalone blind verifier + browser explorer",
+      "deliverable_zh": "100 题公开 RLVR 验真 JSONL（4×25）+ 独立盲校验器 + 浏览器交互检视台"
+    },
+    {
+      "sku_id": "rlvr_lab_pro_10k",
+      "tier": "lab_pro",
+      "license": "Commercial Post-Training License",
+      "price_usd": 5900,
+      "price_cny": 42800,
+      "billing": "one_time",
+      "deliverable_en": "10,000 private-seed uncontaminated RLVR tasks + curriculum L1-L5 + fast Reward Verifier CLI/HTTP sandbox",
+      "deliverable_zh": "10,000 题私有种子防污染 RLVR 语料 + L1–L5 难度课程表 + 高并发 Reward Verifier 沙箱"
+    },
+    {
+      "sku_id": "rlvr_enterprise_50k_exclusive",
+      "tier": "enterprise_exclusive",
+      "license": "Exclusive Non-Resale Foundation Model License",
+      "price_usd": 24000,
+      "price_cny": 168000,
+      "billing": "custom_milestone",
+      "deliverable_en": "50,000-500,000 exclusive zero-leakage RLVR tasks + custom formal domains + air-gapped verifier cluster",
+      "deliverable_zh": "50,000–500,000 题全量独占防污染语料 + 定制形式化域 + 断网高并发校验集群"
+    }
+  ],
+  "contact": {
+    "email": "hello@physmatlab.com",
+    "website": "https://physmatlab.com"
+  }
+}

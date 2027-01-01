@@ -1,0 +1,12 @@
+# Kova Risk (Kova Branded House)
+
+Archetype: industrial_darkroom
+Category: prop_firm_risk_guard
+Local Tools (4, 0 bytes uploaded):
+- Trailing Drawdown Sim (/trailing-drawdown/): Compare Apex intraday unrealized HWM vs Topstep/FTMO EOD trailing liquidation lines trade by trade.
+- Daily Loss Guard (/daily-loss-guard/): Audit daily loss hard locks, consecutive-loss tilt breakers, overtrading caps, and 30% consistency compliance.
+- Futures Position Sizer (/position-sizer/): Compute exact ES/MES/NQ/MNQ/GC/CL contract sizes including fees, slippage, firm caps, and loss-streak survival.
+- SC / NT8 Rule Compiler (/rule-config-export/): Compile deterministic Sierra Chart & NinjaTrader 8 hard-lock risk templates with auto-flatten and checksum.
+
+Engines: KovaRiskEngine (Apex/Topstep/FTMO Dual-Track Drawdown & CME Risk Compiler)
+Pricing: $0 Starter Local | $49 Kova Risk Pro | $119 Prop Desk Team & Kova Pass

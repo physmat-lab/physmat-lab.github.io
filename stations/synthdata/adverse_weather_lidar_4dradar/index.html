@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>PhysData · Adverse-Weather LiDAR + 4D mmWave Radar Inspector</title>
+  <meta name="theme-color" content="#08090A"/>
+  <style>
+    :root {
+      --bg-0: #08090A;
+      --bg-1: #0C0D10;
+      --bg-2: #111215;
+      --bg-3: #17181C;
+      --bg-4: #1D1F24;
+      --ink-1: #F7F8F8;
+      --ink-2: #B4B8C2;
+      --ink-3: #8A8F98;
+      --line: rgba(255, 255, 255, 0.07);
+      --line-strong: rgba(255, 255, 255, 0.14);
+      --gold: #D8BA84;
+      --cyan: #5EBCB6;
+      --ok: #4CC38A;
+      --warn: #E5A94C;
+      --danger: #E06C75;
+      --font-sans: "Inter", "SF Pro Display", "PingFang SC", "Noto Sans SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "PingFang SC", "Noto Sans SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-0);
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      background-image: radial-gradient(920px 380px at 50% -120px, rgba(216, 186, 132, 0.07), transparent 70%);
+      min-height: 100vh;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    [data-lang="zh"] .t-en { display: none; }
+    [data-lang="en"] .t-zh { display: none; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(8, 9, 10, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--bg-3); border: 1px solid var(--line-strong);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-title { font-weight: 650; font-size: 15px; letter-spacing: -0.01em; color: var(--ink-1); }
+    .brand-sub { font-size: 12px; color: var(--ink-3); }
+    .badge-pass {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(76, 195, 138, 0.12);
+      border: 1px solid rgba(76, 195, 138, 0.35);
+      color: var(--ok); font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .dot-ok { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      appearance: none; border: 1px solid var(--line-strong);
+      background: var(--bg-3); color: var(--ink-1);
+      padding: 7px 12px; border-radius: 8px; font-family: var(--font-sans);
+      font-size: 12.5px; font-weight: 500; cursor: pointer;
+      white-space: nowrap; transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--bg-4); border-color: rgba(255, 255, 255, 0.24); }
+    .btn-primary {
+      background: linear-gradient(180deg, #ECEEEF 0%, #D4D7DC 100%);
+      color: #08090A; border-color: rgba(255, 255, 255, 0.45); font-weight: 650;
+    }
+    .btn-primary:hover { background: linear-gradient(180deg, #F5F6F7 0%, #DFE2E6 100%); }
+    .btn-gold {
+      background: rgba(216, 186, 132, 0.14);
+      border-color: rgba(216, 186, 132, 0.42);
+      color: var(--gold);
+    }
+    .btn-gold:hover { background: rgba(216, 186, 132, 0.22); }
+    .btn.active {
+      background: rgba(94, 188, 182, 0.16);
+      border-color: rgba(94, 188, 182, 0.48);
+      color: var(--cyan);
+    }
+
+    /* Main Shell */
+    .shell { max-width: 1520px; margin: 0 auto; padding: 20px 24px 48px; }
+    .hero-strip {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+      align-items: end;
+    }
+    .hero-strip h1 {
+      margin: 0 0 6px; font-size: 24px; font-weight: 650; letter-spacing: -0.02em;
+    }
+    .hero-strip p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .kpi {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+      border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 10px 12px;
+    }
+    .kpi-label { font-size: 12px; color: var(--ink-3); margin-bottom: 3px; }
+    .kpi-val { font-size: 16px; font-weight: 650; color: var(--ink-1); }
+    .kpi-val.gold { color: var(--gold); }
+    .kpi-val.cyan { color: var(--cyan); }
+
+    /* Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
+      background-color: var(--bg-2);
+      border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .card-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-title { font-size: 13.5px; font-weight: 600; color: var(--ink-1); }
+
+    /* Left Scene List */
+    .filter-bar { padding: 10px 12px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+    .filter-tabs { display: flex; gap: 6px; }
+    .filter-tabs .btn { flex: 1; padding: 5px 8px; font-size: 12px; text-align: center; }
+    .search-input {
+      width: 100%; background: var(--bg-1); border: 1px solid var(--line-strong);
+      color: var(--ink-1); border-radius: 8px; padding: 7px 10px;
+      font-family: var(--font-sans); font-size: 12.5px; outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
+    .scene-list { max-height: 760px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .scene-item {
+      width: 100%; text-align: left; border: 1px solid transparent;
+      background: var(--bg-1); color: var(--ink-1);
+      border-radius: 10px; padding: 10px 11px; cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .scene-item:hover { background: var(--bg-3); border-color: var(--line-strong); }
+    .scene-item.selected {
+      background: var(--bg-4);
+      border-color: rgba(216, 186, 132, 0.55);
+      box-shadow: inset 0 1px 0 rgba(216, 186, 132, 0.18);
+    }
+    .scene-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+    .scene-id { font-size: 12px; font-weight: 650; color: var(--gold); }
+    .pill {
+      font-size: 12px; padding: 1px 7px; border-radius: 999px;
+      background: var(--bg-3); border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap;
+    }
+    .pill.uav { border-color: rgba(94, 188, 182, 0.35); color: var(--cyan); }
+    .scene-name { font-size: 12.5px; font-weight: 500; color: var(--ink-1); margin-bottom: 4px; }
+    .scene-meta { font-size: 12px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 6px; }
+
+    /* Right Main View */
+    .main-col { display: flex; flex-direction: column; gap: 16px; }
+    .controls-row {
+      padding: 10px 14px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--bg-1);
+    }
+    .control-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .toggle-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 8px; font-size: 12px;
+      background: var(--bg-3); border: 1px solid var(--line); color: var(--ink-2);
+      cursor: pointer; user-select: none; white-space: nowrap;
+    }
+    .toggle-chip input { accent-color: var(--cyan); margin: 0; }
+    .canvas-stage { position: relative; background: #07080A; }
+    #bevCanvas { display: block; width: 100%; height: 470px; cursor: grab; }
+    #bevCanvas:active { cursor: grabbing; }
+    .hud-overlay {
+      position: absolute; left: 14px; top: 12px; pointer-events: none;
+      background: rgba(12, 13, 16, 0.84); border: 1px solid var(--line-strong);
+      border-radius: 10px; padding: 8px 12px; backdrop-filter: blur(8px);
+      font-size: 12px; color: var(--ink-2); max-width: 380px;
+    }
+    .hud-hover {
+      position: absolute; right: 14px; bottom: 12px; pointer-events: none;
+      background: rgba(12, 13, 16, 0.90); border: 1px solid rgba(216, 186, 132, 0.4);
+      border-radius: 10px; padding: 8px 12px; font-size: 12px; color: var(--ink-1);
+      min-width: 240px;
+    }
+    .legend-bar {
+      padding: 10px 14px; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 12px; color: var(--ink-2);
+    }
+    .legend-items { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+    /* Lower Split Panels */
+    .split-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; }
+    #curveCanvas { display: block; width: 100%; height: 270px; background: #090A0D; }
+    .eq-box {
+      padding: 10px 14px; border-top: 1px solid var(--line);
+      background: var(--bg-1); font-size: 12px; color: var(--ink-2);
+      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .audit-grid {
+      padding: 12px 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    .audit-cell {
+      background: var(--bg-1); border: 1px solid var(--line);
+      border-radius: 9px; padding: 9px 10px;
+    }
+    .audit-k { font-size: 12px; color: var(--ink-3); }
+    .audit-v { font-size: 13px; font-weight: 650; color: var(--ok); margin-top: 2px; }
+    .table-wrap { padding: 0 14px 14px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 7px 8px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th { color: var(--ink-3); font-weight: 500; }
+    td { color: var(--ink-2); }
+
+    /* B2B Pricing Section */
+    .pricing-section { margin-top: 28px; }
+    .pricing-head { margin-bottom: 14px; display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; }
+    .pricing-head h2 { margin: 0 0 4px; font-size: 20px; font-weight: 650; }
+    .pricing-head p { margin: 0; font-size: 13px; color: var(--ink-2); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .price-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+      background-color: var(--bg-2);
+      border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .price-card.featured {
+      border-color: rgba(216, 186, 132, 0.52);
+      box-shadow: inset 0 1px 0 rgba(216, 186, 132, 0.25);
+    }
+    .tier-badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; white-space: nowrap;
+      background: var(--bg-3); border: 1px solid var(--line-strong); color: var(--ink-2);
+      margin-bottom: 8px;
+    }
+    .price-card.featured .tier-badge {
+      background: rgba(216, 186, 132, 0.14); border-color: rgba(216, 186, 132, 0.45); color: var(--gold);
+    }
+    .tier-name { font-size: 16px; font-weight: 650; margin: 0 0 8px; }
+    .price-figure { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink-1); }
+    .price-cycle { font-size: 12.5px; color: var(--ink-3); margin-top: 3px; }
+    .tier-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+    .tier-list li::before { content: "• "; color: var(--cyan); font-weight: 700; }
+    .rfq-status { font-size: 12px; color: var(--cyan); min-height: 18px; }
+
+    @media (max-width: 1120px) {
+      .hero-strip, .workspace, .split-2, .pricing-grid { grid-template-columns: 1fr; }
+      .scene-list { max-height: 300px; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <polygon points="12,3 21,19 3,19" stroke="#D8BA84" stroke-width="1.8" fill="rgba(216,186,132,0.12)"/>
+          <circle cx="12" cy="14" r="2.2" fill="#5EBCB6"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">
+          PhysData · <span class="t-zh">恶劣天气 LiDAR + 4D 毫米波雷达物理仿真检视台</span><span class="t-en">Adverse-Weather LiDAR + 4D mmWave Radar Studio</span>
+        </div>
+        <div class="brand-sub">
+          <span class="t-zh">自动驾驶与低空无人机物理守恒合成数据 · Beer-Lambert 衰减 × Mie 雨雾散射 × 4D 径向多普勒守恒</span>
+          <span class="t-en">Conservation-Verified Synthetic Sensor Data · Beer-Lambert Attenuation × Mie Clutter × 4D Radial Doppler</span>
+        </div>
+      </div>
+      <span class="badge-pass"><span class="dot-ok"></span><span class="mono">24/24 PASS · 0 Violations</span></span>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="btnLang" type="button">EN / 中文</button>
+      <button class="btn" id="btnExportScene" type="button">
+        <span class="t-zh">导出当前场景 JSON</span><span class="t-en">Export Scene JSON</span>
+      </button>
+      <button class="btn" id="btnExportCsv" type="button">
+        <span class="t-zh">导出点云 CSV</span><span class="t-en">Export Points CSV</span>
+      </button>
+      <button class="btn btn-primary" id="btnExportAll" type="button">
+        <span class="t-zh">下载 24 场景 NDJSON</span><span class="t-en">Download 24-Scene NDJSON</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-strip">
+      <div>
+        <h1>
+          <span class="t-zh">24 场景恶劣天气 LiDAR + 4D 雷达物理守恒数据集</span>
+          <span class="t-en">24-Scene Adverse-Weather LiDAR + 4D Radar Dataset</span>
+        </h1>
+        <p>
+          <span class="t-zh">覆盖暴雨、浓团雾、强眩光、暴雪、沙尘暴与低空 eVTOL/UAV 穿雾巡检。全部回波点由真实 Beer-Lambert 双程方程与 77 GHz 4D 多普勒投影解析生成，外参刚体一致性误差 &lt; 1e-6 m。</span>
+          <span class="t-en">Covers cloudbursts, dense fog, low-sun glare, blizzards, haboob sandstorms, and low-altitude UAV/eVTOL corridors. Every return obeys exact Beer-Lambert two-way physics and 77 GHz radial Doppler projection with &lt; 1e-6 m extrinsic consistency.</span>
+        </p>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label"><span class="t-zh">实测场景 / 3D 框</span><span class="t-en">Scenes / 3D Boxes</span></div>
+          <div class="kpi-val gold mono" id="kpiScenes">24 / 75</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label"><span class="t-zh">LiDAR / Mie 杂波</span><span class="t-en">LiDAR / Mie Clutter</span></div>
+          <div class="kpi-val mono" id="kpiLidar">5455 / 1441</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label"><span class="t-zh">4D 多普勒最大残差</span><span class="t-en">Max Doppler Residual</span></div>
+          <div class="kpi-val cyan mono" id="kpiDoppler">&lt; 1e-8 m/s</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label"><span class="t-zh">外参刚体误差</span><span class="t-en">Extrinsic SO(3) Error</span></div>
+          <div class="kpi-val cyan mono" id="kpiExtrinsic">&lt; 1e-8 m</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <!-- Left 24-Scene Selector -->
+      <aside class="card">
+        <div class="card-head">
+          <span class="card-title"><span class="t-zh">24 种极端天气场景矩阵</span><span class="t-en">24 Adverse-Weather Scenarios</span></span>
+          <span class="mono" style="font-size:12px;color:var(--ink-3)" id="sceneCountLabel">24 / 24</span>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-tabs">
+            <button class="btn active" data-domain="all" type="button"><span class="t-zh">全部 (24)</span><span class="t-en">All (24)</span></button>
+            <button class="btn" data-domain="autonomous_driving" type="button"><span class="t-zh">自动驾驶 (14)</span><span class="t-en">AD (14)</span></button>
+            <button class="btn" data-domain="low_altitude_uav" type="button"><span class="t-zh">低空 UAV (10)</span><span class="t-en">UAV (10)</span></button>
+          </div>
+          <input class="search-input" id="sceneSearch" type="text" placeholder="搜索暴雨 / 浓雾 / 眩光 / fog / glare..."/>
+        </div>
+        <div class="scene-list" id="sceneList"></div>
+      </aside>
+
+      <!-- Right Visual & Audit Stage -->
+      <div class="main-col">
+        <!-- BEV Point Cloud & 4D Radar Velocity Field -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <span class="card-title" id="activeSceneTitle">AW-01</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-3);margin-left:8px" id="activeWeatherSub"></span>
+            </div>
+            <div class="control-group">
+              <button class="btn active" id="modeAdverse" type="button"><span class="t-zh">恶劣天气实况</span><span class="t-en">Adverse Weather</span></button>
+              <button class="btn" id="modeClear" type="button"><span class="t-zh">晴天无衰减基准</span><span class="t-en">Clear-Sky Baseline</span></button>
+              <button class="btn" id="btnResetView" type="button"><span class="t-zh">重置视角</span><span class="t-en">Reset View</span></button>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="toggle-chip"><input type="checkbox" id="chkLidar" checked/> <span class="t-zh">LiDAR 目标点</span><span class="t-en">LiDAR Returns</span></label>
+              <label class="toggle-chip"><input type="checkbox" id="chkMie" checked/> <span class="t-zh">Mie 雨雾噪点</span><span class="t-en">Mie Clutter</span></label>
+              <label class="toggle-chip"><input type="checkbox" id="chkRadar" checked/> <span class="t-zh">4D 雷达速度矢量</span><span class="t-en">4D Radar Velocity</span></label>
+              <label class="toggle-chip"><input type="checkbox" id="chkBoxes" checked/> <span class="t-zh">同步 3D 标注框</span><span class="t-en">3D GT Boxes</span></label>
+            </div>
+            <div class="control-group">
+              <span style="font-size:12px;color:var(--ink-3)"><span class="t-zh">着色：</span><span class="t-en">Color:</span></span>
+              <button class="btn active" data-color="power" type="button"><span class="t-zh">回波功率</span><span class="t-en">Power</span></button>
+              <button class="btn" data-color="doppler" type="button"><span class="t-zh">径向多普勒</span><span class="t-en">Doppler</span></button>
+              <button class="btn" data-color="class" type="button"><span class="t-zh">目标语义</span><span class="t-en">Semantic</span></button>
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="bevCanvas" width="1100" height="470"></canvas>
+            <div class="hud-overlay" id="hudScene"></div>
+            <div class="hud-hover" id="hudHover">
+              <span class="t-zh">移动鼠标至点云查看实时物理回波与径向多普勒真值（滚轮缩放，拖拽平移）</span>
+              <span class="t-en">Hover any point to inspect Beer-Lambert P_rx &amp; 4D Doppler v_r (scroll zoom, drag pan)</span>
+            </div>
+          </div>
+
+          <div class="legend-bar">
+            <div class="legend-items">
+              <span><span class="sw" style="background:#D8BA84"></span><span class="t-zh">LiDAR 强回波 / 3D 框</span><span class="t-en">LiDAR Return / 3D Box</span></span>
+              <span><span class="sw" style="background:#6E7D94"></span><span class="t-zh">Mie 散射雨雾杂波</span><span class="t-en">Mie Volumetric Clutter</span></span>
+              <span><span class="sw" style="background:#5EBCB6"></span><span class="t-zh">4D 雷达点 (远离 v_r &gt; 0)</span><span class="t-en">4D Radar (Receding v_r &gt; 0)</span></span>
+              <span><span class="sw" style="background:#E06C75"></span><span class="t-zh">4D 雷达点 (迫近 v_r &lt; 0)</span><span class="t-en">4D Radar (Closing v_r &lt; 0)</span></span>
+            </div>
+            <span class="mono" style="color:var(--ink-3)">905 nm LiDAR · 77 GHz 4D mmWave Radar · Ego (0, 0)</span>
+          </div>
+        </div>
+
+        <!-- Lower Split: Beer-Lambert Attenuation Curve + Real-time Audit & 3D Boxes -->
+        <div class="split-2">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title"><span class="t-zh">Beer-Lambert 双程大气衰减曲线</span><span class="t-en">Beer-Lambert Two-Way Attenuation Curve</span></span>
+              <span class="mono" style="font-size:12px;color:var(--gold)" id="curveBadge">α = 0.0245 m⁻¹</span>
+            </div>
+            <canvas id="curveCanvas" width="560" height="270"></canvas>
+            <div class="eq-box">
+              <span class="mono">P_rx(R) = P_tx · ρ · exp(-2αR) / R²</span>
+              <span class="mono" id="curveStats">50m Loss: -10.5 dB</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title"><span class="t-zh">当前帧浏览器实时物理审计</span><span class="t-en">Live In-Browser Physics Conservation Audit</span></span>
+              <span class="badge-pass" style="padding:2px 8px"><span class="dot-ok"></span><span class="mono" id="frameAuditBadge">PASS</span></span>
+            </div>
+            <div class="audit-grid" id="frameAuditGrid"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th><span class="t-zh">目标类别</span><span class="t-en">Class</span></th>
+                    <th><span class="t-zh">位置 (x,y,z m)</span><span class="t-en">Pos (m)</span></th>
+                    <th><span class="t-zh">径向多普勒 v_r</span><span class="t-en">Radial v_r</span></th>
+                    <th>RCS (dBsm)</th>
+                  </tr>
+                </thead>
+                <tbody id="boxesTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B2B Commercial Pricing & Custom Order -->
+    <section class="pricing-section" id="b2b-pricing">
+      <div class="pricing-head">
+        <div>
+          <h2>
+            <span class="t-zh">B2B 物理合成数据商用授权与 48 小时定向定制</span>
+            <span class="t-en">B2B Commercial Licensing &amp; 48h Custom Weather Generation</span>
+          </h2>
+          <p>
+            <span class="t-zh">针对智驾车企、L4 无人矿卡/港机及低空 eVTOL 感知团队，支持按实车传感器外参（激光线束、77GHz 雷达 MIMO 阵列）精准定制交付。</span>
+            <span class="t-en">Tailored to autonomous driving OEMs, port/mine robotics, and eVTOL perception teams with your exact LiDAR scan pattern and 77 GHz radar extrinsics.</span>
+          </p>
+        </div>
+        <div class="rfq-status" id="rfqStatus"></div>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <span class="tier-badge"><span class="t-zh">开源评估</span><span class="t-en">Open Evaluation</span></span>
+            <h3 class="tier-name"><span class="t-zh">24 场景标准验证包</span><span class="t-en">24-Scene Open Eval Pack</span></h3>
+            <div class="price-figure mono">$0</div>
+            <div class="price-cycle"><span class="t-zh">CC-BY-NC-4.0 · 立即本地下载</span><span class="t-en">CC-BY-NC-4.0 · Instant local download</span></div>
+            <ul class="tier-list">
+              <li><span class="t-zh">24 种极端天气同步帧（NDJSON + 独立验真脚本）</span><span class="t-en">24 synchronized adverse-weather scenes (NDJSON + verifier)</span></li>
+              <li><span class="t-zh">5,455 LiDAR 点（含 1,441 Mie 杂波）+ 1,194 4D 雷达点</span><span class="t-en">5,455 LiDAR pts (1,441 Mie clutter) + 1,194 4D radar pts</span></li>
+              <li><span class="t-zh">100% 物理守恒可本地复现审计（0 违约回执）</span><span class="t-en">100% locally reproducible conservation audit receipt</span></li>
+            </ul>
+          </div>
+          <button class="btn" type="button" onclick="downloadAllNdjson()">
+            <span class="t-zh">立即下载 24 场景样本</span><span class="t-en">Download 24-Scene Pack</span>
+          </button>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <span class="tier-badge"><span class="t-zh">团队首选 · 48h 交付</span><span class="t-en">Most Popular · 48h Delivery</span></span>
+            <h3 class="tier-name"><span class="t-zh">定制传感器外参 PoC 数据包</span><span class="t-en">Custom Extrinsics 48h PoC Pack</span></h3>
+            <div class="price-figure mono">$2,500</div>
+            <div class="price-cycle"><span class="t-zh">一次性交付 · 1,000 同步高密帧 · 含商用许可</span><span class="t-en">One-time · 1,000 dense synced frames · Commercial use</span></div>
+            <ul class="tier-list">
+              <li><span class="t-zh">按贵司实车 128 线 LiDAR + 4D 雷达外参矩阵精确标定</span><span class="t-en">Calibrated to your 128-beam LiDAR + 4D radar extrinsics</span></li>
+              <li><span class="t-zh">定向生成极端 Corner-Case（暴雨跟车/低空穿雾避线）</span><span class="t-en">Targeted corner-cases (monsoon cut-in / UAV powerline fog)</span></li>
+              <li><span class="t-zh">附带每帧 SHA-256 物理守恒验真证书与 KITTI/nuScenes 导出</span><span class="t-en">Per-frame SHA-256 physics receipt + KITTI/nuScenes format</span></li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" type="button" onclick="exportRfq('poc_2500', 2500)">
+            <span class="t-zh">生成 $2,500 定制需求单 (JSON)</span><span class="t-en">Generate $2,500 Custom RFQ</span>
+          </button>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <span class="tier-badge"><span class="t-zh">企业离线买断</span><span class="t-en">Enterprise Air-Gapped</span></span>
+            <h3 class="tier-name"><span class="t-zh">50,000+ 帧量产级物理数据工场</span><span class="t-en">50,000+ Frame Production Factory</span></h3>
+            <div class="price-figure mono">$12,000</div>
+            <div class="price-cycle"><span class="t-zh">企业永久商用授权 · 支持 NDA / 离线私有化部署</span><span class="t-en">Perpetual commercial license · NDA / Air-gapped on-prem</span></div>
+            <ul class="tier-list">
+              <li><span class="t-zh">50,000+ 同步帧全天气域覆盖（含时序连续轨迹）</span><span class="t-en">50,000+ multi-weather frames with temporal trajectories</span></li>
+              <li><span class="t-zh">全自动 CI 物理门禁验真工具链与私有化离线生成器</span><span class="t-en">Automated CI conservation verifier &amp; air-gapped generator</span></li>
+              <li><span class="t-zh">专属架构师对接，支持 ISO 26262 / SOTIF 审计文档包</span><span class="t-en">Dedicated simulation architect + SOTIF audit package</span></li>
+            </ul>
+          </div>
+          <button class="btn btn-gold" type="button" onclick="exportRfq('enterprise_12000', 12000)">
+            <span class="t-zh">生成 $12,000 企业采购单 (JSON)</span><span class="t-en">Generate $12,000 Enterprise RFQ</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./dataset/preview_bundle.js"></script>
+  <script>
+    (function () {
+      const bundle = window.PHYSDATA_AW_BUNDLE;
+      if (!bundle || !Array.isArray(bundle.scenes) || bundle.scenes.length === 0) {
+        document.body.innerHTML = '<div style="padding:40px;color:#F7F8F8;font-family:sans-serif">Missing dataset/preview_bundle.js. Run <code>node generator.mjs</code> first.</div>';
+        return;
+      }
+
+      const state = {
+        lang: 'zh',
+        domainFilter: 'all',
+        search: '',
+        selectedIdx: 0,
+        weatherMode: 'adverse', // 'adverse' | 'clear'
+        colorMode: 'power',     // 'power' | 'doppler' | 'class'
+        showLidar: true,
+        showMie: true,
+        showRadar: true,
+        showBoxes: true,
+        zoom: 1.0,
+        panX: 0,
+        panY: 0,
+        dragging: false,
+        lastMouse: null,
+        hoveredPoint: null
+      };
+
+      const scenes = bundle.scenes;
+      const summary = bundle.summary;
+      const bevCanvas = document.getElementById('bevCanvas');
+      const bevCtx = bevCanvas.getContext('2d');
+      const curveCanvas = document.getElementById('curveCanvas');
+      const curveCtx = curveCanvas.getContext('2d');
+
+      // Populate top KPIs from real bundle
+      document.getElementById('kpiScenes').textContent = `${summary.scene_count} / ${summary.totals.boxes_3d}`;
+      document.getElementById('kpiLidar').textContent = `${summary.totals.lidar_points} / ${summary.totals.lidar_mie_clutter_points}`;
+
+      function getActiveScene() {
+        return scenes[state.selectedIdx];
+      }
+
+      function computeSceneAudit(scene) {
+        const R = scene.calibration.R_radar_from_lidar;
+        const t = scene.calibration.t_radar_from_lidar_m;
+        const pTx = scene.physics_params.lidar_p_tx_w;
+        const alphaW = scene.physics_params.alpha_weather_m_inv;
+        let maxBeer = 0, maxDop = 0, maxExt = 0;
+        let monotonic = true;
+        const curve = scene.attenuation_curve;
+        for (let i = 1; i < curve.length; i++) {
+          if (!(curve[i].p_rx_weather_w < curve[i - 1].p_rx_weather_w)) monotonic = false;
+        }
+        for (const pt of scene.lidar_points) {
+          const pCalc = (pTx * pt.rho_eff * Math.exp(-2 * alphaW * pt.range_m)) / (pt.range_m * pt.range_m);
+          const rel = Math.abs(pt.p_rx_w - pCalc) / Math.max(pCalc, 1e-30);
+          if (rel > maxBeer) maxBeer = rel;
+        }
+        for (const rp of scene.radar_4d_points) {
+          const pL = [rp.x_lidar_ref_m, rp.y_lidar_ref_m, rp.z_lidar_ref_m];
+          const px = R[0][0] * pL[0] + R[0][1] * pL[1] + R[0][2] * pL[2] + t[0];
+          const py = R[1][0] * pL[0] + R[1][1] * pL[1] + R[1][2] * pL[2] + t[1];
+          const pz = R[2][0] * pL[0] + R[2][1] * pL[1] + R[2][2] * pL[2] + t[2];
+          const ext = Math.hypot(px - rp.x_radar_m, py - rp.y_radar_m, pz - rp.z_radar_m);
+          if (ext > maxExt) maxExt = ext;
+          const rMag = Math.hypot(rp.x_radar_m, rp.y_radar_m, rp.z_radar_m);
+          const vr = rp.v_rel_radar_mps;
+          const vCalc = (vr[0] * rp.x_radar_m + vr[1] * rp.y_radar_m + vr[2] * rp.z_radar_m) / rMag;
+          const dop = Math.abs(rp.v_radial_doppler_mps - vCalc);
+          if (dop > maxDop) maxDop = dop;
+        }
+        const ok = monotonic && maxBeer < 1e-6 && maxDop < 1e-5 && maxExt < 1e-6;
+        return { ok, monotonic, maxBeer, maxDop, maxExt };
+      }
+
+      // Compute global max audit stats once
+      let gDop = 0, gExt = 0;
+      for (const s of scenes) {
+        const a = computeSceneAudit(s);
+        if (a.maxDop > gDop) gDop = a.maxDop;
+        if (a.maxExt > gExt) gExt = a.maxExt;
+      }
+      document.getElementById('kpiDoppler').textContent = `${gDop.toExponential(1)} m/s`;
+      document.getElementById('kpiExtrinsic').textContent = `${gExt.toExponential(1)} m`;
+
+      function renderSceneList() {
+        const listEl = document.getElementById('sceneList');
+        const q = state.search.trim().toLowerCase();
+        const filtered = scenes.map((s, idx) => ({ s, idx })).filter(({ s }) => {
+          if (state.domainFilter !== 'all' && s.domain !== state.domainFilter) return false;
+          if (!q) return true;
+          return (
+            s.scene_id.toLowerCase().includes(q) ||
+            s.title_en.toLowerCase().includes(q) ||
+            s.title_zh.toLowerCase().includes(q) ||
+            s.weather_type.toLowerCase().includes(q)
+          );
+        });
+        document.getElementById('sceneCountLabel').textContent = `${filtered.length} / ${scenes.length}`;
+        listEl.innerHTML = '';
+        for (const { s, idx } of filtered) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scene-item' + (idx === state.selectedIdx ? ' selected' : '');
+          const isUav = s.domain === 'low_altitude_uav';
+          const title = state.lang === 'zh' ? s.title_zh : s.title_en;
+          const domainLabel = isUav ? 'UAV' : 'AD';
+          btn.innerHTML = `
+            <div class="scene-top">
+              <span class="scene-id mono">${s.scene_id}</span>
+              <span class="pill ${isUav ? 'uav' : ''}">${domainLabel} · ${s.weather_type}</span>
+            </div>
+            <div class="scene-name">${title}</div>
+            <div class="scene-meta mono">
+              <span>Vis ${s.physics_params.visibility_m}m · α=${s.physics_params.alpha_weather_m_inv}</span>
+              <span>${s.stats.attenuation_at_50m_db.toFixed(1)} dB@50m</span>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            state.selectedIdx = idx;
+            state.hoveredPoint = null;
+            renderAll();
+          });
+          listEl.appendChild(btn);
+        }
+      }
+
+      // World (x forward 0..75m, y left -28..+28m) to BEV canvas coordinates
+      function worldToCanvas(x, y, w, h) {
+        const scale = (w / 82) * state.zoom;
+        const cx = 74 + state.panX + x * scale;
+        const cy = h * 0.5 + state.panY - y * scale;
+        return [cx, cy, scale];
+      }
+
+      function powerToColor(pRx, isClear) {
+        const logP = Math.log10(Math.max(pRx, 1e-10)); // typical range -7 .. -1
+        const t = Math.max(0, Math.min(1, (logP + 6.5) / 5.5));
+        if (isClear) {
+          const r = Math.round(90 + t * 155);
+          const g = Math.round(165 + t * 75);
+          const b = Math.round(170 + t * 55);
+          return `rgb(${r},${g},${b})`;
+        }
+        const r = Math.round(70 + t * 170);
+        const g = Math.round(92 + t * 116);
+        const b = Math.round(108 + t * 44);
+        return `rgb(${r},${g},${b})`;
+      }
+
+      function dopplerToColor(vr) {
+        // Closing (<0) warm crimson-amber, receding (>0) precision cyan
+        if (vr < -0.5) return '#E06C75';
+        if (vr > 0.5) return '#5EBCB6';
+        return '#D8BA84';
+      }
+
+      let renderedPickPoints = [];
+
+      function drawBEV() {
+        const scene = getActiveScene();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = bevCanvas.getBoundingClientRect();
+        const w = Math.max(600, Math.round(rect.width));
+        const h = 470;
+        if (bevCanvas.width !== w * dpr || bevCanvas.height !== h * dpr) {
+          bevCanvas.width = w * dpr;
+          bevCanvas.height = h * dpr;
+        }
+        bevCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        bevCtx.fillStyle = '#07080A';
+        bevCtx.fillRect(0, 0, w, h);
+
+        const [ox, oy, scale] = worldToCanvas(0, 0, w, h);
+
+        // Polar range rings & subtle grid
+        bevCtx.strokeStyle = 'rgba(255,255,255,0.06)';
+        bevCtx.lineWidth = 1;
+        for (const r of [15, 30, 45, 60, 75]) {
+          bevCtx.beginPath();
+          bevCtx.arc(ox, oy, r * scale, -Math.PI * 0.48, Math.PI * 0.48);
+          bevCtx.stroke();
+          bevCtx.fillStyle = 'rgba(138,143,152,0.72)';
+          bevCtx.font = '11px "JetBrains Mono", monospace';
+          bevCtx.fillText(`${r}m`, ox + r * scale + 4, oy - 4);
+        }
+        // Centerline X axis
+        bevCtx.beginPath();
+        bevCtx.moveTo(ox, oy);
+        bevCtx.lineTo(w, oy);
+        bevCtx.strokeStyle = 'rgba(255,255,255,0.08)';
+        bevCtx.stroke();
+
+        // Ego sensor rig glyph
+        bevCtx.fillStyle = '#E6E7E9';
+        bevCtx.beginPath();
+        bevCtx.moveTo(ox + 10, oy);
+        bevCtx.lineTo(ox - 7, oy - 6);
+        bevCtx.lineTo(ox - 4, oy);
+        bevCtx.lineTo(ox - 7, oy + 6);
+        bevCtx.closePath();
+        bevCtx.fill();
+
+        renderedPickPoints = [];
+        const isClear = state.weatherMode === 'clear';
+
+        // 1. Draw Mie scattering volumetric clutter (only in adverse mode)
+        if (state.showMie && !isClear) {
+          for (const pt of scene.lidar_points) {
+            if (!pt.is_mie_clutter) continue;
+            const [cx, cy] = worldToCanvas(pt.x_m, pt.y_m, w, h);
+            bevCtx.fillStyle = 'rgba(134, 154, 184, 0.58)';
+            bevCtx.beginPath();
+            bevCtx.arc(cx, cy, 2.2, 0, Math.PI * 2);
+            bevCtx.fill();
+            renderedPickPoints.push({ cx, cy, kind: 'mie', pt });
+          }
+        }
+
+        // 2. Draw LiDAR surface & target points
+        if (state.showLidar) {
+          for (const pt of scene.lidar_points) {
+            if (pt.is_mie_clutter) continue;
+            const [cx, cy] = worldToCanvas(pt.x_m, pt.y_m, w, h);
+            const pVal = isClear ? pt.p_rx_clear_w : pt.p_rx_w;
+            if (state.colorMode === 'class') {
+              bevCtx.fillStyle = pt.object_id ? '#D8BA84' : 'rgba(140,148,162,0.45)';
+            } else {
+              bevCtx.fillStyle = powerToColor(pVal, isClear);
+            }
+            const rad = pt.object_id ? 2.6 : 1.9;
+            bevCtx.beginPath();
+            bevCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+            bevCtx.fill();
+            renderedPickPoints.push({ cx, cy, kind: 'lidar', pt });
+          }
+        }
+
+        // 3. Draw 3D Ground-Truth Bounding Boxes (oriented BEV rectangles)
+        if (state.showBoxes) {
+          for (const box of scene.boxes_3d) {
+            const [bx, by] = box.center_lidar_m;
+            const [lx, ly] = box.dimensions_lwh_m;
+            const yaw = box.yaw_lidar_rad;
+            const c = Math.cos(yaw), s = Math.sin(yaw);
+            const corners = [
+              [lx / 2, ly / 2],
+              [lx / 2, -ly / 2],
+              [-lx / 2, -ly / 2],
+              [-lx / 2, ly / 2]
+            ].map(([ux, uy]) => worldToCanvas(bx + ux * c - uy * s, by + ux * s + uy * c, w, h));
+
+            bevCtx.strokeStyle = 'rgba(216, 186, 132, 0.88)';
+            bevCtx.lineWidth = 1.5;
+            bevCtx.beginPath();
+            bevCtx.moveTo(corners[0][0], corners[0][1]);
+            for (let k = 1; k < 4; k++) bevCtx.lineTo(corners[k][0], corners[k][1]);
+            bevCtx.closePath();
+            bevCtx.stroke();
+
+            const [cx, cy] = worldToCanvas(bx, by, w, h);
+            bevCtx.fillStyle = '#F7F8F8';
+            bevCtx.font = '11px "JetBrains Mono", monospace';
+            bevCtx.fillText(`${box.class_name} (${box.center_radial_doppler_mps >= 0 ? '+' : ''}${box.center_radial_doppler_mps.toFixed(1)}m/s)`, cx + 6, cy - 8);
+          }
+        }
+
+        // 4. Draw 4D mmWave Radar points + Radial Doppler Velocity Vectors
+        if (state.showRadar) {
+          for (const rp of scene.radar_4d_points) {
+            const [cx, cy] = worldToCanvas(rp.x_lidar_ref_m, rp.y_lidar_ref_m, w, h);
+            const col = state.colorMode === 'class' ? '#5EBCB6' : dopplerToColor(rp.v_radial_doppler_mps);
+            // Draw radial Doppler arrow along line-of-sight
+            const rNorm = Math.hypot(rp.x_lidar_ref_m, rp.y_lidar_ref_m) || 1;
+            const dirX = rp.x_lidar_ref_m / rNorm;
+            const dirY = rp.y_lidar_ref_m / rNorm;
+            const arrowLen = Math.max(-34, Math.min(34, rp.v_radial_doppler_mps * 1.4));
+            const ex = cx + dirX * arrowLen;
+            const ey = cy - dirY * arrowLen;
+
+            bevCtx.strokeStyle = col;
+            bevCtx.lineWidth = 1.6;
+            bevCtx.beginPath();
+            bevCtx.moveTo(cx, cy);
+            bevCtx.lineTo(ex, ey);
+            bevCtx.stroke();
+
+            bevCtx.fillStyle = col;
+            bevCtx.beginPath();
+            bevCtx.arc(cx, cy, 3.2, 0, Math.PI * 2);
+            bevCtx.fill();
+            renderedPickPoints.push({ cx, cy, kind: 'radar', pt: rp });
+          }
+        }
+
+        // Highlight hovered point
+        if (state.hoveredPoint) {
+          bevCtx.strokeStyle = '#FFFFFF';
+          bevCtx.lineWidth = 2;
+          bevCtx.beginPath();
+          bevCtx.arc(state.hoveredPoint.cx, state.hoveredPoint.cy, 7, 0, Math.PI * 2);
+          bevCtx.stroke();
+        }
+      }
+
+      function drawAttenuationCurve() {
+        const scene = getActiveScene();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = curveCanvas.getBoundingClientRect();
+        const w = Math.max(360, Math.round(rect.width));
+        const h = 270;
+        if (curveCanvas.width !== w * dpr || curveCanvas.height !== h * dpr) {
+          curveCanvas.width = w * dpr;
+          curveCanvas.height = h * dpr;
+        }
+        curveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        curveCtx.fillStyle = '#090A0D';
+        curveCtx.fillRect(0, 0, w, h);
+
+        const padL = 56, padR = 18, padT = 18, padB = 34;
+        const pw = w - padL - padR;
+        const ph = h - padT - padB;
+        const minR = 0, maxR = 125;
+        const minDb = -110, maxDb = 10;
+
+        const mapX = (r) => padL + ((r - minR) / (maxR - minR)) * pw;
+        const mapY = (db) => padT + ((maxDb - Math.max(minDb, Math.min(maxDb, db))) / (maxDb - minDb)) * ph;
+
+        // Gridlines
+        curveCtx.strokeStyle = 'rgba(255,255,255,0.06)';
+        curveCtx.lineWidth = 1;
+        curveCtx.font = '11px "JetBrains Mono", monospace';
+        curveCtx.fillStyle = '#8A8F98';
+        for (const db of [0, -25, -50, -75, -100]) {
+          const y = mapY(db);
+          curveCtx.beginPath();
+          curveCtx.moveTo(padL, y);
+          curveCtx.lineTo(w - padR, y);
+          curveCtx.stroke();
+          curveCtx.fillText(`${db} dB`, 8, y + 4);
+        }
+        for (const r of [0, 30, 60, 90, 120]) {
+          const x = mapX(r);
+          curveCtx.beginPath();
+          curveCtx.moveTo(x, padT);
+          curveCtx.lineTo(x, h - padB);
+          curveCtx.stroke();
+          curveCtx.fillText(`${r}m`, x - 10, h - 12);
+        }
+
+        const curve = scene.attenuation_curve;
+        // Clear-sky baseline curve (dashed cyan)
+        curveCtx.strokeStyle = '#5EBCB6';
+        curveCtx.lineWidth = 1.6;
+        curveCtx.setLineDash([5, 4]);
+        curveCtx.beginPath();
+        curve.forEach((c, i) => {
+          const db = 10 * Math.log10(Math.max(c.p_rx_clear_w, 1e-12));
+          const x = mapX(c.range_m), y = mapY(db);
+          if (i === 0) curveCtx.moveTo(x, y); else curveCtx.lineTo(x, y);
+        });
+        curveCtx.stroke();
+        curveCtx.setLineDash([]);
+
+        // Adverse-weather curve (solid gold)
+        curveCtx.strokeStyle = '#D8BA84';
+        curveCtx.lineWidth = 2.4;
+        curveCtx.beginPath();
+        curve.forEach((c, i) => {
+          const db = 10 * Math.log10(Math.max(c.p_rx_weather_w, 1e-12));
+          const x = mapX(c.range_m), y = mapY(db);
+          if (i === 0) curveCtx.moveTo(x, y); else curveCtx.lineTo(x, y);
+        });
+        curveCtx.stroke();
+
+        // Scatter actual LiDAR points
+        for (const pt of scene.lidar_points) {
+          if (pt.is_mie_clutter) continue;
+          const db = 10 * Math.log10(Math.max(pt.p_rx_w, 1e-12));
+          curveCtx.fillStyle = 'rgba(216, 186, 132, 0.55)';
+          curveCtx.beginPath();
+          curveCtx.arc(mapX(pt.range_m), mapY(db), 2.1, 0, Math.PI * 2);
+          curveCtx.fill();
+        }
+
+        // Inline legend
+        curveCtx.fillStyle = '#5EBCB6';
+        curveCtx.fillText('--- Clear-Sky P_rx (dBW)', padL + 10, padT + 14);
+        curveCtx.fillStyle = '#D8BA84';
+        curveCtx.fillText('─── Adverse Weather P_rx (dBW)', padL + 185, padT + 14);
+      }
+
+      function renderDetails() {
+        const scene = getActiveScene();
+        const p = scene.physics_params;
+        const title = state.lang === 'zh' ? scene.title_zh : scene.title_en;
+        document.getElementById('activeSceneTitle').textContent = `${scene.scene_id} · ${title}`;
+        document.getElementById('activeWeatherSub').textContent =
+          `Rain ${p.rain_rate_mmh} mm/h · Vis ${p.visibility_m} m · Glare ${p.solar_glare_flux_wm2} W/m²`;
+
+        document.getElementById('hudScene').innerHTML = `
+          <div class="mono" style="color:var(--gold);font-weight:600">${scene.scene_id} · ${scene.weather_type}</div>
+          <div class="mono" style="margin-top:3px">Ego v = [${p.ego_velocity_lidar_frame_mps.join(', ')}] m/s</div>
+          <div class="mono">LiDAR: ${scene.stats.lidar_target_points} obj + ${scene.stats.lidar_mie_clutter_points} Mie | 4D Radar: ${scene.stats.radar_4d_points} pts</div>
+        `;
+
+        document.getElementById('curveBadge').textContent = `α = ${p.alpha_weather_m_inv} m⁻¹ (clear ${p.alpha_clear_m_inv})`;
+        document.getElementById('curveStats').textContent = `50m Loss: ${scene.stats.attenuation_at_50m_db.toFixed(2)} dB · Radar Rain: ${p.radar_rain_atten_db_per_km} dB/km`;
+
+        const audit = computeSceneAudit(scene);
+        document.getElementById('frameAuditBadge').textContent = audit.ok ? 'PASS · 0 Violations' : 'FAIL';
+        document.getElementById('frameAuditGrid').innerHTML = `
+          <div class="audit-cell">
+            <div class="audit-k">${state.lang === 'zh' ? 'Beer-Lambert 单调性 & 残差' : 'Beer-Lambert Monotonic & Err'}</div>
+            <div class="audit-v mono">${audit.monotonic ? '100% Monotonic' : 'FAIL'} · ${audit.maxBeer.toExponential(2)}</div>
+          </div>
+          <div class="audit-cell">
+            <div class="audit-k">${state.lang === 'zh' ? '4D 径向多普勒最大残差' : 'Max 4D Doppler Residual'}</div>
+            <div class="audit-v mono">${audit.maxDop.toExponential(2)} m/s (&lt; 1e-5)</div>
+          </div>
+          <div class="audit-cell">
+            <div class="audit-k">${state.lang === 'zh' ? 'LiDAR↔Radar 外参误差' : 'LiDAR↔Radar Extrinsic Err'}</div>
+            <div class="audit-v mono">${audit.maxExt.toExponential(2)} m (&lt; 1e-6)</div>
+          </div>
+          <div class="audit-cell">
+            <div class="audit-k">${state.lang === 'zh' ? '安装欧拉角 (Yaw/Pitch/Roll)' : 'Rig Mount Euler (deg)'}</div>
+            <div class="audit-v mono" style="color:var(--ink-1)">${scene.calibration.mount_euler_zyx_deg.yaw}° / ${scene.calibration.mount_euler_zyx_deg.pitch}° / ${scene.calibration.mount_euler_zyx_deg.roll}°</div>
+          </div>
+        `;
+
+        const tbody = document.getElementById('boxesTbody');
+        tbody.innerHTML = scene.boxes_3d.map((b) => `
+          <tr>
+            <td class="mono" style="color:var(--gold)">${b.object_id}</td>
+            <td>${b.class_name}</td>
+            <td class="mono">${b.center_lidar_m.map((v) => v.toFixed(1)).join(', ')}</td>
+            <td class="mono" style="color:${b.center_radial_doppler_mps < 0 ? '#E06C75' : '#5EBCB6'}">${b.center_radial_doppler_mps >= 0 ? '+' : ''}${b.center_radial_doppler_mps.toFixed(2)} m/s</td>
+            <td class="mono">${b.rcs_dbsm.toFixed(1)}</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderAll() {
+        renderSceneList();
+        renderDetails();
+        drawBEV();
+        drawAttenuationCurve();
+      }
+
+      // Interactive Pan / Zoom / Hover
+      bevCanvas.addEventListener('wheel', (ev) => {
+        ev.preventDefault();
+        const factor = ev.deltaY < 0 ? 1.14 : 0.88;
+        state.zoom = Math.max(0.55, Math.min(4.2, state.zoom * factor));
+        drawBEV();
+      }, { passive: false });
+
+      bevCanvas.addEventListener('mousedown', (ev) => {
+        state.dragging = true;
+        state.lastMouse = { x: ev.clientX, y: ev.clientY };
+      });
+      window.addEventListener('mouseup', () => { state.dragging = false; });
+      window.addEventListener('mousemove', (ev) => {
+        if (state.dragging && state.lastMouse) {
+          state.panX += ev.clientX - state.lastMouse.x;
+          state.panY += ev.clientY - state.lastMouse.y;
+          state.lastMouse = { x: ev.clientX, y: ev.clientY };
+          drawBEV();
+        }
+      });
+
+      bevCanvas.addEventListener('mousemove', (ev) => {
+        if (state.dragging) return;
+        const rect = bevCanvas.getBoundingClientRect();
+        const mx = ev.clientX - rect.left;
+        const my = ev.clientY - rect.top;
+        let best = null, bestD = 14;
+        for (const item of renderedPickPoints) {
+          const d = Math.hypot(item.cx - mx, item.cy - my);
+          if (d < bestD) { bestD = d; best = item; }
+        }
+        state.hoveredPoint = best;
+        const hoverEl = document.getElementById('hudHover');
+        if (best) {
+          if (best.kind === 'radar') {
+            const p = best.pt;
+            hoverEl.innerHTML = `<div class="mono" style="color:var(--cyan)">4D RADAR · ${p.class_name}</div>
+              <div class="mono">R=${p.range_radar_m.toFixed(2)}m | v_r=${p.v_radial_doppler_mps.toFixed(3)} m/s</div>
+              <div class="mono">RCS=${p.rcs_dbsm.toFixed(1)} dBsm | SNR=${p.snr_db.toFixed(1)} dB</div>`;
+          } else {
+            const p = best.pt;
+            hoverEl.innerHTML = `<div class="mono" style="color:var(--gold)">${best.kind === 'mie' ? 'MIE CLUTTER' : 'LIDAR'} · ${p.class_name}</div>
+              <div class="mono">R=${p.range_m.toFixed(2)}m | τ=${p.tau_two_way.toExponential(2)}</div>
+              <div class="mono">P_rx=${p.p_rx_w.toExponential(2)} W | SNR=${p.snr_db.toFixed(1)} dB</div>`;
+          }
+          drawBEV();
+        }
+      });
+
+      // Controls Wiring
+      document.getElementById('btnLang').addEventListener('click', () => {
+        state.lang = state.lang === 'zh' ? 'en' : 'zh';
+        document.documentElement.setAttribute('data-lang', state.lang);
+        document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+        renderAll();
+      });
+
+      document.querySelectorAll('[data-domain]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-domain]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.domainFilter = btn.getAttribute('data-domain');
+          renderSceneList();
+        });
+      });
+
+      document.getElementById('sceneSearch').addEventListener('input', (ev) => {
+        state.search = ev.target.value;
+        renderSceneList();
+      });
+
+      document.getElementById('modeAdverse').addEventListener('click', () => {
+        state.weatherMode = 'adverse';
+        document.getElementById('modeAdverse').classList.add('active');
+        document.getElementById('modeClear').classList.remove('active');
+        drawBEV();
+      });
+      document.getElementById('modeClear').addEventListener('click', () => {
+        state.weatherMode = 'clear';
+        document.getElementById('modeClear').classList.add('active');
+        document.getElementById('modeAdverse').classList.remove('active');
+        drawBEV();
+      });
+      document.getElementById('btnResetView').addEventListener('click', () => {
+        state.zoom = 1.0; state.panX = 0; state.panY = 0; drawBEV();
+      });
+
+      document.getElementById('chkLidar').addEventListener('change', (e) => { state.showLidar = e.target.checked; drawBEV(); });
+      document.getElementById('chkMie').addEventListener('change', (e) => { state.showMie = e.target.checked; drawBEV(); });
+      document.getElementById('chkRadar').addEventListener('change', (e) => { state.showRadar = e.target.checked; drawBEV(); });
+      document.getElementById('chkBoxes').addEventListener('change', (e) => { state.showBoxes = e.target.checked; drawBEV(); });
+
+      document.querySelectorAll('[data-color]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-color]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.colorMode = btn.getAttribute('data-color');
+          drawBEV();
+        });
+      });
+
+      // Download helpers
+      function triggerDownload(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      window.downloadAllNdjson = function () {
+        const body = scenes.map((s) => JSON.stringify(s)).join('\n') + '\n';
+        triggerDownload('physdata_adverse_weather_lidar_4dradar_24scenes.ndjson', body, 'application/x-ndjson');
+      };
+
+      document.getElementById('btnExportAll').addEventListener('click', window.downloadAllNdjson);
+
+      document.getElementById('btnExportScene').addEventListener('click', () => {
+        const s = getActiveScene();
+        triggerDownload(`physdata_${s.scene_id.toLowerCase()}.json`, JSON.stringify(s, null, 2), 'application/json');
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const s = getActiveScene();
+        const rows = ['modality,x_m,y_m,z_m,range_m,p_rx_w,v_radial_doppler_mps,is_mie_clutter,object_id,class_name'];
+        for (const p of s.lidar_points) {
+          rows.push(`lidar,${p.x_m},${p.y_m},${p.z_m},${p.range_m},${p.p_rx_w},,${p.is_mie_clutter},${p.object_id || ''},${p.class_name}`);
+        }
+        for (const r of s.radar_4d_points) {
+          rows.push(`radar_4d,${r.x_radar_m},${r.y_radar_m},${r.z_radar_m},${r.range_radar_m},,${r.v_radial_doppler_mps},false,${r.object_id || ''},${r.class_name}`);
+        }
+        triggerDownload(`physdata_${s.scene_id.toLowerCase()}_points.csv`, rows.join('\n') + '\n', 'text/csv');
+      });
+
+      window.exportRfq = function (tierId, priceUsd) {
+        const s = getActiveScene();
+        const rfq = {
+          product_sku: 'PHYSDATA-AW-LIDAR-4DRADAR',
+          selected_tier: tierId,
+          estimated_usd: priceUsd,
+          reference_scene_id: s.scene_id,
+          reference_weather: s.weather_type,
+          sensor_requirements: {
+            lidar_wavelength_nm: 905,
+            radar_band_ghz: 77,
+            conservation_verifier_included: true
+          },
+          contact_portal: 'https://physmatlab.com/enterprise.html?track=adverse_weather_lidar_4dradar',
+          generated_at_utc: new Date().toISOString()
+        };
+        triggerDownload(`physdata_rfq_${tierId}.json`, JSON.stringify(rfq, null, 2), 'application/json');
+        document.getElementById('rfqStatus').textContent = state.lang === 'zh'
+          ? `已生成定制采购单 physdata_rfq_${tierId}.json（可附至 physmatlab.com/enterprise.html）`
+          : `Exported physdata_rfq_${tierId}.json (submit via physmatlab.com/enterprise.html)`;
+      };
+
+      window.addEventListener('resize', () => { drawBEV(); drawAttenuationCurve(); });
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

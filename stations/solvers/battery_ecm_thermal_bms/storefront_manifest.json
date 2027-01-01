@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "kova-cell",
+  "product_name": "Kova Cell",
+  "tagline_zh": "纯离线锂电池电化学-热耦合与 BMS 算法内核：2-RC ECM × Bernardi 产热 × EKF SOC × SEI 老化",
+  "tagline_en": "Offline Lithium-Ion Electro-Thermal & BMS Kernel: 2-RC ECM, Bernardi Heat, EKF SOC & SEI Aging",
+  "category": "Industrial Solvers / Battery & Electrochemistry",
+  "replaces_incumbents": [
+    {
+      "name": "COMSOL Battery Design Module",
+      "typical_annual_price_usd": "12000-28000"
+    },
+    {
+      "name": "GT-AutoLion",
+      "typical_annual_price_usd": "15000-35000"
+    }
+  ],
+  "pricing": {
+    "model": "one_time_commercial_license",
+    "currency": "USD",
+    "checkout_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+  },
+  "privacy_architecture": {
+    "offline_first": true,
+    "zero_cloud_upload": true,
+    "zero_external_dependencies": true,
+    "deterministic_reproducible": true
+  },
+  "capabilities": [
+    "2-RC Thevenin ECM with PCHIP OCV-SOC, Arrhenius R(T) correction & 4th-order Runge-Kutta integration",
+    "Bernardi irreversible + reversible entropic heat generation & lumped thermal runaway boundary model",
+    "Joseph-form 3-state Extended Kalman Filter (EKF) online SOC estimation (<1.5% error within 60s from 15% bias)",
+    "Arrhenius SEI calendar + cycle aging SOH and 80% EOL lifetime predictor across NMC811 / LFP / NCA"
+  ],
+  "artifacts": {
+    "solver_module": "solver.mjs",
+    "verification_script": "verify.mjs",
+    "verification_receipt": "verification_receipt.json",
+    "interactive_workbench": "index.html"
+  },
+  "languages": ["zh-CN", "en-US"]
+}

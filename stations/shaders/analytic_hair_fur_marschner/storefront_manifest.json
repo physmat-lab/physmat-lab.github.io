@@ -1,0 +1,65 @@
+{
+  "sku_id": "kova-strand-0kb",
+  "product_name": "Kova Strand — 0 KB Analytic Marschner/Chiang Hair & Fur Scattering",
+  "version": "1.0.0",
+  "category": "Realtime Character Shaders / Hair, Fur & Avatar Rendering",
+  "lut_bytes": 0,
+  "physical_model": "Marschner (2003) + d'Eon (2011) Overflow-Free Spherical Gaussian M_p + Chiang (EGSR 2016) Trimmed Logistic N_p + 4-pt Gauss-Legendre Fiber Width",
+  "key_selling_points": [
+    "Pure analytic R (surface), TT (backlit transmission), and TRT (secondary colored highlight) lobes with 0 KB LUT memory.",
+    "Overflow-free log-domain Bessel I0e formulation eliminates grazing-angle fireflies and NaN explosions on hair cards and fur shells.",
+    "Physical eumelanin & pheomelanin Beer-Lambert absorption maps two intuitive sliders from Arctic silver fur to Nordic blonde, auburn, and jet black.",
+    "4-point symmetric Gauss-Legendre fiber-width integration delivers flicker-free hair cards for UE5, Unity URP, VRChat/BOOTH avatars, and Vulkan.",
+    "Mathematically verified: 0 NaN/Inf, 4*pi spherical energy reflectance <= 1.0, Helmholtz reciprocity error < 1e-5."
+  ],
+  "competitor_benchmarks": [
+    {
+      "segment": "Marschner Hair Shaders (Unity Asset Store / BOOTH)",
+      "typical_price_usd": 35,
+      "weakness": "Ship 3–5 pre-baked 2D/3D Marschner LUT textures (4–16 MB VRAM), break under dynamic roughness/IOR animation, or use Kajiya-Kay double-specular hacks.",
+      "kova_advantage": "0 KB LUT, full dynamic melanin/alpha/betaM/betaN/IOR controls, physically accurate backlit TT glow."
+    },
+    {
+      "segment": "Character Hair Master Materials (Epic Fab)",
+      "typical_price_usd": 45,
+      "weakness": "Locked to a single engine pipeline with heavy texture samplers unsuitable for Quest/mobile VRChat avatars.",
+      "kova_advantage": "Unified 0 KB analytic source across UE5 HLSL, Unity URP ShaderLab, Blender Cycles OSL, Vulkan GLSL 450, and WebGL2."
+    }
+  ],
+  "platforms": {
+    "epic_fab": {
+      "personal_usd": 24,
+      "professional_usd": 69,
+      "tags": ["Hair", "Fur", "Marschner", "Chiang", "Character", "HLSL", "0KB"]
+    },
+    "superhive": {
+      "personal_usd": 19,
+      "studio_usd": 54,
+      "tags": ["Blender", "Cycles", "OSL", "Hair", "Fur", "Melanin", "Character"]
+    },
+    "booth": {
+      "personal_jpy": 2200,
+      "commercial_jpy": 5800,
+      "tags": ["VRChat", "Avatar", "Hair", "Shader", "URP", "Unity", "Fur"]
+    },
+    "gumroad": {
+      "indie_usd": 24,
+      "studio_usd": 59,
+      "checkout_creem_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+    },
+    "afdian": {
+      "indie_cny": 88,
+      "studio_cny": 248,
+      "store_url": "https://afdian.com/a/kova"
+    }
+  },
+  "package_manifest": [
+    "ue5/Kova_Strand.hlsl",
+    "unity/Kova_Strand.shader",
+    "blender/Kova_Strand.osl",
+    "vulkan/Kova_Strand.frag",
+    "index.html",
+    "verify.mjs",
+    "storefront_manifest.json"
+  ]
+}

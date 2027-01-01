@@ -1,0 +1,65 @@
+{
+  "sku_id": "kova-iridescence-0kb",
+  "product_name": "Kova Iridescence — 0 KB Analytic Thin-Film Interference",
+  "version": "1.0.0",
+  "category": "Realtime PBR Shaders / Automotive & Optical Coatings",
+  "lut_bytes": 0,
+  "physical_model": "Belcour & Barla (SIGGRAPH 2017) Multi-Order Airy Harmonics (m=0..3) + Exact Complex Conductor Fresnel + Heitz (2014) GGX Smith-Joint",
+  "key_selling_points": [
+    "0 Bytes LUT: zero pre-integrated textures, zero sampler slots, zero VRAM overhead across PC, console, and mobile GPUs.",
+    "Exact s/p polarized dielectric-over-conductor Fresnel handles chameleon car paint, MgF2 anti-reflective lenses, oil slicks, and pearlescent lacquers.",
+    "Automatic spectral decoherence at high film thickness (>1500 nm) with FP16-safe micrometer phase scaling.",
+    "Mathematically verified: 0 NaN/Inf, hemispherical reflectance <= 1.0, Helmholtz reciprocity error < 1e-5.",
+    "Drop-in source for Unreal Engine 5 (HLSL Custom Node), Unity URP (ShaderLab), Blender Cycles (OSL), Vulkan (GLSL 450), and offline WebGL2 preview."
+  ],
+  "competitor_benchmarks": [
+    {
+      "segment": "LUT-based Iridescence Packs (Fab / Unity Asset Store)",
+      "typical_price_usd": 29,
+      "weakness": "Fixed 256x256–1024x1024 LUT textures lock IOR ratios, consume VRAM/samplers, and break energy conservation on rough surfaces.",
+      "kova_advantage": "0 KB pure analytic formula, continuous real-time n0/n1/n2/k2/d controls, mathematically energy-conserving."
+    },
+    {
+      "segment": "Automotive Material Libraries (BlenderMarket / Superhive)",
+      "typical_price_usd": 39,
+      "weakness": "Single-engine node spaghetti; fake color ramps driven by Layer Weight instead of physical optical path difference.",
+      "kova_advantage": "Cross-engine parity (UE5 + Unity URP + Blender OSL + Vulkan) from one unified Airy optical kernel."
+    }
+  ],
+  "platforms": {
+    "epic_fab": {
+      "personal_usd": 19,
+      "professional_usd": 59,
+      "tags": ["Shader", "Iridescence", "Thin-Film", "Automotive", "HLSL", "PBR", "0KB"]
+    },
+    "superhive": {
+      "personal_usd": 18,
+      "studio_usd": 49,
+      "tags": ["Blender", "Cycles", "OSL", "Iridescence", "Car Paint", "Optical"]
+    },
+    "booth": {
+      "personal_jpy": 1800,
+      "commercial_jpy": 4800,
+      "tags": ["Shader", "URP", "Unity", "Iridescence", "Metallic", "PBR"]
+    },
+    "gumroad": {
+      "indie_usd": 19,
+      "studio_usd": 49,
+      "checkout_creem_url": "https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ"
+    },
+    "afdian": {
+      "indie_cny": 68,
+      "studio_cny": 198,
+      "store_url": "https://afdian.com/a/kova"
+    }
+  },
+  "package_manifest": [
+    "ue5/Kova_Iridescence.hlsl",
+    "unity/Kova_Iridescence.shader",
+    "blender/Kova_Iridescence.osl",
+    "vulkan/Kova_Iridescence.frag",
+    "index.html",
+    "verify.mjs",
+    "storefront_manifest.json"
+  ]
+}

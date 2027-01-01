@@ -1,0 +1,48 @@
+{
+  "schema": "KOVA_BRANDED_HOUSE_PRICING_SSOT_V1",
+  "master_brand": "Kova",
+  "product": "Kova Astro",
+  "product_slug": "kova_astro",
+  "category_id": "astro_psf_deconvolution",
+  "archetype": "industrial_darkroom",
+  "sibling_suite": [
+    "Kova PDF",
+    "Kova Cut",
+    "Kova Paper",
+    "Kova Astro"
+  ],
+  "tool_count": 4,
+  "industrial_engines": [
+    "KovaAstroEngine (2D Moffat/Gaussian PSF + Iterative Richardson-Lucy Solver)"
+  ],
+  "currency": "USD",
+  "business_model": "freemium_saas_subscription_with_signed_license_entitlement",
+  "checkout_channels": {
+    "pro_creem": "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
+    "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    "cn_afdian": "https://ifdian.net/item/f47853be04f111f2aa6d525400c8052f"
+  },
+  "tiers": [
+    {
+      "id": "starter_free",
+      "name": "Starter Darkroom",
+      "price_usd": 0,
+      "billing": "forever",
+      "upload_bytes": 0
+    },
+    {
+      "id": "pro_annual",
+      "name": "Kova Astro Pro",
+      "price_usd": 39,
+      "billing": "annual",
+      "upload_bytes": 0
+    },
+    {
+      "id": "team_annual",
+      "name": "Observatory & Kova Pass",
+      "price_usd": 79,
+      "billing": "annual_per_seat",
+      "upload_bytes": 0
+    }
+  ]
+}

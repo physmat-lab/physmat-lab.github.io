@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>PhysData · Industrial AOI Rare Micro-Defects Microscope Inspector</title>
+  <meta name="theme-color" content="#08090A"/>
+  <style>
+    :root {
+      --bg-0: #08090A;
+      --bg-1: #0C0D10;
+      --bg-2: #111215;
+      --bg-3: #17181C;
+      --bg-4: #1D1F24;
+      --ink-1: #F7F8F8;
+      --ink-2: #B4B8C2;
+      --ink-3: #8A8F98;
+      --line: rgba(255, 255, 255, 0.07);
+      --line-strong: rgba(255, 255, 255, 0.14);
+      --gold: #D8BA84;
+      --cyan: #5EBCB6;
+      --ok: #4CC38A;
+      --danger: #E06C75;
+      --font-sans: "Inter", "SF Pro Display", "PingFang SC", "Noto Sans SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "PingFang SC", "Noto Sans SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg-0); color: var(--ink-1);
+      font-family: var(--font-sans); font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      background-image: radial-gradient(920px 380px at 50% -120px, rgba(94, 188, 182, 0.07), transparent 70%);
+      min-height: 100vh;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    [data-lang="zh"] .t-en { display: none; }
+    [data-lang="en"] .t-zh { display: none; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(8, 9, 10, 0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--bg-3); border: 1px solid var(--line-strong);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-title { font-weight: 650; font-size: 15px; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 12px; color: var(--ink-3); }
+    .badge-pass {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(76, 195, 138, 0.12);
+      border: 1px solid rgba(76, 195, 138, 0.35);
+      color: var(--ok); font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .dot-ok { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      appearance: none; border: 1px solid var(--line-strong);
+      background: var(--bg-3); color: var(--ink-1);
+      padding: 7px 12px; border-radius: 8px; font-family: var(--font-sans);
+      font-size: 12.5px; font-weight: 500; cursor: pointer;
+      white-space: nowrap; transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--bg-4); border-color: rgba(255, 255, 255, 0.24); }
+    .btn-primary {
+      background: linear-gradient(180deg, #ECEEEF 0%, #D4D7DC 100%);
+      color: #08090A; border-color: rgba(255, 255, 255, 0.45); font-weight: 650;
+    }
+    .btn-primary:hover { background: linear-gradient(180deg, #F5F6F7 0%, #DFE2E6 100%); }
+    .btn-gold {
+      background: rgba(216, 186, 132, 0.14); border-color: rgba(216, 186, 132, 0.42); color: var(--gold);
+    }
+    .btn.active {
+      background: rgba(94, 188, 182, 0.16); border-color: rgba(94, 188, 182, 0.48); color: var(--cyan);
+    }
+
+    /* Shell & Hero */
+    .shell { max-width: 1520px; margin: 0 auto; padding: 20px 24px 48px; }
+    .hero-strip {
+      display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px;
+      margin-bottom: 18px; align-items: end;
+    }
+    .hero-strip h1 { margin: 0 0 6px; font-size: 24px; font-weight: 650; letter-spacing: -0.02em; }
+    .hero-strip p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .kpi {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+      border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 10px 12px;
+    }
+    .kpi-label { font-size: 12px; color: var(--ink-3); margin-bottom: 3px; }
+    .kpi-val { font-size: 16px; font-weight: 650; color: var(--ink-1); }
+    .kpi-val.gold { color: var(--gold); }
+    .kpi-val.cyan { color: var(--cyan); }
+
+    /* Workspace */
+    .workspace { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
+      background-color: var(--bg-2); border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); border-radius: 14px; overflow: hidden;
+    }
+    .card-head {
+      padding: 12px 14px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .card-title { font-size: 13.5px; font-weight: 600; color: var(--ink-1); }
+
+    /* Left List */
+    .filter-bar { padding: 10px 12px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+    .filter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .filter-grid .btn { padding: 5px 6px; font-size: 12px; text-align: center; }
+    .scene-list { max-height: 780px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .scene-item {
+      width: 100%; text-align: left; border: 1px solid transparent;
+      background: var(--bg-1); color: var(--ink-1); border-radius: 10px;
+      padding: 10px 11px; cursor: pointer; transition: background 0.14s, border-color 0.14s;
+    }
+    .scene-item:hover { background: var(--bg-3); border-color: var(--line-strong); }
+    .scene-item.selected {
+      background: var(--bg-4); border-color: rgba(216, 186, 132, 0.55);
+      box-shadow: inset 0 1px 0 rgba(216, 186, 132, 0.18);
+    }
+    .scene-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+    .scene-id { font-size: 12px; font-weight: 650; color: var(--gold); }
+    .pill {
+      font-size: 12px; padding: 1px 7px; border-radius: 999px;
+      background: var(--bg-3); border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap;
+    }
+    .scene-name { font-size: 12.5px; font-weight: 500; margin-bottom: 4px; }
+    .scene-meta { font-size: 12px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 6px; }
+
+    /* Microscope Stage */
+    .main-col { display: flex; flex-direction: column; gap: 16px; }
+    .controls-row {
+      padding: 10px 14px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--bg-1);
+    }
+    .control-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .toggle-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 8px; font-size: 12px;
+      background: var(--bg-3); border: 1px solid var(--line); color: var(--ink-2);
+      cursor: pointer; user-select: none; white-space: nowrap;
+    }
+    .toggle-chip input { accent-color: var(--cyan); margin: 0; }
+    .slider-wrap { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); }
+    .slider-wrap input[type="range"] { width: 92px; accent-color: var(--gold); }
+
+    .scope-layout {
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 0; background: #07080A;
+    }
+    .scope-canvas-wrap {
+      position: relative; display: grid; place-items: center;
+      padding: 18px; border-right: 1px solid var(--line);
+      background: radial-gradient(circle at 50% 50%, #101217 0%, #07080A 80%);
+      min-height: 460px;
+    }
+    #aoiCanvas {
+      width: 416px; height: 416px; max-width: 100%;
+      border-radius: 10px; border: 1px solid var(--line-strong);
+      image-rendering: pixelated; cursor: crosshair;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+    }
+    .cursor-readout {
+      position: absolute; left: 16px; top: 14px;
+      background: rgba(12, 13, 16, 0.88); border: 1px solid var(--line-strong);
+      border-radius: 9px; padding: 6px 10px; font-size: 12px; color: var(--ink-2);
+      pointer-events: none;
+    }
+    .rarity-tag {
+      position: absolute; right: 16px; top: 14px;
+      background: rgba(216, 186, 132, 0.14); border: 1px solid rgba(216, 186, 132, 0.42);
+      color: var(--gold); border-radius: 999px; padding: 4px 10px;
+      font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+
+    /* Right Side Metrology Inspector inside Stage */
+    .metrology-pane { padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; background: var(--bg-1); }
+    .metro-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .metro-cell {
+      background: var(--bg-2); border: 1px solid var(--line);
+      border-radius: 9px; padding: 9px 10px;
+    }
+    .metro-k { font-size: 12px; color: var(--ink-3); }
+    .metro-v { font-size: 13.5px; font-weight: 650; color: var(--ink-1); margin-top: 2px; }
+    .metro-v.gold { color: var(--gold); }
+    .metro-v.cyan { color: var(--cyan); }
+    .metro-v.ok { color: var(--ok); }
+    .export-strip { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid var(--line); }
+
+    /* Lower Profile Canvas */
+    #profileCanvas { display: block; width: 100%; height: 210px; background: #090A0D; }
+    .eq-box {
+      padding: 10px 14px; border-top: 1px solid var(--line);
+      background: var(--bg-1); font-size: 12px; color: var(--ink-2);
+      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* B2B Pricing Section */
+    .pricing-section { margin-top: 28px; }
+    .pricing-head { margin-bottom: 14px; display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; }
+    .pricing-head h2 { margin: 0 0 4px; font-size: 20px; font-weight: 650; }
+    .pricing-head p { margin: 0; font-size: 13px; color: var(--ink-2); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .price-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+      background-color: var(--bg-2); border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .price-card.featured {
+      border-color: rgba(216, 186, 132, 0.52);
+      box-shadow: inset 0 1px 0 rgba(216, 186, 132, 0.25);
+    }
+    .tier-badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; white-space: nowrap;
+      background: var(--bg-3); border: 1px solid var(--line-strong); color: var(--ink-2); margin-bottom: 8px;
+    }
+    .price-card.featured .tier-badge {
+      background: rgba(216, 186, 132, 0.14); border-color: rgba(216, 186, 132, 0.45); color: var(--gold);
+    }
+    .tier-name { font-size: 16px; font-weight: 650; margin: 0 0 8px; }
+    .price-figure { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink-1); }
+    .price-cycle { font-size: 12.5px; color: var(--ink-3); margin-top: 3px; }
+    .tier-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+    .tier-list li::before { content: "• "; color: var(--cyan); font-weight: 700; }
+    .rfq-status { font-size: 12px; color: var(--cyan); min-height: 18px; }
+
+    @media (max-width: 1120px) {
+      .hero-strip, .workspace, .scope-layout, .pricing-grid { grid-template-columns: 1fr; }
+      .scope-canvas-wrap { border-right: none; border-bottom: 1px solid var(--line); }
+      .scene-list { max-height: 300px; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
+  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <polygon points="12,3 21,19 3,19" stroke="#5EBCB6" stroke-width="1.8" fill="rgba(94,188,182,0.14)"/>
+          <circle cx="12" cy="14" r="2.2" fill="#D8BA84"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">
+          PhysData · <span class="t-zh">工业 AOI 稀缺微缺陷显微检视台</span><span class="t-en">Industrial AOI Rare Micro-Defects Microscope</span>
+        </div>
+        <div class="brand-sub">
+          <span class="t-zh">PCB 虚焊/锡珠 · 晶圆微划痕 · 锂电极片毛刺 · 激光焊缝气孔 — 100% 像素级 RLE 掩码与微米尺寸真值</span>
+          <span class="t-en">PCB Solder · Wafer Scratches · Battery Foil Burrs · Laser Weld Porosity — Exact Pixel RLE Masks &amp; Micron Metrology</span>
+        </div>
+      </div>
+      <span class="badge-pass"><span class="dot-ok"></span><span class="mono">24/24 PASS · 0 Violations</span></span>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="btnLang" type="button">EN / 中文</button>
+      <button class="btn" id="btnDlPng" type="button"><span class="t-zh">下载原图 PNG</span><span class="t-en">Download Raw PNG</span></button>
+      <button class="btn" id="btnDlMask" type="button"><span class="t-zh">下载掩码 PNG</span><span class="t-en">Download Mask PNG</span></button>
+      <button class="btn btn-primary" id="btnDlAll" type="button"><span class="t-zh">下载 24 场景 NDJSON</span><span class="t-en">Download 24-Scene NDJSON</span></button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-strip">
+      <div>
+        <h1>
+          <span class="t-zh">百万件仅出 1 件 · 工业 AOI 物理光学微缺陷合成数据集</span>
+          <span class="t-en">1-in-a-Million Rare Industrial AOI Optical Micro-Defect Dataset</span>
+        </h1>
+        <p>
+          <span class="t-zh">采用同轴亮场、低倾角环形暗场、高角复合环光与无影穹顶照明物理求解，每帧同步输出无损 COCO RLE 二值掩码、闭合边界多边形与亚微米标定面积/等效直径真值，0 空掩码、0 越界。</span>
+          <span class="t-en">Synthesized via physical coaxial brightfield, low-angle darkfield ring, high-angle ring, and dome diffuse optics. Every frame ships lossless COCO-RLE masks, boundary polygons, and micron metrology with 0 empty masks and 0 out-of-bounds errors.</span>
+        </p>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label"><span class="t-zh">四大产线均衡场景</span><span class="t-en">Balanced Domains</span></div>
+          <div class="kpi-val gold mono">24 (6 × 4)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label"><span class="t-zh">像素当量精度</span><span class="t-en">Pixel Pitch Range</span></div>
+          <div class="kpi-val mono">0.4–5.0 µm/px</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label"><span class="t-zh">实测光学 SNR 区间</span><span class="t-en">Measured SNR Range</span></div>
+          <div class="kpi-val cyan mono" id="kpiSnr">14.0–36.4 dB</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label"><span class="t-zh">面积守恒误差</span><span class="t-en">Area Conservation</span></div>
+          <div class="kpi-val cyan mono">0 px · &lt;1e-15</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <!-- Left 24-Scene Catalog -->
+      <aside class="card">
+        <div class="card-head">
+          <span class="card-title"><span class="t-zh">24 个产线稀缺缺陷样本</span><span class="t-en">24 Rare Factory Defects</span></span>
+          <span class="mono" style="font-size:12px;color:var(--ink-3)" id="sceneCountLabel">24 / 24</span>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-grid">
+            <button class="btn active" data-cat="all" type="button"><span class="t-zh">全部 (24)</span><span class="t-en">All (24)</span></button>
+            <button class="btn" data-cat="pcb_smt" type="button"><span class="t-zh">PCB/SMT (6)</span><span class="t-en">PCB (6)</span></button>
+            <button class="btn" data-cat="semiconductor_wafer" type="button"><span class="t-zh">晶圆 (6)</span><span class="t-en">Wafer (6)</span></button>
+            <button class="btn" data-cat="lithium_battery" type="button"><span class="t-zh">锂电极片 (6)</span><span class="t-en">Battery (6)</span></button>
+            <button class="btn" data-cat="precision_weld" type="button"><span class="t-zh">激光焊缝 (6)</span><span class="t-en">Weld (6)</span></button>
+          </div>
+        </div>
+        <div class="scene-list" id="sceneList"></div>
+      </aside>
+
+      <!-- Right Microscope Stage -->
+      <div class="main-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <span class="card-title" id="activeTitle">AOI-01</span>
+              <span class="mono" style="font-size:12px;color:var(--ink-3);margin-left:8px" id="activeOpticsSub"></span>
+            </div>
+            <div class="control-group">
+              <button class="btn active" data-zoom="1" type="button">1×</button>
+              <button class="btn" data-zoom="2" type="button">2×</button>
+              <button class="btn" data-zoom="4" type="button">4×</button>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="toggle-chip"><input type="checkbox" id="chkMask" checked/> <span class="t-zh">像素掩码叠加</span><span class="t-en">Pixel Mask</span></label>
+              <label class="toggle-chip"><input type="checkbox" id="chkPoly" checked/> <span class="t-zh">精确边界多边形</span><span class="t-en">Polygon Contour</span></label>
+              <label class="toggle-chip"><input type="checkbox" id="chkScale" checked/> <span class="t-zh">物理微米标尺</span><span class="t-en">µm Scale Bar</span></label>
+              <label class="toggle-chip"><input type="checkbox" id="chkBbox"/> <span class="t-zh">最小外接框</span><span class="t-en">BBox</span></label>
+              <label class="toggle-chip"><input type="checkbox" id="chkFalseColor"/> <span class="t-zh">显微伪彩增强</span><span class="t-en">Contrast LUT</span></label>
+            </div>
+            <div class="slider-wrap">
+              <span><span class="t-zh">掩码透明度</span><span class="t-en">Mask Alpha</span></span>
+              <input type="range" id="maskAlpha" min="0" max="85" value="38"/>
+              <span class="mono" id="maskAlphaVal">38%</span>
+            </div>
+          </div>
+
+          <div class="scope-layout">
+            <div class="scope-canvas-wrap">
+              <canvas id="aoiCanvas" width="256" height="256"></canvas>
+              <div class="cursor-readout mono" id="cursorReadout">u=128 px, v=128 px | Gray=— | Mask=—</div>
+              <div class="rarity-tag mono" id="rarityTag">1 / 850,000</div>
+            </div>
+
+            <div class="metrology-pane">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                  <span style="font-size:13px;font-weight:600"><span class="t-zh">物理微米计量与 RLE 实时验真</span><span class="t-en">Micron Metrology &amp; Live RLE Verification</span></span>
+                  <span class="badge-pass" style="padding:2px 8px"><span class="dot-ok"></span><span class="mono" id="rleAuditBadge">RLE EXACT</span></span>
+                </div>
+                <div class="metro-grid" id="metroGrid"></div>
+              </div>
+
+              <div class="export-strip">
+                <button class="btn" id="btnDlSceneJson" type="button"><span class="t-zh">导出单帧 COCO-RLE + Polygon JSON</span><span class="t-en">Export Scene COCO-RLE JSON</span></button>
+                <button class="btn" id="btnToggleRaw" type="button"><span class="t-zh">一键纯原图对比</span><span class="t-en">Toggle Raw Only</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Centerline Optical Intensity Profile -->
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title"><span class="t-zh">穿越缺陷中心线光学灰度剖面与 SNR 分析</span><span class="t-en">Defect Centerline Optical Intensity Profile &amp; SNR</span></span>
+            <span class="mono" style="font-size:12px;color:var(--cyan)" id="profileMeta"></span>
+          </div>
+          <canvas id="profileCanvas" width="900" height="210"></canvas>
+          <div class="eq-box">
+            <span class="mono">SNR_dB = 20 · log10(|μ_defect − μ_bg| / max(σ_bg, 0.5))</span>
+            <span class="mono" id="profileStats"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B2B Custom AOI Factory Pricing -->
+    <section class="pricing-section" id="b2b-pricing">
+      <div class="pricing-head">
+        <div>
+          <h2>
+            <span class="t-zh">B2B 产线级 AOI 稀缺微缺陷数据定制与离线私有化方案</span>
+            <span class="t-en">B2B Factory-Line AOI Synthetic Defect Commissioning</span>
+          </h2>
+          <p>
+            <span class="t-zh">面向半导体晶圆厂、SMT 电子代工、动力电池极片厂与激光焊接设备商，按实际相机分辨率与光源倾角批量合成百万件级罕见缺陷。</span>
+            <span class="t-en">Built for wafer fabs, SMT lines, EV battery electrode plants, and laser weld AOI vendors—calibrated to your exact camera pitch and LED lighting geometry.</span>
+          </p>
+        </div>
+        <div class="rfq-status" id="rfqStatus"></div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <span class="tier-badge"><span class="t-zh">开源评估</span><span class="t-en">Open Evaluation</span></span>
+            <h3 class="tier-name"><span class="t-zh">24 缺陷标准基准包</span><span class="t-en">24-Defect Open Benchmark</span></h3>
+            <div class="price-figure mono">$0</div>
+            <div class="price-cycle"><span class="t-zh">CC-BY-NC-4.0 · 含完整 RLE 验真器</span><span class="t-en">CC-BY-NC-4.0 · Full RLE verifier included</span></div>
+            <ul class="tier-list">
+              <li><span class="t-zh">4 大产线 × 6 种稀缺缺陷（256×256 物理灰度图）</span><span class="t-en">4 domains × 6 rare defects (256×256 physical grayscale)</span></li>
+              <li><span class="t-zh">100% 像素级 RLE 掩码 + 边界多边形 + 微米真值</span><span class="t-en">100% pixel-exact RLE + boundary polygons + micron GT</span></li>
+              <li><span class="t-zh">0 空掩码 / 0 越界独立验收回执</span><span class="t-en">0 empty masks / 0 OOB independent verification receipt</span></li>
+            </ul>
+          </div>
+          <button class="btn" type="button" onclick="downloadAllNdjson()">
+            <span class="t-zh">下载 24 场景完整样本</span><span class="t-en">Download 24-Scene Benchmark</span>
+          </button>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <span class="tier-badge"><span class="t-zh">产线 PoC 首选 · 48h 交付</span><span class="t-en">Factory PoC · 48h Delivery</span></span>
+            <h3 class="tier-name"><span class="t-zh">单产线稀缺缺陷定向增广包</span><span class="t-en">Single-Line Rare Defect Pack</span></h3>
+            <div class="price-figure mono">$3,500</div>
+            <div class="price-cycle"><span class="t-zh">一次性交付 · 2,000 张 1K/2K 工业图 · 含商用权</span><span class="t-en">One-time · 2,000 1K/2K frames · Commercial license</span></div>
+            <ul class="tier-list">
+              <li><span class="t-zh">精准匹配贵司产线镜头倍率（0.2–10 µm/px）与环光角度</span><span class="t-en">Matched to your lens pitch (0.2–10 µm/px) &amp; ring optics</span></li>
+              <li><span class="t-zh">覆盖良率瓶颈缺陷（虚焊/锡珠/毛刺/微裂纹/气孔）</span><span class="t-en">Targets yield killers (cold solder, burrs, cracks, pores)</span></li>
+              <li><span class="t-zh">直接兼容 YOLO-Seg / Mask2Former / Detectron2 COCO 格式</span><span class="t-en">Drop-in COCO JSON / PNG masks for YOLO-Seg &amp; Mask2Former</span></li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" type="button" onclick="exportRfq('aoi_poc_3500', 3500)">
+            <span class="t-zh">生成 $3,500 产线定制单 (JSON)</span><span class="t-en">Generate $3,500 Line RFQ</span>
+          </button>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <span class="tier-badge"><span class="t-zh">无尘车间离线私有化</span><span class="t-en">Air-Gapped Fab License</span></span>
+            <h3 class="tier-name"><span class="t-zh">企业级全产线 AOI 数据工场</span><span class="t-en">Enterprise Air-Gapped AOI Factory</span></h3>
+            <div class="price-figure mono">$18,000</div>
+            <div class="price-cycle"><span class="t-zh">永久离线部署 · 零数据出厂 · 支持 NDA</span><span class="t-en">Perpetual on-prem · Zero data leaves fab · NDA</span></div>
+            <ul class="tier-list">
+              <li><span class="t-zh">无限量生成 4K 多通道（明场+暗场+同轴）缺陷样本</span><span class="t-en">Unlimited 4K multi-lighting (BF + DF + coaxial) synthesis</span></li>
+              <li><span class="t-zh">支持叠合贵司真实良品底图（Golden Sample Blending）</span><span class="t-en">Supports blending onto your real golden-board backgrounds</span></li>
+              <li><span class="t-zh">附独立计量验真引擎，满足车规/半导体 IATF 16949 审计</span><span class="t-en">Includes metrology auditor for IATF 16949 traceability</span></li>
+            </ul>
+          </div>
+          <button class="btn btn-gold" type="button" onclick="exportRfq('aoi_enterprise_18000', 18000)">
+            <span class="t-zh">生成 $18,000 离线买断单 (JSON)</span><span class="t-en">Generate $18,000 Fab RFQ</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./dataset/preview_bundle.js"></script>
+  <script>
+    (function () {
+      const bundle = window.PHYSDATA_AOI_BUNDLE;
+      if (!bundle || !Array.isArray(bundle.scenes) || bundle.scenes.length === 0) {
+        document.body.innerHTML = '<div style="padding:40px;color:#F7F8F8;font-family:sans-serif">Missing dataset/preview_bundle.js. Run <code>node generator.mjs</code> first.</div>';
+        return;
+      }
+
+      const scenes = bundle.scenes;
+      const summary = bundle.summary;
+
+      const state = {
+        lang: 'zh',
+        catFilter: 'all',
+        selectedIdx: 0,
+        zoom: 1,
+        showMask: true,
+        showPoly: true,
+        showScale: true,
+        showBbox: false,
+        falseColor: false,
+        maskAlpha: 0.38,
+        rawOnly: false
+      };
+
+      const decodedCache = new Map();
+      const aoiCanvas = document.getElementById('aoiCanvas');
+      const aoiCtx = aoiCanvas.getContext('2d');
+      const profCanvas = document.getElementById('profileCanvas');
+      const profCtx = profCanvas.getContext('2d');
+
+      document.getElementById('kpiSnr').textContent = `${summary.snr_db_range.min.toFixed(1)}–${summary.snr_db_range.max.toFixed(1)} dB`;
+
+      function decodeSceneBuffers(scene) {
+        if (decodedCache.has(scene.scene_id)) return decodedCache.get(scene.scene_id);
+        const w = scene.optics.image_width_px;
+        const h = scene.optics.image_height_px;
+        const bin = atob(scene.image_u8_b64);
+        const img = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) img[i] = bin.charCodeAt(i);
+
+        // Independently decode RLE mask in browser
+        const mask = new Uint8Array(w * h);
+        const counts = scene.ground_truth.mask_rle.counts;
+        let off = 0, val = 0, area = 0;
+        for (let i = 0; i < counts.length; i++) {
+          const run = counts[i];
+          if (val === 1) {
+            mask.fill(1, off, off + run);
+            area += run;
+          }
+          off += run;
+          val = 1 - val;
+        }
+        const entry = { img, mask, decodedAreaPx: area, rleTotalPx: off };
+        decodedCache.set(scene.scene_id, entry);
+        return entry;
+      }
+
+      function catLabel(cat) {
+        const map = {
+          pcb_smt: state.lang === 'zh' ? 'PCB/SMT' : 'PCB/SMT',
+          semiconductor_wafer: state.lang === 'zh' ? '晶圆' : 'Wafer',
+          lithium_battery: state.lang === 'zh' ? '锂电极片' : 'Battery',
+          precision_weld: state.lang === 'zh' ? '激光焊缝' : 'Weld'
+        };
+        return map[cat] || cat;
+      }
+
+      function illumLabel(m) {
+        const zh = {
+          coaxial_brightfield: '同轴亮场',
+          low_angle_ring_darkfield: '低角环形暗场',
+          high_angle_ring: '高角复合环光',
+          dome_diffuse: '无影穹顶漫射'
+        };
+        const en = {
+          coaxial_brightfield: 'Coaxial BF',
+          low_angle_ring_darkfield: 'Low-Angle DF Ring',
+          high_angle_ring: 'High-Angle Ring',
+          dome_diffuse: 'Dome Diffuse'
+        };
+        return (state.lang === 'zh' ? zh : en)[m] || m;
+      }
+
+      function falseColorRgb(g) {
+        // Scientific obsidian-to-amber-cyan high-contrast inspection LUT
+        const t = g / 255;
+        const r = Math.round(Math.min(255, Math.max(0, 14 + 240 * Math.pow(t, 0.85))));
+        const gr = Math.round(Math.min(255, Math.max(0, 22 + 210 * Math.sin(t * Math.PI * 0.82))));
+        const b = Math.round(Math.min(255, Math.max(0, 38 + 160 * Math.pow(1 - Math.abs(t - 0.35), 2.2))));
+        return [r, gr, b];
+      }
+
+      function getActiveScene() {
+        return scenes[state.selectedIdx];
+      }
+
+      function renderSceneList() {
+        const listEl = document.getElementById('sceneList');
+        const filtered = scenes.map((s, idx) => ({ s, idx })).filter(({ s }) => {
+          return state.catFilter === 'all' || s.category === state.catFilter;
+        });
+        document.getElementById('sceneCountLabel').textContent = `${filtered.length} / ${scenes.length}`;
+        listEl.innerHTML = '';
+        for (const { s, idx } of filtered) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scene-item' + (idx === state.selectedIdx ? ' selected' : '');
+          const title = state.lang === 'zh' ? s.title_zh : s.title_en;
+          btn.innerHTML = `
+            <div class="scene-top">
+              <span class="scene-id mono">${s.scene_id}</span>
+              <span class="pill">${catLabel(s.category)} · ${illumLabel(s.optics.illumination_mode)}</span>
+            </div>
+            <div class="scene-name">${title}</div>
+            <div class="scene-meta mono">
+              <span>Ø ${s.ground_truth.equiv_diameter_um.toFixed(1)} µm · ${s.optics.pixel_pitch_um} µm/px</span>
+              <span>SNR ${s.optics.snr_db.toFixed(1)} dB</span>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            state.selectedIdx = idx;
+            renderAll();
+          });
+          listEl.appendChild(btn);
+        }
+      }
+
+      // Compute zoomed viewport origin centered around defect bbox center
+      function getViewport(scene) {
+        const w = scene.optics.image_width_px;
+        const h = scene.optics.image_height_px;
+        const [bx, by, bw, bh] = scene.ground_truth.bbox_px;
+        const cx = bx + bw * 0.5;
+        const cy = by + bh * 0.5;
+        const viewW = w / state.zoom;
+        const viewH = h / state.zoom;
+        const vx = Math.max(0, Math.min(w - viewW, cx - viewW * 0.5));
+        const vy = Math.max(0, Math.min(h - viewH, cy - viewH * 0.5));
+        return { vx, vy, viewW, viewH, w, h };
+      }
+
+      function drawMicroscope() {
+        const scene = getActiveScene();
+        const { img, mask } = decodeSceneBuffers(scene);
+        const vp = getViewport(scene);
+        const outSize = 416;
+        if (aoiCanvas.width !== outSize || aoiCanvas.height !== outSize) {
+          aoiCanvas.width = outSize;
+          aoiCanvas.height = outSize;
+        }
+
+        // Compose 256x256 source ImageData
+        const off = document.createElement('canvas');
+        off.width = vp.w;
+        off.height = vp.h;
+        const octx = off.getContext('2d');
+        const idata = octx.createImageData(vp.w, vp.h);
+        const data = idata.data;
+        const overlayMask = state.showMask && !state.rawOnly;
+        const alpha = state.maskAlpha;
+
+        for (let i = 0; i < img.length; i++) {
+          const g = img[i];
+          let r = g, gr = g, b = g;
+          if (state.falseColor) {
+            [r, gr, b] = falseColorRgb(g);
+          }
+          if (overlayMask && mask[i] === 1) {
+            // Precision cyan-gold mask overlay
+            r = Math.round(r * (1 - alpha) + 94 * alpha);
+            gr = Math.round(gr * (1 - alpha) + 218 * alpha);
+            b = Math.round(b * (1 - alpha) + 206 * alpha);
+          }
+          const k = i * 4;
+          data[k] = r;
+          data[k + 1] = gr;
+          data[k + 2] = b;
+          data[k + 3] = 255;
+        }
+        octx.putImageData(idata, 0, 0);
+
+        aoiCtx.imageSmoothingEnabled = false;
+        aoiCtx.clearRect(0, 0, outSize, outSize);
+        aoiCtx.drawImage(off, vp.vx, vp.vy, vp.viewW, vp.viewH, 0, 0, outSize, outSize);
+
+        const toOutX = (x) => ((x - vp.vx) / vp.viewW) * outSize;
+        const toOutY = (y) => ((y - vp.vy) / vp.viewH) * outSize;
+
+        // Draw exact boundary polygon
+        if (state.showPoly && !state.rawOnly) {
+          const poly = scene.ground_truth.boundary_polygon_px;
+          if (poly.length > 2) {
+            aoiCtx.strokeStyle = '#D8BA84';
+            aoiCtx.lineWidth = 1.8;
+            aoiCtx.beginPath();
+            aoiCtx.moveTo(toOutX(poly[0][0] + 0.5), toOutY(poly[0][1] + 0.5));
+            for (let i = 1; i < poly.length; i++) {
+              aoiCtx.lineTo(toOutX(poly[i][0] + 0.5), toOutY(poly[i][1] + 0.5));
+            }
+            aoiCtx.closePath();
+            aoiCtx.stroke();
+          }
+        }
+
+        // Draw minimal BBox
+        if (state.showBbox && !state.rawOnly) {
+          const [bx, by, bw, bh] = scene.ground_truth.bbox_px;
+          aoiCtx.strokeStyle = '#5EBCB6';
+          aoiCtx.setLineDash([4, 3]);
+          aoiCtx.lineWidth = 1.4;
+          aoiCtx.strokeRect(toOutX(bx), toOutY(by), (bw / vp.viewW) * outSize, (bh / vp.viewH) * outSize);
+          aoiCtx.setLineDash([]);
+        }
+
+        // Draw centerline scan indicator for profile plot
+        const [bx, by, bw, bh] = scene.ground_truth.bbox_px;
+        const scanRow = Math.round(by + bh * 0.5);
+        const scanYOut = toOutY(scanRow + 0.5);
+        aoiCtx.strokeStyle = 'rgba(216, 186, 132, 0.35)';
+        aoiCtx.setLineDash([3, 4]);
+        aoiCtx.lineWidth = 1;
+        aoiCtx.beginPath();
+        aoiCtx.moveTo(0, scanYOut);
+        aoiCtx.lineTo(outSize, scanYOut);
+        aoiCtx.stroke();
+        aoiCtx.setLineDash([]);
+
+        // Draw calibrated physical micron scale bar (bottom-left)
+        if (state.showScale) {
+          const pitch = scene.optics.pixel_pitch_um;
+          const visibleUm = vp.viewW * pitch;
+          const niceSteps = [5, 10, 20, 25, 50, 100, 200, 250, 500];
+          let barUm = 50;
+          for (const s of niceSteps) {
+            if (s >= visibleUm * 0.16 && s <= visibleUm * 0.34) { barUm = s; break; }
+          }
+          const barPxOut = ((barUm / pitch) / vp.viewW) * outSize;
+          const x0 = 16, y0 = outSize - 22;
+          aoiCtx.fillStyle = 'rgba(8, 9, 10, 0.78)';
+          aoiCtx.fillRect(x0 - 8, y0 - 20, Math.max(barPxOut + 16, 86), 30);
+          aoiCtx.strokeStyle = '#F7F8F8';
+          aoiCtx.lineWidth = 2.4;
+          aoiCtx.beginPath();
+          aoiCtx.moveTo(x0, y0);
+          aoiCtx.lineTo(x0 + barPxOut, y0);
+          aoiCtx.moveTo(x0, y0 - 4);
+          aoiCtx.lineTo(x0, y0 + 4);
+          aoiCtx.moveTo(x0 + barPxOut, y0 - 4);
+          aoiCtx.lineTo(x0 + barPxOut, y0 + 4);
+          aoiCtx.stroke();
+          aoiCtx.fillStyle = '#F7F8F8';
+          aoiCtx.font = '12px "JetBrains Mono", monospace';
+          aoiCtx.fillText(`${barUm} µm`, x0, y0 - 7);
+        }
+      }
+
+      function drawIntensityProfile() {
+        const scene = getActiveScene();
+        const { img, mask } = decodeSceneBuffers(scene);
+        const w = scene.optics.image_width_px;
+        const [bx, by, bw, bh] = scene.ground_truth.bbox_px;
+        const row = Math.round(by + bh * 0.5);
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = profCanvas.getBoundingClientRect();
+        const cw = Math.max(420, Math.round(rect.width));
+        const ch = 210;
+        if (profCanvas.width !== cw * dpr || profCanvas.height !== ch * dpr) {
+          profCanvas.width = cw * dpr;
+          profCanvas.height = ch * dpr;
+        }
+        profCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        profCtx.fillStyle = '#090A0D';
+        profCtx.fillRect(0, 0, cw, ch);
+
+        const padL = 46, padR = 16, padT = 16, padB = 30;
+        const pw = cw - padL - padR;
+        const ph = ch - padT - padB;
+        const mapX = (u) => padL + (u / (w - 1)) * pw;
+        const mapY = (g) => padT + ((255 - g) / 255) * ph;
+
+        // Highlight defect pixels along scanline
+        profCtx.fillStyle = 'rgba(94, 188, 182, 0.16)';
+        for (let u = 0; u < w; u++) {
+          if (mask[row * w + u] === 1) {
+            profCtx.fillRect(mapX(u), padT, Math.max(pw / w, 1.5), ph);
+          }
+        }
+
+        // Grid
+        profCtx.strokeStyle = 'rgba(255,255,255,0.06)';
+        profCtx.lineWidth = 1;
+        profCtx.font = '11px "JetBrains Mono", monospace';
+        profCtx.fillStyle = '#8A8F98';
+        for (const g of [0, 64, 128, 192, 255]) {
+          const y = mapY(g);
+          profCtx.beginPath();
+          profCtx.moveTo(padL, y);
+          profCtx.lineTo(cw - padR, y);
+          profCtx.stroke();
+          profCtx.fillText(String(g), 10, y + 4);
+        }
+
+        // Mean background reference line
+        const bgY = mapY(scene.optics.mean_bg_gray);
+        profCtx.strokeStyle = 'rgba(94, 188, 182, 0.7)';
+        profCtx.setLineDash([4, 4]);
+        profCtx.beginPath();
+        profCtx.moveTo(padL, bgY);
+        profCtx.lineTo(cw - padR, bgY);
+        profCtx.stroke();
+        profCtx.setLineDash([]);
+
+        // Scanline gray curve
+        profCtx.strokeStyle = '#D8BA84';
+        profCtx.lineWidth = 1.8;
+        profCtx.beginPath();
+        for (let u = 0; u < w; u++) {
+          const x = mapX(u);
+          const y = mapY(img[row * w + u]);
+          if (u === 0) profCtx.moveTo(x, y); else profCtx.lineTo(x, y);
+        }
+        profCtx.stroke();
+
+        // X axis physical micron ticks
+        const pitch = scene.optics.pixel_pitch_um;
+        for (const u of [0, 64, 128, 192, 255]) {
+          profCtx.fillStyle = '#8A8F98';
+          profCtx.fillText(`${(u * pitch).toFixed(0)}µm`, mapX(u) - 12, ch - 10);
+        }
+
+        document.getElementById('profileMeta').textContent = `Row v=${row} px (${(row * pitch).toFixed(1)} µm) · Shaded = Mask==1`;
+        document.getElementById('profileStats').textContent =
+          `μ_def=${scene.optics.mean_defect_gray.toFixed(1)} | μ_bg=${scene.optics.mean_bg_gray.toFixed(1)} | σ_bg=${scene.optics.bg_noise_sigma_gray.toFixed(2)} | SNR=${scene.optics.snr_db.toFixed(2)} dB`;
+      }
+
+      function renderDetails() {
+        const scene = getActiveScene();
+        const op = scene.optics;
+        const gt = scene.ground_truth;
+        const { decodedAreaPx, rleTotalPx } = decodeSceneBuffers(scene);
+        const areaOk = decodedAreaPx === gt.area_px && rleTotalPx === op.image_width_px * op.image_height_px;
+        const areaUm2Check = decodedAreaPx * op.pixel_pitch_um * op.pixel_pitch_um;
+        const relErr = Math.abs(areaUm2Check - gt.area_um2) / Math.max(areaUm2Check, 1e-12);
+
+        const title = state.lang === 'zh' ? scene.title_zh : scene.title_en;
+        document.getElementById('activeTitle').textContent = `${scene.scene_id} · ${title}`;
+        document.getElementById('activeOpticsSub').textContent =
+          `${illumLabel(op.illumination_mode)} (${op.ring_incidence_deg}°) · FOV ${op.fov_um[0]}×${op.fov_um[1]} µm`;
+        document.getElementById('rarityTag').textContent = scene.rarity_ppm;
+        document.getElementById('rleAuditBadge').textContent = areaOk && relErr < 1e-7 ? 'RLE 100% EXACT' : 'MISMATCH';
+
+        const zh = state.lang === 'zh';
+        document.getElementById('metroGrid').innerHTML = `
+          <div class="metro-cell">
+            <div class="metro-k">${zh ? '物理面积 (微米²)' : 'Physical Area (µm²)'}</div>
+            <div class="metro-v gold mono">${gt.area_um2.toFixed(2)} µm²</div>
+          </div>
+          <div class="metro-cell">
+            <div class="metro-k">${zh ? '等效直径 / Feret 主轴' : 'Equiv Ø / Major Axis'}</div>
+            <div class="metro-v cyan mono">${gt.equiv_diameter_um.toFixed(2)} / ${gt.major_length_um.toFixed(2)} µm</div>
+          </div>
+          <div class="metro-cell">
+            <div class="metro-k">${zh ? '精确像素面积 (RLE 解码)' : 'Exact Pixel Area (RLE)'}</div>
+            <div class="metro-v mono">${decodedAreaPx} px (${gt.mask_rle.counts.length} runs)</div>
+          </div>
+          <div class="metro-cell">
+            <div class="metro-k">${zh ? '光学实测信噪比' : 'Measured Optical SNR'}</div>
+            <div class="metro-v ok mono">${op.snr_db.toFixed(2)} dB (Δ=${op.contrast_delta_gray.toFixed(1)})</div>
+          </div>
+          <div class="metro-cell">
+            <div class="metro-k">${zh ? '像素当量 / 图像尺寸' : 'Pitch / Resolution'}</div>
+            <div class="metro-v mono">${op.pixel_pitch_um} µm/px · 256×256</div>
+          </div>
+          <div class="metro-cell">
+            <div class="metro-k">${zh ? '边界多边形 / 面积残差' : 'Polygon Vertices / Area Err'}</div>
+            <div class="metro-v ok mono">${gt.boundary_polygon_px.length} pts · ${relErr.toExponential(1)}</div>
+          </div>
+          <div class="metro-cell" style="grid-column:span 2">
+            <div class="metro-k">${zh ? '最小外接框 BBox (px / µm)' : 'Tight BBox (px / µm)'}</div>
+            <div class="metro-v mono" style="font-size:12px">[${gt.bbox_px.join(', ')}] px → [${gt.bbox_um.map((v) => v.toFixed(1)).join(', ')}] µm</div>
+          </div>
+        `;
+      }
+
+      function renderAll() {
+        renderSceneList();
+        renderDetails();
+        drawMicroscope();
+        drawIntensityProfile();
+      }
+
+      // Mouse pixel microscope probe
+      aoiCanvas.addEventListener('mousemove', (ev) => {
+        const scene = getActiveScene();
+        const { img, mask } = decodeSceneBuffers(scene);
+        const vp = getViewport(scene);
+        const rect = aoiCanvas.getBoundingClientRect();
+        const fx = (ev.clientX - rect.left) / rect.width;
+        const fy = (ev.clientY - rect.top) / rect.height;
+        const u = Math.max(0, Math.min(vp.w - 1, Math.floor(vp.vx + fx * vp.viewW)));
+        const v = Math.max(0, Math.min(vp.h - 1, Math.floor(vp.vy + fy * vp.viewH)));
+        const idx = v * vp.w + u;
+        const pitch = scene.optics.pixel_pitch_um;
+        document.getElementById('cursorReadout').textContent =
+          `(${u}, ${v}) px = (${(u * pitch).toFixed(1)}, ${(v * pitch).toFixed(1)}) µm | Gray=${img[idx]} | Mask=${mask[idx]}`;
+      });
+
+      // Controls wiring
+      document.getElementById('btnLang').addEventListener('click', () => {
+        state.lang = state.lang === 'zh' ? 'en' : 'zh';
+        document.documentElement.setAttribute('data-lang', state.lang);
+        document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+        renderAll();
+      });
+
+      document.querySelectorAll('[data-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-cat]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.catFilter = btn.getAttribute('data-cat');
+          renderSceneList();
+        });
+      });
+
+      document.querySelectorAll('[data-zoom]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-zoom]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.zoom = Number(btn.getAttribute('data-zoom'));
+          drawMicroscope();
+        });
+      });
+
+      document.getElementById('chkMask').addEventListener('change', (e) => { state.showMask = e.target.checked; state.rawOnly = false; drawMicroscope(); });
+      document.getElementById('chkPoly').addEventListener('change', (e) => { state.showPoly = e.target.checked; state.rawOnly = false; drawMicroscope(); });
+      document.getElementById('chkScale').addEventListener('change', (e) => { state.showScale = e.target.checked; drawMicroscope(); });
+      document.getElementById('chkBbox').addEventListener('change', (e) => { state.showBbox = e.target.checked; state.rawOnly = false; drawMicroscope(); });
+      document.getElementById('chkFalseColor').addEventListener('change', (e) => { state.falseColor = e.target.checked; drawMicroscope(); });
+      document.getElementById('maskAlpha').addEventListener('input', (e) => {
+        state.maskAlpha = Number(e.target.value) / 100;
+        document.getElementById('maskAlphaVal').textContent = `${e.target.value}%`;
+        drawMicroscope();
+      });
+      document.getElementById('btnToggleRaw').addEventListener('click', (e) => {
+        state.rawOnly = !state.rawOnly;
+        e.currentTarget.classList.toggle('active', state.rawOnly);
+        drawMicroscope();
+      });
+
+      // Downloads (Raw PNG, Binary Mask PNG, COCO-RLE JSON, Full NDJSON)
+      function triggerDownload(filename, content, mime) {
+        const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportBufferAsPng(buf, w, h, filename, scaleVal) {
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        const idata = ctx.createImageData(w, h);
+        for (let i = 0; i < buf.length; i++) {
+          const v = buf[i] * scaleVal;
+          idata.data[i * 4] = v;
+          idata.data[i * 4 + 1] = v;
+          idata.data[i * 4 + 2] = v;
+          idata.data[i * 4 + 3] = 255;
+        }
+        ctx.putImageData(idata, 0, 0);
+        c.toBlob((blob) => { if (blob) triggerDownload(filename, blob, 'image/png'); }, 'image/png');
+      }
+
+      document.getElementById('btnDlPng').addEventListener('click', () => {
+        const s = getActiveScene();
+        const { img } = decodeSceneBuffers(s);
+        exportBufferAsPng(img, s.optics.image_width_px, s.optics.image_height_px, `physdata_${s.scene_id.toLowerCase()}_raw.png`, 1);
+      });
+
+      document.getElementById('btnDlMask').addEventListener('click', () => {
+        const s = getActiveScene();
+        const { mask } = decodeSceneBuffers(s);
+        exportBufferAsPng(mask, s.optics.image_width_px, s.optics.image_height_px, `physdata_${s.scene_id.toLowerCase()}_mask.png`, 255);
+      });
+
+      document.getElementById('btnDlSceneJson').addEventListener('click', () => {
+        const s = getActiveScene();
+        const { image_u8_b64, ...annotationOnly } = s;
+        triggerDownload(`physdata_${s.scene_id.toLowerCase()}_annotation.json`, JSON.stringify(annotationOnly, null, 2), 'application/json');
+      });
+
+      window.downloadAllNdjson = function () {
+        const body = scenes.map((s) => JSON.stringify(s)).join('\n') + '\n';
+        triggerDownload('physdata_industrial_aoi_micro_defects_24scenes.ndjson', body, 'application/x-ndjson');
+      };
+      document.getElementById('btnDlAll').addEventListener('click', window.downloadAllNdjson);
+
+      window.exportRfq = function (tierId, priceUsd) {
+        const s = getActiveScene();
+        const rfq = {
+          product_sku: 'PHYSDATA-INDUSTRIAL-AOI-DEFECTS',
+          selected_tier: tierId,
+          estimated_usd: priceUsd,
+          reference_scene_id: s.scene_id,
+          reference_category: s.category,
+          reference_defect_class: s.defect_class,
+          reference_pitch_um: s.optics.pixel_pitch_um,
+          illumination_mode: s.optics.illumination_mode,
+          contact_portal: 'https://physmatlab.com/enterprise.html?track=industrial_aoi_micro_defects',
+          generated_at_utc: new Date().toISOString()
+        };
+        triggerDownload(`physdata_rfq_${tierId}.json`, JSON.stringify(rfq, null, 2), 'application/json');
+        document.getElementById('rfqStatus').textContent = state.lang === 'zh'
+          ? `已生成产线定制单 physdata_rfq_${tierId}.json（提交至 physmatlab.com/enterprise.html）`
+          : `Exported physdata_rfq_${tierId}.json (submit via physmatlab.com/enterprise.html)`;
+      };
+
+      window.addEventListener('resize', () => { drawIntensityProfile(); });
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

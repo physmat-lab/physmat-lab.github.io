@@ -1,0 +1,12 @@
+# Kova Bill (Kova Branded House)
+
+Archetype: field_terminal
+Category: trades_field_invoice_suite
+Local Tools (4, 0 bytes uploaded):
+- Instant PDF Invoice (/instant-invoice/): Compute exact labor + material totals and emit a real standard PDF 1.4 invoice directly in browser RAM.
+- Job Quote Builder (/job-quote-builder/): Switch Electrician, Carpenter, Plumber, and Welder presets to build itemized PDF 1.4 field quotes.
+- Tax & Margin Calc (/tax-margin-calc/): Back-solve pre-tax quote price, markup %, and customer total from burdened labor & material cost.
+- Payment Receipt PDF (/payment-receipt/): Issue a zero-balance Paid-in-Full PDF 1.4 field receipt on the spot after customer settlement.
+
+Engines: KovaBillEngine (Integer-Cent Trades Ledger + Pure PDF 1.4 Emitter)
+Pricing: $0 Starter Field | $29 Kova Bill Pro | $69 Crew Team & Kova Pass

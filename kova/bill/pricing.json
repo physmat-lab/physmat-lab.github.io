@@ -1,0 +1,48 @@
+{
+  "schema": "KOVA_BRANDED_HOUSE_PRICING_SSOT_V1",
+  "master_brand": "Kova",
+  "product": "Kova Bill",
+  "product_slug": "kova_bill",
+  "category_id": "trades_field_invoice_suite",
+  "archetype": "field_terminal",
+  "sibling_suite": [
+    "Kova PDF",
+    "Kova Cut",
+    "Kova Paper",
+    "Kova Bill"
+  ],
+  "tool_count": 4,
+  "industrial_engines": [
+    "KovaBillEngine (Integer-Cent Trades Ledger + Pure PDF 1.4 Emitter)"
+  ],
+  "currency": "USD",
+  "business_model": "freemium_saas_subscription_with_signed_license_entitlement",
+  "checkout_channels": {
+    "pro_creem": "https://www.creem.io/product/prod_3evuFbyBXV0pSkW0LKFfRr",
+    "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    "cn_afdian": "https://ifdian.net/item/14705ee804f011f2be95525400c8052f"
+  },
+  "tiers": [
+    {
+      "id": "starter_free",
+      "name": "Starter Field",
+      "price_usd": 0,
+      "billing": "forever",
+      "upload_bytes": 0
+    },
+    {
+      "id": "pro_annual",
+      "name": "Kova Bill Pro",
+      "price_usd": 29,
+      "billing": "annual",
+      "upload_bytes": 0
+    },
+    {
+      "id": "team_annual",
+      "name": "Crew Team & Kova Pass",
+      "price_usd": 69,
+      "billing": "annual_per_seat",
+      "upload_bytes": 0
+    }
+  ]
+}

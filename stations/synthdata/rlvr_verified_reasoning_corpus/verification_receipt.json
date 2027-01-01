@@ -1,0 +1,63 @@
+{
+  "schema_version": "physdata.rlvr_verification_receipt.v1",
+  "product": "PhysData RLVR Ground-Truth Verified Reasoning Corpus",
+  "verified_at_utc": "2027-01-01T13:12:46.874Z",
+  "dataset_file": "dataset/rlvr_100_public.ndjson",
+  "dataset_sha256": "04465f128c5409ec6d505a6d553c3f5d931c683c647b66d50455659b197d4286",
+  "status": "PASS",
+  "violations": 0,
+  "total_samples": 100,
+  "verified_samples": 100,
+  "verified_pct": 100,
+  "hallucinations": 0,
+  "per_category": {
+    "boolean_sat_equiv": {
+      "total": 25,
+      "verified": 25,
+      "failed": 0
+    },
+    "lp_ip_kkt_duality": {
+      "total": 25,
+      "verified": 25,
+      "failed": 0
+    },
+    "accounting_tax_conservation": {
+      "total": 25,
+      "verified": 25,
+      "failed": 0
+    },
+    "physics_ode_conservation": {
+      "total": 25,
+      "verified": 25,
+      "failed": 0
+    }
+  },
+  "negative_control_self_test": {
+    "caught": "4/4",
+    "passed": true,
+    "details": [
+      {
+        "category": "boolean_sat_equiv",
+        "caught": true,
+        "reason": "Clause 16 falsified by witness assignment"
+      },
+      {
+        "category": "lp_ip_kkt_duality",
+        "caught": true,
+        "reason": "Primal constraint 1 violated (slack=-3.5)"
+      },
+      {
+        "category": "accounting_tax_conservation",
+        "caught": true,
+        "reason": "Unbalanced journal entry JE-01: dr=25535001 != cr=25535000"
+      },
+      {
+        "category": "physics_ode_conservation",
+        "caught": true,
+        "reason": "Damped ODE verification failed: xErr=0.050000000002701474, vErr=2.546585164964199e-11, qErr=3.46646800153394e-9, odeRes=0.8999999996928705, balErr=0.05657387340286135"
+      }
+    ]
+  },
+  "elapsed_ms": 21,
+  "failures": []
+}

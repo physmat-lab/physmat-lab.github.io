@@ -1,0 +1,342 @@
+{
+  "schema": "STATION4B_VERIFICATION_RECEIPT_V1",
+  "station": "station4_agent_economy_4B",
+  "verifiedAtUtc": "2027-01-01T13:12:49.660Z",
+  "nodeVersion": "v24.19.0",
+  "allPassed": true,
+  "durationMs": 1493,
+  "rails": {
+    "githubActions": {
+      "kova-sbom-cra-gate": {
+        "passExit": 0,
+        "passScore": 100,
+        "failExit": 1,
+        "caughtRules": [
+          "NTIA-07",
+          "NTIA-06",
+          "NTIA-05",
+          "NTIA-01",
+          "NTIA-03",
+          "NTIA-04",
+          "CRA-SPEC",
+          "CRA-HASH",
+          "CRA-LIC",
+          "CRA-VEX"
+        ]
+      },
+      "kova-pdf-ada-gate": {
+        "passExit": 0,
+        "failExit": 1,
+        "caughtRules": [
+          "PDF-UA-001",
+          "PDF-UA-002",
+          "PDF-UA-003",
+          "PDF-UA-004",
+          "PDF-UA-005",
+          "PDF-UA-006"
+        ]
+      },
+      "kova-einvoice-en16931-gate": {
+        "passUblExit": 0,
+        "passCiiExit": 0,
+        "failExit": 1,
+        "caughtRules": [
+          "BR-CO-10",
+          "BR-CO-13",
+          "BR-CO-15",
+          "BR-CO-16"
+        ]
+      },
+      "kova-pii-leak-gate": {
+        "passExit": 0,
+        "failExit": 1,
+        "leaksCount": 5,
+        "caughtRules": [
+          "PII-US-SSN",
+          "PII-IBAN",
+          "PII-CREDIT-CARD",
+          "SECRET-JWT",
+          "SECRET-AWS-AKIA"
+        ],
+        "rawSecretRedactedInStdout": true
+      }
+    },
+    "idePlugins": {
+      "vscodeKovaGuard": {
+        "latexDiagnostics": 4,
+        "bibtexDiagnostics": 4,
+        "sbomDiagnostics": 7,
+        "csvDiagnostics": 2
+      },
+      "jetbrainsKovaGuard": {
+        "pluginXmlValid": true,
+        "hasMarketplaceListing": true
+      }
+    },
+    "nocodeNodes": {
+      "n8n6Oracles": {
+        "einvoicePass": true,
+        "sbomScore": 100,
+        "piiLeaksRedacted": 5,
+        "cut2dPlaced": 7,
+        "cut2dUtilizationPct": 56.44,
+        "pcbZ0Ohms": 48.937,
+        "bibtexPass": true
+      },
+      "apifyActor": {
+        "zeroBrowser": true,
+        "z0Ohms": 48.937,
+        "datasetWritten": true
+      },
+      "zapierCli": {
+        "actionKey": "run_oracle",
+        "leaksRedacted": 2
+      }
+    },
+    "cliSuite": {
+      "sbom": {
+        "passExit": 0,
+        "failExit": 1
+      },
+      "einvoice": {
+        "passExit": 0,
+        "failExit": 1
+      },
+      "pii": {
+        "leakExit": 1,
+        "redactExit": 0
+      },
+      "cut": {
+        "placed": 7,
+        "sheetsUsed": 1,
+        "utilizationPct": 56.44,
+        "nonOverlapVerified": true,
+        "svgGenerated": true
+      },
+      "pcb": {
+        "z0Ohms": 48.937,
+        "effectiveEr": 3.3415,
+        "target50OhmWidthMm": 0.2403
+      },
+      "license": {
+        "initialTier": "COMMUNITY",
+        "activatedTier": "PRO",
+        "tamperedRejectedExit": 1
+      }
+    }
+  },
+  "sterilityAudit": {
+    "totalOwnedFiles": 41,
+    "pyFilesCount": 0,
+    "blackboxTermsChecked": 68,
+    "sterilityLeaksCount": 0,
+    "externalRuntimeDepsCount": 0
+  },
+  "artifactChecksums": [
+    {
+      "path": "cli_suite/kova-cli/bin/kova.mjs",
+      "bytes": 10510,
+      "sha256": "83dc41192082204ae8317ef80939735666566c627873bf035e47a4bc23274f5c"
+    },
+    {
+      "path": "cli_suite/kova-cli/Formula/HOMEBREW_FORMULA.md",
+      "bytes": 1091,
+      "sha256": "b52ac775e20391c0a30bacd19b5fb5f8147eb56f6b644fcfc1a53e86a1050d14"
+    },
+    {
+      "path": "cli_suite/kova-cli/lib/license.mjs",
+      "bytes": 8701,
+      "sha256": "b913be35dd44dba27bf3ab07d32837dfe0f00ea838c7839a4794b32dce33e32f"
+    },
+    {
+      "path": "cli_suite/kova-cli/lib/oracles.mjs",
+      "bytes": 29888,
+      "sha256": "e7ed2395751bbf07d0e4f54bdfd508579f210bbe8fad38a48a1031ae18f9bc50"
+    },
+    {
+      "path": "cli_suite/kova-cli/package.json",
+      "bytes": 814,
+      "sha256": "6fd25426a1e43c6e0af046ea83727a4e51178a4e4c961f6e8b55aced3dedb2af"
+    },
+    {
+      "path": "cli_suite/kova-cli/README.md",
+      "bytes": 1416,
+      "sha256": "a31f068f6d51bcdcd7dcbf0e39ffa2c2d996f138818191eb7d81212031a95dce"
+    },
+    {
+      "path": "github_actions/kova-einvoice-en16931-gate/action.yml",
+      "bytes": 1111,
+      "sha256": "b5f079f49f939c7d1cb96a4966d7dc2c51b8475a86729674040ebbef5b46b9f8"
+    },
+    {
+      "path": "github_actions/kova-einvoice-en16931-gate/index.mjs",
+      "bytes": 18366,
+      "sha256": "50c701582698b73f8a1610881790fd49937dbcda7d6243f23ae195002d77733d"
+    },
+    {
+      "path": "github_actions/kova-einvoice-en16931-gate/README.md",
+      "bytes": 1562,
+      "sha256": "4cf0d94c3b9a6c50a17e3ce176abb494140969614c10d1b08469f0d261b511bb"
+    },
+    {
+      "path": "github_actions/kova-pdf-ada-gate/action.yml",
+      "bytes": 1230,
+      "sha256": "62aa2d46e09b000931b92654adf7d181c790dd9319313760d96cde2201a93f8a"
+    },
+    {
+      "path": "github_actions/kova-pdf-ada-gate/index.mjs",
+      "bytes": 9922,
+      "sha256": "d98c8356aed591fb4ae7a7ac6f28fe9b5d35777781ea9b897974ac24869a9c37"
+    },
+    {
+      "path": "github_actions/kova-pdf-ada-gate/README.md",
+      "bytes": 1481,
+      "sha256": "6cf2367a67deb59bf2d047c27e4c957aac10a85e9c9125a07b0c97d5e4dddc6c"
+    },
+    {
+      "path": "github_actions/kova-pii-leak-gate/action.yml",
+      "bytes": 1066,
+      "sha256": "0f1851086484111bfce7cc600823234bc70af7dbe119a934a5fcca4e9c6c1671"
+    },
+    {
+      "path": "github_actions/kova-pii-leak-gate/index.mjs",
+      "bytes": 12536,
+      "sha256": "4f3b2d836a534da62eb72d75dd880b2f53615699cf979653c97be50656d6b58c"
+    },
+    {
+      "path": "github_actions/kova-pii-leak-gate/README.md",
+      "bytes": 1376,
+      "sha256": "a33f1fbba447bc10417c49a680ab86ad0d135b983ef99102bdabc33e765861d0"
+    },
+    {
+      "path": "github_actions/kova-sbom-cra-gate/action.yml",
+      "bytes": 1280,
+      "sha256": "4454ff882a7440f9b614ebc0ee61824b071ae1771bab3f0ecd327357129ebe2f"
+    },
+    {
+      "path": "github_actions/kova-sbom-cra-gate/index.mjs",
+      "bytes": 13731,
+      "sha256": "ec599e935950cd31c7a1520a7df2da66440c6aaabafaec6ea461310bd44413b6"
+    },
+    {
+      "path": "github_actions/kova-sbom-cra-gate/README.md",
+      "bytes": 1902,
+      "sha256": "165ea983ae29feeebcc1ecfe4cdac295a3ca3ff40f6d61638ee6e2e6966e0a2e"
+    },
+    {
+      "path": "ide_plugins/jetbrains-kova-guard/MARKETPLACE_LISTING.md",
+      "bytes": 1294,
+      "sha256": "4fd705225c004dd1c98b2500473146b34d3a3f9067f7a71ed63859a269a3ad14"
+    },
+    {
+      "path": "ide_plugins/jetbrains-kova-guard/plugin.xml",
+      "bytes": 3815,
+      "sha256": "ddb4a69368e87a50dcc672bccd0ba6342e511cc2eec17fa23cd80b49fa96f7cb"
+    },
+    {
+      "path": "ide_plugins/jetbrains-kova-guard/README.md",
+      "bytes": 1198,
+      "sha256": "7cb778215475c7c81391b111d5acee003c38b2d55c503815a4eaa3f2c11568fb"
+    },
+    {
+      "path": "ide_plugins/vscode-kova-guard/extension.js",
+      "bytes": 4502,
+      "sha256": "3fbcc151b59f9dc1529a5cbcc0a010cf29c10b4aab723576c59f276559b89b5d"
+    },
+    {
+      "path": "ide_plugins/vscode-kova-guard/lib/diagnostics_core.js",
+      "bytes": 18379,
+      "sha256": "d060bdb1340a9e342df1fa0dd8337555cfa865b1276050d94b8c072dc4373d8c"
+    },
+    {
+      "path": "ide_plugins/vscode-kova-guard/MARKETPLACE_LISTING.md",
+      "bytes": 1366,
+      "sha256": "1555871d3759af694a4a2b3c3fc01212b02d37ae65791abca4abfe4d9eee1482"
+    },
+    {
+      "path": "ide_plugins/vscode-kova-guard/package.json",
+      "bytes": 3288,
+      "sha256": "79d8f5c0c168912ff6e9174430e02414e93d5773675f4c6e4400f7ae51ba55d0"
+    },
+    {
+      "path": "ide_plugins/vscode-kova-guard/README.md",
+      "bytes": 1215,
+      "sha256": "f11d8f1723fab211a0308ac087bedf9783ca7cac025cf591866f0cf0e4d65a11"
+    },
+    {
+      "path": "nocode_nodes/apify-kova-oracles-actor/.actor/actor.json",
+      "bytes": 983,
+      "sha256": "ad088b686a804ab5aca354828a4899b8127fdd6a55dcfc5088604e2e28dcaf74"
+    },
+    {
+      "path": "nocode_nodes/apify-kova-oracles-actor/.actor/input_schema.json",
+      "bytes": 1671,
+      "sha256": "edf179cd1ecc2e52a300ec2bf26d4f5fec2311a3a287a6748c889edb2bfb5806"
+    },
+    {
+      "path": "nocode_nodes/apify-kova-oracles-actor/package.json",
+      "bytes": 396,
+      "sha256": "dc88790dc3a70c31d7df923ae82bb2a09c3a47b06209f129db31b7a8cce3f65b"
+    },
+    {
+      "path": "nocode_nodes/apify-kova-oracles-actor/README.md",
+      "bytes": 1088,
+      "sha256": "37e56f8edd46a96a864c16688ca0100292972b2f77365d08156a4d05fd854b0e"
+    },
+    {
+      "path": "nocode_nodes/apify-kova-oracles-actor/src/main.mjs",
+      "bytes": 2767,
+      "sha256": "4c2a851c6642419c70602674607f03a2c1c4f9cb6f3358bc448a33c70651a1f7"
+    },
+    {
+      "path": "nocode_nodes/apify-kova-oracles-actor/src/oracles.mjs",
+      "bytes": 29888,
+      "sha256": "e7ed2395751bbf07d0e4f54bdfd508579f210bbe8fad38a48a1031ae18f9bc50"
+    },
+    {
+      "path": "nocode_nodes/n8n-nodes-kova-oracles/nodes/KovaOracles/KovaOracles.node.js",
+      "bytes": 6393,
+      "sha256": "16f50d4c64bb91ecc0c15276d4ace3886a381d898e4ce165fc0067514cace13b"
+    },
+    {
+      "path": "nocode_nodes/n8n-nodes-kova-oracles/nodes/KovaOracles/oracles_kernel.js",
+      "bytes": 33128,
+      "sha256": "b4bc8b7be6ce0b1ba242742795a868a5542d97239aa298632b36aa67bbf8800c"
+    },
+    {
+      "path": "nocode_nodes/n8n-nodes-kova-oracles/package.json",
+      "bytes": 951,
+      "sha256": "2f70bd46a0cacfa216a3fea608d57b448d79a664eacbd52a84e6268b7691595b"
+    },
+    {
+      "path": "nocode_nodes/n8n-nodes-kova-oracles/README.md",
+      "bytes": 1248,
+      "sha256": "6a1565a8876906b6f58a928179846e53b3c1751fcc93a53cb91dbe50f87eec31"
+    },
+    {
+      "path": "nocode_nodes/zapier-kova-cli/creates/run_oracle.js",
+      "bytes": 4319,
+      "sha256": "0bf2c5812b09a35e04e414d94e00050a297a1c03e794cb70410bf61b4c3fd93d"
+    },
+    {
+      "path": "nocode_nodes/zapier-kova-cli/index.js",
+      "bytes": 1125,
+      "sha256": "8a69f011221d4e027900100f07550c9b4e2f536bd868b2de3c32727138e9758d"
+    },
+    {
+      "path": "nocode_nodes/zapier-kova-cli/lib/oracles_kernel.js",
+      "bytes": 33128,
+      "sha256": "b4bc8b7be6ce0b1ba242742795a868a5542d97239aa298632b36aa67bbf8800c"
+    },
+    {
+      "path": "nocode_nodes/zapier-kova-cli/package.json",
+      "bytes": 473,
+      "sha256": "8d2cbe4edf63d82cffc1171250c5f05357b13295144be76a50ed77fdfaa4cc11"
+    },
+    {
+      "path": "nocode_nodes/zapier-kova-cli/README.md",
+      "bytes": 787,
+      "sha256": "41f11fc3a7217f26993eac5a5a98cdc88aaf4230462f1e1adbb3fb9525174279"
+    }
+  ]
+}
