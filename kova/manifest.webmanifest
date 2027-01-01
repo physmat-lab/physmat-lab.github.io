@@ -1,0 +1,23 @@
+{
+  "name": "Kova — Local-First Industrial Workbenches",
+  "short_name": "Kova",
+  "description": "20 local-first browser workbenches with zero cloud uploads and offline PWA support.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#111317",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "https://physmatlab.com/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

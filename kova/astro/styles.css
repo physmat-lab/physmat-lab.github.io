@@ -4,42 +4,44 @@
  * ============================================================================ */
 
 :root {
-  --obs-bg: #07080b;
-  --obs-rail: #0c0e13;
-  --obs-panel: #11141b;
-  --obs-elev: #171b24;
-  --obs-active: #1f2430;
+  --obs-bg: #0b1226;
+  --obs-rail: #101933;
+  --obs-panel: #152142;
+  --obs-elev: #1b2952;
+  --obs-active: #243568;
 
-  --obs-ink: #f2f4f7;
-  --obs-ink-2: #b8bfcc;
-  --obs-ink-3: #8c95a6;
+  --obs-ink: #eef2fa;
+  --obs-ink-2: #bac8e0;
+  --obs-ink-3: #96a9c9;
 
-  --obs-line: rgba(255, 255, 255, 0.08);
-  --obs-line-strong: rgba(255, 255, 255, 0.15);
-  --obs-specular: rgba(255, 255, 255, 0.09);
+  --obs-line: rgba(238, 242, 250, 0.11);
+  --obs-line-strong: rgba(238, 242, 250, 0.20);
+  --obs-specular: rgba(238, 242, 250, 0.10);
 
-  /* Observatory H-Alpha 656nm Crimson + Calibration Amber (strict 2-hue palette) */
-  --obs-red: #e04e4e;
-  --obs-red-hover: #ee6060;
-  --obs-red-deep: #b83232;
-  --obs-red-soft: rgba(224, 78, 78, 0.14);
-  --obs-red-border: rgba(224, 78, 78, 0.42);
+  /* Observatory Dark-Adapted Crimson + Nebula Calibration Amber */
+  --obs-red: #dc2626;
+  --obs-red-hover: #ef4444;
+  --obs-red-deep: #b91c1c;
+  --obs-red-ink: #f87171;
+  --obs-red-soft: rgba(220, 38, 38, 0.16);
+  --obs-red-border: rgba(248, 113, 113, 0.45);
 
-  --obs-amber: #d8a158;
-  --obs-amber-soft: rgba(216, 161, 88, 0.13);
-  --obs-amber-border: rgba(216, 161, 88, 0.36);
+  --obs-amber: #f59e0b;
+  --obs-amber-soft: rgba(245, 158, 11, 0.15);
+  --obs-amber-border: rgba(245, 158, 11, 0.42);
 
-  --obs-ok: #56b499;
-  --obs-ok-soft: rgba(86, 180, 153, 0.12);
-  --obs-ok-border: rgba(86, 180, 153, 0.36);
+  --obs-ok: #34d399;
+  --obs-ok-soft: rgba(52, 211, 153, 0.14);
+  --obs-ok-border: rgba(52, 211, 153, 0.40);
 
-  --obs-cta-ink: #090b0f;
+  --obs-cta-ink: #0b1226;
 
   --rad-sm: 6px;
   --rad-md: 10px;
   --rad-lg: 14px;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --font-display: "Space Mono", "JetBrains Mono", "Bahnschrift", "Consolas", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", monospace;
+  --font-sans: "Bahnschrift", "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", monospace;
 }
 
@@ -69,7 +71,7 @@ html, body {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--obs-bg);
-  background-image: radial-gradient(1080px 360px at 50% -110px, rgba(224, 78, 78, 0.08), transparent 70%);
+  background-image: radial-gradient(1080px 420px at 50% -80px, rgba(245, 158, 11, 0.11), transparent 70%);
   color: var(--obs-ink);
   font-family: var(--font-sans);
   font-size: 14px;
@@ -1296,6 +1298,152 @@ button, input, select { font-family: inherit; color: inherit; }
   .btn-obs-ghost {
     min-height: 44px;
   }
+}
+
+/* ============================================================================
+ * Two-State Observatory Entry Dome (Center · Framed Stage · Symmetric)
+ * ============================================================================ */
+.obs-entry-main {
+  flex: 1;
+  width: 100%;
+  padding: 20px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.obs-entry-head {
+  width: min(860px, 100%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.obs-entry-kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--obs-amber);
+}
+
+.obs-entry-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(27px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--obs-ink);
+}
+
+.obs-entry-lead {
+  margin: 0;
+  max-width: 650px;
+  font-size: 14.5px;
+  line-height: 1.52;
+  color: var(--obs-ink-2);
+}
+
+.obs-entry-actions {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.obs-entry-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 10px;
+  border: 1.5px solid var(--obs-red);
+  background: var(--obs-red);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.obs-entry-btn-primary:hover {
+  background: var(--obs-red-hover);
+  transform: translateY(-1px);
+}
+
+.obs-entry-btn-amber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--obs-amber);
+  background: transparent;
+  color: var(--obs-amber);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.obs-entry-btn-amber:hover {
+  background: var(--obs-amber);
+  color: var(--obs-cta-ink);
+}
+
+.obs-entry-stage {
+  width: min(1090px, 94vw);
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--obs-line-strong);
+  background: var(--obs-rail);
+}
+
+.obs-entry-hero-img {
+  width: 100%;
+  height: clamp(280px, 51vh, 468px);
+  object-fit: cover;
+  object-position: 60% 50%;
+  display: block;
+}
+
+.obs-entry-specs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 26px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--obs-ink-3);
+}
+
+.obs-entry-specs strong {
+  color: var(--obs-amber);
+}
+
+@media (max-width: 720px) {
+  .obs-entry-main { padding: 14px 12px 34px; gap: 14px; }
+  .obs-entry-hero-img { height: 240px; }
+}
+
+@page {
+  size: auto;
+  margin: 14mm;
+}
+
+@media print {
+  .dome-bar, .obs-entry-actions, .export-btn-grid, footer {
+    display: none !important;
+  }
+  body { background: #ffffff !important; color: #111111 !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

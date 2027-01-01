@@ -16,7 +16,7 @@ const E = window.KovaCanEngine;
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
 
-const CH_COLORS = ["#F0B429", "#2EC4B6", "#34D399", "#F97316", "#38BDF8", "#A3E635", "#FB7185", "#22D3EE"];
+const CH_COLORS = ["#06B6D4", "#34D399", "#F59E0B", "#F97316", "#38BDF8", "#A3E635", "#FB7185", "#22D3EE"];
 const BM_PALETTE = [
   { bg: "rgba(240, 180, 41, 0.22)", border: "rgba(240, 180, 41, 0.68)", text: "#FDE68A" },
   { bg: "rgba(46, 196, 182, 0.22)", border: "rgba(46, 196, 182, 0.68)", text: "#99F6E4" },
@@ -64,7 +64,7 @@ const CFG = {
       name_zh: "Kova CAN 专业版",
       tag_en: "EV / BMS / ADAS Engineers",
       tag_zh: "三电与智驾工程师首选",
-      price_usd: 49,
+      price_usd: 199,
       featured: true,
       unit_en: "/ year",
       unit_zh: "/ 年",
@@ -87,7 +87,7 @@ const CFG = {
       name_zh: "整车测试团队与 Kova 全家桶",
       tag_en: "OEM / Tier-1 Team",
       tag_zh: "主机厂与 Tier-1 团队授权",
-      price_usd: 99,
+      price_usd: 399,
       unit_en: "/ seat / year",
       unit_zh: "/ 席位 / 年",
       features_en: [
@@ -172,7 +172,7 @@ const DICT_EN = {
   sec_lead: "Every DBC bit extraction, binary BLF header parse, and waveform render runs locally inside browser memory.",
   sec_btn: "Run Local SHA-256 Zero-Upload Check",
   ribbon_title: "Air-Gapped Automotive Bench · Vector DBC & Binary BLF Compatible",
-  ribbon_sub: "100% browser RAM execution · Starter Free forever · Pro $49/yr · Powertrain Team $99/seat/yr",
+  ribbon_sub: "100% browser RAM execution · Starter Free forever · Pro $199/yr · Powertrain Team $399/seat/yr",
   ribbon_pricing: "View Pro & Team Plans",
   ribbon_security: "Zero-Upload Proof",
 };
@@ -243,7 +243,7 @@ const DICT_ZH = {
   sec_lead: "全部 DBC 位解码、二进制 BLF 魔数解析与多通道波形绘制均在浏览器内存完成，0 字节外发。",
   sec_btn: "运行本机 SHA-256 零上传自检",
   ribbon_title: "断网实验室与试车场就绪 · 兼容 Vector DBC 与二进制 BLF",
-  ribbon_sub: "100% 浏览器内存运行 · 诊断版永久免费 · 专业版 $49/年 · 整车团队版 $99/席位/年",
+  ribbon_sub: "100% 浏览器内存运行 · 诊断版永久免费 · 专业版 $199/年 · 整车团队版 $399/席位/年",
   ribbon_pricing: "查看专业版与团队授权",
   ribbon_security: "零上传安全说明",
 };
@@ -271,6 +271,7 @@ function initialModeForRoute(route) {
 // Central Reactive Bench State
 // ============================================================================
 const STATE = {
+  workbenchExpanded: INITIAL_ROUTE !== "home",
   mode: initialModeForRoute(INITIAL_ROUTE),
   presetId: E.PRESETS[0].id,
   captureName: E.PRESETS[0].id,
@@ -589,7 +590,7 @@ function drawScopeCanvas() {
   if (!canvas) return;
   const wrap = canvas.parentElement;
   const cssW = Math.max(280, Math.floor(wrap.clientWidth));
-  const cssH = Math.max(220, Math.floor(wrap.clientHeight));
+  const cssH = Math.max(130, Math.floor(wrap.clientHeight));
   const dpr = Math.min(2, window.devicePixelRatio || 1);
 
   if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
@@ -600,8 +601,8 @@ function drawScopeCanvas() {
   const ctx = canvas.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  // Background
-  ctx.fillStyle = "#07080A";
+  // Background (deep automotive oscilloscope slate blue)
+  ctx.fillStyle = "#0F1A2A";
   ctx.fillRect(0, 0, cssW, cssH);
 
   const padL = 56;
@@ -904,11 +905,11 @@ function renderChrome() {
       <nav class="osc-mode-tabs" aria-label="Analyzer Workspace Modes">
         ${tabs.map((tb) => {
           const active = isBenchRoute && STATE.mode === tb.id;
-          if (isBenchRoute) {
+          if (isBenchRoute && STATE.workbenchExpanded) {
             return `<button type="button" class="mode-tab${active ? " active" : ""}" data-switch-mode="${tb.id}">${escHtml(tb.label)}</button>`;
           }
           const rMap = { scope: "home", dbc: "dbc-frame-decoder", diff: "can-log-diff", dag: "excel-dag-audit" };
-          return `<a class="mode-tab" href="${escHtml(routeHref(rMap[tb.id], BASE))}">${escHtml(tb.label)}</a>`;
+          return `<a class="mode-tab${active ? " active" : ""}" href="${escHtml(routeHref(rMap[tb.id], BASE))}">${escHtml(tb.label)}</a>`;
         }).join("")}
       </nav>
 
@@ -1592,6 +1593,42 @@ function renderFormulaDagMode() {
 // ============================================================================
 // Main Workbench / Pricing / Security Route Renderers
 // ============================================================================
+function renderEntryOscilloscope() {
+  const zh = i18n.isZh();
+  const a = STATE.analysis;
+  const h1 = zh ? "车规 CAN-FD 总线示波器与 DBC 审计台" : "Automotive CAN-FD Bus Oscilloscope & DBC Decoder";
+  const lead = zh
+    ? "在浏览器本地内存离线解析 Vector .dbc、二进制 .blf (LOGG) 与 .asc/.trc/.csv 路试日志，支持 Intel/Motorola 位精确波形回放、8×8 Bit 矩阵与 CRC-8 故障审计，0 字节外传。"
+    : "Decode Vector .dbc libraries, binary .blf (LOGG) captures, and .asc/.trc/.csv logs in browser RAM with bit-exact waveforms, 8x8 Bit Matrices, and CRC-8 audits — 0 bytes uploaded.";
+  const ctaRun = zh ? "启动总线示波器工作台" : "Launch Bus Oscilloscope";
+  const ctaImport = zh ? "导入 DBC / BLF / ASC" : "Import DBC / BLF / ASC";
+  return `<main class="osc-entry-main">
+    <header class="osc-entry-head">
+      <span class="osc-entry-kicker">CAN 2.0B / CAN-FD · VECTOR DBC · SAE J1850 CRC-8 · 0 B UPLOAD</span>
+      <h1>${escHtml(h1)}</h1>
+      <p class="osc-entry-lead">${escHtml(lead)}</p>
+      <div class="osc-entry-actions">
+        <button type="button" class="osc-entry-cta" id="can-enter-bench">${escHtml(ctaRun)}</button>
+        <button type="button" class="osc-entry-import" id="can-entry-pick">${escHtml(ctaImport)}</button>
+        <input type="file" id="can-entry-file" multiple aria-label="${escHtml(ctaImport)}" accept=".dbc,.asc,.trc,.csv,.blf,.log,.txt" style="display:none"/>
+      </div>
+      <div class="osc-entry-proto" aria-label="Supported bus protocols">
+        <span>${escHtml(STATE.busRateLabel)}</span>
+        <span>·</span>
+        <span>${escHtml(String(a.dbc_messages_loaded))} DBC Messages</span>
+        <span>·</span>
+        <span>${escHtml(String(a.decoded_frames_count))} Frames</span>
+        <span>·</span>
+        <span>BLF / ASC / TRC / CSV</span>
+      </div>
+    </header>
+    <figure class="osc-entry-scope" id="can-entry-dropzone">
+      <canvas id="can-scope-canvas" aria-label="Live CAN-FD Multi-Channel Bus Waveform Preview"></canvas>
+      <figcaption class="osc-entry-scope-tag">${escHtml(STATE.busRateLabel)} · LIVE TELEMETRY</figcaption>
+    </figure>
+  </main>`;
+}
+
 function renderBenchDeck() {
   let bodyHtml = "";
   if (STATE.mode === "dbc") {
@@ -2089,6 +2126,7 @@ function renderApp() {
   let mainHtml = "";
   if (INITIAL_ROUTE === "pricing") mainHtml = renderPricingRoute();
   else if (INITIAL_ROUTE === "security") mainHtml = renderSecurityRoute();
+  else if (INITIAL_ROUTE === "home" && !STATE.workbenchExpanded) mainHtml = renderEntryOscilloscope();
   else mainHtml = renderBenchDeck();
 
   const quickLinks = [
@@ -2125,6 +2163,16 @@ function renderApp() {
     mBtn.setAttribute("aria-expanded", String(Boolean(open)));
   });
 
+  // WCAG 2.2 AA Form Label Guard
+  document.querySelectorAll("input:not([type='hidden']), select, textarea").forEach((el) => {
+    if (el.hasAttribute("aria-label") || el.hasAttribute("aria-labelledby")) return;
+    const id = el.getAttribute("id");
+    if (id && document.querySelector(`label[for="${CSS.escape(id)}"]`)) return;
+    if (el.closest("label")) return;
+    const fallback = el.getAttribute("placeholder") || el.dataset.sigField || el.dataset.toggleSig || id || el.name || el.type || "Oscilloscope control";
+    el.setAttribute("aria-label", String(fallback));
+  });
+
   if (INITIAL_ROUTE === "pricing") {
     bindLicenseActivator({
       storageKey: CFG.productSlug + "_license_v1",
@@ -2142,6 +2190,36 @@ function renderApp() {
       STATE.secProbe = { sha256: hex, elapsed_ms: Math.max(1, Math.round(performance.now() - t0)) };
       renderApp();
     });
+  } else if (INITIAL_ROUTE === "home" && !STATE.workbenchExpanded) {
+    const enterBtn = document.getElementById("can-enter-bench");
+    const pickBtn = document.getElementById("can-entry-pick");
+    const fileIn = document.getElementById("can-entry-file");
+    const dz = document.getElementById("can-entry-dropzone");
+    enterBtn?.addEventListener("click", () => {
+      STATE.workbenchExpanded = true;
+      renderApp();
+    });
+    pickBtn?.addEventListener("click", () => fileIn?.click());
+    fileIn?.addEventListener("change", (ev) => {
+      const files = ev.target.files;
+      if (files && files.length) {
+        STATE.workbenchExpanded = true;
+        ingestDroppedFiles(files);
+      }
+      ev.target.value = "";
+    });
+    dz?.addEventListener("dragover", (ev) => { ev.preventDefault(); dz.classList.add("dragover"); });
+    dz?.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz?.addEventListener("drop", (ev) => {
+      ev.preventDefault();
+      dz.classList.remove("dragover");
+      const files = ev.dataTransfer && ev.dataTransfer.files;
+      if (files && files.length) {
+        STATE.workbenchExpanded = true;
+        ingestDroppedFiles(files);
+      }
+    });
+    requestAnimationFrame(() => drawScopeCanvas());
   } else {
     wireBenchEvents();
   }

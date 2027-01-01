@@ -8,40 +8,41 @@
  * ============================================================================ */
 
 :root {
-  --bg-0: #08090a;
-  --bg-1: #0c0d10;
-  --bg-2: #111215;
-  --bg-3: #17181c;
-  --bg-4: #1d1f24;
+  --bg-0: #1f1a16;
+  --bg-1: #26201b;
+  --bg-2: #2e2721;
+  --bg-3: #372f28;
+  --bg-4: #423830;
 
-  --ink-1: #f7f8f8;
-  --ink-2: #b4b8c2;
-  --ink-3: #8a8f98;
+  --ink-1: #f5efe6;
+  --ink-2: #c9bcaa;
+  --ink-3: #a89986;
 
-  --hairline: rgba(255, 255, 255, 0.075);
-  --hairline-strong: rgba(255, 255, 255, 0.14);
-  --bevel-top: rgba(255, 255, 255, 0.08);
+  --hairline: rgba(245, 239, 230, 0.10);
+  --hairline-strong: rgba(245, 239, 230, 0.19);
+  --bevel-top: rgba(245, 239, 230, 0.09);
 
-  --accent: #d88a48;
-  --accent-bright: #e79e5e;
-  --accent-soft: rgba(216, 138, 72, 0.14);
-  --accent-line: rgba(216, 138, 72, 0.38);
+  --accent: #e59a38;
+  --accent-bright: #f2ae52;
+  --accent-soft: rgba(229, 154, 56, 0.16);
+  --accent-line: rgba(229, 154, 56, 0.44);
 
-  --ok: #5ebcb6;
-  --ok-soft: rgba(94, 188, 182, 0.12);
-  --ok-line: rgba(94, 188, 182, 0.34);
-  --warn: #e0b36b;
-  --warn-soft: rgba(224, 179, 107, 0.12);
-  --warn-line: rgba(224, 179, 107, 0.34);
+  --ok: #5ec4b8;
+  --ok-soft: rgba(94, 196, 184, 0.14);
+  --ok-line: rgba(94, 196, 184, 0.38);
+  --warn: #f0b95e;
+  --warn-soft: rgba(240, 185, 94, 0.14);
+  --warn-line: rgba(240, 185, 94, 0.38);
 
-  --cta-ink: #0b0d10;
+  --cta-ink: #16110c;
   --r-xs: 6px;
   --r-sm: 8px;
   --r-md: 12px;
   --r-lg: 16px;
   --suite-max: 1400px;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --font-display: "Futura", "Avenir Next", "Century Gothic", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --font-sans: "Avenir Next", "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", monospace;
 }
 
@@ -55,7 +56,7 @@ html, body {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--bg-0);
-  background-image: radial-gradient(920px 360px at 50% -110px, rgba(216, 138, 72, 0.085), transparent 72%);
+  background-image: radial-gradient(960px 400px at 50% -90px, rgba(229, 154, 56, 0.13), transparent 72%);
   color: var(--ink-1);
   font-family: var(--font-sans);
   font-size: 15px;
@@ -90,7 +91,7 @@ button, input, select { font-family: inherit; color: inherit; }
   z-index: 50;
   min-height: 56px;
   padding-top: env(safe-area-inset-top);
-  background: rgba(8, 9, 10, 0.9);
+  background: rgba(31, 26, 22, 0.92);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--hairline);
 }
@@ -1256,6 +1257,157 @@ input[type="range"]::-moz-range-thumb {
   .spec-band { grid-template-columns: 1fr; }
   .export-btn-grid { grid-template-columns: 1fr; }
   .optical-loupe { width: 112px; height: 112px; }
+}
+
+/* ============================================================================
+ * Two-State Cinema Darkroom Entry Stage (Left · Full-Bleed · Editorial Flow)
+ * ============================================================================ */
+.kc-entry-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1390px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kc-entry-cinema-frame {
+  width: 100%;
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-1);
+}
+
+.kc-entry-hero-img {
+  width: 100%;
+  height: clamp(300px, 55vh, 500px);
+  object-fit: cover;
+  object-position: 62% 52%;
+  display: block;
+}
+
+.kc-entry-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: 2px 4px;
+}
+
+.kc-entry-copy {
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kc-entry-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.kc-entry-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.1vw, 42px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--ink-1);
+}
+
+.kc-entry-lead {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.kc-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.kc-entry-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  color: var(--cta-ink);
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.kc-entry-btn-primary:hover {
+  background: var(--accent-bright);
+  transform: translateY(-1px);
+}
+
+.kc-entry-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--hairline-strong);
+  background: transparent;
+  color: var(--ink-1);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.kc-entry-btn-secondary:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.kc-entry-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.kc-entry-specs strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .kc-entry-main { padding: 14px 12px 36px; gap: 16px; }
+  .kc-entry-hero-img { height: 240px; }
+}
+
+@page {
+  size: auto;
+  margin: 14mm;
+}
+
+@media print {
+  .suite-bar, .kc-entry-actions, .ribbon-actions, .export-dock, footer {
+    display: none !important;
+  }
+  body { background: #ffffff !important; color: #111111 !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

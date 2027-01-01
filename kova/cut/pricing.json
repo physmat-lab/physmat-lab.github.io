@@ -27,8 +27,8 @@
     {
       "id": "pro_annual",
       "name": "Kova Cut Pro",
-      "price_usd": 39,
-      "monthly_equiv_usd": 3.25,
+      "price_usd": 99,
+      "monthly_equiv_usd": 8.25,
       "billing": "annual",
       "daily_projects_limit": "unlimited",
       "signed_license": true
@@ -36,8 +36,8 @@
     {
       "id": "team_annual",
       "name": "Shop Team & Kova Pass",
-      "price_usd": 79,
-      "monthly_equiv_usd": 6.58,
+      "price_usd": 199,
+      "monthly_equiv_usd": 16.58,
       "billing": "annual_per_seat",
       "suite_access": true
     }
@@ -47,5 +47,63 @@
     "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
     "cn_afdian": "https://ifdian.net/item/14705ee804f011f2be95525400c8052f"
   },
-  "canonical_url": "https://physmatlab.com/kova/cut/pricing/"
+  "canonical_url": "https://physmatlab.com/kova/cut/pricing/",
+  "tiered_suite_reference": {
+    "schema": "KOVA_TIERED_SUITE_REF_7663_V1",
+    "enforcing_chip": "MF-G09-7663",
+    "assigned_suite": {
+      "suite_id": "kova_workshop_quant",
+      "name_en": "Kova Workshop & Quant Suite",
+      "name_zh": "工程切割·矢量修复·量化风控套件",
+      "member_count": 3,
+      "suite_yearly_usd": 189,
+      "team_5seat_yearly_usd": 449
+    },
+    "role_suites_summary": [
+      {
+        "suite_id": "kova_docs_business",
+        "name_en": "Kova Docs & Business Suite",
+        "member_count": 6,
+        "suite_yearly_usd": 229,
+        "team_5seat_yearly_usd": 549
+      },
+      {
+        "suite_id": "kova_media_optics",
+        "name_en": "Kova Media & Optics Suite",
+        "member_count": 6,
+        "suite_yearly_usd": 329,
+        "team_5seat_yearly_usd": 790
+      },
+      {
+        "suite_id": "kova_workshop_quant",
+        "name_en": "Kova Workshop & Quant Suite",
+        "member_count": 3,
+        "suite_yearly_usd": 189,
+        "team_5seat_yearly_usd": 449
+      },
+      {
+        "suite_id": "kova_enterprise_compliance_silicon",
+        "name_en": "Kova Enterprise Compliance & Silicon Suite",
+        "member_count": 5,
+        "suite_yearly_usd": 529,
+        "team_5seat_yearly_usd": 1290
+      }
+    ],
+    "kova_complete_all20": {
+      "suite_id": "kova_complete_all20",
+      "name_en": "Kova Complete (All 20 Workbenches)",
+      "member_count": 20,
+      "all_access_yearly_usd": 749,
+      "team_5seat_yearly_usd": 1990
+    },
+    "b2b_strict_isolation": true,
+    "b2b_isolated_families": [
+      "vero",
+      "takt",
+      "faro",
+      "pact"
+    ]
+  },
+  "price_truth_source": "config/five_family_growth_pricing_referral_policy.json",
+  "synced_at_utc": "2027-01-01T15:44:28.680Z"
 }

@@ -12,7 +12,7 @@ import {
   renderLicenseActivatorHtml,
   bindLicenseActivator,
   routeHref,
-} from "./runtime_core.js?v=c898982f";
+} from "./runtime_core.js?v=9909ba4f";
 
 const E = globalThis.KovaInvoiceEngine;
 const BASE = document.documentElement.dataset.base || ".";
@@ -50,7 +50,7 @@ const TIERS = [
   },
   {
     id: "pro_annual",
-    price_usd: 49,
+    price_usd: 149,
     featured: true,
     name_en: "Kova Invoice Pro",
     name_zh: "Kova Invoice 专业版",
@@ -73,7 +73,7 @@ const TIERS = [
   },
   {
     id: "team_annual",
-    price_usd: 99,
+    price_usd: 299,
     name_en: "Accounting Team & Kova Pass",
     name_zh: "财税团队与 Kova 全家桶",
     tag_en: "CPA & ERP Teams",
@@ -237,6 +237,7 @@ function deepClone(obj) {
 
 // Application reactive state
 const state = {
+  workspaceActive: INITIAL_ROUTE !== "home",
   mode: INITIAL_ROUTE === "facturx-xml-builder" ? "build" : "validate",
   rightTab: "visual",
   ruleFilter: "all",
@@ -671,31 +672,31 @@ function renderBuilderFormHtml() {
       <div class="eu-grid-3">
         <div class="eu-field">
           <label for="bt-1-number">${escHtml(zh ? "发票号 (BT-1)" : "Invoice No. (BT-1)")}</label>
-          <input type="text" id="bt-1-number" class="mono-num" data-bind="invoice_number" value="${escHtml(inv.invoice_number)}"/>
+          <input type="text" id="bt-1-number" aria-label="Invoice Number BT-1" class="mono-num" data-bind="invoice_number" value="${escHtml(inv.invoice_number)}"/>
         </div>
         <div class="eu-field">
           <label for="bt-2-issue-date">${escHtml(zh ? "开票日期 (BT-2)" : "Issue Date (BT-2)")}</label>
-          <input type="date" id="bt-2-issue-date" class="mono-num" data-bind="issue_date" value="${escHtml(inv.issue_date)}"/>
+          <input type="date" id="bt-2-issue-date" aria-label="Issue Date BT-2" class="mono-num" data-bind="issue_date" value="${escHtml(inv.issue_date)}"/>
         </div>
         <div class="eu-field">
           <label for="bt-9-due-date">${escHtml(zh ? "到期日 (BT-9)" : "Due Date (BT-9)")}</label>
-          <input type="date" id="bt-9-due-date" class="mono-num" data-bind="due_date" value="${escHtml(inv.due_date)}"/>
+          <input type="date" id="bt-9-due-date" aria-label="Due Date BT-9" class="mono-num" data-bind="due_date" value="${escHtml(inv.due_date)}"/>
         </div>
       </div>
       <div class="eu-grid-3" style="margin-top:9px;">
         <div class="eu-field">
           <label for="bt-5-currency">${escHtml(zh ? "币种 (BT-5)" : "Currency (BT-5)")}</label>
-          <select id="bt-5-currency" data-bind="currency">
+          <select id="bt-5-currency" aria-label="Currency BT-5" data-bind="currency">
             ${["EUR", "CHF", "PLN", "SEK", "DKK", "CZK", "GBP", "USD"].map((c) => `<option value="${c}" ${inv.currency === c ? "selected" : ""}>${c}</option>`).join("")}
           </select>
         </div>
         <div class="eu-field">
           <label for="bt-10-buyer-ref">${escHtml(zh ? "Leitweg-ID / 买方参考 (BT-10)" : "Leitweg-ID / Buyer Ref (BT-10)")}</label>
-          <input type="text" id="bt-10-buyer-ref" class="mono-num" data-bind="buyer_reference_bt10" value="${escHtml(inv.buyer_reference_bt10)}"/>
+          <input type="text" id="bt-10-buyer-ref" aria-label="Buyer Reference BT-10" class="mono-num" data-bind="buyer_reference_bt10" value="${escHtml(inv.buyer_reference_bt10)}"/>
         </div>
         <div class="eu-field">
           <label for="builder-syntax-select">${escHtml(zh ? "实时预览语法" : "Live Preview Syntax")}</label>
-          <select id="builder-syntax-select">
+          <select id="builder-syntax-select" aria-label="Live Preview XML Syntax">
             <option value="CII" ${state.builderSyntax === "CII" ? "selected" : ""}>Factur-X / CII D16B</option>
             <option value="UBL" ${state.builderSyntax === "UBL" ? "selected" : ""}>Peppol / UBL 2.1</option>
           </select>
@@ -703,7 +704,7 @@ function renderBuilderFormHtml() {
       </div>
       <div class="eu-field" style="margin-top:9px;">
         <label for="bt-20-terms">${escHtml(zh ? "付款条款说明 (BT-20)" : "Payment Terms (BT-20)")}</label>
-        <input type="text" id="bt-20-terms" data-bind="payment_terms_bt20" value="${escHtml(inv.payment_terms_bt20)}"/>
+        <input type="text" id="bt-20-terms" aria-label="Payment Terms BT-20" data-bind="payment_terms_bt20" value="${escHtml(inv.payment_terms_bt20)}"/>
       </div>
     </div>
 
@@ -712,28 +713,28 @@ function renderBuilderFormHtml() {
       <div class="eu-grid-2">
         <div class="eu-field">
           <label for="seller-name-input">${escHtml(zh ? "卖方公司名 (BT-27)" : "Seller Name (BT-27)")}</label>
-          <input type="text" id="seller-name-input" data-bind="seller.name" value="${escHtml(inv.seller.name)}"/>
+          <input type="text" id="seller-name-input" aria-label="Seller Name BT-27" data-bind="seller.name" value="${escHtml(inv.seller.name)}"/>
         </div>
         <div class="eu-field">
           <label for="seller-vat-input">
             <span>${escHtml(zh ? "卖方 EU VAT ID (BT-31)" : "Seller EU VAT ID (BT-31)")}</span>
             <span id="seller-vat-status" class="eu-field-status ${sVatRes.valid ? "ok" : "err"}">${escHtml(sVatRes.valid ? sVatRes.checksum : sVatRes.reason)}</span>
           </label>
-          <input type="text" id="seller-vat-input" class="mono-num" data-bind="seller.vat_id" value="${escHtml(inv.seller.vat_id)}"/>
+          <input type="text" id="seller-vat-input" aria-label="Seller EU VAT ID BT-31" class="mono-num" data-bind="seller.vat_id" value="${escHtml(inv.seller.vat_id)}"/>
         </div>
       </div>
       <div class="eu-grid-3" style="margin-top:9px;">
         <div class="eu-field">
           <label for="seller-street-input">${escHtml(zh ? "街道地址" : "Street")}</label>
-          <input type="text" id="seller-street-input" data-bind="seller.street" value="${escHtml(inv.seller.street)}"/>
+          <input type="text" id="seller-street-input" aria-label="Seller Street Address" data-bind="seller.street" value="${escHtml(inv.seller.street)}"/>
         </div>
         <div class="eu-field">
           <label for="seller-city-input">${escHtml(zh ? "城市与邮编" : "City")}</label>
-          <input type="text" id="seller-city-input" data-bind="seller.city" value="${escHtml(inv.seller.city)}"/>
+          <input type="text" id="seller-city-input" aria-label="Seller City" data-bind="seller.city" value="${escHtml(inv.seller.city)}"/>
         </div>
         <div class="eu-field">
           <label for="seller-country-input">${escHtml(zh ? "国家码 (BT-40)" : "Country (BT-40)")}</label>
-          <input type="text" id="seller-country-input" class="mono-num" maxlength="2" data-bind="seller.country" value="${escHtml(inv.seller.country)}"/>
+          <input type="text" id="seller-country-input" aria-label="Seller Country Code BT-40" class="mono-num" maxlength="2" data-bind="seller.country" value="${escHtml(inv.seller.country)}"/>
         </div>
       </div>
       <div class="eu-grid-2" style="margin-top:9px;">
@@ -742,11 +743,11 @@ function renderBuilderFormHtml() {
             <span>${escHtml(zh ? "SEPA IBAN (BT-84)" : "SEPA IBAN (BT-84)")}</span>
             <span id="seller-iban-status" class="eu-field-status ${ibanRes.valid ? "ok" : "err"}">${escHtml(ibanRes.valid ? "Mod-97 PASS" : ibanRes.reason)}</span>
           </label>
-          <input type="text" id="seller-iban-input" class="mono-num" data-bind="seller.iban" value="${escHtml(inv.seller.iban)}"/>
+          <input type="text" id="seller-iban-input" aria-label="Seller SEPA IBAN BT-84" class="mono-num" data-bind="seller.iban" value="${escHtml(inv.seller.iban)}"/>
         </div>
         <div class="eu-field">
           <label for="seller-email-input">${escHtml(zh ? "电子邮箱 (BT-43)" : "Seller Email (BT-43)")}</label>
-          <input type="email" id="seller-email-input" data-bind="seller.email" value="${escHtml(inv.seller.email)}"/>
+          <input type="email" id="seller-email-input" aria-label="Seller Email BT-43" data-bind="seller.email" value="${escHtml(inv.seller.email)}"/>
         </div>
       </div>
     </div>
@@ -756,28 +757,28 @@ function renderBuilderFormHtml() {
       <div class="eu-grid-2">
         <div class="eu-field">
           <label for="buyer-name-input">${escHtml(zh ? "买方公司名 (BT-44)" : "Buyer Name (BT-44)")}</label>
-          <input type="text" id="buyer-name-input" data-bind="buyer.name" value="${escHtml(inv.buyer.name)}"/>
+          <input type="text" id="buyer-name-input" aria-label="Buyer Name BT-44" data-bind="buyer.name" value="${escHtml(inv.buyer.name)}"/>
         </div>
         <div class="eu-field">
           <label for="buyer-vat-input">
             <span>${escHtml(zh ? "买方 VAT ID (BT-48 · 逆向征税必填)" : "Buyer VAT ID (BT-48 · req. for AE/K)")}</span>
             <span id="buyer-vat-status" class="eu-field-status ${!bVatRes || bVatRes.valid ? "ok" : "err"}">${escHtml(bVatRes ? (bVatRes.valid ? bVatRes.checksum : bVatRes.reason) : "Optional")}</span>
           </label>
-          <input type="text" id="buyer-vat-input" class="mono-num" data-bind="buyer.vat_id" value="${escHtml(inv.buyer.vat_id || "")}"/>
+          <input type="text" id="buyer-vat-input" aria-label="Buyer VAT ID BT-48" class="mono-num" data-bind="buyer.vat_id" value="${escHtml(inv.buyer.vat_id || "")}"/>
         </div>
       </div>
       <div class="eu-grid-3" style="margin-top:9px;">
         <div class="eu-field">
           <label for="buyer-street-input">${escHtml(zh ? "买方街道" : "Buyer Street")}</label>
-          <input type="text" id="buyer-street-input" data-bind="buyer.street" value="${escHtml(inv.buyer.street)}"/>
+          <input type="text" id="buyer-street-input" aria-label="Buyer Street Address" data-bind="buyer.street" value="${escHtml(inv.buyer.street)}"/>
         </div>
         <div class="eu-field">
           <label for="buyer-city-input">${escHtml(zh ? "城市" : "City")}</label>
-          <input type="text" id="buyer-city-input" data-bind="buyer.city" value="${escHtml(inv.buyer.city)}"/>
+          <input type="text" id="buyer-city-input" aria-label="Buyer City" data-bind="buyer.city" value="${escHtml(inv.buyer.city)}"/>
         </div>
         <div class="eu-field">
           <label for="buyer-country-input">${escHtml(zh ? "国家码 (BT-55)" : "Country (BT-55)")}</label>
-          <input type="text" id="buyer-country-input" class="mono-num" maxlength="2" data-bind="buyer.country" value="${escHtml(inv.buyer.country)}"/>
+          <input type="text" id="buyer-country-input" aria-label="Buyer Country Code BT-55" class="mono-num" maxlength="2" data-bind="buyer.country" value="${escHtml(inv.buyer.country)}"/>
         </div>
       </div>
     </div>
@@ -816,15 +817,15 @@ function renderBuilderFormHtml() {
       <div class="eu-grid-3">
         <div class="eu-field">
           <label for="bt-107-allowance">${escHtml(zh ? "整单折扣 (BT-107)" : "Allowance (BT-107)")}</label>
-          <input type="number" step="0.01" min="0" id="bt-107-allowance" class="mono-num" data-bind="allowance_eur" value="${escHtml(String(inv.allowance_eur || 0))}"/>
+          <input type="number" step="0.01" min="0" id="bt-107-allowance" aria-label="Document Allowance BT-107" class="mono-num" data-bind="allowance_eur" value="${escHtml(String(inv.allowance_eur || 0))}"/>
         </div>
         <div class="eu-field">
           <label for="bt-108-charge">${escHtml(zh ? "整单附加费 (BT-108)" : "Charge (BT-108)")}</label>
-          <input type="number" step="0.01" min="0" id="bt-108-charge" class="mono-num" data-bind="charge_eur" value="${escHtml(String(inv.charge_eur || 0))}"/>
+          <input type="number" step="0.01" min="0" id="bt-108-charge" aria-label="Document Charge BT-108" class="mono-num" data-bind="charge_eur" value="${escHtml(String(inv.charge_eur || 0))}"/>
         </div>
         <div class="eu-field">
           <label for="bt-113-paid">${escHtml(zh ? "已付预付款 (BT-113)" : "Prepaid (BT-113)")}</label>
-          <input type="number" step="0.01" min="0" id="bt-113-paid" class="mono-num" data-bind="paid_eur" value="${escHtml(String(inv.paid_eur || 0))}"/>
+          <input type="number" step="0.01" min="0" id="bt-113-paid" aria-label="Prepaid Amount BT-113" class="mono-num" data-bind="paid_eur" value="${escHtml(String(inv.paid_eur || 0))}"/>
         </div>
       </div>
     </div>
@@ -908,12 +909,12 @@ function renderQuickIbanVatBar() {
   return `<section class="eu-quickbar" aria-label="Live SEPA IBAN and EU VAT Checker">
     <div class="eu-qcheck">
       <label for="iban-input">${escHtml(i18n.t("iban_q_lbl"))}</label>
-      <input type="text" id="iban-input" value="${escHtml(state.quickIban)}" placeholder="DE89370400440532013000" spellcheck="false" autocomplete="off"/>
+      <input type="text" id="iban-input" aria-label="${escHtml(i18n.t("iban_q_lbl"))}" value="${escHtml(state.quickIban)}" placeholder="DE89370400440532013000" spellcheck="false" autocomplete="off"/>
       <span id="iban-live-pill" class="eu-pill ${ibanR.valid ? "pass" : "fail"} mono-num">${escHtml(ibanR.valid ? `${ibanR.country} Mod-97 OK` : ibanR.reason)}</span>
     </div>
     <div class="eu-qcheck">
       <label for="vat-input">${escHtml(i18n.t("vat_q_lbl"))}</label>
-      <input type="text" id="vat-input" value="${escHtml(state.quickVat)}" placeholder="DE136695976" spellcheck="false" autocomplete="off"/>
+      <input type="text" id="vat-input" aria-label="${escHtml(i18n.t("vat_q_lbl"))}" value="${escHtml(state.quickVat)}" placeholder="DE136695976" spellcheck="false" autocomplete="off"/>
       <span id="vat-live-pill" class="eu-pill ${vatR.valid ? "pass" : "fail"} mono-num">${escHtml(formatVatBadge(vatR))}</span>
     </div>
   </section>`;
@@ -995,6 +996,30 @@ function renderVerdictDeckHtml(rec, sourceName) {
   </section>`;
 }
 
+function renderEntryMain() {
+  const zh = i18n.isZh();
+  return `<main class="eu-entry-shell">
+    <figure class="eu-entry-media">
+      <img src="./assets/hero.jpg" alt="${escHtml(zh ? "欧盟 EN 16931 与 Factur-X 电子发票财税合规审计实景" : "European EN 16931 and Factur-X fiscal compliance ledger desk")}" loading="eager" decoding="sync"/>
+    </figure>
+    <section class="eu-entry-copy">
+      <div class="eu-entry-kicker">CEN EN 16931 · Factur-X 1.07 · XRechnung 3.0</div>
+      <h1>${escHtml(i18n.t("desk_h1"))}</h1>
+      <p>${escHtml(i18n.t("desk_sub"))}</p>
+      <div class="eu-entry-card" id="eu-entry-card">
+        <div class="eu-entry-card-title">${escHtml(zh ? "离线验签或生成合规电子发票（0 字节上传）" : "Validate XML / Factur-X PDF or build compliant e-invoices locally")}</div>
+        <div class="eu-entry-actions">
+          <button type="button" class="eu-btn-primary" id="btn-entry-run-audit">${escHtml(zh ? "运行欧盟发票合规审计" : "Run EN 16931 Sample Audit")}</button>
+          <button type="button" class="eu-btn" id="btn-entry-open-builder">${escHtml(zh ? "打开发票生成工作台" : "Open Factur-X Builder")}</button>
+          <label class="eu-btn" for="eu-entry-file-input" style="cursor:pointer;">${escHtml(i18n.t("drop_btn"))}</label>
+          <input class="eu-drop-input" type="file" id="eu-entry-file-input" aria-label="${escHtml(i18n.t("drop_btn"))}" accept=".xml,.pdf,application/xml,text/xml,application/pdf" multiple/>
+        </div>
+        <div class="eu-entry-specs mono-num">BT-106..BT-115 Integer-Cent · ISO 13616 IBAN Mod-97 · EU-27 VAT · Peppol BIS 3.0</div>
+      </div>
+    </section>
+  </main>`;
+}
+
 function renderWorkbenchMain() {
   const zh = i18n.isZh();
   const isXrRoute = INITIAL_ROUTE === "xrechnung-audit";
@@ -1019,7 +1044,7 @@ function renderWorkbenchMain() {
         </div>
         <div class="eu-profile-wrap">
           <label for="invoice-profile-select">${escHtml(i18n.t("profile_lbl"))}</label>
-          <select id="invoice-profile-select" data-profile-selector="true">
+          <select id="invoice-profile-select" aria-label="${escHtml(i18n.t("profile_lbl"))}" data-profile-selector="true">
             ${Object.values(E.PROFILE_SPECS).map((p) => `<option value="${escHtml(p.id)}" ${activeProfile === p.id ? "selected" : ""}>${escHtml(zh ? p.label_zh : p.label_en)}</option>`).join("")}
           </select>
         </div>
@@ -1035,7 +1060,7 @@ function renderWorkbenchMain() {
           <div class="eu-drop-sub">${escHtml(i18n.t("drop_sub"))}</div>
         </div>
         <span class="eu-btn-primary">${escHtml(i18n.t("drop_btn"))}</span>
-        <input class="eu-drop-input" type="file" id="einvoice-file-input" accept=".xml,.pdf,application/xml,text/xml,application/pdf" multiple/>
+        <input class="eu-drop-input" type="file" id="einvoice-file-input" aria-label="${escHtml(i18n.t("drop_btn"))}" accept=".xml,.pdf,application/xml,text/xml,application/pdf" multiple/>
       </label>
       <div class="eu-samples-box">
         <div class="eu-samples-lbl">${escHtml(i18n.t("samples_lbl"))}</div>
@@ -1637,6 +1662,7 @@ function renderApp() {
   if (INITIAL_ROUTE === "pricing") bodyHtml = renderPricingRoute();
   else if (INITIAL_ROUTE === "security") bodyHtml = renderSecurityRoute();
   else if (INITIAL_ROUTE === "iban-vat-check") bodyHtml = renderIbanVatBatchRoute();
+  else if (!state.workspaceActive) bodyHtml = renderEntryMain();
   else bodyHtml = renderWorkbenchMain();
 
   app.innerHTML = renderMasthead(INITIAL_ROUTE) + bodyHtml + renderFooter();
@@ -1672,6 +1698,24 @@ function renderApp() {
     });
   } else if (INITIAL_ROUTE === "iban-vat-check") {
     bindIbanVatRouteEvents();
+  } else if (!state.workspaceActive) {
+    document.getElementById("btn-entry-run-audit")?.addEventListener("click", () => {
+      state.mode = "validate";
+      state.workspaceActive = true;
+      renderApp();
+    });
+    document.getElementById("btn-entry-open-builder")?.addEventListener("click", () => {
+      state.mode = "build";
+      state.workspaceActive = true;
+      renderApp();
+    });
+    document.getElementById("eu-entry-file-input")?.addEventListener("change", (ev) => {
+      const files = ev.target.files;
+      if (!files || !files.length) return;
+      state.mode = "validate";
+      state.workspaceActive = true;
+      batchValidate(files);
+    });
   } else {
     bindWorkbenchEvents();
   }

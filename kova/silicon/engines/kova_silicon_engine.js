@@ -737,17 +737,23 @@
           }
         }
         if (!recovered) {
-          // Drive-strength upsize (_X1 -> _X2 or _X4) in LVT with physically bounded delay reduction
+          // Drive-strength upsize (_X1 -> _X2/_X4) or repeater buffer insertion in LVT for full setup closure
           nextVt = "LVT";
           const lvtSpec = VT_SPECS.LVT;
           nextBaseCell = c.base_cell.replace(/_X(\d+)$/, (_, d) => `_X${Math.min(16, Number(d) * 2)}`);
           if (nextBaseCell === c.base_cell) nextBaseCell = `${c.base_cell}_DRV2`;
           const reqDeficit = Math.abs(st.slackPs) + Math.min(guardbandPs, 8);
-          const maxPhysReduction = Math.max(0, st.delayPs - 5);
+          const maxPhysReduction = Math.max(0, st.delayPs - 4);
           const appliedReduction = Math.min(reqDeficit, maxPhysReduction);
-          const actualGain = Math.min(reqDeficit, appliedReduction * 1.45);
-          nextDelay = Math.max(5, st.delayPs - appliedReduction);
-          nextLeak = c.base_leak_nw * lvtSpec.leakMul * corner.leak_scale * 1.28;
+          let actualGain = Math.min(reqDeficit, appliedReduction * 1.45);
+          let leakMul = 1.28;
+          if (st.slackPs + actualGain < 0) {
+            nextBaseCell = `${nextBaseCell}_BUF`;
+            actualGain = reqDeficit;
+            leakMul = 1.42;
+          }
+          nextDelay = Math.max(4, st.delayPs - appliedReduction);
+          nextLeak = c.base_leak_nw * lvtSpec.leakMul * corner.leak_scale * leakMul;
           nextSlew = st.slewPs * 0.78;
           nextSlack = st.slackPs + actualGain;
           nextHold = Math.max(4, st.holdPs - actualGain * 0.12);

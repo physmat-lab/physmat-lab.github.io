@@ -47,7 +47,7 @@ const TIERS = [
   },
   {
     id: "pro_annual",
-    price_usd: 49,
+    price_usd: 129,
     featured: true,
     name_en: "Kova Risk Pro",
     name_zh: "Kova Risk 专业版",
@@ -68,7 +68,7 @@ const TIERS = [
   },
   {
     id: "team_annual",
-    price_usd: 119,
+    price_usd: 299,
     name_en: "Prop Desk Team & Kova Pass",
     name_zh: "交易室团队与 Kova 通行证",
     unit_en: "/ seat / year",
@@ -265,6 +265,7 @@ const initSample = E.SAMPLE_LEDGERS.red_breach_heavy;
 const initRules = E.buildFirmRules(initSample.default_firm, initSample.default_balance, { trailing_mode: initSample.default_mode });
 
 const state = {
+  workbenchOpen: INITIAL_ROUTE !== "home",
   sampleId: initSample.id,
   sourceLabelEn: initSample.name_en,
   sourceLabelZh: initSample.name_zh,
@@ -1044,7 +1045,7 @@ function renderSizerPanel(analysis) {
     <div class="kr-sizer-form">
       <div class="kr-mini-field">
         <label for="kr-sz-sym">${escHtml(zh ? "CME 期货品种" : "CME Contract")}</label>
-        <select id="kr-sz-sym" class="kr-num">
+        <select id="kr-sz-sym" class="kr-num" aria-label="${escHtml(zh ? "CME 期货品种" : "CME Contract")}">
           ${syms.map((k) => `<option value="${k}" ${s.symbol === k ? "selected" : ""}>${k} — ${E.FUTURES_SPECS[k].name}</option>`).join("")}
         </select>
       </div>
@@ -1291,6 +1292,33 @@ function renderTerminalMain(analysis) {
   const rescued = analysis.intervention_active && (delta.pass_prob_delta_pct > 0 || delta.ruin_prob_delta_pct < 0);
   const diag = buildDiagInfo(analysis);
 
+  if (INITIAL_ROUTE === "home" && !state.workbenchOpen) {
+    const passPct = Number(analysis.mc?.pass_prob_pct ?? 0).toFixed(1);
+    const ruinPct = Number(analysis.mc?.ruin_prob_pct ?? 0).toFixed(1);
+    return `<main class="kr-entry-shell">
+      <div class="kr-entry-head">
+        <div class="kr-entry-copy">
+          <span class="kr-entry-kicker">APEX · TOPSTEP · FTMO · 1,000-PATH MONTE CARLO · 0 B UPLOADED</span>
+          <h1 class="kr-entry-h1">${escHtml(i18n.t("term_h1"))}</h1>
+          <p class="kr-entry-lead">${escHtml(i18n.t("term_sub"))}</p>
+        </div>
+        <div class="kr-entry-actions">
+          <button type="button" class="kr-btn-primary" id="btn-risk-launch">${escHtml(zh ? "运行蒙特卡洛风控台" : "Run Risk Stress Terminal")}</button>
+          <button type="button" class="kr-btn-secondary" id="btn-risk-entry-csv">${escHtml(i18n.t("drop_btn"))}</button>
+          <button type="button" class="kr-btn-secondary" id="btn-risk-entry-sample" data-sample-id="red_breach_heavy">${escHtml(zh ? "载入高危回撤样例" : "Load Breach Sample")}</button>
+          <input id="kr-csv-file" class="kr-file-input-hidden" aria-label="${escHtml(i18n.t("drop_btn"))}" type="file" accept=".csv,.txt"/>
+        </div>
+      </div>
+      <div class="kr-entry-stage" id="kr-csv-dropzone">
+        <img src="${escHtml(BASE)}/assets/hero.jpg" alt="${escHtml(zh ? "Kova Risk 量化自营盘回撤与蒙特卡洛压力测试台" : "Kova Risk institutional prop-firm drawdown and Monte Carlo stress terminal")}" width="1360" height="680"/>
+        <div class="kr-entry-tape">
+          <span>PASS PROB <span class="kr-em">${escHtml(passPct)}%</span> · RUIN RISK <span class="kr-vm">${escHtml(ruinPct)}%</span></span>
+          <span>INTRADAY HWM vs EOD FLOOR · SIERRA CHART / NT8 HARD-LOCK</span>
+        </div>
+      </div>
+    </main>`;
+  }
+
   const sampleButtons = [
     { id: "red_breach_heavy", lamp: "red" },
     { id: "green_ftmo_trend", lamp: "green" },
@@ -1382,7 +1410,7 @@ function renderTerminalMain(analysis) {
           <p class="kr-drop-sub">${escHtml(i18n.t("drop_sub"))}</p>
           <div class="kr-drop-actions">
             <label class="kr-file-label" for="kr-csv-file">${escHtml(i18n.t("drop_btn"))}</label>
-            <input id="kr-csv-file" class="kr-file-input-hidden" type="file" accept=".csv,.txt"/>
+            <input id="kr-csv-file" class="kr-file-input-hidden" aria-label="${escHtml(i18n.t("drop_btn"))}" type="file" accept=".csv,.txt"/>
             <button type="button" class="kr-btn-secondary" id="kr-btn-sample-csv" style="min-height:36px;padding:6px 11px;font-size:12px;">${escHtml(i18n.t("sample_csv_btn"))}</button>
             <span class="kr-upload-status" id="kr-csv-status">${escHtml(zh ? state.sourceLabelZh : state.sourceLabelEn)}</span>
           </div>
@@ -1399,7 +1427,7 @@ function renderTerminalMain(analysis) {
             <span class="kr-slider-readout kr-num" id="kr-risk-readout">${escHtml(riskReadout)}</span>
           </div>
           <div class="kr-range-track-wrap">
-            <input id="kr-sl-risk" class="kr-range" type="range" min="0.25" max="5.0" step="0.05" value="${state.maxRiskPct}"/>
+            <input id="kr-sl-risk" class="kr-range" aria-label="${escHtml(i18n.t("lbl_max_risk"))}" type="range" min="0.25" max="5.0" step="0.05" value="${state.maxRiskPct}"/>
           </div>
           <div class="kr-slider-scale kr-num">
             <span>0.25%</span><span>1.0%</span><span>2.0%</span><span>3.0%</span><span>5.0% Raw</span>
@@ -1415,7 +1443,7 @@ function renderTerminalMain(analysis) {
           </div>
           <div class="kr-toggle-row">
             <label class="kr-check-pill">
-              <input type="checkbox" id="kr-chk-daily-lock" ${state.enforceDailyLock ? "checked" : ""}/>
+              <input type="checkbox" id="kr-chk-daily-lock" aria-label="${escHtml(i18n.t("lbl_daily_lock"))}" ${state.enforceDailyLock ? "checked" : ""}/>
               <span>${escHtml(i18n.t("lbl_daily_lock"))}</span>
             </label>
           </div>
@@ -1684,13 +1712,26 @@ function renderApp() {
     return;
   }
 
-  drawEquityCanvas(analysis);
-  drawMonteCarloCanvas(analysis);
-  bindCanvasHover(analysis);
-  updateReceiptDom();
+  if (state.workbenchOpen) {
+    drawEquityCanvas(analysis);
+    drawMonteCarloCanvas(analysis);
+    bindCanvasHover(analysis);
+    updateReceiptDom();
+  }
+
+  document.getElementById("btn-risk-launch")?.addEventListener("click", () => {
+    state.workbenchOpen = true;
+    renderApp();
+  });
+  document.getElementById("btn-risk-entry-csv")?.addEventListener("click", () => {
+    document.getElementById("kr-csv-file")?.click();
+  });
 
   document.querySelectorAll("[data-sample-id]").forEach((btn) => {
-    btn.addEventListener("click", () => loadSample(btn.getAttribute("data-sample-id")));
+    btn.addEventListener("click", () => {
+      state.workbenchOpen = true;
+      loadSample(btn.getAttribute("data-sample-id"));
+    });
   });
   document.querySelectorAll("[data-firm-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1736,6 +1777,7 @@ function renderApp() {
     const f = ev.target.files && ev.target.files[0];
     ev.target.value = "";
     if (!f) return;
+    state.workbenchOpen = true;
     handleCsvText(await f.text(), f.name);
   });
   if (dropzone) {
@@ -1746,6 +1788,7 @@ function renderApp() {
       dropzone.classList.remove("dragover");
       const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
       if (!f) return;
+      state.workbenchOpen = true;
       handleCsvText(await f.text(), f.name);
     });
   }
@@ -1915,7 +1958,7 @@ let resizeTimer = null;
 window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
-    if (state.lastAnalysis) {
+    if (state.workbenchOpen && state.lastAnalysis) {
       drawEquityCanvas(state.lastAnalysis);
       drawMonteCarloCanvas(state.lastAnalysis);
     }

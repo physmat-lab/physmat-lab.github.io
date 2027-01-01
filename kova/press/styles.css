@@ -6,48 +6,49 @@
  * ============================================================================ */
 
 :root {
-  --kp-ground: #eff1ef;
-  --kp-panel: #fafbf9;
-  --kp-surface: #ffffff;
-  --kp-well: #d9deda;
-  --kp-well-deep: #cfd5d1;
-  --kp-ink: #12161a;
-  --kp-ink-2: #424c57;
-  --kp-ink-3: #5d6874;
-  --kp-hairline: #d6dbd7;
-  --kp-rule: #b8c0ba;
-  --kp-rule-strong: #8d9791;
+  --kp-ground: #D8D9D4;
+  --kp-panel: #E3E4DF;
+  --kp-surface: #ECECE8;
+  --kp-well: #C7C9C2;
+  --kp-well-deep: #B9BCB4;
+  --kp-ink: #14171A;
+  --kp-ink-2: #363E46;
+  --kp-ink-3: #48515B;
+  --kp-hairline: #C2C5BD;
+  --kp-rule: #A5AAA0;
+  --kp-rule-strong: #767D74;
 
-  /* Single primary brand accent: Swiss Prepress Vermilion */
-  --kp-vermilion: #c42b1c;
-  --kp-vermilion-hover: #a12014;
-  --kp-vermilion-soft: #fdf1ef;
-  --kp-vermilion-line: #ebbeb8;
+  /* CMYK Process Magenta & Cyan Calibration Accents (AA+ >= 4.9:1 with #FFFFFF) */
+  --kp-vermilion: #C2185B;
+  --kp-vermilion-hover: #9C1249;
+  --kp-vermilion-soft: #F7E4EC;
+  --kp-vermilion-line: #DDA3BA;
 
   /* Semantic traffic-light statuses */
-  --kp-pass: #0c6b3f;
-  --kp-pass-bg: #ecf8f2;
-  --kp-pass-line: #b4dfc9;
-  --kp-warn: #8a5108;
-  --kp-warn-bg: #fdf5e6;
-  --kp-warn-line: #e9cfa0;
-  --kp-fail: #b51f24;
-  --kp-fail-bg: #fdf0f0;
-  --kp-fail-line: #ebbcc0;
+  --kp-pass: #0B5D36;
+  --kp-pass-bg: #E2F2E9;
+  --kp-pass-line: #9ACBB2;
+  --kp-warn: #8A4B08;
+  --kp-warn-bg: #F6ECD9;
+  --kp-warn-line: #D8BA85;
+  --kp-fail: #A81C22;
+  --kp-fail-bg: #F8E3E4;
+  --kp-fail-line: #DF9FA2;
 
   /* Industry CMYK + Spot separation plate indicators */
-  --plate-c: #0086c9;
-  --plate-m: #c61f6e;
-  --plate-y: #c78d00;
-  --plate-k: #1c2026;
-  --plate-spot: #0a8754;
+  --plate-c: #0077B6;
+  --plate-m: #C2185B;
+  --plate-y: #D97706;
+  --plate-k: #181A1D;
+  --plate-spot: #0A7A4B;
 
   /* Overlay wireframes */
-  --wire-bleed: #d92d20;
-  --wire-trim: #0069a8;
-  --wire-safe: #0a8754;
+  --wire-bleed: #C2185B;
+  --wire-trim: #0077B6;
+  --wire-safe: #0A7A4B;
 
-  /* Typography — Apple China modern CJK sans + mono CJK fallback */
+  /* Typography — Geometric Prepress Sans Display + Apple China CJK Sans + Mono Fallback */
+  --font-display: "Futura", "Avenir Next", "Century Gothic", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", monospace;
 
@@ -95,7 +96,7 @@ button, input, select { font-family: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(250, 251, 249, 0.96);
+  background: rgba(216, 217, 212, 0.95);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--kp-hairline);
   padding-top: env(safe-area-inset-top);
@@ -144,10 +145,14 @@ button, input, select { font-family: inherit; color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  font-family: var(--font-display);
   font-size: 16px;
   font-weight: 720;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
+}
+h1, h2 {
+  font-family: var(--font-display);
 }
 .kp-brand-icon {
   width: 24px;
@@ -1333,5 +1338,165 @@ button, input, select { font-family: inherit; color: inherit; }
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+ * Two-State Entry Lightbox Stage (MF-G09-7665 & MF-G09-7689: Centered Full-Bleed D50)
+ * ============================================================================ */
+.kp-entry-stage {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 26px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+.kp-entry-head {
+  max-width: 880px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.kp-cmyk-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.kp-cmyk-chip {
+  width: 36px;
+  height: 8px;
+  border-radius: 1px;
+  display: inline-block;
+}
+.kp-entry-head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--kp-ink);
+}
+.kp-entry-lead {
+  margin: 0;
+  max-width: 660px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--kp-ink-2);
+}
+.kp-entry-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+.kp-entry-actions .kp-btn-primary {
+  min-height: 44px;
+  padding: 0 26px;
+  font-size: 14.5px;
+  font-weight: 680;
+  background: var(--plate-m);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.kp-entry-actions .kp-btn-primary:hover {
+  background: var(--kp-vermilion-hover);
+}
+.kp-entry-actions .kp-btn-secondary {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 620;
+  background: var(--kp-surface);
+  color: var(--kp-ink);
+  border: 1px solid var(--kp-rule-strong);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.kp-entry-actions .kp-btn-secondary:hover {
+  background: #E5E7E1;
+  border-color: var(--kp-ink);
+}
+.kp-entry-visual {
+  position: relative;
+  width: min(1320px, calc(100vw - 48px));
+  height: clamp(320px, 58vh, 520px);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--kp-rule);
+  background: var(--kp-well);
+}
+.kp-entry-visual.dragover {
+  border-color: var(--plate-m);
+  outline: 2px solid var(--plate-m);
+}
+.kp-entry-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% 52%;
+  display: block;
+}
+.kp-entry-caption {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  padding: 6px 12px;
+  border-radius: var(--r-xs);
+  background: rgba(20, 23, 26, 0.84);
+  color: #F2F3EE;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
+.kp-entry-spec-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--kp-ink-2);
+}
+
+/* ============================================================================
+ * Print Deliverable Geometry & Prepress Proof Specification (MF-G09-7679)
+ * ============================================================================ */
+@page {
+  size: auto;
+  margin: 14mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #14171A !important;
+    font-size: 10.5pt !important;
+  }
+  .kp-rail-head, .kp-mobile-nav, .site-footer, .kp-entry-actions, .kp-btn-primary, .kp-btn-secondary, .kp-btn-ghost {
+    display: none !important;
+  }
+  .kp-lightbox-shell, .kp-entry-stage {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .kp-rack-card, .kp-tier-card, .kp-canvas-well, svg, canvas {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

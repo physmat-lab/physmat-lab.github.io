@@ -9,7 +9,7 @@ import {
   PRESET_NAMES_ZH,
   BEND_SAMPLE_ZH,
   DFM_RULE_ZH,
-} from "./i18n.js?v=dc4d68d2";
+} from "./i18n.js?v=3a76731a";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -335,7 +335,7 @@ function renderTopbar(active) {
       <div class="topbar-inner">
         <div style="display:inline-flex;align-items:center;gap:12px;min-width:0">
           <a class="nav-link" href="${suiteHref("index.html")}" data-kova-hub-back="1" aria-label="${isZh() ? "返回 Kova 工具目录" : "Back to Kova tools"}" style="font-size:12.5px;letter-spacing:0.01em;flex:none">← Kova</a>
-          <span aria-hidden="true" style="width:1px;height:14px;background:rgba(255,255,255,0.14);flex:none"></span>
+          <span aria-hidden="true" style="width:1px;height:14px;background:rgba(18,22,28,0.18);flex:none"></span>
           <a class="brand" href="${routeHref("home")}">
             <span class="brand-mark" aria-hidden="true">${BRAND_MARK_SVG}</span>
             <span>Kova<span class="brand-sub">Cut</span></span>
@@ -390,7 +390,7 @@ function renderHome() {
   return `
     ${renderTopbar("home")}
     <section class="hero-workshop-dark">
-      <img class="hero-bg-photo" src="./assets/hero_laser_pure.jpg" alt="CNC fiber laser cutting 304 stainless steel bracket with glowing spark stream on dark slats" loading="eager" decoding="sync"/>
+      <img class="hero-bg-photo" src="./assets/hero_workshop.jpg" alt="Brushed stainless steel CNC flanges, bent sheet-metal bracket, birch plywood joints, and Vernier caliper on anodized aluminum workbench" loading="eager" decoding="sync"/>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-head-block">
@@ -400,7 +400,7 @@ function renderHome() {
 
         <div class="hero-action-block">
           <div class="hero-glass-drop" id="hero-dropzone">
-            <input type="file" id="hero-file-input" accept="${IOS_CAD_ACCEPT}" multiple style="display:none"/>
+            <input type="file" id="hero-file-input" aria-label="${t("hero_cta")}" accept="${IOS_CAD_ACCEPT}" multiple style="display:none"/>
             <div class="hero-drop-meta">
               <span class="hero-drop-ico" aria-hidden="true">${DROP_ICON_SVG}</span>
               <div class="hero-drop-text">
@@ -1435,7 +1435,7 @@ function renderPricing() {
         <div class="price-card featured">
           <div>
             <strong>${t("tier_pro_name")}</strong>
-            <div class="price-num">$39<small>${t("tier_pro_unit")}</small></div>
+            <div class="price-num">$99<small>${t("tier_pro_unit")}</small></div>
           </div>
           <ul class="check-list">
             <li>${t("tier_pro_f1")}</li>
@@ -1451,7 +1451,7 @@ function renderPricing() {
         <div class="price-card">
           <div>
             <strong>${t("tier_team_name")}</strong>
-            <div class="price-num">$79<small>${t("tier_team_unit")}</small></div>
+            <div class="price-num">$199<small>${t("tier_team_unit")}</small></div>
           </div>
           <ul class="check-list">
             <li>${t("tier_team_f1")}</li>
@@ -1524,6 +1524,15 @@ function wireCommon() {
   document.getElementById("kova-lang-toggle")?.addEventListener("click", () => {
     toggleLang();
     mount();
+  });
+  // WCAG 2.2 AA Form Label Guard: ensure every input/select/textarea exposes an explicit accessible name
+  document.querySelectorAll("input:not([type='hidden']), select, textarea").forEach((el) => {
+    if (el.hasAttribute("aria-label") || el.hasAttribute("aria-labelledby")) return;
+    const id = el.getAttribute("id");
+    if (id && document.querySelector(`label[for="${CSS.escape(id)}"]`)) return;
+    if (el.closest("label")) return;
+    const fallback = el.getAttribute("placeholder") || el.dataset.cf || el.dataset.lf || el.dataset.qf || id || el.name || el.type || "Input control";
+    el.setAttribute("aria-label", String(fallback));
   });
 }
 

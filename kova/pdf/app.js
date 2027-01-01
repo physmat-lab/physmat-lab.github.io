@@ -22,7 +22,7 @@ import {
   runCompliancePreflight,
 } from "./pdf_engine.js?v=83a36971";
 
-import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=88bbca17";
+import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=89cc0ef1";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -453,6 +453,62 @@ async function consumeStagedFiles() {
   } catch { return null; }
 }
 
+function renderHomeVisualStageSvg() {
+  return `<svg viewBox="0 0 640 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kova PDF local multi-workflow preview across merge, convert, table extraction, and compression">
+    <defs>
+      <linearGradient id="kpdf-stage-bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="100%" stop-color="#1e293b"/>
+      </linearGradient>
+    </defs>
+    <rect width="640" height="410" fill="url(#kpdf-stage-bg)"/>
+    <rect x="24" y="24" width="286" height="172" rx="12" fill="#dc2626"/>
+    <rect x="44" y="46" width="84" height="112" rx="6" fill="#ffffff" fill-opacity="0.96"/>
+    <rect x="142" y="56" width="76" height="102" rx="6" fill="#fecaca"/>
+    <rect x="58" y="66" width="56" height="8" rx="3" fill="#dc2626"/>
+    <rect x="58" y="84" width="44" height="6" rx="3" fill="#94a3b8"/>
+    <rect x="58" y="98" width="50" height="6" rx="3" fill="#94a3b8"/>
+    <rect x="58" y="112" width="38" height="6" rx="3" fill="#cbd5e1"/>
+    <circle cx="258" cy="110" r="24" fill="#991b1b"/>
+    <path d="M248 110h20M258 100v20" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+
+    <rect x="330" y="24" width="286" height="172" rx="12" fill="#2563eb"/>
+    <rect x="352" y="46" width="110" height="128" rx="6" fill="#ffffff" fill-opacity="0.96"/>
+    <rect x="368" y="64" width="78" height="10" rx="3" fill="#1d4ed8"/>
+    <rect x="368" y="84" width="68" height="7" rx="3" fill="#93c5fd"/>
+    <rect x="368" y="99" width="74" height="7" rx="3" fill="#93c5fd"/>
+    <rect x="368" y="114" width="56" height="7" rx="3" fill="#bfdbfe"/>
+    <rect x="368" y="136" width="78" height="22" rx="4" fill="#dbeafe"/>
+    <rect x="480" y="56" width="116" height="110" rx="8" fill="#1d4ed8"/>
+    <rect x="496" y="76" width="84" height="12" rx="4" fill="#ffffff"/>
+    <rect x="496" y="100" width="66" height="10" rx="4" fill="#93c5fd"/>
+    <rect x="496" y="120" width="76" height="10" rx="4" fill="#bfdbfe"/>
+    <rect x="496" y="140" width="52" height="10" rx="4" fill="#60a5fa"/>
+
+    <rect x="24" y="214" width="286" height="172" rx="12" fill="#059669"/>
+    <rect x="44" y="236" width="246" height="128" rx="8" fill="#ffffff" fill-opacity="0.96"/>
+    <rect x="44" y="236" width="246" height="28" rx="8" fill="#047857"/>
+    <rect x="60" y="276" width="64" height="16" rx="3" fill="#d1fae5"/>
+    <rect x="134" y="276" width="64" height="16" rx="3" fill="#a7f3d0"/>
+    <rect x="208" y="276" width="64" height="16" rx="3" fill="#6ee7b7"/>
+    <rect x="60" y="302" width="64" height="16" rx="3" fill="#ecfdf5"/>
+    <rect x="134" y="302" width="64" height="16" rx="3" fill="#d1fae5"/>
+    <rect x="208" y="302" width="64" height="16" rx="3" fill="#a7f3d0"/>
+    <rect x="60" y="328" width="64" height="16" rx="3" fill="#d1fae5"/>
+    <rect x="134" y="328" width="64" height="16" rx="3" fill="#6ee7b7"/>
+    <rect x="208" y="328" width="64" height="16" rx="3" fill="#34d399"/>
+
+    <rect x="330" y="214" width="286" height="172" rx="12" fill="#d97706"/>
+    <rect x="354" y="240" width="96" height="120" rx="8" fill="#fef3c7"/>
+    <rect x="370" y="260" width="64" height="12" rx="4" fill="#b45309"/>
+    <rect x="370" y="282" width="54" height="8" rx="3" fill="#f59e0b"/>
+    <rect x="370" y="298" width="60" height="8" rx="3" fill="#f59e0b"/>
+    <path d="M466 300h38m-12-12 12 12-12 12" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="518" y="262" width="76" height="76" rx="10" fill="#ffffff"/>
+    <path d="M538 300l12 12 24-26" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </svg>`;
+}
+
 function renderHome() {
   const everydayTools = TOOLS.filter((tl) => tl.group === "everyday");
   const specialistTools = TOOLS.filter((tl) => tl.group === "specialist");
@@ -460,8 +516,17 @@ function renderHome() {
   return `
     <main class="wrap">
       <section class="atelier-hero" aria-label="Kova PDF Workspace Entry">
-        <h1>${t("home_h1")}</h1>
-        <p class="atelier-lead">${t("home_lead")}</p>
+        <div>
+          <h1>${t("home_h1")}</h1>
+          <p class="atelier-lead">${t("home_lead")}</p>
+        </div>
+
+        <div class="semantic-chip-strip" aria-label="Primary PDF workflows">
+          <a class="sem-pill red" href="${routeHref("merge-pdf")}">${lName("merge-pdf")}</a>
+          <a class="sem-pill blue" href="${routeHref("pdf-to-word")}">${lName("pdf-to-word")}</a>
+          <a class="sem-pill green" href="${routeHref("pdf-to-excel")}">${lName("pdf-to-excel")}</a>
+          <a class="sem-pill amber" href="${routeHref("compress-pdf")}">${lName("compress-pdf")}</a>
+        </div>
 
         <div class="home-dropzone" id="home-dropzone">
           <div class="home-dz-row">
@@ -477,17 +542,31 @@ function renderHome() {
             <button class="home-dz-btn" id="home-choose-btn" type="button">${t("home_choose_btn")}</button>
             <input id="home-file-input" type="file" accept="${IOS_PDF_ACCEPT}" multiple aria-label="Select local PDF files" style="display:none;"/>
           </div>
-          <div class="home-dz-quick" id="home-dz-quick">
-            <span class="home-dz-quick-label">${t("home_quick_lbl")}</span>
-            <a class="quick-jump" href="${routeHref("merge-pdf")}">${lName("merge-pdf")}</a>
-            <span class="quick-sep" aria-hidden="true">/</span>
-            <a class="quick-jump" href="${routeHref("compress-pdf")}">${lName("compress-pdf")}</a>
-            <span class="quick-sep" aria-hidden="true">/</span>
-            <a class="quick-jump" href="${routeHref("pdf-to-word")}">${lName("pdf-to-word")}</a>
-            <span class="quick-sep" aria-hidden="true">/</span>
-            <a class="quick-jump" href="${routeHref("pdf-to-excel")}">${lName("pdf-to-excel")}</a>
-          </div>
           <div id="home-staged-slot"></div>
+        </div>
+
+        <div class="atelier-visual-stage" aria-label="Local PDF Studio Visual Stage">
+          <div class="atelier-photo-tile">
+            <img src="./assets/hero_studio.jpg" alt="Archival white paper stack bound by a brushed aluminum clip with vermilion divider tab on warm stone" loading="eager" decoding="sync"/>
+          </div>
+          <div class="atelier-diagram-tile">
+            ${renderHomeVisualStageSvg()}
+          </div>
+        </div>
+
+        <div class="atelier-trust-row" aria-label="Core local guarantees">
+          <div class="atelier-trust-item">
+            <strong>${isZh() ? "0 字节云端上传" : "Zero Cloud Uploads"}</strong>
+            <span>${isZh() ? "所有文档均在本地浏览器内存直接处理，离开页面即释放。" : "Every document stays in local browser memory with zero remote storage."}</span>
+          </div>
+          <div class="atelier-trust-item">
+            <strong>${isZh() ? "原生可编辑 Office 导出" : "Editable Office Exports"}</strong>
+            <span>${isZh() ? "支持离线转换 Word、提取 Excel 表格、条款比对与像素烧录涂黑。" : "Convert to Word, extract Excel workbooks, compare clauses, and burn redactions."}</span>
+          </div>
+          <div class="atelier-trust-item">
+            <strong>${isZh() ? "免登录即开即用" : "Instant Offline Start"}</strong>
+            <span>${isZh() ? "每日免费额度无需注册账号，专业版支持断网离线密钥验证。" : "No account wall for daily local tasks, plus offline signed license keys."}</span>
+          </div>
         </div>
       </section>
 
@@ -630,7 +709,7 @@ function renderPricing() {
           <div>
             <span class="tool-tag">${t("tag_pop")}</span>
             <h2 style="margin:12px 0 6px;font-size:22px;">${t("tier_pro_name")}</h2>
-            <div class="price-num">$39 <small>${t("tier_pro_unit")}</small></div>
+            <div class="price-num">$49 <small>${t("tier_pro_unit")}</small></div>
           </div>
           <ul class="check-list">
             <li>${t("tier_pro_f1")}</li>
@@ -647,7 +726,7 @@ function renderPricing() {
           <div>
             <span class="tool-tag" style="background:var(--bg-subtle);color:var(--ink);">${t("tag_team")}</span>
             <h2 style="margin:12px 0 6px;font-size:22px;">${t("tier_team_name")}</h2>
-            <div class="price-num">$79 <small>${t("tier_team_unit")}</small></div>
+            <div class="price-num">$99 <small>${t("tier_team_unit")}</small></div>
           </div>
           <ul class="check-list">
             <li>${t("tier_team_f1")}</li>
@@ -670,7 +749,7 @@ function renderPricing() {
         <div class="license-box-row">
           <div class="field" style="flex:1 1 320px;">
             <label for="lic-input">${t("lic_lbl")}</label>
-            <input type="text" id="lic-input" placeholder="${t("lic_ph")}" autocomplete="off" spellcheck="false"/>
+            <input type="text" id="lic-input" aria-label="${t("lic_lbl")}" placeholder="${t("lic_ph")}" autocomplete="off" spellcheck="false"/>
           </div>
           <button class="btn-primary" id="btn-lic-check" type="button">${t("lic_btn")}</button>
         </div>
@@ -704,7 +783,7 @@ function renderSecurity() {
 function renderToolOptions(toolId) {
   switch (toolId) {
     case "split-pdf":
-      return `<div class="options-bar"><div class="field"><label for="opt-range">${t("opt_range")}</label><input id="opt-range" type="text" value="1-2"/></div></div>`;
+      return `<div class="options-bar"><div class="field"><label for="opt-range">${t("opt_range")}</label><input id="opt-range" aria-label="${t("opt_range")}" type="text" value="1-2"/></div></div>`;
     case "compress-pdf":
       return `<div class="options-bar" style="flex-direction:column;align-items:stretch;">
         <input id="opt-comp-mode" type="hidden" value="balanced"/>
@@ -716,31 +795,31 @@ function renderToolOptions(toolId) {
       </div>`;
     case "ocr-pdf":
       return `<div class="options-bar">
-        <div class="field"><label for="opt-ocr-cleanup">${t("opt_ocr_cleanup")}</label><select id="opt-ocr-cleanup"><option value="true" selected>${t("opt_ocr_clean_yes")}</option><option value="false">${t("opt_ocr_clean_no")}</option></select></div>
-        <div class="field" style="flex:2 1 240px;"><label for="opt-ocr-note">${t("opt_ocr_note")}</label><input id="opt-ocr-note" type="text" value="Archive 2027 Compliance Memorandum Verified" placeholder="e.g. Matter ID, Invoice #, Archive Tag"/></div>
+        <div class="field"><label for="opt-ocr-cleanup">${t("opt_ocr_cleanup")}</label><select id="opt-ocr-cleanup" aria-label="${t("opt_ocr_cleanup")}"><option value="true" selected>${t("opt_ocr_clean_yes")}</option><option value="false">${t("opt_ocr_clean_no")}</option></select></div>
+        <div class="field" style="flex:2 1 240px;"><label for="opt-ocr-note">${t("opt_ocr_note")}</label><input id="opt-ocr-note" aria-label="${t("opt_ocr_note")}" type="text" value="Archive 2027 Compliance Memorandum Verified" placeholder="e.g. Matter ID, Invoice #, Archive Tag"/></div>
       </div>`;
     case "protect-pdf":
       return `<div class="options-bar">
-        <div class="field"><label for="opt-prot-mode">${t("opt_prot_mode")}</label><select id="opt-prot-mode"><option value="protect">${t("opt_prot_enc")}</option><option value="unlock">${t("opt_prot_dec")}</option></select></div>
-        <div class="field"><label for="opt-prot-pwd">${t("opt_prot_pwd")}</label><input id="opt-prot-pwd" type="password" value="Kova-2027-Demo" placeholder="${t("opt_prot_pwd_ph")}"/></div>
+        <div class="field"><label for="opt-prot-mode">${t("opt_prot_mode")}</label><select id="opt-prot-mode" aria-label="${t("opt_prot_mode")}"><option value="protect">${t("opt_prot_enc")}</option><option value="unlock">${t("opt_prot_dec")}</option></select></div>
+        <div class="field"><label for="opt-prot-pwd">${t("opt_prot_pwd")}</label><input id="opt-prot-pwd" aria-label="${t("opt_prot_pwd")}" type="password" value="Kova-2027-Demo" placeholder="${t("opt_prot_pwd_ph")}"/></div>
       </div>`;
     case "edit-pdf":
       return `<div class="options-bar">
-        <div class="field" style="flex:2 1 260px;"><label for="opt-edit-text">${t("opt_edit_text")}</label><input id="opt-edit-text" type="text" value="APPROVED — Verified locally via Kova PDF"/></div>
-        <div class="field"><label for="opt-edit-page">${t("opt_target_page")}</label><input id="opt-edit-page" type="number" min="1" value="1"/></div>
+        <div class="field" style="flex:2 1 260px;"><label for="opt-edit-text">${t("opt_edit_text")}</label><input id="opt-edit-text" aria-label="${t("opt_edit_text")}" type="text" value="APPROVED — Verified locally via Kova PDF"/></div>
+        <div class="field"><label for="opt-edit-page">${t("opt_target_page")}</label><input id="opt-edit-page" aria-label="${t("opt_target_page")}" type="number" min="1" value="1"/></div>
       </div>`;
     case "rotate-pdf":
-      return `<div class="options-bar"><div class="field"><label for="opt-rot-deg">${t("opt_rot_deg")}</label><select id="opt-rot-deg"><option value="90">${t("opt_rot_90")}</option><option value="180">${t("opt_rot_180")}</option><option value="270">${t("opt_rot_270")}</option></select></div><div class="field"><label for="opt-del-pages">${t("opt_del_pages")}</label><input id="opt-del-pages" type="text" placeholder="${t("opt_del_ph")}"/></div></div>`;
+      return `<div class="options-bar"><div class="field"><label for="opt-rot-deg">${t("opt_rot_deg")}</label><select id="opt-rot-deg" aria-label="${t("opt_rot_deg")}"><option value="90">${t("opt_rot_90")}</option><option value="180">${t("opt_rot_180")}</option><option value="270">${t("opt_rot_270")}</option></select></div><div class="field"><label for="opt-del-pages">${t("opt_del_pages")}</label><input id="opt-del-pages" aria-label="${t("opt_del_pages")}" type="text" placeholder="${t("opt_del_ph")}"/></div></div>`;
     case "pdf-to-jpg":
-      return `<div class="options-bar"><div class="field"><label for="opt-img-fmt">${t("opt_img_fmt")}</label><select id="opt-img-fmt"><option value="image/png">${t("opt_img_png")}</option><option value="image/jpeg">${t("opt_img_jpg")}</option></select></div><div class="field"><label for="opt-img-dpi">${t("opt_img_dpi")}</label><select id="opt-img-dpi"><option value="1.5">150 DPI</option><option value="2.0" selected>200 DPI</option><option value="3.0">300 DPI</option></select></div></div>`;
+      return `<div class="options-bar"><div class="field"><label for="opt-img-fmt">${t("opt_img_fmt")}</label><select id="opt-img-fmt" aria-label="${t("opt_img_fmt")}"><option value="image/png">${t("opt_img_png")}</option><option value="image/jpeg">${t("opt_img_jpg")}</option></select></div><div class="field"><label for="opt-img-dpi">${t("opt_img_dpi")}</label><select id="opt-img-dpi" aria-label="${t("opt_img_dpi")}"><option value="1.5">150 DPI</option><option value="2.0" selected>200 DPI</option><option value="3.0">300 DPI</option></select></div></div>`;
     case "sign-pdf":
-      return `<div class="options-bar"><div class="field" style="flex:2 1 320px;"><label>${t("opt_sig_draw")}</label><canvas id="sig-pad" class="sig-pad" width="460" height="148"></canvas><div style="margin-top:6px;display:flex;gap:8px;"><button class="btn-xs" id="btn-sig-clear" type="button">${t("btn_clear")}</button><button class="btn-xs" id="btn-sig-sample" type="button">${t("opt_sig_sample")}</button></div></div><div class="field"><label for="opt-sig-page">${t("opt_target_page")}</label><input id="opt-sig-page" type="number" min="1" value="1"/></div></div>`;
+      return `<div class="options-bar"><div class="field" style="flex:2 1 320px;"><label>${t("opt_sig_draw")}</label><canvas id="sig-pad" class="sig-pad" width="460" height="148"></canvas><div style="margin-top:6px;display:flex;gap:8px;"><button class="btn-xs" id="btn-sig-clear" type="button">${t("btn_clear")}</button><button class="btn-xs" id="btn-sig-sample" type="button">${t("opt_sig_sample")}</button></div></div><div class="field"><label for="opt-sig-page">${t("opt_target_page")}</label><input id="opt-sig-page" aria-label="${t("opt_target_page")}" type="number" min="1" value="1"/></div></div>`;
     case "watermark-pdf":
-      return `<div class="options-bar"><div class="field"><label for="opt-wm-text">${t("opt_wm_text")}</label><input id="opt-wm-text" type="text" value="CONFIDENTIAL — KOVA LOCAL"/></div><div class="field"><label for="opt-wm-op">${t("opt_wm_op")}</label><input id="opt-wm-op" type="number" step="0.05" min="0.1" max="0.6" value="0.22"/></div></div>`;
+      return `<div class="options-bar"><div class="field"><label for="opt-wm-text">${t("opt_wm_text")}</label><input id="opt-wm-text" aria-label="${t("opt_wm_text")}" type="text" value="CONFIDENTIAL — KOVA LOCAL"/></div><div class="field"><label for="opt-wm-op">${t("opt_wm_op")}</label><input id="opt-wm-op" aria-label="${t("opt_wm_op")}" type="number" step="0.05" min="0.1" max="0.6" value="0.22"/></div></div>`;
     case "page-numbers":
-      return `<div class="options-bar"><div class="field"><label for="opt-num-mode">${t("opt_num_mode")}</label><select id="opt-num-mode"><option value="page_of">${t("opt_num_pageof")}</option><option value="bates">${t("opt_num_bates")}</option></select></div><div class="field"><label for="opt-bates-prefix">${t("opt_bates_pre")}</label><input id="opt-bates-prefix" type="text" value="DEF-"/></div><div class="field"><label for="opt-bates-start">${t("opt_bates_start")}</label><input id="opt-bates-start" type="number" min="1" value="142"/></div></div>`;
+      return `<div class="options-bar"><div class="field"><label for="opt-num-mode">${t("opt_num_mode")}</label><select id="opt-num-mode" aria-label="${t("opt_num_mode")}"><option value="page_of">${t("opt_num_pageof")}</option><option value="bates">${t("opt_num_bates")}</option></select></div><div class="field"><label for="opt-bates-prefix">${t("opt_bates_pre")}</label><input id="opt-bates-prefix" aria-label="${t("opt_bates_pre")}" type="text" value="DEF-"/></div><div class="field"><label for="opt-bates-start">${t("opt_bates_start")}</label><input id="opt-bates-start" aria-label="${t("opt_bates_start")}" type="number" min="1" value="142"/></div></div>`;
     case "redact-pdf":
-      return `<div class="options-bar"><div class="field"><label for="opt-red-reason">${t("opt_red_reason")}</label><select id="opt-red-reason"><option value="FRCP 5.2">FRCP 5.2 (PII / SSN / EIN)</option><option value="(b)(6)">FOIA (b)(6) Privacy</option><option value="GLBA NPI">GLBA Financial</option></select></div><div class="field"><label>${t("opt_red_canvas")}</label><span style="font-size:13px;color:var(--ink-3);">${t("opt_red_hint")}</span></div></div>`;
+      return `<div class="options-bar"><div class="field"><label for="opt-red-reason">${t("opt_red_reason")}</label><select id="opt-red-reason" aria-label="${t("opt_red_reason")}"><option value="FRCP 5.2">FRCP 5.2 (PII / SSN / EIN)</option><option value="(b)(6)">FOIA (b)(6) Privacy</option><option value="GLBA NPI">GLBA Financial</option></select></div><div class="field"><label>${t("opt_red_canvas")}</label><span style="font-size:13px;color:var(--ink-3);">${t("opt_red_hint")}</span></div></div>`;
     default:
       return "";
   }
@@ -807,7 +886,7 @@ function renderToolWorkbench(rawTool) {
             <button class="btn-secondary" id="btn-load-sample" type="button">${sampleBtnLabel}</button>
           </div>
           <p class="dropzone-hint">${t("dropzone_hint")}</p>
-          <input id="file-input" type="file" accept="${safeAccept}" ${tool.multi ? "multiple" : ""} style="display:none;" />
+          <input id="file-input" type="file" accept="${safeAccept}" ${tool.multi ? "multiple" : ""} aria-label="${chooseLabel}" style="display:none;" />
         </div>
 
         <div id="file-list-slot"></div>

@@ -11,7 +11,7 @@ import {
   routeHref,
   suiteHref,
   KOVA_SUITE_DEFAULT_MEMBERS,
-} from "./runtime_core.js?v=2c15b02a";
+} from "./runtime_core.js?v=d2c1fc6a";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -51,7 +51,7 @@ const TIERS = Object.freeze([
     name_zh: "Kova Access 专业版",
     tag_en: "Public Sector & Higher Ed",
     tag_zh: "公共机构与高校推荐",
-    price_usd: 49,
+    price_usd: 199,
     featured: true,
     unit_en: "/ year",
     unit_zh: "/ 年",
@@ -74,7 +74,7 @@ const TIERS = Object.freeze([
     name_zh: "合规团队与 Kova 全家桶",
     tag_en: "Organization License",
     tag_zh: "团队与部门授权",
-    price_usd: 99,
+    price_usd: 399,
     unit_en: "/ seat / year",
     unit_zh: "/ 席位 / 年",
     features_en: [
@@ -298,6 +298,7 @@ function defaultTabForRoute(route) {
 }
 
 const state = {
+  workspaceActive: INITIAL_ROUTE !== "home",
   specimens: [],
   activeSpecimenId: "university_syllabus_red",
   doc: null,
@@ -714,12 +715,12 @@ function renderSelectedNodeEditor(doc, ev, zh) {
         <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
           <div class="civic-field">
             <label for="node-alt-input">${escHtml(zh ? "图像替代文本 (/Alt Text)" : "Alternative Text (/Alt)")}</label>
-            <input type="text" id="node-alt-input" class="${isBad ? "is-invalid" : ""}" value="${escHtml(altVal)}"
+            <input type="text" id="node-alt-input" aria-label="${escHtml(zh ? "图像替代文本 (/Alt Text)" : "Alternative Text (/Alt)")}" class="${isBad ? "is-invalid" : ""}" value="${escHtml(altVal)}"
               placeholder="${escHtml(zh ? "输入可供读屏软件朗读的清晰图表描述..." : "Describe the data or meaning conveyed by this figure...")}"
               ${node.decorative ? "disabled" : ""}/>
           </div>
           <label class="flag-check-label">
-            <input type="checkbox" id="node-artifact-chk" ${node.decorative && node.artifact_tagged ? "checked" : ""}/>
+            <input type="checkbox" id="node-artifact-chk" aria-label="${escHtml(zh ? "标记为纯装饰性图形" : "Mark as Decorative Visual")}" ${node.decorative && node.artifact_tagged ? "checked" : ""}/>
             <span>${escHtml(zh ? "标记为纯装饰性图形 (/Artifact，读屏器静音跳过)" : "Mark as Decorative Visual (/Artifact — skipped by screen readers)")}</span>
           </label>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
@@ -747,7 +748,7 @@ function renderSelectedNodeEditor(doc, ev, zh) {
       <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;">
         <div class="civic-field" style="width:180px;">
           <label for="node-heading-select">${escHtml(zh ? "标题语义级别" : "Heading Tag Level")}</label>
-          <select id="node-heading-select">
+          <select id="node-heading-select" aria-label="${escHtml(zh ? "标题语义级别" : "Heading Tag Level")}">
             ${["H1", "H2", "H3", "H4", "H5", "H6"].map((h) => `<option value="${h}" ${node.role === h ? "selected" : ""}>${h}</option>`).join("")}
           </select>
         </div>
@@ -822,21 +823,21 @@ function renderInspectorTab(doc, ev, zh) {
     <div class="meta-editor-grid">
       <div class="civic-field">
         <label for="meta-title-input">${escHtml(i18n.t("lbl_doc_title"))}</label>
-        <input type="text" id="meta-title-input" class="${!m.title ? "is-invalid" : ""}" value="${escHtml(m.title || "")}" placeholder="${escHtml(i18n.t("ph_doc_title"))}"/>
+        <input type="text" id="meta-title-input" aria-label="${escHtml(i18n.t("lbl_doc_title"))}" class="${!m.title ? "is-invalid" : ""}" value="${escHtml(m.title || "")}" placeholder="${escHtml(i18n.t("ph_doc_title"))}"/>
       </div>
       <div class="civic-field">
         <label for="meta-lang-select">${escHtml(i18n.t("lbl_doc_lang"))}</label>
-        <select id="meta-lang-select" class="${!m.lang ? "is-invalid" : ""}">
+        <select id="meta-lang-select" aria-label="${escHtml(i18n.t("lbl_doc_lang"))}" class="${!m.lang ? "is-invalid" : ""}">
           ${langs.map((code) => `<option value="${escHtml(code)}" ${m.lang === code ? "selected" : ""}>${escHtml(code || i18n.t("lang_unset"))}</option>`).join("")}
         </select>
       </div>
     </div>
     <div class="meta-flags-row">
-      <label class="flag-check-label"><input type="checkbox" id="chk-display-title" ${m.display_doc_title ? "checked" : ""}/><span>${escHtml(i18n.t("chk_display_title"))}</span></label>
-      <label class="flag-check-label"><input type="checkbox" id="chk-marked-true" ${m.marked_true ? "checked" : ""}/><span>${escHtml(i18n.t("chk_marked"))}</span></label>
-      <label class="flag-check-label"><input type="checkbox" id="chk-struct-tree" ${m.has_struct_tree ? "checked" : ""}/><span>${escHtml(i18n.t("chk_struct"))}</span></label>
-      <label class="flag-check-label"><input type="checkbox" id="chk-tabs-s" ${(m.pages_with_tabs_s || 0) >= (m.page_count || 1) ? "checked" : ""}/><span>${escHtml(i18n.t("chk_tabs"))}</span></label>
-      <label class="flag-check-label"><input type="checkbox" id="chk-xmp-ua" ${m.pdfua_xmp ? "checked" : ""}/><span>${escHtml(i18n.t("chk_xmp"))}</span></label>
+      <label class="flag-check-label"><input type="checkbox" id="chk-display-title" aria-label="${escHtml(i18n.t("chk_display_title"))}" ${m.display_doc_title ? "checked" : ""}/><span>${escHtml(i18n.t("chk_display_title"))}</span></label>
+      <label class="flag-check-label"><input type="checkbox" id="chk-marked-true" aria-label="${escHtml(i18n.t("chk_marked"))}" ${m.marked_true ? "checked" : ""}/><span>${escHtml(i18n.t("chk_marked"))}</span></label>
+      <label class="flag-check-label"><input type="checkbox" id="chk-struct-tree" aria-label="${escHtml(i18n.t("chk_struct"))}" ${m.has_struct_tree ? "checked" : ""}/><span>${escHtml(i18n.t("chk_struct"))}</span></label>
+      <label class="flag-check-label"><input type="checkbox" id="chk-tabs-s" aria-label="${escHtml(i18n.t("chk_tabs"))}" ${(m.pages_with_tabs_s || 0) >= (m.page_count || 1) ? "checked" : ""}/><span>${escHtml(i18n.t("chk_tabs"))}</span></label>
+      <label class="flag-check-label"><input type="checkbox" id="chk-xmp-ua" aria-label="${escHtml(i18n.t("chk_xmp"))}" ${m.pdfua_xmp ? "checked" : ""}/><span>${escHtml(i18n.t("chk_xmp"))}</span></label>
     </div>
   </div>
   ${renderSelectedNodeEditor(doc, ev, zh)}
@@ -901,25 +902,25 @@ function renderContrastTab(doc, ev, zh) {
       <label for="lab-fg-hex">${escHtml(i18n.t("contrast_fg"))}</label>
       <div class="color-picker-row">
         <input type="color" id="lab-fg-picker" value="${escHtml(res.fg_hex)}" aria-label="${escHtml(i18n.t("contrast_fg"))}"/>
-        <input type="text" id="lab-fg-hex" value="${escHtml(res.fg_hex)}" maxlength="7"/>
+        <input type="text" id="lab-fg-hex" aria-label="${escHtml(i18n.t("contrast_fg"))} Hex" value="${escHtml(res.fg_hex)}" maxlength="7"/>
       </div>
     </div>
     <div class="civic-field">
       <label for="lab-bg-hex">${escHtml(i18n.t("contrast_bg"))}</label>
       <div class="color-picker-row">
         <input type="color" id="lab-bg-picker" value="${escHtml(res.bg_hex)}" aria-label="${escHtml(i18n.t("contrast_bg"))}"/>
-        <input type="text" id="lab-bg-hex" value="${escHtml(res.bg_hex)}" maxlength="7"/>
+        <input type="text" id="lab-bg-hex" aria-label="${escHtml(i18n.t("contrast_bg"))} Hex" value="${escHtml(res.bg_hex)}" maxlength="7"/>
       </div>
     </div>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">
     <div class="civic-field" style="width:120px;">
       <label for="lab-font-px">${escHtml(i18n.t("contrast_size"))}</label>
-      <input type="number" id="lab-font-px" min="10" max="48" value="${lab.fontPx}"/>
+      <input type="number" id="lab-font-px" aria-label="${escHtml(i18n.t("contrast_size"))}" min="10" max="48" value="${lab.fontPx}"/>
     </div>
     <div class="civic-field" style="width:130px;">
       <label for="lab-font-weight">${escHtml(i18n.t("contrast_weight"))}</label>
-      <select id="lab-font-weight">
+      <select id="lab-font-weight" aria-label="${escHtml(i18n.t("contrast_weight"))}">
         <option value="400" ${lab.fontWeight === 400 ? "selected" : ""}>400 Regular</option>
         <option value="600" ${lab.fontWeight === 600 ? "selected" : ""}>600 SemiBold</option>
         <option value="700" ${lab.fontWeight === 700 ? "selected" : ""}>700 Bold</option>
@@ -990,12 +991,12 @@ function renderAltMatrixTab(doc, ev, zh) {
       <td><strong>${escHtml(fig.figure_id || fig.id)}</strong><div style="font-size:11.5px;color:var(--ink-muted);">P.${fig.page || 1}</div></td>
       <td><span class="status-chip ${diag.status}">${diag.status}</span></td>
       <td>
-        <input type="text" class="alt-inline-input" data-matrix-alt="${escHtml(fig.id)}" value="${escHtml(fig.alt || "")}"
+        <input type="text" class="alt-inline-input" aria-label="Alternative text for ${escHtml(fig.figure_id || fig.id)}" data-matrix-alt="${escHtml(fig.id)}" value="${escHtml(fig.alt || "")}"
           placeholder="${escHtml(zh ? "输入语义替代文本..." : "Enter descriptive Alt text...")}" ${fig.decorative ? "disabled" : ""}/>
       </td>
       <td>
         <label class="flag-check-label" style="min-height:36px;">
-          <input type="checkbox" data-matrix-artifact="${escHtml(fig.id)}" ${fig.decorative && fig.artifact_tagged ? "checked" : ""}/>
+          <input type="checkbox" aria-label="Mark ${escHtml(fig.figure_id || fig.id)} as Artifact" data-matrix-artifact="${escHtml(fig.id)}" ${fig.decorative && fig.artifact_tagged ? "checked" : ""}/>
           <span>/Artifact</span>
         </label>
       </td>
@@ -1102,6 +1103,30 @@ function renderLicensingSection(isStandalonePricing) {
   </section>`;
 }
 
+function renderEntryMain() {
+  const zh = i18n.isZh();
+  return `<main id="audit-main" class="access-entry-shell">
+    <section class="access-entry-copy">
+      <div class="audit-kicker">ISO 14289-1 · WCAG 2.2 · ADA Title II (2026) · EU EAA</div>
+      <h1>${escHtml(i18n.t("h1_home"))}</h1>
+      <p class="audit-subtitle">${escHtml(i18n.t("sub_home"))}</p>
+      <div class="access-entry-card" id="access-entry-card">
+        <div class="file-drop-title">${escHtml(i18n.t("drop_title"))}</div>
+        <div class="file-drop-hint">${escHtml(i18n.t("drop_hint"))}</div>
+        <div class="access-entry-actions">
+          <button type="button" class="btn-civic-primary" id="btn-access-run-sample">${escHtml(zh ? "运行 PDF/UA 无障碍审计" : "Run PDF/UA Sample Audit")}</button>
+          <button type="button" class="btn-civic-secondary" id="btn-access-open-bench">${escHtml(zh ? "打开无障碍修复工作台" : "Open Remediation Workbench")}</button>
+          <label for="access-entry-file-input" class="btn-civic-secondary" style="cursor:pointer;">${escHtml(i18n.t("btn_choose_file"))}</label>
+          <input type="file" id="access-entry-file-input" aria-label="${escHtml(i18n.t("btn_choose_file"))}" class="sr-only-input" accept=".pdf,.html,.htm,application/pdf,text/html"/>
+        </div>
+      </div>
+    </section>
+    <figure class="access-entry-stage">
+      <img src="./assets/hero.jpg" alt="${escHtml(zh ? "政务级 PDF/UA 结构树、无障碍朗读顺序与 WCAG 2.2 对比度审校实景" : "Civic PDF/UA document accessibility structure tree and WCAG 2.2 audit desk")}" loading="eager" decoding="sync"/>
+    </figure>
+  </main>`;
+}
+
 function renderWorkbenchMain() {
   const eng = getEngine();
   const zh = i18n.isZh();
@@ -1124,7 +1149,7 @@ function renderWorkbenchMain() {
         <p class="audit-subtitle">${escHtml(i18n.t("sub_home"))}</p>
       </div>
       <div class="audit-quick-links">
-        <a class="btn-civic-secondary" href="${escHtml(routeHref("pricing", BASE))}">${escHtml(zh ? "专业版许可 $49/年" : "Pro License $49/yr")}</a>
+        <a class="btn-civic-secondary" href="${escHtml(routeHref("pricing", BASE))}">${escHtml(zh ? "专业版许可 $199/年" : "Pro License $199/yr")}</a>
       </div>
     </section>
 
@@ -1135,7 +1160,7 @@ function renderWorkbenchMain() {
           <div class="file-drop-hint">${escHtml(i18n.t("drop_hint"))}</div>
           <div class="file-drop-actions">
             <label for="a11y-file-input" class="btn-civic-primary">${escHtml(i18n.t("btn_choose_file"))}</label>
-            <input type="file" id="a11y-file-input" class="sr-only-input" accept=".pdf,.html,.htm,application/pdf,text/html"/>
+            <input type="file" id="a11y-file-input" aria-label="${escHtml(i18n.t("btn_choose_file"))}" class="sr-only-input" accept=".pdf,.html,.htm,application/pdf,text/html"/>
             <button type="button" class="btn-civic-secondary" id="btn-reset-specimen">${escHtml(i18n.t("btn_reparse"))}</button>
           </div>
         </div>
@@ -1678,6 +1703,7 @@ function renderApp() {
   let mainHtml = "";
   if (INITIAL_ROUTE === "pricing") mainHtml = renderPricingRouteMain();
   else if (INITIAL_ROUTE === "security") mainHtml = renderSecurityRouteMain();
+  else if (!state.workspaceActive) mainHtml = renderEntryMain();
   else mainHtml = renderWorkbenchMain();
 
   app.innerHTML = renderHeaderChrome(INITIAL_ROUTE) + mainHtml + renderColophonFooter();
@@ -1711,6 +1737,22 @@ function renderApp() {
         sha256: digest,
       };
       renderApp();
+    });
+  } else if (!state.workspaceActive) {
+    document.getElementById("btn-access-run-sample")?.addEventListener("click", () => {
+      state.workspaceActive = true;
+      renderApp();
+    });
+    document.getElementById("btn-access-open-bench")?.addEventListener("click", () => {
+      state.workspaceActive = true;
+      renderApp();
+    });
+    document.getElementById("access-entry-file-input")?.addEventListener("change", (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (!f) return;
+      state.workspaceActive = true;
+      handleUploadedFile(f);
     });
   } else {
     bindWorkbenchEvents();

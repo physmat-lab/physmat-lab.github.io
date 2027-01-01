@@ -5,30 +5,34 @@
  * ============================================================================ */
 
 :root {
-  --desk-bg: #efeae0;
-  --desk-dot: rgba(68, 56, 40, 0.085);
-  --panel-bg: #fbf8f2;
+  --desk-bg: #ffffff;
+  --desk-dot: rgba(29, 78, 216, 0.04);
+  --panel-bg: #f8f9fa;
   --card-bg: #ffffff;
-  --paper-bg: #fffefb;
-  --ink-strong: #191714;
-  --ink-body: #332f29;
-  --ink-muted: #686156;
-  --border-soft: #ded6c7;
-  --border-strong: #231f1a;
-  --brand-tint: #b84414;
-  --brand-tint-soft: #fdf0e9;
-  --stamp-paid: #15633e;
-  --stamp-paid-bg: #eaf7f0;
-  --stamp-est: #9a5200;
-  --stamp-est-bg: #fef6e4;
-  --danger: #b3261e;
-  --danger-bg: #fdeceb;
-  --shadow-paper: 0 20px 44px rgba(26, 21, 15, 0.11), 0 3px 8px rgba(26, 21, 15, 0.06);
-  --shadow-card: 0 1px 2px rgba(26, 21, 15, 0.05);
+  --paper-bg: #ffffff;
+  --ink-strong: #141a24;
+  --ink-body: #273142;
+  --ink-muted: #465060;
+  --border-soft: #d3dacd;
+  --border-strong: #1a2333;
+  --brand-tint: #1d4ed8;
+  --brand-tint-dark: #1e40af;
+  --brand-tint-soft: #e8effd;
+  --craft-amber: #d97706;
+  --craft-amber-ink: #92400e;
+  --craft-amber-soft: #fef3c7;
+  --stamp-paid: #155e3c;
+  --stamp-paid-bg: #e7f6ee;
+  --stamp-est: #92400e;
+  --stamp-est-bg: #fef3c7;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --shadow-paper: 0 20px 44px rgba(20, 26, 36, 0.10), 0 3px 8px rgba(20, 26, 36, 0.05);
+  --shadow-card: 0 1px 2px rgba(20, 26, 36, 0.05);
   --radius-xs: 6px;
   --radius-sm: 9px;
   --radius-md: 13px;
-  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --font-ui: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", monospace;
 }
 
@@ -73,9 +77,9 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(251, 248, 242, 0.96);
+  background: rgba(241, 243, 236, 0.96);
   backdrop-filter: blur(8px);
-  border-bottom: 1.5px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
   padding-top: env(safe-area-inset-top);
 }
 
@@ -143,8 +147,8 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   gap: 4px;
   padding: 3px;
   border-radius: 10px;
-  background: #e7e0d2;
-  border: 1px solid #d4cbb9;
+  background: #e5eae0;
+  border: 1px solid var(--border-soft);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -1699,10 +1703,150 @@ main.studio-shell {
 }
 
 /* ============================================================================
- * Native Print Output (@media print): Clean Full-Bleed Invoice Paper Only
+ * Two-State Craftsman Entry Hero (Left · Framed Stage · Asymmetric Two-Col Split)
  * ============================================================================ */
+.kb-entry-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 28px 36px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.62fr) minmax(0, 1.48fr);
+  align-items: center;
+  gap: 32px;
+}
+
+.kb-entry-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.kb-entry-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--craft-amber-ink);
+}
+
+.kb-entry-h1 {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: clamp(32px, 3.4vw, 46px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+
+.kb-entry-lead {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-body);
+}
+
+.kb-entry-actions {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.kb-entry-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 10px;
+  border: 1.5px solid var(--brand-tint);
+  background: var(--brand-tint);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.kb-entry-btn-primary:hover {
+  background: var(--brand-tint-dark);
+  transform: translateY(-1px);
+}
+
+.kb-entry-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink-strong);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.kb-entry-btn-secondary:hover {
+  background: var(--ink-strong);
+  color: #ffffff;
+}
+
+.kb-entry-metrics {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.kb-entry-metrics strong {
+  color: var(--brand-tint);
+  font-weight: 800;
+}
+
+.kb-entry-visual {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  background: var(--card-bg);
+}
+
+.kb-entry-hero-img {
+  width: 100%;
+  height: clamp(360px, 76vh, 690px);
+  object-fit: cover;
+  object-position: 60% 50%;
+  display: block;
+}
+
+@media (max-width: 960px) {
+  .kb-entry-main {
+    grid-template-columns: 1fr;
+    padding: 18px 16px 36px;
+    gap: 20px;
+  }
+  .kb-entry-hero-img { height: 280px; }
+}
+
+/* ============================================================================
+ * Native Print Output (@page + @media print): Clean Full-Bleed Invoice Paper
+ * ============================================================================ */
+@page {
+  size: auto;
+  margin: 14mm;
+}
+
 @media print {
-  @page { margin: 10mm; }
+  @page { size: auto; margin: 14mm; }
   body {
     background: #ffffff !important;
     background-image: none !important;
@@ -1715,7 +1859,8 @@ main.studio-shell {
   .receipt-banner,
   .studio-footer,
   .mobile-sticky-dock,
-  .drawer-backdrop {
+  .drawer-backdrop,
+  .kb-entry-actions {
     display: none !important;
   }
   main.studio-shell {

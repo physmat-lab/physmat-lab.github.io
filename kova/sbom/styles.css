@@ -1,58 +1,59 @@
 /* ============================================================================
- * Kova SBOM — Obsidian Hardware Cleanroom Console Stylesheet
- * Palette: 5-step Cold Obsidian Graphite (#08090A -> #1D1F24) + Single Titanium Teal (#5EBCB6)
- * Typography: Apple China CJK Sans fallback on both --font-sans and --font-mono (modern CJK only)
- * Guardrails: 0 pure #000, 0 harsh white blocks, 0 AI purple, >=12px readable type, 0 overflow
+ * Kova SBOM — Cleanroom Hardware Slate Console Stylesheet
+ * Palette: Cleanroom Deep Slate Blue (#101923 -> #233850) + Industrial Compliance Emerald (#10B981)
+ * Typography: Industrial Display Mono headings + Modern CJK Sans fallback
+ * Guardrails: 0 pure #000, 0 harsh white blocks, 0 AI purple, >=4.5:1 AA contrast, 0 overflow
  * ============================================================================ */
 
 :root {
   --bg-void: #08090A;
-  --bg-rail: #0C0D10;
-  --bg-panel: #111215;
-  --bg-elevated: #17181C;
-  --bg-active: #1D1F24;
+  --bg-rail: #0D0F12;
+  --bg-panel: #121519;
+  --bg-elevated: #181C22;
+  --bg-active: #20252E;
 
-  --surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.038) 0%, rgba(255, 255, 255, 0.008) 100%);
-  --surface-inset: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+  --surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+  --surface-inset: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
-  --border-subtle: rgba(255, 255, 255, 0.075);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --border-focus: rgba(94, 188, 182, 0.55);
+  --border-subtle: rgba(186, 214, 240, 0.12);
+  --border-strong: rgba(186, 214, 240, 0.22);
+  --border-focus: rgba(16, 185, 129, 0.65);
 
-  --ink-primary: #F7F8F8;
-  --ink-secondary: #B4B8C2;
-  --ink-muted: #8A8F98;
+  --ink-primary: #EEF4FA;
+  --ink-secondary: #B8C8D8;
+  --ink-muted: #92A7BC;
 
-  --accent: #5EBCB6;
-  --accent-soft: rgba(94, 188, 182, 0.12);
-  --accent-border: rgba(94, 188, 182, 0.34);
+  --accent: #10B981;
+  --accent-soft: rgba(16, 185, 129, 0.15);
+  --accent-border: rgba(16, 185, 129, 0.42);
 
-  --cta-bg: linear-gradient(180deg, #F0F1F3 0%, #D8DADF 100%);
-  --cta-bg-hover: linear-gradient(180deg, #F7F8FA 0%, #E3E5E9 100%);
-  --cta-ink: #0B0C0E;
+  --cta-bg: linear-gradient(180deg, #10B981 0%, #059669 100%);
+  --cta-bg-hover: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+  --cta-ink: #041A12;
 
-  --sev-crit: #F06464;
-  --sev-crit-bg: rgba(240, 100, 100, 0.13);
-  --sev-crit-bd: rgba(240, 100, 100, 0.36);
+  --sev-crit: #F87171;
+  --sev-crit-bg: rgba(248, 113, 113, 0.14);
+  --sev-crit-bd: rgba(248, 113, 113, 0.4);
 
-  --sev-high: #E5A93C;
-  --sev-high-bg: rgba(229, 169, 60, 0.13);
-  --sev-high-bd: rgba(229, 169, 60, 0.36);
+  --sev-high: #FBBF24;
+  --sev-high-bg: rgba(251, 191, 36, 0.14);
+  --sev-high-bd: rgba(251, 191, 36, 0.4);
 
-  --sev-med: #68A8E8;
-  --sev-med-bg: rgba(104, 168, 232, 0.13);
-  --sev-med-bd: rgba(104, 168, 232, 0.36);
+  --sev-med: #60A5FA;
+  --sev-med-bg: rgba(96, 165, 250, 0.14);
+  --sev-med-bd: rgba(96, 165, 250, 0.4);
 
-  --sev-clean: #3FCF8E;
-  --sev-clean-bg: rgba(63, 207, 142, 0.12);
-  --sev-clean-bd: rgba(63, 207, 142, 0.34);
+  --sev-clean: #34D399;
+  --sev-clean-bg: rgba(52, 211, 153, 0.14);
+  --sev-clean-bd: rgba(52, 211, 153, 0.4);
 
   --r-sm: 6px;
   --r-md: 10px;
   --r-lg: 14px;
   --max-w: 1420px;
 
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --font-heading: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-sans: "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", monospace;
 }
 
@@ -66,13 +67,18 @@ html, body {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--bg-void);
-  background-image: radial-gradient(960px 380px at 50% -110px, rgba(94, 188, 182, 0.085) 0%, rgba(8, 9, 10, 0) 72%);
+  background-image: radial-gradient(960px 420px at 78% -90px, rgba(16, 185, 129, 0.11) 0%, rgba(16, 25, 35, 0) 72%);
   color: var(--ink-primary);
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.015em;
 }
 
 #app {
@@ -113,7 +119,7 @@ button, input, select {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(12, 13, 16, 0.92);
+  background: rgba(16, 25, 35, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-subtle);
@@ -1500,5 +1506,171 @@ button, input, select {
   }
   .cra-card-pad {
     padding: 12px;
+  }
+}
+
+/* ============================================================================
+ * Two-State Clean Entry Stage (MF-G09-7665 <=8 controls, <=2 panels, balanced r_vis)
+ * ============================================================================ */
+.cra-entry-shell {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 44px 28px 64px;
+  min-height: calc(100dvh - 58px);
+  display: flex;
+  align-items: center;
+}
+
+.cra-entry-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.72fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.cra-entry-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cra-entry-kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cra-entry-h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.12;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.cra-entry-lead {
+  margin: 0;
+  max-width: 54ch;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.cra-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.cra-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.cra-entry-visual {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  justify-self: end;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--bg-panel);
+}
+
+.cra-entry-visual img {
+  display: block;
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+}
+
+.cra-entry-points {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.cra-entry-caption {
+  padding: 12px 16px;
+  background: var(--bg-rail);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.cra-entry-caption strong {
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .cra-entry-shell {
+    padding: 28px 16px 40px;
+    min-height: auto;
+  }
+  .cra-entry-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* ============================================================================
+ * Print-Ready Compliance Dossier Layout (MF-G09-7679)
+ * ============================================================================ */
+@page {
+  size: auto;
+  margin: 14mm;
+}
+
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #111827 !important;
+    font-size: 11pt;
+  }
+  .cra-cmdbar,
+  .cra-footer,
+  .cra-mobile-drawer,
+  .cra-intake-bar,
+  .cra-subtabs,
+  .cra-head-actions,
+  .cra-entry-actions,
+  button,
+  input[type="file"] {
+    display: none !important;
+  }
+  .cra-panel,
+  .cra-entry-visual {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .mono, .num-tab, td, th {
+    font-variant-numeric: tabular-nums;
   }
 }

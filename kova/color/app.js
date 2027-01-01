@@ -50,9 +50,9 @@ const SUITE_CFG = {
       id: "pro_annual",
       name_en: "Kova Color Pro",
       name_zh: "Kova Color 专业版",
-      tag_en: "80%+ Off Dehancer",
-      tag_zh: "主力推荐 · 比 Dehancer 省 80%+",
-      price_usd: 39,
+      tag_en: "40%–73% Off Dehancer",
+      tag_zh: "主力推荐 · 比 Dehancer 省 40%–73%",
+      price_usd: 119,
       featured: true,
       unit_en: "/ year (vs Dehancer $199–$449/yr)",
       unit_zh: "/ 年（对比 Dehancer $199–$449/年）",
@@ -75,7 +75,7 @@ const SUITE_CFG = {
       name_zh: "后期工作室与 Kova 全家桶",
       tag_en: "Multi-Bay Studio",
       tag_zh: "多机房团队版",
-      price_usd: 79,
+      price_usd: 249,
       unit_en: "/ seat / year",
       unit_zh: "/ 席位 / 年",
       features_en: [
@@ -192,8 +192,8 @@ const DICT_EN = {
   spec_2_l: "ARRI LogC3/C4, S-Log3, RED IPP2, ACEScct",
   spec_3_k: "0 Bytes",
   spec_3_l: "Footage never leaves your browser RAM",
-  spec_4_k: "$39 / yr",
-  spec_4_l: "Save 80%+ vs $199–$449/yr grading plugins",
+  spec_4_k: "$119 / yr",
+  spec_4_l: "Save 40%–73% vs $199–$449/yr grading plugins",
   pricing_h1: "Simple Pricing for Working Colorists",
   pricing_lead: "Local browser processing eliminates cloud rendering bills. Instant checkout and offline license activation.",
   tier_free_cta: "Open Darkroom Free",
@@ -302,8 +302,8 @@ const DICT_ZH = {
   spec_2_l: "内置 ARRI LogC3/C4、S-Log3、RED IPP2、ACEScct",
   spec_3_k: "0 字节上传",
   spec_3_l: "未发布样片与剧照绝不离开本机浏览器内存",
-  spec_4_k: "$39 / 年",
-  spec_4_l: "对比 Dehancer $199–$449/年立省 80%+",
+  spec_4_k: "$119 / 年",
+  spec_4_l: "对比 Dehancer $199–$449/年立省 40%–73%",
   pricing_h1: "为一线调色师与剪辑师打造的透明定价",
   pricing_lead: "纯本地浏览器算力省去云端转码成本，支持一键结账与离网本地授权激活。",
   tier_free_cta: "免费进入调色暗房",
@@ -339,6 +339,7 @@ function getInitialTab(route) {
 
 function getDefaultState(route) {
   const base = {
+    workbenchOpen: route !== "home" || (typeof window !== "undefined" && (window.location.hash === "#studio" || window.location.hash === "#workbench")),
     presetId: "kodak_2383",
     stillMode: route === "aces2-transform" ? "log_cinema_frame" : "neon_darkroom",
     customStillName: "",
@@ -1172,13 +1173,40 @@ function renderSuiteBar(activeRoute) {
 }
 
 function sliderHtml(id, labelKey, min, max, step, val, fmt) {
+  const lbl = i18n.t(labelKey);
   return `<div class="slider-row">
     <div class="slider-head">
-      <label class="slider-name" for="${id}">${escHtml(i18n.t(labelKey))}</label>
+      <label class="slider-name" for="${id}">${escHtml(lbl)}</label>
       <span class="slider-val mono-num" id="${id}-val">${escHtml(fmt(val))}</span>
     </div>
-    <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"/>
+    <input type="range" id="${id}" aria-label="${escHtml(lbl)}" min="${min}" max="${max}" step="${step}" value="${val}"/>
   </div>`;
+}
+
+function renderEntryStage() {
+  const zh = i18n.isZh();
+  const heroSrc = BASE === "." ? "./assets/hero.jpg?v=87cfc3e6" : `${BASE}/assets/hero.jpg?v=87cfc3e6`;
+  return `<main class="kc-entry-main">
+    <figure class="kc-entry-cinema-frame">
+      <img class="kc-entry-hero-img" src="${escHtml(heroSrc)}" alt="${escHtml(zh ? "暖钨丝暗房灯箱上的 35mm 柯达电影胶片条与电影定焦镜头" : "Cinema prime lens beside backlit 35mm warm tungsten film strip on darkroom table")}" width="1280" height="720" fetchpriority="high"/>
+    </figure>
+    <section class="kc-entry-footer-bar">
+      <div class="kc-entry-copy">
+        <div class="kc-entry-kicker">${escHtml(zh ? "电影级调色暗房 · ACES 2.0 · 33³ .cube & 达芬奇 .dctl" : "Cinema Grading Darkroom · ACES 2.0 · 33³ .cube & Resolve .dctl")}</div>
+        <h1 class="kc-entry-h1">${escHtml(zh ? "暖钨丝电影暗房与 3D LUT 实景校色" : "Film Halation, ACES 2.0 & 3D .cube LUT Darkroom")}</h1>
+        <p class="kc-entry-lead">${escHtml(zh ? "在浏览器本地内存完成 LogC3/S-Log3/IPP2 还原、三段色轮、物理红通道胶片光晕与 33³ .cube / .dctl 导出，0 字节上传。" : "Grade ARRI LogC3, S-Log3, and RED IPP2 stills locally with live RGB scopes, 3-way wheels, optical halation, and 33³ .cube / .dctl export.")}</p>
+        <div class="kc-entry-specs">
+          <span><strong>33×33×33</strong> .cube LUT</span>
+          <span><strong>6 Log</strong> ARRI · Sony · RED</span>
+          <span><strong>0 B</strong> ${escHtml(zh ? "样片零外传" : "Footage Uploaded")}</span>
+        </div>
+      </div>
+      <div class="kc-entry-actions">
+        <button type="button" class="kc-entry-btn-primary" id="btn-enter-darkroom">${escHtml(zh ? "进入调色暗房" : "Launch Grading Darkroom")}</button>
+        <button type="button" class="kc-entry-btn-secondary" id="btn-load-log-sample">${escHtml(zh ? "载入 LogC3 样片" : "Load LogC3 Sample")}</button>
+      </div>
+    </section>
+  </main>`;
 }
 
 function renderDarkroomWorkbench(route) {
@@ -1201,8 +1229,8 @@ function renderDarkroomWorkbench(route) {
         <p>${escHtml(i18n.t(sk))}</p>
       </div>
       <div class="ribbon-actions">
-        <input type="file" id="still-file-input" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden/>
-        <input type="file" id="cube-file-input" accept=".cube,text/plain" hidden/>
+        <input type="file" id="still-file-input" aria-label="${escHtml(i18n.t("btn_load_still"))}" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden/>
+        <input type="file" id="cube-file-input" aria-label="${escHtml(i18n.t("btn_load_cube"))}" accept=".cube,text/plain" hidden/>
         <button type="button" class="btn-secondary" id="btn-trigger-still">${escHtml(i18n.t("btn_load_still"))}</button>
         <button type="button" class="btn-ghost" id="btn-trigger-cube">${escHtml(i18n.t("btn_load_cube"))}</button>
         <button type="button" class="btn-ghost" id="btn-reset-grade">${escHtml(i18n.t("btn_reset"))}</button>
@@ -1901,8 +1929,10 @@ function renderApp() {
   if (!app) return;
 
   let bodyHtml = "";
+  const isEntryState = INITIAL_ROUTE === "home" && !STATE.workbenchOpen;
   if (INITIAL_ROUTE === "pricing") bodyHtml = renderPricingPage();
   else if (INITIAL_ROUTE === "security") bodyHtml = renderSecurityPage();
+  else if (isEntryState) bodyHtml = renderEntryStage();
   else bodyHtml = renderDarkroomWorkbench(INITIAL_ROUTE);
 
   const quickLinks = [
@@ -1964,6 +1994,18 @@ function renderApp() {
       out.innerHTML = i18n.isZh()
         ? `<strong>验证通过 · 本机 0 字节上传</strong><div class="mono-num" style="margin-top:4px;word-break:break-all;">SHA-256: ${hex} · ${elapsed}ms · outbound_upload_bytes=0</div>`
         : `<strong>Verified · 0 Bytes Uploaded</strong><div class="mono-num" style="margin-top:4px;word-break:break-all;">SHA-256: ${hex} · ${elapsed}ms · outbound_upload_bytes=0</div>`;
+    });
+  } else if (isEntryState) {
+    document.getElementById("btn-enter-darkroom")?.addEventListener("click", () => {
+      STATE.workbenchOpen = true;
+      renderApp();
+    });
+    document.getElementById("btn-load-log-sample")?.addEventListener("click", () => {
+      STATE.stillMode = "log_cinema_frame";
+      STATE.inputSpace = "logc3";
+      STATE.workbenchOpen = true;
+      SOURCE_FRAME = null;
+      renderApp();
     });
   } else {
     bindWorkbenchEvents();

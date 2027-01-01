@@ -58,9 +58,9 @@ const CFG = {
       id: "pro_annual",
       name_en: "Kova Menu Pro",
       name_zh: "Kova Menu 专业版",
-      tag_en: "Pays Back in 1 Order",
-      tag_zh: "省回一单即回本",
-      price_usd: 29,
+      tag_en: "61% Off Take.app · Pays Back Fast",
+      tag_zh: "比 Take.app 省 61% · 省单回本",
+      price_usd: 89,
       featured: true,
       unit_en: "/ year",
       unit_zh: "/ 年",
@@ -83,7 +83,7 @@ const CFG = {
       name_zh: "连锁多店与 Kova 全家桶",
       tag_en: "Restaurant Group",
       tag_zh: "多店餐饮集团",
-      price_usd: 59,
+      price_usd: 179,
       unit_en: "/ seat / year",
       unit_zh: "/ 席位 / 年",
       features_en: [
@@ -194,6 +194,7 @@ function loadInitialMenu() {
 
 const STATE = {
   menu: loadInitialMenu(),
+  workbenchOpen: INITIAL_ROUTE !== "home" || (typeof window !== "undefined" && (window.location.hash === "#studio" || window.location.hash === "#workbench")),
   activeTab: initialTabFromRoute(INITIAL_ROUTE),
   activeCategory: "ALL",
   expandedDishId: null,
@@ -588,32 +589,32 @@ function renderDishCard(item, engRow) {
     ? `<div class="km-dish-editor-drawer">
         <div class="km-form-grid">
           <div class="km-field span-2">
-            <label>${escHtml(zh ? "菜品名称" : "Dish Name")}</label>
-            <input class="km-input" data-edit-field="name" data-dish-id="${escHtml(item.id)}" value="${escHtml(displayName)}" />
+            <label for="km-edit-name-${escHtml(item.id)}">${escHtml(zh ? "菜品名称" : "Dish Name")}</label>
+            <input class="km-input" id="km-edit-name-${escHtml(item.id)}" aria-label="${escHtml(zh ? "菜品名称" : "Dish Name")}" data-edit-field="name" data-dish-id="${escHtml(item.id)}" value="${escHtml(displayName)}" />
           </div>
           <div class="km-field">
-            <label>${escHtml(zh ? "分类" : "Category")}</label>
-            <input class="km-input" data-edit-field="category" data-dish-id="${escHtml(item.id)}" value="${escHtml(displayCat)}" />
+            <label for="km-edit-cat-${escHtml(item.id)}">${escHtml(zh ? "分类" : "Category")}</label>
+            <input class="km-input" id="km-edit-cat-${escHtml(item.id)}" aria-label="${escHtml(zh ? "分类" : "Category")}" data-edit-field="category" data-dish-id="${escHtml(item.id)}" value="${escHtml(displayCat)}" />
           </div>
           <div class="km-field">
-            <label>${escHtml(zh ? `售价 (${STATE.menu.currency_symbol})` : `Price (${STATE.menu.currency_symbol})`)}</label>
-            <input class="km-input km-mono" type="number" step="0.10" min="0" data-edit-field="price" data-dish-id="${escHtml(item.id)}" value="${escHtml((item.price_cents / 100).toFixed(2))}" />
+            <label for="km-edit-price-${escHtml(item.id)}">${escHtml(zh ? `售价 (${STATE.menu.currency_symbol})` : `Price (${STATE.menu.currency_symbol})`)}</label>
+            <input class="km-input km-mono" id="km-edit-price-${escHtml(item.id)}" aria-label="${escHtml(zh ? "售价" : "Price")}" type="number" step="0.10" min="0" data-edit-field="price" data-dish-id="${escHtml(item.id)}" value="${escHtml((item.price_cents / 100).toFixed(2))}" />
           </div>
           <div class="km-field">
-            <label>${escHtml(zh ? `食材成本 (${STATE.menu.currency_symbol})` : `Food Cost (${STATE.menu.currency_symbol})`)}</label>
-            <input class="km-input km-mono" type="number" step="0.10" min="0" data-edit-field="cost" data-dish-id="${escHtml(item.id)}" value="${escHtml((item.cost_cents / 100).toFixed(2))}" />
+            <label for="km-edit-cost-${escHtml(item.id)}">${escHtml(zh ? `食材成本 (${STATE.menu.currency_symbol})` : `Food Cost (${STATE.menu.currency_symbol})`)}</label>
+            <input class="km-input km-mono" id="km-edit-cost-${escHtml(item.id)}" aria-label="${escHtml(zh ? "食材成本" : "Food Cost")}" type="number" step="0.10" min="0" data-edit-field="cost" data-dish-id="${escHtml(item.id)}" value="${escHtml((item.cost_cents / 100).toFixed(2))}" />
           </div>
           <div class="km-field">
-            <label>${escHtml(zh ? "菜品实拍图" : "Dish Photo")}</label>
+            <label for="km-dish-photo-${escHtml(item.id)}">${escHtml(zh ? "菜品实拍图" : "Dish Photo")}</label>
             <div style="display:flex;gap:6px;align-items:center;">
               <label class="km-file-label" for="km-dish-photo-${escHtml(item.id)}">${escHtml(zh ? "上传图片" : "Upload")}</label>
-              <input class="km-file-hidden" id="km-dish-photo-${escHtml(item.id)}" type="file" accept="image/*" data-dish-photo="${escHtml(item.id)}" />
+              <input class="km-file-hidden" id="km-dish-photo-${escHtml(item.id)}" aria-label="${escHtml(zh ? "上传菜品图片" : "Upload Dish Photo")}" type="file" accept="image/*" data-dish-photo="${escHtml(item.id)}" />
               ${item.photo_data_url ? `<button type="button" class="km-btn km-btn-sm km-btn-ghost" data-clear-dish-photo="${escHtml(item.id)}">${escHtml(zh ? "清除" : "Clear")}</button>` : ""}
             </div>
           </div>
           <div class="km-field span-3">
-            <label>${escHtml(zh ? "简介" : "Description")}</label>
-            <input class="km-input" data-edit-field="description" data-dish-id="${escHtml(item.id)}" value="${escHtml(displayDesc)}" />
+            <label for="km-edit-desc-${escHtml(item.id)}">${escHtml(zh ? "简介" : "Description")}</label>
+            <input class="km-input" id="km-edit-desc-${escHtml(item.id)}" aria-label="${escHtml(zh ? "菜品简介" : "Dish Description")}" data-edit-field="description" data-dish-id="${escHtml(item.id)}" value="${escHtml(displayDesc)}" />
           </div>
         </div>
         <div>
@@ -647,8 +648,8 @@ function renderDishCard(item, engRow) {
               )
               .join("")}
             <div class="km-mod-row">
-              <input class="km-input" style="max-width:190px;min-height:32px;font-size:12.5px;" id="km-add-mod-lbl-${escHtml(item.id)}" placeholder="${escHtml(zh ? "新加料名（如：双倍芝士）" : "Modifier (e.g. Extra Truffle)")}" />
-              <input class="km-input km-mono" style="max-width:96px;min-height:32px;font-size:12.5px;" id="km-add-mod-price-${escHtml(item.id)}" type="number" step="0.50" value="2.00" />
+              <input class="km-input" style="max-width:190px;min-height:32px;font-size:12.5px;" id="km-add-mod-lbl-${escHtml(item.id)}" aria-label="${escHtml(zh ? "新加料名称" : "New Modifier Name")}" placeholder="${escHtml(zh ? "新加料名（如：双倍芝士）" : "Modifier (e.g. Extra Truffle)")}" />
+              <input class="km-input km-mono" style="max-width:96px;min-height:32px;font-size:12.5px;" id="km-add-mod-price-${escHtml(item.id)}" aria-label="${escHtml(zh ? "加料加价" : "Modifier Delta Price")}" type="number" step="0.50" value="2.00" />
               <button type="button" class="km-btn km-btn-sm" data-add-mod="${escHtml(item.id)}">${escHtml(zh ? "+ 添加加料" : "+ Add Option")}</button>
             </div>
           </div>
@@ -732,7 +733,7 @@ function renderStudioTab() {
             <select class="km-select" id="km-cfg-currency" style="width:82px;flex:none;">
               ${["$", "€", "£", "¥"].map((sym) => `<option value="${sym}" ${STATE.menu.currency_symbol === sym ? "selected" : ""}>${sym}</option>`).join("")}
             </select>
-            <input class="km-input km-mono" id="km-cfg-tax" type="number" step="0.25" min="0" max="30" value="${escHtml((STATE.menu.tax_bps / 100).toFixed(2))}" />
+            <input class="km-input km-mono" id="km-cfg-tax" aria-label="${escHtml(zh ? "销售税率 (%)" : "Sales Tax Rate (%)")}" type="number" step="0.25" min="0" max="30" value="${escHtml((STATE.menu.tax_bps / 100).toFixed(2))}" />
           </div>
         </div>
       </div>
@@ -1127,7 +1128,7 @@ function renderHandsetHtml() {
                   const dName = pickLang(it.name, it.name_zh);
                   const dDesc = pickLang(it.description, it.description_zh);
                   const modHtml = it.modifiers.length > 1
-                    ? `<select class="km-guest-mod" data-guest-mod="${escHtml(it.id)}" ${it.sold_out ? "disabled" : ""}>${it.modifiers
+                    ? `<select class="km-guest-mod" aria-label="${escHtml((zh ? "选择规格：" : "Select option for ") + dName)}" data-guest-mod="${escHtml(it.id)}" ${it.sold_out ? "disabled" : ""}>${it.modifiers
                         .map(
                           (m) =>
                             `<option value="${escHtml(m.id)}" ${m.id === it.selected_modifier ? "selected" : ""}>${escHtml(pickLang(m.label, m.label_zh))}${m.delta_cents ? ` (${m.delta_cents > 0 ? "+" : ""}${escHtml(Engine.formatCents(m.delta_cents, STATE.menu.currency_symbol))})` : ""}</option>`
@@ -1174,7 +1175,7 @@ function renderHandsetHtml() {
         </div>
         <button type="button" class="km-btn km-btn-sm" id="km-toggle-wa-preview" style="background:#2d2722;border-color:#534a41;color:#f3ebde;">${escHtml(STATE.showWaMessagePreview ? (zh ? "收起单据" : "Hide Text") : (zh ? "查看点单文本" : "Order Text"))}</button>
       </div>
-      <input class="km-cart-note" id="km-guest-note" value="${escHtml(STATE.menu.note)}" placeholder="${escHtml(zh ? "输入忌口备注（例如：不要葱花 / 坚果过敏）" : "Kitchen note (e.g. severe nut allergy, extra lime)")}" />
+      <input class="km-cart-note" id="km-guest-note" aria-label="${escHtml(zh ? "后厨忌口备注" : "Kitchen Note")}" value="${escHtml(STATE.menu.note)}" placeholder="${escHtml(zh ? "输入忌口备注（例如：不要葱花 / 坚果过敏）" : "Kitchen note (e.g. severe nut allergy, extra lime)")}" />
       ${STATE.showWaMessagePreview ? `<div class="km-wa-preview-box">${escHtml(wa.order_message_preview)}</div>` : ""}
       <a class="km-wa-cta${summary.total_units === 0 ? " is-empty" : ""}" id="km-wa-order-link" href="${escHtml(wa.whatsapp_url)}" target="_blank" rel="noopener noreferrer">${escHtml(zh ? `WhatsApp 零抽成下单 · ${summary.grand_total_formatted}` : `Send WhatsApp Order · ${summary.grand_total_formatted}`)}</a>
     </div>
@@ -1201,7 +1202,7 @@ function renderPricingCardsHtml() {
             creemUrl: isTeam ? CFG.checkout.team_creem : CFG.checkout.pro_creem,
             afdianUrl: CFG.checkout.cn_afdian,
             primaryClass: isFeatured ? "btn-primary" : "btn-secondary",
-            labelEn: isTeam ? "Buy Multi-Location & Kova Pass" : "Buy Kova Menu Pro ($29/yr)",
+            labelEn: isTeam ? "Buy Multi-Location & Kova Pass ($179/yr)" : "Buy Kova Menu Pro ($89/yr)",
             labelZh: isTeam ? "开通多店与 Kova 全家桶（微信 / 支付宝）" : "立即开通专业版（微信 / 支付宝）",
           });
       return `<article class="km-plan-card${isFeatured ? " is-featured" : ""}">
@@ -1286,6 +1287,30 @@ function renderDeskBody() {
   if (STATE.activeTab === "margin") return renderMarginTab();
   if (STATE.activeTab === "qr") return renderQrTab();
   return renderStudioTab();
+}
+
+function renderEntryStage() {
+  const zh = isZh();
+  const heroSrc = BASE === "." ? `./${CFG.heroImage}` : `${BASE}/${CFG.heroImage}`;
+  return `<main class="km-entry-main">
+    <header class="km-entry-header">
+      <div class="km-entry-kicker">${escHtml(zh ? "独立餐厅 · 0% 抽成扫码菜单与后厨合规" : "Independent Hospitality · 0% Commission QR Menu Press")}</div>
+      <h1 class="km-entry-h1">${escHtml(zh ? "把餐单留给风味，把利润留给餐厅" : "Editorial Print Menus & Direct Table Ordering")}</h1>
+      <p class="km-entry-lead">${escHtml(zh ? "双屏编排菜品、欧盟/FDA 14 项过敏原过滤、Table 01–20 矢量桌贴与 WhatsApp 零抽成点单，全程浏览器本机运行。" : "Compose dual-screen menus, EU/FDA 14-allergen filters, vector Table 01–20 QR cards, and zero-commission WhatsApp ordering locally.")}</p>
+      <div class="km-entry-actions">
+        <button type="button" class="km-entry-cta" id="km-btn-enter-studio">${escHtml(zh ? "进入菜单工坊" : "Open Menu Studio")}</button>
+        <button type="button" class="km-entry-cta-alt" id="km-btn-load-sample">${escHtml(zh ? "载入意式餐馆示例" : "Load Bistro Sample")}</button>
+      </div>
+    </header>
+    <figure class="km-entry-stage-figure">
+      <img class="km-entry-hero-img" src="${escHtml(heroSrc)}" alt="${escHtml(zh ? "暖石灰华桌面上的手冲意式咖啡、亚麻餐巾与黄铜桌牌" : "Espresso cup, linen napkin, and brass table card holder on warm travertine stone")}" width="1280" height="720" fetchpriority="high"/>
+    </figure>
+    <div class="km-entry-specs">
+      <span><strong>0%</strong> ${escHtml(zh ? "订单抽成" : "Order Commission")}</span>
+      <span><strong>14</strong> ${escHtml(zh ? "欧盟/FDA 法定过敏原" : "EU / FDA Allergens")}</span>
+      <span><strong>0 B</strong> ${escHtml(zh ? "配方与售价外发" : "Uploaded to Cloud")}</span>
+    </div>
+  </main>`;
 }
 
 function renderWorkshopPage() {
@@ -1866,8 +1891,10 @@ function renderApp() {
   if (!app) return;
 
   let bodyHtml = "";
+  const isEntryState = INITIAL_ROUTE === "home" && !STATE.workbenchOpen;
   if (INITIAL_ROUTE === "pricing") bodyHtml = renderPricingPage();
   else if (INITIAL_ROUTE === "security") bodyHtml = renderSecurityPage();
+  else if (isEntryState) bodyHtml = renderEntryStage();
   else bodyHtml = renderWorkshopPage();
 
   app.innerHTML = renderMasthead() + bodyHtml + renderColophon();
@@ -1891,11 +1918,26 @@ function renderApp() {
     document.querySelectorAll("[data-nav-tab]").forEach((link) => {
       link.addEventListener("click", (ev) => {
         ev.preventDefault();
+        STATE.workbenchOpen = true;
         STATE.activeTab = link.dataset.navTab;
         mobSheet?.classList.remove("open");
         renderApp();
       });
     });
+
+    if (isEntryState) {
+      document.getElementById("km-btn-enter-studio")?.addEventListener("click", () => {
+        STATE.workbenchOpen = true;
+        renderApp();
+      });
+      document.getElementById("km-btn-load-sample")?.addEventListener("click", () => {
+        STATE.menu = Engine.normalizeMenuSpec(Engine.cloneTemplate("italian_bistro"));
+        STATE.workbenchOpen = true;
+        persistMenu();
+        renderApp();
+      });
+      return;
+    }
 
     // Preset switchers
     document.querySelectorAll("[data-template]").forEach((btn) => {

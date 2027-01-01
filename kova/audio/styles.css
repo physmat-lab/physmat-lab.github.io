@@ -5,35 +5,35 @@
  * ============================================================================ */
 
 :root {
-  --bg: #08090a;
-  --bg-subtle: #0c0d10;
-  --surface: #111215;
-  --surface-elevated: #17181c;
-  --surface-active: #1d1f24;
-  --ink: #f7f8f8;
-  --ink-2: #b4b8c2;
-  --ink-3: #8a8f98;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.14);
-  --line-specular: rgba(255, 255, 255, 0.09);
+  --bg: #090A0B;
+  --bg-subtle: #101215;
+  --surface: #16191D;
+  --surface-elevated: #1D2127;
+  --surface-active: #262B33;
+  --ink: #F4F6F8;
+  --ink-2: #BFC7D3;
+  --ink-3: #99A4B4;
+  --line: rgba(255, 255, 255, 0.10);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --line-specular: rgba(255, 255, 255, 0.12);
 
-  /* Single Restrained Warm Copper Mastering Accent */
-  --accent: #d88a48;
-  --accent-hover: #e59c5d;
-  --accent-soft: rgba(216, 138, 72, 0.14);
-  --accent-border: rgba(216, 138, 72, 0.38);
-  --cta-ink: #0b0d10;
+  /* VU Phosphor Amber & Studio Emerald Hardware Accents */
+  --accent: #F59E0B;
+  --accent-hover: #FBBF24;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --accent-border: rgba(245, 158, 11, 0.45);
+  --cta-ink: #14161A;
 
-  /* Broadcast Metering Semantic Tones (LED & Meter Scales Only) */
-  --ok: #5ebcb6;
-  --ok-soft: rgba(94, 188, 182, 0.13);
-  --ok-border: rgba(94, 188, 182, 0.36);
-  --warn: #e0b36b;
-  --warn-soft: rgba(224, 179, 107, 0.13);
-  --warn-border: rgba(224, 179, 107, 0.38);
-  --err: #e56464;
-  --err-soft: rgba(229, 100, 100, 0.14);
-  --err-border: rgba(229, 100, 100, 0.42);
+  /* Broadcast Metering Semantic Tones (LED & Meter Scales) */
+  --ok: #10B981;
+  --ok-soft: rgba(16, 185, 129, 0.16);
+  --ok-border: rgba(16, 185, 129, 0.44);
+  --warn: #F59E0B;
+  --warn-soft: rgba(245, 158, 11, 0.16);
+  --warn-border: rgba(245, 158, 11, 0.44);
+  --err: #F04438;
+  --err-soft: rgba(240, 68, 56, 0.16);
+  --err-border: rgba(240, 68, 56, 0.46);
 
   --radius-xs: 6px;
   --radius-sm: 8px;
@@ -41,6 +41,7 @@
   --radius-lg: 16px;
   --max-w: 1320px;
 
+  --font-display: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", monospace;
 }
@@ -53,7 +54,7 @@ html, body {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--bg);
-  background-image: radial-gradient(1040px 440px at 50% -140px, rgba(216, 138, 72, 0.08), transparent 72%);
+  background-image: radial-gradient(1040px 440px at 50% -140px, rgba(245, 158, 11, 0.10), transparent 72%);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 15px;
@@ -88,7 +89,7 @@ button, input, select { font-family: inherit; color: inherit; }
   z-index: 50;
   min-height: 58px;
   padding-top: env(safe-area-inset-top);
-  background: rgba(8, 9, 10, 0.9);
+  background: rgba(32, 35, 40, 0.94);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
@@ -136,10 +137,14 @@ button, input, select { font-family: inherit; color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 16px;
-  letter-spacing: -0.02em;
+  font-size: 16.5px;
+  letter-spacing: -0.015em;
   white-space: nowrap;
+}
+h1, h2 {
+  font-family: var(--font-display);
 }
 .ka-rack-mark { width: 26px; height: 26px; display: grid; place-items: center; flex: none; }
 .ka-rack-mark svg { width: 26px; height: 26px; display: block; }
@@ -1261,5 +1266,188 @@ main.ka-stage {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+ * Two-State Studio Entry Stage (MF-G09-7665 & MF-G09-7689: Centered Framed Console)
+ * ============================================================================ */
+.ka-entry-wrap {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 26px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+.ka-entry-head {
+  max-width: 880px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.ka-entry-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.ka-vu-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.ka-vu-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.ka-entry-head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.2vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ka-entry-lead {
+  margin: 0;
+  max-width: 600px;
+  font-size: 15px;
+  line-height: 1.52;
+  color: var(--ink-2);
+}
+.ka-entry-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+.ka-entry-cta {
+  min-height: 44px;
+  padding: 0 24px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  color: var(--cta-ink);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ka-entry-cta:hover {
+  background: var(--accent-hover);
+}
+.ka-entry-import {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 620;
+  cursor: pointer;
+}
+.ka-entry-import:hover {
+  border-color: var(--ok);
+  background: var(--surface-elevated);
+}
+.ka-entry-stage {
+  margin: 0;
+  position: relative;
+  width: min(1100px, calc(100vw - 48px));
+  height: clamp(320px, 56vh, 490px);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  overflow: hidden;
+}
+.ka-entry-stage.dragover {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+}
+.ka-entry-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 38%;
+  display: block;
+}
+.ka-entry-vu-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 52px;
+  padding: 8px 16px;
+  background: linear-gradient(180deg, rgba(32, 35, 40, 0.25) 0%, rgba(24, 27, 32, 0.92) 45%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ka-entry-vu-canvas {
+  width: 340px;
+  max-width: 55%;
+  height: 28px;
+  display: block;
+}
+.ka-entry-vu-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.ka-entry-specs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* ============================================================================
+ * Print Deliverable Geometry & Broadcast QC Sheet Specification (MF-G09-7679)
+ * ============================================================================ */
+@page {
+  size: auto;
+  margin: 14mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #14161A !important;
+    font-size: 10.5pt !important;
+  }
+  .ka-rack-header, .ka-mobile-drawer, .site-footer, .ka-entry-actions, .ka-export-actions, .btn-primary, .btn-secondary {
+    display: none !important;
+  }
+  main.ka-stage, .ka-entry-wrap {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .ka-panel, .ka-matrix-wrap, .ka-plan-card, .ka-entry-stage, canvas {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

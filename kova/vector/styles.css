@@ -8,46 +8,48 @@
  * ============================================================================ */
 
 :root {
-  --kv-l0: #090d12;
-  --kv-l1: #0e141d;
-  --kv-l2: #131b26;
-  --kv-l3: #1a2433;
-  --kv-l4: #233145;
-  --kv-viewport: #0a1018;
+  --kv-l0: #182230;
+  --kv-l1: #1D293A;
+  --kv-l2: #223144;
+  --kv-l3: #2A3B52;
+  --kv-l4: #334763;
+  --kv-viewport: #141E2C;
 
-  --kv-ink: #f3f6fa;
-  --kv-ink-2: #a9b6c7;
-  --kv-ink-3: #7d8da3;
+  --kv-ink: #F2F6FA;
+  --kv-ink-2: #B8C7DA;
+  --kv-ink-3: #95A9C1;
 
-  --kv-hairline: rgba(168, 198, 232, 0.12);
-  --kv-hairline-strong: rgba(168, 198, 232, 0.24);
-  --kv-specular: inset 0 1px 0 rgba(255, 255, 255, 0.065);
-  --kv-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.032), rgba(255, 255, 255, 0.006));
+  --kv-hairline: rgba(168, 198, 232, 0.16);
+  --kv-hairline-strong: rgba(168, 198, 232, 0.30);
+  --kv-specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --kv-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
 
-  --kv-cyan: #22b8cf;
-  --kv-cyan-hover: #1aa0b5;
-  --kv-cyan-soft: rgba(34, 184, 207, 0.14);
-  --kv-cyan-border: rgba(34, 184, 207, 0.42);
-  --kv-silver-btn: linear-gradient(180deg, #eef2f6 0%, #dbe2ea 100%);
-  --kv-silver-ink: #0a1018;
+  --kv-cyan: #06B6D4;
+  --kv-cyan-hover: #22D3EE;
+  --kv-cyan-soft: rgba(6, 182, 212, 0.16);
+  --kv-cyan-border: rgba(6, 182, 212, 0.48);
+  --kv-laser-orange: #F97316;
+  --kv-silver-btn: linear-gradient(180deg, #06B6D4 0%, #0891B2 100%);
+  --kv-silver-ink: #07121A;
 
-  --kv-gap: #f04438;
-  --kv-gap-soft: rgba(240, 68, 56, 0.15);
-  --kv-dup: #f79009;
-  --kv-dup-soft: rgba(247, 144, 9, 0.16);
-  --kv-node: #38bdf8;
-  --kv-node-soft: rgba(56, 189, 248, 0.15);
-  --kv-frag: #eab308;
-  --kv-frag-soft: rgba(234, 179, 8, 0.15);
-  --kv-ok: #10b981;
-  --kv-ok-soft: rgba(16, 185, 129, 0.15);
-  --kv-ok-border: rgba(16, 185, 129, 0.4);
+  --kv-gap: #F04438;
+  --kv-gap-soft: rgba(240, 68, 56, 0.16);
+  --kv-dup: #F97316;
+  --kv-dup-soft: rgba(249, 115, 22, 0.18);
+  --kv-node: #38BDF8;
+  --kv-node-soft: rgba(56, 189, 248, 0.16);
+  --kv-frag: #F59E0B;
+  --kv-frag-soft: rgba(245, 158, 11, 0.16);
+  --kv-ok: #10B981;
+  --kv-ok-soft: rgba(16, 185, 129, 0.16);
+  --kv-ok-border: rgba(16, 185, 129, 0.42);
 
   --kv-radius-xs: 4px;
   --kv-radius-sm: 6px;
   --kv-radius-md: 10px;
   --kv-radius-lg: 12px;
 
+  --font-display: "Avenir Next", "Futura", "Century Gothic", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
   --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   --font-num: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", monospace;
 }
@@ -117,7 +119,7 @@ button, input, select {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(9, 13, 18, 0.92);
+  background: rgba(24, 34, 48, 0.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--kv-hairline);
   padding-top: env(safe-area-inset-top);
@@ -166,10 +168,14 @@ button, input, select {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-size: 15.5px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   white-space: nowrap;
+}
+h1, h2 {
+  font-family: var(--font-display);
 }
 .kv-brand-icon {
   width: 24px;
@@ -1448,5 +1454,166 @@ button, input, select {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+ * Two-State Blueprint Entry Split (MF-G09-7665 & MF-G09-7689: Asymmetric CAD Split)
+ * ============================================================================ */
+.kv-entry-main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 28px 40px;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.36fr) minmax(0, 0.64fr);
+  align-items: center;
+  gap: 32px;
+}
+.kv-entry-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.kv-entry-kicker {
+  font-family: var(--font-num);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  color: var(--kv-laser-orange);
+}
+.kv-entry-copy h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--kv-ink);
+}
+.kv-entry-lead {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.56;
+  color: var(--kv-ink-2);
+}
+.kv-entry-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+.kv-entry-cta {
+  min-height: 44px;
+  padding: 0 22px;
+  border: none;
+  border-radius: var(--kv-radius-sm);
+  background: var(--kv-cyan);
+  color: #07121A;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kv-entry-cta:hover {
+  background: var(--kv-cyan-hover);
+}
+.kv-entry-import {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--kv-hairline-strong);
+  border-radius: var(--kv-radius-sm);
+  background: var(--kv-l2);
+  color: var(--kv-ink);
+  font-size: 14px;
+  font-weight: 620;
+  cursor: pointer;
+}
+.kv-entry-import:hover {
+  border-color: var(--kv-laser-orange);
+  background: var(--kv-l3);
+}
+.kv-entry-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-family: var(--font-num);
+  font-size: 12px;
+  color: var(--kv-ink-3);
+  margin-top: 4px;
+}
+.kv-entry-viewport {
+  margin: 0;
+  position: relative;
+  width: 100%;
+  height: clamp(360px, 68vh, 640px);
+  border-radius: var(--kv-radius-md);
+  border: 1px solid var(--kv-cyan-border);
+  background: var(--kv-viewport);
+  overflow: hidden;
+}
+.kv-entry-viewport.dragover {
+  border-color: var(--kv-laser-orange);
+  outline: 2px solid var(--kv-laser-orange);
+}
+.kv-entry-viewport canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.kv-entry-hud {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  padding: 5px 10px;
+  border-radius: var(--kv-radius-xs);
+  background: rgba(20, 30, 44, 0.88);
+  border: 1px solid var(--kv-hairline);
+  font-family: var(--font-num);
+  font-size: 11.5px;
+  color: var(--kv-ink-2);
+}
+
+@media (max-width: 980px) {
+  .kv-entry-main {
+    grid-template-columns: 1fr;
+    padding: 20px 16px 32px;
+    gap: 20px;
+  }
+  .kv-entry-viewport {
+    height: 360px;
+  }
+}
+
+/* ============================================================================
+ * Print Deliverable Geometry & CAM QC Report Specification (MF-G09-7679)
+ * ============================================================================ */
+@page {
+  size: auto;
+  margin: 14mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #11161E !important;
+    font-size: 10.5pt !important;
+  }
+  body::before, .kv-chrome, .kv-mobile-drawer, .site-footer, .kv-entry-actions, .kv-action-stack, .kv-export-dock {
+    display: none !important;
+  }
+  .kv-main, .kv-entry-main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .kv-panel, .kv-viewport-panel, .kv-price-card, .kv-entry-viewport, canvas, svg {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

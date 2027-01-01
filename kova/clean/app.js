@@ -58,7 +58,7 @@ const CFG = {
       id: "pro_annual",
       name_en: "Kova Clean Pro",
       name_zh: "Kova Clean 专业版",
-      price_usd: 39,
+      price_usd: 149,
       featured: true,
       unit_en: "/ year",
       unit_zh: "/ 年",
@@ -79,7 +79,7 @@ const CFG = {
       id: "team_annual",
       name_en: "Data Team & Kova Pass",
       name_zh: "数据团队与 Kova 全家桶",
-      price_usd: 79,
+      price_usd: 299,
       unit_en: "/ seat / year",
       unit_zh: "/ 席位 / 年",
       tag_en: "Air-Gapped Suite",
@@ -370,6 +370,7 @@ const i18n = createI18nBus({ dictEn: DICT_EN, dictZh: DICT_ZH, routeMetaZh: ROUT
 
 const state = {
   route: CFG.initialRoute,
+  workbenchOpen: CFG.initialRoute !== "home",
   datasetId: "finance_ledger",
   fileName: ENG.SAMPLE_DATASETS.finance_ledger.fileName,
   format: "CSV",
@@ -843,6 +844,40 @@ function renderGridWorkbench(includePricingStrip) {
 
   const residualSafe = ap.residualPiiInProtectedCols === 0;
 
+  if (state.route === "home" && !state.workbenchOpen) {
+    return `<main class="cr-entry-shell">
+      <div class="cr-entry-grid">
+        <div class="cr-entry-copy">
+          <span class="cr-entry-kicker">GDPR · HIPAA 18 · PIPL · ZERO-UPLOAD PII CLEANROOM</span>
+          <h1 class="cr-entry-h1">${escHtml(i18n.t("hero_title"))}</h1>
+          <p class="cr-entry-lead">${escHtml(i18n.t("hero_sub"))}</p>
+          <div class="cr-entry-actions">
+            <button type="button" class="cr-btn-primary" id="btn-clean-launch">${escHtml(zh ? "运行离线脱敏台" : "Run PII Cleanroom")}</button>
+            <button type="button" class="cr-btn-secondary" id="btn-clean-entry-browse">${escHtml(zh ? "选择 CSV / JSON / XLSX" : "Browse CSV / JSON / XLSX")}</button>
+            <button type="button" class="cr-btn-secondary" id="btn-clean-entry-sample" data-load-sample="finance_ledger">${escHtml(zh ? "载入高危金融样例" : "Load Finance Sample")}</button>
+            <input type="file" id="cr-file-input" accept=".csv,.tsv,.json,.ndjson,.xlsx" aria-label="${escHtml(i18n.t("drop_title"))}" style="display:none;"/>
+          </div>
+          <div class="cr-entry-specs">
+            <span>LUHN · IBAN · GB11643 · SSN</span>
+            <span>SALTED SHA-256 JOIN-SAFE</span>
+            <span>0 B UPLOADED</span>
+          </div>
+          <ul class="cr-entry-points">
+            <li>• ${escHtml(zh ? "数学校验识别银行卡、IBAN、身份证与手机号，逐列保留/掩码/假名/删除" : "Validate Luhn cards, Mod-97 IBANs, SSNs & national IDs with per-column policies")}</li>
+            <li>• ${escHtml(zh ? "导出防篡改双 SHA-256 合规审计证书，零明文 PII 离开浏览器内存" : "Export dual SHA-256 GDPR/HIPAA/PIPL audit receipts with zero plaintext leaks")}</li>
+          </ul>
+        </div>
+        <div class="cr-entry-visual" id="cr-drop-well">
+          <img src="${escHtml(CFG.base)}/assets/hero.jpg" alt="${escHtml(zh ? "Kova Clean 离线医疗与金融数据隐私脱敏净室" : "Kova Clean air-gapped clinical and financial PII redaction cleanroom")}" width="1200" height="750"/>
+          <div class="cr-entry-caption">
+            <span><strong>${a.totalPiiHits} PII Detected</strong> · ${ap.totalNeutralized} Scrubbed</span>
+            <span>${escHtml(zh ? "拖入 CSV/JSON/XLSX 即刻离线脱敏" : "Drop CSV/JSON/XLSX to scrub in RAM")}</span>
+          </div>
+        </div>
+      </div>
+    </main>`;
+  }
+
   return `<main class="cr-main">
     <section class="cr-status-strip">
       <div class="cr-status-copy">
@@ -1082,7 +1117,7 @@ function renderJsonWorkbench() {
             <span class="cr-dock-badge">JSON</span>
           </div>
           <div class="cr-drop-well" id="cr-drop-well">
-            <input type="file" id="cr-file-input" accept=".json,.ndjson"/>
+            <input type="file" id="cr-file-input" aria-label="${escHtml(i18n.t("drop_title"))}" accept=".json,.ndjson"/>
             <span class="cr-drop-title">${escHtml(i18n.t("drop_title"))}</span>
             <span class="cr-drop-formats">.json · .ndjson</span>
           </div>
@@ -1162,7 +1197,7 @@ function renderSchemaWorkbench() {
         <section class="cr-dock-card">
           <div class="cr-dock-head"><h2>${escHtml(i18n.t("dock_ingest"))}</h2><span class="cr-dock-badge">CSV</span></div>
           <div class="cr-drop-well" id="cr-drop-well">
-            <input type="file" id="cr-file-input" accept=".csv,.tsv"/>
+            <input type="file" id="cr-file-input" aria-label="${escHtml(i18n.t("drop_title"))}" accept=".csv,.tsv"/>
             <span class="cr-drop-title">${escHtml(i18n.t("drop_title"))}</span>
             <span class="cr-drop-formats">.csv · .tsv</span>
           </div>
@@ -1356,7 +1391,7 @@ function renderSecurityPage() {
       <section class="cr-audit-card">
         <h2 style="margin:0 0 8px;font-size:16px;">${escHtml(i18n.t("sec_lab_title"))}</h2>
         <div class="cr-probe-row">
-          <input type="text" class="cr-probe-input" id="sec-probe-input" value="${escHtml(state.secProbeInput)}" placeholder="${escHtml(i18n.t("sec_lab_ph"))}"/>
+          <input type="text" class="cr-probe-input" id="sec-probe-input" aria-label="${escHtml(i18n.t("sec_lab_title"))}" value="${escHtml(state.secProbeInput)}" placeholder="${escHtml(i18n.t("sec_lab_ph"))}"/>
           <button type="button" class="cr-btn-primary" id="btn-sec-probe">${escHtml(i18n.t("sec_lab_btn"))}</button>
         </div>
         ${pr ? `<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;">
@@ -1419,6 +1454,15 @@ function wireEvents() {
     mobBtn.setAttribute("aria-expanded", String(Boolean(open)));
   });
 
+  // Entry-state launchers
+  document.getElementById("btn-clean-launch")?.addEventListener("click", () => {
+    state.workbenchOpen = true;
+    renderApp();
+  });
+  document.getElementById("btn-clean-entry-browse")?.addEventListener("click", () => {
+    document.getElementById("cr-file-input")?.click();
+  });
+
   // File drop & file picker (CSV/TSV/JSON/NDJSON/Binary XLSX)
   const dropWell = document.getElementById("cr-drop-well");
   const fileInput = document.getElementById("cr-file-input");
@@ -1437,17 +1481,18 @@ function wireEvents() {
     });
     dropWell.addEventListener("drop", (ev) => {
       const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
-      if (f) ingestLocalFile(f);
+      if (f) { state.workbenchOpen = true; ingestLocalFile(f); }
     });
   }
   fileInput?.addEventListener("change", (ev) => {
     const f = ev.target.files && ev.target.files[0];
-    if (f) ingestLocalFile(f);
+    if (f) { state.workbenchOpen = true; ingestLocalFile(f); }
   });
 
   // 3 High-risk sample buttons
   document.querySelectorAll("[data-load-sample]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      state.workbenchOpen = true;
       loadSampleDataset(btn.getAttribute("data-load-sample"));
       renderApp();
     });

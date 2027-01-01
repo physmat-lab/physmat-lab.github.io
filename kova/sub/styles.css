@@ -1,46 +1,48 @@
 /* ============================================================================
- * Kova Sub — Broadcast Timed-Text & Subtitle QC Darkroom Stylesheet
- * Surface ladder: Cold Obsidian (#08090a -> #1d1f24) | Single warm amber-copper accent (#d89b48)
- * Modern CJK sans-serif stack mounted on both prose and monospace fonts | Zero harsh white slabs
+ * Kova Sub — Broadcast Timed-Text & Subtitle QC Post-Production Bay Stylesheet
+ * Surface ladder: Warm Deep Slate Edit-Room Gray (#1B1E24 -> #363D4B)
+ * Accent: Vibrant Timeline Amber-Coral (#F97316) | Geometric Humanist Headings
+ * Modern CJK sans-serif stack mounted on both prose and monospace fonts | Zero AI Purple
  * ============================================================================ */
 
 :root {
-  --ttx-bg-0: #08090a;
-  --ttx-bg-1: #0c0d10;
-  --ttx-bg-2: #111215;
-  --ttx-bg-3: #17181c;
-  --ttx-bg-4: #1d1f24;
-  --ttx-ink-1: #f7f8f8;
-  --ttx-ink-2: #b4b8c2;
-  --ttx-ink-3: #8a8f98;
-  --ttx-line: rgba(255, 255, 255, 0.08);
-  --ttx-line-strong: rgba(255, 255, 255, 0.14);
-  --ttx-specular: rgba(255, 255, 255, 0.09);
+  --ttx-bg-0: #090A0B;
+  --ttx-bg-1: #0F1114;
+  --ttx-bg-2: #15181C;
+  --ttx-bg-3: #1C2026;
+  --ttx-bg-4: #242932;
+  --ttx-ink-1: #F4F6FA;
+  --ttx-ink-2: #C2C8D4;
+  --ttx-ink-3: #9AA3B5;
+  --ttx-line: rgba(236, 240, 248, 0.10);
+  --ttx-line-strong: rgba(236, 240, 248, 0.19);
+  --ttx-specular: rgba(255, 255, 255, 0.10);
 
-  /* Single restrained broadcast amber-copper accent */
-  --ttx-accent: #d89b48;
-  --ttx-accent-hi: #e7ae60;
-  --ttx-accent-soft: rgba(216, 155, 72, 0.14);
-  --ttx-accent-line: rgba(216, 155, 72, 0.42);
-  --ttx-cta-ink: #0b0d10;
+  /* Vibrant broadcast timeline amber-coral accent */
+  --ttx-accent: #F97316;
+  --ttx-accent-hi: #FB923C;
+  --ttx-accent-soft: rgba(249, 115, 22, 0.16);
+  --ttx-accent-line: rgba(249, 115, 22, 0.45);
+  --ttx-cta-ink: #121418;
 
   /* Semantic broadcast QC telemetry signals */
-  --ttx-pass: #4db8ad;
-  --ttx-pass-soft: rgba(77, 184, 173, 0.13);
-  --ttx-pass-line: rgba(77, 184, 173, 0.36);
-  --ttx-warn: #e2a94b;
-  --ttx-warn-soft: rgba(226, 169, 75, 0.14);
-  --ttx-warn-line: rgba(226, 169, 75, 0.4);
-  --ttx-err: #df5b5b;
-  --ttx-err-soft: rgba(223, 91, 91, 0.16);
-  --ttx-err-line: rgba(223, 91, 91, 0.45);
+  --ttx-pass: #34D399;
+  --ttx-pass-soft: rgba(52, 211, 153, 0.14);
+  --ttx-pass-line: rgba(52, 211, 153, 0.38);
+  --ttx-warn: #FBBF24;
+  --ttx-warn-soft: rgba(251, 191, 36, 0.15);
+  --ttx-warn-line: rgba(251, 191, 36, 0.42);
+  --ttx-err: #F87171;
+  --ttx-err-soft: rgba(248, 113, 113, 0.16);
+  --ttx-err-line: rgba(248, 113, 113, 0.45);
 
   --ttx-r-sm: 6px;
   --ttx-r-md: 10px;
   --ttx-r-lg: 14px;
   --ttx-max-w: 1400px;
 
-  --ttx-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --ttx-heading: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --ttx-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   --ttx-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", monospace;
 }
 
@@ -52,7 +54,7 @@ html, body {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--ttx-bg-0);
-  background-image: radial-gradient(880px 320px at 50% -110px, rgba(216, 155, 72, 0.08), transparent 72%);
+  background-image: radial-gradient(880px 340px at 26% -90px, rgba(249, 115, 22, 0.12), transparent 72%);
   color: var(--ttx-ink-1);
   font-family: var(--ttx-sans);
   font-size: 14.5px;
@@ -60,6 +62,11 @@ html, body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   color-scheme: dark;
+}
+
+h1, h2, h3 {
+  font-family: var(--ttx-heading);
+  letter-spacing: -0.015em;
 }
 
 #app {
@@ -85,7 +92,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(8, 9, 10, 0.92);
+  background: rgba(27, 30, 36, 0.94);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--ttx-line);
   padding-top: env(safe-area-inset-top);
@@ -1355,5 +1362,163 @@ tr.subtitle-row.qc-violation-row.is-active {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+ * Two-State Edit-Bay Reference Monitor Entry (Left Visual / Right Copy)
+ * ============================================================================ */
+.ttx-entry-shell {
+  width: 100%;
+  max-width: var(--ttx-max-w);
+  margin: 0 auto;
+  padding: 40px 28px 60px;
+  min-height: calc(100dvh - 58px);
+  display: flex;
+  align-items: center;
+}
+
+.ttx-entry-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.12fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.ttx-entry-monitor {
+  width: 100%;
+  max-width: 490px;
+  border: 1px solid var(--ttx-line-strong);
+  border-radius: var(--ttx-r-lg);
+  overflow: hidden;
+  background: var(--ttx-bg-2);
+}
+
+.ttx-entry-monitor img {
+  display: block;
+  width: 100%;
+  height: 255px;
+  object-fit: cover;
+}
+
+.ttx-entry-points {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--ttx-ink-2);
+}
+
+.ttx-entry-tcbar {
+  padding: 12px 16px;
+  background: var(--ttx-bg-1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--ttx-mono);
+  font-size: 12px;
+  color: var(--ttx-ink-2);
+}
+
+.ttx-entry-tcbar strong {
+  color: var(--ttx-accent-hi);
+}
+
+.ttx-entry-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ttx-entry-kicker {
+  font-family: var(--ttx-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ttx-accent-hi);
+}
+
+.ttx-entry-h1 {
+  margin: 0;
+  font-family: var(--ttx-heading);
+  font-size: clamp(30px, 3.3vw, 44px);
+  line-height: 1.14;
+  font-weight: 700;
+  color: var(--ttx-ink-1);
+}
+
+.ttx-entry-lead {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ttx-ink-2);
+}
+
+.ttx-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.ttx-entry-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ttx-line);
+  font-family: var(--ttx-mono);
+  font-size: 12px;
+  color: var(--ttx-ink-3);
+}
+
+@media (max-width: 960px) {
+  .ttx-entry-shell { padding: 24px 14px 36px; min-height: auto; }
+  .ttx-entry-grid { grid-template-columns: 1fr; gap: 22px; }
+}
+
+/* ============================================================================
+ * Print-Ready Broadcast QC Delivery Sheet (MF-G09-7679)
+ * ============================================================================ */
+@page {
+  size: auto;
+  margin: 14mm;
+}
+
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #111827 !important;
+    font-size: 11pt;
+  }
+  .ttx-bar,
+  .ttx-mobile-sheet,
+  .ttx-ribbon,
+  .ttx-transport,
+  .ttx-export-dock,
+  .ttx-entry-actions,
+  .ttx-foot,
+  button,
+  input[type="file"] {
+    display: none !important;
+  }
+  .ttx-panel,
+  .ttx-timeline-bay,
+  .ttx-grid-bay,
+  .ttx-entry-monitor {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .mono-data, td, th {
+    font-variant-numeric: tabular-nums;
   }
 }

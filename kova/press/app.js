@@ -52,9 +52,9 @@ const TIERS = [
     id: "pro_annual",
     name_en: "Kova Press Pro",
     name_zh: "Kova Press 专业版",
-    tag_en: "93% Less Than PitStop",
-    tag_zh: "主力方案 · 比 PitStop 省 93%",
-    price_usd: 49,
+    tag_en: "76% Less Than PitStop",
+    tag_zh: "主力方案 · 比 PitStop 省 76%",
+    price_usd: 179,
     featured: true,
     unit_en: "/ year (vs PitStop Pro $743/yr)",
     unit_zh: "/ 年（对比 PitStop Pro $743/年）",
@@ -77,7 +77,7 @@ const TIERS = [
     name_zh: "印厂团队与 Kova 全家桶",
     tag_en: "Prepress Floor",
     tag_zh: "印前车间多席位",
-    price_usd: 89,
+    price_usd: 349,
     unit_en: "/ seat / year",
     unit_zh: "/ 席位 / 年",
     features_en: [
@@ -369,6 +369,7 @@ const SHEET_PRESETS = [
 // Global interactive workbench state (pure browser RAM)
 const state = {
   route: INITIAL_ROUTE,
+  workbenchExpanded: INITIAL_ROUTE !== "home",
   sampleId: INITIAL_ROUTE === "bleed-trim-check" ? "bizcard_fault" : "packaging_overload",
   originalArt: null,
   currentArt: null,
@@ -1489,6 +1490,47 @@ function renderFontDpiInspectorCard(art, pdf, zh, trimSummary, mediaSummary, fon
   </div>`;
 }
 
+function renderEntryStage() {
+  const zh = i18n.isZh();
+  const h1 = zh ? "瑞士 D50 印前打样与 PDF/X-4 预检台" : "Swiss D50 Prepress Lightbox & PDF/X-4 Preflight";
+  const lead = zh
+    ? "在浏览器本地内存完成 CMYK 四色分色、超 300% 总墨量热力图与 3 mm 出血校核，印刷稿 0 字节外发。"
+    : "Inspect CMYK separations, >300% TAC hotspots, and 3 mm /BleedBox geometry directly in browser RAM with 0 bytes uploaded.";
+  const ctaPrimary = zh ? "进入印前预检工作台" : "Launch Preflight Check";
+  const ctaImport = zh ? "导入本地 PDF / 样稿" : "Open Local PDF / Proof";
+  const capText = "ISO 3664 D50 · FOGRA39 · GWG 2022 · TAC <= 300% · 0 B UPLOAD";
+  return `<main class="kp-entry-stage">
+    <header class="kp-entry-head">
+      <div class="kp-cmyk-bar" aria-hidden="true">
+        <span class="kp-cmyk-chip" style="background:#0077B6"></span>
+        <span class="kp-cmyk-chip" style="background:#C2185B"></span>
+        <span class="kp-cmyk-chip" style="background:#D97706"></span>
+        <span class="kp-cmyk-chip" style="background:#181A1D"></span>
+      </div>
+      <h1>${escHtml(h1)}</h1>
+      <p class="kp-entry-lead">${escHtml(lead)}</p>
+      <div class="kp-entry-actions">
+        <button type="button" class="kp-btn-primary" id="kp-enter-workbench">${escHtml(ctaPrimary)}</button>
+        <button type="button" class="kp-btn-secondary" id="kp-entry-pick-file">${escHtml(ctaImport)}</button>
+        <input type="file" id="kp-entry-file-input" aria-label="${escHtml(ctaImport)}" accept=".pdf,application/pdf,image/png,image/jpeg,image/webp" style="display:none"/>
+      </div>
+    </header>
+    <figure class="kp-entry-visual" id="kp-entry-dropzone">
+      <img src="${escHtml(`${BASE}/assets/hero.jpg`)}" alt="${escHtml(zh ? "瑞士 D50 印前看样放大镜与 CMYK 四色校准色标" : "Swiss linen tester prepress loupe on D50 proof sheet with CMYK color control bar")}" loading="eager" decoding="sync"/>
+      <figcaption class="kp-entry-caption">${escHtml(capText)}</figcaption>
+    </figure>
+    <div class="kp-entry-spec-strip" aria-label="Prepress standards">
+      <span>CMYK / Spot Separations</span>
+      <span>·</span>
+      <span>UCR / GCR Ink Limiter</span>
+      <span>·</span>
+      <span>/TrimBox &amp; /BleedBox</span>
+      <span>·</span>
+      <span>Offset N-Up Imposition</span>
+    </div>
+  </main>`;
+}
+
 function renderLightboxWorkspace() {
   const zh = i18n.isZh();
   const art = state.currentArt;
@@ -2106,6 +2148,49 @@ function bindEvents() {
     return;
   }
 
+  // WCAG 2.2 AA Form Label Guard: ensure every form control exposes an explicit accessible name
+  document.querySelectorAll("input:not([type='hidden']), select, textarea").forEach((el) => {
+    if (el.hasAttribute("aria-label") || el.hasAttribute("aria-labelledby")) return;
+    const id = el.getAttribute("id");
+    if (id && document.querySelector(`label[for="${CSS.escape(id)}"]`)) return;
+    if (el.closest("label")) return;
+    const fallback = el.getAttribute("placeholder") || el.dataset.plateToggle || el.dataset.wire || el.dataset.actCheck || id || el.name || el.type || "Prepress control";
+    el.setAttribute("aria-label", String(fallback));
+  });
+
+  // Two-State Entry Stage bindings
+  const enterBtn = document.getElementById("kp-enter-workbench");
+  if (enterBtn) {
+    enterBtn.addEventListener("click", () => {
+      state.workbenchExpanded = true;
+      renderApp();
+    });
+    const entryFile = document.getElementById("kp-entry-file-input");
+    const entryPick = document.getElementById("kp-entry-pick-file");
+    const entryDz = document.getElementById("kp-entry-dropzone");
+    entryPick?.addEventListener("click", () => entryFile?.click());
+    entryFile?.addEventListener("change", (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (f) {
+        state.workbenchExpanded = true;
+        ingestLocalFile(f);
+      }
+    });
+    entryDz?.addEventListener("dragover", (ev) => { ev.preventDefault(); entryDz.classList.add("dragover"); });
+    entryDz?.addEventListener("dragleave", () => entryDz.classList.remove("dragover"));
+    entryDz?.addEventListener("drop", (ev) => {
+      ev.preventDefault();
+      entryDz.classList.remove("dragover");
+      const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+      if (f) {
+        state.workbenchExpanded = true;
+        ingestLocalFile(f);
+      }
+    });
+    return;
+  }
+
   // Lightbox bindings
   const fileInput = document.getElementById("kp-file-input");
   const dropzone = document.getElementById("kp-dropzone");
@@ -2316,6 +2401,7 @@ function renderApp() {
   if (state.route === "imposition-calc") bodyHtml = renderImpositionPage();
   else if (state.route === "pricing") bodyHtml = renderPricingPage();
   else if (state.route === "security") bodyHtml = renderSecurityPage();
+  else if (state.route === "home" && !state.workbenchExpanded) bodyHtml = renderEntryStage();
   else bodyHtml = renderLightboxWorkspace();
 
   const quickLinks = [

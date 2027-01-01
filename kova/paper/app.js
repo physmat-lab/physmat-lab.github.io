@@ -27,7 +27,7 @@ import {
   versionHistoryTimeline,
 } from "./paper_engine.js?v=38dd101d";
 
-import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=f201592e";
+import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=964c7884";
 
 const BASE = document.documentElement.dataset.base || ".";
 const ROUTE = document.documentElement.dataset.route || "home";
@@ -287,7 +287,7 @@ function renderHome() {
         <div class="hero-dropdesk" id="heroDropzone">
           <div class="dropdesk-head">
             <span>${t("dropdesk_head")}</span>
-            <label class="dropdesk-browse">${t("dropdesk_browse")}<input id="heroPdfInput" type="file" accept="${IOS_PDF_ACCEPT}" hidden/></label>
+            <label class="dropdesk-browse">${t("dropdesk_browse")}<input id="heroPdfInput" type="file" accept="${IOS_PDF_ACCEPT}" aria-label="${t("dropdesk_browse")}" hidden/></label>
           </div>
           <div class="dropdesk-actions">
             <button class="btn btn-primary" type="button" id="heroRunNeuripsBtn">${t("hero_btn_neurips")}</button>
@@ -405,7 +405,7 @@ function renderPricing() {
       <div class="price-card featured">
         <div class="price-tier">${t("p_tier_2")}</div>
         <h2>${t("p_name_2")}</h2>
-        <div class="price-num">$29 <small>${t("p_unit_2")}</small></div>
+        <div class="price-num">$49 <small>${t("p_unit_2")}</small></div>
         <p class="price-desc">${t("p_desc_2")}</p>
         <ul class="price-list">
           <li>${t("p_2_f1")}</li>
@@ -422,7 +422,7 @@ function renderPricing() {
       <div class="price-card">
         <div class="price-tier">${t("p_tier_3")}</div>
         <h2>${t("p_name_3")}</h2>
-        <div class="price-num">$79 <small>${t("p_unit_3")}</small></div>
+        <div class="price-num">$119 <small>${t("p_unit_3")}</small></div>
         <p class="price-desc">${t("p_desc_3")}</p>
         <ul class="price-list">
           <li>${t("p_3_f1")}</li>
@@ -446,7 +446,7 @@ function renderPricing() {
       <div class="license-box-row">
         <div class="license-field">
           <label class="field-label" for="lic-input">${t("lic_lbl")}</label>
-          <input class="field-input" id="lic-input" type="text" placeholder="${t("lic_ph")}" autocomplete="off" spellcheck="false"/>
+          <input class="field-input" id="lic-input" type="text" aria-label="${t("lic_lbl")}" placeholder="${t("lic_ph")}" autocomplete="off" spellcheck="false"/>
         </div>
         <button class="btn btn-primary" id="btn-lic-check" type="button">${t("lic_btn")}</button>
       </div>
@@ -534,10 +534,10 @@ function renderLiveStudio(rawTool) {
           ${Object.values(VENUE_SPECS).map((v) => `<option value="${v.id}">${esc(v.label)} (${esc(v.paper)}, ${v.minLeftIn} in)</option>`).join("")}
         </select>
         <label class="studio-toggle">
-          <input type="checkbox" id="studioMarginToggle" checked/>
+          <input type="checkbox" id="studioMarginToggle" aria-label="${t("st_margin_guides")}" checked/>
           <span>${t("st_margin_guides")}</span>
         </label>
-        <label class="btn btn-outline btn-sm">${t("st_upload_src")}<input id="studioFileInput" type="file" accept="${IOS_STUDIO_ACCEPT}" hidden/></label>
+        <label class="btn btn-outline btn-sm">${t("st_upload_src")}<input id="studioFileInput" type="file" accept="${IOS_STUDIO_ACCEPT}" aria-label="${t("st_upload_src")}" hidden/></label>
       </div>
       <div class="studio-toolbar-group">
         <button class="btn btn-primary btn-sm" type="button" id="studioCompilePdfBtn">${t("st_compile_pdf")}</button>
@@ -575,7 +575,7 @@ function renderLiveStudio(rawTool) {
           <div class="symbol-bar" id="eqSymbolBar">
             ${EQUATION_SYMBOLS.map((s) => `<button class="sym-btn" type="button" data-eq-sym="${esc(s.insert)}">${esc(s.label)}</button>`).join("")}
           </div>
-          <textarea class="field-textarea" id="eqBuilderInput" style="min-height:78px;" spellcheck="false">${esc(EQUATION_PRESETS[0].latex)}</textarea>
+          <textarea class="field-textarea" id="eqBuilderInput" aria-label="LaTeX equation source" style="min-height:78px;" spellcheck="false">${esc(EQUATION_PRESETS[0].latex)}</textarea>
           <div class="eq-preview-stage" id="eqPreviewStage"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm" type="button" id="insertEqBtn">${zh ? "插入公式块到光标处" : "Insert Equation at Cursor"}</button>
@@ -587,31 +587,31 @@ function renderLiveStudio(rawTool) {
           <div class="pack-grid-2">
             <div>
               <label class="field-label" for="tblCaptionInput" style="margin-top:0;">${zh ? "表题 (Caption)" : "Table Caption"}</label>
-              <input class="field-input" id="tblCaptionInput" type="text" value="Ablation across solver tolerances (5 seeds)."/>
+              <input class="field-input" id="tblCaptionInput" aria-label="Table caption" type="text" value="Ablation across solver tolerances (5 seeds)."/>
             </div>
             <div>
               <label class="field-label" for="tblLabelInput" style="margin-top:0;">${zh ? "引用标签 (Label)" : "Label"}</label>
-              <input class="field-input" id="tblLabelInput" type="text" value="tab:ablation"/>
+              <input class="field-input" id="tblLabelInput" aria-label="Table LaTeX label" type="text" value="tab:ablation"/>
             </div>
           </div>
           <table class="tbl-editor-grid" id="tblVisualGrid">
             <thead>
               <tr>
-                <th><input type="text" value="Method"/></th>
-                <th><input type="text" value="Accuracy (%)"/></th>
-                <th><input type="text" value="Latency (ms)"/></th>
+                <th><input type="text" aria-label="Column 1 header" value="Method"/></th>
+                <th><input type="text" aria-label="Column 2 header" value="Accuracy (%)"/></th>
+                <th><input type="text" aria-label="Column 3 header" value="Latency (ms)"/></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><input type="text" value="Baseline"/></td>
-                <td><input type="text" value="87.4"/></td>
-                <td><input type="text" value="28.6"/></td>
+                <td><input type="text" aria-label="Row 1 Column 1" value="Baseline"/></td>
+                <td><input type="text" aria-label="Row 1 Column 2" value="87.4"/></td>
+                <td><input type="text" aria-label="Row 1 Column 3" value="28.6"/></td>
               </tr>
               <tr>
-                <td><input type="text" value="Proposed (Ours)"/></td>
-                <td><input type="text" value="93.1"/></td>
-                <td><input type="text" value="7.9"/></td>
+                <td><input type="text" aria-label="Row 2 Column 1" value="Proposed (Ours)"/></td>
+                <td><input type="text" aria-label="Row 2 Column 2" value="93.1"/></td>
+                <td><input type="text" aria-label="Row 2 Column 3" value="7.9"/></td>
               </tr>
             </tbody>
           </table>
@@ -630,28 +630,28 @@ function renderLiveStudio(rawTool) {
         <div class="builder-box" id="reviewCommentThread">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
             <h3 style="margin:0;">${zh ? "行内审稿批注与讨论线程" : "Inline Review Comment Threads"}</h3>
-            <select class="studio-select" id="commentFilterSelect" style="min-height:30px;padding:4px 8px;">
+            <select class="studio-select" id="commentFilterSelect" aria-label="Filter review threads" style="min-height:30px;padding:4px 8px;">
               <option value="all">${zh ? "全部批注" : "All threads"}</option>
               <option value="open">${zh ? "仅未解决" : "Open only"}</option>
               <option value="resolved">${zh ? "已解决" : "Resolved"}</option>
             </select>
           </div>
           <div style="display:grid;grid-template-columns:76px 1fr 96px;gap:6px;margin-bottom:6px;">
-            <input class="field-input" id="newCommentLine" type="number" min="1" value="16" placeholder="Line"/>
-            <select class="field-select" id="newCommentAuthor">
+            <input class="field-input" id="newCommentLine" aria-label="Comment target line number" type="number" min="1" value="16" placeholder="Line"/>
+            <select class="field-select" id="newCommentAuthor" aria-label="Comment author role">
               <option value="Reviewer #1">Reviewer #1</option>
               <option value="Reviewer #2">Reviewer #2</option>
               <option value="Area Chair">Area Chair</option>
               <option value="Co-Author">Co-Author</option>
             </select>
-            <select class="field-select" id="newCommentSeverity">
+            <select class="field-select" id="newCommentSeverity" aria-label="Comment severity">
               <option value="major">Major</option>
               <option value="minor">Minor</option>
               <option value="nit">Nit</option>
             </select>
           </div>
           <div style="display:flex;gap:6px;margin-bottom:10px;">
-            <input class="field-input" id="newCommentBody" type="text" placeholder="${zh ? "输入行内修改意见（关联当前行号）…" : "Write inline review comment bound to line…"}"/>
+            <input class="field-input" id="newCommentBody" aria-label="Inline review comment text" type="text" placeholder="${zh ? "输入行内修改意见（关联当前行号）…" : "Write inline review comment bound to line…"}"/>
             <button class="btn btn-primary btn-sm" type="button" id="addCommentBtn">${zh ? "添加批注" : "Add"}</button>
           </div>
           <div id="commentThreadList"></div>
@@ -660,7 +660,7 @@ function renderLiveStudio(rawTool) {
         <div class="builder-box" id="versionHistoryTimeline">
           <h3>${zh ? "版本历史时间轴与 Track Changes 红蓝修订" : "Version History Timeline & Track Changes"}</h3>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-            <input class="field-input" id="snapLabelInput" type="text" style="flex:1;min-width:170px;" placeholder="${zh ? "快照标签，如 v2 · Rebuttal 修订" : "Snapshot label, e.g. v2 · Rebuttal Revision"}"/>
+            <input class="field-input" id="snapLabelInput" aria-label="Version snapshot label" type="text" style="flex:1;min-width:170px;" placeholder="${zh ? "快照标签，如 v2 · Rebuttal 修订" : "Snapshot label, e.g. v2 · Rebuttal Revision"}"/>
             <button class="btn btn-primary btn-sm" type="button" id="saveSnapshotBtn">${zh ? "保存 SHA-256 快照" : "Save Snapshot"}</button>
           </div>
           <div id="snapshotListHost"></div>
@@ -734,7 +734,7 @@ function renderToolPage(rawTool) {
         <h2>${t("vp_drop_h")}</h2>
         <p>${t("vp_drop_p")}</p>
         <div class="dropzone-actions">
-          <label class="btn btn-primary">${t("vp_sel_pdf")}<input id="pdfFileInput" type="file" accept="${IOS_PDF_ACCEPT}" hidden/></label>
+          <label class="btn btn-primary">${t("vp_sel_pdf")}<input id="pdfFileInput" type="file" accept="${IOS_PDF_ACCEPT}" aria-label="${t("vp_sel_pdf")}" hidden/></label>
           <button class="btn btn-outline" type="button" id="loadBadSampleBtn">${t("vp_bad_btn")}</button>
           <button class="btn btn-outline" type="button" id="loadGoodSampleBtn">${t("vp_good_btn")}</button>
         </div>
@@ -744,7 +744,7 @@ function renderToolPage(rawTool) {
       `<div class="panel">
         <h3>${t("vp_venue_h")}</h3>
         <label class="field-label" for="venueSelect">${t("vp_venue_lbl")}</label>
-        <select class="field-select" id="venueSelect">
+        <select class="field-select" id="venueSelect" aria-label="${t("vp_venue_lbl")}">
           ${Object.values(VENUE_SPECS).map((v) => `<option value="${v.id}">${esc(v.label)} (${esc(v.paper)}, ${v.minLeftIn} in ${t("vp_margins")})</option>`).join("")}
         </select>
         <p id="venueNote" style="margin:10px 0 0;font-size:12.5px;color:var(--ink-3);">${esc(VENUE_SPECS.neurips.note)}</p>
@@ -765,11 +765,11 @@ function renderToolPage(rawTool) {
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <label class="btn btn-outline btn-sm">${t("bib_upload")}<input id="bibFileInput" type="file" accept="${IOS_BIB_ACCEPT}" hidden/></label>
+            <label class="btn btn-outline btn-sm">${t("bib_upload")}<input id="bibFileInput" type="file" accept="${IOS_BIB_ACCEPT}" aria-label="${t("bib_upload")}" hidden/></label>
             <button class="btn btn-outline btn-sm" type="button" id="loadBibSampleBtn">${t("bib_sample")}</button>
           </div>
         </div>
-        <textarea class="field-textarea" id="bibInput" spellcheck="false" placeholder="@inproceedings{key, ...}"></textarea>
+        <textarea class="field-textarea" id="bibInput" aria-label="${t("bib_h")}" spellcheck="false" placeholder="@inproceedings{key, ...}"></textarea>
         <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
           <button class="btn btn-primary" type="button" id="runBibAuditBtn">${t("bib_run")}</button>
           <button class="btn btn-outline" type="button" id="downloadCleanBibBtn" disabled>${t("bib_dl_clean")}</button>
@@ -789,7 +789,7 @@ function renderToolPage(rawTool) {
         <h2>${t("arxiv_h")}</h2>
         <p>${t("arxiv_p")}</p>
         <div class="dropzone-actions">
-          <label class="btn btn-primary">${t("arxiv_sel")}<input id="arxivFileInput" type="file" multiple accept="${IOS_ARXIV_ACCEPT}" hidden/></label>
+          <label class="btn btn-primary">${t("arxiv_sel")}<input id="arxivFileInput" type="file" multiple accept="${IOS_ARXIV_ACCEPT}" aria-label="${t("arxiv_sel")}" hidden/></label>
           <button class="btn btn-outline" type="button" id="loadArxivSampleBtn">${t("arxiv_sample")}</button>
         </div>
       </div>
@@ -815,7 +815,7 @@ function renderToolPage(rawTool) {
         <h2>${t("blind_h")}</h2>
         <p>${t("blind_p")}</p>
         <div class="dropzone-actions">
-          <label class="btn btn-primary">${t("vp_sel_pdf")}<input id="blindFileInput" type="file" accept="${IOS_PDF_ACCEPT}" hidden/></label>
+          <label class="btn btn-primary">${t("vp_sel_pdf")}<input id="blindFileInput" type="file" accept="${IOS_PDF_ACCEPT}" aria-label="${t("vp_sel_pdf")}" hidden/></label>
           <button class="btn btn-outline" type="button" id="loadBlindSampleBtn">${t("blind_sample")}</button>
         </div>
       </div>
@@ -837,11 +837,11 @@ function renderToolPage(rawTool) {
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <label class="btn btn-outline btn-sm">${t("tex_upload")}<input id="texFileInput" type="file" accept="${IOS_TEX_ACCEPT}" hidden/></label>
+            <label class="btn btn-outline btn-sm">${t("tex_upload")}<input id="texFileInput" type="file" accept="${IOS_TEX_ACCEPT}" aria-label="${t("tex_upload")}" hidden/></label>
             <button class="btn btn-outline btn-sm" type="button" id="loadTexSampleBtn">${t("bib_sample")}</button>
           </div>
         </div>
-        <textarea class="field-textarea" id="texInput" spellcheck="false" placeholder="\\documentclass{article}..."></textarea>
+        <textarea class="field-textarea" id="texInput" aria-label="${t("tex_h")}" spellcheck="false" placeholder="\\documentclass{article}..."></textarea>
         <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
           <button class="btn btn-primary" type="button" id="runTexLintBtn">${t("tex_run")}</button>
           <button class="btn btn-outline" type="button" id="downloadTexDiffBtn" disabled>${t("bib_dl_diff")}</button>
@@ -863,7 +863,7 @@ function renderToolPage(rawTool) {
         <h2>${t("fig_h")}</h2>
         <p>${t("fig_p")}</p>
         <div class="dropzone-actions">
-          <label class="btn btn-primary">${t("fig_sel")}<input id="figFileInput" type="file" accept="${IOS_IMG_ACCEPT}" hidden/></label>
+          <label class="btn btn-primary">${t("fig_sel")}<input id="figFileInput" type="file" accept="${IOS_IMG_ACCEPT}" aria-label="${t("fig_sel")}" hidden/></label>
           <button class="btn btn-outline" type="button" id="loadHighFigBtn">${t("fig_high")}</button>
           <button class="btn btn-outline" type="button" id="loadLowFigBtn">${t("fig_low")}</button>
         </div>
@@ -873,7 +873,7 @@ function renderToolPage(rawTool) {
       `<div class="panel">
         <h3>${t("fig_w_h")}</h3>
         <label class="field-label" for="figWidthIn">${t("fig_w_lbl")}</label>
-        <input class="field-input" id="figWidthIn" type="number" min="1" max="12" step="0.25" value="5.5"/>
+        <input class="field-input" id="figWidthIn" aria-label="${t("fig_w_lbl")}" type="number" min="1" max="12" step="0.25" value="5.5"/>
         <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink-3);">${t("fig_w_note")}</p>
       </div>`
     );
@@ -893,17 +893,17 @@ function renderToolPage(rawTool) {
       <div class="pack-grid-2">
         <div>
           <label class="field-label" for="packVenue">${t("pack_venue_lbl")}</label>
-          <select class="field-select" id="packVenue">
+          <select class="field-select" id="packVenue" aria-label="${t("pack_venue_lbl")}">
             ${Object.values(VENUE_SPECS).map((v) => `<option value="${v.id}">${esc(v.label)}</option>`).join("")}
           </select>
         </div>
         <div>
           <label class="field-label" for="packTitle">${t("pack_title_lbl")}</label>
-          <input class="field-input" id="packTitle" type="text" value="Scalable Spectral Solvers for Stiff Systems"/>
+          <input class="field-input" id="packTitle" aria-label="${t("pack_title_lbl")}" type="text" value="Scalable Spectral Solvers for Stiff Systems"/>
         </div>
       </div>
       <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <label class="btn btn-outline btn-sm">${t("pack_attach")}<input id="packPdfInput" type="file" accept="${IOS_PDF_ACCEPT}" hidden/></label>
+        <label class="btn btn-outline btn-sm">${t("pack_attach")}<input id="packPdfInput" type="file" accept="${IOS_PDF_ACCEPT}" aria-label="${t("pack_attach")}" hidden/></label>
         <span id="packShaLabel" style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);">${t("pack_no_pdf")}</span>
       </div>
     </div>
@@ -1679,7 +1679,7 @@ function bindLiveStudio() {
     const tr = document.createElement("tr");
     for (let i = 0; i < nCols; i++) {
       const td = document.createElement("td");
-      td.innerHTML = `<input type="text" value="${i === 0 ? "Variant " + (tbody.children.length + 1) : "0.0"}"/>`;
+      td.innerHTML = `<input type="text" aria-label="Table cell value" value="${i === 0 ? "Variant " + (tbody.children.length + 1) : "0.0"}"/>`;
       tr.appendChild(td);
     }
     tbody.appendChild(tr);
@@ -1690,11 +1690,11 @@ function bindLiveStudio() {
     if (!theadRow) return;
     const colIdx = theadRow.children.length + 1;
     const th = document.createElement("th");
-    th.innerHTML = `<input type="text" value="Metric ${colIdx}"/>`;
+    th.innerHTML = `<input type="text" aria-label="Column ${colIdx} header" value="Metric ${colIdx}"/>`;
     theadRow.appendChild(th);
     tblGrid.querySelectorAll("tbody tr").forEach((tr) => {
       const td = document.createElement("td");
-      td.innerHTML = `<input type="text" value="—"/>`;
+      td.innerHTML = `<input type="text" aria-label="Column ${colIdx} value" value="—"/>`;
       tr.appendChild(td);
     });
     updateTableSnippetPreview();
@@ -1730,7 +1730,7 @@ function bindLiveStudio() {
         <p class="comment-body">${esc(c.body)}</p>
         ${c.replies?.length ? `<div class="comment-replies">${c.replies.map((r) => `<div class="comment-reply-item"><strong>${esc(r.author)}:</strong> ${esc(r.body)}</div>`).join("")}</div>` : ""}
         <div class="comment-reply-row">
-          <input class="field-input" type="text" data-reply-input="${esc(c.id)}" placeholder="Reply to thread…" style="padding:5px 8px;font-size:12px;"/>
+          <input class="field-input" type="text" aria-label="Reply to review comment" data-reply-input="${esc(c.id)}" placeholder="Reply to thread…" style="padding:5px 8px;font-size:12px;"/>
           <button class="btn btn-outline btn-sm" type="button" data-reply-send="${esc(c.id)}" style="padding:4px 9px;font-size:11.5px;">Reply</button>
         </div>
       </div>
@@ -2064,7 +2064,7 @@ function bindCitationPack() {
     listEl.innerHTML = items.map((it) => `
       <li>
         <label>
-          <input type="checkbox" data-chk="${esc(it.id)}" checked/>
+          <input type="checkbox" aria-label="${esc(it.label)}" data-chk="${esc(it.id)}" checked/>
           <span>${esc(it.label)}<span class="chk-meta">${esc(it.req)}</span></span>
         </label>
       </li>

@@ -1,46 +1,48 @@
 /* ============================================================================
  * Kova Risk — Institutional Prop-Firm Quant Risk & Stress-Test Terminal
- * Bespoke Financial Darkroom Layout · Cold Obsidian 5-Tier Ladder · Zero Purple
- * Modern CJK Sans-Serif Stack · Strict Tabular Numerals · Responsive 1440 & 390
+ * Financial Editorial Salmon Paper (#FBF1E6) + Deep Pine Green (#0F4C3A)
+ * Deep Racing-Green Scope Canvases (#0C211B) · Authoritative Serif Display Headings
+ * Modern CJK Sans Fallback · Strict Tabular Numerals · WCAG 2.2 AA (>=4.5:1) · Zero AI Purple
  * ============================================================================ */
 
 :root {
-  --kr-bg: #07090c;
-  --kr-rail: #0c0f14;
-  --kr-panel: #11161e;
-  --kr-elev: #171d28;
-  --kr-active: #1f2735;
-  --kr-ink: #f4f6f8;
-  --kr-ink-2: #a8b1be;
-  --kr-ink-3: #7c8796;
-  --kr-line: rgba(255, 255, 255, 0.08);
-  --kr-line-strong: rgba(255, 255, 255, 0.14);
-  --kr-specular: rgba(255, 255, 255, 0.09);
+  --kr-bg: #FBF1E6;
+  --kr-rail: #F3E5D4;
+  --kr-panel: #FDF6EE;
+  --kr-elev: #EFE0CC;
+  --kr-active: #E5D1B8;
+  --kr-ink: #14261E;
+  --kr-ink-2: #2D453B;
+  --kr-ink-3: #4E6359;
+  --kr-line: rgba(20, 38, 30, 0.13);
+  --kr-line-strong: rgba(20, 38, 30, 0.24);
+  --kr-specular: rgba(255, 255, 255, 0.55);
 
-  /* Single Primary Institutional Gold Accent + Semantic Quant Telemetry */
-  --kr-gold: #d8a85a;
-  --kr-gold-soft: rgba(216, 168, 90, 0.13);
-  --kr-gold-border: rgba(216, 168, 90, 0.36);
+  /* Institutional Deep Pine Green Accent + Emerald / Vermilion Quant Telemetry */
+  --kr-gold: #0F4C3A;
+  --kr-gold-soft: rgba(15, 76, 58, 0.11);
+  --kr-gold-border: rgba(15, 76, 58, 0.36);
 
-  --kr-green: #10b981;
-  --kr-green-soft: rgba(16, 185, 129, 0.12);
-  --kr-green-border: rgba(16, 185, 129, 0.34);
+  --kr-green: #047857;
+  --kr-green-soft: rgba(4, 120, 87, 0.11);
+  --kr-green-border: rgba(4, 120, 87, 0.34);
 
-  --kr-red: #ef4444;
-  --kr-red-soft: rgba(239, 68, 68, 0.13);
-  --kr-red-border: rgba(239, 68, 68, 0.38);
+  --kr-red: #B91C1C;
+  --kr-red-soft: rgba(185, 28, 28, 0.10);
+  --kr-red-border: rgba(185, 28, 28, 0.34);
 
-  --kr-cyan: #38bdf8;
-  --kr-cyan-soft: rgba(56, 189, 248, 0.12);
-  --kr-cyan-border: rgba(56, 189, 248, 0.34);
+  --kr-cyan: #0369A1;
+  --kr-cyan-soft: rgba(3, 105, 161, 0.10);
+  --kr-cyan-border: rgba(3, 105, 161, 0.34);
 
-  --kr-cta-ink: #080a0d;
+  --kr-cta-ink: #FFFDF9;
   --kr-r-sm: 6px;
   --kr-r-md: 10px;
   --kr-r-lg: 14px;
   --kr-max: 1380px;
 
-  --kr-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --kr-font-heading: "Georgia", "Palatino Linotype", "Noto Serif SC", "PingFang SC", "Microsoft YaHei UI", serif;
+  --kr-font-sans: "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   --kr-font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", monospace;
 }
 
@@ -52,14 +54,19 @@ html, body {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--kr-bg);
-  background-image: radial-gradient(1080px 380px at 50% -140px, rgba(216, 168, 90, 0.08), transparent 72%);
+  background-image: radial-gradient(1080px 380px at 50% -120px, rgba(15, 76, 58, 0.06), transparent 72%);
   color: var(--kr-ink);
   font-family: var(--kr-font-sans);
   font-size: 14.5px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  color-scheme: dark;
+  color-scheme: light;
+}
+
+h1, h2, h3 {
+  font-family: var(--kr-font-heading);
+  letter-spacing: -0.015em;
 }
 
 #app {
@@ -83,7 +90,7 @@ button, input, select { font-family: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(7, 9, 12, 0.92);
+  background: rgba(243, 229, 212, 0.94);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--kr-line);
 }
@@ -734,9 +741,9 @@ button, input, select { font-family: inherit; color: inherit; }
   position: relative;
   width: 100%;
   height: 300px;
-  border: 1px solid var(--kr-line);
+  border: 1px solid rgba(15, 76, 58, 0.35);
   border-radius: var(--kr-r-sm);
-  background: var(--kr-bg);
+  background: #0C211B;
   overflow: hidden;
 }
 .kr-canvas-wrap canvas {
@@ -750,9 +757,10 @@ button, input, select { font-family: inherit; color: inherit; }
   top: 10px;
   left: 10px;
   padding: 8px 10px;
-  border: 1px solid var(--kr-line-strong);
+  border: 1px solid rgba(16, 185, 129, 0.42);
   border-radius: var(--kr-r-sm);
-  background: rgba(12, 15, 20, 0.94);
+  background: rgba(12, 33, 27, 0.96);
+  color: #ECFDF5;
   font-size: 12px;
   line-height: 1.45;
   pointer-events: none;
@@ -801,17 +809,17 @@ button, input, select { font-family: inherit; color: inherit; }
 .kr-alert-strip.danger {
   border-color: var(--kr-red-border);
   background: var(--kr-red-soft);
-  color: #fca5a5;
+  color: #991B1B;
 }
 .kr-alert-strip.ok {
   border-color: var(--kr-green-border);
   background: var(--kr-green-soft);
-  color: #6ee7b7;
+  color: #065F46;
 }
 .kr-alert-strip.warn {
   border-color: var(--kr-gold-border);
   background: var(--kr-gold-soft);
-  color: #f3d299;
+  color: #0F4C3A;
 }
 
 /* ── Section 5: Export & Hard-Lock Action Bar ───────────────────────────── */
@@ -846,10 +854,10 @@ button, input, select { font-family: inherit; color: inherit; }
   transition: filter 130ms ease, background 130ms ease, border-color 130ms ease;
 }
 .kr-btn-primary {
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: linear-gradient(180deg, #eceef0 0%, #d5d9df 100%);
+  border: 1px solid #0B3A2C;
+  background: linear-gradient(180deg, #135D47 0%, #0F4C3A 100%);
   color: var(--kr-cta-ink);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  box-shadow: none;
 }
 .kr-btn-primary:hover { filter: brightness(1.04); }
 .kr-btn-secondary {
@@ -1170,8 +1178,8 @@ button, input, select { font-family: inherit; color: inherit; }
   white-space: nowrap;
 }
 .btn-primary {
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: linear-gradient(180deg, #eceef0 0%, #d5d9df 100%);
+  border: 1px solid #0B3A2C;
+  background: linear-gradient(180deg, #135D47 0%, #0F4C3A 100%);
   color: var(--kr-cta-ink);
 }
 .btn-secondary {
@@ -1218,7 +1226,7 @@ button, input, select { font-family: inherit; color: inherit; }
   background: var(--kr-elev);
 }
 .notice-bar.ok { border-color: var(--kr-green-border); background: var(--kr-green-soft); color: var(--kr-green); }
-.notice-bar.warn { border-color: var(--kr-gold-border); background: var(--kr-gold-soft); color: #f3d299; }
+.notice-bar.warn { border-color: var(--kr-gold-border); background: var(--kr-gold-soft); color: #0F4C3A; }
 
 /* Security Visual Cards */
 .kr-sec-grid {
@@ -1293,5 +1301,137 @@ button, input, select { font-family: inherit; color: inherit; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Two-State Editorial Financial Paper Entry (Left Full-Bleed Monograph) ─ */
+.kr-entry-shell {
+  width: 100%;
+  max-width: var(--kr-max);
+  margin: 0 auto;
+  padding: 26px 24px 48px;
+  min-height: calc(100dvh - 58px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.kr-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--kr-line-strong);
+}
+
+.kr-entry-copy {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kr-entry-kicker {
+  font-family: var(--kr-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--kr-gold);
+}
+
+.kr-entry-h1 {
+  margin: 0;
+  font-family: var(--kr-font-heading);
+  font-size: clamp(30px, 3.3vw, 44px);
+  line-height: 1.12;
+  font-weight: 700;
+  color: var(--kr-ink);
+}
+
+.kr-entry-lead {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--kr-ink-2);
+}
+
+.kr-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kr-entry-stage {
+  width: 100%;
+  border: 1px solid rgba(15, 76, 58, 0.34);
+  border-radius: var(--kr-r-lg);
+  overflow: hidden;
+  background: #0C211B;
+}
+
+.kr-entry-stage img {
+  display: block;
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+}
+
+.kr-entry-tape {
+  padding: 12px 18px;
+  background: #0C211B;
+  color: #E6F4EE;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--kr-font-mono);
+  font-size: 12.5px;
+}
+
+.kr-entry-tape .kr-em { color: #34D399; font-weight: 700; }
+.kr-entry-tape .kr-vm { color: #F87171; font-weight: 700; }
+
+@media (max-width: 720px) {
+  .kr-entry-shell { padding: 18px 14px 32px; min-height: auto; }
+  .kr-entry-stage img { height: 240px; }
+}
+
+/* ── Print-Ready Institutional Risk Audit Dossier (MF-G09-7679) ─────────── */
+@page {
+  size: auto;
+  margin: 14mm;
+}
+
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #14261E !important;
+    font-size: 11pt;
+  }
+  .kr-topbar,
+  .kr-mobile-drawer,
+  .kr-footer,
+  .kr-export-bar,
+  .kr-entry-actions,
+  button,
+  input[type="file"] {
+    display: none !important;
+  }
+  .kr-card,
+  .kr-entry-stage {
+    background: #FFFFFF !important;
+    color: #14261E !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .kr-num, td, th {
+    font-variant-numeric: tabular-nums;
   }
 }

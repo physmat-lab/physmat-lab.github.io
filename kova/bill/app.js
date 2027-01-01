@@ -30,8 +30,8 @@ const BILL_BRAND = {
     + '<line x1="20" y1="27" x2="44" y2="27" stroke="#1c1a16" stroke-width="2.4" stroke-linecap="round"/>'
     + '<line x1="20" y1="34" x2="39" y2="34" stroke="#57534a" stroke-width="2.4" stroke-linecap="round"/>'
     + '<line x1="20" y1="41" x2="33" y2="41" stroke="#1a6342" stroke-width="2.6" stroke-linecap="round"/>'
-    + '<polygon points="41,34 49,34 45,45" fill="#b84414"/>'
-    + '<circle cx="43" cy="16.5" r="1.6" fill="#f8f7f2"/>'
+    + '<polygon points="41,34 49,34 45,45" fill="#1d4ed8"/>'
+    + '<circle cx="43" cy="16.5" r="1.6" fill="#d97706"/>'
     + "</svg>",
 };
 
@@ -367,6 +367,7 @@ function loadInitialDoc() {
 
 const state = {
   view: INITIAL_ROUTE === "pricing" ? "pricing" : INITIAL_ROUTE === "security" ? "security" : INITIAL_ROUTE === "tax-margin-calc" ? "margin" : "studio",
+  workbenchOpen: INITIAL_ROUTE !== "home" || (typeof window !== "undefined" && (window.location.hash === "#studio" || window.location.hash === "#workbench")),
   mobilePane: "edit",
   drawerOpen: false,
   drawerTab: "clients",
@@ -409,7 +410,10 @@ function persistVaults() {
 }
 
 function applyBrandTintVar() {
-  document.documentElement.style.setProperty("--brand-tint", state.doc.brand_color || "#b84414");
+  const isEntry = INITIAL_ROUTE === "home" && state.view === "studio" && !state.workbenchOpen;
+  const raw = state.doc.brand_color;
+  const tint = isEntry || !raw || raw.toLowerCase() === "#b84414" ? "#1d4ed8" : raw;
+  document.documentElement.style.setProperty("--brand-tint", tint);
 }
 
 function backToDirectoryHref() {
@@ -483,6 +487,7 @@ function renderLangToggleButton() {
 function renderHeaderChrome() {
   const docType = Engine.normalizeDocType(state.doc.doc_type);
   const isStudio = state.view === "studio";
+  const isEntry = INITIAL_ROUTE === "home" && isStudio && !state.workbenchOpen;
   const backHref = backToDirectoryHref();
   const vaultCount = state.clients.length + state.archive.length;
 
@@ -496,13 +501,18 @@ function renderHeaderChrome() {
         </a>
       </div>
       <nav class="mode-strip" aria-label="Document Mode">
-        <button type="button" class="mode-pill${isStudio && docType === "INVOICE" ? " is-active" : ""}" data-switch-mode="INVOICE">${escHtml(i18n.t("mode_invoice"))}</button>
-        <button type="button" class="mode-pill${isStudio && docType === "ESTIMATE" ? " is-active" : ""}" data-switch-mode="ESTIMATE">${escHtml(i18n.t("mode_estimate"))}</button>
-        <button type="button" class="mode-pill${isStudio && docType === "RECEIPT" ? " is-active" : ""}" data-switch-mode="RECEIPT">${escHtml(i18n.t("mode_receipt"))}</button>
-        <button type="button" class="mode-pill${state.view === "margin" ? " is-active" : ""}" data-switch-mode="MARGIN">${escHtml(i18n.t("mode_margin"))}</button>
+        ${isEntry
+          ? `<a class="mode-pill" href="${escHtml(routeHref("instant-invoice", BASE))}" data-switch-mode="INVOICE">${escHtml(i18n.t("mode_invoice"))}</a>
+             <a class="mode-pill" href="${escHtml(routeHref("job-quote-builder", BASE))}" data-switch-mode="ESTIMATE">${escHtml(i18n.t("mode_estimate"))}</a>
+             <a class="mode-pill" href="${escHtml(routeHref("payment-receipt", BASE))}" data-switch-mode="RECEIPT">${escHtml(i18n.t("mode_receipt"))}</a>
+             <a class="mode-pill" href="${escHtml(routeHref("tax-margin-calc", BASE))}" data-switch-mode="MARGIN">${escHtml(i18n.t("mode_margin"))}</a>`
+          : `<button type="button" class="mode-pill${isStudio && docType === "INVOICE" ? " is-active" : ""}" data-switch-mode="INVOICE">${escHtml(i18n.t("mode_invoice"))}</button>
+             <button type="button" class="mode-pill${isStudio && docType === "ESTIMATE" ? " is-active" : ""}" data-switch-mode="ESTIMATE">${escHtml(i18n.t("mode_estimate"))}</button>
+             <button type="button" class="mode-pill${isStudio && docType === "RECEIPT" ? " is-active" : ""}" data-switch-mode="RECEIPT">${escHtml(i18n.t("mode_receipt"))}</button>
+             <button type="button" class="mode-pill${state.view === "margin" ? " is-active" : ""}" data-switch-mode="MARGIN">${escHtml(i18n.t("mode_margin"))}</button>`}
       </nav>
       <div class="desk-util-cluster">
-        <button type="button" class="desk-btn-ghost" id="btn-open-vault">${escHtml(i18n.t("nav_vault"))}${vaultCount > 0 ? ` (${vaultCount})` : ""}</button>
+        ${isEntry ? "" : `<button type="button" class="desk-btn-ghost" id="btn-open-vault">${escHtml(i18n.t("nav_vault"))}${vaultCount > 0 ? ` (${vaultCount})` : ""}</button>`}
         <a class="util-link" href="${escHtml(routeHref("pricing", BASE))}" ${state.view === "pricing" ? 'aria-current="page"' : ""}>${escHtml(i18n.t("nav_pricing"))}</a>
         <a class="util-link" href="${escHtml(routeHref("security", BASE))}" ${state.view === "security" ? 'aria-current="page"' : ""}>${escHtml(i18n.t("nav_security"))}</a>
         ${renderLangToggleButton()}
@@ -522,7 +532,7 @@ function renderHeaderChrome() {
 }
 
 function renderCommandRibbon() {
-  if (state.view !== "studio") return "";
+  if (state.view !== "studio" || (INITIAL_ROUTE === "home" && !state.workbenchOpen)) return "";
   const docType = Engine.normalizeDocType(state.doc.doc_type);
   const trades = ["electrician", "carpenter", "plumber", "welder", "freelance"];
   return `<div class="command-ribbon">
@@ -546,42 +556,44 @@ function renderCommandRibbon() {
 }
 
 function renderLineRowsHtml(calc) {
+  const rowNoLbl = i18n.isZh() ? "第 " : "Item ";
   return state.doc.items.map((item, idx) => {
     const lineCalc = calc.lines[idx] || { line_total_formatted: "$0.00" };
+    const n = idx + 1;
     return `<div class="line-row-card" data-line-idx="${idx}">
       <div class="line-row-top">
-        <span class="line-index-badge">${idx + 1}</span>
-        <input type="text" data-item-field="desc" data-idx="${idx}" value="${escHtml(item.desc || "")}" placeholder="${escHtml(i18n.t("ph_item_desc"))}"/>
+        <span class="line-index-badge">${n}</span>
+        <input type="text" id="kb-item-desc-${idx}" aria-label="${escHtml(`${rowNoLbl}${n} ${i18n.t("ph_item_desc")}`)}" data-item-field="desc" data-idx="${idx}" value="${escHtml(item.desc || "")}" placeholder="${escHtml(i18n.t("ph_item_desc"))}"/>
         <div class="line-row-controls">
-          <button type="button" class="icon-sq-btn" data-item-act="up" data-idx="${idx}" title="Move up" ${idx === 0 ? "disabled" : ""}>↑</button>
-          <button type="button" class="icon-sq-btn" data-item-act="down" data-idx="${idx}" title="Move down" ${idx === state.doc.items.length - 1 ? "disabled" : ""}>↓</button>
-          <button type="button" class="icon-sq-btn" data-item-act="save-pb" data-idx="${idx}" title="${escHtml(i18n.t("btn_save_pb"))}">★</button>
-          <button type="button" class="icon-sq-btn del" data-item-act="remove" data-idx="${idx}" title="Remove" ${state.doc.items.length <= 1 ? "disabled" : ""}>×</button>
+          <button type="button" class="icon-sq-btn" data-item-act="up" data-idx="${idx}" title="Move up" aria-label="Move item ${n} up" ${idx === 0 ? "disabled" : ""}>↑</button>
+          <button type="button" class="icon-sq-btn" data-item-act="down" data-idx="${idx}" title="Move down" aria-label="Move item ${n} down" ${idx === state.doc.items.length - 1 ? "disabled" : ""}>↓</button>
+          <button type="button" class="icon-sq-btn" data-item-act="save-pb" data-idx="${idx}" title="${escHtml(i18n.t("btn_save_pb"))}" aria-label="${escHtml(i18n.t("btn_save_pb"))}">★</button>
+          <button type="button" class="icon-sq-btn del" data-item-act="remove" data-idx="${idx}" title="Remove" aria-label="Remove item ${n}" ${state.doc.items.length <= 1 ? "disabled" : ""}>×</button>
         </div>
       </div>
       <div class="kb-field">
-        <input type="text" data-item-field="details" data-idx="${idx}" value="${escHtml(item.details || "")}" placeholder="${escHtml(i18n.t("ph_item_details"))}"/>
+        <input type="text" id="kb-item-details-${idx}" aria-label="${escHtml(`${rowNoLbl}${n} ${i18n.t("ph_item_details")}`)}" data-item-field="details" data-idx="${idx}" value="${escHtml(item.details || "")}" placeholder="${escHtml(i18n.t("ph_item_details"))}"/>
       </div>
       <div class="line-row-numbers">
         <div class="kb-field">
-          <label>${escHtml(i18n.t("kind_labor"))} / ${escHtml(i18n.t("kind_material"))}</label>
-          <select data-item-field="kind" data-idx="${idx}">
+          <label for="kb-item-kind-${idx}">${escHtml(i18n.t("kind_labor"))} / ${escHtml(i18n.t("kind_material"))}</label>
+          <select id="kb-item-kind-${idx}" aria-label="${escHtml(`${rowNoLbl}${n} ${i18n.t("kind_labor")} / ${i18n.t("kind_material")}`)}" data-item-field="kind" data-idx="${idx}">
             <option value="labor" ${item.kind === "labor" ? "selected" : ""}>${escHtml(i18n.t("kind_labor"))}</option>
             <option value="material" ${item.kind === "material" ? "selected" : ""}>${escHtml(i18n.t("kind_material"))}</option>
             <option value="service" ${item.kind === "service" ? "selected" : ""}>${escHtml(i18n.t("kind_service"))}</option>
           </select>
         </div>
         <div class="kb-field">
-          <label>${escHtml(i18n.t("lbl_qty"))}</label>
-          <input type="number" step="0.25" min="0" data-item-field="qty" data-idx="${idx}" value="${escHtml(String(item.qty ?? 1))}" class="mono-num"/>
+          <label for="kb-item-qty-${idx}">${escHtml(i18n.t("lbl_qty"))}</label>
+          <input type="number" id="kb-item-qty-${idx}" aria-label="${escHtml(`${rowNoLbl}${n} ${i18n.t("lbl_qty")}`)}" step="0.25" min="0" data-item-field="qty" data-idx="${idx}" value="${escHtml(String(item.qty ?? 1))}" class="mono-num"/>
         </div>
         <div class="kb-field">
-          <label>${escHtml(i18n.t("lbl_unit"))}</label>
-          <input type="text" data-item-field="unit" data-idx="${idx}" value="${escHtml(item.unit || "ea")}"/>
+          <label for="kb-item-unit-${idx}">${escHtml(i18n.t("lbl_unit"))}</label>
+          <input type="text" id="kb-item-unit-${idx}" aria-label="${escHtml(`${rowNoLbl}${n} ${i18n.t("lbl_unit")}`)}" data-item-field="unit" data-idx="${idx}" value="${escHtml(item.unit || "ea")}"/>
         </div>
         <div class="kb-field">
-          <label>${escHtml(i18n.t("lbl_rate"))}</label>
-          <input type="number" step="0.01" min="0" data-item-field="unit_price" data-idx="${idx}" value="${escHtml(String(item.unit_price ?? 0))}" class="mono-num"/>
+          <label for="kb-item-rate-${idx}">${escHtml(i18n.t("lbl_rate"))}</label>
+          <input type="number" id="kb-item-rate-${idx}" aria-label="${escHtml(`${rowNoLbl}${n} ${i18n.t("lbl_rate")}`)}" step="0.01" min="0" data-item-field="unit_price" data-idx="${idx}" value="${escHtml(String(item.unit_price ?? 0))}" class="mono-num"/>
         </div>
         <div class="line-amount-pill" data-line-total="${idx}">${escHtml(lineCalc.line_total_formatted)}</div>
       </div>
@@ -1093,9 +1105,9 @@ function renderPricingView() {
       id: "pro_annual",
       featured: true,
       name: zh ? "Kova Bill 专业版" : "Kova Bill Pro",
-      tag: zh ? "比 Invoice Simple 省 82%" : "82% Off Invoice Simple",
-      price: 29,
-      unit: zh ? "/ 年（对比竞品 $168/年）" : "/ year (vs Invoice Simple $168/yr)",
+      tag: zh ? "比 Invoice Simple 省 57%" : "57% Off Invoice Simple",
+      price: 79,
+      unit: zh ? "/ 年（对比竞品 $186/年）" : "/ year (vs Invoice Simple $186/yr)",
       feats: zh
         ? ["无限次干净无水印 PDF 发票、报价单与收据", "工程毛利率、加价率与综合人工反算器", "自定义公司 Logo、品牌色与常用价目表", "离线授权码一次验证，无月租绑架"]
         : ["Unlimited clean-brand PDF invoices, estimates & receipts", "Job gross-margin, markup & burdened labor calculator", "Custom company logo, brand swatch & reusable pricebook", "Offline license key — zero monthly subscription trap"],
@@ -1105,7 +1117,7 @@ function renderPricingView() {
       isTeam: true,
       name: zh ? "工程车队 & Kova 全家桶" : "Crew Team & Kova Pass",
       tag: zh ? "多施工车队通行证" : "Multi-Truck Crew",
-      price: 69,
+      price: 159,
       unit: zh ? "/ 席位 / 年" : "/ seat / year",
       feats: zh
         ? ["支持多台工程车平板全离线部署", "包含 Kova 全系列本地旗舰工具", "统一报价→发票→收据 JSON 归档", "提供商业公司票据与优先更新"]
@@ -1856,6 +1868,30 @@ function bindVaultDrawerEvents() {
   });
 }
 
+function renderEntryHero() {
+  const zh = i18n.isZh();
+  const heroSrc = BASE === "." ? "./assets/hero.jpg?v=6bcfb65a" : `${BASE}/assets/hero.jpg?v=6bcfb65a`;
+  return `<main class="kb-entry-main">
+    <section class="kb-entry-copy">
+      <div class="kb-entry-kicker">${escHtml(zh ? "现场工匠 · 零登录整数分报价与 PDF 1.4 发票" : "Field Trades · Zero-Login Integer-Cent Quote & PDF Studio")}</div>
+      <h1 class="kb-entry-h1">${escHtml(zh ? "10 秒出齐工地报价单与手签发票" : "Field Quotes & Signed PDF Invoices in 10 Seconds")}</h1>
+      <p class="kb-entry-lead">${escHtml(zh ? "电工、木工、管道与焊工预设即开即用，支持毛利反算、手写电子签名与无网 PDF 1.4 直接下载，全程 0 字节上传。" : "Electrician, carpenter, plumber, and welder presets with margin back-solving, handwritten e-signatures, and offline PDF 1.4 export.")}</p>
+      <div class="kb-entry-actions">
+        <button type="button" class="kb-entry-btn-primary" id="btn-enter-workbench">${escHtml(zh ? "生成报价单与发票" : "Generate Quote & Invoice")}</button>
+        <button type="button" class="kb-entry-btn-secondary" id="btn-enter-sample">${escHtml(zh ? "加载电工示例" : "Load Electrician Sample")}</button>
+      </div>
+      <div class="kb-entry-metrics">
+        <span><strong>PDF 1.4</strong> ${escHtml(zh ? "纯本机直出" : "Native Client Export")}</span>
+        <span><strong>0 B</strong> ${escHtml(zh ? "客户信息外传" : "Uploaded to Cloud")}</span>
+        <span><strong>$79/yr</strong> ${escHtml(zh ? "比竞品省 57%" : "57% Less Than Incumbents")}</span>
+      </div>
+    </section>
+    <figure class="kb-entry-visual">
+      <img class="kb-entry-hero-img" src="${escHtml(heroSrc)}" alt="${escHtml(zh ? "胡桃木工坊台面上的黄铜游标卡尺、卷尺、木工铅笔与皮质工匠手套" : "Brass vernier caliper, tape measure, carpenter pencil, and leather work gloves on walnut workbench")}" width="1280" height="720" fetchpriority="high"/>
+    </figure>
+  </main>`;
+}
+
 function bindGlobalChromeEvents() {
   document.getElementById("btn-lang-switch")?.addEventListener("click", () => {
     i18n.toggleLang();
@@ -1876,7 +1912,9 @@ function bindGlobalChromeEvents() {
   });
 
   document.querySelectorAll("[data-switch-mode]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      state.workbenchOpen = true;
       const m = btn.getAttribute("data-switch-mode");
       navSheet?.classList.remove("is-open");
       if (m === "MARGIN") {
@@ -1934,10 +1972,12 @@ function renderDesk() {
   if (!root || !Engine) return;
   applyBrandTintVar();
 
+  const isEntryState = INITIAL_ROUTE === "home" && state.view === "studio" && !state.workbenchOpen;
   let bodyHtml = "";
   if (state.view === "pricing") bodyHtml = renderPricingView();
   else if (state.view === "security") bodyHtml = renderSecurityView();
   else if (state.view === "margin") bodyHtml = renderMarginView();
+  else if (isEntryState) bodyHtml = renderEntryHero();
   else bodyHtml = renderStudioView();
 
   root.innerHTML =
@@ -1945,9 +1985,22 @@ function renderDesk() {
     + renderCommandRibbon()
     + bodyHtml
     + renderFooterBar()
-    + renderVaultDrawer();
+    + (isEntryState ? "" : renderVaultDrawer());
 
   bindGlobalChromeEvents();
+  if (isEntryState) {
+    document.getElementById("btn-enter-workbench")?.addEventListener("click", () => {
+      state.workbenchOpen = true;
+      renderDesk();
+    });
+    document.getElementById("btn-enter-sample")?.addEventListener("click", () => {
+      state.doc = Engine.cloneTradePreset("electrician", state.doc.doc_type || "INVOICE");
+      state.workbenchOpen = true;
+      persistDraftAndProfile();
+      renderDesk();
+    });
+    return;
+  }
   bindVaultDrawerEvents();
   if (state.view === "studio") bindStudioEvents();
   if (state.view === "margin") bindMarginEvents();

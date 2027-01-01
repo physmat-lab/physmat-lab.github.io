@@ -49,7 +49,7 @@ const STUDIO_CFG = {
       id: "pro_annual",
       name_en: "Kova Audio Pro",
       name_zh: "Kova Audio 专业版",
-      price_usd: 29,
+      price_usd: 119,
       featured: true,
       unit_en: "/ year",
       unit_zh: "/ 年",
@@ -70,7 +70,7 @@ const STUDIO_CFG = {
       id: "team_annual",
       name_en: "Audio Team & Kova Pass",
       name_zh: "音频团队与 Kova 全家桶",
-      price_usd: 69,
+      price_usd: 229,
       unit_en: "/ seat / year",
       unit_zh: "/ 席位 / 年",
       tag_en: "Studio Suite",
@@ -283,6 +283,7 @@ const consoleState = {
   fileName: "",
   sampleRate: 48000,
   sourceChannels: null,
+  workbenchExpanded: ROUTE !== "home",
   sourceAnalysis: null,
   mastered: null,
   abMode: "A", // "A" = source, "B" = mastered
@@ -1069,6 +1070,78 @@ function getBannerText() {
   return { h1: i18n.t("banner_h1_home"), p: i18n.t("banner_p_home") };
 }
 
+function renderEntryConsoleStage() {
+  const zh = i18n.isZh();
+  const h1 = zh ? "EBU R128 响度表桥与离线 WAV 母带控台" : "EBU R128 Loudness Bridge & Offline WAV Console";
+  const lead = zh
+    ? "在浏览器本地内存中完成 BS.1770-4 响度计量、4 倍过采样真峰值检测与一键母带归一化，母带 0 字节上传。"
+    : "Measure ITU-R BS.1770-4 LUFS, inspect 4x True Peak dBTP clips, and export normalized 16-bit PCM WAV masters in RAM with 0 bytes uploaded.";
+  const ctaPrimary = zh ? "启动母带响度控台" : "Launch Loudness Console";
+  const ctaImport = zh ? "导入 WAV / MP3 / FLAC" : "Open WAV / MP3 / FLAC";
+  const analysis = getActiveAnalysis();
+  const lufsRead = analysis ? `${analysis.loudness.integrated_lufs.toFixed(1)} LUFS · ${formatSigned(analysis.true_peak.true_peak_dbtp, 1)} dBTP` : "-16.0 LUFS · -1.0 dBTP";
+  return `<main class="ka-entry-wrap">
+    <header class="ka-entry-head">
+      <div class="ka-entry-kicker">
+        <span class="ka-vu-dots" aria-hidden="true">
+          <i style="background:#10B981"></i>
+          <i style="background:#10B981"></i>
+          <i style="background:#F59E0B"></i>
+          <i style="background:#F59E0B"></i>
+        </span>
+        <span>ITU-R BS.1770-4 · EBU R128 · 4X TRUE PEAK</span>
+      </div>
+      <h1>${escHtml(h1)}</h1>
+      <p class="ka-entry-lead">${escHtml(lead)}</p>
+      <div class="ka-entry-actions">
+        <button type="button" class="ka-entry-cta" id="ka-enter-console">${escHtml(ctaPrimary)}</button>
+        <button type="button" class="ka-entry-import" id="ka-entry-pick-file">${escHtml(ctaImport)}</button>
+        <input type="file" id="ka-entry-file-input" class="ka-file-hidden" aria-label="${escHtml(ctaImport)}" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a"/>
+      </div>
+    </header>
+    <figure class="ka-entry-stage" id="ka-entry-dropzone">
+      <img src="${escHtml(`${BASE}/${STUDIO_CFG.heroPhoto}`)}" alt="${escHtml(zh ? "广播母带室大振膜电容麦克风与木质声学扩散板" : "Studio large-diaphragm condenser microphone against acoustic wood diffuser slats")}" loading="eager" decoding="sync"/>
+      <figcaption class="ka-entry-vu-bar">
+        <canvas id="ka-entry-vu-canvas" class="ka-entry-vu-canvas" width="340" height="28" aria-label="Live Studio VU Meter Preview"></canvas>
+        <span class="ka-entry-vu-meta">${escHtml(lufsRead)} · 0 B UPLOAD</span>
+      </figcaption>
+    </figure>
+    <div class="ka-entry-specs" aria-label="Broadcast mastering targets">
+      <span>Spotify -14 LUFS</span>
+      <span>·</span>
+      <span>Apple Podcasts -16 LUFS</span>
+      <span>·</span>
+      <span>EBU R128 -23 LUFS</span>
+      <span>·</span>
+      <span>Web Audio RAM</span>
+    </div>
+  </main>`;
+}
+
+function drawEntryVuStrip() {
+  const cv = document.getElementById("ka-entry-vu-canvas");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
+  const w = cv.width, h = cv.height;
+  ctx.clearRect(0, 0, w, h);
+  const segs = 28;
+  const gap = 3;
+  const segW = (w - gap * (segs - 1)) / segs;
+  const drawRow = (y, lit) => {
+    for (let i = 0; i < segs; i++) {
+      const on = i < lit;
+      if (!on) ctx.fillStyle = "rgba(255,255,255,0.12)";
+      else if (i >= 24) ctx.fillStyle = "#F04438";
+      else if (i >= 18) ctx.fillStyle = "#F59E0B";
+      else ctx.fillStyle = "#10B981";
+      ctx.fillRect(i * (segW + gap), y, segW, 9);
+    }
+  };
+  drawRow(3, 22);
+  drawRow(16, 20);
+}
+
 function renderConsoleView() {
   const eng = getEng();
   const zh = i18n.isZh();
@@ -1619,6 +1692,7 @@ function mountStudioApp() {
   let bodyHtml = "";
   if (ROUTE === "pricing") bodyHtml = renderPricingView();
   else if (ROUTE === "security") bodyHtml = renderSecurityView();
+  else if (ROUTE === "home" && !consoleState.workbenchExpanded) bodyHtml = renderEntryConsoleStage();
   else bodyHtml = renderConsoleView();
 
   const quickLinks = [
@@ -1652,6 +1726,16 @@ function mountStudioApp() {
     drawerBtn.setAttribute("aria-expanded", String(Boolean(isOpen)));
   });
 
+  // WCAG 2.2 AA Form Label Guard
+  document.querySelectorAll("input:not([type='hidden']), select, textarea").forEach((el) => {
+    if (el.hasAttribute("aria-label") || el.hasAttribute("aria-labelledby")) return;
+    const id = el.getAttribute("id");
+    if (id && document.querySelector(`label[for="${CSS.escape(id)}"]`)) return;
+    if (el.closest("label")) return;
+    const fallback = el.getAttribute("placeholder") || id || el.name || el.type || "Audio control";
+    el.setAttribute("aria-label", String(fallback));
+  });
+
   if (ROUTE === "pricing") {
     bindLicenseActivator({
       storageKey: STUDIO_CFG.slug + "_license_v1",
@@ -1681,6 +1765,36 @@ function mountStudioApp() {
         + `<div class="ka-sec-card"><strong class="ka-num">${elapsed} ms</strong><span>${escHtml(zh ? "本地 WebCrypto 耗时" : "Local WebCrypto Elapsed")}</span></div>`
         + `<div class="ka-sec-card" style="grid-column:span 2;"><strong class="ka-num" style="font-size:12.5px;word-break:break-all;">${escHtml(hex)}</strong><span>SHA-256 Probe Digest</span></div>`
         + `</div>`;
+    });
+  } else if (ROUTE === "home" && !consoleState.workbenchExpanded) {
+    drawEntryVuStrip();
+    const enterBtn = document.getElementById("ka-enter-console");
+    const pickBtn = document.getElementById("ka-entry-pick-file");
+    const fileIn = document.getElementById("ka-entry-file-input");
+    const dz = document.getElementById("ka-entry-dropzone");
+    enterBtn?.addEventListener("click", () => {
+      consoleState.workbenchExpanded = true;
+      mountStudioApp();
+    });
+    pickBtn?.addEventListener("click", () => fileIn?.click());
+    fileIn?.addEventListener("change", (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (f) {
+        consoleState.workbenchExpanded = true;
+        decodeDroppedAudioFile(f);
+      }
+    });
+    dz?.addEventListener("dragover", (ev) => { ev.preventDefault(); dz.classList.add("dragover"); });
+    dz?.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz?.addEventListener("drop", (ev) => {
+      ev.preventDefault();
+      dz.classList.remove("dragover");
+      const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+      if (f) {
+        consoleState.workbenchExpanded = true;
+        decodeDroppedAudioFile(f);
+      }
     });
   } else {
     bindConsoleEvents();

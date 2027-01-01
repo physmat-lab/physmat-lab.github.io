@@ -1,52 +1,53 @@
 /* ============================================================================
- * Kova Silicon — Lithography Darkroom & STA Signoff Instrument Stylesheet
- * Domain-native semiconductor workbench aesthetics (Linear obsidian materiality)
- * Zero AI purple · Zero legacy serif fallback · 1440px & 390px overflow-free
+ * Kova Silicon — Lithography Deep Charcoal Blue & STA Signoff Instrument Stylesheet
+ * Palette: Lithography Deep Charcoal Blue (#0F141D -> #26344D) + Litho Gold (#EAB308) / Signal Cyan (#22D3EE)
+ * Zero AI purple · Zero legacy serif fallback · >=4.5:1 AA contrast · 1440px & 390px overflow-free
  * ============================================================================ */
 
 :root {
-  --si-l0: #08090a;
-  --si-l1: #0c0e12;
-  --si-l2: #111318;
-  --si-l3: #171a21;
-  --si-l4: #1f242e;
-  --si-line: rgba(255, 255, 255, 0.08);
-  --si-line-strong: rgba(255, 255, 255, 0.16);
+  --si-l0: #08090A;
+  --si-l1: #0D0F12;
+  --si-l2: #12151A;
+  --si-l3: #181C22;
+  --si-l4: #202630;
+  --si-line: rgba(186, 206, 238, 0.11);
+  --si-line-strong: rgba(186, 206, 238, 0.22);
   --si-specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --si-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(255, 255, 255, 0.008) 100%);
+  --si-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
 
-  --si-ink: #f4f6f8;
-  --si-ink-2: #a0a9b8;
-  --si-ink-3: #7c8698;
+  --si-ink: #F1F5FA;
+  --si-ink-2: #B6C2D4;
+  --si-ink-3: #8E9EB5;
 
-  /* Single restrained primary accent: wafer copper-gold */
-  --si-gold: #d8a85a;
-  --si-gold-soft: rgba(216, 168, 90, 0.14);
-  --si-gold-border: rgba(216, 168, 90, 0.38);
+  /* Photolithography gold & signal cyan accents */
+  --si-gold: #EAB308;
+  --si-gold-soft: rgba(234, 179, 8, 0.15);
+  --si-gold-border: rgba(234, 179, 8, 0.42);
 
-  /* Soft brushed silver primary action surface (anti harsh-white) */
-  --si-cta-bg: linear-gradient(180deg, #eceef1 0%, #dcdfe5 100%);
-  --si-cta-bg-hover: linear-gradient(180deg, #f5f6f8 0%, #e4e7ec 100%);
-  --si-cta-ink: #0a0c10;
+  /* High-contrast litho gold CTA surface */
+  --si-cta-bg: linear-gradient(180deg, #FACC15 0%, #EAB308 100%);
+  --si-cta-bg-hover: linear-gradient(180deg, #FDE047 0%, #FACC15 100%);
+  --si-cta-ink: #0B0F17;
 
   /* Instrument telemetry semantics */
-  --si-ok: #2ec486;
-  --si-ok-soft: rgba(46, 196, 134, 0.13);
-  --si-ok-border: rgba(46, 196, 134, 0.35);
-  --si-warn: #e5a93c;
-  --si-warn-soft: rgba(229, 169, 60, 0.14);
-  --si-warn-border: rgba(229, 169, 60, 0.36);
-  --si-err: #e55353;
-  --si-err-soft: rgba(229, 83, 83, 0.14);
-  --si-err-border: rgba(229, 83, 83, 0.38);
-  --si-steel: #5ca4d6;
+  --si-ok: #34D399;
+  --si-ok-soft: rgba(52, 211, 153, 0.14);
+  --si-ok-border: rgba(52, 211, 153, 0.38);
+  --si-warn: #FBBF24;
+  --si-warn-soft: rgba(251, 191, 36, 0.15);
+  --si-warn-border: rgba(251, 191, 36, 0.40);
+  --si-err: #F87171;
+  --si-err-soft: rgba(248, 113, 113, 0.15);
+  --si-err-border: rgba(248, 113, 113, 0.40);
+  --si-steel: #22D3EE;
 
   --si-rad-sm: 6px;
   --si-rad-md: 10px;
   --si-rad-lg: 14px;
   --si-max-w: 1380px;
 
-  --si-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --si-font-heading: "Bahnschrift", "DIN Alternate", "JetBrains Mono", "SF Mono", "PingFang SC", "Microsoft YaHei UI", monospace;
+  --si-font-sans: "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   --si-font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", monospace;
 }
 
@@ -58,13 +59,18 @@ html, body {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--si-l0);
-  background-image: radial-gradient(960px 380px at 50% -140px, rgba(216, 168, 90, 0.08), transparent 72%);
+  background-image: radial-gradient(920px 380px at 50% -120px, rgba(234, 179, 8, 0.10), transparent 72%);
   color: var(--si-ink);
   font-family: var(--si-font-sans);
   font-size: 14.5px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--si-font-heading);
+  letter-spacing: -0.015em;
 }
 
 #app {
@@ -90,7 +96,7 @@ button, input, select { font-family: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(8, 9, 10, 0.90);
+  background: rgba(15, 20, 29, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--si-line);
   padding-top: env(safe-area-inset-top);
@@ -1143,5 +1149,149 @@ main.si-die-deck {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+ * Two-State Symmetric Wafer Entry Stage (MF-G09-7665 + MF-G09-7689)
+ * ============================================================================ */
+.si-entry-shell {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 34px 24px 54px;
+  min-height: calc(100dvh - 58px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.si-entry-kicker {
+  font-family: var(--si-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--si-gold);
+}
+
+.si-entry-h1 {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--si-font-heading);
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.12;
+  font-weight: 700;
+  color: var(--si-ink);
+}
+
+.si-entry-lead {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--si-ink-2);
+}
+
+.si-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.si-entry-stage {
+  width: 100%;
+  max-width: 450px;
+  margin-top: 6px;
+  border: 1px solid var(--si-line-strong);
+  border-radius: var(--si-rad-lg);
+  overflow: hidden;
+  background: var(--si-l2);
+}
+
+.si-entry-stage img {
+  display: block;
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+}
+
+.si-entry-specs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  font-family: var(--si-font-mono);
+  font-size: 12.5px;
+  color: var(--si-ink-2);
+}
+
+.si-entry-bar {
+  padding: 10px 16px;
+  background: var(--si-l1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--si-font-mono);
+  font-size: 12px;
+  color: var(--si-ink-2);
+}
+
+.si-entry-bar strong {
+  color: var(--si-gold);
+}
+
+@media (max-width: 640px) {
+  .si-entry-shell { padding: 24px 14px 36px; min-height: auto; }
+  .si-entry-stage img { height: 210px; }
+  .si-entry-bar { flex-direction: column; align-items: flex-start; }
+}
+
+/* ============================================================================
+ * Print-Ready Signoff Report Layout (MF-G09-7679)
+ * ============================================================================ */
+@page {
+  size: auto;
+  margin: 14mm;
+}
+
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #111827 !important;
+    font-size: 11pt;
+  }
+  .si-rail,
+  .si-foot-bar,
+  .si-mobile-drawer,
+  .si-ingest-bar,
+  .si-mast-actions,
+  .si-entry-actions,
+  .si-dock-actions,
+  .si-export-btns,
+  .si-pager-row,
+  button,
+  input[type="file"] {
+    display: none !important;
+  }
+  .si-canvas-card,
+  .si-ir-card,
+  .si-ledger-panel,
+  .si-entry-stage {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .si-mono, td, th {
+    font-variant-numeric: tabular-nums;
   }
 }

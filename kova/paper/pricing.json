@@ -29,15 +29,15 @@
     {
       "id": "pro_annual",
       "name": "Kova Paper Pro",
-      "price_usd": 29,
-      "monthly_equiv_usd": 2.42,
+      "price_usd": 49,
+      "monthly_equiv_usd": 4.08,
       "billing": "annual",
       "daily_audits_limit": "unlimited"
     },
     {
       "id": "lab_annual",
       "name": "Research Lab & Kova Pass",
-      "price_usd": 79,
+      "price_usd": 119,
       "billing": "annual_per_lab",
       "seats_included": 10
     }
@@ -47,5 +47,63 @@
     "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
     "cn_afdian": "https://ifdian.net/item/f045903a04f211f2b55952540083324c"
   },
-  "canonical_url": "https://physmatlab.com/kova/paper/pricing/"
+  "canonical_url": "https://physmatlab.com/kova/paper/pricing/",
+  "tiered_suite_reference": {
+    "schema": "KOVA_TIERED_SUITE_REF_7663_V1",
+    "enforcing_chip": "MF-G09-7663",
+    "assigned_suite": {
+      "suite_id": "kova_docs_business",
+      "name_en": "Kova Docs & Business Suite",
+      "name_zh": "文档·开票·学术·法务脱敏·餐饮套件",
+      "member_count": 6,
+      "suite_yearly_usd": 229,
+      "team_5seat_yearly_usd": 549
+    },
+    "role_suites_summary": [
+      {
+        "suite_id": "kova_docs_business",
+        "name_en": "Kova Docs & Business Suite",
+        "member_count": 6,
+        "suite_yearly_usd": 229,
+        "team_5seat_yearly_usd": 549
+      },
+      {
+        "suite_id": "kova_media_optics",
+        "name_en": "Kova Media & Optics Suite",
+        "member_count": 6,
+        "suite_yearly_usd": 329,
+        "team_5seat_yearly_usd": 790
+      },
+      {
+        "suite_id": "kova_workshop_quant",
+        "name_en": "Kova Workshop & Quant Suite",
+        "member_count": 3,
+        "suite_yearly_usd": 189,
+        "team_5seat_yearly_usd": 449
+      },
+      {
+        "suite_id": "kova_enterprise_compliance_silicon",
+        "name_en": "Kova Enterprise Compliance & Silicon Suite",
+        "member_count": 5,
+        "suite_yearly_usd": 529,
+        "team_5seat_yearly_usd": 1290
+      }
+    ],
+    "kova_complete_all20": {
+      "suite_id": "kova_complete_all20",
+      "name_en": "Kova Complete (All 20 Workbenches)",
+      "member_count": 20,
+      "all_access_yearly_usd": 749,
+      "team_5seat_yearly_usd": 1990
+    },
+    "b2b_strict_isolation": true,
+    "b2b_isolated_families": [
+      "vero",
+      "takt",
+      "faro",
+      "pact"
+    ]
+  },
+  "price_truth_source": "config/five_family_growth_pricing_referral_policy.json",
+  "synced_at_utc": "2027-01-01T15:44:28.681Z"
 }

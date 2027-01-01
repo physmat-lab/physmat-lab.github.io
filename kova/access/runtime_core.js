@@ -429,7 +429,7 @@ export function renderLicenseActivatorHtml(opts = {}) {
     + `<div class="license-box-head"><h2 id="lic-heading">${escHtml(title)}</h2><p>${escHtml(lead)}</p></div>`
     + `<div class="license-box-row">`
     + `<div class="field"><label for="lic-input">${escHtml(lbl)}</label>`
-    + `<input type="text" id="lic-input" class="mono-data" placeholder="${escHtml(ph)}" autocomplete="off" spellcheck="false" maxlength="48"/></div>`
+    + `<input type="text" id="lic-input" aria-label="${escHtml(lbl)}" class="mono-data" placeholder="${escHtml(ph)}" autocomplete="off" spellcheck="false" maxlength="48"/></div>`
     + `<button class="btn-primary" id="btn-lic-check" type="button">${escHtml(btn)}</button>`
     + `</div>`
     + `<div id="lic-result" aria-live="polite"></div>`

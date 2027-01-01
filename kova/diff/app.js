@@ -9,7 +9,7 @@ import {
   renderLicenseActivatorHtml,
   bindLicenseActivator,
   routeHref,
-} from "./runtime_core.js?v=c898982f";
+} from "./runtime_core.js?v=9909ba4f";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -47,12 +47,12 @@ const TIERS = [
   },
   {
     id: "pro_annual",
-    price_usd: 39,
+    price_usd: 129,
     featured: true,
     name_en: "Kova Diff Pro",
     name_zh: "Kova Diff 专业版",
-    unit_en: "/ year · vs $129/yr cloud tools",
-    unit_zh: "/ 年 · 较云端竞品节省 70%",
+    unit_en: "/ year · vs $300/yr cloud tools",
+    unit_zh: "/ 年 · 较云端竞品节省 57%",
     tag_en: "Counsel Ready",
     tag_zh: "律所主力版",
     features_en: [
@@ -68,7 +68,7 @@ const TIERS = [
   },
   {
     id: "team_annual",
-    price_usd: 79,
+    price_usd: 249,
     featured: false,
     name_en: "Legal Team & Kova Pass",
     name_zh: "法务团队与 Kova 全家桶",
@@ -277,6 +277,7 @@ const initLangKey = i18n.isZh() ? "zh" : "en";
 const initSample = getSample("saas_msa");
 
 const STATE = {
+  workspaceActive: INITIAL_ROUTE !== "home",
   sampleId: "saas_msa",
   customLoaded: false,
   titleA: initSample[initLangKey].title_a,
@@ -392,6 +393,36 @@ function renderTypeBadge(ch) {
   if (ch.type === "added") return `<span class="kd-badge kd-badge-ins">${zh ? "新增" : "ADDED"}</span>`;
   if (ch.type === "moved") return `<span class="kd-badge kd-badge-move">${zh ? "移动" : "MOVED"} ${escHtml(ch.movedMapping)}</span>`;
   return `<span class="kd-badge kd-badge-mod">${zh ? "修改" : "MODIFIED"}</span>`;
+}
+
+function renderEntryMain() {
+  const zh = i18n.isZh();
+  return `<main class="kd-entry-shell">
+    <section class="kd-entry-top">
+      <div class="kd-entry-copy">
+        <div class="kd-entry-kicker">${escHtml(zh ? "档案精装 · 离线法务红线审阅" : "Archival Legal Redline Desk")}</div>
+        <h1>${escHtml(i18n.t("desk_h1"))}</h1>
+        <p>${escHtml(i18n.t("desk_sub"))}</p>
+      </div>
+    </section>
+
+    <section class="kd-entry-bar" id="kd-entry-drop" aria-label="${escHtml(zh ? "本地合同导入与红线比对入口" : "Local Contract Intake and Redline Launch")}">
+      <div class="kd-entry-meta">
+        <strong>${escHtml(zh ? "纯浏览器内存运行 · 0 字节外传" : "100% Browser RAM · 0 Bytes Uploaded")}</strong>
+        <span> · ${escHtml(i18n.t("slot_accept_hint"))}</span>
+      </div>
+      <div class="kd-entry-actions">
+        <button type="button" class="kd-btn-primary" id="kd-btn-run-sample">${escHtml(zh ? "运行合同红线比对示例" : "Run Sample Contract Redline")}</button>
+        <button type="button" class="kd-btn-secondary" id="kd-btn-open-workbench">${escHtml(zh ? "展开红线审阅工作台" : "Open Redline Workbench")}</button>
+        <label class="kd-file-trigger" for="kd-entry-file-a">${escHtml(zh ? "载入本地合同" : "Load Local Contract")}</label>
+        <input class="kd-hidden-file" type="file" id="kd-entry-file-a" aria-label="${escHtml(zh ? "载入本地原始合同文件" : "Load local original contract file")}" accept=".docx,.pdf,.txt,.md,.html,.htm,.json"/>
+      </div>
+    </section>
+
+    <figure class="kd-entry-stage" style="margin:0;">
+      <img src="./assets/hero.jpg" alt="${escHtml(zh ? "档案精装法律合同红线批注与审阅台实景" : "Archival legal contract manuscripts with crimson redline review marks on desk")}" loading="eager" decoding="sync"/>
+    </figure>
+  </main>`;
 }
 
 function renderWorkbenchMain() {
@@ -578,7 +609,7 @@ function renderWorkbenchMain() {
         </div>
         <div class="kd-slot-actions">
           <label class="kd-file-trigger" for="kd-file-a">${escHtml(i18n.t("slot_choose"))}</label>
-          <input class="kd-hidden-file" type="file" id="kd-file-a" accept=".docx,.pdf,.txt,.md,.html,.htm,.json"/>
+          <input class="kd-hidden-file" type="file" id="kd-file-a" aria-label="${escHtml(i18n.t("slot_v1_kicker"))}" accept=".docx,.pdf,.txt,.md,.html,.htm,.json"/>
         </div>
       </div>
 
@@ -598,7 +629,7 @@ function renderWorkbenchMain() {
         </div>
         <div class="kd-slot-actions">
           <label class="kd-file-trigger" for="kd-file-b">${escHtml(i18n.t("slot_choose"))}</label>
-          <input class="kd-hidden-file" type="file" id="kd-file-b" accept=".docx,.pdf,.txt,.md,.html,.htm,.json"/>
+          <input class="kd-hidden-file" type="file" id="kd-file-b" aria-label="${escHtml(i18n.t("slot_v2_kicker"))}" accept=".docx,.pdf,.txt,.md,.html,.htm,.json"/>
         </div>
       </div>
     </section>
@@ -611,10 +642,10 @@ function renderWorkbenchMain() {
       </div>
 
       <div class="kd-toggle-group">
-        <label class="kd-check-pill"><input type="checkbox" id="kd-opt-ws" ${STATE.ignoreWhitespace ? "checked" : ""}/><span>${escHtml(i18n.t("opt_ws"))}</span></label>
-        <label class="kd-check-pill"><input type="checkbox" id="kd-opt-case" ${STATE.ignoreCase ? "checked" : ""}/><span>${escHtml(i18n.t("opt_case"))}</span></label>
-        <label class="kd-check-pill"><input type="checkbox" id="kd-opt-punct" ${STATE.ignorePunctuation ? "checked" : ""}/><span>${escHtml(i18n.t("opt_punct"))}</span></label>
-        <label class="kd-check-pill"><input type="checkbox" id="kd-opt-sync" ${STATE.syncScroll ? "checked" : ""}/><span>${escHtml(i18n.t("opt_sync"))}</span></label>
+        <label class="kd-check-pill"><input type="checkbox" id="kd-opt-ws" aria-label="${escHtml(i18n.t("opt_ws"))}" ${STATE.ignoreWhitespace ? "checked" : ""}/><span>${escHtml(i18n.t("opt_ws"))}</span></label>
+        <label class="kd-check-pill"><input type="checkbox" id="kd-opt-case" aria-label="${escHtml(i18n.t("opt_case"))}" ${STATE.ignoreCase ? "checked" : ""}/><span>${escHtml(i18n.t("opt_case"))}</span></label>
+        <label class="kd-check-pill"><input type="checkbox" id="kd-opt-punct" aria-label="${escHtml(i18n.t("opt_punct"))}" ${STATE.ignorePunctuation ? "checked" : ""}/><span>${escHtml(i18n.t("opt_punct"))}</span></label>
+        <label class="kd-check-pill"><input type="checkbox" id="kd-opt-sync" aria-label="${escHtml(i18n.t("opt_sync"))}" ${STATE.syncScroll ? "checked" : ""}/><span>${escHtml(i18n.t("opt_sync"))}</span></label>
       </div>
 
       <div class="kd-stepper-export">
@@ -859,11 +890,11 @@ function renderEditModal() {
       <div class="kd-modal-body">
         <div class="kd-modal-col">
           <label for="kd-edit-a">${escHtml(i18n.t("modal_v1"))}</label>
-          <textarea class="kd-modal-editor" id="kd-edit-a">${escHtml(STATE.docA)}</textarea>
+          <textarea class="kd-modal-editor" id="kd-edit-a" aria-label="${escHtml(i18n.t("modal_v1"))}">${escHtml(STATE.docA)}</textarea>
         </div>
         <div class="kd-modal-col">
           <label for="kd-edit-b">${escHtml(i18n.t("modal_v2"))}</label>
-          <textarea class="kd-modal-editor" id="kd-edit-b">${escHtml(STATE.docB)}</textarea>
+          <textarea class="kd-modal-editor" id="kd-edit-b" aria-label="${escHtml(i18n.t("modal_v2"))}">${escHtml(STATE.docB)}</textarea>
         </div>
       </div>
       <div class="kd-modal-ftr">
@@ -1227,6 +1258,8 @@ function renderApp() {
     bodyHtml = `<main class="kd-workspace-canvas">${renderLicensingSection(true)}</main>`;
   } else if (INITIAL_ROUTE === "security") {
     bodyHtml = renderSecurityMain();
+  } else if (!STATE.workspaceActive) {
+    bodyHtml = renderEntryMain();
   } else {
     bodyHtml = renderWorkbenchMain();
   }
@@ -1268,6 +1301,19 @@ function renderApp() {
     });
   } else if (INITIAL_ROUTE === "security") {
     document.getElementById("kd-btn-sec-audit")?.addEventListener("click", runSecuritySelfAudit);
+  } else if (!STATE.workspaceActive) {
+    const launch = () => {
+      STATE.workspaceActive = true;
+      recomputeAndRender();
+    };
+    document.getElementById("kd-btn-run-sample")?.addEventListener("click", launch);
+    document.getElementById("kd-btn-open-workbench")?.addEventListener("click", launch);
+    document.getElementById("kd-entry-file-a")?.addEventListener("change", async (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      STATE.workspaceActive = true;
+      await handleFileLoad("a", f);
+    });
   } else {
     bindWorkbenchEvents();
   }

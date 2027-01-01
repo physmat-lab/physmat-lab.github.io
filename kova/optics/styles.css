@@ -6,35 +6,36 @@
 
 :root {
   --od-canvas: #08090a;
-  --od-recess: #0c0d10;
-  --od-surface: #111215;
-  --od-elevated: #17181c;
-  --od-active: #1d1f24;
-  --od-ink: #f7f8f8;
-  --od-ink-2: #b4b8c2;
-  --od-ink-3: #8f949d;
-  --od-line: rgba(255, 255, 255, 0.08);
-  --od-line-strong: rgba(255, 255, 255, 0.14);
-  --od-sheen: rgba(255, 255, 255, 0.085);
-  --od-accent: #d8ba84;
-  --od-accent-strong: #ebd4a7;
-  --od-accent-soft: rgba(216, 186, 132, 0.13);
-  --od-accent-border: rgba(216, 186, 132, 0.38);
-  --od-ok: #5ebcb6;
-  --od-ok-soft: rgba(94, 188, 182, 0.13);
-  --od-ok-border: rgba(94, 188, 182, 0.38);
-  --od-warn: #e0b36b;
-  --od-warn-soft: rgba(224, 179, 107, 0.12);
-  --od-warn-border: rgba(224, 179, 107, 0.36);
-  --od-err: #e06d6d;
-  --od-err-soft: rgba(224, 109, 109, 0.14);
-  --od-err-border: rgba(224, 109, 109, 0.42);
-  --od-cta-ink: #08090a;
+  --od-recess: #0d0f12;
+  --od-surface: #121519;
+  --od-elevated: #181c22;
+  --od-active: #20252d;
+  --od-ink: #eef4fa;
+  --od-ink-2: #b8c9dc;
+  --od-ink-3: #95abc2;
+  --od-line: rgba(238, 244, 250, 0.10);
+  --od-line-strong: rgba(238, 244, 250, 0.18);
+  --od-sheen: rgba(238, 244, 250, 0.09);
+  --od-accent: #14b8a6;
+  --od-accent-strong: #2dd4bf;
+  --od-accent-soft: rgba(20, 184, 166, 0.16);
+  --od-accent-border: rgba(20, 184, 166, 0.44);
+  --od-ok: #34d399;
+  --od-ok-soft: rgba(52, 211, 153, 0.14);
+  --od-ok-border: rgba(52, 211, 153, 0.40);
+  --od-warn: #f5b942;
+  --od-warn-soft: rgba(245, 185, 66, 0.14);
+  --od-warn-border: rgba(245, 185, 66, 0.38);
+  --od-err: #f87171;
+  --od-err-soft: rgba(248, 113, 113, 0.15);
+  --od-err-border: rgba(248, 113, 113, 0.42);
+  --od-cta-ink: #06141a;
   --od-rad-sm: 8px;
   --od-rad-md: 12px;
   --od-rad-lg: 16px;
   --od-max-w: 1360px;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --font-display: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", monospace;
 }
 
@@ -46,7 +47,7 @@ html, body {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--od-canvas);
-  background-image: radial-gradient(880px 360px at 50% -110px, rgba(216, 186, 132, 0.08), transparent 72%);
+  background-image: radial-gradient(960px 420px at 30% -80px, rgba(20, 184, 166, 0.14), transparent 72%);
   color: var(--od-ink);
   font-family: var(--font-sans);
   font-size: 15px;
@@ -86,7 +87,7 @@ button, input, select { font-family: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(8, 9, 10, 0.90);
+  background: rgba(19, 27, 38, 0.92);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--od-line);
   padding-top: env(safe-area-inset-top);
@@ -1072,6 +1073,154 @@ main.od-shell {
   .od-export-actions .btn-primary,
   .od-export-actions .btn-secondary { flex: 1 1 140px; }
   .od-brand-mark-link { font-size: 14.5px; gap: 6px; }
+}
+
+/* ============================================================================
+ * Two-State Optical Chamber Entry (Right-Offset Copy · Left Framed Stage)
+ * ============================================================================ */
+.od-entry-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px 28px 52px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.78fr);
+  align-items: center;
+  gap: 36px;
+}
+
+.od-entry-stage {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--od-line-strong);
+  background: var(--od-recess);
+}
+
+.od-entry-hero-img {
+  width: 100%;
+  height: clamp(320px, 66vh, 600px);
+  object-fit: cover;
+  object-position: 54% 52%;
+  display: block;
+}
+
+.od-entry-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.od-entry-kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--od-accent-strong);
+}
+
+.od-entry-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.7vw, 38px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--od-ink);
+}
+
+.od-entry-lead {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.56;
+  color: var(--od-ink-2);
+}
+
+.od-entry-actions {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.od-entry-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 10px;
+  border: 1.5px solid var(--od-accent);
+  background: var(--od-accent);
+  color: var(--od-cta-ink);
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.od-entry-btn-primary:hover {
+  background: var(--od-accent-strong);
+  transform: translateY(-1px);
+}
+
+.od-entry-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1.5px solid var(--od-line-strong);
+  background: transparent;
+  color: var(--od-ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.od-entry-btn-secondary:hover {
+  border-color: var(--od-accent);
+  background: var(--od-accent-soft);
+}
+
+.od-entry-specs {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--od-ink-3);
+}
+
+.od-entry-specs strong {
+  color: var(--od-accent-strong);
+}
+
+@media (max-width: 960px) {
+  .od-entry-main {
+    grid-template-columns: 1fr;
+    padding: 18px 14px 36px;
+    gap: 20px;
+  }
+  .od-entry-hero-img { height: 270px; }
+}
+
+@page {
+  size: auto;
+  margin: 14mm;
+}
+
+@media print {
+  .od-rail, .od-entry-actions, .od-export-actions, .od-footer {
+    display: none !important;
+  }
+  body { background: #ffffff !important; color: #111111 !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

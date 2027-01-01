@@ -47,14 +47,14 @@ const PRICING_TIERS = [
   },
   {
     id: "pro_annual",
-    price_usd: 59,
+    price_usd: 199,
     featured: true,
-    tag_en: "Save 98% vs FOSSA / Snyk",
-    tag_zh: "主力方案 · 比 FOSSA 省 98%",
+    tag_en: "Challenger Seat · 0.41x Incumbent",
+    tag_zh: "主力方案 · 断网单席位年授",
     name_en: "Kova SBOM Pro",
     name_zh: "Kova SBOM 专业版",
-    unit_en: "per year (vs $500+/mo cloud SaaS)",
-    unit_zh: "每年（对比云端 SaaS $500+/月）",
+    unit_en: "per year (vs $490+/yr commercial seats)",
+    unit_zh: "每年（对比商业工具 $490+/年）",
     features_en: [
       "Unlimited air-gapped CycloneDX 1.5, SPDX 2.3 & OpenVEX packs",
       "EU CRA Art. 14 ENISA 24h / 72h Early Warning JSON & Markdown",
@@ -70,7 +70,7 @@ const PRICING_TIERS = [
   },
   {
     id: "team_annual",
-    price_usd: 149,
+    price_usd: 499,
     featured: false,
     tag_en: "Hardware OEM Fleet",
     tag_zh: "硬件研发团队",
@@ -158,7 +158,7 @@ const DICT_EN = {
   vex_status_lbl: "OpenVEX Exploitability Status",
   vex_just_lbl: "OpenVEX Justification",
   pricing_h1: "Transparent Air-Gapped Pricing",
-  pricing_lead: "Local-first supply chain compliance at $59/yr instead of $500+/mo cloud SaaS. Offline license verification with zero telemetry.",
+  pricing_lead: "Local-first supply chain compliance at $199/yr instead of $490+/yr cloud SaaS seats. Offline license verification with zero telemetry.",
   free_cta: "Open Workbench Free",
   sec_h1: "Verifiable Zero-Upload Cleanroom Proof",
   sec_lead: "Audit browser network telemetry and run a live WebCrypto SHA-256 probe directly inside RAM. Outbound file upload bytes remain strictly 0.",
@@ -229,7 +229,7 @@ const DICT_ZH = {
   vex_status_lbl: "OpenVEX 可利用性状态",
   vex_just_lbl: "OpenVEX 豁免依据",
   pricing_h1: "透明的本地离线合规方案",
-  pricing_lead: "年付 $59 替代动辄 $500+/月的云端供应链 SaaS。支持离线密钥本地核验，0 云端遥测。",
+  pricing_lead: "年付 $199 替代动辄 $490+/年的云端供应链合规席位。支持离线密钥本地核验，0 云端遥测。",
   free_cta: "免费进入离线控制台",
   sec_h1: "可现场核验的零上传安全净室",
   sec_lead: "直接检查当前会话网络记录并在本地内存运行 WebCrypto SHA-256 探针，确认对外文件上传字节严格为 0。",
@@ -261,6 +261,7 @@ const ENG = window.KovaSbomEngine;
 const STATE = {
   route: INITIAL_ROUTE,
   tab: initialTabFromRoute(INITIAL_ROUTE),
+  workbenchOpen: INITIAL_ROUTE !== "home",
   activeSample: "red_alert",
   mergeMode: false,
   scan: ENG.parseDependencyInput(ENG.SAMPLE_RED_ALERT_CRA, "plc-gateway-red-alert.json"),
@@ -575,11 +576,8 @@ function renderCommandBar() {
   ];
 
   const navHtml = navButtons.map((item) => {
-    if (isConsole) {
-      const active = STATE.tab === item.id;
-      return `<button type="button" class="cra-nav-item${active ? " active" : ""}" data-switch-tab="${item.id}">${escHtml(item.label)}</button>`;
-    }
-    return `<a class="cra-nav-item" href="${escHtml(routeHref(item.route, BASE))}">${escHtml(item.label)}</a>`;
+    const active = isConsole && STATE.workbenchOpen && STATE.tab === item.id;
+    return `<a class="cra-nav-item${active ? " active" : ""}" href="${escHtml(routeHref(item.route, BASE))}" ${isConsole ? `data-switch-tab="${item.id}"` : ""}>${escHtml(item.label)}</a>`;
   }).join("");
 
   const routeLinksHtml = `<a class="cra-nav-item${STATE.route === "pricing" ? " active" : ""}" href="${escHtml(routeHref("pricing", BASE))}" ${STATE.route === "pricing" ? 'aria-current="page"' : ""}>${escHtml(i18n.t("nav_pricing"))}</a>`
@@ -698,7 +696,7 @@ function renderMatrixView(filteredComps, selectedComp) {
         <span class="cra-card-meta mono">${filteredComps.length} / ${STATE.scan.components.length} ${escHtml(zh ? "个组件" : "components")}</span>
       </div>
       <div class="cra-filter-bar">
-        <input type="search" class="cra-input" id="search-components" value="${escHtml(STATE.searchQuery)}" placeholder="${escHtml(i18n.t("search_ph"))}"/>
+        <input type="search" class="cra-input" id="search-components" aria-label="${escHtml(i18n.t("search_ph"))}" value="${escHtml(STATE.searchQuery)}" placeholder="${escHtml(i18n.t("search_ph"))}"/>
         <select class="cra-select" id="filter-license" aria-label="License family filter">
           <option value="all" ${STATE.licenseFilter === "all" ? "selected" : ""}>${escHtml(i18n.t("all_licenses"))}</option>
           <option value="strong_copyleft" ${STATE.licenseFilter === "strong_copyleft" ? "selected" : ""}>${escHtml(i18n.t("lic_strong"))}</option>
@@ -797,7 +795,7 @@ function renderLicensesAndDiffView(licAudit) {
           <button type="button" class="cra-btn-secondary" id="btn-set-baseline">${escHtml(zh ? "将当前设为基线" : "Lock Current as Baseline")}</button>
           <button type="button" class="cra-btn-secondary" id="btn-upload-baseline">${escHtml(zh ? "导入基线文件" : "Load Baseline File")}</button>
           <button type="button" class="cra-btn-accent" id="btn-dl-diff">${escHtml(zh ? "导出 Diff JSON" : "Export Diff JSON")}</button>
-          <input type="file" id="baseline-file-input" style="display:none;" accept=".json,.lock,.txt,.mod,.sum,.xml,.bin,.elf"/>
+          <input type="file" id="baseline-file-input" aria-label="Upload baseline SBOM file" style="display:none;" accept=".json,.lock,.txt,.mod,.sum,.xml,.bin,.elf"/>
         </div>
       </div>
 
@@ -916,12 +914,12 @@ function renderCraAndVexView(scorecard) {
                   <div style="font-size:12px;color:var(--ink-secondary);margin-top:2px;">${escHtml(zh ? cv.summary_zh : cv.summary_en)}</div>
                 </td>
                 <td>
-                  <select class="cra-select cve-status-select" data-vex-ref="${escHtml(comp.bom_ref)}" data-vex-cve="${escHtml(cv.id)}">
+                  <select class="cra-select cve-status-select" aria-label="OpenVEX status for ${escHtml(cv.id)}" data-vex-ref="${escHtml(comp.bom_ref)}" data-vex-cve="${escHtml(cv.id)}">
                     ${["affected", "not_affected", "fixed", "under_investigation"].map((st) => `<option value="${st}" ${cv.vex_state === st ? "selected" : ""}>${st}</option>`).join("")}
                   </select>
                 </td>
                 <td>
-                  <select class="cra-select cve-just-select" data-vex-just-ref="${escHtml(comp.bom_ref)}" data-vex-just-cve="${escHtml(cv.id)}">
+                  <select class="cra-select cve-just-select" aria-label="OpenVEX justification for ${escHtml(cv.id)}" data-vex-just-ref="${escHtml(comp.bom_ref)}" data-vex-just-cve="${escHtml(cv.id)}">
                     <option value="">${escHtml(zh ? "— 可选依据 —" : "— Optional —")}</option>
                     <option value="vulnerable_code_not_present" ${cv.vex_justification === "vulnerable_code_not_present" ? "selected" : ""}>vulnerable_code_not_present</option>
                     <option value="vulnerable_code_not_in_execute_path" ${cv.vex_justification === "vulnerable_code_not_in_execute_path" ? "selected" : ""}>vulnerable_code_not_in_execute_path</option>
@@ -959,7 +957,7 @@ function renderEnisaAndCiView() {
         </div>
         <div class="cra-field">
           <label for="enisa-csirt">${escHtml(zh ? "上报 CSIRT 机构" : "Target CSIRT / ENISA Platform")}</label>
-          <select class="cra-select" id="enisa-csirt">
+          <select class="cra-select" id="enisa-csirt" aria-label="${escHtml(zh ? "上报 CSIRT 机构" : "Target CSIRT / ENISA Platform")}">
             ${[
               "DE-BSI / ENISA Single Reporting Platform",
               "FR-ANSSI / ENISA Single Reporting Platform",
@@ -1024,7 +1022,7 @@ function renderEnisaAndCiView() {
           ["require_sha256_all", zh ? "强制 100% 64位 SHA-256 哈希" : "Require 100% 64-hex SHA-256"],
           ["require_ntia_7", zh ? "强制 NTIA 7 项最低要素齐全" : "Require NTIA 7 Minimum Elements"],
         ].map(([k, lbl]) => `<label class="cra-toggle-item">
-          <input type="checkbox" data-policy-key="${k}" ${STATE.ciPolicy[k] ? "checked" : ""}/>
+          <input type="checkbox" aria-label="${escHtml(lbl)}" data-policy-key="${k}" ${STATE.ciPolicy[k] ? "checked" : ""}/>
           <span>${escHtml(lbl)}</span>
         </label>`).join("")}
       </div>
@@ -1068,12 +1066,12 @@ function renderRightInspector(selectedComp) {
           </div>
           <p class="cra-cve-desc">${escHtml(zh ? cv.summary_zh : cv.summary_en)}</p>
           <div class="cra-vex-controls">
-            <label style="font-size:12px;color:var(--ink-muted);">${escHtml(i18n.t("vex_status_lbl"))}</label>
-            <select class="cra-select cve-status-select" id="${cveIdx === 0 ? "inspector-vex-select" : `inspector-vex-select-${cveIdx}`}" data-vex-ref="${escHtml(selectedComp.bom_ref)}" data-vex-cve="${escHtml(cv.id)}">
+            <label for="${cveIdx === 0 ? "inspector-vex-select" : `inspector-vex-select-${cveIdx}`}" style="font-size:12px;color:var(--ink-muted);">${escHtml(i18n.t("vex_status_lbl"))}</label>
+            <select class="cra-select cve-status-select" id="${cveIdx === 0 ? "inspector-vex-select" : `inspector-vex-select-${cveIdx}`}" aria-label="${escHtml(i18n.t("vex_status_lbl"))} (${escHtml(cv.id)})" data-vex-ref="${escHtml(selectedComp.bom_ref)}" data-vex-cve="${escHtml(cv.id)}">
               ${["affected", "not_affected", "fixed", "under_investigation"].map((st) => `<option value="${st}" ${cv.vex_state === st ? "selected" : ""}>${st}</option>`).join("")}
             </select>
-            <label style="font-size:12px;color:var(--ink-muted);margin-top:4px;">${escHtml(i18n.t("vex_just_lbl"))}</label>
-            <select class="cra-select cve-just-select" data-vex-just-ref="${escHtml(selectedComp.bom_ref)}" data-vex-just-cve="${escHtml(cv.id)}">
+            <label for="inspector-vex-just-${cveIdx}" style="font-size:12px;color:var(--ink-muted);margin-top:4px;">${escHtml(i18n.t("vex_just_lbl"))}</label>
+            <select class="cra-select cve-just-select" id="inspector-vex-just-${cveIdx}" aria-label="${escHtml(i18n.t("vex_just_lbl"))} (${escHtml(cv.id)})" data-vex-just-ref="${escHtml(selectedComp.bom_ref)}" data-vex-just-cve="${escHtml(cv.id)}">
               <option value="">${escHtml(zh ? "— 选择 OpenVEX 依据 —" : "— Select OpenVEX justification —")}</option>
               <option value="vulnerable_code_not_present" ${cv.vex_justification === "vulnerable_code_not_present" ? "selected" : ""}>vulnerable_code_not_present</option>
               <option value="vulnerable_code_not_in_execute_path" ${cv.vex_justification === "vulnerable_code_not_in_execute_path" ? "selected" : ""}>vulnerable_code_not_in_execute_path</option>
@@ -1087,7 +1085,7 @@ function renderRightInspector(selectedComp) {
             <span style="font-size:12.5px;font-weight:650;">${escHtml(zh ? "组件级 VEX 标注" : "Component VEX Annotation")}</span>
             <span class="cra-badge clean">${escHtml(zh ? "无命中 CVE" : "0 KNOWN CVES")}</span>
           </div>
-          <select class="cra-select cve-status-select" id="inspector-vex-select" data-comp-vex-ref="${escHtml(selectedComp.bom_ref)}">
+          <select class="cra-select cve-status-select" id="inspector-vex-select" aria-label="${escHtml(zh ? "组件级 OpenVEX 状态" : "Component OpenVEX Status")}" data-comp-vex-ref="${escHtml(selectedComp.bom_ref)}">
             ${["not_affected", "affected", "fixed", "under_investigation"].map((st) => `<option value="${st}" ${selectedComp.vex_state === st ? "selected" : ""}>${st}</option>`).join("")}
           </select>
         </div>`;
@@ -1179,6 +1177,40 @@ function renderConsoleMain() {
   const scorecard = ENG.evaluateNtiaCraScorecard(STATE.scan);
   const filteredComps = getFilteredComponents();
 
+  if (!STATE.workbenchOpen) {
+    return `<main class="cra-entry-shell">
+      <div class="cra-entry-grid">
+        <div class="cra-entry-copy">
+          <span class="cra-entry-kicker">EU CRA 2027 · CYCLONEDX 1.5 · SPDX 2.3 · ENISA 24H</span>
+          <h1 class="cra-entry-h1">${escHtml(i18n.t("h1_console"))}</h1>
+          <p class="cra-entry-lead">${escHtml(i18n.t("sub_console"))}</p>
+          <div class="cra-entry-actions">
+            <button type="button" class="cra-btn-primary" id="btn-launch-audit">${escHtml(zh ? "运行离线合规审计" : "Run Offline Audit")}</button>
+            <button type="button" class="cra-btn-secondary" id="btn-browse-files">${escHtml(i18n.t("btn_browse"))}</button>
+            <button type="button" class="cra-btn-secondary" id="sample-red-alert" data-sample="red_alert">${escHtml(zh ? "加载红灯样例" : "Load Red-Alert Sample")}</button>
+            <input type="file" id="cra-file-input" aria-label="${escHtml(i18n.t("btn_browse"))}" multiple accept=".json,.lock,.txt,.mod,.sum,.xml,.bin,.elf,.fw,.img,.hex" style="display:none;"/>
+          </div>
+          <div class="cra-entry-meta">
+            <span>0 B OUTBOUND</span>
+            <span>FIPS 180-4 SHA-256</span>
+            <span>OPENVEX + CI GATE</span>
+          </div>
+          <ul class="cra-entry-points">
+            <li>• ${escHtml(zh ? "离线解析 package-lock / Cargo / go.mod 与 .bin/.elf 固件二进制摘要" : "Parse package-lock, Cargo.lock, go.mod, and raw .bin/.elf firmware digests locally")}</li>
+            <li>• ${escHtml(zh ? "直出标准 CycloneDX 1.5、SPDX 2.3 与欧盟 CRA Art. 14 24h 通报包" : "Emit schema-valid CycloneDX 1.5, SPDX 2.3, and EU CRA Art. 14 24h packs")}</li>
+          </ul>
+        </div>
+        <div class="cra-entry-visual" id="cra-dropzone">
+          <img src="${escHtml(BASE)}/assets/hero.jpg" alt="${escHtml(zh ? "Kova SBOM 离线固件安全审计净室" : "Kova SBOM air-gapped firmware compliance cleanroom")}" width="1200" height="750"/>
+          <div class="cra-entry-caption">
+            <span><strong>CRA ${scorecard.score}%</strong> · ${STATE.scan.components.length} PURL</span>
+            <span>${escHtml(zh ? "拖入锁文件或固件镜像即刻展开" : "Drop lockfile or firmware binary to inspect")}</span>
+          </div>
+        </div>
+      </div>
+    </main>`;
+  }
+
   const openCrit = STATE.scan.components.reduce((acc, c) => acc + (c.cves || []).filter((v) => v.severity === "CRITICAL" && v.vex_state !== "not_affected" && v.vex_state !== "fixed").length, 0);
   const openHigh = STATE.scan.components.reduce((acc, c) => acc + (c.cves || []).filter((v) => v.severity === "HIGH" && v.vex_state !== "not_affected" && v.vex_state !== "fixed").length, 0);
   const binCount = STATE.scan.components.filter((c) => c.hash_source === "BINARY_SHA256").length;
@@ -1199,7 +1231,7 @@ function renderConsoleMain() {
         <p class="cra-cockpit-sub">${escHtml(i18n.t("sub_console"))}</p>
       </div>
       <div class="cra-head-actions">
-        <a class="cra-btn-secondary" href="${escHtml(routeHref("pricing", BASE))}">${escHtml(zh ? "专业版 $59/年" : "Pro $59/yr")}</a>
+        <a class="cra-btn-secondary" href="${escHtml(routeHref("pricing", BASE))}">${escHtml(zh ? "专业版 $199/年" : "Pro $199/yr")}</a>
       </div>
     </section>
 
@@ -1234,7 +1266,7 @@ function renderConsoleMain() {
           </div>
         </div>
         <div class="cra-drop-actions">
-          <input type="file" id="cra-file-input" multiple accept=".json,.lock,.txt,.mod,.sum,.xml,.bin,.elf,.fw,.img,.hex" style="display:none;"/>
+          <input type="file" id="cra-file-input" aria-label="${escHtml(i18n.t("btn_browse"))}" multiple accept=".json,.lock,.txt,.mod,.sum,.xml,.bin,.elf,.fw,.img,.hex" style="display:none;"/>
           <button type="button" class="cra-btn-primary" id="btn-browse-files">${escHtml(i18n.t("btn_browse"))}</button>
           <button type="button" class="cra-btn-secondary" id="btn-toggle-merge">${escHtml(STATE.mergeMode ? i18n.t("btn_append") : i18n.t("btn_replace"))}</button>
         </div>
@@ -1367,8 +1399,15 @@ function renderSecurityMain() {
 // App Mount & Event Wiring
 // ----------------------------------------------------------------------------
 function bindConsoleEvents() {
+  document.getElementById("btn-launch-audit")?.addEventListener("click", () => {
+    STATE.workbenchOpen = true;
+    renderApp();
+  });
+
   document.querySelectorAll("[data-switch-tab]").forEach((el) => {
-    el.addEventListener("click", () => {
+    el.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      STATE.workbenchOpen = true;
       STATE.tab = el.getAttribute("data-switch-tab") || "matrix";
       renderApp();
     });
@@ -1376,6 +1415,7 @@ function bindConsoleEvents() {
 
   document.querySelectorAll("[data-sample]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      STATE.workbenchOpen = true;
       loadIndustrialSample(btn.getAttribute("data-sample"));
     });
   });
@@ -1388,7 +1428,10 @@ function bindConsoleEvents() {
     renderApp();
   });
   fileInput?.addEventListener("change", (ev) => {
-    if (ev.target.files && ev.target.files.length) ingestLocalFiles(ev.target.files, "current");
+    if (ev.target.files && ev.target.files.length) {
+      STATE.workbenchOpen = true;
+      ingestLocalFiles(ev.target.files, "current");
+    }
   });
   if (dropzone) {
     ["dragenter", "dragover"].forEach((evt) => {
@@ -1405,6 +1448,7 @@ function bindConsoleEvents() {
     });
     dropzone.addEventListener("drop", (ev) => {
       if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length) {
+        STATE.workbenchOpen = true;
         ingestLocalFiles(ev.dataTransfer.files, "current");
       }
     });

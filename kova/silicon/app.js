@@ -49,7 +49,7 @@ const PRICING_TIERS = Object.freeze([
   },
   {
     id: "pro_annual",
-    price_usd: 79,
+    price_usd: 299,
     featured: true,
     name_en: "Kova Silicon Pro",
     name_zh: "Kova Silicon 专业版",
@@ -72,7 +72,7 @@ const PRICING_TIERS = Object.freeze([
   },
   {
     id: "team_annual",
-    price_usd: 199,
+    price_usd: 699,
     featured: false,
     name_en: "SoC Team & Kova Pass",
     name_zh: "SoC 团队与全套通行证",
@@ -286,6 +286,7 @@ const i18n = createI18nBus({ dictEn: DICT_EN, dictZh: DICT_ZH, routeMetaZh: ROUT
 const eng = window.KovaSiliconEngine;
 
 const deckState = {
+  workbenchOpen: ACTIVE_ROUTE !== "home",
   presetId: "finfet_7nm_ai",
   corner: "FF_125C",
   guardbandPs: 15,
@@ -1133,7 +1134,7 @@ function renderWorkbenchMain() {
             <span class="si-ctrl-readout" id="val-ir-vdd">${deckState.irVddMv} mV</span>
           </div>
           <div class="si-range-track">
-            <input type="range" id="ir-vdd-range" min="550" max="1200" step="25" value="${deckState.irVddMv}"/>
+            <input type="range" id="ir-vdd-range" aria-label="${escHtml(i18n.t("ir_vdd"))}" min="550" max="1200" step="25" value="${deckState.irVddMv}"/>
             <div class="si-range-scale"><span>550</span><span>850</span><span>1200</span></div>
           </div>
         </div>
@@ -1143,7 +1144,7 @@ function renderWorkbenchMain() {
             <span class="si-ctrl-readout" id="val-ir-rseg">${deckState.irRseg.toFixed(2)} Ω</span>
           </div>
           <div class="si-range-track">
-            <input type="range" id="ir-rseg-range" min="0.15" max="1.20" step="0.05" value="${deckState.irRseg}"/>
+            <input type="range" id="ir-rseg-range" aria-label="${escHtml(i18n.t("ir_rseg"))}" min="0.15" max="1.20" step="0.05" value="${deckState.irRseg}"/>
             <div class="si-range-scale"><span>0.15</span><span>0.65</span><span>1.20</span></div>
           </div>
         </div>
@@ -1153,7 +1154,7 @@ function renderWorkbenchMain() {
             <span class="si-ctrl-readout" id="val-ir-hot">${deckState.irHotspot.toFixed(2)}×</span>
           </div>
           <div class="si-range-track">
-            <input type="range" id="ir-hot-range" min="1.2" max="4.5" step="0.1" value="${deckState.irHotspot}"/>
+            <input type="range" id="ir-hot-range" aria-label="${escHtml(i18n.t("ir_hotspot"))}" min="1.2" max="4.5" step="0.1" value="${deckState.irHotspot}"/>
             <div class="si-range-scale"><span>1.2×</span><span>2.8×</span><span>4.5×</span></div>
           </div>
         </div>
@@ -1169,7 +1170,7 @@ function renderWorkbenchMain() {
         </div>
         <div class="si-flavor-wrap">
           <label for="si-eda-flavor">${escHtml(i18n.t("lbl_eda_flavor"))}</label>
-          <select id="si-eda-flavor" class="si-select">
+          <select id="si-eda-flavor" class="si-select" aria-label="${escHtml(i18n.t("lbl_eda_flavor"))}">
             <option value="primetime" ${deckState.edaFlavor === "primetime" ? "selected" : ""}>Synopsys PrimePower / PrimeTime (size_cell)</option>
             <option value="openroad" ${deckState.edaFlavor === "openroad" ? "selected" : ""}>OpenROAD / OpenSTA (replace_cell)</option>
             <option value="tempus" ${deckState.edaFlavor === "tempus" ? "selected" : ""}>Cadence Tempus / Innovus (ecoChangeCell)</option>
@@ -1223,6 +1224,33 @@ function renderWorkbenchMain() {
       </section>
     </div>`;
 
+  if (!deckState.workbenchOpen) {
+    const savedPct = deckState.eco ? Number(deckState.eco.leakage_saved_pct || 0).toFixed(1) : "38.4";
+    return `<main class="si-entry-shell">
+      <span class="si-entry-kicker">ASAP7 · MULTI-VT ECO · GAUSS-SEIDEL IR DROP · 0 B OUTBOUND</span>
+      <h1 class="si-entry-h1">${escHtml(heading)}</h1>
+      <p class="si-entry-lead">${escHtml(i18n.t("lead_home"))}</p>
+      <div class="si-entry-actions">
+        <button type="button" class="si-btn-primary" id="btn-si-launch">${escHtml(zh ? "运行 Multi-Vt ECO 签核台" : "Run Multi-Vt ECO Workbench")}</button>
+        <button type="button" class="si-btn-secondary" id="btn-si-entry-browse">${escHtml(zh ? "导入 .v / .sdc / .rpt" : "Load .v / .sdc / .rpt")}</button>
+        <button type="button" class="si-btn-secondary" id="btn-si-entry-sample" data-preset-id="finfet_7nm_ai">${escHtml(zh ? "加载 7nm 样例" : "Load 7nm Sample")}</button>
+        <input type="file" id="si-file-input" class="si-file-hidden" aria-label="${escHtml(i18n.t("drop_title"))}" accept=".v,.vg,.sdc,.rpt,.csv,.json,.txt"/>
+      </div>
+      <div class="si-entry-stage" id="si-dropzone">
+        <img src="${escHtml(BASE)}/assets/hero.jpg" alt="${escHtml(zh ? "Kova Silicon 离线晶圆光刻与时序签核台" : "Kova Silicon air-gapped wafer STA and Multi-Vt ECO signoff deck")}" width="1200" height="675"/>
+        <div class="si-entry-bar">
+          <span><strong>WNS 0.000 ns</strong> · -${escHtml(savedPct)}% Static Leakage</span>
+          <span>PrimeTime · OpenROAD · Tempus .tcl</span>
+        </div>
+      </div>
+      <div class="si-entry-specs">
+        <span>LVT → SVT → HVT Multi-Vt ECO</span>
+        <span>Gauss-Seidel 13×13 IR Drop</span>
+        <span>Yosys/ABC LEC Proof Bundle</span>
+      </div>
+    </main>`;
+  }
+
   return `<main class="si-die-deck">
     <section class="si-wafer-mast">
       <div class="si-mast-copy">
@@ -1258,7 +1286,7 @@ function renderWorkbenchMain() {
       </div>
 
       <div class="si-drop-bay" id="si-dropzone" role="button" tabindex="0" aria-label="${escHtml(i18n.t("drop_title"))}">
-        <input type="file" id="si-file-input" class="si-file-hidden" accept=".v,.vg,.sdc,.rpt,.csv,.json,.txt"/>
+        <input type="file" id="si-file-input" class="si-file-hidden" aria-label="${escHtml(i18n.t("drop_title"))}" accept=".v,.vg,.sdc,.rpt,.csv,.json,.txt"/>
         <div class="si-drop-copy">
           <span class="si-drop-title">${escHtml(i18n.t("drop_title"))}</span>
           <span class="si-drop-sub">${escHtml(i18n.t("drop_sub"))}</span>
@@ -1281,7 +1309,7 @@ function renderWorkbenchMain() {
 
         <div class="si-ctrl-field">
           <div class="si-ctrl-top"><label for="pdk-corner-select">${escHtml(i18n.t("lbl_corner"))}</label></div>
-          <select id="pdk-corner-select" class="si-select">
+          <select id="pdk-corner-select" class="si-select" aria-label="${escHtml(i18n.t("lbl_corner"))}">
             ${corners.map((c) => `<option value="${escHtml(c.id)}" ${deckState.corner === c.id ? "selected" : ""}>${escHtml(zh ? c.label_zh : c.label_en)}</option>`).join("")}
           </select>
         </div>
@@ -1292,7 +1320,7 @@ function renderWorkbenchMain() {
             <span class="si-ctrl-readout" id="val-guardband">${deckState.guardbandPs} ps</span>
           </div>
           <div class="si-range-track">
-            <input type="range" id="ctrl-guardband" min="0" max="120" step="5" value="${deckState.guardbandPs}"/>
+            <input type="range" id="ctrl-guardband" aria-label="${escHtml(i18n.t("lbl_guardband"))}" min="0" max="120" step="5" value="${deckState.guardbandPs}"/>
             <div class="si-range-scale"><span>0 ps</span><span>60 ps</span><span>120 ps</span></div>
           </div>
         </div>
@@ -1303,7 +1331,7 @@ function renderWorkbenchMain() {
             <span class="si-ctrl-readout" id="val-downgrade-cap">${deckState.maxDowngradePct}%</span>
           </div>
           <div class="si-range-track">
-            <input type="range" id="ctrl-downgrade-cap" min="10" max="100" step="2" value="${deckState.maxDowngradePct}"/>
+            <input type="range" id="ctrl-downgrade-cap" aria-label="${escHtml(i18n.t("lbl_downgrade_cap"))}" min="10" max="100" step="2" value="${deckState.maxDowngradePct}"/>
             <div class="si-range-scale"><span>10%</span><span>55%</span><span>100%</span></div>
           </div>
         </div>
@@ -1314,19 +1342,19 @@ function renderWorkbenchMain() {
             <span class="si-ctrl-readout" id="val-max-slew">${deckState.maxSlewPs} ps</span>
           </div>
           <div class="si-range-track">
-            <input type="range" id="ctrl-max-slew" min="25" max="180" step="5" value="${deckState.maxSlewPs}"/>
+            <input type="range" id="ctrl-max-slew" aria-label="${escHtml(i18n.t("lbl_max_slew"))}" min="25" max="180" step="5" value="${deckState.maxSlewPs}"/>
             <div class="si-range-scale"><span>25 ps</span><span>100 ps</span><span>180 ps</span></div>
           </div>
         </div>
 
         <label class="si-toggle-row">
           <span>${escHtml(i18n.t("lbl_allow_hvt"))}</span>
-          <input type="checkbox" id="ctrl-allow-hvt" ${deckState.allowHvt ? "checked" : ""}/>
+          <input type="checkbox" id="ctrl-allow-hvt" aria-label="${escHtml(i18n.t("lbl_allow_hvt"))}" ${deckState.allowHvt ? "checked" : ""}/>
         </label>
 
         <label class="si-toggle-row">
           <span>${escHtml(i18n.t("lbl_fix_viol"))}</span>
-          <input type="checkbox" id="ctrl-fix-viol" ${deckState.allowTimingFix ? "checked" : ""}/>
+          <input type="checkbox" id="ctrl-fix-viol" aria-label="${escHtml(i18n.t("lbl_fix_viol"))}" ${deckState.allowTimingFix ? "checked" : ""}/>
         </label>
 
         <div class="si-dock-actions">
@@ -1347,7 +1375,7 @@ function renderWorkbenchMain() {
         <span class="si-panel-meta si-mono">${escHtml(deckState.design?.source_name || "finfet_7nm_ai")}</span>
       </div>
       <div class="si-filter-bar">
-        <input type="search" id="si-ledger-search" class="si-input" value="${escHtml(deckState.filterQuery)}" placeholder="${escHtml(i18n.t("filter_search_ph"))}"/>
+        <input type="search" id="si-ledger-search" class="si-input" aria-label="${escHtml(i18n.t("filter_search_ph"))}" value="${escHtml(deckState.filterQuery)}" placeholder="${escHtml(i18n.t("filter_search_ph"))}"/>
         <select id="si-ledger-kind" class="si-select" aria-label="Filter ECO actions">
           <option value="all_swaps" ${deckState.filterKind === "all_swaps" ? "selected" : ""}>${escHtml(i18n.t("filter_all_swaps"))}</option>
           <option value="leak_eco" ${deckState.filterKind === "leak_eco" ? "selected" : ""}>${escHtml(i18n.t("filter_leak_eco"))}</option>
@@ -1503,9 +1531,18 @@ async function ingestLocalFile(file) {
 }
 
 function wireWorkbenchEvents() {
-  // Preset switcher
+  // Entry-state launcher & preset buttons
+  document.getElementById("btn-si-launch")?.addEventListener("click", () => {
+    deckState.workbenchOpen = true;
+    mountSiliconDeck();
+  });
+  document.getElementById("btn-si-entry-browse")?.addEventListener("click", () => {
+    const f = document.getElementById("si-file-input");
+    if (f) { f.value = ""; f.click(); }
+  });
   document.querySelectorAll("[data-preset-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      deckState.workbenchOpen = true;
       initPreset(btn.getAttribute("data-preset-id"));
       mountSiliconDeck();
     });
@@ -1515,25 +1552,27 @@ function wireWorkbenchEvents() {
   const dropEl = document.getElementById("si-dropzone");
   const fileEl = document.getElementById("si-file-input");
   if (dropEl && fileEl) {
-    dropEl.addEventListener("click", () => { fileEl.value = ""; fileEl.click(); });
-    dropEl.addEventListener("keydown", (ev) => {
-      if (ev.key === "Enter" || ev.key === " ") {
-        ev.preventDefault();
-        fileEl.value = "";
-        fileEl.click();
-      }
-    });
+    if (deckState.workbenchOpen) {
+      dropEl.addEventListener("click", () => { fileEl.value = ""; fileEl.click(); });
+      dropEl.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          fileEl.value = "";
+          fileEl.click();
+        }
+      });
+    }
     dropEl.addEventListener("dragover", (ev) => { ev.preventDefault(); dropEl.classList.add("dragover"); });
     dropEl.addEventListener("dragleave", () => dropEl.classList.remove("dragover"));
     dropEl.addEventListener("drop", (ev) => {
       ev.preventDefault();
       dropEl.classList.remove("dragover");
       const f = ev.dataTransfer?.files?.[0];
-      if (f) ingestLocalFile(f);
+      if (f) { deckState.workbenchOpen = true; ingestLocalFile(f); }
     });
     fileEl.addEventListener("change", () => {
       const f = fileEl.files?.[0];
-      if (f) ingestLocalFile(f);
+      if (f) { deckState.workbenchOpen = true; ingestLocalFile(f); }
     });
   }
 
@@ -1758,12 +1797,12 @@ function mountSiliconDeck() {
     });
   } else {
     wireWorkbenchEvents();
-    updateDynamicPanels();
+    if (deckState.workbenchOpen) updateDynamicPanels();
   }
 }
 
 window.addEventListener("resize", () => {
-  if (ACTIVE_ROUTE !== "pricing" && ACTIVE_ROUTE !== "security" && deckState.eco) {
+  if (ACTIVE_ROUTE !== "pricing" && ACTIVE_ROUTE !== "security" && deckState.workbenchOpen && deckState.eco) {
     paintSlackHistogram();
     paintParetoAndVtCanvas();
     paintIrDropDieMap();

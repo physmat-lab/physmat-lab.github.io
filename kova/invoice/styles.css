@@ -6,19 +6,19 @@
  * ============================================================================ */
 
 :root {
-  --eu-canvas: #f3f4f2;
-  --eu-canvas-deep: #e8ebe8;
-  --eu-paper: #ffffff;
-  --eu-ledger: #f8f9fa;
+  --eu-canvas: #ece9df;
+  --eu-canvas-deep: #e1ddd1;
+  --eu-paper: #faf8f3;
+  --eu-ledger: #f3f0e7;
   --eu-ink: #111827;
-  --eu-ink-2: #374151;
-  --eu-ink-3: #525b6b;
-  --eu-border: #d5d9df;
-  --eu-border-strong: #9ca5b4;
-  --eu-blue: #0b3b6b;
-  --eu-blue-hover: #082a4d;
-  --eu-blue-soft: #ebf2fa;
-  --eu-blue-line: #b5cce6;
+  --eu-ink-2: #323d4b;
+  --eu-ink-3: #4b5665;
+  --eu-border: #d1cdc0;
+  --eu-border-strong: #9c9788;
+  --eu-blue: #0e6b5e;
+  --eu-blue-hover: #0a5248;
+  --eu-blue-soft: #e2f2ee;
+  --eu-blue-line: #94ccc2;
   --eu-pass: #0a6b41;
   --eu-pass-soft: #e8f6ee;
   --eu-pass-line: #9ed4b9;
@@ -31,6 +31,7 @@
   --eu-r-sm: 5px;
   --eu-r-md: 8px;
   --eu-max: 1360px;
+  --font-serif: "Palatino Linotype", "Georgia", "Iowan Old Style", "Noto Serif SC", "PingFang SC", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", monospace;
 }
@@ -72,9 +73,10 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--eu-paper);
+  background: rgba(236, 233, 223, 0.96);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--eu-border);
-  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+  box-shadow: none;
 }
 
 .eu-mast-inner {
@@ -119,9 +121,10 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  font-family: var(--font-serif);
   font-weight: 740;
-  font-size: 15.5px;
-  letter-spacing: -0.02em;
+  font-size: 16.5px;
+  letter-spacing: -0.015em;
   white-space: nowrap;
 }
 .eu-brand-icon { width: 24px; height: 24px; flex: none; display: block; }
@@ -1167,6 +1170,117 @@ main.eu-shell {
   .eu-profile-wrap select { max-width: none; width: 100%; }
   input:not([type="checkbox"]):not([type="radio"]), select { font-size: 16px !important; min-height: 44px; }
   .eu-btn, .eu-btn-primary, .eu-lang-btn, .eu-burger { min-height: 44px; }
+}
+
+/* ---------- Two-State European Stone Entry Spread (MF-G09-7665 / 7689) ---------- */
+.eu-entry-shell {
+  width: 100%;
+  max-width: var(--eu-max);
+  min-height: calc(100vh - 64px);
+  margin: 0 auto;
+  padding: 30px 24px 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 40px;
+  align-items: center;
+}
+.eu-entry-media {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: var(--eu-r-md);
+  overflow: hidden;
+  background: var(--eu-canvas-deep);
+}
+.eu-entry-media img {
+  display: block;
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  object-position: center center;
+}
+.eu-entry-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.eu-entry-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--eu-blue);
+}
+.eu-entry-copy h1,
+.eu-desk-title-wrap h1,
+.pricing-hero h1 {
+  font-family: var(--font-serif);
+}
+.eu-entry-copy h1 {
+  margin: 0;
+  font-size: clamp(30px, 3.1vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--eu-ink);
+}
+.eu-entry-copy p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.56;
+  color: var(--eu-ink-2);
+}
+.eu-entry-card {
+  padding: 18px 20px;
+  background: var(--eu-paper);
+  border: 1px solid var(--eu-border-strong);
+  border-left: 3px solid var(--eu-blue);
+  border-radius: var(--eu-r-md);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.eu-entry-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--eu-ink);
+}
+.eu-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.eu-entry-specs {
+  font-size: 12.5px;
+  color: var(--eu-ink-3);
+  border-top: 1px solid var(--eu-border);
+  padding-top: 10px;
+}
+@media (max-width: 960px) {
+  .eu-entry-shell { grid-template-columns: 1fr; min-height: auto; padding: 18px 16px 26px; gap: 20px; }
+  .eu-entry-media img { height: 260px; }
+}
+
+@page {
+  size: auto;
+  margin: 14mm;
+}
+
+@media print {
+  .eu-mast, .eu-mobile-nav, .eu-quickbar, .eu-ingest-band, .eu-export-bar, .eu-btn, .eu-btn-primary, .eu-lang-btn, .eu-burger, footer {
+    display: none !important;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .eu-shell {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .eu-pane, .eu-verdict-deck, .price-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

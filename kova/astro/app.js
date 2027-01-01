@@ -51,12 +51,12 @@ const TIERS = [
   },
   {
     id: "pro_annual",
-    price_usd: 39,
+    price_usd: 89,
     featured: true,
     name_en: "Kova Astro Pro",
     name_zh: "Kova Astro 专业版",
-    tag_en: "87% Less Than PixInsight",
-    tag_zh: "对比 PixInsight $300 省 87%",
+    tag_en: "70% Less Than PixInsight",
+    tag_zh: "对比 PixInsight $300 省 70%",
     unit_en: "/ year · offline license",
     unit_zh: "/ 年 · 离线授权码",
     features_en: [
@@ -74,7 +74,7 @@ const TIERS = [
   },
   {
     id: "team_annual",
-    price_usd: 79,
+    price_usd: 179,
     name_en: "Observatory & Kova Pass",
     name_zh: "天文台与 Kova 全家桶",
     tag_en: "Club & Observatory",
@@ -342,6 +342,7 @@ const i18n = createI18nBus({ dictEn: DICT_EN, dictZh: DICT_ZH, routeMetaZh: ROUT
 // Darkroom State Store
 // ============================================================================
 const STATE = {
+  workbenchOpen: INITIAL_ROUTE !== "home" || (typeof window !== "undefined" && (window.location.hash === "#studio" || window.location.hash === "#workbench")),
   nightRed: false,
   activePreset: "m42_orion",
   rawFrame: null,
@@ -2139,6 +2140,30 @@ function wireConsoleInteractions() {
   repaintAllCanvases();
 }
 
+function renderObservatoryEntryStage() {
+  const zh = i18n.isZh();
+  const heroSrc = BASE === "." ? "./assets/hero.jpg?v=8107683c" : `${BASE}/assets/hero.jpg?v=8107683c`;
+  return `<main class="obs-entry-main">
+    <header class="obs-entry-head">
+      <div class="obs-entry-kicker">${escHtml(zh ? "深空天文暗房 · FITS 4.0 · Richardson-Lucy 反卷积" : "Deep-Sky Observatory Darkroom · Binary FITS 4.0 · RL Deconvolution")}</div>
+      <h1 class="obs-entry-h1">${escHtml(zh ? "纯物理深空 FITS 解析与星点反卷积暗房" : "Deterministic FITS, PSF FWHM & RL Deconvolution")}</h1>
+      <p class="obs-entry-lead">${escHtml(zh ? "浏览器本地读取二进制 FITS/TIFF，执行 MTF 自动拉伸、ABE 背景梯度扣除与 <0.1% 测光通量守恒反卷积，0 字节上传。" : "Parse binary FITS/TIFF stacks locally with MTF Auto-STF, ABE polynomial gradient removal, and Biggs-Andrews RL deconvolution with <0.1% flux drift.")}</p>
+      <div class="obs-entry-actions">
+        <button type="button" class="obs-entry-btn-primary" id="obs-btn-enter-darkroom">${escHtml(zh ? "进入深空暗房" : "Open Observatory Darkroom")}</button>
+        <button type="button" class="obs-entry-btn-amber" id="obs-btn-load-m42">${escHtml(zh ? "载入 M42 猎户座示例" : "Load M42 Orion Stack")}</button>
+      </div>
+    </header>
+    <figure class="obs-entry-stage">
+      <img class="obs-entry-hero-img" src="${escHtml(heroSrc)}" alt="${escHtml(zh ? "暗夜天文台板岩台面上的碳纤维折射望远镜黄铜微调焦座" : "Carbon-fiber apochromatic refractor telescope focuser with brass ring on slate surface")}" width="1280" height="720" fetchpriority="high"/>
+    </figure>
+    <div class="obs-entry-specs">
+      <span><strong>&lt; 0.1%</strong> ${escHtml(zh ? "ADU 测光通量误差" : "ADU Flux Conservation")}</span>
+      <span><strong>16-bit</strong> FITS / TIFF / CSV</span>
+      <span><strong>0 B</strong> ${escHtml(zh ? "圆顶离线直算" : "Dome Offline Safe")}</span>
+    </div>
+  </main>`;
+}
+
 function renderApp() {
   const app = document.getElementById("app");
   if (!app) return;
@@ -2146,11 +2171,14 @@ function renderApp() {
   if (STATE.nightRed) document.documentElement.dataset.nightVision = "red";
   else delete document.documentElement.dataset.nightVision;
 
+  const isEntryState = INITIAL_ROUTE === "home" && !STATE.workbenchOpen;
   let mainHtml = "";
   if (INITIAL_ROUTE === "pricing") {
     mainHtml = renderPricingPage();
   } else if (INITIAL_ROUTE === "security") {
     mainHtml = renderSecurityPage();
+  } else if (isEntryState) {
+    mainHtml = renderObservatoryEntryStage();
   } else {
     if (!STATE.rawFrame) {
       initFromFrame(E.generatePresetField("m42_orion", 256, 192), "m42_orion");
@@ -2180,7 +2208,7 @@ function renderApp() {
     drawerBtn.setAttribute("aria-expanded", String(Boolean(isOpen)));
   });
 
-  if (INITIAL_ROUTE === "pricing" || INITIAL_ROUTE === "home") {
+  if (INITIAL_ROUTE === "pricing" || (INITIAL_ROUTE === "home" && !isEntryState)) {
     bindLicenseActivator({
       storageKey: "kova_astro_license_v1",
       productName: "Kova Astro",
@@ -2200,6 +2228,16 @@ function renderApp() {
       const hex = Array.from(new Uint8Array(dig)).map((b) => b.toString(16).padStart(2, "0")).join("");
       const ms = Math.round(performance.now() - t0);
       out.innerHTML = `<div class="sec-hash-readout num-mono">PASS_ZERO_UPLOAD_LOCAL · outbound_upload_bytes=0 · ${ms} ms · SHA-256: ${hex}</div>`;
+    });
+  } else if (isEntryState) {
+    document.getElementById("obs-btn-enter-darkroom")?.addEventListener("click", () => {
+      STATE.workbenchOpen = true;
+      renderApp();
+    });
+    document.getElementById("obs-btn-load-m42")?.addEventListener("click", () => {
+      STATE.workbenchOpen = true;
+      initFromFrame(E.generatePresetField("m42_orion", 256, 192), "m42_orion");
+      renderApp();
     });
   } else if (INITIAL_ROUTE !== "pricing") {
     wireConsoleInteractions();

@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <meta name="theme-color" content="#fafbf9"/>
+  <meta name="theme-color" content="#D8D9D4"/>
   <title>Verifiable Zero-Upload Local Security | Kova Press</title>
   <meta name="description" content="Verify live in browser DevTools that Kova Press processes all files in RAM with 0 bytes uploaded."/>
   <meta property="og:image" content="https://physmatlab.com/kova/press/og_kova_press.png"/>
   <link rel="canonical" href="https://physmatlab.com/kova/press/security/"/>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=26dfd6a0"/>
-  <link rel="stylesheet" href="../styles.css?v=c63fd103"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kova Press","brand":{"@type":"Brand","name":"Kova"},"applicationCategory":"UtilitiesApplication","operatingSystem":"Web Browser (Windows, macOS, Linux, iOS, iPadOS, Android)","inLanguage":["en","zh-CN"],"url":"https://physmatlab.com/kova/press/security/","description":"Verify live in browser DevTools that Kova Press processes all files in RAM with 0 bytes uploaded.","featureList":["TAC 300% Heatmap: Convert RGB proofs via GCR to CMYK and render per-pixel >300% ink overload hotspots locally.","PDF/X-4 Preflight: Inspect binary PDF OutputIntent, font embedding, DeviceRGB leaks, and CutContour spots offline.","Bleed & Trim Box Check: Parse /MediaBox, /TrimBox, and /BleedBox pt coordinates into exact millimeter bleed margins.","Sheet Imposition Calc: Compute optimal 0° vs 90° n-up sheet layout, gripper reserve, paper yield, and press spoilage."],"offers":[{"@type":"Offer","name":"Starter Prepress","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Kova Press Pro","price":"49","priceCurrency":"USD","billingIncrement":"P1Y"},{"@type":"Offer","name":"Print House Team & Kova Pass","price":"89","priceCurrency":"USD","billingIncrement":"P1Y"}]}</script>
+  <link rel="stylesheet" href="../styles.css?v=2e1ca5b5"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kova Press","brand":{"@type":"Brand","name":"Kova"},"applicationCategory":"UtilitiesApplication","operatingSystem":"Web Browser (Windows, macOS, Linux, iOS, iPadOS, Android)","inLanguage":["en","zh-CN"],"url":"https://physmatlab.com/kova/press/security/","description":"Verify live in browser DevTools that Kova Press processes all files in RAM with 0 bytes uploaded.","featureList":["TAC 300% Heatmap: Convert RGB proofs via GCR to CMYK and render per-pixel >300% ink overload hotspots locally.","PDF/X-4 Preflight: Inspect binary PDF OutputIntent, font embedding, DeviceRGB leaks, and CutContour spots offline.","Bleed & Trim Box Check: Parse /MediaBox, /TrimBox, and /BleedBox pt coordinates into exact millimeter bleed margins.","Sheet Imposition Calc: Compute optimal 0° vs 90° n-up sheet layout, gripper reserve, paper yield, and press spoilage."],"offers":[{"@type":"Offer","name":"Starter Prepress","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Kova Press Pro","price":"179","priceCurrency":"USD","billingIncrement":"P1Y"},{"@type":"Offer","name":"Print House Team & Kova Pass","price":"349","priceCurrency":"USD","billingIncrement":"P1Y"}]}</script>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; media-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self' blob: data:; form-action 'none'; base-uri 'self';"/>
+  <link rel="manifest" href="../../manifest.webmanifest"/>
   <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
   <meta property="og:title" content="Verifiable Zero-Upload Local Security | Kova Press"/>
   <meta property="og:description" content="Verify live in browser DevTools that Kova Press processes all files in RAM with 0 bytes uploaded."/>
@@ -23,7 +24,8 @@
 <body>
   <div id="app"></div>
   <noscript><p style="padding:24px;font-family:sans-serif;">Kova Press executes 100% locally inside browser RAM with 0 bytes uploaded. Enable JavaScript to launch the workbench.</p></noscript>
-  <script src="../engines/kova_press_engine.js?v=b80e5efa"></script>
-  <script type="module" src="../app.js?v=d9a31f5f"></script>
+  <script defer src="../engines/kova_press_engine.js?v=b80e5efa"></script>
+  <script type="module" src="../app.js?v=fb26ddb9"></script>
+  <script type="module" src="../../_shared/kova_ecosystem_pwa_palette.js?v=964b0a2e"></script>
 </body>
 </html>

@@ -46,7 +46,7 @@ const TIERS = Object.freeze([
   },
   {
     id: "pro_annual",
-    price_usd: 29,
+    price_usd: 99,
     featured: true,
     name_en: "Kova Sub Pro",
     name_zh: "Kova Sub 专业版",
@@ -67,7 +67,7 @@ const TIERS = Object.freeze([
   },
   {
     id: "team_annual",
-    price_usd: 69,
+    price_usd: 199,
     name_en: "Studio Team & Kova Pass",
     name_zh: "译制团队与 Kova 全家桶",
     unit_en: "/ seat / year",
@@ -344,6 +344,7 @@ function createInitialState() {
   const biSecondary = E.parseSubtitles(biSecRaw).cues;
 
   return {
+    workbenchOpen: INITIAL_ROUTE !== "home",
     cues: parsed.cues,
     undoStack: [],
     profileId: "netflix_en",
@@ -935,13 +936,13 @@ function renderInspectorTabContent(audit) {
       <div class="ttx-form-row">
         <div class="ttx-field">
           <label for="fps-from">${escHtml(i18n.t("fps_from"))}</label>
-          <select id="fps-from" class="ttx-select mono-data">
+          <select id="fps-from" class="ttx-select mono-data" aria-label="${escHtml(i18n.t("fps_from"))}">
             ${fpsKeys.map((k) => `<option value="${k}"${state.fpsFrom === k ? " selected" : ""}>${k} fps</option>`).join("")}
           </select>
         </div>
         <div class="ttx-field">
           <label for="fps-to">${escHtml(i18n.t("fps_to"))}</label>
-          <select id="fps-to" class="ttx-select mono-data">
+          <select id="fps-to" class="ttx-select mono-data" aria-label="${escHtml(i18n.t("fps_to"))}">
             ${fpsKeys.map((k) => `<option value="${k}"${state.fpsTo === k ? " selected" : ""}>${k} fps</option>`).join("")}
           </select>
         </div>
@@ -1001,7 +1002,7 @@ function renderInspectorTabContent(audit) {
         </div>
         <div class="ttx-field">
           <label for="bi-order">${escHtml(i18n.t("bi_order"))}</label>
-          <select id="bi-order" class="ttx-select">
+          <select id="bi-order" class="ttx-select" aria-label="${escHtml(i18n.t("bi_order"))}">
             <option value="primary_top"${state.bilingualOrder === "primary_top" ? " selected" : ""}>${escHtml(i18n.t("bi_order_top"))}</option>
             <option value="secondary_top"${state.bilingualOrder === "secondary_top" ? " selected" : ""}>${escHtml(i18n.t("bi_order_bot"))}</option>
           </select>
@@ -1087,6 +1088,40 @@ function renderStudioWorkbench() {
   const zh = i18n.isZh();
   const audit = getAudit();
   const profiles = Object.values(E.QC_PROFILES);
+
+  if (INITIAL_ROUTE === "home" && !state.workbenchOpen) {
+    return `<main class="ttx-entry-shell" id="studio-dropzone">
+      <div class="ttx-entry-grid">
+        <div class="ttx-entry-monitor" id="ingest-ribbon">
+          <img src="${escHtml(BASE)}/assets/hero.jpg" alt="${escHtml(zh ? "Kova Sub 广播级字幕时间轴精编与质检监看室" : "Kova Sub broadcast subtitle timeline and Netflix/BBC QC edit bay")}" width="1280" height="720"/>
+          <div class="ttx-entry-tcbar">
+            <span><strong>00:00:01:04</strong> · 23.976 FPS · 90% TITLE SAFE</span>
+            <span>${audit.violationCount} QC Flags · ${state.cues.length} Cues Ready</span>
+          </div>
+        </div>
+        <div class="ttx-entry-copy">
+          <span class="ttx-entry-kicker">NETFLIX · BBC · YOUTUBE QC · 0 B UPLOADED</span>
+          <h1 class="ttx-entry-h1">${escHtml(zh ? "离线广播级字幕精编与时间轴质检台" : "Offline Broadcast Subtitle & Timeline QC Bay")}</h1>
+          <p class="ttx-entry-lead">${escHtml(zh ? "在浏览器本地完成 SRT/VTT/ASS 时间轴微调、CPS/CPL 自动修复、帧率漂移校准与双语对齐，未映影片全程零上传。" : "Audit CPS/CPL rules, auto-heal overlapping cues, conform 23.976/25 fps drift, and merge bilingual tracks locally in RAM.")}</p>
+          <div class="ttx-entry-actions">
+            <button type="button" class="ttx-btn-primary" id="btn-sub-launch">${escHtml(zh ? "启动字幕质检台" : "Run Subtitle QC Studio")}</button>
+            <button type="button" class="ttx-btn-ghost" id="btn-sub-entry-browse">${escHtml(i18n.t("drop_btn"))}</button>
+            <button type="button" class="ttx-btn-ghost" id="btn-sub-entry-sample" data-load-sample="netflix_faulty">${escHtml(i18n.t("sample_faulty"))}</button>
+            <input type="file" id="sub-file-input" aria-label="${escHtml(i18n.t("drop_btn"))}" accept=".srt,.vtt,.ass,.sbv,.ttml" hidden/>
+          </div>
+          <div class="ttx-entry-specs">
+            <span>SRT · VTT · ASS · TTML</span>
+            <span>1-CLICK AUTO-HEAL</span>
+            <span>LOCAL VIDEO SYNC</span>
+          </div>
+          <ul class="ttx-entry-points">
+            <li>• ${escHtml(zh ? "实时检测 Netflix/BBC CPS、CPL 与重叠帧，支持一键无损自动修复" : "Detect Netflix/BBC CPS, CPL & overlap faults with 1-click deterministic auto-heal")}</li>
+            <li>• ${escHtml(zh ? "支持 23.976/24/25/29.97 帧率漂移校准与双语轨道时间轴对齐合并" : "Conform 23.976/24/25/29.97 fps drift and merge bilingual tracks locally in RAM")}</li>
+          </ul>
+        </div>
+      </div>
+    </main>`;
+  }
 
   const healBanner = state.lastHealSummary
     ? `<div class="ttx-heal-banner" id="heal-diff-banner">
@@ -1239,7 +1274,7 @@ function renderStudioWorkbench() {
           <button type="button" class="ttx-btn-ghost ttx-btn-sm${state.filterMode === "cps" ? " is-active" : ""}" data-filter="cps">${escHtml(i18n.t("grid_cps"))} (${audit.cpsViolationCount})</button>
         </div>
         <div class="ttx-grid-actions">
-          <input type="search" id="cue-search-input" class="ttx-input" style="min-height:32px;padding:4px 10px;width:190px;" value="${escHtml(state.searchQuery)}" placeholder="${escHtml(i18n.t("search_ph"))}"/>
+          <input type="search" id="cue-search-input" aria-label="${escHtml(i18n.t("search_ph"))}" class="ttx-input" style="min-height:32px;padding:4px 10px;width:190px;" value="${escHtml(state.searchQuery)}" placeholder="${escHtml(i18n.t("search_ph"))}"/>
           <button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-sort-cues">${escHtml(i18n.t("btn_sort"))}</button>
           <button type="button" class="ttx-btn-accent ttx-btn-sm" id="btn-add-cue">${escHtml(i18n.t("btn_add_cue"))}</button>
         </div>
@@ -1360,6 +1395,14 @@ function renderDeskFooter() {
  * Event Binding & Interactive Orchestration
  * ============================================================================ */
 function bindStudioEvents() {
+  document.getElementById("btn-sub-launch")?.addEventListener("click", () => {
+    state.workbenchOpen = true;
+    renderCurrentView();
+  });
+  document.getElementById("btn-sub-entry-browse")?.addEventListener("click", () => {
+    document.getElementById("sub-file-input")?.click();
+  });
+
   // Real drag-drop file loader across entire studio deck
   const dropRoot = document.getElementById("studio-dropzone");
   const ribbon = document.getElementById("ingest-ribbon");
@@ -1375,14 +1418,14 @@ function bindStudioEvents() {
       ev.preventDefault();
       ribbon.classList.remove("drag-over");
       const file = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
-      if (file) await ingestSubtitleFile(file, "main");
+      if (file) { state.workbenchOpen = true; await ingestSubtitleFile(file, "main"); }
     });
   }
 
   document.getElementById("sub-file-input")?.addEventListener("change", async (ev) => {
     const file = ev.target.files && ev.target.files[0];
     ev.target.value = "";
-    if (file) await ingestSubtitleFile(file, "main");
+    if (file) { state.workbenchOpen = true; await ingestSubtitleFile(file, "main"); }
   });
 
   document.getElementById("video-file-input")?.addEventListener("change", (ev) => {
@@ -1393,7 +1436,10 @@ function bindStudioEvents() {
   document.getElementById("btn-clear-video")?.addEventListener("click", clearLocalVideo);
 
   document.querySelectorAll("[data-load-sample]").forEach((btn) => {
-    btn.addEventListener("click", () => loadSample(btn.getAttribute("data-load-sample")));
+    btn.addEventListener("click", () => {
+      state.workbenchOpen = true;
+      loadSample(btn.getAttribute("data-load-sample"));
+    });
   });
 
   document.getElementById("qc-standard-select")?.addEventListener("change", (ev) => {
@@ -1871,7 +1917,7 @@ function renderCurrentView() {
 }
 
 window.addEventListener("resize", () => {
-  if (INITIAL_ROUTE !== "pricing" && INITIAL_ROUTE !== "security") {
+  if (INITIAL_ROUTE !== "pricing" && INITIAL_ROUTE !== "security" && state.workbenchOpen) {
     drawTimelineCanvas();
   }
 });

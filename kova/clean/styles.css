@@ -1,68 +1,70 @@
 /* ============================================================================
  * Kova Clean — Privacy Cleanroom Data Grid & Compliance Redaction Workbench
- * Native Domain Visual Architecture: Daylight Clinical Ledger & Spreadsheet Grid
- * Zero-Upload Local RAM Execution | High-Contrast Clinical Daylight Palette
+ * Native Domain Visual Architecture: Clinical Mint-Ice Daylight Surface (#EFF5F4)
+ * Shield Teal Primary Accent (#0F766E) · Geometric Humanist Display Headings
+ * Zero-Upload Local RAM Execution | WCAG 2.2 AA (>=4.5:1) | Zero AI Purple
  * ============================================================================ */
 
 :root {
-  --cr-canvas: #f3f6f9;
-  --cr-paper: #ffffff;
-  --cr-header-bg: #eef3f7;
-  --cr-subtle: #f8fafc;
-  --cr-ink: #0b1f33;
-  --cr-ink-2: #334e68;
-  --cr-ink-3: #52606d;
-  --cr-border: #d8e2ec;
-  --cr-border-strong: #bcccdc;
-  --cr-teal: #0d7a6f;
-  --cr-teal-hover: #0a6158;
-  --cr-teal-soft: #ecfdf9;
-  --cr-teal-border: #99e6d8;
-  --cr-navy: #102a43;
-  --cr-ok: #0f766e;
-  --cr-ok-bg: #ecfdf5;
-  --cr-ok-border: #a7f3d0;
-  --cr-warn: #9a3412;
-  --cr-warn-bg: #fff7ed;
-  --cr-warn-border: #fed7aa;
-  --cr-danger: #be123c;
-  --cr-danger-bg: #fff1f2;
-  --cr-danger-border: #fecdd3;
+  --cr-canvas: #FFFFFF;
+  --cr-paper: #FFFFFF;
+  --cr-header-bg: #F6F8F8;
+  --cr-subtle: #F2F5F5;
+  --cr-ink: #0E2624;
+  --cr-ink-2: #244744;
+  --cr-ink-3: #3D625E;
+  --cr-border: #C5DBD7;
+  --cr-border-strong: #9EC4BE;
+  --cr-teal: #0F766E;
+  --cr-teal-hover: #0B5D56;
+  --cr-teal-soft: #DFF4F0;
+  --cr-teal-border: #86D1C6;
+  --cr-navy: #0E2624;
+  --cr-ok: #0F766E;
+  --cr-ok-bg: #E4F7F2;
+  --cr-ok-border: #8CE0CA;
+  --cr-warn: #9A3412;
+  --cr-warn-bg: #FFF3E8;
+  --cr-warn-border: #FDBA74;
+  --cr-danger: #B91C1C;
+  --cr-danger-bg: #FEECEC;
+  --cr-danger-border: #FCA5A5;
 
-  /* 8-Class PII Entity Semantic Colors (High-Contrast Daylight Clinical Palette) */
-  --pii-card-fg: #b91c1c;
-  --pii-card-bg: #fef2f2;
-  --pii-card-bd: #fecaca;
-  --pii-iban-fg: #1d4ed8;
-  --pii-iban-bg: #eff6ff;
-  --pii-iban-bd: #bfdbfe;
-  --pii-ssn-fg: #9a3412;
-  --pii-ssn-bg: #fff7ed;
-  --pii-ssn-bd: #fed7aa;
-  --pii-email-fg: #b45309;
-  --pii-email-bg: #fffbeb;
-  --pii-email-bd: #fde68a;
-  --pii-phone-fg: #0369a1;
-  --pii-phone-bg: #f0f9ff;
-  --pii-phone-bd: #bae6fd;
+  /* 8-Class PII Entity Semantic Colors (High-Contrast Clinical Mint Palette) */
+  --pii-card-fg: #B91C1C;
+  --pii-card-bg: #FEF2F2;
+  --pii-card-bd: #FECACA;
+  --pii-iban-fg: #1D4ED8;
+  --pii-iban-bg: #EFF6FF;
+  --pii-iban-bd: #BFDBFE;
+  --pii-ssn-fg: #9A3412;
+  --pii-ssn-bg: #FFF7ED;
+  --pii-ssn-bd: #FED7AA;
+  --pii-email-fg: #92400E;
+  --pii-email-bg: #FFFBEB;
+  --pii-email-bd: #FDE68A;
+  --pii-phone-fg: #0369A1;
+  --pii-phone-bg: #F0F9FF;
+  --pii-phone-bd: #BAE6FD;
   --pii-ip-fg: #334155;
-  --pii-ip-bg: #f1f5f9;
-  --pii-ip-bd: #cbd5e1;
-  --pii-person-fg: #854d0e;
-  --pii-person-bg: #fefce8;
-  --pii-person-bd: #fef08a;
+  --pii-ip-bg: #EDF2F7;
+  --pii-ip-bd: #CBD5E1;
+  --pii-person-fg: #713F12;
+  --pii-person-bg: #FEFCE8;
+  --pii-person-bd: #FEF08A;
   --pii-salary-fg: #166534;
-  --pii-salary-bg: #f0fdf4;
-  --pii-salary-bd: #bbf7d0;
+  --pii-salary-bg: #F0FDF4;
+  --pii-salary-bd: #BBF7D0;
 
   --cr-radius-xs: 4px;
   --cr-radius-sm: 6px;
   --cr-radius-md: 8px;
   --cr-radius-lg: 12px;
-  --cr-shadow-xs: 0 1px 2px rgba(11, 31, 51, 0.05);
-  --cr-shadow-sm: 0 4px 12px rgba(11, 31, 51, 0.06);
+  --cr-shadow-xs: 0 1px 2px rgba(14, 38, 36, 0.05);
+  --cr-shadow-sm: 0 4px 12px rgba(14, 38, 36, 0.07);
 
-  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --font-heading: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-ui: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei UI", monospace;
 }
 
@@ -80,6 +82,11 @@ html, body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.015em;
 }
 
 #app {
@@ -100,9 +107,9 @@ button, input, select { font-family: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--cr-paper);
+  background: var(--cr-header-bg);
   border-bottom: 1px solid var(--cr-border);
-  box-shadow: var(--cr-shadow-xs);
+  box-shadow: none;
 }
 
 .cr-ribbon-inner {
@@ -1250,5 +1257,159 @@ mark.cr-inline-pii {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ========================== TWO-STATE CLINICAL CLEANROOM ENTRY ========================== */
+
+.cr-entry-shell {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 40px 28px 60px;
+  min-height: calc(100dvh - 58px);
+  display: flex;
+  align-items: center;
+}
+
+.cr-entry-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.cr-entry-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cr-entry-kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cr-teal);
+}
+
+.cr-entry-h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 3.5vw, 46px);
+  line-height: 1.12;
+  font-weight: 700;
+  color: var(--cr-ink);
+}
+
+.cr-entry-lead {
+  margin: 0;
+  max-width: 50ch;
+  font-size: 15.5px;
+  line-height: 1.64;
+  color: var(--cr-ink-2);
+}
+
+.cr-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.cr-entry-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--cr-border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cr-ink-3);
+}
+
+.cr-entry-visual {
+  width: 100%;
+  max-width: 470px;
+  justify-self: end;
+  border: 1px solid var(--cr-border-strong);
+  border-radius: var(--cr-radius-lg);
+  overflow: hidden;
+  background: var(--cr-paper);
+}
+
+.cr-entry-visual img {
+  display: block;
+  width: 100%;
+  height: 245px;
+  object-fit: cover;
+}
+
+.cr-entry-points {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--cr-ink-2);
+}
+
+.cr-entry-caption {
+  padding: 12px 16px;
+  background: var(--cr-header-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cr-ink-2);
+}
+
+.cr-entry-caption strong {
+  color: var(--cr-teal);
+}
+
+@media (max-width: 960px) {
+  .cr-entry-shell { padding: 24px 14px 36px; min-height: auto; }
+  .cr-entry-grid { grid-template-columns: 1fr; gap: 22px; }
+}
+
+/* ========================== PRINT-READY PRIVACY CERTIFICATE (MF-G09-7679) ========================== */
+
+@page {
+  size: auto;
+  margin: 14mm;
+}
+
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    color: #0E2624 !important;
+    font-size: 11pt;
+  }
+  .cr-ribbon,
+  .cr-mobile-nav,
+  .cr-policy-dock,
+  .cr-export-bar,
+  .cr-entry-actions,
+  .kova-footer,
+  button,
+  input[type="file"] {
+    display: none !important;
+  }
+  .cr-stage-panel,
+  .cr-audit-card,
+  .cr-entry-visual {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .mono-data, td, th {
+    font-variant-numeric: tabular-nums;
   }
 }

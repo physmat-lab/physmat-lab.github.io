@@ -47,9 +47,9 @@ const OPTICS_CFG = {
       id: "pro_annual",
       name_en: "Kova Optics Pro",
       name_zh: "Kova Optics 专业版",
-      kicker_en: "Recommended",
-      kicker_zh: "技术美术推荐",
-      price_usd: 49,
+      kicker_en: "57% Off Solo DCC",
+      kicker_zh: "技术美术推荐 · 省 57%",
+      price_usd: 169,
       featured: true,
       unit_en: "/ year",
       unit_zh: "/ 年",
@@ -72,7 +72,7 @@ const OPTICS_CFG = {
       name_zh: "影视工作室与 Kova 通行证",
       kicker_en: "Studio Pipeline",
       kicker_zh: "工作室管线授权",
-      price_usd: 129,
+      price_usd: 349,
       unit_en: "/ seat / year",
       unit_zh: "/ 席位 / 年",
       features_en: [
@@ -306,6 +306,7 @@ const defaultPresetKey = ACTIVE_ROUTE === "hlsl-osl-export"
     : "jade_hetian";
 
 const darkroomState = {
+  workbenchOpen: ACTIVE_ROUTE !== "home" || (typeof window !== "undefined" && (window.location.hash === "#studio" || window.location.hash === "#workbench")),
   material: null,
   light: {
     azimuthDeg: 36,
@@ -528,7 +529,7 @@ function buildWorkbenchStage(routeId) {
           <div class="od-import-bar" id="od-drop-zone">
             <span class="od-import-copy" id="od-import-status">${escHtml(i18n.t("import_hint"))}</span>
             <div class="od-import-actions">
-              <input type="file" id="od-preset-file" accept=".json,.mtlx,.xml" style="display:none;"/>
+              <input type="file" id="od-preset-file" aria-label="${escHtml(i18n.isZh() ? "导入 JSON 或 MaterialX 材质预设" : "Import JSON or MaterialX material preset")}" accept=".json,.mtlx,.xml" style="display:none;"/>
               <button type="button" class="btn-secondary" id="btn-import-preset" style="min-height:36px;padding:0 11px;font-size:12.5px;">${escHtml(i18n.t("import_btn"))}</button>
               <button type="button" class="btn-secondary" id="btn-reset-preset" style="min-height:36px;padding:0 10px;font-size:12.5px;">${escHtml(i18n.t("reset_btn"))}</button>
             </div>
@@ -1211,13 +1212,39 @@ function bindDarkroomInteractions() {
   refreshDarkroomOutputs();
 }
 
+function buildOpticalEntryStage() {
+  const zh = i18n.isZh();
+  const heroSrc = BASE === "." ? "./assets/hero.jpg?v=92bdfa4b" : `${BASE}/assets/hero.jpg?v=92bdfa4b`;
+  return `<main class="od-entry-main">
+    <figure class="od-entry-stage">
+      <img class="od-entry-hero-img" src="${escHtml(heroSrc)}" alt="${escHtml(zh ? "光学实验面包板上的翡翠次表面散射球体与蜂蜡圆柱" : "Translucent jade subsurface scattering sphere and beeswax cylinder on optical breadboard")}" width="1280" height="720" fetchpriority="high"/>
+    </figure>
+    <section class="od-entry-copy">
+      <div class="od-entry-kicker">${escHtml(zh ? "光学材质校准腔 · 380–780 nm 光谱守恒 · 五引擎导出" : "Optical Calibration Chamber · 380–780 nm Spectral PBR · 5-Engine Export")}</div>
+      <h1 class="od-entry-h1">${escHtml(zh ? "物理次表面散射与光学暗房" : "Analytic Subsurface Scattering & PBR Optical Lab")}</h1>
+      <p class="od-entry-lead">${escHtml(zh ? "免查找表实时验算 Christensen-Burley 扩散剖面、复折射率菲涅尔与白炉能量守恒，一键生成 UE5 HLSL / Unity / OSL / MaterialX。" : "Evaluate Christensen-Burley diffusion, complex Fresnel curves, and white-furnace energy conservation locally with UE5 HLSL, Unity, OSL, and MaterialX export.")}</p>
+      <div class="od-entry-actions">
+        <button type="button" class="od-entry-btn-primary" id="od-btn-enter-lab">${escHtml(zh ? "开启光学暗房" : "Open Optical Darkroom")}</button>
+        <button type="button" class="od-entry-btn-secondary" id="od-btn-load-jade">${escHtml(zh ? "载入翡翠 SSS 预设" : "Load Jade SSS Preset")}</button>
+      </div>
+      <div class="od-entry-specs">
+        <span><strong>380–780 nm</strong> R+T+A = 1</span>
+        <span><strong>5</strong> HLSL · OSL · MTLX</span>
+        <span><strong>0 B</strong> ${escHtml(zh ? "本地内存直算" : "Cloud Upload")}</span>
+      </div>
+    </section>
+  </main>`;
+}
+
 function mountOpticalDarkroom() {
   const rootEl = document.getElementById("app");
   if (!rootEl) return;
 
+  const isEntryState = ACTIVE_ROUTE === "home" && !darkroomState.workbenchOpen;
   let bodyMarkup = "";
   if (ACTIVE_ROUTE === "pricing") bodyMarkup = buildPricingChamber();
   else if (ACTIVE_ROUTE === "security") bodyMarkup = buildSecurityChamber();
+  else if (isEntryState) bodyMarkup = buildOpticalEntryStage();
   else bodyMarkup = buildWorkbenchStage(ACTIVE_ROUTE);
 
   rootEl.innerHTML = buildRailMarkup(ACTIVE_ROUTE) + bodyMarkup + buildDarkroomFooter();
@@ -1255,6 +1282,17 @@ function mountOpticalDarkroom() {
         ? `本地核验通过 · SHA-256: ${hex} · 耗时 ${ms} ms · 外发字节: 0 B`
         : `LOCAL INTEGRITY PASS · SHA-256: ${hex} · ${ms} ms · Outbound Bytes: 0 B`;
       box.classList.add("visible");
+    });
+  } else if (isEntryState) {
+    document.getElementById("od-btn-enter-lab")?.addEventListener("click", () => {
+      darkroomState.workbenchOpen = true;
+      mountOpticalDarkroom();
+    });
+    document.getElementById("od-btn-load-jade")?.addEventListener("click", () => {
+      const eng = getEngine();
+      if (eng) darkroomState.material = eng.resolveMaterial({ preset: "jade_hetian" });
+      darkroomState.workbenchOpen = true;
+      mountOpticalDarkroom();
     });
   } else {
     bindDarkroomInteractions();

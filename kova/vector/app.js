@@ -57,7 +57,7 @@ const TIERS = [
   },
   {
     id: "pro_annual",
-    price_usd: 39,
+    price_usd: 119,
     featured: true,
     name_en: "Kova Vector Pro",
     name_zh: "Kova Vector 专业版",
@@ -78,7 +78,7 @@ const TIERS = [
   },
   {
     id: "team_annual",
-    price_usd: 79,
+    price_usd: 249,
     name_en: "Fab Shop Team & Kova Pass",
     name_zh: "加工厂团队与 Kova 全家桶",
     unit_en: "per seat / year",
@@ -167,7 +167,7 @@ const DICT_EN = {
   nav_security: "Security",
   nav_menu: "Menu",
   badge_zero: "0 B Upload · Local",
-  cta_pro_top: "Pro $39/yr",
+  cta_pro_top: "Pro $119/yr",
   studio_h1: "Vector Path Repair Studio",
   studio_sub: "Close open CNC/laser contour gaps, eliminate collinear double-burns, simplify noisy nodes via RDP, and export clean SVG & R12 DXF.",
   pill_formats: "SVG · ASCII DXF",
@@ -254,7 +254,7 @@ const DICT_ZH = {
   nav_security: "零上传验真",
   nav_menu: "菜单",
   badge_zero: "0 字节上传 · 本地内存算",
-  cta_pro_top: "专业版 $39/年",
+  cta_pro_top: "专业版 $119/年",
   studio_h1: "CNC / 激光矢量路径精修台",
   studio_sub: "在浏览器本地闭合开放微缝断口、清除共线双层重烧割线、执行 RDP 节点降噪简化，并直接导出标准毫米 SVG 与上机 ASCII DXF。",
   pill_formats: "SVG · ASCII DXF",
@@ -369,6 +369,7 @@ function pickInitialSpecimenId(route) {
 
 // Application Studio State
 const studio = {
+  workbenchExpanded: INITIAL_ROUTE !== "home",
   specimens: [],
   activeSpecimenId: pickInitialSpecimenId(INITIAL_ROUTE),
   filename: "serrated_gear_1240n.svg",
@@ -618,9 +619,9 @@ function drawGridAndRulers(ctx, w, h) {
   }
 
   // Top millimeter ruler strip (cleanly separated from canvas overlay pills)
-  ctx.fillStyle = "rgba(9, 13, 18, 0.72)";
+  ctx.fillStyle = "rgba(20, 30, 44, 0.88)";
   ctx.fillRect(0, 0, w, 19);
-  ctx.strokeStyle = "rgba(130, 174, 224, 0.16)";
+  ctx.strokeStyle = "rgba(130, 174, 224, 0.20)";
   ctx.beginPath(); ctx.moveTo(0, 19.5); ctx.lineTo(w, 19.5); ctx.stroke();
 
   ctx.fillStyle = "rgba(169, 182, 199, 0.72)";
@@ -794,6 +795,8 @@ function renderCadCanvas() {
   if (!ctx) return;
   ctx.save();
   ctx.scale(dpr, dpr);
+  ctx.fillStyle = "#141E2C";
+  ctx.fillRect(0, 0, w, h);
 
   drawGridAndRulers(ctx, w, h);
 
@@ -922,10 +925,10 @@ function renderChrome(active) {
       </div>
       <div class="kv-chrome-right">
         <span class="kv-zero-pill"><span class="kv-zero-dot" aria-hidden="true"></span>${escHtml(i18n.t("badge_zero"))}</span>
-        <div class="kv-unit-seg" role="group" aria-label="Display Units">
+        ${(studio.workbenchExpanded || active !== "home") ? `<div class="kv-unit-seg" role="group" aria-label="Display Units">
           <button type="button" class="kv-unit-btn${studio.params.unitMode === "mm" ? " active" : ""}" data-unit-toggle="mm">mm</button>
           <button type="button" class="kv-unit-btn${studio.params.unitMode === "in" ? " active" : ""}" data-unit-toggle="in">in</button>
-        </div>
+        </div>` : ""}
         ${renderLangToggleButton()}
         <a class="kv-pro-chip" href="${escHtml(routeHref("pricing", BASE))}">${escHtml(i18n.t("cta_pro_top"))}</a>
         <button type="button" class="kv-menu-btn" id="kv-menu-btn" aria-expanded="false">${escHtml(i18n.t("nav_menu"))}</button>
@@ -1065,6 +1068,42 @@ function renderPricingCardsHtml() {
       </article>`;
     }).join("")}
   </section>`;
+}
+
+function renderEntryBlueprintView() {
+  const zh = i18n.isZh();
+  const h1 = zh ? "CNC / 激光矢量蓝图精修台" : "CNC & Laser Blueprint Vector Repair";
+  const lead = zh
+    ? "在浏览器本地内存中闭合开放断口、清除双层重叠割线并执行 RDP 节点降噪，直接导出上机 SVG 与 R12 DXF。"
+    : "Heal open contour gaps, strip collinear double-burns, and simplify noisy paths via RDP in local RAM with 0 bytes uploaded.";
+  const ctaRun = zh ? "启动矢量修复工作台" : "Launch Vector Repair";
+  const ctaImport = zh ? "导入 SVG / DXF 图纸" : "Import SVG / DXF";
+  const chip = renderStatusChipText();
+  return `<main class="kv-entry-main">
+    <div class="kv-entry-copy">
+      <span class="kv-entry-kicker">SVG · ASCII R12 DXF · 0.01 MM PRECISION</span>
+      <h1>${escHtml(h1)}</h1>
+      <p class="kv-entry-lead">${escHtml(lead)}</p>
+      <div class="kv-entry-actions">
+        <button type="button" class="kv-entry-cta" id="kv-enter-workbench">${escHtml(ctaRun)}</button>
+        <button type="button" class="kv-entry-import" id="kv-entry-pick-file">${escHtml(ctaImport)}</button>
+        <input type="file" id="kv-entry-file-input" class="kv-file-hidden" aria-label="${escHtml(ctaImport)}" accept=".svg,.dxf,image/svg+xml,application/dxf,text/plain"/>
+      </div>
+      <div class="kv-entry-specs" aria-label="Geometry specifications">
+        <span>Open-Gap Healer</span>
+        <span>·</span>
+        <span>Collinear Dedup</span>
+        <span>·</span>
+        <span>RDP Simplify</span>
+        <span>·</span>
+        <span>0 B Cloud Upload</span>
+      </div>
+    </div>
+    <figure class="kv-entry-viewport" id="kv-entry-dropzone">
+      <canvas id="kv-cad-canvas" aria-label="Live Blueprint Vector CAD Preview"></canvas>
+      <figcaption class="kv-entry-hud">${escHtml(studio.filename)} · ${escHtml(chip.txt)}</figcaption>
+    </figure>
+  </main>`;
 }
 
 function renderStudioView(routeId) {
@@ -1762,9 +1801,20 @@ function renderApp() {
   let bodyHtml = "";
   if (INITIAL_ROUTE === "pricing") bodyHtml = renderPricingPage();
   else if (INITIAL_ROUTE === "security") bodyHtml = renderSecurityPage();
+  else if (INITIAL_ROUTE === "home" && !studio.workbenchExpanded) bodyHtml = renderEntryBlueprintView();
   else bodyHtml = renderStudioView(INITIAL_ROUTE);
 
   app.innerHTML = renderChrome(INITIAL_ROUTE) + bodyHtml + renderFooter();
+
+  // WCAG 2.2 AA Form Label Guard
+  document.querySelectorAll("input:not([type='hidden']), select, textarea").forEach((el) => {
+    if (el.hasAttribute("aria-label") || el.hasAttribute("aria-labelledby")) return;
+    const id = el.getAttribute("id");
+    if (id && document.querySelector(`label[for="${CSS.escape(id)}"]`)) return;
+    if (el.closest("label")) return;
+    const fallback = el.getAttribute("placeholder") || el.dataset.overlay || id || el.name || el.type || "CAD control";
+    el.setAttribute("aria-label", String(fallback));
+  });
 
   document.getElementById("btn-lang-switch")?.addEventListener("click", () => {
     i18n.toggleLang();
@@ -1808,6 +1858,46 @@ function renderApp() {
       if (sEl) sEl.textContent = "PASS · LOCAL RAM ONLY";
       if (hEl) hEl.textContent = hex;
       if (tEl) tEl.textContent = `${(performance.now() - t0).toFixed(2)} ms`;
+    });
+  } else if (INITIAL_ROUTE === "home" && !studio.workbenchExpanded) {
+    const enterBtn = document.getElementById("kv-enter-workbench");
+    const pickBtn = document.getElementById("kv-entry-pick-file");
+    const fileInput = document.getElementById("kv-entry-file-input");
+    const dz = document.getElementById("kv-entry-dropzone");
+    enterBtn?.addEventListener("click", () => {
+      studio.workbenchExpanded = true;
+      studio.camera.initialized = false;
+      renderApp();
+    });
+    pickBtn?.addEventListener("click", () => fileInput?.click());
+    const ingestEntryFile = (file) => {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        studio.workbenchExpanded = true;
+        studio.camera.initialized = false;
+        initGeometryFromContent(String(reader.result || ""), file.name, "custom_upload", null);
+        renderApp();
+      };
+      reader.readAsText(file);
+    };
+    fileInput?.addEventListener("change", (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (f) ingestEntryFile(f);
+    });
+    dz?.addEventListener("dragover", (ev) => { ev.preventDefault(); dz.classList.add("dragover"); });
+    dz?.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz?.addEventListener("drop", (ev) => {
+      ev.preventDefault();
+      dz.classList.remove("dragover");
+      const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+      if (f) ingestEntryFile(f);
+    });
+    requestAnimationFrame(() => {
+      studio.camera.initialized = false;
+      fitCameraToCanvas(document.getElementById("kv-cad-canvas"));
+      renderCadCanvas();
     });
   } else {
     bindStudioEvents();
