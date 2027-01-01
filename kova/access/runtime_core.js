@@ -276,9 +276,9 @@ export function createI18nBus(config = {}) {
   }
 
   function renderLangSwitchHtml(id = "btn-lang-switch") {
-    const label = currentLang === "zh" ? "EN" : "中文";
-    const aria = currentLang === "zh" ? "Switch interface to English" : "切换界面为简体中文";
-    return `<button type="button" class="lang-switch" id="${escHtml(id)}" data-kova-lang-toggle aria-label="${escHtml(aria)}">${escHtml(label)}</button>`;
+    const label = currentLang === "zh" ? "EN" : "ZH";
+    const aria = currentLang === "zh" ? "Switch interface to English" : "Switch interface to Simplified Chinese";
+    return `<button type="button" class="lang-toggle-btn" id="${escHtml(id)}" data-kova-lang-toggle aria-label="${escHtml(aria)}">${escHtml(label)}</button>`;
   }
 
   function startObserver() {
@@ -419,7 +419,7 @@ export function renderLicenseActivatorHtml(opts = {}) {
   const zh = String(lang).toLowerCase().startsWith("zh");
   const title = zh ? "已有离线授权码？在此本机验证" : "Already have a license key? Verify offline";
   const lead = zh
-    ? `授权码仅保存在当前浏览器本地存储，核验过程 0 字节联网外发。尚未购买 ${productName}？直接点击上方卡片一键前往收银台。`
+    ? `授权码仅保存在当前浏览器本地存储，核验过程 0 字节联网外发。尚未购买 ${productName}？直接点击上方卡片一键前往结账页。`
     : `Keys are verified offline and stored locally in this browser with 0 bytes sent to any server. Need ${productName}? Use the direct checkout buttons above.`;
   const lbl = zh ? "离线授权码" : "Offline License Key";
   const ph = "KOVA-PRO-XXXX-XXXX";

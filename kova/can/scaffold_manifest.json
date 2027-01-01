@@ -3,18 +3,18 @@
   "product_slug": "kova_can",
   "product_name": "Kova CAN",
   "category_id": "automotive_can_dbc_audit",
-  "archetype": "cleanroom_compliance",
-  "svg_primitives": 6,
+  "archetype": "automotive_bus_oscilloscope",
+  "svg_primitives": 7,
   "routes_count": 7,
   "tools_count": 4,
   "hashes": {
-    "styles_css": "1442da23",
-    "runtime_core_js": "36b9e6d1",
-    "app_js": "19c84c58",
-    "favicon_svg": "1c2d0122",
+    "styles_css": "f5770a47",
+    "runtime_core_js": "2d4961d4",
+    "app_js": "216121cf",
+    "favicon_svg": "6d5b2b46",
     "assets/hero.jpg": "33844507",
     "engines": {
-      "kova_can_engine.js": "59287dd6"
+      "kova_can_engine.js": "7037594e"
     }
   }
 }

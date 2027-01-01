@@ -12,7 +12,7 @@ import {
   safeGetJson,
   safeSetJson,
   routeHref,
-} from "./runtime_core.js?v=36b9e6d1";
+} from "./runtime_core.js?v=c898982f";
 
 const BILL_BRAND = {
   slug: "kova_bill",

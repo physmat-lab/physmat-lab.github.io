@@ -10,7 +10,7 @@ import {
   bindLicenseActivator,
   routeHref,
   renderKovaFooter,
-} from "./runtime_core.js?v=36b9e6d1";
+} from "./runtime_core.js?v=c898982f";
 
 const E = window.KovaPressEngine;
 const BASE = document.documentElement.dataset.base || ".";

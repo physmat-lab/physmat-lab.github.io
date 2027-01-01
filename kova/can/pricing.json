@@ -4,7 +4,7 @@
   "product": "Kova CAN",
   "product_slug": "kova_can",
   "category_id": "automotive_can_dbc_audit",
-  "archetype": "cleanroom_compliance",
+  "archetype": "automotive_bus_oscilloscope",
   "sibling_suite": [
     "Kova PDF",
     "Kova Cut",
@@ -13,7 +13,7 @@
   ],
   "tool_count": 4,
   "industrial_engines": [
-    "KovaCanEngine (Vector DBC Intel/Motorola Bit Extractor + Spreadsheet DFS DAG Auditor)"
+    "KovaCanEngine (CAN/CAN-FD Vector DBC Intel/Motorola Bit-Exact Decoder, Binary BLF LOGG Parser, SAE-J1850 CRC-8 & Rolling Counter Auditor, Spreadsheet DFS DAG Auditor)"
   ],
   "currency": "USD",
   "business_model": "freemium_saas_subscription_with_signed_license_entitlement",

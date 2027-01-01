@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kova CAN vs PEAK PCAN-Explorer &amp; PerfectXL — Objective Alternative Comparison</title>
+<meta name="description" content="Compare Kova CAN ($199 / yr, $0 free core) vs PEAK PCAN-Explorer &amp; PerfectXL ($480 / yr median). Local-first privacy, verified standards, and honest capability boundaries.">
+<link rel="canonical" href="https://physmatlab.com/compare/kova-can-alternative/">
+<meta property="og:title" content="Kova CAN vs PEAK PCAN-Explorer &amp; PerfectXL — Objective Alternative Comparison">
+<meta property="og:description" content="Compare Kova CAN ($199 / yr, $0 free core) vs PEAK PCAN-Explorer &amp; PerfectXL ($480 / yr median). Local-first privacy, verified standards, and honest capability boundaries.">
+<meta property="og:url" content="https://physmatlab.com/compare/kova-can-alternative/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://physmatlab.com/kova/cut/assets/hero_laser_dark.jpg">
+<link rel="icon" type="image/svg+xml" href="/kova/favicon.svg">
+<link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png">
+<style>:root{--bg:#0b0d10;--surface:#11151b;--surface2:#161c24;--border:rgba(255,255,255,.09);--text:#f3f5f8;--muted:#a3aebe;--subtle:#7c889b;--accent:#38bdf8;--ok:#10b981;--warn:#f59e0b}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Hiragino Sans GB','Microsoft YaHei UI',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,monospace}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 22px;border-bottom:1px solid var(--border);margin-bottom:28px;font-size:14px}
+.nav-links{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.brand{font-weight:700;color:var(--text);letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:10px}
+h1{font-size:clamp(26px,3.6vw,40px);line-height:1.18;letter-spacing:-.02em;margin:0 0 12px}h2{font-size:20px;letter-spacing:-.01em;margin:32px 0 14px}h3{font-size:16px;margin:0 0 8px}
+.lead{color:var(--muted);font-size:16px;max-width:780px;margin:0 0 20px}
+.badges,.chips,.cta-row{display:flex;flex-wrap:wrap;gap:8px}.badges{margin:0 0 24px}.chips{margin-top:10px}.cta-row{gap:10px;margin-top:16px}
+.badge{font-size:12px;padding:5px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--text)}
+.badge.ok{border-color:rgba(16,185,129,.35);color:#6ee7b7}.badge.accent{border-color:rgba(56,189,248,.35);color:#7dd3fc}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card.warn{border-color:rgba(245,158,11,.35);background:linear-gradient(180deg,rgba(245,158,11,.06),var(--surface))}
+.price-big{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:4px 0}.muted{color:var(--muted);font-size:14px}.subtle{color:var(--subtle);font-size:12px}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:600px}th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+th{background:var(--surface2);color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}tr:last-child td{border-bottom:none}
+ul.clean{margin:10px 0 0;padding-left:18px;color:var(--muted)}ul.clean li{margin:6px 0}
+.chip{font-size:12px;padding:4px 10px;border-radius:6px;background:var(--surface2);border:1px solid var(--border);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid var(--border);color:var(--text);background:var(--surface2)}
+.btn.primary{background:#0ea5e9;border-color:#0ea5e9;color:#04121c}.btn:hover{text-decoration:none;opacity:.92}
+.foot{margin-top:44px;padding-top:20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--subtle)}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Kova CAN","alternateName":"Kova CAN — Alternative to PEAK PCAN-Explorer & PerfectXL","url":"https://physmatlab.com/kova/can/","applicationCategory":"DeveloperApplication","operatingSystem":"Web Browser (Local WASM), Windows, macOS, Linux","softwareRequirements":"Modern browser or offline CLI; zero telemetry upload","isAccessibleForFree":true,"featureList":["Detects CAN DBC bitfield collisions, multiplexer overlaps, and signed-scaling bugs offline","Audits complex Excel workbooks for circular references and hidden formula drift locally","Cross-platform without Windows-only hardware-dongle lock-in","CAN 2.0B / CAN-FD DBC","Vector BLF/ASC","OOXML Formula DAG"],"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com"},"offers":[{"@type":"Offer","name":"Free Core","price":"0","priceCurrency":"USD","description":"Local CAN DBC/BLF/ASC parser and Excel formula DAG dependency auditor"},{"@type":"Offer","name":"Commercial License","price":"199","priceCurrency":"USD","description":"$199 / yr (0.415x vs $480 / yr incumbent median)"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhysMat Lab","item":"https://physmatlab.com/"},{"@type":"ListItem","position":2,"name":"Comparisons","item":"https://physmatlab.com/compare/"},{"@type":"ListItem","position":3,"name":"Kova CAN vs PEAK PCAN-Explorer & PerfectXL","item":"https://physmatlab.com/compare/kova-can-alternative/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Kova CAN pricing compare to PEAK PCAN-Explorer & PerfectXL?","acceptedAnswer":{"@type":"Answer","text":"Kova CAN offers a $0 free core (Local CAN DBC/BLF/ASC parser and Excel formula DAG dependency auditor) and calibrated pricing at $199 / yr vs the $480 / yr incumbent median (0.41x, ~59% lower cost)."}},{"@type":"Question","name":"When should I NOT choose Kova CAN?","acceptedAnswer":{"@type":"Answer","text":"Handles offline CAN log/DBC decoding, signal-collision checking, and spreadsheet DAG auditing; does not interface directly with live physical USB-CAN hardware adapters for real-time bus injection."}},{"@type":"Question","name":"Does Kova CAN support offline or agent automation workflows?","acceptedAnswer":{"@type":"Answer","text":"Offline capable: Yes. CLI entry: kova-cli can. Standards: CAN 2.0B / CAN-FD DBC, Vector BLF/ASC, OOXML Formula DAG."}}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/">PhysMat Lab</a>
+    <div class="nav-links"><a href="/kova/">Kova Local-First Suite</a><a href="/kova/can/">Kova CAN</a><a href="/compare/">All 46 Comparisons</a><a href="/llms.txt" class="mono">llms.txt</a></div>
+  </nav>
+  <header>
+    <div class="eyebrow">KOVA · Objective Competitor Comparison</div>
+    <h1>Kova CAN vs PEAK PCAN-Explorer &amp; PerfectXL</h1>
+    <p class="lead">Transparent technical and pricing comparison against PEAK PCAN-Explorer, PerfectXL, Oak Spreadsheet Audit, including our $0 local free core, verified standards, and explicit capability boundaries.</p>
+    <div class="badges">
+      <span class="badge ok">$0 Free Core</span>
+      <span class="badge accent">$199 / yr vs $480 / yr (0.41x)</span>
+      <span class="badge">Offline / Local-First</span>
+      <span class="badge mono">kova-cli can</span>
+    </div>
+  </header>
+  <section class="grid2" aria-label="Pricing overview">
+    <div class="card">
+      <div class="subtle">OUR CALIBRATED PRICING</div>
+      <div class="price-big">$199 / yr</div>
+      <p class="muted"><strong>$0 Free Core:</strong> Local CAN DBC/BLF/ASC parser and Excel formula DAG dependency auditor</p>
+      <p class="subtle">Team / Studio / Upper tier: $399 / yr · Est. 59% lower than incumbent median.</p>
+      <div class="cta-row"><a class="btn primary" href="/kova/can/">Open Kova CAN</a><a class="btn" href="/kova/">Back to Kova Local-First Suite</a></div>
+    </div>
+    <div class="card">
+      <div class="subtle">INCUMBENT MARKET BENCHMARK</div>
+      <div class="price-big">$480 / yr</div>
+      <p class="muted">PEAK PCAN-Explorer / PerfectXL / Oak single-seat SMB median ($480/yr)</p>
+      <p class="subtle">Benchmark source: <span class="mono">verified_public_benchmark</span> · Track: <span class="mono">PRO_WORKBENCH</span></p>
+      <div class="chips"><span class="chip">PEAK PCAN-Explorer</span><span class="chip">PerfectXL</span><span class="chip">Oak Spreadsheet Audit</span></div>
+    </div>
+  </section>
+  <section aria-label="Side-by-side comparison">
+    <h2>5-Dimension Objective Comparison</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Dimension</th><th>Kova CAN</th><th>PEAK PCAN-Explorer &amp; PerfectXL</th></tr></thead>
+      <tbody><tr><td><strong>Deployment &amp; Privacy</strong></td><td>100% local / offline execution; zero file upload or account tracking</td><td>Cloud upload pipelines, online seat activation, or flexlm license servers</td></tr><tr><td><strong>Core Architecture</strong></td><td>Detects CAN DBC bitfield collisions, multiplexer overlaps, and signed-scaling bugs offline</td><td>Legacy workflows benchmarked against PEAK PCAN-Explorer &amp; PerfectXL</td></tr><tr><td><strong>Calibrated Pricing</strong></td><td>$0 Free Core · $199 / yr (Team/Upper: $399 / yr) — 0.41x (~59% lower TCO)</td><td>$480 / yr median (PEAK PCAN-Explorer / PerfectXL / Oak single-seat SMB median ($480/yr))</td></tr><tr><td><strong>Standards &amp; Verification</strong></td><td>CAN 2.0B / CAN-FD DBC · Vector BLF/ASC · OOXML Formula DAG</td><td>Proprietary project formats or cloud-locked verification portals</td></tr><tr><td><strong>Honest Capability Boundary</strong></td><td>Handles offline CAN log/DBC decoding, signal-collision checking, and spreadsheet DAG auditing; does not interface directly with live physical USB-CAN hardware adapters for real-time bus injection.</td><td>Choose PEAK PCAN-Explorer &amp; PerfectXL if your workflow explicitly depends on the excluded scope on the left</td></tr></tbody>
+    </table></div>
+  </section>
+  <section class="grid2" style="margin-top:24px" aria-label="Strengths and honest boundary">
+    <div class="card">
+      <h3>Core Technical Strengths</h3>
+      <ul class="clean"><li>Detects CAN DBC bitfield collisions, multiplexer overlaps, and signed-scaling bugs offline</li><li>Audits complex Excel workbooks for circular references and hidden formula drift locally</li><li>Cross-platform without Windows-only hardware-dongle lock-in</li></ul>
+      <div class="chips"><span class="chip mono">CAN 2.0B / CAN-FD DBC</span><span class="chip mono">Vector BLF/ASC</span><span class="chip mono">OOXML Formula DAG</span></div>
+    </div>
+    <div class="card warn">
+      <h3>Honest Capability Boundary (When Not to Choose Kova CAN)</h3>
+      <p class="muted" style="margin:8px 0 0">Handles offline CAN log/DBC decoding, signal-collision checking, and spreadsheet DAG auditing; does not interface directly with live physical USB-CAN hardware adapters for real-time bus injection.</p>
+      <p class="subtle" style="margin-top:12px">No fabricated third-party star ratings or synthetic reviews — verify directly with our $0 free core.</p>
+    </div>
+  </section>
+  <section class="card" style="margin-top:20px" aria-label="Common switcher queries">
+    <h3>Common Switcher &amp; Troubleshooting Queries</h3>
+    <div class="chips"><span class="chip mono">pcan explorer mac browser dbc parser alternative</span><span class="chip mono">can dbc signal overlap bitfield validator offline</span><span class="chip mono">excel circular reference formula dag auditor zero upload</span></div>
+  </section>
+  <section style="margin-top:28px" aria-label="Related comparisons">
+    <h2>Related KOVA Comparisons</h2>
+    <div class="grid3"><a class="card" href="/compare/kova-menu-alternative/"><strong>Kova Menu vs Take.app Business &amp; QR Menu SaaS</strong><div class="subtle" style="margin-top:6px">$89 / yr (0.39x)</div></a><a class="card" href="/compare/kova-risk-alternative/"><strong>Kova Risk vs TradeZella &amp; Edgewonk</strong><div class="subtle" style="margin-top:6px">$129 / yr (0.44x)</div></a><a class="card" href="/compare/kova-sub-alternative/"><strong>Kova Sub vs OOONA Tools &amp; Kapwing Pro</strong><div class="subtle" style="margin-top:6px">$99 / yr (0.38x)</div></a></div>
+  </section>
+  <footer class="foot">
+    <div><a href="/kova/">Kova Local-First Suite</a> · <a href="/compare/">All 46 Comparisons</a> · <a href="/kova/can/">Kova CAN</a></div>
+    <div>Machine Readable: <a href="/llms.txt" class="mono">/llms.txt</a> · <a href="/ai-catalog.json" class="mono">/ai-catalog.json</a> · <a href="/sitemap-compare.xml" class="mono">/sitemap-compare.xml</a></div>
+  </footer>
+</div>
+</body>
+</html>

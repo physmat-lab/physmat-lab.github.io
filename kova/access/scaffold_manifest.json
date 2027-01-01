@@ -3,18 +3,18 @@
   "product_slug": "kova_access",
   "product_name": "Kova Access",
   "category_id": "pdf_ua_ada_accessibility",
-  "archetype": "oxford_monograph",
-  "svg_primitives": 7,
+  "archetype": "civic_accessibility_auditor",
+  "svg_primitives": 28,
   "routes_count": 7,
   "tools_count": 4,
   "hashes": {
-    "styles_css": "40618977",
-    "runtime_core_js": "36b9e6d1",
-    "app_js": "113529a0",
-    "favicon_svg": "0e44dba8",
-    "assets/hero.jpg": "12c59d8d",
+    "styles_css": "b94f4ba6",
+    "runtime_core_js": "2c15b02a",
+    "app_js": "1f643e55",
+    "favicon_svg": "7403ab35",
+    "assets/hero.jpg": "91ce47f4",
     "engines": {
-      "kova_access_engine.js": "faaa96f5"
+      "kova_access_engine.js": "8594d8e0"
     }
   }
 }

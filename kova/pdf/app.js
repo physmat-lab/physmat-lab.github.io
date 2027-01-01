@@ -20,9 +20,9 @@ import {
   ocrAndSearchablePdf,
   burnRedactedPdf,
   runCompliancePreflight,
-} from "./pdf_engine.js";
+} from "./pdf_engine.js?v=94e0eed9";
 
-import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=9e9835b2";
+import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=4b8cf774";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";

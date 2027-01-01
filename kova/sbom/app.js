@@ -9,7 +9,7 @@ import {
   renderLicenseActivatorHtml,
   bindLicenseActivator,
   routeHref,
-} from "./runtime_core.js?v=36b9e6d1";
+} from "./runtime_core.js?v=c898982f";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -64,7 +64,7 @@ const PRICING_TIERS = [
     features_zh: [
       "无限次离网签发 CycloneDX 1.5、SPDX 2.3 与 OpenVEX 声明",
       "EU CRA 第 14 条 ENISA 24h / 72h 早期通报 JSON 与 Markdown 报告",
-      "发布版本间 SBOM 漂移对比与 CI/CD 策略门禁配置导出",
+      "发布版本间 SBOM 漂移对比与 CI/CD 策略规则配置导出",
       "离线密钥验证，无需注册任何云端账号",
     ],
   },
@@ -172,7 +172,7 @@ const DICT_ZH = {
   nav_matrix: "风险矩阵与拓扑",
   nav_licenses: "许可证与版本对比",
   nav_cra: "CRA 清单与 VEX",
-  nav_enisa: "ENISA 24h 与门禁",
+  nav_enisa: "ENISA 24h 与 CI",
   nav_pricing: "定价方案",
   nav_security: "零上传验真",
   nav_menu: "菜单",
@@ -221,7 +221,7 @@ const DICT_ZH = {
   dl_spdx: "下载 SPDX 2.3",
   dl_enisa_json: "下载 ENISA 24h + VEX",
   dl_enisa_md: "下载 CRA 审计报告",
-  dl_ci_policy: "下载 CI 策略门禁",
+  dl_ci_policy: "下载 CI 策略配置",
   hash_verify_lbl: "核验期望固件 SHA-256",
   hash_verify_ph: "粘贴期望的 64 位 SHA-256 哈希...",
   hash_match: "哈希一致 — 二进制实算摘要与期望值完全匹配。",
@@ -985,7 +985,7 @@ function renderEnisaAndCiView() {
     <section class="cra-panel cra-card-pad" id="ci-gate">
       <div class="cra-card-head">
         <div>
-          <h2>${escHtml(zh ? "CI/CD 供应链策略门禁与合规证明" : "CI/CD Supply Chain Policy Gate & Attestation")}</h2>
+          <h2>${escHtml(zh ? "CI/CD 供应链策略校核与合规证明" : "CI/CD Supply Chain Policy Check & Attestation")}</h2>
           <div class="cra-card-meta mono">Attestation SHA-256: ${escHtml(gate.attestation_sha256.slice(0, 20))}…</div>
         </div>
         <span class="cra-badge ${gate.verdict === "PASS" ? "pass" : "fail"} mono">GATE: ${escHtml(gate.verdict)}</span>
@@ -1007,11 +1007,11 @@ function renderEnisaAndCiView() {
 
       ${gate.violations.length
         ? `<div class="cra-check-list" style="margin-bottom:14px;">${gate.violations.map((v) => `<div class="cra-check-row"><span class="mono" style="color:var(--sev-crit);font-weight:700;">${escHtml(v.rule)}</span><span style="font-size:12.5px;color:var(--ink-secondary);">${escHtml(v.detail)}</span></div>`).join("")}</div>`
-        : `<div style="margin-bottom:14px;padding:10px 12px;border-radius:var(--r-md);background:var(--sev-clean-bg);border:1px solid var(--sev-clean-bd);">${escHtml(zh ? "当前构建满足所有已启用 CI/CD 合规门禁条件，可安全签发。" : "Current build clears all active CI/CD policy rules for release.")}</div>`}
+        : `<div style="margin-bottom:14px;padding:10px 12px;border-radius:var(--r-md);background:var(--sev-clean-bg);border:1px solid var(--sev-clean-bd);">${escHtml(zh ? "当前构建满足所有已启用 CI/CD 合规规则，可安全签发。" : "Current build clears all active CI/CD policy rules for release.")}</div>`}
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <button type="button" class="cra-btn-primary" id="btn-export-policy-json">${escHtml(zh ? "导出策略证明 JSON" : "Export Policy Attestation (.json)")}</button>
-        <button type="button" class="cra-btn-secondary" id="btn-export-policy-yaml">${escHtml(zh ? "导出 GitHub Actions 门禁 YAML" : "Export CI Gate Workflow (.yml)")}</button>
+        <button type="button" class="cra-btn-secondary" id="btn-export-policy-yaml">${escHtml(zh ? "导出 GitHub Actions 校核 YAML" : "Export CI Check Workflow (.yml)")}</button>
       </div>
     </section>`;
 }

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kova Astro vs PixInsight &amp; RC Astro — Objective Alternative Comparison</title>
+<meta name="description" content="Compare Kova Astro ($89 / yr, $0 free core) vs PixInsight &amp; RC Astro ($203 / yr median). Local-first privacy, verified standards, and honest capability boundaries.">
+<link rel="canonical" href="https://physmatlab.com/compare/kova-astro-alternative/">
+<meta property="og:title" content="Kova Astro vs PixInsight &amp; RC Astro — Objective Alternative Comparison">
+<meta property="og:description" content="Compare Kova Astro ($89 / yr, $0 free core) vs PixInsight &amp; RC Astro ($203 / yr median). Local-first privacy, verified standards, and honest capability boundaries.">
+<meta property="og:url" content="https://physmatlab.com/compare/kova-astro-alternative/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://physmatlab.com/kova/cut/assets/hero_laser_dark.jpg">
+<link rel="icon" type="image/svg+xml" href="/kova/favicon.svg">
+<link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png">
+<style>:root{--bg:#0b0d10;--surface:#11151b;--surface2:#161c24;--border:rgba(255,255,255,.09);--text:#f3f5f8;--muted:#a3aebe;--subtle:#7c889b;--accent:#38bdf8;--ok:#10b981;--warn:#f59e0b}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Hiragino Sans GB','Microsoft YaHei UI',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,monospace}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 22px;border-bottom:1px solid var(--border);margin-bottom:28px;font-size:14px}
+.nav-links{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.brand{font-weight:700;color:var(--text);letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:10px}
+h1{font-size:clamp(26px,3.6vw,40px);line-height:1.18;letter-spacing:-.02em;margin:0 0 12px}h2{font-size:20px;letter-spacing:-.01em;margin:32px 0 14px}h3{font-size:16px;margin:0 0 8px}
+.lead{color:var(--muted);font-size:16px;max-width:780px;margin:0 0 20px}
+.badges,.chips,.cta-row{display:flex;flex-wrap:wrap;gap:8px}.badges{margin:0 0 24px}.chips{margin-top:10px}.cta-row{gap:10px;margin-top:16px}
+.badge{font-size:12px;padding:5px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--text)}
+.badge.ok{border-color:rgba(16,185,129,.35);color:#6ee7b7}.badge.accent{border-color:rgba(56,189,248,.35);color:#7dd3fc}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card.warn{border-color:rgba(245,158,11,.35);background:linear-gradient(180deg,rgba(245,158,11,.06),var(--surface))}
+.price-big{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:4px 0}.muted{color:var(--muted);font-size:14px}.subtle{color:var(--subtle);font-size:12px}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:600px}th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+th{background:var(--surface2);color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}tr:last-child td{border-bottom:none}
+ul.clean{margin:10px 0 0;padding-left:18px;color:var(--muted)}ul.clean li{margin:6px 0}
+.chip{font-size:12px;padding:4px 10px;border-radius:6px;background:var(--surface2);border:1px solid var(--border);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid var(--border);color:var(--text);background:var(--surface2)}
+.btn.primary{background:#0ea5e9;border-color:#0ea5e9;color:#04121c}.btn:hover{text-decoration:none;opacity:.92}
+.foot{margin-top:44px;padding-top:20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--subtle)}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Kova Astro","alternateName":"Kova Astro — Alternative to PixInsight & RC Astro","url":"https://physmatlab.com/kova/astro/","applicationCategory":"ScientificApplication","operatingSystem":"Web Browser (Local WASM), Windows, macOS, Linux","softwareRequirements":"Modern browser with WebAssembly; zero FITS upload","isAccessibleForFree":true,"featureList":["Flux-conserving analytic Moffat/Gaussian PSF deconvolution — zero AI-hallucinated stars","Instant star FWHM, eccentricity, and tilt diagnostics locally in browser or CLI","No steep scripting curve or cloud GPU token fees","FITS 4.0","Moffat / Airy PSF Physics","32-bit Flux Conservation"],"publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com"},"offers":[{"@type":"Offer","name":"Free Core","price":"0","priceCurrency":"USD","description":"Local FITS/16-bit Moffat PSF star-profile analysis and deconvolution preview"},{"@type":"Offer","name":"Commercial License","price":"89","priceCurrency":"USD","description":"$89 / yr (0.438x vs $203 / yr incumbent median)"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PhysMat Lab","item":"https://physmatlab.com/"},{"@type":"ListItem","position":2,"name":"Comparisons","item":"https://physmatlab.com/compare/"},{"@type":"ListItem","position":3,"name":"Kova Astro vs PixInsight & RC Astro","item":"https://physmatlab.com/compare/kova-astro-alternative/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Kova Astro pricing compare to PixInsight & RC Astro?","acceptedAnswer":{"@type":"Answer","text":"Kova Astro offers a $0 free core (Local FITS/16-bit Moffat PSF star-profile analysis and deconvolution preview) and calibrated pricing at $89 / yr vs the $203 / yr incumbent median (0.44x, ~56% lower cost)."}},{"@type":"Question","name":"When should I NOT choose Kova Astro?","acceptedAnswer":{"@type":"Answer","text":"Specializes in deterministic PSF measurement, optical aberration diagnostics, and flux-conserving deconvolution; does not replace multi-night mosaic stacking or automated observatory mount control."}},{"@type":"Question","name":"Does Kova Astro support offline or agent automation workflows?","acceptedAnswer":{"@type":"Answer","text":"Offline capable: Yes. CLI entry: kova-cli astro. Standards: FITS 4.0, Moffat / Airy PSF Physics, 32-bit Flux Conservation."}}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/">PhysMat Lab</a>
+    <div class="nav-links"><a href="/kova/">Kova Local-First Suite</a><a href="/kova/astro/">Kova Astro</a><a href="/compare/">All 46 Comparisons</a><a href="/llms.txt" class="mono">llms.txt</a></div>
+  </nav>
+  <header>
+    <div class="eyebrow">KOVA · Objective Competitor Comparison</div>
+    <h1>Kova Astro vs PixInsight &amp; RC Astro</h1>
+    <p class="lead">Transparent technical and pricing comparison against PixInsight, RC Astro, Astro Pixel Processor, including our $0 local free core, verified standards, and explicit capability boundaries.</p>
+    <div class="badges">
+      <span class="badge ok">$0 Free Core</span>
+      <span class="badge accent">$89 / yr vs $203 / yr (0.44x)</span>
+      <span class="badge">Offline / Local-First</span>
+      <span class="badge mono">kova-cli astro</span>
+    </div>
+  </header>
+  <section class="grid2" aria-label="Pricing overview">
+    <div class="card">
+      <div class="subtle">OUR CALIBRATED PRICING</div>
+      <div class="price-big">$89 / yr</div>
+      <p class="muted"><strong>$0 Free Core:</strong> Local FITS/16-bit Moffat PSF star-profile analysis and deconvolution preview</p>
+      <p class="subtle">Team / Studio / Upper tier: $179 / yr · Est. 56% lower than incumbent median.</p>
+      <div class="cta-row"><a class="btn primary" href="/kova/astro/">Open Kova Astro</a><a class="btn" href="/kova/">Back to Kova Local-First Suite</a></div>
+    </div>
+    <div class="card">
+      <div class="subtle">INCUMBENT MARKET BENCHMARK</div>
+      <div class="price-big">$203 / yr</div>
+      <p class="muted">PixInsight / RC Astro / Astro Pixel Processor single-seat median ($203)</p>
+      <p class="subtle">Benchmark source: <span class="mono">live_https_probe+verified_public_benchmark</span> · Track: <span class="mono">PRO_WORKBENCH</span></p>
+      <div class="chips"><span class="chip">PixInsight</span><span class="chip">RC Astro</span><span class="chip">Astro Pixel Processor</span></div>
+    </div>
+  </section>
+  <section aria-label="Side-by-side comparison">
+    <h2>5-Dimension Objective Comparison</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Dimension</th><th>Kova Astro</th><th>PixInsight &amp; RC Astro</th></tr></thead>
+      <tbody><tr><td><strong>Deployment &amp; Privacy</strong></td><td>100% local / offline execution; zero file upload or account tracking</td><td>Cloud upload pipelines, online seat activation, or flexlm license servers</td></tr><tr><td><strong>Core Architecture</strong></td><td>Flux-conserving analytic Moffat/Gaussian PSF deconvolution — zero AI-hallucinated stars</td><td>Legacy workflows benchmarked against PixInsight &amp; RC Astro</td></tr><tr><td><strong>Calibrated Pricing</strong></td><td>$0 Free Core · $89 / yr (Team/Upper: $179 / yr) — 0.44x (~56% lower TCO)</td><td>$203 / yr median (PixInsight / RC Astro / Astro Pixel Processor single-seat median ($203))</td></tr><tr><td><strong>Standards &amp; Verification</strong></td><td>FITS 4.0 · Moffat / Airy PSF Physics · 32-bit Flux Conservation</td><td>Proprietary project formats or cloud-locked verification portals</td></tr><tr><td><strong>Honest Capability Boundary</strong></td><td>Specializes in deterministic PSF measurement, optical aberration diagnostics, and flux-conserving deconvolution; does not replace multi-night mosaic stacking or automated observatory mount control.</td><td>Choose PixInsight &amp; RC Astro if your workflow explicitly depends on the excluded scope on the left</td></tr></tbody>
+    </table></div>
+  </section>
+  <section class="grid2" style="margin-top:24px" aria-label="Strengths and honest boundary">
+    <div class="card">
+      <h3>Core Technical Strengths</h3>
+      <ul class="clean"><li>Flux-conserving analytic Moffat/Gaussian PSF deconvolution — zero AI-hallucinated stars</li><li>Instant star FWHM, eccentricity, and tilt diagnostics locally in browser or CLI</li><li>No steep scripting curve or cloud GPU token fees</li></ul>
+      <div class="chips"><span class="chip mono">FITS 4.0</span><span class="chip mono">Moffat / Airy PSF Physics</span><span class="chip mono">32-bit Flux Conservation</span></div>
+    </div>
+    <div class="card warn">
+      <h3>Honest Capability Boundary (When Not to Choose Kova Astro)</h3>
+      <p class="muted" style="margin:8px 0 0">Specializes in deterministic PSF measurement, optical aberration diagnostics, and flux-conserving deconvolution; does not replace multi-night mosaic stacking or automated observatory mount control.</p>
+      <p class="subtle" style="margin-top:12px">No fabricated third-party star ratings or synthetic reviews — verify directly with our $0 free core.</p>
+    </div>
+  </section>
+  <section class="card" style="margin-top:20px" aria-label="Common switcher queries">
+    <h3>Common Switcher &amp; Troubleshooting Queries</h3>
+    <div class="chips"><span class="chip mono">pixinsight blurxterminator deterministic non-ai alternative</span><span class="chip mono">fits star psf fwhm eccentricity analyzer browser</span><span class="chip mono">flux conserving astro deconvolution without hallucinated stars</span></div>
+  </section>
+  <section style="margin-top:28px" aria-label="Related comparisons">
+    <h2>Related KOVA Comparisons</h2>
+    <div class="grid3"><a class="card" href="/compare/kova-optics-alternative/"><strong>Kova Optics vs Marmoset Toolbag &amp; Substance 3D</strong><div class="subtle" style="margin-top:6px">$169 / yr (0.43x)</div></a><a class="card" href="/compare/kova-silicon-alternative/"><strong>Kova Silicon vs Open-PDK / Commercial VLSI EDA Seat</strong><div class="subtle" style="margin-top:6px">$299 / yr (0.41x)</div></a><a class="card" href="/compare/kova-can-alternative/"><strong>Kova CAN vs PEAK PCAN-Explorer &amp; PerfectXL</strong><div class="subtle" style="margin-top:6px">$199 / yr (0.41x)</div></a></div>
+  </section>
+  <footer class="foot">
+    <div><a href="/kova/">Kova Local-First Suite</a> · <a href="/compare/">All 46 Comparisons</a> · <a href="/kova/astro/">Kova Astro</a></div>
+    <div>Machine Readable: <a href="/llms.txt" class="mono">/llms.txt</a> · <a href="/ai-catalog.json" class="mono">/ai-catalog.json</a> · <a href="/sitemap-compare.xml" class="mono">/sitemap-compare.xml</a></div>
+  </footer>
+</div>
+</body>
+</html>

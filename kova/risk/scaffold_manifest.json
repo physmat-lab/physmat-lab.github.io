@@ -3,18 +3,18 @@
   "product_slug": "kova_risk",
   "product_name": "Kova Risk",
   "category_id": "prop_firm_risk_guard",
-  "archetype": "industrial_darkroom",
+  "archetype": "quant_risk_terminal",
   "svg_primitives": 6,
   "routes_count": 7,
   "tools_count": 4,
   "hashes": {
-    "styles_css": "27b4100d",
-    "runtime_core_js": "36b9e6d1",
-    "app_js": "678d0788",
-    "favicon_svg": "a9bf48a2",
-    "assets/hero.jpg": "0951a664",
+    "styles_css": "e24e3a90",
+    "runtime_core_js": "77ace355",
+    "app_js": "bdade689",
+    "favicon_svg": "330769c3",
+    "assets/hero.jpg": "b4099bc4",
     "engines": {
-      "kova_risk_engine.js": "f849a1b5"
+      "kova_risk_engine.js": "4234aeec"
     }
   }
 }

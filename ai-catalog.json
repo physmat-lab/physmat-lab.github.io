@@ -1,0 +1,2797 @@
+{
+  "schema": "PHYSMAT_AI_CATALOG_V1",
+  "version": "1.0.0",
+  "generated_at_utc": "2027-01-01T14:35:00Z",
+  "publisher": {
+    "name": "PhysMat Lab",
+    "url": "https://physmatlab.com",
+    "api_base_url": "https://api.physmatlab.com",
+    "contact_email": "hello@physmatlab.com",
+    "licensing_email": "licensing@physmatlab.com"
+  },
+  "machine_discovery": {
+    "llms_txt": "https://physmatlab.com/llms.txt",
+    "ai_catalog_json": "https://physmatlab.com/ai-catalog.json",
+    "compare_index": "https://physmatlab.com/compare/",
+    "compare_sitemap_xml": "https://physmatlab.com/sitemap-compare.xml",
+    "mcp_well_known": "https://physmatlab.com/.well-known/mcp.json",
+    "x402_well_known": "https://physmatlab.com/.well-known/x402.json",
+    "agent_card_well_known": "https://physmatlab.com/.well-known/agent-card.json",
+    "glama_well_known": "https://physmatlab.com/.well-known/glama.json",
+    "mcp_docs": "https://physmatlab.com/mcp.html",
+    "x402_docs": "https://physmatlab.com/agent.html",
+    "cli_quickstart": "https://physmatlab.com/quickstart.html",
+    "cli_binary": "kova-cli"
+  },
+  "families": [
+    {
+      "id": "kova",
+      "brand_name": "Kova",
+      "role": "Local-First Industrial Web Tool Suites",
+      "home_url": "https://physmatlab.com/kova/",
+      "section_url": "https://physmatlab.com/kova/",
+      "product_count": 20
+    },
+    {
+      "id": "faro",
+      "brand_name": "Faro",
+      "role": "0 KB Analytic Real-Time Shaders for UE5, Unity, Blender, Vulkan, WebGL2 & DaVinci DCTL",
+      "home_url": "https://physmatlab.com/stations/",
+      "section_url": "https://physmatlab.com/stations/shaders/",
+      "product_count": 7
+    },
+    {
+      "id": "vero",
+      "brand_name": "Vero",
+      "role": "Physics-Conserving Multi-Modal Synthetic Data & Machine-Verified RLVR Corpora",
+      "home_url": "https://physmatlab.com/stations/",
+      "section_url": "https://physmatlab.com/stations/synthdata/",
+      "product_count": 6
+    },
+    {
+      "id": "takt",
+      "brand_name": "Takt",
+      "role": "Deterministic Air-Gapped Industrial Solvers for EDA, PCB SI, DFM, Thermal, Optics, OR & BMS",
+      "home_url": "https://physmatlab.com/stations/",
+      "section_url": "https://physmatlab.com/stations/solvers/",
+      "product_count": 7
+    },
+    {
+      "id": "pact",
+      "brand_name": "Pact",
+      "role": "Deterministic AI Agent Verifiers across MCP, x402 Base USDC, CI, IDE, Flow & Offline CLI",
+      "home_url": "https://physmatlab.com/stations/",
+      "section_url": "https://physmatlab.com/stations/agent-economy/",
+      "product_count": 6
+    }
+  ],
+  "total_products": 46,
+  "products": [
+    {
+      "id": "kova_pdf",
+      "slug": "kova-pdf",
+      "brand_name": "Kova PDF",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/pdf/",
+      "compare_url": "https://physmatlab.com/compare/kova-pdf-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "Smallpdf & iLovePDF",
+      "incumbent_names": [
+        "Smallpdf",
+        "iLovePDF",
+        "Sejda",
+        "Adobe Acrobat Online"
+      ],
+      "incumbent_price_source": "live_https_probe+verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Up to 5 local PDF tasks/day (<=50 MB per file) in browser RAM with full accuracy",
+        "incumbent_median_usd": 120,
+        "our_anchor_usd": 49,
+        "our_upper_usd": 99,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.408,
+        "estimated_savings_pct": 59,
+        "checkout_url": "https://www.creem.io/product/prod_6i7oLA66jeyrBILpkCfT7b"
+      },
+      "external_standards": [
+        "ISO 32000-2 (PDF 2.0)",
+        "PDF/A-2b",
+        "PDF/UA-1"
+      ],
+      "core_advantages": [
+        "100% browser RAM & WebAssembly execution with zero cloud upload or queue wait",
+        "Deterministic pixel-level redaction, merge, split, compress, and PDF/A conversion",
+        "Offline Ed25519 signed Pro CLI batch license with zero telemetry"
+      ],
+      "honest_limitation": "Bounded by local device browser memory (recommended <=500 MB per file) and does not provide cloud multi-user real-time commenting or hosted legal e-signature audit trails.",
+      "pain_error_queries": [
+        "smallpdf daily limit exceeded offline alternative",
+        "ilovepdf zero upload redact pdf locally",
+        "air-gapped pdf merge compress without cloud account"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "pdf_redact_verify",
+          "pdf_structure_audit"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli pdf",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser with WebAssembly; runs offline with zero file upload"
+      }
+    },
+    {
+      "id": "kova_cut",
+      "slug": "kova-cut",
+      "brand_name": "Kova Cut",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/cut/",
+      "compare_url": "https://physmatlab.com/compare/kova-cut-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "CutList Plus & AlmaCAM Nest&Cut",
+      "incumbent_names": [
+        "CutList Plus fx",
+        "AlmaCAM Nest&Cut",
+        "SendCutSend Quote Flows"
+      ],
+      "incumbent_price_source": "live_https_probe+verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Up to 5 local sheet-nesting runs/day for single-job DXF and cutlist verification",
+        "incumbent_median_usd": 245,
+        "our_anchor_usd": 99,
+        "our_upper_usd": 199,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.404,
+        "estimated_savings_pct": 60,
+        "checkout_url": "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ"
+      },
+      "external_standards": [
+        "AutoCAD DXF R12/R2000",
+        "ISO 2768-mK",
+        "SVG/CSV Cutlist"
+      ],
+      "core_advantages": [
+        "Zero-upload 2D guillotine & polygon sheet nesting directly in local browser",
+        "Exact kerf compensation, grain-direction locking, and integer-cent BOM quote sheets",
+        "Cross-platform web & offline CLI without Windows-only dongles"
+      ],
+      "honest_limitation": "Focused on 2D sheet/panel nesting and linear stock optimization; does not generate 5-axis CNC milling toolpaths, turret punch G-code post-processors, or ERP inventory sync.",
+      "pain_error_queries": [
+        "cutlist plus mac browser offline alternative",
+        "dxf 2d sheet nesting free local kerf calculator",
+        "reduce plywood sheet metal waste offline nesting"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "dxf_nesting_yield",
+          "cutlist_kerf_verify"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli cut",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser with WebAssembly; zero CAD file upload"
+      }
+    },
+    {
+      "id": "kova_paper",
+      "slug": "kova-paper",
+      "brand_name": "Kova Paper",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/paper/",
+      "compare_url": "https://physmatlab.com/compare/kova-paper-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "Overleaf & Typst Pro",
+      "incumbent_names": [
+        "Overleaf",
+        "Typst Pro",
+        "Paperpal"
+      ],
+      "incumbent_price_source": "live_https_probe+verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Up to 5 local manuscript & PDF preflight audits/day across IEEE, ACM, and arXiv rules",
+        "incumbent_median_usd": 130,
+        "our_anchor_usd": 49,
+        "our_upper_usd": 119,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.377,
+        "estimated_savings_pct": 62,
+        "checkout_url": "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v"
+      },
+      "external_standards": [
+        "arXiv Submission Spec",
+        "IEEE PDF eXpress",
+        "ACM TAPS",
+        "BibTeX"
+      ],
+      "core_advantages": [
+        "Instant local detection of Type 3 font traps, margin violations, and broken BibTeX links",
+        "Zero unpublished manuscript upload — protects double-blind peer-review confidentiality",
+        "Deterministic IEEE PDF eXpress, ACM TAPS, and arXiv packaging checks"
+      ],
+      "honest_limitation": "Built for deterministic submission preflight and manuscript auditing rather than cloud real-time collaborative LaTeX editing or hosted full TeX Live cloud compilation.",
+      "pain_error_queries": [
+        "ieee pdf express type 3 font error fix offline",
+        "overleaf compile timeout local arxiv preflight",
+        "check manuscript margins and embedded fonts locally"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "paper_preflight_audit",
+          "bibtex_integrity_check"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli paper",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser with WebAssembly; zero manuscript upload"
+      }
+    },
+    {
+      "id": "kova_color",
+      "slug": "kova-color",
+      "brand_name": "Kova Color",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/color/",
+      "compare_url": "https://physmatlab.com/compare/kova-color-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "Dehancer & FilmConvert",
+      "incumbent_names": [
+        "Dehancer",
+        "FilmConvert",
+        "Video Village Lattice"
+      ],
+      "incumbent_price_source": "live_https_probe+verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Interactive local WebGL2 halation, film-response, and 3D LUT inspector",
+        "incumbent_median_usd": 269,
+        "our_anchor_usd": 119,
+        "our_upper_usd": 249,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.442,
+        "estimated_savings_pct": 56,
+        "checkout_url": "https://www.creem.io/product/prod_2ourTBib1yTLyWAcxkjodD"
+      },
+      "external_standards": [
+        "ACES 2.0",
+        "Rec.709 / Rec.2020",
+        "DaVinci DCTL",
+        ".cube 3D LUT"
+      ],
+      "core_advantages": [
+        "0 KB analytic optical halation and ACES 2.0 tone-mapping math with zero LUT bloat",
+        "Deterministic DaVinci DCTL and .cube 3D LUT export with zero cloud license checks",
+        "Runs locally at interactive frame rates with transparent optical equations"
+      ],
+      "honest_limitation": "Targets deterministic optical transforms, ACES pipelines, and DaVinci DCTL workflows; does not provide full NLE timeline editing, AI rotoscoping, or proprietary camera RAW debayer SDKs.",
+      "pain_error_queries": [
+        "dehancer subscription alternative davinci dctl halation",
+        "aces 2.0 film print emulation zero bloat dctl",
+        "offline 3d lut inspector and halation generator"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "lut_aces_verify",
+          "dctl_optics_emit"
+        ],
+        "x402_enabled": false,
+        "cli_entry": "kova-cli color",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web Browser (WebGL2), DaVinci Resolve (DCTL), Windows, macOS, Linux",
+        "softwareRequirements": "WebGL2-capable browser or DaVinci Resolve Studio for DCTL"
+      }
+    },
+    {
+      "id": "kova_press",
+      "slug": "kova-press",
+      "brand_name": "Kova Press",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/press/",
+      "compare_url": "https://physmatlab.com/compare/kova-press-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "Enfocus PitStop Pro & callas pdfToolbox",
+      "incumbent_names": [
+        "Enfocus PitStop Pro",
+        "Markzware FlightCheck",
+        "callas pdfToolbox"
+      ],
+      "incumbent_price_source": "live_https_probe+verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Single-file local PDF/X preflight report covering TAC ink limit, bleed, spot colors, and DPI",
+        "incumbent_median_usd": 420,
+        "our_anchor_usd": 179,
+        "our_upper_usd": 349,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.426,
+        "estimated_savings_pct": 57,
+        "checkout_url": "https://www.creem.io/product/prod_xQDkRxx9C1zE9faOlcrSq"
+      },
+      "external_standards": [
+        "PDF/X-1a",
+        "PDF/X-4",
+        "GWG 2022",
+        "ISO 15930"
+      ],
+      "core_advantages": [
+        "Browser-local GWG 2022 and PDF/X-4 preflight without Adobe Acrobat plugin lock-in",
+        "Checks Total Area Coverage (TAC), CMYK/spot plates, trim/bleed boxes, and overprint traps in seconds",
+        "Offline Ed25519 seat license suited for air-gapped print shops"
+      ],
+      "honest_limitation": "Focuses on deterministic prepress verification and PDF/X diagnostics; does not replace interactive page-object vector editing or automated print-server RIP hotfolder orchestration.",
+      "pain_error_queries": [
+        "enfocus pitstop pro alternative without acrobat",
+        "check pdf cmyk total area coverage tac limit locally",
+        "gwg 2022 pdf x4 preflight validator offline"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "pdfx_preflight_audit",
+          "cmyk_tac_check"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli press",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser with WebAssembly; zero print-file upload"
+      }
+    },
+    {
+      "id": "kova_invoice",
+      "slug": "kova-invoice",
+      "brand_name": "Kova Invoice",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/invoice/",
+      "compare_url": "https://physmatlab.com/compare/kova-invoice-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "Qvalia & Storecove",
+      "incumbent_names": [
+        "Qvalia",
+        "Storecove",
+        "Mustangproject Commercial Support"
+      ],
+      "incumbent_price_source": "live_https_probe+verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local browser CEN EN 16931, Factur-X / ZUGFeRD, and XRechnung XML validation",
+        "incumbent_median_usd": 325,
+        "our_anchor_usd": 149,
+        "our_upper_usd": 299,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.459,
+        "estimated_savings_pct": 54,
+        "checkout_url": "https://www.creem.io/product/prod_3z3DhX7VXvpoeSSuJ87bBk"
+      },
+      "external_standards": [
+        "CEN EN 16931",
+        "Factur-X / ZUGFeRD 2.3",
+        "XRechnung 3.0",
+        "UBL 2.1 / CII"
+      ],
+      "core_advantages": [
+        "Air-gapped EU e-invoice schema, Schematron, and integer-cent VAT arithmetic verification",
+        "Zero financial invoice upload — aligns with strict GDPR and corporate tax confidentiality",
+        "Generates reproducible compliance receipts for Factur-X / ZUGFeRD 2.3 and XRechnung 3.0"
+      ],
+      "honest_limitation": "Validates and generates compliant EN 16931 / Factur-X / XRechnung payloads offline, but does not operate as a registered Peppol Access Point (AP) relay or live government clearance gateway.",
+      "pain_error_queries": [
+        "zugferd factur-x schematron error validator offline",
+        "en 16931 xrechnung local check without uploading invoices",
+        "german e-rechnung compliance validator air-gapped"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "en16931_validate",
+          "zugferd_arithmetic_check"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli invoice",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser or offline CLI; zero invoice telemetry"
+      }
+    },
+    {
+      "id": "kova_sbom",
+      "slug": "kova-sbom",
+      "brand_name": "Kova SBOM",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/sbom/",
+      "compare_url": "https://physmatlab.com/compare/kova-sbom-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "FOSSA & Anchore",
+      "incumbent_names": [
+        "FOSSA",
+        "Anchore",
+        "Commercial EU CRA Compliance Seats"
+      ],
+      "incumbent_price_source": "live_https_probe+verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local CycloneDX 1.6 / SPDX 2.3 SBOM schema and EU CRA mandatory field audit",
+        "incumbent_median_usd": 490,
+        "our_anchor_usd": 199,
+        "our_upper_usd": 499,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.406,
+        "estimated_savings_pct": 59,
+        "checkout_url": "https://www.creem.io/product/prod_4zyjNT2o9I29IT7ybe6RhD"
+      },
+      "external_standards": [
+        "EU CRA (2024/2847)",
+        "CycloneDX 1.6",
+        "SPDX 2.3",
+        "NTIA Minimum Elements"
+      ],
+      "core_advantages": [
+        "Zero-upload deterministic audit of CycloneDX/SPDX dependency graphs and license conflicts",
+        "Verifies NTIA minimum elements and EU Cyber Resilience Act (CRA) readiness locally or in CI",
+        "Air-gapped Ed25519 offline licensing without per-developer SaaS surveillance"
+      ],
+      "honest_limitation": "Performs deterministic manifest, dependency-graph, and compliance-field auditing; does not perform deep proprietary binary firmware reverse-engineering or managed SaaS CVE ticketing.",
+      "pain_error_queries": [
+        "eu cra 2027 sbom compliance validator offline",
+        "cyclonedx spdx missing mandatory fields error",
+        "fossa anchore air-gapped sbom audit alternative"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "sbom_cra_audit",
+          "cyclonedx_spdx_verify"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli sbom",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser or offline CLI; zero source upload"
+      }
+    },
+    {
+      "id": "kova_bill",
+      "slug": "kova-bill",
+      "brand_name": "Kova Bill",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/bill/",
+      "compare_url": "https://physmatlab.com/compare/kova-bill-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "Invoice Simple & Wave Pro",
+      "incumbent_names": [
+        "Invoice Simple",
+        "Wave Pro",
+        "Zoho Invoice"
+      ],
+      "incumbent_price_source": "live_https_probe+verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local contractor quote & invoice builder with integer-cent math and instant PDF export",
+        "incumbent_median_usd": 186,
+        "our_anchor_usd": 79,
+        "our_upper_usd": 159,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.425,
+        "estimated_savings_pct": 57,
+        "checkout_url": ""
+      },
+      "external_standards": [
+        "Integer-Cent Arithmetic",
+        "PDF/A Export",
+        "ISO 4217 Currency Codes"
+      ],
+      "core_advantages": [
+        "Exact integer-cent arithmetic prevents tax and discount floating-point rounding drift",
+        "Zero account signup, zero cloud storage of client lists, works offline on job sites",
+        "Transparent annual Pro option at 0.43x typical contractor invoicing subscriptions"
+      ],
+      "honest_limitation": "Designed for fast deterministic invoicing and job estimates; does not include automated bank-feed reconciliation, double-entry payroll tax filing, or merchant credit-card acquiring.",
+      "pain_error_queries": [
+        "invoice simple subscription alternative offline pdf",
+        "free local contractor quote builder no account",
+        "wave pro alternative without bank connection"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "invoice_cent_verify"
+        ],
+        "x402_enabled": false,
+        "cli_entry": "kova-cli bill",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser; works offline after first load"
+      }
+    },
+    {
+      "id": "kova_access",
+      "slug": "kova-access",
+      "brand_name": "Kova Access",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/access/",
+      "compare_url": "https://physmatlab.com/compare/kova-access-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "axesPDF & CommonLook",
+      "incumbent_names": [
+        "axesPDF",
+        "CommonLook",
+        "Equidox",
+        "Adobe Acrobat PDF/UA"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local browser PDF/UA-1, WCAG 2.1 AA, and ADA Title II structure-tree diagnostics",
+        "incumbent_median_usd": 450,
+        "our_anchor_usd": 199,
+        "our_upper_usd": 399,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.442,
+        "estimated_savings_pct": 56,
+        "checkout_url": "https://www.creem.io/product/prod_5X3cIhYgdpsLjj0JaTP8mH"
+      },
+      "external_standards": [
+        "ISO 14289-1 (PDF/UA-1)",
+        "WCAG 2.1 AA",
+        "ADA Title II",
+        "Matterhorn Protocol"
+      ],
+      "core_advantages": [
+        "Deterministic offline PDF structure-tree, reading-order, table-header, and contrast checks",
+        "Aligned with ADA Title II 2026/2027 public-sector deadlines with zero document upload",
+        "Cross-platform web & CLI without Windows-only Acrobat plugin dependencies"
+      ],
+      "honest_limitation": "Automates deterministic tag inspection, structural diagnostics, and remediable pattern checks; complex scanned legacy PDFs with hand-drawn diagrams still require manual alt-text authoring and OCR review.",
+      "pain_error_queries": [
+        "ada title ii 2026 2027 pdf accessibility checker offline",
+        "axespdf commonlook affordable alternative",
+        "verapdf pdf ua structure tree failure fix"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "pdf_ua_audit",
+          "wcag_contrast_verify"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli access",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser or offline CLI; zero document upload"
+      }
+    },
+    {
+      "id": "kova_astro",
+      "slug": "kova-astro",
+      "brand_name": "Kova Astro",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/astro/",
+      "compare_url": "https://physmatlab.com/compare/kova-astro-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "PixInsight & RC Astro",
+      "incumbent_names": [
+        "PixInsight",
+        "RC Astro",
+        "Astro Pixel Processor"
+      ],
+      "incumbent_price_source": "live_https_probe+verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local FITS/16-bit Moffat PSF star-profile analysis and deconvolution preview",
+        "incumbent_median_usd": 203,
+        "our_anchor_usd": 89,
+        "our_upper_usd": 179,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.438,
+        "estimated_savings_pct": 56,
+        "checkout_url": "https://www.creem.io/product/prod_6103Xf6W5yMd2Gr6ngKhcR"
+      },
+      "external_standards": [
+        "FITS 4.0",
+        "Moffat / Airy PSF Physics",
+        "32-bit Flux Conservation"
+      ],
+      "core_advantages": [
+        "Flux-conserving analytic Moffat/Gaussian PSF deconvolution — zero AI-hallucinated stars",
+        "Instant star FWHM, eccentricity, and tilt diagnostics locally in browser or CLI",
+        "No steep scripting curve or cloud GPU token fees"
+      ],
+      "honest_limitation": "Specializes in deterministic PSF measurement, optical aberration diagnostics, and flux-conserving deconvolution; does not replace multi-night mosaic stacking or automated observatory mount control.",
+      "pain_error_queries": [
+        "pixinsight blurxterminator deterministic non-ai alternative",
+        "fits star psf fwhm eccentricity analyzer browser",
+        "flux conserving astro deconvolution without hallucinated stars"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "astro_psf_measure"
+        ],
+        "x402_enabled": false,
+        "cli_entry": "kova-cli astro",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "ScientificApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser with WebAssembly; zero FITS upload"
+      }
+    },
+    {
+      "id": "kova_optics",
+      "slug": "kova-optics",
+      "brand_name": "Kova Optics",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/optics/",
+      "compare_url": "https://physmatlab.com/compare/kova-optics-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "Marmoset Toolbag & Substance 3D",
+      "incumbent_names": [
+        "Marmoset Toolbag",
+        "Adobe Substance 3D",
+        "V-Ray Solo"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Interactive WebGL2 PBR energy-conservation and subsurface material calibrator",
+        "incumbent_median_usd": 392,
+        "our_anchor_usd": 169,
+        "our_upper_usd": 349,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.431,
+        "estimated_savings_pct": 57,
+        "checkout_url": "https://www.creem.io/product/prod_7REUUuuS6v62wMS8RfAtJr"
+      },
+      "external_standards": [
+        "GGX Microfacet PBR",
+        "Fresnel Conservation",
+        "PBRT-v4 Alignment"
+      ],
+      "core_advantages": [
+        "Verifies albedo energy conservation, Fresnel curves, and GGX roughness live in WebGL2",
+        "Instant zero-install optical calibration aligned to PBRT-v4 reference math",
+        "Exports clean shader parameters without multi-gigabyte DCC suite installs"
+      ],
+      "honest_limitation": "Built for physically based material calibration, shader inspection, and reflectance verification; does not perform 3D mesh sculpting, UV unwrapping, or multi-UDIM texture baking.",
+      "pain_error_queries": [
+        "marmoset toolbag web alternative pbr material checker",
+        "verify pbr albedo energy conservation browser tool",
+        "substance 3d shader calibrator offline lightweight"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "pbr_energy_conservation_check"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli optics",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web Browser (WebGL2), Windows, macOS, Linux",
+        "softwareRequirements": "WebGL2-capable browser; zero asset upload"
+      }
+    },
+    {
+      "id": "kova_silicon",
+      "slug": "kova-silicon",
+      "brand_name": "Kova Silicon",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/silicon/",
+      "compare_url": "https://physmatlab.com/compare/kova-silicon-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "Open-PDK / Commercial VLSI EDA Seat",
+      "incumbent_names": [
+        "Commercial VLSI EDA Timing Seats",
+        "Legacy Liberty STA Suites"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local ASAP7 / open-PDK static timing and multi-Vt leakage-slack workbench",
+        "incumbent_median_usd": 720,
+        "our_anchor_usd": 299,
+        "our_upper_usd": 699,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.415,
+        "estimated_savings_pct": 59,
+        "checkout_url": "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v"
+      },
+      "external_standards": [
+        "Liberty (.lib)",
+        "Open-PDK / ASAP7",
+        "Static Timing Analysis"
+      ],
+      "core_advantages": [
+        "Sub-second deterministic gate sizing, multi-Vt swap, and timing-slack sensitivity analysis",
+        "Runs completely offline in browser or CLI with zero license-server downtime",
+        "Transparent open-PDK / ASAP7 benchmarks without NDA-gated cloud portals"
+      ],
+      "honest_limitation": "Designed for fast open-PDK/ASAP7 pre-signoff exploration and early architectural sizing; does not replace foundry-certified golden sign-off STA/LVS/DRC tools required for commercial tape-out.",
+      "pain_error_queries": [
+        "asap7 multi vt leakage optimization offline tool",
+        "open pdk liberty timing slack analyzer browser",
+        "eda license server timeout local timing workbench"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "asap7_timing_eco_eval"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli silicon",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser or offline CLI; zero netlist upload"
+      }
+    },
+    {
+      "id": "kova_can",
+      "slug": "kova-can",
+      "brand_name": "Kova CAN",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/can/",
+      "compare_url": "https://physmatlab.com/compare/kova-can-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "PEAK PCAN-Explorer & PerfectXL",
+      "incumbent_names": [
+        "PEAK PCAN-Explorer",
+        "PerfectXL",
+        "Oak Spreadsheet Audit"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local CAN DBC/BLF/ASC parser and Excel formula DAG dependency auditor",
+        "incumbent_median_usd": 480,
+        "our_anchor_usd": 199,
+        "our_upper_usd": 399,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.415,
+        "estimated_savings_pct": 59,
+        "checkout_url": "https://www.creem.io/product/prod_7EUlII0YyM7AHLyKW7LcnP"
+      },
+      "external_standards": [
+        "CAN 2.0B / CAN-FD DBC",
+        "Vector BLF/ASC",
+        "OOXML Formula DAG"
+      ],
+      "core_advantages": [
+        "Detects CAN DBC bitfield collisions, multiplexer overlaps, and signed-scaling bugs offline",
+        "Audits complex Excel workbooks for circular references and hidden formula drift locally",
+        "Cross-platform without Windows-only hardware-dongle lock-in"
+      ],
+      "honest_limitation": "Handles offline CAN log/DBC decoding, signal-collision checking, and spreadsheet DAG auditing; does not interface directly with live physical USB-CAN hardware adapters for real-time bus injection.",
+      "pain_error_queries": [
+        "pcan explorer mac browser dbc parser alternative",
+        "can dbc signal overlap bitfield validator offline",
+        "excel circular reference formula dag auditor zero upload"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "can_dbc_validate",
+          "excel_dag_audit"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli can",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser or offline CLI; zero telemetry upload"
+      }
+    },
+    {
+      "id": "kova_menu",
+      "slug": "kova-menu",
+      "brand_name": "Kova Menu",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/menu/",
+      "compare_url": "https://physmatlab.com/compare/kova-menu-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "Take.app Business & QR Menu SaaS",
+      "incumbent_names": [
+        "Take.app Business",
+        "Commission-Based QR Menu Platforms"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local static HTML/PDF QR menu builder with allergen tags and multi-language export",
+        "incumbent_median_usd": 228,
+        "our_anchor_usd": 89,
+        "our_upper_usd": 179,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.39,
+        "estimated_savings_pct": 61,
+        "checkout_url": ""
+      },
+      "external_standards": [
+        "ISO/IEC 18004 QR Code",
+        "EU 1169/2011 Allergens",
+        "Static HTML5 / PDF"
+      ],
+      "core_advantages": [
+        "Generates self-contained print & mobile QR menus with zero per-order commission",
+        "Built-in EU 1169/2011 allergen markers and crisp vector QR codes with zero ad overlays",
+        "100% static export — you own your menu files offline forever"
+      ],
+      "honest_limitation": "Generates static digital/print menus and QR assets; does not process live kitchen POS printing, table-side credit card checkout, or real-time delivery driver dispatch.",
+      "pain_error_queries": [
+        "take app monthly fee alternative static qr menu",
+        "restaurant qr menu generator zero commission pdf",
+        "allergen compliant multi language menu builder offline"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "menu_allergen_validate"
+        ],
+        "x402_enabled": false,
+        "cli_entry": "kova-cli menu",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser; zero account required"
+      }
+    },
+    {
+      "id": "kova_risk",
+      "slug": "kova-risk",
+      "brand_name": "Kova Risk",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/risk/",
+      "compare_url": "https://physmatlab.com/compare/kova-risk-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "TradeZella & Edgewonk",
+      "incumbent_names": [
+        "TradeZella",
+        "Edgewonk",
+        "TradesViz Pro"
+      ],
+      "incumbent_price_source": "live_https_probe+verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local trade-log import with deterministic prop-firm drawdown and risk-of-ruin audit",
+        "incumbent_median_usd": 294,
+        "our_anchor_usd": 129,
+        "our_upper_usd": 299,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.439,
+        "estimated_savings_pct": 56,
+        "checkout_url": "https://www.creem.io/product/prod_4sXowDNBIISKokSsai1hZ8"
+      },
+      "external_standards": [
+        "Trailing/EOD Drawdown Math",
+        "Black-Scholes Greeks",
+        "CSV / Sierra Chart Logs"
+      ],
+      "core_advantages": [
+        "Audits trailing/EOD prop-firm drawdown rules, Kelly sizing, and Black-Scholes Greeks locally",
+        "Zero brokerage OAuth linking — your execution history and alpha never leave your machine",
+        "Exact reproducible math on CSV and Sierra Chart trade logs"
+      ],
+      "honest_limitation": "Provides offline risk analytics, drawdown auditing, and execution statistics; does not auto-connect to brokerage APIs for live trade syncing or automated order execution.",
+      "pain_error_queries": [
+        "tradezella privacy alternative offline trading journal",
+        "prop firm trailing drawdown calculator local csv",
+        "edgewonk browser alternative without cloud sync"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "drawdown_risk_audit",
+          "greeks_verify"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli risk",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser; zero trade-log upload"
+      }
+    },
+    {
+      "id": "kova_sub",
+      "slug": "kova-sub",
+      "brand_name": "Kova Sub",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/sub/",
+      "compare_url": "https://physmatlab.com/compare/kova-sub-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "OOONA Tools & Kapwing Pro",
+      "incumbent_names": [
+        "OOONA Tools",
+        "Kapwing Pro",
+        "Descript Creator"
+      ],
+      "incumbent_price_source": "live_https_probe+verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local SRT/VTT/ASS timing, CPS reading-speed, overlap, and line-length QC editor",
+        "incumbent_median_usd": 264,
+        "our_anchor_usd": 99,
+        "our_upper_usd": 199,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.375,
+        "estimated_savings_pct": 63,
+        "checkout_url": ""
+      },
+      "external_standards": [
+        "SubRip (SRT)",
+        "WebVTT",
+        "EBU-TT-D",
+        "Netflix Timed Text Style Guide"
+      ],
+      "core_advantages": [
+        "Validates subtitle reading speed (CPS), minimum shot gaps, and overlaps offline in milliseconds",
+        "Zero video or pre-release script upload — safeguards studio embargoed material",
+        "Built-in Netflix and EBU-TT-D timed-text lint presets"
+      ],
+      "honest_limitation": "Focuses on deterministic subtitle timing, formatting, and broadcast QC compliance; does not run cloud speech-to-text ASR transcription or cloud video transcoding/burn-in renders.",
+      "pain_error_queries": [
+        "ooona tools subscription alternative local srt qc",
+        "netflix subtitle cps overlap validator offline",
+        "fix srt timestamp drift without uploading video"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "subtitle_cps_qc"
+        ],
+        "x402_enabled": false,
+        "cli_entry": "kova-cli sub",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser; zero script upload"
+      }
+    },
+    {
+      "id": "kova_diff",
+      "slug": "kova-diff",
+      "brand_name": "Kova Diff",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/diff/",
+      "compare_url": "https://physmatlab.com/compare/kova-diff-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "Litera Compare & Draftable Legal",
+      "incumbent_names": [
+        "Litera Compare",
+        "Draftable Legal",
+        "ABBYY Compare"
+      ],
+      "incumbent_price_source": "live_https_probe+verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local browser clause-level contract redline diff for DOCX, PDF, and TXT",
+        "incumbent_median_usd": 300,
+        "our_anchor_usd": 129,
+        "our_upper_usd": 249,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.43,
+        "estimated_savings_pct": 57,
+        "checkout_url": "https://www.creem.io/product/prod_5X3cIhYgdpsLjj0JaTP8mH"
+      },
+      "external_standards": [
+        "OOXML (DOCX)",
+        "PDF Text Layer",
+        "Deterministic Clause Diff"
+      ],
+      "core_advantages": [
+        "Deterministic clause-level redlining running strictly inside local browser RAM",
+        "Meets strict law-firm NDA and M&A confidentiality with zero cloud servers involved",
+        "Cross-platform web & offline CLI without Windows-only Word plugin lock-in"
+      ],
+      "honest_limitation": "Best suited for clean text-layer PDF, DOCX, and Markdown agreements; scanned image-only contracts with handwritten margin notes require OCR preprocessing first.",
+      "pain_error_queries": [
+        "litera compare mac browser alternative zero upload",
+        "draftable legal offline contract redline diff",
+        "compare two confidential nda pdfs locally without cloud"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "clause_redline_diff"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli diff",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser; zero contract upload"
+      }
+    },
+    {
+      "id": "kova_clean",
+      "slug": "kova-clean",
+      "brand_name": "Kova Clean",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/clean/",
+      "compare_url": "https://physmatlab.com/compare/kova-clean-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "Private AI & Cloud PII Masking",
+      "incumbent_names": [
+        "Private AI",
+        "Cloud PII Redaction APIs"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local regex + checksum PII/PHI detector and deterministic pseudonymizer for CSV/JSON/Logs",
+        "incumbent_median_usd": 360,
+        "our_anchor_usd": 149,
+        "our_upper_usd": 299,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.414,
+        "estimated_savings_pct": 59,
+        "checkout_url": ""
+      },
+      "external_standards": [
+        "Luhn / IBAN Mod-97",
+        "GDPR Pseudonymization",
+        "HIPAA Safe Harbor Patterns"
+      ],
+      "core_advantages": [
+        "Detects and masks SSN, IBAN, Luhn cards, emails, and IPs locally before LLM prompting",
+        "Deterministic checksum-verified rules ensure zero probabilistic redaction misses on structured IDs",
+        "Zero bytes transmitted to external redaction APIs"
+      ],
+      "honest_limitation": "Uses deterministic checksum, pattern, and dictionary rules for predictable masking; unstructured narrative prose with ambiguous person nicknames still benefits from manual human spot-review.",
+      "pain_error_queries": [
+        "private ai api alternative offline pii redactor",
+        "mask csv json customer data locally before chatgpt",
+        "deterministic gdpr hipaa log sanitizer browser"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "pii_deterministic_mask"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli clean",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser or offline CLI; zero data upload"
+      }
+    },
+    {
+      "id": "kova_audio",
+      "slug": "kova-audio",
+      "brand_name": "Kova Audio",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/audio/",
+      "compare_url": "https://physmatlab.com/compare/kova-audio-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "Adobe Media Encoder & Telestream Switch",
+      "incumbent_names": [
+        "Adobe Media Encoder",
+        "Telestream Switch"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local ITU-R BS.1770-4 / EBU R128 loudness (LUFS) and True Peak (dBTP) meter",
+        "incumbent_median_usd": 276,
+        "our_anchor_usd": 119,
+        "our_upper_usd": 229,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.431,
+        "estimated_savings_pct": 57,
+        "checkout_url": ""
+      },
+      "external_standards": [
+        "ITU-R BS.1770-4",
+        "EBU R128",
+        "ATSC A/85",
+        "True Peak (dBTP)"
+      ],
+      "core_advantages": [
+        "Measures integrated LUFS, LRA, and 4x oversampled True Peak clipping offline in browser WASM",
+        "Catches Spotify, YouTube, and broadcast loudness rejections in seconds without heavy NLE installs",
+        "Zero audio upload — ideal for unreleased podcasts, ads, and masters"
+      ],
+      "honest_limitation": "Focused on broadcast loudness metering, True Peak compliance, and deterministic normalization verification; does not perform multi-track DAW mixing, AI stem separation, or Dolby Atmos mastering.",
+      "pain_error_queries": [
+        "telestream switch affordable lufs true peak checker",
+        "ebu r128 loudness meter offline browser wav",
+        "check broadcast true peak dbtp without adobe media encoder"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "audio_lufs_verify"
+        ],
+        "x402_enabled": false,
+        "cli_entry": "kova-cli audio",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser with WebAudio/WASM; zero file upload"
+      }
+    },
+    {
+      "id": "kova_vector",
+      "slug": "kova-vector",
+      "brand_name": "Kova Vector",
+      "family": "kova",
+      "product_url": "https://physmatlab.com/kova/vector/",
+      "compare_url": "https://physmatlab.com/compare/kova-vector-alternative/",
+      "back_nav_url": "https://physmatlab.com/kova/",
+      "incumbent_primary": "Astute Graphics & Adobe Illustrator",
+      "incumbent_names": [
+        "Astute Graphics",
+        "CorelDRAW",
+        "Adobe Illustrator"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local SVG/DXF contour healing, duplicate-edge removal, and path simplification workbench",
+        "incumbent_median_usd": 273,
+        "our_anchor_usd": 119,
+        "our_upper_usd": 249,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.436,
+        "estimated_savings_pct": 56,
+        "checkout_url": "https://www.creem.io/product/prod_78w241QcvF0edL9uuu7G4O"
+      },
+      "external_standards": [
+        "SVG 1.1 / 2.0",
+        "AutoCAD DXF Polylines",
+        "Manifold Contour Topology"
+      ],
+      "core_advantages": [
+        "Deterministically closes open CNC/laser contours and removes overlapping double-burn segments",
+        "Optimizes Bezier nodes and manifold topology offline in browser or CLI",
+        "Eliminates recurring Illustrator plugin subscriptions for fabrication cleanup"
+      ],
+      "honest_limitation": "Built for technical vector cleanup, CNC/laser contour repair, and SVG optimization; does not replace freehand artistic illustration, variable-width brushes, or CMYK print layout suites.",
+      "pain_error_queries": [
+        "astute graphics illustrator plugin alternative offline svg",
+        "fix open contours overlapping lines dxf for laser cutting",
+        "svg path cleaner remove duplicate edges locally"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "svg_contour_heal"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli vector",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web Browser (Local WASM), Windows, macOS, Linux",
+        "softwareRequirements": "Modern browser; zero CAD/SVG upload"
+      }
+    },
+    {
+      "id": "faro_sss",
+      "slug": "faro-sss",
+      "brand_name": "Faro SSS",
+      "family": "faro",
+      "product_url": "https://physmatlab.com/stations/shaders/",
+      "compare_url": "https://physmatlab.com/compare/faro-sss-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "64MB LUT Suites & Substance / V-Ray",
+      "incumbent_names": [
+        "Substance 3D",
+        "V-Ray Solo",
+        "Marmoset Toolbag",
+        "Pre-Integrated 64MB SSS LUTs"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Live WebGL2 4D analytic SSS workbench and 200% PBRT-v4 reference plates",
+        "incumbent_median_usd": 392,
+        "our_anchor_usd": 199,
+        "our_upper_usd": 799,
+        "billing_unit": "perpetual",
+        "billing_unit_label": "one-time",
+        "price_ratio_vs_incumbent": 0.508,
+        "estimated_savings_pct": 49,
+        "checkout_url": "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v"
+      },
+      "external_standards": [
+        "HLSL (UE5)",
+        "ShaderLab (Unity)",
+        "OSL/GLSL (Blender/Vulkan)",
+        "PBRT-v4 Reference"
+      ],
+      "core_advantages": [
+        "0 KB closed-form analytic 4D subsurface scattering — eliminates 64 MB LUT VRAM & bandwidth stalls",
+        "Native source included for UE5 (HLSL), Unity (ShaderLab), Blender (OSL/GLSL), Vulkan & WebGL2",
+        "Perpetual royalty-free Indie & Studio buyout with zero recurring seat tax"
+      ],
+      "honest_limitation": "Models real-time single-surface analytic dipole/diffusion profiles for interactive 3D; does not replace multi-bounce heterogeneous volumetric random-walk path tracing in offline VFX renderers.",
+      "pain_error_queries": [
+        "ue5 subsurface scattering lut vram overhead 0kb alternative",
+        "analytic 4d sss shader without 64mb preintegrated texture",
+        "perpetual buyout skin shader ue5 unity blender"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "optics_4d_sss_eval"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "faro-verify sss",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Unreal Engine 5, Unity, Blender, Vulkan, WebGL2",
+        "softwareRequirements": "SM5+ / WebGL2 GPU; zero external runtime dependencies"
+      }
+    },
+    {
+      "id": "faro_film",
+      "slug": "faro-film",
+      "brand_name": "Faro Film",
+      "family": "faro",
+      "product_url": "https://physmatlab.com/stations/shaders/thin_film_iridescence/",
+      "compare_url": "https://physmatlab.com/compare/faro-film-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Belcour LUT & Iridescence Shader Packs",
+      "incumbent_names": [
+        "Belcour Precomputed LUT Shaders",
+        "Commercial Automotive Coating Packs"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Interactive WebGL2 Airy-summation thin-film thickness and IOR inspector",
+        "incumbent_median_usd": 240,
+        "our_anchor_usd": 99,
+        "our_upper_usd": 299,
+        "billing_unit": "perpetual",
+        "billing_unit_label": "one-time",
+        "price_ratio_vs_incumbent": 0.412,
+        "estimated_savings_pct": 59,
+        "checkout_url": "https://www.creem.io/product/prod_7REUUuuS6v62wMS8RfAtJr"
+      },
+      "external_standards": [
+        "Airy Spectral Interference",
+        "CIE 1931 XYZ",
+        "UE5/Unity/Blender/Vulkan Native"
+      ],
+      "core_advantages": [
+        "0 KB analytic spectral Airy interference math for car paint, bubbles, and optical AR coatings",
+        "Zero baked LUT quantization banding across grazing angles on 5 native engines",
+        "Perpetual source buyout with Ed25519 commercial license receipt"
+      ],
+      "honest_limitation": "Evaluates smooth single-layer analytic thin-film interference; multi-stack dielectric Bragg mirrors with 10+ alternating physical layers require full transfer-matrix optical simulation.",
+      "pain_error_queries": [
+        "belcour thin film lut banding 0kb analytic shader",
+        "ue5 iridescent car paint shader no texture lookup",
+        "physically based thin film interference hlsl glsl"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "optics_thin_film_eval"
+        ],
+        "x402_enabled": false,
+        "cli_entry": "faro-verify film",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Unreal Engine 5, Unity, Blender, Vulkan, WebGL2",
+        "softwareRequirements": "SM5+ / WebGL2 GPU; 0 KB LUT footprint"
+      }
+    },
+    {
+      "id": "faro_aniso",
+      "slug": "faro-aniso",
+      "brand_name": "Faro Aniso",
+      "family": "faro",
+      "product_url": "https://physmatlab.com/stations/shaders/anisotropic_brushed_velvet/",
+      "compare_url": "https://physmatlab.com/compare/faro-aniso-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Heavy Texture PBR Metal & Cloth Suites",
+      "incumbent_names": [
+        "Multi-GB PBR Brushed Metal Packs",
+        "Heavy Scanned Cloth Shader Suites"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Interactive WebGL2 anisotropic GGX brushed metal and Charlie sheen velvet inspector",
+        "incumbent_median_usd": 240,
+        "our_anchor_usd": 99,
+        "our_upper_usd": 299,
+        "billing_unit": "perpetual",
+        "billing_unit_label": "one-time",
+        "price_ratio_vs_incumbent": 0.412,
+        "estimated_savings_pct": 59,
+        "checkout_url": "https://www.creem.io/product/prod_7REUUuuS6v62wMS8RfAtJr"
+      },
+      "external_standards": [
+        "Anisotropic GGX",
+        "Charlie Sheen BRDF",
+        "Energy Conservation"
+      ],
+      "core_advantages": [
+        "0 KB analytic anisotropic microfacet & microfiber velvet reflectance with strict energy conservation",
+        "Replaces multi-gigabyte scanned anisotropy map packs with clean shader math across 5 engines",
+        "Perpetual buyout with zero royalties or cloud asset-manager DRM"
+      ],
+      "honest_limitation": "Provides analytical microfacet/sheen BRDF evaluation; woven macro-scale yarn geometry, loose pilling fibers, and custom printed fabric patterns still require standard albedo/normal maps.",
+      "pain_error_queries": [
+        "anisotropic brushed metal shader without 4k tangent maps",
+        "charlie sheen velvet cloth shader ue5 unity perpetual",
+        "heavy pbr texture suite lightweight shader alternative"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "optics_aniso_brdf_eval"
+        ],
+        "x402_enabled": false,
+        "cli_entry": "faro-verify aniso",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Unreal Engine 5, Unity, Blender, Vulkan, WebGL2",
+        "softwareRequirements": "SM5+ / WebGL2 GPU; 0 KB texture dependency"
+      }
+    },
+    {
+      "id": "faro_strand",
+      "slug": "faro-strand",
+      "brand_name": "Faro Strand",
+      "family": "faro",
+      "product_url": "https://physmatlab.com/stations/shaders/analytic_hair_fur_marschner/",
+      "compare_url": "https://physmatlab.com/compare/faro-strand-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Poiyomi Pro & Proprietary Hair Shaders",
+      "incumbent_names": [
+        "Poiyomi Pro",
+        "Proprietary Character Hair & Fur Shaders"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Interactive WebGL2 Marschner R/TT/TRT hair-lobe and melanin absorption workbench",
+        "incumbent_median_usd": 180,
+        "our_anchor_usd": 79,
+        "our_upper_usd": 229,
+        "billing_unit": "perpetual",
+        "billing_unit_label": "one-time",
+        "price_ratio_vs_incumbent": 0.439,
+        "estimated_savings_pct": 56,
+        "checkout_url": "https://www.creem.io/product/prod_7REUUuuS6v62wMS8RfAtJr"
+      },
+      "external_standards": [
+        "Marschner Hair Scattering",
+        "Melanin Absorption",
+        "5-Engine Native Source"
+      ],
+      "core_advantages": [
+        "0 KB closed-form Marschner dual-highlight hair & fur shading with melanin absorption curves",
+        "Zero runtime LUT memory, zero recurring Patreon/subscription lock-in",
+        "Ships clean native source for UE5, Unity, Blender, Vulkan, and WebGL2"
+      ],
+      "honest_limitation": "Handles real-time analytic strand shading (R/TT/TRT lobes); does not include physics-driven strand dynamics simulation, grooming brush tools, or curve-card generation workflows.",
+      "pain_error_queries": [
+        "poiyomi pro subscription alternative analytic marschner hair",
+        "0kb lut hair shader ue5 unity energy conserving",
+        "real time dual highlight fur shader hlsl glsl"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "optics_marschner_eval"
+        ],
+        "x402_enabled": false,
+        "cli_entry": "faro-verify strand",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Unreal Engine 5, Unity, Blender, Vulkan, WebGL2",
+        "softwareRequirements": "SM5+ / WebGL2 GPU; 0 KB LUT footprint"
+      }
+    },
+    {
+      "id": "faro_prism",
+      "slug": "faro-prism",
+      "brand_name": "Faro Prism",
+      "family": "faro",
+      "product_url": "https://physmatlab.com/stations/shaders/dispersion_caustics_glass/",
+      "compare_url": "https://physmatlab.com/compare/faro-prism-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Offline Raytracer Glass & Caustics Packs",
+      "incumbent_names": [
+        "Offline Glass Shader Libraries",
+        "Commercial Jewelry Dispersion Packs"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Interactive WebGL2 Cauchy/Abbe spectral dispersion and refractive caustics workbench",
+        "incumbent_median_usd": 220,
+        "our_anchor_usd": 89,
+        "our_upper_usd": 269,
+        "billing_unit": "perpetual",
+        "billing_unit_label": "one-time",
+        "price_ratio_vs_incumbent": 0.405,
+        "estimated_savings_pct": 60,
+        "checkout_url": "https://www.creem.io/product/prod_7REUUuuS6v62wMS8RfAtJr"
+      },
+      "external_standards": [
+        "Cauchy / Abbe Dispersion",
+        "Snell Fresnel Conservation",
+        "5-Engine Native Source"
+      ],
+      "core_advantages": [
+        "0 KB analytic Cauchy/Abbe spectral dispersion running at real-time frame rates",
+        "Physically grounded Fresnel split and chromatic refraction across 5 engines",
+        "Perpetual buyout suited for jewelry, automotive headlamps, and real-time product viz"
+      ],
+      "honest_limitation": "Optimized for real-time interactive refractive dispersion and plausible caustics; exact multi-bounce photon-mapped SDS caustics inside complex optical assemblies require offline spectral path tracing.",
+      "pain_error_queries": [
+        "real time spectral glass dispersion shader ue5 unity",
+        "0kb diamond caustics shader without raytracing lag",
+        "offline glass shader pack real time perpetual alternative"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "optics_dispersion_eval"
+        ],
+        "x402_enabled": false,
+        "cli_entry": "faro-verify prism",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Unreal Engine 5, Unity, Blender, Vulkan, WebGL2",
+        "softwareRequirements": "SM5+ / WebGL2 GPU; 0 KB LUT footprint"
+      }
+    },
+    {
+      "id": "faro_sky",
+      "slug": "faro-sky",
+      "brand_name": "Faro Sky",
+      "family": "faro",
+      "product_url": "https://physmatlab.com/stations/shaders/volumetric_atmosphere_fog/",
+      "compare_url": "https://physmatlab.com/compare/faro-sky-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "3D LUT Volumetric Sky & Fog Plugins",
+      "incumbent_names": [
+        "3D LUT Volumetric Sky Plugins",
+        "Heavy Cloud & Underwater LUT Packs"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Interactive WebGL2 Rayleigh/Mie atmospheric scattering and aerial haze inspector",
+        "incumbent_median_usd": 260,
+        "our_anchor_usd": 109,
+        "our_upper_usd": 329,
+        "billing_unit": "perpetual",
+        "billing_unit_label": "one-time",
+        "price_ratio_vs_incumbent": 0.419,
+        "estimated_savings_pct": 58,
+        "checkout_url": "https://www.creem.io/product/prod_7REUUuuS6v62wMS8RfAtJr"
+      },
+      "external_standards": [
+        "Rayleigh & Mie Scattering",
+        "analytic atmospheric phase Phase",
+        "5-Engine Native Source"
+      ],
+      "core_advantages": [
+        "0 KB analytic Rayleigh + Mie scattering with smooth continuous twilight transitions",
+        "Zero 3D volume LUT VRAM allocation — ideal for VR, mobile, and high-FPS games",
+        "Perpetual 5-engine native shader source with zero runtime plugin overhead"
+      ],
+      "honest_limitation": "Covers analytic planetary atmosphere, aerial perspective, and horizon fog; hero 3D cumulonimbus cloud sculpting with localized lightning shadows requires dedicated volumetric cloud raymarchers.",
+      "pain_error_queries": [
+        "volumetric sky 3d lut vram budget 0kb analytic shader",
+        "rayleigh mie atmosphere shader ue5 unity perpetual",
+        "lightweight aerial perspective fog shader mobile vr"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "optics_atmosphere_eval"
+        ],
+        "x402_enabled": false,
+        "cli_entry": "faro-verify sky",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Unreal Engine 5, Unity, Blender, Vulkan, WebGL2",
+        "softwareRequirements": "SM5+ / WebGL2 GPU; 0 KB 3D LUT memory"
+      }
+    },
+    {
+      "id": "faro_lens",
+      "slug": "faro-lens",
+      "brand_name": "Faro Lens",
+      "family": "faro",
+      "product_url": "https://physmatlab.com/stations/shaders/cinema_lens_halation_vignette/",
+      "compare_url": "https://physmatlab.com/compare/faro-lens-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Dehancer & FilmConvert Halation Plugins",
+      "incumbent_names": [
+        "Dehancer",
+        "FilmConvert",
+        "Cinema Lens Post-Process Suites"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Interactive WebGL2 film-base halation, cos^4 vignette, and lens aberration preview",
+        "incumbent_median_usd": 344,
+        "our_anchor_usd": 149,
+        "our_upper_usd": 399,
+        "billing_unit": "perpetual",
+        "billing_unit_label": "one-time",
+        "price_ratio_vs_incumbent": 0.433,
+        "estimated_savings_pct": 57,
+        "checkout_url": "https://www.creem.io/product/prod_2ourTBib1yTLyWAcxkjodD"
+      },
+      "external_standards": [
+        "Cos^4 Optical Vignette",
+        "Film-Base Halation PSF",
+        "DaVinci DCTL & 5-Engine Source"
+      ],
+      "core_advantages": [
+        "0 KB physically modeled red-channel halation and natural cos^4 optical falloff",
+        "Ships both real-time 5-engine shaders (UE5/Unity/Blender/Vulkan) and DaVinci DCTL",
+        "One-time perpetual buyout at 0.43x typical halation plugin subscriptions"
+      ],
+      "honest_limitation": "Models deterministic optical lens and film-base halation/vignette phenomena; does not include proprietary 35mm film-stock chemical scan profiles for dozens of historical print stocks.",
+      "pain_error_queries": [
+        "dehancer filmconvert perpetual alternative halation shader",
+        "physically based cinema lens halation dctl hlsl",
+        "cos4 optical vignette chromatic aberration real time"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "optics_halation_eval"
+        ],
+        "x402_enabled": false,
+        "cli_entry": "faro-verify lens",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "DaVinci Resolve (DCTL), Unreal Engine 5, Unity, Blender, Vulkan, WebGL2",
+        "softwareRequirements": "SM5+ / WebGL2 GPU or DaVinci Resolve Studio"
+      }
+    },
+    {
+      "id": "vero_sense",
+      "slug": "vero-sense",
+      "brand_name": "Vero Sense",
+      "family": "vero",
+      "product_url": "https://physmatlab.com/stations/synthdata/",
+      "compare_url": "https://physmatlab.com/compare/vero-sense-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Physical Multi-Modal Field Capture ($25k-$50k+)",
+      "incumbent_names": [
+        "Physical Multi-Spectral Field Capture",
+        "Custom Thermal/Polarization Capture Contracts"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "CC-BY-NC 24-scene browser & Parquet evaluation magnet with independent physics verifier",
+        "incumbent_median_usd": 25000,
+        "our_anchor_usd": 9900,
+        "our_upper_usd": 39000,
+        "billing_unit": "b2b_pipeline",
+        "billing_unit_label": "/ pipeline",
+        "price_ratio_vs_incumbent": 0.396,
+        "estimated_savings_pct": 60,
+        "checkout_url": "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v"
+      },
+      "external_standards": [
+        "Apache Parquet",
+        "Stokes Polarization",
+        "Radiative Conservation Verifier",
+        "CC-BY-NC Eval Magnet"
+      ],
+      "core_advantages": [
+        "Pixel-aligned 4-modality ground truth (RGB, LWIR thermal, Stokes polarization, metric depth)",
+        "Every frame audited for radiative conservation with Ed25519 + SHA-256 provenance receipts",
+        "Delivers custom domain distributions at 0.40x physical sensor rig rental & labeling cost"
+      ],
+      "honest_limitation": "Accelerates multi-modal pretraining and corner-case coverage, but does not replace final regulatory field testing on target production camera hardware and real atmospheric ranges.",
+      "pain_error_queries": [
+        "lwir thermal stokes polarization aligned synthetic dataset",
+        "physical ai sensor capture 50k cost alternative",
+        "physics conserving 4 modality training data parquet"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "data_physics_guard",
+          "stokes_conservation_verify"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "vero-verify sense",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "ScientificApplication",
+        "operatingSystem": "Cross-Platform (Apache Parquet / Python / Rust / C++ Loaders)",
+        "softwareRequirements": "Parquet reader + optional local verifier CLI"
+      }
+    },
+    {
+      "id": "vero_touch",
+      "slug": "vero-touch",
+      "brand_name": "Vero Touch",
+      "family": "vero",
+      "product_url": "https://physmatlab.com/stations/synthdata/robotics_tactile_vla/",
+      "compare_url": "https://physmatlab.com/compare/vero-touch-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Teleop Tactile Capture Farms ($30k-$100k+)",
+      "incumbent_names": [
+        "Teleoperated Tactile Data Farms",
+        "Physical GelSight/Taxel Capture Campaigns"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "CC-BY-NC 24-scene tactile-array contact-force sample with Hertzian verifier",
+        "incumbent_median_usd": 30000,
+        "our_anchor_usd": 11900,
+        "our_upper_usd": 48000,
+        "billing_unit": "b2b_pipeline",
+        "billing_unit_label": "/ pipeline",
+        "price_ratio_vs_incumbent": 0.397,
+        "estimated_savings_pct": 60,
+        "checkout_url": "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v"
+      },
+      "external_standards": [
+        "Hertzian Contact Mechanics",
+        "Coulomb Friction Cones",
+        "Apache Parquet"
+      ],
+      "core_advantages": [
+        "Deterministic Hertzian normal/shear contact stress fields aligned with VLA trajectories",
+        "Eliminates physical elastomer taxel wear, calibration drift, and $30k+ teleop lab bottlenecks",
+        "Ships reproducible Parquet datasets with conservation verification receipts"
+      ],
+      "honest_limitation": "Models continuum elastic/viscoelastic contact mechanics for policy pretraining; cannot eliminate sim-to-real fine-tuning on physical elastomer hysteresis and cable friction of your specific robot hand.",
+      "pain_error_queries": [
+        "robotics tactile vla synthetic dataset hertzian contact",
+        "teleop tactile data collection farm cost alternative",
+        "shear force slip detection synthetic training corpus"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "tactile_hertz_verify"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "vero-verify touch",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "ScientificApplication",
+        "operatingSystem": "Cross-Platform (Apache Parquet / Robotics VLA Pipelines)",
+        "softwareRequirements": "Parquet reader + local physics verifier"
+      }
+    },
+    {
+      "id": "vero_radar",
+      "slug": "vero-radar",
+      "brand_name": "Vero Radar",
+      "family": "vero",
+      "product_url": "https://physmatlab.com/stations/synthdata/adverse_weather_lidar_4dradar/",
+      "compare_url": "https://physmatlab.com/compare/vero-radar-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Closed-Track AV Weather Capture",
+      "incumbent_names": [
+        "Closed-Track Autonomous Driving Weather Capture",
+        "Proving-Ground LiDAR/Radar Campaigns"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "CC-BY-NC 24-scene rain/fog/snow LiDAR + 4D mmWave radar sample with verifier",
+        "incumbent_median_usd": 18000,
+        "our_anchor_usd": 7500,
+        "our_upper_usd": 24000,
+        "billing_unit": "b2b_pipeline",
+        "billing_unit_label": "/ pipeline",
+        "price_ratio_vs_incumbent": 0.417,
+        "estimated_savings_pct": 58,
+        "checkout_url": "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v"
+      },
+      "external_standards": [
+        "Mie Extinction",
+        "Marshall-Palmer Rain Model",
+        "4D mmWave Doppler",
+        "Apache Parquet"
+      ],
+      "core_advantages": [
+        "Physics-grounded Marshall-Palmer rain attenuation, Mie fog backscatter & 4D Doppler clutter",
+        "Generates repeatable heavy-snow/dense-fog corner cases without waiting for seasonal tracks",
+        "Signed SHA-256 provenance and conservation receipts at 0.42x proving-ground cost"
+      ],
+      "honest_limitation": "Provides reproducible adverse-weather perception corner cases; OEM safety homologation (ISO 26262 / SOTIF) still requires physical proving-ground validation with actual radar radome mounting effects.",
+      "pain_error_queries": [
+        "adverse weather lidar fog rain synthetic dataset",
+        "4d mmwave radar clutter ground truth alternative to closed track",
+        "autonomous driving snow lidar backscatter training data"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "lidar_mie_verify"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "vero-verify radar",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "ScientificApplication",
+        "operatingSystem": "Cross-Platform (Apache Parquet / ROS2 / AV Pipelines)",
+        "softwareRequirements": "Parquet reader + local verifier CLI"
+      }
+    },
+    {
+      "id": "vero_defect",
+      "slug": "vero-defect",
+      "brand_name": "Vero Defect",
+      "family": "vero",
+      "product_url": "https://physmatlab.com/stations/synthdata/industrial_aoi_micro_defects/",
+      "compare_url": "https://physmatlab.com/compare/vero-defect-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Manual Factory Defect Labeling",
+      "incumbent_names": [
+        "Manual Factory AOI Defect Collection",
+        "Human Pixel-Mask Labeling Vendors"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "CC-BY-NC 24-scene PCB/metal/wafer micro-defect RLE sample with pixel-exact masks",
+        "incumbent_median_usd": 22000,
+        "our_anchor_usd": 8900,
+        "our_upper_usd": 29000,
+        "billing_unit": "b2b_pipeline",
+        "billing_unit_label": "/ pipeline",
+        "price_ratio_vs_incumbent": 0.405,
+        "estimated_savings_pct": 60,
+        "checkout_url": "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v"
+      },
+      "external_standards": [
+        "COCO / RLE Masks",
+        "Micro-Surface BRDF",
+        "Apache Parquet",
+        "SHA-256 Provenance"
+      ],
+      "core_advantages": [
+        "Generates rare sub-millimeter scratches, solder bridges, and hairline cracks with exact RLE masks",
+        "Zero production-line downtime and zero inter-annotator boundary disagreement",
+        "Physically calibrated micro-surface BRDF lighting at 0.41x manual factory capture cost"
+      ],
+      "honest_limitation": "Solves rare-defect class imbalance and cold-start AOI training; line-specific illumination artifacts and novel unplanned process failure modes still require periodic real-line capture sampling.",
+      "pain_error_queries": [
+        "industrial aoi rare micro defect synthetic dataset rle",
+        "pcb solder defect training data without halting factory line",
+        "manual defect labeling inconsistency synthetic alternative"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "aoi_rle_mask_verify"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "vero-verify defect",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "ScientificApplication",
+        "operatingSystem": "Cross-Platform (Apache Parquet / COCO RLE)",
+        "softwareRequirements": "Parquet/COCO loader + local verifier CLI"
+      }
+    },
+    {
+      "id": "vero_optic",
+      "slug": "vero-optic",
+      "brand_name": "Vero Optic",
+      "family": "vero",
+      "product_url": "https://physmatlab.com/stations/synthdata/medical_optical_endoscopy/",
+      "compare_url": "https://physmatlab.com/compare/vero-optic-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "HIPAA-Gated Clinical Endoscopy Datasets",
+      "incumbent_names": [
+        "HIPAA-Cleared Clinical Dataset Vendors",
+        "Hospital IRB Endoscopy Acquisitions"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "CC-BY-NC 24-scene optical tissue endoscopy sample with metric depth & specular masks",
+        "incumbent_median_usd": 28000,
+        "our_anchor_usd": 11500,
+        "our_upper_usd": 39000,
+        "billing_unit": "b2b_pipeline",
+        "billing_unit_label": "/ pipeline",
+        "price_ratio_vs_incumbent": 0.411,
+        "estimated_savings_pct": 59,
+        "checkout_url": "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v"
+      },
+      "external_standards": [
+        "Zero-PHI Synthetic Provenance",
+        "Optical Tissue Scattering",
+        "Apache Parquet"
+      ],
+      "core_advantages": [
+        "Zero-PHI, HIPAA/GDPR-free optical tissue subsurface reflectance and monocular depth ground truth",
+        "Instant procurement for surgical vision pretraining without multi-month hospital IRB delays",
+        "Includes verified specular-glare separation masks and SHA-256 provenance"
+      ],
+      "honest_limitation": "Intended strictly for algorithm pretraining, glare-removal research, and benchtop validation — never a substitute for IRB-approved clinical patient trials or FDA/CE clinical validation studies.",
+      "pain_error_queries": [
+        "hipaa free medical endoscopy synthetic dataset depth",
+        "optical tissue specular glare ground truth pretraining",
+        "surgical vision synthetic data without irb delay"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "endoscopy_depth_verify"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "vero-verify optic",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "ScientificApplication",
+        "operatingSystem": "Cross-Platform (Apache Parquet / Medical Vision Pipelines)",
+        "softwareRequirements": "Parquet loader + local verifier CLI"
+      }
+    },
+    {
+      "id": "vero_proof",
+      "slug": "vero-proof",
+      "brand_name": "Vero Proof",
+      "family": "vero",
+      "product_url": "https://physmatlab.com/stations/synthdata/rlvr_verified_reasoning_corpus/",
+      "compare_url": "https://physmatlab.com/compare/vero-proof-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Human-Annotated RLHF Corpora ($15-$50/sample)",
+      "incumbent_names": [
+        "Commercial Expert RLHF Vendors",
+        "Human-Annotated STEM Reasoning Corpora"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "CC-BY-NC 100-sample machine-verified reasoning corpus and verifier harness",
+        "incumbent_median_usd": 35000,
+        "our_anchor_usd": 14900,
+        "our_upper_usd": 49000,
+        "billing_unit": "b2b_pipeline",
+        "billing_unit_label": "/ pipeline",
+        "price_ratio_vs_incumbent": 0.426,
+        "estimated_savings_pct": 57,
+        "checkout_url": "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v"
+      },
+      "external_standards": [
+        "Machine-Verified RLVR",
+        "JSONL / Apache Parquet",
+        "Deterministic Verifier Harness"
+      ],
+      "core_advantages": [
+        "100% machine-checked reasoning chains (math, physics conservation, engineering specs, code)",
+        "Zero crowdworker label noise — every trajectory carries a deterministic verifier receipt",
+        "Delivers 50K+ RLVR trajectories at 0.43x expert human-annotation cost"
+      ],
+      "honest_limitation": "Covers verifiable formal, mathematical, engineering, and rule-checked domains (RLVR); subjective creative writing tone, cultural nuance, and open-ended preference alignment still require human preference labeling.",
+      "pain_error_queries": [
+        "rlvr machine verified reasoning dataset alternative to rlhf",
+        "zero hallucination stem reasoning corpus parquet",
+        "verifiable math physics code training dataset b2b"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "rlvr_chain_verify"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "vero-verify proof",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "ScientificApplication",
+        "operatingSystem": "Cross-Platform (JSONL / Apache Parquet)",
+        "softwareRequirements": "Parquet/JSONL loader + independent verifier CLI"
+      }
+    },
+    {
+      "id": "takt_synth",
+      "slug": "takt-synth",
+      "brand_name": "Takt Synth",
+      "family": "takt",
+      "product_url": "https://physmatlab.com/stations/solvers/",
+      "compare_url": "https://physmatlab.com/compare/takt-synth-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Synopsys PrimeClosure & Cadence Tempus ECO",
+      "incumbent_names": [
+        "Synopsys PrimeClosure",
+        "Cadence Tempus ECO"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local browser & CLI ASAP7/open-PDK timing and leakage ECO benchmark harness",
+        "incumbent_median_usd": 20000,
+        "our_anchor_usd": 7900,
+        "our_upper_usd": 19900,
+        "billing_unit": "yearly_site",
+        "billing_unit_label": "/ yr (site)",
+        "price_ratio_vs_incumbent": 0.395,
+        "estimated_savings_pct": 61,
+        "checkout_url": "https://www.creem.io/product/prod_6sZ3iR80OO0Kd3JeU3ZylI"
+      },
+      "external_standards": [
+        "Liberty (.lib)",
+        "Verilog Netlist",
+        "Open-PDK / ASAP7",
+        "Air-Gapped CLI"
+      ],
+      "core_advantages": [
+        "Deterministic air-gapped multi-Vt and gate-sizing ECO optimization with sub-second convergence",
+        "Ed25519 offline site license with zero flexlm server lockups at 0.40x legacy EDA ECO seats",
+        "Reproducible timing/leakage sensitivity receipts for open-PDK and ASAP7 flows"
+      ],
+      "honest_limitation": "Targets fast pre-signoff RTL-to-GDS exploration, open-PDK flows, and iterative leakage/timing ECO evaluation; final commercial foundry tape-out sign-off still requires foundry-qualified golden STA decks.",
+      "pain_error_queries": [
+        "synopsys primeclosure cadence tempus affordable eco alternative",
+        "air gapped multi vt leakage optimization solver",
+        "asap7 deterministic gate sizing timing eco cli"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "exactsynth_eco_verify"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "takt-cli synth",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux (Offline CLI & Local Web Workbench)",
+        "softwareRequirements": "Air-gapped x86_64/arm64 machine; zero cloud license server"
+      }
+    },
+    {
+      "id": "takt_si",
+      "slug": "takt-si",
+      "brand_name": "Takt SI",
+      "family": "takt",
+      "product_url": "https://physmatlab.com/stations/solvers/pcb_si_impedance_crosstalk/",
+      "compare_url": "https://physmatlab.com/compare/takt-si-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Polar Si9000 & Siemens HyperLynx",
+      "incumbent_names": [
+        "Polar Si9000",
+        "Siemens HyperLynx",
+        "Ansys SIwave"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local single-stackup microstrip/stripline impedance and crosstalk calculator",
+        "incumbent_median_usd": 680,
+        "our_anchor_usd": 299,
+        "our_upper_usd": 799,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.44,
+        "estimated_savings_pct": 56,
+        "checkout_url": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt"
+      },
+      "external_standards": [
+        "IPC-2141A",
+        "Hammerstad-Jensen",
+        "S-Parameter Export"
+      ],
+      "core_advantages": [
+        "Offline IPC-2141A / Hammerstad-Jensen controlled impedance and NEXT/FEXT crosstalk sweeps",
+        "Scriptable CLI batch automation for CI stackup checks without USB dongles",
+        "Transparent annual seat pricing at 0.44x entry desktop PCB impedance licenses"
+      ],
+      "honest_limitation": "Provides fast 2D quasi-TEM cross-sectional impedance and coupled-line crosstalk analysis; full 3D electromagnetic via-stub resonances, irregular split-plane power integrity, and package BGA S-parameters require 3D full-wave EM solvers.",
+      "pain_error_queries": [
+        "polar si9000 mac linux offline alternative",
+        "ipc 2141a differential impedance crosstalk batch cli",
+        "hyperlynx affordable pcb stackup impedance solver"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "pcb_si_impedance_solve"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "takt-cli si",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "ScientificApplication",
+        "operatingSystem": "Windows, macOS, Linux (Offline CLI & Web Workbench)",
+        "softwareRequirements": "Modern browser or offline CLI; zero dongle required"
+      }
+    },
+    {
+      "id": "takt_form",
+      "slug": "takt-form",
+      "brand_name": "Takt Form",
+      "family": "takt",
+      "product_url": "https://physmatlab.com/stations/solvers/sheet_metal_springback_dfm/",
+      "compare_url": "https://physmatlab.com/compare/takt-form-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "AutoForm & Sheet-Metal DFM Modules",
+      "incumbent_names": [
+        "AutoForm",
+        "Ansys Mechanical",
+        "Commercial Press-Brake DFM Suites"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local single-bend K-factor, bend deduction, and elastic springback DFM workbench",
+        "incumbent_median_usd": 650,
+        "our_anchor_usd": 279,
+        "our_upper_usd": 749,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.429,
+        "estimated_savings_pct": 57,
+        "checkout_url": "https://www.creem.io/product/prod_78w241QcvF0edL9uuu7G4O"
+      },
+      "external_standards": [
+        "DIN 6935",
+        "ISO 2768-mK",
+        "K-Factor Neutral Axis Mechanics"
+      ],
+      "core_advantages": [
+        "Deterministic elastic-plastic bend allowance, springback angle compensation, and flange DFM checks",
+        "Runs offline in browser or CLI with transparent yield-curve parameters",
+        "Eliminates multi-thousand-dollar FEA seats for everyday press-brake flat-pattern work"
+      ],
+      "honest_limitation": "Optimized for straight-line air/bottom bending, V-die springback prediction, and flat-pattern DFM; deep-drawn compound 3D automotive stamping dies with wrinkling/thinning require nonlinear explicit 3D FEA.",
+      "pain_error_queries": [
+        "sheet metal springback angle calculator offline dxf",
+        "autoform affordable press brake bend deduction alternative",
+        "k factor bend allowance dfm validator cli"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "sheet_springback_solve"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "takt-cli form",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "ScientificApplication",
+        "operatingSystem": "Windows, macOS, Linux (Offline CLI & Web Workbench)",
+        "softwareRequirements": "Modern browser or offline CLI"
+      }
+    },
+    {
+      "id": "takt_therm",
+      "slug": "takt-therm",
+      "brand_name": "Takt Therm",
+      "family": "takt",
+      "product_url": "https://physmatlab.com/stations/solvers/thermal_heatsink_coldplate/",
+      "compare_url": "https://physmatlab.com/compare/takt-therm-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "FloTHERM & Ansys Icepak",
+      "incumbent_names": [
+        "Siemens FloTHERM",
+        "Ansys Icepak",
+        "Desktop Thermal Modules"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local single-case finned heatsink and liquid cold-plate junction-temperature solver",
+        "incumbent_median_usd": 850,
+        "our_anchor_usd": 349,
+        "our_upper_usd": 990,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.411,
+        "estimated_savings_pct": 59,
+        "checkout_url": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt"
+      },
+      "external_standards": [
+        "JEDEC JESD51",
+        "Churchill-Chu & Gnielinski Correlations"
+      ],
+      "core_advantages": [
+        "Rapid offline thermal-resistance network, Nusselt convection, and pressure-drop sweeps",
+        "Evaluates fin pitch and cold-plate sizing in milliseconds instead of hours meshing CFD grids",
+        "Air-gapped CLI and web workbench at 0.41x desktop thermal software pricing"
+      ],
+      "honest_limitation": "Uses analytical convection correlations and compact thermal-resistance networks for fast architectural sizing; complex turbulent 3D chassis airflow recirculation with mixed radiation requires full 3D Navier-Stokes CFD.",
+      "pain_error_queries": [
+        "flotherm icepak lightweight heatsink sizing alternative",
+        "cold plate pressure drop thermal resistance calculator offline",
+        "junction temperature forced convection fin optimizer cli"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "thermal_heatsink_solve"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "takt-cli therm",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "ScientificApplication",
+        "operatingSystem": "Windows, macOS, Linux (Offline CLI & Web Workbench)",
+        "softwareRequirements": "Modern browser or offline CLI"
+      }
+    },
+    {
+      "id": "takt_ray",
+      "slug": "takt-ray",
+      "brand_name": "Takt Ray",
+      "family": "takt",
+      "product_url": "https://physmatlab.com/stations/solvers/optical_lens_raytrace_psf/",
+      "compare_url": "https://physmatlab.com/compare/takt-ray-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Zemax OpticStudio & OSLO",
+      "incumbent_names": [
+        "Zemax OpticStudio",
+        "Synopsys Code V",
+        "OSLO"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local sequential spherical/aspheric raytrace, spot diagram, and MTF workbench",
+        "incumbent_median_usd": 900,
+        "our_anchor_usd": 399,
+        "our_upper_usd": 1090,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.443,
+        "estimated_savings_pct": 56,
+        "checkout_url": "https://www.creem.io/product/prod_7REUUuuS6v62wMS8RfAtJr"
+      },
+      "external_standards": [
+        "Snell Sequential Raytrace",
+        "Seidel Aberrations",
+        "Diffraction MTF"
+      ],
+      "core_advantages": [
+        "Air-gapped deterministic sequential raytracing, Seidel aberrations, and diffraction MTF sweeps",
+        "Scriptable cross-platform CLI automation without Windows-only license dongles",
+        "Transparent annual seat pricing at 0.44x entry commercial optics licenses"
+      ],
+      "honest_limitation": "Covers deterministic sequential imaging optics and lens prescription optimization; non-sequential stray-light ghosting, illumination lightpipes, and complex polarized thin-film stacks require full non-sequential optical suites.",
+      "pain_error_queries": [
+        "zemax opticstudio oslo affordable mac linux alternative",
+        "sequential lens raytrace mtf spot diagram offline cli",
+        "scriptable optical prescription optimizer no dongle"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "optical_raytrace_mtf_solve"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "takt-cli ray",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "ScientificApplication",
+        "operatingSystem": "Windows, macOS, Linux (Offline CLI & Web Workbench)",
+        "softwareRequirements": "Modern browser or offline CLI"
+      }
+    },
+    {
+      "id": "takt_opt",
+      "slug": "takt-opt",
+      "brand_name": "Takt Opt",
+      "family": "takt",
+      "product_url": "https://physmatlab.com/stations/solvers/combinatorial_3d_pack_vrp_opf/",
+      "compare_url": "https://physmatlab.com/compare/takt-opt-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Gurobi & IBM CPLEX (Packing / VRP / OPF)",
+      "incumbent_names": [
+        "Gurobi",
+        "IBM CPLEX",
+        "Commercial 3D Bin-Packing Solvers"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local single-instance 3D container packing, CVRP routing, and DC-OPF workbench",
+        "incumbent_median_usd": 1200,
+        "our_anchor_usd": 499,
+        "our_upper_usd": 1490,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.416,
+        "estimated_savings_pct": 58,
+        "checkout_url": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt"
+      },
+      "external_standards": [
+        "3D Bin-Packing Feasibility",
+        "CVRP Capacity Constraints",
+        "DC-OPF Balance"
+      ],
+      "core_advantages": [
+        "Deterministic offline solver for 3D pallet/container packing, CVRP, and DC Optimal Power Flow",
+        "Outputs verifiable feasibility & constraint-balance certificates with zero per-core cloud tax",
+        "Predictable annual seat pricing at 0.42x commercial packing & routing solvers"
+      ],
+      "honest_limitation": "Specialized for 3D bin-packing, CVRP, and linearized DC-OPF structures; general-purpose massive mixed-integer nonlinear programs (MINLP) with millions of arbitrary constraints still belong in Gurobi or CPLEX.",
+      "pain_error_queries": [
+        "gurobi cplex affordable 3d bin packing vrp alternative",
+        "offline container loading optimization cli deterministic",
+        "dc optimal power flow solver no cloud license"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "pack_vrp_opf_solve"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "takt-cli opt",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "ScientificApplication",
+        "operatingSystem": "Windows, macOS, Linux (Offline CLI & Web Workbench)",
+        "softwareRequirements": "Modern browser or offline CLI"
+      }
+    },
+    {
+      "id": "takt_cell",
+      "slug": "takt-cell",
+      "brand_name": "Takt Cell",
+      "family": "takt",
+      "product_url": "https://physmatlab.com/stations/solvers/battery_ecm_thermal_bms/",
+      "compare_url": "https://physmatlab.com/compare/takt-cell-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "COMSOL Battery & GT-AutoLion",
+      "incumbent_names": [
+        "COMSOL Battery Module",
+        "GT-AutoLion",
+        "Commercial ECM/BMS Suites"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Local 2RC equivalent-circuit cell discharge, EKF SoC tracking, and lumped thermal workbench",
+        "incumbent_median_usd": 1100,
+        "our_anchor_usd": 449,
+        "our_upper_usd": 1290,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.408,
+        "estimated_savings_pct": 59,
+        "checkout_url": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt"
+      },
+      "external_standards": [
+        "2RC Equivalent Circuit Model",
+        "EKF SoC Estimation",
+        "Arrhenius Thermal Aging"
+      ],
+      "core_advantages": [
+        "Offline 2RC ECM discharge, Extended Kalman Filter SoC estimation, and Arrhenius aging sweeps",
+        "Fast enough for embedded BMS prototyping without MATLAB/Simulink or multiphysics license overhead",
+        "Air-gapped Ed25519 seat license at 0.41x commercial ECM module costs"
+      ],
+      "honest_limitation": "Models cell/pack lumped electro-thermal dynamics and 2RC ECM/BMS algorithms; electrochemical porous-electrode lithium-plating microstructure and nail-penetration thermal runaway propagation require P2D/3D multiphysics FEA.",
+      "pain_error_queries": [
+        "comsol battery module lightweight 2rc ecm alternative",
+        "bms ekf state of charge simulator offline cli",
+        "li-ion thermal aging pack sizing solver without matlab"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "battery_2rc_ekf_solve"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "takt-cli cell",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "ScientificApplication",
+        "operatingSystem": "Windows, macOS, Linux (Offline CLI & Web Workbench)",
+        "softwareRequirements": "Modern browser or offline CLI"
+      }
+    },
+    {
+      "id": "pact_mcp",
+      "slug": "pact-mcp",
+      "brand_name": "Pact MCP",
+      "family": "pact",
+      "product_url": "https://physmatlab.com/stations/agent-economy/",
+      "compare_url": "https://physmatlab.com/compare/pact-mcp-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Hosted Enterprise Agent Compliance APIs",
+      "incumbent_names": [
+        "Hosted Enterprise Agent APIs",
+        "Generic Unverified Agent Wrappers"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Free local stdio MCP vertical verifiers for traceback, code hygiene, PDF, SBOM, and physics",
+        "incumbent_median_usd": 199,
+        "our_anchor_usd": 79,
+        "our_upper_usd": 249,
+        "billing_unit": "monthly_hosted",
+        "billing_unit_label": "/ mo (hosted)",
+        "price_ratio_vs_incumbent": 0.397,
+        "estimated_savings_pct": 60,
+        "checkout_url": "https://www.creem.io/product/prod_13SJREJAhR1w0W10VQ8pOM"
+      },
+      "external_standards": [
+        "Model Context Protocol (MCP)",
+        "JSON-RPC 2.0",
+        ".well-known/mcp.json"
+      ],
+      "core_advantages": [
+        "Deterministic Model Context Protocol (MCP) oracles blocking LLM math & schema hallucinations in ms",
+        "Works locally over stdio with zero data egress, or hosted JSON-RPC for team agents",
+        "Machine-discoverable via /.well-known/mcp.json and Glama registries at 0.40x enterprise tiers"
+      ],
+      "honest_limitation": "Provides deterministic tool verification and structured oracle outputs for MCP-compatible hosts (Claude, Cursor, Windsurf); does not host custom LLM weights or replace subjective human architectural review.",
+      "pain_error_queries": [
+        "mcp server stop llm hallucinating math compliance",
+        "deterministic vertical mcp tools local stdio",
+        "claude cursor mcp verifier alternative to hosted agent apis"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "compress_traceback",
+          "audit_code_ratchet",
+          "en16931_validate",
+          "sbom_cra_audit"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "npx @physmat/pact-mcp",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cross-Platform (MCP stdio & Remote HTTPS JSON-RPC)",
+        "softwareRequirements": "Any MCP-compatible client (Claude, Cursor, Windsurf, custom agents)"
+      }
+    },
+    {
+      "id": "pact_x402",
+      "slug": "pact-x402",
+      "brand_name": "Pact x402",
+      "family": "pact",
+      "product_url": "https://physmatlab.com/stations/agent-economy/x402_projection/",
+      "compare_url": "https://physmatlab.com/compare/pact-x402-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Monthly SaaS Compliance API Subscriptions",
+      "incumbent_names": [
+        "Monthly SaaS Compliance APIs",
+        "Prepaid Enterprise Verification Tiers"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Public OpenAPI 3.1 / x402 discovery manifest and free sandbox dry-run verification",
+        "incumbent_median_usd": 0.25,
+        "our_anchor_usd": 0.1,
+        "our_upper_usd": 0.3,
+        "billing_unit": "per_call_usdc",
+        "billing_unit_label": "/ call (Base USDC)",
+        "price_ratio_vs_incumbent": 0.4,
+        "estimated_savings_pct": 60,
+        "checkout_url": "https://www.creem.io/product/prod_4GXBFfJ33qAP6Dsi6jTsuZ"
+      },
+      "external_standards": [
+        "HTTP 402 (x402)",
+        "Base USDC Settlement",
+        "OpenAPI 3.1",
+        ".well-known/x402.json"
+      ],
+      "core_advantages": [
+        "Autonomous HTTP 402 pay-per-call verification settled in Base USDC ($0.10/call vs $0.25 median)",
+        "Zero monthly subscription lock-in and zero human billing-portal friction for autonomous agents",
+        "Machine-discoverable via /.well-known/x402.json with cryptographic settlement receipts"
+      ],
+      "honest_limitation": "Requires an HTTP 402 / Base USDC wallet signer for metered production calls; organizations needing traditional net-30 fiat corporate invoicing should use Pact MCP or Pact CLI plans instead.",
+      "pain_error_queries": [
+        "x402 base usdc pay per call verification api",
+        "ai agent compliance api without monthly subscription",
+        "http 402 deterministic oracle endpoint discovery"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "x402_verify_dispatch"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "curl -i https://api.physmatlab.com/x402",
+        "offline_capable": false,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "HTTP / HTTPS (Autonomous Agent & API Clients)",
+        "softwareRequirements": "HTTP client with x402 Base USDC signer for paid production calls"
+      }
+    },
+    {
+      "id": "pact_ci",
+      "slug": "pact-ci",
+      "brand_name": "Pact CI",
+      "family": "pact",
+      "product_url": "https://physmatlab.com/stations/agent-economy/",
+      "compare_url": "https://physmatlab.com/compare/pact-ci-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Snyk & FOSSA Private-Repo CI",
+      "incumbent_names": [
+        "Snyk",
+        "FOSSA",
+        "Enterprise Compliance CI Suites"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "100% free for public open-source GitHub repositories with zero telemetry",
+        "incumbent_median_usd": 125,
+        "our_anchor_usd": 49,
+        "our_upper_usd": 179,
+        "billing_unit": "monthly_private_repo",
+        "billing_unit_label": "/ mo (private repo)",
+        "price_ratio_vs_incumbent": 0.392,
+        "estimated_savings_pct": 61,
+        "checkout_url": "https://www.creem.io/product/prod_13SJREJAhR1w0W10VQ8pOM"
+      },
+      "external_standards": [
+        "GitHub Actions",
+        "SARIF 2.1",
+        "CycloneDX / SPDX",
+        "Ed25519 Signed CI Keys"
+      ],
+      "core_advantages": [
+        "Drop-in GitHub Actions verifying EU CRA SBOMs, PDF/UA docs, EN 16931 schemas & code hygiene",
+        "Emits standard SARIF 2.1 diagnostics directly in Pull Requests at 0.39x Snyk/FOSSA seats",
+        "Deterministic offline-signed org keys with zero source exfiltration to vendor clouds"
+      ],
+      "honest_limitation": "Enforces deterministic build-time policy, schema, and artifact checks inside CI pipelines; does not provide continuous runtime cloud container EDR monitoring or managed vulnerability disclosure triage.",
+      "pain_error_queries": [
+        "snyk fossa github action affordable private repo alternative",
+        "eu cra sbom ci check free for open source",
+        "deterministic sarif compliance action zero vendor lock in"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "ci_sarif_policy_check"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli ci --sarif",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "GitHub Actions, GitLab CI, Linux, macOS, Windows",
+        "softwareRequirements": "GitHub Actions runner or OCI container runtime"
+      }
+    },
+    {
+      "id": "pact_ide",
+      "slug": "pact-ide",
+      "brand_name": "Pact IDE",
+      "family": "pact",
+      "product_url": "https://physmatlab.com/stations/agent-economy/",
+      "compare_url": "https://physmatlab.com/compare/pact-ide-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Cloud-Only IDE Linter Subscriptions",
+      "incumbent_names": [
+        "Cloud-Only IDE Security Linters",
+        "SaaS Compliance IDE Extensions"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Free single-file local diagnostics inside VS Code and JetBrains IDEs",
+        "incumbent_median_usd": 180,
+        "our_anchor_usd": 79,
+        "our_upper_usd": 199,
+        "billing_unit": "yearly",
+        "billing_unit_label": "/ yr",
+        "price_ratio_vs_incumbent": 0.439,
+        "estimated_savings_pct": 56,
+        "checkout_url": "https://www.creem.io/product/prod_13SJREJAhR1w0W10VQ8pOM"
+      },
+      "external_standards": [
+        "VS Code Extension API",
+        "JetBrains Plugin Platform",
+        "LSP Diagnostics"
+      ],
+      "core_advantages": [
+        "Offline inline diagnostics for compliance schemas, engineering constants, and code hygiene",
+        "Zero source-code upload to cloud linter backends — safe for air-gapped R&D teams",
+        "Predictable $79/yr license at 0.44x cloud IDE compliance subscriptions"
+      ],
+      "honest_limitation": "Focused on deterministic local static and schema diagnostics; does not perform whole-repository AI code generation or cloud-hosted multi-repo security posture dashboards.",
+      "pain_error_queries": [
+        "vs code jetbrains offline compliance linter no cloud upload",
+        "cloud linter subscription alternative local static diagnostics",
+        "air gapped ide plugin sbom and schema verification"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "ide_lsp_diagnostics"
+        ],
+        "x402_enabled": false,
+        "cli_entry": "kova-cli lsp",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "VS Code, JetBrains IDEs (Windows, macOS, Linux)",
+        "softwareRequirements": "VS Code 1.85+ or JetBrains 2024.1+; runs fully offline"
+      }
+    },
+    {
+      "id": "pact_flow",
+      "slug": "pact-flow",
+      "brand_name": "Pact Flow",
+      "family": "pact",
+      "product_url": "https://physmatlab.com/stations/agent-economy/",
+      "compare_url": "https://physmatlab.com/compare/pact-flow-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "Apify & Zapier Commercial Verification Actors",
+      "incumbent_names": [
+        "Apify Commercial Actors",
+        "Zapier Premium Connectors",
+        "Browser-Farm Scrapers"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Community n8n, Zapier, and Apify single-event deterministic verification nodes",
+        "incumbent_median_usd": 149,
+        "our_anchor_usd": 59,
+        "our_upper_usd": 199,
+        "billing_unit": "monthly",
+        "billing_unit_label": "/ mo",
+        "price_ratio_vs_incumbent": 0.396,
+        "estimated_savings_pct": 60,
+        "checkout_url": "https://www.creem.io/product/prod_13SJREJAhR1w0W10VQ8pOM"
+      },
+      "external_standards": [
+        "n8n Community Node",
+        "Apify Actor Schema",
+        "Zapier JSON Webhooks",
+        "OpenAPI 3.1"
+      ],
+      "core_advantages": [
+        "Replaces brittle LLM validation prompts and browser farms in n8n/Zapier/Apify workflows",
+        "Deterministic JSON outputs for PDF, EN 16931 invoice, SBOM, and PII verification nodes",
+        "Predictable $59/mo commercial tier at 0.40x typical verification actor bundles"
+      ],
+      "honest_limitation": "Provides deterministic transformation and verification connector nodes for automation platforms; does not bypass anti-bot protected web scraping targets or replace general-purpose iPaaS orchestrators.",
+      "pain_error_queries": [
+        "n8n deterministic pdf invoice validator node",
+        "apify zapier verification actor affordable alternative",
+        "replace fragile llm workflow validation node deterministic"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "flow_node_verify"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "npx @physmat/pact-flow",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "n8n, Zapier, Apify, Self-Hosted Node.js",
+        "softwareRequirements": "n8n / Zapier / Apify workflow host"
+      }
+    },
+    {
+      "id": "pact_cli",
+      "slug": "pact-cli",
+      "brand_name": "Pact CLI",
+      "family": "pact",
+      "product_url": "https://physmatlab.com/stations/agent-economy/",
+      "compare_url": "https://physmatlab.com/compare/pact-cli-alternative/",
+      "back_nav_url": "https://physmatlab.com/stations/",
+      "incumbent_primary": "License-Server Locked Enterprise CLIs",
+      "incumbent_names": [
+        "Enterprise Air-Gapped Compliance CLIs",
+        "FlexLM-Locked Verification Toolchains"
+      ],
+      "incumbent_price_source": "verified_public_benchmark",
+      "pricing": {
+        "free_tier_usd": 0,
+        "free_tier_scope": "Free single-file local CLI verification (kova-cli) with zero account or telemetry",
+        "incumbent_median_usd": 299,
+        "our_anchor_usd": 129,
+        "our_upper_usd": 499,
+        "billing_unit": "yearly_offline_key",
+        "billing_unit_label": "/ yr (offline key)",
+        "price_ratio_vs_incumbent": 0.431,
+        "estimated_savings_pct": 57,
+        "checkout_url": "https://www.creem.io/product/prod_4zyjNT2o9I29IT7ybe6RhD"
+      },
+      "external_standards": [
+        "POSIX Exit Codes",
+        "JSON / SARIF Stdout",
+        "Ed25519 Offline License"
+      ],
+      "core_advantages": [
+        "Single cross-platform offline CLI unifying PDF, SBOM, EN 16931, DXF, and physics verification",
+        "Ed25519 offline license file — runs cleanly in air-gapped Docker and CI builds with zero phone-home",
+        "Predictable $129/yr offline key at 0.43x legacy enterprise CLI seats"
+      ],
+      "honest_limitation": "Designed for headless terminal, batch scripts, and air-gapped pipelines; users needing visual interactive canvases or point-and-click editing should use the companion Kova browser workbenches.",
+      "pain_error_queries": [
+        "air gapped compliance cli without license server",
+        "offline pdf sbom einvoice batch validator docker cli",
+        "kova cli deterministic verification pipeline zero telemetry"
+      ],
+      "agent_interfaces": {
+        "mcp_tools": [
+          "cli_batch_verify"
+        ],
+        "x402_enabled": true,
+        "cli_entry": "kova-cli --help",
+        "offline_capable": true,
+        "mcp_manifest": "https://physmatlab.com/.well-known/mcp.json",
+        "x402_manifest": "https://physmatlab.com/.well-known/x402.json"
+      },
+      "software_application": {
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux (x86_64 & arm64)",
+        "softwareRequirements": "Standalone CLI binary; zero runtime network access required"
+      }
+    }
+  ]
+}

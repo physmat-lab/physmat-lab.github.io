@@ -9,7 +9,7 @@ import {
   PRESET_NAMES_ZH,
   BEND_SAMPLE_ZH,
   DFM_RULE_ZH,
-} from "./i18n.js?v=4e281696";
+} from "./i18n.js?v=dc4d68d2";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";

@@ -25,9 +25,9 @@ import {
   computeTrackChangesDiff,
   buildLatexdiffTex,
   versionHistoryTimeline,
-} from "./paper_engine.js";
+} from "./paper_engine.js?v=cec5e266";
 
-import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=4b243c71";
+import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=f201592e";
 
 const BASE = document.documentElement.dataset.base || ".";
 const ROUTE = document.documentElement.dataset.route || "home";

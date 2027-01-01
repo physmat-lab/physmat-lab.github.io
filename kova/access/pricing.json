@@ -4,7 +4,7 @@
   "product": "Kova Access",
   "product_slug": "kova_access",
   "category_id": "pdf_ua_ada_accessibility",
-  "archetype": "oxford_monograph",
+  "archetype": "civic_accessibility_auditor",
   "sibling_suite": [
     "Kova PDF",
     "Kova Cut",
@@ -13,7 +13,7 @@
   ],
   "tool_count": 4,
   "industrial_engines": [
-    "KovaAccessEngine (PDF/UA-1 Binary Scanner + WCAG 2.2 / APCA Contrast Core)"
+    "KovaAccessEngine (Binary PDF/UA-1 ArrayBuffer Scanner + HTML5 WCAG 2.2 DOM Auditor + APCA W3 Contrast & VPAT Core)"
   ],
   "currency": "USD",
   "business_model": "freemium_saas_subscription_with_signed_license_entitlement",

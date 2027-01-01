@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="en" data-route="home" data-base="." data-archetype="industrial_darkroom">
+<html lang="en" data-route="home" data-base="." data-archetype="observatory_darkroom">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <meta name="theme-color" content="#08090a"/>
-  <title>Kova Astro — Offline Richardson-Lucy PSF Star Deconvolution</title>
-  <meta name="description" content="Synthesize 2D Moffat/Gaussian PSF kernels, execute damped pixel-level Richardson-Lucy deconvolution, measure sub-pixel FWHM/HFR sharpness gains, and subtract light-pollution gradients inside browser RAM with 0 bytes uploaded."/>
+  <meta name="theme-color" content="#07080b"/>
+  <title>Kova Astro — Deep-Sky FITS, PSF FWHM &amp; Richardson-Lucy Darkroom</title>
+  <meta name="description" content="Browser-native astrophotography darkroom: true binary FITS/TIFF parsing, PixInsight MTF Auto-STF, ABE polynomial gradient extraction, Biggs-Andrews Richardson-Lucy deconvolution, 4x star loupe, and 16-bit FITS/PNG/CSV export with 0 bytes uploaded."/>
   <meta property="og:image" content="https://physmatlab.com/kova/astro/assets/hero.jpg?v=8107683c"/>
   <link rel="canonical" href="https://physmatlab.com/kova/astro/"/>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=e452eed5"/>
-  <link rel="stylesheet" href="./styles.css?v=27b4100d"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kova Astro","brand":{"@type":"Brand","name":"Kova"},"applicationCategory":"PhotographyApplication","operatingSystem":"Web Browser (Windows, macOS, Linux, iOS, iPadOS, Android)","inLanguage":["en","zh-CN"],"url":"https://physmatlab.com/kova/astro/","description":"Synthesize 2D Moffat/Gaussian PSF kernels, execute damped pixel-level Richardson-Lucy deconvolution, measure sub-pixel FWHM/HFR sharpness gains, and subtract light-pollution gradients inside browser RAM with 0 bytes uploaded.","featureList":["Richardson-Lucy Deconvolution: Run true 2D iterative Richardson-Lucy deconvolution with Tikhonov deringing, Before/After Canvas view, and FWHM gain.","FWHM & HFR Star Meter: Detect stars with MAD sky noise clipping and measure sub-pixel centroid, FWHM (px & arcsec), HFR, and ellipticity.","2D PSF Kernel Synthesizer: Construct unit-normalized 2D Moffat, Gaussian, and Airy PSF kernels with encircled energy radii EE50/EE80/EE90.","Quadratic Gradient Flattener: Fit a sigma-clipped 2D quadratic surface via 6x6 normal equations to subtract urban skyglow and optical vignetting."],"offers":[{"@type":"Offer","name":"Starter Darkroom","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Kova Astro Pro","price":"39","priceCurrency":"USD","billingIncrement":"P1Y"},{"@type":"Offer","name":"Observatory & Kova Pass","price":"79","priceCurrency":"USD","billingIncrement":"P1Y"}]}</script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=7a63fe87"/>
+  <link rel="stylesheet" href="./styles.css?v=022d89a3"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kova Astro","brand":{"@type":"Brand","name":"Kova"},"applicationCategory":"PhotographyApplication","operatingSystem":"Web Browser (Windows, macOS, Linux, iOS, iPadOS, Android)","inLanguage":["en","zh-CN"],"url":"https://physmatlab.com/kova/astro/","description":"Browser-native astrophotography darkroom: true binary FITS/TIFF parsing, PixInsight MTF Auto-STF, ABE polynomial gradient extraction, Biggs-Andrews Richardson-Lucy deconvolution, 4x star loupe, and 16-bit FITS/PNG/CSV export with 0 bytes uploaded.","featureList":["Binary FITS 4.0 & 16-bit TIFF linear loader with header inspector","PixInsight-grade MTF Auto-STF, Before/After Split Wipe, Blink Toggle & 4x Star Inspector Loupe","Biggs-Andrews accelerated Richardson-Lucy deconvolution with Tikhonov deringing and <0.1% photometric flux conservation","Sigma-clipped 2D polynomial ABE/DBE gradient extraction, SCNR green noise reduction & direct 16-bit FITS/PNG/CSV export"],"offers":[{"@type":"Offer","name":"Starter Darkroom","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Kova Astro Pro","price":"39","priceCurrency":"USD","billingIncrement":"P1Y"},{"@type":"Offer","name":"Observatory & Kova Pass","price":"79","priceCurrency":"USD","billingIncrement":"P1Y"}]}</script>
   <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
 </head>
 <body>
   <div id="app"></div>
-  <noscript><p style="padding:24px;font-family:sans-serif;">Kova Astro executes 100% locally inside browser RAM with 0 bytes uploaded. Enable JavaScript to launch the workbench.</p></noscript>
-  <script src="./engines/kova_astro_engine.js?v=4ddc272b"></script>
-  <script type="module" src="./app.js?v=86edf036"></script>
+  <noscript><p style="padding:24px;font-family:sans-serif;">Kova Astro executes 100% locally inside browser RAM with 0 bytes uploaded. Enable JavaScript to launch the observatory darkroom.</p></noscript>
+  <script src="./engines/kova_astro_engine.js?v=fc6d34e0"></script>
+  <script type="module" src="./app.js?v=fc9636f5"></script>
 </body>
 </html>

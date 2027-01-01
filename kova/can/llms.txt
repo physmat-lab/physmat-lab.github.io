@@ -1,12 +1,13 @@
 # Kova CAN (Kova Branded House)
 
-Archetype: cleanroom_compliance
+Archetype: automotive_bus_oscilloscope
 Category: automotive_can_dbc_audit
-Local Tools (4, 0 bytes uploaded):
-- CAN DBC Frame Bit-Decoder (/dbc-frame-decoder/): Parse BO_/SG_ DBC specs and extract Intel (@1) & Motorola (@0) signed/unsigned bitfields from .asc or HEX logs.
-- CAN Log Regression Diff (/can-log-diff/): Compare baseline vs candidate CAN captures in physical units to pinpoint mean drift and changed signals.
-- Excel Formula DAG Cycle Audit (/excel-dag-audit/): Build a spreadsheet dependency graph and run 3-color DFS to expose circular reference loops, dangling refs, and volatile functions.
-- Decoded Physical Signal CSV Export (/signal-csv-export/): Flatten decoded DBC time-series frames into RFC-4180 wide-table CSV with units for MATLAB, Excel, or Python analysis.
+Local Workbench Capabilities (0 bytes uploaded):
+- Multi-Channel Physical Waveform Oscilloscope (/): Overlay & stacked CAN/CAN-FD physical curves with zoom, pan, hover crosshair readout, and red fault span overlays.
+- Structured Vector DBC Editor & 8x8/64B Bit Matrix (/dbc-frame-decoder/): Edit Intel (@1) and Motorola (@0) bitfields in real time with overlap conflict detection.
+- CAN Log Regression Diff (/can-log-diff/): Compare baseline vs candidate CAN captures in engineering units with visual diverging delta bars.
+- Calibration Formula DAG Cycle Audit (/excel-dag-audit/): Interactive SVG dependency graph and 3-color DFS circular reference detector.
+- Local Artifact Export (/signal-csv-export/): Direct client-side .csv wide-table, standard .dbc library, and fault audit .json downloads.
 
-Engines: KovaCanEngine (Vector DBC Intel/Motorola Bit Extractor + Spreadsheet DFS DAG Auditor)
+Supported Bus Formats: .dbc, .asc (CAN 2.0B + CANFD), .trc (PEAK v1.1/v2.1), .csv, candump, binary .blf (LOGG/LOBJ + zlib)
 Pricing: $0 Starter Diagnostics | $49 Kova CAN Pro | $99 Powertrain Team & Kova Pass

@@ -9,7 +9,7 @@ import {
   renderLicenseActivatorHtml,
   bindLicenseActivator,
   routeHref,
-} from "./runtime_core.js?v=36b9e6d1";
+} from "./runtime_core.js?v=c898982f";
 
 const OPTICS_CFG = {
   slug: "kova_optics",
