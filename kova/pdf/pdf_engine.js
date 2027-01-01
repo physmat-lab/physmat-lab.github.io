@@ -7,6 +7,64 @@
  */
 
 let pdfjsPromise = null;
+const scriptPromises = new Map();
+
+export function ensureScript(relPath, globalCheck) {
+  if (typeof globalCheck === "function") {
+    const existing = globalCheck();
+    if (existing) return Promise.resolve(existing);
+  }
+  const cleanRel = String(relPath || "").replace(/^\.\//, "");
+  const baseAttr = typeof document !== "undefined" ? document.documentElement?.dataset?.base : "";
+  const src = baseAttr
+    ? `${baseAttr.replace(/\/$/, "")}/${cleanRel}`
+    : new URL(`./${cleanRel}`, import.meta.url).href;
+  const cacheKey = new URL(`./${cleanRel}`, import.meta.url).href;
+  if (scriptPromises.has(cacheKey)) return scriptPromises.get(cacheKey);
+
+  const p = new Promise((resolve, reject) => {
+    const existingEl = typeof document !== "undefined"
+      ? Array.from(document.scripts).find((s) => s.src === cacheKey || s.getAttribute("src") === src)
+      : null;
+    const finalize = () => {
+      const val = typeof globalCheck === "function" ? globalCheck() : true;
+      if (val) {
+        resolve(val);
+      } else {
+        scriptPromises.delete(cacheKey);
+        reject(new Error(`Script loaded but global missing: ${cleanRel}`));
+      }
+    };
+    if (existingEl && existingEl.dataset.kovaLoaded === "1") {
+      finalize();
+      return;
+    }
+    const el = existingEl || document.createElement("script");
+    el.addEventListener("load", () => {
+      el.dataset.kovaLoaded = "1";
+      finalize();
+    }, { once: true });
+    el.addEventListener("error", () => {
+      scriptPromises.delete(cacheKey);
+      reject(new Error(`Failed to load local bundle: ${src}`));
+    }, { once: true });
+    if (!existingEl) {
+      el.async = true;
+      el.src = src;
+      (document.head || document.body || document.documentElement).appendChild(el);
+    }
+  });
+  scriptPromises.set(cacheKey, p);
+  return p;
+}
+
+export async function ensurePdfLib() {
+  return ensureScript("vendor/pdf-lib.min.js", () => window.PDFLib);
+}
+
+export async function ensureDocxLib() {
+  return ensureScript("vendor/docx.iife.js", () => window.docx);
+}
 
 export async function getPdfJs() {
   if (!pdfjsPromise) {
@@ -38,6 +96,7 @@ export async function sha256Hex(bytes) {
 
 /** Generate realistic multi-page PDF binary specimen (including optional high-res photo specimen for real compression tests) */
 export async function generateSamplePdf(variant = "contract") {
+  await ensurePdfLib();
   const { PDFDocument, StandardFonts, rgb } = getPdfLib();
   const doc = await PDFDocument.create();
   const titleMap = {
@@ -354,6 +413,7 @@ export async function generateSampleImagePng(label = "Figure 1 — Kova Local Di
 }
 
 export async function inspectPdfPageCount(bytes, password = "") {
+  await ensurePdfLib();
   const { PDFDocument } = getPdfLib();
   const doc = await PDFDocument.load(bytes, password ? { password } : { ignoreEncryption: true });
   return doc.getPageCount();
@@ -397,6 +457,7 @@ export async function renderPdfPagesToCanvases(bytes, scale = 0.65, maxPages = 1
 
 /** 1. Merge PDF */
 export async function mergePdfs(fileEntries) {
+  await ensurePdfLib();
   const { PDFDocument } = getPdfLib();
   const merged = await PDFDocument.create();
   let totalPages = 0;
@@ -412,6 +473,7 @@ export async function mergePdfs(fileEntries) {
 
 /** 2. Split PDF */
 export async function splitPdf(fileEntry, rangeStr) {
+  await ensurePdfLib();
   const { PDFDocument } = getPdfLib();
   const src = await PDFDocument.load(fileEntry.bytes, { ignoreEncryption: true });
   const max = src.getPageCount();
@@ -437,6 +499,7 @@ export async function splitPdf(fileEntry, rangeStr) {
 
 /** 3. Smart Anti-Bloat Compress PDF (Lossless Vector OR 150/110 DPI Raster Downsampling) */
 export async function compressPdf(fileEntry, mode = "balanced") {
+  await ensurePdfLib();
   const { PDFDocument } = getPdfLib();
   const docLossless = await PDFDocument.load(fileEntry.bytes, { ignoreEncryption: true });
   docLossless.setProducer("");
@@ -465,7 +528,7 @@ export async function compressPdf(fileEntry, mode = "balanced") {
 
 /** 4. PDF to Word (.docx) — REAL Official Microsoft OOXML (.docx) Binary via Mozilla pdf.js + docx@9.24 */
 export async function pdfToWordDocx(fileEntry) {
-  const pdfjs = await getPdfJs();
+  const [pdfjs] = await Promise.all([getPdfJs(), ensureDocxLib()]);
   const docx = getDocxLib();
   const pdf = await pdfjs.getDocument({ data: fileEntry.bytes.slice(0), isEvalSupported: false, useSystemFonts: true, verbosity: 0 }).promise;
   const sections = [];
@@ -521,6 +584,7 @@ export async function pdfToWordDocx(fileEntry) {
 
 /** 5. Protect & Unlock PDF — REAL Native AES-256 PDF Encryption via @cantoo/pdf-lib */
 export async function protectOrUnlockPdf(fileEntry, mode = "protect", password = "") {
+  await ensurePdfLib();
   const { PDFDocument } = getPdfLib();
   if (mode === "unlock") {
     const doc = await PDFDocument.load(fileEntry.bytes, password ? { password, ignoreEncryption: true } : { ignoreEncryption: true });
@@ -540,6 +604,7 @@ export async function protectOrUnlockPdf(fileEntry, mode = "protect", password =
 
 /** 6. Edit & Annotate PDF — Real Vector Text & Highlight Injection */
 export async function annotatePdf(fileEntry, noteText = "APPROVED — Reviewed locally via Kova PDF", pageNum = 1, addHighlight = true) {
+  await ensurePdfLib();
   const { PDFDocument, StandardFonts, rgb } = getPdfLib();
   const doc = await PDFDocument.load(fileEntry.bytes, { ignoreEncryption: true });
   const font = await doc.embedFont(StandardFonts.HelveticaBold);
@@ -556,6 +621,7 @@ export async function annotatePdf(fileEntry, noteText = "APPROVED — Reviewed l
 
 /** 7. Rotate & Delete */
 export async function rotatePdf(fileEntry, degreesVal = 90, deletePagesStr = "") {
+  await ensurePdfLib();
   const { PDFDocument, degrees } = getPdfLib();
   const doc = await PDFDocument.load(fileEntry.bytes, { ignoreEncryption: true });
   const delSet = new Set(String(deletePagesStr || "").split(",").map((x) => parseInt(x.trim(), 10) - 1).filter((n) => Number.isFinite(n) && n >= 0));
@@ -573,6 +639,7 @@ export async function rotatePdf(fileEntry, degreesVal = 90, deletePagesStr = "")
 
 /** 8. Images to PDF */
 export async function imagesToPdf(imgEntries, marginPt = 28) {
+  await ensurePdfLib();
   const { PDFDocument } = getPdfLib();
   const doc = await PDFDocument.create();
   for (const img of imgEntries) {
@@ -604,6 +671,7 @@ export async function pdfToImages(fileEntry, format = "image/png", dpiScale = 2.
 
 /** 10. Sign PDF */
 export async function signPdf(fileEntry, sigPngBytes, pageNum = 1) {
+  await ensurePdfLib();
   const { PDFDocument } = getPdfLib();
   const doc = await PDFDocument.load(fileEntry.bytes, { ignoreEncryption: true });
   const png = await doc.embedPng(sigPngBytes);
@@ -617,6 +685,7 @@ export async function signPdf(fileEntry, sigPngBytes, pageNum = 1) {
 
 /** 11. Watermark PDF */
 export async function watermarkPdf(fileEntry, text = "CONFIDENTIAL", opacity = 0.22) {
+  await ensurePdfLib();
   const { PDFDocument, StandardFonts, rgb, degrees } = getPdfLib();
   const doc = await PDFDocument.load(fileEntry.bytes, { ignoreEncryption: true });
   const font = await doc.embedFont(StandardFonts.HelveticaBold);
@@ -630,6 +699,7 @@ export async function watermarkPdf(fileEntry, text = "CONFIDENTIAL", opacity = 0
 
 /** 12. Page Numbers & Bates */
 export async function numberAndBatesPdf(fileEntry, mode = "page_of", prefix = "DEF-", startNum = 142) {
+  await ensurePdfLib();
   const { PDFDocument, StandardFonts, rgb } = getPdfLib();
   const doc = await PDFDocument.load(fileEntry.bytes, { ignoreEncryption: true });
   const font = await doc.embedFont(StandardFonts.CourierBold);
@@ -647,7 +717,7 @@ export async function numberAndBatesPdf(fileEntry, mode = "page_of", prefix = "D
 
 /** 13. Irreversible Pixel-Burn Redact (Zero Hidden Text Layer + Raw-Byte Audit) */
 export async function burnRedactedPdf(fileEntry, boxesNormalized, reasonLabel = "FRCP 5.2") {
-  const rendered = await renderPdfPagesToCanvases(fileEntry.bytes, 2.0, 20);
+  const [rendered] = await Promise.all([renderPdfPagesToCanvases(fileEntry.bytes, 2.0, 20), ensurePdfLib()]);
   const { PDFDocument } = getPdfLib();
   const outDoc = await PDFDocument.create();
   let boxesBurned = 0;
@@ -678,6 +748,7 @@ export async function burnRedactedPdf(fileEntry, boxesNormalized, reasonLabel = 
 
 /** 14. Binary Compliance Preflight (PDF/UA-1 ADA + PDF/X-4 Trim/Bleed) */
 export async function runCompliancePreflight(fileEntry) {
+  await ensurePdfLib();
   const { PDFDocument, PDFName } = getPdfLib();
   const doc = await PDFDocument.load(fileEntry.bytes, { ignoreEncryption: true });
   const catalog = doc.catalog;
@@ -1118,7 +1189,7 @@ export async function compareTwoPdfs(fileA, fileB) {
 /** 17. OCR & Searchable Layer — Real Pixel-Ink Diagnostics + High-Contrast Cleanup + Embedded Searchable Text Layer */
 export async function ocrAndSearchablePdf(fileEntry, options = {}) {
   const { cleanup = true, indexNote = "" } = options;
-  const pdfjs = await getPdfJs();
+  const [pdfjs] = await Promise.all([getPdfJs(), ensurePdfLib()]);
   const { PDFDocument, StandardFonts, rgb } = getPdfLib();
   const srcPdfJs = await pdfjs.getDocument({ data: fileEntry.bytes.slice(0), isEvalSupported: false, useSystemFonts: true, verbosity: 0 }).promise;
   const srcLibDoc = await PDFDocument.load(fileEntry.bytes, { ignoreEncryption: true });

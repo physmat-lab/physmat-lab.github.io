@@ -2,7 +2,7 @@
   "schema": "KOVA_FORM_VERIFICATION_RECEIPT_V1",
   "solver": "Kova Form",
   "version": "1.0.0",
-  "verified_at_utc": "2027-01-01T13:12:47.591Z",
+  "verified_at_utc": "2027-01-01T13:46:09.311Z",
   "node_version": "v24.19.0",
   "overall_status": "PASS",
   "passed_checks": 6,
@@ -68,7 +68,7 @@
       "parts_count": 1000,
       "non_finite_count": 0,
       "deterministic": true,
-      "elapsed_ms": 8.159,
+      "elapsed_ms": 8.571,
       "budget_ms": 100,
       "springback_range_deg": [
         0.275,

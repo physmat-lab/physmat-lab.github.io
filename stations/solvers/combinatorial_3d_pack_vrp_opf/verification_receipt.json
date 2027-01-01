@@ -2,7 +2,7 @@
   "product": "Kova Opt",
   "suite": "combinatorial_3d_pack_vrp_opf",
   "status": "PASS",
-  "verifiedAtUtc": "2027-01-01T13:12:47.338Z",
+  "verifiedAtUtc": "2027-01-01T13:46:09.037Z",
   "nodeVersion": "v24.19.0",
   "summary": {
     "totalChecks": 14,
@@ -12,14 +12,14 @@
       "volumeUtilizationPct": 79.25,
       "minSupportPct": 70,
       "cogEccentricityY": 3.25,
-      "coldMs": 39.559,
-      "warmMs": 24.196
+      "coldMs": 42.783,
+      "warmMs": 26.947
     },
     "jobShop_6x6": {
       "makespan": 66,
       "rule": "MWKR",
       "avgUtilizationPct": 59.34,
-      "runtimeMs": 8.192
+      "runtimeMs": 10.022
     },
     "dcOpf_5bus": {
       "totalCostPerHr": 21854.34,
@@ -27,7 +27,7 @@
       "lmpSpread": 26.9306,
       "powerBalanceResidualMW": 2.2737367544323206e-13,
       "maxThermalViolationMW": 2.842170943040401e-14,
-      "runtimeMs": 5.124
+      "runtimeMs": 5.571
     }
   },
   "checks": [
@@ -64,7 +64,7 @@
     {
       "id": "pack3d_latency_lt_150ms",
       "passed": true,
-      "metric": "cold=39.559ms, warm=24.196ms",
+      "metric": "cold=42.783ms, warm=26.947ms",
       "threshold": "< 150ms"
     },
     {
@@ -116,5 +116,5 @@
       "threshold": "audit.passed == true"
     }
   ],
-  "sha256": "3f3c28a858506d07dc416f9c8b3008752e192f8814ebf19176304e05cc7869c8"
+  "sha256": "9d91495946cb5cba64a2b921e2a982ce88136540e8d5b12f22210a9c58f8afb5"
 }

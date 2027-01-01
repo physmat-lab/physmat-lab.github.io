@@ -2,7 +2,7 @@
   "product": "Kova Cell",
   "suite": "battery_ecm_thermal_bms",
   "status": "PASS",
-  "verifiedAtUtc": "2027-01-01T13:12:47.186Z",
+  "verifiedAtUtc": "2027-01-01T13:46:08.860Z",
   "nodeVersion": "v24.19.0",
   "summary": {
     "totalChecks": 11,
@@ -102,5 +102,5 @@
       "threshold": "> 1.8x longer cycle life"
     }
   ],
-  "sha256": "50f00d66dca049b480208c6f92e44364f5eef430b08bb1b79938e17719d7bd70"
+  "sha256": "ddf465b511c57fe6c8e96bb4be6a53444bfc17d2b31f4b2a581f7b3a5027fc62"
 }

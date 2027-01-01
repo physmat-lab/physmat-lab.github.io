@@ -3,18 +3,18 @@
   "product_slug": "kova_clean",
   "product_name": "Kova Clean",
   "category_id": "offline_pii_data_clean",
-  "archetype": "swiss_atelier",
-  "svg_primitives": 6,
+  "archetype": "cleanroom_grid",
+  "svg_primitives": 7,
   "routes_count": 7,
   "tools_count": 4,
   "hashes": {
-    "styles_css": "893ecce4",
-    "runtime_core_js": "36b9e6d1",
-    "app_js": "26c41e4c",
-    "favicon_svg": "dea0371d",
-    "assets/hero.jpg": "a51db4b0",
+    "styles_css": "ec125621",
+    "runtime_core_js": "c898982f",
+    "app_js": "115190d8",
+    "favicon_svg": "72dee0bd",
+    "assets/hero.jpg": "b2d845b4",
     "engines": {
-      "kova_clean_engine.js": "421f17aa"
+      "kova_clean_engine.js": "688f0866"
     }
   }
 }

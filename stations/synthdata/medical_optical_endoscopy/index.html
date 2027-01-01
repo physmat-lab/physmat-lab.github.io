@@ -737,9 +737,53 @@
   </style>
   <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
   <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
-  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station2_synthdata_hero.jpg"/>
 </head>
 <body>
+<style data-kova-return-style="1">
+  .kova-return-bar{position:relative;z-index:50;flex:0 0 auto;width:100%;height:36px;min-height:36px;background:#0c0d10;border-bottom:1px solid rgba(255,255,255,0.08);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",sans-serif;font-size:12.5px;line-height:1;color:#b4b8c2}
+  .kova-return-bar-inner{max-width:1440px;height:100%;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  .kova-return-bar-inner::-webkit-scrollbar{display:none}
+  .kova-return-bar a{color:#b4b8c2;text-decoration:none;font-weight:500;display:inline-flex;align-items:center;height:100%;transition:color 140ms ease}
+  .kova-return-bar a:hover{color:#f7f8f8}
+  .kova-rb-links{display:inline-flex;align-items:center;gap:10px;flex:none}
+  .kova-rb-sep{color:rgba(255,255,255,0.22);user-select:none}
+  @media (max-width:560px){.kova-return-bar-inner{padding:0 14px;font-size:12px}}
+</style>
+<nav class="kova-return-bar" data-kova-return-bar="1" aria-label="Breadcrumb">
+  <div class="kova-return-bar-inner">
+    <a class="kova-rb-back" href="../index.html" data-rb-en="← Back to Vero Datasets" data-rb-zh="← 返回Vero 数据集">← Back to Vero Datasets</a>
+    <div class="kova-rb-links">
+      <a href="../../index.html" data-rb-en="Engineering" data-rb-zh="工程组件库">Engineering</a>
+      <span class="kova-rb-sep" aria-hidden="true">·</span>
+      <a href="../../../kova/index.html" data-rb-en="All Tools · Kova" data-rb-zh="全部工具 · Kova">All Tools · Kova</a>
+    </div>
+  </div>
+</nav>
+<script data-kova-return-script="1">
+(function(){
+  function getLang(){
+    try{var s=localStorage.getItem("kova_lang");if(s==="zh"||s==="en")return s;}catch(e){}
+    var dl=document.documentElement.getAttribute("data-lang")||document.documentElement.lang||"";
+    if(dl.toLowerCase().indexOf("zh")===0)return "zh";
+    if(dl.toLowerCase().indexOf("en")===0)return "en";
+    return String(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";
+  }
+  function syncBar(){
+    var bar=document.querySelector('[data-kova-return-bar="1"]');
+    if(!bar)return;
+    var zh=getLang()==="zh";
+    bar.querySelectorAll("[data-rb-en][data-rb-zh]").forEach(function(el){
+      el.textContent=zh?el.getAttribute("data-rb-zh"):el.getAttribute("data-rb-en");
+    });
+  }
+  syncBar();
+  window.addEventListener("storage",function(ev){if(ev.key==="kova_lang")syncBar();});
+  if(typeof MutationObserver==="function"){
+    new MutationObserver(syncBar).observe(document.documentElement,{attributes:true,attributeFilter:["lang","data-lang"]});
+  }
+})();
+</script>
   <div class="ambient-dome"></div>
   <div class="shell">
     <header>
@@ -985,7 +1029,7 @@
           <ul class="feature-list">
             <li data-i18n="t3_f1">按贵司真实内窥镜滤光片响应曲线与鱼眼内参精确建模</li>
             <li data-i18n="t3_f2">支持稀缺早癌分型 (IPCL B1/B2/B3, JNET 2B/3) 靶向扩增</li>
-            <li data-i18n="t3_f3">双向 NDA + 离线容器交付 + CI 物理守恒回归门禁</li>
+            <li data-i18n="t3_f3">双向 NDA + 离线容器交付 + CI 物理守恒回归校验</li>
           </ul>
           <a class="btn btn-secondary" href="mailto:hello@physmatlab.com?subject=PhysData%20Medical%20Optics%20Enterprise%20Custom%20Pipeline" data-i18n="t3_cta">预约光学架构师对接</a>
         </div>
@@ -1054,7 +1098,7 @@
           t3_badge: '企业私有光学产线', t3_unit: '按传感器标定定制 · 100,000+ 帧独占交付',
           t3_f1: '按贵司真实内窥镜滤光片响应曲线与鱼眼内参精确建模',
           t3_f2: '支持稀缺早癌分型 (IPCL B1/B2/B3, JNET 2B/3) 靶向扩增',
-          t3_f3: '双向 NDA + 离线容器交付 + CI 物理守恒回归门禁',
+          t3_f3: '双向 NDA + 离线容器交付 + CI 物理守恒回归校验',
           t3_cta: '预约光学架构师对接',
           domain_all: '全部 (24)', domain_upper_gi: '上消化道', domain_lower_gi: '下消化道', domain_airway: '支气管', domain_surgical_path: '外科病理',
           tag_lesion: '含病灶', tag_normal: '正常对照',

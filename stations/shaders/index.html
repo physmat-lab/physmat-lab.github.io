@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-  <title>Faro — 0 KB Analytic Real-Time Shaders (UE5 · Unity · Blender · Vulkan · WebGL2)</title>
-  <meta name="description" content="Zero-LUT analytical graphics shaders verified for energy conservation, reciprocity, and 5-engine parity."/>
+  <title>Faro Shaders — Real-Time Analytic Materials (0 KB LUT)</title>
+  <meta name="description" content="Zero-LUT analytic graphics shaders verified for energy conservation, reciprocity, and 5-engine parity across UE5, Unity, Blender, Vulkan, and WebGL2."/>
   <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
   <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
-  <meta property="og:title" content="Faro — 0 KB Analytic Real-Time Shaders (UE5 · Unity · Blender · Vulkan · WebGL2)"/>
-  <meta property="og:description" content="Zero-LUT analytical graphics shaders verified for energy conservation, reciprocity, and 5-engine parity."/>
+  <meta property="og:title" content="Faro Shaders — Real-Time Analytic Materials (0 KB LUT)"/>
+  <meta property="og:description" content="Zero-LUT analytic graphics shaders verified for energy conservation, reciprocity, and 5-engine parity across UE5, Unity, Blender, Vulkan, and WebGL2."/>
   <meta property="og:image" content="https://physmatlab.com/stations/assets/station1_shaders_hero.jpg"/>
   <style>
   @font-face{font-family:"Geist";src:url("/kova/pdf/fonts/geist-sans.woff2") format("woff2");font-weight:100 900;font-display:swap}
   @font-face{font-family:"Geist Mono";src:url("/kova/pdf/fonts/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
   :root{
     --font-sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",sans-serif;
-    --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",monospace;
     --bg:#fafaf8;--surface:#ffffff;--ink:#111317;--muted:#525b68;--line:#e4e2dc;--accent:#111317;
   }
   *{box-sizing:border-box}
@@ -23,141 +23,147 @@
   a{color:inherit;text-decoration:none}
   header{position:sticky;top:0;z-index:30;background:rgba(250,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .nav{max-width:1160px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;font-size:17px;letter-spacing:-0.025em;white-space:nowrap}
-  .nav-links{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:520;color:var(--muted)}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:720;font-size:16.5px;letter-spacing:-0.025em;white-space:nowrap}
+  .nav-links{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:500;color:var(--muted)}
   .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
-  .lang-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:36px;white-space:nowrap}
-  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);min-height:460px;display:flex;align-items:center;background:#101216;color:#f5f6f8}
+  .nav-links a[aria-current="page"]{font-weight:620}
+  .lang-btn{border:none;background:transparent;color:var(--muted);padding:6px 4px;font-size:13px;font-weight:560;cursor:pointer;min-height:36px;white-space:nowrap}
+  .lang-btn:hover{color:var(--ink)}
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);min-height:440px;display:flex;align-items:center;background:#101216;color:#f5f6f8}
   .hero.light-hero{background:#f3f1ec;color:#111317}
   .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% center;opacity:.92}
   .hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,18,.94) 0%,rgba(12,14,18,.78) 44%,rgba(12,14,18,.12) 100%)}
   .hero.light-hero .hero-scrim{background:linear-gradient(90deg,rgba(245,244,240,.96) 0%,rgba(245,244,240,.82) 45%,rgba(245,244,240,.08) 100%)}
   .hero-inner{position:relative;z-index:2;max-width:1160px;width:100%;margin:0 auto;padding:56px 24px}
-  .hero-copy{max-width:560px}
-  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin:0 0 12px}
-  .hero h1{margin:0 0 14px;font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-0.035em}
+  .hero-copy{max-width:580px}
+  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.72;margin:0 0 12px}
+  .hero h1{margin:0 0 14px;font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-0.035em}
   .hero p{margin:0 0 24px;font-size:16.5px;line-height:1.58;opacity:.88}
   .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-  .btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:8px;background:#d9531e;color:#fff;font-size:14.5px;font-weight:650;min-height:44px}
+  .btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:8px;background:#d9531e;color:#fff;font-size:14.5px;font-weight:620;min-height:44px}
   .hero.light-hero .btn-primary{background:#111317;color:#fff}
-  .btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.32);color:#fff;font-size:14.5px;font-weight:580;min-height:44px}
+  .btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.32);color:#fff;font-size:14.5px;font-weight:560;min-height:44px}
   .hero.light-hero .btn-ghost{border-color:rgba(17,19,23,.25);color:#111317}
   main{max-width:1160px;margin:0 auto;padding:48px 24px 72px}
   .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:24px;flex-wrap:wrap}
-  .section-head h2{margin:0;font-size:22px;letter-spacing:-0.025em}
-  .section-head span{font-family:var(--font-mono);font-size:12.5px;color:var(--muted)}
+  .section-head h2{margin:0;font-size:21px;letter-spacing:-0.025em}
+  .section-head span{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
   .ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
   .card:hover{border-color:#111317}
   .card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
-  .card h3{margin:2px 0 0;font-size:20px;letter-spacing:-0.02em}
+  .card h3{margin:2px 0 0;font-size:19px;letter-spacing:-0.02em}
   .card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.58}
-  .card-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:620;flex-wrap:wrap}
+  .card-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:600;flex-wrap:wrap}
   .card-foot a.open{color:#c93d12}
   .specs-strip{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .specs-strip strong{display:block;font-size:14.5px;margin-bottom:4px}
   .specs-strip span{font-size:13.5px;color:var(--muted)}
   footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:13px;color:var(--muted)}
-  @media (max-width:860px){.nav-links{display:none}.ledger,.specs-strip{grid-template-columns:1fr}.hero{min-height:420px}.hero-inner{padding:40px 16px}main{padding:32px 16px 56px}}
+  @media (max-width:860px){.nav-links{display:none}.ledger,.specs-strip{grid-template-columns:1fr}.hero{min-height:400px}.hero-inner{padding:40px 16px}main{padding:32px 16px 56px}}
 </style>
 </head>
 <body>
   <header><div class="nav">
-    <a class="brand" href="../index.html"><span>PhysMat · Five Families</span></a>
-    <nav class="nav-links" aria-label="Production Stations">
-      <a href="../index.html"  data-en="All 5 Families" data-zh="五大家族总览">All 5 Families</a><a href="../../kova/index.html"  data-en="Kova (20 Web)" data-zh="Kova (20 旗舰)">Kova (20 Web)</a><a href="../shaders/index.html" aria-current="page" data-en="Faro Shaders" data-zh="Faro 着色器">Faro Shaders</a><a href="../synthdata/index.html"  data-en="Vero Data" data-zh="Vero 合成数据">Vero Data</a><a href="../solvers/index.html"  data-en="Takt Solvers" data-zh="Takt 求解器">Takt Solvers</a><a href="../agent-economy/index.html"  data-en="Pact Agent" data-zh="Pact 机器经济">Pact Agent</a>
+    <a class="brand" href="../index.html"><span data-en="PhysMat Engineering" data-zh="PhysMat 工程组件库">PhysMat Engineering</span></a>
+    <nav class="nav-links" aria-label="Engineering Components">
+      <a href="../index.html"  data-en="Overview" data-zh="总览">Overview</a><a href="../../kova/index.html"  data-en="Kova Tools" data-zh="Kova 工具">Kova Tools</a><a href="../shaders/index.html" aria-current="page" data-en="Faro Shaders" data-zh="Faro 着色器">Faro Shaders</a><a href="../synthdata/index.html"  data-en="Vero Datasets" data-zh="Vero 数据集">Vero Datasets</a><a href="../solvers/index.html"  data-en="Takt Solvers" data-zh="Takt 求解器">Takt Solvers</a><a href="../agent-economy/index.html"  data-en="Pact Developer" data-zh="Pact 开发者">Pact Developer</a>
     </nav>
     <button class="lang-btn" id="lang-toggle" type="button">EN / 中文</button>
   </div></header>
   <section class="hero ">
-    <img class="hero-bg" src="../assets/station1_shaders_hero.jpg" alt="Faro — 0 KB Analytic Real-Time Shaders (UE5 · Unity · Blender · Vulkan · WebGL2)"/>
+    <img class="hero-bg" src="../assets/station1_shaders_hero.jpg" alt="Faro Shaders — Real-Time Analytic Materials (0 KB LUT)"/>
     <div class="hero-scrim"></div>
     <div class="hero-inner"><div class="hero-copy">
-      <p class="eyebrow" data-en="STATION 01 · FARO OPTICAL SHADER FAMILY" data-zh="生产战 01 · FARO 零查表解析着色器家族">STATION 01 · FARO OPTICAL SHADER FAMILY</p>
-      <h1 data-en="0 KB Analytic Shaders.&lt;br/&gt;Five engines. Zero LUTs." data-zh="0 KB 解析着色器。&lt;br/&gt;五引擎同源，彻底告别 LUT。">0 KB Analytic Shaders.&lt;br/&gt;Five engines. Zero LUTs.</h1>
-      <p data-en="Closed-form optical physics replacing 64 MB lookup textures across Unreal Engine 5, Unity URP, Blender OSL, Vulkan GLSL, DaVinci DCTL, and offline WebGL2." data-zh="用闭式解析光学公式取代动辄 64 MB 的查表贴图，横跨 UE5、Unity、Blender OSL、Vulkan、DaVinci DCTL 与浏览器 WebGL2 实时验证。">Closed-form optical physics replacing 64 MB lookup textures across Unreal Engine 5, Unity URP, Blender OSL, Vulkan GLSL, DaVinci DCTL, and offline WebGL2.</p>
+      <p class="eyebrow" data-en="FARO SHADERS · 0 KB LUT" data-zh="FARO 实时着色器库 · 0 KB LUT">FARO SHADERS · 0 KB LUT</p>
+      <h1 data-en="Real-time analytic materials.&lt;br/&gt;Zero lookup textures." data-zh="实时解析材质着色器。&lt;br/&gt;零查表贴图，跨引擎交付。">Real-time analytic materials.<br/>Zero lookup textures.</h1>
+      <p data-en="Closed-form optical math replacing multi-megabyte lookup textures across Unreal Engine 5, Unity URP, Blender OSL, Vulkan GLSL, DaVinci DCTL, and browser WebGL2." data-zh="用闭式解析光学公式取代数十 MB 的查找表贴图，同步提供 UE5、Unity、Blender OSL、Vulkan、DaVinci DCTL 与浏览器 WebGL2 源码。">Closed-form optical math replacing multi-megabyte lookup textures across Unreal Engine 5, Unity URP, Blender OSL, Vulkan GLSL, DaVinci DCTL, and browser WebGL2.</p>
       <div class="hero-actions">
-        <a class="btn-primary" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" data-en="Get Studio License →" data-zh="获取五引擎商业授权 →">Get Studio License →</a>
-        <a class="btn-ghost" href="../../kova/index.html" data-en="Explore Kova 20 Flagships →" data-zh="查看 Kova 20 旗舰 →">Explore Kova 20 Flagships →</a>
+        <a class="btn-primary" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" data-en="Get Studio License →" data-zh="获取工作室授权 →">Get Studio License →</a>
+        <a class="btn-ghost" href="../../kova/index.html" data-en="All Kova Browser Tools →" data-zh="浏览 Kova 全部工具 →">All Kova Browser Tools →</a>
       </div>
     </div></div>
   </section>
   <main>
     <div class="section-head">
-      <h2 data-en="Faro Shader Lineup (Live WebGL2 Workbenches)" data-zh="Faro 全系解析着色器（均带浏览器实时 WebGL2 试看台）">Faro Shader Lineup (Live WebGL2 Workbenches)</h2>
-      <span>7 SHADERS · 0 B LUT · CONSERVATION VERIFIED</span>
+      <h2 data-en="Shader Modules (Interactive WebGL2 Previews)" data-zh="全部着色器模块（支持浏览器 WebGL2 实时预览）">Shader Modules (Interactive WebGL2 Previews)</h2>
+      <span data-en="7 MODULES · 0 KB LUT · ENERGY CONSERVING" data-zh="7 个模块 · 0 KB 查表 · 能量守恒校验">7 MODULES · 0 KB LUT · ENERGY CONSERVING</span>
     </div>
     <div class="ledger">
       <article class="card">
-        <div class="card-meta"><span>Faro · 01</span><span>LIVE FLAGSHIP · 0 B LUT</span></div>
-        <h3 data-en="Faro SSS — 0 KB 4D Analytic Subsurface Scattering" data-zh="Faro SSS — 0 KB 四维解析次表面散射">Faro SSS — 0 KB 4D Analytic Subsurface Scattering</h3>
-        <p data-en="Flagship 5-engine 0 KB LUT skin, jade, wax &amp; foliage subsurface shader (55.9 FPS @ 4K, 0.00 ms SSSS pass)." data-zh="五引擎 0 KB LUT 皮肤/玉石/蜡/植被解析次表面散射旗舰（4K 55.9 FPS，0.00 ms 后处理）。">Flagship 5-engine 0 KB LUT skin, jade, wax &amp; foliage subsurface shader (55.9 FPS @ 4K, 0.00 ms SSSS pass).</p>
+        <div class="card-meta"><span>Faro · SSS</span><span>5 ENGINES · 0 KB LUT</span></div>
+        <h3 data-en="Faro SSS — 4D Analytic Subsurface Scattering" data-zh="Faro SSS — 四维解析次表面散射">Faro SSS — 4D Analytic Subsurface Scattering</h3>
+        <p data-en="Five-engine 0 KB LUT skin, jade, wax, and foliage subsurface shader (55.9 FPS @ 4K, zero post-process blur pass)." data-zh="五引擎零查表皮肤、玉石、蜡质与植被解析次表面散射着色器（4K 55.9 FPS，无需后处理模糊通道）。">Five-engine 0 KB LUT skin, jade, wax, and foliage subsurface shader (55.9 FPS @ 4K, zero post-process blur pass).</p>
         <div class="card-foot">
           <span data-en="$49 Indie · $199 Studio" data-zh="$49 独立版 · $199 工作室">$49 Indie · $199 Studio</span>
-          <a class="open" href="/sss-4d-vtuber.html"  data-en="Open WebGL2 Lab →" data-zh="打开 WebGL2 工作台 →">Open WebGL2 Lab →</a>
+          <a class="open" href="/sss-4d-vtuber.html"  data-en="Open WebGL2 Preview →" data-zh="打开 WebGL2 预览 →">Open WebGL2 Preview →</a>
         </div>
       </article><article class="card">
-        <div class="card-meta"><span>Faro · thin_film_iridescence</span><span>5 ENGINES · 0 B LUT</span></div>
-        <h3 data-en="Faro Film — 0 KB Thin-Film Spectral Iridescence" data-zh="Faro Film — 0 KB 解析薄膜干涉虹彩">Faro Film — 0 KB Thin-Film Spectral Iridescence</h3>
-        <p data-en="Exact Airy / Belcour-Barla multi-order interference across IOR &amp; thickness (nm) for automotive paint, optical coatings &amp; pearls." data-zh="精确 Airy / Belcour-Barla 薄膜多阶干涉解析核，适用汽车变色漆、光学镀膜与珠光材质。">Exact Airy / Belcour-Barla multi-order interference across IOR &amp; thickness (nm) for automotive paint, optical coatings &amp; pearls.</p>
+        <div class="card-meta"><span>Faro · thin</span><span>5 ENGINES · 0 KB LUT</span></div>
+        <h3 data-en="Faro Film — Thin-Film Spectral Iridescence" data-zh="Faro Film — 薄膜干涉虹彩材质">Faro Film — Thin-Film Spectral Iridescence</h3>
+        <p data-en="Exact Airy / Belcour-Barla multi-order interference across IOR and thickness (nm) for automotive paint, optical coatings, and pearls." data-zh="精确 Airy / Belcour-Barla 薄膜多阶干涉解析模型，适用于汽车变色漆、光学镀膜与珠光表面。">Exact Airy / Belcour-Barla multi-order interference across IOR and thickness (nm) for automotive paint, optical coatings, and pearls.</p>
         <div class="card-foot">
           <span data-en="$39 Indie · $119 Studio" data-zh="$39 独立版 · $119 工作室">$39 Indie · $119 Studio</span>
-          <a class="open" href="./thin_film_iridescence/index.html"  data-en="Launch WebGL2 Lab →" data-zh="启动 WebGL2 实时试看 →">Launch WebGL2 Lab →</a>
+          <a class="open" href="./thin_film_iridescence/index.html"  data-en="Launch WebGL2 Preview →" data-zh="打开 WebGL2 试看 →">Launch WebGL2 Preview →</a>
         </div>
       </article><article class="card">
-        <div class="card-meta"><span>Faro · anisotropic_brushed_velvet</span><span>5 ENGINES · 0 B LUT</span></div>
-        <h3 data-en="Faro Aniso — 0 KB Anisotropic Metal &amp; Velvet Sheen" data-zh="Faro Aniso — 0 KB 各向异性拉丝金属与绒毛">Faro Aniso — 0 KB Anisotropic Metal &amp; Velvet Sheen</h3>
-        <p data-en="Exact Smith-Joint anisotropic GGX + Estevez-Kulla Charlie cloth sheen with zero lookup textures." data-zh="精确各向异性 GGX 与 Charlie 织物绒毛 BRDF，适用工业拉丝金属与高定织物，零查表。">Exact Smith-Joint anisotropic GGX + Estevez-Kulla Charlie cloth sheen with zero lookup textures.</p>
+        <div class="card-meta"><span>Faro · anisotropic</span><span>5 ENGINES · 0 KB LUT</span></div>
+        <h3 data-en="Faro Aniso — Anisotropic Metal &amp; Velvet Sheen" data-zh="Faro Aniso — 各向异性拉丝金属与绒毛">Faro Aniso — Anisotropic Metal &amp; Velvet Sheen</h3>
+        <p data-en="Exact Smith-Joint anisotropic GGX and Estevez-Kulla Charlie cloth sheen with zero lookup textures." data-zh="精确各向异性 GGX 与 Charlie 织物绒毛 BRDF，适用于工业拉丝金属与织物材质，无需查表贴图。">Exact Smith-Joint anisotropic GGX and Estevez-Kulla Charlie cloth sheen with zero lookup textures.</p>
         <div class="card-foot">
           <span data-en="$39 Indie · $119 Studio" data-zh="$39 独立版 · $119 工作室">$39 Indie · $119 Studio</span>
-          <a class="open" href="./anisotropic_brushed_velvet/index.html"  data-en="Launch WebGL2 Lab →" data-zh="启动 WebGL2 实时试看 →">Launch WebGL2 Lab →</a>
+          <a class="open" href="./anisotropic_brushed_velvet/index.html"  data-en="Launch WebGL2 Preview →" data-zh="打开 WebGL2 试看 →">Launch WebGL2 Preview →</a>
         </div>
       </article><article class="card">
-        <div class="card-meta"><span>Faro · analytic_hair_fur_marschner</span><span>5 ENGINES · 0 B LUT</span></div>
-        <h3 data-en="Faro Strand — 0 KB Analytic Hair &amp; Fur Scattering" data-zh="Faro Strand — 0 KB 解析发丝与皮毛散射">Faro Strand — 0 KB Analytic Hair &amp; Fur Scattering</h3>
-        <p data-en="Closed-form R / TT / TRT fiber scattering with melanin absorption &amp; cuticle tilt for UE5, Unity, Blender &amp; VRChat." data-zh="纯解析 R/TT/TRT 纤维散射与黑色素吸收模型，直击 UE5/Unity/BOOTH 角色渲染刚需。">Closed-form R / TT / TRT fiber scattering with melanin absorption &amp; cuticle tilt for UE5, Unity, Blender &amp; VRChat.</p>
+        <div class="card-meta"><span>Faro · analytic</span><span>5 ENGINES · 0 KB LUT</span></div>
+        <h3 data-en="Faro Strand — Analytic Hair &amp; Fur Scattering" data-zh="Faro Strand — 解析发丝与皮毛散射">Faro Strand — Analytic Hair &amp; Fur Scattering</h3>
+        <p data-en="Closed-form R / TT / TRT fiber scattering with melanin absorption and cuticle tilt for UE5, Unity, Blender, and VRChat." data-zh="纯解析 R / TT / TRT 纤维散射与黑色素吸收模型，适配 UE5、Unity、Blender 与角色渲染。">Closed-form R / TT / TRT fiber scattering with melanin absorption and cuticle tilt for UE5, Unity, Blender, and VRChat.</p>
         <div class="card-foot">
           <span data-en="$39 Indie · $119 Studio" data-zh="$39 独立版 · $119 工作室">$39 Indie · $119 Studio</span>
-          <a class="open" href="./analytic_hair_fur_marschner/index.html"  data-en="Launch WebGL2 Lab →" data-zh="启动 WebGL2 实时试看 →">Launch WebGL2 Lab →</a>
+          <a class="open" href="./analytic_hair_fur_marschner/index.html"  data-en="Launch WebGL2 Preview →" data-zh="打开 WebGL2 试看 →">Launch WebGL2 Preview →</a>
         </div>
       </article><article class="card">
-        <div class="card-meta"><span>Faro · dispersion_caustics_glass</span><span>5 ENGINES · 0 B LUT</span></div>
-        <h3 data-en="Faro Prism — 0 KB Spectral Dispersion &amp; Caustics" data-zh="Faro Prism — 0 KB 解析色散玻璃与焦散">Faro Prism — 0 KB Spectral Dispersion &amp; Caustics</h3>
-        <p data-en="Exact 3-term Schott Sellmeier dispersion (BK7/Diamond/Silica) + energy-conserving Fresnel &amp; closed-form caustics." data-zh="真实 Schott Sellmeier 色散 + R+T=1 能量守恒 + 闭式波前焦散核，珠宝/建筑玻璃刚需。">Exact 3-term Schott Sellmeier dispersion (BK7/Diamond/Silica) + energy-conserving Fresnel &amp; closed-form caustics.</p>
+        <div class="card-meta"><span>Faro · dispersion</span><span>5 ENGINES · 0 KB LUT</span></div>
+        <h3 data-en="Faro Prism — Spectral Dispersion &amp; Caustics" data-zh="Faro Prism — 光谱色散玻璃与焦散">Faro Prism — Spectral Dispersion &amp; Caustics</h3>
+        <p data-en="3-term Schott Sellmeier dispersion (BK7, Diamond, Silica) with energy-conserving Fresnel and closed-form caustics." data-zh="Schott Sellmeier 光谱色散、能量守恒菲涅尔项与闭式波前焦散，适用于珠宝与建筑玻璃。">3-term Schott Sellmeier dispersion (BK7, Diamond, Silica) with energy-conserving Fresnel and closed-form caustics.</p>
         <div class="card-foot">
           <span data-en="$39 Indie · $119 Studio" data-zh="$39 独立版 · $119 工作室">$39 Indie · $119 Studio</span>
-          <a class="open" href="./dispersion_caustics_glass/index.html"  data-en="Launch WebGL2 Lab →" data-zh="启动 WebGL2 实时试看 →">Launch WebGL2 Lab →</a>
+          <a class="open" href="./dispersion_caustics_glass/index.html"  data-en="Launch WebGL2 Preview →" data-zh="打开 WebGL2 试看 →">Launch WebGL2 Preview →</a>
         </div>
       </article><article class="card">
-        <div class="card-meta"><span>Faro · volumetric_atmosphere_fog</span><span>5 ENGINES · 0 B LUT</span></div>
-        <h3 data-en="Faro Sky — 0 KB Analytic Atmosphere &amp; Underwater" data-zh="Faro Sky — 0 KB 解析大气散射与水下光学">Faro Sky — 0 KB Analytic Atmosphere &amp; Underwater</h3>
-        <p data-en="Closed-form Chapman optical depth + Rayleigh/HG Mie phase + Jerlov underwater spectral attenuation with 0 KB 3D LUTs." data-zh="闭式 Chapman 光学深度 + Rayleigh/Mie 相函数 + Jerlov 水下光谱衰减，0 字节 3D 贴图。">Closed-form Chapman optical depth + Rayleigh/HG Mie phase + Jerlov underwater spectral attenuation with 0 KB 3D LUTs.</p>
+        <div class="card-meta"><span>Faro · volumetric</span><span>5 ENGINES · 0 KB LUT</span></div>
+        <h3 data-en="Faro Sky — Analytic Atmosphere &amp; Underwater" data-zh="Faro Sky — 解析大气散射与水下光学">Faro Sky — Analytic Atmosphere &amp; Underwater</h3>
+        <p data-en="Closed-form Chapman optical depth, Rayleigh/Mie phase functions, and Jerlov underwater attenuation without 3D LUTs." data-zh="闭式 Chapman 光学深度、Rayleigh/Mie 相函数与 Jerlov 水下光谱衰减，零 3D 查找表。">Closed-form Chapman optical depth, Rayleigh/Mie phase functions, and Jerlov underwater attenuation without 3D LUTs.</p>
         <div class="card-foot">
           <span data-en="$39 Indie · $119 Studio" data-zh="$39 独立版 · $119 工作室">$39 Indie · $119 Studio</span>
-          <a class="open" href="./volumetric_atmosphere_fog/index.html"  data-en="Launch WebGL2 Lab →" data-zh="启动 WebGL2 实时试看 →">Launch WebGL2 Lab →</a>
+          <a class="open" href="./volumetric_atmosphere_fog/index.html"  data-en="Launch WebGL2 Preview →" data-zh="打开 WebGL2 试看 →">Launch WebGL2 Preview →</a>
         </div>
       </article><article class="card">
-        <div class="card-meta"><span>Faro · cinema_lens_halation_vignette</span><span>DCTL + 5 ENGINES</span></div>
-        <h3 data-en="Faro Lens — 0 KB Resolution-Independent Cinema Halation" data-zh="Faro Lens — 0 KB 电影镜头光晕与 DCTL">Faro Lens — 0 KB Resolution-Independent Cinema Halation</h3>
-        <p data-en="Scale-invariant HD/4K/8K film halation (&lt;0.09% drift), physical cos^4 vignetting &amp; lateral CA with native DaVinci .dctl." data-zh="HD/4K/8K 半径不变性电影光晕（漂移 &lt;0.09%）+ cos⁴ 暗角 + DaVinci Resolve 原生 DCTL。">Scale-invariant HD/4K/8K film halation (&lt;0.09% drift), physical cos^4 vignetting &amp; lateral CA with native DaVinci .dctl.</p>
+        <div class="card-meta"><span>Faro · cinema</span><span>DCTL + 5 ENGINES</span></div>
+        <h3 data-en="Faro Lens — Resolution-Independent Film Halation" data-zh="Faro Lens — 电影镜头光晕与 DCTL">Faro Lens — Resolution-Independent Film Halation</h3>
+        <p data-en="Scale-invariant HD/4K/8K film halation (&lt;0.09% drift), physical cos⁴ vignetting, and lateral CA with native DaVinci .dctl." data-zh="HD / 4K / 8K 半径一致的物理电影光晕（漂移 &lt;0.09%）、cos⁴ 暗角与 DaVinci Resolve 原生 DCTL。">Scale-invariant HD/4K/8K film halation (&lt;0.09% drift), physical cos⁴ vignetting, and lateral CA with native DaVinci .dctl.</p>
         <div class="card-foot">
           <span data-en="$49 Indie · $129 Studio" data-zh="$49 独立版 · $129 工作室">$49 Indie · $129 Studio</span>
-          <a class="open" href="./cinema_lens_halation_vignette/index.html"  data-en="Launch WebGL2 Lab →" data-zh="启动 WebGL2 实时试看 →">Launch WebGL2 Lab →</a>
+          <a class="open" href="./cinema_lens_halation_vignette/index.html"  data-en="Launch WebGL2 Preview →" data-zh="打开 WebGL2 试看 →">Launch WebGL2 Preview →</a>
         </div>
       </article>
     </div>
     <section class="specs-strip">
-      <div><strong data-en="0 Bytes Texture / LUT Footprint" data-zh="0 字节贴图与查表显存占用">0 Bytes Texture / LUT Footprint</strong><span data-en="Pure analytical formulas eliminate VRAM bandwidth bottlenecks across mobile, VR, and 4K rendering." data-zh="纯解析公式彻底消除贴图采样带宽瓶颈，适配移动端、VR 与 4K 实时渲染。">Pure analytical formulas eliminate VRAM bandwidth bottlenecks across mobile, VR, and 4K rendering.</span></div><div><strong data-en="Energy Conservation Verified" data-zh="能量守恒与互易性数学验真">Energy Conservation Verified</strong><span data-en="Every kernel passes 1,000+ angle conservation checks with 0 NaN/Inf and strict R+T&lt;=1.0 bounds." data-zh="每颗着色核均通过千点入射角实测，严格保证 0 NaN、能量守恒与零伪影。">Every kernel passes 1,000+ angle conservation checks with 0 NaN/Inf and strict R+T&lt;=1.0 bounds.</span></div><div><strong data-en="5-Engine Native Source" data-zh="五引擎原生源码一次交付">5-Engine Native Source</strong><span data-en="UE5 HLSL, Unity ShaderLab, Blender OSL, Vulkan GLSL 450, and live browser WebGL2 parity." data-zh="同步交付 UE5 HLSL、Unity ShaderLab、Blender OSL、Vulkan GLSL 与实时 WebGL2 源码。">UE5 HLSL, Unity ShaderLab, Blender OSL, Vulkan GLSL 450, and live browser WebGL2 parity.</span></div>
+      <div><strong data-en="0 Bytes Texture / LUT Footprint" data-zh="0 字节贴图与查表显存占用">0 Bytes Texture / LUT Footprint</strong><span data-en="Pure analytic formulas avoid texture-fetch bandwidth bottlenecks across mobile, VR, and 4K rendering." data-zh="纯解析计算省去贴图采样带宽开销，适合移动端、VR 与 4K 实时渲染。">Pure analytic formulas avoid texture-fetch bandwidth bottlenecks across mobile, VR, and 4K rendering.</span></div><div><strong data-en="Energy Conservation Checked" data-zh="严格能量守恒与数值稳定">Energy Conservation Checked</strong><span data-en="Every shader passes 1,000+ incidence-angle checks with zero NaN/Inf and strict R+T&lt;=1.0 bounds." data-zh="每个着色模块均通过千组入射角测试，确保无 NaN 异常与严格能量守恒。">Every shader passes 1,000+ incidence-angle checks with zero NaN/Inf and strict R+T&lt;=1.0 bounds.</span></div><div><strong data-en="5-Engine Native Source" data-zh="五引擎原生源码一次交付">5-Engine Native Source</strong><span data-en="Includes UE5 HLSL, Unity ShaderLab, Blender OSL, Vulkan GLSL 450, and live browser WebGL2 reference code." data-zh="包含 UE5 HLSL、Unity ShaderLab、Blender OSL、Vulkan GLSL 与实时 WebGL2 参考实现。">Includes UE5 HLSL, Unity ShaderLab, Blender OSL, Vulkan GLSL 450, and live browser WebGL2 reference code.</span></div>
     </section>
   </main>
-  <footer data-en="PhysMat Sovereign Production Matrix — Kova · Faro · Vero · Takt · Pact · 0 bytes uploaded." data-zh="PhysMat 五大主权生产矩阵 — Kova · Faro · Vero · Takt · Pact · 全程 0 字节云端上传。">PhysMat Sovereign Production Matrix — Kova · Faro · Vero · Takt · Pact · 0 bytes uploaded.</footer>
+  <footer data-en="PhysMat Engineering — Shaders, Synthetic Datasets, Offline Solvers & Developer APIs · Local-first execution." data-zh="PhysMat 工程组件库 — 实时着色器、合成数据集、离线求解器与开发者接口 · 支持离线本地运行。">PhysMat Engineering — Shaders, Synthetic Datasets, Offline Solvers &amp; Developer APIs · Local-first execution.</footer>
   <script>
   (function(){
     var KEY="kova_lang";
+    var META={"titleEn":"Faro Shaders — Real-Time Analytic Materials (0 KB LUT)","titleZh":"Faro 实时着色器库 — 零查表解析材质源码","descEn":"Zero-LUT analytic graphics shaders verified for energy conservation, reciprocity, and 5-engine parity across UE5, Unity, Blender, Vulkan, and WebGL2.","descZh":"零查找表实时解析图形着色器库，通过能量守恒与跨引擎一致性测试，支持 UE5、Unity、Blender、Vulkan 与 WebGL2。"};
     function getLang(){try{var v=localStorage.getItem(KEY);if(v==="zh"||v==="en")return v;}catch(e){}return String(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";}
     var lang=getLang();
     function apply(){
       document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+      document.title=lang==="zh"?META.titleZh:META.titleEn;
+      var md=document.querySelector('meta[name="description"]');
+      if(md) md.setAttribute("content",lang==="zh"?META.descZh:META.descEn);
       document.querySelectorAll("[data-en][data-zh]").forEach(function(el){
         var txt=lang==="zh"?el.getAttribute("data-zh"):el.getAttribute("data-en");
         if(el.tagName==="H1") el.innerHTML=txt;

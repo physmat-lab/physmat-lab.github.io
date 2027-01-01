@@ -4,12 +4,12 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
   <meta name="theme-color" content="#ffffff"/>
-  <title>Kova Suite — 20 Local-First Industrial Web Flagships</title>
-  <meta name="description" content="Kova Suite unites 20 local-first industrial web flagships across documents, manufacturing, vision, and risk. 100% browser RAM execution, 0 bytes uploaded."/>
+  <title>Kova — Local-First Tools in Your Browser</title>
+  <meta name="description" content="Process PDFs, CAD drawings, color, and engineering files privately on your device. Every Kova tool runs in browser memory with 0 bytes uploaded."/>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg"/>
   <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
-  <meta property="og:title" content="Kova Suite — 20 Local-First Industrial Web Flagships"/>
-  <meta property="og:description" content="20 deterministic browser-RAM industrial engines with 0 bytes uploaded to cloud servers."/>
+  <meta property="og:title" content="Kova — Local-First Tools in Your Browser"/>
+  <meta property="og:description" content="Process PDFs, CAD drawings, color, and engineering files privately on your device."/>
   <meta property="og:image" content="https://physmatlab.com/kova/cut/assets/hero_laser_dark.jpg"/>
   <style>
     @font-face{font-family:"Geist";src:url("./pdf/fonts/geist-sans.woff2") format("woff2");font-weight:100 900;font-display:swap}
@@ -17,12 +17,11 @@
     :root{
       --bg:#ffffff;
       --surface:#fafaf8;
-      --line:#e6e5e0;
-      --line-strong:#14171c;
+      --line:#e8e7e2;
+      --line-hover:#14171c;
       --ink:#111317;
       --ink-2:#4b535e;
-      --ink-3:#68707c;
-      --accent:#c93018;
+      --ink-3:#737b86;
       --font-sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",sans-serif;
       --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",monospace;
     }
@@ -31,543 +30,321 @@
     body{display:flex;flex-direction:column}
     a{color:inherit;text-decoration:none}
     button{font-family:inherit}
-    header{position:sticky;top:0;z-index:30;min-height:64px;background:rgba(255,255,255,0.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center}
-    .nav{max-width:1180px;width:100%;margin:0 auto;padding:8px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:760;font-size:17.5px;letter-spacing:-0.03em;white-space:nowrap;min-height:44px;flex:none}
-    .brand-tag{font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--ink-3);padding:2px 7px;border:1px solid var(--line);border-radius:4px}
-    .nav-right{display:flex;align-items:center;gap:14px;min-width:0}
-    .links{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:550;color:var(--ink-2)}
+    header{position:sticky;top:0;z-index:30;min-height:60px;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center}
+    .nav{max-width:1080px;width:100%;margin:0 auto;padding:8px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:inline-flex;align-items:center;gap:9px;font-weight:720;font-size:17px;letter-spacing:-0.03em;white-space:nowrap;min-height:44px;flex:none}
+    .nav-right{display:flex;align-items:center;gap:22px;min-width:0}
+    .links{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500;color:var(--ink-2)}
     .links a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;transition:color .14s}
     .links a:hover{color:var(--ink)}
-    .links a.nav-stations{color:var(--ink);font-weight:620}
-    .lang-switch{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:38px;min-width:64px;padding:0 11px;border-radius:7px;border:1px solid #d4d3cc;background:#fff;color:var(--ink-3);font-size:12.5px;font-weight:560;cursor:pointer;white-space:nowrap;flex:none;transition:border-color .14s,color .14s,background .14s}
-    .lang-switch:hover{border-color:var(--ink);color:var(--ink);background:var(--surface)}
-    .lang-switch .active{color:var(--ink);font-weight:720}
-    .lang-switch .lang-sep{opacity:.42}
-    main{flex:1 0 auto;max-width:1180px;width:100%;margin:0 auto;padding:40px 24px 72px}
-    .hero{padding-bottom:28px;border-bottom:1px solid var(--line)}
-    .eyebrow{display:inline-block;font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
-    h1{margin:0 0 12px;font-size:clamp(28px,4vw,46px);line-height:1.1;letter-spacing:-0.035em;font-weight:760}
-    .lead{max-width:720px;font-size:16.5px;color:var(--ink-2);margin:0 0 22px;line-height:1.58}
-    .stations-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);transition:border-color .15s,background .15s}
-    .stations-strip:hover{border-color:var(--line-strong);background:#fff}
-    .stations-strip-copy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-width:0}
-    .stations-strip-kicker{font-family:var(--font-mono);font-size:11.5px;font-weight:700;letter-spacing:0.04em;color:var(--accent);white-space:nowrap}
-    .stations-strip-list{font-size:13.5px;color:var(--ink-2);font-weight:520}
-    .stations-strip-cta{font-size:13.5px;font-weight:650;color:var(--ink);white-space:nowrap;flex:none}
-    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:24px 0 18px}
-    .filter-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    .filter-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:13.5px;font-weight:580;cursor:pointer;white-space:nowrap;transition:border-color .14s,background .14s,color .14s}
-    .filter-btn:hover{border-color:var(--ink);color:var(--ink)}
-    .filter-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-    .filter-count{font-family:var(--font-mono);font-size:11.5px;opacity:.75}
-    .grid-meta{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-3);white-space:nowrap}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .card{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--surface);display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s,background .15s;min-width:0}
-    .card[hidden]{display:none}
-    .card:hover{border-color:var(--line-strong);transform:translateY(-2px);background:#fff}
-    .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .card-mark{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--line);background:#fff;flex:none;overflow:hidden}
-    .card-domain{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--ink-3);padding:3px 8px;border:1px solid var(--line);border-radius:5px;background:#fff;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-    .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-    .card h2{margin:2px 0 0;font-size:18.5px;letter-spacing:-0.02em;font-weight:720}
-    .card-tools{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
-    .card p{margin:0;font-size:13.8px;color:var(--ink-2);line-height:1.54}
-    .foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:620;min-height:40px}
-    .price{color:var(--ink);font-family:var(--font-mono);font-size:12.5px}
-    .go{white-space:nowrap;color:var(--ink);font-weight:650}
-    .stations-section{margin-top:48px;padding-top:30px;border-top:1px solid var(--line)}
-    .stations-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-    .stations-head h2{margin:0 0 4px;font-size:22px;letter-spacing:-0.025em}
-    .stations-head p{margin:0;font-size:14.5px;color:var(--ink-2);max-width:680px}
-    .stations-all{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:8px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font-size:13.5px;font-weight:650;white-space:nowrap;transition:background .14s,color .14s}
-    .stations-all:hover{background:var(--ink);color:#fff}
-    .stations-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-    .station-card{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--surface);display:flex;flex-direction:column;gap:6px;transition:border-color .15s,background .15s;min-width:0}
-    .station-card:hover{border-color:var(--line-strong);background:#fff}
-    .station-num{font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--accent)}
-    .station-card strong{font-size:15px;color:var(--ink);letter-spacing:-0.015em}
-    .station-card span{font-size:13px;color:var(--ink-2);line-height:1.5}
-    .hub-specs{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-    .hub-spec strong{display:block;font-size:14.5px;color:var(--ink);margin-bottom:4px}
-    .hub-spec span{display:block;font-size:13.5px;color:var(--ink-2);line-height:1.5}
-    footer{border-top:1px solid var(--line);padding:24px 24px max(24px,calc(16px + env(safe-area-inset-bottom)));text-align:center;font-size:13px;color:var(--ink-3)}
-    @media (max-width:1024px){
-      .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .stations-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .lang-switch{min-height:44px;padding:0 12px}
+    .lang-switch{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:0 2px;border:none;background:transparent;color:var(--ink-3);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;flex:none;transition:color .14s}
+    .lang-switch:hover{color:var(--ink)}
+    .lang-switch .active{color:var(--ink);font-weight:680}
+    .lang-switch .lang-sep{opacity:.38}
+    main{flex:1 0 auto;max-width:1080px;width:100%;margin:0 auto;padding:56px 24px 80px}
+    .hero{padding-bottom:44px}
+    .hero h1{margin:0 0 12px;font-size:clamp(30px,4.2vw,46px);line-height:1.1;letter-spacing:-0.035em;font-weight:740;max-width:760px}
+    .hero .lead{max-width:640px;font-size:17px;color:var(--ink-2);margin:0;line-height:1.58;font-weight:420}
+    .featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:64px}
+    .feat-card{display:flex;flex-direction:column;gap:12px;padding:22px;background:#ffffff;border:1px solid var(--line);border-radius:10px;transition:border-color .15s,background .15s;min-width:0}
+    .feat-card:hover{border-color:var(--line-hover);background:var(--surface)}
+    .feat-head{display:flex;align-items:center;gap:10px}
+    .feat-mark{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+    .feat-card h2{margin:0;font-size:17.5px;letter-spacing:-0.02em;font-weight:680}
+    .feat-card p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.55}
+    .feat-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
+    .feat-price{font-family:var(--font-mono);font-size:12px;color:var(--ink-3)}
+    .feat-go{font-weight:600;color:var(--ink);white-space:nowrap}
+    .dir-section{padding-top:8px}
+    .dir-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+    .dir-head h2{margin:0;font-size:19px;font-weight:680;letter-spacing:-0.02em}
+    .filter-tabs{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+    .filter-btn{position:relative;padding:6px 0;border:none;background:transparent;color:var(--ink-3);font-size:13.8px;font-weight:500;cursor:pointer;white-space:nowrap;min-height:36px;transition:color .14s}
+    .filter-btn:hover{color:var(--ink)}
+    .filter-btn[aria-pressed="true"]{color:var(--ink);font-weight:640}
+    .filter-btn[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-15px;height:1.5px;background:var(--ink)}
+    .dir-list{display:flex;flex-direction:column}
+    .dir-row{display:grid;grid-template-columns:minmax(150px,190px) minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:13px 6px;border-bottom:1px solid var(--line);transition:background .12s;min-height:50px}
+    .dir-row[hidden]{display:none}
+    .dir-row:hover{background:var(--surface)}
+    .dir-name{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:620;color:var(--ink);white-space:nowrap}
+    .dir-mark{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+    .dir-desc{font-size:14px;color:var(--ink-2);line-height:1.45;min-width:0}
+    .dir-price{font-family:var(--font-mono);font-size:12px;color:var(--ink-3);white-space:nowrap}
+    .dir-go{font-size:13.5px;font-weight:560;color:var(--ink);white-space:nowrap;padding-left:6px}
+    footer{border-top:1px solid var(--line);padding:28px 24px max(28px,calc(18px + env(safe-area-inset-bottom)));font-size:13px;color:var(--ink-3)}
+    .foot-inner{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+    .foot-rd{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;font-size:13.5px;color:var(--ink-2)}
+    .foot-rd a{color:var(--ink);font-weight:540;border-bottom:1px solid var(--line);transition:border-color .14s}
+    .foot-rd a:hover{border-color:var(--ink)}
+    .foot-note{font-size:12.5px;color:var(--ink-3)}
+    @media (max-width:900px){
+      .featured-grid{grid-template-columns:1fr}
+      .dir-row{grid-template-columns:minmax(140px,170px) minmax(0,1fr) auto}
+      .dir-price{display:none}
+      .lang-switch{min-height:44px}
       .filter-btn{min-height:44px}
+      .filter-btn[aria-pressed="true"]::after{bottom:-2px}
     }
     @media (max-width:720px){
       .nav{padding:6px 16px}
-      .links{display:none}
-      .brand-tag{display:none}
-      main{padding:26px 16px 52px}
-      h1{font-size:28px;line-height:1.15}
-      .lead{font-size:15px;margin-bottom:18px}
-      .stations-strip{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px}
-      .toolbar{padding:18px 0 14px}
-      .filter-tabs{gap:6px}
-      .filter-btn{padding:0 11px;font-size:13px;min-height:44px}
-      .grid,.stations-grid,.hub-specs{grid-template-columns:1fr}
-      .card{padding:18px}
+      .links{gap:14px;font-size:13.5px}
+      .links a.hide-sm{display:none}
+      main{padding:34px 16px 56px}
+      .hero{padding-bottom:28px}
+      .hero h1{font-size:29px;line-height:1.15}
+      .hero .lead{font-size:15px}
+      .featured-grid{margin-bottom:44px;gap:12px}
+      .feat-card{padding:18px}
+      .dir-head{gap:10px;padding-bottom:10px}
+      .filter-tabs{gap:14px}
+      .dir-row{grid-template-columns:1fr auto;gap:4px 12px;padding:13px 2px}
+      .dir-name{grid-column:1;grid-row:1}
+      .dir-go{grid-column:2;grid-row:1;padding-left:0}
+      .dir-desc{grid-column:1 / -1;grid-row:2;font-size:13.5px}
+      .dir-price{display:block;grid-column:1 / -1;grid-row:3;font-size:11.5px;margin-top:2px}
     }
   </style>
 </head>
 <body>
   <header><div class="nav">
-    <a class="brand" href="./index.html"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 10.5 10.5 5H15l5.5 5.5-3.2 3.2-4.6-4.6-2.4 2.4 8.2 8.2-3.2 3.2L5 12.6z" fill="#14171c"/><path d="M27 21.5 21.5 27H17l-5.5-5.5 3.2-3.2 4.6 4.6 2.4-2.4-8.2-8.2 3.2-3.2L27 19.4z" fill="#14171c"/><path d="M17.5 17.5 24 11l3 3-6.5 6.5z" fill="#b8c2cf"/><path d="M5 19.4 11.5 12.9l3.2 3.2-4.5 4.5 2.4 2.4-3.2 3.2L5 21.8z" fill="#14171c"/></svg><span>Kova Suite</span><span class="brand-tag">20 FLAGSHIPS</span></a>
+    <a class="brand" href="./index.html"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 10.5 10.5 5H15l5.5 5.5-3.2 3.2-4.6-4.6-2.4 2.4 8.2 8.2-3.2 3.2L5 12.6z" fill="#14171c"/><path d="M27 21.5 21.5 27H17l-5.5-5.5 3.2-3.2 4.6 4.6 2.4-2.4-8.2-8.2 3.2-3.2L27 19.4z" fill="#14171c"/><path d="M17.5 17.5 24 11l3 3-6.5 6.5z" fill="#b8c2cf"/><path d="M5 19.4 11.5 12.9l3.2 3.2-4.5 4.5 2.4 2.4-3.2 3.2L5 21.8z" fill="#14171c"/></svg><span>Kova</span></a>
     <div class="nav-right">
-      <nav class="links" aria-label="Kova Suite Navigation">
-        <a href="./pdf/index.html">Kova PDF</a>
-        <a href="./cut/index.html">Kova Cut</a>
-        <a href="./paper/index.html">Kova Paper</a>
-        <a class="nav-stations" href="../stations/index.html" data-i18n="nav_stations">4 Production Stations</a>
-        <a href="./pdf/pricing/index.html" data-i18n="nav_pass">Kova Pass · $69/yr</a>
+      <nav class="links" aria-label="Kova Navigation">
+        <a href="./pdf/index.html">PDF</a>
+        <a href="./cut/index.html">Cut</a>
+        <a href="./paper/index.html">Paper</a>
+        <a href="./pdf/pricing/index.html" data-i18n="nav_pricing">Pricing</a>
       </nav>
       <button class="lang-switch" id="kova-lang-toggle" type="button" aria-label="Switch language"><span id="ls-zh">中文</span><span class="lang-sep">/</span><span id="ls-en" class="active">EN</span></button>
     </div>
   </div></header>
+
   <main>
     <section class="hero">
-      <span class="eyebrow" data-i18n="eyebrow">KOVA SUITE · 20 LOCAL-FIRST INDUSTRIAL FLAGSHIPS · 99 ENGINES</span>
-      <h1 data-i18n="hero_h1">Twenty industrial engines.<br/>Zero uploads. One Kova Pass.</h1>
-      <p class="lead" data-i18n="hero_lead">Every Kova flagship executes deterministic domain kernels strictly inside browser RAM—covering documents, manufacturing, vision, and compliance with verifiable 0-byte cloud upload.</p>
-      <a class="stations-strip" href="../stations/index.html">
-        <div class="stations-strip-copy">
-          <span class="stations-strip-kicker" data-i18n="st_kicker">4 HORIZONTAL PRODUCTION STATIONS</span>
-          <span class="stations-strip-list" data-i18n="st_list">0 KB Shaders · Physics SynthData · Offline Industrial Solvers · AI Agent 6-Track Ecosystem</span>
-        </div>
-        <span class="stations-strip-cta" data-i18n="st_cta">Open Stations Hub →</span>
-      </a>
+      <h1 data-i18n="hero_h1">Local-first tools that run in your browser.</h1>
+      <p class="lead" data-i18n="hero_lead">Process PDFs, CAD drawings, color, and engineering files privately on your device.</p>
     </section>
 
-    <div class="toolbar">
-      <div class="filter-tabs" role="group" aria-label="Filter flagships by domain">
-        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true"><span data-i18n="f_all">All 20</span><span class="filter-count">20</span></button>
-        <button class="filter-btn" type="button" data-filter="docs" aria-pressed="false"><span data-i18n="f_docs">Docs &amp; Compliance</span><span class="filter-count">6</span></button>
-        <button class="filter-btn" type="button" data-filter="mfg" aria-pressed="false"><span data-i18n="f_mfg">Mfg &amp; Hardware</span><span class="filter-count">4</span></button>
-        <button class="filter-btn" type="button" data-filter="media" aria-pressed="false"><span data-i18n="f_media">Vision &amp; Media</span><span class="filter-count">5</span></button>
-        <button class="filter-btn" type="button" data-filter="ops" aria-pressed="false"><span data-i18n="f_ops">Ops &amp; Risk</span><span class="filter-count">5</span></button>
-      </div>
-      <div class="grid-meta" id="grid-meta">Showing 20 / 20 flagships</div>
-    </div>
-
-    <section class="grid" id="flagship-grid" aria-label="Kova 20 Flagships">
-      <a class="card" href="./pdf/index.html" data-prod="pdf" data-domain="docs">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#ffffff"/><polygon points="32,6 41,11.6 41,22.4 55,22.4 32,36.4 9,22.4" fill="#14171c"/><polygon points="44.6,8.4 57,20 44.6,20" fill="#d4351c"/><polygon points="9,30.8 32,44.4 55,30.8 55,36.4 32,50 9,36.4" fill="#14171c"/><polygon points="9,40.8 32,54.4 55,40.8 55,46.4 32,60 9,46.4" fill="#14171c"/></svg></span>
-          <span class="card-domain" data-prod-domain="pdf">Docs &amp; Compliance</span>
-        </div>
-        <div class="card-head">
+    <section class="featured-grid" aria-label="Featured Tools">
+      <a class="feat-card" href="./pdf/index.html">
+        <div class="feat-head">
+          <span class="feat-mark"><svg width="26" height="26" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#ffffff"/><polygon points="32,6 41,11.6 41,22.4 55,22.4 32,36.4 9,22.4" fill="#14171c"/><polygon points="44.6,8.4 57,20 44.6,20" fill="#d4351c"/><polygon points="9,30.8 32,44.4 55,30.8 55,36.4 32,50 9,36.4" fill="#14171c"/><polygon points="9,40.8 32,54.4 55,40.8 55,46.4 32,60 9,46.4" fill="#14171c"/></svg></span>
           <h2>Kova PDF</h2>
-          <span class="card-tools" data-prod-tools="pdf">17 tools</span>
         </div>
-        <p data-prod-desc="pdf">Merge, split, compress, convert PDF to Word/Excel, visual diff, offline OCR, AES-256 encrypt &amp; FRCP redact in RAM.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="pdf">$0 Free · $39/yr Pro</span>
-          <span class="go" style="color:#c93018" data-prod-cta="pdf">Open →</span>
+        <p data-feat-desc="pdf">Merge, split, compress, convert, compare, OCR, and redact PDFs privately on your device.</p>
+        <div class="feat-foot">
+          <span class="feat-price" data-feat-price="pdf">Free · $39/yr</span>
+          <span class="feat-go" data-feat-cta="pdf">Open →</span>
         </div>
-      </a><a class="card" href="./cut/index.html" data-prod="cut" data-domain="mfg">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#181d25"/><polygon points="10,10 35,10 10,35" fill="#f3f5f8"/><polygon points="41,10 54,10 54,23 45,32 45,19 32,19" fill="#f3f5f8"/><polygon points="10,41 19,32 19,45 32,45 23,54 10,54" fill="#f3f5f8"/><polygon points="29,54 54,29 54,54" fill="#f3f5f8"/><polygon points="22,22 42,22 42,30 30,42 22,42" fill="#94a0b2"/><polygon points="42,34 42,42 34,42" fill="#d9531e"/></svg></span>
-          <span class="card-domain" data-prod-domain="cut">Mfg &amp; Hardware</span>
-        </div>
-        <div class="card-head">
+      </a><a class="feat-card" href="./cut/index.html">
+        <div class="feat-head">
+          <span class="feat-mark"><svg width="26" height="26" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#181d25"/><polygon points="10,10 35,10 10,35" fill="#f3f5f8"/><polygon points="41,10 54,10 54,23 45,32 45,19 32,19" fill="#f3f5f8"/><polygon points="10,41 19,32 19,45 32,45 23,54 10,54" fill="#f3f5f8"/><polygon points="29,54 54,29 54,54" fill="#f3f5f8"/><polygon points="22,22 42,22 42,30 30,42 22,42" fill="#94a0b2"/><polygon points="42,34 42,42 34,42" fill="#d9531e"/></svg></span>
           <h2>Kova Cut</h2>
-          <span class="card-tools" data-prod-tools="cut">7 tools</span>
         </div>
-        <p data-prod-desc="cut">2D guillotine panel cutlist, DXF laser nesting, STEP/SVG bend K-factor DFM, 1D bar solver &amp; integer-cent shop BOM.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="cut">$0 Free · $39/yr Pro</span>
-          <span class="go" style="color:#c95012" data-prod-cta="cut">Open →</span>
+        <p data-feat-desc="cut">Optimize 2D panel cutlists, nest laser DXFs, check sheet-metal bends, and price shop BOMs.</p>
+        <div class="feat-foot">
+          <span class="feat-price" data-feat-price="cut">Free · $39/yr</span>
+          <span class="feat-go" data-feat-cta="cut">Open →</span>
         </div>
-      </a><a class="card" href="./paper/index.html" data-prod="paper" data-domain="docs">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#fbfaf6"/><rect x="10" y="10" width="11" height="11" fill="#14171c"/><rect x="25" y="10" width="29" height="11" fill="#14171c"/><rect x="10" y="25" width="11" height="19" fill="#14171c"/><rect x="10" y="48" width="11" height="7" fill="#14171c"/><rect x="25" y="48" width="14" height="7" fill="#14171c"/><rect x="43" y="25" width="11" height="11" fill="#14171c"/><path d="M25 26 C40 26 52 36.5 52 55 H42 C42 42.5 35 36 25 36 Z" fill="#1a4d3e"/></svg></span>
-          <span class="card-domain" data-prod-domain="paper">Docs &amp; Compliance</span>
-        </div>
-        <div class="card-head">
+      </a><a class="feat-card" href="./paper/index.html">
+        <div class="feat-head">
+          <span class="feat-mark"><svg width="26" height="26" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#fbfaf6"/><rect x="10" y="10" width="11" height="11" fill="#14171c"/><rect x="25" y="10" width="29" height="11" fill="#14171c"/><rect x="10" y="25" width="11" height="19" fill="#14171c"/><rect x="10" y="48" width="11" height="7" fill="#14171c"/><rect x="25" y="48" width="14" height="7" fill="#14171c"/><rect x="43" y="25" width="11" height="11" fill="#14171c"/><path d="M25 26 C40 26 52 36.5 52 55 H42 C42 42.5 35 36 25 36 Z" fill="#1a4d3e"/></svg></span>
           <h2>Kova Paper</h2>
-          <span class="card-tools" data-prod-tools="paper">7 tools</span>
         </div>
-        <p data-prod-desc="paper">Offline NeurIPS/IEEE/ACM margin &amp; font PDF preflight, BibTeX/DOI .diff audit, POSIX ustar arXiv bundler &amp; blind scrub.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="paper">$0 Free · $29/yr Pro</span>
-          <span class="go" style="color:#1a4d3e" data-prod-cta="paper">Open →</span>
-        </div>
-      </a><a class="card" href="./color/index.html" data-prod="color" data-domain="media">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#0c0d10"/><circle cx="32" cy="32" r="22" stroke="#d88a48" stroke-width="2.6"/><circle cx="35" cy="30" r="14" stroke="#f2b372" stroke-width="1.8" stroke-opacity="0.85"/><polygon points="32,14 45,38 19,38" stroke="#f7f8f8" stroke-width="2.2" fill="rgba(216,138,72,0.16)"/><polygon points="32,24 39,36 25,36" fill="#5ebcb6"/><line x1="10" y1="32" x2="17" y2="32" stroke="#8a8f98" stroke-width="2"/><line x1="47" y1="32" x2="54" y2="32" stroke="#8a8f98" stroke-width="2"/><circle cx="32" cy="32" r="2.6" fill="#f7f8f8"/></svg></span>
-          <span class="card-domain" data-prod-domain="color">Vision &amp; Media</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova Color</h2>
-          <span class="card-tools" data-prod-tools="color">4 tools</span>
-        </div>
-        <p data-prod-desc="color">Resolution-independent Gaussian film halation, ACES 2.0 RRT/ODT mapping &amp; native Resolve .dctl / 3D .cube LUT export.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="color">$0 Free · $39/yr Pro</span>
-          <span class="go" style="color:#b5671c" data-prod-cta="color">Open →</span>
-        </div>
-      </a><a class="card" href="./press/index.html" data-prod="press" data-domain="docs">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#ffffff"/><circle cx="32" cy="32" r="18" stroke="#14171c" stroke-width="2.6"/><line x1="32" y1="6" x2="32" y2="58" stroke="#14171c" stroke-width="2.2"/><line x1="6" y1="32" x2="58" y2="32" stroke="#14171c" stroke-width="2.2"/><rect x="19" y="19" width="10" height="10" rx="1.5" fill="#0088cc"/><rect x="35" y="19" width="10" height="10" rx="1.5" fill="#c9246c"/><rect x="19" y="35" width="10" height="10" rx="1.5" fill="#d49a00"/><rect x="35" y="35" width="10" height="10" rx="1.5" fill="#14171c"/><circle cx="32" cy="32" r="3.2" fill="#c93018"/></svg></span>
-          <span class="card-domain" data-prod-domain="press">Docs &amp; Compliance</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova Press</h2>
-          <span class="card-tools" data-prod-tools="press">4 tools</span>
-        </div>
-        <p data-prod-desc="press">CMYK GCR separation with &gt;300% TAC ink heatmaps, binary /TrimBox &amp; 3 mm /BleedBox inspection, and offset imposition.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="press">$0 Free · $49/yr Pro</span>
-          <span class="go" style="color:#c93018" data-prod-cta="press">Open →</span>
-        </div>
-      </a><a class="card" href="./invoice/index.html" data-prod="invoice" data-domain="docs">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="10" fill="#f4f6f9"/><polygon points="14,8 40,8 50,18 50,54 14,54" fill="#ffffff" stroke="#154c8a" stroke-width="2.8" stroke-linejoin="round"/><polygon points="40,8 40,18 50,18" fill="#dbe8f8" stroke="#154c8a" stroke-width="2.2" stroke-linejoin="round"/><polyline points="25,28 20,33 25,38" stroke="#154c8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="37,28 42,33 37,38" stroke="#154c8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="33" y1="26" x2="29" y2="40" stroke="#154c8a" stroke-width="2.4" stroke-linecap="round"/><circle cx="46" cy="46" r="10" fill="#0d683f"/><path d="M41.5 46 L44.7 49.2 L51 42.8" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="card-domain" data-prod-domain="invoice">Docs &amp; Compliance</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova Invoice</h2>
-          <span class="card-tools" data-prod-tools="invoice">4 tools</span>
-        </div>
-        <p data-prod-desc="invoice">EU EN 16931 integer-cent VAT conservation, IBAN Mod-97 checks &amp; standard Factur-X / XRechnung 3.0 XML emission.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="invoice">$0 Free · $49/yr Pro</span>
-          <span class="go" style="color:#154c8a" data-prod-cta="invoice">Open →</span>
-        </div>
-      </a><a class="card" href="./sbom/index.html" data-prod="sbom" data-domain="ops">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="10" fill="#f4f6f9"/><polygon points="32,7 53,19 53,45 32,57 11,45 11,19" fill="#ffffff" stroke="#0f3a6b" stroke-width="2.8" stroke-linejoin="round"/><polygon points="32,21 42,32 32,43 22,32" fill="#dbe8f8" stroke="#154c8a" stroke-width="2.2"/><line x1="32" y1="13" x2="32" y2="21" stroke="#0f3a6b" stroke-width="2.2"/><line x1="22" y1="32" x2="17" y2="40" stroke="#0f3a6b" stroke-width="2.2"/><line x1="42" y1="32" x2="47" y2="40" stroke="#0f3a6b" stroke-width="2.2"/><circle cx="32" cy="13" r="3.2" fill="#0d683f"/><circle cx="17" cy="41" r="3.2" fill="#154c8a"/><circle cx="47" cy="41" r="3.2" fill="#154c8a"/><circle cx="32" cy="32" r="3" fill="#0d683f"/></svg></span>
-          <span class="card-domain" data-prod-domain="sbom">Ops &amp; Risk</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova SBOM</h2>
-          <span class="card-tools" data-prod-tools="sbom">4 tools</span>
-        </div>
-        <p data-prod-desc="sbom">Air-gapped lockfile &amp; firmware parsing for CycloneDX 1.5, SPDX 2.3, PURL/SHA-256 hashes &amp; EU CRA ENISA 24h packs.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="sbom">$0 Free · $59/yr Pro</span>
-          <span class="go" style="color:#154c8a" data-prod-cta="sbom">Open →</span>
-        </div>
-      </a><a class="card" href="./bill/index.html" data-prod="bill" data-domain="ops">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="10" fill="#f8f7f2"/><polygon points="14,8 50,8 50,55 44,50 38,55 32,50 26,55 20,50 14,55" fill="#ffffff" stroke="#1c1a16" stroke-width="2.6" stroke-linejoin="round"/><rect x="18" y="13" width="28" height="7" rx="1.5" fill="#1c1a16"/><line x1="20" y1="27" x2="44" y2="27" stroke="#1c1a16" stroke-width="2.4" stroke-linecap="round"/><line x1="20" y1="34" x2="39" y2="34" stroke="#57534a" stroke-width="2.4" stroke-linecap="round"/><line x1="20" y1="41" x2="33" y2="41" stroke="#1a6342" stroke-width="2.6" stroke-linecap="round"/><polygon points="41,34 49,34 45,45" fill="#c4510f"/><circle cx="43" cy="16.5" r="1.6" fill="#f8f7f2"/></svg></span>
-          <span class="card-domain" data-prod-domain="bill">Ops &amp; Risk</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova Bill</h2>
-          <span class="card-tools" data-prod-tools="bill">4 tools</span>
-        </div>
-        <p data-prod-desc="bill">10-second zero-login contractor estimates &amp; PDF 1.4 invoices with integer-cent labor, materials, tax &amp; trades presets.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="bill">$0 Free · $29/yr Pro</span>
-          <span class="go" style="color:#b45309" data-prod-cta="bill">Open →</span>
-        </div>
-      </a><a class="card" href="./access/index.html" data-prod="access" data-domain="docs">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#fbfaf6"/><path d="M32 10 A22 22 0 0 0 32 54 Z" fill="#161816"/><path d="M32 10 A22 22 0 0 1 32 54" stroke="#1a4d3e" stroke-width="4.5" fill="#ebf3ef"/><line x1="32" y1="6" x2="32" y2="58" stroke="#9a6b2f" stroke-width="2.5"/><circle cx="22" cy="25" r="3.2" fill="#fbfaf6"/><circle cx="22" cy="39" r="3.2" fill="#fbfaf6"/><circle cx="42" cy="25" r="3.2" fill="#1a4d3e"/><circle cx="42" cy="39" r="3.2" stroke="#1a4d3e" stroke-width="2.4"/></svg></span>
-          <span class="card-domain" data-prod-domain="access">Docs &amp; Compliance</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova Access</h2>
-          <span class="card-tools" data-prod-tools="access">4 tools</span>
-        </div>
-        <p data-prod-desc="access">Binary PDF/UA-1 structure-tree audit (/StructTreeRoot, /Alt, /Lang), WCAG 2.2 / APCA contrast &amp; ADA Title II reports.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="access">$0 Free · $49/yr Pro</span>
-          <span class="go" style="color:#1a4d3e" data-prod-cta="access">Open →</span>
-        </div>
-      </a><a class="card" href="./astro/index.html" data-prod="astro" data-domain="media">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#111215"/><circle cx="32" cy="32" r="21" stroke="#5ebcb6" stroke-width="1.6" stroke-dasharray="4 4"/><circle cx="32" cy="32" r="11" stroke="#d88a48" stroke-width="2.2"/><line x1="8" y1="32" x2="56" y2="32" stroke="#f7f8f8" stroke-width="1.8"/><line x1="32" y1="8" x2="32" y2="56" stroke="#f7f8f8" stroke-width="1.8"/><polygon points="32,16 36,28 48,32 36,36 32,48 28,36 16,32 28,28" fill="#d88a48"/><circle cx="32" cy="32" r="4" fill="#f7f8f8"/></svg></span>
-          <span class="card-domain" data-prod-domain="astro">Vision &amp; Media</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova Astro</h2>
-          <span class="card-tools" data-prod-tools="astro">4 tools</span>
-        </div>
-        <p data-prod-desc="astro">2D Moffat/Gaussian PSF synthesis, damped Richardson-Lucy deconvolution, sub-pixel FWHM metrics &amp; gradient removal.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="astro">$0 Free · $39/yr Pro</span>
-          <span class="go" style="color:#b5671c" data-prod-cta="astro">Open →</span>
-        </div>
-      </a><a class="card" href="./optics/index.html" data-prod="optics" data-domain="media">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#111215"/><line x1="6" y1="36" x2="23" y2="31" stroke="#f7f8f8" stroke-width="2.6" stroke-linecap="round"/><polygon points="32,12 50,48 14,48" stroke="#f7f8f8" stroke-width="2.8" fill="#1d1f24"/><path d="M23 31 L39 29" stroke="#d88a48" stroke-width="2.4"/><line x1="39" y1="29" x2="58" y2="24" stroke="#d88a48" stroke-width="2.4" stroke-linecap="round"/><line x1="39" y1="29" x2="58" y2="32" stroke="#5ebcb6" stroke-width="2.4" stroke-linecap="round"/><line x1="39" y1="29" x2="58" y2="40" stroke="#f7f8f8" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-          <span class="card-domain" data-prod-domain="optics">Vision &amp; Media</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova Optics</h2>
-          <span class="card-tools" data-prod-tools="optics">4 tools</span>
-        </div>
-        <p data-prod-desc="optics">0 KB LUT Christensen-Burley 4D analytic SSS lab, PBR albedo + F0 &lt;= 1.0 energy audit &amp; UE5 HLSL / Unity / OSL export.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="optics">$0 Free · $49/yr Pro</span>
-          <span class="go" style="color:#b5671c" data-prod-cta="optics">Open →</span>
-        </div>
-      </a><a class="card" href="./silicon/index.html" data-prod="silicon" data-domain="mfg">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="10" fill="#ffffff"/><path d="M22 8v8M32 8v8M42 8v8M22 48v8M32 48v8M42 48v8" stroke="#334155" stroke-width="3" stroke-linecap="round"/><path d="M8 22h8M8 32h8M8 42h8M48 22h8M48 32h8M48 42h8" stroke="#334155" stroke-width="3" stroke-linecap="round"/><rect x="16" y="16" width="32" height="32" rx="4" stroke="#154c8a" stroke-width="3" fill="#f4f6f9"/><rect x="21" y="34" width="6" height="9" fill="#154c8a"/><rect x="29" y="27" width="6" height="16" fill="#0f3a6b"/><rect x="37" y="21" width="6" height="22" fill="#0d683f"/></svg></span>
-          <span class="card-domain" data-prod-domain="silicon">Mfg &amp; Hardware</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova Silicon</h2>
-          <span class="card-tools" data-prod-tools="silicon">4 tools</span>
-        </div>
-        <p data-prod-desc="silicon">Air-gapped Multi-Vt SLVT→LVT→RVT leakage ECO under zero setup violations, slack histograms &amp; OpenROAD .tcl export.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="silicon">$0 Free · $79/yr Pro</span>
-          <span class="go" style="color:#154c8a" data-prod-cta="silicon">Open →</span>
-        </div>
-      </a><a class="card" href="./can/index.html" data-prod="can" data-domain="mfg">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="10" fill="#ffffff"/><line x1="8" y1="32" x2="56" y2="32" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3 3"/><polyline points="8,30 18,30 18,16 32,16 32,30 44,30 44,16 56,16" stroke="#154c8a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><polyline points="8,34 18,34 18,48 32,48 32,34 44,34 44,48 56,48" stroke="#0d683f" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="18" cy="32" r="3" fill="#0f172a"/><circle cx="32" cy="32" r="3" fill="#154c8a"/><circle cx="44" cy="32" r="3" fill="#0d683f"/></svg></span>
-          <span class="card-domain" data-prod-domain="can">Mfg &amp; Hardware</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova CAN</h2>
-          <span class="card-tools" data-prod-tools="can">4 tools</span>
-        </div>
-        <p data-prod-desc="can">Automotive Vector DBC (BO_/SG_) Intel/Motorola bitfield frame decoder, .asc/HEX physical export &amp; formula DAG cycle audit.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="can">$0 Free · $49/yr Pro</span>
-          <span class="go" style="color:#154c8a" data-prod-cta="can">Open →</span>
-        </div>
-      </a><a class="card" href="./menu/index.html" data-prod="menu" data-domain="ops">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#ffffff"/><rect x="10" y="10" width="16" height="16" rx="2" stroke="#1c2026" stroke-width="3.5"/><rect x="15" y="15" width="6" height="6" fill="#c84b09"/><rect x="38" y="10" width="16" height="16" rx="2" stroke="#1c2026" stroke-width="3.5"/><rect x="10" y="38" width="16" height="16" rx="2" stroke="#1c2026" stroke-width="3.5"/><rect x="38" y="34" width="6" height="6" fill="#0a6636"/><polygon points="38,44 54,44 54,54 46,54 46,49 38,54" fill="#c84b09"/></svg></span>
-          <span class="card-domain" data-prod-domain="menu">Ops &amp; Risk</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova Menu</h2>
-          <span class="card-tools" data-prod-tools="menu">4 tools</span>
-        </div>
-        <p data-prod-desc="menu">0% commission multi-variant restaurant menu builder, instant wa.me WhatsApp cart links &amp; ISO 18004 vector table QR.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="menu">$0 Free · $29/yr Pro</span>
-          <span class="go" style="color:#b45309" data-prod-cta="menu">Open →</span>
-        </div>
-      </a><a class="card" href="./risk/index.html" data-prod="risk" data-domain="ops">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#111215"/><polygon points="32,8 53,16 53,35 32,56 11,35 11,16" stroke="#f7f8f8" stroke-width="2.6" fill="#17181c"/><polyline points="17,37 25,29 31,33 41,21 47,25" stroke="#5ebcb6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="17" y1="41" x2="47" y2="41" stroke="#d88a48" stroke-width="2.8" stroke-linecap="round"/><line x1="17" y1="21" x2="41" y2="21" stroke="#d88a48" stroke-width="1.8" stroke-dasharray="3 3"/><circle cx="41" cy="21" r="3.2" fill="#d88a48"/><rect x="28" y="45" width="8" height="4.5" rx="1.5" fill="#d88a48"/></svg></span>
-          <span class="card-domain" data-prod-domain="risk">Ops &amp; Risk</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova Risk</h2>
-          <span class="card-tools" data-prod-tools="risk">4 tools</span>
-        </div>
-        <p data-prod-desc="risk">Prop-firm intraday HWM vs EOD trailing drawdown simulator, CME contract sizer &amp; Sierra/NinjaTrader hard-lock configs.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="risk">$0 Free · $49/yr Pro</span>
-          <span class="go" style="color:#b5671c" data-prod-cta="risk">Open →</span>
-        </div>
-      </a><a class="card" href="./sub/index.html" data-prod="sub" data-domain="media">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#111215"/><rect x="10" y="18" width="24" height="9" rx="2.5" fill="#f7f8f8"/><rect x="38" y="18" width="16" height="9" rx="2.5" fill="#5ebcb6"/><rect x="16" y="34" width="26" height="9" rx="2.5" fill="#b4b8c2"/><rect x="46" y="34" width="8" height="9" rx="2.5" fill="#d88a48"/><line x1="32" y1="10" x2="32" y2="54" stroke="#d88a48" stroke-width="2.6"/><polygon points="27,10 37,10 32,16" fill="#d88a48"/><polygon points="27,54 37,54 32,48" fill="#d88a48"/></svg></span>
-          <span class="card-domain" data-prod-domain="sub">Vision &amp; Media</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova Sub</h2>
-          <span class="card-tools" data-prod-tools="sub">4 tools</span>
-        </div>
-        <p data-prod-desc="sub">Millisecond SRT/ASS/VTT timing shift, 23.976/25/29.97 FPS drift repair, Netflix 20 CPS QC &amp; bilingual track merge.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="sub">$0 Free · $29/yr Pro</span>
-          <span class="go" style="color:#b5671c" data-prod-cta="sub">Open →</span>
-        </div>
-      </a><a class="card" href="./diff/index.html" data-prod="diff" data-domain="docs">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#fbfaf6"/><rect x="9" y="11" width="20" height="42" rx="2" stroke="#161816" stroke-width="2.6" fill="#fffefb"/><rect x="35" y="11" width="20" height="42" rx="2" stroke="#1a4d3e" stroke-width="2.6" fill="#ebf3ef"/><line x1="13" y1="21" x2="25" y2="21" stroke="#992627" stroke-width="3" stroke-linecap="round"/><line x1="13" y1="30" x2="23" y2="30" stroke="#575e59" stroke-width="2.4" stroke-linecap="round"/><line x1="39" y1="21" x2="51" y2="21" stroke="#1a4d3e" stroke-width="3" stroke-linecap="round"/><line x1="39" y1="30" x2="49" y2="30" stroke="#1a4d3e" stroke-width="2.4" stroke-linecap="round"/><polygon points="32,26 36,32 32,38 28,32" fill="#992627"/><line x1="39" y1="40" x2="50" y2="40" stroke="#155e43" stroke-width="3" stroke-linecap="round"/></svg></span>
-          <span class="card-domain" data-prod-domain="diff">Docs &amp; Compliance</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova Diff</h2>
-          <span class="card-tools" data-prod-tools="diff">4 tools</span>
-        </div>
-        <p data-prod-desc="diff">Zero-upload word-level LCS contract redline comparator, WebCrypto SHA-256 provenance &amp; printable HTML evidence report.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="diff">$0 Free · $39/yr Pro</span>
-          <span class="go" style="color:#1a4d3e" data-prod-cta="diff">Open →</span>
-        </div>
-      </a><a class="card" href="./clean/index.html" data-prod="clean" data-domain="ops">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#ffffff"/><rect x="10" y="11" width="44" height="8" rx="1.5" fill="#14171c"/><rect x="10" y="23" width="16" height="8" rx="1.5" fill="#c93018"/><rect x="30" y="23" width="24" height="8" rx="1.5" fill="#14171c"/><polygon points="10,35 54,35 40,46 24,46" fill="#14171c"/><rect x="26" y="49" width="12" height="5" rx="1.5" fill="#0c6b3f"/><circle cx="48" cy="49" r="4.5" fill="#c93018"/></svg></span>
-          <span class="card-domain" data-prod-domain="clean">Ops &amp; Risk</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova Clean</h2>
-          <span class="card-tools" data-prod-tools="clean">4 tools</span>
-        </div>
-        <p data-prod-desc="clean">RFC-4180 CSV &amp; nested JSON PII scrubber with Luhn card, Mod-97 IBAN, GB11643 ID checks &amp; salted pseudonymization.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="clean">$0 Free · $39/yr Pro</span>
-          <span class="go" style="color:#c93018" data-prod-cta="clean">Open →</span>
-        </div>
-      </a><a class="card" href="./audio/index.html" data-prod="audio" data-domain="media">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#111215"/><circle cx="32" cy="32" r="23" stroke="#2a2d35" stroke-width="2.5" fill="#17181c"/><rect x="17" y="28" width="4" height="16" rx="1.5" fill="#5ebcb6"/><rect x="24" y="21" width="4" height="23" rx="1.5" fill="#f7f8f8"/><rect x="31" y="15" width="4" height="29" rx="1.5" fill="#d88a48"/><rect x="38" y="23" width="4" height="21" rx="1.5" fill="#f7f8f8"/><rect x="45" y="30" width="4" height="14" rx="1.5" fill="#5ebcb6"/><line x1="14" y1="20" x2="50" y2="20" stroke="#d88a48" stroke-width="1.8" stroke-dasharray="3 2"/></svg></span>
-          <span class="card-domain" data-prod-domain="audio">Vision &amp; Media</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova Audio</h2>
-          <span class="card-tools" data-prod-tools="audio">4 tools</span>
-        </div>
-        <p data-prod-desc="audio">ITU-R BS.1770-4 K-weighted EBU R128 LUFS meter, 4x Sinc True Peak dBTP check &amp; -14/-16/-23 LUFS PCM16 WAV export.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="audio">$0 Free · $29/yr Pro</span>
-          <span class="go" style="color:#b5671c" data-prod-cta="audio">Open →</span>
-        </div>
-      </a><a class="card" href="./vector/index.html" data-prod="vector" data-domain="mfg">
-        <div class="card-top">
-          <span class="card-mark"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#ffffff"/><polygon points="18,12 46,12 54,24 46,52 18,52 10,24" stroke="#14171c" stroke-width="3" fill="none"/><polygon points="24,22 40,22 44,32 40,42 24,42 20,32" stroke="#0c6b3f" stroke-width="2.4" fill="#eef8f2"/><line x1="32" y1="6" x2="32" y2="18" stroke="#c93018" stroke-width="2.2"/><line x1="32" y1="46" x2="32" y2="58" stroke="#c93018" stroke-width="2.2"/><circle cx="18" cy="12" r="3.4" fill="#c93018"/><circle cx="46" cy="12" r="3.4" fill="#c93018"/><circle cx="46" cy="52" r="3.4" fill="#14171c"/><circle cx="18" cy="52" r="3.4" fill="#14171c"/></svg></span>
-          <span class="card-domain" data-prod-domain="vector">Mfg &amp; Hardware</span>
-        </div>
-        <div class="card-head">
-          <h2>Kova Vector</h2>
-          <span class="card-tools" data-prod-tools="vector">4 tools</span>
-        </div>
-        <p data-prod-desc="vector">Planar SVG &amp; ASCII DXF open-contour gap snapping, collinear double-burn removal, cut-length metering &amp; clean export.</p>
-        <div class="foot">
-          <span class="price" data-prod-price="vector">$0 Free · $39/yr Pro</span>
-          <span class="go" style="color:#c93018" data-prod-cta="vector">Open →</span>
+        <p data-feat-desc="paper">Check NeurIPS/IEEE/ACM formatting, audit BibTeX DOIs, scrub blind reviews, and pack arXiv zips.</p>
+        <div class="feat-foot">
+          <span class="feat-price" data-feat-price="paper">Free · $29/yr</span>
+          <span class="feat-go" data-feat-cta="paper">Open →</span>
         </div>
       </a>
     </section>
 
-    <section class="stations-section" aria-label="Four Horizontal Production Stations">
-      <div class="stations-head">
-        <div>
-          <h2 data-i18n="st_sec_h2">Four Horizontal Production Stations</h2>
-          <p data-i18n="st_sec_lead">Beyond the 20 browser flagships, explore our four cross-industry technical production hubs built on the same zero-dependency deterministic architecture.</p>
+    <section class="dir-section" aria-label="All Tools Directory">
+      <div class="dir-head">
+        <h2 data-i18n="dir_h2">All Tools</h2>
+        <div class="filter-tabs" role="group" aria-label="Filter tools by task">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true" data-i18n="f_all">All</button>
+          <button class="filter-btn" type="button" data-filter="docs" aria-pressed="false" data-i18n="f_docs">Docs &amp; Compliance</button>
+          <button class="filter-btn" type="button" data-filter="mfg" aria-pressed="false" data-i18n="f_mfg">Manufacturing &amp; Hardware</button>
+          <button class="filter-btn" type="button" data-filter="media" aria-pressed="false" data-i18n="f_media">Photo, Video &amp; Audio</button>
+          <button class="filter-btn" type="button" data-filter="eng" aria-pressed="false" data-i18n="f_eng">Engineering &amp; Research</button>
         </div>
-        <a class="stations-all" href="../stations/index.html" data-i18n="st_all_btn">Enter All 4 Stations →</a>
       </div>
-      <div class="stations-grid">
-        <a class="station-card" href="../stations/index.html">
-          <span class="station-num">STATION 01</span>
-          <strong data-i18n="st1_h">0 KB Shaders</strong>
-          <span data-i18n="st1_p">Zero-LUT analytic optics &amp; 4D subsurface scattering kernels for UE5, Unity, Blender &amp; WebGL2.</span>
-        </a>
-        <a class="station-card" href="../stations/index.html">
-          <span class="station-num">STATION 02</span>
-          <strong data-i18n="st2_h">Physics SynthData</strong>
-          <span data-i18n="st2_p">Conservation-verified synthetic physical datasets &amp; ground-truth validation benchmarks.</span>
-        </a>
-        <a class="station-card" href="../stations/index.html">
-          <span class="station-num">STATION 03</span>
-          <strong data-i18n="st3_h">Offline Industrial Solvers</strong>
-          <span data-i18n="st3_p">Air-gapped Multi-Vt ECO, CAD nesting, DBC decoding &amp; formal compliance verifiers.</span>
-        </a>
-        <a class="station-card" href="../stations/index.html">
-          <span class="station-num">STATION 04</span>
-          <strong data-i18n="st4_h">AI Agent 6-Track Ecosystem</strong>
-          <span data-i18n="st4_p">Deterministic MCP servers, CLI toolchains &amp; verifiable multi-track agent delivery workflows.</span>
-        </a>
-      </div>
-    </section>
 
-    <section class="hub-specs" aria-label="Suite Guarantees">
-      <div class="hub-spec">
-        <strong data-i18n="sp1_h">0 B Cloud Upload Guarantee</strong>
-        <span data-i18n="sp1_p">PDFs, CAD drawings, EU invoices, SBOMs, DBC traces, and manuscripts run strictly inside browser RAM—even completely offline.</span>
-      </div>
-      <div class="hub-spec">
-        <strong data-i18n="sp2_h">Desktop, iPad &amp; Mobile Ready</strong>
-        <span data-i18n="sp2_p">Swiss-precision responsive layouts calibrated across 1440px, 1024px, and 390px viewports with native local file access.</span>
-      </div>
-      <div class="hub-spec">
-        <strong data-i18n="sp3_h">One Pass · 20 Flagships · 99 Engines</strong>
-        <span data-i18n="sp3_p">Evaluate every flagship free with zero login wall, or unlock all 20 offline suites with a single signed Kova Pass.</span>
+      <div class="dir-list" id="tools-directory">
+        <a class="dir-row" href="./pdf/index.html" data-prod="pdf" data-domain="docs">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#ffffff"/><polygon points="32,6 41,11.6 41,22.4 55,22.4 32,36.4 9,22.4" fill="#14171c"/><polygon points="44.6,8.4 57,20 44.6,20" fill="#d4351c"/><polygon points="9,30.8 32,44.4 55,30.8 55,36.4 32,50 9,36.4" fill="#14171c"/><polygon points="9,40.8 32,54.4 55,40.8 55,46.4 32,60 9,46.4" fill="#14171c"/></svg></span><span>Kova PDF</span></span>
+          <span class="dir-desc" data-prod-desc="pdf">Merge, split, compress, convert, OCR, compare, and redact PDFs locally.</span>
+          <span class="dir-price" data-prod-price="pdf">Free · $39/yr</span>
+          <span class="dir-go" data-prod-cta="pdf">Open →</span>
+        </a><a class="dir-row" href="./cut/index.html" data-prod="cut" data-domain="mfg">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#181d25"/><polygon points="10,10 35,10 10,35" fill="#f3f5f8"/><polygon points="41,10 54,10 54,23 45,32 45,19 32,19" fill="#f3f5f8"/><polygon points="10,41 19,32 19,45 32,45 23,54 10,54" fill="#f3f5f8"/><polygon points="29,54 54,29 54,54" fill="#f3f5f8"/><polygon points="22,22 42,22 42,30 30,42 22,42" fill="#94a0b2"/><polygon points="42,34 42,42 34,42" fill="#d9531e"/></svg></span><span>Kova Cut</span></span>
+          <span class="dir-desc" data-prod-desc="cut">2D sheet cutlists, laser DXF nesting, sheet-metal bend DFM, and 1D bar cuts.</span>
+          <span class="dir-price" data-prod-price="cut">Free · $39/yr</span>
+          <span class="dir-go" data-prod-cta="cut">Open →</span>
+        </a><a class="dir-row" href="./paper/index.html" data-prod="paper" data-domain="eng">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#fbfaf6"/><rect x="10" y="10" width="11" height="11" fill="#14171c"/><rect x="25" y="10" width="29" height="11" fill="#14171c"/><rect x="10" y="25" width="11" height="19" fill="#14171c"/><rect x="10" y="48" width="11" height="7" fill="#14171c"/><rect x="25" y="48" width="14" height="7" fill="#14171c"/><rect x="43" y="25" width="11" height="11" fill="#14171c"/><path d="M25 26 C40 26 52 36.5 52 55 H42 C42 42.5 35 36 25 36 Z" fill="#1a4d3e"/></svg></span><span>Kova Paper</span></span>
+          <span class="dir-desc" data-prod-desc="paper">Check NeurIPS/IEEE/ACM layouts, audit BibTeX DOIs, and bundle arXiv tarballs.</span>
+          <span class="dir-price" data-prod-price="paper">Free · $29/yr</span>
+          <span class="dir-go" data-prod-cta="paper">Open →</span>
+        </a><a class="dir-row" href="./color/index.html" data-prod="color" data-domain="media">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#0c0d10"/><circle cx="32" cy="32" r="22" stroke="#d88a48" stroke-width="2.6"/><circle cx="35" cy="30" r="14" stroke="#f2b372" stroke-width="1.8" stroke-opacity="0.85"/><polygon points="32,14 45,38 19,38" stroke="#f7f8f8" stroke-width="2.2" fill="rgba(216,138,72,0.16)"/><polygon points="32,24 39,36 25,36" fill="#5ebcb6"/><line x1="10" y1="32" x2="17" y2="32" stroke="#8a8f98" stroke-width="2"/><line x1="47" y1="32" x2="54" y2="32" stroke="#8a8f98" stroke-width="2"/><circle cx="32" cy="32" r="2.6" fill="#f7f8f8"/></svg></span><span>Kova Color</span></span>
+          <span class="dir-desc" data-prod-desc="color">Film halation, ACES 2.0 tone mapping, and DaVinci .dctl / .cube LUT export.</span>
+          <span class="dir-price" data-prod-price="color">Free · $39/yr</span>
+          <span class="dir-go" data-prod-cta="color">Open →</span>
+        </a><a class="dir-row" href="./press/index.html" data-prod="press" data-domain="mfg">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#ffffff"/><circle cx="32" cy="32" r="18" stroke="#14171c" stroke-width="2.6"/><line x1="32" y1="6" x2="32" y2="58" stroke="#14171c" stroke-width="2.2"/><line x1="6" y1="32" x2="58" y2="32" stroke="#14171c" stroke-width="2.2"/><rect x="19" y="19" width="10" height="10" rx="1.5" fill="#0088cc"/><rect x="35" y="19" width="10" height="10" rx="1.5" fill="#c9246c"/><rect x="19" y="35" width="10" height="10" rx="1.5" fill="#d49a00"/><rect x="35" y="35" width="10" height="10" rx="1.5" fill="#14171c"/><circle cx="32" cy="32" r="3.2" fill="#c93018"/></svg></span><span>Kova Press</span></span>
+          <span class="dir-desc" data-prod-desc="press">CMYK ink-limit heatmaps, 3 mm bleed checks, and booklet imposition.</span>
+          <span class="dir-price" data-prod-price="press">Free · $49/yr</span>
+          <span class="dir-go" data-prod-cta="press">Open →</span>
+        </a><a class="dir-row" href="./invoice/index.html" data-prod="invoice" data-domain="docs">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="10" fill="#f4f6f9"/><polygon points="14,8 40,8 50,18 50,54 14,54" fill="#ffffff" stroke="#154c8a" stroke-width="2.8" stroke-linejoin="round"/><polygon points="40,8 40,18 50,18" fill="#dbe8f8" stroke="#154c8a" stroke-width="2.2" stroke-linejoin="round"/><polyline points="25,28 20,33 25,38" stroke="#154c8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="37,28 42,33 37,38" stroke="#154c8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="33" y1="26" x2="29" y2="40" stroke="#154c8a" stroke-width="2.4" stroke-linecap="round"/><circle cx="46" cy="46" r="10" fill="#0d683f"/><path d="M41.5 46 L44.7 49.2 L51 42.8" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Kova Invoice</span></span>
+          <span class="dir-desc" data-prod-desc="invoice">Validate EU EN 16931 VAT totals, IBANs, and export Factur-X / XRechnung XML.</span>
+          <span class="dir-price" data-prod-price="invoice">Free · $49/yr</span>
+          <span class="dir-go" data-prod-cta="invoice">Open →</span>
+        </a><a class="dir-row" href="./sbom/index.html" data-prod="sbom" data-domain="docs">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#0C0D10"/><polygon points="32,7 53,19 53,45 32,57 11,45 11,19" fill="#111215" stroke="#5EBCB6" stroke-width="2.6" stroke-linejoin="round"/><polygon points="32,20 43,32 32,44 21,32" fill="#17181C" stroke="#E6E7E9" stroke-width="2"/><line x1="32" y1="12" x2="32" y2="20" stroke="#5EBCB6" stroke-width="2"/><line x1="21" y1="32" x2="15" y2="41" stroke="#5EBCB6" stroke-width="2"/><line x1="43" y1="32" x2="49" y2="41" stroke="#5EBCB6" stroke-width="2"/><circle cx="32" cy="12" r="3" fill="#3FCF8E"/><circle cx="15" cy="41" r="3" fill="#5EBCB6"/><circle cx="49" cy="41" r="3" fill="#5EBCB6"/><circle cx="32" cy="32" r="3" fill="#F7F8F8"/></svg></span><span>Kova SBOM</span></span>
+          <span class="dir-desc" data-prod-desc="sbom">Generate CycloneDX / SPDX SBOMs from lockfiles for EU CRA compliance.</span>
+          <span class="dir-price" data-prod-price="sbom">Free · $59/yr</span>
+          <span class="dir-go" data-prod-cta="sbom">Open →</span>
+        </a><a class="dir-row" href="./bill/index.html" data-prod="bill" data-domain="docs">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="10" fill="#f8f7f2"/><polygon points="14,8 50,8 50,55 44,50 38,55 32,50 26,55 20,50 14,55" fill="#ffffff" stroke="#1c1a16" stroke-width="2.6" stroke-linejoin="round"/><rect x="18" y="13" width="28" height="7" rx="1.5" fill="#1c1a16"/><line x1="20" y1="27" x2="44" y2="27" stroke="#1c1a16" stroke-width="2.4" stroke-linecap="round"/><line x1="20" y1="34" x2="39" y2="34" stroke="#57534a" stroke-width="2.4" stroke-linecap="round"/><line x1="20" y1="41" x2="33" y2="41" stroke="#1a6342" stroke-width="2.6" stroke-linecap="round"/><polygon points="41,34 49,34 45,45" fill="#c4510f"/><circle cx="43" cy="16.5" r="1.6" fill="#f8f7f2"/></svg></span><span>Kova Bill</span></span>
+          <span class="dir-desc" data-prod-desc="bill">Create trade estimates and clean PDF invoices in seconds with zero login.</span>
+          <span class="dir-price" data-prod-price="bill">Free · $29/yr</span>
+          <span class="dir-go" data-prod-cta="bill">Open →</span>
+        </a><a class="dir-row" href="./access/index.html" data-prod="access" data-domain="docs">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="10" fill="#00447C"/><circle cx="32" cy="18" r="5" fill="#FFBF47"/><path d="M16 28 H48" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M32 28 V42 M32 42 L22 54 M32 42 L42 54" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="6" width="52" height="52" rx="7" stroke="#8CB6D9" stroke-width="2"/></svg></span><span>Kova Access</span></span>
+          <span class="dir-desc" data-prod-desc="access">Audit PDF/UA structure tags, WCAG / APCA contrast, and ADA checklists.</span>
+          <span class="dir-price" data-prod-price="access">Free · $49/yr</span>
+          <span class="dir-go" data-prod-cta="access">Open →</span>
+        </a><a class="dir-row" href="./astro/index.html" data-prod="astro" data-domain="media">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#0C0E13"/><circle cx="32" cy="32" r="22" stroke="#E04E4E" stroke-width="1.8" stroke-dasharray="4 4"/><circle cx="32" cy="32" r="11" stroke="#D8A158" stroke-width="2"/><line x1="8" y1="32" x2="21" y2="32" stroke="#F2F4F7" stroke-width="1.8"/><line x1="43" y1="32" x2="56" y2="32" stroke="#F2F4F7" stroke-width="1.8"/><line x1="32" y1="8" x2="32" y2="21" stroke="#F2F4F7" stroke-width="1.8"/><line x1="32" y1="43" x2="32" y2="56" stroke="#F2F4F7" stroke-width="1.8"/><polygon points="32,17 35.5,28.5 47,32 35.5,35.5 32,47 28.5,35.5 17,32 28.5,28.5" fill="#E04E4E"/><circle cx="32" cy="32" r="3.6" fill="#F2F4F7"/></svg></span><span>Kova Astro</span></span>
+          <span class="dir-desc" data-prod-desc="astro">Remove light-pollution gradients and sharpen stars with PSF deconvolution.</span>
+          <span class="dir-price" data-prod-price="astro">Free · $39/yr</span>
+          <span class="dir-go" data-prod-cta="astro">Open →</span>
+        </a><a class="dir-row" href="./optics/index.html" data-prod="optics" data-domain="eng">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#111215"/><line x1="6" y1="36" x2="23" y2="31" stroke="#f7f8f8" stroke-width="2.6" stroke-linecap="round"/><polygon points="32,12 50,48 14,48" stroke="#f7f8f8" stroke-width="2.8" fill="#1d1f24"/><path d="M23 31 L39 29" stroke="#d88a48" stroke-width="2.4"/><line x1="39" y1="29" x2="58" y2="24" stroke="#d88a48" stroke-width="2.4" stroke-linecap="round"/><line x1="39" y1="29" x2="58" y2="32" stroke="#5ebcb6" stroke-width="2.4" stroke-linecap="round"/><line x1="39" y1="29" x2="58" y2="40" stroke="#f7f8f8" stroke-width="2.2" stroke-linecap="round"/></svg></span><span>Kova Optics</span></span>
+          <span class="dir-desc" data-prod-desc="optics">Preview 4D subsurface scattering and export UE5, Unity, and OSL shaders.</span>
+          <span class="dir-price" data-prod-price="optics">Free · $49/yr</span>
+          <span class="dir-go" data-prod-cta="optics">Open →</span>
+        </a><a class="dir-row" href="./silicon/index.html" data-prod="silicon" data-domain="eng">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#0C0E12"/><rect x="1.5" y="1.5" width="61" height="61" rx="10.5" stroke="#262C38" stroke-width="2"/><path d="M22 7v8M32 7v8M42 7v8M22 49v8M32 49v8M42 49v8M7 22h8M7 32h8M7 42h8M49 22h8M49 32h8M49 42h8" stroke="#6C7687" stroke-width="2.6" stroke-linecap="round"/><rect x="16" y="16" width="32" height="32" rx="5" fill="#141820" stroke="#D8A85A" stroke-width="2.4"/><rect x="21" y="34" width="5.5" height="9" rx="1.2" fill="#E55353"/><rect x="29.2" y="27" width="5.5" height="16" rx="1.2" fill="#D8A85A"/><rect x="37.5" y="21" width="5.5" height="22" rx="1.2" fill="#2EC486"/></svg></span><span>Kova Silicon</span></span>
+          <span class="dir-desc" data-prod-desc="silicon">Optimize multi-Vt cell leakage under timing bounds and export OpenROAD Tcl.</span>
+          <span class="dir-price" data-prod-price="silicon">Free · $79/yr</span>
+          <span class="dir-go" data-prod-cta="silicon">Open →</span>
+        </a><a class="dir-row" href="./can/index.html" data-prod="can" data-domain="mfg">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#0C0D10"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="10.5" stroke="#262932" stroke-width="1.5"/>
+  <line x1="8" y1="32" x2="56" y2="32" stroke="#3B4252" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <polyline points="8,30 17,30 17,15 31,15 31,30 43,30 43,15 56,15" stroke="#E5A93C" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="8,34 17,34 17,49 31,49 31,34 43,34 43,49 56,49" stroke="#2EC4B6" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="17" cy="32" r="2.8" fill="#F7F8F8"/>
+  <circle cx="31" cy="32" r="2.8" fill="#E5A93C"/>
+  <circle cx="43" cy="32" r="2.8" fill="#2EC4B6"/>
+</svg></span><span>Kova CAN</span></span>
+          <span class="dir-desc" data-prod-desc="can">Decode automotive CAN DBC frames and inspect spreadsheet formula cycles.</span>
+          <span class="dir-price" data-prod-price="can">Free · $49/yr</span>
+          <span class="dir-go" data-prod-cta="can">Open →</span>
+        </a><a class="dir-row" href="./menu/index.html" data-prod="menu" data-domain="docs">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#fffdf9" stroke="#1c1815" stroke-width="3"/><rect x="11" y="11" width="15" height="15" rx="2.5" stroke="#1c1815" stroke-width="3.2"/><rect x="16" y="16" width="5" height="5" fill="#b84414"/><rect x="38" y="11" width="15" height="15" rx="2.5" stroke="#1c1815" stroke-width="3.2"/><rect x="11" y="38" width="15" height="15" rx="2.5" stroke="#1c1815" stroke-width="3.2"/><rect x="38" y="35" width="6" height="6" fill="#1c6b43"/><path d="M38 46h15v7h-8v-4l-7 4z" fill="#b84414"/></svg></span><span>Kova Menu</span></span>
+          <span class="dir-desc" data-prod-desc="menu">Build commission-free restaurant menus with WhatsApp orders and table QR.</span>
+          <span class="dir-price" data-prod-price="menu">Free · $29/yr</span>
+          <span class="dir-go" data-prod-cta="menu">Open →</span>
+        </a><a class="dir-row" href="./risk/index.html" data-prod="risk" data-domain="eng">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#11161e"/><polygon points="32,8 53,16 53,35 32,56 11,35 11,16" stroke="#f4f6f8" stroke-width="2.6" fill="#171d28"/><polyline points="17,37 25,29 31,33 41,21 47,25" stroke="#10b981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="17" y1="41" x2="47" y2="41" stroke="#d8a85a" stroke-width="2.8" stroke-linecap="round"/><line x1="17" y1="21" x2="41" y2="21" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="3 3"/><circle cx="41" cy="21" r="3.2" fill="#d8a85a"/><rect x="28" y="45" width="8" height="4.5" rx="1.5" fill="#d8a85a"/></svg></span><span>Kova Risk</span></span>
+          <span class="dir-desc" data-prod-desc="risk">Simulate prop-firm trailing drawdowns, position limits, and hard-lock configs.</span>
+          <span class="dir-price" data-prod-price="risk">Free · $49/yr</span>
+          <span class="dir-go" data-prod-cta="risk">Open →</span>
+        </a><a class="dir-row" href="./sub/index.html" data-prod="sub" data-domain="media">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#111215"/><rect x="10" y="18" width="24" height="9" rx="2.5" fill="#f7f8f8"/><rect x="38" y="18" width="16" height="9" rx="2.5" fill="#5ebcb6"/><rect x="16" y="34" width="26" height="9" rx="2.5" fill="#b4b8c2"/><rect x="46" y="34" width="8" height="9" rx="2.5" fill="#d88a48"/><line x1="32" y1="10" x2="32" y2="54" stroke="#d88a48" stroke-width="2.6"/><polygon points="27,10 37,10 32,16" fill="#d88a48"/><polygon points="27,54 37,54 32,48" fill="#d88a48"/></svg></span><span>Kova Sub</span></span>
+          <span class="dir-desc" data-prod-desc="sub">Shift SRT/ASS/VTT timing, fix frame-rate drift, and merge bilingual tracks.</span>
+          <span class="dir-price" data-prod-price="sub">Free · $29/yr</span>
+          <span class="dir-go" data-prod-cta="sub">Open →</span>
+        </a><a class="dir-row" href="./diff/index.html" data-prod="diff" data-domain="docs">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="10" fill="#fbfaf6"/><rect x="8" y="10" width="21" height="44" rx="2" stroke="#131a22" stroke-width="2.4" fill="#ffffff"/><rect x="35" y="10" width="21" height="44" rx="2" stroke="#13315c" stroke-width="2.4" fill="#eaf1fa"/><line x1="12" y1="20" x2="25" y2="20" stroke="#a61b1b" stroke-width="2.8" stroke-linecap="round"/><line x1="12" y1="29" x2="23" y2="29" stroke="#596575" stroke-width="2.2" stroke-linecap="round"/><line x1="12" y1="38" x2="22" y2="38" stroke="#596575" stroke-width="2.2" stroke-linecap="round"/><line x1="39" y1="20" x2="52" y2="20" stroke="#0b4da2" stroke-width="2.8" stroke-linecap="round"/><line x1="39" y1="29" x2="50" y2="29" stroke="#13315c" stroke-width="2.2" stroke-linecap="round"/><line x1="39" y1="38" x2="51" y2="38" stroke="#0e6640" stroke-width="2.8" stroke-linecap="round"/><polygon points="32,26 36,32 32,38 28,32" fill="#a61b1b"/></svg></span><span>Kova Diff</span></span>
+          <span class="dir-desc" data-prod-desc="diff">Compare contract drafts word by word with SHA-256 hashes and printable redlines.</span>
+          <span class="dir-price" data-prod-price="diff">Free · $39/yr</span>
+          <span class="dir-go" data-prod-cta="diff">Open →</span>
+        </a><a class="dir-row" href="./clean/index.html" data-prod="clean" data-domain="docs">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#0b1f33"/><rect x="11" y="13" width="42" height="9" rx="2" fill="#ffffff"/><rect x="11" y="26" width="17" height="8" rx="2" fill="#0d9488"/><rect x="32" y="26" width="21" height="8" rx="2" fill="#334e68"/><rect x="11" y="38" width="26" height="8" rx="2" fill="#334e68"/><rect x="41" y="38" width="12" height="8" rx="2" fill="#e11d48"/><path d="M14 53h36" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/></svg></span><span>Kova Clean</span></span>
+          <span class="dir-desc" data-prod-desc="clean">Detect and mask PII in CSV and JSON files with checksum validation.</span>
+          <span class="dir-price" data-prod-price="clean">Free · $39/yr</span>
+          <span class="dir-go" data-prod-cta="clean">Open →</span>
+        </a><a class="dir-row" href="./audio/index.html" data-prod="audio" data-domain="media">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#111215"/><circle cx="32" cy="32" r="23" stroke="#2a2d35" stroke-width="2.5" fill="#17181c"/><rect x="17" y="28" width="4" height="16" rx="1.5" fill="#5ebcb6"/><rect x="24" y="21" width="4" height="23" rx="1.5" fill="#f7f8f8"/><rect x="31" y="15" width="4" height="29" rx="1.5" fill="#d88a48"/><rect x="38" y="23" width="4" height="21" rx="1.5" fill="#f7f8f8"/><rect x="45" y="30" width="4" height="14" rx="1.5" fill="#5ebcb6"/><line x1="14" y1="20" x2="50" y2="20" stroke="#d88a48" stroke-width="1.8" stroke-dasharray="3 2"/></svg></span><span>Kova Audio</span></span>
+          <span class="dir-desc" data-prod-desc="audio">Measure EBU R128 loudness and true peaks, then export normalized WAV files.</span>
+          <span class="dir-price" data-prod-price="audio">Free · $29/yr</span>
+          <span class="dir-go" data-prod-cta="audio">Open →</span>
+        </a><a class="dir-row" href="./vector/index.html" data-prod="vector" data-domain="mfg">
+          <span class="dir-name"><span class="dir-mark"><svg width="20" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#0B111A"/>
+  <rect x="2" y="2" width="60" height="60" rx="10" stroke="#22B8CF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M16 20 L32 10 L48 20 L48 44 L32 54 L16 44 Z" stroke="#22B8CF" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M23 25 L41 25 L41 39 L23 39 Z" stroke="#10B981" stroke-width="2.2" stroke-linejoin="round" fill="#10B981" fill-opacity="0.12"/>
+  <circle cx="16" cy="20" r="3.4" fill="#38BDF8"/>
+  <circle cx="48" cy="20" r="3.4" fill="#38BDF8"/>
+  <circle cx="48" cy="44" r="3.4" fill="#F04438"/>
+  <circle cx="48" cy="44" r="6.2" stroke="#F04438" stroke-width="1.6"/>
+  <line x1="28" y1="32" x2="36" y2="32" stroke="#F79009" stroke-width="2.4" stroke-linecap="round"/>
+</svg></span><span>Kova Vector</span></span>
+          <span class="dir-desc" data-prod-desc="vector">Close open SVG/DXF gaps, remove duplicate cut lines, and meter path lengths.</span>
+          <span class="dir-price" data-prod-price="vector">Free · $39/yr</span>
+          <span class="dir-go" data-prod-cta="vector">Open →</span>
+        </a>
       </div>
     </section>
   </main>
-  <footer data-i18n="footer">Kova Suite — 20 Local-First Industrial Flagships · 0 bytes uploaded to cloud servers.</footer>
+
+  <footer>
+    <div class="foot-inner">
+      <div class="foot-rd">
+        <span data-i18n="foot_rd_label">For graphics &amp; R&amp;D teams:</span>
+        <a href="../stations/index.html" data-i18n="foot_rd_links">Shader Source · Synthetic Datasets · Offline Engineering Solvers · Developer APIs →</a>
+      </div>
+      <div class="foot-note" data-i18n="foot_note">Kova — All tools run locally in your browser memory. Files never leave your device.</div>
+    </div>
+  </footer>
+
   <script>
     (function(){
       var KEY = "kova_lang";
-      var PRODS = [{"id":"pdf","name":"Kova PDF","domain":"docs","toolsCount":17,"descEn":"Merge, split, compress, convert PDF to Word/Excel, visual diff, offline OCR, AES-256 encrypt & FRCP redact in RAM.","descZh":"在本地内存完成 PDF 合并、拆分、压缩、转 Word/Excel、合同比对、离线 OCR、AES-256 加密与密文涂黑。","priceEn":"$0 Free · $39/yr Pro","priceZh":"$0 免费 · $39/年"},{"id":"cut","name":"Kova Cut","domain":"mfg","toolsCount":7,"descEn":"2D guillotine panel cutlist, DXF laser nesting, STEP/SVG bend K-factor DFM, 1D bar solver & integer-cent shop BOM.","descZh":"2D 板材开料、DXF 激光排料与穿孔报价、STEP/SVG 钣金折弯 DFM、1D 型材下料与车间 BOM 核算。","priceEn":"$0 Free · $39/yr Pro","priceZh":"$0 免费 · $39/年"},{"id":"paper","name":"Kova Paper","domain":"docs","toolsCount":7,"descEn":"Offline NeurIPS/IEEE/ACM margin & font PDF preflight, BibTeX/DOI .diff audit, POSIX ustar arXiv bundler & blind scrub.","descZh":"离线核查 NeurIPS/IEEE/ACM 排版与字体、BibTeX/DOI 审计补丁、POSIX ustar arXiv 打包与双盲脱敏。","priceEn":"$0 Free · $29/yr Pro","priceZh":"$0 免费 · $29/年"},{"id":"color","name":"Kova Color","domain":"media","toolsCount":4,"descEn":"Resolution-independent Gaussian film halation, ACES 2.0 RRT/ODT mapping & native Resolve .dctl / 3D .cube LUT export.","descZh":"分辨率无关高斯红通道胶片光晕、ACES 2.0 曲线映射与达芬奇 .dctl / 3D .cube LUT 本地直出。","priceEn":"$0 Free · $39/yr Pro","priceZh":"$0 免费 · $39/年"},{"id":"press","name":"Kova Press","domain":"docs","toolsCount":4,"descEn":"CMYK GCR separation with >300% TAC ink heatmaps, binary /TrimBox & 3 mm /BleedBox inspection, and offset imposition.","descZh":"无需 Acrobat 离线实算 CMYK 分色与超 300% 油墨热力图、3mm 出血裁切框核验与拼版计算。","priceEn":"$0 Free · $49/yr Pro","priceZh":"$0 免费 · $49/年"},{"id":"invoice","name":"Kova Invoice","domain":"docs","toolsCount":4,"descEn":"EU EN 16931 integer-cent VAT conservation, IBAN Mod-97 checks & standard Factur-X / XRechnung 3.0 XML emission.","descZh":"欧盟 EN 16931 整数分增值税守恒校验、IBAN Mod-97 验真与标准 Factur-X / XRechnung XML 生成。","priceEn":"$0 Free · $49/yr Pro","priceZh":"$0 免费 · $49/年"},{"id":"sbom","name":"Kova SBOM","domain":"ops","toolsCount":4,"descEn":"Air-gapped lockfile & firmware parsing for CycloneDX 1.5, SPDX 2.3, PURL/SHA-256 hashes & EU CRA ENISA 24h packs.","descZh":"离线解析依赖与固件清单，本机生成 CycloneDX 1.5 / SPDX 2.3、PURL 哈希与欧盟 CRA 24h 通报包。","priceEn":"$0 Free · $59/yr Pro","priceZh":"$0 免费 · $59/年"},{"id":"bill","name":"Kova Bill","domain":"ops","toolsCount":4,"descEn":"10-second zero-login contractor estimates & PDF 1.4 invoices with integer-cent labor, materials, tax & trades presets.","descZh":"10 秒零登录离线施工报价与 PDF 1.4 发票，内置电工/木工/管道预设与整数分税费核算。","priceEn":"$0 Free · $29/yr Pro","priceZh":"$0 免费 · $29/年"},{"id":"access","name":"Kova Access","domain":"docs","toolsCount":4,"descEn":"Binary PDF/UA-1 structure-tree audit (/StructTreeRoot, /Alt, /Lang), WCAG 2.2 / APCA contrast & ADA Title II reports.","descZh":"纯本机扫描 PDF 结构树与标题跳级、实算 WCAG 2.2 / APCA 对比度并导出 ADA Title II 整改报告。","priceEn":"$0 Free · $49/yr Pro","priceZh":"$0 免费 · $49/年"},{"id":"astro","name":"Kova Astro","domain":"media","toolsCount":4,"descEn":"2D Moffat/Gaussian PSF synthesis, damped Richardson-Lucy deconvolution, sub-pixel FWHM metrics & gradient removal.","descZh":"2D Moffat/Gaussian PSF 星点核构造、阻尼 Richardson-Lucy 反卷积、亚像素 FWHM 测量与光害背景扣除。","priceEn":"$0 Free · $39/yr Pro","priceZh":"$0 免费 · $39/年"},{"id":"optics","name":"Kova Optics","domain":"media","toolsCount":4,"descEn":"0 KB LUT Christensen-Burley 4D analytic SSS lab, PBR albedo + F0 <= 1.0 energy audit & UE5 HLSL / Unity / OSL export.","descZh":"0 KB 查表实时计算 4D 解析次表面散射、PBR 能量守恒审计与 UE5 HLSL / Unity / OSL 着色器导出。","priceEn":"$0 Free · $49/yr Pro","priceZh":"$0 免费 · $49/年"},{"id":"silicon","name":"Kova Silicon","domain":"mfg","toolsCount":4,"descEn":"Air-gapped Multi-Vt SLVT→LVT→RVT leakage ECO under zero setup violations, slack histograms & OpenROAD .tcl export.","descZh":"零时序违例硬约束下的门级 Multi-Vt 漏电优化、Slack 余量审计、2D IR 压降估算与 OpenROAD .tcl 导出。","priceEn":"$0 Free · $79/yr Pro","priceZh":"$0 免费 · $79/年"},{"id":"can","name":"Kova CAN","domain":"mfg","toolsCount":4,"descEn":"Automotive Vector DBC (BO_/SG_) Intel/Motorola bitfield frame decoder, .asc/HEX physical export & formula DAG cycle audit.","descZh":"车规 CAN DBC Intel/Motorola 双字节序帧解码、物理量宽表导出与电子表格公式 DAG 循环引用审计。","priceEn":"$0 Free · $49/yr Pro","priceZh":"$0 免费 · $49/年"},{"id":"menu","name":"Kova Menu","domain":"ops","toolsCount":4,"descEn":"0% commission multi-variant restaurant menu builder, instant wa.me WhatsApp cart links & ISO 18004 vector table QR.","descZh":"零抽成多规格餐饮菜单构建、WhatsApp 一键点单直链、纯前端矢量桌贴二维码与离线单文件菜单导出。","priceEn":"$0 Free · $29/yr Pro","priceZh":"$0 免费 · $29/年"},{"id":"risk","name":"Kova Risk","domain":"ops","toolsCount":4,"descEn":"Prop-firm intraday HWM vs EOD trailing drawdown simulator, CME contract sizer & Sierra/NinjaTrader hard-lock configs.","descZh":"期货自营盘日内高水位与收盘追踪回撤仿真、安全手数精算及 Sierra Chart / NinjaTrader 硬锁配置生成。","priceEn":"$0 Free · $49/yr Pro","priceZh":"$0 免费 · $49/年"},{"id":"sub","name":"Kova Sub","domain":"media","toolsCount":4,"descEn":"Millisecond SRT/ASS/VTT timing shift, 23.976/25/29.97 FPS drift repair, Netflix 20 CPS QC & bilingual track merge.","descZh":"SRT/ASS/VTT 毫秒级平移、帧率漂移修复、Netflix 20 CPS 语速重叠质检与双语时间轴对齐合并。","priceEn":"$0 Free · $29/yr Pro","priceZh":"$0 免费 · $29/年"},{"id":"diff","name":"Kova Diff","domain":"docs","toolsCount":4,"descEn":"Zero-upload word-level LCS contract redline comparator, WebCrypto SHA-256 provenance & printable HTML evidence report.","descZh":"零上传词级 LCS 合同条款红线比对、双稿 WebCrypto SHA-256 哈希存证与可打印修订证据报告。","priceEn":"$0 Free · $39/yr Pro","priceZh":"$0 免费 · $39/年"},{"id":"clean","name":"Kova Clean","domain":"ops","toolsCount":4,"descEn":"RFC-4180 CSV & nested JSON PII scrubber with Luhn card, Mod-97 IBAN, GB11643 ID checks & salted pseudonymization.","descZh":"RFC-4180 CSV 与嵌套 JSON 本地脱敏，内置 Luhn/IBAN/身份证校验码识别与加盐确定性假名化。","priceEn":"$0 Free · $39/yr Pro","priceZh":"$0 免费 · $39/年"},{"id":"audio","name":"Kova Audio","domain":"media","toolsCount":4,"descEn":"ITU-R BS.1770-4 K-weighted EBU R128 LUFS meter, 4x Sinc True Peak dBTP check & -14/-16/-23 LUFS PCM16 WAV export.","descZh":"ITU-R BS.1770-4 K 加权 EBU R128 响度计、4 倍过采样真峰值检测与 RIFF PCM16 WAV 本地校准导出。","priceEn":"$0 Free · $29/yr Pro","priceZh":"$0 免费 · $29/年"},{"id":"vector","name":"Kova Vector","domain":"mfg","toolsCount":4,"descEn":"Planar SVG & ASCII DXF open-contour gap snapping, collinear double-burn removal, cut-length metering & clean export.","descZh":"SVG 与 ASCII DXF 开放断线吸附闭环、共线重线刀路去重、真实切割长度计量与干净矢量导出。","priceEn":"$0 Free · $39/yr Pro","priceZh":"$0 免费 · $39/年"}];
-      var DOMAIN_LABELS = {"docs":{"en":"Docs & Compliance","zh":"文档合规"},"mfg":{"en":"Mfg & Hardware","zh":"制造硬件"},"media":{"en":"Vision & Media","zh":"视觉媒体"},"ops":{"en":"Ops & Risk","zh":"工程风控"}};
+      var PRODS = [{"id":"pdf","name":"Kova PDF","domain":"docs","featuredDescEn":"Merge, split, compress, convert, compare, OCR, and redact PDFs privately on your device.","featuredDescZh":"在本地合并、拆分、压缩、转换、比对、OCR 识别与涂黑 PDF 文件。","descEn":"Merge, split, compress, convert, OCR, compare, and redact PDFs locally.","descZh":"本地合并、拆分、压缩、转换、比对、OCR 与涂黑 PDF。","priceEn":"Free · $39/yr","priceZh":"免费 · $39/年"},{"id":"cut","name":"Kova Cut","domain":"mfg","featuredDescEn":"Optimize 2D panel cutlists, nest laser DXFs, check sheet-metal bends, and price shop BOMs.","featuredDescZh":"完成 2D 板材开料、激光 DXF 排料报价、钣金折弯校核与 1D 型材下料。","descEn":"2D sheet cutlists, laser DXF nesting, sheet-metal bend DFM, and 1D bar cuts.","descZh":"2D 板材开料、激光 DXF 排料报价、钣金折弯校核与 1D 下料。","priceEn":"Free · $39/yr","priceZh":"免费 · $39/年"},{"id":"paper","name":"Kova Paper","domain":"eng","featuredDescEn":"Check NeurIPS/IEEE/ACM formatting, audit BibTeX DOIs, scrub blind reviews, and pack arXiv zips.","featuredDescZh":"离线核查论文排版与字体、校验 BibTeX 文献、双盲脱敏并打包 arXiv 投稿压缩包。","descEn":"Check NeurIPS/IEEE/ACM layouts, audit BibTeX DOIs, and bundle arXiv tarballs.","descZh":"核查论文排版字体、校验 BibTeX 文献、双盲脱敏与打包 arXiv 压缩包。","priceEn":"Free · $29/yr","priceZh":"免费 · $29/年"},{"id":"color","name":"Kova Color","domain":"media","featuredDescEn":"Film halation, ACES 2.0 tone mapping, and DaVinci .dctl / .cube LUT export.","featuredDescZh":"电影胶片光晕、ACES 2.0 调色与达芬奇 .dctl / .cube 导出。","descEn":"Film halation, ACES 2.0 tone mapping, and DaVinci .dctl / .cube LUT export.","descZh":"电影胶片光晕、ACES 2.0 调色与达芬奇 .dctl / .cube 导出。","priceEn":"Free · $39/yr","priceZh":"免费 · $39/年"},{"id":"press","name":"Kova Press","domain":"mfg","featuredDescEn":"CMYK ink-limit heatmaps, 3 mm bleed checks, and booklet imposition.","featuredDescZh":"离线检查 CMYK 总墨量、3 mm 出血裁切框与印刷拼版。","descEn":"CMYK ink-limit heatmaps, 3 mm bleed checks, and booklet imposition.","descZh":"离线检查 CMYK 总墨量、3 mm 出血裁切框与印刷拼版。","priceEn":"Free · $49/yr","priceZh":"免费 · $49/年"},{"id":"invoice","name":"Kova Invoice","domain":"docs","featuredDescEn":"Validate EU EN 16931 VAT totals, IBANs, and export Factur-X / XRechnung XML.","featuredDescZh":"校验欧盟电子发票税额与 IBAN，导出标准 Factur-X / XRechnung 文件。","descEn":"Validate EU EN 16931 VAT totals, IBANs, and export Factur-X / XRechnung XML.","descZh":"校验欧盟电子发票税额与 IBAN，导出标准 Factur-X / XRechnung 文件。","priceEn":"Free · $49/yr","priceZh":"免费 · $49/年"},{"id":"sbom","name":"Kova SBOM","domain":"docs","featuredDescEn":"Generate CycloneDX / SPDX SBOMs from lockfiles for EU CRA compliance.","featuredDescZh":"离线解析依赖清单，生成 CycloneDX / SPDX 与欧盟 CRA 通报包。","descEn":"Generate CycloneDX / SPDX SBOMs from lockfiles for EU CRA compliance.","descZh":"离线解析依赖清单，生成 CycloneDX / SPDX 与欧盟 CRA 通报包。","priceEn":"Free · $59/yr","priceZh":"免费 · $59/年"},{"id":"bill","name":"Kova Bill","domain":"docs","featuredDescEn":"Create trade estimates and clean PDF invoices in seconds with zero login.","featuredDescZh":"免登录快速生成施工报价单与 PDF 发票，内置常见工种税费模板。","descEn":"Create trade estimates and clean PDF invoices in seconds with zero login.","descZh":"免登录快速生成施工报价单与 PDF 发票，内置常见工种税费模板。","priceEn":"Free · $29/yr","priceZh":"免费 · $29/年"},{"id":"access","name":"Kova Access","domain":"docs","featuredDescEn":"Audit PDF/UA structure tags, WCAG / APCA contrast, and ADA checklists.","featuredDescZh":"检查 PDF 无障碍结构标签、WCAG 对比度并导出整改报告。","descEn":"Audit PDF/UA structure tags, WCAG / APCA contrast, and ADA checklists.","descZh":"检查 PDF 无障碍结构标签、WCAG 对比度并导出整改报告。","priceEn":"Free · $49/yr","priceZh":"免费 · $49/年"},{"id":"astro","name":"Kova Astro","domain":"media","featuredDescEn":"Remove light-pollution gradients and sharpen stars with PSF deconvolution.","featuredDescZh":"去除天文照片光害梯度，执行星点反卷积与 FWHM 锐度测算。","descEn":"Remove light-pollution gradients and sharpen stars with PSF deconvolution.","descZh":"去除天文照片光害梯度，执行星点反卷积与 FWHM 锐度测算。","priceEn":"Free · $39/yr","priceZh":"免费 · $39/年"},{"id":"optics","name":"Kova Optics","domain":"eng","featuredDescEn":"Preview 4D subsurface scattering and export UE5, Unity, and OSL shaders.","featuredDescZh":"实时预览次表面散射材质，导出 UE5、Unity 与 Blender 着色器。","descEn":"Preview 4D subsurface scattering and export UE5, Unity, and OSL shaders.","descZh":"实时预览次表面散射材质，导出 UE5、Unity 与 Blender 着色器。","priceEn":"Free · $49/yr","priceZh":"免费 · $49/年"},{"id":"silicon","name":"Kova Silicon","domain":"eng","featuredDescEn":"Optimize multi-Vt cell leakage under timing bounds and export OpenROAD Tcl.","featuredDescZh":"在零时序违例下优化门级漏电，评估压降并导出 OpenROAD 脚本。","descEn":"Optimize multi-Vt cell leakage under timing bounds and export OpenROAD Tcl.","descZh":"在零时序违例下优化门级漏电，评估压降并导出 OpenROAD 脚本。","priceEn":"Free · $79/yr","priceZh":"免费 · $79/年"},{"id":"can","name":"Kova CAN","domain":"mfg","featuredDescEn":"Decode automotive CAN DBC frames and inspect spreadsheet formula cycles.","featuredDescZh":"解码汽车 CAN DBC 总线数据帧并排查表格循环公式错误。","descEn":"Decode automotive CAN DBC frames and inspect spreadsheet formula cycles.","descZh":"解码汽车 CAN DBC 总线数据帧并排查表格循环公式错误。","priceEn":"Free · $49/yr","priceZh":"免费 · $49/年"},{"id":"menu","name":"Kova Menu","domain":"docs","featuredDescEn":"Build commission-free restaurant menus with WhatsApp orders and table QR.","featuredDescZh":"制作零抽成电子菜单，生成桌贴矢量二维码与 WhatsApp 点单链接。","descEn":"Build commission-free restaurant menus with WhatsApp orders and table QR.","descZh":"制作零抽成电子菜单，生成桌贴矢量二维码与 WhatsApp 点单链接。","priceEn":"Free · $29/yr","priceZh":"免费 · $29/年"},{"id":"risk","name":"Kova Risk","domain":"eng","featuredDescEn":"Simulate prop-firm trailing drawdowns, position limits, and hard-lock configs.","featuredDescZh":"仿真期货自营盘追踪回撤与安全手数，导出交易平台风控硬锁配置。","descEn":"Simulate prop-firm trailing drawdowns, position limits, and hard-lock configs.","descZh":"仿真期货自营盘追踪回撤与安全手数，导出交易平台风控硬锁配置。","priceEn":"Free · $49/yr","priceZh":"免费 · $49/年"},{"id":"sub","name":"Kova Sub","domain":"media","featuredDescEn":"Shift SRT/ASS/VTT timing, fix frame-rate drift, and merge bilingual tracks.","featuredDescZh":"平移字幕时间轴、修复帧率漂移、质检语速并合并双语字幕。","descEn":"Shift SRT/ASS/VTT timing, fix frame-rate drift, and merge bilingual tracks.","descZh":"平移字幕时间轴、修复帧率漂移、质检语速并合并双语字幕。","priceEn":"Free · $29/yr","priceZh":"免费 · $29/年"},{"id":"diff","name":"Kova Diff","domain":"docs","featuredDescEn":"Compare contract drafts word by word with SHA-256 hashes and printable redlines.","featuredDescZh":"本地逐词比对合同修订红线，附双稿哈希存证与可打印报告。","descEn":"Compare contract drafts word by word with SHA-256 hashes and printable redlines.","descZh":"本地逐词比对合同修订红线，附双稿哈希存证与可打印报告。","priceEn":"Free · $39/yr","priceZh":"免费 · $39/年"},{"id":"clean","name":"Kova Clean","domain":"docs","featuredDescEn":"Detect and mask PII in CSV and JSON files with checksum validation.","featuredDescZh":"自动识别并脱敏 CSV / JSON 中的身份证、卡号与 IBAN 敏感信息。","descEn":"Detect and mask PII in CSV and JSON files with checksum validation.","descZh":"自动识别并脱敏 CSV / JSON 中的身份证、卡号与 IBAN 敏感信息。","priceEn":"Free · $39/yr","priceZh":"免费 · $39/年"},{"id":"audio","name":"Kova Audio","domain":"media","featuredDescEn":"Measure EBU R128 loudness and true peaks, then export normalized WAV files.","featuredDescZh":"测量 EBU R128 广播响度与真峰值，本地校准并导出 WAV 音频。","descEn":"Measure EBU R128 loudness and true peaks, then export normalized WAV files.","descZh":"测量 EBU R128 广播响度与真峰值，本地校准并导出 WAV 音频。","priceEn":"Free · $29/yr","priceZh":"免费 · $29/年"},{"id":"vector","name":"Kova Vector","domain":"mfg","featuredDescEn":"Close open SVG/DXF gaps, remove duplicate cut lines, and meter path lengths.","featuredDescZh":"自动闭合 SVG / DXF 断线、去除重线刀路并统计切割总长度。","descEn":"Close open SVG/DXF gaps, remove duplicate cut lines, and meter path lengths.","descZh":"自动闭合 SVG / DXF 断线、去除重线刀路并统计切割总长度。","priceEn":"Free · $39/yr","priceZh":"免费 · $39/年"}];
       var COPY = {
         en: {
-          title: "Kova Suite — 20 Local-First Industrial Web Flagships",
-          desc: "Kova Suite unites 20 local-first industrial web flagships across documents, manufacturing, vision, and risk. 100% browser RAM execution, 0 bytes uploaded.",
-          nav_stations: "4 Production Stations",
-          nav_pass: "Kova Pass · $69/yr",
-          eyebrow: "KOVA SUITE · 20 LOCAL-FIRST INDUSTRIAL FLAGSHIPS · 99 ENGINES",
-          hero_h1: "Twenty industrial engines.<br/>Zero uploads. One Kova Pass.",
-          hero_lead: "Every Kova flagship executes deterministic domain kernels strictly inside browser RAM—covering documents, manufacturing, vision, and compliance with verifiable 0-byte cloud upload.",
-          st_kicker: "4 HORIZONTAL PRODUCTION STATIONS",
-          st_list: "0 KB Shaders · Physics SynthData · Offline Industrial Solvers · AI Agent 6-Track Ecosystem",
-          st_cta: "Open Stations Hub →",
-          f_all: "All 20",
+          title: "Kova — Local-First Tools in Your Browser",
+          desc: "Process PDFs, CAD drawings, color, and engineering files privately on your device.",
+          nav_pricing: "Pricing",
+          hero_h1: "Local-first tools that run in your browser.",
+          hero_lead: "Process PDFs, CAD drawings, color, and engineering files privately on your device.",
+          dir_h2: "All Tools",
+          f_all: "All",
           f_docs: "Docs & Compliance",
-          f_mfg: "Mfg & Hardware",
-          f_media: "Vision & Media",
-          f_ops: "Ops & Risk",
-          st_sec_h2: "Four Horizontal Production Stations",
-          st_sec_lead: "Beyond the 20 browser flagships, explore our four cross-industry technical production hubs built on the same zero-dependency deterministic architecture.",
-          st_all_btn: "Enter All 4 Stations →",
-          st1_h: "0 KB Shaders",
-          st1_p: "Zero-LUT analytic optics & 4D subsurface scattering kernels for UE5, Unity, Blender & WebGL2.",
-          st2_h: "Physics SynthData",
-          st2_p: "Conservation-verified synthetic physical datasets & ground-truth validation benchmarks.",
-          st3_h: "Offline Industrial Solvers",
-          st3_p: "Air-gapped Multi-Vt ECO, CAD nesting, DBC decoding & formal compliance verifiers.",
-          st4_h: "AI Agent 6-Track Ecosystem",
-          st4_p: "Deterministic MCP servers, CLI toolchains & verifiable multi-track agent delivery workflows.",
-          sp1_h: "0 B Cloud Upload Guarantee",
-          sp1_p: "PDFs, CAD drawings, EU invoices, SBOMs, DBC traces, and manuscripts run strictly inside browser RAM—even completely offline.",
-          sp2_h: "Desktop, iPad & Mobile Ready",
-          sp2_p: "Swiss-precision responsive layouts calibrated across 1440px, 1024px, and 390px viewports with native local file access.",
-          sp3_h: "One Pass · 20 Flagships · 99 Engines",
-          sp3_p: "Evaluate every flagship free with zero login wall, or unlock all 20 offline suites with a single signed Kova Pass.",
-          footer: "Kova Suite — 20 Local-First Industrial Flagships · 0 bytes uploaded to cloud servers.",
+          f_mfg: "Manufacturing & Hardware",
+          f_media: "Photo, Video & Audio",
+          f_eng: "Engineering & Research",
+          foot_rd_label: "For graphics & R&D teams:",
+          foot_rd_links: "Shader Source · Synthetic Datasets · Offline Engineering Solvers · Developer APIs →",
+          foot_note: "Kova — All tools run locally in your browser memory. Files never leave your device.",
           openCta: "Open →",
-          toolsSuffix: " tools",
-          showingPrefix: "Showing ",
-          showingMid: " / 20 flagships",
         },
         zh: {
-          title: "Kova 全系总控中心 — 20 座离线工业级网页旗舰",
-          desc: "Kova 全系总控中心汇聚文档合规、制造硬件、视觉媒体、工程风控四大领域共 20 座本地优先工业级旗舰，全程 0 字节云端上传。",
-          nav_stations: "四大生产站",
-          nav_pass: "Kova 通行证 · $69/年",
-          eyebrow: "KOVA 全系矩阵 · 20 座离线工业旗舰 · 99 个本地引擎",
-          hero_h1: "二十座工业旗舰。<br/>零云端上传，一证通享。",
-          hero_lead: "Kova 全系 20 座旗舰均在浏览器本地内存中执行真实确定性内核——覆盖文档合规、制造硬件、视觉媒体与工程风控，断网可用且全程 0 字节上传。",
-          st_kicker: "四大横向复制生产站",
-          st_list: "0KB 着色器 · 物理合成数据 · 离线工业求解器 · AI Agent 六轨生态",
-          st_cta: "进入生产站总入口 →",
-          f_all: "全部 20",
-          f_docs: "文档合规",
-          f_mfg: "制造硬件",
-          f_media: "视觉媒体",
-          f_ops: "工程风控",
-          st_sec_h2: "四大横向复制生产站",
-          st_sec_lead: "除 20 座浏览器端旗舰工作台外，面向工作室与工程团队同步开放四大底层横向生产站，共享同一套零依赖确定性内核体系。",
-          st_all_btn: "进入四大生产站 →",
-          st1_h: "0KB 着色器",
-          st1_p: "面向 UE5 / Unity / Blender / WebGL2 的零查找表解析光学与 4D 次表面散射内核。",
-          st2_h: "物理合成数据",
-          st2_p: "带物理守恒校验的合成仿真数据集与高精度真值验证基准库。",
-          st3_h: "离线工业求解器",
-          st3_p: "面向内网断网环境的门级漏电 ECO、CAD 排料、CAN 解码与形式化合规校验器。",
-          st4_h: "AI Agent 六轨生态",
-          st4_p: "确定性 MCP 服务、命令行工具链与可验证六轨智能体交付闭环。",
-          sp1_h: "0 字节云端上传承诺",
-          sp1_p: "机密 PDF、CAD 图纸、欧盟电子发票、固件 SBOM、车端 DBC 与未发表论文全部留在本地内存，彻底断网依然稳定运行。",
-          sp2_h: "全端自适应 · 桌面、平板与手机",
-          sp2_p: "严格校准 1440px / 1024px / 390px 三档瑞士极简栅格，零横滚、零裁切，直接调用本机文件系统。",
-          sp3_h: "一套通行证 · 20 座旗舰 · 99 个引擎",
-          sp3_p: "每座旗舰均提供零注册免费额度；凭离线签名 Kova 通行证即可一次性解锁全系 20 座工作台。",
-          footer: "Kova 全系总控中心 — 20 座本地优先工业级旗舰 · 全程 0 字节上传至云端服务器。",
-          openCta: "进入 →",
-          toolsSuffix: " 个工具",
-          showingPrefix: "当前显示 ",
-          showingMid: " / 20 座旗舰",
+          title: "Kova — 在浏览器本地运行的专业工具",
+          desc: "文档、图纸与工程计算均留在你的电脑内存中完成，文件不离本机。",
+          nav_pricing: "定价",
+          hero_h1: "在浏览器本地运行的专业工具。",
+          hero_lead: "文档、图纸与工程计算均留在你的电脑内存中完成，文件不离本机。",
+          dir_h2: "全部工具",
+          f_all: "全部",
+          f_docs: "文档与合规",
+          f_mfg: "制造与硬件",
+          f_media: "影像与音频",
+          f_eng: "工程与科研",
+          foot_rd_label: "面向图形与研发团队：",
+          foot_rd_links: "着色器源码 · 合成数据集 · 离线工程求解器 · 开发者 API",
+          foot_note: "Kova — 所有计算均在浏览器本地内存完成，文件不离本机。",
+          openCta: "打开 →",
         }
       };
       function detect(){
@@ -581,18 +358,13 @@
       var lang = detect();
       var activeFilter = "all";
       function applyFilter(){
-        var visible = 0;
-        document.querySelectorAll("#flagship-grid .card").forEach(function(card){
-          var match = activeFilter === "all" || card.getAttribute("data-domain") === activeFilter;
-          card.hidden = !match;
-          if(match) visible++;
+        document.querySelectorAll("#tools-directory .dir-row").forEach(function(row){
+          var match = activeFilter === "all" || row.getAttribute("data-domain") === activeFilter;
+          row.hidden = !match;
         });
         document.querySelectorAll(".filter-btn").forEach(function(btn){
           btn.setAttribute("aria-pressed", btn.getAttribute("data-filter") === activeFilter ? "true" : "false");
         });
-        var meta = document.getElementById("grid-meta");
-        var c = COPY[lang] || COPY.en;
-        if(meta) meta.textContent = c.showingPrefix + visible + c.showingMid;
       }
       function apply(){
         var c = COPY[lang] || COPY.en;
@@ -602,17 +374,18 @@
         if(md) md.setAttribute("content", c.desc);
         document.querySelectorAll("[data-i18n]").forEach(function(el){
           var k = el.getAttribute("data-i18n");
-          if(k === "hero_h1") el.innerHTML = c[k];
-          else if(c[k] !== undefined) el.textContent = c[k];
+          if(c[k] !== undefined) el.textContent = c[k];
         });
         PRODS.forEach(function(p){
-          var dm = document.querySelector('[data-prod-domain="'+p.id+'"]');
-          var tl = document.querySelector('[data-prod-tools="'+p.id+'"]');
+          var fd = document.querySelector('[data-feat-desc="'+p.id+'"]');
+          var fp = document.querySelector('[data-feat-price="'+p.id+'"]');
+          var fc = document.querySelector('[data-feat-cta="'+p.id+'"]');
           var d = document.querySelector('[data-prod-desc="'+p.id+'"]');
           var pr = document.querySelector('[data-prod-price="'+p.id+'"]');
           var go = document.querySelector('[data-prod-cta="'+p.id+'"]');
-          if(dm && DOMAIN_LABELS[p.domain]) dm.textContent = lang === "zh" ? DOMAIN_LABELS[p.domain].zh : DOMAIN_LABELS[p.domain].en;
-          if(tl) tl.textContent = p.toolsCount + c.toolsSuffix;
+          if(fd) fd.textContent = lang === "zh" ? p.featuredDescZh : p.featuredDescEn;
+          if(fp) fp.textContent = lang === "zh" ? p.priceZh : p.priceEn;
+          if(fc) fc.textContent = c.openCta;
           if(d) d.textContent = lang === "zh" ? p.descZh : p.descEn;
           if(pr) pr.textContent = lang === "zh" ? p.priceZh : p.priceEn;
           if(go) go.textContent = c.openCta;

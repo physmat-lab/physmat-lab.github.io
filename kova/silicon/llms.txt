@@ -1,12 +1,12 @@
-# Kova Silicon (Kova Branded House)
+# Kova Silicon
 
-Archetype: cleanroom_compliance
+Archetype: silicon_darkroom
 Category: multi_vt_leakage_eco
-Local Tools (4, 0 bytes uploaded):
-- Multi-Vt Leakage ECO Solver (/vt-leakage-eco/): Deterministically swap SLVT -> LVT -> RVT cells under strict setup slack >= guardband with 0 timing violations.
-- Setup & Hold Slack Margin Audit (/slack-margin-audit/): Parse gate-level CSV/JSON timing reports to compute WNS, TNS, slack distribution buckets, and reclaimable low-Vt cells.
-- OpenROAD & Innovus .tcl Generator (/openroad-tcl-gen/): Emit syntax-clean replace_cell / ecoChangeCell .tcl ECO scripts with pre- and post-ECO timing and power checks.
-- 2D Power-Grid IR Drop Estimator (/ir-drop-estimator/): Solve a 2D resistive power-mesh Gauss-Seidel system to find peak static IR drop (mV / %), worst hotspot, and signoff status.
+Offline IC Backend Signoff Capabilities (0 bytes uploaded):
+- Multi-Vt Leakage ECO Solver (/vt-leakage-eco/): LVT -> SVT -> HVT static leakage optimization under strict setup guardband, max slew cap, and PVT corner constraints with WNS/TNS = 0.000 ns timing closure.
+- Setup & Hold Slack Margin Audit (/slack-margin-audit/): Interactive pre/post ECO slack distribution histogram and Verilog .v / STA .rpt / .sdc local parsing.
+- EDA ECO .tcl & Formal LEC Export (/openroad-tcl-gen/): Export Synopsys PrimePower size_cell, OpenROAD replace_cell, and Cadence Tempus ecoChangeCell .tcl scripts plus eco_cells.csv, signoff_report.json, and Yosys lec_verify.ys.
+- 2D Power-Mesh Static IR Drop Heatmap (/ir-drop-estimator/): Gauss-Seidel resistive power-grid voltage drop map with interactive node probe and 5% VDD signoff audit.
 
-Engines: KovaSiliconEngine (ExactSynth Multi-Vt ECO + Slack Audit + OpenROAD Tcl + 2D IR Drop)
-Pricing: $0 Starter Cleanroom | $79 Kova Silicon Pro | $199 SoC Team & Kova Pass
+Built-in Process Node Presets: 7nm FinFET AI Accelerator (ASAP7), 45nm Low-Power IoT SoC (Nangate45), 28nm Automotive MCU 125°C.
+Pricing: $0 Starter Cleanroom | $79/yr Kova Silicon Pro | $199/seat/yr SoC Team & Kova Pass

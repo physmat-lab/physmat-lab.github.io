@@ -1,7 +1,7 @@
 {
   "schema_version": "physdata.rlvr_verification_receipt.v1",
   "product": "PhysData RLVR Ground-Truth Verified Reasoning Corpus",
-  "verified_at_utc": "2027-01-01T13:12:46.874Z",
+  "verified_at_utc": "2027-01-01T13:46:08.525Z",
   "dataset_file": "dataset/rlvr_100_public.ndjson",
   "dataset_sha256": "04465f128c5409ec6d505a6d553c3f5d931c683c647b66d50455659b197d4286",
   "status": "PASS",
@@ -58,6 +58,6 @@
       }
     ]
   },
-  "elapsed_ms": 21,
+  "elapsed_ms": 22,
   "failures": []
 }

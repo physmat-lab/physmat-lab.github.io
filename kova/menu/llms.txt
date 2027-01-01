@@ -1,12 +1,11 @@
 # Kova Menu (Kova Branded House)
 
-Archetype: field_terminal
+Archetype: menu_atelier
 Category: whatsapp_zero_commission_menu
-Local Tools (4, 0 bytes uploaded):
-- Menu & Cart Builder (/menu-builder/): Edit dishes, variant upcharges, and tax rates with integer-cent accuracy and 30% commission savings readout.
-- WhatsApp Order Link (/whatsapp-order-link/): Compile structured itemized orders into E.164 https://wa.me/<phone>?text=... URLs for instant 0%-fee checkout.
-- Table QR Printer (/table-qr-print/): Generate pure-JS ISO/IEC 18004 Reed-Solomon QR Code vector SVGs per table with zero external QR APIs.
-- Offline HTML Export (/offline-menu-export/): Bundle your full interactive cart and WhatsApp checkout into a single zero-dependency HTML file ready to host anywhere.
+Local Studio Capabilities (0 bytes uploaded, 0% order commission):
+- Dual-Screen Menu & Allergen Studio (/menu-builder/): 3 real restaurant templates, dish & photo upload via FileReader.readAsDataURL, modifiers, Chef's Pick, 86'd sold-out, EU/FDA 14-allergen matrix, and live guest mobile preview.
+- Direct WhatsApp Ordering & 30% Savings Ledger (/whatsapp-order-link/): Integer-cent mobile cart, E.164 https://wa.me checkout compiler, per-dish Food Cost % health lights, and 30% delivery commission savings calculator.
+- Printable Table 01-20 Vector QR Pressroom (/table-qr-print/): Pure-JS ISO/IEC 18004 V1-V10 GF(256) Reed-Solomon vector SVG table tents and batch print sheets.
+- Standalone Offline HTML Export (/offline-menu-export/): One-click single-file menu-live.html guest ordering micro-site with allergen safety filter and direct WhatsApp ordering.
 
-Engines: KovaMenuEngine (Integer-Cent Cart + wa.me Link + ISO/IEC 18004 QR SVG + Offline HTML Export)
-Pricing: $0 Starter Shop | $29 Kova Menu Pro | $59 Multi-Location & Kova Pass
+Pricing: $0 Starter Shop | $29/yr Kova Menu Pro | $59/seat/yr Multi-Location & Kova Pass

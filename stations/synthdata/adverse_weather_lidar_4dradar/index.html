@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>PhysData · Adverse-Weather LiDAR + 4D mmWave Radar Inspector</title>
   <meta name="theme-color" content="#08090A"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12,3 21,19 3,19' fill='%23111215' stroke='%23D8BA84' stroke-width='2'/%3E%3Ccircle cx='12' cy='14' r='2.4' fill='%235EBCB6'/%3E%3C/svg%3E"/>
   <style>
     :root {
       --bg-0: #08090A;
@@ -279,6 +280,14 @@
     .tier-list li::before { content: "• "; color: var(--cyan); font-weight: 700; }
     .rfq-status { font-size: 12px; color: var(--cyan); min-height: 18px; }
 
+    @keyframes skelPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.85; } }
+    .skel-item {
+      border-radius: 10px; background: var(--bg-1); border: 1px solid var(--line);
+      padding: 10px 11px; display: flex; flex-direction: column; gap: 7px;
+      animation: skelPulse 1.3s ease-in-out infinite;
+    }
+    .skel-bar { height: 10px; border-radius: 4px; background: rgba(255,255,255,0.08); }
+
     @media (max-width: 1120px) {
       .hero-strip, .workspace, .split-2, .pricing-grid { grid-template-columns: 1fr; }
       .scene-list { max-height: 300px; }
@@ -286,9 +295,53 @@
   </style>
   <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
   <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
-  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station2_synthdata_hero.jpg"/>
 </head>
 <body>
+<style data-kova-return-style="1">
+  .kova-return-bar{position:relative;z-index:50;flex:0 0 auto;width:100%;height:36px;min-height:36px;background:#0c0d10;border-bottom:1px solid rgba(255,255,255,0.08);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",sans-serif;font-size:12.5px;line-height:1;color:#b4b8c2}
+  .kova-return-bar-inner{max-width:1440px;height:100%;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  .kova-return-bar-inner::-webkit-scrollbar{display:none}
+  .kova-return-bar a{color:#b4b8c2;text-decoration:none;font-weight:500;display:inline-flex;align-items:center;height:100%;transition:color 140ms ease}
+  .kova-return-bar a:hover{color:#f7f8f8}
+  .kova-rb-links{display:inline-flex;align-items:center;gap:10px;flex:none}
+  .kova-rb-sep{color:rgba(255,255,255,0.22);user-select:none}
+  @media (max-width:560px){.kova-return-bar-inner{padding:0 14px;font-size:12px}}
+</style>
+<nav class="kova-return-bar" data-kova-return-bar="1" aria-label="Breadcrumb">
+  <div class="kova-return-bar-inner">
+    <a class="kova-rb-back" href="../index.html" data-rb-en="← Back to Vero Datasets" data-rb-zh="← 返回Vero 数据集">← Back to Vero Datasets</a>
+    <div class="kova-rb-links">
+      <a href="../../index.html" data-rb-en="Engineering" data-rb-zh="工程组件库">Engineering</a>
+      <span class="kova-rb-sep" aria-hidden="true">·</span>
+      <a href="../../../kova/index.html" data-rb-en="All Tools · Kova" data-rb-zh="全部工具 · Kova">All Tools · Kova</a>
+    </div>
+  </div>
+</nav>
+<script data-kova-return-script="1">
+(function(){
+  function getLang(){
+    try{var s=localStorage.getItem("kova_lang");if(s==="zh"||s==="en")return s;}catch(e){}
+    var dl=document.documentElement.getAttribute("data-lang")||document.documentElement.lang||"";
+    if(dl.toLowerCase().indexOf("zh")===0)return "zh";
+    if(dl.toLowerCase().indexOf("en")===0)return "en";
+    return String(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";
+  }
+  function syncBar(){
+    var bar=document.querySelector('[data-kova-return-bar="1"]');
+    if(!bar)return;
+    var zh=getLang()==="zh";
+    bar.querySelectorAll("[data-rb-en][data-rb-zh]").forEach(function(el){
+      el.textContent=zh?el.getAttribute("data-rb-zh"):el.getAttribute("data-rb-en");
+    });
+  }
+  syncBar();
+  window.addEventListener("storage",function(ev){if(ev.key==="kova_lang")syncBar();});
+  if(typeof MutationObserver==="function"){
+    new MutationObserver(syncBar).observe(document.documentElement,{attributes:true,attributeFilter:["lang","data-lang"]});
+  }
+})();
+</script>
   <header class="topbar">
     <div class="brand-group">
       <div class="brand-mark" aria-hidden="true">
@@ -520,7 +573,7 @@
             <div class="price-cycle"><span class="t-zh">企业永久商用授权 · 支持 NDA / 离线私有化部署</span><span class="t-en">Perpetual commercial license · NDA / Air-gapped on-prem</span></div>
             <ul class="tier-list">
               <li><span class="t-zh">50,000+ 同步帧全天气域覆盖（含时序连续轨迹）</span><span class="t-en">50,000+ multi-weather frames with temporal trajectories</span></li>
-              <li><span class="t-zh">全自动 CI 物理门禁验真工具链与私有化离线生成器</span><span class="t-en">Automated CI conservation verifier &amp; air-gapped generator</span></li>
+              <li><span class="t-zh">全自动 CI 物理校验验真工具链与私有化离线生成器</span><span class="t-en">Automated CI conservation verifier &amp; air-gapped generator</span></li>
               <li><span class="t-zh">专属架构师对接，支持 ISO 26262 / SOTIF 审计文档包</span><span class="t-en">Dedicated simulation architect + SOTIF audit package</span></li>
             </ul>
           </div>
@@ -532,14 +585,11 @@
     </section>
   </main>
 
-  <script src="./dataset/preview_bundle.js"></script>
   <script>
     (function () {
-      const bundle = window.PHYSDATA_AW_BUNDLE;
-      if (!bundle || !Array.isArray(bundle.scenes) || bundle.scenes.length === 0) {
-        document.body.innerHTML = '<div style="padding:40px;color:#F7F8F8;font-family:sans-serif">Missing dataset/preview_bundle.js. Run <code>node generator.mjs</code> first.</div>';
-        return;
-      }
+      let scenes = [];
+      let summary = null;
+      let bundleReady = false;
 
       const state = {
         lang: 'zh',
@@ -560,16 +610,30 @@
         hoveredPoint: null
       };
 
-      const scenes = bundle.scenes;
-      const summary = bundle.summary;
       const bevCanvas = document.getElementById('bevCanvas');
       const bevCtx = bevCanvas.getContext('2d');
       const curveCanvas = document.getElementById('curveCanvas');
       const curveCtx = curveCanvas.getContext('2d');
 
-      // Populate top KPIs from real bundle
-      document.getElementById('kpiScenes').textContent = `${summary.scene_count} / ${summary.totals.boxes_3d}`;
-      document.getElementById('kpiLidar').textContent = `${summary.totals.lidar_points} / ${summary.totals.lidar_mie_clutter_points}`;
+      function renderLoadingSkeleton() {
+        const zh = state.lang === 'zh';
+        document.getElementById('sceneCountLabel').textContent = zh ? '加载中…' : 'Loading…';
+        document.getElementById('activeSceneTitle').textContent = zh ? '正在异步加载 24 场景 LiDAR + 4D 雷达点云…' : 'Loading 24-scene LiDAR + 4D Radar bundle asynchronously…';
+        document.getElementById('activeWeatherSub').textContent = 'ASYNC NON-BLOCKING';
+        document.getElementById('frameAuditBadge').textContent = 'LOADING…';
+        document.getElementById('sceneList').innerHTML = Array.from({ length: 6 }, () =>
+          '<div class="skel-item"><div class="skel-bar" style="width:44%"></div><div class="skel-bar" style="width:88%;height:12px"></div><div class="skel-bar" style="width:62%"></div></div>'
+        ).join('');
+        document.getElementById('hudScene').innerHTML = `<div class="mono" style="color:var(--gold)">${zh ? '异步载入 2.1 MB 点云数据中… 页面已可交互' : 'Async loading 2.1 MB sensor bundle… shell interactive'}</div>`;
+        document.getElementById('frameAuditGrid').innerHTML = Array.from({ length: 4 }, () =>
+          '<div class="skel-item"><div class="skel-bar" style="width:60%"></div><div class="skel-bar" style="width:80%;height:14px"></div></div>'
+        ).join('');
+        bevCtx.fillStyle = '#07080A';
+        bevCtx.fillRect(0, 0, bevCanvas.width, bevCanvas.height);
+        bevCtx.fillStyle = 'rgba(216,186,132,0.78)';
+        bevCtx.font = '13px "JetBrains Mono", monospace';
+        bevCtx.fillText('ASYNC LOADING 24-SCENE LIDAR + 4D RADAR BUNDLE...', 28, 236);
+      }
 
       function getActiveScene() {
         return scenes[state.selectedIdx];
@@ -608,15 +672,16 @@
         return { ok, monotonic, maxBeer, maxDop, maxExt };
       }
 
-      // Compute global max audit stats once
-      let gDop = 0, gExt = 0;
-      for (const s of scenes) {
-        const a = computeSceneAudit(s);
-        if (a.maxDop > gDop) gDop = a.maxDop;
-        if (a.maxExt > gExt) gExt = a.maxExt;
+      function updateGlobalAuditKpis() {
+        let gDop = 0, gExt = 0;
+        for (const s of scenes) {
+          const a = computeSceneAudit(s);
+          if (a.maxDop > gDop) gDop = a.maxDop;
+          if (a.maxExt > gExt) gExt = a.maxExt;
+        }
+        document.getElementById('kpiDoppler').textContent = `${gDop.toExponential(1)} m/s`;
+        document.getElementById('kpiExtrinsic').textContent = `${gExt.toExponential(1)} m`;
       }
-      document.getElementById('kpiDoppler').textContent = `${gDop.toExponential(1)} m/s`;
-      document.getElementById('kpiExtrinsic').textContent = `${gExt.toExponential(1)} m`;
 
       function renderSceneList() {
         const listEl = document.getElementById('sceneList');
@@ -976,6 +1041,10 @@
       }
 
       function renderAll() {
+        if (!bundleReady || !scenes.length) {
+          renderLoadingSkeleton();
+          return;
+        }
         renderSceneList();
         renderDetails();
         drawBEV();
@@ -984,6 +1053,7 @@
 
       // Interactive Pan / Zoom / Hover
       bevCanvas.addEventListener('wheel', (ev) => {
+        if (!bundleReady) return;
         ev.preventDefault();
         const factor = ev.deltaY < 0 ? 1.14 : 0.88;
         state.zoom = Math.max(0.55, Math.min(4.2, state.zoom * factor));
@@ -991,12 +1061,13 @@
       }, { passive: false });
 
       bevCanvas.addEventListener('mousedown', (ev) => {
+        if (!bundleReady) return;
         state.dragging = true;
         state.lastMouse = { x: ev.clientX, y: ev.clientY };
       });
       window.addEventListener('mouseup', () => { state.dragging = false; });
       window.addEventListener('mousemove', (ev) => {
-        if (state.dragging && state.lastMouse) {
+        if (bundleReady && state.dragging && state.lastMouse) {
           state.panX += ev.clientX - state.lastMouse.x;
           state.panY += ev.clientY - state.lastMouse.y;
           state.lastMouse = { x: ev.clientX, y: ev.clientY };
@@ -1005,7 +1076,7 @@
       });
 
       bevCanvas.addEventListener('mousemove', (ev) => {
-        if (state.dragging) return;
+        if (!bundleReady || state.dragging) return;
         const rect = bevCanvas.getBoundingClientRect();
         const mx = ev.clientX - rect.left;
         const my = ev.clientY - rect.top;
@@ -1045,42 +1116,42 @@
           document.querySelectorAll('[data-domain]').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           state.domainFilter = btn.getAttribute('data-domain');
-          renderSceneList();
+          if (bundleReady) renderSceneList();
         });
       });
 
       document.getElementById('sceneSearch').addEventListener('input', (ev) => {
         state.search = ev.target.value;
-        renderSceneList();
+        if (bundleReady) renderSceneList();
       });
 
       document.getElementById('modeAdverse').addEventListener('click', () => {
         state.weatherMode = 'adverse';
         document.getElementById('modeAdverse').classList.add('active');
         document.getElementById('modeClear').classList.remove('active');
-        drawBEV();
+        if (bundleReady) drawBEV();
       });
       document.getElementById('modeClear').addEventListener('click', () => {
         state.weatherMode = 'clear';
         document.getElementById('modeClear').classList.add('active');
         document.getElementById('modeAdverse').classList.remove('active');
-        drawBEV();
+        if (bundleReady) drawBEV();
       });
       document.getElementById('btnResetView').addEventListener('click', () => {
-        state.zoom = 1.0; state.panX = 0; state.panY = 0; drawBEV();
+        state.zoom = 1.0; state.panX = 0; state.panY = 0; if (bundleReady) drawBEV();
       });
 
-      document.getElementById('chkLidar').addEventListener('change', (e) => { state.showLidar = e.target.checked; drawBEV(); });
-      document.getElementById('chkMie').addEventListener('change', (e) => { state.showMie = e.target.checked; drawBEV(); });
-      document.getElementById('chkRadar').addEventListener('change', (e) => { state.showRadar = e.target.checked; drawBEV(); });
-      document.getElementById('chkBoxes').addEventListener('change', (e) => { state.showBoxes = e.target.checked; drawBEV(); });
+      document.getElementById('chkLidar').addEventListener('change', (e) => { state.showLidar = e.target.checked; if (bundleReady) drawBEV(); });
+      document.getElementById('chkMie').addEventListener('change', (e) => { state.showMie = e.target.checked; if (bundleReady) drawBEV(); });
+      document.getElementById('chkRadar').addEventListener('change', (e) => { state.showRadar = e.target.checked; if (bundleReady) drawBEV(); });
+      document.getElementById('chkBoxes').addEventListener('change', (e) => { state.showBoxes = e.target.checked; if (bundleReady) drawBEV(); });
 
       document.querySelectorAll('[data-color]').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('[data-color]').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           state.colorMode = btn.getAttribute('data-color');
-          drawBEV();
+          if (bundleReady) drawBEV();
         });
       });
 
@@ -1098,6 +1169,7 @@
       }
 
       window.downloadAllNdjson = function () {
+        if (!bundleReady) return;
         const body = scenes.map((s) => JSON.stringify(s)).join('\n') + '\n';
         triggerDownload('physdata_adverse_weather_lidar_4dradar_24scenes.ndjson', body, 'application/x-ndjson');
       };
@@ -1105,11 +1177,13 @@
       document.getElementById('btnExportAll').addEventListener('click', window.downloadAllNdjson);
 
       document.getElementById('btnExportScene').addEventListener('click', () => {
+        if (!bundleReady) return;
         const s = getActiveScene();
         triggerDownload(`physdata_${s.scene_id.toLowerCase()}.json`, JSON.stringify(s, null, 2), 'application/json');
       });
 
       document.getElementById('btnExportCsv').addEventListener('click', () => {
+        if (!bundleReady) return;
         const s = getActiveScene();
         const rows = ['modality,x_m,y_m,z_m,range_m,p_rx_w,v_radial_doppler_mps,is_mie_clutter,object_id,class_name'];
         for (const p of s.lidar_points) {
@@ -1122,6 +1196,7 @@
       });
 
       window.exportRfq = function (tierId, priceUsd) {
+        if (!bundleReady) return;
         const s = getActiveScene();
         const rfq = {
           product_sku: 'PHYSDATA-AW-LIDAR-4DRADAR',
@@ -1143,8 +1218,39 @@
           : `Exported physdata_rfq_${tierId}.json (submit via physmatlab.com/enterprise.html)`;
       };
 
-      window.addEventListener('resize', () => { drawBEV(); drawAttenuationCurve(); });
-      renderAll();
+      function mountBundle(bundle) {
+        if (!bundle || !Array.isArray(bundle.scenes) || bundle.scenes.length === 0) {
+          document.getElementById('sceneList').innerHTML = '<div style="padding:14px;color:var(--ink-2);font-size:12.5px">Missing dataset/preview_bundle.js. Run <code>node generator.mjs</code> first.</div>';
+          return;
+        }
+        scenes = bundle.scenes;
+        summary = bundle.summary;
+        bundleReady = true;
+        document.getElementById('kpiScenes').textContent = `${summary.scene_count} / ${summary.totals.boxes_3d}`;
+        document.getElementById('kpiLidar').textContent = `${summary.totals.lidar_points} / ${summary.totals.lidar_mie_clutter_points}`;
+        updateGlobalAuditKpis();
+        renderAll();
+      }
+
+      function loadPreviewBundleAsync() {
+        if (window.PHYSDATA_AW_BUNDLE) {
+          mountBundle(window.PHYSDATA_AW_BUNDLE);
+          return;
+        }
+        renderLoadingSkeleton();
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = './dataset/preview_bundle.js';
+        s.onload = () => mountBundle(window.PHYSDATA_AW_BUNDLE);
+        s.onerror = () => {
+          document.getElementById('frameAuditBadge').textContent = 'LOAD ERROR';
+          document.getElementById('sceneList').innerHTML = '<div style="padding:14px;color:var(--danger);font-size:12.5px">Failed to load dataset/preview_bundle.js.</div>';
+        };
+        document.body.appendChild(s);
+      }
+
+      window.addEventListener('resize', () => { if (bundleReady) { drawBEV(); drawAttenuationCurve(); } });
+      loadPreviewBundleAsync();
     })();
   </script>
 </body>

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#08090A" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12,3 21,19 3,19' fill='%23111215' stroke='%23D8BA84' stroke-width='2'/%3E%3Ccircle cx='12' cy='14' r='2.6' fill='%235EBCB6'/%3E%3C/svg%3E" />
   <title>TactileVLA-Physics · 24 场景触觉与柔体 VLA 物理守恒数据检视台</title>
   <style>
     :root {
@@ -772,6 +773,26 @@
 
     .drop-overlay.visible { display: grid; }
 
+    @keyframes skelPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.85; }
+    }
+    .skel-item {
+      border-radius: var(--radius-sm);
+      background: var(--bg-l1);
+      border: 1px solid var(--border-hairline);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      animation: skelPulse 1.3s ease-in-out infinite;
+    }
+    .skel-bar {
+      height: 10px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
     @media (max-width: 1180px) {
       .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .workbench { grid-template-columns: 1fr; }
@@ -789,9 +810,53 @@
   </style>
   <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
   <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
-  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station2_synthdata_hero.jpg"/>
 </head>
 <body>
+<style data-kova-return-style="1">
+  .kova-return-bar{position:relative;z-index:50;flex:0 0 auto;width:100%;height:36px;min-height:36px;background:#0c0d10;border-bottom:1px solid rgba(255,255,255,0.08);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",sans-serif;font-size:12.5px;line-height:1;color:#b4b8c2}
+  .kova-return-bar-inner{max-width:1440px;height:100%;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  .kova-return-bar-inner::-webkit-scrollbar{display:none}
+  .kova-return-bar a{color:#b4b8c2;text-decoration:none;font-weight:500;display:inline-flex;align-items:center;height:100%;transition:color 140ms ease}
+  .kova-return-bar a:hover{color:#f7f8f8}
+  .kova-rb-links{display:inline-flex;align-items:center;gap:10px;flex:none}
+  .kova-rb-sep{color:rgba(255,255,255,0.22);user-select:none}
+  @media (max-width:560px){.kova-return-bar-inner{padding:0 14px;font-size:12px}}
+</style>
+<nav class="kova-return-bar" data-kova-return-bar="1" aria-label="Breadcrumb">
+  <div class="kova-return-bar-inner">
+    <a class="kova-rb-back" href="../index.html" data-rb-en="← Back to Vero Datasets" data-rb-zh="← 返回Vero 数据集">← Back to Vero Datasets</a>
+    <div class="kova-rb-links">
+      <a href="../../index.html" data-rb-en="Engineering" data-rb-zh="工程组件库">Engineering</a>
+      <span class="kova-rb-sep" aria-hidden="true">·</span>
+      <a href="../../../kova/index.html" data-rb-en="All Tools · Kova" data-rb-zh="全部工具 · Kova">All Tools · Kova</a>
+    </div>
+  </div>
+</nav>
+<script data-kova-return-script="1">
+(function(){
+  function getLang(){
+    try{var s=localStorage.getItem("kova_lang");if(s==="zh"||s==="en")return s;}catch(e){}
+    var dl=document.documentElement.getAttribute("data-lang")||document.documentElement.lang||"";
+    if(dl.toLowerCase().indexOf("zh")===0)return "zh";
+    if(dl.toLowerCase().indexOf("en")===0)return "en";
+    return String(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";
+  }
+  function syncBar(){
+    var bar=document.querySelector('[data-kova-return-bar="1"]');
+    if(!bar)return;
+    var zh=getLang()==="zh";
+    bar.querySelectorAll("[data-rb-en][data-rb-zh]").forEach(function(el){
+      el.textContent=zh?el.getAttribute("data-rb-zh"):el.getAttribute("data-rb-en");
+    });
+  }
+  syncBar();
+  window.addEventListener("storage",function(ev){if(ev.key==="kova_lang")syncBar();});
+  if(typeof MutationObserver==="function"){
+    new MutationObserver(syncBar).observe(document.documentElement,{attributes:true,attributeFilter:["lang","data-lang"]});
+  }
+})();
+</script>
   <div id="dropOverlay" class="drop-overlay" data-i18n="drop_hint">释放本地 .ndjson 文件以执行 100% 离线物理守恒验真与可视化</div>
 
   <div class="app-shell">
@@ -832,7 +897,7 @@
       <div class="kpi-card">
         <div class="kpi-label" data-i18n="kpi_hertz">Hertz 积分最大相对误差</div>
         <div class="kpi-value mono" id="kpiHertz">7.70e-8</div>
-        <div class="kpi-sub" data-i18n="kpi_hertz_sub">门禁红线 &lt; 1.0e-4</div>
+        <div class="kpi-sub" data-i18n="kpi_hertz_sub">容差上限 &lt; 1.0e-4</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label" data-i18n="kpi_coulomb">库仑摩擦锥违背帧数</div>
@@ -1156,8 +1221,7 @@
     </footer>
   </div>
 
-  <!-- Pure offline local dataset bundle (no fetch / zero CORS issues under file://) -->
-  <script src="./sample_24_scenes.data.js"></script>
+  <!-- Non-blocking async local dataset loader (page shell interactive immediately; zero CORS under file://) -->
   <script>
     (() => {
       "use strict";
@@ -1171,7 +1235,7 @@
           btn_b2b_quote: "B2B 定制报价",
           kpi_scenes: "已验真具身场景",
           kpi_hertz: "Hertz 积分最大相对误差",
-          kpi_hertz_sub: "门禁红线 < 1.0e-4",
+          kpi_hertz_sub: "容差上限 < 1.0e-4",
           kpi_coulomb: "库仑摩擦锥违背帧数",
           kpi_coulomb_sub: "全像素 ||q|| ≤ μp 守恒",
           kpi_wrist: "6 轴腕部力矩平衡残差",
@@ -1349,6 +1413,8 @@
         playing: false,
         timer: null,
         globalAudit: null,
+        userUploaded: false,
+        loadingBundle: false,
       };
 
       const $ = (id) => document.getElementById(id);
@@ -1894,6 +1960,60 @@
         ctx.fillText(`t=${frames[frames.length - 1].timestamp_s.toFixed(2)}s`, w - padR - 46, h - 9);
       }
 
+      function renderLoadingSkeleton() {
+        const zh = state.lang === "zh";
+        $("globalVerifyDot").className = "dot warn";
+        $("globalVerifyText").textContent = zh ? "异步载入 24 场景数据中…" : "LOADING 24 SCENES (ASYNC)…";
+        $("activeSceneId").textContent = "SYNC";
+        $("activeSceneTitle").textContent = zh ? "正在异步加载 24 场景触觉物理数据包…" : "Loading 24-scene tactile physics bundle asynchronously…";
+        $("activeVlaPrompt").textContent = zh
+          ? "页面已可立即交互（可切换语言、浏览 B2B 方案或直接拖入本地 .ndjson）；5.2 MB 数据包加载完毕将自动渲染全部 24 场景。"
+          : "Workbench shell is interactive immediately (switch language, view tiers, or drop local .ndjson); all 24 scenes will render automatically once the async bundle arrives.";
+        const list = $("sceneList");
+        list.innerHTML = Array.from({ length: 6 }, () =>
+          '<div class="skel-item"><div class="skel-bar" style="width:42%"></div><div class="skel-bar" style="width:86%;height:12px"></div><div class="skel-bar" style="width:64%"></div></div>'
+        ).join("");
+        ["tactileCanvas", "coneCanvas", "softBodyCanvas", "energyCurveCanvas"].forEach((id) => {
+          const canvas = $(id);
+          if (!canvas) return;
+          const { ctx, w, h } = setupHiDPI(canvas);
+          ctx.fillStyle = "#08090A";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(216,186,132,0.75)";
+          ctx.font = "12px 'JetBrains Mono', monospace";
+          ctx.fillText(zh ? "ASYNC LOADING 24-SCENE PHYSICS DATA..." : "ASYNC LOADING 24-SCENE PHYSICS DATA...", 18, Math.round(h * 0.52));
+        });
+      }
+
+      function loadDefaultBundleAsync() {
+        if (window.__TACTILE_VLA_DATASET__) {
+          loadDatasetObject(window.__TACTILE_VLA_DATASET__);
+          applyLanguage();
+          return;
+        }
+        state.loadingBundle = true;
+        renderLoadingSkeleton();
+        const s = document.createElement("script");
+        s.async = true;
+        s.src = "./sample_24_scenes.data.js";
+        s.onload = () => {
+          state.loadingBundle = false;
+          if (!state.userUploaded && window.__TACTILE_VLA_DATASET__) {
+            loadDatasetObject(window.__TACTILE_VLA_DATASET__);
+            applyLanguage();
+          }
+        };
+        s.onerror = () => {
+          state.loadingBundle = false;
+          if (!state.dataset) {
+            $("globalVerifyDot").className = "dot warn";
+            $("globalVerifyText").textContent = "DROP .NDJSON TO INSPECT";
+            $("sceneList").innerHTML = '<div style="padding:12px;color:var(--text-muted);font-size:12.5px">Default bundle not found. Drop a local .ndjson file to inspect offline.</div>';
+          }
+        };
+        document.body.appendChild(s);
+      }
+
       function applyLanguage() {
         const dict = I18N[state.lang];
         document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
@@ -1902,8 +2022,12 @@
           if (dict[k]) el.textContent = dict[k];
         });
         $("playPauseBtn").textContent = state.playing ? dict.pause : dict.play;
-        renderSceneList();
-        renderActiveFrame();
+        if (state.dataset) {
+          renderSceneList();
+          renderActiveFrame();
+        } else if (state.loadingBundle) {
+          renderLoadingSkeleton();
+        }
       }
 
       function renderSceneList() {
@@ -2224,6 +2348,7 @@
           reader.onload = () => {
             try {
               const parsed = parseNdjsonText(String(reader.result || ""));
+              state.userUploaded = true;
               loadDatasetObject(parsed);
             } catch (err) {
               alert("Failed to parse NDJSON: " + err.message);
@@ -2251,12 +2376,8 @@
       }
 
       bindEvents();
-      if (window.__TACTILE_VLA_DATASET__) {
-        loadDatasetObject(window.__TACTILE_VLA_DATASET__);
-      } else {
-        $("globalVerifyText").textContent = "DROP .NDJSON TO INSPECT";
-      }
       applyLanguage();
+      loadDefaultBundleAsync();
     })();
   </script>
 </body>

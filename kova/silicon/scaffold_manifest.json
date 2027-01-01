@@ -3,18 +3,19 @@
   "product_slug": "kova_silicon",
   "product_name": "Kova Silicon",
   "category_id": "multi_vt_leakage_eco",
-  "archetype": "cleanroom_compliance",
-  "svg_primitives": 6,
+  "archetype": "silicon_darkroom",
+  "svg_primitives": 7,
   "routes_count": 7,
   "tools_count": 4,
   "hashes": {
-    "styles_css": "1442da23",
-    "runtime_core_js": "36b9e6d1",
-    "app_js": "412c9a52",
-    "favicon_svg": "a1b51fab",
-    "assets/hero.jpg": "a9c4acf6",
+    "styles_css": "083a9967",
+    "runtime_core_js": "c898982f",
+    "app_js": "6a65a5d6",
+    "favicon_svg": "2e9bae64",
+    "assets/hero.jpg": "6f8058ae",
+    "assets/apple-touch-icon.png": "785c5a79",
     "engines": {
-      "kova_silicon_engine.js": "4e022fae"
+      "kova_silicon_engine.js": "1773ffbb"
     }
   }
 }

@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="en" data-route="home" data-base="." data-archetype="cleanroom_compliance">
+<html lang="en" data-route="home" data-base="." data-archetype="silicon_darkroom">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <meta name="theme-color" content="#f4f6f9"/>
-  <title>Kova Silicon — Air-Gapped Multi-Vt Leakage ECO &amp; OpenROAD Tcl Engine</title>
-  <meta name="description" content="Solve zero-violation SLVT-to-LVT-to-RVT leakage swaps across 6.9K+ SoC cells under strict setup guardbands, audit slack histograms, estimate 2D IR drop, and export OpenROAD/Innovus .tcl ECO scripts with 0 bytes uploaded."/>
-  <meta property="og:image" content="https://physmatlab.com/kova/silicon/assets/hero.jpg?v=a9c4acf6"/>
+  <meta name="theme-color" content="#08090a"/>
+  <title>Kova Silicon — Offline STA Timing, Multi-Vt Leakage ECO &amp; IR Drop Signoff</title>
+  <meta name="description" content="Audit gate-level setup/hold slack histograms, solve zero-violation LVT-to-SVT-to-HVT leakage ECO under guardband and slew constraints, map 2D die IR drop, and export PrimePower/OpenROAD .tcl scripts with 0 bytes uploaded."/>
+  <meta property="og:image" content="https://physmatlab.com/kova/silicon/assets/hero.jpg?v=6f8058ae"/>
   <link rel="canonical" href="https://physmatlab.com/kova/silicon/"/>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=a1b51fab"/>
-  <link rel="stylesheet" href="./styles.css?v=1442da23"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kova Silicon","brand":{"@type":"Brand","name":"Kova"},"applicationCategory":"DeveloperApplication","operatingSystem":"Web Browser (Windows, macOS, Linux, iOS, iPadOS, Android)","inLanguage":["en","zh-CN"],"url":"https://physmatlab.com/kova/silicon/","description":"Solve zero-violation SLVT-to-LVT-to-RVT leakage swaps across 6.9K+ SoC cells under strict setup guardbands, audit slack histograms, estimate 2D IR drop, and export OpenROAD/Innovus .tcl ECO scripts with 0 bytes uploaded.","featureList":["Multi-Vt Leakage ECO Solver: Deterministically swap SLVT -> LVT -> RVT cells under strict setup slack >= guardband with 0 timing violations.","Setup & Hold Slack Margin Audit: Parse gate-level CSV/JSON timing reports to compute WNS, TNS, slack distribution buckets, and reclaimable low-Vt cells.","OpenROAD & Innovus .tcl Generator: Emit syntax-clean replace_cell / ecoChangeCell .tcl ECO scripts with pre- and post-ECO timing and power checks.","2D Power-Grid IR Drop Estimator: Solve a 2D resistive power-mesh Gauss-Seidel system to find peak static IR drop (mV / %), worst hotspot, and signoff status."],"offers":[{"@type":"Offer","name":"Starter Cleanroom","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Kova Silicon Pro","price":"79","priceCurrency":"USD","billingIncrement":"P1Y"},{"@type":"Offer","name":"SoC Team & Kova Pass","price":"199","priceCurrency":"USD","billingIncrement":"P1Y"}]}</script>
-  <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2e9bae64"/>
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=785c5a79"/>
+  <link rel="stylesheet" href="./styles.css?v=083a9967"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kova Silicon","brand":{"@type":"Brand","name":"Kova"},"applicationCategory":"DeveloperApplication","operatingSystem":"Web Browser (Windows, macOS, Linux, iOS, iPadOS, Android)","inLanguage":["en","zh-CN"],"url":"https://physmatlab.com/kova/silicon/","description":"Air-gapped IC backend STA slack histogram, Multi-Vt leakage ECO optimizer, 2D static IR drop heatmap, and PrimePower/OpenROAD/Tempus .tcl script generator.","featureList":["Multi-Vt Leakage ECO Solver: LVT to SVT to HVT static power optimization with WNS/TNS = 0.000 ns timing closure.","Interactive STA Slack Histogram & Leakage-Slack Pareto Canvas.","Direct local Verilog .v netlist, .sdc constraints, and .rpt timing report parsing with 0 bytes uploaded.","2D Power-Mesh Static IR Drop spatial heatmap and PrimePower size_cell / OpenROAD / Tempus .tcl + Yosys LEC export."],"offers":[{"@type":"Offer","name":"Starter Cleanroom","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Kova Silicon Pro","price":"79","priceCurrency":"USD","billingIncrement":"P1Y"},{"@type":"Offer","name":"SoC Team & Kova Pass","price":"199","priceCurrency":"USD","billingIncrement":"P1Y"}]}</script>
 </head>
 <body>
   <div id="app"></div>
-  <noscript><p style="padding:24px;font-family:sans-serif;">Kova Silicon executes 100% locally inside browser RAM with 0 bytes uploaded. Enable JavaScript to launch the workbench.</p></noscript>
-  <script src="./engines/kova_silicon_engine.js?v=4e022fae"></script>
-  <script type="module" src="./app.js?v=412c9a52"></script>
+  <noscript><p style="padding:24px;font-family:sans-serif;color:#f4f6f8;background:#08090a;">Kova Silicon executes 100% locally inside browser RAM with 0 bytes uploaded. Enable JavaScript to launch the signoff deck.</p></noscript>
+  <script src="./engines/kova_silicon_engine.js?v=1773ffbb"></script>
+  <script type="module" src="./app.js?v=6a65a5d6"></script>
 </body>
 </html>

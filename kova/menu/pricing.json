@@ -4,7 +4,7 @@
   "product": "Kova Menu",
   "product_slug": "kova_menu",
   "category_id": "whatsapp_zero_commission_menu",
-  "archetype": "field_terminal",
+  "archetype": "menu_atelier",
   "sibling_suite": [
     "Kova PDF",
     "Kova Cut",
@@ -13,7 +13,7 @@
   ],
   "tool_count": 4,
   "industrial_engines": [
-    "KovaMenuEngine (Integer-Cent Cart + wa.me Link + ISO/IEC 18004 QR SVG + Offline HTML Export)"
+    "KovaMenuEngine (EU/FDA 14-Allergen Filter + Food-Cost Ledger + Integer-Cent Cart + wa.me + ISO/IEC 18004 V1-V10 QR SVG + Standalone menu-live.html)"
   ],
   "currency": "USD",
   "business_model": "freemium_saas_subscription_with_signed_license_entitlement",

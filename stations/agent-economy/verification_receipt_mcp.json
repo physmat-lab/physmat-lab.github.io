@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "verified_at_utc": "2027-01-01T13:12:48.107Z",
+  "verified_at_utc": "2027-01-01T13:46:09.851Z",
   "node_version": "v24.19.0",
   "servers_verified": "5/5",
   "tools_verified": "16/16",
-  "total_elapsed_ms": 372,
+  "total_elapsed_ms": 391,
   "projection_and_sterility_audit": {
     "bazaar_offers": 16,
     "openapi_paths": 16,
@@ -23,7 +23,7 @@
       "framing_tested": "ndjson",
       "protocol_version": "2025-03-26",
       "tools_verified": 3,
-      "elapsed_ms": 61,
+      "elapsed_ms": 69,
       "tool_metrics": {
         "pdf_ua_ada_audit": {
           "pass_score": 100,
@@ -49,7 +49,7 @@
       "framing_tested": "ndjson",
       "protocol_version": "2025-03-26",
       "tools_verified": 3,
-      "elapsed_ms": 65,
+      "elapsed_ms": 66,
       "tool_metrics": {
         "cutlist_2d_guillotine": {
           "sheets_used": 1,
@@ -73,7 +73,7 @@
       "framing_tested": "ndjson",
       "protocol_version": "2025-03-26",
       "tools_verified": 3,
-      "elapsed_ms": 59,
+      "elapsed_ms": 67,
       "tool_metrics": {
         "einvoice_en16931_validate": {
           "rules_checked": 15,
@@ -97,7 +97,7 @@
       "framing_tested": "ndjson",
       "protocol_version": "2025-03-26",
       "tools_verified": 4,
-      "elapsed_ms": 67,
+      "elapsed_ms": 70,
       "tool_metrics": {
         "pcb_ipc2141_impedance": {
           "single_z0": 50.98,

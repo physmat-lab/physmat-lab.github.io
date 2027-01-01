@@ -4,7 +4,7 @@
   "product": "Kova Diff",
   "product_slug": "kova_diff",
   "category_id": "contract_redline_diff",
-  "archetype": "oxford_monograph",
+  "archetype": "legal_redline_desk",
   "sibling_suite": [
     "Kova PDF",
     "Kova Cut",
@@ -13,7 +13,7 @@
   ],
   "tool_count": 4,
   "industrial_engines": [
-    "KovaDiffEngine (Word/Line LCS Contract Differ, Legal Risk Detector & SHA-256 Provenance)"
+    "KovaDiffEngine (Native OOXML/PDF Binary Parser, Moved-Clause LCS Comparator, Legal Risk Radar & Dual-Core SHA-256 Provenance)"
   ],
   "currency": "USD",
   "business_model": "freemium_saas_subscription_with_signed_license_entitlement",

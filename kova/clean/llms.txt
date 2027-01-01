@@ -1,12 +1,14 @@
 # Kova Clean (Kova Branded House)
 
-Archetype: swiss_atelier
+Archetype: cleanroom_grid
 Category: offline_pii_data_clean
-Local Tools (4, 0 bytes uploaded):
-- CSV PII Scrubber (/csv-pii-scrub/): Scrub emails, phones, Luhn cards, Mod-97 IBANs, SSNs & CN IDs via pseudonymization, masking, or column drop.
-- Nested JSON Masker (/json-masker/): Recursively traverse nested JSON objects and arrays to mask validated PII and sensitive keys without breaking structure.
-- Schema Normalizer (/schema-normalize/): Standardize currency strings, ISO-8601 dates, null tokens, duplicate rows, and infer clean column types offline.
-- Privacy Audit Receipt (/audit-receipt/): Emit a dual SHA-256 GDPR/PIPL compliance receipt proving source vs sanitized digests and scrubbed token counts.
+Architecture: Privacy-Aware Offline Spreadsheet Grid & Redaction Workbench (0 Bytes Uploaded)
+Supported Formats: RFC-4180 CSV, TSV, JSON, NDJSON, Native Binary Excel (.xlsx via ArrayBuffer ZIP + deflate-raw XML)
+Local Workbenches (4, 0 bytes uploaded):
+- PII-Aware Data Grid (/ and /csv-pii-scrub/): Auto-detect Email, Phone, US SSN, GB11643 CN-ID, Luhn Payment Cards, ISO-13616 Mod-97 IBANs, IPv4/IPv6, Names/Addresses, and Salaries with per-column Keep / Mask / Hash-Pseudonymize (SHA-256 JOIN-safe) / Synthetic-FPE / Drop Column policies, plus GDPR Safe Harbor, HIPAA 18, and LLM-Safe presets.
+- Interactive Nested JSON Tree (/json-masker/): Traverse nested JSON objects and arrays with per-key redaction toggles, live diff view, and structure-preserving .json export.
+- Financial Schema Normalizer (/schema-normalize/): Deduplicate rows, standardize currency strings and ISO-8601 dates, unify null tokens, and infer strict column types locally.
+- Compliance Audit Certificate (/audit-receipt/): Emit tamper-evident dual SHA-256 audit certificates with PII elimination counts and irreversibility guarantees containing 0 plaintext PII.
 
-Engines: KovaCleanEngine (RFC-4180 CSV & Nested JSON Validator-Backed PII Scrubber)
+Engines: KovaCleanEngine (Offline Privacy Data Grid, Binary XLSX & Validator-Backed PII Redaction Engine)
 Pricing: $0 Starter Local | $39 Kova Clean Pro | $79 Data Team & Kova Pass

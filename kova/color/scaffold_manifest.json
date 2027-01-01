@@ -3,18 +3,18 @@
   "product_slug": "kova_color",
   "product_name": "Kova Color",
   "category_id": "dctl_color_suite",
-  "archetype": "industrial_darkroom",
+  "archetype": "cinema_darkroom_suite",
   "svg_primitives": 7,
   "routes_count": 7,
   "tools_count": 4,
   "hashes": {
-    "styles_css": "27b4100d",
-    "runtime_core_js": "36b9e6d1",
-    "app_js": "ba57e834",
+    "styles_css": "9cc9f2a8",
+    "runtime_core_js": "c898982f",
+    "app_js": "01209e66",
     "favicon_svg": "1cad5947",
-    "assets/hero.jpg": "f5eabe28",
+    "assets/hero.jpg": "87cfc3e6",
     "engines": {
-      "kova_color_engine.js": "b4492946"
+      "kova_color_engine.js": "1c631c71"
     }
   }
 }

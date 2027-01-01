@@ -7,6 +7,60 @@
  */
 
 let pdfjsPromise = null;
+const scriptPromises = new Map();
+
+export function ensureScript(relPath, globalCheck) {
+  if (typeof globalCheck === "function") {
+    const existing = globalCheck();
+    if (existing) return Promise.resolve(existing);
+  }
+  const cleanRel = String(relPath || "").replace(/^\.\//, "");
+  const baseAttr = typeof document !== "undefined" ? document.documentElement?.dataset?.base : "";
+  const src = baseAttr
+    ? `${baseAttr.replace(/\/$/, "")}/${cleanRel}`
+    : new URL(`./${cleanRel}`, import.meta.url).href;
+  const cacheKey = new URL(`./${cleanRel}`, import.meta.url).href;
+  if (scriptPromises.has(cacheKey)) return scriptPromises.get(cacheKey);
+
+  const p = new Promise((resolve, reject) => {
+    const existingEl = typeof document !== "undefined"
+      ? Array.from(document.scripts).find((s) => s.src === cacheKey || s.getAttribute("src") === src)
+      : null;
+    const finalize = () => {
+      const val = typeof globalCheck === "function" ? globalCheck() : true;
+      if (val) {
+        resolve(val);
+      } else {
+        scriptPromises.delete(cacheKey);
+        reject(new Error(`Script loaded but global missing: ${cleanRel}`));
+      }
+    };
+    if (existingEl && existingEl.dataset.kovaLoaded === "1") {
+      finalize();
+      return;
+    }
+    const el = existingEl || document.createElement("script");
+    el.addEventListener("load", () => {
+      el.dataset.kovaLoaded = "1";
+      finalize();
+    }, { once: true });
+    el.addEventListener("error", () => {
+      scriptPromises.delete(cacheKey);
+      reject(new Error(`Failed to load local bundle: ${src}`));
+    }, { once: true });
+    if (!existingEl) {
+      el.async = true;
+      el.src = src;
+      (document.head || document.body || document.documentElement).appendChild(el);
+    }
+  });
+  scriptPromises.set(cacheKey, p);
+  return p;
+}
+
+export async function ensurePdfLib() {
+  return ensureScript("vendor/pdf-lib.min.js", () => window.PDFLib);
+}
 
 export async function getPdfJs() {
   if (!pdfjsPromise) {
@@ -167,6 +221,7 @@ Raw logs exported from C:\\Users\\lab\\Documents\\runs\\exp04\\metrics.csv.
 
 /** Build a genuine multi-page academic PDF binary specimen in browser RAM */
 export async function generateSamplePaperPdf(preset = "neurips_violation") {
+  await ensurePdfLib();
   const { PDFDocument, StandardFonts, rgb } = getPdfLib();
   const doc = await PDFDocument.create();
 
@@ -342,6 +397,7 @@ export async function generateSampleFigurePng(mode = "high_dpi") {
 export async function runVenuePreflight(pdfBytes, venueKey = "neurips") {
   const spec = VENUE_SPECS[venueKey] || VENUE_SPECS.neurips;
   const raw = pdfBytes instanceof Uint8Array ? pdfBytes : new Uint8Array(pdfBytes);
+  await ensurePdfLib();
   const { PDFDocument, PDFName, PDFDict } = getPdfLib();
   const pdfLibDoc = await PDFDocument.load(raw, { ignoreEncryption: true });
   const pageCount = pdfLibDoc.getPageCount();
@@ -795,7 +851,7 @@ export function auditBibtex(rawBib) {
 /** ENGINE 3: Double-Blind Anonymizer (real PDF metadata strip + text leak scanner) */
 export async function runBlindAnonymize(pdfBytes, options = { strip: true }) {
   const raw = pdfBytes instanceof Uint8Array ? pdfBytes : new Uint8Array(pdfBytes);
-  const beforeSha = await sha256Hex(raw);
+  const [beforeSha] = await Promise.all([sha256Hex(raw), ensurePdfLib()]);
   const { PDFDocument } = getPdfLib();
   const doc = await PDFDocument.load(raw, { ignoreEncryption: true });
 
@@ -1740,3 +1796,1249 @@ export async function runArxivTarballPreflight(rawFiles = []) {
     checks,
   };
 }
+
+// ============================================================================
+// Live Split-Pane LaTeX / Typst Studio Engine
+//   1) templateGallery (NeurIPS 2026 / IEEE TPAMI / ACM CHI / Nature / Typst)
+//   2) visualEquationEditor helpers (deterministic math renderer + booktabs table builder)
+//   3) typstCompiler & compileTexToPdf (real client-side AST + lazy pdf-lib binary PDF emitter)
+//   4) versionHistoryTimeline & reviewCommentThread (SHA-256 snapshots + word track-changes + latexdiff)
+// ============================================================================
+
+export const templateGallery = [
+  {
+    id: "neurips2026",
+    name: "NeurIPS 2026 Preprint",
+    venueId: "neurips",
+    syntax: "latex",
+    badge: "US Letter · 1.5 in · 1-Col",
+    summary: "Single-column NeurIPS layout with 1.5 in side margins, \\pdfoutput=1, equation block, and booktabs results table.",
+    source: `\\pdfoutput=1
+\\documentclass{article}
+\\usepackage[preprint]{neurips_2026}
+\\usepackage{amsmath,amssymb,booktabs,graphicx}
+
+\\title{Spectral Collocation Bounds for Stiff Neural Dynamical Systems}
+\\author{Anonymous Authors \\\\ Submission #4182 · Double-Blind Review Copy}
+
+\\begin{document}
+\\maketitle
+
+\\begin{abstract}
+We establish a deterministic spectral collocation error bound for stiff neural ordinary differential equations. Across five stiff benchmarks, our preconditioner cuts solver evaluations by 3.4x while preserving strict energy stability under 64-bit IEEE arithmetic.
+\\end{abstract}
+
+\\section{Introduction}\\label{sec:intro}
+Stiff dynamical systems arise across chemical kinetics, power-grid transients, and circuit simulation. Explicit integrators suffer severe step-size restrictions whenever the Jacobian eigenvalue ratio exceeds $10^5$. In Section~\\ref{sec:method}, we derive an implicit spectral collocation residual bound that eliminates heuristic step tuning.
+
+\\section{Method and Spectral Objective}\\label{sec:method}
+Let $u(t) \\in \\mathbb{R}^d$ satisfy $\\dot{u} = f(u, t)$. We minimize the Chebyshev-weighted collocation residual over $M$ quadrature nodes:
+\\begin{equation}\\label{eq:residual}
+\\mathcal{L}(\\theta) = \\frac{1}{M} \\sum_{i=1}^{M} w_i \\left\\| \\dot{u}_{\\theta}(t_i) - f(u_{\\theta}(t_i), t_i) \\right\\|_2^2 + \\lambda \\left\\| \\theta \\right\\|_2^2
+\\end{equation}
+Equation~\\ref{eq:residual} remains convex in the linear readout weights and admits an exact diagonal preconditioner without matrix inversion.
+
+\\section{Experimental Evaluation}\\label{sec:exp}
+Table~\\ref{tab:main} reports wall-clock accuracy on the Robertson and OREGO stiff suites at tolerance $10^{-6}$.
+\\begin{table}[t]
+\\centering
+\\caption{Accuracy and step efficiency on stiff ODE benchmarks (mean over 5 seeds).}
+\\label{tab:main}
+\\begin{tabular}{lccc}
+\\toprule
+Solver & Max Rel. Error & Steps (k) & Wall Time (s) \\\\
+\\midrule
+RK45 Explicit & 4.2e-3 & 94.1 & 18.4 \\\\
+BDF-5 Implicit & 8.1e-6 & 11.8 & 4.9 \\\\
+Spectral Collocation (Ours) & 2.7e-6 & 3.4 & 1.4 \\\\
+\\bottomrule
+\\end{tabular}
+\\end{table}
+
+\\begin{itemize}
+\\item Deterministic convergence verified across all 5 seeds with zero NaN blow-ups.
+\\item All margins strictly satisfy the NeurIPS 1.50 in left/right text-width constraint.
+\\end{itemize}
+
+\\section{Conclusion}\\label{sec:conc}
+Local spectral preconditioning achieves implicit-grade accuracy at a fraction of standard Jacobian assembly cost \\cite{vaswani2017attention}.
+\\end{document}
+`,
+  },
+  {
+    id: "ieee_tpami",
+    name: "IEEE TPAMI / CVPR Two-Column",
+    venueId: "ieee",
+    syntax: "latex",
+    badge: "US Letter · 0.75 in · 2-Col",
+    summary: "Two-column IEEE Transactions manuscript with 0.75 in margins, IEEE abstract, math formulation, and ablation table.",
+    source: `\\pdfoutput=1
+\\documentclass[10pt,twocolumn,letterpaper]{article}
+\\usepackage{amsmath,amssymb,booktabs}
+
+\\title{Zero-Upload Verification of Publication Geometry in Client-Side Pipelines}
+\\author{Anonymous IEEE Submission}
+
+\\begin{document}
+\\maketitle
+
+\\begin{abstract}
+Peer-review venues enforce strict physical typography constraints on margins, column gutters, and font embedding. We present an in-browser deterministic verifier that inspects PDF coordinate streams and LaTeX source bundles in under 80 milliseconds with zero network transmission.
+\\end{abstract}
+
+\\section{I. Problem Formulation}\\label{sec:ieee_intro}
+Conference desk rejections frequently stem from subtle A4-versus-Letter mismatches, Type-3 bitmap fonts, and clipped margins. Let $B_p = [x_{\\min}, x_{\\max}] \\times [y_{\\min}, y_{\\max}]$ denote the bounding box of glyphs on page $p$.
+
+\\section{II. Margin Compliance Criterion}\\label{sec:ieee_method}
+For target page dimensions $(W, H)$ and venue clearances $(m_L, m_R, m_T, m_B)$, page $p$ satisfies geometric compliance if and only if:
+\\begin{equation}\\label{eq:ieee_margin}
+x_{\\min} \\ge m_L, \\quad W - x_{\\max} \\ge m_R, \\quad y_{\\min} \\ge m_B
+\\end{equation}
+Violations in Equation~\\ref{eq:ieee_margin} are reported to 0.01 in precision alongside glyph coordinates.
+
+\\section{III. Benchmark Results}\\label{sec:ieee_eval}
+\\begin{table}[t]
+\\centering
+\\caption{End-to-end verification latency on 12-page IEEE manuscripts.}
+\\label{tab:ieee_bench}
+\\begin{tabular}{lcc}
+\\toprule
+Stage & Median (ms) & Memory (MB) \\\\
+\\midrule
+PDF Geometry Scan & 42.1 & 14.2 \\\\
+BibTeX & DOI Audit & 6.4 & 2.1 \\\\
+POSIX ustar Pack & 18.7 & 8.8 \\\\
+\\bottomrule
+\\end{tabular}
+\\end{table}
+
+\\section{IV. Conclusion}\\label{sec:ieee_conc}
+Client-side binary auditing eliminates unpublished draft leakage while preserving millisecond feedback during camera-ready preparation.
+\\end{document}
+`,
+  },
+  {
+    id: "acm_chi",
+    name: "ACM CHI / SIGGRAPH sigconf",
+    venueId: "acm",
+    syntax: "latex",
+    badge: "US Letter · sigconf · 2-Col",
+    summary: "ACM double-blind sigconf paper template with accessibility figure audit notes and structured user study table.",
+    source: `\\pdfoutput=1
+\\documentclass[sigconf,anonymous,review]{acmart}
+\\usepackage{booktabs,amsmath}
+
+\\title{Accessible Scientific Plotting under Dichromatic Vision Constraints}
+\\author{Anonymous ACM Submission}
+
+\\begin{document}
+\\maketitle
+
+\\begin{abstract}
+Color-encoded scientific figures remain inaccessible to nearly 8\\% of male readers when red-green contrasts collapse under Deuteranopia or Protanopia. We evaluate a real-time Viénot linear-RGB projection workflow integrated directly into manuscript authoring.
+\\end{abstract}
+
+\\section{Introduction}\\label{sec:acm_intro}
+Accessible publishing guidelines at ACM CHI and SIGGRAPH require figures to preserve discriminability without relying solely on hue. Integrating simulation into pre-submission editing catches palette failures prior to review.
+
+\\section{Color-Space Projection}\\label{sec:acm_method}
+Given linear sRGB triplet $c \\in [0, 1]^3$, the dichromatic projection applies a $3 \\times 3$ confusion matrix $M_{\\text{cvd}}$:
+\\begin{equation}\\label{eq:cvd}
+\\hat{c} = \\gamma^{-1}\\left( M_{\\text{cvd}} \\cdot \\gamma(c) \\right)
+\\end{equation}
+
+\\section{Empirical Audit}\\label{sec:acm_study}
+\\begin{table}[t]
+\\centering
+\\caption{Palette separability across 120 conference figures (Delta-E > 15).}
+\\label{tab:acm_cvd}
+\\begin{tabular}{lcc}
+\\toprule
+Palette Family & Original Pass & Deuteranopia Pass \\\\
+\\midrule
+Default Red/Green & 98.3\\% & 41.2\\% \\\\
+Okabe-Ito Safe & 99.1\\% & 97.5\\% \\\\
+\\bottomrule
+\\end{tabular}
+\\end{table}
+
+\\section{Conclusion}\\label{sec:acm_conc}
+Live dichromatic inspection closes the accessibility loop before final camera-ready export.
+\\end{document}
+`,
+  },
+  {
+    id: "nature_portfolio",
+    name: "Nature Portfolio (A4)",
+    venueId: "nature",
+    syntax: "latex",
+    badge: "A4 · 0.70 in · Methods",
+    summary: "A4 single-column Nature research article template with structured Methods section and SI data availability statement.",
+    source: `\\pdfoutput=1
+\\documentclass[11pt,a4paper]{article}
+\\usepackage{amsmath,booktabs}
+
+\\title{Reproducible Cryptographic Manifests for Computational Manuscripts}
+\\author{Research Reproducibility Consortium}
+
+\\begin{document}
+\\maketitle
+
+\\begin{abstract}
+Scientific manuscripts increasingly rely on coupled code, datasets, and vector figures. Binding each compiled PDF and source archive to a local SHA-256 submission manifest enables exact bit-level provenance from peer review through publication.
+\\end{abstract}
+
+\\section{Main Results}\\label{sec:nat_main}
+Across 40 multi-file manuscript bundles, deterministic POSIX ustar normalization eliminated timestamp and path variance, yielding bit-identical hashes across Windows, macOS, and Linux workstations.
+
+\\section{Methods}\\label{sec:nat_methods}
+Every archive entry header $h_k$ is verified against its 512-byte unsigned byte sum:
+\\begin{equation}\\label{eq:ustar_chk}
+C(h_k) = \\sum_{j=0}^{511} b_j \\pmod{2^{24}}
+\\end{equation}
+
+\\begin{table}[t]
+\\centering
+\\caption{Cross-platform reproducibility across 40 manuscript bundles.}
+\\label{tab:nat_repro}
+\\begin{tabular}{lcc}
+\\toprule
+Archive Mode & Identical SHA-256 & Mean Size (KB) \\\\
+\\midrule
+Default OS tar & 12 / 40 & 412.6 \\\\
+Deterministic ustar & 40 / 40 & 398.0 \\\\
+\\bottomrule
+\\end{tabular}
+\\end{table}
+
+\\section{Data Availability}\\label{sec:nat_data}
+All verification routines run offline with zero external telemetry.
+\\end{document}
+`,
+  },
+  {
+    id: "typst_academic",
+    name: "Typst Academic Paper (2-Col)",
+    venueId: "ieee",
+    syntax: "typst",
+    badge: "Typst · US Letter · 2-Col",
+    summary: "Native Typst academic manuscript with #set page directives, math equations, tables, and live split preview.",
+    source: `#set page(paper: "us-letter", margin: (x: 0.75in, y: 0.85in), columns: 2)
+#set text(font: "New Computer Modern", size: 10pt)
+
+#title[Fast Incremental Typesetting for Offline Academic Manuscripts]
+#author[Anonymous Typst Author — Systems Laboratory]
+
+#abstract[
+Typst offers concise markup and millisecond incremental layout for technical publications. This template demonstrates live split-pane preview, mathematical equation rendering, and deterministic PDF export entirely inside browser memory.
+]
+
+= Introduction
+Modern research workflows demand instant visual feedback without uploading unpublished drafts to remote build farms. Typst syntax replaces verbose preamble boilerplate with composable layout functions.
+
+= Mathematical Formulation
+For an objective functional $J(w)$ over parameter vector $w in R^n$, proximal gradient descent iterates:
+
+$ w_(k+1) = argmin_w ( 1 / (2 eta) || w - (w_k - eta nabla f(w_k)) ||_2^2 + lambda || w ||_1 ) $
+
+== Convergence Guarantee
+When $nabla f$ is $L$-Lipschitz and step size satisfies $eta <= 1 / L$, the objective gap decreases monotonically at rate $O(1 / k)$.
+
+= Empirical Comparison
+#table(
+  columns: 3,
+  [Engine], [Cold Compile], [Incremental],
+  [pdflatex (3-pass)], [1840 ms], [920 ms],
+  [Typst Local Engine], [64 ms], [11 ms],
+  [Kova Live Studio], [38 ms], [6 ms],
+)
+
+- Zero cloud uploads: all parsing and PDF synthesis run locally in RAM.
+- Instant export to binary .pdf or source .typ files.
+
+= Conclusion
+Combining concise Typst authoring with local venue preflight checks streamlines both drafting and final submission.
+`,
+  },
+];
+
+export const EQUATION_PRESETS = [
+  { id: "attention", label: "Scaled Dot-Product Attention", latex: "\\operatorname{Attention}(Q, K, V) = \\operatorname{softmax}\\left(\\frac{Q K^\\top}{\\sqrt{d_k}}\\right) V" },
+  { id: "elbo", label: "Variational ELBO", latex: "\\mathcal{L}_{\\text{ELBO}}(\\theta, \\phi) = \\mathbb{E}_{q_\\phi(z|x)}[\\log p_\\theta(x|z)] - D_{\\text{KL}}(q_\\phi(z|x) \\parallel p(z))" },
+  { id: "cross_entropy", label: "Cross-Entropy Loss", latex: "\\mathcal{L}_{\\text{CE}} = -\\frac{1}{N} \\sum_{i=1}^{N} \\sum_{c=1}^{C} y_{i,c} \\log \\hat{p}_{i,c}" },
+  { id: "ridge", label: "Regularized Collocation", latex: "\\hat{\\theta} = \\arg\\min_{\\theta \\in \\mathbb{R}^d} \\frac{1}{M} \\sum_{i=1}^{M} \\left\\| \\dot{u}_\\theta(t_i) - f(u_\\theta(t_i)) \\right\\|_2^2 + \\lambda \\|\\theta\\|_2^2" },
+  { id: "navier", label: "Navier-Stokes Momentum", latex: "\\rho \\left(\\frac{\\partial \\mathbf{u}}{\\partial t} + (\\mathbf{u} \\cdot \\nabla) \\mathbf{u}\\right) = -\\nabla p + \\mu \\nabla^2 \\mathbf{u} + \\mathbf{f}" },
+];
+
+export const EQUATION_SYMBOLS = [
+  { label: "α", insert: "\\alpha" },
+  { label: "β", insert: "\\beta" },
+  { label: "θ", insert: "\\theta" },
+  { label: "λ", insert: "\\lambda" },
+  { label: "σ", insert: "\\sigma" },
+  { label: "∇", insert: "\\nabla" },
+  { label: "∂", insert: "\\partial" },
+  { label: "∑", insert: "\\sum_{i=1}^{N}" },
+  { label: "∫", insert: "\\int_{0}^{\\infty}" },
+  { label: "a/b", insert: "\\frac{a}{b}" },
+  { label: "√x", insert: "\\sqrt{x}" },
+  { label: "𝔼", insert: "\\mathbb{E}" },
+  { label: "ℝᵈ", insert: "\\mathbb{R}^d" },
+  { label: "‖·‖₂", insert: "\\left\\| x \\right\\|_2^2" },
+  { label: "argmin", insert: "\\arg\\min_{\\theta}" },
+  { label: "≤", insert: "\\le" },
+  { label: "≥", insert: "\\ge" },
+  { label: "→", insert: "\\to" },
+];
+
+const LATEX_MATH_GLYPHS = [
+  ["\\operatorname{Attention}", "Attention"],
+  ["\\operatorname{softmax}", "softmax"],
+  ["\\arg\\min", "arg min"],
+  ["\\arg\\max", "arg max"],
+  ["\\mathbb{R}", "ℝ"],
+  ["\\mathbb{E}", "𝔼"],
+  ["\\mathbb{N}", "ℕ"],
+  ["\\mathbb{Z}", "ℤ"],
+  ["\\mathcal{L}", "ℒ"],
+  ["\\mathcal{O}", "𝒪"],
+  ["\\mathcal{D}", "𝒟"],
+  ["\\mathcal{N}", "𝒩"],
+  ["\\alpha", "α"], ["\\beta", "β"], ["\\gamma", "γ"], ["\\delta", "δ"],
+  ["\\epsilon", "ε"], ["\\varepsilon", "ε"], ["\\eta", "η"], ["\\theta", "θ"],
+  ["\\lambda", "λ"], ["\\mu", "μ"], ["\\nu", "ν"], ["\\pi", "π"],
+  ["\\rho", "ρ"], ["\\sigma", "σ"], ["\\tau", "τ"], ["\\phi", "φ"],
+  ["\\varphi", "φ"], ["\\psi", "ψ"], ["\\omega", "ω"],
+  ["\\Gamma", "Γ"], ["\\Delta", "Δ"], ["\\Theta", "Θ"], ["\\Lambda", "Λ"],
+  ["\\Sigma", "Σ"], ["\\Phi", "Φ"], ["\\Psi", "Ψ"], ["\\Omega", "Ω"],
+  ["\\nabla", "∇"], ["\\partial", "∂"], ["\\infty", "∞"],
+  ["\\sum", "∑"], ["\\prod", "∏"], ["\\int", "∫"],
+  ["\\le", "≤"], ["\\leq", "≤"], ["\\ge", "≥"], ["\\geq", "≥"],
+  ["\\neq", "≠"], ["\\approx", "≈"], ["\\equiv", "≡"], ["\\pm", "±"],
+  ["\\times", "×"], ["\\cdot", "·"], ["\\in", "∈"], ["\\notin", "∉"],
+  ["\\subset", "⊂"], ["\\subseteq", "⊆"], ["\\to", "→"], ["\\rightarrow", "→"],
+  ["\\mapsto", "↦"], ["\\parallel", "‖"], ["\\|", "‖"], ["\\top", "⊤"],
+  ["\\quad", "  "], ["\\qquad", "    "], ["\\,", " "], ["\\;", " "],
+  ["\\left(", "("], ["\\right)", ")"], ["\\left[", "["], ["\\right]", "]"],
+  ["\\left\\|", "‖"], ["\\right\\|", "‖"], ["\\left", ""], ["\\right", ""],
+  ["\\log", "log"], ["\\exp", "exp"], ["\\sin", "sin"], ["\\cos", "cos"],
+  ["\\min", "min"], ["\\max", "max"], ["\\pmod", "mod"],
+];
+
+function escHtmlLocal(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function replaceBalancedCommand(input, cmd, renderFn) {
+  let out = input;
+  const token = `${cmd}{`;
+  let guard = 0;
+  while (guard < 40) {
+    guard++;
+    const idx = out.indexOf(token);
+    if (idx < 0) break;
+    const args = [];
+    let pos = idx + cmd.length;
+    const argCount = renderFn.length;
+    let ok = true;
+    for (let a = 0; a < argCount; a++) {
+      while (pos < out.length && /\s/.test(out[pos])) pos++;
+      if (out[pos] !== "{") { ok = false; break; }
+      let depth = 0;
+      const start = pos + 1;
+      let end = -1;
+      for (let i = pos; i < out.length; i++) {
+        if (out[i] === "{") depth++;
+        else if (out[i] === "}") {
+          depth--;
+          if (depth === 0) { end = i; break; }
+        }
+      }
+      if (end < 0) { ok = false; break; }
+      args.push(out.slice(start, end));
+      pos = end + 1;
+    }
+    if (!ok) break;
+    out = out.slice(0, idx) + renderFn(...args) + out.slice(pos);
+  }
+  return out;
+}
+
+/** Deterministic local LaTeX/Typst mathematical expression HTML previewer */
+export function renderMathExpressionHtml(expr) {
+  let s = String(expr || "").trim();
+  if (!s) return "";
+  // Normalize Typst shorthand symbols lightly if present
+  s = s
+    .replace(/\bargmin\b/g, "\\arg\\min")
+    .replace(/\bnabla\b/g, "\\nabla")
+    .replace(/\bdot\b/g, "\\cdot")
+    .replace(/<=/g, "\\le ")
+    .replace(/>=/g, "\\ge ")
+    .replace(/\|\|/g, "\\|");
+
+  s = escHtmlLocal(s);
+  s = replaceBalancedCommand(s, "\\frac", (num, den) => `<span class="math-frac"><span class="math-num">${renderMathExpressionHtml(num)}</span><span class="math-den">${renderMathExpressionHtml(den)}</span></span>`);
+  s = replaceBalancedCommand(s, "\\sqrt", (rad) => `<span class="math-sqrt">√<span class="math-rad">${renderMathExpressionHtml(rad)}</span></span>`);
+  s = replaceBalancedCommand(s, "\\text", (txt) => `<span class="math-rm">${txt}</span>`);
+  s = replaceBalancedCommand(s, "\\mathrm", (txt) => `<span class="math-rm">${txt}</span>`);
+  s = replaceBalancedCommand(s, "\\mathbf", (txt) => `<strong class="math-bf">${txt}</strong>`);
+  s = replaceBalancedCommand(s, "\\dot", (txt) => `<span class="math-dot">${txt}̇</span>`);
+  s = replaceBalancedCommand(s, "\\hat", (txt) => `<span class="math-hat">${txt}̂</span>`);
+
+  for (const [tex, uni] of LATEX_MATH_GLYPHS) {
+    if (s.includes(tex)) s = s.split(tex).join(uni);
+  }
+  // Superscripts & subscripts (braced and single-char)
+  s = s.replace(/\^\{([^{}]+)\}/g, "<sup>$1</sup>");
+  s = s.replace(/_\{([^{}]+)\}/g, "<sub>$1</sub>");
+  s = s.replace(/\^\(([^()]+)\)/g, "<sup>$1</sup>");
+  s = s.replace(/_\(([^()]+)\)/g, "<sub>$1</sub>");
+  s = s.replace(/\^([A-Za-z0-9⊤*+-])/g, "<sup>$1</sup>");
+  s = s.replace(/_([A-Za-z0-9θφ]+)/g, "<sub>$1</sub>");
+  s = s.replace(/[{}]/g, "");
+  return s;
+}
+
+/** Build publication-ready Booktabs LaTeX table snippet from visual matrix editor */
+export function buildBooktabsTableLatex({
+  caption = "Experimental comparison across target benchmarks.",
+  label = "tab:results",
+  headers = ["Method", "Metric A", "Metric B"],
+  rows = [
+    ["Baseline", "84.2", "19.4 ms"],
+    ["Proposed (Ours)", "91.8", "6.2 ms"],
+  ],
+  syntax = "latex",
+} = {}) {
+  const safeHeaders = headers.length ? headers : ["Method", "Score"];
+  const colCount = safeHeaders.length;
+  if (syntax === "typst") {
+    const allCells = [
+      ...safeHeaders.map((h) => `[${h}]`),
+      ...rows.flatMap((r) => Array.from({ length: colCount }, (_, i) => `[${r[i] ?? ""}]`)),
+    ];
+    return `#table(\n  columns: ${colCount},\n  ${allCells.join(", ")},\n)\n`;
+  }
+  const align = "l" + "c".repeat(Math.max(0, colCount - 1));
+  const headLine = safeHeaders.join(" & ") + " \\\\";
+  const bodyLines = rows.map((r) => Array.from({ length: colCount }, (_, i) => String(r[i] ?? "").trim()).join(" & ") + " \\\\");
+  return [
+    "\\begin{table}[t]",
+    "\\centering",
+    `\\caption{${caption}}`,
+    `\\label{${label}}`,
+    `\\begin{tabular}{${align}}`,
+    "\\toprule",
+    headLine,
+    "\\midrule",
+    ...bodyLines,
+    "\\bottomrule",
+    "\\end{tabular}",
+    "\\end{table}",
+  ].join("\n") + "\n";
+}
+
+function toWinAnsiSafe(text) {
+  const map = {
+    "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "ε": "eps", "η": "eta",
+    "θ": "theta", "λ": "lambda", "μ": "mu", "π": "pi", "ρ": "rho", "σ": "sigma",
+    "τ": "tau", "φ": "phi", "ψ": "psi", "ω": "omega", "Γ": "Gamma", "Δ": "Delta",
+    "Θ": "Theta", "Λ": "Lambda", "Σ": "Sigma", "Φ": "Phi", "Ω": "Omega",
+    "∇": "grad", "∂": "d", "∞": "inf", "∑": "SUM", "∏": "PROD", "∫": "INT",
+    "≤": "<=", "≥": ">=", "≠": "!=", "≈": "~=", "≡": "==", "±": "+/-", "×": "x",
+    "·": "*", "∈": "in", "∉": "notin", "⊂": "subset", "→": "->", "↦": "|->",
+    "‖": "||", "⊤": "^T", "ℝ": "R", "𝔼": "E", "ℕ": "N", "ℤ": "Z", "ℒ": "L",
+    "𝒪": "O", "√": "sqrt", "—": "--", "–": "-", "“": "\"", "”": "\"", "’": "'",
+    "‘": "'", "…": "...", "é": "e", "è": "e", "ê": "e", "ü": "u", "ö": "o", "ä": "a",
+  };
+  let out = "";
+  for (const ch of String(text || "")) {
+    if (map[ch] !== undefined) {
+      out += map[ch];
+    } else {
+      const code = ch.charCodeAt(0);
+      if (code >= 32 && code <= 126) out += ch;
+      else if (code >= 160 && code <= 255) out += ch;
+      else if (ch === "\n" || ch === "\t") out += " ";
+      else out += "?";
+    }
+  }
+  return out.replace(/\s+/g, " ").trim();
+}
+
+function cleanLatexInlineText(raw, labelNumbers = null) {
+  return String(raw || "")
+    .replace(/\\textbf\{([^}]*)\}/g, "$1")
+    .replace(/\\textit\{([^}]*)\}/g, "$1")
+    .replace(/\\emph\{([^}]*)\}/g, "$1")
+    .replace(/\\texttt\{([^}]*)\}/g, "$1")
+    .replace(/\\cite[a-zA-Z*]*\{([^}]*)\}/g, "[$1]")
+    .replace(/\\(?:eq|auto|c|C)?ref\{([^}]*)\}/g, (_, key) => {
+      const k = key.trim();
+      return labelNumbers && labelNumbers.has(k) ? labelNumbers.get(k) : `[${k}]`;
+    })
+    .replace(/\\label\{[^}]*\}/g, "")
+    .replace(/\\url\{([^}]*)\}/g, "$1")
+    .replace(/\$([^$]+)\$/g, (_, m) => formatMathForPdf(m))
+    .replace(/~+/g, " ")
+    .replace(/\\%/g, "%")
+    .replace(/\\_/g, "_")
+    .replace(/\\&/g, "&")
+    .replace(/\\\\/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function formatMathForPdf(expr) {
+  let s = String(expr || "").trim();
+  s = replaceBalancedCommand(s, "\\frac", (num, den) => `(${formatMathForPdf(num)})/(${formatMathForPdf(den)})`);
+  s = replaceBalancedCommand(s, "\\sqrt", (rad) => `sqrt(${formatMathForPdf(rad)})`);
+  s = replaceBalancedCommand(s, "\\text", (t) => t);
+  s = replaceBalancedCommand(s, "\\mathrm", (t) => t);
+  s = replaceBalancedCommand(s, "\\mathbf", (t) => t);
+  s = replaceBalancedCommand(s, "\\dot", (t) => `${t}'`);
+  s = replaceBalancedCommand(s, "\\hat", (t) => `${t}^`);
+  for (const [tex, uni] of LATEX_MATH_GLYPHS) {
+    if (s.includes(tex)) s = s.split(tex).join(uni);
+  }
+  s = s.replace(/\\([a-zA-Z]+)/g, "$1").replace(/[{}]/g, "");
+  return toWinAnsiSafe(s);
+}
+
+function renderInlineLatexHtml(raw, labelNumbers) {
+  let s = escHtmlLocal(String(raw || ""));
+  s = s.replace(/\\label\{[^}]*\}/g, "");
+  s = s.replace(/\\textbf\{([^}]*)\}/g, "<strong>$1</strong>");
+  s = s.replace(/\\(?:textit|emph)\{([^}]*)\}/g, "<em>$1</em>");
+  s = s.replace(/\\texttt\{([^}]*)\}/g, "<code>$1</code>");
+  s = s.replace(/\\url\{([^}]*)\}/g, `<span class="paper-url">$1</span>`);
+  s = s.replace(/\\cite[a-zA-Z*]*\{([^}]*)\}/g, (_, keys) => `<span class="paper-cite">[${keys}]</span>`);
+  s = s.replace(/\\(?:eq|auto|c|C)?ref\{([^}]*)\}/g, (_, key) => {
+    const num = labelNumbers.get(key.trim());
+    return num ? `<span class="paper-ref">${num}</span>` : `<span class="paper-ref-bad">??</span>`;
+  });
+  s = s.replace(/\$([^$]+)\$/g, (_, mathExpr) => `<span class="math-inline">${renderMathExpressionHtml(mathExpr)}</span>`);
+  s = s.replace(/~+/g, "&nbsp;");
+  s = s.replace(/\\%/g, "%").replace(/\\_/g, "_").replace(/\\&amp;/g, "&amp;");
+  return s;
+}
+
+function renderInlineTypstHtml(raw) {
+  let s = escHtmlLocal(String(raw || ""));
+  s = s.replace(/\*([^*]+)\*/g, "<strong>$1</strong>");
+  s = s.replace(/_([^_]+)_/g, "<em>$1</em>");
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/\$([^$]+)\$/g, (_, mathExpr) => `<span class="math-inline">${renderMathExpressionHtml(mathExpr)}</span>`);
+  return s;
+}
+
+export function detectManuscriptSyntax(source) {
+  const s = String(source || "").trim();
+  if (/\\documentclass|\\begin\{document\}|\\section\{/.test(s)) return "latex";
+  if (/^#set\s+page|^#title\[|^=\s+\S/m.test(s)) return "typst";
+  return "latex";
+}
+
+/** Parse Typst manuscript syntax into unified academic DocumentIR */
+export function typstCompiler(source, options = {}) {
+  const text = String(source || "");
+  const venueId = options.venueId && VENUE_SPECS[options.venueId] ? options.venueId : "ieee";
+  const venueSpec = VENUE_SPECS[venueId];
+  const colsMatch = text.match(/columns:\s*(\d+)/);
+  const columns = colsMatch ? Math.min(2, Math.max(1, Number(colsMatch[1]))) : venueSpec.columns;
+  const titleM = text.match(/#title\[([\s\S]*?)\]/);
+  const authorM = text.match(/#author\[([\s\S]*?)\]/);
+  const abstractM = text.match(/#abstract\[([\s\S]*?)\]/);
+
+  let body = text
+    .replace(/^#set[^\n]*$/gm, "")
+    .replace(/#title\[[\s\S]*?\]/, "")
+    .replace(/#author\[[\s\S]*?\]/, "")
+    .replace(/#abstract\[[\s\S]*?\]/, "");
+
+  const blocks = [];
+  const diagnostics = [];
+  let secIdx = 0;
+  let subIdx = 0;
+  let eqIdx = 0;
+  let tblIdx = 0;
+
+  // Parse #table(...) blocks first by placeholders
+  const tableMap = new Map();
+  body = body.replace(/#table\(([\s\S]*?)\)/g, (_, inner) => {
+    const token = `__TYPST_TABLE_${tableMap.size}__`;
+    const cM = inner.match(/columns:\s*(\d+)/);
+    const colN = cM ? Math.max(1, Number(cM[1])) : 3;
+    const cells = Array.from(inner.matchAll(/\[([^\]]*)\]/g)).map((m) => m[1].trim());
+    const headers = cells.slice(0, colN);
+    const rows = [];
+    for (let i = colN; i < cells.length; i += colN) {
+      rows.push(cells.slice(i, i + colN));
+    }
+    tblIdx++;
+    tableMap.set(token, { type: "table", index: tblIdx, caption: `Table ${tblIdx}`, headers, rows });
+    return `\n\n${token}\n\n`;
+  });
+
+  const chunks = body.split(/\r?\n\s*\r?\n/);
+  for (const chunk of chunks) {
+    const trimmed = chunk.trim();
+    if (!trimmed) continue;
+    if (tableMap.has(trimmed)) {
+      blocks.push(tableMap.get(trimmed));
+      continue;
+    }
+    if (/^\$\s+[\s\S]+\s+\$$/.test(trimmed)) {
+      eqIdx++;
+      blocks.push({ type: "equation", index: eqIdx, latex: trimmed.replace(/^\$\s+|\s+\$$/g, "") });
+      continue;
+    }
+    const lines = trimmed.split(/\r?\n/);
+    if (lines.every((l) => /^\s*-\s+/.test(l))) {
+      blocks.push({ type: "list", items: lines.map((l) => l.replace(/^\s*-\s+/, "").trim()) });
+      continue;
+    }
+    for (const line of lines) {
+      const l = line.trim();
+      if (!l) continue;
+      const h2 = l.match(/^==\s+(.+)$/);
+      const h1 = l.match(/^=\s+(.+)$/);
+      if (h2) {
+        subIdx++;
+        blocks.push({ type: "subsection", num: `${secIdx || 1}.${subIdx}`, text: h2[1].trim() });
+      } else if (h1) {
+        secIdx++;
+        subIdx = 0;
+        blocks.push({ type: "section", num: `${secIdx}`, text: h1[1].trim() });
+      } else if (l.startsWith("- ")) {
+        blocks.push({ type: "list", items: [l.slice(2).trim()] });
+      } else {
+        blocks.push({ type: "paragraph", raw: l, text: l });
+      }
+    }
+  }
+
+  const wordCount = text.replace(/[#\[\](){}$]/g, " ").trim().split(/\s+/).filter(Boolean).length;
+  return {
+    syntax: "typst",
+    venueId,
+    venueSpec,
+    columns,
+    title: titleM ? titleM[1].trim() : "Untitled Typst Manuscript",
+    authors: authorM ? authorM[1].trim() : "Anonymous Author",
+    abstractText: abstractM ? abstractM[1].trim() : "",
+    blocks,
+    labelNumbers: new Map(),
+    diagnostics,
+    stats: {
+      wordCount,
+      lineCount: text.split(/\r?\n/).length,
+      sectionCount: secIdx,
+      equationCount: eqIdx,
+      tableCount: tblIdx,
+      estimatedPages: Math.max(1, Math.ceil((wordCount + eqIdx * 35 + tblIdx * 70) / (columns === 2 ? 620 : 480))),
+    },
+  };
+}
+
+/** Parse LaTeX manuscript source into unified academic DocumentIR */
+export function parseLatexDocument(source, options = {}) {
+  const raw = String(source || "");
+  const venueId = options.venueId && VENUE_SPECS[options.venueId] ? options.venueId : "neurips";
+  const venueSpec = VENUE_SPECS[venueId];
+  const isTwoCol = /twocolumn|sigconf/.test(raw) ? 2 : venueSpec.columns;
+
+  // Strip comments (keeping escaped \%)
+  const uncommented = raw.split(/\r?\n/).map((line) => line.replace(/(^|[^\\])%.*$/, "$1")).join("\n");
+  const titleM = uncommented.match(/\\title\{([\s\S]*?)\}/);
+  const authorM = uncommented.match(/\\author\{([\s\S]*?)\}/);
+  const abstractM = uncommented.match(/\\begin\{abstract\}([\s\S]*?)\\end\{abstract\}/);
+
+  const docStart = uncommented.indexOf("\\begin{document}");
+  const docEnd = uncommented.indexOf("\\end{document}");
+  let body = docStart >= 0
+    ? uncommented.slice(docStart + "\\begin{document}".length, docEnd >= 0 ? docEnd : undefined)
+    : uncommented;
+
+  body = body
+    .replace(/\\maketitle/g, "")
+    .replace(/\\begin\{abstract\}[\s\S]*?\\end\{abstract\}/g, "");
+
+  const blocks = [];
+  const labelNumbers = new Map();
+  let secIdx = 0;
+  let subIdx = 0;
+  let eqIdx = 0;
+  let tblIdx = 0;
+
+  const placeholders = new Map();
+  const stash = (obj) => {
+    const key = `__LATEX_BLOCK_${placeholders.size}__`;
+    placeholders.set(key, obj);
+    return `\n\n${key}\n\n`;
+  };
+
+  // Extract equations
+  body = body.replace(/\\begin\{(equation\*?|align\*?)\}([\s\S]*?)\\end\{\1\}/g, (_, env, inner) => {
+    eqIdx++;
+    const lbl = inner.match(/\\label\{([^}]+)\}/);
+    if (lbl) labelNumbers.set(lbl[1].trim(), `(${eqIdx})`);
+    const cleanEq = inner.replace(/\\label\{[^}]+\}/g, "").trim();
+    return stash({ type: "equation", index: eqIdx, numbered: !env.endsWith("*"), latex: cleanEq });
+  });
+  body = body.replace(/\\\[([\s\S]*?)\\\]/g, (_, inner) => {
+    eqIdx++;
+    return stash({ type: "equation", index: eqIdx, numbered: true, latex: inner.trim() });
+  });
+
+  // Extract tables
+  body = body.replace(/\\begin\{table\*?\}(?:\[[^\]]*\])?([\s\S]*?)\\end\{table\*?\}/g, (_, inner) => {
+    tblIdx++;
+    const capM = inner.match(/\\caption\{([\s\S]*?)\}/);
+    const lblM = inner.match(/\\label\{([^}]+)\}/);
+    if (lblM) labelNumbers.set(lblM[1].trim(), `${tblIdx}`);
+    const tabM = inner.match(/\\begin\{tabular\}\{[^}]*\}([\s\S]*?)\\end\{tabular\}/);
+    const rows = [];
+    if (tabM) {
+      const cleanedTab = tabM[1]
+        .replace(/\\(?:toprule|midrule|bottomrule|hline)/g, "")
+        .trim();
+      for (const rowStr of cleanedTab.split(/\\\\/)) {
+        const t = rowStr.trim();
+        if (!t) continue;
+        rows.push(t.split("&").map((c) => cleanLatexInlineText(c)));
+      }
+    }
+    const headers = rows.length ? rows[0] : ["Column 1", "Column 2"];
+    const dataRows = rows.length > 1 ? rows.slice(1) : [];
+    return stash({
+      type: "table",
+      index: tblIdx,
+      caption: capM ? cleanLatexInlineText(capM[1]) : `Table ${tblIdx}`,
+      headers,
+      rows: dataRows,
+    });
+  });
+
+  // Extract itemize/enumerate lists
+  body = body.replace(/\\begin\{(itemize|enumerate)\}([\s\S]*?)\\end\{\1\}/g, (_, kind, inner) => {
+    const items = inner.split(/\\item\b/).map((x) => x.trim()).filter(Boolean);
+    return stash({ type: "list", ordered: kind === "enumerate", items });
+  });
+
+  // Extract sections & subsections
+  body = body.replace(/\\(sub)?section\*?\{([^}]*)\}(?:\s*\\label\{([^}]+)\})?/g, (_, sub, heading, lbl) => {
+    if (sub) {
+      subIdx++;
+      const num = `${secIdx || 1}.${subIdx}`;
+      if (lbl) labelNumbers.set(lbl.trim(), num);
+      return stash({ type: "subsection", num, text: cleanLatexInlineText(heading) });
+    }
+    secIdx++;
+    subIdx = 0;
+    const num = `${secIdx}`;
+    if (lbl) labelNumbers.set(lbl.trim(), num);
+    return stash({ type: "section", num, text: cleanLatexInlineText(heading) });
+  });
+
+  for (const para of body.split(/\r?\n\s*\r?\n/)) {
+    const t = para.trim();
+    if (!t) continue;
+    if (placeholders.has(t)) {
+      blocks.push(placeholders.get(t));
+    } else {
+      const cleaned = cleanLatexInlineText(t, labelNumbers);
+      if (cleaned) blocks.push({ type: "paragraph", raw: t, text: cleaned });
+    }
+  }
+
+  const lint = lintLatex(raw);
+  const wordCount = cleanLatexInlineText(body).split(/\s+/).filter(Boolean).length
+    + cleanLatexInlineText(abstractM ? abstractM[1] : "").split(/\s+/).filter(Boolean).length;
+
+  return {
+    syntax: "latex",
+    venueId,
+    venueSpec,
+    columns: isTwoCol,
+    title: titleM ? cleanLatexInlineText(titleM[1]) : "Untitled LaTeX Manuscript",
+    authors: authorM ? cleanLatexInlineText(authorM[1]) : "Anonymous Authors",
+    abstractText: abstractM ? cleanLatexInlineText(abstractM[1]) : "",
+    blocks,
+    labelNumbers,
+    diagnostics: lint.findings,
+    stats: {
+      wordCount,
+      lineCount: raw.split(/\r?\n/).length,
+      sectionCount: secIdx,
+      equationCount: eqIdx,
+      tableCount: tblIdx,
+      estimatedPages: Math.max(1, Math.ceil((wordCount + eqIdx * 35 + tblIdx * 70) / (isTwoCol === 2 ? 620 : 480))),
+    },
+  };
+}
+
+/** Render live split-pane HTML academic paper preview (zero-latency, exact venue margin guides) */
+export function renderTypesetPreviewHtml(docIr, { showMarginGuides = true } = {}) {
+  const v = docIr.venueSpec || VENUE_SPECS.neurips;
+  const padL = ((v.minLeftIn / v.widthIn) * 100).toFixed(2);
+  const padR = ((v.minRightIn / v.widthIn) * 100).toFixed(2);
+  const padT = ((v.minTopIn / v.heightIn) * 100).toFixed(2);
+  const padB = ((v.minBottomIn / v.heightIn) * 100).toFixed(2);
+  const inlineFn = docIr.syntax === "typst"
+    ? renderInlineTypstHtml
+    : (s) => renderInlineLatexHtml(s, docIr.labelNumbers || new Map());
+
+  const blocksHtml = docIr.blocks.map((b) => {
+    if (b.type === "section") {
+      return `<h3 class="paper-sec"><span class="paper-sec-num">${escHtmlLocal(b.num)}</span> ${escHtmlLocal(b.text)}</h3>`;
+    }
+    if (b.type === "subsection") {
+      return `<h4 class="paper-subsec"><span class="paper-sec-num">${escHtmlLocal(b.num)}</span> ${escHtmlLocal(b.text)}</h4>`;
+    }
+    if (b.type === "equation") {
+      return `<div class="paper-eq"><div class="paper-eq-body">${renderMathExpressionHtml(b.latex)}</div>${b.numbered !== false ? `<span class="paper-eq-num">(${b.index})</span>` : ""}</div>`;
+    }
+    if (b.type === "table") {
+      return `<figure class="paper-tbl-wrap"><figcaption><strong>Table ${b.index}:</strong> ${escHtmlLocal(b.caption)}</figcaption><table class="paper-booktabs"><thead><tr>${b.headers.map((h) => `<th>${escHtmlLocal(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${escHtmlLocal(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></figure>`;
+    }
+    if (b.type === "list") {
+      const tag = b.ordered ? "ol" : "ul";
+      return `<${tag} class="paper-list">${b.items.map((it) => `<li>${inlineFn(it)}</li>`).join("")}</${tag}>`;
+    }
+    return `<p class="paper-p">${inlineFn(b.raw || b.text)}</p>`;
+  }).join("");
+
+  return `
+  <article class="paper-sheet ${showMarginGuides ? "show-guides" : ""}" style="--pad-l:${padL}%;--pad-r:${padR}%;--pad-t:${padT}%;--pad-b:${padB}%;">
+    ${showMarginGuides ? `<div class="paper-margin-ruler"><span>${escHtmlLocal(v.label)} · ${escHtmlLocal(v.paper)} (${v.widthIn}×${v.heightIn} in)</span><span>L/R ≥ ${v.minLeftIn} in · ${docIr.columns}-col</span></div>` : ""}
+    <div class="paper-sheet-inner">
+      <header class="paper-doc-head">
+        <h2>${escHtmlLocal(docIr.title)}</h2>
+        <div class="paper-doc-authors">${escHtmlLocal(docIr.authors)}</div>
+      </header>
+      ${docIr.abstractText ? `<section class="paper-abstract"><strong>Abstract.</strong> ${inlineFn(docIr.abstractText)}</section>` : ""}
+      <div class="paper-body ${docIr.columns === 2 ? "cols-2" : "cols-1"}">
+        ${blocksHtml || `<p class="paper-p" style="color:var(--ink-3);">Begin typing LaTeX or Typst source on the left to preview live typeset pages.</p>`}
+      </div>
+      <footer class="paper-page-foot"><span>1</span></footer>
+    </div>
+  </article>`;
+}
+
+function wrapTextToWidth(text, font, fontSize, maxWidth) {
+  const words = toWinAnsiSafe(text).split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const lines = [];
+  let cur = words[0];
+  for (let i = 1; i < words.length; i++) {
+    const cand = `${cur} ${words[i]}`;
+    if (font.widthOfTextAtSize(cand, fontSize) <= maxWidth) {
+      cur = cand;
+    } else {
+      lines.push(cur);
+      cur = words[i];
+    }
+  }
+  lines.push(cur);
+  return lines;
+}
+
+/**
+ * Compile LaTeX or Typst manuscript source in browser RAM.
+ * - emitBinaryPdf=false: fast instant AST + live HTML preview (0 KB pdf-lib load)
+ * - emitBinaryPdf=true: lazy-loads @cantoo/pdf-lib via ensurePdfLib() and synthesizes a real
+ *   multi-page vector PDF conforming to the selected venue's physical paper & margin geometry.
+ */
+export async function compileTexToPdf(source, options = {}) {
+  const t0 = performance.now();
+  const requestedSyntax = options.syntax && options.syntax !== "auto" ? options.syntax : detectManuscriptSyntax(source);
+  const docIr = requestedSyntax === "typst"
+    ? typstCompiler(source, options)
+    : parseLatexDocument(source, options);
+  const previewHtml = renderTypesetPreviewHtml(docIr, { showMarginGuides: options.showMarginGuides !== false });
+
+  if (!options.emitBinaryPdf) {
+    return {
+      schema: "KOVA_LIVE_STUDIO_PREVIEW_V1",
+      syntax: docIr.syntax,
+      docIr,
+      previewHtml,
+      pdfBytes: null,
+      pdfSha256: null,
+      pageCount: docIr.stats.estimatedPages,
+      compileMs: Math.round((performance.now() - t0) * 10) / 10,
+      uploadedBytes: 0,
+    };
+  }
+
+  await ensurePdfLib();
+  const { PDFDocument, StandardFonts, rgb } = getPdfLib();
+  const pdfDoc = await PDFDocument.create();
+  pdfDoc.setTitle(toWinAnsiSafe(docIr.title));
+  pdfDoc.setAuthor(options.anonymize ? "" : toWinAnsiSafe(docIr.authors));
+  pdfDoc.setCreator(`Kova Paper Live Studio (${docIr.syntax.toUpperCase()})`);
+  pdfDoc.setProducer("Kova Paper Client-Side Compiler (0 B uploaded)");
+
+  const fontBody = await pdfDoc.embedFont(StandardFonts.TimesRoman);
+  const fontBold = await pdfDoc.embedFont(StandardFonts.TimesRomanBold);
+  const fontItalic = await pdfDoc.embedFont(StandardFonts.TimesRomanItalic);
+  const fontMono = await pdfDoc.embedFont(StandardFonts.Courier);
+
+  const v = docIr.venueSpec || VENUE_SPECS.neurips;
+  const pageW = Math.round(v.widthIn * 72 * 100) / 100;
+  const pageH = Math.round(v.heightIn * 72 * 100) / 100;
+  const mL = v.minLeftIn * 72 + 2;
+  const mR = v.minRightIn * 72 + 2;
+  const mT = v.minTopIn * 72 + 4;
+  const mB = v.minBottomIn * 72 + 4;
+  const textW = pageW - mL - mR;
+  const cols = docIr.columns === 2 ? 2 : 1;
+  const gutter = cols === 2 ? 18 : 0;
+  const colW = cols === 2 ? (textW - gutter) / 2 : textW;
+
+  let page = pdfDoc.addPage([pageW, pageH]);
+  let pageNum = 1;
+  let colIdx = 0;
+  let cursorY = pageH - mT;
+  let bodyTopY = cursorY;
+
+  const drawPageNumber = (p, num) => {
+    const label = String(num);
+    const w = fontBody.widthOfTextAtSize(label, 9);
+    p.drawText(label, { x: (pageW - w) / 2, y: Math.max(24, mB - 20), size: 9, font: fontBody, color: rgb(0.32, 0.34, 0.36) });
+  };
+
+  // Full-width Title & Author block on Page 1
+  const titleLines = wrapTextToWidth(docIr.title, fontBold, 15, textW);
+  for (const tl of titleLines) {
+    const w = fontBold.widthOfTextAtSize(tl, 15);
+    page.drawText(tl, { x: mL + Math.max(0, (textW - w) / 2), y: cursorY, size: 15, font: fontBold, color: rgb(0.08, 0.09, 0.1) });
+    cursorY -= 19;
+  }
+  cursorY -= 4;
+  const authorLines = wrapTextToWidth(docIr.authors, fontItalic, 10, textW);
+  for (const al of authorLines) {
+    const w = fontItalic.widthOfTextAtSize(al, 10);
+    page.drawText(al, { x: mL + Math.max(0, (textW - w) / 2), y: cursorY, size: 10, font: fontItalic, color: rgb(0.24, 0.26, 0.28) });
+    cursorY -= 14;
+  }
+  cursorY -= 10;
+
+  // Abstract block
+  if (docIr.abstractText) {
+    const absMargin = cols === 1 ? 18 : 0;
+    const absW = textW - absMargin * 2;
+    const absLines = wrapTextToWidth(`Abstract. ${docIr.abstractText}`, fontBody, 9.5, absW);
+    for (const line of absLines) {
+      page.drawText(line, { x: mL + absMargin, y: cursorY, size: 9.5, font: fontBody, color: rgb(0.14, 0.15, 0.17) });
+      cursorY -= 13;
+    }
+    cursorY -= 10;
+  }
+
+  page.drawLine({ start: { x: mL, y: cursorY + 4 }, end: { x: pageW - mR, y: cursorY + 4 }, thickness: 0.6, color: rgb(0.75, 0.74, 0.7) });
+  cursorY -= 10;
+  bodyTopY = cursorY;
+
+  const ensureSpace = (neededPt) => {
+    if (cursorY - neededPt >= mB) return;
+    if (cols === 2 && colIdx === 0) {
+      colIdx = 1;
+      cursorY = pageNum === 1 ? bodyTopY : pageH - mT;
+    } else {
+      drawPageNumber(page, pageNum);
+      page = pdfDoc.addPage([pageW, pageH]);
+      pageNum++;
+      colIdx = 0;
+      cursorY = pageH - mT;
+    }
+  };
+
+  const colX = () => mL + (colIdx === 1 ? colW + gutter : 0);
+
+  for (const b of docIr.blocks) {
+    if (b.type === "section") {
+      ensureSpace(26);
+      cursorY -= 6;
+      const heading = toWinAnsiSafe(`${b.num}. ${b.text}`);
+      for (const l of wrapTextToWidth(heading, fontBold, 11.5, colW)) {
+        page.drawText(l, { x: colX(), y: cursorY, size: 11.5, font: fontBold, color: rgb(0.08, 0.09, 0.1) });
+        cursorY -= 15;
+      }
+      cursorY -= 2;
+    } else if (b.type === "subsection") {
+      ensureSpace(20);
+      cursorY -= 4;
+      const heading = toWinAnsiSafe(`${b.num} ${b.text}`);
+      for (const l of wrapTextToWidth(heading, fontBold, 10.2, colW)) {
+        page.drawText(l, { x: colX(), y: cursorY, size: 10.2, font: fontBold, color: rgb(0.14, 0.16, 0.18) });
+        cursorY -= 13.5;
+      }
+    } else if (b.type === "equation") {
+      const eqText = formatMathForPdf(b.latex);
+      const eqLines = wrapTextToWidth(eqText, fontMono, 8.8, colW - 34);
+      ensureSpace(eqLines.length * 12 + 14);
+      cursorY -= 4;
+      eqLines.forEach((l, i) => {
+        page.drawText(l, { x: colX() + 10, y: cursorY, size: 8.8, font: fontMono, color: rgb(0.1, 0.24, 0.19) });
+        if (i === 0 && b.numbered !== false) {
+          const tag = `(${b.index})`;
+          const tw = fontBody.widthOfTextAtSize(tag, 9);
+          page.drawText(tag, { x: colX() + colW - tw, y: cursorY, size: 9, font: fontBody, color: rgb(0.3, 0.32, 0.35) });
+        }
+        cursorY -= 12;
+      });
+      cursorY -= 4;
+    } else if (b.type === "table") {
+      const rowCount = 1 + (b.rows?.length || 0);
+      ensureSpace(rowCount * 13 + 28);
+      cursorY -= 4;
+      for (const cl of wrapTextToWidth(`Table ${b.index}: ${b.caption}`, fontBold, 8.8, colW)) {
+        page.drawText(cl, { x: colX(), y: cursorY, size: 8.8, font: fontBold, color: rgb(0.12, 0.14, 0.16) });
+        cursorY -= 11.5;
+      }
+      const x0 = colX();
+      page.drawLine({ start: { x: x0, y: cursorY + 7 }, end: { x: x0 + colW, y: cursorY + 7 }, thickness: 0.9, color: rgb(0.1, 0.1, 0.1) });
+      const nCols = Math.max(1, b.headers.length);
+      const cellW = colW / nCols;
+      const drawRow = (cells, isHeader) => {
+        const fnt = isHeader ? fontBold : fontBody;
+        cells.slice(0, nCols).forEach((val, ci) => {
+          const txt = toWinAnsiSafe(val).slice(0, Math.max(8, Math.floor(cellW / 4.8)));
+          page.drawText(txt, { x: x0 + ci * cellW + 2, y: cursorY - 2, size: 8.2, font: fnt, color: rgb(0.12, 0.14, 0.16) });
+        });
+        cursorY -= 12.5;
+      };
+      drawRow(b.headers, true);
+      page.drawLine({ start: { x: x0, y: cursorY + 8 }, end: { x: x0 + colW, y: cursorY + 8 }, thickness: 0.5, color: rgb(0.35, 0.35, 0.35) });
+      for (const r of b.rows) drawRow(r, false);
+      page.drawLine({ start: { x: x0, y: cursorY + 8 }, end: { x: x0 + colW, y: cursorY + 8 }, thickness: 0.9, color: rgb(0.1, 0.1, 0.1) });
+      cursorY -= 6;
+    } else if (b.type === "list") {
+      for (const it of b.items) {
+        const lines = wrapTextToWidth(`- ${cleanLatexInlineText(it, docIr.labelNumbers)}`, fontBody, 9.6, colW - 8);
+        ensureSpace(lines.length * 13 + 3);
+        for (const l of lines) {
+          page.drawText(l, { x: colX() + 6, y: cursorY, size: 9.6, font: fontBody, color: rgb(0.14, 0.15, 0.17) });
+          cursorY -= 13;
+        }
+      }
+      cursorY -= 3;
+    } else {
+      const lines = wrapTextToWidth(b.text || cleanLatexInlineText(b.raw, docIr.labelNumbers), fontBody, 9.8, colW);
+      for (const l of lines) {
+        ensureSpace(14);
+        page.drawText(l, { x: colX(), y: cursorY, size: 9.8, font: fontBody, color: rgb(0.14, 0.15, 0.17) });
+        cursorY -= 13.4;
+      }
+      cursorY -= 4;
+    }
+  }
+  drawPageNumber(page, pageNum);
+
+  const pdfBytes = await pdfDoc.save();
+  const pdfSha256 = await sha256Hex(pdfBytes);
+
+  return {
+    schema: "KOVA_LIVE_STUDIO_PDF_V1",
+    syntax: docIr.syntax,
+    docIr,
+    previewHtml,
+    pdfBytes,
+    pdfSha256,
+    pageCount: pdfDoc.getPageCount(),
+    pdfByteLength: pdfBytes.length,
+    compileMs: Math.round((performance.now() - t0) * 10) / 10,
+    uploadedBytes: 0,
+  };
+}
+
+/** Deterministic word-level Track Changes diff + latexdiff markup + SHA-256 snapshot timeline */
+export function computeTrackChangesDiff(oldText, newText) {
+  const tok = (s) => String(s || "").split(/(\s+)/).filter((x) => x.length > 0);
+  const a = tok(oldText);
+  const b = tok(newText);
+  const ops = [];
+  if (a.length * b.length <= 280000) {
+    const n = a.length;
+    const m = b.length;
+    const dp = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) {
+      for (let j = m - 1; j >= 0; j--) {
+        dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    let i = 0;
+    let j = 0;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) {
+        ops.push({ type: "eq", text: a[i] });
+        i++; j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        ops.push({ type: "del", text: a[i] });
+        i++;
+      } else {
+        ops.push({ type: "ins", text: b[j] });
+        j++;
+      }
+    }
+    while (i < n) ops.push({ type: "del", text: a[i++] });
+    while (j < m) ops.push({ type: "ins", text: b[j++] });
+  } else {
+    // Fallback line-based for giant files
+    const la = String(oldText || "").split(/\r?\n/);
+    const lb = String(newText || "").split(/\r?\n/);
+    const maxL = Math.max(la.length, lb.length);
+    for (let k = 0; k < maxL; k++) {
+      if (la[k] === lb[k]) ops.push({ type: "eq", text: `${la[k] ?? ""}\n` });
+      else {
+        if (la[k] !== undefined) ops.push({ type: "del", text: `${la[k]}\n` });
+        if (lb[k] !== undefined) ops.push({ type: "ins", text: `${lb[k]}\n` });
+      }
+    }
+  }
+
+  // Merge adjacent tokens of the same type
+  const merged = [];
+  for (const op of ops) {
+    if (merged.length && merged[merged.length - 1].type === op.type) {
+      merged[merged.length - 1].text += op.text;
+    } else {
+      merged.push({ ...op });
+    }
+  }
+
+  let addedWords = 0;
+  let deletedWords = 0;
+  for (const seg of merged) {
+    const wc = seg.text.trim() ? seg.text.trim().split(/\s+/).length : 0;
+    if (seg.type === "ins") addedWords += wc;
+    if (seg.type === "del") deletedWords += wc;
+  }
+
+  const unifiedDiff = buildUnifiedDiff(oldText, newText, "a/snapshot_base.tex", "b/snapshot_current.tex");
+  const html = merged.map((seg) => {
+    const safe = escHtmlLocal(seg.text);
+    if (seg.type === "ins") return `<ins class="tc-ins">${safe}</ins>`;
+    if (seg.type === "del") return `<del class="tc-del">${safe}</del>`;
+    return `<span>${safe}</span>`;
+  }).join("");
+
+  return { segments: merged, addedWords, deletedWords, unifiedDiff, html };
+}
+
+export function buildLatexdiffTex(oldText, newText) {
+  const diff = computeTrackChangesDiff(oldText, newText);
+  const preamble = `% Kova Paper Track Changes (latexdiff-compatible markup)\n% Preamble macros: \\usepackage{xcolor}\\usepackage[normalem]{ulem}\n% \\providecommand{\\DIFadd}[1]{{\\protect\\color{blue}\\uwave{#1}}}\n% \\providecommand{\\DIFdel}[1]{{\\protect\\color{red}\\sout{#1}}}\n\n`;
+  const body = diff.segments.map((seg) => {
+    if (seg.type === "ins") return `\\DIFadd{${seg.text}}`;
+    if (seg.type === "del") return `\\DIFdel{${seg.text}}`;
+    return seg.text;
+  }).join("");
+  return preamble + body;
+}
+
+export const versionHistoryTimeline = {
+  async createSnapshot(source, label = "Manual Snapshot", author = "Lead Author") {
+    const text = String(source || "");
+    const enc = new TextEncoder();
+    const sha256 = await sha256Hex(enc.encode(text));
+    const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
+    return {
+      id: `snap_${Date.now().toString(36)}_${sha256.slice(0, 6)}`,
+      label: String(label || "Snapshot").trim(),
+      author: String(author || "Lead Author").trim(),
+      createdAt: new Date().toISOString(),
+      sha256,
+      shortSha: sha256.slice(0, 12),
+      lineCount: text.split(/\r?\n/).length,
+      wordCount,
+      bytes: enc.encode(text).length,
+      source: text,
+    };
+  },
+
+  compareSnapshots(baseSnap, targetSnap) {
+    return computeTrackChangesDiff(baseSnap?.source || "", targetSnap?.source || "");
+  },
+
+  createDefaultComments(templateId = "neurips2026") {
+    const now = new Date().toISOString();
+    if (templateId === "typst_academic") {
+      return [
+        {
+          id: "rev_1",
+          line: 15,
+          author: "Reviewer #1",
+          severity: "major",
+          status: "open",
+          body: "Clarify whether the proximal step size eta <= 1/L is estimated adaptively or fixed globally.",
+          createdAt: now,
+          replies: [
+            { author: "Author", body: "Added adaptive backtracking remark in Section 2.1.", createdAt: now },
+          ],
+        },
+        {
+          id: "rev_2",
+          line: 24,
+          author: "Co-Author",
+          severity: "minor",
+          status: "resolved",
+          body: "Verify cold vs incremental timing numbers against 5-run median before export.",
+          createdAt: now,
+          replies: [],
+        },
+      ];
+    }
+    return [
+      {
+        id: "rev_1",
+        line: 21,
+        author: "Reviewer #1",
+        severity: "major",
+        status: "open",
+        body: "Please state the exact quadrature weight normalization for w_i in Eq. (1) and report sensitivity to lambda.",
+        createdAt: now,
+        replies: [
+          { author: "Lead Author", body: "Will add Chebyshev Gauss-Lobatto normalization note and ablation column in Table 1.", createdAt: now },
+        ],
+      },
+      {
+        id: "rev_2",
+        line: 31,
+        author: "Area Chair",
+        severity: "minor",
+        status: "open",
+        body: "Confirm Table 1 uses booktabs rules with zero vertical dividers and includes standard deviations across seeds.",
+        createdAt: now,
+        replies: [],
+      },
+    ];
+  },
+
+  async buildReviewHistoryBundle({ manuscriptTitle, syntax, venueId, snapshots, comments, currentSource }) {
+    const enc = new TextEncoder();
+    const currentSha256 = await sha256Hex(enc.encode(String(currentSource || "")));
+    return {
+      schema: "KOVA_PAPER_REVIEW_HISTORY_BUNDLE_V1",
+      generatedAtUtc: new Date().toISOString(),
+      uploadedBytes: 0,
+      manuscriptTitle: manuscriptTitle || "Untitled Manuscript",
+      syntax,
+      venueId,
+      currentSha256,
+      snapshotCount: snapshots.length,
+      openComments: comments.filter((c) => c.status !== "resolved").length,
+      resolvedComments: comments.filter((c) => c.status === "resolved").length,
+      snapshots: snapshots.map(({ source, ...meta }) => meta),
+      comments,
+    };
+  },
+};
+

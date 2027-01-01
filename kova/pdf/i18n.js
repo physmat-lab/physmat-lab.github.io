@@ -328,7 +328,7 @@ const DICT_ZH = {
   tier_team_unit: "/ 席位 / 年（USD）",
   tier_team_f1: "统一席位账单与物理隔离工位离线密钥",
   tier_team_f2: "导出 JSON / SHA-256 合规审计日志，满足采购稽核",
-  tier_team_f3: "一证通享 Kova PDF、Kova Cut 与 Kova Paper 全套产品",
+  tier_team_f3: "通用授权覆盖 Kova PDF、Kova Cut 与 Kova Paper 全套产品",
   tier_team_f4: "面向律所、高校与政企团队的优先响应与批量折扣",
   tier_team_cta: "立即开通团队 & 通行证（$79/年）",
   lic_h2: "激活 Kova Pro 或 Kova Pass",

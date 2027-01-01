@@ -1,10 +1,10 @@
 {
   "schema": "STATION4B_VERIFICATION_RECEIPT_V1",
   "station": "station4_agent_economy_4B",
-  "verifiedAtUtc": "2027-01-01T13:12:49.660Z",
+  "verifiedAtUtc": "2027-01-01T13:46:11.650Z",
   "nodeVersion": "v24.19.0",
   "allPassed": true,
-  "durationMs": 1493,
+  "durationMs": 1734,
   "rails": {
     "githubActions": {
       "kova-sbom-cra-gate": {

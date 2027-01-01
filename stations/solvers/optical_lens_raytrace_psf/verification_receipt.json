@@ -2,7 +2,7 @@
   "product": "Kova Ray",
   "solver": "optical_lens_raytrace_psf",
   "version": "1.0.0",
-  "timestampUtc": "2027-01-01T13:12:47.434Z",
+  "timestampUtc": "2027-01-01T13:46:09.142Z",
   "nodeVersion": "v24.19.0",
   "overallStatus": "PASS",
   "passedCount": 7,
@@ -114,8 +114,8 @@
       "metrics": {
         "totalRays": 10000,
         "validRays": 10000,
-        "elapsedMs": 3.16,
-        "raysPerSecond": 3165459
+        "elapsedMs": 2.69,
+        "raysPerSecond": 3720930
       }
     }
   ]

@@ -518,6 +518,50 @@
   <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
 </head>
 <body>
+<style data-kova-return-style="1">
+  .kova-return-bar{position:relative;z-index:50;flex:0 0 auto;width:100%;height:36px;min-height:36px;background:#0c0d10;border-bottom:1px solid rgba(255,255,255,0.08);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",sans-serif;font-size:12.5px;line-height:1;color:#b4b8c2}
+  .kova-return-bar-inner{max-width:1440px;height:100%;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  .kova-return-bar-inner::-webkit-scrollbar{display:none}
+  .kova-return-bar a{color:#b4b8c2;text-decoration:none;font-weight:500;display:inline-flex;align-items:center;height:100%;transition:color 140ms ease}
+  .kova-return-bar a:hover{color:#f7f8f8}
+  .kova-rb-links{display:inline-flex;align-items:center;gap:10px;flex:none}
+  .kova-rb-sep{color:rgba(255,255,255,0.22);user-select:none}
+  @media (max-width:560px){.kova-return-bar-inner{padding:0 14px;font-size:12px}}
+</style>
+<nav class="kova-return-bar" data-kova-return-bar="1" aria-label="Breadcrumb">
+  <div class="kova-return-bar-inner">
+    <a class="kova-rb-back" href="../index.html" data-rb-en="← Back to Takt Solvers" data-rb-zh="← 返回Takt 离线求解器">← Back to Takt Solvers</a>
+    <div class="kova-rb-links">
+      <a href="../../index.html" data-rb-en="Engineering" data-rb-zh="工程组件库">Engineering</a>
+      <span class="kova-rb-sep" aria-hidden="true">·</span>
+      <a href="../../../kova/index.html" data-rb-en="All Tools · Kova" data-rb-zh="全部工具 · Kova">All Tools · Kova</a>
+    </div>
+  </div>
+</nav>
+<script data-kova-return-script="1">
+(function(){
+  function getLang(){
+    try{var s=localStorage.getItem("kova_lang");if(s==="zh"||s==="en")return s;}catch(e){}
+    var dl=document.documentElement.getAttribute("data-lang")||document.documentElement.lang||"";
+    if(dl.toLowerCase().indexOf("zh")===0)return "zh";
+    if(dl.toLowerCase().indexOf("en")===0)return "en";
+    return String(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";
+  }
+  function syncBar(){
+    var bar=document.querySelector('[data-kova-return-bar="1"]');
+    if(!bar)return;
+    var zh=getLang()==="zh";
+    bar.querySelectorAll("[data-rb-en][data-rb-zh]").forEach(function(el){
+      el.textContent=zh?el.getAttribute("data-rb-zh"):el.getAttribute("data-rb-en");
+    });
+  }
+  syncBar();
+  window.addEventListener("storage",function(ev){if(ev.key==="kova_lang")syncBar();});
+  if(typeof MutationObserver==="function"){
+    new MutationObserver(syncBar).observe(document.documentElement,{attributes:true,attributeFilter:["lang","data-lang"]});
+  }
+})();
+</script>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -596,7 +640,7 @@
           <div class="ctrl-group">
             <div class="ctrl-label"><span data-i18n="pPresetLabel">工业装箱预设</span></div>
             <select id="p-preset">
-              <option value="200">200 箱全满载 40ft 压测 (1200×235×239 cm)</option>
+              <option value="200">200 箱全满载 40ft 满载算例 (1200×235×239 cm)</option>
               <option value="120">120 箱混装工业纸箱 (40ft 标准柜)</option>
               <option value="60">60 箱重型托盘精装 (20ft 标准柜)</option>
             </select>

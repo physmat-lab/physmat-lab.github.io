@@ -1,12 +1,13 @@
-# Kova Color (Kova Branded House)
+# Kova Color — Browser Cinema Grading Darkroom & 3D LUT Workbench
 
-Archetype: industrial_darkroom
+Archetype: cinema_darkroom_suite
 Category: dctl_color_suite
-Local Tools (4, 0 bytes uploaded):
-- Halation DCTL Lab (/halation-dctl/): Run pixel-level separable Gaussian red-channel halation on Canvas and export native DaVinci .dctl GPU code.
-- ACES 2.0 Transform (/aces2-transform/): Transform linear sRGB to AP1 ACEScg and evaluate ACES 2.0 RRT/ODT highlight roll-off curves locally.
-- 3D .cube LUT Builder (/cube-lut-builder/): Compile deterministic 17x17x17 or 33x33x33 Adobe/Resolve .cube 3D LUTs directly in browser RAM.
-- Film Grain Lab (/film-grain-lab/): Synthesize deterministic midtone-peaked photochemical grain combined with physical halation optics.
+Local Tools (0 bytes uploaded):
+- Darkroom Suite (/): Live grading viewport with Before/After split wipe, 400% optical loupe, real-time RGB Parade / Waveform / Histogram scopes, 3-way Lift/Gamma/Gain color wheels, and local .cube / .png / .dctl / .json export.
+- Halation DCTL Lab (/halation-dctl/): Resolution-independent separable Gaussian red-channel film halation preview with DaVinci Resolve .dctl GPU shader export.
+- ACES 2.0 Transform (/aces2-transform/): ARRI LogC3/C4, Sony S-Log3, RED IPP2, and ACEScct to AP1 matrices with live ACES 2.0 RRT/ODT highlight roll-off curve monitoring.
+- 3D .cube LUT Studio (/cube-lut-builder/): External .cube 3D LUT tetrahedral mixer and standard 33x33x33 / 17x17x17 Adobe & Resolve .cube generator.
+- Film Grain Lab (/film-grain-lab/): Kodak 2383 print curve and midtone-peaked photochemical silver halide film grain emulation.
 
-Engines: KovaColorEngine (Separable Gaussian Halation + ACES 2.0 + DCTL/Cube)
-Pricing: $0 Starter Darkroom | $39 Kova Color Pro | $79 Post-House Team & Kova Pass
+Engine: KovaColorEngine v3.0.0 (LogC3/C4/S-Log3/IPP2/ACEScct + 3-Way Wheels + Separable Halation + Kodak 2383 + Tetrahedral 3D LUT)
+Pricing: $0 Starter Darkroom | $39/yr Kova Color Pro | $79/seat/yr Post-House Team & Kova Pass

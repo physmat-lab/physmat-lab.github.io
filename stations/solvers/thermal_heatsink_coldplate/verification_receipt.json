@@ -2,7 +2,7 @@
   "product": "Kova Therm",
   "solver": "thermal_heatsink_coldplate",
   "version": "1.0.0",
-  "timestampUtc": "2027-01-01T13:12:47.662Z",
+  "timestampUtc": "2027-01-01T13:46:09.395Z",
   "nodeVersion": "v24.19.0",
   "overallStatus": "PASS",
   "passedCount": 6,
@@ -108,7 +108,7 @@
         "fluxResidualRel": 2.895e-9,
         "energyBalanceRelError": 5.34e-8,
         "iterations": 120,
-        "solveTimeMs": 3.58,
+        "solveTimeMs": 10.97,
         "maxTjC": 77.64
       }
     }

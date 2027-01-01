@@ -14,6 +14,17 @@ import {
   buildSubmissionManifest,
   runArxivTarballPreflight,
   sha256Hex,
+  getPdfJs,
+  templateGallery,
+  EQUATION_PRESETS,
+  EQUATION_SYMBOLS,
+  renderMathExpressionHtml,
+  buildBooktabsTableLatex,
+  compileTexToPdf,
+  typstCompiler,
+  computeTrackChangesDiff,
+  buildLatexdiffTex,
+  versionHistoryTimeline,
 } from "./paper_engine.js";
 
 import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=4b243c71";
@@ -23,6 +34,7 @@ const ROUTE = document.documentElement.dataset.route || "home";
 const IOS_PDF_ACCEPT = "application/pdf,.pdf,*/*";
 const IOS_BIB_ACCEPT = ".bib,.txt,text/plain,application/octet-stream,*/*";
 const IOS_TEX_ACCEPT = ".tex,.txt,text/plain,application/x-tex,application/octet-stream,*/*";
+const IOS_STUDIO_ACCEPT = ".tex,.typ,.txt,text/plain,application/x-tex,application/octet-stream,*/*";
 const IOS_ARXIV_ACCEPT = ".tex,.bib,.bbl,.sty,.cls,.png,.jpg,.jpeg,.pdf,.eps,.txt,text/plain,application/x-tex,application/pdf,image/*,application/octet-stream,*/*";
 const IOS_IMG_ACCEPT = "image/png,image/jpeg,.png,.jpg,.jpeg,image/*";
 
@@ -127,6 +139,20 @@ const TOOLS = [
       "Check off completed gates and download the reproducible submission manifest JSON for your lab archive.",
     ],
   },
+  {
+    id: "live-studio",
+    num: "08",
+    name: "Live LaTeX / Typst Split Studio",
+    short: "Split-pane LaTeX & Typst preview, venue templates, visual equation & table builder, review threads, and history.",
+    desc: "Author LaTeX or Typst manuscripts locally with live split-pane typeset preview, one-click NeurIPS/IEEE/ACM/Nature templates, visual equation and booktabs table builders, inline review comments, version history, and lazy binary PDF compilation.",
+    spec: "LaTeX · Typst · PDF",
+    dropArt: `<svg class="dropzone-art" width="90" height="54" viewBox="0 0 90 54" fill="none" aria-hidden="true"><rect x="6" y="7" width="36" height="40" rx="2" fill="#151917"/><path d="M13 17h20M13 24h16M13 31h22M13 38h14" stroke="#8de0b6" stroke-width="1.6" stroke-linecap="round"/><rect x="48" y="7" width="36" height="40" rx="2" fill="#fffefb" stroke="#1a4d3e" stroke-width="1.5"/><path d="M55 17h22M55 24h18M55 31h22M55 38h16" stroke="#3e4440" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+    steps: [
+      "Load a NeurIPS, IEEE, ACM, Nature, or Typst template from the gallery, or drop a local .tex / .typ file.",
+      "Insert equations or booktabs tables visually and track co-author review threads plus SHA-256 snapshots.",
+      "Compile a real vector PDF on demand, inspect it on PDF.js canvas or margin preflight, and download .pdf/.tex/.diff.",
+    ],
+  },
 ];
 
 function formatDiffHtml(diffText) {
@@ -182,8 +208,9 @@ function downloadBlob(blob, filename) {
 }
 
 function renderHeader() {
+  const kovaBackHref = BASE === "." ? "../" : "../../";
   const nav = [
-    ["tools", t("nav_index"), `${linkTo("home")}#tools`],
+    ["live-studio", t("nav_studio"), linkTo("live-studio")],
     ["venue-preflight", t("nav_preflight"), linkTo("venue-preflight")],
     ["bibtex-audit", t("nav_bibtex"), linkTo("bibtex-audit")],
     ["arxiv-pack", t("nav_arxiv"), linkTo("arxiv-pack")],
@@ -203,7 +230,7 @@ function renderHeader() {
       </nav>
       <div class="nav-right">
         ${renderLangSwitchHtml()}
-        <a class="nav-suite-link" href="${suiteHref("index.html")}" data-suite-home="../index.html">${t("footer_suite")}</a>
+        <a class="nav-suite-link" href="${kovaBackHref}" data-suite-home="../">← Kova</a>
         <a class="btn-signin" href="${linkTo("pricing")}#license-activate">${t("nav_signin")}</a>
         <a class="btn-nav-pro" href="${linkTo("pricing")}">${t("nav_pro")}</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">${t("nav_menu_btn")}</button>
@@ -215,18 +242,19 @@ function renderHeader() {
     <a href="${linkTo("pricing")}">${t("drawer_pricing")}</a>
     <a href="${linkTo("pricing")}#license-activate">${t("drawer_signin")}</a>
     <a href="${linkTo("security")}">${t("drawer_sec")}</a>
-    <a href="${suiteHref("index.html")}">${t("footer_suite")}</a>
+    <a href="${kovaBackHref}">← Kova</a>
     <a href="${suiteHref("pdf/index.html")}">Kova PDF</a>
     <a href="${suiteHref("cut/index.html")}">Kova Cut</a>
   </div>`;
 }
 
 function renderFooter() {
+  const kovaBackHref = BASE === "." ? "../" : "../../";
   return `
   <footer class="site-foot">
     <div class="foot-inner">
       <div class="foot-family" aria-label="Kova Suite Navigation">
-        <a href="${suiteHref("index.html")}" data-suite-home="../index.html">${t("footer_suite")}</a>
+        <a href="${kovaBackHref}" data-suite-home="../">← Kova</a>
         <span>·</span>
         <a href="${suiteHref("pdf/index.html")}">Kova PDF</a>
         <span>·</span>
@@ -235,6 +263,7 @@ function renderFooter() {
         <span class="fam-current">Kova Paper</span>
       </div>
       <div class="foot-links">
+        <a href="${linkTo("live-studio")}">${t("nav_studio")}</a>
         <a href="${linkTo("venue-preflight")}">${t("nav_preflight")}</a>
         <a href="${linkTo("bibtex-audit")}">${t("nav_bibtex")}</a>
         <a href="${linkTo("arxiv-pack")}">${t("nav_arxiv")}</a>
@@ -262,6 +291,7 @@ function renderHome() {
           </div>
           <div class="dropdesk-actions">
             <button class="btn btn-primary" type="button" id="heroRunNeuripsBtn">${t("hero_btn_neurips")}</button>
+            <a class="btn btn-outline" href="${linkTo("live-studio")}">${t("hero_btn_studio")}</a>
             <a class="btn btn-outline" href="${linkTo("bibtex-audit")}">${t("hero_btn_bib")}</a>
             <a class="btn btn-outline" href="${linkTo("arxiv-pack")}">${t("hero_btn_arxiv")}</a>
           </div>
@@ -482,8 +512,220 @@ function renderToolShell(rawTool, mainHtml, asideHtml) {
   </main>`;
 }
 
+function renderLiveStudio(rawTool) {
+  const tool = localizeTool(rawTool);
+  const zh = isZh();
+  return `
+  <main class="wrap">
+    <div class="tool-page-head">
+      <div class="crumb"><a href="${linkTo("home")}">Kova Paper</a> / ${esc(tool.name)}</div>
+      <h1>${esc(tool.name)}</h1>
+      <p>${esc(tool.desc)}</p>
+    </div>
+
+    <div class="studio-toolbar" role="toolbar" aria-label="Studio controls">
+      <div class="studio-toolbar-group">
+        <select class="studio-select" id="studioSyntaxSelect" aria-label="Syntax mode">
+          <option value="auto">${zh ? "语法：自动识别 (LaTeX / Typst)" : "Syntax: Auto (LaTeX / Typst)"}</option>
+          <option value="latex">LaTeX (.tex)</option>
+          <option value="typst">Typst (.typ)</option>
+        </select>
+        <select class="studio-select" id="studioVenueSelect" aria-label="Venue geometry">
+          ${Object.values(VENUE_SPECS).map((v) => `<option value="${v.id}">${esc(v.label)} (${esc(v.paper)}, ${v.minLeftIn} in)</option>`).join("")}
+        </select>
+        <label class="studio-toggle">
+          <input type="checkbox" id="studioMarginToggle" checked/>
+          <span>${t("st_margin_guides")}</span>
+        </label>
+        <label class="btn btn-outline btn-sm">${t("st_upload_src")}<input id="studioFileInput" type="file" accept="${IOS_STUDIO_ACCEPT}" hidden/></label>
+      </div>
+      <div class="studio-toolbar-group">
+        <button class="btn btn-primary btn-sm" type="button" id="studioCompilePdfBtn">${t("st_compile_pdf")}</button>
+        <button class="btn btn-outline btn-sm" type="button" id="studioDownloadPdfBtn" disabled>${t("st_dl_pdf")}</button>
+        <button class="btn btn-outline btn-sm" type="button" id="studioDownloadSrcBtn">${t("st_dl_src")}</button>
+        <button class="btn btn-outline btn-sm" type="button" id="studioRunPreflightBtn" disabled>${t("st_run_preflight")}</button>
+      </div>
+    </div>
+
+    <div class="studio-tabs" role="tablist">
+      <button class="studio-tab active" type="button" role="tab" data-studio-tab="templates" aria-selected="true">${t("st_tab_templates")}</button>
+      <button class="studio-tab" type="button" role="tab" data-studio-tab="visual" aria-selected="false">${t("st_tab_visual")}</button>
+      <button class="studio-tab" type="button" role="tab" data-studio-tab="review" aria-selected="false">${t("st_tab_review")}</button>
+    </div>
+
+    <section class="studio-drawer" id="templateGallery" data-studio-panel="templates">
+      <div class="tpl-grid">
+        ${templateGallery.map((tpl, idx) => `
+          <button class="tpl-card ${idx === 0 ? "active" : ""}" type="button" data-tpl-id="${esc(tpl.id)}">
+            <span class="tpl-badge">${esc(tpl.badge)}</span>
+            <strong>${esc(tpl.name)}</strong>
+            <p>${esc(tpl.summary)}</p>
+          </button>
+        `).join("")}
+      </div>
+    </section>
+
+    <section class="studio-drawer" id="visualEquationEditor" data-studio-panel="visual" hidden>
+      <div class="visual-builder-grid">
+        <div class="builder-box">
+          <h3>${zh ? "可视化公式编辑器（实时渲染并插入光标）" : "Visual Equation Editor (Live Render & Insert)"}</h3>
+          <div class="symbol-bar" id="eqPresetBar">
+            ${EQUATION_PRESETS.map((p) => `<button class="sym-btn" type="button" data-eq-preset="${esc(p.id)}">${esc(p.label)}</button>`).join("")}
+          </div>
+          <div class="symbol-bar" id="eqSymbolBar">
+            ${EQUATION_SYMBOLS.map((s) => `<button class="sym-btn" type="button" data-eq-sym="${esc(s.insert)}">${esc(s.label)}</button>`).join("")}
+          </div>
+          <textarea class="field-textarea" id="eqBuilderInput" style="min-height:78px;" spellcheck="false">${esc(EQUATION_PRESETS[0].latex)}</textarea>
+          <div class="eq-preview-stage" id="eqPreviewStage"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" type="button" id="insertEqBtn">${zh ? "插入公式块到光标处" : "Insert Equation at Cursor"}</button>
+            <button class="btn btn-outline btn-sm" type="button" id="copyEqBtn">${zh ? "复制 LaTeX 公式" : "Copy Equation LaTeX"}</button>
+          </div>
+        </div>
+        <div class="builder-box">
+          <h3>${zh ? "可视化 Booktabs 三线表生成器" : "Visual Booktabs Table Builder"}</h3>
+          <div class="pack-grid-2">
+            <div>
+              <label class="field-label" for="tblCaptionInput" style="margin-top:0;">${zh ? "表题 (Caption)" : "Table Caption"}</label>
+              <input class="field-input" id="tblCaptionInput" type="text" value="Ablation across solver tolerances (5 seeds)."/>
+            </div>
+            <div>
+              <label class="field-label" for="tblLabelInput" style="margin-top:0;">${zh ? "引用标签 (Label)" : "Label"}</label>
+              <input class="field-input" id="tblLabelInput" type="text" value="tab:ablation"/>
+            </div>
+          </div>
+          <table class="tbl-editor-grid" id="tblVisualGrid">
+            <thead>
+              <tr>
+                <th><input type="text" value="Method"/></th>
+                <th><input type="text" value="Accuracy (%)"/></th>
+                <th><input type="text" value="Latency (ms)"/></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="text" value="Baseline"/></td>
+                <td><input type="text" value="87.4"/></td>
+                <td><input type="text" value="28.6"/></td>
+              </tr>
+              <tr>
+                <td><input type="text" value="Proposed (Ours)"/></td>
+                <td><input type="text" value="93.1"/></td>
+                <td><input type="text" value="7.9"/></td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <button class="btn btn-outline btn-sm" type="button" id="tblAddRowBtn">${zh ? "+ 添加一行" : "+ Add Row"}</button>
+            <button class="btn btn-outline btn-sm" type="button" id="tblAddColBtn">${zh ? "+ 添加一列" : "+ Add Column"}</button>
+            <button class="btn btn-primary btn-sm" type="button" id="insertTblBtn">${zh ? "插入三线表到光标处" : "Insert Booktabs Table"}</button>
+          </div>
+          <pre class="code-out" id="tblSnippetPreview" style="max-height:140px;font-size:11.2px;"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-drawer" id="reviewHistoryPanel" data-studio-panel="review" hidden>
+      <div class="review-grid">
+        <div class="builder-box" id="reviewCommentThread">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h3 style="margin:0;">${zh ? "行内审稿批注与讨论线程" : "Inline Review Comment Threads"}</h3>
+            <select class="studio-select" id="commentFilterSelect" style="min-height:30px;padding:4px 8px;">
+              <option value="all">${zh ? "全部批注" : "All threads"}</option>
+              <option value="open">${zh ? "仅未解决" : "Open only"}</option>
+              <option value="resolved">${zh ? "已解决" : "Resolved"}</option>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:76px 1fr 96px;gap:6px;margin-bottom:6px;">
+            <input class="field-input" id="newCommentLine" type="number" min="1" value="16" placeholder="Line"/>
+            <select class="field-select" id="newCommentAuthor">
+              <option value="Reviewer #1">Reviewer #1</option>
+              <option value="Reviewer #2">Reviewer #2</option>
+              <option value="Area Chair">Area Chair</option>
+              <option value="Co-Author">Co-Author</option>
+            </select>
+            <select class="field-select" id="newCommentSeverity">
+              <option value="major">Major</option>
+              <option value="minor">Minor</option>
+              <option value="nit">Nit</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:10px;">
+            <input class="field-input" id="newCommentBody" type="text" placeholder="${zh ? "输入行内修改意见（关联当前行号）…" : "Write inline review comment bound to line…"}"/>
+            <button class="btn btn-primary btn-sm" type="button" id="addCommentBtn">${zh ? "添加批注" : "Add"}</button>
+          </div>
+          <div id="commentThreadList"></div>
+        </div>
+
+        <div class="builder-box" id="versionHistoryTimeline">
+          <h3>${zh ? "版本历史时间轴与 Track Changes 红蓝修订" : "Version History Timeline & Track Changes"}</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+            <input class="field-input" id="snapLabelInput" type="text" style="flex:1;min-width:170px;" placeholder="${zh ? "快照标签，如 v2 · Rebuttal 修订" : "Snapshot label, e.g. v2 · Rebuttal Revision"}"/>
+            <button class="btn btn-primary btn-sm" type="button" id="saveSnapshotBtn">${zh ? "保存 SHA-256 快照" : "Save Snapshot"}</button>
+          </div>
+          <div id="snapshotListHost"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button class="btn btn-outline btn-sm" type="button" id="dlTrackDiffBtn" disabled>${zh ? "下载修订 .diff" : "Download .diff"}</button>
+            <button class="btn btn-outline btn-sm" type="button" id="dlLatexdiffBtn" disabled>${zh ? "下载 latexdiff .tex" : "Download latexdiff .tex"}</button>
+            <button class="btn btn-outline btn-sm" type="button" id="dlReviewBundleBtn">${zh ? "导出审稿记录包 .json" : "Export Review Bundle .json"}</button>
+          </div>
+          <div id="tcDiffSummary" style="margin-top:8px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);"></div>
+          <div class="tc-diff-box" id="tcDiffOutput" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="toolStatus"></div>
+
+    <div class="studio-split">
+      <div class="studio-pane">
+        <div class="studio-pane-head">
+          <strong>${t("st_editor_h")}</strong>
+          <span id="studioCursorMeta" style="font-family:var(--font-mono);color:var(--ink-3);">Ln 1 · LaTeX</span>
+        </div>
+        <textarea class="studio-editor-area" id="studioSourceInput" spellcheck="false" aria-label="LaTeX or Typst manuscript source"></textarea>
+        <div class="studio-status-strip">
+          <span id="studioStatsMeta">0 words · 0 sections · 0 equations</span>
+          <span id="studioDiagMeta">0 lint errors</span>
+        </div>
+      </div>
+
+      <div class="studio-pane" id="livePdfPreview">
+        <div class="studio-pane-head">
+          <strong>${t("st_preview_h")}</strong>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" type="button" id="viewTypesetBtn" style="padding:4px 9px;font-size:12px;">${t("st_view_typeset")}</button>
+            <button class="btn btn-outline btn-sm" type="button" id="viewCanvasBtn" style="padding:4px 9px;font-size:12px;">${t("st_view_canvas")}</button>
+            <span id="studioCompileMeta" style="font-family:var(--font-mono);color:var(--accent);font-size:11.5px;">0 B uploaded</span>
+          </div>
+        </div>
+        <div class="studio-preview-stage" id="studioPreviewStage">
+          <div id="liveTypesetHost"></div>
+          <div class="pdf-canvas-wrap" id="liveCanvasHost" hidden>
+            <div class="pdf-canvas-pager">
+              <button class="btn btn-outline btn-sm" type="button" id="pdfPrevPageBtn">← Prev</button>
+              <span id="pdfPageIndicator">Page 1 / 1</span>
+              <button class="btn btn-outline btn-sm" type="button" id="pdfNextPageBtn">Next →</button>
+            </div>
+            <canvas id="livePdfCanvas"></canvas>
+          </div>
+        </div>
+        <div class="studio-status-strip">
+          <span id="studioPdfShaMeta">${zh ? "按需懒加载 pdf-lib · 首屏 0 KB 阻塞" : "On-demand pdf-lib compilation · 0 KB initial blocking JS"}</span>
+          <span>0 B uploaded</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="studioPreflightResult"></div>
+  </main>`;
+}
+
 function renderToolPage(rawTool) {
   const tool = localizeTool(rawTool);
+  if (tool.id === "live-studio") {
+    return renderLiveStudio(rawTool);
+  }
   if (tool.id === "venue-preflight") {
     return renderToolShell(
       tool,
@@ -605,6 +847,7 @@ function renderToolPage(rawTool) {
           <button class="btn btn-outline" type="button" id="downloadTexDiffBtn" disabled>${t("bib_dl_diff")}</button>
           <button class="btn btn-outline" type="button" id="downloadFixedTexBtn" disabled>${t("tex_dl_fixed")}</button>
           <button class="btn btn-outline" type="button" id="copyFixCmdBtn" disabled>${t("tex_copy")}</button>
+          <button class="btn btn-outline" type="button" id="openLintInStudioBtn">${t("st_open_studio_from_lint")}</button>
         </div>
       </div>
       <div id="toolStatus"></div>
@@ -1123,6 +1366,615 @@ function bindLatexLint() {
       setStatus("Select and copy the fix list below.");
     }
   });
+  document.getElementById("openLintInStudioBtn")?.addEventListener("click", () => {
+    try {
+      sessionStorage.setItem("kova_paper_handoff_tex", input.value || SAMPLE_LATEX);
+    } catch {}
+    window.location.href = linkTo("live-studio");
+  });
+}
+
+function bindLiveStudio() {
+  const sourceEl = document.getElementById("studioSourceInput");
+  const syntaxEl = document.getElementById("studioSyntaxSelect");
+  const venueEl = document.getElementById("studioVenueSelect");
+  const marginToggleEl = document.getElementById("studioMarginToggle");
+  const typesetHost = document.getElementById("liveTypesetHost");
+  const canvasHost = document.getElementById("liveCanvasHost");
+  const canvasEl = document.getElementById("livePdfCanvas");
+  const compileMetaEl = document.getElementById("studioCompileMeta");
+  const pdfShaMetaEl = document.getElementById("studioPdfShaMeta");
+  const statsMetaEl = document.getElementById("studioStatsMeta");
+  const diagMetaEl = document.getElementById("studioDiagMeta");
+  const cursorMetaEl = document.getElementById("studioCursorMeta");
+  const compileBtn = document.getElementById("studioCompilePdfBtn");
+  const dlPdfBtn = document.getElementById("studioDownloadPdfBtn");
+  const dlSrcBtn = document.getElementById("studioDownloadSrcBtn");
+  const preflightBtn = document.getElementById("studioRunPreflightBtn");
+  const preflightHost = document.getElementById("studioPreflightResult");
+
+  if (!sourceEl || !typesetHost) return;
+
+  const COMMENTS_STORAGE_KEY = "kova_paper_studio_comments_v1";
+  let activeTemplateId = templateGallery[0].id;
+  let lastCompile = null;
+  let compiledPdfBytes = null;
+  let compiledPdfDoc = null;
+  let currentPdfPage = 1;
+  let previewMode = "typeset";
+  let snapshots = [];
+  let activeCompareSnapId = null;
+  let lastTrackDiff = null;
+  let comments = [];
+
+  try {
+    const savedC = localStorage.getItem(COMMENTS_STORAGE_KEY);
+    if (savedC) comments = JSON.parse(savedC);
+  } catch {}
+  if (!Array.isArray(comments) || !comments.length) {
+    comments = versionHistoryTimeline.createDefaultComments(activeTemplateId);
+  }
+
+  function persistComments() {
+    try { localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(comments)); } catch {}
+  }
+
+  function insertAtCursor(snippet) {
+    const val = sourceEl.value;
+    let start = sourceEl.selectionStart ?? val.length;
+    let end = sourceEl.selectionEnd ?? val.length;
+    const endDocIdx = val.lastIndexOf("\\end{document}");
+    // Keep inserted equations/tables inside the document body if cursor is at/past \end{document}
+    if (endDocIdx >= 0 && start >= endDocIdx) {
+      start = endDocIdx;
+      end = endDocIdx;
+    }
+    const before = val.slice(0, start);
+    const after = val.slice(end);
+    sourceEl.value = before + snippet + after;
+    const nextPos = start + snippet.length;
+    sourceEl.focus();
+    sourceEl.setSelectionRange(nextPos, nextPos);
+    schedulePreview();
+    updateCursorMeta();
+  }
+
+  function updateCursorMeta() {
+    const pos = sourceEl.selectionStart || 0;
+    const lineNum = sourceEl.value.slice(0, pos).split(/\r?\n/).length;
+    const synLabel = lastCompile?.syntax === "typst" ? "Typst" : "LaTeX";
+    if (cursorMetaEl) cursorMetaEl.textContent = `Ln ${lineNum} · ${synLabel}`;
+    const lineInput = document.getElementById("newCommentLine");
+    if (lineInput && document.activeElement !== lineInput) lineInput.value = String(lineNum);
+  }
+
+  function jumpToLine(lineNo) {
+    const lines = sourceEl.value.split(/\r?\n/);
+    const idx = Math.max(0, Math.min(lines.length - 1, Number(lineNo) - 1));
+    let offset = 0;
+    for (let i = 0; i < idx; i++) offset += lines[i].length + 1;
+    sourceEl.focus();
+    sourceEl.setSelectionRange(offset, offset + (lines[idx]?.length || 0));
+    updateCursorMeta();
+  }
+
+  async function refreshPreview() {
+    const src = sourceEl.value;
+    const opts = {
+      syntax: syntaxEl.value,
+      venueId: venueEl.value,
+      showMarginGuides: marginToggleEl.checked,
+      emitBinaryPdf: false,
+    };
+    const res = opts.syntax === "typst"
+      ? await compileTexToPdf(src, { ...opts, syntax: "typst" })
+      : await compileTexToPdf(src, opts);
+    lastCompile = res;
+    typesetHost.innerHTML = res.previewHtml;
+    const st = res.docIr.stats;
+    if (statsMetaEl) {
+      statsMetaEl.textContent = `${st.wordCount} words · ${st.sectionCount} sections · ${st.equationCount} eqs · ${st.tableCount} tables · ~${st.estimatedPages}p`;
+    }
+    const diagCount = res.docIr.diagnostics?.length || 0;
+    if (diagMetaEl) {
+      const typstIr = res.syntax === "typst" ? typstCompiler(src, opts) : null;
+      diagMetaEl.textContent = typstIr
+        ? `Typst AST OK (${typstIr.stats.sectionCount} sec) · ${res.compileMs} ms`
+        : `${diagCount} lint notice${diagCount === 1 ? "" : "s"} · ${res.compileMs} ms`;
+    }
+    if (compileMetaEl) {
+      compileMetaEl.textContent = `${res.syntax.toUpperCase()} · ${res.compileMs} ms · 0 B uploaded`;
+    }
+    updateCursorMeta();
+  }
+
+  let previewTimer = null;
+  function schedulePreview() {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(() => { refreshPreview(); }, 90);
+  }
+
+  function setPreviewMode(mode) {
+    previewMode = mode;
+    typesetHost.hidden = mode !== "typeset";
+    canvasHost.hidden = mode !== "canvas";
+  }
+
+  async function renderPdfPageOnCanvas(pageNum) {
+    if (!compiledPdfDoc || !canvasEl) return;
+    const clamped = Math.max(1, Math.min(compiledPdfDoc.numPages, pageNum));
+    currentPdfPage = clamped;
+    const page = await compiledPdfDoc.getPage(clamped);
+    const vp = page.getViewport({ scale: 1.35 });
+    canvasEl.width = Math.floor(vp.width);
+    canvasEl.height = Math.floor(vp.height);
+    const ctx = canvasEl.getContext("2d");
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    const ind = document.getElementById("pdfPageIndicator");
+    if (ind) ind.textContent = `Page ${clamped} / ${compiledPdfDoc.numPages}`;
+  }
+
+  async function compileBinaryPdf({ switchToCanvas = false } = {}) {
+    try {
+      setStatus("Lazy-loading @cantoo/pdf-lib and compiling real vector PDF in browser RAM…");
+      const res = await compileTexToPdf(sourceEl.value, {
+        syntax: syntaxEl.value,
+        venueId: venueEl.value,
+        showMarginGuides: marginToggleEl.checked,
+        emitBinaryPdf: true,
+      });
+      lastCompile = res;
+      compiledPdfBytes = res.pdfBytes;
+      typesetHost.innerHTML = res.previewHtml;
+      dlPdfBtn.disabled = false;
+      preflightBtn.disabled = false;
+      if (pdfShaMetaEl) {
+        pdfShaMetaEl.textContent = `PDF ${res.pageCount}p · ${(res.pdfByteLength / 1024).toFixed(1)} KB · SHA-256 ${res.pdfSha256.slice(0, 16)}…`;
+      }
+      if (compileMetaEl) {
+        compileMetaEl.textContent = `Compiled PDF · ${res.compileMs} ms · ${res.pdfByteLength.toLocaleString()} B`;
+      }
+      setStatus(`Compiled ${res.pageCount}-page binary PDF (${res.pdfByteLength.toLocaleString()} B) in ${res.compileMs} ms. 0 B uploaded.`);
+
+      if (switchToCanvas) {
+        const pdfjs = await getPdfJs();
+        compiledPdfDoc = await pdfjs.getDocument({ data: compiledPdfBytes.slice() }).promise;
+        setPreviewMode("canvas");
+        await renderPdfPageOnCanvas(1);
+      } else {
+        compiledPdfDoc = null;
+      }
+    } catch (err) {
+      setStatus(`Binary PDF compile failed: ${err.message}`, true);
+    }
+  }
+
+  // --- Tabs ---
+  document.querySelectorAll("[data-studio-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.studioTab;
+      document.querySelectorAll("[data-studio-tab]").forEach((b) => {
+        const on = b.dataset.studioTab === target;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      document.querySelectorAll("[data-studio-panel]").forEach((p) => {
+        p.hidden = p.dataset.studioPanel !== target;
+      });
+    });
+  });
+
+  // --- Template Gallery ---
+  async function loadTemplate(tplId, pushInitialSnap = true) {
+    const tpl = templateGallery.find((x) => x.id === tplId) || templateGallery[0];
+    activeTemplateId = tpl.id;
+    sourceEl.value = tpl.source;
+    syntaxEl.value = tpl.syntax;
+    venueEl.value = tpl.venueId;
+    document.querySelectorAll("[data-tpl-id]").forEach((c) => c.classList.toggle("active", c.dataset.tplId === tpl.id));
+    await refreshPreview();
+    if (pushInitialSnap) {
+      const snap = await versionHistoryTimeline.createSnapshot(tpl.source, `v${snapshots.length + 1} · ${tpl.name}`, "Author");
+      snapshots.unshift(snap);
+      renderSnapshots();
+    }
+    setStatus(`Loaded template: ${tpl.name} (${tpl.badge}) locally.`);
+  }
+
+  document.querySelectorAll("[data-tpl-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      loadTemplate(btn.dataset.tplId, true);
+    });
+  });
+
+  // --- Visual Equation & Booktabs Table Builder ---
+  const eqInput = document.getElementById("eqBuilderInput");
+  const eqStage = document.getElementById("eqPreviewStage");
+  function updateEqPreview() {
+    if (!eqInput || !eqStage) return;
+    eqStage.innerHTML = renderMathExpressionHtml(eqInput.value);
+  }
+  updateEqPreview();
+  eqInput?.addEventListener("input", updateEqPreview);
+
+  document.querySelectorAll("[data-eq-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const hit = EQUATION_PRESETS.find((p) => p.id === btn.dataset.eqPreset);
+      if (hit && eqInput) {
+        eqInput.value = hit.latex;
+        updateEqPreview();
+      }
+    });
+  });
+  document.querySelectorAll("[data-eq-sym]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!eqInput) return;
+      const sym = btn.dataset.eqSym || "";
+      const s = eqInput.selectionStart ?? eqInput.value.length;
+      const e = eqInput.selectionEnd ?? eqInput.value.length;
+      eqInput.value = eqInput.value.slice(0, s) + sym + eqInput.value.slice(e);
+      eqInput.focus();
+      updateEqPreview();
+    });
+  });
+  document.getElementById("insertEqBtn")?.addEventListener("click", () => {
+    const rawEq = (eqInput?.value || "").trim();
+    if (!rawEq) return;
+    const isTypst = lastCompile?.syntax === "typst" || syntaxEl.value === "typst";
+    const block = isTypst
+      ? `\n$ ${rawEq} $\n`
+      : `\n\\begin{equation}\\label{eq:custom_${Date.now().toString(36).slice(-3)}}\n${rawEq}\n\\end{equation}\n`;
+    insertAtCursor(block);
+    setStatus("Inserted equation block at editor cursor and updated live preview.");
+  });
+  document.getElementById("copyEqBtn")?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(eqInput?.value || "");
+      setStatus("Equation LaTeX copied to clipboard.");
+    } catch {
+      setStatus("Select and copy the equation text directly.");
+    }
+  });
+
+  // Visual Booktabs Table Editor
+  const tblGrid = document.getElementById("tblVisualGrid");
+  const tblCapIn = document.getElementById("tblCaptionInput");
+  const tblLblIn = document.getElementById("tblLabelInput");
+  const tblPreviewEl = document.getElementById("tblSnippetPreview");
+
+  function getTableSnippet() {
+    if (!tblGrid) return "";
+    const headers = Array.from(tblGrid.querySelectorAll("thead th input")).map((i) => i.value.trim() || "Col");
+    const rows = Array.from(tblGrid.querySelectorAll("tbody tr")).map((tr) =>
+      Array.from(tr.querySelectorAll("td input")).map((i) => i.value.trim())
+    );
+    const isTypst = lastCompile?.syntax === "typst" || syntaxEl.value === "typst";
+    return buildBooktabsTableLatex({
+      caption: tblCapIn?.value.trim() || "Experimental results.",
+      label: tblLblIn?.value.trim() || "tab:custom",
+      headers,
+      rows,
+      syntax: isTypst ? "typst" : "latex",
+    });
+  }
+  function updateTableSnippetPreview() {
+    if (tblPreviewEl) tblPreviewEl.textContent = getTableSnippet();
+  }
+  updateTableSnippetPreview();
+  tblGrid?.addEventListener("input", updateTableSnippetPreview);
+  tblCapIn?.addEventListener("input", updateTableSnippetPreview);
+  tblLblIn?.addEventListener("input", updateTableSnippetPreview);
+  document.getElementById("tblAddRowBtn")?.addEventListener("click", () => {
+    const tbody = tblGrid?.querySelector("tbody");
+    const nCols = tblGrid?.querySelectorAll("thead th").length || 3;
+    if (!tbody) return;
+    const tr = document.createElement("tr");
+    for (let i = 0; i < nCols; i++) {
+      const td = document.createElement("td");
+      td.innerHTML = `<input type="text" value="${i === 0 ? "Variant " + (tbody.children.length + 1) : "0.0"}"/>`;
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+    updateTableSnippetPreview();
+  });
+  document.getElementById("tblAddColBtn")?.addEventListener("click", () => {
+    const theadRow = tblGrid?.querySelector("thead tr");
+    if (!theadRow) return;
+    const colIdx = theadRow.children.length + 1;
+    const th = document.createElement("th");
+    th.innerHTML = `<input type="text" value="Metric ${colIdx}"/>`;
+    theadRow.appendChild(th);
+    tblGrid.querySelectorAll("tbody tr").forEach((tr) => {
+      const td = document.createElement("td");
+      td.innerHTML = `<input type="text" value="—"/>`;
+      tr.appendChild(td);
+    });
+    updateTableSnippetPreview();
+  });
+  document.getElementById("insertTblBtn")?.addEventListener("click", () => {
+    const snippet = "\n" + getTableSnippet() + "\n";
+    insertAtCursor(snippet);
+    setStatus("Inserted Booktabs table at editor cursor and updated live preview.");
+  });
+
+  // --- Inline Review Comment Threads ---
+  const commentListEl = document.getElementById("commentThreadList");
+  const commentFilterEl = document.getElementById("commentFilterSelect");
+
+  function renderComments() {
+    if (!commentListEl) return;
+    const flt = commentFilterEl?.value || "all";
+    const visible = comments.filter((c) => flt === "all" || (flt === "open" ? c.status !== "resolved" : c.status === "resolved"));
+    if (!visible.length) {
+      commentListEl.innerHTML = `<p style="font-size:12.5px;color:var(--ink-3);margin:8px 0;">No comments matching filter.</p>`;
+      return;
+    }
+    commentListEl.innerHTML = visible.map((c) => `
+      <div class="comment-card ${c.status === "resolved" ? "resolved" : ""}" data-cid="${esc(c.id)}">
+        <div class="comment-head">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button class="pill pill-info" type="button" data-jump-line="${c.line}" style="border:0;cursor:pointer;">L${c.line}</button>
+            <strong>${esc(c.author)}</strong>
+            <span class="pill ${c.severity === "major" ? "pill-bad" : c.severity === "minor" ? "pill-warn" : "pill-ok"}">${esc(c.severity.toUpperCase())}</span>
+          </div>
+          <button class="btn btn-outline btn-sm" type="button" data-toggle-resolve="${esc(c.id)}" style="padding:3px 8px;font-size:11.5px;">${c.status === "resolved" ? "Reopen" : "Resolve"}</button>
+        </div>
+        <p class="comment-body">${esc(c.body)}</p>
+        ${c.replies?.length ? `<div class="comment-replies">${c.replies.map((r) => `<div class="comment-reply-item"><strong>${esc(r.author)}:</strong> ${esc(r.body)}</div>`).join("")}</div>` : ""}
+        <div class="comment-reply-row">
+          <input class="field-input" type="text" data-reply-input="${esc(c.id)}" placeholder="Reply to thread…" style="padding:5px 8px;font-size:12px;"/>
+          <button class="btn btn-outline btn-sm" type="button" data-reply-send="${esc(c.id)}" style="padding:4px 9px;font-size:11.5px;">Reply</button>
+        </div>
+      </div>
+    `).join("");
+
+    commentListEl.querySelectorAll("[data-jump-line]").forEach((b) => {
+      b.addEventListener("click", () => jumpToLine(b.dataset.jumpLine));
+    });
+    commentListEl.querySelectorAll("[data-toggle-resolve]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const hit = comments.find((x) => x.id === b.dataset.toggleResolve);
+        if (hit) {
+          hit.status = hit.status === "resolved" ? "open" : "resolved";
+          persistComments();
+          renderComments();
+        }
+      });
+    });
+    commentListEl.querySelectorAll("[data-reply-send]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const cid = b.dataset.replySend;
+        const inp = commentListEl.querySelector(`[data-reply-input="${cid}"]`);
+        const text = inp?.value.trim();
+        const hit = comments.find((x) => x.id === cid);
+        if (hit && text) {
+          hit.replies = hit.replies || [];
+          hit.replies.push({ author: "Lead Author", body: text, createdAt: new Date().toISOString() });
+          persistComments();
+          renderComments();
+        }
+      });
+    });
+  }
+  renderComments();
+  commentFilterEl?.addEventListener("change", renderComments);
+  document.getElementById("addCommentBtn")?.addEventListener("click", () => {
+    const bodyEl = document.getElementById("newCommentBody");
+    const text = bodyEl?.value.trim();
+    if (!text) return;
+    comments.unshift({
+      id: `rev_${Date.now().toString(36)}`,
+      line: Math.max(1, Number(document.getElementById("newCommentLine")?.value) || 1),
+      author: document.getElementById("newCommentAuthor")?.value || "Reviewer #1",
+      severity: document.getElementById("newCommentSeverity")?.value || "minor",
+      status: "open",
+      body: text,
+      createdAt: new Date().toISOString(),
+      replies: [],
+    });
+    bodyEl.value = "";
+    persistComments();
+    renderComments();
+    setStatus("Added inline review comment locally.");
+  });
+
+  // --- Version History Timeline & Track Changes ---
+  const snapListEl = document.getElementById("snapshotListHost");
+  const tcDiffSummaryEl = document.getElementById("tcDiffSummary");
+  const tcDiffOutEl = document.getElementById("tcDiffOutput");
+  const dlTrackDiffBtn = document.getElementById("dlTrackDiffBtn");
+  const dlLatexdiffBtn = document.getElementById("dlLatexdiffBtn");
+
+  function runTrackCompare(snapId) {
+    const snap = snapshots.find((s) => s.id === snapId);
+    if (!snap) return;
+    activeCompareSnapId = snapId;
+    const diff = versionHistoryTimeline.compareSnapshots(snap, { source: sourceEl.value });
+    lastTrackDiff = { snap, diff, latexdiffTex: buildLatexdiffTex(snap.source, sourceEl.value) };
+    if (tcDiffSummaryEl) {
+      tcDiffSummaryEl.textContent = `Track Changes vs "${snap.label}" (${snap.shortSha}): +${diff.addedWords} words / -${diff.deletedWords} words`;
+    }
+    if (tcDiffOutEl) {
+      tcDiffOutEl.hidden = false;
+      tcDiffOutEl.innerHTML = diff.html;
+    }
+    if (dlTrackDiffBtn) dlTrackDiffBtn.disabled = false;
+    if (dlLatexdiffBtn) dlLatexdiffBtn.disabled = false;
+  }
+
+  function renderSnapshots() {
+    if (!snapListEl) return;
+    snapListEl.innerHTML = snapshots.map((s) => `
+      <div class="snap-item">
+        <div>
+          <strong>${esc(s.label)}</strong>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);">${esc(s.shortSha)} · ${s.lineCount}L · ${s.wordCount}W</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-outline btn-sm" type="button" data-snap-compare="${esc(s.id)}" style="padding:3px 8px;font-size:11.5px;">Track Changes</button>
+          <button class="btn btn-outline btn-sm" type="button" data-snap-restore="${esc(s.id)}" style="padding:3px 8px;font-size:11.5px;">Restore</button>
+        </div>
+      </div>
+    `).join("");
+
+    snapListEl.querySelectorAll("[data-snap-compare]").forEach((b) => {
+      b.addEventListener("click", () => runTrackCompare(b.dataset.snapCompare));
+    });
+    snapListEl.querySelectorAll("[data-snap-restore]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const hit = snapshots.find((x) => x.id === b.dataset.snapRestore);
+        if (hit) {
+          sourceEl.value = hit.source;
+          refreshPreview();
+          setStatus(`Restored snapshot "${hit.label}" (${hit.shortSha}).`);
+        }
+      });
+    });
+  }
+
+  document.getElementById("saveSnapshotBtn")?.addEventListener("click", async () => {
+    const lblIn = document.getElementById("snapLabelInput");
+    const label = lblIn?.value.trim() || `v${snapshots.length + 1} · Revision Snapshot`;
+    const snap = await versionHistoryTimeline.createSnapshot(sourceEl.value, label, "Lead Author");
+    snapshots.unshift(snap);
+    if (lblIn) lblIn.value = "";
+    renderSnapshots();
+    if (snapshots.length >= 2) runTrackCompare(snapshots[1].id);
+    setStatus(`Saved SHA-256 snapshot "${snap.label}" (${snap.shortSha}) in browser RAM.`);
+  });
+
+  dlTrackDiffBtn?.addEventListener("click", () => {
+    if (lastTrackDiff?.diff?.unifiedDiff !== undefined) {
+      const payload = lastTrackDiff.diff.unifiedDiff || "% No line-level changes between selected snapshot and current buffer.\n";
+      downloadBlob(new Blob([payload], { type: "text/x-diff;charset=utf-8" }), "rebuttal_track_changes.diff");
+    }
+  });
+  dlLatexdiffBtn?.addEventListener("click", () => {
+    if (lastTrackDiff?.latexdiffTex) {
+      downloadBlob(new Blob([lastTrackDiff.latexdiffTex], { type: "text/plain;charset=utf-8" }), "manuscript_track_changes.tex");
+    }
+  });
+  document.getElementById("dlReviewBundleBtn")?.addEventListener("click", async () => {
+    const bundle = await versionHistoryTimeline.buildReviewHistoryBundle({
+      manuscriptTitle: lastCompile?.docIr?.title || "Manuscript",
+      syntax: lastCompile?.syntax || syntaxEl.value,
+      venueId: venueEl.value,
+      snapshots,
+      comments,
+      currentSource: sourceEl.value,
+    });
+    downloadBlob(new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" }), "kova_paper_review_history_bundle.json");
+  });
+
+  // --- Toolbar, Editor & Binary PDF Actions ---
+  sourceEl.addEventListener("input", schedulePreview);
+  sourceEl.addEventListener("keyup", updateCursorMeta);
+  sourceEl.addEventListener("click", updateCursorMeta);
+  syntaxEl.addEventListener("change", () => {
+    refreshPreview();
+    updateTableSnippetPreview();
+  });
+  venueEl.addEventListener("change", refreshPreview);
+  marginToggleEl.addEventListener("change", refreshPreview);
+
+  document.getElementById("studioFileInput")?.addEventListener("change", async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    sourceEl.value = await f.text();
+    syntaxEl.value = f.name.toLowerCase().endsWith(".typ") ? "typst" : "auto";
+    await refreshPreview();
+    const snap = await versionHistoryTimeline.createSnapshot(sourceEl.value, `Imported · ${f.name}`, "Author");
+    snapshots.unshift(snap);
+    renderSnapshots();
+    setStatus(`Loaded ${f.name} locally (0 B uploaded).`);
+  });
+
+  wireDropzone(sourceEl, async (f) => {
+    sourceEl.value = await f.text();
+    syntaxEl.value = f.name.toLowerCase().endsWith(".typ") ? "typst" : "auto";
+    await refreshPreview();
+    const snap = await versionHistoryTimeline.createSnapshot(sourceEl.value, `Dropped · ${f.name}`, "Author");
+    snapshots.unshift(snap);
+    renderSnapshots();
+    setStatus(`Dropped ${f.name} locally (0 B uploaded).`);
+  });
+
+  compileBtn?.addEventListener("click", () => compileBinaryPdf({ switchToCanvas: false }));
+  document.getElementById("viewTypesetBtn")?.addEventListener("click", () => setPreviewMode("typeset"));
+  document.getElementById("viewCanvasBtn")?.addEventListener("click", async () => {
+    if (!compiledPdfBytes) {
+      await compileBinaryPdf({ switchToCanvas: true });
+    } else if (!compiledPdfDoc) {
+      const pdfjs = await getPdfJs();
+      compiledPdfDoc = await pdfjs.getDocument({ data: compiledPdfBytes.slice() }).promise;
+      setPreviewMode("canvas");
+      await renderPdfPageOnCanvas(1);
+    } else {
+      setPreviewMode("canvas");
+    }
+  });
+  document.getElementById("pdfPrevPageBtn")?.addEventListener("click", () => renderPdfPageOnCanvas(currentPdfPage - 1));
+  document.getElementById("pdfNextPageBtn")?.addEventListener("click", () => renderPdfPageOnCanvas(currentPdfPage + 1));
+
+  dlPdfBtn?.addEventListener("click", () => {
+    if (compiledPdfBytes) {
+      downloadBlob(new Blob([compiledPdfBytes], { type: "application/pdf" }), `kova_paper_${venueEl.value}_compiled.pdf`);
+    }
+  });
+  dlSrcBtn?.addEventListener("click", () => {
+    const ext = (lastCompile?.syntax || syntaxEl.value) === "typst" ? "typ" : "tex";
+    downloadBlob(new Blob([sourceEl.value], { type: "text/plain;charset=utf-8" }), `manuscript_${venueEl.value}.${ext}`);
+  });
+  preflightBtn?.addEventListener("click", async () => {
+    if (!compiledPdfBytes || !preflightHost) return;
+    try {
+      setStatus("Running venue margin & geometry preflight on compiled binary PDF…");
+      const report = await runVenuePreflight(compiledPdfBytes, venueEl.value);
+      const pillCls = report.summary.failed === 0 ? "pill-ok" : "pill-bad";
+      preflightHost.innerHTML = `
+        <div class="result-box">
+          <div class="result-head">
+            <strong>Compiled PDF Preflight — ${esc(report.venue)}</strong>
+            <span class="pill ${pillCls}">${esc(report.summary.verdict)} (${report.summary.passed} pass / ${report.summary.failed} fail)</span>
+          </div>
+          <div class="result-body">
+            <table class="audit-table">
+              <thead><tr><th>Check</th><th>Status</th><th>Measured</th><th>Expected</th></tr></thead>
+              <tbody>
+                ${report.checks.map((c) => `
+                  <tr>
+                    <td>${esc(c.label)}</td>
+                    <td><span class="pill ${c.status === "pass" ? "pill-ok" : c.status === "warn" ? "pill-warn" : "pill-bad"}">${c.status.toUpperCase()}</span></td>
+                    <td><code>${esc(c.measured)}</code></td>
+                    <td>${esc(c.expected)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+      setStatus(`Preflight verified compiled PDF: ${report.summary.verdict} (${report.summary.passed} pass / ${report.summary.failed} fail).`);
+    } catch (err) {
+      setStatus(`Compiled PDF preflight failed: ${err.message}`, true);
+    }
+  });
+
+  // Boot initial buffer (from lint handoff if present, else NeurIPS 2026 template)
+  let handoff = "";
+  try {
+    handoff = sessionStorage.getItem("kova_paper_handoff_tex") || "";
+    if (handoff) sessionStorage.removeItem("kova_paper_handoff_tex");
+  } catch {}
+  if (handoff) {
+    sourceEl.value = handoff;
+    refreshPreview();
+    versionHistoryTimeline.createSnapshot(handoff, "v1 · Imported from LaTeX Lint", "Author").then((s) => {
+      snapshots.unshift(s);
+      renderSnapshots();
+    });
+  } else {
+    loadTemplate(templateGallery[0].id, true);
+  }
 }
 
 function bindFigureCheck() {
@@ -1312,6 +2164,7 @@ function mount() {
   else if (ROUTE === "latex-lint") bindLatexLint();
   else if (ROUTE === "figure-check") bindFigureCheck();
   else if (ROUTE === "citation-pack") bindCitationPack();
+  else if (ROUTE === "live-studio") bindLiveStudio();
 }
 
 mount();

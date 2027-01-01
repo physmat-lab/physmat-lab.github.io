@@ -333,10 +333,14 @@ function renderTopbar(active) {
   return `
     <header class="topbar">
       <div class="topbar-inner">
-        <a class="brand" href="${routeHref("home")}">
-          <span class="brand-mark" aria-hidden="true">${BRAND_MARK_SVG}</span>
-          <span>Kova<span class="brand-sub">Cut</span></span>
-        </a>
+        <div style="display:inline-flex;align-items:center;gap:12px;min-width:0">
+          <a class="nav-link" href="${suiteHref("index.html")}" data-kova-hub-back="1" aria-label="${isZh() ? "返回 Kova 工具目录" : "Back to Kova tools"}" style="font-size:12.5px;letter-spacing:0.01em;flex:none">← Kova</a>
+          <span aria-hidden="true" style="width:1px;height:14px;background:rgba(255,255,255,0.14);flex:none"></span>
+          <a class="brand" href="${routeHref("home")}">
+            <span class="brand-mark" aria-hidden="true">${BRAND_MARK_SVG}</span>
+            <span>Kova<span class="brand-sub">Cut</span></span>
+          </a>
+        </div>
         <nav class="nav-links" aria-label="Primary CAD & Cutlist Tools">
           ${topNavItems.map((tl) => `<a class="nav-link" href="${routeHref(tl.id)}" ${active === tl.id ? 'aria-current="page"' : ""}>${tl.nav}</a>`).join("")}
           <a class="nav-link" href="${routeHref("pricing")}" ${active === "pricing" ? 'aria-current="page"' : ""}>${t("nav_pricing")}</a>

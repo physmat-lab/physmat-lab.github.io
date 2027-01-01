@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-  <title>Takt — Deterministic Offline Industrial CAE, EDA, Optics &amp; OR Solvers</title>
-  <meta name="description" content="Sub-second zero-upload engineering solvers replacing $10k-$100k/yr bloated suites across PCB SI, sheet-metal springback, thermal cold-plates, optics, 3D packing &amp; Li-ion BMS."/>
+  <title>Takt Solvers — Offline Engineering Calculators</title>
+  <meta name="description" content="Sub-second offline engineering calculators for PCB signal integrity, sheet-metal springback, thermal cold-plates, optical raytracing, 3D packing, and Li-ion BMS."/>
   <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
   <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
-  <meta property="og:title" content="Takt — Deterministic Offline Industrial CAE, EDA, Optics &amp; OR Solvers"/>
-  <meta property="og:description" content="Sub-second zero-upload engineering solvers replacing $10k-$100k/yr bloated suites across PCB SI, sheet-metal springback, thermal cold-plates, optics, 3D packing &amp; Li-ion BMS."/>
+  <meta property="og:title" content="Takt Solvers — Offline Engineering Calculators"/>
+  <meta property="og:description" content="Sub-second offline engineering calculators for PCB signal integrity, sheet-metal springback, thermal cold-plates, optical raytracing, 3D packing, and Li-ion BMS."/>
   <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
   <style>
   @font-face{font-family:"Geist";src:url("/kova/pdf/fonts/geist-sans.woff2") format("woff2");font-weight:100 900;font-display:swap}
   @font-face{font-family:"Geist Mono";src:url("/kova/pdf/fonts/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
   :root{
     --font-sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",sans-serif;
-    --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",monospace;
     --bg:#fafaf8;--surface:#ffffff;--ink:#111317;--muted:#525b68;--line:#e4e2dc;--accent:#111317;
   }
   *{box-sizing:border-box}
@@ -23,141 +23,147 @@
   a{color:inherit;text-decoration:none}
   header{position:sticky;top:0;z-index:30;background:rgba(250,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .nav{max-width:1160px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;font-size:17px;letter-spacing:-0.025em;white-space:nowrap}
-  .nav-links{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:520;color:var(--muted)}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:720;font-size:16.5px;letter-spacing:-0.025em;white-space:nowrap}
+  .nav-links{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:500;color:var(--muted)}
   .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
-  .lang-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:36px;white-space:nowrap}
-  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);min-height:460px;display:flex;align-items:center;background:#101216;color:#f5f6f8}
+  .nav-links a[aria-current="page"]{font-weight:620}
+  .lang-btn{border:none;background:transparent;color:var(--muted);padding:6px 4px;font-size:13px;font-weight:560;cursor:pointer;min-height:36px;white-space:nowrap}
+  .lang-btn:hover{color:var(--ink)}
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);min-height:440px;display:flex;align-items:center;background:#101216;color:#f5f6f8}
   .hero.light-hero{background:#f3f1ec;color:#111317}
   .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% center;opacity:.92}
   .hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,18,.94) 0%,rgba(12,14,18,.78) 44%,rgba(12,14,18,.12) 100%)}
   .hero.light-hero .hero-scrim{background:linear-gradient(90deg,rgba(245,244,240,.96) 0%,rgba(245,244,240,.82) 45%,rgba(245,244,240,.08) 100%)}
   .hero-inner{position:relative;z-index:2;max-width:1160px;width:100%;margin:0 auto;padding:56px 24px}
-  .hero-copy{max-width:560px}
-  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin:0 0 12px}
-  .hero h1{margin:0 0 14px;font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-0.035em}
+  .hero-copy{max-width:580px}
+  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.72;margin:0 0 12px}
+  .hero h1{margin:0 0 14px;font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-0.035em}
   .hero p{margin:0 0 24px;font-size:16.5px;line-height:1.58;opacity:.88}
   .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-  .btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:8px;background:#d9531e;color:#fff;font-size:14.5px;font-weight:650;min-height:44px}
+  .btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:8px;background:#d9531e;color:#fff;font-size:14.5px;font-weight:620;min-height:44px}
   .hero.light-hero .btn-primary{background:#111317;color:#fff}
-  .btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.32);color:#fff;font-size:14.5px;font-weight:580;min-height:44px}
+  .btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.32);color:#fff;font-size:14.5px;font-weight:560;min-height:44px}
   .hero.light-hero .btn-ghost{border-color:rgba(17,19,23,.25);color:#111317}
   main{max-width:1160px;margin:0 auto;padding:48px 24px 72px}
   .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:24px;flex-wrap:wrap}
-  .section-head h2{margin:0;font-size:22px;letter-spacing:-0.025em}
-  .section-head span{font-family:var(--font-mono);font-size:12.5px;color:var(--muted)}
+  .section-head h2{margin:0;font-size:21px;letter-spacing:-0.025em}
+  .section-head span{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
   .ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
   .card:hover{border-color:#111317}
   .card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
-  .card h3{margin:2px 0 0;font-size:20px;letter-spacing:-0.02em}
+  .card h3{margin:2px 0 0;font-size:19px;letter-spacing:-0.02em}
   .card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.58}
-  .card-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:620;flex-wrap:wrap}
+  .card-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:600;flex-wrap:wrap}
   .card-foot a.open{color:#c93d12}
   .specs-strip{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .specs-strip strong{display:block;font-size:14.5px;margin-bottom:4px}
   .specs-strip span{font-size:13.5px;color:var(--muted)}
   footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:13px;color:var(--muted)}
-  @media (max-width:860px){.nav-links{display:none}.ledger,.specs-strip{grid-template-columns:1fr}.hero{min-height:420px}.hero-inner{padding:40px 16px}main{padding:32px 16px 56px}}
+  @media (max-width:860px){.nav-links{display:none}.ledger,.specs-strip{grid-template-columns:1fr}.hero{min-height:400px}.hero-inner{padding:40px 16px}main{padding:32px 16px 56px}}
 </style>
 </head>
 <body>
   <header><div class="nav">
-    <a class="brand" href="../index.html"><span>PhysMat · Five Families</span></a>
-    <nav class="nav-links" aria-label="Production Stations">
-      <a href="../index.html"  data-en="All 5 Families" data-zh="五大家族总览">All 5 Families</a><a href="../../kova/index.html"  data-en="Kova (20 Web)" data-zh="Kova (20 旗舰)">Kova (20 Web)</a><a href="../shaders/index.html"  data-en="Faro Shaders" data-zh="Faro 着色器">Faro Shaders</a><a href="../synthdata/index.html"  data-en="Vero Data" data-zh="Vero 合成数据">Vero Data</a><a href="../solvers/index.html" aria-current="page" data-en="Takt Solvers" data-zh="Takt 求解器">Takt Solvers</a><a href="../agent-economy/index.html"  data-en="Pact Agent" data-zh="Pact 机器经济">Pact Agent</a>
+    <a class="brand" href="../index.html"><span data-en="PhysMat Engineering" data-zh="PhysMat 工程组件库">PhysMat Engineering</span></a>
+    <nav class="nav-links" aria-label="Engineering Components">
+      <a href="../index.html"  data-en="Overview" data-zh="总览">Overview</a><a href="../../kova/index.html"  data-en="Kova Tools" data-zh="Kova 工具">Kova Tools</a><a href="../shaders/index.html"  data-en="Faro Shaders" data-zh="Faro 着色器">Faro Shaders</a><a href="../synthdata/index.html"  data-en="Vero Datasets" data-zh="Vero 数据集">Vero Datasets</a><a href="../solvers/index.html" aria-current="page" data-en="Takt Solvers" data-zh="Takt 求解器">Takt Solvers</a><a href="../agent-economy/index.html"  data-en="Pact Developer" data-zh="Pact 开发者">Pact Developer</a>
     </nav>
     <button class="lang-btn" id="lang-toggle" type="button">EN / 中文</button>
   </div></header>
   <section class="hero ">
-    <img class="hero-bg" src="../assets/station3_solvers_hero.jpg" alt="Takt — Deterministic Offline Industrial CAE, EDA, Optics &amp; OR Solvers"/>
+    <img class="hero-bg" src="../assets/station3_solvers_hero.jpg" alt="Takt Solvers — Offline Engineering Calculators"/>
     <div class="hero-scrim"></div>
     <div class="hero-inner"><div class="hero-copy">
-      <p class="eyebrow" data-en="STATION 03 · TAKT INDUSTRIAL SOLVER FAMILY" data-zh="生产战 03 · TAKT 确定性离线工业求解器家族">STATION 03 · TAKT INDUSTRIAL SOLVER FAMILY</p>
-      <h1 data-en="Sub-Second Offline Solvers.&lt;br/&gt;Zero license servers." data-zh="亚秒级离线工业求解器。&lt;br/&gt;告别动辄十万的臃肿套件。">Sub-Second Offline Solvers.&lt;br/&gt;Zero license servers.</h1>
-      <p data-en="Precision numerical physics running deterministically inside browser RAM and single-file CLI—benchmarked against IPC-2141A, ISO 2768, Schott Sellmeier, ESICUP, and IEEE standards." data-zh="直切 Synopsys / Ansys / FloTHERM / Zemax / Gurobi / COMSOL 高频垂直刚需，纯离线浏览器与单文件 CLI 亚秒级收敛、公开标准算例盲测通过。">Precision numerical physics running deterministically inside browser RAM and single-file CLI—benchmarked against IPC-2141A, ISO 2768, Schott Sellmeier, ESICUP, and IEEE standards.</p>
+      <p class="eyebrow" data-en="TAKT SOLVERS · OFFLINE NUMERICAL TOOLS" data-zh="TAKT 离线工程计算器">TAKT SOLVERS · OFFLINE NUMERICAL TOOLS</p>
+      <h1 data-en="Offline engineering calculators.&lt;br/&gt;Sub-second convergence." data-zh="离线工程计算与求解器。&lt;br/&gt;亚秒级收敛，无需加密狗。">Offline engineering calculators.<br/>Sub-second convergence.</h1>
+      <p data-en="Precision numerical solvers running directly inside browser RAM and single-file CLI—benchmarked against IPC-2141A, ISO 2768, Schott Sellmeier, ESICUP, and IEEE test cases." data-zh="针对高频工程计算需求打造，在浏览器本地内存与命令行中亚秒级收敛，全面对标 IPC-2141A、ISO 2768、Schott 玻璃库与 IEEE 公开算例。">Precision numerical solvers running directly inside browser RAM and single-file CLI—benchmarked against IPC-2141A, ISO 2768, Schott Sellmeier, ESICUP, and IEEE test cases.</p>
       <div class="hero-actions">
-        <a class="btn-primary" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" data-en="Unlock Takt Pro Suite →" data-zh="开通 Takt 工程求解套装 →">Unlock Takt Pro Suite →</a>
-        <a class="btn-ghost" href="../../kova/index.html" data-en="Explore Kova 20 Flagships →" data-zh="查看 Kova 20 旗舰 →">Explore Kova 20 Flagships →</a>
+        <a class="btn-primary" href="https://www.creem.io/payment/prod_7QWD5Nph82T0w4ScaPHmbJ" data-en="Get Takt Pro License →" data-zh="获取 Takt 专业版授权 →">Get Takt Pro License →</a>
+        <a class="btn-ghost" href="../../kova/index.html" data-en="All Kova Browser Tools →" data-zh="浏览 Kova 全部工具 →">All Kova Browser Tools →</a>
       </div>
     </div></div>
   </section>
   <main>
     <div class="section-head">
-      <h2 data-en="Takt 7 Offline Industrial Solvers (Live Browser Workbenches)" data-zh="Takt 七大确定性离线求解器（点击即用交互工作台）">Takt 7 Offline Industrial Solvers (Live Browser Workbenches)</h2>
-      <span>7 SOLVERS · SUB-SECOND · 0 NAN</span>
+      <h2 data-en="Engineering Solvers (Interactive Browser Calculators)" data-zh="全部离线工程求解器（浏览器即开即算）">Engineering Solvers (Interactive Browser Calculators)</h2>
+      <span data-en="7 SOLVERS · SUB-SECOND · AIR-GAPPED READY" data-zh="7 套求解器 · 亚秒级收敛 · 支持断网运行">7 SOLVERS · SUB-SECOND · AIR-GAPPED READY</span>
     </div>
     <div class="ledger">
       <article class="card">
-        <div class="card-meta"><span>Takt · 01</span><span>LIVE · VS SYNOPSYS</span></div>
-        <h3 data-en="Takt Synth — Air-Gapped IC Leakage ECO Solver" data-zh="Takt Synth — 断网芯片漏电 ECO 求解器">Takt Synth — Air-Gapped IC Leakage ECO Solver</h3>
-        <p data-en="Post-synthesis Multi-Vt leakage ECO (-42% to -55% static power on ASAP7/Nangate45) with formal SAT equivalence closure." data-zh="后综合多阈值漏电优化（ASAP7/Nangate45 实测降漏电 42%–55%）与形式化等价闭环。">Post-synthesis Multi-Vt leakage ECO (-42% to -55% static power on ASAP7/Nangate45) with formal SAT equivalence closure.</p>
+        <div class="card-meta"><span>Takt · Synth</span><span>ASAP7 · NANGATE45</span></div>
+        <h3 data-en="Takt Synth — Air-Gapped IC Leakage ECO Solver" data-zh="Takt Synth — 离线芯片漏电 ECO 求解器">Takt Synth — Air-Gapped IC Leakage ECO Solver</h3>
+        <p data-en="Post-synthesis Multi-Vt leakage ECO (-42% to -55% static power on ASAP7/Nangate45) with formal SAT equivalence checks." data-zh="后综合多阈值漏电优化（ASAP7 / Nangate45 实测降漏电 42%–55%）并带形式化等价验证。">Post-synthesis Multi-Vt leakage ECO (-42% to -55% static power on ASAP7/Nangate45) with formal SAT equivalence checks.</p>
         <div class="card-foot">
           <span data-en="$2,400/yr Site License" data-zh="$2,400/年 离线站点授权">$2,400/yr Site License</span>
-          <a class="open" href="/exactsynth.html"  data-en="Open Workbench →" data-zh="打开求解工作台 →">Open Workbench →</a>
+          <a class="open" href="/exactsynth.html"  data-en="Open Calculator →" data-zh="打开求解器 →">Open Calculator →</a>
         </div>
       </article><article class="card">
-        <div class="card-meta"><span>Takt · pcb_si_impedance_crosstalk</span><span>9/9 PASS · VS SIWAVE</span></div>
-        <h3 data-en="Takt SI — PCB Impedance, Crosstalk &amp; 28 GHz Loss" data-zh="Takt SI — PCB 阻抗、串扰与 28 GHz 插损求解器">Takt SI — PCB Impedance, Crosstalk &amp; 28 GHz Loss</h3>
-        <p data-en="Hammerstad-Jensen/IPC-2141A Z0 (&lt;1% error), Kirschning-Jansen diff-pair, NEXT/FEXT &amp; via stub resonance (1,000 sweeps in 27 ms)." data-zh="微带/带状线与差分对精准阻抗（误差 &lt;1%）、近远端串扰、铜耗插损与过孔谐振，千次扫参 27 ms。">Hammerstad-Jensen/IPC-2141A Z0 (&lt;1% error), Kirschning-Jansen diff-pair, NEXT/FEXT &amp; via stub resonance (1,000 sweeps in 27 ms).</p>
+        <div class="card-meta"><span>Takt · pcb</span><span>IPC-2141A · 28 GHZ</span></div>
+        <h3 data-en="Takt SI — PCB Impedance, Crosstalk &amp; 28 GHz Loss" data-zh="Takt SI — PCB 阻抗、串扰与 28 GHz 插损计算器">Takt SI — PCB Impedance, Crosstalk &amp; 28 GHz Loss</h3>
+        <p data-en="Hammerstad-Jensen/IPC-2141A Z0 (&lt;1% error), Kirschning-Jansen diff-pair, NEXT/FEXT, and via stub resonance (1,000 sweeps in 27 ms)." data-zh="微带/带状线与差分对精准阻抗（误差 &lt;1%）、近远端串扰、铜耗插损与过孔谐振，千次扫参 27 ms。">Hammerstad-Jensen/IPC-2141A Z0 (&lt;1% error), Kirschning-Jansen diff-pair, NEXT/FEXT, and via stub resonance (1,000 sweeps in 27 ms).</p>
         <div class="card-foot">
           <span data-en="$79/yr Pro · $249 Team" data-zh="$79/年 专业版 · $249 团队">$79/yr Pro · $249 Team</span>
-          <a class="open" href="./pcb_si_impedance_crosstalk/index.html"  data-en="Launch Offline Solver →" data-zh="启动离线求解台 →">Launch Offline Solver →</a>
+          <a class="open" href="./pcb_si_impedance_crosstalk/index.html"  data-en="Launch Offline Solver →" data-zh="启动离线计算器 →">Launch Offline Solver →</a>
         </div>
       </article><article class="card">
-        <div class="card-meta"><span>Takt · sheet_metal_springback_dfm</span><span>6/6 PASS · VS AUTOFORM</span></div>
-        <h3 data-en="Takt Form — Sheet-Metal Springback &amp; Stamping DFM" data-zh="Takt Form — 钣金弹塑性回弹与冲压 DFM 求解器">Takt Form — Sheet-Metal Springback &amp; Stamping DFM</h3>
-        <p data-en="64-pt Gauss-Legendre Hollomon elastic-plastic moment integration, springback Δθ, CNC overbend, tonnage &amp; ISO 2768 DFM (9.3 ms/1000 parts)." data-zh="64 点高斯积分弹塑性弯矩回弹、CNC 过弯补偿、折弯吨位与孔距撕裂 DFM，千件仅 9.3 ms。">64-pt Gauss-Legendre Hollomon elastic-plastic moment integration, springback Δθ, CNC overbend, tonnage &amp; ISO 2768 DFM (9.3 ms/1000 parts).</p>
+        <div class="card-meta"><span>Takt · sheet</span><span>ISO 2768 · CNC OVERBEND</span></div>
+        <h3 data-en="Takt Form — Sheet-Metal Springback &amp; Stamping DFM" data-zh="Takt Form — 钣金弹塑性回弹与冲压 DFM 计算器">Takt Form — Sheet-Metal Springback &amp; Stamping DFM</h3>
+        <p data-en="64-pt Gauss-Legendre Hollomon elastic-plastic moment integration, springback Δθ, CNC overbend, tonnage, and ISO 2768 DFM." data-zh="64 点高斯积分弹塑性弯矩回弹、CNC 过弯补偿、折弯吨位与孔距撕裂校核，千件仅 9.3 ms。">64-pt Gauss-Legendre Hollomon elastic-plastic moment integration, springback Δθ, CNC overbend, tonnage, and ISO 2768 DFM.</p>
         <div class="card-foot">
           <span data-en="$79/yr Pro · $249 Team" data-zh="$79/年 专业版 · $249 团队">$79/yr Pro · $249 Team</span>
-          <a class="open" href="./sheet_metal_springback_dfm/index.html"  data-en="Launch Offline Solver →" data-zh="启动离线求解台 →">Launch Offline Solver →</a>
+          <a class="open" href="./sheet_metal_springback_dfm/index.html"  data-en="Launch Offline Solver →" data-zh="启动离线计算器 →">Launch Offline Solver →</a>
         </div>
       </article><article class="card">
-        <div class="card-meta"><span>Takt · thermal_heatsink_coldplate</span><span>6/6 PASS · VS FLOTHERM</span></div>
-        <h3 data-en="Takt Therm — Heatsink &amp; Micro-Channel Liquid Cold-Plate" data-zh="Takt Therm — 电子散热器与微通道液冷冷板求解器">Takt Therm — Heatsink &amp; Micro-Channel Liquid Cold-Plate</h3>
-        <p data-en="Forced-air fin efficiency, Gnielinski liquid cold-plate Nu &amp; ΔP, plus 2D SOR multi-chip heat spreading (residual 2.9e-9)." data-zh="强迫风冷翅片效率、液冷微通道换热压降与多芯片 2D 基板稳态热场云图（残差 2.9e-9）。">Forced-air fin efficiency, Gnielinski liquid cold-plate Nu &amp; ΔP, plus 2D SOR multi-chip heat spreading (residual 2.9e-9).</p>
+        <div class="card-meta"><span>Takt · thermal</span><span>AIR + LIQUID · 2D THERMAL</span></div>
+        <h3 data-en="Takt Therm — Heatsink &amp; Liquid Cold-Plate Thermal" data-zh="Takt Therm — 电子散热器与液冷冷板求解器">Takt Therm — Heatsink &amp; Liquid Cold-Plate Thermal</h3>
+        <p data-en="Forced-air fin efficiency, Gnielinski liquid cold-plate Nu and ΔP, plus 2D SOR multi-chip heat spreading (residual 2.9e-9)." data-zh="强迫风冷翅片效率、液冷微通道换热压降与多芯片 2D 基板稳态热场云图（残差 2.9e-9）。">Forced-air fin efficiency, Gnielinski liquid cold-plate Nu and ΔP, plus 2D SOR multi-chip heat spreading (residual 2.9e-9).</p>
         <div class="card-foot">
           <span data-en="$99/yr Pro · $299 Team" data-zh="$99/年 专业版 · $299 团队">$99/yr Pro · $299 Team</span>
-          <a class="open" href="./thermal_heatsink_coldplate/index.html"  data-en="Launch Offline Solver →" data-zh="启动离线求解台 →">Launch Offline Solver →</a>
+          <a class="open" href="./thermal_heatsink_coldplate/index.html"  data-en="Launch Offline Solver →" data-zh="启动离线计算器 →">Launch Offline Solver →</a>
         </div>
       </article><article class="card">
-        <div class="card-meta"><span>Takt · optical_lens_raytrace_psf</span><span>7/7 PASS · VS ZEMAX</span></div>
-        <h3 data-en="Takt Ray — Multi-Element Optical Raytrace, Spot &amp; MTF" data-zh="Takt Ray — 多片光学镜头追迹、像差与 MTF 求解器">Takt Ray — Multi-Element Optical Raytrace, Spot &amp; MTF</h3>
-        <p data-en="3D non-paraxial Snell raytracer + Schott Sellmeier glass catalog + Seidel aberrations &amp; MTF (10,000 rays in 3.89 ms)." data-zh="三维非近轴光线追迹、Schott 玻璃库色散、点列图与 MTF 曲线，万条光线仅 3.89 ms。">3D non-paraxial Snell raytracer + Schott Sellmeier glass catalog + Seidel aberrations &amp; MTF (10,000 rays in 3.89 ms).</p>
+        <div class="card-meta"><span>Takt · optical</span><span>SCHOTT GLASS · MTF</span></div>
+        <h3 data-en="Takt Ray — Multi-Element Optical Raytrace &amp; MTF" data-zh="Takt Ray — 多片光学镜头追迹、像差与 MTF">Takt Ray — Multi-Element Optical Raytrace &amp; MTF</h3>
+        <p data-en="3D non-paraxial Snell raytracer with Schott Sellmeier glass catalog, Seidel aberrations, spot diagrams, and MTF (10,000 rays in 3.89 ms)." data-zh="三维非近轴光线追迹、Schott 玻璃库色散、赛德尔像差、点列图与 MTF 曲线，万条光线仅 3.89 ms。">3D non-paraxial Snell raytracer with Schott Sellmeier glass catalog, Seidel aberrations, spot diagrams, and MTF (10,000 rays in 3.89 ms).</p>
         <div class="card-foot">
           <span data-en="$99/yr Pro · $299 Team" data-zh="$99/年 专业版 · $299 团队">$99/yr Pro · $299 Team</span>
-          <a class="open" href="./optical_lens_raytrace_psf/index.html"  data-en="Launch Offline Solver →" data-zh="启动离线求解台 →">Launch Offline Solver →</a>
+          <a class="open" href="./optical_lens_raytrace_psf/index.html"  data-en="Launch Offline Solver →" data-zh="启动离线计算器 →">Launch Offline Solver →</a>
         </div>
       </article><article class="card">
-        <div class="card-meta"><span>Takt · combinatorial_3d_pack_vrp_opf</span><span>VERIFIED · VS GUROBI</span></div>
-        <h3 data-en="Takt Opt — 3D Container Packing, Job-Shop &amp; DC-OPF" data-zh="Takt Opt — 3D 装箱、车间排产与电网直流最优潮流">Takt Opt — 3D Container Packing, Job-Shop &amp; DC-OPF</h3>
-        <p data-en="Extreme-Point 3D bin packing (0 overlap, gravity stability), zero-conflict Job-Shop scheduling &amp; IEEE DC-OPF nodal LMP." data-zh="极点法 3D 集装箱装箱（零重叠+重心稳态）、车间零冲突排产与电网 DC-OPF 节点电价。">Extreme-Point 3D bin packing (0 overlap, gravity stability), zero-conflict Job-Shop scheduling &amp; IEEE DC-OPF nodal LMP.</p>
+        <div class="card-meta"><span>Takt · combinatorial</span><span>ESICUP · IEEE DC-OPF</span></div>
+        <h3 data-en="Takt Opt — 3D Container Packing, Job-Shop &amp; DC-OPF" data-zh="Takt Opt — 3D 装箱、车间排产与电网直流潮流">Takt Opt — 3D Container Packing, Job-Shop &amp; DC-OPF</h3>
+        <p data-en="Extreme-Point 3D bin packing (zero overlap, gravity stability), conflict-free Job-Shop scheduling, and IEEE DC-OPF nodal LMP." data-zh="极点法 3D 集装箱装箱（零重叠与重心稳定）、车间零冲突排产与 IEEE 电网 DC-OPF 节点电价。">Extreme-Point 3D bin packing (zero overlap, gravity stability), conflict-free Job-Shop scheduling, and IEEE DC-OPF nodal LMP.</p>
         <div class="card-foot">
           <span data-en="$149/yr Pro · $499 Team" data-zh="$149/年 专业版 · $499 团队">$149/yr Pro · $499 Team</span>
-          <a class="open" href="./combinatorial_3d_pack_vrp_opf/index.html"  data-en="Launch Offline Solver →" data-zh="启动离线求解台 →">Launch Offline Solver →</a>
+          <a class="open" href="./combinatorial_3d_pack_vrp_opf/index.html"  data-en="Launch Offline Solver →" data-zh="启动离线计算器 →">Launch Offline Solver →</a>
         </div>
       </article><article class="card">
-        <div class="card-meta"><span>Takt · battery_ecm_thermal_bms</span><span>VERIFIED · VS COMSOL</span></div>
-        <h3 data-en="Takt Cell — Li-Ion 2-RC Thermal ECM, EKF SOC &amp; SOH" data-zh="Takt Cell — 锂电池热电耦合、EKF SOC 与老化求解器">Takt Cell — Li-Ion 2-RC Thermal ECM, EKF SOC &amp; SOH</h3>
-        <p data-en="2-RC Thevenin + Bernardi heat + RK4 thermal ODE + Extended Kalman Filter SOC (&lt;1.5% err) + Arrhenius SEI aging." data-zh="2-RC 等效电路、Bernardi 产热与 RK4 温升、EKF 在线 SOC 估计与 Arrhenius SEI 寿命预测。">2-RC Thevenin + Bernardi heat + RK4 thermal ODE + Extended Kalman Filter SOC (&lt;1.5% err) + Arrhenius SEI aging.</p>
+        <div class="card-meta"><span>Takt · battery</span><span>2-RC ECM · EKF SOC</span></div>
+        <h3 data-en="Takt Cell — Li-Ion 2-RC Thermal ECM, EKF SOC &amp; SOH" data-zh="Takt Cell — 锂电池热电耦合、EKF SOC 与老化预测">Takt Cell — Li-Ion 2-RC Thermal ECM, EKF SOC &amp; SOH</h3>
+        <p data-en="2-RC Thevenin circuit, Bernardi heat, RK4 thermal ODE, Extended Kalman Filter SOC (&lt;1.5% error), and Arrhenius SEI aging." data-zh="2-RC 等效电路、Bernardi 产热与 RK4 温升、EKF 在线 SOC 估计与 Arrhenius SEI 寿命衰减预测。">2-RC Thevenin circuit, Bernardi heat, RK4 thermal ODE, Extended Kalman Filter SOC (&lt;1.5% error), and Arrhenius SEI aging.</p>
         <div class="card-foot">
           <span data-en="$129/yr Pro · $399 Team" data-zh="$129/年 专业版 · $399 团队">$129/yr Pro · $399 Team</span>
-          <a class="open" href="./battery_ecm_thermal_bms/index.html"  data-en="Launch Offline Solver →" data-zh="启动离线求解台 →">Launch Offline Solver →</a>
+          <a class="open" href="./battery_ecm_thermal_bms/index.html"  data-en="Launch Offline Solver →" data-zh="启动离线计算器 →">Launch Offline Solver →</a>
         </div>
       </article>
     </div>
     <section class="specs-strip">
-      <div><strong data-en="Published Engineering Oracles" data-zh="公开权威工业标准对标验真">Published Engineering Oracles</strong><span data-en="Validated against IPC-2141A, ISO 2768-mK, Gnielinski/Dittus-Boelter, Schott Sellmeier, and ESICUP." data-zh="逐项对标 IPC-2141A、ISO 2768、Schott 玻璃库、ESICUP 与 IEEE 公开算例，绝非玩具近似。">Validated against IPC-2141A, ISO 2768-mK, Gnielinski/Dittus-Boelter, Schott Sellmeier, and ESICUP.</span></div><div><strong data-en="Air-Gapped Confidentiality" data-zh="军工/车规/研发断网级保密">Air-Gapped Confidentiality</strong><span data-en="Zero CAD, PCB stackup, thermal layout, or battery cell data ever leaves your workstation." data-zh="PCB 叠层、芯片网表、模具图纸与电芯参数全程 0 字节外传。">Zero CAD, PCB stackup, thermal layout, or battery cell data ever leaves your workstation.</span></div><div><strong data-en="Browser Workbench + Node CLI" data-zh="浏览器交互台 + CI 命令行双态">Browser Workbench + Node CLI</strong><span data-en="Explore visually in SVG/Canvas workbenches or automate 1,000-case parameter sweeps in milliseconds." data-zh="既可在浏览器拖动参数实时看图谱，也可接入脚本毫秒级跑千组扫参。">Explore visually in SVG/Canvas workbenches or automate 1,000-case parameter sweeps in milliseconds.</span></div>
+      <div><strong data-en="Published Engineering Benchmarks" data-zh="公开行业标准算例验证">Published Engineering Benchmarks</strong><span data-en="Validated against IPC-2141A, ISO 2768-mK, Gnielinski/Dittus-Boelter, Schott Sellmeier, and ESICUP." data-zh="逐项对标 IPC-2141A、ISO 2768、Schott 玻璃库、ESICUP 与 IEEE 公开基准算例。">Validated against IPC-2141A, ISO 2768-mK, Gnielinski/Dittus-Boelter, Schott Sellmeier, and ESICUP.</span></div><div><strong data-en="Air-Gapped Confidentiality" data-zh="研发内网断网级保密">Air-Gapped Confidentiality</strong><span data-en="Zero CAD, PCB stackup, thermal layout, or battery cell data ever leaves your workstation." data-zh="PCB 叠层、芯片网表、模具图纸与电芯参数全程留在本地内存，零数据外传。">Zero CAD, PCB stackup, thermal layout, or battery cell data ever leaves your workstation.</span></div><div><strong data-en="Browser UI + Node CLI" data-zh="可视化工作台 + 命令行批处理">Browser UI + Node CLI</strong><span data-en="Explore parameters visually in SVG/Canvas plots or automate 1,000-case parameter sweeps from your terminal." data-zh="既可在浏览器拖动参数实时查看曲线云图，也可在脚本中毫秒级批量扫参。">Explore parameters visually in SVG/Canvas plots or automate 1,000-case parameter sweeps from your terminal.</span></div>
     </section>
   </main>
-  <footer data-en="PhysMat Sovereign Production Matrix — Kova · Faro · Vero · Takt · Pact · 0 bytes uploaded." data-zh="PhysMat 五大主权生产矩阵 — Kova · Faro · Vero · Takt · Pact · 全程 0 字节云端上传。">PhysMat Sovereign Production Matrix — Kova · Faro · Vero · Takt · Pact · 0 bytes uploaded.</footer>
+  <footer data-en="PhysMat Engineering — Shaders, Synthetic Datasets, Offline Solvers & Developer APIs · Local-first execution." data-zh="PhysMat 工程组件库 — 实时着色器、合成数据集、离线求解器与开发者接口 · 支持离线本地运行。">PhysMat Engineering — Shaders, Synthetic Datasets, Offline Solvers &amp; Developer APIs · Local-first execution.</footer>
   <script>
   (function(){
     var KEY="kova_lang";
+    var META={"titleEn":"Takt Solvers — Offline Engineering Calculators","titleZh":"Takt 离线工程计算器 — 电路、钣金、热管理与光学求解","descEn":"Sub-second offline engineering calculators for PCB signal integrity, sheet-metal springback, thermal cold-plates, optical raytracing, 3D packing, and Li-ion BMS.","descZh":"亚秒级离线工程计算器与数值求解器，覆盖 PCB 信号完整性、钣金回弹、散热冷板、光学追迹、3D 装箱与锂电池热电仿真。"};
     function getLang(){try{var v=localStorage.getItem(KEY);if(v==="zh"||v==="en")return v;}catch(e){}return String(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";}
     var lang=getLang();
     function apply(){
       document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+      document.title=lang==="zh"?META.titleZh:META.titleEn;
+      var md=document.querySelector('meta[name="description"]');
+      if(md) md.setAttribute("content",lang==="zh"?META.descZh:META.descEn);
       document.querySelectorAll("[data-en][data-zh]").forEach(function(el){
         var txt=lang==="zh"?el.getAttribute("data-zh"):el.getAttribute("data-en");
         if(el.tagName==="H1") el.innerHTML=txt;

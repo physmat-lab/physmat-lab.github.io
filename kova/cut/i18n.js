@@ -497,7 +497,7 @@ const DICT_ZH = {
   tier_pro_cta: "立即开通专业版（微信 / 支付宝）",
   tier_team_name: "车间团队 & Kova 通行证",
   tier_team_unit: "/ 席位 / 年（USD 计价）",
-  tier_team_f1: "一证通享 Kova PDF + Kova Cut + Kova Paper",
+  tier_team_f1: "通用授权覆盖 Kova PDF + Kova Cut + Kova Paper",
   tier_team_f2: "支持团队离线席位密钥（KOVA-PASS-*）",
   tier_team_f3: "支持物理隔离内网工位部署",
   tier_team_f4: "优先响应车间 CAD 几何解析支持",

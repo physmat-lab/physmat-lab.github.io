@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>PhysData · Industrial AOI Rare Micro-Defects Microscope Inspector</title>
   <meta name="theme-color" content="#08090A"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12,3 21,19 3,19' fill='%23111215' stroke='%235EBCB6' stroke-width='2'/%3E%3Ccircle cx='12' cy='14' r='2.4' fill='%23D8BA84'/%3E%3C/svg%3E"/>
   <style>
     :root {
       --bg-0: #08090A;
@@ -243,6 +244,14 @@
     .tier-list li::before { content: "• "; color: var(--cyan); font-weight: 700; }
     .rfq-status { font-size: 12px; color: var(--cyan); min-height: 18px; }
 
+    @keyframes skelPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.85; } }
+    .skel-item {
+      border-radius: 10px; background: var(--bg-1); border: 1px solid var(--line);
+      padding: 10px 11px; display: flex; flex-direction: column; gap: 7px;
+      animation: skelPulse 1.3s ease-in-out infinite;
+    }
+    .skel-bar { height: 10px; border-radius: 4px; background: rgba(255,255,255,0.08); }
+
     @media (max-width: 1120px) {
       .hero-strip, .workspace, .scope-layout, .pricing-grid { grid-template-columns: 1fr; }
       .scope-canvas-wrap { border-right: none; border-bottom: 1px solid var(--line); }
@@ -251,9 +260,53 @@
   </style>
   <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
   <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
-  <meta property="og:image" content="https://physmatlab.com/stations/assets/station3_solvers_hero.jpg"/>
+  <meta property="og:image" content="https://physmatlab.com/stations/assets/station2_synthdata_hero.jpg"/>
 </head>
 <body>
+<style data-kova-return-style="1">
+  .kova-return-bar{position:relative;z-index:50;flex:0 0 auto;width:100%;height:36px;min-height:36px;background:#0c0d10;border-bottom:1px solid rgba(255,255,255,0.08);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",sans-serif;font-size:12.5px;line-height:1;color:#b4b8c2}
+  .kova-return-bar-inner{max-width:1440px;height:100%;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  .kova-return-bar-inner::-webkit-scrollbar{display:none}
+  .kova-return-bar a{color:#b4b8c2;text-decoration:none;font-weight:500;display:inline-flex;align-items:center;height:100%;transition:color 140ms ease}
+  .kova-return-bar a:hover{color:#f7f8f8}
+  .kova-rb-links{display:inline-flex;align-items:center;gap:10px;flex:none}
+  .kova-rb-sep{color:rgba(255,255,255,0.22);user-select:none}
+  @media (max-width:560px){.kova-return-bar-inner{padding:0 14px;font-size:12px}}
+</style>
+<nav class="kova-return-bar" data-kova-return-bar="1" aria-label="Breadcrumb">
+  <div class="kova-return-bar-inner">
+    <a class="kova-rb-back" href="../index.html" data-rb-en="← Back to Vero Datasets" data-rb-zh="← 返回Vero 数据集">← Back to Vero Datasets</a>
+    <div class="kova-rb-links">
+      <a href="../../index.html" data-rb-en="Engineering" data-rb-zh="工程组件库">Engineering</a>
+      <span class="kova-rb-sep" aria-hidden="true">·</span>
+      <a href="../../../kova/index.html" data-rb-en="All Tools · Kova" data-rb-zh="全部工具 · Kova">All Tools · Kova</a>
+    </div>
+  </div>
+</nav>
+<script data-kova-return-script="1">
+(function(){
+  function getLang(){
+    try{var s=localStorage.getItem("kova_lang");if(s==="zh"||s==="en")return s;}catch(e){}
+    var dl=document.documentElement.getAttribute("data-lang")||document.documentElement.lang||"";
+    if(dl.toLowerCase().indexOf("zh")===0)return "zh";
+    if(dl.toLowerCase().indexOf("en")===0)return "en";
+    return String(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";
+  }
+  function syncBar(){
+    var bar=document.querySelector('[data-kova-return-bar="1"]');
+    if(!bar)return;
+    var zh=getLang()==="zh";
+    bar.querySelectorAll("[data-rb-en][data-rb-zh]").forEach(function(el){
+      el.textContent=zh?el.getAttribute("data-rb-zh"):el.getAttribute("data-rb-en");
+    });
+  }
+  syncBar();
+  window.addEventListener("storage",function(ev){if(ev.key==="kova_lang")syncBar();});
+  if(typeof MutationObserver==="function"){
+    new MutationObserver(syncBar).observe(document.documentElement,{attributes:true,attributeFilter:["lang","data-lang"]});
+  }
+})();
+</script>
   <header class="topbar">
     <div class="brand-group">
       <div class="brand-mark" aria-hidden="true">
@@ -457,7 +510,7 @@
             <span class="tier-badge"><span class="t-zh">无尘车间离线私有化</span><span class="t-en">Air-Gapped Fab License</span></span>
             <h3 class="tier-name"><span class="t-zh">企业级全产线 AOI 数据工场</span><span class="t-en">Enterprise Air-Gapped AOI Factory</span></h3>
             <div class="price-figure mono">$18,000</div>
-            <div class="price-cycle"><span class="t-zh">永久离线部署 · 零数据出厂 · 支持 NDA</span><span class="t-en">Perpetual on-prem · Zero data leaves fab · NDA</span></div>
+            <div class="price-cycle"><span class="t-zh">永久离线部署 · 数据零离厂 · 支持 NDA</span><span class="t-en">Perpetual on-prem · Zero data leaves fab · NDA</span></div>
             <ul class="tier-list">
               <li><span class="t-zh">无限量生成 4K 多通道（明场+暗场+同轴）缺陷样本</span><span class="t-en">Unlimited 4K multi-lighting (BF + DF + coaxial) synthesis</span></li>
               <li><span class="t-zh">支持叠合贵司真实良品底图（Golden Sample Blending）</span><span class="t-en">Supports blending onto your real golden-board backgrounds</span></li>
@@ -472,17 +525,11 @@
     </section>
   </main>
 
-  <script src="./dataset/preview_bundle.js"></script>
   <script>
     (function () {
-      const bundle = window.PHYSDATA_AOI_BUNDLE;
-      if (!bundle || !Array.isArray(bundle.scenes) || bundle.scenes.length === 0) {
-        document.body.innerHTML = '<div style="padding:40px;color:#F7F8F8;font-family:sans-serif">Missing dataset/preview_bundle.js. Run <code>node generator.mjs</code> first.</div>';
-        return;
-      }
-
-      const scenes = bundle.scenes;
-      const summary = bundle.summary;
+      let scenes = [];
+      let summary = null;
+      let bundleReady = false;
 
       const state = {
         lang: 'zh',
@@ -504,7 +551,26 @@
       const profCanvas = document.getElementById('profileCanvas');
       const profCtx = profCanvas.getContext('2d');
 
-      document.getElementById('kpiSnr').textContent = `${summary.snr_db_range.min.toFixed(1)}–${summary.snr_db_range.max.toFixed(1)} dB`;
+      function renderLoadingSkeleton() {
+        const zh = state.lang === 'zh';
+        document.getElementById('sceneCountLabel').textContent = zh ? '加载中…' : 'Loading…';
+        document.getElementById('activeTitle').textContent = zh ? '正在异步加载 24 个产线微缺陷样本…' : 'Loading 24 rare factory defect scenes asynchronously…';
+        document.getElementById('activeOpticsSub').textContent = 'ASYNC NON-BLOCKING';
+        document.getElementById('rleAuditBadge').textContent = 'LOADING…';
+        document.getElementById('sceneList').innerHTML = Array.from({ length: 6 }, () =>
+          '<div class="skel-item"><div class="skel-bar" style="width:40%"></div><div class="skel-bar" style="width:85%;height:12px"></div><div class="skel-bar" style="width:65%"></div></div>'
+        ).join('');
+        document.getElementById('metroGrid').innerHTML = Array.from({ length: 6 }, () =>
+          '<div class="skel-item"><div class="skel-bar" style="width:55%"></div><div class="skel-bar" style="width:78%;height:14px"></div></div>'
+        ).join('');
+        aoiCanvas.width = 416;
+        aoiCanvas.height = 416;
+        aoiCtx.fillStyle = '#07080A';
+        aoiCtx.fillRect(0, 0, 416, 416);
+        aoiCtx.fillStyle = 'rgba(216, 186, 132, 0.8)';
+        aoiCtx.font = '12px "JetBrains Mono", monospace';
+        aoiCtx.fillText('ASYNC LOADING 24-SCENE AOI BUNDLE...', 58, 212);
+      }
 
       function decodeSceneBuffers(scene) {
         if (decodedCache.has(scene.scene_id)) return decodedCache.get(scene.scene_id);
@@ -861,6 +927,10 @@
       }
 
       function renderAll() {
+        if (!bundleReady || !scenes.length) {
+          renderLoadingSkeleton();
+          return;
+        }
         renderSceneList();
         renderDetails();
         drawMicroscope();
@@ -869,6 +939,7 @@
 
       // Mouse pixel microscope probe
       aoiCanvas.addEventListener('mousemove', (ev) => {
+        if (!bundleReady || !scenes.length) return;
         const scene = getActiveScene();
         const { img, mask } = decodeSceneBuffers(scene);
         const vp = getViewport(scene);
@@ -896,7 +967,7 @@
           document.querySelectorAll('[data-cat]').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           state.catFilter = btn.getAttribute('data-cat');
-          renderSceneList();
+          if (bundleReady) renderSceneList();
         });
       });
 
@@ -905,24 +976,24 @@
           document.querySelectorAll('[data-zoom]').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           state.zoom = Number(btn.getAttribute('data-zoom'));
-          drawMicroscope();
+          if (bundleReady) drawMicroscope();
         });
       });
 
-      document.getElementById('chkMask').addEventListener('change', (e) => { state.showMask = e.target.checked; state.rawOnly = false; drawMicroscope(); });
-      document.getElementById('chkPoly').addEventListener('change', (e) => { state.showPoly = e.target.checked; state.rawOnly = false; drawMicroscope(); });
-      document.getElementById('chkScale').addEventListener('change', (e) => { state.showScale = e.target.checked; drawMicroscope(); });
-      document.getElementById('chkBbox').addEventListener('change', (e) => { state.showBbox = e.target.checked; state.rawOnly = false; drawMicroscope(); });
-      document.getElementById('chkFalseColor').addEventListener('change', (e) => { state.falseColor = e.target.checked; drawMicroscope(); });
+      document.getElementById('chkMask').addEventListener('change', (e) => { state.showMask = e.target.checked; state.rawOnly = false; if (bundleReady) drawMicroscope(); });
+      document.getElementById('chkPoly').addEventListener('change', (e) => { state.showPoly = e.target.checked; state.rawOnly = false; if (bundleReady) drawMicroscope(); });
+      document.getElementById('chkScale').addEventListener('change', (e) => { state.showScale = e.target.checked; if (bundleReady) drawMicroscope(); });
+      document.getElementById('chkBbox').addEventListener('change', (e) => { state.showBbox = e.target.checked; state.rawOnly = false; if (bundleReady) drawMicroscope(); });
+      document.getElementById('chkFalseColor').addEventListener('change', (e) => { state.falseColor = e.target.checked; if (bundleReady) drawMicroscope(); });
       document.getElementById('maskAlpha').addEventListener('input', (e) => {
         state.maskAlpha = Number(e.target.value) / 100;
         document.getElementById('maskAlphaVal').textContent = `${e.target.value}%`;
-        drawMicroscope();
+        if (bundleReady) drawMicroscope();
       });
       document.getElementById('btnToggleRaw').addEventListener('click', (e) => {
         state.rawOnly = !state.rawOnly;
         e.currentTarget.classList.toggle('active', state.rawOnly);
-        drawMicroscope();
+        if (bundleReady) drawMicroscope();
       });
 
       // Downloads (Raw PNG, Binary Mask PNG, COCO-RLE JSON, Full NDJSON)
@@ -952,30 +1023,35 @@
       }
 
       document.getElementById('btnDlPng').addEventListener('click', () => {
+        if (!bundleReady) return;
         const s = getActiveScene();
         const { img } = decodeSceneBuffers(s);
         exportBufferAsPng(img, s.optics.image_width_px, s.optics.image_height_px, `physdata_${s.scene_id.toLowerCase()}_raw.png`, 1);
       });
 
       document.getElementById('btnDlMask').addEventListener('click', () => {
+        if (!bundleReady) return;
         const s = getActiveScene();
         const { mask } = decodeSceneBuffers(s);
         exportBufferAsPng(mask, s.optics.image_width_px, s.optics.image_height_px, `physdata_${s.scene_id.toLowerCase()}_mask.png`, 255);
       });
 
       document.getElementById('btnDlSceneJson').addEventListener('click', () => {
+        if (!bundleReady) return;
         const s = getActiveScene();
         const { image_u8_b64, ...annotationOnly } = s;
         triggerDownload(`physdata_${s.scene_id.toLowerCase()}_annotation.json`, JSON.stringify(annotationOnly, null, 2), 'application/json');
       });
 
       window.downloadAllNdjson = function () {
+        if (!bundleReady) return;
         const body = scenes.map((s) => JSON.stringify(s)).join('\n') + '\n';
         triggerDownload('physdata_industrial_aoi_micro_defects_24scenes.ndjson', body, 'application/x-ndjson');
       };
       document.getElementById('btnDlAll').addEventListener('click', window.downloadAllNdjson);
 
       window.exportRfq = function (tierId, priceUsd) {
+        if (!bundleReady) return;
         const s = getActiveScene();
         const rfq = {
           product_sku: 'PHYSDATA-INDUSTRIAL-AOI-DEFECTS',
@@ -995,8 +1071,37 @@
           : `Exported physdata_rfq_${tierId}.json (submit via physmatlab.com/enterprise.html)`;
       };
 
-      window.addEventListener('resize', () => { drawIntensityProfile(); });
-      renderAll();
+      function mountBundle(bundle) {
+        if (!bundle || !Array.isArray(bundle.scenes) || bundle.scenes.length === 0) {
+          document.getElementById('sceneList').innerHTML = '<div style="padding:14px;color:var(--ink-2);font-size:12.5px">Missing dataset/preview_bundle.js. Run <code>node generator.mjs</code> first.</div>';
+          return;
+        }
+        scenes = bundle.scenes;
+        summary = bundle.summary;
+        bundleReady = true;
+        document.getElementById('kpiSnr').textContent = `${summary.snr_db_range.min.toFixed(1)}–${summary.snr_db_range.max.toFixed(1)} dB`;
+        renderAll();
+      }
+
+      function loadPreviewBundleAsync() {
+        if (window.PHYSDATA_AOI_BUNDLE) {
+          mountBundle(window.PHYSDATA_AOI_BUNDLE);
+          return;
+        }
+        renderLoadingSkeleton();
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = './dataset/preview_bundle.js';
+        s.onload = () => mountBundle(window.PHYSDATA_AOI_BUNDLE);
+        s.onerror = () => {
+          document.getElementById('rleAuditBadge').textContent = 'LOAD ERROR';
+          document.getElementById('sceneList').innerHTML = '<div style="padding:14px;color:var(--danger);font-size:12.5px">Failed to load dataset/preview_bundle.js.</div>';
+        };
+        document.body.appendChild(s);
+      }
+
+      window.addEventListener('resize', () => { if (bundleReady) drawIntensityProfile(); });
+      loadPreviewBundleAsync();
     })();
   </script>
 </body>
