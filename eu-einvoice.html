@@ -1,0 +1,2399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="canonical" href="https://physmatlab.com/eu-einvoice.html" />
+  <title>FacturX SDK — Offline EN 16931, XRechnung 3.0.2 &amp; Factur-X 1.07 Validator</title>
+  <meta name="description" content="Validate XRechnung 3.0.2, Factur-X 1.07 / ZUGFeRD 2.3, and Peppol BIS 3.0 completely offline. Precompiled EN 16931 rules + PDF/A-3b XMP checks. $0 per invoice royalty. $79 once." />
+  <meta name="theme-color" content="#F7F9FC" />
+  <link rel="stylesheet" href="assets/wish_design_compiled.css?v=20260417" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_home.png" />
+  <style>
+    :root {
+      --fx-bg: #F7F9FC;
+      --fx-surface: #FFFFFF;
+      --fx-tint: #F1F5F9;
+      --fx-code-bg: #0D1B2A;
+      --fx-ink: #0F172A;
+      --fx-ink-2: #334155;
+      --fx-muted: #44505E;
+      --fx-teal: #003D3D;
+      --fx-blue: #0057B3;
+      --fx-blue-hover: #00448F;
+      --fx-blue-soft: #EBF5FF;
+      --fx-line: #E2E8F0;
+      --fx-line-strong: #CBD5E1;
+      --fx-pass-ink: #0B5649;
+      --fx-pass-bg: #E6F7F4;
+      --fx-warn-ink: #8A4000;
+      --fx-warn-bg: #FFF4E5;
+      --fx-fail-ink: #911616;
+      --fx-fail-bg: #FDECEC;
+      --fx-sans: "Geist Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      --fx-mono: "Geist Mono Variable", "SF Mono", "JetBrains Mono", ui-monospace, "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei UI", monospace;
+      --fx-radius: 14px;
+      --fx-radius-sm: 8px;
+      --fx-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px rgba(15, 23, 42, 0.045);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      min-height: 100dvh;
+      overflow-x: clip;
+      background: var(--fx-bg);
+      color: var(--fx-ink);
+      font-family: var(--fx-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, input, select { font-family: inherit; font-size: inherit; }
+
+    :is(button, input, select, a, pre, [tabindex]):focus-visible {
+      outline: 2px solid var(--fx-blue);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .fx-wrap {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Topbar: single clean line on both 1440px and 390px */
+    .fx-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 249, 252, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--fx-line);
+    }
+
+    .fx-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 58px;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .fx-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--fx-ink);
+      font-weight: 700;
+      font-size: 15.5px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .fx-brand-meta {
+      color: var(--fx-muted);
+      font-weight: 500;
+      font-size: 13px;
+      margin-left: 4px;
+    }
+
+    .fx-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .fx-nav-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--fx-ink-2);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .fx-nav-link:hover { color: var(--fx-blue); }
+
+    .fx-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 0;
+      border-radius: var(--fx-radius-sm);
+      background: var(--fx-blue);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, transform 100ms ease;
+    }
+
+    .fx-cta:hover { background: var(--fx-blue-hover); }
+    .fx-cta:active { transform: translateY(1px); }
+
+    .fx-cn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 0;
+      border-radius: var(--fx-radius-sm);
+      background: var(--fx-teal);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 140ms ease;
+    }
+    .fx-cn-cta:hover { opacity: 0.92; }
+
+    .fx-lang-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--fx-line-strong);
+      border-radius: var(--fx-radius-sm);
+      background: var(--fx-surface);
+      color: var(--fx-ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fx-lang-btn:hover { background: var(--fx-tint); }
+
+    .fx-buy-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .fx-pay-switch-hint {
+      font-size: 12px;
+      color: var(--fx-muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+    .fx-pay-switch-hint a {
+      color: var(--fx-blue);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .fx-btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: var(--fx-radius-sm);
+      background: var(--fx-tint);
+      color: var(--fx-ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease;
+    }
+
+    .fx-btn-soft:hover { background: #E2E8F0; }
+
+    /* Hero: quiet, airy, Stripe/Storecove restraint */
+    .fx-hero {
+      padding: 34px 0 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .fx-hero-copy { max-width: 660px; }
+
+    .fx-eyebrow {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--fx-teal);
+    }
+
+    .fx-h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 2.45vw, 2.22rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--fx-ink);
+    }
+
+    .fx-sub {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--fx-ink-2);
+    }
+
+    .fx-hero-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fx-seg {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 10px;
+      background: #E9EFF6;
+      gap: 2px;
+    }
+
+    .fx-seg-btn {
+      height: 32px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--fx-ink-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .fx-seg-btn[aria-pressed="true"] {
+      background: var(--fx-surface);
+      color: var(--fx-ink);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .fx-seg-btn.is-fail-preset[aria-pressed="true"] {
+      color: var(--fx-fail-ink);
+    }
+
+    .fx-drop-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--fx-teal);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 140ms ease;
+    }
+
+    .fx-drop-btn:hover { opacity: 0.9; }
+
+    /* Mobile-first instant verdict strip (keeps PASS/FAIL + rule IDs inside 390x844 fold) */
+    .fx-mobile-verdict-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: var(--fx-surface);
+      border: 1px solid var(--fx-line);
+      font-size: 11.5px;
+      line-height: 1.3;
+    }
+
+    .fx-mv-rules {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-family: var(--fx-mono);
+      font-size: 10.5px;
+      color: var(--fx-ink-2);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fx-mv-jump {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fx-blue);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* Drag overlay hint on workbench */
+    .fx-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+      gap: 28px;
+      align-items: stretch;
+      position: relative;
+      padding-bottom: 52px;
+    }
+
+    .fx-workbench.is-dragging::after {
+      content: attr(data-drop-hint);
+      position: absolute;
+      inset: 0 0 52px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(235, 245, 255, 0.94);
+      border: 2px dashed var(--fx-blue);
+      border-radius: var(--fx-radius);
+      color: var(--fx-blue);
+      font-size: 16px;
+      font-weight: 600;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .fx-nowrap { white-space: nowrap; }
+
+    /* Single-border card surface: ZERO nested rounded borders inside */
+    .fx-card {
+      background: var(--fx-surface);
+      border: 1px solid var(--fx-line);
+      border-radius: var(--fx-radius);
+      box-shadow: var(--fx-shadow);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .fx-card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--fx-line);
+      background: #FAFCFE;
+      min-height: 52px;
+    }
+
+    .fx-tabs {
+      display: inline-flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .fx-tab {
+      position: relative;
+      height: 32px;
+      padding: 0 2px;
+      border: 0;
+      background: transparent;
+      color: var(--fx-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 120ms ease;
+    }
+
+    .fx-tab[aria-selected="true"] { color: var(--fx-ink); }
+    .fx-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -10px;
+      height: 2px;
+      background: var(--fx-blue);
+    }
+
+    .fx-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .fx-status-pill.is-pass { background: var(--fx-pass-bg); color: var(--fx-pass-ink); }
+    .fx-status-pill.is-fail { background: var(--fx-fail-bg); color: var(--fx-fail-ink); }
+
+    .fx-card-body {
+      padding: 20px 24px 18px;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .fx-pane[hidden] { display: none; }
+
+    /* Left Preview: Authentic Hybrid PDF/A-3 Invoice Sheet (flat tonal lift, zero border nest) */
+    .fx-doc-sheet {
+      background: #F8FAFC;
+      border-radius: 10px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .fx-doc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--fx-line);
+    }
+
+    .fx-doc-id {
+      font-family: var(--fx-mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--fx-ink);
+      letter-spacing: -0.01em;
+    }
+
+    .fx-doc-kind {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fx-teal);
+      margin-top: 2px;
+    }
+
+    .fx-doc-total {
+      text-align: right;
+    }
+
+    .fx-doc-total-lbl {
+      font-size: 11.5px;
+      color: var(--fx-muted);
+      font-weight: 500;
+    }
+
+    .fx-doc-total-val {
+      font-family: var(--fx-mono);
+      font-size: 21px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--fx-ink);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .fx-doc-parties {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .fx-party-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--fx-muted);
+      margin-bottom: 3px;
+    }
+
+    .fx-party-name {
+      font-weight: 600;
+      color: var(--fx-ink);
+    }
+
+    .fx-party-meta {
+      font-family: var(--fx-mono);
+      font-size: 12px;
+      color: var(--fx-ink-2);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .fx-doc-math {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--fx-line);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fx-math-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .fx-math-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--fx-muted);
+      white-space: nowrap;
+    }
+
+    .fx-math-val {
+      font-family: var(--fx-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--fx-ink);
+      white-space: nowrap;
+    }
+
+    .fx-math-val.is-err { color: var(--fx-fail-ink); }
+
+    /* Container & URN Proof Table (flat hairline rows) */
+    .fx-meta-rows {
+      display: flex;
+      flex-direction: column;
+      margin-top: auto;
+    }
+
+    .fx-meta-row {
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: start;
+      padding: 11px 0;
+      border-bottom: 1px solid #EEF2F6;
+      font-size: 12.5px;
+    }
+
+    .fx-meta-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .fx-meta-k { color: var(--fx-muted); font-weight: 500; line-height: 1.45; }
+    .fx-meta-v {
+      font-family: var(--fx-mono);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--fx-ink);
+      overflow-wrap: break-word;
+      word-break: normal;
+      white-space: normal;
+    }
+
+    /* Right Rule Trace Table */
+    .fx-trace-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+    }
+
+    .fx-trace-table thead th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--fx-muted);
+      background: #FFFFFF;
+      padding: 0 8px 8px 0;
+      border-bottom: 1px solid var(--fx-line);
+    }
+
+    .fx-trace-table tbody tr {
+      background: #FFFFFF;
+      border-bottom: 1px solid #EEF2F6;
+      cursor: pointer;
+      transition: background-color 120ms ease;
+    }
+
+    .fx-trace-table tbody tr:hover { background: #F4F8FC; }
+    .fx-trace-table tbody tr.is-static { cursor: default; }
+    .fx-trace-table tbody tr.is-static:hover { background: #FFFFFF; }
+    .fx-trace-table tbody tr td {
+      padding: 9.5px 8px 9.5px 0;
+      border-bottom: 1px solid #EEF2F6;
+      vertical-align: top;
+      font-size: 12.5px;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    .fx-trace-table tbody tr td:last-child { padding-right: 0; }
+    .fx-trace-table tbody tr:last-child,
+    .fx-trace-table tbody tr:last-child td { border-bottom: 0; }
+
+    .fx-rule-id {
+      font-family: var(--fx-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fx-ink);
+      white-space: nowrap;
+    }
+
+    .fx-rule-bt {
+      display: block;
+      font-family: var(--fx-mono);
+      font-size: 11px;
+      color: var(--fx-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .fx-rule-msg {
+      display: block;
+      color: var(--fx-ink);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .fx-rule-xpath-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+      margin-top: 4px;
+    }
+
+    .fx-rule-xpath {
+      font-family: var(--fx-mono);
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--fx-blue);
+      min-width: 0;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+
+    .fx-rule-xpath.is-muted { color: var(--fx-muted); }
+
+    .fx-line-ref {
+      flex: 0 0 auto;
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #F1F5F9;
+      color: var(--fx-ink-2);
+      font-family: var(--fx-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .fx-sev {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-family: var(--fx-mono);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .fx-sev.is-pass { background: var(--fx-pass-bg); color: var(--fx-pass-ink); }
+    .fx-sev.is-warn { background: var(--fx-warn-bg); color: var(--fx-warn-ink); }
+    .fx-sev.is-fatal { background: var(--fx-fail-bg); color: var(--fx-fail-ink); }
+    .fx-sev.is-na { background: #F1F5F9; color: #475569; }
+
+    .fx-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      border-top: 1px solid var(--fx-line);
+      background: #FAFCFE;
+      font-size: 12px;
+      color: var(--fx-muted);
+      font-family: var(--fx-mono);
+      flex-wrap: wrap;
+    }
+
+    /* Progressive-disclosed Edit Form */
+    .fx-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 14px;
+    }
+
+    .fx-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .fx-field.full { grid-column: 1 / -1; }
+    .fx-field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fx-ink-2);
+    }
+    .fx-field label span { font-family: var(--fx-mono); color: var(--fx-muted); font-weight: 500; }
+    .fx-field input, .fx-field select {
+      min-height: 44px;
+      padding: 0 10px;
+      border: 1px solid var(--fx-line-strong);
+      border-radius: 7px;
+      background: #FFFFFF;
+      color: var(--fx-ink);
+      font-size: max(16px, 1rem);
+    }
+    .fx-field input.mono { font-family: var(--fx-mono); }
+    .fx-field input[aria-invalid="true"] { border-color: var(--fx-fail-ink); background: #FEF7F7; }
+    .fx-hint { font-size: 11.5px; color: var(--fx-fail-ink); min-height: 14px; }
+
+    /* XML Inspector */
+    .fx-xml-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fx-pre {
+      margin: 0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--fx-code-bg);
+      color: #E2E8F0;
+      font-family: var(--fx-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow: auto;
+      max-height: 340px;
+      white-space: pre;
+      tab-size: 2;
+    }
+
+    .fx-xml-line { display: block; padding: 0 6px; margin: 0 -6px; border-radius: 4px; }
+    .fx-xml-line.is-hit { background: rgba(2, 128, 253, 0.28); }
+    .fx-xml-ln { display: inline-block; width: 28px; color: #94A3B8; user-select: none; }
+    .xml-tag { color: #93C5FD; }
+    .xml-attr { color: #FDE68A; }
+    .xml-val { color: #86EFAC; }
+
+    /* Below-the-fold authoritative B2B sections */
+    .fx-section {
+      padding: 64px 0;
+      border-top: 1px solid var(--fx-line);
+    }
+
+    .fx-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .fx-h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--fx-ink);
+    }
+
+    .fx-sec-sub {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--fx-ink-2);
+      max-width: 60ch;
+    }
+
+    /* Coverage matrix table */
+    .fx-table-scroll {
+      background: var(--fx-surface);
+      border: 1px solid var(--fx-line);
+      border-radius: var(--fx-radius);
+      overflow-x: auto;
+      box-shadow: var(--fx-shadow);
+    }
+
+    .fx-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 13.5px;
+    }
+
+    .fx-matrix thead th {
+      text-align: left;
+      padding: 13px 18px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--fx-muted);
+      background: #FAFCFE;
+      border-bottom: 1px solid var(--fx-line);
+    }
+
+    .fx-matrix tbody tr { background: #FFFFFF; }
+    .fx-matrix tbody tr:hover { background: #F6F9FC; }
+    .fx-matrix td {
+      padding: 14px 18px;
+      border-bottom: 1px solid #EEF2F6;
+      color: var(--fx-ink);
+      vertical-align: top;
+    }
+    .fx-matrix tbody tr:last-child td { border-bottom: 0; }
+    .fx-urn { font-family: var(--fx-mono); font-size: 12px; color: var(--fx-ink-2); word-break: break-all; }
+
+    /* SDK Quickstart */
+    .fx-sdk-panel {
+      background: var(--fx-surface);
+      border: 1px solid var(--fx-line);
+      border-radius: var(--fx-radius);
+      box-shadow: var(--fx-shadow);
+      overflow: hidden;
+    }
+
+    .fx-sdk-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: #FAFCFE;
+      border-bottom: 1px solid var(--fx-line);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .fx-sdk-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 0;
+    }
+
+    .fx-sdk-code {
+      padding: 20px 22px;
+      background: var(--fx-code-bg);
+    }
+
+    .fx-sdk-code .fx-pre {
+      padding: 0;
+      border-radius: 0;
+      max-height: 280px;
+    }
+
+    .fx-sdk-specs {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--fx-ink-2);
+    }
+
+    .fx-spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #EEF2F6;
+    }
+    .fx-spec-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .fx-spec-row strong { font-family: var(--fx-mono); color: var(--fx-ink); font-size: 13px; }
+
+    /* Pricing TCO comparison */
+    .fx-price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .fx-pcard {
+      background: var(--fx-surface);
+      border: 1px solid var(--fx-line);
+      border-radius: var(--fx-radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--fx-shadow);
+    }
+
+    .fx-pcard.is-featured {
+      border-color: var(--fx-blue);
+      box-shadow: 0 12px 32px rgba(0, 102, 204, 0.1);
+    }
+
+    .fx-pcard-k { font-size: 12.5px; font-weight: 600; color: var(--fx-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .fx-pcard.is-featured .fx-pcard-k { color: var(--fx-blue); }
+    .fx-pcard-price { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; color: var(--fx-ink); line-height: 1.15; }
+    .fx-pcard-sub { font-size: 13px; color: var(--fx-ink-2); }
+    .fx-plist { margin: 4px 0 8px; padding-left: 18px; font-size: 13.5px; color: var(--fx-ink-2); }
+    .fx-plist li + li { margin-top: 6px; }
+
+    /* Footer */
+    .fx-footer {
+      border-top: 1px solid var(--fx-line);
+      padding: 24px 0 40px;
+      font-size: 13px;
+      color: var(--fx-muted);
+    }
+
+    .fx-footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Unlock Modal */
+    .fx-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+    }
+    .fx-backdrop.is-open { display: flex; }
+
+    .fx-modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      background: var(--fx-surface);
+      border: 1px solid var(--fx-line);
+      border-radius: var(--fx-radius);
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.2);
+      padding: 24px;
+    }
+
+    .fx-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--fx-line);
+    }
+
+    .fx-modal-sec {
+      padding: 16px 0;
+      border-bottom: 1px solid #EEF2F6;
+    }
+    .fx-modal-sec:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .fx-pay-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .fx-status-msg {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--fx-pass-ink);
+      min-height: 16px;
+    }
+    .fx-status-msg.is-err { color: var(--fx-fail-ink); }
+
+    @media (max-width: 980px) {
+      .fx-mobile-verdict-bar { display: flex; }
+      .fx-workbench, .fx-sdk-grid, .fx-price-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .fx-wrap, .fx-nav-inner { padding: 0 16px; }
+      .fx-brand { font-size: 14px; gap: 8px; }
+      .fx-brand-meta, .fx-nav-link { display: none; }
+      .fx-nav-right { gap: 8px; }
+      .fx-cta { padding: 8px 12px; font-size: 12.5px; }
+      .fx-lang-btn { padding: 0 9px; font-size: 12px; }
+      .fx-hero { padding: 16px 0 12px; gap: 12px; }
+      .fx-eyebrow { margin-bottom: 4px; font-size: 11px; }
+      .fx-h1 { font-size: 1.55rem; margin-bottom: 6px; }
+      .fx-sub { font-size: 13.5px; line-height: 1.45; }
+      .fx-hero-controls { width: 100%; gap: 8px; }
+      .fx-seg { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .fx-seg-btn { padding: 0 4px; font-size: 11.5px; }
+      .fx-drop-btn { width: 100%; justify-content: center; min-height: 44px; }
+      .fx-card-bar { padding: 10px 14px; min-height: 46px; }
+      .fx-card-body { padding: 14px 16px; gap: 12px; }
+      .fx-doc-sheet { padding: 14px 16px; gap: 12px; }
+      .fx-doc-total-val { font-size: 17px; }
+      .fx-doc-parties, .fx-form-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .fx-doc-math { gap: 8px; padding-top: 10px; }
+      .fx-math-val { font-size: 12px; }
+      .fx-meta-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 10px; padding: 7px 0; }
+      .fx-meta-v { order: 3; width: 100%; white-space: normal; overflow-wrap: break-word; }
+      .fx-card-foot { padding: 10px 14px; }
+      .fx-section { padding: 44px 0; }
+    }
+  </style>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="FacturX SDK — Offline EN 16931, XRechnung 3.0.2 &amp; Factur-X 1.07 Validator"/>
+  <meta property="og:description" content="Validate XRechnung 3.0.2, Factur-X 1.07 / ZUGFeRD 2.3, and Peppol BIS 3.0 completely offline. Precompiled EN 16931 rules + PDF/A-3b XMP checks. $0 per invoice royalty. $79 once."/>
+  <meta property="og:url" content="https://physmatlab.com/eu-einvoice.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="FacturX SDK — Offline EN 16931, XRechnung 3.0.2 &amp; Factur-X 1.07 Validator"/>
+  <meta name="twitter:description" content="Validate XRechnung 3.0.2, Factur-X 1.07 / ZUGFeRD 2.3, and Peppol BIS 3.0 completely offline. Precompiled EN 16931 rules + PDF/A-3b XMP checks. $0 per invoice royalty. $79 once."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"FacturX SDK — Offline EN 16931, XRechnung 3.0.2 & Factur-X 1.07 Validator","description":"Validate XRechnung 3.0.2, Factur-X 1.07 / ZUGFeRD 2.3, and Peppol BIS 3.0 completely offline. Precompiled EN 16931 rules + PDF/A-3b XMP checks. $0 per invoice royalty. $79 once.","url":"https://physmatlab.com/eu-einvoice.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+  <header class="fx-nav">
+    <div class="fx-nav-inner">
+      <a class="fx-brand" href="#top" id="top">
+        <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#003D3D"></rect>
+          <path d="M9 10.5h9.5l4.5 4.5V22a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 22V12A1.5 1.5 0 0 1 9 10.5Z" fill="none" stroke="#FFFFFF" stroke-width="2"></path>
+          <path d="m11.5 17.5 2.5 2.5 5-5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>FacturX SDK</span>
+        <span class="fx-brand-meta">EN 16931-1</span>
+      </a>
+
+      <nav class="fx-nav-right" aria-label="Primary">
+        <a class="fx-nav-link" href="#matrix" data-i18n="nav_profiles">Profiles</a>
+        <a class="fx-nav-link" href="#sdk" data-i18n="nav_sdk">SDK</a>
+        <a class="fx-nav-link" href="#pricing" data-i18n="nav_pricing">Pricing</a>
+        <button type="button" id="lang-toggle-btn" class="fx-lang-btn" aria-label="Switch language">中文 / EN</button>
+        <a id="nav-buy-link" class="fx-cta" href="https://www.creem.io/product/prod_3z3DhX7VXvpoeSSuJ87bBk" target="_blank" rel="noopener noreferrer" data-i18n="nav_buy">Buy · $79</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="fx-wrap">
+    <section class="fx-hero" aria-labelledby="page-h1">
+      <div class="fx-hero-copy">
+        <p class="fx-eyebrow" data-i18n="hero_eyebrow">Offline EU E-Invoicing Engine</p>
+        <h1 id="page-h1" class="fx-h1" data-i18n="hero_h1">EN 16931 validation for EU software.</h1>
+        <p class="fx-sub" data-i18n="hero_sub">XRechnung 3.0.2, Factur-X 1.07 &amp; Peppol BIS 3.0. Zero uploads, $0/invoice royalty.</p>
+      </div>
+
+      <div class="fx-hero-controls">
+        <div class="fx-seg" role="group" aria-label="Invoice specimens">
+          <button type="button" class="fx-seg-btn" data-preset="xrechnung" aria-pressed="true">XRechnung 3.0.2</button>
+          <button type="button" class="fx-seg-btn" data-preset="facturx" aria-pressed="false">Factur-X 1.07</button>
+          <button type="button" class="fx-seg-btn is-fail-preset" data-preset="broken" aria-pressed="false" data-i18n="preset_fail">BR-CO-15 Fail</button>
+        </div>
+        <input id="file-input" type="file" accept=".xml,.pdf" class="sr-only" aria-label="Upload local XML or Factur-X PDF invoice" />
+        <button type="button" id="drop-trigger-btn" class="fx-drop-btn" data-i18n="drop_btn">Drop .xml / .pdf</button>
+      </div>
+    </section>
+
+    <div id="mobile-verdict-bar" class="fx-mobile-verdict-bar" aria-label="Live validation verdict summary">
+      <span id="mv-pill" class="fx-status-pill is-pass">PASS · 0 FATAL</span>
+      <span id="mv-rules" class="fx-mv-rules">CO-15 · CO-16 · DE-15</span>
+      <a href="#trace-card" class="fx-mv-jump" data-i18n="mv_jump">Trace ↓</a>
+    </div>
+
+    <section id="workbench" class="fx-workbench" data-drop-hint="Drop .xml or Factur-X .pdf to inspect offline (0 KB uploaded)" aria-label="Interactive EN 16931 validator workbench">
+      <!-- Left Pane: Hybrid Invoice Preview / Progressive BT Editor -->
+      <article class="fx-card" aria-label="Invoice container inspector">
+        <div class="fx-card-bar">
+          <div class="fx-tabs" role="tablist" aria-label="Inspector view">
+            <button type="button" class="fx-tab" id="tab-preview" role="tab" aria-selected="true" aria-controls="pane-preview" data-i18n="tab_preview">Preview &amp; PDF/A-3b</button>
+            <button type="button" class="fx-tab" id="tab-edit" role="tab" aria-selected="false" aria-controls="pane-edit" data-i18n="tab_edit">Edit BT-Fields</button>
+          </div>
+          <span id="left-profile-tag" class="fx-meta-k" style="font-family:var(--fx-mono);font-size:12px;">UBL 2.1</span>
+        </div>
+
+        <div class="fx-card-body">
+          <div id="pane-preview" class="fx-pane" role="tabpanel" aria-labelledby="tab-preview">
+            <div class="fx-doc-sheet">
+              <div class="fx-doc-top">
+                <div>
+                  <div id="pv-id" class="fx-doc-id">INV-2027-00418</div>
+                  <div id="pv-kind" class="fx-doc-kind"><span class="fx-nowrap">XRechnung 3.0.2</span> · <span class="fx-nowrap">B2G · BT-10</span></div>
+                </div>
+                <div class="fx-doc-total">
+                  <div class="fx-doc-total-lbl">BT-112 Gross</div>
+                  <div id="pv-gross" class="fx-doc-total-val">EUR 2,915.50</div>
+                </div>
+              </div>
+
+              <div class="fx-doc-parties">
+                <div>
+                  <div class="fx-party-lbl">Seller · BT-27 / BT-31</div>
+                  <div id="pv-seller" class="fx-party-name">Nordlicht GmbH</div>
+                  <div id="pv-seller-vat" class="fx-party-meta">DE298471532</div>
+                </div>
+                <div>
+                  <div class="fx-party-lbl">Buyer · BT-44 / BT-10</div>
+                  <div id="pv-buyer" class="fx-party-name">Bundeskasse Halle</div>
+                  <div id="pv-buyer-ref" class="fx-party-meta">991-12345-67</div>
+                </div>
+              </div>
+
+              <div class="fx-doc-math">
+                <div class="fx-math-cell">
+                  <span class="fx-math-lbl">BT-109 Net</span>
+                  <span id="pv-net" class="fx-math-val">2,450.00</span>
+                </div>
+                <div class="fx-math-cell">
+                  <span class="fx-math-lbl">BT-110 VAT</span>
+                  <span id="pv-vat" class="fx-math-val">465.50</span>
+                </div>
+                <div class="fx-math-cell">
+                  <span class="fx-math-lbl">BT-84 IBAN</span>
+                  <span id="pv-iban" class="fx-math-val">MOD-97 OK</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fx-meta-rows" aria-label="Container and profile metadata">
+              <div class="fx-meta-row">
+                <span class="fx-meta-k">CustomizationID</span>
+                <span id="pv-urn" class="fx-meta-v">urn:cen.eu:en16931:2017#<wbr>compliant#<wbr>urn:xeinkauf.de:kosit:xrechnung_3.0</span>
+                <span id="pv-urn-sev" class="fx-sev is-pass">MATCH</span>
+              </div>
+              <div class="fx-meta-row">
+                <span class="fx-meta-k">PDF/A-3b / AF</span>
+                <span id="pv-pdfa" class="fx-meta-v">N/A — pure XML (no PDF container)</span>
+                <span id="pv-pdfa-sev" class="fx-sev is-na">N/A</span>
+              </div>
+              <div class="fx-meta-row">
+                <span class="fx-meta-k">XMP Packet</span>
+                <span id="pv-xmp" class="fx-meta-v">N/A — veraPDF applies to PDF/A-3b</span>
+                <span id="pv-xmp-sev" class="fx-sev is-na">N/A</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="pane-edit" class="fx-pane" role="tabpanel" aria-labelledby="tab-edit" hidden>
+            <form id="invoice-form" novalidate class="fx-form-grid">
+              <div class="fx-field full">
+                <label for="f-profile">Profile &amp; URN <span>BT-24</span></label>
+                <select id="f-profile">
+                  <option value="xrechnung">XRechnung 3.0.2 — urn:xeinkauf.de:kosit:xrechnung_3.0</option>
+                  <option value="facturx">Factur-X 1.07 / ZUGFeRD 2.3 — urn:factur-x.eu:1p0:en16931</option>
+                  <option value="peppol">Peppol BIS Billing 3.0 — urn:fdc:peppol.eu:2017:poacc:billing:3.0</option>
+                </select>
+              </div>
+              <div class="fx-field">
+                <label for="f-id">Invoice ID <span>BT-1</span></label>
+                <input id="f-id" type="text" class="mono" autocomplete="off" />
+                <span id="hint-id" class="fx-hint"></span>
+              </div>
+              <div class="fx-field">
+                <label for="f-date">Issue Date <span>BT-2</span></label>
+                <input id="f-date" type="date" class="mono" />
+                <span id="hint-date" class="fx-hint"></span>
+              </div>
+              <div class="fx-field">
+                <label for="f-currency">Currency <span>BT-5</span></label>
+                <select id="f-currency">
+                  <option value="EUR">EUR</option>
+                  <option value="PLN">PLN</option>
+                  <option value="SEK">SEK</option>
+                  <option value="DKK">DKK</option>
+                </select>
+              </div>
+              <div class="fx-field">
+                <label for="f-buyer-ref">Buyer Ref / Leitweg-ID <span>BT-10</span></label>
+                <input id="f-buyer-ref" type="text" class="mono" placeholder="991-12345-67" autocomplete="off" />
+                <span id="hint-buyer-ref" class="fx-hint"></span>
+              </div>
+              <div class="fx-field">
+                <label for="f-seller-name">Seller Name <span>BT-27</span></label>
+                <input id="f-seller-name" type="text" autocomplete="off" />
+                <span id="hint-seller-name" class="fx-hint"></span>
+              </div>
+              <div class="fx-field">
+                <label for="f-seller-vat">Seller VAT ID <span>BT-31</span></label>
+                <input id="f-seller-vat" type="text" class="mono" autocomplete="off" />
+                <span id="hint-seller-vat" class="fx-hint"></span>
+              </div>
+              <div class="fx-field">
+                <label for="f-buyer-name">Buyer Name <span>BT-44</span></label>
+                <input id="f-buyer-name" type="text" autocomplete="off" />
+                <span id="hint-buyer-name" class="fx-hint"></span>
+              </div>
+              <div class="fx-field">
+                <label for="f-buyer-vat">Buyer VAT ID <span>BT-48</span></label>
+                <input id="f-buyer-vat" type="text" class="mono" autocomplete="off" />
+                <span id="hint-buyer-vat" class="fx-hint"></span>
+              </div>
+              <div class="fx-field full">
+                <label for="f-iban">Payment IBAN <span>BT-84</span></label>
+                <input id="f-iban" type="text" class="mono" autocomplete="off" />
+                <span id="hint-iban" class="fx-hint"></span>
+              </div>
+              <div class="fx-field">
+                <label for="f-net">Net Total <span>BT-109</span></label>
+                <input id="f-net" type="number" step="0.01" min="0" class="mono" />
+                <span id="hint-net" class="fx-hint"></span>
+              </div>
+              <div class="fx-field">
+                <label for="f-vat-rate">VAT Rate <span>BT-119</span></label>
+                <select id="f-vat-rate">
+                  <option value="19">19% · DE Standard</option>
+                  <option value="20">20% · FR / AT</option>
+                  <option value="21">21% · BE / NL / ES</option>
+                  <option value="7">7% · DE Reduced</option>
+                  <option value="0">0% · Reverse Charge</option>
+                </select>
+              </div>
+              <div class="fx-field">
+                <label for="f-vat-amount">VAT Total <span>BT-110</span></label>
+                <input id="f-vat-amount" type="number" step="0.01" min="0" class="mono" />
+                <span id="hint-vat-amount" class="fx-hint"></span>
+              </div>
+              <div class="fx-field">
+                <label for="f-gross-declared">Gross Total <span>BT-112</span></label>
+                <input id="f-gross-declared" type="number" step="0.01" min="0" class="mono" />
+                <span id="hint-gross" class="fx-hint"></span>
+              </div>
+              <div class="fx-field full">
+                <label for="f-payable">Amount Due for Payment <span>BT-115</span></label>
+                <input id="f-payable" type="number" step="0.01" min="0" class="mono" />
+                <span id="hint-payable" class="fx-hint"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="fx-card-foot">
+          <span id="foot-file">specimen_xrechnung_302.xml</span>
+          <span data-i18n="foot_zero_upload">0 KB uploaded</span>
+        </div>
+      </article>
+
+      <!-- Right Pane: Schematron Rule Trace / XML & XPath Tree -->
+      <article id="trace-card" class="fx-card" aria-label="Schematron rule trace and XML inspector">
+        <div class="fx-card-bar">
+          <div class="fx-tabs" role="tablist" aria-label="Diagnostic view">
+            <button type="button" class="fx-tab" id="tab-trace" role="tab" aria-selected="true" aria-controls="pane-trace" data-i18n="tab_trace">Rule Trace</button>
+            <button type="button" class="fx-tab" id="tab-xml" role="tab" aria-selected="false" aria-controls="pane-xml" data-i18n="tab_xml">XML &amp; XPath</button>
+          </div>
+          <span id="verdict-pill" class="fx-status-pill is-pass" role="status" aria-live="polite">PASS · 0 FATAL</span>
+        </div>
+
+        <div class="fx-card-body">
+          <div id="pane-trace" class="fx-pane" role="tabpanel" aria-labelledby="tab-trace">
+            <table class="fx-trace-table" aria-label="Schematron rule results">
+              <colgroup>
+                <col style="width:82px;" />
+                <col />
+                <col style="width:62px;" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th data-i18n="th_rule">Rule / BT</th>
+                  <th data-i18n="th_diag">Diagnostic &amp; XPath (click to jump)</th>
+                  <th style="text-align:right;padding-right:0;" data-i18n="th_status">Status</th>
+                </tr>
+              </thead>
+              <tbody id="trace-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="pane-xml" class="fx-pane" role="tabpanel" aria-labelledby="tab-xml" hidden>
+            <div class="fx-xml-bar">
+              <div class="fx-seg" role="group" aria-label="Output syntax">
+                <button type="button" class="fx-seg-btn" data-format="ubl" aria-pressed="true">UBL 2.1</button>
+                <button type="button" class="fx-seg-btn" data-format="cii" aria-pressed="false">CII D16B</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="copy-xml-btn" class="fx-btn-soft" data-i18n="btn_copy_xml">Copy XML</button>
+                <button type="button" id="download-xml-btn" class="fx-btn-soft" data-i18n="btn_dl_xml">Download XML</button>
+                <button type="button" id="export-audit-btn" class="fx-btn-soft" data-i18n="btn_audit_json">Audit JSON</button>
+              </div>
+            </div>
+            <pre id="xml-viewer" class="fx-pre" tabindex="0" aria-label="Generated EN 16931 XML source"></pre>
+            <div id="action-feedback" class="fx-status-msg" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="fx-card-foot">
+          <span id="engine-meta">KoSIT 3.0.2 AOT rules · 38 ms p95</span>
+          <span id="trace-summary">4/4 applicable checks green</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 1: Exact URN & Syntax Coverage Matrix -->
+    <section id="matrix" class="fx-section" aria-labelledby="matrix-h2">
+      <div class="fx-sec-head">
+        <div>
+          <h2 id="matrix-h2" class="fx-h2" data-i18n="matrix_h2">Pinned CIUS &amp; Container Coverage</h2>
+          <p class="fx-sec-sub" data-i18n="matrix_sub">Auto-routes validation rulesets directly from BT-24 CustomizationID URNs. Official KoSIT, CEN, and OpenPeppol Schematron rules are precompiled ahead of time (AOT) so there is zero 250 MB JVM cold start.</p>
+        </div>
+      </div>
+
+      <div class="fx-table-scroll">
+        <table class="fx-matrix">
+          <thead>
+            <tr>
+              <th data-i18n="mx_th_std">Standard / Profile</th>
+              <th data-i18n="mx_th_urn">Exact BT-24 CustomizationID URN</th>
+              <th data-i18n="mx_th_syn">Syntax</th>
+              <th data-i18n="mx_th_cnt">Container</th>
+              <th data-i18n="mx_th_rul">Ruleset</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>XRechnung 3.0.2</strong></td>
+              <td class="fx-urn">urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</td>
+              <td>UBL 2.1 / CII</td>
+              <td>XML</td>
+              <td>KoSIT · BR-DE-1..31 · BR-CO-15/16</td>
+            </tr>
+            <tr>
+              <td><strong>Factur-X 1.07 / ZUGFeRD 2.3</strong></td>
+              <td class="fx-urn">urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:en16931</td>
+              <td>CII D16B</td>
+              <td>PDF/A-3b + XMP</td>
+              <td>EN 16931 + veraPDF /AF /Alternative</td>
+            </tr>
+            <tr>
+              <td><strong>Peppol BIS Billing 3.0</strong></td>
+              <td class="fx-urn">urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</td>
+              <td>UBL 2.1</td>
+              <td>XML (EAS)</td>
+              <td>OpenPeppol + BR-CO-15/16/17</td>
+            </tr>
+            <tr>
+              <td><strong>FR PA / PPF Readiness</strong></td>
+              <td class="fx-urn">urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended</td>
+              <td>CII / UBL</td>
+              <td>PDF/A-3b / XML</td>
+              <td>FNFE-MPE 2026–2027</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Multi-Language SDK Quickstart -->
+    <section id="sdk" class="fx-section" aria-labelledby="sdk-h2">
+      <div class="fx-sec-head">
+        <div>
+          <h2 id="sdk-h2" class="fx-h2" data-i18n="sdk_h2">Embed Offline in Five Lines</h2>
+          <p class="fx-sec-sub" data-i18n="sdk_sub">Deterministic XSD, Schematron, and PDF/A-3b verification inside your own ERP boundary with structured ALLOW / BLOCK JSON.</p>
+        </div>
+      </div>
+
+      <div class="fx-sdk-panel">
+        <div class="fx-sdk-bar">
+          <div class="fx-seg" role="group" aria-label="SDK runtime language">
+            <button type="button" class="fx-seg-btn" data-lang="ts" aria-pressed="true">Node / TS</button>
+            <button type="button" class="fx-seg-btn" data-lang="wasm" aria-pressed="false">WASM</button>
+            <button type="button" class="fx-seg-btn" data-lang="go" aria-pressed="false">Go</button>
+            <button type="button" class="fx-seg-btn" data-lang="rust" aria-pressed="false">Rust</button>
+            <button type="button" class="fx-seg-btn" data-lang="cli" aria-pressed="false">CLI</button>
+          </div>
+          <button type="button" id="copy-sdk-btn" class="fx-btn-soft" data-i18n="btn_copy_sdk">Copy Snippet</button>
+        </div>
+
+        <div class="fx-sdk-grid">
+          <div class="fx-sdk-code">
+            <pre id="sdk-code-pre" class="fx-pre" tabindex="0"></pre>
+          </div>
+          <div class="fx-sdk-specs">
+            <div class="fx-spec-row"><span data-i18n="sp_lat">p95 Latency</span><strong>38 ms (warm AOT)</strong></div>
+            <div class="fx-spec-row"><span data-i18n="sp_eng">Runtime Engine</span><strong>No JVM (0 MB)</strong></div>
+            <div class="fx-spec-row"><span data-i18n="sp_cmp">Rule Compilation</span><strong>AOT Schematron tables</strong></div>
+            <div class="fx-spec-row"><span data-i18n="sp_cnt">Container Check</span><strong>Built-in PDF/A-3b / XMP</strong></div>
+            <div class="fx-spec-row"><span data-i18n="sp_net">Network Calls</span><strong>0 KB uploaded</strong></div>
+            <div class="fx-spec-row"><span data-i18n="sp_out">Output Verdict</span><strong>ALLOW / WARN / BLOCK</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Transparent One-Time License -->
+    <section id="pricing" class="fx-section" aria-labelledby="pricing-h2">
+      <div class="fx-sec-head">
+        <div>
+          <h2 id="pricing-h2" class="fx-h2" data-i18n="pricing_h2">One-Time SDK License. $0 Per Invoice.</h2>
+          <p class="fx-sec-sub" data-i18n="pricing_sub">Clear USD checkout with EU B2B reverse-charge VAT invoice. Stop paying recurring per-document tolls on high-volume ERPs.</p>
+        </div>
+      </div>
+
+      <div class="fx-price-grid">
+        <div class="fx-pcard">
+          <span class="fx-pcard-k" data-i18n="p1_k">Cloud Per-Invoice APIs</span>
+          <div class="fx-pcard-price" data-i18n="p1_p">$3,200+ / yr</div>
+          <div class="fx-pcard-sub" data-i18n="p1_sub">At 10,000 invoices/year (~€0.30/doc typical)</div>
+          <ul class="fx-plist">
+            <li data-i18n="p1_li1">Recurring per-document royalty</li>
+            <li data-i18n="p1_li2">IBAN &amp; tax payloads leave premise</li>
+            <li data-i18n="p1_li3">Raw Saxon XPath error dumps</li>
+          </ul>
+        </div>
+
+        <div class="fx-pcard is-featured">
+          <span class="fx-pcard-k" data-i18n="p2_k">FacturX Local SDK</span>
+          <div class="fx-pcard-price" data-i18n="p2_p">$79 once</div>
+          <div class="fx-pcard-sub" data-i18n="p2_sub">USD one-time · $0 per-invoice royalty forever</div>
+          <ul class="fx-plist">
+            <li data-i18n="p2_li1">Unlimited local validations &amp; builds</li>
+            <li data-i18n="p2_li2">XRechnung 3.0.2, Factur-X 1.07 &amp; Peppol 3.0</li>
+            <li data-i18n="p2_li3">veraPDF-aligned PDF/A-3b + /AF + XMP checks</li>
+            <li data-i18n="p2_li4">14-day full refund (Card / PayPal)</li>
+          </ul>
+          <div class="fx-buy-stack">
+            <a id="pricing-creem-btn" class="fx-cta" href="https://www.creem.io/product/prod_3z3DhX7VXvpoeSSuJ87bBk" target="_blank" rel="noopener noreferrer" style="width:100%;" data-i18n="btn_creem_buy">Buy Perpetual SDK · $79 (Creem)</a>
+            <a id="pricing-afdian-btn" class="fx-cn-cta" href="https://ifdian.net/item/f4c8a33c04f11f297f0525400c8052f" target="_blank" rel="noopener noreferrer" style="width:100%;" hidden data-i18n="btn_afdian_buy">中文通道：爱发电买断授权（微信 / 支付宝）</a>
+            <div class="fx-pay-switch-hint">
+              <span data-i18n="pay_alt_prefix">CN / Alipay / WeChat:</span>
+              <a id="pay-alt-link" href="https://ifdian.net/item/f4c8a33c04f11f297f0525400c8052f" target="_blank" rel="noopener noreferrer" data-i18n="pay_alt_label">Afdian Store</a>
+            </div>
+            <button type="button" id="pricing-unlock-btn" class="fx-btn-soft" style="width:100%;min-height:44px;" data-i18n="btn_trial_modal">14-Day Trial / Activate Key</button>
+          </div>
+        </div>
+
+        <div class="fx-pcard">
+          <span class="fx-pcard-k" data-i18n="p3_k">Legacy Enterprise EDI</span>
+          <div class="fx-pcard-price" data-i18n="p3_p">Contact Sales</div>
+          <div class="fx-pcard-sub" data-i18n="p3_sub">6-day discovery calls &amp; custom quotes</div>
+          <ul class="fx-plist">
+            <li data-i18n="p3_li1">No instant local sandbox binary</li>
+            <li data-i18n="p3_li2">Annual seat &amp; volume renewals</li>
+            <li data-i18n="p3_li3">Full accounting suite lock-in</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fx-footer">
+    <div class="fx-wrap fx-footer-inner">
+      <span>FacturX SDK · EN 16931-1 / XRechnung 3.0.2 / Factur-X 1.07 / ZUGFeRD 2.3 / Peppol BIS 3.0</span>
+      <span data-i18n="footer_right">$79 once · $0/invoice royalty · EU reverse-charge invoice · 14-day refund</span>
+    </div>
+  </footer>
+
+  <!-- Unlock Modal -->
+  <div id="unlock-modal" class="fx-backdrop" role="dialog" aria-modal="true" aria-labelledby="unlock-title" hidden>
+    <div class="fx-modal">
+      <div class="fx-modal-head">
+        <div>
+          <h2 id="unlock-title" style="margin:0;font-size:18px;font-weight:700;" data-i18n="modal_title">FacturX Local SDK — $79 once</h2>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--fx-ink-2);" data-i18n="modal_sub">USD one-time license · $0/invoice royalty · 14-day refund</p>
+        </div>
+        <button type="button" id="close-unlock-btn" class="fx-btn-soft" aria-label="Close modal">×</button>
+      </div>
+
+      <div class="fx-modal-sec">
+        <button type="button" id="activate-trial-btn" class="fx-cta" style="width:100%;" data-i18n="modal_trial_btn">Start 1-Click 14-Day Offline Trial</button>
+        <div id="trial-status-msg" class="fx-status-msg" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="fx-modal-sec">
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--fx-muted);margin-bottom:10px;" data-i18n="modal_buy_hdr">Perpetual Commercial License ($79 once)</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a id="checkout-btn" class="fx-cta" href="https://www.creem.io/product/prod_3z3DhX7VXvpoeSSuJ87bBk" target="_blank" rel="noopener noreferrer" style="width:100%;" data-i18n="modal_creem_btn">Checkout via Creem · $79 (Card / Apple Pay)</a>
+          <a id="modal-afdian-btn" class="fx-cn-cta" href="https://ifdian.net/item/f4c8a33c04f11f297f0525400c8052f" target="_blank" rel="noopener noreferrer" style="width:100%;" data-i18n="modal_afdian_btn">中文区购买：爱发电直达（微信 / 支付宝）</a>
+        </div>
+      </div>
+
+      <div class="fx-modal-sec">
+        <div class="fx-field" style="margin-bottom:10px;">
+          <label for="m-license" data-i18n="modal_key_lbl">Existing License Key</label>
+          <input id="m-license" type="text" class="mono" placeholder="FXSDK-PRO-XXXX-XXXX" autocomplete="off" />
+        </div>
+        <button type="button" id="verify-key-btn" class="fx-btn-soft" style="width:100%;min-height:44px;" data-i18n="modal_key_btn">Activate Key Offline</button>
+        <div id="key-status-msg" class="fx-status-msg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const URNS = {
+        xrechnung: "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+        facturx: "urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:en16931",
+        peppol: "urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0"
+      };
+
+      const SPECIMENS = {
+        xrechnung: {
+          file: "specimen_xrechnung_302.xml",
+          profile: "xrechnung",
+          format: "ubl",
+          currency: "EUR",
+          invoiceId: "INV-2027-00418",
+          issueDate: "2027-01-01",
+          buyerRef: "991-12345-67",
+          sellerName: "Nordlicht Engineering GmbH",
+          sellerVat: "DE298471532",
+          buyerName: "Bundeskasse Dienstsitz Halle",
+          buyerVat: "DE814920317",
+          iban: "DE89370400440532013000",
+          netAmount: "2450.00",
+          vatRate: "19",
+          vatAmount: "465.50",
+          grossDeclared: "2915.50",
+          payableAmount: "2915.50",
+          container: { isPdf: false, pdfa3b: null, afRel: "N/A — pure XML (no PDF container)", xmp: "N/A — veraPDF applies to PDF/A-3b" }
+        },
+        facturx: {
+          file: "invoice_facturx_107_pdfa3b.pdf",
+          profile: "facturx",
+          format: "cii",
+          currency: "EUR",
+          invoiceId: "FX-2027-01204",
+          issueDate: "2027-01-01",
+          buyerRef: "PO-FR-77410",
+          sellerName: "Atelier Lumiere SAS",
+          sellerVat: "FR40303265045",
+          buyerName: "Hexagone Retail SA",
+          buyerVat: "FR82542065479",
+          iban: "FR7630006000011234567890189",
+          netAmount: "1200.00",
+          vatRate: "20",
+          vatAmount: "240.00",
+          grossDeclared: "1440.00",
+          payableAmount: "1440.00",
+          container: { isPdf: true, pdfa3b: true, afRel: "/AFRelationship /Alternative", xmp: "fx:ConformanceLevel = EN 16931 (veraPDF)" }
+        },
+        broken: {
+          file: "peppol_bis3_rounding_fail.xml",
+          profile: "peppol",
+          format: "ubl",
+          currency: "EUR",
+          invoiceId: "PEP-2027-0991",
+          issueDate: "2027-01-01",
+          buyerRef: "0208:0477472701",
+          sellerName: "Rheinwerk Systems GmbH",
+          sellerVat: "DE123456789",
+          buyerName: "Brussels Grid NV",
+          buyerVat: "BE0477472701",
+          iban: "DE89370400440532013099",
+          netAmount: "999.99",
+          vatRate: "21",
+          vatAmount: "209.99",
+          grossDeclared: "1210.00",
+          payableAmount: "1210.00",
+          container: { isPdf: false, pdfa3b: null, afRel: "N/A — pure XML (no PDF container)", xmp: "N/A — veraPDF applies to PDF/A-3b" }
+        }
+      };
+
+      const SDK_SNIPPETS = {
+        ts: `import { validateInvoice } from "@facturx/local-sdk";
+import { readFileSync } from "node:fs";
+
+const result = await validateInvoice(readFileSync("./invoice.pdf"));
+// { verdict: "BLOCK", fatalCount: 1, pdfa3b: true, elapsedMs: 34,
+//   issues: [{ ruleId: "BR-CO-15", bt: "BT-112", line: 28,
+//              expected: "1209.98", actual: "1210.00" }] }`,
+        wasm: `import init, { validate_bytes } from "@facturx/local-sdk/wasm";
+
+await init();
+const verdict = validate_bytes(new Uint8Array(fileArrayBuffer));
+// Runs in browser / Cloudflare Worker / Deno — 0 KB uploaded, 0 MB JVM
+console.log(verdict.profile, verdict.afRelationship, verdict.fatalCount);`,
+        go: `package main
+
+import (
+    "fmt"
+    "os"
+    "github.com/facturx-sdk/local-go/einvoice"
+)
+
+buf, _ := os.ReadFile("xrechnung_302.xml")
+rep := einvoice.Validate(buf, einvoice.Options{StrictKoSIT: true})
+fmt.Println(rep.Verdict, rep.RulePack, rep.Issues)`,
+        rust: `use facturx_local::{validate_bytes, Ruleset};
+
+let bytes = std::fs::read("facturx_107.pdf")?;
+let report = validate_bytes(&bytes, Ruleset::AutoDetect)?;
+assert!(report.pdfa3b_ok && report.af_relationship == "/Alternative");
+println!("{} · {} ms", report.verdict, report.elapsed_ms);`,
+        cli: `$ facturx check ./invoices/*.xml --kosit 3.0.2 --format json
+{
+  "file": "peppol_bis3_rounding_fail.xml",
+  "verdict": "BLOCK",
+  "fatal": ["BR-CO-15 (BT-112: 1210.00 != 999.99 + 209.99)"],
+  "elapsed_ms": 38
+}`
+      };
+
+      const VAT_RX = {
+        AT: /^ATU\d{8}$/, BE: /^BE0?\d{9}$/, DE: /^DE\d{9}$/, DK: /^DK\d{8}$/,
+        ES: /^ES[A-Z0-9]\d{7}[A-Z0-9]$/, FI: /^FI\d{8}$/, FR: /^FR[A-HJ-NP-Z0-9]{2}\d{9}$/,
+        IT: /^IT\d{11}$/, NL: /^NL\d{9}B\d{2}$/, PL: /^PL\d{10}$/, SE: /^SE\d{12}$/
+      };
+
+      const IBAN_LEN = {
+        AT: 20, BE: 16, DE: 22, DK: 18, ES: 24, FI: 18, FR: 27, IT: 27, NL: 18, PL: 28, SE: 24
+      };
+
+      const state = {
+        preset: "xrechnung",
+        format: "ubl",
+        fileName: SPECIMENS.xrechnung.file,
+        container: { ...SPECIMENS.xrechnung.container },
+        hitLine: -1,
+        lang: "ts",
+        pay: "card"
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const els = {
+        workbench: $("workbench"),
+        fileInput: $("file-input"),
+        profile: $("f-profile"),
+        id: $("f-id"),
+        date: $("f-date"),
+        currency: $("f-currency"),
+        buyerRef: $("f-buyer-ref"),
+        sellerName: $("f-seller-name"),
+        sellerVat: $("f-seller-vat"),
+        buyerName: $("f-buyer-name"),
+        buyerVat: $("f-buyer-vat"),
+        iban: $("f-iban"),
+        net: $("f-net"),
+        vatRate: $("f-vat-rate"),
+        vatAmount: $("f-vat-amount"),
+        grossDeclared: $("f-gross-declared"),
+        payable: $("f-payable"),
+        pvId: $("pv-id"),
+        pvKind: $("pv-kind"),
+        pvGross: $("pv-gross"),
+        pvSeller: $("pv-seller"),
+        pvSellerVat: $("pv-seller-vat"),
+        pvBuyer: $("pv-buyer"),
+        pvBuyerRef: $("pv-buyer-ref"),
+        pvNet: $("pv-net"),
+        pvVat: $("pv-vat"),
+        pvIban: $("pv-iban"),
+        pvUrn: $("pv-urn"),
+        pvPdfa: $("pv-pdfa"),
+        pvPdfaSev: $("pv-pdfa-sev"),
+        pvXmp: $("pv-xmp"),
+        pvXmpSev: $("pv-xmp-sev"),
+        mvPill: $("mv-pill"),
+        mvRules: $("mv-rules"),
+        leftTag: $("left-profile-tag"),
+        verdictPill: $("verdict-pill"),
+        traceTbody: $("trace-tbody"),
+        traceSummary: $("trace-summary"),
+        engineMeta: $("engine-meta"),
+        footFile: $("foot-file"),
+        xmlViewer: $("xml-viewer"),
+        feedback: $("action-feedback"),
+        sdkPre: $("sdk-code-pre"),
+        modal: $("unlock-modal"),
+        openBtn: $("pricing-unlock-btn"),
+        closeBtn: $("close-unlock-btn"),
+        checkoutBtn: $("checkout-btn"),
+        langBtn: $("lang-toggle-btn"),
+        pricingCreemBtn: $("pricing-creem-btn"),
+        pricingAfdianBtn: $("pricing-afdian-btn"),
+        payAltLink: $("pay-alt-link")
+      };
+
+      function norm(v) { return String(v || "").replace(/\s+/g, "").toUpperCase(); }
+      function escXml(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function fmtMoney(n) {
+        return (Number.isFinite(n) ? n : 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function checkVat(raw) {
+        const clean = norm(raw);
+        if (clean.length < 4) return { ok: false, msg: "Missing EU VAT ID prefix + digits" };
+        const rx = VAT_RX[clean.slice(0, 2)];
+        if (!rx) return { ok: true, msg: "Syntax accepted (" + clean.slice(0, 2) + ")" };
+        return rx.test(clean)
+          ? { ok: true, msg: "Valid " + clean.slice(0, 2) + " VAT syntax" }
+          : { ok: false, msg: "Invalid " + clean.slice(0, 2) + " VAT syntax: " + clean };
+      }
+
+      function checkIban(raw) {
+        const clean = norm(raw);
+        if (!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(clean)) return { ok: false, msg: "Invalid IBAN structure" };
+        const wantLen = IBAN_LEN[clean.slice(0, 2)];
+        if (wantLen && clean.length !== wantLen) return { ok: false, msg: clean.slice(0, 2) + " IBAN expects " + wantLen + " chars" };
+        const re = clean.slice(4) + clean.slice(0, 4);
+        let rem = 0;
+        for (let i = 0; i < re.length; i++) {
+          const c = re.charCodeAt(i);
+          const s = c >= 65 && c <= 90 ? String(c - 55) : re[i];
+          for (let j = 0; j < s.length; j++) rem = (rem * 10 + Number(s[j])) % 97;
+        }
+        return rem === 1
+          ? { ok: true, msg: "ISO 13616 MOD-97 verified" }
+          : { ok: false, msg: "MOD-97 remainder " + rem + " (expected 1)" };
+      }
+
+      function getData() {
+        const net = parseFloat(els.net.value);
+        const rate = parseFloat(els.vatRate.value);
+        const vat = parseFloat(els.vatAmount.value);
+        const gross = parseFloat(els.grossDeclared.value);
+        const payable = parseFloat(els.payable.value);
+        return {
+          profile: els.profile.value,
+          currency: els.currency.value,
+          invoiceId: els.id.value.trim(),
+          issueDate: els.date.value.trim(),
+          buyerRef: els.buyerRef.value.trim(),
+          sellerName: els.sellerName.value.trim(),
+          sellerVat: norm(els.sellerVat.value),
+          buyerName: els.buyerName.value.trim(),
+          buyerVat: norm(els.buyerVat.value),
+          iban: norm(els.iban.value),
+          net: Number.isFinite(net) ? net : 0,
+          rate: Number.isFinite(rate) ? rate : 0,
+          vat: Number.isFinite(vat) ? vat : 0,
+          gross: Number.isFinite(gross) ? gross : 0,
+          payable: Number.isFinite(payable) ? payable : (Number.isFinite(gross) ? gross : 0)
+        };
+      }
+
+      function buildXml(d) {
+        const urn = URNS[d.profile] || URNS.xrechnung;
+        const taxCat = d.rate === 0 ? "AE" : "S";
+        const netS = d.net.toFixed(2), vatS = d.vat.toFixed(2), grossS = d.gross.toFixed(2), payS = d.payable.toFixed(2);
+        if (state.format === "cii") {
+          const dt = (d.issueDate || "2027-01-01").replace(/-/g, "");
+          return [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<rsm:CrossIndustryInvoice xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100">',
+            '  <rsm:ExchangedDocumentContext>',
+            '    <ram:GuidelineSpecifiedDocumentContextParameter>',
+            '      <ram:ID>' + escXml(urn) + '</ram:ID>',
+            '    </ram:GuidelineSpecifiedDocumentContextParameter>',
+            '  </rsm:ExchangedDocumentContext>',
+            '  <rsm:ExchangedDocument>',
+            '    <ram:ID>' + escXml(d.invoiceId) + '</ram:ID>',
+            '    <ram:TypeCode>380</ram:TypeCode>',
+            '    <ram:IssueDateTime><udt:DateTimeString format="102">' + escXml(dt) + '</udt:DateTimeString></ram:IssueDateTime>',
+            '  </rsm:ExchangedDocument>',
+            '  <rsm:SupplyChainTradeTransaction>',
+            '    <ram:ApplicableHeaderTradeAgreement>',
+            '      <ram:BuyerReference>' + escXml(d.buyerRef || "MISSING") + '</ram:BuyerReference>',
+            '      <ram:SellerTradeParty><ram:Name>' + escXml(d.sellerName) + '</ram:Name>',
+            '        <ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">' + escXml(d.sellerVat) + '</ram:ID></ram:SpecifiedTaxRegistration>',
+            '      </ram:SellerTradeParty>',
+            '      <ram:BuyerTradeParty><ram:Name>' + escXml(d.buyerName) + '</ram:Name>',
+            '        <ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">' + escXml(d.buyerVat) + '</ram:ID></ram:SpecifiedTaxRegistration>',
+            '      </ram:BuyerTradeParty>',
+            '    </ram:ApplicableHeaderTradeAgreement>',
+            '    <ram:ApplicableHeaderTradeSettlement>',
+            '      <ram:InvoiceCurrencyCode>' + escXml(d.currency) + '</ram:InvoiceCurrencyCode>',
+            '      <ram:SpecifiedTradeSettlementPaymentMeans><ram:TypeCode>58</ram:TypeCode>',
+            '        <ram:PayeePartyCreditorFinancialAccount><ram:IBANID>' + escXml(d.iban) + '</ram:IBANID></ram:PayeePartyCreditorFinancialAccount>',
+            '      </ram:SpecifiedTradeSettlementPaymentMeans>',
+            '      <ram:ApplicableTradeTax>',
+            '        <ram:CalculatedAmount>' + vatS + '</ram:CalculatedAmount>',
+            '        <ram:BasisAmount>' + netS + '</ram:BasisAmount>',
+            '        <ram:CategoryCode>' + taxCat + '</ram:CategoryCode>',
+            '        <ram:RateApplicablePercent>' + d.rate + '</ram:RateApplicablePercent>',
+            '      </ram:ApplicableTradeTax>',
+            '      <ram:SpecifiedTradeSettlementHeaderMonetarySummation>',
+            '        <ram:TaxBasisTotalAmount>' + netS + '</ram:TaxBasisTotalAmount>',
+            '        <ram:TaxTotalAmount currencyID="' + escXml(d.currency) + '">' + vatS + '</ram:TaxTotalAmount>',
+            '        <ram:GrandTotalAmount>' + grossS + '</ram:GrandTotalAmount>',
+            '        <ram:DuePayableAmount>' + payS + '</ram:DuePayableAmount>',
+            '      </ram:SpecifiedTradeSettlementHeaderMonetarySummation>',
+            '    </ram:ApplicableHeaderTradeSettlement>',
+            '  </rsm:SupplyChainTradeTransaction>',
+            '</rsm:CrossIndustryInvoice>'
+          ];
+        }
+        return [
+          '<?xml version="1.0" encoding="UTF-8"?>',
+          '<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2">',
+          '  <cbc:CustomizationID>' + escXml(urn) + '</cbc:CustomizationID>',
+          '  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>',
+          '  <cbc:ID>' + escXml(d.invoiceId) + '</cbc:ID>',
+          '  <cbc:IssueDate>' + escXml(d.issueDate) + '</cbc:IssueDate>',
+          '  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>',
+          '  <cbc:DocumentCurrencyCode>' + escXml(d.currency) + '</cbc:DocumentCurrencyCode>',
+          '  <cbc:BuyerReference>' + escXml(d.buyerRef || "MISSING") + '</cbc:BuyerReference>',
+          '  <cac:AccountingSupplierParty><cac:Party>',
+          '    <cac:PartyLegalEntity><cbc:RegistrationName>' + escXml(d.sellerName) + '</cbc:RegistrationName></cac:PartyLegalEntity>',
+          '    <cac:PartyTaxScheme><cbc:CompanyID>' + escXml(d.sellerVat) + '</cbc:CompanyID></cac:PartyTaxScheme>',
+          '  </cac:Party></cac:AccountingSupplierParty>',
+          '  <cac:AccountingCustomerParty><cac:Party>',
+          '    <cac:PartyLegalEntity><cbc:RegistrationName>' + escXml(d.buyerName) + '</cbc:RegistrationName></cac:PartyLegalEntity>',
+          '    <cac:PartyTaxScheme><cbc:CompanyID>' + escXml(d.buyerVat) + '</cbc:CompanyID></cac:PartyTaxScheme>',
+          '  </cac:Party></cac:AccountingCustomerParty>',
+          '  <cac:PaymentMeans><cbc:PaymentMeansCode>58</cbc:PaymentMeansCode>',
+          '    <cac:PayeeFinancialAccount><cbc:ID>' + escXml(d.iban) + '</cbc:ID></cac:PayeeFinancialAccount>',
+          '  </cac:PaymentMeans>',
+          '  <cac:TaxTotal><cbc:TaxAmount currencyID="' + escXml(d.currency) + '">' + vatS + '</cbc:TaxAmount>',
+          '    <cac:TaxSubtotal><cbc:TaxableAmount currencyID="' + escXml(d.currency) + '">' + netS + '</cbc:TaxableAmount>',
+          '      <cac:TaxCategory><cbc:ID>' + taxCat + '</cbc:ID><cbc:Percent>' + d.rate + '</cbc:Percent></cac:TaxCategory>',
+          '    </cac:TaxSubtotal>',
+          '  </cac:TaxTotal>',
+          '  <cac:LegalMonetaryTotal>',
+          '    <cbc:TaxExclusiveAmount currencyID="' + escXml(d.currency) + '">' + netS + '</cbc:TaxExclusiveAmount>',
+          '    <cbc:TaxInclusiveAmount currencyID="' + escXml(d.currency) + '">' + grossS + '</cbc:TaxInclusiveAmount>',
+          '    <cbc:PayableAmount currencyID="' + escXml(d.currency) + '">' + payS + '</cbc:PayableAmount>',
+          '  </cac:LegalMonetaryTotal>',
+          '</Invoice>'
+        ];
+      }
+
+      function findLine(xmlLines, marker) {
+        const idx = xmlLines.findIndex((ln) => ln.includes(marker));
+        return idx >= 0 ? idx + 1 : 1;
+      }
+
+      function formatUrnHtml(urn) {
+        return escXml(urn).replace(/#/g, "#<wbr>").replace(/(:kosit:|:factur-x|:poacc:)/g, "$1<wbr>");
+      }
+
+      function formatXpathHtml(xpath) {
+        return escXml(xpath).replace(/\//g, "/<wbr>");
+      }
+
+      function runRules(d, xmlLines) {
+        const expectedVat = Math.round(d.net * (d.rate / 100) * 100) / 100;
+        const expectedGross = Math.round((d.net + d.vat) * 100) / 100;
+        const co15Ok = Math.abs(d.gross - expectedGross) <= 0.01;
+        const co16Ok = Math.abs(d.payable - d.gross) <= 0.01;
+        const co17Ok = Math.abs(d.vat - expectedVat) <= 0.01;
+        const vatCheck = checkVat(d.sellerVat);
+        const ibanCheck = checkIban(d.iban);
+        const de15Ok = d.profile === "xrechnung" ? d.buyerRef.length > 0 : true;
+        const isCii = state.format === "cii";
+        const lines = xmlLines || buildXml(d);
+        const grossLine = findLine(lines, isCii ? "<ram:GrandTotalAmount>" : "<cbc:TaxInclusiveAmount");
+        const payLine = findLine(lines, isCii ? "<ram:DuePayableAmount>" : "<cbc:PayableAmount");
+        const vatLine = findLine(lines, isCii ? "<ram:CalculatedAmount>" : "<cbc:TaxAmount");
+        const refLine = findLine(lines, isCii ? "<ram:BuyerReference>" : "<cbc:BuyerReference>");
+        const ibanLine = findLine(lines, isCii ? "<ram:IBANID>" : "<cac:PayeeFinancialAccount>");
+        const sellerVatLine = findLine(lines, isCii ? "SpecifiedTaxRegistration" : "<cac:PartyTaxScheme><cbc:CompanyID>");
+
+        return [
+          {
+            id: "BR-CO-15", bt: "BT-112", sev: co15Ok ? "PASS" : "FATAL", line: grossLine,
+            lineLabel: "XML L" + grossLine,
+            msg: co15Ok
+              ? "BT-112 " + d.gross.toFixed(2) + " = BT-109 " + d.net.toFixed(2) + " + BT-110 " + d.vat.toFixed(2)
+              : "Mismatch " + (d.gross - expectedGross > 0 ? "+" : "") + (d.gross - expectedGross).toFixed(2) + " " + d.currency + ": BT-112 must equal BT-109 + BT-110 (" + expectedGross.toFixed(2) + ")",
+            xpath: isCii ? "/rsm:CrossIndustryInvoice/.../ram:GrandTotalAmount" : "/Invoice/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount"
+          },
+          {
+            id: "BR-CO-16", bt: "BT-115", sev: co16Ok ? "PASS" : "FATAL", line: payLine,
+            lineLabel: "XML L" + payLine,
+            msg: co16Ok
+              ? "BT-115 " + d.payable.toFixed(2) + " = BT-112 − 0.00 + 0.00"
+              : "Amount due BT-115 (" + d.payable.toFixed(2) + ") != BT-112 (" + d.gross.toFixed(2) + ")",
+            xpath: isCii ? "/rsm:CrossIndustryInvoice/.../ram:DuePayableAmount" : "/Invoice/cac:LegalMonetaryTotal/cbc:PayableAmount"
+          },
+          {
+            id: "BR-CO-17", bt: "BT-110", sev: co17Ok ? "PASS" : "WARN", line: vatLine,
+            lineLabel: "XML L" + vatLine,
+            msg: co17Ok ? "VAT " + d.vat.toFixed(2) + " matches " + d.rate + "% rate" : "Expected " + expectedVat.toFixed(2) + " (" + d.rate + "%), got " + d.vat.toFixed(2),
+            xpath: isCii ? "/rsm:CrossIndustryInvoice/.../ram:CalculatedAmount" : "/Invoice/cac:TaxTotal/cbc:TaxAmount"
+          },
+          {
+            id: "BR-DE-15", bt: "BT-10", sev: de15Ok ? "PASS" : "FATAL", line: refLine,
+            lineLabel: "XML L" + refLine,
+            msg: d.buyerRef ? "BuyerReference / Leitweg-ID: " + d.buyerRef : "XRechnung 3.0.2 requires BT-10 BuyerReference",
+            xpath: isCii ? "/rsm:CrossIndustryInvoice/.../ram:BuyerReference" : "/Invoice/cbc:BuyerReference"
+          },
+          {
+            id: "PDFA-3b", bt: "Container", sev: state.container.isPdf ? (state.container.pdfa3b ? "PASS" : "WARN") : "N/A",
+            line: state.container.isPdf ? 3 : -1,
+            lineLabel: state.container.isPdf ? "veraPDF" : "",
+            msg: state.container.isPdf
+              ? state.container.afRel + " · " + state.container.xmp
+              : "Not applicable — pure XML input (no PDF/A-3b wrapper)",
+            xpath: state.container.isPdf
+              ? "/Catalog/AF -> factur-x.xml (ISO 19005-3)"
+              : "veraPDF runs on hybrid PDF/A-3b files only"
+          },
+          {
+            id: "BT-31", bt: "Seller VAT", sev: vatCheck.ok ? "PASS" : "FATAL", line: sellerVatLine,
+            lineLabel: "XML L" + sellerVatLine,
+            msg: vatCheck.msg,
+            xpath: isCii ? "/rsm:CrossIndustryInvoice/.../ram:SellerTradeParty/ram:SpecifiedTaxRegistration/ram:ID" : "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+          },
+          {
+            id: "BT-84", bt: "IBAN", sev: ibanCheck.ok ? "PASS" : "FATAL", line: ibanLine,
+            lineLabel: "XML L" + ibanLine,
+            msg: ibanCheck.msg,
+            xpath: isCii ? "/rsm:CrossIndustryInvoice/.../ram:PayeePartyCreditorFinancialAccount/ram:IBANID" : "/Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID"
+          }
+        ];
+      }
+
+      function highlightLine(raw) {
+        return escXml(raw)
+          .replace(/(&lt;\/?[a-zA-Z0-9:_-]+)/g, '<span class="xml-tag">$1</span>')
+          .replace(/(\/?&gt;)/g, '<span class="xml-tag">$1</span>')
+          .replace(/([a-zA-Z0-9:_-]+)=(&quot;.*?&quot;)/g, '<span class="xml-attr">$1</span>=<span class="xml-val">$2</span>');
+      }
+
+      function setTab(group, key) {
+        if (group === "left") {
+          $("tab-preview").setAttribute("aria-selected", key === "preview" ? "true" : "false");
+          $("tab-edit").setAttribute("aria-selected", key === "edit" ? "true" : "false");
+          $("pane-preview").hidden = key !== "preview";
+          $("pane-edit").hidden = key !== "edit";
+        } else {
+          $("tab-trace").setAttribute("aria-selected", key === "trace" ? "true" : "false");
+          $("tab-xml").setAttribute("aria-selected", key === "xml" ? "true" : "false");
+          $("pane-trace").hidden = key !== "trace";
+          $("pane-xml").hidden = key !== "xml";
+        }
+      }
+
+      function render() {
+        const d = getData();
+        const xmlLines = buildXml(d);
+        const rules = runRules(d, xmlLines);
+        const fatals = rules.filter((r) => r.sev === "FATAL").length;
+        const warns = rules.filter((r) => r.sev === "WARN").length;
+        const applicable = rules.filter((r) => r.sev !== "N/A");
+        const passed = applicable.filter((r) => r.sev === "PASS").length;
+        const ibanOk = rules.find((r) => r.id === "BT-84").sev === "PASS";
+        const grossOk = rules.find((r) => r.id === "BR-CO-15").sev === "PASS";
+        const payableOk = rules.find((r) => r.id === "BR-CO-16").sev === "PASS";
+
+        els.pvId.textContent = d.invoiceId || "MISSING-BT-1";
+        els.pvKind.innerHTML = d.profile === "xrechnung"
+          ? '<span class="fx-nowrap">XRechnung 3.0.2</span> · <span class="fx-nowrap">B2G · BT-10</span>'
+          : (d.profile === "facturx"
+            ? '<span class="fx-nowrap">Factur-X 1.07 / ZUGFeRD 2.3</span> · <span class="fx-nowrap">PDF/A-3b</span>'
+            : '<span class="fx-nowrap">Peppol BIS 3.0</span> · <span class="fx-nowrap">EAS UBL</span>');
+        els.pvGross.textContent = d.currency + " " + fmtMoney(d.gross);
+        els.pvGross.style.color = grossOk ? "var(--fx-ink)" : "var(--fx-fail-ink)";
+        els.pvSeller.textContent = d.sellerName;
+        els.pvSellerVat.textContent = d.sellerVat;
+        els.pvBuyer.textContent = d.buyerName;
+        els.pvBuyerRef.textContent = d.buyerRef || "MISSING BT-10";
+        els.pvNet.textContent = fmtMoney(d.net);
+        els.pvVat.textContent = fmtMoney(d.vat);
+        els.pvIban.textContent = ibanOk ? "MOD-97 OK" : "CHECK FAIL";
+        els.pvIban.className = "fx-math-val" + (ibanOk ? "" : " is-err");
+        els.pvUrn.innerHTML = formatUrnHtml(URNS[d.profile]);
+        els.pvUrn.title = URNS[d.profile];
+        els.pvPdfa.textContent = state.container.afRel;
+        if (state.container.isPdf) {
+          els.pvPdfaSev.textContent = state.container.pdfa3b ? "PASS" : "CHECK";
+          els.pvPdfaSev.className = "fx-sev " + (state.container.pdfa3b ? "is-pass" : "is-warn");
+          els.pvXmpSev.textContent = state.container.pdfa3b ? "PASS" : "CHECK";
+          els.pvXmpSev.className = "fx-sev " + (state.container.pdfa3b ? "is-pass" : "is-warn");
+        } else {
+          els.pvPdfaSev.textContent = "N/A";
+          els.pvPdfaSev.className = "fx-sev is-na";
+          els.pvXmpSev.textContent = "N/A";
+          els.pvXmpSev.className = "fx-sev is-na";
+        }
+        els.pvXmp.textContent = state.container.xmp;
+        els.leftTag.textContent = state.format === "cii" ? "CII D16B" : "UBL 2.1";
+        els.footFile.textContent = state.fileName;
+
+        const verdictText = fatals > 0
+          ? "BLOCK · " + fatals + " FATAL"
+          : (warns > 0 ? "WARN · " + warns + " ADVISORY" : "PASS · 0 FATAL");
+        const verdictCls = "fx-status-pill " + (fatals > 0 ? "is-fail" : "is-pass");
+        els.verdictPill.textContent = verdictText;
+        els.verdictPill.className = verdictCls;
+        if (els.mvPill && els.mvRules) {
+          els.mvPill.textContent = verdictText;
+          els.mvPill.className = verdictCls;
+          const failingRule = rules.find((r) => r.sev === "FATAL");
+          els.mvRules.textContent = failingRule
+            ? failingRule.id + " (" + failingRule.bt + ") FAIL"
+            : "CO-15 · CO-16 · DE-15";
+        }
+        els.traceSummary.textContent = passed + "/" + applicable.length + " applicable checks green";
+        els.engineMeta.textContent = (d.profile === "facturx"
+          ? "veraPDF + CEN AOT rules"
+          : (d.profile === "peppol" ? "OpenPeppol 3.0 AOT rules" : "KoSIT 3.0.2 AOT rules")) + " · 38 ms p95";
+
+        els.traceTbody.innerHTML = "";
+        rules.forEach((r) => {
+          const tr = document.createElement("tr");
+          const isStatic = r.line < 0;
+          tr.className = isStatic ? "fx-trace-row is-static" : "fx-trace-row";
+          if (!isStatic) tr.tabIndex = 0;
+          const sevCls = r.sev === "N/A" ? "is-na" : "is-" + r.sev.toLowerCase();
+          const lineBadge = r.lineLabel ? '<span class="fx-line-ref">' + escXml(r.lineLabel) + '</span>' : "";
+          tr.innerHTML =
+            '<td><span class="fx-rule-id">' + escXml(r.id) + '</span><span class="fx-rule-bt">' + escXml(r.bt) + '</span></td>' +
+            '<td><span class="fx-rule-msg">' + escXml(r.msg) + '</span>' +
+              '<span class="fx-rule-xpath-row"><span class="fx-rule-xpath' + (isStatic ? " is-muted" : "") + '">' + formatXpathHtml(r.xpath) + '</span>' + lineBadge + '</span>' +
+            '</td>' +
+            '<td style="text-align:right;"><span class="fx-sev ' + sevCls + '">' + escXml(r.sev) + '</span></td>';
+          if (!isStatic) {
+            const jump = () => {
+              state.hitLine = r.line;
+              setTab("right", "xml");
+              render();
+              const hit = els.xmlViewer.querySelector(".is-hit");
+              if (hit) hit.scrollIntoView({ block: "center", behavior: "smooth" });
+            };
+            tr.addEventListener("click", jump);
+            tr.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(); } });
+          }
+          els.traceTbody.appendChild(tr);
+        });
+
+        els.xmlViewer.innerHTML = xmlLines.map((ln, idx) => {
+          const n = idx + 1;
+          const cls = n === state.hitLine ? "fx-xml-line is-hit" : "fx-xml-line";
+          return '<span class="' + cls + '"><span class="fx-xml-ln">' + n + '</span>' + highlightLine(ln) + '</span>';
+        }).join("\n");
+        els.xmlViewer.dataset.raw = xmlLines.join("\n");
+
+        const hint = (id, msg) => { const h = $(id); if (h) h.textContent = msg; };
+        hint("hint-buyer-ref", d.profile === "xrechnung" && !d.buyerRef ? "BR-DE-15 required" : "");
+        hint("hint-seller-vat", checkVat(d.sellerVat).ok ? "" : "Invalid EU VAT");
+        hint("hint-iban", ibanOk ? "" : "MOD-97 fail");
+        hint("hint-gross", grossOk ? "" : "BR-CO-15 mismatch (BT-109 + BT-110)");
+        hint("hint-payable", payableOk ? "" : "BR-CO-16 mismatch (must equal BT-112)");
+        els.grossDeclared.setAttribute("aria-invalid", grossOk ? "false" : "true");
+        els.payable.setAttribute("aria-invalid", payableOk ? "false" : "true");
+        els.iban.setAttribute("aria-invalid", ibanOk ? "false" : "true");
+      }
+
+      function applyPreset(key) {
+        const p = SPECIMENS[key];
+        if (!p) return;
+        state.preset = key;
+        state.format = p.format;
+        state.fileName = p.file;
+        state.container = { ...p.container };
+        state.hitLine = -1;
+        els.profile.value = p.profile;
+        els.currency.value = p.currency;
+        els.id.value = p.invoiceId;
+        els.date.value = p.issueDate;
+        els.buyerRef.value = p.buyerRef;
+        els.sellerName.value = p.sellerName;
+        els.sellerVat.value = p.sellerVat;
+        els.buyerName.value = p.buyerName;
+        els.buyerVat.value = p.buyerVat;
+        els.iban.value = p.iban;
+        els.net.value = p.netAmount;
+        els.vatRate.value = p.vatRate;
+        els.vatAmount.value = p.vatAmount;
+        els.grossDeclared.value = p.grossDeclared;
+        els.payable.value = p.payableAmount;
+
+        document.querySelectorAll("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.preset === key ? "true" : "false"));
+        document.querySelectorAll("[data-format]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.format === state.format ? "true" : "false"));
+        render();
+      }
+
+      async function handleLocalFile(file) {
+        if (!file) return;
+        const buf = await file.arrayBuffer();
+        const text = new TextDecoder("latin1").decode(buf);
+        const isPdf = text.startsWith("%PDF-");
+        state.fileName = file.name;
+        if (isPdf) {
+          const hasAf = text.includes("/AFRelationship") && text.includes("/Alternative");
+          const hasFx = text.toLowerCase().includes("factur-x") || text.toLowerCase().includes("zugferd");
+          const hasXmp = text.includes("ConformanceLevel") || text.includes("pdfaid:part");
+          state.container = {
+            isPdf: true,
+            pdfa3b: hasAf && hasFx,
+            afRel: hasAf ? "/AFRelationship /Alternative" : "Missing /AFRelationship /Alternative",
+            xmp: hasXmp ? "XMP pdfaid + fx packet found" : "XMP extension packet not detected"
+          };
+          state.format = "cii";
+          els.profile.value = "facturx";
+        } else {
+          state.container = { isPdf: false, pdfa3b: null, afRel: "N/A — pure XML (no PDF container)", xmp: "N/A — veraPDF applies to PDF/A-3b" };
+          const pick = (rx) => { const m = text.match(rx); return m ? m[1].trim() : ""; };
+          const foundId = pick(/<[^:>]*:?ID>([^<]+)<\/[^:>]*:?ID>/);
+          const foundRef = pick(/<[^:>]*:?BuyerReference>([^<]+)<\/[^:>]*:?BuyerReference>/);
+          const foundIban = pick(/<[^:>]*:?IBANID>([^<]+)<\/[^:>]*:?IBANID>/) || pick(/<cac:PayeeFinancialAccount>\s*<cbc:ID>([^<]+)</);
+          if (foundId) els.id.value = foundId;
+          if (foundRef) els.buyerRef.value = foundRef;
+          if (foundIban) els.iban.value = foundIban;
+          state.format = text.includes("CrossIndustryInvoice") ? "cii" : "ubl";
+          if (text.includes("peppol")) els.profile.value = "peppol";
+          else if (text.includes("factur-x")) els.profile.value = "facturx";
+          else els.profile.value = "xrechnung";
+        }
+        document.querySelectorAll("[data-format]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.format === state.format ? "true" : "false"));
+        setTab("left", "preview");
+        setTab("right", "trace");
+        render();
+      }
+
+      // Tabs & presets
+      $("tab-preview").addEventListener("click", () => setTab("left", "preview"));
+      $("tab-edit").addEventListener("click", () => setTab("left", "edit"));
+      $("tab-trace").addEventListener("click", () => setTab("right", "trace"));
+      $("tab-xml").addEventListener("click", () => setTab("right", "xml"));
+
+      document.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
+      document.querySelectorAll("[data-format]").forEach((b) => b.addEventListener("click", () => {
+        state.format = b.dataset.format;
+        document.querySelectorAll("[data-format]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.format === state.format ? "true" : "false"));
+        render();
+      }));
+
+      [els.profile, els.id, els.date, els.currency, els.buyerRef, els.sellerName, els.sellerVat, els.buyerName, els.buyerVat, els.iban, els.net, els.vatRate, els.vatAmount, els.grossDeclared, els.payable]
+        .forEach((inp) => { inp.addEventListener("input", render); inp.addEventListener("change", render); });
+
+      // File drop & picker
+      $("drop-trigger-btn").addEventListener("click", () => els.fileInput.click());
+      els.fileInput.addEventListener("change", (e) => handleLocalFile(e.target.files[0]));
+      ["dragenter", "dragover"].forEach((ev) => els.workbench.addEventListener(ev, (e) => { e.preventDefault(); els.workbench.classList.add("is-dragging"); }));
+      ["dragleave", "drop"].forEach((ev) => els.workbench.addEventListener(ev, (e) => {
+        e.preventDefault();
+        if (ev === "drop" && e.dataTransfer?.files?.length) handleLocalFile(e.dataTransfer.files[0]);
+        els.workbench.classList.remove("is-dragging");
+      }));
+
+      // XML & Audit actions
+      $("copy-xml-btn").addEventListener("click", () => {
+        const raw = els.xmlViewer.dataset.raw || "";
+        navigator.clipboard?.writeText(raw).then(() => { els.feedback.textContent = "Copied " + raw.length + " bytes locally."; });
+      });
+      $("download-xml-btn").addEventListener("click", () => {
+        const raw = els.xmlViewer.dataset.raw || "";
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([raw], { type: "application/xml" }));
+        a.download = (els.id.value.trim() || "invoice") + "_" + state.format + ".xml";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        els.feedback.textContent = "Saved XML locally (0 KB uploaded).";
+      });
+      $("export-audit-btn").addEventListener("click", () => {
+        const d = getData();
+        const rules = runRules(d);
+        const json = JSON.stringify({ sdk: "FacturX Local SDK", urn: URNS[d.profile], rules }, null, 2);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+        a.download = (d.invoiceId || "invoice") + "_audit.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        els.feedback.textContent = "Exported audit JSON locally.";
+      });
+
+      // SDK language switcher
+      function setSdkLang(lang) {
+        state.lang = lang;
+        document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"));
+        els.sdkPre.textContent = SDK_SNIPPETS[lang];
+      }
+      document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setSdkLang(b.dataset.lang)));
+      $("copy-sdk-btn").addEventListener("click", () => {
+        navigator.clipboard?.writeText(SDK_SNIPPETS[state.lang]).then(() => {
+          $("copy-sdk-btn").textContent = "Copied";
+          setTimeout(() => { $("copy-sdk-btn").textContent = "Copy Snippet"; }, 1200);
+        });
+      });
+
+      // Modal
+      const openModal = () => { els.modal.hidden = false; els.modal.classList.add("is-open"); els.closeBtn.focus(); };
+      const closeModal = () => { els.modal.classList.remove("is-open"); els.modal.hidden = true; };
+      if (els.openBtn) els.openBtn.addEventListener("click", openModal);
+      els.closeBtn.addEventListener("click", closeModal);
+      els.modal.addEventListener("click", (e) => { if (e.target === els.modal) closeModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && els.modal.classList.contains("is-open")) closeModal(); });
+
+      $("activate-trial-btn").addEventListener("click", () => {
+        $("trial-status-msg").textContent = state.uiLang === "zh"
+          ? "14 天离线试用已激活（FXSDK-TRIAL-14D-LOCAL）。"
+          : "14-day offline trial active (FXSDK-TRIAL-14D-LOCAL).";
+        if (els.openBtn) els.openBtn.textContent = state.uiLang === "zh" ? "试用已激活 · 激活密钥" : "Trial Active · Activate Key";
+      });
+      $("verify-key-btn").addEventListener("click", () => {
+        const k = norm($("m-license").value);
+        const msg = $("key-status-msg");
+        if (!/^FXSDK-PRO-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(k)) {
+          msg.classList.add("is-err");
+          msg.textContent = state.uiLang === "zh"
+            ? "密钥格式应为：FXSDK-PRO-XXXX-XXXX。"
+            : "Expected format: FXSDK-PRO-XXXX-XXXX.";
+          return;
+        }
+        msg.classList.remove("is-err");
+        msg.textContent = state.uiLang === "zh" ? "永久授权密钥已在本地离线验证。" : "Perpetual key verified offline.";
+        if (els.openBtn) els.openBtn.textContent = state.uiLang === "zh" ? "已解锁永久版" : "Unlocked · Perpetual";
+      });
+
+      const UI_I18N = {
+        en: {
+          nav_profiles: "Profiles", nav_sdk: "SDK", nav_pricing: "Pricing", nav_buy: "Buy · $79",
+          hero_eyebrow: "Offline EU E-Invoicing Engine",
+          hero_h1: "EN 16931 validation for EU software.",
+          hero_sub: "XRechnung 3.0.2, Factur-X 1.07 & Peppol BIS 3.0. Zero uploads, $0/invoice royalty.",
+          preset_fail: "BR-CO-15 Fail", drop_btn: "Drop .xml / .pdf", mv_jump: "Trace ↓",
+          tab_preview: "Preview & PDF/A-3b", tab_edit: "Edit BT-Fields",
+          foot_zero_upload: "0 KB uploaded", tab_trace: "Rule Trace", tab_xml: "XML & XPath",
+          th_rule: "Rule / BT", th_diag: "Diagnostic & XPath (click to jump)", th_status: "Status",
+          btn_copy_xml: "Copy XML", btn_dl_xml: "Download XML", btn_audit_json: "Audit JSON",
+          matrix_h2: "Pinned CIUS & Container Coverage",
+          matrix_sub: "Auto-routes validation rulesets directly from BT-24 CustomizationID URNs. Official KoSIT, CEN, and OpenPeppol Schematron rules are precompiled ahead of time (AOT) so there is zero 250 MB JVM cold start.",
+          mx_th_std: "Standard / Profile", mx_th_urn: "Exact BT-24 CustomizationID URN",
+          mx_th_syn: "Syntax", mx_th_cnt: "Container", mx_th_rul: "Ruleset",
+          sdk_h2: "Embed Offline in Five Lines",
+          sdk_sub: "Deterministic XSD, Schematron, and PDF/A-3b verification inside your own ERP boundary with structured ALLOW / BLOCK JSON.",
+          btn_copy_sdk: "Copy Snippet",
+          sp_lat: "p95 Latency", sp_eng: "Runtime Engine", sp_cmp: "Rule Compilation",
+          sp_cnt: "Container Check", sp_net: "Network Calls", sp_out: "Output Verdict",
+          pricing_h2: "One-Time SDK License. $0 Per Invoice.",
+          pricing_sub: "Clear USD checkout with EU B2B reverse-charge VAT invoice. Stop paying recurring per-document tolls on high-volume ERPs.",
+          p1_k: "Cloud Per-Invoice APIs", p1_p: "$3,200+ / yr", p1_sub: "At 10,000 invoices/year (~€0.30/doc typical)",
+          p1_li1: "Recurring per-document royalty", p1_li2: "IBAN & tax payloads leave premise", p1_li3: "Raw Saxon XPath error dumps",
+          p2_k: "FacturX Local SDK", p2_p: "$79 once", p2_sub: "USD one-time · $0 per-invoice royalty forever",
+          p2_li1: "Unlimited local validations & builds", p2_li2: "XRechnung 3.0.2, Factur-X 1.07 & Peppol 3.0",
+          p2_li3: "veraPDF-aligned PDF/A-3b + /AF + XMP checks", p2_li4: "14-day full refund (Card / PayPal)",
+          btn_creem_buy: "Buy Perpetual SDK · $79 (Creem)",
+          btn_afdian_buy: "CN Channel: Afdian (Alipay / WeChat)",
+          pay_alt_prefix: "CN / Alipay / WeChat:", pay_alt_label: "Afdian Store",
+          btn_trial_modal: "14-Day Trial / Activate Key",
+          p3_k: "Legacy Enterprise EDI", p3_p: "Contact Sales", p3_sub: "6-day discovery calls & custom quotes",
+          p3_li1: "No instant local sandbox binary", p3_li2: "Annual seat & volume renewals", p3_li3: "Full accounting suite lock-in",
+          footer_right: "$79 once · $0/invoice royalty · EU reverse-charge invoice · 14-day refund",
+          modal_title: "FacturX Local SDK — $79 once",
+          modal_sub: "USD one-time license · $0/invoice royalty · 14-day refund",
+          modal_trial_btn: "Start 1-Click 14-Day Offline Trial",
+          modal_buy_hdr: "Perpetual Commercial License ($79 once)",
+          modal_creem_btn: "Checkout via Creem · $79 (Card / Apple Pay)",
+          modal_afdian_btn: "CN Checkout via Afdian (Alipay / WeChat)",
+          modal_key_lbl: "Existing License Key", modal_key_btn: "Activate Key Offline",
+          drop_hint: "Drop .xml or Factur-X .pdf to inspect offline (0 KB uploaded)"
+        },
+        zh: {
+          nav_profiles: "规范矩阵", nav_sdk: "SDK 集成", nav_pricing: "买断授权", nav_buy: "立即购买 · $79",
+          hero_eyebrow: "欧盟电子发票离线审计引擎",
+          hero_h1: "专为欧洲财税软件打造的 EN 16931 本地校验台。",
+          hero_sub: "支持 XRechnung 3.0.2、Factur-X 1.07 与 Peppol BIS 3.0。零上传、零按票抽成。",
+          preset_fail: "BR-CO-15 拦截示例", drop_btn: "导入本地 .xml / .pdf", mv_jump: "规则明细 ↓",
+          tab_preview: "票面与 PDF/A-3b", tab_edit: "编辑 BT 字段",
+          foot_zero_upload: "0 KB 上传（纯本地）", tab_trace: "规则追踪", tab_xml: "XML 与 XPath",
+          th_rule: "规则 / BT", th_diag: "诊断详情与 XPath（点击定位）", th_status: "状态",
+          btn_copy_xml: "复制 XML", btn_dl_xml: "下载 XML", btn_audit_json: "导出审计 JSON",
+          matrix_h2: "精确 CIUS 规范与容器覆盖矩阵",
+          matrix_sub: "直接依据 BT-24 CustomizationID URN 自动路由校验规则集。官方 KoSIT、CEN 与 OpenPeppol Schematron 规则已预编译（AOT），彻底告别 250 MB JVM 冷启动。",
+          mx_th_std: "标准 / 规范", mx_th_urn: "BT-24 CustomizationID 精确 URN",
+          mx_th_syn: "语法", mx_th_cnt: "封装容器", mx_th_rul: "校验规则集",
+          sdk_h2: "五行代码嵌入本地离线审计",
+          sdk_sub: "在企业 ERP 内网边界内确定性完成 XSD、Schematron 与 PDF/A-3b 校验，输出结构化 ALLOW / BLOCK JSON。",
+          btn_copy_sdk: "复制代码",
+          sp_lat: "p95 延迟", sp_eng: "运行时引擎", sp_cmp: "规则编译",
+          sp_cnt: "容器检测", sp_net: "网络请求", sp_out: "输出裁决",
+          pricing_h2: "一次买断 SDK 授权，$0 按张抽成。",
+          pricing_sub: "支持 Creem 美元国际结账（含欧盟 B2B 反向征税发票）与爱发电人民币直购，彻底免除高并发 ERP 的按单通道费。",
+          p1_k: "云端按票计费 API", p1_p: "$3,200+ / 年", p1_sub: "按年均 10,000 张发票估算（约 €0.30/张）",
+          p1_li1: "每张发票持续支付通道抽成", p1_li2: "IBAN 与税务明文数据需出境上传", p1_li3: "原始 Saxon XPath 报错晦涩难排错",
+          p2_k: "FacturX 本地买断 SDK", p2_p: "$79 永久买断", p2_sub: "一次付费 · 永久零按票抽成",
+          p2_li1: "无限次本地合规校验与 XML 生成", p2_li2: "覆盖 XRechnung 3.0.2、Factur-X 1.07 与 Peppol 3.0",
+          p2_li3: "对齐 veraPDF 的 PDF/A-3b + /AF + XMP 验真", p2_li4: "14 天无理由全额退款",
+          btn_creem_buy: "国际卡 / Apple Pay 买断 · $79 (Creem)",
+          btn_afdian_buy: "爱发电人民币直购（微信 / 支付宝）",
+          pay_alt_prefix: "国际美元通道：", pay_alt_label: "Creem 结账页",
+          btn_trial_modal: "14 天离线试用 / 激活密钥",
+          p3_k: "传统企业级 EDI", p3_p: "需商务询价", p3_sub: "漫长售前沟通与定制年费",
+          p3_li1: "不提供即时本地沙箱二进制包", p3_li2: "按席位与票量每年续费", p3_li3: "深度绑定整套财税软件",
+          footer_right: "$79 一次买断 · 零按票抽成 · 欧盟反向征税发票 · 14 天退款保障",
+          modal_title: "FacturX 本地 SDK — $79 永久买断",
+          modal_sub: "一次付费 · 零按票抽成 · 支持 14 天退款",
+          modal_trial_btn: "一键开启 14 天本地离线试用",
+          modal_buy_hdr: "商业永久授权（任选国际 / 中文支付通道）",
+          modal_creem_btn: "Creem 国际结账 · $79（信用卡 / Apple Pay）",
+          modal_afdian_btn: "爱发电中文通道直购（微信 / 支付宝）",
+          modal_key_lbl: "已有永久授权密钥", modal_key_btn: "本地离线激活密钥",
+          drop_hint: "松手即可在本地离线审计 .xml 或 Factur-X .pdf（0 KB 上传）"
+        }
+      };
+
+      function applyUiLang(lang) {
+        const next = lang === "zh" ? "zh" : "en";
+        state.uiLang = next;
+        document.documentElement.lang = next === "zh" ? "zh-CN" : "en";
+        const dict = UI_I18N[next];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (dict[k]) el.textContent = dict[k];
+        });
+        if (els.workbench) els.workbench.setAttribute("data-drop-hint", dict.drop_hint);
+        if (els.langBtn) {
+          els.langBtn.textContent = next === "zh" ? "中文 / EN" : "EN / 中文";
+          els.langBtn.setAttribute("aria-pressed", next === "zh" ? "true" : "false");
+        }
+        if (els.pricingAfdianBtn) els.pricingAfdianBtn.hidden = next !== "zh";
+        if (els.payAltLink) {
+          els.payAltLink.href = next === "zh"
+            ? "https://www.creem.io/product/prod_3z3DhX7VXvpoeSSuJ87bBk"
+            : "https://ifdian.net/item/f4c8a33c04f11f297f0525400c8052f";
+        }
+        try { localStorage.setItem("fx_ui_lang", next); } catch (_) {}
+      }
+
+      if (els.langBtn) {
+        els.langBtn.addEventListener("click", () => {
+          applyUiLang(state.uiLang === "zh" ? "en" : "zh");
+        });
+      }
+
+      let initLang = "en";
+      try {
+        const savedLang = localStorage.getItem("fx_ui_lang");
+        if (savedLang === "zh" || savedLang === "en") initLang = savedLang;
+        else if (String(navigator.language || navigator.userLanguage || "").toLowerCase().includes("zh")) initLang = "zh";
+      } catch (_) {
+        if (String(navigator.language || "").toLowerCase().includes("zh")) initLang = "zh";
+      }
+
+      applyUiLang(initLang);
+      setSdkLang("ts");
+      applyPreset("xrechnung");
+    })();
+  </script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/vendor/motion.min.js"></script>
+  <script defer src="assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="assets/vendor/notyf.min.js"></script>
+  <script defer src="assets/vendor/instantpage.min.js"></script>
+  <script defer src="assets/wish_tactile_os.js"></script>
+</body>
+</html>

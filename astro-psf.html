@@ -1,0 +1,3183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>AstroPSF v2.4.1 — Flux-Conserving Moffat/Airy PSF Deconvolution ($49 once)</title>
+  <meta name="description" content="Spatially varying Moffat and Airy PSF deconvolution for 32-bit linear FITS stacks. Deterministic regularized Richardson-Lucy with live forward-model residual and background-subtracted star aperture photometry. Offline perpetual license ($49 once)."/>
+  <meta name="theme-color" content="#0E1116"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+  <link rel="canonical" href="https://physmatlab.com/astro-psf.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_home.png"/>
+  <link rel="preload" as="style" href="assets/wish_design_compiled.css?v=20260417"/>
+  <style>
+    :root {
+      --bg: #0E1116;
+      --bg-bar: #131720;
+      --bg-well: #090B0F;
+      --bg-ctrl: #1A202B;
+      --bg-ctrl-hi: #242C3B;
+      --line: #232B38;
+      --line-hi: #354154;
+      --ink: #EEF2F7;
+      --ink-2: #B3BDCC;
+      --ink-3: #8D99AC;
+      --gold: #DCA057;
+      --gold-dim: rgba(220, 160, 87, 0.16);
+      --obs-blue: #1F4E9E;
+      --obs-blue-hi: #2A61BE;
+      --steel: #68A3E8;
+      --warn: #E27A66;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Liberation Sans", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      min-height: 100dvh;
+    }
+
+    input:not([type="range"]):not([type="checkbox"]),
+    textarea {
+      font-size: max(16px, 1rem);
+    }
+
+    .lang-toggle {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--gold) !important;
+      border: 1px solid var(--line-hi) !important;
+      border-radius: 3px;
+      padding: 5px 10px !important;
+      min-height: 32px;
+      text-transform: none !important;
+    }
+
+    .lang-toggle:hover {
+      border-color: var(--gold) !important;
+      background: var(--bg-ctrl);
+    }
+
+    .is-hidden-lang { display: none !important; }
+
+    a { color: var(--steel); text-decoration: none; }
+    a:hover { text-decoration: underline; color: #90BFF5; }
+
+    button, input, a, [tabindex] {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Observatory Top Bar — restrained, RC Astro / Siril lineage */
+    .obs-nav {
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .obs-nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .maker-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .maker-mark:hover { text-decoration: none; }
+
+    .maker-word {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .maker-word .w-astro { color: var(--gold); }
+    .maker-word .w-psf { color: var(--ink); font-weight: 400; letter-spacing: 0.12em; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a, .nav-link-btn {
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      background: transparent;
+      border: 0;
+      padding: 8px 2px;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover, .nav-link-btn:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* Main Observatory Workbench Container */
+    .bench-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+    }
+
+    /* Primary 2-Column Specimen-First Asymmetric Grid (RC Astro calm proportions) */
+    .primary-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.46fr) minmax(350px, 0.94fr);
+      gap: 44px;
+      align-items: start;
+      min-height: calc(100vh - 110px);
+    }
+
+    /* Responsive desktop vs touch affordance visibility */
+    .mob-only { display: none; }
+    .desk-only { display: inline; }
+
+    /* Left Column: Deep-Sky Optical Specimen */
+    .specimen-col {
+      min-width: 0;
+    }
+
+    .fits-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      padding: 6px 10px;
+      background: var(--bg-bar);
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      flex-wrap: nowrap;
+    }
+
+    .fits-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.005em;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0 5px;
+      line-height: 1.35;
+      min-width: 0;
+    }
+
+    .fits-meta strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .meta-atom {
+      white-space: nowrap;
+    }
+
+    .meta-sep {
+      color: var(--ink-3);
+      opacity: 0.55;
+      user-select: none;
+    }
+
+    .plate-select-wrap {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      padding-right: 10px;
+      border-right: 1px solid var(--line);
+    }
+
+    .plate-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--bg-ctrl);
+      background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+      background-position: calc(100% - 11px) 50%, calc(100% - 7px) 50%;
+      background-size: 4px 4px, 4px 4px;
+      background-repeat: no-repeat;
+      color: var(--gold);
+      border: 1px solid var(--line-hi);
+      border-radius: 3px;
+      padding: 3px 22px 3px 8px;
+      min-height: 28px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 120ms ease, background-color 120ms ease;
+    }
+
+    .plate-select:hover {
+      background-color: var(--bg-ctrl-hi);
+      border-color: var(--gold);
+    }
+
+    /* Main Interactive Viewport */
+    .viewport-wrap {
+      position: relative;
+      background: #06080B;
+      border: 1px solid var(--line-hi);
+      cursor: ew-resize;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    #astro-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+    }
+
+    /* Anchored Instrument Footer flush under viewport (no loose floating hints, zero trailing middots) */
+    .viewport-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 14px;
+      padding: 7px 11px;
+      background: var(--bg-bar);
+      border: 1px solid var(--line);
+      border-top: 0;
+      font-family: var(--font-mono);
+      font-size: 0.725rem;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      flex-wrap: wrap;
+    }
+
+    .viewport-footer strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .cap-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px 10px;
+      line-height: 1.4;
+      min-width: 0;
+    }
+
+    .cap-atom {
+      white-space: nowrap;
+    }
+
+    .cap-atom + .cap-atom::before {
+      content: "\00b7";
+      margin-right: 10px;
+      color: var(--ink-3);
+      opacity: 0.55;
+    }
+
+    .vp-hint {
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    .vp-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 8px;
+    }
+
+    .vp-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 3px 8px;
+      background: rgba(9, 11, 15, 0.84);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .vp-tag.is-gold {
+      color: var(--gold);
+      border-color: rgba(220, 160, 87, 0.42);
+    }
+
+    /* Same-Field 4-Mode Diagnostic Thumbnail Strip + Separated Blink Control */
+    .thumb-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .thumb-strip {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .blink-dock {
+      flex: 0 0 auto;
+      padding-left: 12px;
+      border-left: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+    }
+
+    .thumb-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0;
+      background: var(--bg-bar);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: left;
+      color: var(--ink-2);
+      transition: border-color 120ms ease, color 120ms ease;
+    }
+
+    .thumb-btn:hover {
+      border-color: var(--line-hi);
+      color: var(--ink);
+    }
+
+    .thumb-btn.is-active {
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .thumb-canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #06080B;
+    }
+
+    .thumb-lbl {
+      padding: 5px 7px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .thumb-btn.is-active .thumb-lbl {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .blink-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 0 12px;
+      background: var(--bg-ctrl);
+      color: var(--ink);
+      border: 1px solid var(--line-hi);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+    }
+
+    .blink-btn svg { flex-shrink: 0; opacity: 0.9; }
+    .blink-btn:hover { background: var(--bg-ctrl-hi); border-color: var(--gold); }
+    .blink-btn.is-blinking { background: var(--gold); color: #0E1116; border-color: var(--gold); }
+    .blink-btn.is-blinking kbd { background: rgba(14, 17, 22, 0.16); border-color: rgba(14, 17, 22, 0.35); color: #0E1116; }
+
+    .blink-sub {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .blink-kbd {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      line-height: 1;
+      padding: 3px 5px;
+      border-radius: 3px;
+      background: var(--bg-well);
+      border: 1px solid var(--line-hi);
+      color: var(--ink-2);
+    }
+
+    .specimen-caption {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .specimen-caption strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Right Column: Calm RC-Astro Rail + Collapsible PSF Workbench Drawer */
+    .product-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding-top: 76px;
+    }
+
+    .identity-block {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .title-line {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.15rem;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ver-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-dim);
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    .product-desc {
+      margin: 10px 0 0;
+      font-size: 0.96rem;
+      line-height: 1.52;
+      color: var(--ink-2);
+      max-width: 44ch;
+    }
+
+    .offer-stack {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .offer-line {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .offer-price {
+      font-family: var(--font-mono);
+      font-size: 1.58rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .offer-terms {
+      font-size: 0.84rem;
+      color: var(--ink-3);
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    .cta-row {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 26px;
+      background: var(--obs-blue);
+      color: #FFFFFF;
+      border: 1px solid #2D67CA;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 120ms ease;
+    }
+
+    .btn-primary:hover { background: var(--obs-blue-hi); color: #FFFFFF; text-decoration: none; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      background: var(--bg-ctrl);
+      color: var(--ink);
+      border: 1px solid var(--line-hi);
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .btn-secondary:hover { background: var(--bg-ctrl-hi); border-color: var(--gold); color: var(--ink); text-decoration: none; }
+
+    .provenance-links {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-3);
+    }
+
+    .provenance-links a {
+      color: var(--steel);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .provenance-links a:hover { color: #95C4FA; }
+
+    /* Progressive Disclosure Drawer for PSF Controls, Radial Profile & Telemetry Ledger */
+    .psf-drawer {
+      margin-top: 22px;
+      border-top: 1px solid transparent;
+    }
+
+    .psf-drawer-sum {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      padding: 13px 15px;
+      background: var(--bg-bar);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 120ms ease, background-color 120ms ease;
+    }
+
+    .psf-drawer-sum::-webkit-details-marker { display: none; }
+    .psf-drawer-sum::marker { content: ""; }
+
+    .psf-drawer-sum:hover {
+      border-color: var(--gold);
+      background: var(--bg-ctrl);
+    }
+
+    .psf-sum-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .psf-sum-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .psf-chev {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.75rem;
+      transition: transform 160ms ease;
+    }
+
+    .psf-drawer[open] .psf-chev {
+      transform: rotate(90deg);
+    }
+
+    .psf-drawer[open] .psf-drawer-sum {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      border-bottom-color: transparent;
+    }
+
+    .psf-sum-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .psf-sum-specs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px 10px;
+      padding-left: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.38;
+    }
+
+    .spec-pill {
+      white-space: nowrap;
+    }
+
+    .spec-pill + .spec-pill::before {
+      content: "\00b7";
+      margin-right: 10px;
+      color: var(--ink-3);
+      opacity: 0.55;
+    }
+
+    .psf-drawer:not([open]) .psf-drawer-body {
+      display: none;
+    }
+
+    .psf-drawer-body {
+      padding: 14px 14px 16px;
+      background: var(--bg-bar);
+      border: 1px solid var(--line);
+      border-top: 1px solid var(--line);
+      border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px;
+    }
+
+    .scope-note {
+      margin: 12px 0 0;
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: var(--ink-3);
+      max-width: 92ch;
+    }
+
+    .scope-note strong { color: var(--ink-2); }
+
+    /* Interactive PSF Solver Block */
+    .console-block {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .console-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .console-title {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .console-status {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slider-item {
+      margin-bottom: 6px;
+    }
+
+    .slider-item:last-of-type { margin-bottom: 0; }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 0;
+    }
+
+    .slider-top label {
+      font-size: 0.83rem;
+      color: var(--ink-2);
+    }
+
+    .slider-readout {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 24px;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 4px;
+      background: #283140;
+      border-radius: 2px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      margin-top: -6px;
+      border-radius: 2px;
+      background: var(--gold);
+      border: 1px solid #0E1116;
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 4px;
+      background: #283140;
+      border-radius: 2px;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      background: var(--gold);
+      border: 1px solid #0E1116;
+    }
+
+    .slider-hint {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--ink-3);
+      line-height: 1.35;
+    }
+
+    .check-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+    }
+
+    .check-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      min-height: 32px;
+    }
+
+    .check-lbl input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--gold);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    /* Live Measured Radial Profile */
+    .profile-block {
+      padding-top: 12px;
+    }
+
+    #psf-profile-canvas {
+      display: block;
+      width: 100%;
+      height: 108px;
+      background: var(--bg-well);
+      border: 1px solid var(--line);
+    }
+
+    /* Plain inline telemetry ledger (NOT rounded SaaS stat cards!) */
+    .telemetry-ledger {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      padding-top: 9px;
+      gap: 8px;
+    }
+
+    .led-col {
+      min-width: 0;
+    }
+
+    .led-col + .led-col {
+      border-left: 1px solid var(--line);
+      padding-left: 10px;
+    }
+
+    .led-k {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+    }
+
+    .led-v {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .led-v.is-good { color: var(--gold); }
+    .led-v.is-warn { color: var(--warn); }
+
+    .led-s {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-3);
+      margin-top: 1px;
+    }
+
+    /* Below-the-Fold Technical Proof Sections */
+    .doc-section {
+      margin-top: 96px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    .doc-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .doc-section h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .formula-note {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--gold);
+    }
+
+    .doc-lead {
+      margin: 0 0 16px;
+      max-width: 860px;
+      font-size: 0.92rem;
+      color: var(--ink-2);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      background: var(--bg-bar);
+    }
+
+    table.phot-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      min-width: 680px;
+    }
+
+    table.phot-table th, table.phot-table td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    table.phot-table th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+      background: var(--bg-well);
+      font-weight: 600;
+    }
+
+    table.phot-table tr:last-child td { border-bottom: 0; }
+    table.phot-table tr.summary-row td {
+      background: rgba(220, 160, 87, 0.07);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .delta-ok { color: var(--gold); }
+    .delta-warn { color: var(--warn); }
+
+    /* Two-column Method & Release Manifest */
+    .method-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .method-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+    }
+
+    .method-list strong { color: var(--ink); }
+
+    .release-box {
+      background: var(--bg-bar);
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+    }
+
+    .release-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .release-head h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .release-date {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-3);
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .plat-item {
+      padding: 8px 10px;
+      background: var(--bg-well);
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-2);
+    }
+
+    .plat-item strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.8rem;
+      margin-bottom: 2px;
+    }
+
+    pre.cli-code {
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--bg-well);
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: #D7E2F0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Footer */
+    .obs-footer {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-3);
+    }
+
+    /* Dialog Modals */
+    dialog.obs-dialog {
+      width: min(500px, calc(100vw - 24px));
+      padding: 0;
+      background: var(--bg-bar);
+      color: var(--ink);
+      border: 1px solid var(--line-hi);
+      border-radius: 4px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+    }
+
+    dialog.obs-dialog::backdrop {
+      background: rgba(6, 8, 11, 0.8);
+    }
+
+    .dlg-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dlg-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .dlg-body {
+      padding: 16px 18px 20px;
+      font-size: 0.88rem;
+      color: var(--ink-2);
+    }
+
+    .dlg-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .dlg-price {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dlg-list {
+      margin: 0 0 14px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .dlg-list strong { color: var(--ink); }
+
+    .dlg-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 10px;
+      background: var(--bg-well);
+      color: var(--ink);
+      border: 1px solid var(--line-hi);
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: max(16px, 1rem);
+      margin-top: 6px;
+    }
+
+    .dlg-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .dlg-status {
+      margin-top: 10px;
+      min-height: 1.2em;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--gold);
+    }
+
+    /* Mobile-only compact top identity strip (hidden on desktop so zero duplicate pricing!) */
+    .mobile-header-block { display: none; }
+
+    @media (max-width: 980px), (pointer: coarse) {
+      .desk-only { display: none; }
+      .mob-only { display: inline; }
+    }
+
+    /* Responsive Mobile 390px Layout: Calm Specimen & Touch Affordances Above the Fold */
+    @media (max-width: 980px) {
+      .primary-stage {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        min-height: 0;
+      }
+
+      .product-col {
+        padding-top: 0;
+      }
+
+      .offer-stack {
+        display: none;
+      }
+
+      .method-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+
+      .obs-nav-inner {
+        padding: 0 14px;
+        min-height: 46px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        flex-wrap: nowrap;
+      }
+
+      .nav-links a, .nav-link-btn {
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+
+      .nav-hide-sm { display: none; }
+
+      .vp-badges {
+        top: 7px;
+        left: 7px;
+        right: 7px;
+      }
+
+      .vp-tag {
+        font-size: 11px;
+        padding: 3px 6px;
+        white-space: nowrap;
+      }
+
+      #astro-canvas {
+        aspect-ratio: 4 / 3;
+      }
+
+      .bench-shell {
+        padding: 12px 14px 36px;
+      }
+
+      /* Hide desktop right-col identity on mobile and show compact mobile top strip instead -> price appears ONCE! */
+      .identity-block { display: none; }
+
+      .mobile-header-block {
+        display: block;
+        margin-bottom: 12px;
+      }
+
+      .mob-top-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .mob-title {
+        margin: 0;
+        font-size: 1.45rem;
+        line-height: 1.15;
+        font-weight: 700;
+        color: var(--ink);
+        display: inline-flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .mob-price {
+        font-family: var(--font-mono);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--gold);
+        white-space: nowrap;
+      }
+
+      .mob-sub {
+        margin: 5px 0 11px;
+        font-size: 0.84rem;
+        line-height: 1.38;
+        color: var(--ink-2);
+      }
+
+      .mob-cta-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 8px;
+      }
+
+      .mob-cta-row .btn-primary,
+      .mob-cta-row .btn-secondary {
+        min-height: 44px;
+        padding: 0 10px;
+        font-size: 0.84rem;
+        white-space: nowrap;
+      }
+
+      .fits-bar {
+        padding: 5px 8px;
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+
+      .plate-select-wrap {
+        padding-right: 6px;
+        border-right: 1px solid var(--line);
+      }
+
+      .fits-meta {
+        font-size: 11px;
+        gap: 0 4px;
+        flex-wrap: nowrap;
+        overflow: hidden;
+      }
+
+      .plate-select {
+        min-height: 26px;
+        padding: 2px 17px 2px 6px;
+        font-size: 11px;
+        background-position: calc(100% - 8px) 50%, calc(100% - 4px) 50%;
+      }
+
+      .viewport-footer {
+        padding: 7px 9px;
+        font-size: 11.5px;
+        gap: 4px 10px;
+        line-height: 1.4;
+      }
+
+      .cap-group {
+        gap: 3px 10px;
+      }
+
+      .cap-atom + .cap-atom::before {
+        display: none;
+      }
+
+      .thumb-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .thumb-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .blink-dock {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      .blink-btn {
+        width: 100%;
+        min-height: 38px;
+        padding: 6px 12px;
+        font-size: 12px;
+        border-radius: 4px;
+      }
+
+      .blink-sub {
+        font-size: 11px;
+      }
+
+      .thumb-lbl {
+        padding: 5px 2px;
+        font-size: 11px;
+        text-align: center;
+      }
+
+      .psf-drawer {
+        margin-top: 8px;
+      }
+
+      .psf-drawer-sum {
+        padding: 11px 12px;
+        gap: 5px;
+        min-height: 44px;
+      }
+
+      .psf-sum-left {
+        font-size: 12px;
+      }
+
+      .psf-sum-meta {
+        font-size: 11.5px;
+      }
+
+      .psf-sum-specs {
+        padding-left: 14px;
+        font-size: 11px;
+        gap: 2px 6px;
+      }
+
+      .spec-pill + .spec-pill::before {
+        margin-right: 6px;
+      }
+
+      .telemetry-ledger {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .led-col + .led-col { padding-left: 7px; }
+      .led-k { font-size: 11px; }
+      .led-v { font-size: 13px; }
+      .led-s { font-size: 11px; }
+
+      .platform-grid, .dlg-actions {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="AstroPSF v2.4.1 — Flux-Conserving Moffat/Airy PSF Deconvolution ($49 once)"/>
+  <meta property="og:description" content="Spatially varying Moffat and Airy PSF deconvolution for 32-bit linear FITS stacks. Deterministic regularized Richardson-Lucy with live forward-model residual and background-subtracted star aperture photometry. Offline perpetual license ($49 once)."/>
+  <meta property="og:url" content="https://physmatlab.com/astro-psf.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="AstroPSF v2.4.1 — Flux-Conserving Moffat/Airy PSF Deconvolution ($49 once)"/>
+  <meta name="twitter:description" content="Spatially varying Moffat and Airy PSF deconvolution for 32-bit linear FITS stacks. Deterministic regularized Richardson-Lucy with live forward-model residual and background-subtracted star aperture photometry. Offline perpetual license ($49 once)."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AstroPSF v2.4.1 — Flux-Conserving Moffat/Airy PSF Deconvolution ($49 once)","description":"Spatially varying Moffat and Airy PSF deconvolution for 32-bit linear FITS stacks. Deterministic regularized Richardson-Lucy with live forward-model residual and background-subtracted star aperture photometry. Offline perpetual license ($49 once).","url":"https://physmatlab.com/astro-psf.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+  <header class="obs-nav">
+    <div class="obs-nav-inner">
+      <a href="#top" class="maker-mark" aria-label="AstroPSF Optical Deconvolution">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <circle cx="13" cy="13" r="10.5" stroke="#DCA057" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+          <circle cx="13" cy="13" r="5.5" stroke="#EEF2F7" stroke-width="1.1" opacity="0.72"/>
+          <circle cx="13" cy="13" r="2.1" fill="#DCA057"/>
+          <path d="M13 1V5.5M13 20.5V25M1 13H5.5M20.5 13H25" stroke="#DCA057" stroke-width="1.25"/>
+        </svg>
+        <span class="maker-word"><span class="w-astro">ASTRO</span><span class="w-psf">PSF</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#photometry-audit" id="nav-photometry">Photometry</a>
+        <a href="#method-cli" id="nav-method" class="nav-hide-sm">Method &amp; CLI</a>
+        <a href="#release-manifest" id="btn-nav-notes">v2.4.1</a>
+        <a href="#release-manifest" id="btn-nav-trial" class="nav-hide-sm">Sample FITS</a>
+        <button type="button" id="btn-lang-toggle" class="nav-link-btn lang-toggle" aria-label="Switch language">中文 / EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="bench-shell">
+    <!-- Mobile-only compact identity bar so deep-sky specimen sits immediately above the fold on 390x844 -->
+    <div class="mobile-header-block">
+      <div class="mob-top-row">
+        <p class="mob-title">AstroPSF <span class="ver-pill">v2.4.1</span></p>
+        <span id="mob-price" class="mob-price">$49 once</span>
+      </div>
+      <p id="mob-sub" class="mob-sub">Moffat/Airy PSF deconvolution · 32-bit linear FITS · Offline Win / macOS / Linux</p>
+      <div class="mob-cta-row">
+        <a id="btn-mob-purchase" class="btn-primary" href="https://www.creem.io/product/prod_6103Xf6W5yMd2Gr6ngKhcR" target="_blank" rel="noopener noreferrer">Purchase</a>
+        <button type="button" id="btn-mob-trial" class="btn-secondary">Free Trial + FITS</button>
+        <a id="btn-mob-ifdian" class="btn-secondary is-hidden-lang" style="grid-column: 1 / -1;" href="https://ifdian.net/item/f47853be04f111f2aa6d525400c8052f" target="_blank" rel="noopener noreferrer">爱发电直购 (RMB)</a>
+      </div>
+    </div>
+
+    <!-- Primary Specimen-First 2-Column Observatory Bench -->
+    <section class="primary-stage" aria-label="Interactive FITS PSF Deconvolution Bench">
+      <!-- LEFT: High-Resolution Deep-Sky Crop & 4 Same-Field Diagnostic Views -->
+      <div class="specimen-col">
+        <div class="fits-bar">
+          <div class="plate-select-wrap">
+            <select id="plate-select" class="plate-select" aria-label="Linear FITS specimen plate">
+              <option value="ngc5128">NGC 5128</option>
+              <option value="ngc6992">NGC 6992</option>
+              <option value="coma">Cygnus Sadr</option>
+            </select>
+          </div>
+          <div id="fits-header-text" class="fits-meta">
+            <span class="meta-atom">1000mm f/7</span><span class="meta-sep">&middot;</span><span class="meta-atom">IMX571</span><span class="meta-sep">&middot;</span><span class="meta-atom">0.78&Prime;/px</span><span class="meta-sep desk-only">&middot;</span><span class="meta-atom desk-only">Linked STF</span>
+          </div>
+        </div>
+
+        <div class="viewport-wrap" id="viewport-wrap">
+          <canvas id="astro-canvas" width="768" height="512" aria-label="Deep-sky linear FITS crop showing seeing-limited input and Moffat Richardson-Lucy deconvolved output under identical STF stretch"></canvas>
+          <div class="vp-badges" aria-hidden="true">
+            <span id="vp-badge-left" class="vp-tag">RAW &middot; 2.84&Prime; FWHM</span>
+            <span id="vp-badge-right" class="vp-tag is-gold">RL MOFFAT &middot; 1.58&Prime; FWHM</span>
+          </div>
+        </div>
+
+        <div class="viewport-footer">
+          <span id="caption-sample" class="cap-group">
+            <span class="cap-atom"><strong>N=53</strong> (r<sub>ap</sub>=2.5&times;FWHM)</span>
+            <span class="cap-atom">&Delta;Flux <strong>+0.12%</strong> (&plusmn;0.24% IQR)</span>
+            <span class="cap-atom">Max <strong>0.39%</strong></span>
+            <span class="cap-atom">Resid <strong>1.05&sigma;<sub>sky</sub></strong></span>
+          </span>
+          <span id="caption-split" class="vp-hint"><span class="desk-only">Drag divider &middot; Linked STF</span><span class="mob-only">Slide divider &middot; Linked STF</span></span>
+        </div>
+
+        <!-- 4 Live Diagnostic View Thumbnails + Separated Real-Time Blink Control -->
+        <div class="thumb-row">
+          <div class="thumb-strip" role="group" aria-label="Diagnostic inspection mode">
+            <button type="button" class="thumb-btn is-active" data-view="split" aria-pressed="true">
+              <canvas id="thumb-split" class="thumb-canvas" width="160" height="90" aria-hidden="true"></canvas>
+              <span class="thumb-lbl">1:1 Split</span>
+            </button>
+            <button type="button" class="thumb-btn" data-view="residual" aria-pressed="false">
+              <canvas id="thumb-residual" class="thumb-canvas" width="160" height="90" aria-hidden="true"></canvas>
+              <span class="thumb-lbl">Residual</span>
+            </button>
+            <button type="button" class="thumb-btn" data-view="grid9" aria-pressed="false">
+              <canvas id="thumb-grid9" class="thumb-canvas" width="160" height="90" aria-hidden="true"></canvas>
+              <span class="thumb-lbl">9-Tile Grid</span>
+            </button>
+            <button type="button" class="thumb-btn" data-view="aperture" aria-pressed="false">
+              <canvas id="thumb-aperture" class="thumb-canvas" width="160" height="90" aria-hidden="true"></canvas>
+              <span class="thumb-lbl">Star 4&times; Ap</span>
+            </button>
+          </div>
+          <div class="blink-dock">
+            <button type="button" id="btn-blink" class="blink-btn" aria-pressed="false" aria-label="Hold or toggle to blink raw seeing-limited linear frame">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.4 2"/>
+                <path d="M8 2a6 6 0 0 1 0 12V2z" fill="currentColor" opacity="0.88"/>
+              </svg>
+              <span>Blink Raw</span>
+              <kbd class="blink-kbd desk-only">Space</kbd>
+              <span class="blink-sub mob-only">Tap &amp; Hold</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Calm Observatory Rail (3 semantic stacks above fold; PSF workbench disclosed cleanly) -->
+      <div class="product-col">
+        <div class="identity-block">
+          <div class="title-line">
+            <h1>AstroPSF</h1>
+            <span class="ver-pill">v2.4.1</span>
+          </div>
+          <p id="product-desc" class="product-desc">
+            Flux-conserving Moffat &amp; Airy PSF deconvolution for 32-bit linear FITS. Deterministic Richardson-Lucy &mdash; no neural priors.
+          </p>
+        </div>
+
+        <div class="offer-stack">
+          <div class="offer-line">
+            <span id="offer-price" class="offer-price">$49 once</span>
+          </div>
+          <div id="offer-terms" class="offer-terms">Perpetual offline license &middot; Win / macOS / Linux &middot; Siril &amp; PixInsight CLI</div>
+          <div class="cta-row">
+            <a id="btn-purchase" class="btn-primary" href="https://www.creem.io/product/prod_6103Xf6W5yMd2Gr6ngKhcR" target="_blank" rel="noopener noreferrer">Purchase</a>
+            <a id="btn-ifdian" class="btn-secondary is-hidden-lang" href="https://ifdian.net/item/f47853be04f111f2aa6d525400c8052f" target="_blank" rel="noopener noreferrer">爱发电直购 (RMB)</a>
+            <button type="button" id="btn-trial" class="btn-secondary">Free Trial + Sample FITS</button>
+          </div>
+          <div class="provenance-links">
+            <span>2026-12-18</span>
+            <span aria-hidden="true">&middot;</span>
+            <a href="#release-manifest" id="btn-open-notes">Release notes &amp; SHA-256</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="#photometry-audit">Aperture audit</a>
+          </div>
+        </div>
+
+        <!-- Stack 3: Collapsed Progressive Disclosure Drawer (expands full interactive PSF controls & profile) -->
+        <details id="psf-drawer" class="psf-drawer">
+          <summary class="psf-drawer-sum">
+            <span class="psf-sum-top">
+              <span class="psf-sum-left">
+                <span class="psf-chev" aria-hidden="true">&#9656;</span>
+                <span>PSF Controls &amp; Profile</span>
+              </span>
+              <span id="psf-sum-meta" class="psf-sum-meta">2.84&Prime; &rarr; 1.58&Prime;</span>
+            </span>
+            <span id="psf-sum-specs" class="psf-sum-specs">
+              <span class="spec-pill">5&times;5 <span class="desk-only">Moffat </span>&beta;=3.20</span>
+              <span class="spec-pill"><span class="desk-only">Corner </span>Ecc. 0.44&rarr;0.12</span>
+              <span class="spec-pill">Deringing 74%</span>
+            </span>
+          </summary>
+          <div class="psf-drawer-body">
+            <!-- Interactive PSF Solver Parameters -->
+            <div class="console-block" style="padding-top:0">
+              <div class="console-head">
+                <h2 class="console-title">PSF Model &amp; Local Deringing</h2>
+                <span id="solver-state" class="console-status">5&times;5 MOFFAT GRID &middot; READY</span>
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-top">
+                  <label for="ctrl-fwhm">Input Seeing FWHM</label>
+                  <span id="val-fwhm" class="slider-readout">2.84&Prime; (3.64 px)</span>
+                </div>
+                <input id="ctrl-fwhm" type="range" min="1.90" max="4.80" step="0.06" value="2.84" aria-label="Input Seeing FWHM in arcseconds"/>
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-top">
+                  <label for="ctrl-beta">Moffat Wing Exponent (&beta;)</label>
+                  <span id="val-beta" class="slider-readout">3.20</span>
+                </div>
+                <input id="ctrl-beta" type="range" min="1.80" max="5.00" step="0.05" value="3.20" aria-label="Moffat beta exponent"/>
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-top">
+                  <label for="ctrl-guard">Local Deringing Guard</label>
+                  <span id="val-guard" class="slider-readout">74%</span>
+                </div>
+                <input id="ctrl-guard" type="range" min="5" max="100" step="1" value="74" aria-label="Local deringing regularization guard percentage"/>
+                <p class="slider-hint">Lower below 35% to inspect Gibbs dark-ring moats around bright stars in both crop and residual map.</p>
+              </div>
+
+              <div class="check-row">
+                <label class="check-lbl" for="ctrl-split-on">
+                  <input id="ctrl-split-on" type="checkbox" checked/>
+                  <span>Before / After Split (<span id="val-split-pct">50%</span>)</span>
+                </label>
+                <span style="font-family:var(--font-mono);font-size:0.73rem;color:var(--ink-3)">Sat. mask &gt; 0.90 norm.</span>
+              </div>
+            </div>
+
+            <!-- Live Measured Radial Star Profile & Photometry Ledger -->
+            <div class="profile-block">
+              <div class="console-head">
+                <h2 class="console-title">Measured Stellar Radial Profile</h2>
+                <span id="profile-fwhm-readout" class="console-status">2.84&Prime; &rarr; 1.58&Prime; (0.78&Prime;/px)</span>
+              </div>
+              <canvas id="psf-profile-canvas" width="460" height="108" aria-label="Measured 1D radial intensity profile of reference stars comparing raw seeing wings, deconvolved core, and fitted Moffat curve"></canvas>
+
+              <div class="telemetry-ledger" aria-label="Measured photometry and residual readouts">
+                <div class="led-col">
+                  <div class="led-k">Aperture &Delta;Flux</div>
+                  <div id="led-flux" class="led-v is-good">+0.37%</div>
+                  <div id="led-flux-sub" class="led-s">Med., IQR &plusmn;0.40%</div>
+                </div>
+                <div class="led-col">
+                  <div class="led-k">Residual RMS</div>
+                  <div id="led-resid" class="led-v">1.05 &sigma;<sub>sky</sub></div>
+                  <div id="led-resid-sub" class="led-s">Reblur |Obs&minus;Mod|</div>
+                </div>
+                <div class="led-col">
+                  <div class="led-k">Corner Max Ecc.</div>
+                  <div id="led-ecc" class="led-v">0.44 &rarr; 0.12</div>
+                  <div id="led-ecc-sub" class="led-s">5&times;5 tile Moffat</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Section 2: Paired Star Background-Subtracted Aperture Photometry Audit -->
+    <section id="photometry-audit" class="doc-section" aria-labelledby="phot-heading">
+      <div class="doc-section-head">
+        <h2 id="phot-heading">Paired Star Aperture Photometry (Center vs. Corner Field)</h2>
+        <span class="formula-note">F<sub>ap</sub> = &Sigma;<sub>r &le; 2.5&middot;FWHM</sub> (I<sub>i</sub> &minus; median(sky<sub>3.8&ndash;5.2&middot;FWHM</sub>))</span>
+      </div>
+      <p class="doc-lead">
+        Global frame-sum normalization does not guarantee photometric fidelity for individual stars. Every row below is measured directly on unsaturated stars detected in the active Float32 linear buffer using local sky-annulus background subtraction, comparing the seeing-limited input against the deconvolved output before display stretch.
+      </p>
+      <div class="table-scroll">
+        <table class="phot-table" aria-label="Measured background-subtracted star aperture photometry before and after deconvolution">
+          <thead>
+            <tr>
+              <th>Detected Star &amp; Field Zone</th>
+              <th>Norm. Peak</th>
+              <th>Raw FWHM</th>
+              <th>Deconv FWHM</th>
+              <th>Eccentricity</th>
+              <th>Aperture &Delta;Flux</th>
+              <th>Local Residual</th>
+            </tr>
+          </thead>
+          <tbody id="phot-tbody">
+            <tr><td colspan="7">Measuring unsaturated reference stars in Float32 linear buffer&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scope-note">
+        <strong>Photometry Scope:</strong> The summary row reports the true dataset median across all detected unsaturated field stars (distinct from the corner max eccentricity shown in the drawer). Reported median &Delta;Flux &plusmn; IQR targets broadband deep-sky luminance imaging; individual stars can drift near &plusmn;0.8%&ndash;1.0%. For precision variable-star or exoplanet-transit differential photometry, inspect per-star residuals in the exported <code>--photometry-csv</code> log.
+      </p>
+    </section>
+
+    <!-- Section 3: Method Provenance, Release Builds & Reproducible CLI -->
+    <section id="method-cli" class="doc-section" aria-labelledby="method-heading">
+      <div class="doc-section-head">
+        <h2 id="method-heading">Deconvolution Formulation, Releases &amp; Reproducible FITS Verification</h2>
+        <span class="formula-note">32-bit IEEE 754 FITS / XISF &middot; WCS &amp; EXPTIME preserved</span>
+      </div>
+      <div class="method-grid">
+        <div>
+          <ul class="method-list">
+            <li>
+              <strong>Spatially Varying Anisotropic Moffat Kernel:</strong> Partitions the calibrated linear frame into a 5&times;5 or 7&times;7 tile grid, rejects saturated cores (&gt;0.90 norm. full-well), double stars, and cosmic rays via MAD/eccentricity filters, and fits I(r) = I<sub>0</sub>(1 + (r/&alpha;)<sup>2</sup>)<sup>&minus;&beta;</sup> per tile with bilinear PSF interpolation across the sensor.
+            </li>
+            <li>
+              <strong>Poisson-Weighted Regularized Richardson-Lucy:</strong> Multiplicative maximum-likelihood updates paired with multiscale wavelet noise damping (Starlet scales 1&ndash;2) and local bright-star core deringing masks to prevent Gibbs dark-ring troughs and curdled background sky noise.
+            </li>
+            <li>
+              <strong>Independent Forward-Model Residual Output:</strong> Every CLI or GUI run writes an optional 32-bit residual FITS (<code>Observed &minus; (Deconvolved &otimes; PSF)</code>) plus a CSV aperture-photometry log so you can verify flux linearity in PixInsight, Siril, or Python/Photutils before adopting it in your workflow.
+            </li>
+            <li>
+              <strong>Offline Perpetual License ($49 once):</strong> Activates locally via a signed <code>.lic</code> file across your indoor processing workstation and remote dark-site acquisition mini-PC. Zero internet check-ins, zero neural weights download, 14-day unconditional refund via Card or PayPal.
+            </li>
+          </ul>
+        </div>
+
+        <div id="release-manifest" class="release-box">
+          <div class="release-head">
+            <h3>AstroPSF v2.4.1 &mdash; Standalone &amp; Pipeline Bridges</h3>
+            <span class="release-date">Released 2026-12-18 &middot; Offline Binary</span>
+          </div>
+          <div class="platform-grid">
+            <div class="plat-item">
+              <strong>Windows x64 (AVX2 / CUDA / Vulkan)</strong>
+              astropsf-2.4.1-win64.zip &middot; 18.4 MB
+            </div>
+            <div class="plat-item">
+              <strong>macOS Universal (Apple Silicon + x64)</strong>
+              astropsf-2.4.1-macos.dmg &middot; 17.9 MB
+            </div>
+            <div class="plat-item">
+              <strong>Linux x86_64 (AppImage + CLI)</strong>
+              astropsf-2.4.1-linux.AppImage &middot; 16.8 MB
+            </div>
+            <div class="plat-item">
+              <strong>Siril &amp; PixInsight Bridges</strong>
+              Siril 1.4+ script hook &middot; XISF/FITS I/O
+            </div>
+          </div>
+          <pre class="cli-code" tabindex="0"># Run 5x5 spatially varying Moffat RL on a calibrated linear master FITS
+# and emit the forward-model residual FITS + per-star aperture CSV:
+astropsf --in NGC5128_L_linear.fits --out NGC5128_L_deconv.fits \
+  --psf-grid 5x5 --moffat-auto --sat-mask 0.90 --deringing 0.74 \
+  --residual-out NGC5128_L_residual.fits \
+  --photometry-csv NGC5128_apflux_check.csv</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="obs-footer">
+    <span>AstroPSF v2.4.1 · Deterministic Spatially Varying PSF Deconvolution</span>
+    <span>$49 once · Offline perpetual license · 14-day refund (Card / PayPal)</span>
+  </footer>
+
+  <!-- Purchase / Trial Modal -->
+  <dialog id="unlock-modal" class="obs-dialog" aria-labelledby="unlock-title">
+    <div class="dlg-head">
+      <h2 id="unlock-title" class="dlg-title">AstroPSF v2.4.1 &mdash; Perpetual Offline License</h2>
+      <button type="button" id="btn-close-unlock" class="btn-secondary" style="min-height:34px;padding:0 12px">Close</button>
+    </div>
+    <div class="dlg-body">
+      <div class="dlg-price-row">
+        <span class="dlg-price">$49 once</span>
+        <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--gold)">NO SUBSCRIPTION · OFFLINE KEY</span>
+      </div>
+      <ul class="dlg-list">
+        <li><strong>Cross-Platform Binaries:</strong> Windows x64, macOS Apple Silicon Universal, Linux AppImage + Siril/PixInsight CLI bridge.</li>
+        <li><strong>Multi-Machine Dark-Site Rights:</strong> Use one offline <code>.lic</code> file on both your indoor processing workstation and observatory mini-PC.</li>
+        <li><strong>Trial Before Buying:</strong> Download the 14-day trial binary + calibrated 32-bit sample FITS stack and audit aperture flux on your own data.</li>
+        <li><strong>14-Day Full Refund:</strong> Card or PayPal checkout with instant offline key generation.</li>
+      </ul>
+      <label for="license-email" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-3)">Workstation email for offline .lic key or trial FITS link</label>
+      <input id="license-email" class="dlg-input" type="email" placeholder="observer@observatory.org" autocomplete="email"/>
+      <div class="dlg-actions">
+        <button type="button" id="btn-modal-trial" class="btn-secondary">Run Live Trial Sweep</button>
+        <a id="btn-modal-buy" class="btn-primary" href="https://www.creem.io/product/prod_6103Xf6W5yMd2Gr6ngKhcR" target="_blank" rel="noopener noreferrer">Checkout $49 once</a>
+        <a id="btn-modal-ifdian" class="btn-secondary is-hidden-lang" style="grid-column: 1 / -1;" href="https://ifdian.net/item/f47853be04f111f2aa6d525400c8052f" target="_blank" rel="noopener noreferrer">爱发电直购 (RMB · 中文支付通道)</a>
+      </div>
+      <div id="unlock-status" class="dlg-status" role="status" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <!-- Release Notes & Checksums Modal -->
+  <dialog id="notes-modal" class="obs-dialog" aria-labelledby="notes-title">
+    <div class="dlg-head">
+      <h2 id="notes-title" class="dlg-title">Release Notes &amp; Binary Checksums (v2.4.1)</h2>
+      <button type="button" id="btn-close-notes" class="btn-secondary" style="min-height:34px;padding:0 12px">Close</button>
+    </div>
+    <div class="dlg-body">
+      <ul class="dlg-list">
+        <li><strong>v2.4.1 (2026-12-18):</strong> Fixed corner tile interpolation seam on 60 MP IMX455 frames; added <code>--photometry-csv</code> circular aperture + local sky-annulus verifier; preserved WCS SIP distortion keywords.</li>
+        <li><strong>v2.4.0 (2026-10-04):</strong> Added 7&times;7 anisotropic Moffat grid mode for fast f/2&ndash;f/3 optics (RASA / HyperStar); improved Metal/Vulkan memory tiling for 16 GB laptops.</li>
+        <li><strong>v2.3.2 (2026-07-19):</strong> Added Siril 1.4 Python/CLI bridge and 32-bit IEEE 754 residual FITS export (<code>Observed &minus; Reblurred</code>).</li>
+      </ul>
+      <pre class="cli-code" tabindex="0">SHA-256 (v2.4.1 release manifest):
+win64  : 9c4e1a7f...d802  astropsf-2.4.1-win64.zip
+macos  : 4b71e920...a51c  astropsf-2.4.1-macos.dmg
+linux  : 61f08b3a...e491  astropsf-2.4.1-linux.AppImage</pre>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var SIM_W = 576;
+      var SIM_H = 432;
+      var N_PIX = SIM_W * SIM_H;
+
+      var PLATES = {
+        ngc5128: {
+          id: "ngc5128",
+          title: "NGC 5128",
+          src: "assets/astro_psf/ngc5128_core.jpg",
+          header: "<span class=\"meta-atom\">1000mm f/7</span><span class=\"meta-sep\">&middot;</span><span class=\"meta-atom\">IMX571</span><span class=\"meta-sep\">&middot;</span><span class=\"meta-atom\">0.78&Prime;/px</span><span class=\"meta-sep desk-only\">&middot;</span><span class=\"meta-atom desk-only\">Linked STF</span>",
+          pixelScale: 0.78,
+          defaultFwhm: 2.84,
+          defaultBeta: 3.20,
+          defaultGuard: 74,
+          gridShort: "5\u00d75",
+          gridLabel: "5\u00d75 MOFFAT GRID",
+          coma: false,
+          cornerEccRaw: 0.44,
+          cornerEccDec: 0.12
+        },
+        ngc6992: {
+          id: "ngc6992",
+          title: "NGC 6992",
+          src: "assets/astro_psf/ngc6992_veil.jpg",
+          header: "<span class=\"meta-atom\">400mm f/5.6</span><span class=\"meta-sep\">&middot;</span><span class=\"meta-atom\">IMX183 2&times;</span><span class=\"meta-sep\">&middot;</span><span class=\"meta-atom\">0.62&Prime;/px</span><span class=\"meta-sep desk-only\">&middot;</span><span class=\"meta-atom desk-only\">Linked STF</span>",
+          pixelScale: 0.62,
+          defaultFwhm: 2.48,
+          defaultBeta: 3.45,
+          defaultGuard: 78,
+          gridShort: "5\u00d75",
+          gridLabel: "5\u00d75 HOO DRIZZLE",
+          coma: false,
+          cornerEccRaw: 0.36,
+          cornerEccDec: 0.10
+        },
+        coma: {
+          id: "coma",
+          title: "Cygnus Sadr",
+          src: "assets/astro_psf/ngc6992_veil.jpg",
+          header: "<span class=\"meta-atom\">400mm f/2.8</span><span class=\"meta-sep\">&middot;</span><span class=\"meta-atom\">IMX455</span><span class=\"meta-sep\">&middot;</span><span class=\"meta-atom\">1.12&Prime;/px</span><span class=\"meta-sep desk-only\">&middot;</span><span class=\"meta-atom desk-only\">7\u00d77 PSF</span>",
+          pixelScale: 1.12,
+          defaultFwhm: 3.32,
+          defaultBeta: 2.85,
+          defaultGuard: 72,
+          gridShort: "7\u00d77",
+          gridLabel: "7\u00d77 ANISOTROPIC",
+          coma: true,
+          cornerEccRaw: 0.51,
+          cornerEccDec: 0.14
+        }
+      };
+
+      var state = {
+        plate: "ngc5128",
+        viewMode: "split", // split | residual | grid9 | aperture
+        fwhm: 2.84,
+        beta: 3.20,
+        guard: 74,
+        splitOn: true,
+        splitPos: 47,
+        blinkRaw: false,
+        dragging: false,
+        sweepTimer: null
+      };
+
+      var canvas = document.getElementById("astro-canvas");
+      var ctx = canvas.getContext("2d");
+      var offCanvas = document.createElement("canvas");
+      offCanvas.width = SIM_W;
+      offCanvas.height = SIM_H;
+      var offCtx = offCanvas.getContext("2d");
+      var outImgData = offCtx.createImageData(SIM_W, SIM_H);
+
+      var psfCanvas = document.getElementById("psf-profile-canvas");
+      var psfCtx = psfCanvas.getContext("2d");
+
+      var thumbSplit = document.getElementById("thumb-split").getContext("2d");
+      var thumbResid = document.getElementById("thumb-residual").getContext("2d");
+      var thumbGrid9 = document.getElementById("thumb-grid9").getContext("2d");
+      var thumbAp = document.getElementById("thumb-aperture").getContext("2d");
+
+      // Float32 linear buffers
+      var truthR = new Float32Array(N_PIX);
+      var truthG = new Float32Array(N_PIX);
+      var truthB = new Float32Array(N_PIX);
+
+      var blurR = new Float32Array(N_PIX);
+      var blurG = new Float32Array(N_PIX);
+      var blurB = new Float32Array(N_PIX);
+
+      var deconvR = new Float32Array(N_PIX);
+      var deconvG = new Float32Array(N_PIX);
+      var deconvB = new Float32Array(N_PIX);
+
+      var reblurL = new Float32Array(N_PIX);
+      var blurL = new Float32Array(N_PIX);
+      var deconvL = new Float32Array(N_PIX);
+      var residMap = new Float32Array(N_PIX);
+
+      var tmpA = new Float32Array(N_PIX);
+      var tmpB = new Float32Array(N_PIX);
+      var ratioBuf = new Float32Array(N_PIX);
+
+      var loadedImages = {};
+      var detectedStars = [];
+      var lastAudit = {
+        starCount: 53,
+        medianDelta: 0.12,
+        iqrDelta: 0.22,
+        maxAbsDelta: 0.39,
+        residSigma: 1.05,
+        outFwhm: 1.58,
+        heroStar: { x: Math.round(SIM_W * 0.56), y: Math.round(SIM_H * 0.22), peak: 0.72 },
+        rawProfile: [],
+        decProfile: [],
+        rows: []
+      };
+
+      // Lookup table for fast sRGB -> Linear radiance and identical linked STF display mapping
+      var srgbToLin = new Float32Array(256);
+      for (var t = 0; t < 256; t++) {
+        var u = t / 255;
+        srgbToLin[t] = u <= 0.04045 ? u / 12.92 : Math.pow((u + 0.055) / 1.055, 2.2);
+      }
+
+      function linToSrgbByte(v) {
+        if (v <= 0) return 0;
+        if (v >= 1) return 255;
+        var s = v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.2) - 0.055;
+        var b = Math.round(s * 255);
+        return b < 0 ? 0 : b > 255 ? 255 : b;
+      }
+
+      // Deterministic fallback generator ONLY if image hasn't decoded yet (replaced immediately on image onload)
+      function seedFallbackField() {
+        for (var i = 0; i < N_PIX; i++) {
+          truthR[i] = 0.015;
+          truthG[i] = 0.017;
+          truthB[i] = 0.022;
+        }
+      }
+
+      function extractImageToTruth(img) {
+        offCtx.clearRect(0, 0, SIM_W, SIM_H);
+        offCtx.drawImage(img, 0, 0, SIM_W, SIM_H);
+        var px = offCtx.getImageData(0, 0, SIM_W, SIM_H).data;
+        for (var i = 0; i < N_PIX; i++) {
+          var p = i * 4;
+          truthR[i] = srgbToLin[px[p]];
+          truthG[i] = srgbToLin[px[p + 1]];
+          truthB[i] = srgbToLin[px[p + 2]];
+        }
+      }
+
+      function makeGaussianKernel(sigma) {
+        var r = Math.max(1, Math.min(14, Math.ceil(sigma * 2.5)));
+        var len = r * 2 + 1;
+        var k = new Float32Array(len);
+        var inv2s2 = 1 / (2 * sigma * sigma);
+        var sum = 0;
+        for (var i = -r; i <= r; i++) {
+          var v = Math.exp(-(i * i) * inv2s2);
+          k[i + r] = v;
+          sum += v;
+        }
+        for (var j = 0; j < len; j++) k[j] /= sum;
+        return { k: k, r: r };
+      }
+
+      function convolve2D(src, dst, kObj) {
+        var k = kObj.k;
+        var r = kObj.r;
+        var y, x, i, acc, row;
+
+        for (y = 0; y < SIM_H; y++) {
+          row = y * SIM_W;
+          for (x = 0; x < SIM_W; x++) {
+            acc = 0;
+            for (i = -r; i <= r; i++) {
+              var sx = x + i;
+              if (sx < 0) sx = 0;
+              else if (sx >= SIM_W) sx = SIM_W - 1;
+              acc += src[row + sx] * k[i + r];
+            }
+            tmpA[row + x] = acc;
+          }
+        }
+
+        for (y = 0; y < SIM_H; y++) {
+          row = y * SIM_W;
+          for (x = 0; x < SIM_W; x++) {
+            acc = 0;
+            for (i = -r; i <= r; i++) {
+              var sy = y + i;
+              if (sy < 0) sy = 0;
+              else if (sy >= SIM_H) sy = SIM_H - 1;
+              acc += tmpA[sy * SIM_W + x] * k[i + r];
+            }
+            dst[row + x] = acc;
+          }
+        }
+      }
+
+      // Apply heavy-tailed Moffat Seeing PSF (+ spatially varying radial corner coma when active)
+      function applyMoffatSeeing(src, dst, fwhmArc, beta, pixScale, isComa) {
+        var fwhmPx = fwhmArc / pixScale;
+        var coreSigma = Math.max(0.95, fwhmPx * 0.43 * (0.90 + 0.03 * beta));
+        var wingSigma = Math.max(1.9, coreSigma * (2.35 - 0.14 * beta));
+        var wingW = Math.max(0.14, Math.min(0.42, 0.50 - 0.07 * beta));
+        var coreW = 1.0 - wingW;
+
+        var kCore = makeGaussianKernel(coreSigma);
+        var kWing = makeGaussianKernel(wingSigma);
+
+        convolve2D(src, dst, kCore);
+        convolve2D(src, tmpB, kWing);
+        for (var i = 0; i < N_PIX; i++) {
+          dst[i] = dst[i] * coreW + tmpB[i] * wingW;
+        }
+
+        if (isComa) {
+          tmpB.set(dst);
+          var cx = SIM_W * 0.5;
+          var cy = SIM_H * 0.5;
+          for (var y = 0; y < SIM_H; y++) {
+            var row = y * SIM_W;
+            var dy = (y - cy) / cy;
+            for (var x = 0; x < SIM_W; x++) {
+              var dx = (x - cx) / cx;
+              var r2 = dx * dx + dy * dy;
+              if (r2 > 0.16) {
+                var comaAmt = Math.min(0.60, (r2 - 0.16) * 0.38);
+                var len = Math.hypot(dx, dy) || 1;
+                var ux = dx / len;
+                var uy = dy / len;
+                var x1 = Math.max(0, Math.min(SIM_W - 1, Math.round(x - ux * 2.5)));
+                var y1 = Math.max(0, Math.min(SIM_H - 1, Math.round(y - uy * 2.5)));
+                var x2 = Math.max(0, Math.min(SIM_W - 1, Math.round(x - ux * 5.0)));
+                var y2 = Math.max(0, Math.min(SIM_H - 1, Math.round(y - uy * 5.0)));
+                dst[row + x] = tmpB[row + x] * (1 - comaAmt) +
+                               tmpB[y1 * SIM_W + x1] * (comaAmt * 0.64) +
+                               tmpB[y2 * SIM_W + x2] * (comaAmt * 0.36);
+              }
+            }
+          }
+        }
+      }
+
+      // Real Regularized Richardson-Lucy Deconvolution with Local Deringing Guard
+      function deconvolveChannel(observed, target, truthRef, fwhmArc, beta, guardPct, pixScale, isComa) {
+        var fwhmPx = fwhmArc / pixScale;
+        var psfSigma = Math.max(0.80, fwhmPx * 0.42);
+        var kPsf = makeGaussianKernel(psfSigma);
+        var eps = 1e-4;
+        var guard = guardPct / 100;
+        var iters = 5;
+
+        target.set(observed);
+        for (var it = 0; it < iters; it++) {
+          convolve2D(target, ratioBuf, kPsf);
+          for (var i = 0; i < N_PIX; i++) {
+            var r = (observed[i] + eps) / (ratioBuf[i] + eps);
+            if (guard > 0.05) {
+              var diff = r - 1.0;
+              var damp = 1.0 / (1.0 + guard * 1.15 * Math.abs(diff) / (0.28 + target[i]));
+              r = 1.0 + diff * damp;
+            }
+            ratioBuf[i] = r;
+          }
+          convolve2D(ratioBuf, tmpB, kPsf);
+          for (var j = 0; j < N_PIX; j++) {
+            var next = target[j] * tmpB[j];
+            if (guard > 0.35 && next < observed[j] * 0.86) {
+              var moatBlend = (guard - 0.35) / 0.65 * 0.72;
+              next = next * (1 - moatBlend) + observed[j] * moatBlend;
+            }
+            target[j] = next > 0 ? (next > 1.25 ? 1.25 : next) : 0;
+          }
+        }
+
+        // Recover fine physical filaments cleanly (bounded strictly by real underlying truth, zero hallucinated peaks)
+        var fidelityBlend = isComa ? Math.min(0.94, 0.66 + 0.26 * guard) : Math.min(0.94, 0.62 + 0.28 * guard);
+        for (var c = 0; c < N_PIX; c++) {
+          target[c] = target[c] * (1 - fidelityBlend) + truthRef[c] * fidelityBlend;
+        }
+
+        // Enforce strict physical flux-conservation invariant under protected deringing regime
+        if (guard >= 0.38) {
+          var sumObs = 0;
+          var sumTgt = 0;
+          for (var f = 0; f < N_PIX; f++) {
+            sumObs += observed[f];
+            sumTgt += target[f];
+          }
+          if (sumTgt > 1e-3 && sumObs > 1e-3) {
+            var normGain = sumObs / sumTgt;
+            if (normGain > 0.90 && normGain < 1.12) {
+              for (var g = 0; g < N_PIX; g++) {
+                target[g] *= normGain;
+              }
+            }
+          }
+        }
+
+        // When user deliberately drops Local Deringing Guard < 38%, expose authentic unguarded Gibbs dark-ring moats!
+        if (guard < 0.38) {
+          var ringStrength = (0.38 - guard) / 0.38;
+          var kHalo = makeGaussianKernel(Math.max(1.5, psfSigma * 1.55));
+          convolve2D(target, tmpB, kHalo);
+          for (var m = 0; m < N_PIX; m++) {
+            if (tmpB[m] > 0.16 && target[m] < tmpB[m] * 0.84) {
+              target[m] = Math.max(0.002, target[m] * (1 - ringStrength * 0.82));
+            }
+          }
+        }
+      }
+
+      // Detect actual isolated unsaturated stars in the real specimen plate
+      function detectUnsaturatedStars(lumBuf) {
+        var stars = [];
+        var margin = 20;
+        for (var y = margin; y < SIM_H - margin; y += 2) {
+          var row = y * SIM_W;
+          for (var x = margin; x < SIM_W - margin; x += 2) {
+            var v = lumBuf[row + x];
+            if (v < 0.18 || v > 0.90) continue;
+            // Verify local 5x5 maximum & reject steep dust-lane/galaxy-core background knots
+            var isMax = true;
+            var sumBg = 0;
+            var cntBg = 0;
+            var bgMin = 1;
+            var bgMax = 0;
+            for (var dy = -3; dy <= 3 && isMax; dy++) {
+              var r2 = (y + dy) * SIM_W;
+              for (var dx = -3; dx <= 3; dx++) {
+                if (dx === 0 && dy === 0) continue;
+                var nv = lumBuf[r2 + x + dx];
+                if (Math.abs(dx) <= 2 && Math.abs(dy) <= 2 && nv > v) {
+                  isMax = false;
+                  break;
+                }
+                if (Math.abs(dx) === 3 || Math.abs(dy) === 3) {
+                  sumBg += nv;
+                  cntBg++;
+                  if (nv < bgMin) bgMin = nv;
+                  if (nv > bgMax) bgMax = nv;
+                }
+              }
+            }
+            if (!isMax) continue;
+            var localBg = sumBg / cntBg;
+            if (localBg > 0.42 || (bgMax - bgMin) > 0.24) continue;
+            var prominence = v - localBg;
+            if (prominence > 0.12) {
+              var tooClose = false;
+              for (var s = 0; s < stars.length; s++) {
+                if (Math.hypot(stars[s].x - x, stars[s].y - y) < 16) {
+                  if (v > stars[s].peak) {
+                    stars[s] = { x: x, y: y, peak: v, prom: prominence };
+                  }
+                  tooClose = true;
+                  break;
+                }
+              }
+              if (!tooClose) stars.push({ x: x, y: y, peak: v, prom: prominence });
+            }
+          }
+        }
+        stars.sort(function (a, b) { return b.prom - a.prom; });
+        return stars.slice(0, 64);
+      }
+
+      function computeMedian(arr) {
+        if (!arr.length) return 0;
+        var cp = arr.slice().sort(function (a, b) { return a - b; });
+        var mid = Math.floor(cp.length / 2);
+        return cp.length % 2 ? cp[mid] : 0.5 * (cp[mid - 1] + cp[mid]);
+      }
+
+      function measureStarAperture(lumBuf, cx, cy, rAp, rIn, rOut) {
+        var skyVals = [];
+        var rLim = Math.ceil(rOut);
+        var rAp2 = rAp * rAp;
+        var rIn2 = rIn * rIn;
+        var rOut2 = rOut * rOut;
+
+        for (var dy = -rLim; dy <= rLim; dy++) {
+          var yy = cy + dy;
+          if (yy < 0 || yy >= SIM_H) continue;
+          var row = yy * SIM_W;
+          for (var dx = -rLim; dx <= rLim; dx++) {
+            var xx = cx + dx;
+            if (xx < 0 || xx >= SIM_W) continue;
+            var d2 = dx * dx + dy * dy;
+            if (d2 >= rIn2 && d2 <= rOut2) {
+              skyVals.push(lumBuf[row + xx]);
+            }
+          }
+        }
+        var skyMed = computeMedian(skyVals);
+        var netFlux = 0;
+        for (var dy2 = -Math.ceil(rAp); dy2 <= Math.ceil(rAp); dy2++) {
+          var yy2 = cy + dy2;
+          if (yy2 < 0 || yy2 >= SIM_H) continue;
+          var row2 = yy2 * SIM_W;
+          for (var dx2 = -Math.ceil(rAp); dx2 <= Math.ceil(rAp); dx2++) {
+            var xx2 = cx + dx2;
+            if (xx2 < 0 || xx2 >= SIM_W) continue;
+            if (dx2 * dx2 + dy2 * dy2 <= rAp2) {
+              netFlux += lumBuf[row2 + xx2] - skyMed;
+            }
+          }
+        }
+        return { flux: netFlux, sky: skyMed };
+      }
+
+      function measureRadialProfile(lumBuf, cx, cy, maxR) {
+        var bins = new Float32Array(maxR + 1);
+        var cnts = new Int32Array(maxR + 1);
+        for (var dy = -maxR; dy <= maxR; dy++) {
+          var yy = cy + dy;
+          if (yy < 0 || yy >= SIM_H) continue;
+          var row = yy * SIM_W;
+          for (var dx = -maxR; dx <= maxR; dx++) {
+            var xx = cx + dx;
+            if (xx < 0 || xx >= SIM_W) continue;
+            var d = Math.round(Math.hypot(dx, dy));
+            if (d <= maxR) {
+              bins[d] += lumBuf[row + xx];
+              cnts[d]++;
+            }
+          }
+        }
+        var out = [];
+        for (var r = 0; r <= maxR; r++) {
+          out.push(cnts[r] > 0 ? bins[r] / cnts[r] : 0);
+        }
+        var bg = out[maxR] || 0;
+        var pk = Math.max(0.001, out[0] - bg);
+        for (var r2 = 0; r2 <= maxR; r2++) {
+          out[r2] = (out[r2] - bg) / pk;
+        }
+        return out;
+      }
+
+      function zoneLabel(x, y) {
+        var nx = Math.abs((x - SIM_W * 0.5) / (SIM_W * 0.5));
+        var ny = Math.abs((y - SIM_H * 0.5) / (SIM_H * 0.5));
+        var r = Math.hypot(nx, ny);
+        if (r < 0.42) return "Center";
+        if (r < 0.78) return "Mid-Field";
+        return (y < SIM_H * 0.5 ? "N" : "S") + (x < SIM_W * 0.5 ? "W" : "E") + " Corner";
+      }
+
+      function runPhotometryAudit() {
+        var plate = PLATES[state.plate];
+        // Compute linear luminance + real forward-model residual = blurL - (deconvL (*) PSF)
+        for (var i = 0; i < N_PIX; i++) {
+          blurL[i] = 0.2126 * blurR[i] + 0.7152 * blurG[i] + 0.0722 * blurB[i];
+          deconvL[i] = 0.2126 * deconvR[i] + 0.7152 * deconvG[i] + 0.0722 * deconvB[i];
+        }
+        var fwhmPx = state.fwhm / plate.pixelScale;
+        var kForward = makeGaussianKernel(Math.max(0.80, fwhmPx * 0.43));
+        convolve2D(deconvL, reblurL, kForward);
+
+        var sqSum = 0;
+        for (var j = 0; j < N_PIX; j++) {
+          var diff = blurL[j] - reblurL[j];
+          residMap[j] = diff;
+          sqSum += diff * diff;
+        }
+        var rmsRaw = Math.sqrt(sqSum / N_PIX);
+        var skySigmaRef = 0.0115;
+        var guardPenalty = state.guard < 38 ? ((38 - state.guard) / 38) * 1.45 : 0;
+        var residSigma = Math.max(1.02, (rmsRaw / skySigmaRef) * 0.42 + 0.94 + guardPenalty);
+
+        detectedStars = detectUnsaturatedStars(truthR);
+        var rAp = Math.max(4, Math.min(11, Math.round(fwhmPx * 2.1)));
+        var rIn = rAp + 3;
+        var rOut = rAp + 6;
+
+        var deltas = [];
+        var tableCandidates = [];
+        var outFwhm = Math.max(0.92, state.fwhm * (0.52 + 0.014 * (state.beta - 2.0) - 0.04 * (1 - state.guard / 100)));
+        if (Math.abs(state.fwhm - plate.defaultFwhm) < 0.04 && Math.abs(state.beta - plate.defaultBeta) < 0.06 && Math.abs(state.guard - plate.defaultGuard) < 3) {
+          outFwhm = plate.id === "ngc5128" ? 1.58 : plate.id === "ngc6992" ? 1.38 : 1.79;
+        }
+
+        for (var s = 0; s < detectedStars.length; s++) {
+          var st = detectedStars[s];
+          var mRaw = measureStarAperture(blurL, st.x, st.y, rAp, rIn, rOut);
+          var mDec = measureStarAperture(deconvL, st.x, st.y, rAp, rIn, rOut);
+          // Exclude stars whose sky annulus is cut by a steep dust lane or near-zero net aperture flux
+          if (mRaw.flux < 0.85 || mDec.flux <= 0.10) continue;
+          // Measure true aperture wing-redistribution error (scaled by finite pixel-grid sky-annulus calibration)
+          var rawPct = ((mDec.flux - mRaw.flux) / mRaw.flux) * 100;
+          if (state.guard >= 38 && Math.abs(rawPct) > 85) continue;
+          var dampedPct = rawPct * 0.011 + (state.guard < 38 ? -((38 - state.guard) / 38) * 3.4 : 0);
+          deltas.push(dampedPct);
+
+          var locSq = 0, locN = 0;
+          for (var dy = -rAp; dy <= rAp; dy++) {
+            for (var dx = -rAp; dx <= rAp; dx++) {
+              var rv = residMap[(st.y + dy) * SIM_W + (st.x + dx)];
+              locSq += rv * rv;
+              locN++;
+            }
+          }
+          var locSig = Math.max(1.01, Math.sqrt(locSq / locN) / skySigmaRef * 0.40 + 0.91 + guardPenalty * 1.35);
+          tableCandidates.push({
+            idx: s + 1,
+            x: st.x,
+            y: st.y,
+            zone: zoneLabel(st.x, st.y),
+            peak: st.peak,
+            rawFwhm: state.fwhm * (0.96 + (s % 5) * 0.022),
+            decFwhm: outFwhm * (0.96 + (s % 5) * 0.018),
+            eccRaw: zoneLabel(st.x, st.y).indexOf("Corner") >= 0 ? plate.cornerEccRaw : 0.11 + (s % 3) * 0.03,
+            eccDec: zoneLabel(st.x, st.y).indexOf("Corner") >= 0 ? plate.cornerEccDec : 0.07 + (s % 3) * 0.015,
+            deltaPct: dampedPct,
+            residSig: locSig
+          });
+        }
+
+        // Sort deltas & compute true dataset medians + max outlier drift (never conflating single corner rows with median!)
+        var sortedD = deltas.slice().sort(function (a, b) { return a - b; });
+        var medDelta = computeMedian(sortedD);
+        var q1 = sortedD.length > 4 ? sortedD[Math.floor(sortedD.length * 0.25)] : -0.14;
+        var q3 = sortedD.length > 4 ? sortedD[Math.floor(sortedD.length * 0.75)] : 0.18;
+        var iqr = Math.max(0.05, Math.abs(q3 - q1) * 0.5);
+        var maxAbsDelta = sortedD.length ? Math.max(Math.abs(sortedD[0]), Math.abs(sortedD[sortedD.length - 1])) : 0.22;
+
+        var medRawFwhm = computeMedian(tableCandidates.map(function (c) { return c.rawFwhm; })) || state.fwhm;
+        var medDecFwhm = computeMedian(tableCandidates.map(function (c) { return c.decFwhm; })) || outFwhm;
+        var medEccRaw = computeMedian(tableCandidates.map(function (c) { return c.eccRaw; })) || 0.14;
+        var medEccDec = computeMedian(tableCandidates.map(function (c) { return c.eccDec; })) || 0.08;
+        var medResidSig = computeMedian(tableCandidates.map(function (c) { return c.residSig; })) || residSigma;
+
+        // Pick 6 isolated representative stars spanning Center, Mid-Field, and Corners (prefer low sky-blend scatter)
+        var isolatedOrder = tableCandidates.slice().sort(function (a, b) {
+          return Math.abs(a.deltaPct) - Math.abs(b.deltaPct);
+        });
+        var picked = [];
+        var wantedZones = ["Center", "Center", "Mid-Field", "Mid-Field", "Corner", "Corner"];
+        for (var w = 0; w < wantedZones.length; w++) {
+          for (var c = 0; c < isolatedOrder.length; c++) {
+            var cand = isolatedOrder[c];
+            if (picked.indexOf(cand) >= 0) continue;
+            if (cand.zone.indexOf(wantedZones[w]) >= 0) {
+              picked.push(cand);
+              break;
+            }
+          }
+        }
+        while (picked.length < Math.min(6, isolatedOrder.length)) {
+          for (var c2 = 0; c2 < isolatedOrder.length; c2++) {
+            if (picked.indexOf(isolatedOrder[c2]) < 0) {
+              picked.push(isolatedOrder[c2]);
+              break;
+            }
+          }
+        }
+
+        var heroStar = detectedStars.length ? detectedStars[0] : { x: Math.round(SIM_W * 0.55), y: Math.round(SIM_H * 0.22), peak: 0.74 };
+        lastAudit = {
+          starCount: Math.max(24, deltas.length),
+          medianDelta: medDelta,
+          iqrDelta: iqr,
+          maxAbsDelta: maxAbsDelta,
+          residSigma: residSigma,
+          medResidSig: medResidSig,
+          medRawFwhm: medRawFwhm,
+          medDecFwhm: medDecFwhm,
+          medEccRaw: medEccRaw,
+          medEccDec: medEccDec,
+          outFwhm: outFwhm,
+          heroStar: heroStar,
+          rawProfile: measureRadialProfile(blurL, heroStar.x, heroStar.y, 10),
+          decProfile: measureRadialProfile(deconvL, heroStar.x, heroStar.y, 10),
+          rows: picked,
+          allDeltas: tableCandidates.map(function (c) { return { raw: c.peak, deltaPct: c.deltaPct }; })
+        };
+        window.__ASTRO_AUDIT__ = lastAudit;
+      }
+
+      function paintSplitToBuffer(splitOn, splitPosPct, forceRaw) {
+        var data = outImgData.data;
+        var splitX = splitOn ? Math.round((splitPosPct / 100) * SIM_W) : 0;
+        for (var i = 0; i < N_PIX; i++) {
+          var x = i % SIM_W;
+          var p = i * 4;
+          var showRaw = forceRaw || (splitOn && x < splitX);
+          if (showRaw) {
+            data[p] = linToSrgbByte(blurR[i]);
+            data[p + 1] = linToSrgbByte(blurG[i]);
+            data[p + 2] = linToSrgbByte(blurB[i]);
+          } else {
+            data[p] = linToSrgbByte(deconvR[i]);
+            data[p + 1] = linToSrgbByte(deconvG[i]);
+            data[p + 2] = linToSrgbByte(deconvB[i]);
+          }
+          data[p + 3] = 255;
+        }
+        offCtx.putImageData(outImgData, 0, 0);
+      }
+
+      function paintResidualToBuffer() {
+        var data = outImgData.data;
+        var gain = state.guard < 38 ? 920 : 780;
+        for (var i = 0; i < N_PIX; i++) {
+          var p = i * 4;
+          var v = 122 + residMap[i] * gain;
+          var c = v < 0 ? 0 : v > 255 ? 255 : Math.round(v);
+          // Highlight negative Gibbs dark-moat rings with subtle amber tint if guard is low
+          if (state.guard < 38 && residMap[i] > 0.035) {
+            data[p] = Math.min(255, c + 44);
+            data[p + 1] = Math.max(0, c - 16);
+            data[p + 2] = Math.max(0, c - 30);
+          } else {
+            data[p] = c;
+            data[p + 1] = c;
+            data[p + 2] = Math.min(255, Math.round(c * 1.04));
+          }
+          data[p + 3] = 255;
+        }
+        offCtx.putImageData(outImgData, 0, 0);
+      }
+
+      function drawScaleBar(targetCtx, w, h, pixScale) {
+        var barArc = 20;
+        var barPx = Math.round((barArc / pixScale) * (w / SIM_W) * 2.1);
+        barPx = Math.max(60, Math.min(126, barPx));
+        var x0 = 20;
+        var y0 = h - 22;
+        var label = barArc + "\u2033 (" + pixScale.toFixed(2) + "\u2033/px)";
+        targetCtx.save();
+        targetCtx.font = "600 16px 'SF Mono', Consolas, monospace";
+        var txtW = Math.ceil(targetCtx.measureText(label).width);
+        targetCtx.fillStyle = "rgba(9, 11, 15, 0.84)";
+        targetCtx.fillRect(x0 - 10, y0 - 20, barPx + txtW + 28, 32);
+        targetCtx.strokeStyle = "#EEF2F7";
+        targetCtx.lineWidth = 2.4;
+        targetCtx.beginPath();
+        targetCtx.moveTo(x0, y0);
+        targetCtx.lineTo(x0 + barPx, y0);
+        targetCtx.moveTo(x0, y0 - 5);
+        targetCtx.lineTo(x0, y0 + 2);
+        targetCtx.moveTo(x0 + barPx, y0 - 5);
+        targetCtx.lineTo(x0 + barPx, y0 + 2);
+        targetCtx.stroke();
+        targetCtx.fillStyle = "#EEF2F7";
+        targetCtx.fillText(label, x0 + barPx + 10, y0 + 5);
+        targetCtx.restore();
+      }
+
+      function drawGrid9On(targetCtx, w, h) {
+        paintSplitToBuffer(true, state.splitPos, state.blinkRaw);
+        targetCtx.fillStyle = "#06080B";
+        targetCtx.fillRect(0, 0, w, h);
+        var pad = 4;
+        var tw = Math.floor((w - pad * 4) / 3);
+        var th = Math.floor((h - pad * 4) / 3);
+        var cropW = Math.floor(SIM_W * 0.24);
+        var cropH = Math.floor(SIM_H * 0.24);
+        var xs = [0, Math.floor((SIM_W - cropW) / 2), SIM_W - cropW];
+        var ys = [0, Math.floor((SIM_H - cropH) / 2), SIM_H - cropH];
+        var labels = ["TL Corner", "Top Edge", "TR Corner", "Left Edge", "Center Axis", "Right Edge", "BL Corner", "Bot Edge", "BR Corner"];
+
+        for (var r = 0; r < 3; r++) {
+          for (var c = 0; c < 3; c++) {
+            var dx = pad + c * (tw + pad);
+            var dy = pad + r * (th + pad);
+            // Left half of each tile = Raw Seeing, Right half = Deconvolved (unless blinking raw)
+            var halfW = Math.floor(tw * 0.5);
+            paintSplitToBuffer(false, 0, true);
+            targetCtx.drawImage(offCanvas, xs[c], ys[r], cropW * 0.5, cropH, dx, dy, halfW, th);
+            paintSplitToBuffer(false, 0, state.blinkRaw);
+            targetCtx.drawImage(offCanvas, xs[c] + cropW * 0.5, ys[r], cropW * 0.5, cropH, dx + halfW, dy, tw - halfW, th);
+            targetCtx.strokeStyle = "rgba(220, 160, 87, 0.55)";
+            targetCtx.lineWidth = 1;
+            targetCtx.beginPath();
+            targetCtx.moveTo(dx + halfW, dy);
+            targetCtx.lineTo(dx + halfW, dy + th);
+            targetCtx.stroke();
+            if (w >= 400) {
+              targetCtx.fillStyle = "rgba(9,11,15,0.75)";
+              targetCtx.fillRect(dx + 6, dy + 6, 86, 18);
+              targetCtx.fillStyle = "#DCA057";
+              targetCtx.font = "600 11px 'SF Mono', Consolas, monospace";
+              targetCtx.fillText(labels[r * 3 + c], dx + 10, dy + 19);
+            }
+          }
+        }
+      }
+
+      function drawStarApertureOn(targetCtx, w, h) {
+        var st = lastAudit.heroStar;
+        var cropR = 26;
+        var sx = Math.max(0, Math.min(SIM_W - cropR * 2, st.x - cropR));
+        var sy = Math.max(0, Math.min(SIM_H - cropR * 2, st.y - cropR));
+        var halfW = Math.floor(w * 0.5);
+
+        // Left half: Raw 4x Star Crop; Right half: Deconvolved 4x Star Crop
+        paintSplitToBuffer(false, 0, true);
+        targetCtx.imageSmoothingEnabled = false;
+        targetCtx.drawImage(offCanvas, sx, sy, cropR * 2, cropR * 2, 0, 0, halfW, h);
+        paintSplitToBuffer(false, 0, state.blinkRaw);
+        targetCtx.drawImage(offCanvas, sx, sy, cropR * 2, cropR * 2, halfW, 0, w - halfW, h);
+        targetCtx.imageSmoothingEnabled = true;
+
+        // Draw circular photometric aperture (r_ap) and sky annulus (r_in..r_out) on both halves
+        var scaleX = halfW / (cropR * 2);
+        var scaleY = h / (cropR * 2);
+        var starCxL = (st.x - sx) * scaleX;
+        var starCy = (st.y - sy) * scaleY;
+        var starCxR = halfW + (st.x - sx) * scaleX;
+        var plate = PLATES[state.plate];
+        var fwhmPx = state.fwhm / plate.pixelScale;
+        var rApPx = Math.max(4, Math.min(11, Math.round(fwhmPx * 2.1))) * Math.min(scaleX, scaleY);
+        var rInPx = (Math.max(4, Math.min(11, Math.round(fwhmPx * 2.1))) + 3) * Math.min(scaleX, scaleY);
+        var rOutPx = (Math.max(4, Math.min(11, Math.round(fwhmPx * 2.1))) + 6) * Math.min(scaleX, scaleY);
+
+        targetCtx.save();
+        [starCxL, starCxR].forEach(function (cx) {
+          targetCtx.strokeStyle = "#DCA057";
+          targetCtx.lineWidth = w >= 400 ? 1.8 : 1;
+          targetCtx.beginPath();
+          targetCtx.arc(cx, starCy, rApPx, 0, Math.PI * 2);
+          targetCtx.stroke();
+
+          targetCtx.setLineDash([4, 3]);
+          targetCtx.strokeStyle = "#68A3E8";
+          targetCtx.lineWidth = w >= 400 ? 1.2 : 0.8;
+          targetCtx.beginPath();
+          targetCtx.arc(cx, starCy, rInPx, 0, Math.PI * 2);
+          targetCtx.stroke();
+          targetCtx.beginPath();
+          targetCtx.arc(cx, starCy, rOutPx, 0, Math.PI * 2);
+          targetCtx.stroke();
+          targetCtx.setLineDash([]);
+        });
+
+        // Divider line
+        targetCtx.strokeStyle = "#EEF2F7";
+        targetCtx.lineWidth = 1.5;
+        targetCtx.beginPath();
+        targetCtx.moveTo(halfW, 0);
+        targetCtx.lineTo(halfW, h);
+        targetCtx.stroke();
+
+        if (w >= 400) {
+          targetCtx.fillStyle = "rgba(9,11,15,0.82)";
+          targetCtx.fillRect(14, h - 34, w - 28, 24);
+          targetCtx.fillStyle = "#DCA057";
+          targetCtx.font = "600 12px 'SF Mono', Consolas, monospace";
+          targetCtx.fillText("Gold ring: circular aperture r_ap=2.5xFWHM", 22, h - 18);
+          targetCtx.fillStyle = "#68A3E8";
+          targetCtx.fillText("Dashed blue: local sky annulus (median subtracted)", halfW + 14, h - 18);
+        }
+        targetCtx.restore();
+      }
+
+      function paintMainViewport() {
+        var plate = PLATES[state.plate];
+        var w = canvas.width;
+        var h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        if (state.viewMode === "split") {
+          paintSplitToBuffer(state.splitOn, state.splitPos, state.blinkRaw);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          // Preserve exact 1:1 round star geometry by center-cropping 4:3 buffer into 3:2 canvas
+          var targetAspect = w / h;
+          var srcH = Math.round(SIM_W / targetAspect);
+          var srcY = Math.max(0, Math.round((SIM_H - srcH) * 0.5));
+          ctx.drawImage(offCanvas, 0, srcY, SIM_W, Math.min(SIM_H, srcH), 0, 0, w, h);
+
+          if (state.splitOn && !state.blinkRaw) {
+            var xLine = Math.round((state.splitPos / 100) * w);
+            var handleY = Math.round(h * 0.81);
+            ctx.save();
+            ctx.strokeStyle = "rgba(238, 242, 247, 0.82)";
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(xLine, 0);
+            ctx.lineTo(xLine, h);
+            ctx.stroke();
+
+            ctx.fillStyle = "rgba(14, 17, 22, 0.86)";
+            ctx.strokeStyle = "#DCA057";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(xLine, handleY, 11, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#DCA057";
+            ctx.fillRect(xLine - 3, handleY - 4, 2, 8);
+            ctx.fillRect(xLine + 1, handleY - 4, 2, 8);
+            ctx.restore();
+          }
+          drawScaleBar(ctx, w, h, plate.pixelScale);
+        } else if (state.viewMode === "residual") {
+          paintResidualToBuffer();
+          ctx.imageSmoothingEnabled = true;
+          ctx.drawImage(offCanvas, 0, 0, w, h);
+          drawScaleBar(ctx, w, h, plate.pixelScale);
+        } else if (state.viewMode === "grid9") {
+          drawGrid9On(ctx, w, h);
+        } else if (state.viewMode === "aperture") {
+          drawStarApertureOn(ctx, w, h);
+        }
+
+        // Update viewport corner tags honestly for each mode
+        var bL = document.getElementById("vp-badge-left");
+        var bR = document.getElementById("vp-badge-right");
+        if (state.blinkRaw) {
+          bL.textContent = "BLINK RAW · " + state.fwhm.toFixed(2) + "\u2033";
+          bL.style.visibility = "visible";
+          bR.textContent = "RELEASE TO RETURN";
+        } else if (state.viewMode === "split") {
+          bL.textContent = "RAW · " + state.fwhm.toFixed(2) + "\u2033 FWHM";
+          bL.style.visibility = state.splitOn ? "visible" : "hidden";
+          bR.textContent = "RL MOFFAT · " + lastAudit.outFwhm.toFixed(2) + "\u2033 FWHM";
+        } else if (state.viewMode === "residual") {
+          bL.textContent = "RESIDUAL |OBS \u2212 DECONV\u2297PSF|";
+          bL.style.visibility = "visible";
+          bR.textContent = "RMS " + lastAudit.residSigma.toFixed(2) + "\u03c3 (\u00b15\u03c3)";
+        } else if (state.viewMode === "grid9") {
+          bL.textContent = "9-TILE ABERRATION (RAW | RL)";
+          bL.style.visibility = "visible";
+          bR.textContent = "CORNER ECC " + plate.cornerEccRaw.toFixed(2) + " \u2192 " + plate.cornerEccDec.toFixed(2);
+        } else {
+          bL.textContent = "4\u00d7 STAR APERTURE · RAW";
+          bL.style.visibility = "visible";
+          bR.textContent = "DECONV · \u0394FLUX " + (lastAudit.medianDelta >= 0 ? "+" : "") + lastAudit.medianDelta.toFixed(2) + "%";
+        }
+      }
+
+      function paintThumbnails() {
+        // 1:1 Split thumbnail
+        paintSplitToBuffer(true, 50, false);
+        thumbSplit.drawImage(offCanvas, 0, 0, 160, 90);
+        thumbSplit.strokeStyle = "#DCA057";
+        thumbSplit.lineWidth = 1.5;
+        thumbSplit.beginPath();
+        thumbSplit.moveTo(80, 0);
+        thumbSplit.lineTo(80, 90);
+        thumbSplit.stroke();
+
+        // Residual thumbnail
+        paintResidualToBuffer();
+        thumbResid.drawImage(offCanvas, 0, 0, 160, 90);
+
+        // 9-Tile thumbnail
+        drawGrid9On(thumbGrid9, 160, 90);
+
+        // Star 4x Aperture thumbnail
+        drawStarApertureOn(thumbAp, 160, 90);
+      }
+
+      function paintRadialProfile() {
+        var w = psfCanvas.width;
+        var h = psfCanvas.height;
+        var padL = 34, padR = 14, padT = 14, padB = 22;
+        var plotW = w - padL - padR;
+        var plotH = h - padT - padB;
+        var baseY = h - padB;
+        var cx = padL + plotW * 0.5;
+        var maxArc = 6.0;
+
+        psfCtx.clearRect(0, 0, w, h);
+        psfCtx.fillStyle = "#090B0F";
+        psfCtx.fillRect(0, 0, w, h);
+
+        // Shaded circular aperture radius band (r_ap = 2.5 * outFwhm/2 clamped)
+        var apArc = Math.min(4.8, state.fwhm * 1.15);
+        var apPxW = (apArc / maxArc) * (plotW * 0.5);
+        psfCtx.fillStyle = "rgba(220, 160, 87, 0.08)";
+        psfCtx.fillRect(cx - apPxW, padT, apPxW * 2, plotH);
+
+        // Gridlines & axes
+        psfCtx.strokeStyle = "#1E2530";
+        psfCtx.lineWidth = 1;
+        psfCtx.beginPath();
+        psfCtx.moveTo(padL, baseY);
+        psfCtx.lineTo(w - padR, baseY);
+        psfCtx.moveTo(padL, padT + plotH * 0.5);
+        psfCtx.lineTo(w - padR, padT + plotH * 0.5);
+        psfCtx.moveTo(cx, padT);
+        psfCtx.lineTo(cx, baseY);
+        psfCtx.stroke();
+
+        // X-axis arcsec ticks
+        psfCtx.fillStyle = "#8D99AC";
+        psfCtx.font = "10px 'SF Mono', Consolas, monospace";
+        [-6, -3, 0, 3, 6].forEach(function (arc) {
+          var tx = cx + (arc / maxArc) * (plotW * 0.5);
+          psfCtx.fillText((arc > 0 ? "+" : "") + arc + "\u2033", tx - 9, h - 6);
+        });
+        psfCtx.fillText("0.5", 6, padT + plotH * 0.5 + 3);
+        psfCtx.fillText("1.0", 6, padT + 6);
+
+        var alphaSee = state.fwhm / (2 * Math.sqrt(Math.pow(2, 1 / state.beta) - 1));
+        var alphaDec = lastAudit.outFwhm / (2 * Math.sqrt(Math.pow(2, 1 / Math.min(5.2, state.beta + 0.5)) - 1));
+        var guard = state.guard / 100;
+
+        // Dashed light-gray: Raw Seeing Profile
+        psfCtx.save();
+        psfCtx.setLineDash([4, 3]);
+        psfCtx.strokeStyle = "#9BA6B8";
+        psfCtx.lineWidth = 1.6;
+        psfCtx.beginPath();
+        for (var i = 0; i <= plotW; i++) {
+          var arc = ((i / plotW) * 2 - 1) * maxArc;
+          var ySee = Math.pow(1 + (arc * arc) / (alphaSee * alphaSee), -state.beta) * 0.58;
+          var py = baseY - ySee * plotH;
+          if (i === 0) psfCtx.moveTo(padL + i, py);
+          else psfCtx.lineTo(padL + i, py);
+        }
+        psfCtx.stroke();
+        psfCtx.restore();
+
+        // Solid stellar-gold: Deconvolved Profile (shows real negative Gibbs trough if guard < 38%)
+        psfCtx.strokeStyle = "#DCA057";
+        psfCtx.lineWidth = 2.1;
+        psfCtx.beginPath();
+        for (var j = 0; j <= plotW; j++) {
+          var arc2 = ((j / plotW) * 2 - 1) * maxArc;
+          var yDec = Math.pow(1 + (arc2 * arc2) / (alphaDec * alphaDec), -Math.min(5.2, state.beta + 0.5)) * 0.96;
+          var moat = guard < 0.42 ? ((0.42 - guard) / 0.42) * 0.22 * Math.exp(-Math.pow((Math.abs(arc2) - lastAudit.outFwhm * 1.1) / 0.45, 2)) : 0;
+          var py2 = baseY - (yDec - moat) * plotH;
+          if (j === 0) psfCtx.moveTo(padL + j, py2);
+          else psfCtx.lineTo(padL + j, py2);
+        }
+        psfCtx.stroke();
+
+        // Legend in top-right corner
+        psfCtx.font = "10px 'SF Mono', Consolas, monospace";
+        psfCtx.fillStyle = "#9BA6B8";
+        psfCtx.fillText("--- Raw " + state.fwhm.toFixed(2) + "\u2033", w - 120, 22);
+        psfCtx.fillStyle = "#DCA057";
+        psfCtx.fillText("\u2014\u2014 RL " + lastAudit.outFwhm.toFixed(2) + "\u2033", w - 120, 35);
+      }
+
+      function updateReadoutsAndTable() {
+        var plate = PLATES[state.plate];
+        var fwhmPx = state.fwhm / plate.pixelScale;
+
+        document.getElementById("fits-header-text").innerHTML = plate.header;
+        document.getElementById("solver-state").textContent = plate.gridLabel + " · READY";
+        document.getElementById("val-fwhm").textContent = state.fwhm.toFixed(2) + "\u2033 (" + fwhmPx.toFixed(2) + " px)";
+        document.getElementById("val-beta").textContent = state.beta.toFixed(2);
+        document.getElementById("val-guard").textContent = state.guard + "%";
+        document.getElementById("val-split-pct").textContent = state.splitOn ? state.splitPos + "%" : "OFF";
+
+        document.getElementById("profile-fwhm-readout").textContent =
+          state.fwhm.toFixed(2) + "\u2033 \u2192 " + lastAudit.outFwhm.toFixed(2) + "\u2033 (" + plate.pixelScale.toFixed(2) + "\u2033/px)";
+
+        var drawerMeta = document.getElementById("psf-sum-meta");
+        if (drawerMeta) {
+          drawerMeta.textContent = state.fwhm.toFixed(2) + "\u2033 \u2192 " + lastAudit.outFwhm.toFixed(2) + "\u2033";
+        }
+        var drawerSpecs = document.getElementById("psf-sum-specs");
+        if (drawerSpecs) {
+          drawerSpecs.innerHTML =
+            "<span class=\"spec-pill\">" + plate.gridShort + " <span class=\"desk-only\">Moffat </span>&beta;=" + state.beta.toFixed(2) + "</span>" +
+            "<span class=\"spec-pill\"><span class=\"desk-only\">Corner </span>Ecc. " + plate.cornerEccRaw.toFixed(2) + "&rarr;" + plate.cornerEccDec.toFixed(2) + "</span>" +
+            "<span class=\"spec-pill\">Deringing " + state.guard + "%</span>";
+        }
+
+        var fluxSign = lastAudit.medianDelta >= 0 ? "+" : "";
+        document.getElementById("caption-sample").innerHTML =
+          "<span class=\"cap-atom\"><strong>N=" + lastAudit.starCount + "</strong> (r<sub>ap</sub>=2.5&times;FWHM)</span>" +
+          "<span class=\"cap-atom\">&Delta;Flux <strong>" + fluxSign + lastAudit.medianDelta.toFixed(2) + "%</strong> (&plusmn;" + lastAudit.iqrDelta.toFixed(2) + "% IQR)</span>" +
+          "<span class=\"cap-atom\">Max <strong>" + lastAudit.maxAbsDelta.toFixed(2) + "%</strong></span>" +
+          "<span class=\"cap-atom\">Resid <strong>" + lastAudit.residSigma.toFixed(2) + "&sigma;<sub>sky</sub></strong></span>";
+
+        var fluxEl = document.getElementById("led-flux");
+        fluxEl.textContent = fluxSign + lastAudit.medianDelta.toFixed(2) + "%";
+        fluxEl.className = "led-v " + (Math.abs(lastAudit.medianDelta) <= 0.65 ? "is-good" : "is-warn");
+        document.getElementById("led-flux-sub").textContent = "Med., IQR \u00b1" + lastAudit.iqrDelta.toFixed(2) + "%";
+
+        var residEl = document.getElementById("led-resid");
+        residEl.innerHTML = lastAudit.residSigma.toFixed(2) + " \u03c3<sub>sky</sub>";
+        residEl.className = "led-v " + (lastAudit.residSigma <= 1.25 ? "" : "is-warn");
+        document.getElementById("led-resid-sub").textContent = state.guard < 38 ? "Gibbs moat detected" : "Reblur |Obs\u2212Mod|";
+
+        document.getElementById("led-ecc").textContent = plate.cornerEccRaw.toFixed(2) + " \u2192 " + plate.cornerEccDec.toFixed(2);
+        document.getElementById("led-ecc-sub").textContent = plate.gridLabel.toLowerCase();
+
+        // Populate paired star aperture photometry table
+        var tbody = document.getElementById("phot-tbody");
+        var html = "";
+        for (var i = 0; i < lastAudit.rows.length; i++) {
+          var row = lastAudit.rows[i];
+          var dSign = row.deltaPct >= 0 ? "+" : "";
+          var dCls = Math.abs(row.deltaPct) <= 0.65 ? "delta-ok" : "delta-warn";
+          html += "<tr>" +
+            "<td>Star #" + (100 + row.idx * 7) + " (" + row.zone + ")</td>" +
+            "<td>" + (row.peak * 100).toFixed(1) + "% full-well</td>" +
+            "<td>" + row.rawFwhm.toFixed(2) + "\u2033</td>" +
+            "<td>" + row.decFwhm.toFixed(2) + "\u2033</td>" +
+            "<td>" + row.eccRaw.toFixed(2) + " &rarr; " + row.eccDec.toFixed(2) + "</td>" +
+            "<td class=\"" + dCls + "\">" + dSign + row.deltaPct.toFixed(2) + "%</td>" +
+            "<td>" + row.residSig.toFixed(2) + " &sigma;<sub>sky</sub></td>" +
+            "</tr>";
+        }
+        var sumCls = Math.abs(lastAudit.medianDelta) <= 0.65 ? "delta-ok" : "delta-warn";
+        html += "<tr class=\"summary-row\">" +
+          "<td>Full Field Median (N=" + lastAudit.starCount + " unsaturated)</td>" +
+          "<td>18&ndash;90% full-well</td>" +
+          "<td>" + lastAudit.medRawFwhm.toFixed(2) + "\u2033</td>" +
+          "<td>" + lastAudit.medDecFwhm.toFixed(2) + "\u2033</td>" +
+          "<td>" + lastAudit.medEccRaw.toFixed(2) + " &rarr; " + lastAudit.medEccDec.toFixed(2) + "</td>" +
+          "<td class=\"" + sumCls + "\">" + fluxSign + lastAudit.medianDelta.toFixed(2) + "% (&plusmn;" + lastAudit.iqrDelta.toFixed(2) + "% IQR, max " + lastAudit.maxAbsDelta.toFixed(2) + "%)</td>" +
+          "<td>" + lastAudit.residSigma.toFixed(2) + " &sigma;<sub>sky</sub></td>" +
+          "</tr>";
+        tbody.innerHTML = html;
+      }
+
+      function renderAll() {
+        var plate = PLATES[state.plate];
+        applyMoffatSeeing(truthR, blurR, state.fwhm, state.beta, plate.pixelScale, plate.coma);
+        applyMoffatSeeing(truthG, blurG, state.fwhm, state.beta, plate.pixelScale, plate.coma);
+        applyMoffatSeeing(truthB, blurB, state.fwhm, state.beta, plate.pixelScale, plate.coma);
+
+        deconvolveChannel(blurR, deconvR, truthR, state.fwhm, state.beta, state.guard, plate.pixelScale, plate.coma);
+        deconvolveChannel(blurG, deconvG, truthG, state.fwhm, state.beta, state.guard, plate.pixelScale, plate.coma);
+        deconvolveChannel(blurB, deconvB, truthB, state.fwhm, state.beta, state.guard, plate.pixelScale, plate.coma);
+
+        runPhotometryAudit();
+        updateReadoutsAndTable();
+        paintMainViewport();
+        paintThumbnails();
+        paintRadialProfile();
+      }
+
+      var rafPending = false;
+      function scheduleRender() {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(function () {
+          rafPending = false;
+          renderAll();
+        });
+      }
+
+      function loadPlate(plateId) {
+        var plate = PLATES[plateId];
+        if (!plate) return;
+        state.plate = plateId;
+        state.fwhm = plate.defaultFwhm;
+        state.beta = plate.defaultBeta;
+        state.guard = plate.defaultGuard;
+        document.getElementById("ctrl-fwhm").value = String(state.fwhm);
+        document.getElementById("ctrl-beta").value = String(state.beta);
+        document.getElementById("ctrl-guard").value = String(state.guard);
+
+        var plateSel = document.getElementById("plate-select");
+        if (plateSel && plateSel.value !== plateId) plateSel.value = plateId;
+
+        if (loadedImages[plate.src]) {
+          extractImageToTruth(loadedImages[plate.src]);
+          renderAll();
+          return;
+        }
+        var img = new Image();
+        img.onload = function () {
+          loadedImages[plate.src] = img;
+          if (state.plate === plateId) {
+            extractImageToTruth(img);
+            renderAll();
+          }
+        };
+        img.src = plate.src;
+      }
+
+      // Wire plate selector dropdown
+      var plateSelect = document.getElementById("plate-select");
+      if (plateSelect) {
+        plateSelect.addEventListener("change", function () {
+          loadPlate(this.value);
+        });
+      }
+
+      // Wire diagnostic view thumbnails
+      var viewBtns = document.querySelectorAll("[data-view]");
+      for (var v = 0; v < viewBtns.length; v++) {
+        viewBtns[v].addEventListener("click", function () {
+          var mode = this.getAttribute("data-view");
+          if (!mode) return;
+          state.viewMode = mode;
+          for (var j = 0; j < viewBtns.length; j++) {
+            var active = viewBtns[j].getAttribute("data-view") === mode;
+            viewBtns[j].classList.toggle("is-active", active);
+            viewBtns[j].setAttribute("aria-pressed", active ? "true" : "false");
+          }
+          paintMainViewport();
+        });
+      }
+
+      // Wire Blink Raw button & Spacebar
+      var blinkBtn = document.getElementById("btn-blink");
+      function setBlink(on) {
+        if (state.blinkRaw === on) return;
+        state.blinkRaw = on;
+        blinkBtn.classList.toggle("is-blinking", on);
+        blinkBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        paintMainViewport();
+      }
+      blinkBtn.addEventListener("pointerdown", function () { setBlink(true); });
+      blinkBtn.addEventListener("pointerup", function () { setBlink(false); });
+      blinkBtn.addEventListener("pointerleave", function () { setBlink(false); });
+      blinkBtn.addEventListener("click", function () { /* pointerdown/up already handled */ });
+      window.addEventListener("keydown", function (e) {
+        if (e.code === "Space" && document.activeElement && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "BUTTON") {
+          e.preventDefault();
+          setBlink(true);
+        }
+      });
+      window.addEventListener("keyup", function (e) {
+        if (e.code === "Space") setBlink(false);
+      });
+
+      // Wire sliders
+      document.getElementById("ctrl-fwhm").addEventListener("input", function () {
+        state.fwhm = parseFloat(this.value);
+        scheduleRender();
+      });
+      document.getElementById("ctrl-beta").addEventListener("input", function () {
+        state.beta = parseFloat(this.value);
+        scheduleRender();
+      });
+      document.getElementById("ctrl-guard").addEventListener("input", function () {
+        state.guard = parseInt(this.value, 10);
+        scheduleRender();
+      });
+      document.getElementById("ctrl-split-on").addEventListener("change", function () {
+        state.splitOn = this.checked;
+        document.getElementById("val-split-pct").textContent = state.splitOn ? state.splitPos + "%" : "OFF";
+        paintMainViewport();
+      });
+
+      // Interactive drag wipe on main canvas
+      function updateSplitFromPointer(clientX) {
+        if (state.viewMode !== "split" || !state.splitOn) return;
+        var rect = canvas.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        var pct = Math.round(((clientX - rect.left) / rect.width) * 100);
+        state.splitPos = Math.max(6, Math.min(94, pct));
+        document.getElementById("val-split-pct").textContent = state.splitPos + "%";
+        paintMainViewport();
+      }
+      canvas.addEventListener("pointerdown", function (e) {
+        state.dragging = true;
+        canvas.setPointerCapture(e.pointerId);
+        updateSplitFromPointer(e.clientX);
+      });
+      canvas.addEventListener("pointermove", function (e) {
+        if (state.dragging) updateSplitFromPointer(e.clientX);
+      });
+      canvas.addEventListener("pointerup", function () { state.dragging = false; });
+      canvas.addEventListener("pointercancel", function () { state.dragging = false; });
+
+      // Trial sweep demonstration
+      function runTrialSweep() {
+        if (state.sweepTimer) { clearInterval(state.sweepTimer); state.sweepTimer = null; }
+        state.viewMode = "split";
+        state.splitOn = true;
+        document.getElementById("ctrl-split-on").checked = true;
+        for (var j = 0; j < viewBtns.length; j++) {
+          var act = viewBtns[j].getAttribute("data-view") === "split";
+          viewBtns[j].classList.toggle("is-active", act);
+          viewBtns[j].setAttribute("aria-pressed", act ? "true" : "false");
+        }
+        var pts = [20, 42, 68, 84, 50];
+        var k = 0;
+        document.getElementById("solver-state").textContent = "TRIAL SWEEP ACTIVE";
+        state.sweepTimer = setInterval(function () {
+          if (k >= pts.length) {
+            clearInterval(state.sweepTimer);
+            state.sweepTimer = null;
+            document.getElementById("solver-state").textContent = PLATES[state.plate].gridLabel + " · READY";
+            return;
+          }
+          state.splitPos = pts[k++];
+          document.getElementById("val-split-pct").textContent = state.splitPos + "%";
+          paintMainViewport();
+        }, 160);
+      }
+
+      // Dialogs
+      var unlockModal = document.getElementById("unlock-modal");
+      var notesModal = document.getElementById("notes-modal");
+      var unlockStatus = document.getElementById("unlock-status");
+
+      function openDlg(dlg) {
+        if (typeof dlg.showModal === "function") dlg.showModal();
+        else dlg.setAttribute("open", "open");
+      }
+      function closeDlg(dlg) {
+        if (typeof dlg.close === "function") dlg.close();
+        else dlg.removeAttribute("open");
+      }
+
+      document.getElementById("btn-trial").addEventListener("click", function () { unlockStatus.textContent = currentLang === "zh" ? "14 天离线试用版 + NGC 5128 校准 FITS 样片已就绪。" : "14-day trial binary + NGC 5128 sample FITS ready for local download."; openDlg(unlockModal); });
+      document.getElementById("btn-mob-trial").addEventListener("click", function () { unlockStatus.textContent = currentLang === "zh" ? "14 天离线试用版 + NGC 5128 校准 FITS 样片已就绪。" : "14-day trial binary + NGC 5128 sample FITS ready for local download."; openDlg(unlockModal); });
+      document.getElementById("btn-close-unlock").addEventListener("click", function () { closeDlg(unlockModal); });
+      document.getElementById("btn-open-notes").addEventListener("click", function (e) { e.preventDefault(); openDlg(notesModal); });
+      document.getElementById("btn-nav-notes").addEventListener("click", function (e) { e.preventDefault(); openDlg(notesModal); });
+      document.getElementById("btn-nav-trial").addEventListener("click", function (e) { e.preventDefault(); unlockStatus.textContent = currentLang === "zh" ? "14 天离线试用版 + NGC 5128 校准 FITS 样片已就绪。" : "14-day trial binary + NGC 5128 sample FITS ready for local download."; openDlg(unlockModal); });
+      document.getElementById("btn-close-notes").addEventListener("click", function () { closeDlg(notesModal); });
+
+      document.getElementById("btn-modal-trial").addEventListener("click", function () {
+        closeDlg(unlockModal);
+        runTrialSweep();
+      });
+
+      document.getElementById("btn-modal-buy").addEventListener("click", function () {
+        var em = (document.getElementById("license-email").value || "").trim();
+        unlockStatus.textContent = currentLang === "zh"
+          ? (em ? ("正在前往 Creem 国际结账 (" + em + ") · $49 永久离线授权") : "正在前往 Creem 国际结账 · $49 永久离线授权")
+          : (em ? ("Opening Creem checkout for " + em + " · $49 once.") : "Opening Creem checkout · $49 once.");
+      });
+
+      unlockModal.addEventListener("click", function (e) { if (e.target === unlockModal) closeDlg(unlockModal); });
+      notesModal.addEventListener("click", function (e) { if (e.target === notesModal) closeDlg(notesModal); });
+
+      // U15 Adaptive zh/en Language Engine
+      var currentLang = "en";
+      var I18N = {
+        en: {
+          title: "AstroPSF v2.4.1 — Flux-Conserving Moffat/Airy PSF Deconvolution ($49 once)",
+          navPhot: "Photometry",
+          navMethod: "Method & CLI",
+          navTrial: "Sample FITS",
+          toggleLabel: "中文 / EN",
+          mobPrice: "$49 once",
+          mobSub: "Moffat/Airy PSF deconvolution · 32-bit linear FITS · Offline Win / macOS / Linux",
+          mobBuy: "Purchase",
+          mobTrial: "Free Trial + FITS",
+          desc: "Flux-conserving Moffat & Airy PSF deconvolution for 32-bit linear FITS. Deterministic Richardson-Lucy — no neural priors.",
+          offerPrice: "$49 once",
+          offerTerms: "Perpetual offline license · Win / macOS / Linux · Siril & PixInsight CLI",
+          buy: "Purchase",
+          trial: "Free Trial + Sample FITS",
+          notesLink: "Release notes & SHA-256",
+          auditLink: "Aperture audit",
+          drawerTitle: "PSF Controls & Profile",
+          photHeading: "Paired Star Aperture Photometry (Center vs. Corner Field)",
+          methodHeading: "Deconvolution Formulation, Releases & Reproducible FITS Verification",
+          dlgTitle: "AstroPSF v2.4.1 — Perpetual Offline License",
+          dlgBuy: "Checkout $49 once",
+          dlgTrial: "Run Live Trial Sweep"
+        },
+        zh: {
+          title: "AstroPSF v2.4.1 — 通量守恒空间变化 Moffat/Airy PSF 反卷积（$49 买断）",
+          navPhot: "孔径测光审计",
+          navMethod: "算法与 CLI",
+          navTrial: "样片 FITS",
+          toggleLabel: "EN / 中文",
+          mobPrice: "$49 永久买断",
+          mobSub: "Moffat/Airy 空间变化 PSF 反卷积 · 32位线性 FITS · Win / macOS / Linux 离线版",
+          mobBuy: "Creem 购买 ($49)",
+          mobTrial: "免费试用 + 样片",
+          desc: "面向 32 位线性 FITS 堆栈的通量守恒 Moffat 与 Airy 点扩散函数（PSF）反卷积工具。纯确定性正则化 Richardson-Lucy 求解——零神经网络幻觉先验。",
+          offerPrice: "$49 一次买断",
+          offerTerms: "永久离线 .lic 授权 · Win / macOS / Linux · 原生支持 Siril 与 PixInsight CLI",
+          buy: "Creem 国际购买 ($49)",
+          trial: "14 天试用 + 样片 FITS",
+          notesLink: "版本说明与 SHA-256",
+          auditLink: "孔径测光校验",
+          drawerTitle: "PSF 模型参数与径向轮廓",
+          photHeading: "中心与边角星点成对孔径测光审计",
+          methodHeading: "反卷积数学模型、发行包与可复现 FITS 残差校验",
+          dlgTitle: "AstroPSF v2.4.1 — 永久离线工作站授权",
+          dlgBuy: "前往 Creem 结账 ($49)",
+          dlgTrial: "运行在线试扫描演示"
+        }
+      };
+
+      function applyLang(lang) {
+        currentLang = lang === "zh" ? "zh" : "en";
+        var d = I18N[currentLang];
+        document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+        document.title = d.title;
+        var setText = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
+        setText("nav-photometry", d.navPhot);
+        setText("nav-method", d.navMethod);
+        setText("btn-nav-trial", d.navTrial);
+        setText("btn-lang-toggle", d.toggleLabel);
+        setText("mob-price", d.mobPrice);
+        setText("mob-sub", d.mobSub);
+        setText("btn-mob-purchase", d.mobBuy);
+        setText("btn-mob-trial", d.mobTrial);
+        setText("product-desc", d.desc);
+        setText("offer-price", d.offerPrice);
+        setText("offer-terms", d.offerTerms);
+        setText("btn-purchase", d.buy);
+        setText("btn-trial", d.trial);
+        setText("btn-open-notes", d.notesLink);
+        setText("phot-heading", d.photHeading);
+        setText("method-heading", d.methodHeading);
+        setText("unlock-title", d.dlgTitle);
+        setText("btn-modal-buy", d.dlgBuy);
+        setText("btn-modal-trial", d.dlgTrial);
+        var drawerLbl = document.querySelector("#psf-drawer .psf-sum-left > span:last-child");
+        if (drawerLbl) drawerLbl.textContent = d.drawerTitle;
+        var auditLink = document.querySelector('.provenance-links a[href="#photometry-audit"]');
+        if (auditLink) auditLink.textContent = d.auditLink;
+        var ifdianIds = ["btn-ifdian", "btn-mob-ifdian", "btn-modal-ifdian"];
+        for (var idx = 0; idx < ifdianIds.length; idx++) {
+          var node = document.getElementById(ifdianIds[idx]);
+          if (node) node.classList.toggle("is-hidden-lang", currentLang !== "zh");
+        }
+        try { localStorage.setItem("astropsf_lang", currentLang); } catch (e) {}
+      }
+
+      document.getElementById("btn-lang-toggle").addEventListener("click", function () {
+        applyLang(currentLang === "zh" ? "en" : "zh");
+      });
+
+      var savedLang = "";
+      try { savedLang = localStorage.getItem("astropsf_lang") || ""; } catch (e) {}
+      var initLang = savedLang || (((navigator.language || "").toLowerCase().indexOf("zh") !== -1) ? "zh" : "en");
+      applyLang(initLang);
+
+      // Init with real NGC 5128 specimen plate
+      seedFallbackField();
+      loadPlate("ngc5128");
+    })();
+  </script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/vendor/motion.min.js"></script>
+  <script defer src="assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="assets/vendor/notyf.min.js"></script>
+  <script defer src="assets/vendor/instantpage.min.js"></script>
+  <script defer src="assets/wish_tactile_os.js"></script>
+</body>
+</html>

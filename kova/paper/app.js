@@ -16,7 +16,7 @@ import {
   sha256Hex,
 } from "./paper_engine.js";
 
-import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=27d440f5";
+import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=4b243c71";
 
 const BASE = document.documentElement.dataset.base || ".";
 const ROUTE = document.documentElement.dataset.route || "home";
@@ -200,6 +200,7 @@ function renderHeader() {
       </nav>
       <div class="nav-right">
         ${renderLangSwitchHtml()}
+        <a class="nav-suite-link" href="${suiteHref("index.html")}" data-suite-home="../index.html">${t("footer_suite")}</a>
         <a class="btn-signin" href="${linkTo("pricing")}#license-activate">${t("nav_signin")}</a>
         <a class="btn-nav-pro" href="${linkTo("pricing")}">${t("nav_pro")}</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">${t("nav_menu_btn")}</button>
@@ -211,6 +212,9 @@ function renderHeader() {
     <a href="${linkTo("pricing")}">${t("drawer_pricing")}</a>
     <a href="${linkTo("pricing")}#license-activate">${t("drawer_signin")}</a>
     <a href="${linkTo("security")}">${t("drawer_sec")}</a>
+    <a href="${suiteHref("index.html")}">${t("footer_suite")}</a>
+    <a href="${suiteHref("pdf/index.html")}">Kova PDF</a>
+    <a href="${suiteHref("cut/index.html")}">Kova Cut</a>
   </div>`;
 }
 
@@ -218,8 +222,8 @@ function renderFooter() {
   return `
   <footer class="site-foot">
     <div class="foot-inner">
-      <div class="foot-family">
-        <a href="${suiteHref("index.html")}">${t("footer_suite")}</a>
+      <div class="foot-family" aria-label="Kova Suite Navigation">
+        <a href="${suiteHref("index.html")}" data-suite-home="../index.html">${t("footer_suite")}</a>
         <span>·</span>
         <a href="${suiteHref("pdf/index.html")}">Kova PDF</a>
         <span>·</span>
@@ -228,11 +232,11 @@ function renderFooter() {
         <span class="fam-current">Kova Paper</span>
       </div>
       <div class="foot-links">
+        <a href="${linkTo("venue-preflight")}">${t("nav_preflight")}</a>
+        <a href="${linkTo("bibtex-audit")}">${t("nav_bibtex")}</a>
+        <a href="${linkTo("arxiv-pack")}">${t("nav_arxiv")}</a>
         <a href="${linkTo("pricing")}">${t("footer_pricing")}</a>
         <a href="${linkTo("security")}">${t("footer_sec")}</a>
-        <a href="${BASE}/pricing.json">pricing.json</a>
-        <a href="${BASE}/llms.txt">llms.txt</a>
-        <span>${t("footer_ram")}</span>
       </div>
     </div>
   </footer>`;

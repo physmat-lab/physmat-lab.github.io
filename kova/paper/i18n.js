@@ -168,15 +168,15 @@ const DICT_ZH = {
 
   hero_kicker: "离线学术手稿工作台",
   hero_h1: "投稿前，离线把关每一处学术细节。",
-  hero_lead: "在本地核查 NeurIPS 与 IEEE 页边距、审计 BibTeX DOI、剥离双盲元数据、检查 LaTeX 源码、校验插图分辨率并构建 arXiv 压缩包。",
-  dropdesk_head: "<strong>拖放论文 PDF</strong> 即刻运行本地 NeurIPS 预检",
+  hero_lead: "核查 NeurIPS 与 IEEE 页边距、审计 BibTeX DOI、剥离双盲元数据、检查 LaTeX 源码、校验插图分辨率并构建 arXiv 压缩包。",
+  dropdesk_head: "<strong>拖放论文 PDF</strong> 即刻运行 NeurIPS 格式预检",
   dropdesk_browse: "选取 PDF",
   hero_btn_neurips: "运行 NeurIPS 预检",
   hero_btn_bib: "审计 BibTeX",
   hero_btn_arxiv: "打包 arXiv .tar",
   hero_spec_1: "NeurIPS · IEEE · ACM · Nature",
-  hero_spec_2: "<strong>0 B 上传</strong> · 纯本地运行",
-  plate_cap: "本地实测：US Letter 8.5×11 in · NeurIPS 1.50 in 页边距 · Type-3 字体扫描",
+  hero_spec_2: "<strong>0 B 上传</strong> · 本机直接运行",
+  plate_cap: "US Letter 8.5×11 in · NeurIPS 1.50 in 页边距 · Type-3 字体扫描",
   plate_num: "图版 I",
 
   sec_kicker: "工具总目 · 01–07",
@@ -337,15 +337,15 @@ const DICT_EN = {
 
   hero_kicker: "Offline Manuscript Desk",
   hero_h1: "Verify every manuscript before submission.",
-  hero_lead: "Check NeurIPS and IEEE margins, audit BibTeX DOIs, scrub double-blind metadata, lint LaTeX source, verify print figures, and pack arXiv tarballs locally on your device.",
-  dropdesk_head: "<strong>Drop a manuscript PDF</strong> for instant local NeurIPS preflight",
+  hero_lead: "Check NeurIPS and IEEE margins, audit BibTeX DOIs, scrub double-blind metadata, lint LaTeX source, verify print figures, and pack arXiv tarballs.",
+  dropdesk_head: "<strong>Drop a manuscript PDF</strong> for instant NeurIPS preflight",
   dropdesk_browse: "Browse PDF",
   hero_btn_neurips: "Run NeurIPS Preflight",
   hero_btn_bib: "Audit BibTeX",
   hero_btn_arxiv: "Pack arXiv Tarball",
   hero_spec_1: "NeurIPS · IEEE · ACM · Nature",
-  hero_spec_2: "<strong>0 B uploaded</strong> · Runs locally",
-  plate_cap: "Measured locally: US Letter 8.5×11 in · NeurIPS 1.50 in margins · Type-3 font scan",
+  hero_spec_2: "<strong>0 B uploaded</strong> · Runs on your device",
+  plate_cap: "US Letter 8.5×11 in · NeurIPS 1.50 in margins · Type-3 font scan",
   plate_num: "PLATE I",
 
   sec_kicker: "Table of Instruments · 01–07",
@@ -497,5 +497,5 @@ export function localizeTool(tool) {
 
 export function renderLangSwitchHtml() {
   const zh = currentLang === "zh";
-  return `<button class="lang-switch" id="kova-lang-toggle" type="button" aria-label="${t("lang_switch_aria")}" title="${t("lang_switch_aria")}"><span class="${zh ? "active" : ""}">中文</span><span class="lang-sep">/</span><span class="${!zh ? "active" : ""}">EN</span></button>`;
+  return `<button class="lang-switch" id="kova-lang-toggle" type="button" title="${t("lang_switch_aria")}"><span class="${zh ? "active" : ""}">中文</span><span class="lang-sep">/</span><span class="${!zh ? "active" : ""}">EN</span></button>`;
 }

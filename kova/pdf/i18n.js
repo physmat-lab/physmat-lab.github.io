@@ -251,16 +251,16 @@ const DICT_ZH = {
   footer_redact: "永久涂黑",
   footer_privacy: "隐私与安全",
 
-  home_h1: "全套专业 PDF 工具，100% 在你的设备上运行。",
-  home_lead: "合并、压缩、格式转换、合同比对与永久涂黑全部离线完成——文件从不离开你的设备。",
-  home_dz_title: "将 PDF 拖放至此，即可压缩、合并或转换 — 0 B 上传",
-  home_dz_sub: "免费支持 50 MB 以内 · 无需注册登录 · 支持电脑与 iOS「文件」App 离线运行",
+  home_h1: "全套 PDF 工具，本机即开即用。",
+  home_lead: "合并、压缩、转换、比对与永久涂黑，文件无需上传云端。",
+  home_dz_title: "将 PDF 文件拖放至此",
+  home_dz_sub: "免费支持 50 MB 以内 · 无需注册登录",
   home_choose_btn: "选择 PDF 文件",
   home_quick_lbl: "快捷入口：",
   sec_everyday_h2: "日常核心 PDF 工具",
-  sec_everyday_p: "12 款高频工具 · 本机瞬时执行 · 无需登录",
+  sec_everyday_p: "12 款高频工具",
   sec_spec_h2: "法律、合规与专业比对引擎",
-  sec_spec_p: "5 款工业级引擎，覆盖密文烧录、合同 Diff、扫描 OCR 与合规预检",
+  sec_spec_p: "5 款法律、比对与合规引擎",
 
   craft_kicker: "本地优先架构",
   craft_h2: "为机密文件而生，彻底告别云端上传排队。",
@@ -353,8 +353,8 @@ const DICT_ZH = {
   crumb_root: "Kova PDF 工具箱",
   choose_images: "选择图片",
   choose_pdf_s: "选择 PDF 文件",
-  dropzone_hint: "或将文件拖放至此 · 全程在本机隐私处理（支持 iOS「文件」App）",
-  status_ready: "就绪 · 支持最高 50 MB 本地处理 · 0 B 上传",
+  dropzone_hint: "或将 PDF 拖放至此区域",
+  status_ready: "就绪 · 单文件最高 50 MB · 0 B 上传",
   status_processing: "正在本地浏览器内存中处理…",
   status_done_prefix: "本地完成，耗时 ",
   status_done_suffix: " ms · 0 B 上传",
@@ -420,9 +420,9 @@ const DICT_ZH = {
   sample_redact: "载入法律证据页示例",
   sample_default: "载入内置示例 PDF",
 
-  cta_merge: "本地合并 PDF",
+  cta_merge: "合并 PDF",
   cta_split: "提取选中页面",
-  cta_compress: "本地压缩 PDF",
+  cta_compress: "压缩 PDF",
   cta_word: "转换为 Word (.docx)",
   cta_excel: "提取 Excel (.xlsx) 与 CSV",
   cta_protect: "执行 AES-256 加密 / 解锁",
@@ -458,16 +458,16 @@ const DICT_EN = {
   footer_redact: "Redact",
   footer_privacy: "Privacy & Security",
 
-  home_h1: "Every PDF tool you need. 100% on your device.",
-  home_lead: "Merge, compress, convert, compare, and redact privately — nothing ever leaves your device.",
-  home_dz_title: "Drop PDF files here to compress, merge, or convert — 0 B uploaded",
-  home_dz_sub: "Free up to 50 MB · No account required · Works offline on desktop & iOS Files",
+  home_h1: "Every PDF tool, right on your device.",
+  home_lead: "Merge, compress, convert, compare, and redact with zero cloud uploads.",
+  home_dz_title: "Drop PDF files here to begin",
+  home_dz_sub: "Free up to 50 MB · No account required",
   home_choose_btn: "Choose PDF",
   home_quick_lbl: "Quick start:",
   sec_everyday_h2: "Everyday PDF Tools",
-  sec_everyday_p: "12 core tools · Instant local execution · No signup",
+  sec_everyday_p: "12 core tools",
   sec_spec_h2: "Specialist Legal, Compliance & Diff Engines",
-  sec_spec_p: "5 precision engines for redaction, clause comparison, OCR & compliance audits",
+  sec_spec_p: "5 precision engines",
 
   craft_kicker: "Local-First Architecture",
   craft_h2: "Built for confidential documents, not cloud upload queues.",
@@ -560,8 +560,8 @@ const DICT_EN = {
   crumb_root: "Kova PDF Tools",
   choose_images: "Select Images",
   choose_pdf_s: "Select PDF",
-  dropzone_hint: "or drop files here · processed privately on your device (iOS Files supported)",
-  status_ready: "Ready · Up to 50 MB on-device · 0 B uploaded",
+  dropzone_hint: "or drag and drop files into this area",
+  status_ready: "Ready · Up to 50 MB · 0 B uploaded",
   status_processing: "Processing locally in browser RAM...",
   status_done_prefix: "Done in ",
   status_done_suffix: " ms · 0 B uploaded",
@@ -625,9 +625,9 @@ const DICT_EN = {
   sample_redact: "Load Legal Exhibit Sample",
   sample_default: "Load Built-In Sample PDF",
 
-  cta_merge: "Merge PDFs Locally",
+  cta_merge: "Merge PDFs",
   cta_split: "Extract Selected Pages",
-  cta_compress: "Compress PDF Locally",
+  cta_compress: "Compress PDF",
   cta_word: "Convert to Word (.docx)",
   cta_excel: "Extract Excel (.xlsx) & CSV",
   cta_protect: "Apply AES-256 / Unlock",
@@ -658,5 +658,5 @@ export function localizeTool(tool) {
 
 export function renderLangSwitchHtml() {
   const zh = currentLang === "zh";
-  return `<button class="lang-switch" id="kova-lang-toggle" type="button" aria-label="${t("lang_switch_aria")}" title="${t("lang_switch_aria")}"><span class="${zh ? "active" : ""}">中文</span><span class="lang-sep">/</span><span class="${!zh ? "active" : ""}">EN</span></button>`;
+  return `<button class="lang-switch" id="kova-lang-toggle" type="button" title="${t("lang_switch_aria")}"><span class="${zh ? "active" : ""}">中文</span><span class="lang-sep">/</span><span class="${!zh ? "active" : ""}">EN</span></button>`;
 }

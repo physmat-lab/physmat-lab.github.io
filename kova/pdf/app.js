@@ -22,7 +22,7 @@ import {
   runCompliancePreflight,
 } from "./pdf_engine.js";
 
-import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=4508db78";
+import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=9e9835b2";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -80,9 +80,9 @@ export const TOOLS = [
     short: "Combine multiple PDFs in exact page order.",
     tier: "free", accept: ".pdf", multi: true,
     steps: [
-      ["1. Add Two or More PDFs", "Drop PDFs directly from your computer or test with our built-in 2-document sample. Files never leave your device."],
+      ["1. Add Two or More PDFs", "Drop PDFs from your computer or test with our built-in 2-document sample."],
       ["2. Arrange Your Sequence", "Use the reorder controls in the file queue to place chapters, invoices, or appendices in exact order."],
-      ["3. Combine & Download", "Assembles a single clean PDF preserving selectable text and page geometry directly on your device."],
+      ["3. Combine & Download", "Assembles a single clean PDF preserving selectable text and original page geometry."],
     ],
   },
   {
@@ -90,7 +90,7 @@ export const TOOLS = [
     short: "Extract exact page ranges into a clean PDF.",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
-      ["1. Open Source PDF", "Load any multi-page document privately and inspect instant page thumbnails before splitting."],
+      ["1. Open Source PDF", "Load any multi-page document and inspect instant page thumbnails before splitting."],
       ["2. Enter Page Range", "Specify exact ranges or individual pages such as 1-2, 4 to extract only what you need."],
       ["3. Export Clean Subset", "Copies intact pages into a fresh PDF without re-encoding text or degrading sharpness."],
     ],
@@ -100,7 +100,7 @@ export const TOOLS = [
     short: "Shrink heavy PDFs with lossless or DPI presets.",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
-      ["1. Pick Your PDF", "Open a scanned packet or photo-heavy report directly on your device without waiting on cloud upload queues."],
+      ["1. Pick Your PDF", "Open a scanned packet or photo-heavy report directly without waiting on server queues."],
       ["2. Choose Quality Profile", "Keep Original Text to strip metadata only, or pick 150/110 DPI presets to shrink embedded photographs."],
       ["3. Guaranteed Smaller Output", "Automatically checks output size against the original so your compressed PDF never grows larger."],
     ],
@@ -110,8 +110,8 @@ export const TOOLS = [
     short: "Convert PDF pages into editable .docx files.",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
-      ["1. Open PDF Document", "Reads physical lines, headings, and typography locally on your device."],
-      ["2. Rebuild Editable Paragraphs", "Groups document structure cleanly into headings and flowing paragraphs with zero cloud transfer."],
+      ["1. Open PDF Document", "Reads physical lines, headings, and typography directly in memory."],
+      ["2. Rebuild Editable Paragraphs", "Groups document structure cleanly into headings and flowing paragraphs."],
       ["3. Download Real .docx", "Creates a genuine Microsoft Word .docx file ready for Word, Google Docs, or LibreOffice."],
     ],
   },
@@ -325,6 +325,7 @@ function renderTopbar(active) {
         </nav>
         <div class="nav-right">
           ${renderLangSwitchHtml()}
+          <a class="nav-suite-link" href="${suiteHref("index.html")}" data-suite-home="../index.html">${t("footer_suite")}</a>
           <a class="btn-signin" href="${routeHref("pricing")}#license-activate">${t("nav_signin")}</a>
           <a class="btn-nav-pro" href="${routeHref("pricing")}">${t("nav_pro")}</a>
           <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false">${t("nav_tools_btn")}</button>
@@ -341,6 +342,8 @@ function renderTopbar(active) {
         <a class="nav-link" href="${routeHref("preflight-pdf")}">${lName("preflight-pdf")}</a>
         <a class="nav-link" href="${routeHref("pricing")}#license-activate">${t("drawer_pricing_signin")}</a>
         <a class="nav-link" href="${routeHref("security")}">${t("nav_security")}</a>
+        <a class="nav-link" href="${suiteHref("index.html")}">${t("footer_suite")}</a>
+        <a class="nav-link" href="${suiteHref("cut/index.html")}">Kova Cut</a>
       </div>
     </header>
   `;
@@ -350,16 +353,14 @@ function renderFooter() {
   return `
     <footer class="site-footer">
       <div class="footer-inner">
-        <div class="footer-family">
+        <div class="footer-family" aria-label="Kova Suite Navigation">
           <strong>Kova PDF</strong>
           <span class="family-sep">·</span>
-          <a href="${suiteHref("index.html")}">${t("footer_suite")}</a>
+          <a href="${suiteHref("index.html")}" data-suite-home="../index.html">${t("footer_suite")}</a>
           <span class="family-sep">·</span>
           <a href="${suiteHref("cut/index.html")}">Kova Cut</a>
           <span class="family-sep">·</span>
           <a href="${suiteHref("paper/index.html")}">Kova Paper</a>
-          <span class="family-sep">·</span>
-          <span>${t("footer_zero")}</span>
         </div>
         <div class="footer-links">
           <a href="${routeHref("merge-pdf")}">${t("nav_merge")}</a>
@@ -378,11 +379,7 @@ function renderFooter() {
 
 function renderSwissToolCell(rawTool) {
   const tl = localizeTool(rawTool);
-  const badge = tl.tier === "pro"
-    ? `<span class="tool-tag">PRO</span>`
-    : tl.isNew
-    ? `<span class="tool-tag new-tag">NEW</span>`
-    : "";
+  const badge = tl.tier === "pro" ? `<span class="tool-tier-note">Pro</span>` : "";
   return `
     <a class="swiss-tool" href="${routeHref(tl.id)}">
       <div class="swiss-tool-head">
@@ -459,8 +456,11 @@ function renderHome() {
           <div class="home-dz-quick" id="home-dz-quick">
             <span class="home-dz-quick-label">${t("home_quick_lbl")}</span>
             <a class="quick-jump" href="${routeHref("merge-pdf")}">${lName("merge-pdf")}</a>
-            <a class="quick-jump" href="${routeHref("compress-pdf")}">${lName("compress-pdf")} <span class="quick-jump-delta">-92%</span></a>
+            <span class="quick-sep" aria-hidden="true">/</span>
+            <a class="quick-jump" href="${routeHref("compress-pdf")}">${lName("compress-pdf")}</a>
+            <span class="quick-sep" aria-hidden="true">/</span>
             <a class="quick-jump" href="${routeHref("pdf-to-word")}">${lName("pdf-to-word")}</a>
+            <span class="quick-sep" aria-hidden="true">/</span>
             <a class="quick-jump" href="${routeHref("pdf-to-excel")}">${lName("pdf-to-excel")}</a>
           </div>
           <div id="home-staged-slot"></div>

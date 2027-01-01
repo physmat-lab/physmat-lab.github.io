@@ -5205,6 +5205,1698 @@ Request Campus PO / Free Sample Test →
 View 15-Institution Benchmark ↗
 
 查看 15 家高校/联邦实测榜 ↗
+# Skin4D — 4D Analytic Skin SSS Shader for VRChat, VTuber & UE5.5 ($29 Once)
+> Canonical URL: https://physmatlab.com/sss-4d-vtuber.html
+> Summary: Real-time 4D Analytic Subsurface Scattering skin shader for Unity 2022.3.22f1 Built-in RP (VRChat), URP 14 (Warudo/VNyan), UE5.4/5.5 & Blender 4.x. Warm backlit ears, sculpted cheeks, 0.42 ms @ 1440p (RTX 3060 · Frame Debugger), 0 KB runtime LUT (opt. 256×256). $29 once.
+Skip to shader viewport
+
+4D
+
+Skin4D
+
+v1.2.4
+
+Viewport
+
+Inspector
+
+Buffers
+
+Lighting
+
+Benchmarks
+
+HLSL
+
+Changelog
+
+中文 / EN
+
+Light Docs
+
+4D SSS · 3200K Rim
+
+SSS OFF · Lambert
+
+&#8596;
+
+0.42 ms
+
+@ 1440p · RTX 3060 · Unity Frame Debugger
+
+Single-Pass Instanced Stereo · 3–4 samplers · 12 variants
+
+3200K Rim
+
+Dark Club
+
+5600K Key
+
+Sunset
+
+Twin A/B
+
+Drag Wipe
+
+01 Albedo
+
+02 Thickness
+
+03 Curvature
+
+04 Dual Spec
+
+05 Final SSS
+
+Unity 2022.3.22f1 · Built-in RP & URP 14
+
+4D Analytic Skin SSS
+
+Closed-form subsurface scattering for VRChat and VTuber avatars. Warm backlit ears, sculpted cheeks, zero blur halos.
+
+lilToon & Poiyomi
+
+Light Volumes
+
+LTCGI
+
+AudioLink
+
+Quest Fallback
+
+$29 once
+
+Perpetual HLSL source · No Patreon
+
+Personal & Commercial
+
+&middot;
+
+v1.2.4
+
+(Dec 2026) · PhysMat Lab
+
+&middot;
+
+Docs
+
+Changelog
+
+Creem
+
+爱发电
+
+Tier 2 Sky Outline - Tier 3 Quiet Neutral) --
+
+Get Pack · $29
+
++ Add to VCC
+
++ ALCOM
+
+Free Lite
+
+Inspect shader sliders, ear macro & 5-pass buffers
+
+&#8595;
+
+Material Inspector & 200% Ear Macro Proof
+
+Switch diagnostic specimens, inspect the hair-cleared ear helix at 200%, and tune each optical lobe independently. Every change updates the live viewport above immediately.
+
+Independent Sliders · ΔE 23.4 Ear Rim Delta
+
+3D Specimen
+
+VTuber Bust
+
+UE5.5 Ear 200%
+
+3D Skin Sphere
+
+Diagnostic Buffer Pass
+
+A/B Wipe
+
+Final SSS
+
+SSS OFF
+
+Thickness (Inv AO)
+
+Curvature
+
+Dual Spec
+
+= 220px Unoccluded Ear Macro ROI Comparison --
+
+Unoccluded Ear Helix · 200% Macro ROI
+
+Ear · SSS OFF
+
+Lambert
+
+Ear · 4D SSS
+
+ΔE 23.4
+
+UNITY MATERIAL INSPECTOR
+
+PhysMat4DSSS_Avatar_BuiltIn.shader
+
+Kawaii-Soft
+
+VRChat Built-in
+
+Photoreal 2-Lobe
+
+URP 14 Warudo
+
+Quest Fallback
+
+XR2 est. <0.25 ms
+
+Mean Free Path R (Hemoglobin)
+
+1.80 mm
+
+Thickness Rim Boost (Inv AO)
+
+1.40&times;
+
+Curvature Bias (dN/dPos)
+
+0.65
+
+Micro-Pore Roughness (F0 = 0.028)
+
+0.28
+
+Epidermal Oil Sheen Roughness
+
+0.58
+
+Stylized Toon Blend (lilToon Match)
+
+0.35
+
+Fragment Pass
+
+0.42 ms
+
+RTX 3060 · 1440p
+
+SSSS Post-Pass
+
+0.00 ms
+
+Frame Debugger
+
+Runtime LUT
+
+0 KB
+
+Opt. 256×256 LUT
+
+Tex Samplers
+
+3–4 / 16
+
+Locked Variants
+
+12 locked
+
+VR Stereo
+
+SPI OK
+
+5-Pass Analytic Buffer Breakdown
+
+Computed analytically inside the forward fragment pass from channel-packed inputs — zero 64 MB screen-space blur targets and zero baked albedo glow. Click any pass to inspect full-size in the viewport.
+
+Channel-Packed BC7 / DXT5 · 3 Core + 1 Opt. LUT
+
+PASS 01 · BASE
+
+Flat Diffuse (SSS OFF)
+
+Opaque Lambert diffuse & gray cheek shadow with zero ear light bleed.
+
+PASS 02 · VOLUMETRIC
+
+Thickness (Inv AO)
+
+Smooth 3D volume: bright thin ears/nostrils, dark dense cheeks, zero outline rings.
+
+PASS 03 · ANALYTIC
+
+Curvature (dN/dPos)
+
+Normal derivative scales scatter radius per facial ridge cleanly.
+
+PASS 04 · DIELECTRIC
+
+Dual-Lobe GGX Spec
+
+Micro-pore (0.28) + oil sheen (0.58) at physical skin F0 = 0.028.
+
+PASS 05 · COMPOSITE
+
+Final 4D Analytic SSS
+
+Hemoglobin ear transmission + warm shadow shift, White-Furnace &le; 1.000.
+
+4-Environment Lighting Stress Test
+
+Driven strictly by Spherical Harmonics, Light Volumes, and LTCGI probes — zero radioactive emissive glow inside dark VRChat club worlds.
+
+Same Avatar Mesh · Energy Conserved &le; 1.000
+
+DARK CLUB · LIGHT VOLUMES
+
+Zero Radioactive Glow
+
+Face settles into cool club SH probes while only thin ear cartilage transmits the backstage rim.
+
+5600K KEY + 3200K RIM
+
+Backlit Ear, Solid Cheek
+
+Thickness mask isolates coral hemoglobin scatter to thin cartilage while keeping cheeks firm.
+
+THICKNESS BAKE · INVERTED AO
+
+Smooth 3D Thickness Bake
+# HalationLab — Physical Film Halation & ACES 2.0 DCTL for DaVinci Resolve
+> Canonical URL: https://physmatlab.com/dctl-halation.html
+> Summary: Scene-linear physical film halation and ACES 2.0 DCTL for DaVinci Resolve Studio. Live WebGL2 float shader preview, native CUDA/Metal/OpenCL GPU execution, ACEScct/ACEScg/DWG safe, plain .dctl + encrypted .dctle, zero DRM. $49 once.
+HalationLab
+
+ACES 2.0 · v2.1
+
+Pipeline
+
+GPU Benchmarks
+
+Package & License
+
+中文 / EN
+
+Free .dctl Sample
+
+Buy —
+
+$49 once
+
+Physical halation for ACES 2.0
+
+Plain
+
+.dctl
+
++ encrypted
+
+.dctle
+
+· 2-seat offline Resolve Studio license (CUDA, Metal, OpenCL).
+
+01 Tungsten
+
+02 Neon
+
+03 Asphalt
+
+RAW · ACES 2.0 ODT
+
+Live WebGL2 Float Shader · sRGB→Linear Plate
+
+HALATION DCTL · ON
+
+Split Wipe (drag frame)
+
+Full Halation DCTL
+
+Bypass Raw ACES 2.0
+
+Split + RGB Parade
+
+Split + Vectorscope
+
+Split + CIE xy Gamut
+
+Split + 3× Edge Loupe
+
+ACEScct → Scene-Linear → ACES 2.0 ODT · Split 70%
+
+Inspector
+
+5219 500T
+
+01 Tungsten (Venice 2 S-Log3 → ACEScct):
+
+Single symmetrical 3200K filament (+3.2 stops) blooms cleanly while cheek specular (+1.1 stops) stays neutral.
+
+Drag seam across 3200K bulb for 630–680nm backscatter. Use dropdown for scopes or tap
+
+Inspector
+
+Resolve DCTL Inspector
+
+5219 500T
+
+Close
+
+Inspection Scopes (Live Pixels)
+
+3× Edge Loupe
+
+RGB Parade
+
+Vectorscope
+
+CIE xy Gamut
+
+Non-emitter floor check: measuring…
+
+Expected Node Input Encoding
+
+ACEScct (AP1 Log → Internal Linear)
+
+ACEScg (Scene-Linear AP1 Direct)
+
+DaVinci Intermediate / Wide Gamut
+
+Film Emulsion Calibration
+
+5219 500T
+
+2383 Print
+
+Subtle 250D
+
+Scatter Radius (R-Layer)
+
+18.0 px
+
+PSF decay: R 18.0 px · G 6.0 px · B 1.5 px
+
+Specular Onset (above 18% gray)
+
++2.0 stops
+
+Cheek specular (+1.1 stops): protected · ΔE < 0.8
+
+Red-Layer Backscatter
+
+1.15
+
+ACES 2.0 CAM Roll-Off
+
+0.74
+
+ACES RGC Gamut Guard (LED anti-magenta)
+
+Copy .dctl Params
+
+Reset Stock
+
+Resolve 4K UHD (32-bit float): RTX 4090 11.4 ms (87 fps) · M2 Max 15.8 ms (63 fps) — clears 60p (16.7 ms) budget.
+
+Color Pipeline & Resolve Node Placement
+
+Explicit signal handoff so you know exactly what encoding the node expects, where scatter is computed, and how it sits ahead of the ACES 2.0 Output Transform.
+
+Internal Scene-Linear Math
+
+Select
+
+ACEScct
+
+ACEScg
+
+, or
+
+DaVinci Intermediate
+
+in the DCTL dropdown—no manual CST sandwich required. Log inputs linearize cleanly around 18% gray (
+
+0.18
+
+) in 32-bit float before spatial PSF scatter, then re-encode cleanly to the exact working space.
+
+Stops-Referenced Soft Knee
+
+Threshold is referenced in scene stops above middle gray (
+
++1.0
+
+to
+
++3.5 stops
+
+) with a C1-continuous soft knee. At the default
+
++2.0 stops
+
+, tungsten filaments and neon tubes bloom into the red-sensitive layer while backlit skin speculars (+0.8 to +1.2 stops) stay neutral.
+
+Pre-ODT Placement & Zero Negative Lobes
+
+Place immediately upstream of the
+
+ACES 2.0 CAM DRT
+
+(or OpenDRT / Rec.709 ODT). Optional ACES RGC pulls extreme narrow-band LEDs inside AP1 to avoid cyan/magenta rings, and non-negative tap clamping prevents black-crush blocks when Lift is pulled.
+
+Measured 4K Resolve GPU Frame Times & Plain Source
+
+Every benchmark lists exact GPU hardware, 32-bit float resolution, and node pass duration against 60p (16.7 ms) and 24p (41.7 ms) real-time budgets.
+
+GPU & Backend
+
+Timeline (32-bit Float)
+
+Node Pass
+
+Sustained
+
+Real-Time Budget
+
+NVIDIA RTX 4090 (CUDA)
+
+3840×2160 UHD
+
+11.4 ms
+
+87 fps
+
+Clears 60p (16.7 ms)
+
+Apple M2 Max 38c (Metal)
+
+3840×2160 UHD
+
+15.8 ms
+
+63 fps
+
+Clears 60p (16.7 ms)
+
+Apple M1 Pro / RTX 3070
+
+4096×2160 DCI
+
+24.6 ms
+
+40 fps
+
+Clears 24p (41.7 ms)
+
+Benchmarked in DaVinci Resolve Studio 19.1 with a single active 16-tap dual-lobe R/G/B PSF
+
+_tex2D
+
+node, render cache OFF, zero Proxy mode. The interactive viewport above runs a live client-side WebGL2 float GLSL shader (with Float32 JS fallback) approximating the scene-linear optical kernel from photographed sRGB plates.
+
+OpticalHalation_ACES2.dctl — Live Parameter Block
+
+Copy Snippet
+
+What Ships & Perpetual Licensing
+
+Plain unencrypted source keeps archived timelines reproducible years later without license servers, dongles, or subscription renewals.
+
+OpticalHalation_ACES2.dctl + .dctle
+
+Plain-text GPU shader source plus matching encrypted
+
+.dctle
+
+build (CUDA, Metal, OpenCL) for offline multi-seat studios.
+
+Stock_Presets_5219_2383.drx
+
+DaVinci Resolve PowerGrade templates pre-wired with 5219 500T, 2383 Print, and Subtle 250D defaults upstream of ACES 2.0 ODT.
+
+ACES2_DWG_Pipeline_Guide.pdf
+
+Node-order checklist covering ACES 2.0 CAM DRT, RGC gamut boundary compression, and Lift black-floor hygiene.
+
+Calibration_Test_Checklist.md
+
+Step-by-step verification procedure for skin-tone delta-E checks and neon LED stress frames.
+
+$49 once
+
+Perpetual · 2 seats · Offline
+
+Plain
+
+.dctl
+
+source + encrypted
+
+.dctle
+
+build for studio multi-seat deployment.
+
+No subscription, no online heartbeat, works on air-gapped DI suites.
+
+Commercial tax/VAT receipt + 14-day full refund via Card or PayPal.
+
+Payment channel:
+
+Creem (Card / PayPal)
+
+爱发电 (微信 / 支付宝)
+# AstroPSF v2.4.1 — Flux-Conserving Moffat/Airy PSF Deconvolution ($49 once)
+> Canonical URL: https://physmatlab.com/astro-psf.html
+> Summary: Spatially varying Moffat and Airy PSF deconvolution for 32-bit linear FITS stacks. Deterministic regularized Richardson-Lucy with live forward-model residual and background-subtracted star aperture photometry. Offline perpetual license ($49 once).
+ASTRO
+
+PSF
+
+Photometry
+
+Method & CLI
+
+v2.4.1
+
+Sample FITS
+
+中文 / EN
+
+AstroPSF
+
+v2.4.1
+
+$49 once
+
+Moffat/Airy PSF deconvolution · 32-bit linear FITS · Offline Win / macOS / Linux
+
+Purchase
+
+Free Trial + FITS
+
+爱发电直购 (RMB)
+
+NGC 5128
+
+NGC 6992
+
+Cygnus Sadr
+
+1000mm f/7
+
+&middot;
+
+IMX571
+
+&middot;
+
+0.78&Prime;/px
+
+&middot;
+
+Linked STF
+
+RAW &middot; 2.84&Prime; FWHM
+
+RL MOFFAT &middot; 1.58&Prime; FWHM
+
+N=53
+
+(r
+
+ap
+
+=2.5&times;FWHM)
+
+&Delta;Flux
+
++0.12%
+
+(&plusmn;0.24% IQR)
+
+Max
+
+0.39%
+
+Resid
+
+1.05&sigma;
+
+sky
+
+Drag divider &middot; Linked STF
+
+Slide divider &middot; Linked STF
+
+1:1 Split
+
+Residual
+
+9-Tile Grid
+
+Star 4&times; Ap
+
+Blink Raw
+
+Space
+
+Tap & Hold
+
+AstroPSF
+
+v2.4.1
+
+Flux-conserving Moffat & Airy PSF deconvolution for 32-bit linear FITS. Deterministic Richardson-Lucy &mdash; no neural priors.
+
+$49 once
+
+Perpetual offline license &middot; Win / macOS / Linux &middot; Siril & PixInsight CLI
+
+Purchase
+
+爱发电直购 (RMB)
+
+Free Trial + Sample FITS
+
+2026-12-18
+
+&middot;
+
+Release notes & SHA-256
+
+&middot;
+
+Aperture audit
+
+&#9656;
+
+PSF Controls & Profile
+
+2.84&Prime; &rarr; 1.58&Prime;
+
+5&times;5
+
+Moffat
+
+&beta;=3.20
+
+Corner
+
+Ecc. 0.44&rarr;0.12
+
+Deringing 74%
+
+PSF Model & Local Deringing
+
+5&times;5 MOFFAT GRID &middot; READY
+
+Input Seeing FWHM
+
+2.84&Prime; (3.64 px)
+
+Moffat Wing Exponent (&beta;)
+
+3.20
+
+Local Deringing Guard
+
+74%
+
+Lower below 35% to inspect Gibbs dark-ring moats around bright stars in both crop and residual map.
+
+Before / After Split (
+
+50%
+
+Sat. mask > 0.90 norm.
+
+Measured Stellar Radial Profile
+
+2.84&Prime; &rarr; 1.58&Prime; (0.78&Prime;/px)
+
+Aperture &Delta;Flux
+
++0.37%
+
+Med., IQR &plusmn;0.40%
+
+Residual RMS
+
+1.05 &sigma;
+
+sky
+
+Reblur |Obs&minus;Mod|
+
+Corner Max Ecc.
+
+0.44 &rarr; 0.12
+
+5&times;5 tile Moffat
+
+Paired Star Aperture Photometry (Center vs. Corner Field)
+
+ap
+
+= &Sigma;
+
+r &le; 2.5&middot;FWHM
+
+(I
+
+&minus; median(sky
+
+3.8&ndash;5.2&middot;FWHM
+
+))
+
+Global frame-sum normalization does not guarantee photometric fidelity for individual stars. Every row below is measured directly on unsaturated stars detected in the active Float32 linear buffer using local sky-annulus background subtraction, comparing the seeing-limited input against the deconvolved output before display stretch.
+
+Detected Star & Field Zone
+
+Norm. Peak
+
+Raw FWHM
+
+Deconv FWHM
+
+Eccentricity
+
+Aperture &Delta;Flux
+
+Local Residual
+
+Measuring unsaturated reference stars in Float32 linear buffer&hellip;
+
+Photometry Scope:
+
+The summary row reports the true dataset median across all detected unsaturated field stars (distinct from the corner max eccentricity shown in the drawer). Reported median &Delta;Flux &plusmn; IQR targets broadband deep-sky luminance imaging; individual stars can drift near &plusmn;0.8%&ndash;1.0%. For precision variable-star or exoplanet-transit differential photometry, inspect per-star residuals in the exported
+
+--photometry-csv
+
+log.
+
+Deconvolution Formulation, Releases & Reproducible FITS Verification
+
+32-bit IEEE 754 FITS / XISF &middot; WCS & EXPTIME preserved
+
+Spatially Varying Anisotropic Moffat Kernel:
+
+Partitions the calibrated linear frame into a 5&times;5 or 7&times;7 tile grid, rejects saturated cores (>0.90 norm. full-well), double stars, and cosmic rays via MAD/eccentricity filters, and fits I(r) = I
+
+(1 + (r/&alpha;)
+
+&minus;&beta;
+
+per tile with bilinear PSF interpolation across the sensor.
+
+Poisson-Weighted Regularized Richardson-Lucy:
+
+Multiplicative maximum-likelihood updates paired with multiscale wavelet noise damping (Starlet scales 1&ndash;2) and local bright-star core deringing masks to prevent Gibbs dark-ring troughs and curdled background sky noise.
+
+Independent Forward-Model Residual Output:
+
+Every CLI or GUI run writes an optional 32-bit residual FITS (
+
+Observed &minus; (Deconvolved &otimes; PSF)
+
+) plus a CSV aperture-photometry log so you can verify flux linearity in PixInsight, Siril, or Python/Photutils before adopting it in your workflow.
+
+Offline Perpetual License ($49 once):
+
+Activates locally via a signed
+
+.lic
+
+file across your indoor processing workstation and remote dark-site acquisition mini-PC. Zero internet check-ins, zero neural weights download, 14-day unconditional refund via Card or PayPal.
+
+AstroPSF v2.4.1 &mdash; Standalone & Pipeline Bridges
+
+Released 2026-12-18 &middot; Offline Binary
+
+Windows x64 (AVX2 / CUDA / Vulkan)
+
+astropsf-2.4.1-win64.zip &middot; 18.4 MB
+
+macOS Universal (Apple Silicon + x64)
+
+astropsf-2.4.1-macos.dmg &middot; 17.9 MB
+
+Linux x86_64 (AppImage + CLI)
+
+astropsf-2.4.1-linux.AppImage &middot; 16.8 MB
+
+Siril & PixInsight Bridges
+# PressCheck X-4 — Offline PDF/X-4 Preflight, CMYK TAC Heatmap & Fixups ($49 once)
+> Canonical URL: https://physmatlab.com/pdf-prepress.html
+> Summary: Standalone offline PDF/X-4 preflight and fixup workbench. Inspect CMYK TAC ink coverage, C/M/Y/K/Spot separations, overprint traps, and BleedBox vs. artwork ink coverage locally without Adobe Acrobat.
+PressCheck X-4
+
+v2.4 · Standalone
+
+Workbench
+
+Fixups
+
+Compare
+
+Support
+
+中文 / EN
+
+Open PDF
+
+$49 Once
+
+Menu
+
+ISO 15930-7 · OFFLINE PREFLIGHT
+
+Offline PDF/X-4 Preflight & Ink Heatmap
+
+Inspect CMYK TAC limits, spot overprint traps, and bleed locally — 0 bytes uploaded.
+
+Windows / macOS · No Acrobat Pro
+
+OutputIntent
+
+FOGRA51 · 300%
+
+RASTER_PEAK
+
+362% (+62%)
+
+GWG 2022
+
+4 FAIL · 0.0mm
+
+TAC
+
+Thermal
+
+Bleed
+
+Inspection View Mode
+
+Proof + TAC Overlay
+
+Thermal TAC Map
+
+Bleed & Box Audit
+
+Clean Plate Proof
+
+Loupe 2×
+
+OutputIntent press profile
+
+PSO Coated v3 · FOGRA51 (300%)
+
+GRACoL 2013 Coated (320%)
+
+ISO Coated v2 · FOGRA39 (330%)
+
+PSO Uncoated v3 · FOGRA52 (260%)
+
+Plates
+
+Plates:
+
+PMS 186 C
+
+CutContour
+
+Pin 255, 162 mm
+
+C94 M88 Y86 K94 · At pin PMS 186 C: 0% · CutContour OP
+
+RASTER_PEAK 362%
+
+0%
+
+300%
+
+>300% OVER
+
+Apply Fixups
+
+Plates & Checks
+
+4 FAIL: TAC 362% · Bleed 0.0mm · White /OP · REG-K 400%
+
+Findings
+
+4 FAIL
+
+Apply Fixups
+
+More Checks (2 Warn · 1 Pass)
+
+3 Production Jobs · 6 Live Separations · 7 GWG 2022 Checks · Export JSON / PNG
+
+Expand Full Prepress Desk
+
+Production Jobs
+
++ Open PDF
+
+brochure_a4_trifold_v3.pdf
+
+297×210 mm flat · FOGRA51 · 300%
+
+carton_pms186_die.pdf
+
+8.5×11 in · GRACoL · CutContour
+
+spread_fogra52_uncoated.pdf
+
+432×279 mm · FOGRA52 · 260%
+
+TAC Cap & View
+
+ISO 12647
+
+260%
+
+300%
+
+320%
+
+330%
+
+Clean Plate Proof
+
+Optical Loupe 2×
+
+Separations (Live)
+
+6 / 6 ON
+
+Cyan (C)
+
+94%
+
+Magenta (M)
+
+88%
+
+Yellow (Y)
+
+86%
+
+Black (K)
+
+94%
+
+PMS 186 C
+
+0%
+
+CutContour · OP
+
+OP
+
+RIP Options
+
+READY
+
+Simulate Overprint (
+
+/OP
+
+/OPM 1
+
+Show TrimBox, BleedBox & Crop Marks
+
+GCR Clamp ≤
+
+300%
+
+Clear White /OP
+
+100% K Overprint
+
+Mirror Bleed +3mm
+
+Export GWG JSON
+
+Save TAC Proof PNG
+
+Switch to Packaging Carton Job
+
+Full GWG 2022 Preflight Audit
+
+4 FAIL · 2 WARN
+
+Scope key:
+
+RASTER_PEAK
+
+= continuous-tone artwork max TAC ·
+
+REG-K_TEXT
+
+= 400% Registration Black copy (C100 M100 Y100 K100) ·
+
+CURSOR_PROBE
+
+= sampled pixel.
+
+Built for Commercial Prepress Desks — Flag & Fix Without Acrobat Pro
+
+Deterministic separation math, honest RIP scope, and air-gapped local execution for confidential packaging & offset work.
+
+OutputIntent-Driven GCR Clamping
+
+Evaluates total area coverage strictly against the selected press profile (PSO Coated v3 FOGRA51 300%, GRACoL 2013 320%, FOGRA39 330%, or FOGRA52 Uncoated 260%). Fixup substitutes neutral CMY buildup with K ink via DeviceLink GCR to protect shadow contrast while eliminating wet-ink set-off.
+
+BleedBox Geometry vs. Printed Art Ink
+
+Flags two separate failure modes that require different fixes: (1) missing or zero-offset BleedBox coordinate geometry, and (2) properly declared +3.0 mm / +0.125 in BleedBox where client artwork actually stops short at TrimBox or CutContour die paths.
+
+Overprint, Spot Plates & Trap Simulation
+
+Simulates
+
+/OP true
+
+/OPM 1
+
+across C, M, Y, K, Pantone spot inks, and technical CutContour dielines—instantly catching fatal White Overprint logos, knockout dielines, and 400% Registration Black body text before CTP plate output.
+
+Workstation Compatibility & Annual Cost Comparison
+
+Standalone local workstation bundle (Windows 10/11, macOS Apple Silicon/Intel, air-gapped browser). Zero cloud activation or Adobe seat tax.
+
+Prepress Tool
+
+Deployment & Host
+
+Inspect + Repair
+
+Air-Gapped Local
+
+Typical License Cost
+
+PressCheck X-4 (v2.4)
+
+Standalone Offline App + Browser Engine
+
+Inspect + GCR / Bleed / Overprint Fixups
+
+100% Local · 0 B Uploaded
+
+$49 once
+
+(Perpetual · 14-day refund)
+
+Adobe Acrobat Pro + Enfocus PitStop Pro
+
+Acrobat Plug-in (Requires Adobe Subscription)
+
+Full Preflight + Action List Editing
+
+Requires Adobe Creative Cloud Auth
+
+~$650–$700 / seat / year
+
+callas pdfToolbox Desktop
+
+Standalone Desktop & Acrobat Plug-in
+
+Full Preflight + Profiles & Fixups
+
+Offline License Option
+
+~$550+ / seat + annual maintenance
+# FacturX SDK — Offline EN 16931, XRechnung 3.0.2 & Factur-X 1.07 Validator
+> Canonical URL: https://physmatlab.com/eu-einvoice.html
+> Summary: Validate XRechnung 3.0.2, Factur-X 1.07 / ZUGFeRD 2.3, and Peppol BIS 3.0 completely offline. Precompiled EN 16931 rules + PDF/A-3b XMP checks. $0 per invoice royalty. $79 once.
+FacturX SDK
+
+EN 16931-1
+
+Profiles
+
+SDK
+
+Pricing
+
+中文 / EN
+
+Buy · $79
+
+Offline EU E-Invoicing Engine
+
+EN 16931 validation for EU software.
+
+XRechnung 3.0.2, Factur-X 1.07 & Peppol BIS 3.0. Zero uploads, $0/invoice royalty.
+
+XRechnung 3.0.2
+
+Factur-X 1.07
+
+BR-CO-15 Fail
+
+Drop .xml / .pdf
+
+PASS · 0 FATAL
+
+CO-15 · CO-16 · DE-15
+
+Trace ↓
+
+Preview & PDF/A-3b
+
+Edit BT-Fields
+
+UBL 2.1
+
+INV-2027-00418
+
+XRechnung 3.0.2
+
+B2G · BT-10
+
+BT-112 Gross
+
+EUR 2,915.50
+
+Seller · BT-27 / BT-31
+
+Nordlicht GmbH
+
+DE298471532
+
+Buyer · BT-44 / BT-10
+
+Bundeskasse Halle
+
+991-12345-67
+
+BT-109 Net
+
+2,450.00
+
+BT-110 VAT
+
+465.50
+
+BT-84 IBAN
+
+MOD-97 OK
+
+CustomizationID
+
+urn:cen.eu:en16931:2017#
+
+compliant#
+
+urn:xeinkauf.de:kosit:xrechnung_3.0
+
+MATCH
+
+PDF/A-3b / AF
+
+N/A — pure XML (no PDF container)
+
+N/A
+
+XMP Packet
+
+N/A — veraPDF applies to PDF/A-3b
+
+N/A
+
+Profile & URN
+
+BT-24
+
+XRechnung 3.0.2 — urn:xeinkauf.de:kosit:xrechnung_3.0
+
+Factur-X 1.07 / ZUGFeRD 2.3 — urn:factur-x.eu:1p0:en16931
+
+Peppol BIS Billing 3.0 — urn:fdc:peppol.eu:2017:poacc:billing:3.0
+
+Invoice ID
+
+BT-1
+
+Issue Date
+
+BT-2
+
+Currency
+
+BT-5
+
+EUR
+
+PLN
+
+SEK
+
+DKK
+
+Buyer Ref / Leitweg-ID
+
+BT-10
+
+Seller Name
+
+BT-27
+
+Seller VAT ID
+
+BT-31
+
+Buyer Name
+
+BT-44
+
+Buyer VAT ID
+
+BT-48
+
+Payment IBAN
+
+BT-84
+
+Net Total
+
+BT-109
+
+VAT Rate
+
+BT-119
+
+19% · DE Standard
+
+20% · FR / AT
+
+21% · BE / NL / ES
+
+7% · DE Reduced
+
+0% · Reverse Charge
+
+VAT Total
+
+BT-110
+
+Gross Total
+
+BT-112
+
+Amount Due for Payment
+
+BT-115
+
+specimen_xrechnung_302.xml
+
+0 KB uploaded
+
+Rule Trace
+
+XML & XPath
+
+PASS · 0 FATAL
+
+Rule / BT
+
+Diagnostic & XPath (click to jump)
+
+Status
+
+UBL 2.1
+
+CII D16B
+
+Copy XML
+
+Download XML
+
+Audit JSON
+
+KoSIT 3.0.2 AOT rules · 38 ms p95
+
+4/4 applicable checks green
+
+Pinned CIUS & Container Coverage
+
+Auto-routes validation rulesets directly from BT-24 CustomizationID URNs. Official KoSIT, CEN, and OpenPeppol Schematron rules are precompiled ahead of time (AOT) so there is zero 250 MB JVM cold start.
+
+Standard / Profile
+
+Exact BT-24 CustomizationID URN
+
+Syntax
+
+Container
+
+Ruleset
+
+XRechnung 3.0.2
+
+urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0
+
+UBL 2.1 / CII
+
+XML
+
+KoSIT · BR-DE-1..31 · BR-CO-15/16
+
+Factur-X 1.07 / ZUGFeRD 2.3
+
+urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:en16931
+
+CII D16B
+
+PDF/A-3b + XMP
+
+EN 16931 + veraPDF /AF /Alternative
+
+Peppol BIS Billing 3.0
+
+urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0
+
+UBL 2.1
+
+XML (EAS)
+
+OpenPeppol + BR-CO-15/16/17
+
+FR PA / PPF Readiness
+
+urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended
+
+CII / UBL
+
+PDF/A-3b / XML
+
+FNFE-MPE 2026–2027
+
+Embed Offline in Five Lines
+
+Deterministic XSD, Schematron, and PDF/A-3b verification inside your own ERP boundary with structured ALLOW / BLOCK JSON.
+
+Node / TS
+
+WASM
+
+Go
+
+Rust
+
+CLI
+
+Copy Snippet
+# CRA-BOM Local — Offline Compiled-Firmware SBOM & OpenVEX Workbench
+> Canonical URL: https://physmatlab.com/eu-cra-sbom.html
+> Summary: Audit the compiled firmware you actually ship—offline. Inspect ELF, SquashFS, UBIFS and Yocto builds locally to emit CycloneDX 1.5/1.6, SPDX 2.3 and OpenVEX evidence with 0 bytes uploaded.
+EU CRA 2024/2847
+
+· Art. 14 live 11 Sept 2026 (24h/72h/14d ENISA SRP) · Annex I 11 Dec 2027
+
+EU CRA
+
+· Art. 14: 11 Sept 2026 · Annex I: 11 Dec 2027
+
+CRA-BOM Local
+
+Air-Gapped
+
+Workbench
+
+CRA Scope
+
+CI & License
+
+中文 / EN
+
+CLI & License
+
+Compiled Firmware Evidence
+
+Verify the
+
+compiled firmware
+
+you actually ship.
+
+Inspect ELF, SquashFS, and Yocto images locally—exporting CycloneDX 1.6, SPDX 2.3, and OpenVEX proof.
+
+Load .bin / .elf Locally
+
+Open Workbench ↓
+
+Egress
+
+0 Bytes
+
+--network=none
+
+CVE Pruned
+
+312→19
+
+93.9% noise cut
+
+Archive
+
+10-Year
+
+Annex VII SHA
+
+Scope notice
+
+Schema-valid SBOMs, image SHA-256 digests, and OpenVEX assertions provide technical evidence for Regulation (EU) 2024/2847 Art. 14 (24h/72h/14d ENISA SRP) & Annex VII Technical Documentation; final CRA conformity remains the manufacturer's risk assessment and sign-off responsibility.
+
+5.0.2-scarthgap
+
+GNU-ID
+
+9e4a71c0f82b
+
+2026-12-28
+
+ARM64 Yocto
+
+42.6MB
+
+M33 Zephyr
+
+612KB
+
+MIPS Buildroot
+
+18.4MB
+
+aarch64-poky-linux
+
+· 148 components
+
+NTIA 7/7
+
+189 backports
+
+104 VEX not_affected
+
+19 open
+
+CycloneDX 1.6
+
+1.5
+
+SPDX 2.3
+
+OpenVEX
+
+Tree
+
+SHA-256 · Full 64-hex
+
+Computing...
+
+IMG
+
+BOM
+
+Copy SHA
+
+Export JSON
+
+01 // Release Evidence & Reachability Workbench
+
+Inspect Compiled Components, Prune Stripped CVEs & Map CRA Articles
+
+Toggle OpenVEX exploitability states, inspect ELF symbol reachability, or drop a real local firmware file to compute its SHA-256 offline.
+
+LOCAL SESSION · 0 B UPLOADED
+
+Compiled Release Artifact & OpenVEX Triage
+
+19 Reachable / In Triage
+
+Drop or select a local firmware binary / manifest (
+
+.bin
+
+.elf
+
+.hex
+
+spdx.json
+
+cve-check.json
+
+Active specimen: imx8mp-evk-5.0.2-scarthgap.itb · GNU-ID 9e4a71c0f82b · 42.6 MB
+
+Select Local File
+
+Firmware / Device Image Name
+
+Release Build Tag
+
+ELF GNU Build-ID / Commit SHA
+
+Offline Vulnerability Feed Snapshot
+
+2026-12-28 · NVD + OSV + CISA KEV (Local SQLite)
+
+2026-12-14 · NVD + OSV + CISA KEV (Local SQLite)
+
+2026-11-30 · BSI TR-03183-2 Air-Gap Baseline
+
+EU CRA Product Class
+
+Default Product (Module A Self-Assessment)
+
+Important Class I (Industrial PLC / Router)
+
+Important Class II (Hypervisor / HSM)
+
+Critical Product (Smart Grid / Substation Gateway)
+
+Annex VII Archive Retention
+
+10 Years (CRA Statutory Floor)
+
+12 Years (Extended Industrial Support)
+
+15 Years (Critical OT Infrastructure)
+
+Extracted Binary Components & VEX Assertions
+
+Apply Linker & Backport Pruning
+
+Regulation (EU) 2024/2847 Evidence Scope
+
+5 / 5 Evidence Artifacts Mapped
+
+Full Schema Output & Annex VII Export
+
+CycloneDX 1.6 · Valid
+
+0 components · 0 KB · Offline canonical JSON
+
+Feed: 2026-12-28
+
+Copy JSON
+
+Export SBOM (.json)
+
+Export OpenVEX (.vex.json)
+
+Export Annex VII Bundle
+
+02 // Air-Gapped Pipeline & Transparent Licensing
+
+Run Disconnected in Yocto, Buildroot or Zephyr CI—Own Forever
+
+No enterprise quote wall, no per-device SaaS subscription that locks out your 10-year CE Technical File archive.
+
+Yocto BitBake
+
+Zephyr / CMake
+
+Buildroot
+
+Podman --network=none
+
+Verify zero outbound traffic: strace -e trace=network ./cra-bom scan ... → 0 sockets opened.
+
+Perpetual Offline Kit · Self-Serve
+
+$99 once
+
+Perpetual workstation & air-gapped CI runner
+
+Built for embedded OEM teams that refuse to upload pre-release firmware blobs to cloud SCA platforms or pay recurring annual seat rent.
+
+[+]
+
+Standalone air-gapped HTML+JS workbench & CLI bundle (zero telemetry, zero phone-home)
+
+[+]
+
+CycloneDX 1.5, CycloneDX 1.6 (ECMA-424), SPDX 2.3 & OpenVEX 0.2.0 exporters
+
+[+]
+
+Yocto
+
+cve-check
+
+meta-spdx
+
+, Buildroot & Zephyr
+
+-Wl,--gc-sections
+
+pruning recipes
+
+[+]
+
+Non-public 10-year CE Technical File SHA-256 archive packager & EU VAT invoice
+
+[+]
+
+14-day full refund guarantee (Card / PayPal) · Reproducible local checksums
+
+Get Offline Kit ($99 once)
+
+爱发电 · 购买离线版
+
+Activate Offline Key
+
+Current browser mode: Full local evaluation active (0 B uploaded)
+
+CRA-BOM Local
+
+— Air-Gapped EU CRA 2027 Firmware SBOM & OpenVEX Evidence Workbench
+
+CycloneDX 1.5 / 1.6 · SPDX 2.3 · OpenVEX 0.2 · 0 Bytes Uploaded · $99 once perpetual offline kit
+
+Offline Workstation & CI Kit — $99 once
+
+Single perpetual offline license · Zero cloud activation · 14-day full refund
+
+Close
+
+Offline License Key (format: CRA-2027-XXXX-XXXX-XXXX)
+
+Your offline archive includes standalone HTML+JS & CLI binaries, Yocto/Buildroot/Zephyr integration recipes, offline NVD/OSV/KEV SQLite mirror scripts, and an EU VAT-compliant B2B invoice.
+
+Verify Key Offline
+
+爱发电直接购买
+
+Proceed to $99 Once Checkout
 # PaperAudit Local — Offline LaTeX & PDF Pre-Flight Check
 > Canonical URL: https://physmatlab.com/paper-audit.html
 > Summary: Catch Type-3 bitmap fonts, low-DPI figures, margin overflows, and double-blind author leaks strictly in local browser memory. Zero draft upload.

@@ -195,6 +195,10 @@ export const SHORT_MAT_ZH = {
 
 export const PRESET_NAMES_ZH = {
   kitchen_cabinet: "厨房地柜箱体",
+  white_oak_doors: "白橡木门板",
+  wardrobe_closet: "定制衣柜柜体",
+  baltic_birch_5x5: "桦木抽屉盒",
+  shop_bench: "斜切锯工作台",
   wardrobe_carcass: "定制衣柜柜体",
   bookshelf_unit: "落地书架单元",
   steel_tubing: "50×50 方管机架 (6m)",
@@ -228,10 +232,10 @@ const DICT_ZH = {
   // Homepage Hero (7614/7615 refined: darkroom calm, zero duplicate micro-tags, authoritative industrial specs)
   hero_kicker: "ISO 2768-mK · ASME Y14.5 · 本地几何内核",
   hero_h1: "板材开料、DXF 激光排料与钣金折弯 DFM。",
-  hero_lead: "在本地浏览器内存中完成板材排料、激光穿孔报价与 STEP/SVG 折弯工艺校核，客户图纸全程不离本机。",
+  hero_lead: "直接在浏览器中完成板材排料、激光穿孔报价与 STEP/SVG 折弯校核。",
   hero_cta: "选择 .DXF / .STEP / .SVG",
   hero_cta_mob: "选择 CAD 图纸",
-  hero_drop_hint: "拖放或选取图纸 · 支持 iOS「文件」App · 0 B 上传",
+  hero_drop_hint: "拖放或选取图纸 · 0 B 上传，图纸不离本机",
   hero_link_2d_desk: "2D 板材开料",
   hero_link_2d_mob: "2D 开料",
   hero_link_1d: "1D 型材下料",
@@ -414,7 +418,7 @@ const DICT_ZH = {
   open_lbl: "开放",
   envelope_lbl: "外框面积",
   exact_lbl: "精确切长",
-  insp_legend: "橙框=外包围盒 · 蓝线=外轮廓 · 绿圆=内孔",
+  insp_legend: "橙框=外包围盒 · 炭黑=外轮廓 · 绿圆=内孔",
   load_valid_dxf: "请载入有效的 ASCII .dxf 文件以预览线框几何。",
 
   // Shop Quote
@@ -522,10 +526,10 @@ const DICT_EN = {
 
   hero_kicker: "ISO 2768-mK · ASME Y14.5 · Local CAD Geometry",
   hero_h1: "Cutlists, DXF nesting & bend DFM.",
-  hero_lead: "Nest plywood sheets, quote laser DXFs with exact pierces, and verify STEP/SVG bends directly in browser RAM.",
+  hero_lead: "Nest plywood sheets, quote laser DXFs, and verify sheet-metal bends directly in your browser.",
   hero_cta: "Choose .DXF / .STEP / .SVG",
   hero_cta_mob: "Choose CAD Files",
-  hero_drop_hint: "Drop files or browse (incl. iOS Files app) · 0 B uploaded",
+  hero_drop_hint: "Drop files anywhere or browse · 0 B uploaded",
   hero_link_2d_desk: "2D Panel Cutlist",
   hero_link_2d_mob: "2D Cutlist",
   hero_link_1d: "1D Bar Cut",
@@ -700,7 +704,7 @@ const DICT_EN = {
   open_lbl: "open",
   envelope_lbl: "envelope",
   exact_lbl: "exact",
-  insp_legend: "Amber = bbox · Blue = cuts · Green = holes",
+  insp_legend: "Amber = bbox · Dark = cuts · Green = holes",
   load_valid_dxf: "Load a valid ASCII .dxf file to preview wireframe geometry.",
 
   import_latest: "Import Latest Run",
@@ -806,5 +810,5 @@ export function localizeTool(tool) {
 
 export function renderLangSwitchHtml() {
   const zh = currentLang === "zh";
-  return `<button class="lang-switch" id="kova-lang-toggle" type="button" aria-label="${t("lang_switch_aria")}" title="${t("lang_switch_aria")}"><span class="${zh ? "active" : ""}">中文</span><span class="lang-sep">/</span><span class="${!zh ? "active" : ""}">EN</span></button>`;
+  return `<button class="lang-switch" id="kova-lang-toggle" type="button" title="${t("lang_switch_aria")}"><span class="${zh ? "active" : ""}">中文</span><span class="lang-sep">/</span><span class="${!zh ? "active" : ""}">EN</span></button>`;
 }

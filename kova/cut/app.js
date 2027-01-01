@@ -9,7 +9,7 @@ import {
   PRESET_NAMES_ZH,
   BEND_SAMPLE_ZH,
   DFM_RULE_ZH,
-} from "./i18n.js?v=a98321d0";
+} from "./i18n.js?v=4e281696";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -20,7 +20,7 @@ const IOS_CAD_ACCEPT = ".dxf,.svg,.step,.stp,image/svg+xml,application/dxf,appli
 const IOS_DXF_ACCEPT = ".dxf,application/dxf,text/plain,application/octet-stream,*/*";
 const IOS_BEND_ACCEPT = ".step,.stp,.svg,image/svg+xml,application/step,text/plain,application/octet-stream,*/*";
 
-const BRAND_MARK_SVG = `<svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#181d25" stroke="rgba(255,255,255,0.14)" stroke-width="2"/><polygon points="10,10 35,10 10,35" fill="#f3f5f8"/><polygon points="41,10 54,10 54,23 45,32 45,19 32,19" fill="#f3f5f8"/><polygon points="10,41 19,32 19,45 32,45 23,54 10,54" fill="#f3f5f8"/><polygon points="29,54 54,29 54,54" fill="#f3f5f8"/><polygon points="22,22 42,22 42,30 30,42 22,42" fill="#2e7bb8"/><polygon points="42,34 42,42 34,42" fill="#e8732a"/></svg>`;
+const BRAND_MARK_SVG = `<svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#181d25" stroke="rgba(255,255,255,0.14)" stroke-width="2"/><polygon points="10,10 35,10 10,35" fill="#f3f5f8"/><polygon points="41,10 54,10 54,23 45,32 45,19 32,19" fill="#f3f5f8"/><polygon points="10,41 19,32 19,45 32,45 23,54 10,54" fill="#f3f5f8"/><polygon points="29,54 54,29 54,54" fill="#f3f5f8"/><polygon points="22,22 42,22 42,30 30,42 22,42" fill="#94a0b2"/><polygon points="42,34 42,42 34,42" fill="#e8732a"/></svg>`;
 
 const ICONS = {
   "cutlist-2d": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 11h11M14 4v16M14 14h7"/></svg>`,
@@ -32,8 +32,8 @@ const ICONS = {
   "shop-quote": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>`,
 };
 
-const PALETTE = ["#dce9f7", "#e4f0e8", "#f6ebd9", "#e7eaf0", "#dfeff0", "#f4e5e2"];
-const STROKE_PALETTE = ["#245a91", "#236b48", "#8f5b15", "#475569", "#1d6a6e", "#9e3c28"];
+const PALETTE = ["#f4ece4", "#e7efe9", "#efe9df", "#eceef2", "#f6e7dc", "#e8eeec"];
+const STROKE_PALETTE = ["#9e4b1c", "#236b48", "#805a28", "#434c59", "#c95012", "#2f645d"];
 
 const SHORT_MAT_LABELS = {
   mild_steel: "Mild Steel A36",
@@ -113,24 +113,24 @@ function verifyKovaLicenseKey(rawKey) {
 
 function renderToolBannerArt(toolId) {
   if (toolId === "cutlist-2d") {
-    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="3" y="4" width="78" height="44" rx="4" fill="#fff" stroke="#aeb3bc" stroke-width="1.4"/><rect x="7" y="8" width="42" height="19" fill="#dce9f7" stroke="#185894" stroke-width="1.2"/><rect x="52" y="8" width="25" height="27" fill="#e4f0e8" stroke="#0d6b3f" stroke-width="1.2"/><rect x="7" y="30" width="28" height="14" fill="#f6ebd9" stroke="#8c4f06" stroke-width="1.2"/><rect x="38" y="30" width="11" height="14" fill="#eef1f5" stroke="#525b68" stroke-width="1" stroke-dasharray="2 2"/><path d="M49 4v44" stroke="#185894" stroke-width="1" stroke-dasharray="3 2"/></svg>`;
+    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="3" y="4" width="78" height="44" rx="4" fill="#fff" stroke="#aeb3bc" stroke-width="1.4"/><rect x="7" y="8" width="42" height="19" fill="#f4ece4" stroke="#9e4b1c" stroke-width="1.2"/><rect x="52" y="8" width="25" height="27" fill="#e7efe9" stroke="#0d6b3f" stroke-width="1.2"/><rect x="7" y="30" width="28" height="14" fill="#f6ebd9" stroke="#8c4f06" stroke-width="1.2"/><rect x="38" y="30" width="11" height="14" fill="#eef1f5" stroke="#525b68" stroke-width="1" stroke-dasharray="2 2"/><path d="M49 4v44" stroke="#c95012" stroke-width="1" stroke-dasharray="3 2"/></svg>`;
   }
   if (toolId === "laser-dxf-nest") {
-    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="3" y="4" width="78" height="44" rx="4" fill="#fff" stroke="#aeb3bc" stroke-width="1.4"/><path d="M10 12h24v28H10z" fill="#ecf3fa" stroke="#185894" stroke-width="1.3"/><circle cx="22" cy="26" r="6" fill="#fff" stroke="#185894" stroke-width="1.2"/><path d="M40 12h34L54 40H40z" fill="#eaf6f0" stroke="#0d6b3f" stroke-width="1.3"/><circle cx="48" cy="20" r="2.2" fill="#fff" stroke="#0d6b3f" stroke-width="1.1"/><circle cx="67" cy="14" r="3" fill="#e8732a"/></svg>`;
+    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="3" y="4" width="78" height="44" rx="4" fill="#fff" stroke="#aeb3bc" stroke-width="1.4"/><path d="M10 12h24v28H10z" fill="#f5f3ef" stroke="#1f2733" stroke-width="1.3"/><circle cx="22" cy="26" r="6" fill="#fff" stroke="#1f2733" stroke-width="1.2"/><path d="M40 12h34L54 40H40z" fill="#eaf6f0" stroke="#0d6b3f" stroke-width="1.3"/><circle cx="48" cy="20" r="2.2" fill="#fff" stroke="#0d6b3f" stroke-width="1.1"/><circle cx="67" cy="14" r="3" fill="#e8732a"/></svg>`;
   }
   if (toolId === "linear-1d") {
-    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="3" y="9" width="78" height="12" rx="2" fill="#fafaf8" stroke="#aeb3bc" stroke-width="1.2"/><rect x="6" y="10" width="28" height="10" fill="#dce9f7" stroke="#185894" stroke-width="1"/><rect x="36" y="10" width="23" height="10" fill="#e4f0e8" stroke="#0d6b3f" stroke-width="1"/><rect x="61" y="10" width="16" height="10" fill="#fbf2e1" stroke="#8c4f06" stroke-width="1" stroke-dasharray="2 2"/><rect x="3" y="29" width="78" height="12" rx="2" fill="#fafaf8" stroke="#aeb3bc" stroke-width="1.2"/><rect x="6" y="30" width="38" height="10" fill="#dce9f7" stroke="#185894" stroke-width="1"/><rect x="46" y="30" width="22" height="10" fill="#e7eaf0" stroke="#475569" stroke-width="1"/></svg>`;
+    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="3" y="9" width="78" height="12" rx="2" fill="#fafaf8" stroke="#aeb3bc" stroke-width="1.2"/><rect x="6" y="10" width="28" height="10" fill="#f4ece4" stroke="#9e4b1c" stroke-width="1"/><rect x="36" y="10" width="23" height="10" fill="#e7efe9" stroke="#0d6b3f" stroke-width="1"/><rect x="61" y="10" width="16" height="10" fill="#fbf2e1" stroke="#8c4f06" stroke-width="1" stroke-dasharray="2 2"/><rect x="3" y="29" width="78" height="12" rx="2" fill="#fafaf8" stroke="#aeb3bc" stroke-width="1.2"/><rect x="6" y="30" width="38" height="10" fill="#f4ece4" stroke="#9e4b1c" stroke-width="1"/><rect x="46" y="30" width="22" height="10" fill="#eceef2" stroke="#475569" stroke-width="1"/></svg>`;
   }
   if (toolId === "kerf-yield") {
-    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="8" y="10" width="28" height="32" rx="2" fill="#dce9f7" stroke="#185894" stroke-width="1.3"/><rect x="36" y="10" width="8" height="32" fill="#fbf2e1" stroke="#8c4f06" stroke-width="1.2" stroke-dasharray="2 2"/><rect x="44" y="10" width="30" height="32" rx="2" fill="#e4f0e8" stroke="#0d6b3f" stroke-width="1.3"/><path d="M36 6h8M40 3v6" stroke="#8c4f06" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="8" y="10" width="28" height="32" rx="2" fill="#f4ece4" stroke="#9e4b1c" stroke-width="1.3"/><rect x="36" y="10" width="8" height="32" fill="#fbf2e1" stroke="#8c4f06" stroke-width="1.2" stroke-dasharray="2 2"/><rect x="44" y="10" width="30" height="32" rx="2" fill="#e7efe9" stroke="#0d6b3f" stroke-width="1.3"/><path d="M36 6h8M40 3v6" stroke="#c95012" stroke-width="1.4" stroke-linecap="round"/></svg>`;
   }
   if (toolId === "dxf-inspect") {
-    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="10" y="7" width="64" height="38" rx="4" fill="#fff" stroke="#bcc2cc" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="34" cy="26" r="11" fill="#ecf3fa" stroke="#185894" stroke-width="1.5"/><circle cx="34" cy="26" r="4" fill="#fff" stroke="#185894" stroke-width="1.2"/><circle cx="58" cy="18" r="2.5" fill="#e8732a"/><circle cx="58" cy="34" r="2.5" fill="#e8732a"/><path d="M23 26h22M34 15v22" stroke="#185894" stroke-width="0.9" stroke-dasharray="2 2"/></svg>`;
+    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="10" y="7" width="64" height="38" rx="4" fill="#fff" stroke="#bcc2cc" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="34" cy="26" r="11" fill="#f5f3ef" stroke="#1f2733" stroke-width="1.5"/><circle cx="34" cy="26" r="4" fill="#fff" stroke="#1f2733" stroke-width="1.2"/><circle cx="58" cy="18" r="2.5" fill="#e8732a"/><circle cx="58" cy="34" r="2.5" fill="#e8732a"/><path d="M23 26h22M34 15v22" stroke="#1f2733" stroke-width="0.9" stroke-dasharray="2 2"/></svg>`;
   }
   if (toolId === "bend-dfm") {
-    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><path d="M16 8v26a8 8 0 0 0 8 8h44v-7H26a3 3 0 0 1-3-3V8h-7z" fill="#dce9f7" stroke="#185894" stroke-width="1.4"/><path d="M19.5 8v24a6.5 6.5 0 0 0 6.5 6.5h42" stroke="#e8732a" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="52" cy="38.5" r="2.2" fill="#fff" stroke="#0d6b3f" stroke-width="1.2"/></svg>`;
+    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><path d="M16 8v26a8 8 0 0 0 8 8h44v-7H26a3 3 0 0 1-3-3V8h-7z" fill="#f4ece4" stroke="#1f2733" stroke-width="1.4"/><path d="M19.5 8v24a6.5 6.5 0 0 0 6.5 6.5h42" stroke="#e8732a" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="52" cy="38.5" r="2.2" fill="#fff" stroke="#0d6b3f" stroke-width="1.2"/></svg>`;
   }
-  return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="14" y="6" width="56" height="40" rx="4" fill="#fff" stroke="#aeb3bc" stroke-width="1.4"/><path d="M22 15h40M22 23h26M54 23h8M22 30h22M54 30h8" stroke="#525b68" stroke-width="1.4" stroke-linecap="round"/><path d="M22 38h40" stroke="#185894" stroke-width="2" stroke-linecap="round"/></svg>`;
+  return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="14" y="6" width="56" height="40" rx="4" fill="#fff" stroke="#aeb3bc" stroke-width="1.4"/><path d="M22 15h40M22 23h26M54 23h8M22 30h22M54 30h8" stroke="#525b68" stroke-width="1.4" stroke-linecap="round"/><path d="M22 38h40" stroke="#c95012" stroke-width="2" stroke-linecap="round"/></svg>`;
 }
 
 const TOOLS = [
@@ -371,7 +371,7 @@ function renderFooter() {
   `;
 }
 
-/* Unobstructed Darkroom Fiber-Laser Homepage (7614/7615: Zero Card Shell, Real Industrial Proof) */
+/* Unobstructed Darkroom Fiber-Laser Homepage (7614/7615: Pure Metal Photo, Zero Clutter Above Fold) */
 function renderHome() {
   const cutRes = window.CutSheetCore.packCutList(cutState.sheet, cutState.parts);
   const linRes = window.LinearCutCore.packLinear(linState.stock, linState.cuts);
@@ -380,11 +380,10 @@ function renderHome() {
   return `
     ${renderTopbar("home")}
     <section class="hero-workshop-dark">
-      <img class="hero-bg-photo" src="./assets/hero_laser_dark.jpg" alt="Precision CNC fiber laser cutting nested stainless steel sheet on dark steel bed" loading="eager" decoding="sync"/>
+      <img class="hero-bg-photo" src="./assets/hero_laser_pure.jpg" alt="CNC fiber laser cutting 304 stainless steel bracket with precision sparks on dark steel slats" loading="eager" decoding="sync"/>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="hero-kicker">${t("hero_kicker")}</p>
           <h1>${t("hero_h1")}</h1>
           <p class="lead">${t("hero_lead")}</p>
 
@@ -404,28 +403,6 @@ function renderHome() {
           </div>
         </div>
       </div>
-
-      <div class="hero-standards-rail" aria-label="Machined engineering standards and verifiable proof">
-        <div class="hero-standards-inner">
-          <div class="std-cell">
-            <span class="std-val">${t("spec_1_k")}</span>
-            <span class="std-lbl">${t("spec_1_v")}</span>
-          </div>
-          <div class="std-cell">
-            <span class="std-val">${t("spec_2_k")}</span>
-            <span class="std-lbl">${t("spec_2_v")}</span>
-          </div>
-          <div class="std-cell">
-            <span class="std-val">±${linRes.conservationErrorMm.toFixed(3)} mm</span>
-            <span class="std-lbl">${t("spec_3_v")}</span>
-          </div>
-          <div class="std-cell">
-            <span class="std-val">${cutRes.overallUtilizationPct}% · 0 B</span>
-            <span class="std-lbl">${t("spec_4_v")}</span>
-          </div>
-        </div>
-        <div class="hero-mob-spec">${t("mob_spec_bar")}</div>
-      </div>
     </section>
 
     <main class="wrap">
@@ -438,7 +415,7 @@ function renderHome() {
           <a class="engine-cell ${idx < 3 ? "engine-cell-lead" : "engine-cell-sub"}" href="${routeHref(tl.id)}">
             <div class="engine-cell-top">
               <span class="engine-icon" aria-hidden="true">${ICONS[tl.id]}</span>
-              <span class="engine-code">${tl.code} · ${tl.meta}</span>
+              <span class="engine-code">${tl.code}</span>
             </div>
             <div class="engine-cell-body">
               <h3>${tl.name}</h3>
@@ -448,9 +425,28 @@ function renderHome() {
         `).join("")}
       </div>
 
+      <section class="shop-standards-band" aria-label="Shop engineering standards and tolerance benchmarks">
+        <div class="std-item">
+          <span class="std-item-val">${t("spec_1_k")}</span>
+          <span class="std-item-lbl">${t("spec_1_v")}</span>
+        </div>
+        <div class="std-item">
+          <span class="std-item-val">${t("spec_2_k")}</span>
+          <span class="std-item-lbl">${t("spec_2_v")}</span>
+        </div>
+        <div class="std-item">
+          <span class="std-item-val">±${linRes.conservationErrorMm.toFixed(3)} mm</span>
+          <span class="std-item-lbl">${t("spec_3_v")}</span>
+        </div>
+        <div class="std-item">
+          <span class="std-item-val">${cutRes.overallUtilizationPct}% yield</span>
+          <span class="std-item-lbl">${t("spec_4_v")}</span>
+        </div>
+      </section>
+
       <section class="proof-strip" aria-label="Shop-floor benchmark">
         <div class="proof-photo-card">
-          <img src="./assets/hero_workshop_dark.jpg" alt="Laser-cut stainless steel gears, mounting gussets, and CNC birch joinery on dark steel welding table" loading="eager" decoding="sync"/>
+          <img src="./assets/hero_workshop.jpg" alt="Laser-cut stainless steel flanges, bent sheet-metal bracket, vernier caliper, and CNC birch joinery" loading="eager" decoding="sync"/>
           <div class="proof-photo-caption">
             <strong>${t("proof_photo_h")}</strong>
             <span>${t("proof_photo_p")}</span>
@@ -566,7 +562,7 @@ function buildFullCutlistSvg(sh, showSeq) {
       <text x="${(st.x1 + st.x2) / 2}" y="${(st.y1 + st.y2) / 2}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Geist Mono,monospace" font-weight="700" font-size="${Math.round(fs * 0.72)}">${st.step}</text>
     </g>
   `).join("") : "";
-  return `<svg viewBox="0 0 ${vbW} ${vbH}" preserveAspectRatio="xMidYMid meet" aria-label="Sheet ${sh.index} cut layout"><rect x="0" y="0" width="${vbW}" height="${vbH}" fill="#ffffff" stroke="#5b6270" stroke-width="6"/><rect x="${sh.trim}" y="${sh.trim}" width="${vbW - sh.trim * 2}" height="${vbH - sh.trim * 2}" fill="none" stroke="#185894" stroke-width="2" stroke-dasharray="14 10" opacity="0.55"/>${rems}${parts}${seqLines}</svg>`;
+  return `<svg viewBox="0 0 ${vbW} ${vbH}" preserveAspectRatio="xMidYMid meet" aria-label="Sheet ${sh.index} cut layout"><rect x="0" y="0" width="${vbW}" height="${vbH}" fill="#ffffff" stroke="#5b6270" stroke-width="6"/><rect x="${sh.trim}" y="${sh.trim}" width="${vbW - sh.trim * 2}" height="${vbH - sh.trim * 2}" fill="none" stroke="#7a8391" stroke-width="2" stroke-dasharray="14 10" opacity="0.65"/>${rems}${parts}${seqLines}</svg>`;
 }
 
 function renderCutlist2D(tool) {
@@ -978,7 +974,7 @@ function countDxfEntityBreakdown(raw) {
 function buildInspectSvg(parsed) {
   const pad = Math.max(parsed.widthMm, parsed.heightMm) * 0.08;
   const vb = `${-pad} ${-pad} ${parsed.widthMm + pad * 2} ${parsed.heightMm + pad * 2}`;
-  const segs = parsed.segments.map((s) => `<line x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}" stroke="#185894" stroke-width="${Math.max(0.8, pad * 0.08)}"/>`).join("");
+  const segs = parsed.segments.map((s) => `<line x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}" stroke="#141922" stroke-width="${Math.max(0.8, pad * 0.08)}"/>`).join("");
   const circs = parsed.circles.map((c) => `<circle cx="${c.cx}" cy="${c.cy}" r="${c.r}" fill="none" stroke="#0d6b3f" stroke-width="${Math.max(0.8, pad * 0.075)}"/>`).join("");
   const bbox = `<rect x="0" y="0" width="${parsed.widthMm}" height="${parsed.heightMm}" fill="none" stroke="#d9531e" stroke-width="${Math.max(0.6, pad * 0.04)}" stroke-dasharray="${pad * 0.35} ${pad * 0.2}"/>`;
   return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" aria-label="Inspected DXF wireframe">${bbox}${segs}${circs}</svg>`;
@@ -1215,9 +1211,9 @@ function buildBendDfmSvg(res) {
 
     <!-- Section 1: Bend Cross-Section -->
     <text x="24" y="24" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11" font-weight="700">1. BEND CROSS-SECTION (${esc(res.material.shortName)} · t=${inp.thicknessMm} mm · R=${inp.insideRadiusMm} mm · ${inp.bendAngleDeg}°)</text>
-    <path d="${sheetPath}" fill="#dce9f7" stroke="#185894" stroke-width="2"/>
+    <path d="${sheetPath}" fill="#f4ece4" stroke="#1f2733" stroke-width="2"/>
     <path d="${neutralPath}" fill="none" stroke="#e8732a" stroke-width="1.8" stroke-dasharray="6 4"/>
-    <circle cx="${cx}" cy="${cy}" r="2.6" fill="#185894"/>
+    <circle cx="${cx}" cy="${cy}" r="2.6" fill="#c95012"/>
     <line x1="${cx}" y1="${cy}" x2="${pIn1[0].toFixed(1)}" y2="${pIn1[1].toFixed(1)}" stroke="#525b68" stroke-width="1" stroke-dasharray="3 3"/>
 
     <!-- Cross-section callouts -->
@@ -1229,12 +1225,12 @@ function buildBendDfmSvg(res) {
     <text x="492" y="140" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11">V-Die / Ton:  V${Math.round(res.vDieMm)} · ${res.estPressTons.toFixed(1)} t (${inp.partWidthMm} mm W)</text>
     <text x="492" y="158" fill="${dfmColor}" font-family="Geist Mono,monospace" font-size="11" font-weight="700">Status:       ${dfmText}</text>
 
-    <text x="${(cx + legAVis * 0.5).toFixed(1)}" y="185" text-anchor="middle" fill="#185894" font-family="Geist Mono,monospace" font-size="11" font-weight="700">Flange A = ${inp.flangeAMm} mm</text>
-    <text x="${Math.max(76, pOutEndB[0] - 12).toFixed(1)}" y="${Math.max(48, pOutEndB[1] + 18).toFixed(1)}" text-anchor="end" fill="#185894" font-family="Geist Mono,monospace" font-size="11" font-weight="700">B = ${inp.flangeBMm} mm</text>
+    <text x="${(cx + legAVis * 0.5).toFixed(1)}" y="185" text-anchor="middle" fill="#1f2733" font-family="Geist Mono,monospace" font-size="11" font-weight="700">Flange A = ${inp.flangeAMm} mm</text>
+    <text x="${Math.max(76, pOutEndB[0] - 12).toFixed(1)}" y="${Math.max(48, pOutEndB[1] + 18).toFixed(1)}" text-anchor="end" fill="#1f2733" font-family="Geist Mono,monospace" font-size="11" font-weight="700">B = ${inp.flangeBMm} mm</text>
 
     <!-- Section 2: Unfolded Flat-Pattern Blank -->
     <text x="24" y="220" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11" font-weight="700">2. UNFOLDED FLAT-PATTERN BLANK (L_flat = ${res.flatLengthMm.toFixed(2)} mm × W = ${res.blankWidthMm} mm · ${inp.bendCount} bend${inp.bendCount > 1 ? "s" : ""})</text>
-    <rect x="${flatX}" y="${flatY}" width="${flatW}" height="${flatH}" fill="#f8fafc" stroke="#185894" stroke-width="2"/>
+    <rect x="${flatX}" y="${flatY}" width="${flatW}" height="${flatH}" fill="#faf8f5" stroke="#1f2733" stroke-width="2"/>
     <rect x="${bendStartX.toFixed(1)}" y="${flatY + 1}" width="${baPx.toFixed(1)}" height="${flatH - 2}" fill="rgba(232,115,42,0.16)" stroke="#e8732a" stroke-width="1.2" stroke-dasharray="4 3"/>
     <line x1="${bendCtrX.toFixed(1)}" y1="${flatY - 8}" x2="${bendCtrX.toFixed(1)}" y2="${flatY + flatH + 8}" stroke="#e8732a" stroke-width="1.6" stroke-dasharray="6 3"/>
 

@@ -172,6 +172,19 @@ button, input, select, textarea { font-family: inherit; }
 .lang-switch .lang-sep {
   opacity: 0.45;
 }
+.nav-suite-link {
+  padding: 6px 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+  white-space: nowrap;
+  transition: color 140ms ease;
+}
+.nav-suite-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .btn-signin {
   padding: 6px 10px;
   font-size: 13.5px;
@@ -313,16 +326,19 @@ main.wrap {
   color: var(--ink-2);
 }
 
-/* Direct Interactive Manuscript Desk Dropzone in Hero */
+/* Direct Interactive Manuscript Desk in Hero — Oxford Archival Solid Frame */
 .hero-dropdesk {
-  background: var(--bg-subtle);
-  border: 1px dashed var(--line-hover);
-  border-radius: var(--radius-md);
-  padding: 15px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line-frame);
+  border-left: 2.5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
   transition: border-color 140ms ease, background 140ms ease;
 }
 .hero-dropdesk.dragover {
   border-color: var(--accent);
+  border-style: dashed;
+  border-left-style: solid;
   background: var(--accent-soft);
 }
 .dropdesk-head {
@@ -1080,18 +1096,23 @@ footer.site-foot {
 }
 .foot-links a:hover { color: var(--ink); }
 
-/* U16 Touch & Tablet Guard (iPad 768px-1024px, iOS Safari zoom prevention, >=44px hit targets) */
+/* U16 Touch & Tablet Guard (iPad 768px-1024px, iOS Safari zoom prevention, >=44px hit targets, safe-area) */
 @media (max-width: 1024px), (pointer: coarse) {
+  .topbar {
+    padding-top: env(safe-area-inset-top);
+    height: calc(60px + env(safe-area-inset-top));
+  }
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   select,
   textarea {
     font-size: max(16px, 1rem) !important;
   }
-  .field-input, .field-select {
+  .field-input, .field-select, .field-textarea {
     min-height: 44px;
     padding: 9px 12px;
   }
   .btn,
+  .btn-sm,
   .dropdesk-browse,
   .lang-switch,
   .mobile-menu-btn,
@@ -1114,6 +1135,7 @@ footer.site-foot {
 @media (max-width: 1060px) {
   .topbar-inner { padding: 0 18px; gap: 10px; }
   .nav-link { padding: 6px 8px; font-size: 13px; }
+  .nav-suite-link { display: none; }
 }
 
 /* Responsive */

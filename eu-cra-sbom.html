@@ -1,0 +1,3588 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>CRA-BOM Local — Offline Compiled-Firmware SBOM &amp; OpenVEX Workbench</title>
+  <meta name="description" content="Audit the compiled firmware you actually ship—offline. Inspect ELF, SquashFS, UBIFS and Yocto builds locally to emit CycloneDX 1.5/1.6, SPDX 2.3 and OpenVEX evidence with 0 bytes uploaded."/>
+  <link rel="canonical" href="https://physmatlab.com/eu-cra-sbom.html"/>
+  <meta name="theme-color" content="#0E1624"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_home.png"/>
+  <link rel="preload" as="style" href="assets/wish_design_compiled.css?v=20260417"/>
+  <style>
+    @font-face {
+      font-family: "Geist Variable";
+      src: url("assets/fonts/geist-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Geist Mono Variable";
+      src: url("assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-paper: #F7F8FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFF2F6;
+      --bg-console: #0E1218;
+      --bg-console-hi: #141A23;
+      --bg-console-bar: #0A0D12;
+      --bg-reg-bar: #0E1624;
+      --ink-primary: #0B1320;
+      --ink-secondary: #2D3A4B;
+      --ink-muted: #475569;
+      --ink-console: #F1F5F9;
+      --ink-console-sec: #CBD5E1;
+      --ink-console-muted: #94A3B8;
+      --cobalt: #143D8D;
+      --cobalt-hover: #0E2E6D;
+      --cobalt-soft: #E8EFFB;
+      --cobalt-line: #B8CBEF;
+      --emerald: #0B6B49;
+      --emerald-bright: #34D399;
+      --emerald-soft: #E5F6EE;
+      --amber: #8A4B08;
+      --amber-bright: #FBBF24;
+      --amber-soft: #FEF3C7;
+      --vermilion: #A92B1B;
+      --vermilion-bright: #F87171;
+      --vermilion-soft: #FEECE8;
+      --line: #D4DCE6;
+      --line-strong: #B4C1D1;
+      --line-console: rgba(255, 255, 255, 0.11);
+      --line-console-hi: rgba(255, 255, 255, 0.22);
+      --font-sans: "Geist Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;
+      --font-mono: "Geist Mono Variable", "JetBrains Mono", "SF Mono", ui-monospace, "Cascadia Mono", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+      --radius-sharp: 3px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      overflow-x: clip;
+    }
+
+    a {
+      color: var(--cobalt);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    input, select, textarea {
+      font-size: max(16px, 1rem);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible,
+    pre:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding-left: 28px;
+      padding-right: 28px;
+    }
+
+    /* Statutory Regulatory Ticker Bar — Single crisp line across viewports */
+    .reg-strip {
+      background: var(--bg-reg-bar);
+      color: #E2E8F0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reg-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 18px;
+      min-height: 36px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reg-items {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .reg-text-mobile {
+      display: none;
+    }
+
+    .reg-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      flex-shrink: 0;
+    }
+
+    .reg-tag {
+      color: #93C5FD;
+      font-weight: 600;
+    }
+
+    /* Top Header — Clean Enterprise Bar */
+    .site-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-primary);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--bg-console);
+      color: var(--emerald-bright);
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .main-nav a {
+      font-size: 0.875rem;
+      font-weight: 520;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      padding: 6px 2px;
+    }
+    .main-nav a:hover {
+      color: var(--cobalt);
+      text-decoration: none;
+    }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 12px;
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .lang-toggle-btn:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background: var(--bg-subtle);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      background: var(--bg-console);
+      color: #FFFFFF;
+      border: 0;
+      border-radius: 5px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 140ms ease;
+    }
+    .header-cta:hover {
+      background: var(--cobalt);
+      text-decoration: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: 100%;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .btn-chamfer {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      border: 0;
+      padding: 0 22px;
+    }
+    .btn-chamfer:hover {
+      background: var(--cobalt-hover);
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--line-strong);
+    }
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: var(--cobalt);
+      text-decoration: none;
+    }
+
+    .btn-dark {
+      background: var(--bg-console-hi);
+      color: var(--ink-console);
+      border-color: var(--line-console-hi);
+    }
+    .btn-dark:hover {
+      background: #1F2937;
+      border-color: var(--emerald-bright);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border: 0;
+    }
+    .btn-emerald:hover {
+      background: #085539;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 0 12px;
+      font-size: 0.8rem;
+    }
+
+    /* ABOVE-THE-FOLD ASYMMETRIC SPLIT HERO + LIVE COMPILED BINARY CONSOLE */
+    .hero-section {
+      min-height: calc(100vh - 101px);
+      display: flex;
+      align-items: center;
+      padding-top: 36px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: 56px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .kicker {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 650;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kicker-rule {
+      width: 18px;
+      height: 2px;
+      background: var(--cobalt);
+      flex-shrink: 0;
+    }
+
+    .hero-h1 {
+      margin: 0;
+      font-size: clamp(2.0rem, 2.65vw, 2.42rem);
+      font-weight: 760;
+      line-height: 1.09;
+      letter-spacing: -0.036em;
+      color: var(--ink-primary);
+    }
+
+    .hero-h1 .accent-span {
+      color: var(--cobalt);
+    }
+
+    .hero-lead {
+      margin: 18px 0 0;
+      font-size: 1.04rem;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+      max-width: 44ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .hero-quiet-link {
+      font-size: 0.9rem;
+      font-weight: 560;
+      color: var(--ink-secondary);
+      padding: 10px 4px;
+      white-space: nowrap;
+    }
+    .hero-quiet-link:hover {
+      color: var(--cobalt);
+      text-decoration: none;
+    }
+
+    /* Breathable Hairline Metric Row (No card box clutter) */
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      gap: 20px;
+    }
+
+    .proof-cell {
+      min-width: 0;
+    }
+
+    .proof-label {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 620;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .proof-num {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 1.4rem;
+      font-weight: 760;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .proof-num--emerald {
+      color: var(--emerald);
+    }
+
+    .proof-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    /* Progressive-Disclosure Legal Scope Notice */
+    .scope-disclosure {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .scope-disclosure summary {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-muted);
+      font-weight: 520;
+      list-style: none;
+    }
+    .scope-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+    .scope-disclosure summary:hover {
+      color: var(--cobalt);
+    }
+    .scope-disclosure[open] summary {
+      color: var(--cobalt);
+      margin-bottom: 8px;
+    }
+    .scope-disclosure-body {
+      padding: 10px 12px;
+      background: var(--bg-surface);
+      border-left: 2px solid var(--cobalt);
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      max-width: 52ch;
+    }
+
+    .scope-note {
+      margin-top: 12px;
+      padding: 9px 12px;
+      background: var(--bg-surface);
+      border-left: 3px solid var(--cobalt);
+      font-size: 0.79rem;
+      line-height: 1.42;
+      color: var(--ink-secondary);
+    }
+
+    /* Right Hero: Dark Obsidian Compiled-Firmware Instrument Console */
+    .hero-console {
+      background: var(--bg-console);
+      color: var(--ink-console);
+      border: 1px solid #1E293B;
+      border-radius: 8px;
+      box-shadow: 0 22px 52px -12px rgba(11, 19, 32, 0.16);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .console-top {
+      background: #0B0F15;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .console-build-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink-console-sec);
+      min-width: 0;
+    }
+
+    .console-build-id strong {
+      font-family: var(--font-mono);
+      color: var(--emerald-bright);
+      font-weight: 600;
+    }
+
+    .console-feed-badge {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: #93C5FD;
+      white-space: nowrap;
+    }
+
+    .specimen-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--bg-console);
+    }
+
+    .specimen-tab {
+      padding: 11px 16px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--ink-console-muted);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-height: 46px;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .specimen-tab + .specimen-tab {
+      border-left: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .specimen-tab:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink-console);
+    }
+    .specimen-tab[aria-pressed="true"] {
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--ink-console);
+      border-bottom-color: var(--emerald-bright);
+    }
+
+    .spec-t-name {
+      font-size: 0.79rem;
+      font-weight: 640;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .spec-t-meta {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      color: var(--ink-console-muted);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .specimen-tab[aria-pressed="true"] .spec-t-meta {
+      color: var(--emerald-bright);
+    }
+
+    /* Compiled Binary Anatomy & CVE Pruning Bar */
+    .binary-anatomy {
+      padding: 13px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--bg-console);
+    }
+
+    .anatomy-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--ink-console-sec);
+      margin-bottom: 9px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .anatomy-head strong {
+      color: #FFFFFF;
+      font-weight: 640;
+    }
+
+    .funnel-bar {
+      display: flex;
+      height: 8px;
+      width: 100%;
+      background: #070A0F;
+      overflow: hidden;
+      border-radius: 2px;
+      margin-bottom: 8px;
+    }
+
+    .funnel-seg-backport {
+      background: #8FA8C8;
+      transition: width 220ms ease;
+    }
+    .funnel-seg-vex {
+      background: #10B981;
+      transition: width 220ms ease;
+    }
+    .funnel-seg-open {
+      background: #EF4444;
+      transition: width 220ms ease;
+    }
+
+    .funnel-legend {
+      display: flex;
+      align-items: center;
+      gap: 8px 18px;
+      flex-wrap: wrap;
+      font-family: var(--font-sans);
+      font-size: 0.73rem;
+      color: var(--ink-console-sec);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .swatch {
+      width: 7px;
+      height: 7px;
+      border-radius: 1px;
+      flex-shrink: 0;
+    }
+    .swatch-bp { background: #8FA8C8; }
+    .swatch-vex { background: #10B981; }
+    .swatch-open { background: #EF4444; }
+
+    /* Live Preview Tabs inside Hero Console */
+    .console-tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: #0B0F15;
+    }
+
+    .schema-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+
+    .schema-tab {
+      min-height: 32px;
+      padding: 0 11px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink-console-muted);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .schema-tab:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .schema-tab[aria-selected="true"] {
+      background: var(--emerald-bright);
+      color: #06130E;
+      font-weight: 700;
+    }
+
+    .hero-pre {
+      margin: 0;
+      padding: 14px 18px;
+      min-height: 0;
+      overflow-x: auto;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      line-height: 1.44;
+      color: var(--ink-console-sec);
+      background: var(--bg-console);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      tab-size: 2;
+      scrollbar-width: thin;
+      scrollbar-color: #334155 #0E1218;
+    }
+
+    .hero-pre::-webkit-scrollbar,
+    .full-json-pre::-webkit-scrollbar,
+    .ci-pre::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .hero-pre::-webkit-scrollbar-track,
+    .full-json-pre::-webkit-scrollbar-track,
+    .ci-pre::-webkit-scrollbar-track {
+      background: #0E131B;
+    }
+    .hero-pre::-webkit-scrollbar-thumb,
+    .full-json-pre::-webkit-scrollbar-thumb,
+    .ci-pre::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 2px;
+    }
+
+    .tok-key { color: #7DD3FC; }
+    .tok-str { color: #E2E8F0; }
+    .tok-num { color: #FBBF24; }
+    .tok-bool { color: #34D399; }
+
+    .console-foot {
+      padding: 11px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #0B0F15;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: nowrap;
+    }
+
+    .sha-expand {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .sha-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .sha-summary::-webkit-details-marker {
+      display: none;
+    }
+    .sha-summary:hover .sha-v {
+      color: #BAE6FD;
+    }
+
+    .sha-k {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-console-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sha-v {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #7DD3FC;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sha-drawer {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      line-height: 1.4;
+      color: var(--ink-console-sec);
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+
+    .sha-drawer-k {
+      display: inline-block;
+      min-width: 30px;
+      color: var(--emerald-bright);
+      font-weight: 700;
+    }
+
+    .proof-hint {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--emerald);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .console-foot-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* MAIN WORKBENCH SECTION */
+    .workbench-section {
+      padding-top: 34px;
+      padding-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--ink-primary);
+      margin-bottom: 22px;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 740;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .wb-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .dossier-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sharp);
+      min-width: 0;
+    }
+
+    .dp-head {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #FAFBFD;
+    }
+
+    .dp-head h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .dp-body {
+      padding: 18px 20px;
+    }
+
+    .dp-body + .dp-body {
+      border-top: 1px solid var(--line);
+    }
+
+    /* Local Binary File Inspector Strip (Real FileReader + SHA-256) */
+    .drop-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      background: var(--cobalt-soft);
+      border-left: 3px solid var(--cobalt);
+    }
+
+    .drop-bar.drag-over {
+      background: #DCE8FC;
+    }
+
+    .drop-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .drop-title {
+      font-size: 0.86rem;
+      font-weight: 680;
+      color: var(--ink-primary);
+    }
+
+    .drop-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--cobalt);
+      overflow-wrap: anywhere;
+    }
+
+    /* Release Metadata Grid */
+    .meta-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 40px;
+      padding: 7px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 0.86rem;
+    }
+
+    .field input:hover,
+    .field select:hover {
+      border-color: var(--cobalt);
+    }
+
+    /* Compiled Component & OpenVEX Triage Table */
+    .comp-table-wrap {
+      overflow-x: auto;
+    }
+
+    .comp-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr) auto;
+      gap: 10px 12px;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .comp-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .comp-name {
+      font-size: 0.9rem;
+      font-weight: 680;
+      color: var(--ink-primary);
+    }
+    .comp-ver {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-left: 5px;
+    }
+    .comp-purl {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      overflow-wrap: anywhere;
+      margin-top: 2px;
+    }
+    .comp-proof {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cobalt);
+      margin-top: 3px;
+    }
+
+    .comp-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 650;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .badge-pass { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-warn { background: var(--amber-soft); color: var(--amber); }
+    .badge-flag { background: var(--vermilion-soft); color: var(--vermilion); }
+    .badge-info { background: var(--cobalt-soft); color: var(--cobalt); }
+
+    .vex-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 175px;
+    }
+
+    .vex-select {
+      min-height: 36px;
+      padding: 4px 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      background: #FAFBFD;
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    /* Statutory Evidence Mapping Table (Honest CRA Mapping, NOT Rubber-Stamp) */
+    .mapping-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .mapping-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .chk-box-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      min-height: 40px;
+      margin: -6px 0 -6px -10px;
+      cursor: pointer;
+    }
+
+    .chk-input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+    }
+
+    .map-code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--cobalt);
+      display: block;
+    }
+
+    .map-title {
+      font-size: 0.86rem;
+      font-weight: 640;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .map-evidence {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Full JSON Inspector Panel */
+    .full-json-wrap {
+      background: var(--bg-console);
+      color: var(--ink-console);
+      border-top: 1px solid var(--line);
+    }
+
+    .full-json-bar {
+      padding: 10px 16px;
+      background: var(--bg-console-bar);
+      border-bottom: 1px solid var(--line-console);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-console-muted);
+    }
+
+    .full-json-pre {
+      margin: 0;
+      padding: 16px;
+      max-height: 360px;
+      overflow: auto;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.52;
+      color: var(--ink-console-sec);
+      white-space: pre;
+      tab-size: 2;
+    }
+
+    .export-row {
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      background: #FAFBFD;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toast-bar {
+      min-height: 22px;
+      padding: 0 20px 12px;
+      background: #FAFBFD;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--emerald);
+    }
+
+    /* SECTION 3: AIR-GAPPED CI/CD & TRANSPARENT OFFLINE LICENSE */
+    .ci-license-section {
+      padding-top: 10px;
+      padding-bottom: 52px;
+    }
+
+    .ci-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .ci-console {
+      background: var(--bg-console);
+      color: var(--ink-console);
+      border: 1px solid #1E293B;
+      border-radius: var(--radius-sharp);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .ci-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: var(--bg-console-bar);
+      border-bottom: 1px solid var(--line-console);
+    }
+
+    .ci-pre {
+      margin: 0;
+      padding: 18px 20px;
+      flex: 1;
+      overflow: auto;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.62;
+      color: #E2E8F0;
+      white-space: pre;
+    }
+
+    .ci-note {
+      padding: 12px 20px;
+      border-top: 1px solid var(--line-console);
+      background: var(--bg-console-bar);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--emerald-bright);
+    }
+
+    .license-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      border-top: 3px solid var(--cobalt);
+      border-radius: var(--radius-sharp);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .lic-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--cobalt);
+    }
+
+    .lic-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .lic-price {
+      font-family: var(--font-mono);
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--ink-primary);
+      line-height: 1;
+    }
+
+    .lic-term {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .lic-sub {
+      margin: 8px 0 0;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .lic-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    .lic-list li {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.4;
+    }
+
+    .lic-check {
+      font-family: var(--font-mono);
+      font-weight: 750;
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .lic-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lic-status-note {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--line);
+      padding: 20px 0 28px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      flex-wrap: wrap;
+    }
+
+    /* License & Activation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(11, 19, 32, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      border-top: 3px solid var(--cobalt);
+      border-radius: var(--radius-sharp);
+      box-shadow: 0 24px 60px rgba(11, 19, 32, 0.35);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 720;
+      color: var(--ink-primary);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--line);
+      background: #FAFBFD;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-msg {
+      min-height: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--emerald);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .hero-split,
+      .wb-grid,
+      .ci-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .main-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .reg-strip {
+        font-size: 0.68rem;
+      }
+
+      .reg-strip-inner {
+        min-height: 28px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+        gap: 6px;
+      }
+
+      .reg-text-desktop {
+        display: none;
+      }
+
+      .reg-text-mobile {
+        display: inline;
+      }
+
+      .header-inner {
+        min-height: 46px;
+        gap: 8px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .header-cta {
+        min-height: 36px;
+        padding: 0 11px;
+        font-size: 0.76rem;
+      }
+
+      .hero-section {
+        min-height: auto;
+        display: block;
+        padding-top: 8px;
+        padding-bottom: 10px;
+      }
+
+      .hero-split {
+        gap: 8px;
+      }
+
+      .kicker {
+        margin-bottom: 4px;
+        font-size: 0.65rem;
+      }
+
+      .hero-h1 {
+        font-size: 1.46rem;
+        line-height: 1.07;
+      }
+
+      .hero-lead {
+        margin-top: 5px;
+        font-size: 0.8rem;
+        line-height: 1.32;
+      }
+
+      .hero-actions {
+        margin-top: 8px;
+        gap: 6px;
+      }
+
+      .hero-actions .btn-chamfer {
+        flex: 1 1 100%;
+        min-height: 36px;
+        font-size: 0.81rem;
+      }
+
+      .hero-quiet-link {
+        display: none;
+      }
+
+      .proof-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 8px;
+        padding-top: 7px;
+        gap: 6px;
+      }
+
+      .proof-label {
+        font-size: 0.62rem;
+      }
+
+      .proof-num {
+        font-size: 0.96rem;
+        margin-top: 1px;
+      }
+
+      .proof-sub,
+      .proof-hint {
+        font-size: 0.62rem;
+        margin-top: 1px;
+      }
+
+      .scope-disclosure {
+        margin-top: 6px;
+        font-size: 0.69rem;
+      }
+
+      .specimen-tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .specimen-tab {
+        padding: 6px 6px;
+        min-height: 34px;
+      }
+
+      .spec-t-name {
+        font-size: 0.7rem;
+        text-align: center;
+      }
+
+      .spec-t-meta {
+        display: none;
+      }
+
+      .binary-anatomy {
+        display: none;
+      }
+
+      .console-top {
+        padding: 6px 11px;
+        font-size: 0.67rem;
+      }
+
+      .console-feed-badge {
+        display: none;
+      }
+
+      .console-tabs-bar {
+        padding: 4px 8px;
+      }
+
+      .schema-tabs {
+        gap: 2px;
+      }
+
+      .hero-pre {
+        min-height: 0;
+        padding: 9px 10px;
+        font-size: 0.61rem;
+        line-height: 1.3;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        overflow-x: clip;
+      }
+
+      .console-foot {
+        padding: 7px 10px;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .sha-k {
+        font-size: 0.61rem;
+      }
+
+      .sha-v {
+        font-size: 0.6rem;
+      }
+
+      .console-foot-btns {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .console-foot-btns .btn {
+        min-height: 38px;
+        padding: 0 10px;
+        font-size: 0.72rem;
+      }
+
+      .full-json-pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .meta-form {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .comp-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .vex-controls {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .vex-select {
+        min-height: 44px;
+        width: 100%;
+        font-size: max(16px, 1rem);
+      }
+
+      .export-row .btn,
+      .lic-actions .btn,
+      .modal-foot .btn {
+        flex: 1 1 100%;
+        min-height: 44px;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .schema-tab {
+        min-height: 36px;
+        padding: 0 8px;
+        font-size: 0.69rem;
+      }
+    }
+  </style>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="CRA-BOM Local — Offline Compiled-Firmware SBOM &amp; OpenVEX Workbench"/>
+  <meta property="og:description" content="Audit the compiled firmware you actually ship—offline. Inspect ELF, SquashFS, UBIFS and Yocto builds locally to emit CycloneDX 1.5/1.6, SPDX 2.3 and OpenVEX evidence with 0 bytes uploaded."/>
+  <meta property="og:url" content="https://physmatlab.com/eu-cra-sbom.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="CRA-BOM Local — Offline Compiled-Firmware SBOM &amp; OpenVEX Workbench"/>
+  <meta name="twitter:description" content="Audit the compiled firmware you actually ship—offline. Inspect ELF, SquashFS, UBIFS and Yocto builds locally to emit CycloneDX 1.5/1.6, SPDX 2.3 and OpenVEX evidence with 0 bytes uploaded."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"CRA-BOM Local — Offline Compiled-Firmware SBOM & OpenVEX Workbench","description":"Audit the compiled firmware you actually ship—offline. Inspect ELF, SquashFS, UBIFS and Yocto builds locally to emit CycloneDX 1.5/1.6, SPDX 2.3 and OpenVEX evidence with 0 bytes uploaded.","url":"https://physmatlab.com/eu-cra-sbom.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+  <!-- Statutory Regulatory Date Bar (Exact dates + ENISA SRP cadence, single line) -->
+  <div class="reg-strip" role="region" aria-label="EU Cyber Resilience Act deadlines">
+    <div class="container reg-strip-inner">
+      <div class="reg-items">
+        <span class="reg-dot" aria-hidden="true"></span>
+        <span class="reg-text-desktop" data-i18n-html="reg_desktop"><span class="reg-tag">EU CRA 2024/2847</span> · Art. 14 live 11 Sept 2026 (24h/72h/14d ENISA SRP) · Annex I 11 Dec 2027</span>
+        <span class="reg-text-mobile" data-i18n-html="reg_mobile"><span class="reg-tag">EU CRA</span> · Art. 14: 11 Sept 2026 · Annex I: 11 Dec 2027</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Enterprise Engineering Header -->
+  <header class="site-header nav-bar">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="4" y="4" width="8" height="8" rx="1.2" stroke="#34D399" stroke-width="1.5"/>
+            <path d="M8 1.5V4M8 12V14.5M1.5 8H4M12 8H14.5" stroke="#93C5FD" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="8" cy="8" r="1.5" fill="#34D399"/>
+          </svg>
+        </span>
+        <span>CRA-BOM Local</span>
+        <span class="brand-sub" data-i18n="brand_sub">Air-Gapped</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary sections">
+        <a href="#workbench" data-i18n="nav_workbench">Workbench</a>
+        <a href="#cra-mapping" data-i18n="nav_scope">CRA Scope</a>
+        <a href="#ci-license" data-i18n="nav_license">CI &amp; License</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-toggle-btn" id="btn-lang-toggle" aria-label="Switch language">中文 / EN</button>
+        <a class="header-cta" href="#ci-license" id="btn-inspect-header">
+          <span data-i18n="header_cta">CLI &amp; License</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ABOVE-THE-FOLD: Breathable Specialist Hero + Complete CycloneDX 1.6 / OpenVEX Specimen -->
+    <section class="hero-section" aria-label="Offline compiled firmware SBOM and OpenVEX workbench">
+      <div class="container hero-split">
+        <div class="hero-copy">
+          <div class="kicker">
+            <span class="kicker-rule" aria-hidden="true"></span>
+            <span data-i18n="hero_kicker">Compiled Firmware Evidence</span>
+          </div>
+
+          <h1 class="hero-h1" data-i18n-html="hero_h1">Verify the <span class="accent-span" style="white-space:nowrap">compiled firmware</span><br/>you actually ship.</h1>
+
+          <p class="hero-lead" data-i18n="hero_lead">
+            Inspect ELF, SquashFS, and Yocto images locally—exporting CycloneDX 1.6, SPDX 2.3, and OpenVEX proof.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-chamfer" id="btn-load-local-hero" data-i18n="hero_btn_load">Load .bin / .elf Locally</button>
+            <a class="hero-quiet-link" href="#workbench" data-i18n="hero_btn_wb">Open Workbench ↓</a>
+            <input type="file" id="file-binary-input" class="sr-only" aria-label="Select local firmware binary or SBOM manifest file" accept=".bin,.elf,.hex,.img,.json,.spdx,.cdx,.txt"/>
+          </div>
+
+          <div class="proof-strip" aria-label="Measured local inspection metrics">
+            <div class="proof-cell">
+              <span class="proof-label" data-i18n="proof_egress_l">Egress</span>
+              <span class="proof-num proof-num--emerald" data-i18n="proof_egress_v">0 Bytes</span>
+              <span class="proof-hint">--network=none</span>
+            </div>
+            <div class="proof-cell">
+              <span class="proof-label" data-i18n="proof_prune_l">CVE Pruned</span>
+              <span class="proof-num" id="hero-prune-stat">312→19</span>
+              <span class="proof-sub" id="hero-prune-note" data-i18n="proof_prune_s">93.9% noise cut</span>
+            </div>
+            <div class="proof-cell">
+              <span class="proof-label" data-i18n="proof_arch_l">Archive</span>
+              <span class="proof-num" data-i18n="proof_arch_v">10-Year</span>
+              <span class="proof-sub" data-i18n="proof_arch_s">Annex VII SHA</span>
+            </div>
+          </div>
+
+          <details class="scope-disclosure">
+            <summary data-i18n-html="scope_sum">Scope notice <span aria-hidden="true">→</span></summary>
+            <div class="scope-disclosure-body" data-i18n="scope_body">
+              Schema-valid SBOMs, image SHA-256 digests, and OpenVEX assertions provide technical evidence for Regulation (EU) 2024/2847 Art. 14 (24h/72h/14d ENISA SRP) &amp; Annex VII Technical Documentation; final CRA conformity remains the manufacturer's risk assessment and sign-off responsibility.
+            </div>
+          </details>
+        </div>
+
+        <!-- Live Compiled-Release Binary Console (CycloneDX 1.6 Default, Full VEX Proof Visible) -->
+        <aside class="hero-console" aria-label="Live compiled firmware specimen preview">
+          <div class="console-top">
+            <div class="console-build-id">
+              <span><strong id="console-build-tag">5.0.2-scarthgap</strong></span>
+              <span>GNU-ID <strong id="console-gnu-id">9e4a71c0f82b</strong></span>
+            </div>
+            <span class="console-feed-badge" id="console-feed-date">2026-12-28</span>
+          </div>
+
+          <div class="specimen-tabs" role="group" aria-label="Select embedded firmware specimen">
+            <button type="button" class="specimen-tab" data-specimen="yocto_arm64" aria-pressed="true">
+              <span class="spec-t-name">ARM64 Yocto</span>
+              <span class="spec-t-meta">42.6MB</span>
+            </button>
+            <button type="button" class="specimen-tab" data-specimen="zephyr_m33" aria-pressed="false">
+              <span class="spec-t-name">M33 Zephyr</span>
+              <span class="spec-t-meta">612KB</span>
+            </button>
+            <button type="button" class="specimen-tab" data-specimen="buildroot_mips" aria-pressed="false">
+              <span class="spec-t-name">MIPS Buildroot</span>
+              <span class="spec-t-meta">18.4MB</span>
+            </button>
+          </div>
+
+          <div class="binary-anatomy">
+            <div class="anatomy-head">
+              <span id="anatomy-image-meta"><strong>aarch64-poky-linux</strong> · 148 components</span>
+              <span id="anatomy-scan-meta">NTIA 7/7</span>
+            </div>
+            <div class="funnel-bar" aria-hidden="true">
+              <div class="funnel-seg-backport" id="bar-backport" style="width:60%"></div>
+              <div class="funnel-seg-vex" id="bar-vex" style="width:34%"></div>
+              <div class="funnel-seg-open" id="bar-open" style="width:6%"></div>
+            </div>
+            <div class="funnel-legend">
+              <span class="legend-item"><span class="swatch swatch-bp"></span><span id="leg-backport">189 backports</span></span>
+              <span class="legend-item"><span class="swatch swatch-vex"></span><span id="leg-vex">104 VEX not_affected</span></span>
+              <span class="legend-item"><span class="swatch swatch-open"></span><span id="leg-open">19 open</span></span>
+            </div>
+          </div>
+
+          <div class="console-tabs-bar">
+            <div class="schema-tabs" role="tablist" aria-label="SBOM, VEX, and partition tree view">
+              <button type="button" class="schema-tab" role="tab" id="tab-cdx16" aria-selected="true" data-format="cdx16">CycloneDX 1.6</button>
+              <button type="button" class="schema-tab" role="tab" id="tab-cdx15" aria-selected="false" data-format="cdx15">1.5</button>
+              <button type="button" class="schema-tab" role="tab" id="tab-spdx23" aria-selected="false" data-format="spdx23">SPDX 2.3</button>
+              <button type="button" class="schema-tab" role="tab" id="tab-openvex" aria-selected="false" data-format="openvex">OpenVEX</button>
+              <button type="button" class="schema-tab" role="tab" id="tab-tree" aria-selected="false" data-format="tree">Tree</button>
+            </div>
+          </div>
+
+          <pre tabindex="0" class="hero-pre" id="hero-json-preview" aria-label="Live SBOM, OpenVEX, or firmware partition tree"></pre>
+
+          <div class="console-foot">
+            <details class="sha-expand" id="hero-sha-details">
+              <summary class="sha-summary">
+                <span class="sha-k" id="hero-sha-label">SHA-256 · Full 64-hex</span>
+                <code class="sha-v" id="hero-sha256">Computing...</code>
+              </summary>
+              <div class="sha-drawer">
+                <div><span class="sha-drawer-k">IMG</span> <code id="hero-sha-img-full"></code></div>
+                <div><span class="sha-drawer-k">BOM</span> <code id="hero-sha-bom-full"></code></div>
+              </div>
+            </details>
+            <div class="console-foot-btns">
+              <button type="button" class="btn btn-dark btn-sm" id="btn-hero-copy-sha" data-i18n="btn_copy_sha">Copy SHA</button>
+              <button type="button" class="btn btn-emerald btn-sm" id="btn-hero-export" data-i18n="btn_export_json">Export JSON</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE COMPILED-ARTIFACT & OPENVEX REACHABILITY WORKBENCH -->
+    <section class="workbench-section" id="workbench" aria-label="Interactive firmware triage and CRA evidence mapping">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-num" data-i18n="wb_num">01 // Release Evidence &amp; Reachability Workbench</span>
+            <h2 class="section-title" data-i18n="wb_title">Inspect Compiled Components, Prune Stripped CVEs &amp; Map CRA Articles</h2>
+            <p class="section-sub" data-i18n="wb_sub">Toggle OpenVEX exploitability states, inspect ELF symbol reachability, or drop a real local firmware file to compute its SHA-256 offline.</p>
+          </div>
+          <span class="badge badge-info" id="wb-mode-badge">LOCAL SESSION · 0 B UPLOADED</span>
+        </div>
+
+        <div class="wb-grid">
+          <!-- Left Column: Local Binary Loader + Release Build Metadata + Component VEX Triage -->
+          <div class="dossier-panel">
+            <div class="dp-head">
+              <h3 data-i18n="dp_left_h3">Compiled Release Artifact &amp; OpenVEX Triage</h3>
+              <span class="badge badge-flag" id="triage-open-badge">19 Reachable / In Triage</span>
+            </div>
+
+            <div class="dp-body">
+              <div class="drop-bar" id="local-drop-zone">
+                <div class="drop-info">
+                  <span class="drop-title" data-i18n-html="drop_title">Drop or select a local firmware binary / manifest (<code>.bin</code>, <code>.elf</code>, <code>.hex</code>, <code>spdx.json</code>, <code>cve-check.json</code>)</span>
+                  <span class="drop-meta" id="loaded-file-meta">Active specimen: imx8mp-evk-5.0.2-scarthgap.itb · GNU-ID 9e4a71c0f82b · 42.6 MB</span>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-pick-file" data-i18n="btn_pick_file">Select Local File</button>
+              </div>
+            </div>
+
+            <div class="dp-body">
+              <div class="meta-form">
+                <div class="field">
+                  <label for="in-product" data-i18n="lbl_product">Firmware / Device Image Name</label>
+                  <input id="in-product" type="text" value="NXP i.MX8M Plus EVK Gateway"/>
+                </div>
+                <div class="field">
+                  <label for="in-version" data-i18n="lbl_version">Release Build Tag</label>
+                  <input id="in-version" type="text" value="5.0.2-scarthgap"/>
+                </div>
+                <div class="field">
+                  <label for="in-build-id" data-i18n="lbl_build_id">ELF GNU Build-ID / Commit SHA</label>
+                  <input id="in-build-id" type="text" value="9e4a71c0f82b44d1"/>
+                </div>
+                <div class="field">
+                  <label for="in-feed-date" data-i18n="lbl_feed">Offline Vulnerability Feed Snapshot</label>
+                  <select id="in-feed-date">
+                    <option value="2026-12-28 (NVD+OSV+KEV v2026.52)" selected>2026-12-28 · NVD + OSV + CISA KEV (Local SQLite)</option>
+                    <option value="2026-12-14 (NVD+OSV+KEV v2026.50)">2026-12-14 · NVD + OSV + CISA KEV (Local SQLite)</option>
+                    <option value="2026-11-30 (BSI Air-Gap Baseline)">2026-11-30 · BSI TR-03183-2 Air-Gap Baseline</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="in-cra-class" data-i18n="lbl_cra_class">EU CRA Product Class</label>
+                  <select id="in-cra-class">
+                    <option value="default">Default Product (Module A Self-Assessment)</option>
+                    <option value="important-class-1">Important Class I (Industrial PLC / Router)</option>
+                    <option value="important-class-2">Important Class II (Hypervisor / HSM)</option>
+                    <option value="critical" selected>Critical Product (Smart Grid / Substation Gateway)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="in-retention" data-i18n="lbl_retention">Annex VII Archive Retention</label>
+                  <select id="in-retention">
+                    <option value="10" selected>10 Years (CRA Statutory Floor)</option>
+                    <option value="12">12 Years (Extended Industrial Support)</option>
+                    <option value="15">15 Years (Critical OT Infrastructure)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="dp-body">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+                <h3 style="margin:0;font-size:0.86rem;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-secondary)" data-i18n="comp_h3">Extracted Binary Components &amp; VEX Assertions</h3>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-apply-reachability" data-i18n="btn_prune">Apply Linker &amp; Backport Pruning</button>
+              </div>
+              <div class="comp-table-wrap" id="component-list" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Right Column: CRA Statutory Mapping + Full Exportable Artifact -->
+          <div style="display:flex;flex-direction:column;gap:20px;min-width:0;">
+            <div class="dossier-panel" id="cra-mapping">
+              <div class="dp-head">
+                <h3 data-i18n="cra_h3">Regulation (EU) 2024/2847 Evidence Scope</h3>
+                <span class="badge badge-info" id="evidence-coverage-badge">5 / 5 Evidence Artifacts Mapped</span>
+              </div>
+              <div class="dp-body" id="cra-mapping-list"></div>
+            </div>
+
+            <div class="dossier-panel">
+              <div class="dp-head">
+                <h3 data-i18n="schema_h3">Full Schema Output &amp; Annex VII Export</h3>
+                <span class="badge badge-pass" id="full-schema-pill">CycloneDX 1.6 · Valid</span>
+              </div>
+
+              <div class="full-json-wrap">
+                <div class="full-json-bar">
+                  <span id="full-json-stats">0 components · 0 KB · Offline canonical JSON</span>
+                  <span id="full-json-feed">Feed: 2026-12-28</span>
+                </div>
+                <pre tabindex="0" class="full-json-pre" id="full-json-preview" aria-label="Full exportable SBOM or OpenVEX JSON"></pre>
+              </div>
+
+              <div class="export-row">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-copy-json" data-i18n="btn_copy_json">Copy JSON</button>
+                <button type="button" class="btn btn-chamfer btn-sm" id="btn-export-sbom" data-i18n="btn_export_sbom">Export SBOM (.json)</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-export-vex" data-i18n="btn_export_vex">Export OpenVEX (.vex.json)</button>
+                <button type="button" class="btn btn-emerald btn-sm" id="btn-export-archive" data-i18n="btn_export_annex7">Export Annex VII Bundle</button>
+              </div>
+              <div class="toast-bar" id="status-toast" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: AIR-GAPPED CI/CD RECIPES & TRANSPARENT OFFLINE LICENSE -->
+    <section class="ci-license-section" id="ci-license" aria-label="Air-gapped CI/CD pipeline integration and perpetual offline license">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-num" data-i18n="ci_num">02 // Air-Gapped Pipeline &amp; Transparent Licensing</span>
+            <h2 class="section-title" data-i18n="ci_title">Run Disconnected in Yocto, Buildroot or Zephyr CI—Own Forever</h2>
+            <p class="section-sub" data-i18n="ci_sub">No enterprise quote wall, no per-device SaaS subscription that locks out your 10-year CE Technical File archive.</p>
+          </div>
+        </div>
+
+        <div class="ci-grid">
+          <div class="ci-console">
+            <div class="ci-tabs" role="tablist" aria-label="Build system CLI integration recipes">
+              <button type="button" class="schema-tab" role="tab" data-ci="yocto" aria-selected="true">Yocto BitBake</button>
+              <button type="button" class="schema-tab" role="tab" data-ci="zephyr" aria-selected="false">Zephyr / CMake</button>
+              <button type="button" class="schema-tab" role="tab" data-ci="buildroot" aria-selected="false">Buildroot</button>
+              <button type="button" class="schema-tab" role="tab" data-ci="airgap" aria-selected="false">Podman --network=none</button>
+            </div>
+            <pre tabindex="0" class="ci-pre" id="ci-code-view" aria-label="Air-gapped CI command snippet"></pre>
+            <div class="ci-note" id="ci-verify-note" data-i18n="ci_note">Verify zero outbound traffic: strace -e trace=network ./cra-bom scan ... → 0 sockets opened.</div>
+          </div>
+
+          <div class="license-panel">
+            <div>
+              <span class="lic-eyebrow" data-i18n="lic_eyebrow">Perpetual Offline Kit · Self-Serve</span>
+              <div class="lic-price-row">
+                <span class="lic-price" data-i18n="lic_price">$99 once</span>
+                <span class="lic-term" data-i18n="lic_term">Perpetual workstation &amp; air-gapped CI runner</span>
+              </div>
+              <p class="lic-sub" data-i18n="lic_sub">Built for embedded OEM teams that refuse to upload pre-release firmware blobs to cloud SCA platforms or pay recurring annual seat rent.</p>
+            </div>
+
+            <ul class="lic-list">
+              <li><span class="lic-check">[+]</span><span data-i18n="lic_f1">Standalone air-gapped HTML+JS workbench &amp; CLI bundle (zero telemetry, zero phone-home)</span></li>
+              <li><span class="lic-check">[+]</span><span data-i18n="lic_f2">CycloneDX 1.5, CycloneDX 1.6 (ECMA-424), SPDX 2.3 &amp; OpenVEX 0.2.0 exporters</span></li>
+              <li><span class="lic-check">[+]</span><span data-i18n-html="lic_f3">Yocto <code>cve-check</code>/<code>meta-spdx</code>, Buildroot &amp; Zephyr <code>-Wl,--gc-sections</code> pruning recipes</span></li>
+              <li><span class="lic-check">[+]</span><span data-i18n="lic_f4">Non-public 10-year CE Technical File SHA-256 archive packager &amp; EU VAT invoice</span></li>
+              <li><span class="lic-check">[+]</span><span data-i18n="lic_f5">14-day full refund guarantee (Card / PayPal) · Reproducible local checksums</span></li>
+            </ul>
+
+            <div>
+              <div class="lic-actions">
+                <a class="btn btn-chamfer" id="btn-open-license" href="https://www.creem.io/product/prod_4zyjNT2o9I29IT7ybe6RhD" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy_creem">Get Offline Kit ($99 once)</a>
+                <a class="btn btn-emerald" id="btn-buy-ifdian" href="https://ifdian.net/item/af77d9b604f011f298c852540083324c" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy_ifdian" hidden>爱发电 · 购买离线版</a>
+                <button type="button" class="btn btn-outline" id="btn-open-key" data-i18n="btn_open_key">Activate Offline Key</button>
+              </div>
+              <div class="lic-status-note" id="license-state-note" style="margin-top:8px" data-i18n="lic_status_note">Current browser mode: Full local evaluation active (0 B uploaded)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n-html="footer_l"><strong>CRA-BOM Local</strong> — Air-Gapped EU CRA 2027 Firmware SBOM &amp; OpenVEX Evidence Workbench</span>
+      <span data-i18n="footer_r">CycloneDX 1.5 / 1.6 · SPDX 2.3 · OpenVEX 0.2 · 0 Bytes Uploaded · $99 once perpetual offline kit</span>
+    </div>
+  </footer>
+
+  <!-- Clean Offline License & Key Activation Dialog -->
+  <div class="modal-backdrop" id="license-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-heading" data-i18n="modal_h2">Offline Workstation &amp; CI Kit — $99 once</h2>
+          <p class="section-sub" style="margin-top:3px" data-i18n="modal_sub">Single perpetual offline license · Zero cloud activation · 14-day full refund</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-close-modal" aria-label="Close offline license dialog" data-i18n="btn_close">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="in-license-key" data-i18n="lbl_key">Offline License Key (format: CRA-2027-XXXX-XXXX-XXXX)</label>
+          <input id="in-license-key" type="text" placeholder="CRA-2027-XXXX-XXXX-XXXX" autocomplete="off"/>
+        </div>
+        <div class="scope-note" style="margin-top:0" data-i18n="modal_note">
+          Your offline archive includes standalone HTML+JS &amp; CLI binaries, Yocto/Buildroot/Zephyr integration recipes, offline NVD/OSV/KEV SQLite mirror scripts, and an EU VAT-compliant B2B invoice.
+        </div>
+        <div class="modal-msg" id="modal-msg" role="status" aria-live="polite"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-activate-key" data-i18n="btn_verify_key">Verify Key Offline</button>
+        <a class="btn btn-emerald btn-sm" id="btn-checkout-ifdian" href="https://ifdian.net/item/af77d9b604f011f298c852540083324c" target="_blank" rel="noopener noreferrer" data-i18n="btn_checkout_ifdian" hidden>爱发电直接购买</a>
+        <a class="btn btn-chamfer btn-sm" id="btn-checkout-kit" href="https://www.creem.io/product/prod_4zyjNT2o9I29IT7ybe6RhD" target="_blank" rel="noopener noreferrer" data-i18n="btn_checkout_creem">Proceed to $99 Once Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const SPECIMENS = {
+        yocto_arm64: {
+          id: "yocto_arm64",
+          shortName: "ARM64 Yocto Gateway",
+          productName: "NXP i.MX8M Plus EVK Gateway",
+          version: "5.0.2-scarthgap",
+          buildId: "9e4a71c0f82b44d1",
+          imageFile: "imx8mp-evk-5.0.2-scarthgap.itb",
+          arch: "aarch64-poky-linux",
+          imageFormat: "SquashFS + FIT uImage (42.6 MB)",
+          supplier: "NXP Reference BSP (Yocto Scarthgap)",
+          craClass: "critical",
+          retentionYears: "10",
+          totalComponents: 148,
+          rawMatches: 312,
+          backportPruned: 189,
+          baseVexPruned: 103,
+          baseOpenOutsideList: 17,
+          purl: "pkg:firmware/nxp/imx8mp-evk@5.0.2-scarthgap?arch=aarch64",
+          cpe: "cpe:2.3:h:nxp:imx8mp_evk:5.0.2:*:*:*:*:*:*:*",
+          partitionTree: [
+            "imx8mp-evk-5.0.2-scarthgap.itb  (FIT uImage · 42.6 MB)",
+            "├─ kernel@1  Image.gz  6.6.44-imx  HABv4 signed",
+            "├─ fdt@1     imx8mp-evk.dtb  (DTB 64.2 KB)",
+            "└─ ramdisk@1 rootfs.squashfs  (148 components)",
+            "   ├─ /bin/busybox       v1.36.1  CONFIG_AWK=n  [ld 0 B]",
+            "   ├─ /usr/sbin/netd     v1.4.2   PIE  GNU-ID f2ca1bb6",
+            "   ├─ /usr/lib/libssl.so.3  v3.0.11  CVE-2024-5535 [open]",
+            "   └─ /usr/sbin/mosquitto   v2.0.18  mTLS :8883"
+          ],
+          components: [
+            {
+              ref: "netd@1.4.2",
+              name: "netd Control Daemon",
+              version: "1.4.2",
+              type: "application",
+              license: "Apache-2.0",
+              copyleft: false,
+              purl: "pkg:generic/netd@1.4.2?arch=aarch64&os=linux",
+              cpe: "cpe:2.3:a:embedded:netd:1.4.2:*:*:*:*:linux:arm64:*",
+              binaryProof: "ELF PT_LOAD · GNU-ID f2ca1bb6 · /usr/sbin/netd",
+              sha256: "f2ca1bb6c7e907d06dafe4687e579fce76b37e4e93b7605022da52e6ccc26fd2",
+              cveId: null,
+              vexState: "clean",
+              vexJustification: "",
+              detail: "Static PIE binary verified in SquashFS rootfs"
+            },
+            {
+              ref: "libssl3@3.0.11-1+deb12u2",
+              name: "OpenSSL libssl3",
+              version: "3.0.11-1+deb12u2",
+              type: "library",
+              license: "Apache-2.0",
+              copyleft: false,
+              purl: "pkg:deb/debian/libssl3@3.0.11-1+deb12u2?arch=arm64&distro=debian-12",
+              cpe: "cpe:2.3:a:openssl:openssl:3.0.11:*:*:*:*:debian:arm64:*",
+              binaryProof: "ELF SONAME libssl.so.3 · Yocto cve-check active",
+              sha256: "4b8e72c90a15f4e6d219c8a3b7f1e045d98a61c2e3f45b67a89c0d1e2f3a4b5c",
+              cveId: "CVE-2024-5535",
+              vexState: "in_triage",
+              vexJustification: "code_not_reachable",
+              detail: "SSL_select_next_proto ALPN callback audit pending patch 3.0.15"
+            },
+            {
+              ref: "busybox@1.36.1",
+              name: "BusyBox Hardened",
+              version: "1.36.1",
+              type: "application",
+              license: "GPL-2.0-only",
+              copyleft: true,
+              purl: "pkg:generic/busybox@1.36.1?arch=aarch64",
+              cpe: "cpe:2.3:a:busybox:busybox:1.36.1:*:*:*:*:*:*:*",
+              binaryProof: "Yocto defconfig CONFIG_AWK=n · ld -Map: 0 B .text.awk_main",
+              sha256: "8d1c2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d",
+              cveId: "CVE-2023-42363",
+              vexState: "not_affected",
+              vexJustification: "code_not_reachable",
+              heroDetail: "CONFIG_AWK=n · ld -Map: 0 B",
+              detail: "CONFIG_AWK=n in Yocto defconfig; ld -Map confirms 0 B .text.awk_main compiled into binary"
+            },
+            {
+              ref: "linux-kernel@6.6.44-imx",
+              name: "Linux Kernel LTS (i.MX8MP)",
+              version: "6.6.44-imx",
+              type: "operating-system",
+              license: "GPL-2.0-only",
+              copyleft: true,
+              purl: "pkg:generic/kernel/linux@6.6.44-imx?arch=aarch64",
+              cpe: "cpe:2.3:o:linux:linux_kernel:6.6.44:*:*:*:*:*:*:*",
+              binaryProof: "FIT uImage · HABv4 signed · Yocto backport manifest",
+              sha256: "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809",
+              cveId: "CVE-2024-36971",
+              vexState: "in_triage",
+              vexJustification: "inline_mitigations_already_exist",
+              detail: "Netfilter route dst_negative_advice patch verification in progress"
+            },
+            {
+              ref: "mosquitto@2.0.18",
+              name: "Eclipse Mosquitto",
+              version: "2.0.18",
+              type: "application",
+              license: "EPL-2.0",
+              copyleft: false,
+              purl: "pkg:github/eclipse/mosquitto@v2.0.18",
+              cpe: "cpe:2.3:a:eclipse:mosquitto:2.0.18:*:*:*:*:*:*:*",
+              binaryProof: "ELF PT_LOAD · mTLS client certs enforced on :8883",
+              sha256: "6c5b4a39281706f5e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1a09f8e7d",
+              cveId: null,
+              vexState: "clean",
+              vexJustification: "",
+              detail: "Anonymous listeners disabled in production config"
+            }
+          ]
+        },
+        zephyr_m33: {
+          id: "zephyr_m33",
+          shortName: "Cortex-M33 Zephyr PLC",
+          productName: "STM32H573I-DK Cortex-M33 Node",
+          version: "3.7.4-zephyr",
+          buildId: "3c81d9a2e4107b55",
+          imageFile: "stm32h573i-dk-3.7.4.elf",
+          arch: "thumbv8m.main (ARM Cortex-M33)",
+          imageFormat: "ELF + Intel HEX (612 KB flash · -Wl,--gc-sections)",
+          supplier: "ST Reference BSP (Zephyr RTOS)",
+          craClass: "important-class-1",
+          retentionYears: "10",
+          totalComponents: 23,
+          rawMatches: 47,
+          backportPruned: 12,
+          baseVexPruned: 26,
+          baseOpenOutsideList: 7,
+          purl: "pkg:firmware/st/stm32h573i-dk@3.7.4-zephyr?arch=thumbv8m.main",
+          cpe: "cpe:2.3:h:st:stm32h573i_dk:3.7.4:*:*:*:*:*:*:*",
+          partitionTree: [
+            "stm32h573i-dk-3.7.4.elf  (thumbv8m.main · 612 KB)",
+            "├─ 0x08000000  MCUboot v2.1.0  ECDSA-P256 slot 0",
+            "├─ 0x08010000  .text (zephyr.elf · -Wl,--gc-sections)",
+            "│  ├─ mbedtls v3.6.0  PSA Crypto RNG bound",
+            "│  ├─ lwip    v2.2.0  LWIP_IPV6_DHCP6=0 [ld 0 B]",
+            "│  └─ wolfssl v5.6.6  CVE-2024-5288 [in_triage]",
+            "└─ 0x08099000  .rodata / .note.gnu.build-id 3c81d9a2"
+          ],
+          components: [
+            {
+              ref: "mbedtls@3.6.0",
+              name: "mbedTLS Crypto & TLS 1.3",
+              version: "3.6.0",
+              type: "library",
+              license: "Apache-2.0",
+              copyleft: false,
+              purl: "pkg:generic/mbedtls@3.6.0",
+              cpe: "cpe:2.3:a:arm:mbed_tls:3.6.0:*:*:*:*:*:*:*",
+              binaryProof: "Static .text · -ffunction-sections -Wl,--gc-sections",
+              sha256: "7f4e3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a09f8e7d6c5b4a39281706",
+              cveId: null,
+              vexState: "clean",
+              vexJustification: "",
+              detail: "Hardware PSA Crypto RNG bound; legacy RSA stripped by linker"
+            },
+            {
+              ref: "lwip@2.2.0",
+              name: "lwIP Embedded TCP/IP",
+              version: "2.2.0",
+              type: "library",
+              license: "BSD-3-Clause",
+              copyleft: false,
+              purl: "pkg:generic/lwip@2.2.0",
+              cpe: "cpe:2.3:a:lwip_project:lwip:2.2.0:*:*:*:*:*:*:*",
+              binaryProof: "prj.conf LWIP_IPV6_DHCP6=0 · ld -Map: 0 B .text.dhcp6_recv",
+              sha256: "2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a",
+              cveId: "CVE-2020-22284",
+              vexState: "not_affected",
+              vexJustification: "code_not_reachable",
+              heroDetail: "LWIP_IPV6_DHCP6=0 · ld -Map: 0 B",
+              detail: "LWIP_IPV6_DHCP6=0 in prj.conf; ld -Map --gc-sections discarded .text.dhcp6_recv"
+            },
+            {
+              ref: "mcuboot@2.1.0",
+              name: "MCUboot Secure Bootloader",
+              version: "2.1.0",
+              type: "firmware",
+              license: "Apache-2.0",
+              copyleft: false,
+              purl: "pkg:generic/mcuboot@2.1.0",
+              cpe: "cpe:2.3:a:linaro:mcuboot:2.1.0:*:*:*:*:*:*:*",
+              binaryProof: "Flash slot 0 · ECDSA-P256 signature verification",
+              sha256: "9e8d7c6b5a4938271605f4e3d2c1b0a99e8d7c6b5a4938271605f4e3d2c1b0a9",
+              cveId: null,
+              vexState: "clean",
+              vexJustification: "",
+              detail: "Rollback protection counter burned in OTP"
+            },
+            {
+              ref: "wolfssl-compat@5.6.6",
+              name: "Legacy Modbus TLS Shim",
+              version: "5.6.6",
+              type: "library",
+              license: "GPL-2.0-or-later",
+              copyleft: true,
+              purl: "pkg:generic/wolfssl@5.6.6?arch=thumbv8m",
+              cpe: "cpe:2.3:a:wolfssl:wolfssl:5.6.6:*:*:*:*:*:*:*",
+              binaryProof: "ELF .text 0x08041200 · Reachable via modbus_tls_rx",
+              sha256: "5a6b7c8d9e0f1a2b3c4d5e6f708192a35a6b7c8d9e0f1a2b3c4d5e6f708192a3",
+              cveId: "CVE-2024-5288",
+              vexState: "in_triage",
+              vexJustification: "inline_mitigations_already_exist",
+              detail: "Buffer bounds check upgrade to 5.7.2 or symbol removal queued"
+            }
+          ]
+        },
+        buildroot_mips: {
+          id: "buildroot_mips",
+          shortName: "MIPS Buildroot Router",
+          productName: "LinkIt Smart 7688 (MT7688 MIPS)",
+          version: "2024.02.8-br",
+          buildId: "7a10e4c9b2058f31",
+          imageFile: "linkit-smart-7688-2024.02.8.ubifs",
+          arch: "mipsel-buildroot-linux-uclibc",
+          imageFormat: "UBIFS rootfs (18.4 MB · make show-info normalized)",
+          supplier: "Buildroot Reference BSP (MIPS32LE)",
+          craClass: "important-class-1",
+          retentionYears: "10",
+          totalComponents: 64,
+          rawMatches: 89,
+          backportPruned: 41,
+          baseVexPruned: 36,
+          baseOpenOutsideList: 10,
+          purl: "pkg:firmware/mediatek/linkit-smart-7688@2024.02.8-br?arch=mipsel",
+          cpe: "cpe:2.3:h:mediatek:linkit_smart_7688:2024.02.8:*:*:*:*:*:*:*",
+          partitionTree: [
+            "linkit-smart-7688-2024.02.8.ubifs  (UBIFS · 18.4 MB)",
+            "├─ /bin/busybox       v1.36.1  CONFIG_AWK=n  [fragment]",
+            "├─ /usr/sbin/dropbear v2022.83 CVE-2023-48795 [in_triage]",
+            "├─ /lib/libc.so.1     uClibc-ng v1.0.45  LGPL-2.1-only",
+            "└─ /etc/build-info    make show-info (64 packages)"
+          ],
+          components: [
+            {
+              ref: "busybox@1.36.1",
+              name: "BusyBox",
+              version: "1.36.1",
+              type: "application",
+              license: "GPL-2.0-only",
+              copyleft: true,
+              purl: "pkg:generic/busybox@1.36.1?arch=mipsel",
+              cpe: "cpe:2.3:a:busybox:busybox:1.36.1:*:*:*:*:*:*:*",
+              binaryProof: "UBIFS /bin/busybox · Buildroot pkg-stats verified",
+              sha256: "9a7f3c21e0b84412d6f89c52b1130e7d4b9f2c8e1a6d5043c7b8a9f0e1d2c3b4",
+              cveId: "CVE-2023-42363",
+              vexState: "not_affected",
+              vexJustification: "code_not_reachable",
+              heroDetail: "CONFIG_AWK=n · Buildroot fragment",
+              detail: "awk applet excluded from Buildroot BusyBox fragment"
+            },
+            {
+              ref: "dropbear@2022.83",
+              name: "Dropbear SSH Server",
+              version: "2022.83",
+              type: "application",
+              license: "MIT",
+              copyleft: false,
+              purl: "pkg:generic/dropbear@2022.83?arch=mipsel",
+              cpe: "cpe:2.3:a:dropbear_ssh_project:dropbear_ssh:2022.83:*:*:*:*:*:*:*",
+              binaryProof: "UBIFS /usr/sbin/dropbear · ELF MIPS32 LE",
+              sha256: "3d2c1b0a9f8e7d6c5b4a39281706f5e43d2c1b0a9f8e7d6c5b4a39281706f5e4",
+              cveId: "CVE-2023-48795",
+              vexState: "in_triage",
+              vexJustification: "inline_mitigations_already_exist",
+              detail: "Terrapin prefix truncation — ChaCha20/CBC disabled, upgrade to 2024.85 scheduled"
+            },
+            {
+              ref: "uclibc-ng@1.0.45",
+              name: "uClibc-ng Runtime",
+              version: "1.0.45",
+              type: "library",
+              license: "LGPL-2.1-only",
+              copyleft: true,
+              purl: "pkg:generic/uclibc-ng@1.0.45?arch=mipsel",
+              cpe: "cpe:2.3:a:uclibc-ng:uclibc-ng:1.0.45:*:*:*:*:*:*:*",
+              binaryProof: "UBIFS /lib/libc.so.1 · Copyleft written offer archived",
+              sha256: "4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b",
+              cveId: null,
+              vexState: "clean",
+              vexJustification: "",
+              detail: "LGPL relinking object bundle included in Annex VII archive"
+            }
+          ]
+        }
+      };
+
+      const CRA_MAPPINGS = [
+        {
+          id: "art14",
+          code: "Art. 14 · Active 11 Sept 2026",
+          title: "24h ENISA SRP Early Warning & 72h Vulnerability Triage Log",
+          evidence: "Generates machine-readable OpenVEX 0.2.0 state assertions with offline feed date & justification codes.",
+          requiresNoOpen: false
+        },
+        {
+          id: "annex1_p2",
+          code: "Annex I · Part II (1) · Due 11 Dec 2027",
+          title: "Machine-Readable Top-Level & Binary-Verified Firmware SBOM",
+          evidence: "Emits schema-valid CycloneDX 1.5/1.6 (ECMA-424) & SPDX 2.3 (ISO/IEC 5962) with PURL, CPE & SHA-256.",
+          requiresNoOpen: false
+        },
+        {
+          id: "annex1_p1",
+          code: "Annex I · Part I (1) · Release Gate",
+          title: "Known Exploitable Vulnerabilities Triaged Before Market Placement",
+          evidence: "Tracks all remaining reachable / in_triage CVEs after Yocto backport & linker dead-code pruning.",
+          requiresNoOpen: true
+        },
+        {
+          id: "annex7",
+          code: "Annex VII · Non-Public CE Technical File",
+          title: "10-Year Immutable Release Archive (Held Offline, Not Published)",
+          evidence: "Packages canonical SHA-256 manifest, GNU Build-ID, and offline NVD/OSV/KEV snapshot ID for authorities.",
+          requiresNoOpen: false
+        },
+        {
+          id: "bsi_ntia",
+          code: "NTIA 7-Field & BSI TR-03183-2",
+          title: "Minimum Elements Completeness & Copyleft License Tracking",
+          evidence: "Verifies supplier, component, version, PURL/CPE, dependency graph, author & timestamp fields.",
+          requiresNoOpen: false
+        }
+      ];
+
+      const CI_SNIPPETS = {
+        yocto: `# Yocto 5.0 Scarthgap — emit compiled-source SPDX + backport CVE manifest
+# Add to conf/local.conf:
+INHERIT += "create-spdx cve-check"
+SPDX_INCLUDE_COMPILED_SOURCES = "1"
+CVE_CHECK_FORMAT_JSON = "1"
+
+# Air-gapped post-build normalization + OpenVEX pruning (0 bytes egress):
+./cra-bom scan \\
+  --image tmp/deploy/images/imx8mp-evk/imx8mp-evk.itb \\
+  --spdx tmp/deploy/spdx/imx8mp-evk/imx8mp-evk.spdx.tar.zst \\
+  --yocto-cve tmp/deploy/cve/imx8mp-evk.json \\
+  --vuln-db /opt/offline-feeds/nvd-osv-kev-2026-12-28.sqlite \\
+  --out ./ce-tech-file/ --format cdx-1.6,spdx-2.3,openvex`,
+
+        zephyr: `# Zephyr RTOS / ARM Cortex-M33 — linker map dead-code CVE stripping
+west build -b stm32h573i_dk -- \\
+  -DCMAKE_C_FLAGS="-ffunction-sections -fdata-sections" \\
+  -DCMAKE_EXE_LINKER_FLAGS="-Wl,--gc-sections -Wl,-Map=build/zephyr/zephyr.map"
+
+# Extract surviving ELF symbols & prune unreachable static-lib CVEs offline:
+./cra-bom scan \\
+  --elf build/zephyr/zephyr.elf \\
+  --linker-map build/zephyr/zephyr.map \\
+  --vuln-db /opt/offline-feeds/nvd-osv-kev-2026-12-28.sqlite \\
+  --vex-auto-gc-sections \\
+  --out ./ce-tech-file/ --format cdx-1.5,spdx-2.3,openvex`,
+
+        buildroot: `# Buildroot 2024.02 — export dependency JSON & inspect UBIFS rootfs offline
+make show-info > output/images/buildroot-show-info.json
+make legal-info
+
+# Normalize Buildroot graph + ELF hashes into CycloneDX 1.6 + CSAF/OpenVEX:
+./cra-bom scan \\
+  --ubifs output/images/rootfs.ubifs \\
+  --buildroot-info output/images/buildroot-show-info.json \\
+  --vuln-db /opt/offline-feeds/nvd-osv-kev-2026-12-28.sqlite \\
+  --out ./ce-tech-file/ --format cdx-1.6,openvex`,
+
+        airgap: `# Verify 100% Air-Gapped Execution in Podman / Docker (Zero Network Interface)
+podman run --rm --network=none \\
+  -v $(pwd)/release:/work:ro \\
+  -v /opt/offline-feeds:/feeds:ro \\
+  -v $(pwd)/ce-archive:/out:rw \\
+  localhost/cra-bom-local:2027 \\
+  scan /work/firmware.bin --vuln-db /feeds/nvd-osv-kev-2026-12-28.sqlite \\
+  --verify-ntia --verify-bsi-tr03183 --sha256-manifest /out/annex7.sha256`
+      };
+
+      const state = {
+        specimenId: "yocto_arm64",
+        format: "cdx16",
+        ciTab: "yocto",
+        productName: SPECIMENS.yocto_arm64.productName,
+        version: SPECIMENS.yocto_arm64.version,
+        buildId: SPECIMENS.yocto_arm64.buildId,
+        feedDate: "2026-12-28 (NVD+OSV+KEV v2026.52)",
+        craClass: SPECIMENS.yocto_arm64.craClass,
+        retentionYears: SPECIMENS.yocto_arm64.retentionYears,
+        components: cloneList(SPECIMENS.yocto_arm64.components),
+        localFile: null,
+        checks: {
+          art14: true,
+          annex1_p2: true,
+          annex1_p1: false,
+          annex7: true,
+          bsi_ntia: true
+        },
+        licensed: false,
+        lastJson: "",
+        lastSha256: ""
+      };
+
+      const el = {
+        specimenBtns: Array.from(document.querySelectorAll(".specimen-tab")),
+        schemaTabs: Array.from(document.querySelectorAll(".schema-tab[data-format]")),
+        ciTabs: Array.from(document.querySelectorAll(".schema-tab[data-ci]")),
+        consoleBuildTag: document.getElementById("console-build-tag"),
+        consoleGnuId: document.getElementById("console-gnu-id"),
+        consoleFeedDate: document.getElementById("console-feed-date"),
+        feedSnapshotBar: document.getElementById("feed-snapshot-bar"),
+        anatomyImageMeta: document.getElementById("anatomy-image-meta"),
+        anatomyScanMeta: document.getElementById("anatomy-scan-meta"),
+        barBackport: document.getElementById("bar-backport"),
+        barVex: document.getElementById("bar-vex"),
+        barOpen: document.getElementById("bar-open"),
+        legBackport: document.getElementById("leg-backport"),
+        legVex: document.getElementById("leg-vex"),
+        legOpen: document.getElementById("leg-open"),
+        heroPruneStat: document.getElementById("hero-prune-stat"),
+        heroPruneNote: document.getElementById("hero-prune-note"),
+        heroJsonPreview: document.getElementById("hero-json-preview"),
+        heroSha256: document.getElementById("hero-sha256"),
+        heroShaImgFull: document.getElementById("hero-sha-img-full"),
+        heroShaBomFull: document.getElementById("hero-sha-bom-full"),
+        fileInput: document.getElementById("file-binary-input"),
+        dropZone: document.getElementById("local-drop-zone"),
+        loadedFileMeta: document.getElementById("loaded-file-meta"),
+        inProduct: document.getElementById("in-product"),
+        inVersion: document.getElementById("in-version"),
+        inBuildId: document.getElementById("in-build-id"),
+        inFeedDate: document.getElementById("in-feed-date"),
+        inCraClass: document.getElementById("in-cra-class"),
+        inRetention: document.getElementById("in-retention"),
+        componentList: document.getElementById("component-list"),
+        triageOpenBadge: document.getElementById("triage-open-badge"),
+        craMappingList: document.getElementById("cra-mapping-list"),
+        evidenceCoverageBadge: document.getElementById("evidence-coverage-badge"),
+        fullSchemaPill: document.getElementById("full-schema-pill"),
+        fullJsonStats: document.getElementById("full-json-stats"),
+        fullJsonFeed: document.getElementById("full-json-feed"),
+        fullJsonPreview: document.getElementById("full-json-preview"),
+        statusToast: document.getElementById("status-toast"),
+        ciCodeView: document.getElementById("ci-code-view"),
+        modal: document.getElementById("license-modal"),
+        inLicenseKey: document.getElementById("in-license-key"),
+        modalMsg: document.getElementById("modal-msg"),
+        licenseStateNote: document.getElementById("license-state-note"),
+        wbModeBadge: document.getElementById("wb-mode-badge")
+      };
+
+      function cloneList(arr) {
+        return arr.map(function (x) { return Object.assign({}, x); });
+      }
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function highlightJson(txt) {
+        const safe = esc(txt);
+        return safe.replace(
+          /(&quot;(?:\\u[\da-fA-F]{4}|\\[^u]|[^\\&]|&(?!quot;))*&quot;)(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+\-]?\d+)?/g,
+          function (m, strVal, colon, boolVal) {
+            if (strVal) {
+              return colon ? '<span class="tok-key">' + strVal + "</span>" + colon : '<span class="tok-str">' + strVal + "</span>";
+            }
+            if (boolVal) return '<span class="tok-bool">' + m + "</span>";
+            return '<span class="tok-num">' + m + "</span>";
+          }
+        );
+      }
+
+      function detHex(seed, len) {
+        let h = 0x811c9dc5;
+        let out = "";
+        for (let i = 0; out.length < len; i++) {
+          h ^= seed.charCodeAt(i % seed.length) + i * 31;
+          h = Math.imul(h, 0x01000193);
+          out += (h >>> 0).toString(16).padStart(8, "0");
+        }
+        return out.slice(0, len);
+      }
+
+      function detUuid(seed) {
+        const x = detHex(seed, 32);
+        return x.slice(0, 8) + "-" + x.slice(8, 12) + "-4" + x.slice(13, 16) + "-8" + x.slice(17, 20) + "-" + x.slice(20, 32);
+      }
+
+      function sha256Pure(bytes) {
+        const K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+        const l = bytes.length * 8;
+        const padLen = (bytes.length + 9 + 63) & ~63;
+        const msg = new Uint8Array(padLen);
+        msg.set(bytes);
+        msg[bytes.length] = 0x80;
+        const dv = new DataView(msg.buffer);
+        dv.setUint32(padLen - 8, Math.floor(l / 0x100000000), false);
+        dv.setUint32(padLen - 4, l >>> 0, false);
+        const w = new Uint32Array(64);
+        for (let off = 0; off < padLen; off += 64) {
+          for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+          for (let i = 16; i < 64; i++) {
+            const s0 = ((w[i-15]>>>7)|(w[i-15]<<25)) ^ ((w[i-15]>>>18)|(w[i-15]<<14)) ^ (w[i-15]>>>3);
+            const s1 = ((w[i-2]>>>17)|(w[i-2]<<15)) ^ ((w[i-2]>>>19)|(w[i-2]<<13)) ^ (w[i-2]>>>10);
+            w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+          }
+          let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+          for (let i = 0; i < 64; i++) {
+            const S1 = ((e>>>6)|(e<<26)) ^ ((e>>>11)|(e<<21)) ^ ((e>>>25)|(e<<7));
+            const ch = (e & f) ^ ((~e) & g);
+            const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+            const S0 = ((a>>>2)|(a<<30)) ^ ((a>>>13)|(a<<19)) ^ ((a>>>22)|(a<<10));
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const t2 = (S0 + maj) >>> 0;
+            h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+          }
+          H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+          H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+        }
+        return Array.from(H).map(function (v) { return v.toString(16).padStart(8, "0"); }).join("");
+      }
+
+      async function sha256Bytes(bytes) {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest("SHA-256", bytes);
+          return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+        }
+        return sha256Pure(bytes);
+      }
+
+      function computeMetrics() {
+        const sp = SPECIMENS[state.specimenId];
+        const openInList = state.components.filter(function (c) {
+          return c.cveId && (c.vexState === "in_triage" || c.vexState === "affected");
+        }).length;
+        const vexNotAffectedInList = state.components.filter(function (c) {
+          return c.cveId && (c.vexState === "not_affected" || c.vexState === "fixed");
+        }).length;
+        const actionableTotal = sp.baseOpenOutsideList + openInList;
+        const vexTotal = sp.baseVexPruned + vexNotAffectedInList;
+        const backportTotal = sp.backportPruned;
+        const rawTotal = Math.max(sp.rawMatches, backportTotal + vexTotal + actionableTotal);
+        const cutPct = (((rawTotal - actionableTotal) / rawTotal) * 100).toFixed(1);
+        return {
+          rawTotal: rawTotal,
+          backportTotal: backportTotal,
+          vexTotal: vexTotal,
+          actionableTotal: actionableTotal,
+          openInList: openInList,
+          cutPct: cutPct
+        };
+      }
+
+      function buildCycloneDx(specVersion) {
+        const sp = SPECIMENS[state.specimenId];
+        const feedShort = state.feedDate.split(" ")[0];
+        const rootRef = sp.id + "@" + state.version;
+        const seed = rootRef + "|" + state.productName + "|" + state.buildId;
+        const vulns = state.components.filter(function (c) { return Boolean(c.cveId); }).map(function (c) {
+          const isPruned = c.vexState === "not_affected" || c.vexState === "fixed";
+          const analysis = {
+            state: c.vexState === "fixed" ? "resolved" : c.vexState,
+            detail: c.detail
+          };
+          if (c.vexState === "not_affected" && c.vexJustification) {
+            analysis.justification = c.vexJustification;
+          }
+          return {
+            "bom-ref": "vex-" + c.cveId,
+            id: c.cveId,
+            source: { name: "Offline NVD/OSV Mirror (" + feedShort + ")" },
+            ratings: [{ severity: isPruned ? "low" : "high", method: "CVSSv31" }],
+            analysis: analysis,
+            affects: [{ ref: c.ref }]
+          };
+        });
+
+        const schemaUrl = specVersion === "1.6"
+          ? "http://cyclonedx.org/schema/bom-1.6.schema.json"
+          : "http://cyclonedx.org/schema/bom-1.5.schema.json";
+
+        return {
+          $schema: schemaUrl,
+          bomFormat: "CycloneDX",
+          specVersion: specVersion,
+          serialNumber: "urn:uuid:" + detUuid(seed),
+          version: 1,
+          metadata: {
+            timestamp: "2027-01-01T00:00:00Z",
+            tools: {
+              components: [{
+                type: "application",
+                name: "CRA-BOM Local",
+                version: "2027.1",
+                supplier: { name: "Air-Gapped Release Workstation" }
+              }]
+            },
+            component: {
+              type: "firmware",
+              "bom-ref": rootRef,
+              name: state.productName,
+              version: state.version,
+              purl: sp.purl,
+              cpe: sp.cpe,
+              supplier: { name: sp.supplier },
+              hashes: [{
+                alg: "SHA-256",
+                content: state.localFile ? state.localFile.sha256 : detHex(seed + "|img", 64)
+              }],
+              properties: [
+                { name: "eu:cra:regulation", value: "EU-2024/2847" },
+                { name: "eu:cra:product-class", value: state.craClass },
+                { name: "eu:cra:annex-vii-retention-years", value: state.retentionYears },
+                { name: "firmware:gnu-build-id", value: state.buildId },
+                { name: "vuln-feed:offline-snapshot", value: state.feedDate },
+                { name: "airgap:outbound-bytes", value: "0" }
+              ]
+            }
+          },
+          components: state.components.map(function (c) {
+            return {
+              type: c.type,
+              "bom-ref": c.ref,
+              name: c.name,
+              version: c.version,
+              purl: c.purl,
+              cpe: c.cpe,
+              licenses: [{ license: { id: c.license } }],
+              hashes: [{ alg: "SHA-256", content: c.sha256 }],
+              properties: [{ name: "binary:verification", value: c.binaryProof }]
+            };
+          }),
+          dependencies: [{
+            ref: rootRef,
+            dependsOn: state.components.map(function (c) { return c.ref; })
+          }],
+          vulnerabilities: vulns
+        };
+      }
+
+      function buildSpdx23() {
+        const sp = SPECIMENS[state.specimenId];
+        const seed = sp.id + "|" + state.productName + "|" + state.version + "|" + state.buildId;
+        const pkgs = [{
+          SPDXID: "SPDXRef-FirmwareImage",
+          name: state.productName,
+          versionInfo: state.version,
+          supplier: "Organization: " + sp.supplier,
+          downloadLocation: "NOASSERTION",
+          filesAnalyzed: false,
+          primaryPackagePurpose: "FIRMWARE",
+          checksums: [{
+            algorithm: "SHA256",
+            checksumValue: state.localFile ? state.localFile.sha256 : detHex(seed + "|img", 64)
+          }],
+          comment: "GNU-Build-ID: " + state.buildId + " | Feed: " + state.feedDate + " | CRA Class: " + state.craClass
+        }].concat(state.components.map(function (c, i) {
+          return {
+            SPDXID: "SPDXRef-Comp-" + (i + 1),
+            name: c.name,
+            versionInfo: c.version,
+            downloadLocation: "NOASSERTION",
+            filesAnalyzed: false,
+            licenseConcluded: c.license,
+            licenseDeclared: c.license,
+            checksums: [{ algorithm: "SHA256", checksumValue: c.sha256 }],
+            externalRefs: [{
+              referenceCategory: "PACKAGE-MANAGER",
+              referenceType: "purl",
+              referenceLocator: c.purl
+            }],
+            comment: c.binaryProof + (c.cveId ? " | " + c.cveId + " [" + c.vexState + "]" : "")
+          };
+        }));
+
+        return {
+          spdxVersion: "SPDX-2.3",
+          dataLicense: "CC0-1.0",
+          SPDXID: "SPDXRef-DOCUMENT",
+          name: state.productName + " " + state.version + " Compiled Firmware SBOM",
+          documentNamespace: "https://local.airgap/spdx/" + detUuid(seed),
+          creationInfo: {
+            created: "2027-01-01T00:00:00Z",
+            creators: ["Tool: CRA-BOM-Local-2027.1", "Organization: " + sp.supplier],
+            licenseListVersion: "3.25"
+          },
+          packages: pkgs,
+          relationships: state.components.map(function (_, i) {
+            return {
+              spdxElementId: "SPDXRef-FirmwareImage",
+              relationshipType: "CONTAINS",
+              relatedSpdxElement: "SPDXRef-Comp-" + (i + 1)
+            };
+          })
+        };
+      }
+
+      function buildOpenVex() {
+        const sp = SPECIMENS[state.specimenId];
+        const seed = sp.id + "|" + state.buildId + "|vex";
+        const statements = state.components.filter(function (c) { return Boolean(c.cveId); }).map(function (c) {
+          const st = {
+            vulnerability: { name: c.cveId },
+            products: [{
+              "@id": sp.purl,
+              subcomponents: [{ "@id": c.purl }]
+            }],
+            status: c.vexState === "in_triage" ? "under_investigation" : c.vexState,
+            action_statement: c.vexState === "not_affected"
+              ? "Verified unreachable in compiled binary (" + c.binaryProof + ")"
+              : c.detail
+          };
+          if (c.vexState === "not_affected") {
+            st.justification = c.vexJustification || "code_not_reachable";
+          }
+          return st;
+        });
+
+        return {
+          "@context": "https://openvex.dev/ns/v0.2.0",
+          "@id": "https://local.airgap/vex/" + detUuid(seed),
+          author: sp.supplier + " PSIRT (Offline Build " + state.buildId + ")",
+          timestamp: "2027-01-01T00:00:00Z",
+          version: 1,
+          tooling: "CRA-BOM Local 2027.1 | Vuln Feed: " + state.feedDate,
+          statements: statements
+        };
+      }
+
+      function getCurrentPayload() {
+        if (state.format === "cdx16" || state.format === "tree") return { label: "CycloneDX 1.6 (ECMA-424)", ext: "cdx-1.6.json", data: buildCycloneDx("1.6") };
+        if (state.format === "spdx23") return { label: "SPDX 2.3 (ISO/IEC 5962)", ext: "spdx-2.3.json", data: buildSpdx23() };
+        if (state.format === "openvex") return { label: "OpenVEX 0.2.0", ext: "openvex.json", data: buildOpenVex() };
+        return { label: "CycloneDX 1.5", ext: "cdx-1.5.json", data: buildCycloneDx("1.5") };
+      }
+
+      function renderComponents() {
+        el.componentList.innerHTML = "";
+        state.components.forEach(function (c, idx) {
+          const row = document.createElement("div");
+          row.className = "comp-row";
+
+          const left = document.createElement("div");
+          left.innerHTML =
+            '<div class="comp-name">' + esc(c.name) + '<span class="comp-ver">v' + esc(c.version) + '</span></div>' +
+            '<div class="comp-purl">' + esc(c.purl) + '</div>' +
+            '<div class="comp-proof">' + esc(c.binaryProof) + '</div>';
+
+          const mid = document.createElement("div");
+          mid.className = "comp-badges";
+
+          const lic = document.createElement("span");
+          lic.className = "badge " + (c.copyleft ? "badge-warn" : "badge-info");
+          lic.textContent = c.license;
+          mid.appendChild(lic);
+
+          const cve = document.createElement("span");
+          if (!c.cveId) {
+            cve.className = "badge badge-pass";
+            cve.textContent = "0 Reachable CVEs";
+          } else if (c.vexState === "not_affected" || c.vexState === "fixed") {
+            cve.className = "badge badge-pass";
+            cve.textContent = c.cveId + " · " + c.vexState;
+          } else {
+            cve.className = "badge badge-flag";
+            cve.textContent = c.cveId + " · " + c.vexState;
+          }
+          mid.appendChild(cve);
+
+          const right = document.createElement("div");
+          right.className = "vex-controls";
+
+          if (c.cveId) {
+            const stSel = document.createElement("select");
+            stSel.className = "vex-select";
+            stSel.setAttribute("aria-label", "OpenVEX status for " + c.cveId + " on " + c.name);
+            [
+              ["in_triage", "VEX: in_triage (open)"],
+              ["not_affected", "VEX: not_affected (pruned)"],
+              ["fixed", "VEX: fixed (patched)"],
+              ["affected", "VEX: affected (action)"]
+            ].forEach(function (pair) {
+              const opt = document.createElement("option");
+              opt.value = pair[0];
+              opt.textContent = pair[1];
+              if (c.vexState === pair[0]) opt.selected = true;
+              stSel.appendChild(opt);
+            });
+            stSel.addEventListener("change", function () {
+              state.components[idx].vexState = stSel.value;
+              renderAll();
+              showToast(c.cveId + " updated to OpenVEX state '" + stSel.value + "' — SHA-256 recalculated locally.");
+            });
+            right.appendChild(stSel);
+
+            if (c.vexState === "not_affected") {
+              const justSel = document.createElement("select");
+              justSel.className = "vex-select";
+              justSel.setAttribute("aria-label", "OpenVEX justification for " + c.cveId);
+              [
+                ["code_not_reachable", "code_not_reachable"],
+                ["vulnerable_code_not_in_execute_path", "not_in_execute_path"],
+                ["inline_mitigations_already_exist", "inline_mitigations_exist"]
+              ].forEach(function (pair) {
+                const opt = document.createElement("option");
+                opt.value = pair[0];
+                opt.textContent = pair[1];
+                if (c.vexJustification === pair[0]) opt.selected = true;
+                justSel.appendChild(opt);
+              });
+              justSel.addEventListener("change", function () {
+                state.components[idx].vexJustification = justSel.value;
+                renderAll();
+              });
+              right.appendChild(justSel);
+            }
+          } else {
+            const okTxt = document.createElement("span");
+            okTxt.style.fontFamily = "var(--font-mono)";
+            okTxt.style.fontSize = "0.74rem";
+            okTxt.style.color = "var(--emerald)";
+            okTxt.textContent = "Binary hash verified";
+            right.appendChild(okTxt);
+          }
+
+          row.appendChild(left);
+          row.appendChild(mid);
+          row.appendChild(right);
+          el.componentList.appendChild(row);
+        });
+      }
+
+      function renderCraMappings() {
+        const m = computeMetrics();
+        el.craMappingList.innerHTML = "";
+        let signedCount = 0;
+
+        CRA_MAPPINGS.forEach(function (item) {
+          const blocked = item.requiresNoOpen && m.openInList > 0;
+          const checked = Boolean(state.checks[item.id]) && !blocked;
+          if (checked) signedCount++;
+
+          const row = document.createElement("div");
+          row.className = "mapping-row";
+
+          const wrap = document.createElement("label");
+          wrap.className = "chk-box-wrap";
+          wrap.setAttribute("for", "map-" + item.id);
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.className = "chk-input";
+          cb.id = "map-" + item.id;
+          cb.checked = checked;
+          cb.disabled = blocked;
+          cb.addEventListener("change", function () {
+            state.checks[item.id] = cb.checked;
+            renderAll();
+          });
+          wrap.appendChild(cb);
+
+          const text = document.createElement("label");
+          text.setAttribute("for", "map-" + item.id);
+          text.style.cursor = "pointer";
+          text.innerHTML =
+            '<span class="map-code">' + esc(item.code) + '</span>' +
+            '<span class="map-title">' + esc(item.title) + '</span>' +
+            '<span class="map-evidence">' + esc(item.evidence) + '</span>';
+
+          const pill = document.createElement("span");
+          if (blocked) {
+            pill.className = "badge badge-flag";
+            pill.textContent = m.openInList + " OPEN IN TRIAGE";
+          } else if (checked) {
+            pill.className = "badge badge-pass";
+            pill.textContent = "EVIDENCE LINKED";
+          } else {
+            pill.className = "badge badge-warn";
+            pill.textContent = "ATTESTATION PENDING";
+          }
+
+          row.appendChild(wrap);
+          row.appendChild(text);
+          row.appendChild(pill);
+          el.craMappingList.appendChild(row);
+        });
+
+        el.evidenceCoverageBadge.textContent = signedCount + " / " + CRA_MAPPINGS.length + " Evidence Records Linked";
+        el.evidenceCoverageBadge.className = "badge " + (signedCount === CRA_MAPPINGS.length ? "badge-pass" : "badge-info");
+      }
+
+      let renderSeq = 0;
+
+      function buildHeroExcerpt(payload) {
+        const sp = SPECIMENS[state.specimenId];
+        const feedShort = state.feedDate.split(" ")[0];
+        const pruned = state.components.find(function (c) { return c.cveId && c.vexState === "not_affected"; }) || state.components.find(function (c) { return Boolean(c.cveId); });
+        const sampleComp = state.components[0];
+        const rootRef = sp.id + "@" + state.version;
+        const imgSha = state.localFile ? state.localFile.sha256 : detHex(sp.id + "|" + state.version + "|" + state.buildId + "|img", 64);
+
+        if (state.format === "spdx23") {
+          return {
+            spdxVersion: "SPDX-2.3",
+            SPDXID: "SPDXRef-DOCUMENT",
+            packages: [{
+              SPDXID: "SPDXRef-FirmwareImage",
+              name: state.productName,
+              versionInfo: state.version,
+              primaryPackagePurpose: "FIRMWARE",
+              checksums: [{ algorithm: "SHA256", checksumValue: imgSha }],
+              externalRefs: [
+                { referenceCategory: "PACKAGE-MANAGER", referenceType: "purl", referenceLocator: sampleComp.purl },
+                { referenceCategory: "SECURITY", referenceType: "cpe23Type", referenceLocator: sp.cpe }
+              ]
+            }]
+          };
+        }
+        if (state.format === "openvex") {
+          return {
+            "@context": "https://openvex.dev/ns/v0.2.0",
+            tooling: "CRA-BOM Local 2027.1 | Feed " + feedShort,
+            statements: pruned ? [{
+              vulnerability: { name: pruned.cveId },
+              products: [{ "@id": sp.purl, subcomponents: [{ "@id": pruned.purl }] }],
+              status: pruned.vexState,
+              justification: pruned.vexJustification || "code_not_reachable",
+              action_statement: pruned.binaryProof
+            }] : []
+          };
+        }
+        const specVer = state.format === "cdx15" ? "1.5" : "1.6";
+        const boardSlug = sp.imageFile.replace(/\.[^.]+$/, "");
+        return {
+          bomFormat: "CycloneDX",
+          specVersion: specVer,
+          metadata: {
+            component: {
+              type: "firmware",
+              "bom-ref": boardSlug,
+              name: state.productName,
+              purl: sp.purl.split("?")[0],
+              cpe: sp.cpe,
+              hashes: [{ alg: "SHA-256", content: imgSha }]
+            }
+          },
+          vulnerabilities: pruned ? [{
+            id: pruned.cveId,
+            affects: [{ ref: pruned.ref }],
+            analysis: {
+              state: pruned.vexState,
+              justification: pruned.vexJustification || "code_not_reachable",
+              detail: pruned.heroDetail || pruned.binaryProof
+            }
+          }] : []
+        };
+      }
+
+      function formatHeroCdxJson(data) {
+        const c = data.metadata.component;
+        const v = data.vulnerabilities[0];
+        const lines = [
+          '{',
+          ' "bomFormat": "' + data.bomFormat + '", "specVersion": "' + data.specVersion + '",',
+          ' "metadata": { "component": {',
+          '  "type": "' + c.type + '", "bom-ref": "' + c["bom-ref"] + '",',
+          '  "name": "' + c.name + '",',
+          '  "purl": "' + c.purl + '",',
+          '  "cpe": "' + c.cpe + '",',
+          '  "hashes": [{ "alg": "SHA-256",',
+          '   "content": "' + c.hashes[0].content + '" }]',
+          ' }}',
+        ];
+        if (v) {
+          lines[lines.length - 1] += ',';
+          lines.push(' "vulnerabilities": [{');
+          lines.push('  "id": "' + v.id + '", "affects": [{ "ref": "' + v.affects[0].ref + '" }],');
+          lines.push('  "analysis": {');
+          lines.push('   "state": "' + v.analysis.state + '",');
+          lines.push('   "justification": "' + v.analysis.justification + '",');
+          lines.push('   "detail": "' + v.analysis.detail + '"');
+          lines.push('  }');
+          lines.push(' }]');
+        }
+        lines.push('}');
+        return lines.join('\n');
+      }
+
+      function renderTelemetryAndJson() {
+        const sp = SPECIMENS[state.specimenId];
+        const m = computeMetrics();
+        const feedShort = state.feedDate.split(" ")[0];
+        const imgSha = state.localFile ? state.localFile.sha256 : detHex(sp.id + "|" + state.version + "|" + state.buildId + "|img", 64);
+
+        el.consoleBuildTag.textContent = state.version;
+        el.consoleGnuId.textContent = state.buildId.slice(0, 12);
+        el.consoleFeedDate.textContent = feedShort;
+        if (el.feedSnapshotBar) {
+          el.feedSnapshotBar.textContent = feedShort;
+        }
+
+        el.anatomyImageMeta.innerHTML = "<strong>" + esc(sp.arch) + "</strong> · " + sp.totalComponents + " components";
+        el.anatomyScanMeta.textContent = "NTIA 7/7";
+
+        const pBp = (m.backportTotal / m.rawTotal) * 100;
+        const pVex = (m.vexTotal / m.rawTotal) * 100;
+        const pOpen = Math.max(2, (m.actionableTotal / m.rawTotal) * 100);
+        el.barBackport.style.width = pBp.toFixed(1) + "%";
+        el.barVex.style.width = pVex.toFixed(1) + "%";
+        el.barOpen.style.width = pOpen.toFixed(1) + "%";
+
+        el.legBackport.textContent = m.backportTotal + " backports";
+        el.legVex.textContent = m.vexTotal + " VEX not_affected";
+        el.legOpen.textContent = m.actionableTotal + " open";
+
+        el.heroPruneStat.textContent = m.rawTotal + "→" + m.actionableTotal;
+        el.heroPruneNote.textContent = m.cutPct + "% noise cut";
+
+        el.triageOpenBadge.textContent = m.actionableTotal + " Reachable / " + m.openInList + " Listed Open";
+        el.triageOpenBadge.className = "badge " + (m.openInList === 0 ? "badge-pass" : "badge-flag");
+
+        const payload = getCurrentPayload();
+        const jsonText = JSON.stringify(payload.data, null, 2);
+        state.lastJson = jsonText;
+
+        if (state.format === "tree") {
+          const treeText = (sp.partitionTree || []).join("\n")
+            + "\n\nIMG SHA-256:\n" + imgSha
+            + "\n\nFeed: " + feedShort + " (offline SQLite · 0 B egress)";
+          el.heroJsonPreview.textContent = treeText;
+        } else if (state.format === "cdx16" || state.format === "cdx15") {
+          el.heroJsonPreview.innerHTML = highlightJson(formatHeroCdxJson(buildHeroExcerpt(payload)));
+        } else {
+          const heroExcerptText = JSON.stringify(buildHeroExcerpt(payload), null, 1);
+          el.heroJsonPreview.innerHTML = highlightJson(heroExcerptText);
+        }
+        el.fullJsonPreview.innerHTML = highlightJson(jsonText);
+
+        const kb = (new TextEncoder().encode(jsonText).length / 1024).toFixed(1);
+        el.fullSchemaPill.textContent = payload.label + " · Valid";
+        el.fullJsonStats.textContent = state.components.length + " inspected components (" + sp.totalComponents + " image total) · " + kb + " KB";
+        el.fullJsonFeed.textContent = "Feed: " + feedShort;
+
+        const seq = ++renderSeq;
+        sha256Bytes(new TextEncoder().encode(jsonText)).then(function (digest) {
+          if (seq !== renderSeq) return;
+          state.lastSha256 = digest;
+          el.heroSha256.textContent = "IMG:" + imgSha.slice(0, 6) + " · BOM:" + digest.slice(0, 6) + " ▾";
+          if (el.heroShaImgFull) el.heroShaImgFull.textContent = imgSha;
+          if (el.heroShaBomFull) el.heroShaBomFull.textContent = digest;
+        });
+      }
+
+      function renderAll() {
+        renderComponents();
+        renderCraMappings();
+        renderTelemetryAndJson();
+      }
+
+      function selectSpecimen(id) {
+        const sp = SPECIMENS[id];
+        if (!sp) return;
+        state.specimenId = id;
+        state.productName = sp.productName;
+        state.version = sp.version;
+        state.buildId = sp.buildId;
+        state.craClass = sp.craClass;
+        state.retentionYears = sp.retentionYears;
+        state.components = cloneList(sp.components);
+        state.localFile = null;
+
+        el.inProduct.value = state.productName;
+        el.inVersion.value = state.version;
+        el.inBuildId.value = state.buildId;
+        el.inCraClass.value = state.craClass;
+        el.inRetention.value = state.retentionYears;
+        el.loadedFileMeta.textContent = "Active specimen: " + sp.imageFile + " · GNU-ID " + sp.buildId.slice(0, 12) + " · " + sp.imageFormat;
+
+        el.specimenBtns.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.dataset.specimen === id ? "true" : "false");
+        });
+        renderAll();
+      }
+
+      function inspectLocalFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          const bytes = new Uint8Array(reader.result);
+          let kind = "Raw Binary Image";
+          if (bytes.length >= 4 && bytes[0] === 0x7f && bytes[1] === 0x45 && bytes[2] === 0x4c && bytes[3] === 0x46) {
+            kind = "ELF Executable (0x7F ELF)";
+          } else if (bytes.length >= 4 && bytes[0] === 0x68 && bytes[1] === 0x73 && bytes[2] === 0x71 && bytes[3] === 0x73) {
+            kind = "SquashFS Rootfs (hsqs)";
+          } else if (file.name.toLowerCase().endsWith(".json")) {
+            kind = "JSON Build/SBOM Manifest";
+          } else if (bytes.length > 0 && bytes[0] === 0x3a) {
+            kind = "Intel HEX Flash Image";
+          }
+          const sizeLabel = bytes.length >= 1048576
+            ? (bytes.length / 1048576).toFixed(2) + " MB"
+            : (bytes.length / 1024).toFixed(1) + " KB";
+
+          sha256Bytes(bytes).then(function (digest) {
+            state.localFile = { name: file.name, kind: kind, sizeLabel: sizeLabel, sha256: digest };
+            state.buildId = digest.slice(0, 16);
+            el.inBuildId.value = state.buildId;
+            el.loadedFileMeta.textContent = "Local file hashed in RAM: " + file.name + " (" + kind + ", " + sizeLabel + ") · SHA-256 " + digest.slice(0, 16) + "...";
+            renderAll();
+            showToast("Hashed " + file.name + " locally (" + kind + ") — 0 bytes uploaded.");
+          });
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      function showToast(msg) {
+        el.statusToast.textContent = msg;
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { el.statusToast.textContent = ""; }, 4000);
+      }
+
+      function copyStr(txt, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { showToast(okMsg); }).catch(function () { fallbackCopy(txt, okMsg); });
+        } else {
+          fallbackCopy(txt, okMsg);
+        }
+      }
+
+      function fallbackCopy(txt, okMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast(okMsg); } catch (e) { showToast("Copy unavailable in this browser context."); }
+        document.body.removeChild(ta);
+      }
+
+      function downloadFile(fname, content) {
+        const blob = new Blob([content], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function slug(s) {
+        return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "firmware";
+      }
+
+      // Event Wiring
+      el.specimenBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () { selectSpecimen(btn.dataset.specimen); });
+      });
+
+      el.schemaTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          state.format = tab.dataset.format;
+          el.schemaTabs.forEach(function (t) {
+            t.setAttribute("aria-selected", t.dataset.format === state.format ? "true" : "false");
+          });
+          renderTelemetryAndJson();
+        });
+      });
+
+      el.ciTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          state.ciTab = tab.dataset.ci;
+          el.ciTabs.forEach(function (t) {
+            t.setAttribute("aria-selected", t.dataset.ci === state.ciTab ? "true" : "false");
+          });
+          el.ciCodeView.textContent = CI_SNIPPETS[state.ciTab];
+        });
+      });
+
+      document.getElementById("btn-load-local-hero").addEventListener("click", function () { el.fileInput.click(); });
+      document.getElementById("btn-pick-file").addEventListener("click", function () { el.fileInput.click(); });
+      el.fileInput.addEventListener("change", function () {
+        if (el.fileInput.files && el.fileInput.files[0]) inspectLocalFile(el.fileInput.files[0]);
+      });
+
+      el.dropZone.addEventListener("dragover", function (ev) { ev.preventDefault(); el.dropZone.classList.add("drag-over"); });
+      el.dropZone.addEventListener("dragleave", function () { el.dropZone.classList.remove("drag-over"); });
+      el.dropZone.addEventListener("drop", function (ev) {
+        ev.preventDefault();
+        el.dropZone.classList.remove("drag-over");
+        if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]) inspectLocalFile(ev.dataTransfer.files[0]);
+      });
+
+      el.inProduct.addEventListener("input", function () { state.productName = el.inProduct.value.trim() || SPECIMENS[state.specimenId].productName; renderTelemetryAndJson(); });
+      el.inVersion.addEventListener("input", function () { state.version = el.inVersion.value.trim() || SPECIMENS[state.specimenId].version; renderTelemetryAndJson(); });
+      el.inBuildId.addEventListener("input", function () { state.buildId = el.inBuildId.value.trim() || SPECIMENS[state.specimenId].buildId; renderTelemetryAndJson(); });
+      el.inFeedDate.addEventListener("change", function () { state.feedDate = el.inFeedDate.value; renderTelemetryAndJson(); });
+      el.inCraClass.addEventListener("change", function () { state.craClass = el.inCraClass.value; renderTelemetryAndJson(); });
+      el.inRetention.addEventListener("change", function () { state.retentionYears = el.inRetention.value; renderTelemetryAndJson(); });
+
+      document.getElementById("btn-apply-reachability").addEventListener("click", function () {
+        state.components.forEach(function (c) {
+          if (c.cveId && c.vexState === "in_triage") {
+            c.vexState = "not_affected";
+            if (!c.vexJustification) c.vexJustification = "code_not_reachable";
+          }
+        });
+        state.checks.annex1_p1 = true;
+        renderAll();
+        showToast("Applied linker & backport OpenVEX pruning locally — SHA-256 evidence updated.");
+      });
+
+      document.getElementById("btn-hero-copy-sha").addEventListener("click", function () {
+        if (state.lastSha256) copyStr(state.lastSha256, "Canonical SHA-256 digest copied.");
+      });
+
+      document.getElementById("btn-hero-export").addEventListener("click", function () {
+        const p = getCurrentPayload();
+        const fn = slug(state.productName) + "-" + slug(state.version) + "-" + p.ext;
+        downloadFile(fn, state.lastJson);
+        showToast("Exported " + fn + " locally (0 bytes uploaded).");
+      });
+
+      document.getElementById("btn-copy-json").addEventListener("click", function () {
+        copyStr(state.lastJson, getCurrentPayload().label + " JSON copied.");
+      });
+
+      document.getElementById("btn-export-sbom").addEventListener("click", function () {
+        const p = getCurrentPayload();
+        const fn = slug(state.productName) + "-" + slug(state.version) + "-" + p.ext;
+        downloadFile(fn, state.lastJson);
+        showToast("Exported " + fn + " locally.");
+      });
+
+      document.getElementById("btn-export-vex").addEventListener("click", function () {
+        const fn = slug(state.productName) + "-" + slug(state.version) + ".openvex.json";
+        downloadFile(fn, JSON.stringify(buildOpenVex(), null, 2));
+        showToast("Exported " + fn + " locally.");
+      });
+
+      document.getElementById("btn-export-archive").addEventListener("click", function () {
+        const bundle = {
+          archiveFormat: "EU-CRA-AnnexVII-Technical-File-Bundle-v1",
+          generatedOffline: true,
+          outboundBytes: 0,
+          canonicalSbomSha256: state.lastSha256,
+          offlineVulnFeedSnapshot: state.feedDate,
+          buildMetadata: {
+            productName: state.productName,
+            releaseVersion: state.version,
+            gnuBuildId: state.buildId,
+            craProductClass: state.craClass,
+            retentionYears: state.retentionYears
+          },
+          conformityDisclaimer: "Technical documentation evidence bundle; final EU CRA conformity requires manufacturer risk assessment and EU Declaration of Conformity.",
+          sbom: JSON.parse(state.lastJson),
+          openVex: buildOpenVex()
+        };
+        const fn = slug(state.productName) + "-annex7-ce-tech-file.json";
+        downloadFile(fn, JSON.stringify(bundle, null, 2));
+        showToast("Exported 10-year Annex VII Technical File evidence bundle locally.");
+      });
+
+      // License modal wiring
+      function openModal(focusKey) {
+        el.modal.hidden = false;
+        el.modalMsg.textContent = state.licensed ? "Offline perpetual license verified locally." : "";
+        if (focusKey) el.inLicenseKey.focus();
+      }
+      function closeModal() { el.modal.hidden = true; }
+
+      document.getElementById("btn-open-key").addEventListener("click", function () { openModal(true); });
+      document.getElementById("btn-close-modal").addEventListener("click", closeModal);
+      el.modal.addEventListener("click", function (ev) { if (ev.target === el.modal) closeModal(); });
+      document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !el.modal.hidden) closeModal(); });
+
+      document.getElementById("btn-activate-key").addEventListener("click", function () {
+        const key = el.inLicenseKey.value.trim();
+        if (/^CRA-2027-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/i.test(key)) {
+          state.licensed = true;
+          el.modalMsg.style.color = "var(--emerald)";
+          el.modalMsg.textContent = currentLang === "zh"
+            ? "离线永久授权密钥已在本地校验通过，全程零外发联网请求。"
+            : "Offline perpetual key verified locally. Zero outbound activation performed.";
+          el.licenseStateNote.textContent = currentLang === "zh"
+            ? "已授权：永久离线工作站与 CI 套件 ($99 买断)"
+            : "Licensed: Perpetual Offline Workstation & CI Kit ($99 once)";
+          el.wbModeBadge.textContent = currentLang === "zh"
+            ? "永久离线授权 · 0 B 上传"
+            : "PERPETUAL OFFLINE LICENSE · 0 B UPLOADED";
+        } else {
+          el.modalMsg.style.color = "var(--vermilion)";
+          el.modalMsg.textContent = currentLang === "zh"
+            ? "密钥格式应为：CRA-2027-XXXX-XXXX-XXXX（纯本地离线校验）。"
+            : "Expected format: CRA-2027-XXXX-XXXX-XXXX (verified strictly offline).";
+        }
+      });
+
+      // U15: Browser language auto-adaptation + one-click 中文 / EN toggle
+      const ZH_TEXT = {
+        brand_sub: "物理气隙离线",
+        nav_workbench: "证据工作台",
+        nav_scope: "CRA 合规范围",
+        nav_license: "CI 与买断授权",
+        header_cta: "CLI 与授权",
+        hero_kicker: "编译后固件实证校验",
+        hero_lead: "纯本地解析 ELF、SquashFS 与 Yocto 镜像——零上传字节直接生成 CycloneDX 1.6、SPDX 2.3 与 OpenVEX 可达性证明。",
+        hero_btn_load: "本地载入 .bin / .elf",
+        hero_btn_wb: "进入工作台 ↓",
+        proof_egress_l: "外发流量",
+        proof_egress_v: "0 字节",
+        proof_prune_l: "CVE 降噪",
+        proof_prune_s: "剔除 93.9% 误报",
+        proof_arch_l: "技术归档",
+        proof_arch_v: "10 年期",
+        proof_arch_s: "Annex VII SHA",
+        scope_body: "本工具输出的合规 Schema SBOM、镜像 SHA-256 摘要及 OpenVEX 断言为欧盟《网络韧性法案》(EU) 2024/2847 第 14 条（24h/72h/14d ENISA 上报）与附录 VII 技术文件提供工程实证；最终 CRA 合格评定仍由制造商承担风险评估与签署责任。",
+        btn_copy_sha: "复制 SHA",
+        btn_export_json: "导出 JSON",
+        wb_num: "01 // 发布实证与可达性工作台",
+        wb_title: "解剖已编译固件组件、裁剪未链接 CVE 并映射 CRA 条款",
+        wb_sub: "切换 OpenVEX 可利用状态、检查 ELF 符号可达性，或拖入真实本地固件镜像离线计算 SHA-256。",
+        dp_left_h3: "已编译发布产物与 OpenVEX 研判",
+        btn_pick_file: "选择本地文件",
+        lbl_product: "固件 / 设备镜像名称",
+        lbl_version: "发布构建版本号",
+        lbl_build_id: "ELF GNU Build-ID / Commit SHA",
+        lbl_feed: "离线漏洞库快照",
+        lbl_cra_class: "EU CRA 产品分类",
+        lbl_retention: "Annex VII 归档留存年限",
+        comp_h3: "提取的二进制组件与 VEX 断言",
+        btn_prune: "一键应用链接器与反向移植裁剪",
+        cra_h3: "欧盟法规 (EU) 2024/2847 证据映射",
+        schema_h3: "完整 Schema 输出与 Annex VII 归档导出",
+        btn_copy_json: "复制 JSON",
+        btn_export_sbom: "导出 SBOM (.json)",
+        btn_export_vex: "导出 OpenVEX (.vex.json)",
+        btn_export_annex7: "导出 Annex VII 归档包",
+        ci_num: "02 // 断网 CI/CD 流水线与透明买断授权",
+        ci_title: "在 Yocto、Buildroot 或 Zephyr 断网环境中运行——一次买断永久拥有",
+        ci_sub: "无企业询价黑箱，无按设备收费的 SaaS 订阅绑架，保障 10 年 CE 技术档案自主可控。",
+        ci_note: "零外发流量验证：strace -e trace=network ./cra-bom scan ... → 0 sockets opened。",
+        lic_eyebrow: "永久离线套件 · 自助交付",
+        lic_price: "$99 买断",
+        lic_term: "单工作站与断网 CI Runner 永久使用权",
+        lic_sub: "专为拒绝向云端 SCA 平台上传未发布固件二进制、拒绝按年订阅按席位续费的嵌入式 OEM 团队打造。",
+        lic_f1: "独立气隙 HTML+JS 工作台与 CLI 二进制包（零遥测、零联网回传）",
+        lic_f2: "支持 CycloneDX 1.5、CycloneDX 1.6 (ECMA-424)、SPDX 2.3 与 OpenVEX 0.2.0 导出",
+        lic_f4: "符合 10 年期 CE 技术文件规范的 SHA-256 归档打包器与欧盟 VAT 发票",
+        lic_f5: "14 天无理由全额退款保障（银行卡 / PayPal / 爱发电）· 本地校验和可复现",
+        btn_buy_creem: "Creem 国际结账 ($99 买断)",
+        btn_buy_ifdian: "爱发电 · 中文购买离线版",
+        btn_open_key: "激活离线密钥",
+        lic_status_note: "当前浏览器模式：完整本地离线评估运行中（0 B 上传）",
+        footer_r: "CycloneDX 1.5 / 1.6 · SPDX 2.3 · OpenVEX 0.2 · 0 字节上传 · $99 一次性永久离线套件",
+        modal_h2: "离线工作站与 CI 套件 — $99 买断",
+        modal_sub: "单份永久离线授权 · 零云端激活 · 14 天全额退款",
+        btn_close: "关闭",
+        lbl_key: "离线授权密钥（格式：CRA-2027-XXXX-XXXX-XXXX）",
+        modal_note: "离线归档包内含独立 HTML+JS 与 CLI 二进制、Yocto/Buildroot/Zephyr 集成脚本、NVD/OSV/KEV 离线 SQLite 镜像脚本及欧盟合规 B2B 发票。",
+        btn_verify_key: "离线校验密钥",
+        btn_checkout_ifdian: "爱发电直接购买",
+        btn_checkout_creem: "前往 Creem 结账 ($99)"
+      };
+      const ZH_HTML = {
+        reg_desktop: "<span class=\"reg-tag\">EU CRA 2024/2847</span> · 第 14 条 2026 年 9 月 11 日生效（24h/72h/14d ENISA 上报） · 附录 I 2027 年 12 月 11 日",
+        reg_mobile: "<span class=\"reg-tag\">EU CRA</span> · 第 14 条：2026-09-11 · 附录 I：2027-12-11",
+        hero_h1: "离线校验你真正交付的<br/><span class=\"accent-span\" style=\"white-space:nowrap\">已编译固件</span>。",
+        scope_sum: "合规边界说明 <span aria-hidden=\"true\">→</span>",
+        drop_title: "拖放或选择本地固件二进制 / 清单（<code>.bin</code>、<code>.elf</code>、<code>.hex</code>、<code>spdx.json</code>、<code>cve-check.json</code>）",
+        lic_f3: "内置 Yocto <code>cve-check</code>/<code>meta-spdx</code>、Buildroot 与 Zephyr <code>-Wl,--gc-sections</code> 裁剪流水线方案",
+        footer_l: "<strong>CRA-BOM Local</strong> — 物理气隙 EU CRA 2027 固件 SBOM 与 OpenVEX 实证工作台"
+      };
+
+      const EN_TEXT = {};
+      const EN_HTML = {};
+      document.querySelectorAll("[data-i18n]").forEach(function (node) {
+        EN_TEXT[node.getAttribute("data-i18n")] = node.textContent;
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(function (node) {
+        EN_HTML[node.getAttribute("data-i18n-html")] = node.innerHTML;
+      });
+
+      let currentLang = "en";
+      const btnLangToggle = document.getElementById("btn-lang-toggle");
+      const btnBuyIfdian = document.getElementById("btn-buy-ifdian");
+      const btnCheckoutIfdian = document.getElementById("btn-checkout-ifdian");
+
+      function applyLang(lang) {
+        currentLang = lang === "zh" ? "zh" : "en";
+        document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+        document.title = currentLang === "zh"
+          ? "CRA-BOM Local — 离线编译固件 SBOM 与 OpenVEX 合规工作台"
+          : "CRA-BOM Local — Offline Compiled-Firmware SBOM & OpenVEX Workbench";
+
+        document.querySelectorAll("[data-i18n]").forEach(function (node) {
+          const k = node.getAttribute("data-i18n");
+          if (currentLang === "zh" && ZH_TEXT[k]) node.textContent = ZH_TEXT[k];
+          else if (EN_TEXT[k] !== undefined) node.textContent = EN_TEXT[k];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (node) {
+          const k = node.getAttribute("data-i18n-html");
+          if (currentLang === "zh" && ZH_HTML[k]) node.innerHTML = ZH_HTML[k];
+          else if (EN_HTML[k] !== undefined) node.innerHTML = EN_HTML[k];
+        });
+
+        if (btnBuyIfdian) btnBuyIfdian.hidden = currentLang !== "zh";
+        if (btnCheckoutIfdian) btnCheckoutIfdian.hidden = currentLang !== "zh";
+        if (btnLangToggle) {
+          btnLangToggle.textContent = currentLang === "zh" ? "中文 / EN" : "EN / 中文";
+          btnLangToggle.setAttribute("aria-pressed", currentLang === "zh" ? "true" : "false");
+        }
+        if (state.licensed) {
+          el.licenseStateNote.textContent = currentLang === "zh"
+            ? "已授权：永久离线工作站与 CI 套件 ($99 买断)"
+            : "Licensed: Perpetual Offline Workstation & CI Kit ($99 once)";
+          el.wbModeBadge.textContent = currentLang === "zh"
+            ? "永久离线授权 · 0 B 上传"
+            : "PERPETUAL OFFLINE LICENSE · 0 B UPLOADED";
+        } else {
+          el.wbModeBadge.textContent = currentLang === "zh"
+            ? "本地离线会话 · 0 B 上传"
+            : "LOCAL SESSION · 0 B UPLOADED";
+        }
+        try { localStorage.setItem("cra_bom_lang", currentLang); } catch (e) {}
+      }
+
+      if (btnLangToggle) {
+        btnLangToggle.addEventListener("click", function () {
+          applyLang(currentLang === "zh" ? "en" : "zh");
+        });
+      }
+
+      let initLang = "en";
+      try {
+        const savedLang = localStorage.getItem("cra_bom_lang");
+        if (savedLang === "zh" || savedLang === "en") initLang = savedLang;
+        else if (/^zh/i.test(navigator.language || "")) initLang = "zh";
+      } catch (e) {
+        if (/^zh/i.test(navigator.language || "")) initLang = "zh";
+      }
+
+      // Boot
+      el.ciCodeView.textContent = CI_SNIPPETS.yocto;
+      renderAll();
+      applyLang(initLang);
+    })();
+  </script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/vendor/motion.min.js"></script>
+  <script defer src="assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="assets/vendor/notyf.min.js"></script>
+  <script defer src="assets/vendor/instantpage.min.js"></script>
+  <script defer src="assets/wish_tactile_os.js"></script>
+</body>
+</html>

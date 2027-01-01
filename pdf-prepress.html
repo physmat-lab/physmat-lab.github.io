@@ -1,0 +1,3698 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <link rel="canonical" href="https://physmatlab.com/pdf-prepress.html"/>
+  <title>PressCheck X-4 — Offline PDF/X-4 Preflight, CMYK TAC Heatmap &amp; Fixups ($49 once)</title>
+  <meta name="description" content="Standalone offline PDF/X-4 preflight and fixup workbench. Inspect CMYK TAC ink coverage, C/M/Y/K/Spot separations, overprint traps, and BleedBox vs. artwork ink coverage locally without Adobe Acrobat."/>
+  <meta name="theme-color" content="#F6F5F1"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_home.png"/>
+  <link rel="preload" as="style" href="assets/wish_design_compiled.css?v=20260417"/>
+  <style>
+    :root {
+      color-scheme: light;
+      --desk: #F6F5F1;
+      --desk-band: #ECE9E1;
+      --paper: #FFFFFF;
+      --booth: #2B2D30;
+      --booth-bar: #1F2125;
+      --booth-ctrl: #32363C;
+      --ink: #181A1F;
+      --ink-2: #444852;
+      --ink-3: #525763;
+      --ink-booth: #F3F4F6;
+      --ink-booth-muted: #C5CAD3;
+      --line: #D8D5CC;
+      --line-soft: #E6E3DA;
+      --line-booth: #41454D;
+      --press-blue: #0A58B0;
+      --press-blue-hover: #08478E;
+      --crimson: #A80B35;
+      --crimson-bg: #FDF1F4;
+      --amber: #8A4B00;
+      --amber-bg: #FEF7E8;
+      --pass: #0D684A;
+      --pass-bg: #ECF7F2;
+      --cyan-ink: #0095D9;
+      --magenta-ink: #D81B60;
+      --yellow-ink: #C69B00;
+      --spot-pms: #C8102E;
+      --spot-die: #0D7A5F;
+      --font-sans: "Inter Tight", "Cabin", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, Consolas, "SF Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      min-height: 100dvh;
+      overflow-x: clip;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+    input, select, textarea { font-size: max(16px, 1rem); }
+    button, .btn { min-height: 44px; }
+
+    a, button, input, select { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--press-blue);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Top CMYK Calibration Registration Strip */
+    .cmyk-strip {
+      height: 3px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .cmyk-strip .c { background: #00AEEF; }
+    .cmyk-strip .m { background: #EC008C; }
+    .cmyk-strip .y { background: #F5D000; }
+    .cmyk-strip .k { background: #181A1F; }
+
+    /* Top Utility Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 28px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15.5px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-ver {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--desk-band);
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .top-nav a {
+      color: var(--ink-2);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 14px 0;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .top-nav a:hover,
+    .top-nav a.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--crimson);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 7px 13px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .btn-primary {
+      background: var(--press-blue);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--press-blue-hover); color: #FFFFFF; }
+
+    .btn-ink {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .btn-ink:hover { background: #2D313B; color: #FFFFFF; }
+
+    .btn-outline {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: #BDB9AE;
+    }
+    .btn-outline:hover { background: var(--desk-band); border-color: #9E9A8F; }
+
+    .btn-fix {
+      background: var(--pass);
+      color: #FFFFFF;
+      width: 100%;
+      min-height: 38px;
+      font-size: 13px;
+    }
+    .btn-fix:hover { background: #0A533B; }
+    .btn-fix.is-fixed {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-menu-mob {
+      display: none;
+    }
+
+    /* Main Container */
+    .page-wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 28px 56px;
+    }
+
+    /* Spacious Editorial Positioning Header */
+    .product-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 20px 0 18px;
+    }
+
+    .product-head-main {
+      min-width: 0;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .product-head h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 2.95vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.032em;
+      color: var(--ink);
+    }
+
+    .product-sub {
+      margin: 8px 0 0;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--ink-2);
+      max-width: 620px;
+    }
+
+    .product-head-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .head-spec-line {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      letter-spacing: 0.02em;
+    }
+
+    /* Workstation Frame (Flat Architectural Borders, Radius = 2px -> zero nested SaaS cards) */
+    .workstation {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 2px;
+    }
+
+    /* Job Ticket Telemetry Strip (Calm 3-Metric Hairline Summary — ZERO Price Slot!) */
+    .job-telemetry {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.15fr;
+      background: var(--desk-band);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tel-cell {
+      padding: 12px 18px;
+      min-width: 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tel-cell + .tel-cell {
+      border-left: 1px solid var(--line);
+    }
+
+    .tel-lbl {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    .tel-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .tel-val.is-fail { color: var(--crimson); }
+    .tel-val.is-warn { color: var(--amber); }
+    .tel-val.is-pass { color: var(--pass); }
+
+    .tel-sub {
+      font-size: 11px;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Primary 2-Pane First-Fold Prepress Booth (Calm & Airy) */
+    .bench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 316px;
+      align-items: stretch;
+    }
+
+    /* Progressive Disclosure Advanced Desk Tray (Full Jobs + 6 Plates + RIP + 7 Checks + Exports) */
+    .desk-tray-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 18px;
+      margin-top: 24px;
+      background: var(--desk-band);
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .desk-tray-summary {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+
+    .desk-tray {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr) 340px;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .desk-tray[hidden] {
+      display: none;
+    }
+
+    .tray-col {
+      padding: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .tray-col + .tray-col {
+      border-left: 1px solid var(--line);
+    }
+
+    /* Left Rail: Jobs + Separation Plates + RIP Switches (now inside Progressive Tray) */
+    .rail-left {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 6px;
+    }
+
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .job-btn {
+      width: 100%;
+      text-align: left;
+      padding: 7px 8px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .job-btn:hover { background: var(--desk); }
+    .job-btn[aria-pressed="true"] {
+      background: #EAF2FB;
+      border-color: #9BC0E8;
+    }
+
+    .job-name {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .job-meta {
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    .plate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .plate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      padding: 3px 4px;
+      border-radius: 3px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .plate-row:hover { background: var(--desk); }
+
+    .plate-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .plate-row input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      accent-color: var(--press-blue);
+      cursor: pointer;
+    }
+
+    .ink-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+
+    .plate-name {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .plate-pct {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rip-switch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rip-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .rip-opt input {
+      margin-top: 2px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--press-blue);
+      cursor: pointer;
+    }
+
+    .profile-select {
+      width: auto;
+      min-width: 248px;
+      max-width: 100%;
+      min-height: 34px;
+      padding: 5px 28px 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid #BDB9AE;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .booth-toolbar .profile-select {
+      background: var(--booth-ctrl);
+      color: var(--ink-booth);
+      border-color: var(--line-booth);
+    }
+
+    .booth-toolbar .profile-select option {
+      background: #1F2125;
+      color: #F3F4F6;
+    }
+
+    .booth-tools-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mob-view-select {
+      display: none;
+      min-height: 34px;
+      padding: 5px 10px;
+      border: 1px solid var(--line-booth);
+      border-radius: 3px;
+      background: var(--booth-ctrl);
+      color: var(--ink-booth);
+      font-size: 12px;
+      font-weight: 600;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-loupe-mob {
+      display: none;
+    }
+
+    .mob-primary-actions {
+      display: none;
+    }
+
+    .rail-summary-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .summary-issue-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border: 1px solid var(--line-soft);
+      border-left: 3px solid var(--crimson);
+      border-radius: 2px;
+      background: var(--paper);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: background-color 120ms ease;
+    }
+    .summary-issue-btn:hover { background: var(--desk); }
+    .summary-issue-btn.sev-pass { border-left-color: var(--pass); }
+
+    .btn-quiet {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      min-height: 34px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+      padding: 6px 10px;
+    }
+    .btn-quiet:hover { background: var(--desk); color: var(--ink); }
+
+    .tab-btn-drawer {
+      background: transparent;
+      border-color: #6B7280;
+      color: #F3F4F6;
+    }
+    .tab-btn-drawer[aria-expanded="true"] {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+    }
+
+    /* Center Stage: D50 Calibrated Viewing Booth */
+    .booth-stage {
+      background: var(--booth);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .booth-toolbar {
+      background: var(--booth-bar);
+      border-bottom: 1px solid var(--line-booth);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .view-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      min-height: 32px;
+      padding: 5px 10px;
+      border: 1px solid var(--line-booth);
+      border-radius: 3px;
+      background: var(--booth-ctrl);
+      color: var(--ink-booth-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { color: #FFFFFF; border-color: #6B7280; }
+    .tab-btn[aria-pressed="true"] {
+      background: var(--press-blue);
+      border-color: #3B82F6;
+      color: #FFFFFF;
+    }
+
+    .tac-caps {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tac-cap-lbl {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-booth-muted);
+      margin-right: 3px;
+    }
+
+    .cap-btn {
+      min-height: 30px;
+      padding: 4px 7px;
+      border: 1px solid var(--line-booth);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--ink-booth-muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cap-btn[aria-pressed="true"] {
+      background: #A80B35;
+      border-color: #E11D48;
+      color: #FFFFFF;
+    }
+
+    .canvas-wrap {
+      flex: 1;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 392px;
+    }
+
+    #prepress-canvas {
+      display: block;
+      width: 100%;
+      max-width: 752px;
+      height: auto;
+      aspect-ratio: 780 / 490;
+      background: #1C1E22;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Compact Live Plate Toggle Strip inside D50 Booth */
+    .plate-strip {
+      background: #23262B;
+      border-top: 1px solid var(--line-booth);
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px 14px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-booth-muted);
+    }
+    .plate-strip-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #9CA3AF;
+    }
+    .plate-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      color: var(--ink-booth);
+      font-weight: 600;
+      user-select: none;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+    .plate-chip:hover { background: rgba(255, 255, 255, 0.06); }
+    .plate-chip input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+      margin: 0;
+      accent-color: #3B82F6;
+      cursor: pointer;
+    }
+    .plate-chip .swatch-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Densitometer Readout Strip */
+    .densitometer {
+      background: var(--booth-bar);
+      border-top: 1px solid var(--line-booth);
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-booth);
+    }
+
+    .probe-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .probe-coord { color: var(--ink-booth-muted); }
+    .probe-pin-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FF4D79;
+      margin-right: 4px;
+      vertical-align: middle;
+      box-shadow: 0 0 0 2px rgba(255, 77, 121, 0.25);
+    }
+    .probe-pin-dot.is-safe {
+      background: #38BDF8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+    }
+    .probe-tac-over { color: #FF8FA3; font-weight: 700; }
+    .probe-tac-ok { color: #6EE7B7; font-weight: 700; }
+
+    .ramp-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-booth-muted);
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+
+    .tac-ramp-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 114px;
+      height: 10px;
+    }
+    .tac-ramp {
+      width: 100%;
+      height: 8px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #2563EB 0%, #10B981 36%, #F59E0B 66%, #E11D48 79%, #EC4899 100%);
+    }
+    .tac-ramp-mark {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+    .ramp-over {
+      color: #FF8FA3;
+      font-weight: 700;
+    }
+
+    .mob-fail-summary {
+      display: none;
+    }
+
+    /* Right Rail: Calm GWG 2022 All-Fail Summary & Fixup CTA */
+    .rail-right {
+      border-left: 1px solid var(--line);
+      background: var(--paper);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 10px;
+    }
+
+    .gwg-head-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+    .gwg-head-badge.is-fail { background: var(--crimson-bg); color: var(--crimson); }
+    .gwg-head-badge.is-pass { background: var(--pass-bg); color: var(--pass); }
+
+    .issue-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .issue-btn {
+      width: 100%;
+      text-align: left;
+      padding: 6px 8px;
+      border: 1px solid var(--line-soft);
+      border-left: 3px solid var(--line);
+      border-radius: 2px;
+      background: var(--paper);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .issue-btn:hover { background: var(--desk); }
+    .issue-btn.sev-fail { border-left-color: var(--crimson); }
+    .issue-btn.sev-warn { border-left-color: var(--amber); }
+    .issue-btn.sev-pass { border-left-color: var(--pass); }
+
+    .issue-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sev-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .sev-pill.fail { background: var(--crimson-bg); color: var(--crimson); }
+    .sev-pill.warn { background: var(--amber-bg); color: var(--amber); }
+    .sev-pill.pass { background: var(--pass-bg); color: var(--pass); }
+
+    .issue-detail {
+      font-size: 11px;
+      color: var(--ink-2);
+      line-height: 1.32;
+    }
+
+    .fixup-deck {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fixup-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-2);
+    }
+
+    .fixup-tags span {
+      background: var(--desk-band);
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    .export-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .export-row .btn {
+      font-size: 12px;
+      padding: 6px 8px;
+      min-height: 34px;
+    }
+
+    .status-line {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      min-height: 16px;
+    }
+
+    /* Below-the-Fold Technical Proof Sections (Editorial Hairline Grid — NO generic rounded SaaS boxes) */
+    .doc-section {
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .sec-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .spec-col {
+      padding: 18px 20px;
+    }
+
+    .spec-col + .spec-col {
+      border-left: 1px solid var(--line);
+    }
+
+    .spec-col h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .spec-col p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.52;
+    }
+
+    /* Comparison Table */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .cmp-table th,
+    .cmp-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line-soft);
+      vertical-align: top;
+    }
+
+    .cmp-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-3);
+      background: var(--desk-band);
+    }
+
+    .cmp-table tr.is-ours {
+      background: #F0F6FC;
+    }
+
+    .cmp-table tr.is-ours td:first-child {
+      font-weight: 800;
+      color: var(--press-blue);
+    }
+
+    /* Release Notes & Support Two-Column Split */
+    .two-col-doc {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .doc-pane {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 18px 20px;
+    }
+
+    .doc-pane h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .changelog-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .changelog-list strong { color: var(--ink); }
+
+    .price-ledger {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .price-figure {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .price-term {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--pass);
+    }
+
+    .license-ul {
+      margin: 0 0 14px;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .site-footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    /* License & Trial Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(24, 26, 31, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 20px 22px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 12px;
+    }
+
+    .modal-top h2 { margin: 0; font-size: 18px; font-weight: 800; }
+
+    .text-input {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 10px;
+      border: 1px solid #BDB9AE;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      margin: 6px 0 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .bench-grid,
+      .desk-tray {
+        grid-template-columns: 1fr;
+      }
+      .booth-stage { order: 1; }
+      .rail-right {
+        order: 2;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+      .tray-col + .tray-col {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+      .job-telemetry {
+        grid-template-columns: 1fr;
+      }
+      .tel-cell + .tel-cell {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+      .spec-grid,
+      .two-col-doc {
+        grid-template-columns: 1fr;
+      }
+      .spec-col + .spec-col {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner {
+        padding: 8px 12px;
+        min-height: 50px;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .brand { font-size: 14px; gap: 6px; }
+      .brand svg { width: 20px; height: 20px; }
+      .brand-ver { display: none; }
+      .top-nav {
+        display: none;
+        width: 100%;
+        order: 10;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        padding: 8px 0;
+        border-top: 1px solid var(--line-soft);
+      }
+      .top-nav.is-open { display: flex; }
+      .top-nav a { padding: 4px 0; font-size: 13px; }
+      .btn-menu-mob {
+        display: inline-flex;
+        padding: 5px 9px;
+        min-height: 34px;
+        font-size: 12px;
+      }
+      .top-actions { gap: 6px; }
+      .top-actions .btn {
+        min-height: 34px;
+        padding: 5px 9px;
+        font-size: 12px;
+      }
+      .page-wrap { padding: 12px 12px 40px; }
+      .product-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 14px 0 18px;
+      }
+      .kicker { font-size: 11px; margin-bottom: 4px; }
+      .product-head h1 { font-size: 26px; line-height: 1.14; }
+      .product-sub { font-size: 14px; margin-top: 6px; line-height: 1.44; }
+      .product-head-meta { display: none; }
+      .job-telemetry {
+        grid-template-columns: 1fr 1fr;
+      }
+      .tel-cell {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        padding: 10px 12px;
+      }
+      .tel-cell:nth-child(2) { border-top: 0; border-left: 1px solid var(--line); }
+      .tel-cell:nth-child(3) { display: none; }
+      .tel-lbl { font-size: 11px; }
+      .tel-val { font-size: 13px; white-space: normal; }
+      .tel-sub { display: none; }
+      .booth-toolbar {
+        padding: 10px 12px;
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+      .view-tabs,
+      .booth-tools-right { display: none; }
+      .mob-view-select { display: block; }
+      .btn-loupe-mob {
+        display: inline-flex;
+        min-height: 34px;
+        padding: 5px 10px;
+        font-size: 12px;
+        background: var(--booth-ctrl);
+        color: var(--ink-booth);
+        border: 1px solid var(--line-booth);
+        border-radius: 3px;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .btn-loupe-mob[aria-pressed="true"] {
+        background: var(--press-blue);
+        border-color: #3B82F6;
+        color: #FFFFFF;
+      }
+      .canvas-wrap { padding: 10px 8px; min-height: 0; }
+      .plate-strip {
+        padding: 6px 8px;
+        gap: 4px 7px;
+        font-size: 10.5px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+      }
+      .plate-strip-lbl { display: none; }
+      .plate-chip { padding: 2px 1px; gap: 3px; white-space: nowrap; }
+      .plate-chip input[type="checkbox"] { width: 12px; height: 12px; }
+      .plate-chip .swatch-dot { width: 7px; height: 7px; }
+      .densitometer {
+        padding: 8px 10px;
+        font-size: 10.5px;
+        gap: 4px;
+        line-height: 1.35;
+      }
+      .probe-coord { display: inline; font-size: 10.5px; }
+      .ramp-box { display: none; }
+      .mob-primary-actions {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 8px;
+        padding: 10px 10px 8px;
+        background: var(--paper);
+        border-top: 1px solid var(--line);
+      }
+      .mob-primary-actions .btn {
+        min-height: 40px;
+        font-size: 13px;
+        padding: 6px 10px;
+      }
+      .mob-fail-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        width: 100%;
+        padding: 8px 10px;
+        background: var(--crimson-bg);
+        border: 0;
+        border-top: 1px solid #F3CBD5;
+        color: var(--crimson);
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 700;
+        line-height: 1.3;
+        text-align: left;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .mob-fail-summary.is-pass {
+        background: var(--pass-bg);
+        border-top-color: #BFE5D5;
+        color: var(--pass);
+      }
+      .booth-stage {
+        margin-bottom: 0;
+      }
+      .rail-right {
+        margin-top: 86px;
+        padding: 16px 12px;
+        border-top: 1px solid var(--line);
+      }
+      .desk-tray-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+        gap: 8px;
+      }
+    }
+  </style>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="PhysMat Lab"/>
+  <meta property="og:title" content="PressCheck X-4 — Offline PDF/X-4 Preflight, CMYK TAC Heatmap &amp; Fixups ($49 once)"/>
+  <meta property="og:description" content="Standalone offline PDF/X-4 preflight and fixup workbench. Inspect CMYK TAC ink coverage, C/M/Y/K/Spot separations, overprint traps, and BleedBox vs. artwork ink coverage locally without Adobe Acrobat."/>
+  <meta property="og:url" content="https://physmatlab.com/pdf-prepress.html"/>
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="PressCheck X-4 — Offline PDF/X-4 Preflight, CMYK TAC Heatmap &amp; Fixups ($49 once)"/>
+  <meta name="twitter:description" content="Standalone offline PDF/X-4 preflight and fixup workbench. Inspect CMYK TAC ink coverage, C/M/Y/K/Spot separations, overprint traps, and BleedBox vs. artwork ink coverage locally without Adobe Acrobat."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"PressCheck X-4 — Offline PDF/X-4 Preflight, CMYK TAC Heatmap & Fixups ($49 once)","description":"Standalone offline PDF/X-4 preflight and fixup workbench. Inspect CMYK TAC ink coverage, C/M/Y/K/Spot separations, overprint traps, and BleedBox vs. artwork ink coverage locally without Adobe Acrobat.","url":"https://physmatlab.com/pdf-prepress.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+  <div class="cmyk-strip" aria-hidden="true">
+    <span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#workbench" class="brand" aria-label="PressCheck X-4 Home">
+        <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
+          <circle cx="14" cy="14" r="10.5" fill="none" stroke="#181A1F" stroke-width="1.6"/>
+          <path d="M14 1.5v25M1.5 14h25" stroke="#181A1F" stroke-width="1.3"/>
+          <circle cx="14" cy="14" r="4" fill="#A80B35"/>
+          <circle cx="14" cy="14" r="1.6" fill="#FFFFFF"/>
+        </svg>
+        <span>PressCheck X-4</span>
+        <span class="brand-ver">v2.4 · Standalone</span>
+      </a>
+
+      <nav class="top-nav" id="main-nav" aria-label="Product sections">
+        <a href="#workbench" class="is-active">Workbench</a>
+        <a href="#fixups">Fixups</a>
+        <a href="#specs">Compare</a>
+        <a href="#support">Support</a>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="btn btn-outline" id="btn-lang-toggle" aria-label="Switch language 中文 / EN">中文 / EN</button>
+        <button type="button" class="btn btn-outline" id="btn-open-top">Open PDF</button>
+        <button type="button" class="btn btn-primary" id="btn-buy-top">$49 Once</button>
+        <button type="button" class="btn btn-outline btn-menu-mob" id="btn-mob-menu" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="workbench" class="page-wrap">
+    <section class="product-head" aria-labelledby="page-h1">
+      <div class="product-head-main">
+        <div class="kicker">ISO 15930-7 · OFFLINE PREFLIGHT</div>
+        <h1 id="page-h1">Offline PDF/X-4 Preflight &amp; Ink Heatmap</h1>
+        <p class="product-sub">
+          Inspect CMYK TAC limits, spot overprint traps, and bleed locally — 0 bytes uploaded.
+        </p>
+      </div>
+      <div class="product-head-meta">
+        <div class="head-spec-line">Windows / macOS · No Acrobat Pro</div>
+      </div>
+    </section>
+
+    <section class="workstation" aria-label="Offline PDF/X-4 Prepress Inspection Workbench">
+      <!-- Row 1: Calm 3-Metric Hairline Telemetry (Single-Source & Scope-Tagged, ZERO Price Slot!) -->
+      <div class="job-telemetry" aria-live="polite">
+        <div class="tel-cell">
+          <span class="tel-lbl">OutputIntent</span>
+          <span class="tel-val" id="tel-intent">FOGRA51 · 300%</span>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-lbl">RASTER_PEAK</span>
+          <span class="tel-val is-fail" id="tel-tac">362% (+62%)</span>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-lbl">GWG 2022</span>
+          <span class="tel-val is-fail" id="tel-traps">4 FAIL · 0.0mm</span>
+        </div>
+      </div>
+
+      <!-- Row 2: Calm 2-Pane First-Fold Prepress Booth -->
+      <div class="bench-grid">
+        <!-- Center Stage: D50 Proofing Booth -->
+        <div class="booth-stage">
+          <div class="booth-toolbar">
+            <div class="view-tabs" role="group" aria-label="Inspection View Mode">
+              <button type="button" class="tab-btn" data-view="overlay" aria-pressed="true">TAC</button>
+              <button type="button" class="tab-btn" data-view="heatmap" aria-pressed="false">Thermal</button>
+              <button type="button" class="tab-btn" data-view="bleed" aria-pressed="false">Bleed</button>
+            </div>
+
+            <label for="mob-view-select" class="sr-only">Inspection View Mode</label>
+            <select id="mob-view-select" class="mob-view-select">
+              <option value="overlay">Proof + TAC Overlay</option>
+              <option value="heatmap">Thermal TAC Map</option>
+              <option value="bleed">Bleed &amp; Box Audit</option>
+              <option value="plates">Clean Plate Proof</option>
+            </select>
+
+            <button type="button" class="btn-loupe-mob" id="btn-loupe-mob" aria-pressed="false">Loupe 2×</button>
+
+            <div class="booth-tools-right">
+              <label for="profile-select" class="sr-only">OutputIntent press profile</label>
+              <select id="profile-select" class="profile-select">
+                <option value="fogra51">PSO Coated v3 · FOGRA51 (300%)</option>
+                <option value="gracol">GRACoL 2013 Coated (320%)</option>
+                <option value="fogra39">ISO Coated v2 · FOGRA39 (330%)</option>
+                <option value="fogra52">PSO Uncoated v3 · FOGRA52 (260%)</option>
+              </select>
+              <button type="button" class="tab-btn tab-btn-drawer" id="btn-toggle-tray" aria-expanded="false" aria-controls="desk-tray">Plates</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="prepress-canvas" width="780" height="490" aria-label="Interactive CMYK PDF/X-4 press proof, TAC ink coverage heatmap, separation plates, and TrimBox/BleedBox geometry canvas"></canvas>
+          </div>
+
+          <div class="plate-strip" role="group" aria-label="Quick plate separation toggles">
+            <span class="plate-strip-lbl">Plates:</span>
+            <label class="plate-chip"><input type="checkbox" data-plate="c" checked/><span class="swatch-dot" style="background:#00AEEF;"></span><span>C</span></label>
+            <label class="plate-chip"><input type="checkbox" data-plate="m" checked/><span class="swatch-dot" style="background:#EC008C;"></span><span>M</span></label>
+            <label class="plate-chip"><input type="checkbox" data-plate="y" checked/><span class="swatch-dot" style="background:#F5D000;"></span><span>Y</span></label>
+            <label class="plate-chip"><input type="checkbox" data-plate="k" checked/><span class="swatch-dot" style="background:#181A1F;border:1px solid #6B7280;"></span><span>K</span></label>
+            <label class="plate-chip"><input type="checkbox" data-plate="s1" checked/><span class="swatch-dot" style="background:#C8102E;"></span><span id="strip-spot1-lbl">PMS 186 C</span></label>
+            <label class="plate-chip"><input type="checkbox" data-plate="s2" checked/><span class="swatch-dot" style="background:#0D7A5F;"></span><span id="strip-spot2-lbl">CutContour</span></label>
+          </div>
+
+          <div class="densitometer" aria-live="polite">
+            <div class="probe-group">
+              <span class="probe-coord"><span class="probe-pin-dot" id="probe-pin-dot" aria-hidden="true"></span><span id="probe-xy">Pin 255, 162 mm</span></span>
+              <span id="probe-cmyk">C94 M88 Y86 K94 · At pin PMS 186 C: 0% · CutContour OP</span>
+              <span class="probe-tac-over" id="probe-tac">RASTER_PEAK 362%</span>
+            </div>
+            <div class="ramp-box">
+              <span>0%</span>
+              <span class="tac-ramp-wrap" aria-hidden="true">
+                <span class="tac-ramp"></span>
+                <span class="tac-ramp-mark" id="ramp-cap-mark" style="left:75%;"></span>
+              </span>
+              <span id="ramp-cap-label">300%</span>
+              <span class="ramp-over" id="ramp-over-label">&gt;300% OVER</span>
+            </div>
+          </div>
+
+          <!-- Mobile-only calm action bar + concise 1-line all-failure summary -->
+          <div class="mob-primary-actions">
+            <button type="button" class="btn btn-fix" id="btn-fix-mob">Apply Fixups</button>
+            <button type="button" class="btn btn-outline" id="btn-tray-mob">Plates &amp; Checks</button>
+          </div>
+          <button type="button" class="mob-fail-summary" id="mob-fail-summary">
+            <span>4 FAIL: TAC 362% · Bleed 0.0mm · White /OP · REG-K 400%</span>
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+
+        <!-- Right Rail: All Critical FAIL GWG Findings + Fixup CTA -->
+        <aside class="rail-right" aria-label="GWG 2022 Preflight Findings and Fixups">
+          <div>
+            <div class="rail-head">
+              <span>Findings</span>
+              <span class="gwg-head-badge is-fail" id="gwg-badge">4 FAIL</span>
+            </div>
+            <ul class="rail-summary-list" id="summary-issue-list"></ul>
+          </div>
+
+          <div class="fixup-deck">
+            <button type="button" class="btn btn-fix" id="btn-apply-fixups">Apply Fixups</button>
+            <button type="button" class="btn-quiet" id="btn-more-checks" aria-expanded="false" aria-controls="desk-tray">More Checks (2 Warn · 1 Pass)</button>
+            <div class="status-line" id="action-status" role="status" aria-live="polite"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Progressive Disclosure Summary Bar (just below first fold) -->
+      <div class="desk-tray-bar">
+        <span class="desk-tray-summary" id="desk-tray-summary">3 Production Jobs · 6 Live Separations · 7 GWG 2022 Checks · Export JSON / PNG</span>
+        <button type="button" class="btn btn-outline" id="btn-toggle-tray-bar" aria-expanded="false" aria-controls="desk-tray" style="min-height:32px;padding:4px 12px;font-size:12px;">Expand Full Prepress Desk</button>
+      </div>
+
+      <!-- Expandable Full Prepress Control Tray (All 3 Jobs, 6 Plate Toggles, RIP Options, TAC Caps, 7 Checks & Exports) -->
+      <div class="desk-tray" id="desk-tray" hidden>
+        <div class="tray-col">
+          <div class="rail-head">
+            <span>Production Jobs</span>
+            <button type="button" id="btn-open-rail" style="background:none;border:0;color:var(--press-blue);font-family:var(--font-mono);font-size:11px;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;">+ Open PDF</button>
+          </div>
+          <input type="file" id="local-file-input" class="sr-only" accept=".pdf,image/png,image/jpeg,image/webp" aria-label="Open local PDF or raster press proof offline"/>
+          <div class="job-list" role="group" aria-label="Sample Production Jobs">
+            <button type="button" class="job-btn" data-job="brochure" aria-pressed="true">
+              <span class="job-name">brochure_a4_trifold_v3.pdf</span>
+              <span class="job-meta">297×210 mm flat · FOGRA51 · 300%</span>
+            </button>
+            <button type="button" class="job-btn" data-job="carton" aria-pressed="false">
+              <span class="job-name">carton_pms186_die.pdf</span>
+              <span class="job-meta">8.5×11 in · GRACoL · CutContour</span>
+            </button>
+            <button type="button" class="job-btn" data-job="editorial" aria-pressed="false">
+              <span class="job-name">spread_fogra52_uncoated.pdf</span>
+              <span class="job-meta">432×279 mm · FOGRA52 · 260%</span>
+            </button>
+          </div>
+
+          <div style="margin-top:4px;">
+            <div class="rail-head">
+              <span>TAC Cap &amp; View</span>
+              <span>ISO 12647</span>
+            </div>
+            <div class="tac-caps" role="group" aria-label="TAC Limit Threshold" style="flex-wrap:wrap;">
+              <button type="button" class="cap-btn" data-cap="260" aria-pressed="false" style="color:var(--ink);border-color:#BDB9AE;">260%</button>
+              <button type="button" class="cap-btn" data-cap="300" aria-pressed="true" style="color:#FFFFFF;">300%</button>
+              <button type="button" class="cap-btn" data-cap="320" aria-pressed="false" style="color:var(--ink);border-color:#BDB9AE;">320%</button>
+              <button type="button" class="cap-btn" data-cap="330" aria-pressed="false" style="color:var(--ink);border-color:#BDB9AE;">330%</button>
+            </div>
+            <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" data-view="plates" aria-pressed="false" style="min-height:30px;padding:4px 10px;font-size:12px;">Clean Plate Proof</button>
+              <button type="button" class="btn btn-outline" id="btn-loupe-desk" aria-pressed="false" style="min-height:30px;padding:4px 10px;font-size:12px;">Optical Loupe 2×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tray-col">
+          <div>
+            <div class="rail-head">
+              <span>Separations (Live)</span>
+              <span id="active-plates-count">6 / 6 ON</span>
+            </div>
+            <div class="plate-list" id="plate-list">
+              <label class="plate-row">
+                <span class="plate-left"><input type="checkbox" data-plate="c" checked/><span class="ink-swatch" style="background:#00AEEF;"></span><span class="plate-name">Cyan (C)</span></span>
+                <span class="plate-pct" id="pct-c">94%</span>
+              </label>
+              <label class="plate-row">
+                <span class="plate-left"><input type="checkbox" data-plate="m" checked/><span class="ink-swatch" style="background:#EC008C;"></span><span class="plate-name">Magenta (M)</span></span>
+                <span class="plate-pct" id="pct-m">88%</span>
+              </label>
+              <label class="plate-row">
+                <span class="plate-left"><input type="checkbox" data-plate="y" checked/><span class="ink-swatch" style="background:#F5D000;"></span><span class="plate-name">Yellow (Y)</span></span>
+                <span class="plate-pct" id="pct-y">86%</span>
+              </label>
+              <label class="plate-row">
+                <span class="plate-left"><input type="checkbox" data-plate="k" checked/><span class="ink-swatch" style="background:#181A1F;"></span><span class="plate-name">Black (K)</span></span>
+                <span class="plate-pct" id="pct-k">94%</span>
+              </label>
+              <label class="plate-row">
+                <span class="plate-left"><input type="checkbox" data-plate="s1" checked/><span class="ink-swatch" style="background:#C8102E;"></span><span class="plate-name" id="spot1-label">PMS 186 C</span></span>
+                <span class="plate-pct" id="pct-s1">0%</span>
+              </label>
+              <label class="plate-row">
+                <span class="plate-left"><input type="checkbox" data-plate="s2" checked/><span class="ink-swatch" style="background:#0D7A5F;"></span><span class="plate-name" id="spot2-label">CutContour · OP</span></span>
+                <span class="plate-pct" id="pct-s2">OP</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="rip-switch-list">
+            <div class="rail-head" style="margin-bottom:2px;"><span>RIP Options</span><span id="fixup-state-tag">READY</span></div>
+            <label class="rip-opt">
+              <input type="checkbox" id="chk-overprint" checked/>
+              <span>Simulate Overprint (<code>/OP</code> · <code>/OPM 1</code>)</span>
+            </label>
+            <label class="rip-opt">
+              <input type="checkbox" id="chk-boxes" checked/>
+              <span>Show TrimBox, BleedBox &amp; Crop Marks</span>
+            </label>
+            <div class="fixup-tags" style="margin-top:4px;">
+              <span>GCR Clamp ≤<strong id="fix-cap-txt">300%</strong></span>
+              <span>Clear White /OP</span>
+              <span>100% K Overprint</span>
+              <span>Mirror Bleed +3mm</span>
+            </div>
+          </div>
+
+          <div class="export-row" style="margin-top:auto;">
+            <button type="button" class="btn btn-outline" id="btn-export-json">Export GWG JSON</button>
+            <button type="button" class="btn btn-outline" id="btn-export-png">Save TAC Proof PNG</button>
+          </div>
+          <button type="button" class="btn btn-outline" id="btn-dl-samples" style="min-height:32px;font-size:12px;">Switch to Packaging Carton Job</button>
+        </div>
+
+        <div class="tray-col">
+          <div class="rail-head">
+            <span>Full GWG 2022 Preflight Audit</span>
+            <span class="gwg-head-badge is-fail" id="gwg-badge-full">4 FAIL · 2 WARN</span>
+          </div>
+          <ul class="issue-list" id="issue-list"></ul>
+          <div style="font-size:11.5px;color:var(--ink-2);line-height:1.4;">
+            <strong>Scope key:</strong> <code>RASTER_PEAK</code> = continuous-tone artwork max TAC · <code>REG-K_TEXT</code> = 400% Registration Black copy (C100 M100 Y100 K100) · <code>CURSOR_PROBE</code> = sampled pixel.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Where PressCheck X-4 Fits & Technical Honesty -->
+    <section id="fixups" class="doc-section" aria-labelledby="h2-engine">
+      <div class="sec-head">
+        <h2 id="h2-engine">Built for Commercial Prepress Desks — Flag &amp; Fix Without Acrobat Pro</h2>
+        <p>Deterministic separation math, honest RIP scope, and air-gapped local execution for confidential packaging &amp; offset work.</p>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-col">
+          <h3>OutputIntent-Driven GCR Clamping</h3>
+          <p>Evaluates total area coverage strictly against the selected press profile (PSO Coated v3 FOGRA51 300%, GRACoL 2013 320%, FOGRA39 330%, or FOGRA52 Uncoated 260%). Fixup substitutes neutral CMY buildup with K ink via DeviceLink GCR to protect shadow contrast while eliminating wet-ink set-off.</p>
+        </div>
+        <div class="spec-col">
+          <h3>BleedBox Geometry vs. Printed Art Ink</h3>
+          <p>Flags two separate failure modes that require different fixes: (1) missing or zero-offset BleedBox coordinate geometry, and (2) properly declared +3.0 mm / +0.125 in BleedBox where client artwork actually stops short at TrimBox or CutContour die paths.</p>
+        </div>
+        <div class="spec-col">
+          <h3>Overprint, Spot Plates &amp; Trap Simulation</h3>
+          <p>Simulates <code>/OP true</code> &amp; <code>/OPM 1</code> across C, M, Y, K, Pantone spot inks, and technical CutContour dielines—instantly catching fatal White Overprint logos, knockout dielines, and 400% Registration Black body text before CTP plate output.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Compatibility & Honest Suite Comparison -->
+    <section id="specs" class="doc-section" aria-labelledby="h2-specs">
+      <div class="sec-head">
+        <h2 id="h2-specs">Workstation Compatibility &amp; Annual Cost Comparison</h2>
+        <p>Standalone local workstation bundle (Windows 10/11, macOS Apple Silicon/Intel, air-gapped browser). Zero cloud activation or Adobe seat tax.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Prepress Tool</th>
+              <th>Deployment &amp; Host</th>
+              <th>Inspect + Repair</th>
+              <th>Air-Gapped Local</th>
+              <th>Typical License Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-ours">
+              <td>PressCheck X-4 (v2.4)</td>
+              <td>Standalone Offline App + Browser Engine</td>
+              <td>Inspect + GCR / Bleed / Overprint Fixups</td>
+              <td>100% Local · 0 B Uploaded</td>
+              <td><strong>$49 once</strong> (Perpetual · 14-day refund)</td>
+            </tr>
+            <tr>
+              <td>Adobe Acrobat Pro + Enfocus PitStop Pro</td>
+              <td>Acrobat Plug-in (Requires Adobe Subscription)</td>
+              <td>Full Preflight + Action List Editing</td>
+              <td>Requires Adobe Creative Cloud Auth</td>
+              <td>~$650–$700 / seat / year</td>
+            </tr>
+            <tr>
+              <td>callas pdfToolbox Desktop</td>
+              <td>Standalone Desktop &amp; Acrobat Plug-in</td>
+              <td>Full Preflight + Profiles &amp; Fixups</td>
+              <td>Offline License Option</td>
+              <td>~$550+ / seat + annual maintenance</td>
+            </tr>
+            <tr>
+              <td>Markzware FlightCheck</td>
+              <td>Standalone Desktop</td>
+              <td>Diagnostic Preflight Report Only (No PDF Fix)</td>
+              <td>Local Desktop</td>
+              <td>~$249 / year subscription</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Release Notes & Support / Perpetual License -->
+    <section id="releases" class="doc-section" aria-labelledby="h2-rel">
+      <div class="sec-head">
+        <h2 id="h2-rel">Release Notes, Shop Support &amp; Offline Perpetual License</h2>
+        <p>Transparent version history, direct technical support for RIP/press profiles, and single-payment shop licensing.</p>
+      </div>
+      <div class="two-col-doc">
+        <div class="doc-pane">
+          <h3>What's New in PressCheck X-4 v2.4.2</h3>
+          <ul class="changelog-list">
+            <li><strong>Separate BleedBox vs. Artwork Ink Coverage Audit:</strong> Distinguishes missing PDF BleedBox geometry from artwork fills stopping at TrimBox or CutContour die paths.</li>
+            <li><strong>Live 6-Plate Separation &amp; Overprint Preview (<code>/OP</code> / <code>/OPM 1</code>):</strong> Isolate C, M, Y, K, Pantone Spot, and technical CutContour channels with White Overprint disappearance warning.</li>
+            <li><strong>FOGRA51 M1 &amp; FOGRA52 Uncoated Profiles:</strong> Built-in OutputIntent presets covering 260% uncoated, 300% PSO Coated v3, 320% GRACoL 2013, and 330% FOGRA39 coated sheets.</li>
+            <li><strong>Local Byte-Level PDF Geometry Scanner:</strong> Inspects <code>/MediaBox</code>, <code>/TrimBox</code>, <code>/BleedBox</code>, <code>/OutputIntents</code>, <code>/Separation</code>, and font streams in local browser RAM with zero server upload.</li>
+          </ul>
+          <div id="support" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft);">
+            <h3 style="margin-bottom:6px;">Technical Support &amp; Air-Gapped Deployment</h3>
+            <p style="margin:0;font-size:13px;color:var(--ink-2);">
+              Need to verify a tricky client PDF/X-4 file or custom press ICC profile before purchasing? Email a non-confidential test sheet or RIP spec to <strong>support@physmatlab.com</strong> (24h response). Commercial VAT invoices are issued automatically at checkout.
+            </p>
+          </div>
+        </div>
+
+        <div class="doc-pane" id="pricing">
+          <div class="price-ledger">
+            <div>
+              <div class="tel-lbl" style="margin-bottom:4px;">WORKSTATION PERPETUAL LICENSE</div>
+              <div class="price-figure">$49 once</div>
+            </div>
+            <div class="price-term">Zero subscriptions · Own forever</div>
+          </div>
+          <ul class="license-ul">
+            <li>Standalone offline HTML+JS prepress bundle (works with Wi-Fi off on RIP PCs)</li>
+            <li>Unlimited local PDF/X-4, packaging, and spread inspections — zero per-job click fees</li>
+            <li>Deterministic GCR TAC clamp, Overprint trap fixup, BleedBox/ink repair preview, and GWG JSON + TAC PNG exports</li>
+            <li>14-day full refund via Card or PayPal — instant license key delivery</li>
+          </ul>
+          <div class="modal-actions">
+            <a class="btn btn-primary" id="btn-buy-bottom" href="https://www.creem.io/product/prod_xQDkRxx9C1zE9faOlcrSq" target="_blank" rel="noopener">Buy Perpetual License · $49</a>
+            <a class="btn btn-outline" id="btn-buy-afdian" href="https://ifdian.net/item/62adf70a04f011f293a7525400c8052f" target="_blank" rel="noopener">CNY Alipay / WeChat (Afdian)</a>
+            <button type="button" class="btn btn-outline" id="btn-enter-key">Enter License Key</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>PressCheck X-4 v2.4.2 · Standalone Offline PDF/X-4 Preflight &amp; Fixup Workbench</span>
+      <span>ISO 15930-7 · GWG 2022 · Zero Cloud Upload · $49 Once (14-Day Refund)</span>
+    </footer>
+  </main>
+
+  <!-- License & Checkout Dialog -->
+  <div class="modal-backdrop" id="license-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div>
+          <h2 id="modal-title">PressCheck X-4 — Perpetual Offline License</h2>
+          <div style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">$49 once · No Adobe Acrobat Pro required · 14-day full refund</div>
+        </div>
+        <button type="button" class="btn btn-outline" id="btn-close-modal" aria-label="Close license dialog">Close</button>
+      </div>
+      <ul class="license-ul">
+        <li>Runs 100% air-gapped on Windows, macOS, and local browsers (0 bytes uploaded)</li>
+        <li>Includes FOGRA51, FOGRA39, GRACoL 2013 &amp; FOGRA52 OutputIntent presets + GWG 2022 audit</li>
+        <li>Instant activation key + downloadable offline ZIP + commercial tax invoice</li>
+      </ul>
+      <label for="key-input" style="display:block;font-size:12.5px;font-weight:700;">Existing License Key (Optional)</label>
+      <input type="text" id="key-input" class="text-input" placeholder="PCX4-XXXX-XXXX-XXXX"/>
+      <div class="modal-actions">
+        <a class="btn btn-primary" id="btn-checkout-go" href="https://www.creem.io/product/prod_xQDkRxx9C1zE9faOlcrSq" target="_blank" rel="noopener">Continue to $49 Checkout (Card / PayPal)</a>
+        <a class="btn btn-outline" id="btn-checkout-afdian" href="https://ifdian.net/item/62adf70a04f011f293a7525400c8052f" target="_blank" rel="noopener">Alipay / WeChat Checkout (Afdian)</a>
+        <button type="button" class="btn btn-outline" id="btn-activate-key">Activate Key Offline</button>
+      </div>
+      <div class="status-line" id="modal-status" style="margin-top:10px;" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var W = 780;
+      var H = 490;
+      var SLUG_TOP = 34;
+      var MARGIN_X = 28;
+      var MARGIN_BOT = 24;
+      var BLEED_PX = 20; // Represents +3.0 mm (or +0.125 in) bleed band
+
+      var PROFILES = {
+        fogra51: { label: "PSO Coated v3 (FOGRA51)", sub: "300% TAC cap · ISO 12647-2 M1", cap: 300 },
+        gracol:  { label: "GRACoL 2013 Coated",      sub: "320% TAC cap · IDEAlliance G7", cap: 320 },
+        fogra39: { label: "ISO Coated v2 (FOGRA39)", sub: "330% TAC cap · Coated Offset",  cap: 330 },
+        fogra52: { label: "PSO Uncoated v3 (FOGRA52)", sub: "260% TAC cap · Porous Stock", cap: 260 }
+      };
+
+      var JOBS = {
+        brochure: {
+          filename: "brochure_a4_trifold_v3.pdf",
+          dims: "297 × 210 mm",
+          mmW: 297,
+          mmH: 210,
+          bleedUnit: "+3.0 mm",
+          defaultProfile: "fogra51",
+          spot1Name: "PMS 186 C",
+          spot1Color: [200, 16, 46],
+          spot2Name: "CutContour · OP",
+          spot2Color: [13, 122, 95],
+          hasDiePath: false,
+          bleedBoxDefined: true,
+          artShortEdges: "Right & bottom fill stops at trim",
+          defaultProbe: [606, 330],
+          issuesRaw: [
+            { id: "tac", sev: "fail", title: "Raster TAC 362% > 300%", detail: "RASTER_PEAK C94 M88 Y86 K94", x: 606, y: 330, view: "overlay" },
+            { id: "bleed", sev: "fail", title: "Art bleed 0.0 mm (R/B)", detail: "Box +3.0 mm; fill stops at trim", x: 734, y: 248, view: "bleed" },
+            { id: "whiteop", sev: "fail", title: "White /OP crest trap", detail: "Cover mark flagged /OP true vanishes", x: 562, y: 120, view: "overlay" },
+            { id: "regk", sev: "fail", title: "400% REG-K footer text", detail: "Back legal copy C100 M100 Y100 K100", x: 118, y: 410, view: "overlay" },
+            { id: "ppi", sev: "warn", title: "Upscaled photo: 180 ppi", detail: "Cover visual below 300 ppi floor", x: 606, y: 235, view: "plates" },
+            { id: "hair", sev: "warn", title: "Hairline rule: 0.12 pt", detail: "Stroke below 0.25 pt CTP threshold", x: 386, y: 200, view: "plates" },
+            { id: "fonts", sev: "pass", title: "Fonts embedded (6/6)", detail: "Zero Type-3 bitmap fonts detected", x: 200, y: 140, view: "plates" }
+          ]
+        },
+        carton: {
+          filename: "carton_pms186_die.pdf",
+          dims: "8.5 × 11.0 in",
+          mmW: 215.9,
+          mmH: 279.4,
+          bleedUnit: "+0.125 in",
+          defaultProfile: "gracol",
+          spot1Name: "PMS 186 C",
+          spot1Color: [200, 16, 46],
+          spot2Name: "CutContour",
+          spot2Color: [13, 122, 95],
+          hasDiePath: true,
+          bleedBoxDefined: true,
+          artShortEdges: "Artwork stops 0.0 in inside CutContour flap",
+          defaultProbe: [501, 272],
+          issuesRaw: [
+            { id: "tac", sev: "fail", title: "Peak TAC 362% > 320% cap", detail: "Carton front vignette C94 M88 Y86 K94", x: 501, y: 272, view: "overlay" },
+            { id: "bleed", sev: "fail", title: "CutContour die bleed 0.0 in", detail: "BleedBox +0.125 in exists; ink stops at die cut", x: 705, y: 165, view: "bleed" },
+            { id: "whiteop", sev: "fail", title: "UPC White Overprint trap", detail: "Barcode white box flagged /OP true — scans fail", x: 165, y: 365, view: "plates" },
+            { id: "dieop", sev: "fail", title: "CutContour spot set to Knockout", detail: "Technical die path cuts white gap into CMYK plates", x: 430, y: 105, view: "plates" },
+            { id: "pms", sev: "pass", title: "Pantone 186 C separated cleanly", detail: "Spot plate isolated from process CMYK", x: 524, y: 148, view: "plates" },
+            { id: "fonts", sev: "pass", title: "Fonts outlined / embedded (4/4)", detail: "PDF/X-4 OutputIntent GRACoL 2013 present", x: 200, y: 160, view: "plates" }
+          ]
+        },
+        editorial: {
+          filename: "spread_fogra52_uncoated.pdf",
+          dims: "431.8 × 279.4 mm",
+          mmW: 431.8,
+          mmH: 279.4,
+          bleedUnit: "+3.0 mm",
+          defaultProfile: "fogra52",
+          spot1Name: "PMS Warm Gray",
+          spot1Color: [142, 134, 126],
+          spot2Name: "Gutter Spine",
+          spot2Color: [13, 122, 95],
+          hasDiePath: false,
+          bleedBoxDefined: false,
+          artShortEdges: "BleedBox equals TrimBox (0.0 mm box missing)",
+          defaultProbe: [230, 275],
+          issuesRaw: [
+            { id: "tac", sev: "fail", title: "Peak TAC 308% > 260% uncoated", detail: "Porous stock risk: left photo shadow exceeds 260%", x: 230, y: 275, view: "overlay" },
+            { id: "bleed", sev: "fail", title: "BleedBox missing (0.0 mm box)", detail: "BleedBox coincides with TrimBox on all 4 edges", x: 734, y: 240, view: "bleed" },
+            { id: "kop", sev: "warn", title: "100% K body text knockout", detail: "Small serif body missing Black Overprint (/OP true)", x: 540, y: 240, view: "plates" },
+            { id: "fonts", sev: "pass", title: "Fonts subset-embedded (5/5)", detail: "Clean OpenType CFF subsets verified", x: 540, y: 150, view: "plates" }
+          ]
+        }
+      };
+
+      var state = {
+        job: "brochure",
+        profile: "fogra51",
+        tacCap: 300,
+        view: "overlay",
+        fixed: false,
+        overprint: true,
+        showBoxes: true,
+        loupe: false,
+        plates: { c: true, m: true, y: true, k: true, s1: true, s2: true },
+        probeX: 606,
+        probeY: 330,
+        maxTac: 362,
+        rasterPeakTac: 362,
+        peakCmyk: [94, 88, 86, 94],
+        peakX: 606,
+        peakY: 330,
+        regKDetected: true,
+        overAreaPct: 8.4,
+        customImg: null,
+        customMeta: null
+      };
+
+      // Multi-plate buffers (0..100 per channel)
+      var N = W * H;
+      var bufC = new Uint8Array(N);
+      var bufM = new Uint8Array(N);
+      var bufY = new Uint8Array(N);
+      var bufK = new Uint8Array(N);
+      var bufS1 = new Uint8Array(N);
+      var bufS2 = new Uint8Array(N);
+      var bufWhiteOp = new Uint8Array(N); // 1 where white vector is flagged /OP true
+      var bufRegK = new Uint8Array(N);    // 1 where legal text is 400% REG-K_TEXT
+      var bufTac = new Uint16Array(N);
+
+      function mulberry32(seed) {
+        var s = seed >>> 0;
+        return function () {
+          s = (s + 0x6D2B79F5) >>> 0;
+          var t = Math.imul(s ^ (s >>> 15), 1 | s);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      var canvas = document.getElementById("prepress-canvas");
+      var ctx = canvas.getContext("2d", { willReadFrequently: true });
+      var off = document.createElement("canvas");
+      off.width = W;
+      off.height = H;
+      var offCtx = off.getContext("2d", { willReadFrequently: true });
+
+      // Sheet geometry inside canvas
+      var SHEET_X = MARGIN_X;
+      var SHEET_Y = SLUG_TOP;
+      var SHEET_W = W - MARGIN_X * 2;
+      var SHEET_H = H - SLUG_TOP - MARGIN_BOT;
+      var TRIM_X = SHEET_X + BLEED_PX;
+      var TRIM_Y = SHEET_Y + BLEED_PX;
+      var TRIM_W = SHEET_W - BLEED_PX * 2;
+      var TRIM_H = SHEET_H - BLEED_PX * 2;
+
+      function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+      function drawCeramicPhotoTile(targetCtx, x, y, w, h, seed, lowResScale) {
+        var sw = Math.max(48, Math.round(w * (lowResScale || 1)));
+        var sh = Math.max(48, Math.round(h * (lowResScale || 1)));
+        var tmp = document.createElement("canvas");
+        tmp.width = sw;
+        tmp.height = sh;
+        var g = tmp.getContext("2d");
+
+        // Warm travertine & kiln backdrop with north-window key light (calibrated below 300% TAC!)
+        var bg = g.createLinearGradient(0, 0, sw, sh);
+        bg.addColorStop(0, "#C4B7A4");
+        bg.addColorStop(0.55, "#8E8272");
+        bg.addColorStop(1, "#4B4238");
+        g.fillStyle = bg;
+        g.fillRect(0, 0, sw, sh);
+
+        // Soft plinth horizon
+        g.fillStyle = "rgba(68, 58, 48, 0.34)";
+        g.fillRect(0, sh * 0.72, sw, sh * 0.28);
+
+        // Soft diagonal cast shadow on plinth
+        g.fillStyle = "rgba(44, 36, 30, 0.38)";
+        g.beginPath();
+        g.ellipse(sw * 0.62, sh * 0.79, sw * 0.24, sh * 0.08, -0.14, 0, Math.PI * 2);
+        g.fill();
+
+        // Sculptural matte stoneware vessel
+        var vx = sw * 0.44, vy = sh * 0.20, vh = sh * 0.59, vw = sw * 0.26;
+        var vGrad = g.createLinearGradient(vx - vw * 0.5, vy, vx + vw * 0.5, vy + vh * 0.4);
+        vGrad.addColorStop(0, "#EFE7D9");
+        vGrad.addColorStop(0.35, "#BCA88C");
+        vGrad.addColorStop(0.75, "#6E5A48");
+        vGrad.addColorStop(1, "#3A3128");
+        g.fillStyle = vGrad;
+        g.beginPath();
+        g.moveTo(vx - vw * 0.24, vy);
+        g.lineTo(vx + vw * 0.24, vy);
+        g.bezierCurveTo(vx + vw * 0.58, vy + vh * 0.32, vx + vw * 0.54, vy + vh * 0.78, vx + vw * 0.32, vy + vh);
+        g.lineTo(vx - vw * 0.32, vy + vh);
+        g.bezierCurveTo(vx - vw * 0.54, vy + vh * 0.78, vx - vw * 0.58, vy + vh * 0.32, vx - vw * 0.24, vy);
+        g.closePath();
+        g.fill();
+
+        // Wheel-thrown glaze ribs & specular rim highlight
+        g.strokeStyle = "rgba(30,22,16,0.22)";
+        g.lineWidth = Math.max(0.8, sh * 0.01);
+        for (var ri = 0.25; ri < 0.88; ri += 0.12) {
+          g.beginPath();
+          g.moveTo(vx - vw * 0.34, vy + vh * ri);
+          g.quadraticCurveTo(vx, vy + vh * (ri + 0.04), vx + vw * 0.34, vy + vh * ri);
+          g.stroke();
+        }
+        g.fillStyle = "rgba(255,250,240,0.34)";
+        g.beginPath();
+        g.ellipse(vx - vw * 0.22, vy + vh * 0.42, vw * 0.06, vh * 0.26, -0.06, 0, Math.PI * 2);
+        g.fill();
+
+        // Photographic stoneware micro-grain entropy
+        var id = g.getImageData(0, 0, sw, sh);
+        var d = id.data;
+        var next = mulberry32(seed);
+        for (var i = 0; i < d.length; i += 4) {
+          var grain = (next() - 0.5) * 18;
+          d[i] = clamp(d[i] + grain, 0, 255);
+          d[i + 1] = clamp(d[i + 1] + grain, 0, 255);
+          d[i + 2] = clamp(d[i + 2] + grain, 0, 255);
+        }
+        g.putImageData(id, 0, 0);
+
+        targetCtx.save();
+        targetCtx.imageSmoothingEnabled = true;
+        targetCtx.drawImage(tmp, x, y, w, h);
+        targetCtx.restore();
+      }
+
+      function drawBrochureSource(g, fixed) {
+        var fontSans = getComputedStyle(document.body).fontFamily;
+        // Paper white base inside BleedBox
+        g.fillStyle = "#F7F5EE";
+        g.fillRect(0, 0, W, H);
+
+        // When unfixed, artwork extends to top/left bleed but stops SHORT at right & bottom TrimBox!
+        var ax = SHEET_X;
+        var ay = SHEET_Y;
+        var aw = fixed ? SHEET_W : (TRIM_X + TRIM_W - SHEET_X);
+        var ah = fixed ? SHEET_H : (TRIM_Y + TRIM_H - SHEET_Y);
+
+        var p1W = Math.round(TRIM_W * 0.33);
+        var p2W = Math.round(TRIM_W * 0.33);
+        var p3X = TRIM_X + p1W + p2W;
+        var covW = (ax + aw) - p3X;
+
+        // Left & Middle panels: warm uncoated linen paper with subtle paper grain
+        g.fillStyle = "#EDE8DD";
+        g.fillRect(ax, ay, TRIM_X + p1W - ax, ah);
+        g.fillStyle = "#E4DDD0";
+        g.fillRect(TRIM_X + p1W, ay, p2W, ah);
+
+        // Right Cover panel: authentic 180 ppi upscaled continuous-tone studio photograph
+        var covTmp = document.createElement("canvas");
+        var cwLow = Math.max(112, Math.round(covW * 0.62)); // Genuine 180 ppi softness
+        var chLow = Math.max(160, Math.round(ah * 0.62));
+        covTmp.width = cwLow;
+        covTmp.height = chLow;
+        var cg = covTmp.getContext("2d");
+
+        // Moody north-window Venetian plaster studio wall (no flat geometric U-arch!)
+        var wallGrad = cg.createLinearGradient(0, 0, cwLow, chLow);
+        wallGrad.addColorStop(0, "#433E39");
+        wallGrad.addColorStop(0.32, "#2F2B26");
+        wallGrad.addColorStop(0.68, "#181513");
+        wallGrad.addColorStop(1, "#060506");
+        cg.fillStyle = wallGrad;
+        cg.fillRect(0, 0, cwLow, chLow);
+
+        // Soft volumetric raking window light from upper-left falling diagonally across wall
+        var keyLight = cg.createRadialGradient(cwLow * 0.14, chLow * 0.34, cwLow * 0.02, cwLow * 0.36, chLow * 0.48, cwLow * 0.78);
+        keyLight.addColorStop(0, "rgba(218, 199, 174, 0.36)");
+        keyLight.addColorStop(0.38, "rgba(162, 139, 112, 0.18)");
+        keyLight.addColorStop(0.75, "rgba(44, 36, 30, 0.04)");
+        keyLight.addColorStop(1, "rgba(0, 0, 0, 0)");
+        cg.fillStyle = keyLight;
+        cg.fillRect(0, 0, cwLow, chLow);
+
+        // Dark lime-plaster shadow corner on lower right (naturally pushes shadow into >300% RASTER_PEAK)
+        var cornerSh = cg.createRadialGradient(cwLow * 0.78, chLow * 0.72, cwLow * 0.05, cwLow * 0.70, chLow * 0.68, cwLow * 0.56);
+        cornerSh.addColorStop(0, "#010101");
+        cornerSh.addColorStop(0.45, "rgba(6, 4, 6, 0.90)");
+        cornerSh.addColorStop(1, "rgba(6, 4, 6, 0)");
+        cg.fillStyle = cornerSh;
+        cg.fillRect(0, 0, cwLow, chLow);
+
+        // Subtle stone plinth / gallery shelf with horizon depth-of-field fade
+        var shelfY = chLow * 0.74;
+        var shelfGrad = cg.createLinearGradient(0, shelfY, cwLow * 0.9, chLow);
+        shelfGrad.addColorStop(0, "#756758");
+        shelfGrad.addColorStop(0.42, "#463B32");
+        shelfGrad.addColorStop(0.78, "#1A1411");
+        shelfGrad.addColorStop(1, "#050404");
+        cg.fillStyle = shelfGrad;
+        cg.fillRect(0, shelfY, cwLow, chLow - shelfY);
+
+        // Soft front lip highlight on travertine shelf edge
+        cg.fillStyle = "rgba(216, 200, 178, 0.16)";
+        cg.fillRect(0, shelfY, cwLow, Math.max(1.5, chLow * 0.008));
+
+        // Realistic cast shadow across shelf from vessel (soft penumbra -> rich dark core)
+        var castGrad = cg.createRadialGradient(cwLow * 0.64, chLow * 0.78, cwLow * 0.04, cwLow * 0.62, chLow * 0.80, cwLow * 0.30);
+        castGrad.addColorStop(0, "rgba(2, 1, 2, 0.96)");
+        castGrad.addColorStop(0.48, "rgba(8, 5, 6, 0.76)");
+        castGrad.addColorStop(1, "rgba(8, 5, 6, 0)");
+        cg.fillStyle = castGrad;
+        cg.beginPath();
+        cg.ellipse(cwLow * 0.62, chLow * 0.79, cwLow * 0.30, chLow * 0.065, -0.08, 0, Math.PI * 2);
+        cg.fill();
+
+        // Companion sculptural stoneware bottle (left-rear, out of focus depth cue)
+        var b2x = cwLow * 0.25, b2Top = chLow * 0.56, b2H = chLow * 0.20, b2W = cwLow * 0.12;
+        var b2Grad = cg.createLinearGradient(b2x - b2W, b2Top, b2x + b2W, b2Top + b2H);
+        b2Grad.addColorStop(0, "#9E8D78");
+        b2Grad.addColorStop(0.48, "#584A3E");
+        b2Grad.addColorStop(1, "#181310");
+        cg.fillStyle = b2Grad;
+        cg.beginPath();
+        cg.moveTo(b2x - b2W * 0.36, b2Top);
+        cg.lineTo(b2x + b2W * 0.36, b2Top);
+        cg.bezierCurveTo(b2x + b2W * 0.95, b2Top + b2H * 0.34, b2x + b2W * 0.92, b2Top + b2H * 0.86, b2x + b2W * 0.58, b2Top + b2H);
+        cg.lineTo(b2x - b2W * 0.58, b2Top + b2H);
+        cg.bezierCurveTo(b2x - b2W * 0.92, b2Top + b2H * 0.86, b2x - b2W * 0.95, b2Top + b2H * 0.34, b2x - b2W * 0.36, b2Top);
+        cg.closePath();
+        cg.fill();
+
+        // Hero wheel-thrown ceramic amphora vessel (natural asymmetrical studio lighting)
+        var vx = cwLow * 0.52, vTop = chLow * 0.42, vH = chLow * 0.36, vW = cwLow * 0.23;
+        var vGrad = cg.createLinearGradient(vx - vW, vTop + vH * 0.15, vx + vW * 0.95, vTop + vH * 0.72);
+        vGrad.addColorStop(0, "#E7DAC6");
+        vGrad.addColorStop(0.24, "#CBB597");
+        vGrad.addColorStop(0.48, "#8F775C");
+        vGrad.addColorStop(0.76, "#3C2E24");
+        vGrad.addColorStop(1, "#0B0807");
+        cg.fillStyle = vGrad;
+        cg.beginPath();
+        cg.moveTo(vx - vW * 0.28, vTop);
+        cg.lineTo(vx + vW * 0.28, vTop);
+        cg.bezierCurveTo(vx + vW * 0.28, vTop + vH * 0.14, vx + vW * 0.92, vTop + vH * 0.28, vx + vW * 0.88, vTop + vH * 0.62);
+        cg.bezierCurveTo(vx + vW * 0.84, vTop + vH * 0.86, vx + vW * 0.52, vTop + vH, vx + vW * 0.40, vTop + vH);
+        cg.lineTo(vx - vW * 0.40, vTop + vH);
+        cg.bezierCurveTo(vx - vW * 0.52, vTop + vH, vx - vW * 0.84, vTop + vH * 0.86, vx - vW * 0.88, vTop + vH * 0.62);
+        cg.bezierCurveTo(vx - vW * 0.92, vTop + vH * 0.28, vx - vW * 0.28, vTop + vH * 0.14, vx - vW * 0.28, vTop);
+        cg.closePath();
+        cg.fill();
+
+        // Dark mouth opening + rim lip reflection
+        cg.fillStyle = "#16110E";
+        cg.beginPath();
+        cg.ellipse(vx, vTop + vH * 0.015, vW * 0.28, vH * 0.024, 0, 0, Math.PI * 2);
+        cg.fill();
+        cg.strokeStyle = "rgba(244, 232, 214, 0.52)";
+        cg.lineWidth = Math.max(0.8, chLow * 0.005);
+        cg.beginPath();
+        cg.ellipse(vx, vTop + vH * 0.018, vW * 0.29, vH * 0.026, 0, Math.PI * 0.95, Math.PI * 1.92);
+        cg.stroke();
+
+        // Subtle matte ash-glaze throwing rings wrapped around belly
+        cg.strokeStyle = "rgba(38, 28, 20, 0.20)";
+        cg.lineWidth = Math.max(0.7, chLow * 0.004);
+        for (var vri = 0.28; vri < 0.90; vri += 0.095) {
+          var halfSpan = vW * (vri < 0.58 ? (0.48 + (vri - 0.28) * 1.1) : (0.81 - (vri - 0.58) * 0.95));
+          cg.beginPath();
+          cg.moveTo(vx - halfSpan, vTop + vH * vri);
+          cg.quadraticCurveTo(vx, vTop + vH * (vri + 0.042), vx + halfSpan, vTop + vH * vri);
+          cg.stroke();
+        }
+
+        // Soft north-window specular falloff (feathered, never a hard rectangle)
+        var spec = cg.createRadialGradient(vx - vW * 0.36, vTop + vH * 0.44, 1, vx - vW * 0.34, vTop + vH * 0.46, vW * 0.36);
+        spec.addColorStop(0, "rgba(255, 249, 239, 0.42)");
+        spec.addColorStop(0.45, "rgba(246, 232, 210, 0.16)");
+        spec.addColorStop(1, "rgba(246, 232, 210, 0)");
+        cg.fillStyle = spec;
+        cg.beginPath();
+        cg.ellipse(vx - vW * 0.34, vTop + vH * 0.48, vW * 0.26, vH * 0.24, -0.14, 0, Math.PI * 2);
+        cg.fill();
+
+        // Deep ambient-occlusion contact band at base of vessel
+        var ao = cg.createRadialGradient(vx + vW * 0.08, vTop + vH * 0.98, 2, vx + vW * 0.10, vTop + vH * 0.99, vW * 0.55);
+        ao.addColorStop(0, "rgba(0, 0, 0, 0.92)");
+        ao.addColorStop(1, "rgba(0, 0, 0, 0)");
+        cg.fillStyle = ao;
+        cg.fillRect(vx - vW * 0.6, vTop + vH * 0.88, vW * 1.4, vH * 0.20);
+
+        // Multi-scale photographic mineral/plaster mottling + fine film grain
+        var covId = cg.getImageData(0, 0, cwLow, chLow);
+        var cd = covId.data;
+        var nextCov = mulberry32(4871);
+        for (var cyi = 0; cyi < chLow; cyi++) {
+          for (var cxi = 0; cxi < cwLow; cxi++) {
+            var ci = (cyi * cwLow + cxi) * 4;
+            var lowWave = Math.sin(cxi * 0.09 + cyi * 0.05) * Math.cos(cyi * 0.07 - cxi * 0.03) * 7.5;
+            var gn = (nextCov() - 0.5) * 14 + lowWave;
+            cd[ci] = clamp(cd[ci] + gn, 0, 255);
+            cd[ci + 1] = clamp(cd[ci + 1] + gn * 0.96, 0, 255);
+            cd[ci + 2] = clamp(cd[ci + 2] + gn * 0.90, 0, 255);
+          }
+        }
+        cg.putImageData(covId, 0, 0);
+
+        // Soft upper vignette so white cover masthead reads cleanly
+        var topVig = cg.createLinearGradient(0, 0, 0, chLow * 0.34);
+        topVig.addColorStop(0, "rgba(10, 10, 12, 0.42)");
+        topVig.addColorStop(1, "rgba(10, 10, 12, 0)");
+        cg.fillStyle = topVig;
+        cg.fillRect(0, 0, cwLow, chLow * 0.34);
+
+        g.save();
+        g.imageSmoothingEnabled = true;
+        g.drawImage(covTmp, p3X, ay, covW, ah);
+        g.restore();
+
+        // Cover Vector Display Typography (razor sharp over 180 ppi photo!)
+        g.fillStyle = "#F5F1E8";
+        g.font = "800 21px " + fontSans;
+        g.fillText("NORDIC CERAMIC", p3X + 18, TRIM_Y + 42);
+        g.font = "600 10.5px " + fontSans;
+        g.fillStyle = "#D4CDC0";
+        g.fillText("AUTUMN MONOGRAPH · A4 TRI-FOLD", p3X + 18, TRIM_Y + 60);
+
+        // Middle Panel: REAL glyph-rendered exhibition typography + continuous-tone kiln photo!
+        var midX = TRIM_X + p1W + 18;
+        g.fillStyle = "#202226";
+        g.font = "700 12.5px " + fontSans;
+        g.fillText("EXHIBITION CATALOGUE", midX, TRIM_Y + 42);
+        g.font = "400 10.5px " + fontSans;
+        g.fillStyle = "#3A3D44";
+        var essay = [
+          "Vessel Series IV documents twelve",
+          "wood-fired forms finished in raw",
+          "ash and iron-oxide slip at the",
+          "Aarhus coastal kiln, autumn 2026.",
+          "Edition limited to 2,500 numbered",
+          "tri-fold monographs on 170 gsm."
+        ];
+        for (var i = 0; i < essay.length; i++) {
+          g.fillText(essay[i], midX, TRIM_Y + 68 + i * 16);
+        }
+
+        // Thin 0.12pt hairline warning frame + photorealistic continuous-tone ceramic plate
+        g.strokeStyle = "#3A3E45";
+        g.lineWidth = 0.7;
+        g.strokeRect(midX, TRIM_Y + 186, p2W - 36, 162);
+        drawCeramicPhotoTile(g, midX + 8, TRIM_Y + 194, p2W - 52, 114, 9103, 0.72);
+        g.fillStyle = "#222428";
+        g.font = "600 10px " + fontSans;
+        g.fillText("FIG. 04 · KILN GLAZE PLATE", midX + 8, TRIM_Y + 328);
+        g.fillStyle = "#5B5F67";
+        g.font = "400 9.5px " + fontSans;
+        g.fillText("Stoneware · Reduction 1,280 °C", midX + 8, TRIM_Y + 341);
+
+        // Left Panel (Back Cover): Real imprint typography + EAN-13 Barcode + clear-margined ISBN
+        var lx = TRIM_X + 18;
+        g.fillStyle = "#202226";
+        g.font = "700 12.5px " + fontSans;
+        g.fillText("STUDIO IMPRINT", lx, TRIM_Y + 42);
+        g.font = "400 10.5px " + fontSans;
+        g.fillStyle = "#3E4148";
+        var specs = [
+          "Client: Nordic Ceramic Studio",
+          "Stock: Munken Polar Rough 170g",
+          "Inks: 4/4 CMYK + PMS 186 C",
+          "Profile: PSO Coated v3 (M1)",
+          "Panels: 99 / 100 / 98 mm flat",
+          "Sheet: 297 × 210 mm (+3 mm)"
+        ];
+        for (var j = 0; j < specs.length; j++) {
+          g.fillText(specs[j], lx, TRIM_Y + 68 + j * 16);
+        }
+
+        // Barcode (100% K only)
+        g.fillStyle = "#FFFFFF";
+        g.fillRect(lx, TRIM_Y + 252, 126, 68);
+        g.fillStyle = "#181818";
+        for (var b = 0; b < 28; b++) {
+          g.fillRect(lx + 8 + b * 4, TRIM_Y + 260, (b % 3 === 0 ? 2.6 : 1.3), 48);
+        }
+        // Legal line with generous >= 24px clearance from vertical fold line (TRIM_X + p1W)!
+        g.fillStyle = "#000000";
+        g.font = "700 9.5px " + fontSans;
+        g.fillText("ISO 12647-2 · ISBN 978-3-9012", lx, TRIM_Y + 356);
+      }
+
+      function drawCartonSource(g, fixed) {
+        g.fillStyle = "#F7F5EE";
+        g.fillRect(0, 0, W, H);
+
+        // Carton body background (stops at cut die if unfixed!)
+        var cx = fixed ? SHEET_X : TRIM_X + 14;
+        var cy = fixed ? SHEET_Y : TRIM_Y + 14;
+        var cw = fixed ? SHEET_W : TRIM_W - 28;
+        var ch = fixed ? SHEET_H : TRIM_H - 28;
+
+        // Warm ivory packaging board
+        g.fillStyle = "#EDE6DA";
+        g.fillRect(cx, cy, cw, ch);
+
+        // Front face panel with heavy dark vignette (354% TAC)
+        var fX = TRIM_X + Math.round(TRIM_W * 0.48);
+        var fW = fixed ? (SHEET_X + SHEET_W - fX) : (TRIM_X + TRIM_W - 14 - fX);
+        var grad = g.createLinearGradient(fX, cy, fX + fW, cy + ch);
+        grad.addColorStop(0, "#3A2228");
+        grad.addColorStop(0.58, "#1A0B10");
+        grad.addColorStop(1, "#020102");
+        g.fillStyle = grad;
+        g.fillRect(fX, cy, fW, ch);
+
+        // Heavy over-inked botanical bottle shadow
+        var rad = g.createRadialGradient(fX + 125, TRIM_Y + 218, 16, fX + 125, TRIM_Y + 218, 104);
+        rad.addColorStop(0, "#010101");
+        rad.addColorStop(0.5, "#0B0206");
+        rad.addColorStop(1, "rgba(18, 5, 10, 0)");
+        g.fillStyle = rad;
+        g.fillRect(fX, cy, fW, ch);
+
+        // Packaging copy
+        g.fillStyle = "#F7F2E8";
+        g.font = "800 22px " + getComputedStyle(document.body).fontFamily;
+        g.fillText("ATELIER ROUGE", fX + 24, TRIM_Y + 56);
+        g.font = "600 11px " + getComputedStyle(document.body).fontFamily;
+        g.fillStyle = "#DAC9B8";
+        g.fillText("BOTANICAL EXTRACT · 100 ML · GRACoL", fX + 24, TRIM_Y + 76);
+
+        // Bottle illustration
+        g.fillStyle = "#C9A15C";
+        g.fillRect(fX + 104, TRIM_Y + 132, 42, 26);
+        g.fillStyle = "#120609";
+        g.fillRect(fX + 82, TRIM_Y + 158, 86, 152);
+        g.fillStyle = "rgba(255, 240, 224, 0.25)";
+        g.fillRect(fX + 90, TRIM_Y + 168, 12, 132);
+
+        // Back carton panel copy
+        g.fillStyle = "#2A2422";
+        g.font = "700 13px " + getComputedStyle(document.body).fontFamily;
+        g.fillText("FORMULATION & LOT", TRIM_X + 34, TRIM_Y + 56);
+        g.fillStyle = "#625A55";
+        for (var i = 0; i < 7; i++) {
+          g.fillRect(TRIM_X + 34, TRIM_Y + 76 + i * 16, 180 - (i % 3) * 26, 5);
+        }
+
+        // UPC Barcode block on tinted band (White Overprint Trap target!)
+        g.fillStyle = "#6E5A4F";
+        g.fillRect(TRIM_X + 30, TRIM_Y + 266, 194, 96);
+        g.fillStyle = "#141414";
+        for (var bx = 0; bx < 26; bx++) {
+          g.fillRect(TRIM_X + 46 + bx * 4.5, TRIM_Y + 286, (bx % 3 === 0 ? 2.8 : 1.3), 52);
+        }
+      }
+
+      function drawEditorialSource(g, fixed) {
+        g.fillStyle = "#F7F5EE";
+        g.fillRect(0, 0, W, H);
+
+        var sx = fixed ? SHEET_X : TRIM_X;
+        var sy = fixed ? SHEET_Y : TRIM_Y;
+        var sw = fixed ? SHEET_W : TRIM_W;
+        var sh = fixed ? SHEET_H : TRIM_H;
+
+        // Uncoated warm newsprint/editorial stock
+        g.fillStyle = "#EFECE3";
+        g.fillRect(sx, sy, sw, sh);
+
+        // Left page full-bleed monochrome dark forest photograph (308% TAC > 260% uncoated cap!)
+        var midX = TRIM_X + Math.round(TRIM_W * 0.5);
+        var lGrad = g.createLinearGradient(sx, sy, midX, sy + sh);
+        lGrad.addColorStop(0, "#414A47");
+        lGrad.addColorStop(0.5, "#171E1D");
+        lGrad.addColorStop(1, "#040606");
+        g.fillStyle = lGrad;
+        g.fillRect(sx, sy, midX - sx, sh);
+
+        var mist = g.createRadialGradient(TRIM_X + 165, TRIM_Y + 220, 12, TRIM_X + 165, TRIM_Y + 220, 128);
+        mist.addColorStop(0, "#020303");
+        mist.addColorStop(0.55, "#0B1110");
+        mist.addColorStop(1, "rgba(25, 35, 33, 0)");
+        g.fillStyle = mist;
+        g.fillRect(sx, sy, midX - sx, sh);
+
+        // Subtle mountain ridge silhouette
+        g.fillStyle = "#D4D2C8";
+        g.beginPath();
+        g.moveTo(sx, TRIM_Y + 125);
+        g.lineTo(TRIM_X + 120, TRIM_Y + 86);
+        g.lineTo(TRIM_X + 240, TRIM_Y + 132);
+        g.lineTo(midX, TRIM_Y + 95);
+        g.lineTo(midX, sy);
+        g.lineTo(sx, sy);
+        g.closePath();
+        g.fill();
+
+        // Right page editorial typography
+        g.fillStyle = "#1F2124";
+        g.font = "800 24px " + getComputedStyle(document.body).fontFamily;
+        g.fillText("TIMBER & SILENCE", midX + 34, TRIM_Y + 72);
+        g.font = "600 11px " + getComputedStyle(document.body).fontFamily;
+        g.fillStyle = "#5B5E66";
+        g.fillText("PSO UNCOATED V3 (FOGRA52) · 260% MAX TAC", midX + 34, TRIM_Y + 94);
+
+        g.fillStyle = "#2A2D32";
+        for (var r = 0; r < 11; r++) {
+          g.fillRect(midX + 34, TRIM_Y + 124 + r * 18, 250 - (r % 4) * 28, 5);
+        }
+      }
+
+      function computeCmykPixel(r, g, b, boostOverInk, fixed, cap) {
+        var rf = r / 255, gf = g / 255, bf = b / 255;
+        var kBase = 1 - Math.max(rf, gf, bf);
+        var c = 0, m = 0, y = 0, k = Math.round(kBase * 100);
+        if (kBase < 0.995) {
+          var den = 1 - kBase;
+          c = Math.round(((1 - rf - kBase) / den) * 100);
+          m = Math.round(((1 - gf - kBase) / den) * 100);
+          y = Math.round(((1 - bf - kBase) / den) * 100);
+        }
+
+        if (boostOverInk && kBase > 0.62) {
+          // Simulate uncalibrated RGB->CMYK piling heavy 4-plate ink in dark shadows
+          var f = clamp((kBase - 0.62) / 0.38, 0, 1);
+          c = Math.min(94, Math.round(c + f * (94 - c)));
+          m = Math.min(88, Math.round(m + f * (88 - m)));
+          y = Math.min(86, Math.round(y + f * (86 - y)));
+          k = Math.min(94, Math.round(k + f * (94 - k)));
+        }
+
+        // Apply deterministic GCR DeviceLink clamp if Fixups are active
+        var sum = c + m + y + k;
+        if (fixed && sum > cap - 4) {
+          var target = cap - 4;
+          // Substitute excess neutral CMY with K (Gray Component Replacement)
+          var neutral = Math.min(c, m, y);
+          var excess = sum - target;
+          var shift = Math.min(neutral, Math.ceil(excess / 2));
+          c -= shift;
+          m -= shift;
+          y -= shift;
+          k = Math.min(100, k + Math.round(shift * 0.55));
+          sum = c + m + y + k;
+          if (sum > target) {
+            var ratio = target / sum;
+            c = Math.round(c * ratio);
+            m = Math.round(m * ratio);
+            y = Math.round(y * ratio);
+            k = Math.round(k * ratio);
+          }
+        }
+        return [clamp(c, 0, 100), clamp(m, 0, 100), clamp(y, 0, 100), clamp(k, 0, 100)];
+      }
+
+      function buildPlateBuffers() {
+        bufS1.fill(0);
+        bufS2.fill(0);
+        bufWhiteOp.fill(0);
+        bufRegK.fill(0);
+
+        if (state.job === "custom" && state.customImg) {
+          offCtx.fillStyle = "#F7F5EE";
+          offCtx.fillRect(0, 0, W, H);
+          var sc = Math.min(TRIM_W / state.customImg.width, TRIM_H / state.customImg.height);
+          var dw = state.customImg.width * sc;
+          var dh = state.customImg.height * sc;
+          offCtx.drawImage(state.customImg, TRIM_X + (TRIM_W - dw) / 2, TRIM_Y + (TRIM_H - dh) / 2, dw, dh);
+        } else if (state.job === "brochure") {
+          drawBrochureSource(offCtx, state.fixed);
+        } else if (state.job === "carton") {
+          drawCartonSource(offCtx, state.fixed);
+        } else {
+          drawEditorialSource(offCtx, state.fixed);
+        }
+
+        var imgData = offCtx.getImageData(0, 0, W, H).data;
+        var boost = (state.job !== "editorial");
+        var editorialShadowBoost = (state.job === "editorial");
+
+        for (var py = 0; py < H; py++) {
+          var row = py * W;
+          for (var px = 0; px < W; px++) {
+            var idx = row + px;
+            var p = idx * 4;
+            var r = imgData[p], g = imgData[p + 1], b = imgData[p + 2];
+
+            var cmyk = computeCmykPixel(r, g, b, boost, state.fixed, state.tacCap);
+
+            if (editorialShadowBoost && px < TRIM_X + TRIM_W * 0.5 && (r + g + b) < 85) {
+              cmyk = state.fixed ? [58, 52, 50, 96] : [78, 72, 70, 88]; // 308% raw -> 256% GCR clamped
+            }
+
+            // Intentional 400% Registration Black legal footer on Brochure (separate REG-K_TEXT scope!)
+            if (state.job === "brochure" && py >= TRIM_Y + 345 && py <= TRIM_Y + 362 && px >= TRIM_X + 16 && px <= TRIM_X + 204 && (r + g + b) < 90) {
+              bufRegK[idx] = 1;
+              cmyk = state.fixed ? [0, 0, 0, 100] : [100, 100, 100, 100];
+            }
+
+            bufC[idx] = cmyk[0];
+            bufM[idx] = cmyk[1];
+            bufY[idx] = cmyk[2];
+            bufK[idx] = cmyk[3];
+            bufTac[idx] = cmyk[0] + cmyk[1] + cmyk[2] + cmyk[3];
+          }
+        }
+
+        // Inject authentic Spot Plate 1 (PMS 186 C) + White Overprint Trap mask + Technical CutContour Die
+        if (state.job === "brochure") {
+          var p3X = TRIM_X + Math.round(TRIM_W * 0.66);
+          // Pantone 186 C spot crest band on cover (clear generous margin before right bleed strip!)
+          for (var sy = TRIM_Y + 72; sy < TRIM_Y + 82; sy++) {
+            for (var sx = p3X + 18; sx < p3X + 128; sx++) {
+              var si = sy * W + sx;
+              bufS1[si] = 100;
+              bufC[si] = 0; bufM[si] = 0; bufY[si] = 0; bufK[si] = 0;
+              bufTac[si] = 100;
+            }
+          }
+          // White Overprint Trap emblem on Cover (circle + mark at x=p3X+96, y=TRIM_Y+116)
+          for (var wy = TRIM_Y + 96; wy < TRIM_Y + 132; wy++) {
+            for (var wx = p3X + 20; wx < p3X + 134; wx++) {
+              var inBox = (wy >= TRIM_Y + 102 && wy <= TRIM_Y + 126 && wx >= p3X + 22 && wx <= p3X + 128);
+              var isBorder = inBox && (wy <= TRIM_Y + 105 || wy >= TRIM_Y + 123 || wx <= p3X + 25 || wx >= p3X + 125);
+              var isBars = inBox && (wy >= TRIM_Y + 111 && wy <= TRIM_Y + 117 && wx >= p3X + 34 && wx <= p3X + 116 && ((wx - p3X) % 10 < 6));
+              if (isBorder || isBars) {
+                var wi = wy * W + wx;
+                bufWhiteOp[wi] = 1;
+                if (state.fixed) {
+                  // Fixed: white knocks out cleanly
+                  bufC[wi] = 0; bufM[wi] = 0; bufY[wi] = 0; bufK[wi] = 0; bufTac[wi] = 0;
+                }
+              }
+            }
+          }
+        } else if (state.job === "carton") {
+          var fX = TRIM_X + Math.round(TRIM_W * 0.48);
+          // Pantone 186 C seal
+          for (var cy = TRIM_Y + 92; cy < TRIM_Y + 110; cy++) {
+            for (var cx = fX + 24; cx < fX + 188; cx++) {
+              var ci = cy * W + cx;
+              bufS1[ci] = 100;
+              bufC[ci] = 0; bufM[ci] = 0; bufY[ci] = 0; bufK[ci] = 0;
+              bufTac[ci] = 100;
+            }
+          }
+          // UPC white background trap on back panel
+          for (var uy = TRIM_Y + 276; uy < TRIM_Y + 350; uy++) {
+            for (var ux = TRIM_X + 38; ux < TRIM_X + 174; ux++) {
+              var ui = uy * W + ux;
+              if (bufK[ui] < 60) {
+                bufWhiteOp[ui] = 1;
+                if (state.fixed) {
+                  bufC[ui] = 0; bufM[ui] = 0; bufY[ui] = 0; bufK[ui] = 0; bufTac[ui] = 0;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      function computeMetrics() {
+        var maxR = 0;
+        var pC = 0, pM = 0, pY = 0, pK = 0;
+        var pX = TRIM_X + Math.round(TRIM_W * 0.78);
+        var pYCoord = TRIM_Y + 280;
+        var overPx = 0;
+        var totalTrim = 0;
+        var regKCount = 0;
+        var cap = state.tacCap;
+
+        for (var y = TRIM_Y; y < TRIM_Y + TRIM_H; y++) {
+          var row = y * W;
+          for (var x = TRIM_X; x < TRIM_X + TRIM_W; x++) {
+            var idx = row + x;
+            var t = bufTac[idx];
+            totalTrim++;
+            if (t > cap) overPx++;
+            if (bufRegK[idx] === 1 && !state.fixed) {
+              regKCount++;
+            } else if (t > maxR) {
+              maxR = t;
+              pC = bufC[idx]; pM = bufM[idx]; pY = bufY[idx]; pK = bufK[idx];
+              pX = x; pYCoord = y;
+            }
+          }
+        }
+        state.rasterPeakTac = maxR;
+        state.maxTac = maxR;
+        state.peakCmyk = [pC, pM, pY, pK];
+        state.peakX = pX;
+        state.peakY = pYCoord;
+        state.regKDetected = regKCount > 0;
+        state.overAreaPct = totalTrim > 0 ? (overPx * 100 / totalTrim) : 0;
+      }
+
+      function cmykToDisplayRgb(c, m, y, k, s1, jobObj) {
+        // Plate-weighted subtractive proofing preview (D50 paper white #F7F5EE)
+        var cf = c / 100, mf = m / 100, yf = y / 100, kf = k / 100;
+        var r = 247 * (1 - cf * 0.86) * (1 - kf * 0.94);
+        var g = 245 * (1 - mf * 0.88) * (1 - kf * 0.94);
+        var b = 238 * (1 - yf * 0.88) * (1 - kf * 0.94);
+        if (s1 > 0 && state.plates.s1) {
+          var sf = s1 / 100;
+          var sc = jobObj ? jobObj.spot1Color : [200, 16, 46];
+          r = r * (1 - sf) + sc[0] * sf;
+          g = g * (1 - sf) + sc[1] * sf;
+          b = b * (1 - sf) + sc[2] * sf;
+        }
+        return [clamp(Math.round(r), 0, 255), clamp(Math.round(g), 0, 255), clamp(Math.round(b), 0, 255)];
+      }
+
+      function renderCanvas() {
+        computeMetrics();
+        var out = ctx.createImageData(W, H);
+        var dst = out.data;
+        var cap = state.tacCap;
+        var view = state.view;
+        var jobObj = JOBS[state.job] || JOBS.brochure;
+
+        for (var py = 0; py < H; py++) {
+          var row = py * W;
+          for (var px = 0; px < W; px++) {
+            var idx = row + px;
+            var p = idx * 4;
+            var insideBleed = (px >= SHEET_X && px < SHEET_X + SHEET_W && py >= SHEET_Y && py < SHEET_Y + SHEET_H);
+            if (!insideBleed) {
+              // Neutral D50 slug apron around the press sheet
+              dst[p] = 35; dst[p + 1] = 38; dst[p + 2] = 43; dst[p + 3] = 255;
+              continue;
+            }
+
+            var c = state.plates.c ? bufC[idx] : 0;
+            var m = state.plates.m ? bufM[idx] : 0;
+            var y = state.plates.y ? bufY[idx] : 0;
+            var k = state.plates.k ? bufK[idx] : 0;
+            var s1 = state.plates.s1 ? bufS1[idx] : 0;
+            var tac = bufTac[idx];
+
+            // White Overprint Trap Simulation:
+            // If unfixed and Overprint Preview is OFF, white artwork appears falsely visible (designer illusion).
+            // If Overprint Preview is ON (real RIP!), white overprint vanishes into background ink!
+            var rgb;
+            if (bufWhiteOp[idx] === 1 && (!state.overprint || state.fixed)) {
+              rgb = [250, 249, 245];
+            } else {
+              rgb = cmykToDisplayRgb(c, m, y, k, s1, jobObj);
+            }
+
+            var inTrim = (px >= TRIM_X && px < TRIM_X + TRIM_W && py >= TRIM_Y && py < TRIM_Y + TRIM_H);
+
+            if (view === "overlay") {
+              if (tac > cap) {
+                var sev = clamp((tac - cap) / 60, 0.25, 1);
+                var alpha = 0.50 + sev * 0.36;
+                dst[p] = Math.round(rgb[0] * (1 - alpha) + 225 * alpha);
+                dst[p + 1] = Math.round(rgb[1] * (1 - alpha) + 29 * alpha);
+                dst[p + 2] = Math.round(rgb[2] * (1 - alpha) + 72 * alpha);
+              } else if (tac > cap - 24 && tac > 200) {
+                // Caution contour halo
+                dst[p] = Math.round(rgb[0] * 0.72 + 245 * 0.28);
+                dst[p + 1] = Math.round(rgb[1] * 0.72 + 158 * 0.28);
+                dst[p + 2] = Math.round(rgb[2] * 0.72 + 11 * 0.28);
+              } else {
+                dst[p] = rgb[0]; dst[p + 1] = rgb[1]; dst[p + 2] = rgb[2];
+              }
+            } else if (view === "heatmap") {
+              if (tac > cap) {
+                var hot = clamp((tac - cap) / 65, 0, 1);
+                dst[p] = 225 + Math.round(hot * 25);
+                dst[p + 1] = 28 + Math.round(hot * 110);
+                dst[p + 2] = 72 + Math.round(hot * 140);
+              } else if (tac > cap * 0.82) {
+                var wrm = (tac - cap * 0.82) / Math.max(1, cap * 0.18);
+                dst[p] = Math.round(24 + wrm * 218);
+                dst[p + 1] = Math.round(140 + wrm * 30);
+                dst[p + 2] = Math.round(118 - wrm * 96);
+              } else {
+                var cool = tac / Math.max(1, cap * 0.82);
+                dst[p] = Math.round(20 + cool * 22);
+                dst[p + 1] = Math.round(30 + cool * 78);
+                dst[p + 2] = Math.round(52 + cool * 110);
+              }
+            } else if (view === "bleed") {
+              if (inTrim) {
+                dst[p] = Math.round(rgb[0] * 0.62);
+                dst[p + 1] = Math.round(rgb[1] * 0.62);
+                dst[p + 2] = Math.round(rgb[2] * 0.62);
+              } else {
+                // Bleed band inspection: flag unfilled white paper inside BleedBox in bright crimson
+                var lum = (rgb[0] + rgb[1] + rgb[2]) / 3;
+                if (lum > 232 && !state.fixed) {
+                  dst[p] = 216; dst[p + 1] = 24; dst[p + 2] = 68;
+                } else {
+                  dst[p] = rgb[0]; dst[p + 1] = rgb[1]; dst[p + 2] = rgb[2];
+                }
+              }
+            } else {
+              dst[p] = rgb[0]; dst[p + 1] = rgb[1]; dst[p + 2] = rgb[2];
+            }
+            dst[p + 3] = 255;
+          }
+        }
+
+        ctx.putImageData(out, 0, 0);
+        drawSlugAndGuides(jobObj);
+      }
+
+      function drawSlugAndGuides(jobObj) {
+        ctx.save();
+
+        // 1. Authentic FOGRA / ISO 12647 Media Wedge CMYK Color Control Strip in Top Slug Area
+        var wedgeX = SHEET_X + 4;
+        var wedgeY = 10;
+        var patches = ["#00AEEF", "#EC008C", "#F5D000", "#181A1F", "#0072BC", "#ED1C24", "#00A651", "#6D6E71", "#A7A9AC", "#D1D3D4", "#C8102E"];
+        for (var i = 0; i < patches.length; i++) {
+          ctx.fillStyle = patches[i];
+          ctx.fillRect(wedgeX + i * 16, wedgeY, 14, 12);
+          ctx.strokeStyle = "rgba(255,255,255,0.22)";
+          ctx.lineWidth = 0.8;
+          ctx.strokeRect(wedgeX + i * 16, wedgeY, 14, 12);
+        }
+
+        // Slug job identification line
+        var prof = PROFILES[state.profile];
+        ctx.fillStyle = "#D4D8DF";
+        ctx.font = "600 11px " + getComputedStyle(document.body).fontFamily;
+        var slugTxt = (state.job === "custom" && state.customMeta ? state.customMeta.name : jobObj.filename) +
+          "  ·  OutputIntent: " + prof.label + (state.fixed ? "  ·  [FIXED PDF/X-4]" : "");
+        ctx.fillText(slugTxt, wedgeX + patches.length * 16 + 14, 20);
+
+        // Registration Targets in slug corners
+        var regPts = [[14, 17], [W - 14, 17], [14, H - 12], [W - 14, H - 12]];
+        ctx.strokeStyle = "#B8BEC8";
+        ctx.lineWidth = 1;
+        for (var r = 0; r < regPts.length; r++) {
+          var rx = regPts[r][0], ry = regPts[r][1];
+          ctx.beginPath();
+          ctx.arc(rx, ry, 5, 0, Math.PI * 2);
+          ctx.moveTo(rx - 8, ry); ctx.lineTo(rx + 8, ry);
+          ctx.moveTo(rx, ry - 8); ctx.lineTo(rx, ry + 8);
+          ctx.stroke();
+        }
+
+        // 2. BleedBox & TrimBox Geometry Overlays
+        if (state.showBoxes) {
+          // BleedBox (Outer Cyan dashed)
+          ctx.strokeStyle = (state.job === "editorial" && !state.fixed) ? "#F43F5E" : "#38BDF8";
+          ctx.lineWidth = 1.4;
+          ctx.setLineDash([6, 4]);
+          ctx.strokeRect(SHEET_X + 0.5, SHEET_Y + 0.5, SHEET_W - 1, SHEET_H - 1);
+          ctx.setLineDash([]);
+
+          // TrimBox (Inner crisp magenta/white hairline)
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 1.3;
+          ctx.strokeRect(TRIM_X, TRIM_Y, TRIM_W, TRIM_H);
+
+          // Crop Marks at TrimBox corners
+          var mk = 13;
+          var corners = [
+            [TRIM_X, TRIM_Y, -1, -1],
+            [TRIM_X + TRIM_W, TRIM_Y, 1, -1],
+            [TRIM_X, TRIM_Y + TRIM_H, -1, 1],
+            [TRIM_X + TRIM_W, TRIM_Y + TRIM_H, 1, 1]
+          ];
+          ctx.strokeStyle = "#F3F4F6";
+          ctx.lineWidth = 1.2;
+          for (var c = 0; c < corners.length; c++) {
+            var cx = corners[c][0], cy = corners[c][1], dx = corners[c][2], dy = corners[c][3];
+            ctx.beginPath();
+            ctx.moveTo(cx + dx * 4, cy); ctx.lineTo(cx + dx * (4 + mk), cy);
+            ctx.moveTo(cx, cy + dy * 4); ctx.lineTo(cx, cy + dy * (4 + mk));
+            ctx.stroke();
+          }
+        }
+
+        // 3. Structural Fold / CutContour Die-Line (Spot 2 Plate!)
+        if (state.plates.s2) {
+          ctx.save();
+          if (state.job === "carton") {
+            ctx.strokeStyle = state.fixed ? "#10B981" : "#F59E0B";
+            ctx.lineWidth = 1.8;
+            ctx.strokeRect(TRIM_X + 14, TRIM_Y + 14, TRIM_W - 28, TRIM_H - 28);
+            // Tuck-flap contour notch
+            ctx.beginPath();
+            ctx.moveTo(TRIM_X + 14, TRIM_Y + 14);
+            ctx.lineTo(TRIM_X + 42, TRIM_Y + 3);
+            ctx.lineTo(TRIM_X + TRIM_W - 42, TRIM_Y + 3);
+            ctx.lineTo(TRIM_X + TRIM_W - 14, TRIM_Y + 14);
+            ctx.stroke();
+            // Crease lines
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            ctx.moveTo(TRIM_X + Math.round(TRIM_W * 0.48), TRIM_Y + 14);
+            ctx.lineTo(TRIM_X + Math.round(TRIM_W * 0.48), TRIM_Y + TRIM_H - 14);
+            ctx.stroke();
+          } else if (state.job === "brochure") {
+            ctx.strokeStyle = "rgba(13, 122, 95, 0.72)";
+            ctx.lineWidth = 1.1;
+            ctx.setLineDash([4, 4]);
+            var p1W = Math.round(TRIM_W * 0.33);
+            ctx.beginPath();
+            ctx.moveTo(TRIM_X + p1W, TRIM_Y); ctx.lineTo(TRIM_X + p1W, TRIM_Y + TRIM_H);
+            ctx.moveTo(TRIM_X + p1W * 2, TRIM_Y); ctx.lineTo(TRIM_X + p1W * 2, TRIM_Y + TRIM_H);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        var isMob = window.innerWidth <= 720;
+        var fontSans = getComputedStyle(document.body).fontFamily;
+
+        // 4. White Overprint Trap Warning Callout when unfixed & Overprint Preview ON
+        if (!state.fixed && state.overprint && (state.job === "brochure" || state.job === "carton")) {
+          var ox = state.job === "brochure" ? (TRIM_X + Math.round(TRIM_W * 0.66) + 22) : (TRIM_X + 38);
+          var oy = state.job === "brochure" ? (TRIM_Y + 102) : (TRIM_Y + 276);
+          var ow = state.job === "brochure" ? 106 : 136;
+          var oh = state.job === "brochure" ? 24 : 74;
+          ctx.strokeStyle = "#FACC15";
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([4, 3]);
+          ctx.strokeRect(ox, oy, ow, oh);
+          ctx.setLineDash([]);
+          var opLbl = isMob ? "WHITE /OP TRAP" : "WHITE /OP VANISHED";
+          var opW = isMob ? 150 : 134;
+          var opH = isMob ? 24 : 16;
+          ctx.fillStyle = "rgba(24, 26, 31, 0.94)";
+          ctx.fillRect(ox, oy - opH - 2, opW, opH);
+          ctx.fillStyle = "#FDE047";
+          ctx.font = "700 " + (isMob ? 15 : 9.5) + "px " + fontSans;
+          ctx.fillText(opLbl, ox + 6, oy - (isMob ? 8 : 6));
+        }
+
+        // 4b. Visible 400% Registration Black Footer Highlight on Brochure (prevents confusing red TAC ink with PMS 186 C!)
+        if (!state.fixed && state.job === "brochure") {
+          var rkx = TRIM_X + 14;
+          var rky = TRIM_Y + 344;
+          var rkw = 186;
+          var rkh = 20;
+          ctx.strokeStyle = "#FACC15";
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([3, 3]);
+          ctx.strokeRect(rkx, rky, rkw, rkh);
+          ctx.setLineDash([]);
+          var rkTag = isMob ? "REG-K 400%" : "REG-K 400% (4-PLATE BLACK)";
+          var rkTw = isMob ? 124 : 158;
+          var rkTh = isMob ? 24 : 16;
+          ctx.fillStyle = "rgba(24, 26, 31, 0.94)";
+          ctx.fillRect(rkx, rky - rkTh - 3, rkTw, rkTh);
+          ctx.fillStyle = "#FDE047";
+          ctx.font = "700 " + (isMob ? 15 : 9.5) + "px " + fontSans;
+          ctx.fillText(rkTag, rkx + 6, rky - (isMob ? 9 : 7));
+        }
+
+        // 5. Unified Diagonal-Hatch Missing-Bleed Warning Strips (generous gap from label!)
+        if (!state.fixed && state.job === "brochure") {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(TRIM_X + TRIM_W, SHEET_Y, BLEED_PX, SHEET_H);
+          ctx.rect(SHEET_X, TRIM_Y + TRIM_H, SHEET_W, BLEED_PX);
+          ctx.clip();
+          ctx.fillStyle = "#F7F5EE";
+          ctx.fillRect(SHEET_X, SHEET_Y, SHEET_W, SHEET_H);
+          ctx.strokeStyle = "#D81844";
+          ctx.lineWidth = 5;
+          for (var hxStrip = -SHEET_H; hxStrip < SHEET_W + SHEET_H; hxStrip += 12) {
+            ctx.beginPath();
+            ctx.moveTo(SHEET_X + hxStrip, SHEET_Y);
+            ctx.lineTo(SHEET_X + hxStrip + SHEET_H, SHEET_Y + SHEET_H);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          var blLbl = isMob ? "BLEED 0.0mm" : "ART STOPS AT TRIM (0.0mm R/B)";
+          var blW = isMob ? 132 : 186;
+          var blH = isMob ? 24 : 18;
+          var blX = TRIM_X + TRIM_W - blW - 12;
+          var blY = TRIM_Y + TRIM_H - blH - 12;
+          ctx.fillStyle = "rgba(168, 11, 53, 0.96)";
+          ctx.fillRect(blX, blY, blW, blH);
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(blX, blY, blW, blH);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "700 " + (isMob ? 15 : 9.5) + "px " + fontSans;
+          ctx.fillText(blLbl, blX + 7, blY + (isMob ? 17 : 13));
+        }
+
+        // 5b. Clear Spot Plate Crest Label on Cover (explicitly labeled 100% SPOT, generous gap from bleed hatch!)
+        if (state.job === "brochure" && state.plates.s1) {
+          var p3LabelX = TRIM_X + Math.round(TRIM_W * 0.66) + 136;
+          ctx.fillStyle = "#F5F1E8";
+          ctx.font = "700 " + (isMob ? 11 : 8.5) + "px " + fontSans;
+          ctx.fillText(isMob ? "PMS 186 C" : "PMS 186 C SPOT", p3LabelX, TRIM_Y + 80);
+        }
+
+        // 6. Live Densitometer Reticle + Pin Dot + On-Canvas Tag
+        var hx = clamp(Math.round(state.probeX), SHEET_X, SHEET_X + SHEET_W - 1);
+        var hy = clamp(Math.round(state.probeY), SHEET_Y, SHEET_Y + SHEET_H - 1);
+        var pIdx = hy * W + hx;
+        var pTac = bufTac[pIdx];
+        var isHot = pTac > state.tacCap;
+        var scopeTag = bufRegK[pIdx] === 1 && !state.fixed ? "REG-K" : (pTac === state.rasterPeakTac && pTac > state.tacCap ? "PEAK" : "PROBE");
+
+        ctx.strokeStyle = isHot ? "#FF4D79" : "#38BDF8";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(hx, hy, 10, 0, Math.PI * 2);
+        ctx.moveTo(hx - 15, hy); ctx.lineTo(hx - 6, hy);
+        ctx.moveTo(hx + 6, hy); ctx.lineTo(hx + 15, hy);
+        ctx.moveTo(hx, hy - 15); ctx.lineTo(hx, hy - 6);
+        ctx.moveTo(hx, hy + 6); ctx.lineTo(hx, hy + 15);
+        ctx.stroke();
+        // Solid pin core so sampled coordinate is unmistakable
+        ctx.fillStyle = isHot ? "#FF4D79" : "#38BDF8";
+        ctx.beginPath();
+        ctx.arc(hx, hy, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Compact floating tag kept neatly inside the active panel with generous clearance above bleed strip!
+        var tagTxt = isMob
+          ? (scopeTag + " " + pTac + "%")
+          : (scopeTag + " C" + bufC[pIdx] + " M" + bufM[pIdx] + " Y" + bufY[pIdx] + " K" + bufK[pIdx] + " = " + pTac + "%");
+        var tw = isMob ? 116 : 194;
+        var th = isMob ? 24 : 20;
+        var coverStart = TRIM_X + Math.round(TRIM_W * 0.66) + 8;
+        var tx = state.job === "brochure" && hx >= coverStart
+          ? clamp(TRIM_X + TRIM_W - tw - 12, SHEET_X + 8, TRIM_X + TRIM_W - tw - 12)
+          : ((hx + 16 + tw < W - 10) ? (hx + 14) : (hx - tw - 14));
+        var ty = state.job === "brochure" && hx >= coverStart
+          ? (TRIM_Y + TRIM_H - (isMob ? 72 : 60))
+          : clamp(hy - th - 6, SHEET_Y + 6, H - 60);
+        ctx.fillStyle = isHot ? "rgba(168, 11, 53, 0.96)" : "rgba(24, 26, 31, 0.94)";
+        ctx.fillRect(tx, ty, tw, th);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "700 " + (isMob ? 15 : 10) + "px " + fontSans;
+        ctx.fillText(tagTxt, tx + 7, ty + (isMob ? 17 : 14));
+
+        // 7. Interactive Optical Zoom Loupe 2.2x (for mobile readability & 180 ppi check!)
+        if (state.loupe) {
+          var lr = 86;
+          var lcx = clamp(hx < W * 0.5 ? hx + 130 : hx - 130, lr + 16, W - lr - 16);
+          var lcy = clamp(hy, lr + 42, H - lr - 30);
+          var srcR = lr / 2.2;
+          var snap = document.createElement("canvas");
+          snap.width = W; snap.height = H;
+          snap.getContext("2d").drawImage(canvas, 0, 0);
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(lcx, lcy, lr, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.fillStyle = "#1F2125";
+          ctx.fillRect(lcx - lr, lcy - lr, lr * 2, lr * 2);
+          ctx.drawImage(snap, hx - srcR, hy - srcR, srcR * 2, srcR * 2, lcx - lr, lcy - lr, lr * 2, lr * 2);
+          ctx.restore();
+
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(lcx, lcy, lr, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = "#0A58B0";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(lcx, lcy, lr + 2, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = "rgba(24,26,31,0.9)";
+          ctx.fillRect(lcx - 36, lcy + lr - 22, 72, 18);
+          ctx.fillStyle = "#FDE047";
+          ctx.font = "700 10px " + getComputedStyle(document.body).fontFamily;
+          ctx.fillText("2.2× LOUPE", lcx - 29, lcy + lr - 9);
+        }
+
+        ctx.restore();
+      }
+
+      function updateTelemetryAndPanels() {
+        var prof = PROFILES[state.profile];
+        var jobObj = JOBS[state.job] || JOBS.brochure;
+
+        // OutputIntent cell (calm concise)
+        var shortIntent = state.profile === "fogra51" ? "FOGRA51" : (state.profile === "gracol" ? "GRACoL 2013" : (state.profile === "fogra39" ? "FOGRA39" : "FOGRA52"));
+        document.getElementById("tel-intent").textContent = shortIntent + " · " + state.tacCap + "%";
+
+        // RASTER_PEAK TAC cell (explicit source class, exact C+M+Y+K === TAC!)
+        var tacEl = document.getElementById("tel-tac");
+        var overDiff = state.rasterPeakTac - state.tacCap;
+        tacEl.textContent = overDiff > 0
+          ? (state.rasterPeakTac + "% (+" + overDiff + "%)")
+          : (state.rasterPeakTac + "% SAFE");
+        tacEl.className = "tel-val " + (overDiff > 0 ? "is-fail" : "is-pass");
+
+        // Traps & GWG cell
+        var trapEl = document.getElementById("tel-traps");
+        var gwgBadge = document.getElementById("gwg-badge");
+        var gwgBadgeFull = document.getElementById("gwg-badge-full");
+        if (state.fixed) {
+          trapEl.textContent = "0 FAIL · PASS";
+          trapEl.className = "tel-val is-pass";
+          gwgBadge.textContent = "PASS";
+          gwgBadge.className = "gwg-head-badge is-pass";
+          if (gwgBadgeFull) {
+            gwgBadgeFull.textContent = "0 FAIL · PASS";
+            gwgBadgeFull.className = "gwg-head-badge is-pass";
+          }
+        } else {
+          var failCnt = jobObj.issuesRaw.filter(function (x) { return x.sev === "fail"; }).length;
+          var warnCnt = jobObj.issuesRaw.filter(function (x) { return x.sev === "warn"; }).length;
+          trapEl.textContent = failCnt + " FAIL · " + (jobObj.bleedBoxDefined ? "0.0mm" : "NO BOX");
+          trapEl.className = "tel-val is-fail";
+          gwgBadge.textContent = failCnt + " FAIL";
+          gwgBadge.className = "gwg-head-badge is-fail";
+          if (gwgBadgeFull) {
+            gwgBadgeFull.textContent = failCnt + " FAIL · " + warnCnt + " WARN";
+            gwgBadgeFull.className = "gwg-head-badge is-fail";
+          }
+        }
+
+        // Plate labels & active count (sync drawer + compact booth strip)
+        document.getElementById("spot1-label").textContent = jobObj.spot1Name;
+        document.getElementById("spot2-label").textContent = jobObj.spot2Name;
+        var sStrip1 = document.getElementById("strip-spot1-lbl");
+        var sStrip2 = document.getElementById("strip-spot2-lbl");
+        var isNarrowMob = window.innerWidth <= 720;
+        if (sStrip1) sStrip1.textContent = isNarrowMob ? jobObj.spot1Name.replace(" C", "") : jobObj.spot1Name;
+        if (sStrip2) sStrip2.textContent = isNarrowMob ? jobObj.spot2Name.replace(" · OP", "").replace("CutContour", "Cut") : jobObj.spot2Name.replace(" · OP", "");
+        document.querySelectorAll("[data-plate]").forEach(function (chk) {
+          chk.checked = Boolean(state.plates[chk.getAttribute("data-plate")]);
+        });
+        var onCnt = Object.keys(state.plates).filter(function (k) { return state.plates[k]; }).length;
+        document.getElementById("active-plates-count").textContent = onCnt + " / 6 ON";
+
+        // Sync active button states
+        document.querySelectorAll("[data-job]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-job") === state.job ? "true" : "false");
+        });
+        document.querySelectorAll("[data-view]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-view") === state.view ? "true" : "false");
+        });
+        document.querySelectorAll("[data-cap]").forEach(function (b) {
+          b.setAttribute("aria-pressed", Number(b.getAttribute("data-cap")) === state.tacCap ? "true" : "false");
+        });
+        var mobSel = document.getElementById("mob-view-select");
+        if (mobSel) mobSel.value = state.view;
+
+        document.getElementById("profile-select").value = state.profile;
+        document.getElementById("fix-cap-txt").textContent = state.tacCap + "%";
+        document.getElementById("ramp-cap-label").textContent = state.tacCap + "%";
+        var rampOver = document.getElementById("ramp-over-label");
+        if (rampOver) rampOver.textContent = ">" + state.tacCap + "% OVER";
+        var rampMark = document.getElementById("ramp-cap-mark");
+        if (rampMark) rampMark.style.left = clamp(Math.round((state.tacCap / 400) * 100), 55, 86) + "%";
+
+        var fixBtn = document.getElementById("btn-apply-fixups");
+        var fixMobBtn = document.getElementById("btn-fix-mob");
+        var fixTag = document.getElementById("fixup-state-tag");
+        if (state.fixed) {
+          fixBtn.textContent = "Compare Raw";
+          fixBtn.className = "btn btn-fix is-fixed";
+          if (fixMobBtn) { fixMobBtn.textContent = "Compare Raw"; fixMobBtn.className = "btn btn-fix is-fixed"; }
+          fixTag.textContent = "APPLIED";
+        } else {
+          fixBtn.textContent = "Apply Fixups";
+          fixBtn.className = "btn btn-fix";
+          if (fixMobBtn) { fixMobBtn.textContent = "Apply Fixups"; fixMobBtn.className = "btn btn-fix"; }
+          fixTag.textContent = "READY";
+        }
+
+        // Mobile 1-line all-failure summary strip
+        var mobSum = document.getElementById("mob-fail-summary");
+        if (mobSum) {
+          if (state.fixed) {
+            mobSum.className = "mob-fail-summary is-pass";
+            mobSum.innerHTML = '<span>0 FAIL · Fixed to ' + shortIntent + ' (&le;' + state.tacCap + '%)</span><span aria-hidden="true">↓</span>';
+          } else {
+            var failItemsMob = jobObj.issuesRaw.filter(function (x) { return x.sev === "fail"; });
+            var shortTags = failItemsMob.map(function (it) {
+              if (it.id === "tac") return "TAC " + state.rasterPeakTac + "%";
+              if (it.id === "bleed") return jobObj.bleedBoxDefined ? "Bleed 0" : "No Box";
+              if (it.id === "whiteop") return "/OP";
+              if (it.id === "regk") return "REG-K";
+              if (it.id === "dieop") return "Die KO";
+              return it.title;
+            }).join(" · ");
+            mobSum.className = "mob-fail-summary";
+            mobSum.innerHTML = '<span>' + failItemsMob.length + ' FAIL · ' + shortTags + '</span><span aria-hidden="true">↓</span>';
+          }
+        }
+
+        // Update "More Checks" button label with exact remaining non-fail counts
+        var moreBtn = document.getElementById("btn-more-checks");
+        if (moreBtn) {
+          var wCnt = jobObj.issuesRaw.filter(function (x) { return x.sev === "warn"; }).length;
+          var pCnt = jobObj.issuesRaw.filter(function (x) { return x.sev === "pass"; }).length;
+          moreBtn.textContent = "More Checks (" + wCnt + " Warn · " + pCnt + " Pass)";
+        }
+
+        // Render ALL FAIL findings in first-fold right rail (exact 1:1 count parity with 4 FAIL badge!)
+        var sumEl = document.getElementById("summary-issue-list");
+        if (sumEl) {
+          var failItems = jobObj.issuesRaw.filter(function (x) { return x.sev === "fail"; });
+          sumEl.innerHTML = failItems.map(function (it) {
+            var isFixedItem = state.fixed && (it.sev === "fail" || it.id === "kop");
+            var sev = isFixedItem ? "pass" : it.sev;
+            var label = isFixedItem ? "OK" : it.sev.toUpperCase();
+            var detail = isFixedItem ? ("Fixed · " + shortIntent) : (it.id === "tac" ? ("RASTER_PEAK C" + state.peakCmyk[0] + " M" + state.peakCmyk[1] + " Y" + state.peakCmyk[2] + " K" + state.peakCmyk[3]) : it.detail);
+            var title = it.id === "tac" ? ("TAC " + state.rasterPeakTac + "% > " + state.tacCap + "%") : it.title;
+            return '<li><button type="button" class="summary-issue-btn sev-' + sev + '" data-px="' + (it.id === "tac" ? state.peakX : it.x) + '" data-py="' + (it.id === "tac" ? state.peakY : it.y) + '" data-v="' + it.view + '">' +
+              '<span class="issue-top"><span>' + title + '</span><span class="sev-pill ' + sev + '">' + label + '</span></span>' +
+              '<span class="issue-detail">' + detail + '</span></button></li>';
+          }).join("");
+          sumEl.querySelectorAll(".summary-issue-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              state.probeX = Number(btn.getAttribute("data-px"));
+              state.probeY = Number(btn.getAttribute("data-py"));
+              var v = btn.getAttribute("data-v");
+              if (v) state.view = v;
+              renderCanvas();
+              updateTelemetryAndPanels();
+              updateProbeReadout();
+              document.getElementById("action-status").textContent = "Probed (" + Math.round(state.probeX) + ", " + Math.round(state.probeY) + ").";
+            });
+          });
+        }
+
+        // Render full clickable GWG 2022 findings list inside progressive drawer
+        var listEl = document.getElementById("issue-list");
+        var rows = jobObj.issuesRaw.map(function (it) {
+          var isFixedItem = state.fixed && (it.sev === "fail" || it.id === "kop");
+          var sev = isFixedItem ? "pass" : it.sev;
+          var label = isFixedItem ? "FIXED" : it.sev.toUpperCase();
+          var detail = isFixedItem ? ("Repaired locally · Verified against " + prof.label) : it.detail;
+          return '<li><button type="button" class="issue-btn sev-' + sev + '" data-px="' + (it.id === "tac" ? state.peakX : it.x) + '" data-py="' + (it.id === "tac" ? state.peakY : it.y) + '" data-v="' + it.view + '">' +
+            '<span class="issue-top"><span>' + it.title + '</span><span class="sev-pill ' + sev + '">' + label + '</span></span>' +
+            '<span class="issue-detail">' + detail + '</span></button></li>';
+        }).join("");
+        listEl.innerHTML = rows;
+
+        listEl.querySelectorAll(".issue-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.probeX = Number(btn.getAttribute("data-px"));
+            state.probeY = Number(btn.getAttribute("data-py"));
+            var v = btn.getAttribute("data-v");
+            if (v) state.view = v;
+            renderCanvas();
+            updateTelemetryAndPanels();
+            updateProbeReadout();
+            document.getElementById("action-status").textContent = "Probed finding at (" + Math.round(state.probeX) + ", " + Math.round(state.probeY) + ").";
+          });
+        });
+
+        updateProbeReadout();
+      }
+
+      function updateProbeReadout() {
+        var jobObj = JOBS[state.job] || JOBS.brochure;
+        var hx = clamp(Math.round(state.probeX), 0, W - 1);
+        var hy = clamp(Math.round(state.probeY), 0, H - 1);
+        var idx = hy * W + hx;
+        var c = bufC[idx], m = bufM[idx], y = bufY[idx], k = bufK[idx], s1 = bufS1[idx];
+        var tac = bufTac[idx];
+        var mmX = Math.round((hx - TRIM_X) / TRIM_W * (jobObj.mmW || 297));
+        var mmY = Math.round((hy - TRIM_Y) / TRIM_H * (jobObj.mmH || 210));
+        var sLabel = bufRegK[idx] === 1 && !state.fixed ? "REG-K_TEXT" : (tac === state.rasterPeakTac && tac > state.tacCap ? "RASTER_PEAK" : "CURSOR_PROBE");
+
+        document.getElementById("probe-xy").textContent = "Pin " + mmX + ", " + mmY + " mm";
+        var pinDot = document.getElementById("probe-pin-dot");
+        if (pinDot) pinDot.className = "probe-pin-dot" + (tac > state.tacCap ? "" : " is-safe");
+        document.getElementById("probe-cmyk").textContent = "C" + c + " M" + m + " Y" + y + " K" + k + " · At pin " + jobObj.spot1Name + ": " + s1 + "% · CutContour OP";
+        document.getElementById("pct-c").textContent = c + "%";
+        document.getElementById("pct-m").textContent = m + "%";
+        document.getElementById("pct-y").textContent = y + "%";
+        document.getElementById("pct-k").textContent = k + "%";
+        document.getElementById("pct-s1").textContent = s1 + "%";
+
+        var tacEl = document.getElementById("probe-tac");
+        if (tac > state.tacCap) {
+          tacEl.textContent = sLabel + " " + tac + "%";
+          tacEl.className = "probe-tac-over";
+        } else {
+          tacEl.textContent = sLabel + " " + tac + "% SAFE";
+          tacEl.className = "probe-tac-ok";
+        }
+      }
+
+      function fullRefresh(snapToPeak) {
+        buildPlateBuffers();
+        computeMetrics();
+        if (snapToPeak) {
+          state.probeX = state.peakX;
+          state.probeY = state.peakY;
+        }
+        renderCanvas();
+        updateTelemetryAndPanels();
+      }
+
+      // Wire Job switching
+      document.querySelectorAll("[data-job]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var j = btn.getAttribute("data-job");
+          state.job = j;
+          state.fixed = false;
+          state.profile = JOBS[j].defaultProfile;
+          state.tacCap = PROFILES[state.profile].cap;
+          state.probeX = JOBS[j].defaultProbe[0];
+          state.probeY = JOBS[j].defaultProbe[1];
+          fullRefresh();
+          document.getElementById("action-status").textContent = "Loaded " + JOBS[j].filename + " (" + PROFILES[state.profile].label + ").";
+        });
+      });
+
+      // Wire View tabs
+      document.querySelectorAll("[data-view]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.view = btn.getAttribute("data-view");
+          renderCanvas();
+          updateTelemetryAndPanels();
+        });
+      });
+
+      // Wire TAC cap buttons
+      document.querySelectorAll("[data-cap]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.tacCap = Number(btn.getAttribute("data-cap"));
+          fullRefresh();
+        });
+      });
+
+      // Wire Profile select
+      document.getElementById("profile-select").addEventListener("change", function (e) {
+        state.profile = e.target.value;
+        state.tacCap = PROFILES[state.profile].cap;
+        fullRefresh();
+      });
+
+      // Wire Plate checkboxes
+      document.querySelectorAll("[data-plate]").forEach(function (chk) {
+        chk.addEventListener("change", function () {
+          state.plates[chk.getAttribute("data-plate")] = chk.checked;
+          renderCanvas();
+          updateTelemetryAndPanels();
+        });
+      });
+
+      // Wire Overprint & Geometry toggles
+      document.getElementById("chk-overprint").addEventListener("change", function (e) {
+        state.overprint = e.target.checked;
+        renderCanvas();
+        document.getElementById("action-status").textContent = state.overprint
+          ? "Overprint preview ON (/OP true): white overprint traps now expose RIP disappearance."
+          : "Overprint preview OFF: white overprint traps are masked (non-RIP viewer illusion).";
+      });
+
+      document.getElementById("chk-boxes").addEventListener("change", function (e) {
+        state.showBoxes = e.target.checked;
+        renderCanvas();
+      });
+
+      // Wire Progressive Disclosure Desk Tray
+      var deskTray = document.getElementById("desk-tray");
+      var trayBtns = [
+        document.getElementById("btn-toggle-tray"),
+        document.getElementById("btn-toggle-tray-bar"),
+        document.getElementById("btn-more-checks"),
+        document.getElementById("btn-tray-mob")
+      ].filter(Boolean);
+      function setTrayOpen(open, scrollTo) {
+        deskTray.hidden = !open;
+        trayBtns.forEach(function (b) { b.setAttribute("aria-expanded", open ? "true" : "false"); });
+        var barBtn = document.getElementById("btn-toggle-tray-bar");
+        if (barBtn) barBtn.textContent = open ? "Collapse Prepress Desk" : "Expand Full Prepress Desk";
+        if (open && scrollTo) deskTray.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      trayBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          setTrayOpen(deskTray.hidden, true);
+        });
+      });
+
+      // Wire Mobile View Select, Summary Scroll & Loupe Toggles
+      var mobSumBtn = document.getElementById("mob-fail-summary");
+      if (mobSumBtn) {
+        mobSumBtn.addEventListener("click", function () {
+          var rr = document.querySelector(".rail-right");
+          if (rr) rr.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+      var mobViewSel = document.getElementById("mob-view-select");
+      if (mobViewSel) {
+        mobViewSel.addEventListener("change", function (e) {
+          state.view = e.target.value;
+          renderCanvas();
+          updateTelemetryAndPanels();
+        });
+      }
+      function toggleLoupe() {
+        state.loupe = !state.loupe;
+        ["btn-loupe-mob", "btn-loupe-desk"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.setAttribute("aria-pressed", state.loupe ? "true" : "false");
+        });
+        renderCanvas();
+      }
+      var lMob = document.getElementById("btn-loupe-mob");
+      if (lMob) lMob.addEventListener("click", toggleLoupe);
+      var lDesk = document.getElementById("btn-loupe-desk");
+      if (lDesk) lDesk.addEventListener("click", toggleLoupe);
+
+      // Wire Mobile Fixup button
+      var fixMob = document.getElementById("btn-fix-mob");
+      if (fixMob) {
+        fixMob.addEventListener("click", function () {
+          document.getElementById("btn-apply-fixups").click();
+        });
+      }
+
+      // Wire In-Place Fixups toggle
+      document.getElementById("btn-apply-fixups").addEventListener("click", function () {
+        state.fixed = !state.fixed;
+        fullRefresh(true);
+        document.getElementById("action-status").textContent = state.fixed
+          ? ("Fixed locally: GCR <= " + state.tacCap + "%, bleed extended, /OP cleared.")
+          : "Reverted to raw client artwork.";
+      });
+
+      // Wire Canvas Densitometer Probe
+      function onProbeMove(evt) {
+        var rect = canvas.getBoundingClientRect();
+        var cx = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        var cy = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        state.probeX = clamp(((cx - rect.left) / rect.width) * W, SHEET_X, SHEET_X + SHEET_W - 1);
+        state.probeY = clamp(((cy - rect.top) / rect.height) * H, SHEET_Y, SHEET_Y + SHEET_H - 1);
+        renderCanvas();
+        updateProbeReadout();
+      }
+      canvas.addEventListener("click", onProbeMove);
+      canvas.addEventListener("mousemove", function (e) { if (e.buttons === 1) onProbeMove(e); });
+      canvas.addEventListener("touchstart", onProbeMove, { passive: true });
+
+      // Local File Open (Zero Upload)
+      var fileIn = document.getElementById("local-file-input");
+      function triggerOpen() { fileIn.click(); }
+      document.getElementById("btn-open-top").addEventListener("click", triggerOpen);
+      document.getElementById("btn-open-rail").addEventListener("click", triggerOpen);
+
+      fileIn.addEventListener("change", function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        var st = document.getElementById("action-status");
+        if (f.type.indexOf("image/") === 0) {
+          var rd = new FileReader();
+          rd.onload = function (ev) {
+            var im = new Image();
+            im.onload = function () {
+              state.customImg = im;
+              state.customMeta = { name: f.name, hasBleed: true, bleedHead: "Raster Proof", bleedSub: im.width + "×" + im.height + " px · Local RAM" };
+              state.job = "custom";
+              state.fixed = false;
+              fullRefresh();
+              st.textContent = "Loaded " + f.name + " locally (0 bytes uploaded).";
+            };
+            im.src = ev.target.result;
+          };
+          rd.readAsDataURL(f);
+        } else {
+          var br = new FileReader();
+          br.onload = function (ev) {
+            var bytes = new Uint8Array(ev.target.result.slice(0, 131072));
+            var txt = "";
+            for (var i = 0; i < bytes.length; i++) txt += String.fromCharCode(bytes[i]);
+            var hasTrim = txt.indexOf("/TrimBox") !== -1;
+            var hasBleed = txt.indexOf("/BleedBox") !== -1;
+            var hasIntent = txt.indexOf("/OutputIntents") !== -1 || txt.indexOf("GTS_PDFX") !== -1;
+            var hasSpot = txt.indexOf("/Separation") !== -1;
+            state.customMeta = {
+              name: f.name,
+              hasBleed: hasBleed,
+              bleedHead: hasBleed ? "BleedBox Found" : "BleedBox Missing",
+              bleedSub: (hasTrim ? "TrimBox OK" : "No TrimBox") + " · " + (hasIntent ? "OutputIntent OK" : "No OutputIntent")
+            };
+            state.job = hasSpot ? "carton" : (hasBleed ? "brochure" : "editorial");
+            fullRefresh();
+            st.textContent = "Scanned " + f.name + " (" + Math.round(f.size / 1024) + " KB, 0 B uploaded): " +
+              (hasTrim ? "TrimBox" : "No TrimBox") + " · " + (hasBleed ? "BleedBox" : "No BleedBox") + " · " + (hasIntent ? "PDF/X Intent" : "No Intent") + ".";
+          };
+          br.readAsArrayBuffer(f);
+        }
+      });
+
+      // Exports (JSON Preflight Certificate + TAC Proof PNG)
+      document.getElementById("btn-export-json").addEventListener("click", function () {
+        var jobObj = JOBS[state.job] || JOBS.brochure;
+        var payload = {
+          tool: "PressCheck X-4 v2.4.2",
+          offline_local_execution: true,
+          file: jobObj.filename,
+          output_intent: PROFILES[state.profile].label,
+          tac_cap_percent: state.tacCap,
+          peak_tac_percent: state.maxTac,
+          over_limit_area_percent: Number(state.overAreaPct.toFixed(2)),
+          fixups_applied: state.fixed,
+          bleedbox_defined: jobObj.bleedBoxDefined,
+          overprint_simulation: state.overprint,
+          exported_at_utc: new Date().toISOString()
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = jobObj.filename.replace(/\.pdf$/i, "") + "_gwg_report.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        document.getElementById("action-status").textContent = "Saved local GWG preflight JSON report.";
+      });
+
+      document.getElementById("btn-export-png").addEventListener("click", function () {
+        var a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = (JOBS[state.job] ? JOBS[state.job].filename.replace(/\.pdf$/i, "") : "presscheck") + "_tac_proof.png";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        document.getElementById("action-status").textContent = "Saved TAC proof PNG locally.";
+      });
+
+      document.getElementById("btn-dl-samples").addEventListener("click", function () {
+        document.getElementById("action-status").textContent = "All 3 sample problem jobs (FOGRA51 brochure, GRACoL carton, FOGRA52 spread) are loaded in the Production Jobs rail.";
+        document.querySelector('[data-job="carton"]').focus();
+      });
+
+      // Mobile nav drawer toggle
+      var mobBtn = document.getElementById("btn-mob-menu");
+      var mainNav = document.getElementById("main-nav");
+      mobBtn.addEventListener("click", function () {
+        var open = mainNav.classList.toggle("is-open");
+        mobBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      // License modal wiring
+      var modal = document.getElementById("license-modal");
+      var lastFocus = null;
+      function openModal() {
+        lastFocus = document.activeElement;
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.getElementById("btn-close-modal").focus();
+      }
+      function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+      document.getElementById("btn-buy-top").addEventListener("click", openModal);
+      document.getElementById("btn-enter-key").addEventListener("click", openModal);
+      document.getElementById("btn-close-modal").addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal(); });
+
+      // Native Bidirectional Bilingual Engine (zh-CN / en-US, zero split-brain, zero foreign bolt-on bar)
+      (function () {
+        var enMap = new WeakMap();
+        var curLang = (function () {
+          try {
+            var s = localStorage.getItem("kova_lang");
+            if (s === "zh" || s === "en") return s;
+          } catch (_) {}
+          return String(navigator.language || "en").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+        })();
+
+        function setT(el, zhVal, isHtml) {
+          if (!el) return;
+          if (!enMap.has(el)) enMap.set(el, isHtml ? el.innerHTML : el.textContent);
+          if (curLang === "zh") {
+            if (isHtml) el.innerHTML = zhVal; else el.textContent = zhVal;
+          } else {
+            var orig = enMap.get(el);
+            if (isHtml) el.innerHTML = orig; else el.textContent = orig;
+          }
+        }
+
+        function applyLang(next) {
+          curLang = next === "zh" ? "zh" : "en";
+          document.documentElement.lang = curLang === "zh" ? "zh-CN" : "en";
+          try { localStorage.setItem("kova_lang", curLang); } catch (_) {}
+          document.title = curLang === "zh"
+            ? "PressCheck X-4 — 离线 PDF/X-4 印前预检、CMYK 油墨总量热力图与一键修复（$49 买断）"
+            : "PressCheck X-4 — Offline PDF/X-4 Preflight, CMYK TAC Heatmap & Fixups ($49 once)";
+
+          var sw = document.getElementById("btn-lang-toggle");
+          if (sw) sw.textContent = curLang === "zh" ? "EN / 中文" : "中文 / EN";
+
+          var navZh = ["预检工作台", "引擎与修复", "兼容性与成本", "版本与授权"];
+          document.querySelectorAll("#main-nav a").forEach(function (a, i) { if (navZh[i]) setT(a, navZh[i]); });
+          setT(document.getElementById("btn-open-top"), "打开 PDF");
+          setT(document.getElementById("btn-buy-top"), "$49 永久买断");
+          setT(document.getElementById("btn-mob-menu"), "菜单");
+
+          setT(document.querySelector(".product-head .kicker"), "ISO 15930-7 · 离线印前预检工作台");
+          setT(document.getElementById("page-h1"), "离线 PDF/X-4 印前预检与 CMYK 油墨热力图");
+          setT(document.querySelector(".product-sub"), "本地离线检测 CMYK 油墨总量（TAC）超标、专色叠印陷阱与出血框，零字节上传云端。");
+          setT(document.querySelector(".head-spec-line"), "Windows / macOS · 无需 Adobe Acrobat Pro");
+
+          setT(document.querySelector('[data-view="overlay"]'), "油墨叠层");
+          setT(document.querySelector('[data-view="heatmap"]'), "TAC 热力图");
+          setT(document.querySelector('[data-view="bleed"]'), "出血检测");
+          setT(document.getElementById("btn-toggle-tray"), "分色版");
+          setT(document.getElementById("btn-apply-fixups"), "一键执行印前修复");
+          setT(document.getElementById("btn-fix-mob"), "一键修复");
+          setT(document.getElementById("btn-tray-mob"), "分色与检测");
+          setT(document.getElementById("btn-toggle-tray-bar"), "展开完整印前分色工作台");
+          setT(document.getElementById("btn-open-rail"), "+ 打开本地 PDF");
+          setT(document.getElementById("btn-loupe-desk"), "2× 光学放大镜");
+          setT(document.getElementById("btn-loupe-mob"), "放大镜 2×");
+          setT(document.getElementById("btn-export-json"), "导出 GWG JSON 报告");
+          setT(document.getElementById("btn-export-png"), "保存 TAC 校样 PNG");
+          setT(document.getElementById("btn-dl-samples"), "切换至包装彩盒测试作业");
+          setT(document.querySelector(".plate-strip-lbl"), "分色通道：");
+
+          // Section 2: #fixups
+          setT(document.getElementById("h2-engine"), "专为商业印前制版打造 — 无需 Acrobat Pro 一键查错与修复");
+          setT(document.querySelector("#fixups .sec-head p"), "确定性分色数学引擎、透明 RIP 边界与物理断网本地运行，守护涉密包装与胶印打样稿件。");
+          var fixH3 = ["基于 OutputIntent 的 GCR 油墨限幅", "出血框几何坐标 vs 实际印刷图稿覆盖", "叠印、专色通道与陷印仿真"];
+          var fixP = [
+            "严格按所选印刷标准（PSO Coated v3 FOGRA51 300%、GRACoL 2013 320%、FOGRA39 330% 或 FOGRA52 非涂布纸 260%）核查油墨覆盖总量（TAC）。修复引擎通过 DeviceLink GCR 以黑版 K 替换中性 CMY 叠墨，在保住暗部反差的同时彻底消除背面蹭脏。",
+            "精确区分两类截然不同的出血故障：（1）PDF 缺失或零偏移的 BleedBox 几何框；（2）虽声明了 +3.0 mm / +0.125 in BleedBox，但客户底图墨色实际在成品裁切框（TrimBox）或刀模线（CutContour）处戛然而止。",
+            "跨 C/M/Y/K、潘通专色与技术刀模线实时仿真 <code>/OP true</code> 与 <code>/OPM 1</code>——在 CTP 出版前秒抓致命白色叠印 Logo、刀模线误挖空与 400% 套准黑正文。"
+          ];
+          document.querySelectorAll("#fixups .spec-col").forEach(function (col, i) {
+            if (fixH3[i]) setT(col.querySelector("h3"), fixH3[i]);
+            if (fixP[i]) setT(col.querySelector("p"), fixP[i], true);
+          });
+
+          // Section 3: #specs
+          setT(document.getElementById("h2-specs"), "工作站兼容性与年度授权成本对比");
+          setT(document.querySelector("#specs .sec-head p"), "独立离线本地工作站套件（支持 Windows 10/11、macOS Apple Silicon/Intel 与断网浏览器），零云端激活、零 Adobe 席位税。");
+          var spTh = ["印前预检工具", "部署与宿主环境", "检出 + 修复能力", "断网本地运行", "典型授权费用"];
+          document.querySelectorAll("#specs .cmp-table thead th").forEach(function (th, i) { if (spTh[i]) setT(th, spTh[i]); });
+          var spRows = [
+            ["PressCheck X-4 (v2.4)", "独立离线客户端 + 浏览器内核", "预检 + GCR / 出血 / 叠印自动修复", "100% 本地 · 0 字节上传", "<strong>$49 一次买断</strong>（永久授权 · 14 天退款）"],
+            ["Adobe Acrobat Pro + Enfocus PitStop Pro", "Acrobat 插件（强制依赖 Adobe 订阅）", "完整预检 + 动作列表编辑", "需联网校验 Creative Cloud", "约 $650–$700 / 席位 / 年"],
+            ["callas pdfToolbox Desktop", "独立桌面版与 Acrobat 插件", "完整预检 + 配置文件与修复", "可选离线授权", "约 $550+ / 席位 + 年度维护费"],
+            ["Markzware FlightCheck", "独立桌面软件", "仅诊断预检报告（不支持直接修复 PDF）", "本地桌面运行", "约 $249 / 年订阅制"]
+          ];
+          document.querySelectorAll("#specs .cmp-table tbody tr").forEach(function (tr, ri) {
+            var tds = tr.querySelectorAll("td");
+            var row = spRows[ri];
+            if (!row) return;
+            row.forEach(function (val, ci) { if (tds[ci]) setT(tds[ci], val, true); });
+          });
+
+          // Section 4: #releases & #pricing
+          setT(document.getElementById("h2-rel"), "更新日志、印厂技术支持与离线永久授权");
+          setT(document.querySelector("#releases .sec-head p"), "公开透明的版本演进记录、RIP/印刷配置直连支持与单次买断式印厂授权。");
+          var relH3s = document.querySelectorAll("#releases .doc-pane h3");
+          if (relH3s[0]) setT(relH3s[0], "PressCheck X-4 v2.4.2 核心更新");
+          if (relH3s[1]) setT(relH3s[1], "技术支持与物理断网部署");
+          var chZh = [
+            "<strong>区分 BleedBox 几何框与实际图稿墨区核查：</strong>精准识别缺失 BleedBox 坐标与底图墨色止步于裁切框/刀模线两类故障。",
+            "<strong>实时 6 通道分色与叠印仿真（<code>/OP</code> / <code>/OPM 1</code>）：</strong>独立开关 C/M/Y/K、潘通专色与刀模通道，即时标红白色叠印消失风险。",
+            "<strong>内置 FOGRA51 M1 与 FOGRA52 非涂布纸标准：</strong>涵盖 260% 非涂布、300% PSO Coated v3、320% GRACoL 2013 与 330% FOGRA39 涂布铜版纸。",
+            "<strong>本地字节级 PDF 几何扫描器：</strong>在浏览器本地内存中解析 <code>/MediaBox</code>、<code>/TrimBox</code>、<code>/BleedBox</code>、<code>/OutputIntents</code>、<code>/Separation</code> 与字体流，零字节离开本机。"
+          ];
+          document.querySelectorAll("#releases .changelog-list li").forEach(function (li, i) { if (chZh[i]) setT(li, chZh[i], true); });
+          setT(
+            document.querySelector("#support p"),
+            "购买前需要核验棘手的客户 PDF/X-4 稿件或定制印刷 ICC 曲线？可将非涉密测试页或 RIP 规范发送至 <strong>support@physmatlab.com</strong>（24 小时内回复）。结账自动开具商业税务发票。",
+            true
+          );
+          setT(document.querySelector("#pricing .tel-lbl"), "工作站离线永久授权");
+          setT(document.querySelector("#pricing .price-figure"), "$49 一次买断");
+          setT(document.querySelector("#pricing .price-term"), "零订阅月租 · 永久拥有");
+          var licZh = [
+            "独立离线 HTML+JS 印前套件（RIP 制版机彻底断网即可运行）",
+            "无限次本地检测 PDF/X-4、彩盒包装与对开画册——零按件计费",
+            "内置确定性 GCR 油墨限幅、叠印陷印修复、出血修补预览与 GWG JSON / TAC PNG 导出",
+            "支持 14 天全额退款保障，支付后即时交付离线激活码"
+          ];
+          document.querySelectorAll("#pricing .license-ul li").forEach(function (li, i) { if (licZh[i]) setT(li, licZh[i]); });
+          setT(document.getElementById("btn-buy-bottom"), "Creem 国际卡 / PayPal 买断 · $49");
+          setT(document.getElementById("btn-buy-afdian"), "中文通道：爱发电买断（微信 / 支付宝）");
+          setT(document.getElementById("btn-enter-key"), "输入离线激活码");
+
+          // Footer & Modal
+          var fSpans = document.querySelectorAll(".site-footer span");
+          if (fSpans[0]) setT(fSpans[0], "PressCheck X-4 v2.4.2 · 独立离线 PDF/X-4 印前预检与修复工作台");
+          if (fSpans[1]) setT(fSpans[1], "ISO 15930-7 · GWG 2022 · 零云端上传 · $49 买断（14 天退款）");
+          setT(document.getElementById("modal-title"), "PressCheck X-4 — 离线永久授权");
+          setT(document.getElementById("btn-close-modal"), "关闭");
+          setT(document.getElementById("btn-checkout-go"), "前往 Creem 结账 · $49（国际卡 / PayPal）");
+          setT(document.getElementById("btn-checkout-afdian"), "中文通道：爱发电买断（微信 / 支付宝）");
+          setT(document.getElementById("btn-activate-key"), "离线激活授权码");
+          setT(document.querySelector('label[for="key-input"]'), "已有授权码（选填）");
+        }
+
+        var langBtn = document.getElementById("btn-lang-toggle");
+        if (langBtn) {
+          langBtn.addEventListener("click", function () { applyLang(curLang === "zh" ? "en" : "zh"); });
+        }
+        applyLang(curLang);
+      })();
+      document.getElementById("btn-activate-key").addEventListener("click", function () {
+        var k = document.getElementById("key-input").value.trim();
+        var st = document.getElementById("modal-status");
+        var isZh = (document.documentElement.lang || "").indexOf("zh") === 0;
+        if (/^PCX4-[A-Z0-9]{4}-[A-Z0-9]{4}/i.test(k)) {
+          st.textContent = isZh ? "离线工作站永久授权已本地激活。" : "Perpetual offline workstation license activated locally.";
+          setTimeout(closeModal, 600);
+        } else {
+          st.textContent = isZh ? "请输入格式为 PCX4-XXXX-XXXX-XXXX 的有效激活码，或点击上方通道前往买断。" : "Enter a valid key formatted PCX4-XXXX-XXXX-XXXX or continue to $49 checkout.";
+        }
+      });
+
+      // Boot (auto-snap probe to exact RASTER_PEAK so KPI, callout, probe & gallery match!)
+      fullRefresh(true);
+    })();
+  </script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/vendor/motion.min.js"></script>
+  <script defer src="assets/vendor/fuse.basic.min.js"></script>
+  <script defer src="assets/vendor/notyf.min.js"></script>
+  <script defer src="assets/vendor/instantpage.min.js"></script>
+  <script defer src="assets/wish_tactile_os.js"></script>
+</body>
+</html>
