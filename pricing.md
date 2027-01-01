@@ -15,22 +15,6 @@ Journal
 
 Tools
 
-Free PBR Calibrator
-
-Zero-upload browser audit for albedo & metallic leaks
-
-3D Optics Studio
-
-Zero-upload 4K 5-channel PBR+SSS map extractor
-
-Enterprise & NDA
-
-4-modality Physical AI data, invoices & 48h blind audit
-
-Repro & API Docs
-
-Local reproduction notes, OpenAPI & system status
-
 中文
 
 Get Pack $199
@@ -280,3 +264,19 @@ Air-Gapped + Optional NDA (1.2×)
 Formula
 
 round_50(
+
+$450
+
+1.20
+
+× (1 + 0.42·ln(
+
+)) ×
+
+1.35
+
+1.0
+
+) =
+
+$950

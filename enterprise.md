@@ -15,22 +15,6 @@ Journal
 
 Tools
 
-Free PBR Calibrator
-
-Zero-upload browser audit for albedo & metallic leaks
-
-3D Optics Studio
-
-Zero-upload 4K 5-channel PBR+SSS map extractor
-
-Enterprise & NDA
-
-4-modality Physical AI data, invoices & 48h blind audit
-
-Repro & API Docs
-
-Local reproduction notes, OpenAPI & system status
-
 中文
 
 Get Pack $199
@@ -280,3 +264,19 @@ $2,900+
 Pay only after local OpenSTA/OpenROAD verification passes · 369 KB air-gapped CLI
 
 7nm ASAP7 zero-reroute ECO (4.88 ms): -55.02% comb leakage / -42.37% total leakage / -22.44% total power / Hold +9.71 ps
+
+45nm Nangate45 post-route (47.57 ms): -21.58% die area / -20.96% wirelength / -8.13% IR drop / 0 DRC / KISSAT SAT UNSAT
+
+100% air-gapped sterile binary & 4.3 KB self-contained WebAssembly verifier — proprietary RTL and netlists never leave your perimeter
+
+Configure This Track
+
+Reserve 48h Blind Netlist Slot ($199 Creditable)
+
+TRACK 02 · PHYSICAL AI DATA
+
+SELECTED
+
+72-Hour Hybrid PoC & Custom 4-Modality Pipeline
+
+$3,900+

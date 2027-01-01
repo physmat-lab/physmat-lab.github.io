@@ -15,22 +15,6 @@ Journal
 
 Tools
 
-Free PBR Calibrator
-
-Zero-upload browser audit for albedo & metallic leaks
-
-3D Optics Studio
-
-Zero-upload 4K 5-channel PBR+SSS map extractor
-
-Enterprise & NDA
-
-4-modality Physical AI data, invoices & 48h blind audit
-
-Repro & API Docs
-
-Local reproduction notes, OpenAPI & system status
-
 中文
 
 Get Pack $199
@@ -280,3 +264,19 @@ physmatlab.com
 Read
 
 Measured hardware & signoff footnotes (3)
+
+UE5.9 RTX 4090 Laptop 16 GB 4K 122-frame mean: PhysMat 55.9 FPS (0.00 ms SSSS) vs Official SSSS 53.2 FPS (+64 MB RT, 1.73 ms).
+
+ExactSynth third-party signoff: Nangate45 OpenROAD -21.58% area (0 DRC); ASAP7 OpenSTA -55.02% leakage (4.88 ms); KISSAT SAT UNSAT (0.59 s).
+
+2027 ADA verified by veraPDF 1.30.4 (W-9 446→0, 21.0 s); 4-modality Physical AI 6.29M px FP64 0 violations.
+
+UE5.9 measurements captured on RTX 4090 Laptop 16 GB at native 3840×2160 over 122 steady frames via ProfileGPU: PhysMat 0 KB 4D Analytic SSS achieves 55.9 FPS (0.00 ms SSSS pass, 0.90 ms basepass) vs Official SSSS at 53.2 FPS (+64 MB RT, 1.73 ms pass).
+
+ExactSynth metrics certified by independent third-party tools: 45nm Nangate45 OpenROAD post-route die area -21.58% (0 DRC, real SPEF+VCD); 7nm ASAP7 OpenSTA combinational leakage -55.02% in 4.88 ms; Kepler-Formal KISSAT SAT UNSAT in 0.59 s.
+
+2027 ADA Title II PDF/UA-1 benchmarks independently verified by veraPDF 1.30.4 (IRS Form W-9: 446 to 0 errors in 21.0 s); 4-modality Physical AI dataset audited across 6.29M pixels in FP64 with 0 conservation violations.
+
+Products
+
+4D Analytic SSS

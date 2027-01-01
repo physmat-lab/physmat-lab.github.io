@@ -1,246 +1,234 @@
-# Zero-Eye Top-Venue Paper Desk-Reject Audit & 18-Journal Starter Kit · PhysMat Lab
+# PaperAudit Local — Offline LaTeX & PDF Pre-Flight Check
 > Canonical URL: https://physmatlab.com/paper-audit.html
-> Summary: 3-second 100% local zero-upload PDF desk-reject audit catching hidden Type 3 bitmap fonts, double-blind Author metadata leaks, and A4/Letter geometry mismatches before Nature, Cell, CVPR, NeurIPS, or IEEE submission.
-WebAssembly SILICON KERNEL · LOADING...
+> Summary: Catch Type-3 bitmap fonts, low-DPI figures, margin overflows, and double-blind author leaks strictly in local browser memory. Zero draft upload.
+PaperAudit Local
 
-Day 01 of Daily Industry Circuit Factory:
+Pre-Flight Engine
 
-100% local zero-upload solvers shipped daily — free diagnostic + preview fix, Pro instant full unlock.
+CLI & Templates
 
-全行业自动化电路痛点工场 · Day 01 首发爆款：
+Full Kit · $19 once
 
-全网痛点每天上新 1 个 0 上传本地免费工具，免费全检 + 预览修复，满意一键升级商业满血版。
+Offline PDF Pre-Flight
 
-Open All-Industry Solver Hub
+Catch paper format rejections before upload.
 
-查看全行业每日痛点工场 →
+Scan Type-3 fonts, raster DPI, margin boxes, and double-blind metadata leaks strictly in local browser memory. Zero bytes leave your machine.
 
-ZERO-EYE PUBLICATION CIRCUIT · 18 TOP VENUES · 100% LOCAL ZERO-UPLOAD PDF X-RAY
+Choose Local PDF
 
-Catch Desk-Reject PDF Traps in 3 Seconds — Zero AI Human-Eye Tweaking.
+Inspect Report ↓
 
-3 秒抓出顶刊隐形桌拒暗雷 — 零 AI 肉眼微调的纯数学出版电路
+Browser ArrayBuffer PDF parser · NeurIPS, IEEEtran & Thesis · $19 once
 
-Drop your LaTeX manuscript PDF below (0 bytes leave your browser) to scan for Type 3 bitmap fonts, double-blind Author metadata leaks, and A4 vs. US Letter mismatches. Share once with a labmate to unlock the curated 4-venue starter kit, or upgrade to the full 18-venue source pack.
+NeurIPS Blind
 
-把你的投稿 PDF 拖到下方（全程纯浏览器本地扫描，论文 0 字节上传绝不泄密），3 秒抓出隐形 Type 3 位图字体、双盲 Author 元数据露名、A4/Letter 错页等致命桌拒坑。转发 1 次给实验室同门即可免费领《4 门派投稿前格式预检精选入门包》，也可一键升级完整 18 顶刊源码包或 24h 精排救急服务。
+IEEE 2-Col
 
-IEEE / ACM / Cell / NeurIPS / CVPR (US Letter)
+Clean Thesis
 
-Nature / PNAS / Lancet / ACL (A4)
+612×792 pt · 1.0 in margin
 
-Load Desk-Reject Trap Demo
+NeurIPS 2026 · Double-Blind Review Copy
 
-一键体验高危桌拒样例
+Page 4 of 9 · Obj 47
 
-Drop your manuscript PDF here (0 bytes uploaded) or click to browse
+3 Blockers Found
 
-拖入你的投稿 PDF（0 字节上传，100% 本地扫描）或点击选择文件
+Local PDF Byte Inspector
 
-Checks Type 3 Bitmap Fonts · Embedded Type 1 · Double-Blind Author Leak · MediaBox A4/Letter · Page Count
+Drop any compiled
 
-Export Audit Score Card PNG
+.pdf
 
-导出投稿前格式预检体检战报图 PNG
+manuscript. Rules inspect raw PDF objects locally with zero network requests.
 
-Copy Shareable Audit Summary
+Target venue profile
 
-复制体检摘要分享同门
+NeurIPS 2026 (US Letter · Double-Blind)
 
-ZERO-EYE DESK-REJECT READINESS
+IEEEtran Conference (US Letter · Two-Column)
 
-零肉眼投稿前格式预检体检总分
+Nature / PNAS (A4 · Editorial Standard)
 
--- / 100
+Doctoral Thesis (A4 · PDF/A-2b Archival)
 
-Drop a PDF or click Demo to inspect binary font & metadata traps.
+Export .txt
 
-拖入 PDF 或点右上角样例，3 秒测出隐形 Type 3 与双盲泄密风险。
+Readiness Score
 
-READY
+64 / 100
 
-REAL VERIFIED OUTPUTS · 0 HUMAN-EYE ITERATIONS
+Fix 3 blockers before upload
 
-真机实编四门派成绩 · 零人工肉眼微调
+Checks Passed
 
-Nature MI (A4):
+25 / 28
 
-99.39
+0 warn · 3 fail
 
-Cell Press (Letter):
+Type-3 / DPI Flag
 
-98.54
+F01, G08, S22
 
-IEEE DAC (Letter):
+Local Scan Time
 
-97.80
+11 ms
 
-ACM SIGGRAPH:
+0 bytes uploaded
 
-97.17
+NeurIPS_2026_Blind_Submission.pdf
 
-Every compiled specimen clears pdffonts (0 Type 3), pdfinfo (exact A4/Letter & 0 blind leak), chktex (0 warnings), Crameri 8.0 grayscale-safe palettes, and 150 DPI 6D layout scoring.
+Sample specimen · Drop any local .pdf file to inspect real bytes
 
-全部样稿 100% 通过 pdffonts（0 个 Type 3 位图字）、pdfinfo（精确纸张与 0 双盲露名）、chktex（0 微排版告警）、Crameri 8.0 色盲/黑白保序与 150 DPI 6 维物理美学裁判。
+Select local PDF manuscript to scan
 
-ZERO-UPLOAD AUTO-FORMATTER · GB/T 7714-2015 · IEEE · APA · FREEMIUM CIRCUIT GATE
+Choose PDF File
 
-Auto Bibliography & Thesis Format Fixer (Free Full Audit + 2 Preview Fixes · Pro Unlimited)
+Poppler
 
-毕业/期刊论文参考文献（GB/T 7714 / IEEE / APA）一键体检与残血自动修复
+pdffonts
 
-GB/T 7714-2015 (中文国标)
+Output View
 
-IEEE Standard
+PRESET · 1.84 MB
 
-APA 7th Style
+Honest scope:
 
-Load 7 Messy References Demo
+Browser mode inspects compiled PDF bytes (
 
-一键载入 7 条典型乱码参考文献
+/MediaBox
 
-PASTE RAW REFERENCES OR THESIS LINES (1 LINE = 1 ITEM · 0 BYTES LEAVE BROWSER)
+/Type3
 
-粘贴你的原始参考文献或毕业论文段落（每行 1 条 · 100% 浏览器本地跑，0 字节上传）
+streams, raster image widths,
 
-Run 3s Local Format Audit & Auto-Fix
+/Info /Author
 
-立即 3 秒全维体检 + 自动修复
+). Full
 
-Copy Unlocked Results
+.tex
 
-复制已解锁修复结果
+.bib
 
-FREE QUOTA: 2 / N
+source line numbers &
 
-Activate Pro Key
+chktex
 
-激活商业版满血解锁
+checks run in the local CLI kit.
 
-等待扫描 · 免费版开放 100% 红灯诊断 + 前 2 条自动修复（转发解锁 5 条 · 商业版不限量）
+PDF Header
 
-Unlock All Unlimited ($9 / ¥59)
+%PDF-1.7 (pdflatex)
 
-¥59 / $9 立即解锁全篇不限量
+Trim / MediaBox
 
-Before vs. After & 4 Premier Publisher DNAs (Click to Zoom)
+612 × 792 pt (Letter)
 
-真实对比实拍：桌拒照妖镜 × 四大门派一键同源编译（点击放大）
+Page Count
 
-Desk-Reject X-Ray:
+9 pages (Main)
 
-4 real binary traps vs. Zero-Eye Cell Press output (98.54/100)
+Type-3 Streams
 
-桌拒照妖镜：
+4 streams (Obj 47)
 
-4 类真实隐形桌拒坑 vs Zero-Eye 数学闭环真机实编（98.54/100）
+Min Raster DPI
 
-4 Publisher DNAs:
+140 DPI (Obj 52)
 
-Nature (a,b), Cell (A,B + Crameri), SIGGRAPH, DAC — zero \resizebox
+/Author Metadata
 
-千刊千面实拍：
+"M. Fan (Lab PC)"
 
-Nature / Cell / SIGGRAPH / IEEE DAC 1:1 真毫米尺寸，零 \resizebox
+28-Point Pre-Flight Rules
 
-3 Simple Ways to Use Zero-Eye — Free Starter via 1 Share, or Instant Pro
+25 Pass · 0 Warn · 3 Fail
 
-三档清晰梯度：转发 1 次免费领精选入门包，进阶完整版与 24h 精排一键直通
+Errors (3)
 
-TIER 1 · SHARE 1X FREE
+Warnings (0)
 
-4-Venue Desk-Reject Starter Kit
+Passed (25)
 
-转发 1 次免费领 · 精选入门包
+All (28)
 
-$0 (1 Share)
+What is included in the offline kit
 
-¥0（转发 1 次即领）
+Zero Cloud, Zero Timeouts
 
-1-page 4-venue (Nature/Cell/ACM/IEEE) desk-reject checklist
+Unlike 10s web compile walls or third-party grammar APIs, every check runs locally on your own workstation—safe for double-blind submissions and 180-page TikZ theses.
 
-Nature / Cell / ACM / IEEE 4 门派投稿前格式预检 1 页速查卡
+Deterministic CLI + CI Gate
 
-2 Crameri 8.0 colorblind-safe LaTeX palettes (batlow & lipari)
+Includes cross-platform pre-commit scripts wrapping
 
-2 套 Crameri 8.0 色盲/黑白保序 LaTeX 配色宏（batlow & lipari）
+pdffonts
 
-Local pdffonts / pdfinfo / chktex 3-line audit command snippet
+chktex
 
-本地 3 行投稿前格式预检命令行核验脚本（零上传、即拷即跑）
+qpdf
 
-Share on X to Unlock
+, and Ghostscript
 
-转发到 X / 社交平台解锁
+/prepress
 
-Copy Lab-Group Post & Unlock
+re-distillation for reproducible builds.
 
-复制课题组群推荐卡解锁
+Clean Venue Starters
 
-UNLOCKED! Thank you for sharing with your lab.
+Ships clean
 
-已解锁！感谢转发给实验室同门，点击下方直接下载无菌入门包：
+.tex
 
-Download Starter Kit (.txt / .tex Bundle)
+.cls
 
-立即下载《4 门派投稿前格式预检精选入门包》
+templates for NeurIPS 2026, IEEEtran conference & journal, Springer LNCS, and GB/T 7714-2015 doctoral dissertations.
 
-TIER 2 · COFFEE-PRICE COMPLETE KIT
+PaperAudit Local Full Kit
 
-Full 18-Venue Kit + All 9 Palettes + 200 Pro Calls
+— $19 once · Perpetual individual license · 14-day full refund (Card / PayPal).
 
-完整 18 顶刊投稿前格式预检源码包 + 全 9 套色表（咖啡价买断）
+Unlock Full Kit — $19 once
 
-$9 / ¥59
+PaperAudit Local
 
-¥59 / $9（一次性买断）
+— Deterministic offline format pre-flight for LaTeX & PDF manuscripts.
 
-All 18 top venues (Nature, Science, Cell, Lancet, NeurIPS, ICML, CVPR, ACL, SIGGRAPH, DAC…)
+$19 once · Zero subscription · Zero draft upload.
 
-全部 18 套顶刊/顶会 1:1 真实毫米无菌 LaTeX 源码模板
+PaperAudit Local Full Kit
 
-All 9 Crameri 8.0 + Okabe-Ito palettes (LaTeX + Matplotlib + PGFPlots)
+$19 once · No subscription · 14-day refund
 
-全部 9 套 Crameri 8.0 + Okabe-Ito 顶刊色表（LaTeX + Matplotlib）
+Offline CLI & Makefile CI guard (
 
-Includes 200 Pro RatchetGuard / audit API calls — zero subscription
+pdffonts
 
-附赠 200 次 Pro 工程校验与报错压缩额度，绝不绑月费
+chktex
 
-Buy Complete 18-Venue Kit ($9 / ¥59)
+qpdf
 
-一杯咖啡价买断完整 18 顶刊包（¥59 / $9）
+Automated PDF
 
-FLAGSHIP · INDUSTRIAL ENGINES
+/Info
 
-Need Production-Grade Optical, ADA, or Silicon Engines?
+& XMP double-blind metadata scrubber
 
-科研之外：PhysMat 工业级商业王牌引擎
+Matplotlib / R Type-3 elimination presets & Ghostscript
 
-$199 – $3,900+
+/prepress
 
-¥1,399 起（商业永久买断 / 定制）
+NeurIPS, IEEEtran, Springer LNCS & GB/T 7714-2015 starter bundles
 
-5-Engine Zero-LUT 4D Analytic SSS Pack (55.9 FPS @ 4K · $199)
+License delivery email
 
-5 引擎零查表 4D 次表面散射商业套件（4K 55.9 FPS · $199）
+Payment method
 
-7nm Air-Gapped Multi-Vt ECO (-55% leakage · 0 DRC · UNSAT)
+Card (Stripe)
 
-7nm 离线芯片低功耗 ECO（-55% 漏电 · 0 DRC · UNSAT 证明）
+PayPal
 
-4-Modality Physical AI Conservation Data & 3.4 KB PDF/UA-1 Kernel
+Continue with Card — $19 once
 
-4 模态物理守恒 AI 数据管线 & 3.4 KB PDF/UA-1 无障碍修复核
-
-Explore Flagship Commercial Pricing
-
-查看旗舰商业引擎与定价
-
-All 4 PhysMat Lab Deterministic Engines at a Glance
-
-全引擎四大硬核赛道对比总览（同一套零上传验证标准）
-
-Third-party verified benchmarks across Academic Publishing, ADA PDF/UA-1, 4D Optical Rendering, and 7nm Silicon ECO.
-
-覆盖顶刊出版、ADA PDF/UA 合规、4D 物理渲染与 7nm 芯片低功耗 ECO 四大赛道，全指标第三方工具可复现。
+Single $19 payment · Perpetual offline bundle · 14-day full refund.

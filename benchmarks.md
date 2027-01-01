@@ -15,22 +15,6 @@ Journal
 
 Tools
 
-Free PBR Calibrator
-
-Zero-upload browser audit for albedo & metallic leaks
-
-3D Optics Studio
-
-Zero-upload 4K 5-channel PBR+SSS map extractor
-
-Enterprise & NDA
-
-4-modality Physical AI data, invoices & 48h blind audit
-
-Repro & API Docs
-
-Local reproduction notes, OpenAPI & system status
-
 中文
 
 Get Pack $199
@@ -280,3 +264,19 @@ PhysMat 4D SSS (0 KB LUT)
 #2
 
 PBRT-v4 Equal-RMSE Reference Path Tracer
+
+0 KB
+
+Offline CPU/GPU
+
+Equal-RMSE Target
+
+1.00× (PhysMat is 9.39× faster)
+
+#3
+
+Blender Cycles Random-Walk SSS (256 spp)
+
+0 KB
+
+Offline Raymarch

@@ -162,9 +162,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .ic-brand { width: 19px; height: 19px; opacity: 0.62; transition: opacity 200ms var(--ease); }
 .ic-brand:hover { opacity: 1; }
 
-/* Unified Full-Width 48px Top Navigation (Flagship Navbar.tsx Pixel Parity) */
+/* Unified Full-Width 56px Top Navigation (Flagship Navbar.tsx Pixel Parity) */
 .nav-bar {
-  position: fixed; top: 0; left: 0; right: 0; height: 48px; z-index: 120;
+  position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 120;
   background: var(--nav-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line-subtle);
 }

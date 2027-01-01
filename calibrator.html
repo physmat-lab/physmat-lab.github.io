@@ -120,11 +120,11 @@
         <div id="cal-stage-drop" class="cal-stage-box">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--hairline);background:var(--surface)">
             <div class="seg" role="tablist" aria-label="Inspection viewport mode">
-              <button type="button" class="seg-btn is-active" data-cal-view="heatmap"><span class="t-en">Heatmap</span><span class="t-zh">缺陷热力图</span></button>
-              <button type="button" class="seg-btn" data-cal-view="raw"><span class="t-en">BaseColor</span><span class="t-zh">原图 sRGB</span></button>
-              <button type="button" class="seg-btn" data-cal-view="linear"><span class="t-en">sRGB→Linear</span><span class="t-zh">线性光 Linear</span></button>
-              <button type="button" class="seg-btn" data-cal-view="metallic"><span class="t-en">Metallic</span><span class="t-zh">金属度</span></button>
-              <button type="button" class="seg-btn" data-cal-view="roughness"><span class="t-en">Roughness</span><span class="t-zh">粗糙度</span></button>
+              <button type="button" role="tab" aria-selected="true" class="seg-btn is-active" data-cal-view="heatmap"><span class="t-en">Heatmap</span><span class="t-zh">缺陷热力图</span></button>
+              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cal-view="raw"><span class="t-en">BaseColor</span><span class="t-zh">原图 sRGB</span></button>
+              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cal-view="linear"><span class="t-en">sRGB→Linear</span><span class="t-zh">线性光 Linear</span></button>
+              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cal-view="metallic"><span class="t-en">Metallic</span><span class="t-zh">金属度</span></button>
+              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-cal-view="roughness"><span class="t-en">Roughness</span><span class="t-zh">粗糙度</span></button>
             </div>
             <label style="display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-xs);color:var(--muted)" class="mono">
               <span><span class="t-en">Overlay</span><span class="t-zh">热力图浓度</span></span>

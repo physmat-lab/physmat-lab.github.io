@@ -15,22 +15,6 @@ Journal
 
 Tools
 
-Free PBR Calibrator
-
-Zero-upload browser audit for albedo & metallic leaks
-
-3D Optics Studio
-
-Zero-upload 4K 5-channel PBR+SSS map extractor
-
-Enterprise & NDA
-
-4-modality Physical AI data, invoices & 48h blind audit
-
-Repro & API Docs
-
-Local reproduction notes, OpenAPI & system status
-
 中文
 
 Get Pack $199
@@ -247,15 +231,13 @@ EXACTSYNTH 7NM · -55.02% LEAKAGE · KEPLER SAT UNSAT
 
 6.29M px
 
-PhysMat 4D Analytic SSS runs inside the basepass,
+4D Analytic SSS
 
-55.9 FPS at 4K with 0 KB LUTs, 0.00 ms post-pass, and 9.39x speedup over PBRT-v4
+0 KB LUT · 55.9 FPS @ 4K · 5 engines
 
-, across UE5.9, Unity, Blender, Vulkan, and WebGL2.
+ExactSynth
 
-ExactSynth ships as a 369 KB air-gapped binary:
-
-OpenROAD -21.58% 45nm area (0 DRC), OpenSTA -55.02% 7nm leak in 4.88 ms, Kepler UNSAT in 0.59s
+OpenROAD -21.58% area · 7nm -55.02% leak (4.88 ms)
 
 03
 
@@ -264,8 +246,6 @@ PAPERS & THIRD-PARTY SIGNOFF
 Third-party verified.
 
 Papers and proofs included.
-
-Three single-page A4 vector papers and signoff certificates, reproducible with unmodified industrial tools.
 
 PML-TR-2026-01
 
@@ -280,3 +260,23 @@ Article
 PML-CERT-EDA-2026
 
 ExactSynth 45nm & 7nm Third-Party Signoff Certificate
+
+OpenROAD -21.58% Area (0 DRC) · OpenSTA -55.02% Leak · Kepler SAT UNSAT
+
+PDF ›
+
+Article
+
+PML-DOSSIER-2026
+
+ADA 2027 veraPDF & 4-Modality Physical AI Datasheet
+
+veraPDF 1.30.4 446->0 (22s) · 6.29M px 0 Violations · 7,983+ BTC Rounds
+
+PDF ›
+
+Article
+
+Citation (BibTeX · PML-TR-2026-01)
+
+Copy BibTeX ›

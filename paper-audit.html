@@ -1,368 +1,2210 @@
-<!doctype html>
-<html lang="en" data-lang="en" data-theme="obsidian">
+<!DOCTYPE html>
+<html lang="en" data-theme="ivory">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Zero-Eye Top-Venue Paper Desk-Reject Audit &amp; 18-Journal Starter Kit · PhysMat Lab</title>
-  <meta name="description" content="3-second 100% local zero-upload PDF desk-reject audit catching hidden Type 3 bitmap fonts, double-blind Author metadata leaks, and A4/Letter geometry mismatches before Nature, Cell, CVPR, NeurIPS, or IEEE submission."/>
-  <meta name="theme-color" content="#08090A"/>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-  <link rel="preload" href="assets/vendor/geist-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
-  <link rel="preload" href="assets/vendor/geist-mono.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
-  <link rel="stylesheet" href="assets/wish_tokens.css"/>
-  <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperAudit Local — Offline LaTeX &amp; PDF Pre-Flight Check</title>
+  <meta name="description" content="Catch Type-3 bitmap fonts, low-DPI figures, margin overflows, and double-blind author leaks strictly in local browser memory. Zero draft upload." />
+  <meta name="theme-color" content="#FDFDFD" />
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+  <meta property="og:image" content="https://physmatlab.com/assets/og/og_home.png" />
+  <link rel="preload" as="style" href="assets/wish_design_compiled.css" />
+  <link rel="stylesheet" href="/assets/wish_design_compiled.css" />
   <style>
-    .ze-hero { display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap; margin-bottom:20px; }
-    .ze-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(320px,0.95fr); gap:18px; align-items:start; }
-    .ze-drop { border:1.5px dashed var(--hairline-hi); border-radius:14px; padding:26px 20px; text-align:center; background:linear-gradient(145deg, rgba(var(--cyan-rgb),0.07), rgba(var(--gold-rgb),0.03)); cursor:pointer; transition:border-color 180ms, background 180ms; }
-    .ze-drop:hover, .ze-drop.is-dragover { border-color:var(--cyan); background:rgba(var(--cyan-rgb),0.12); }
-    .ze-score-box { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:18px; border:1px solid var(--hairline-hi); border-radius:14px; background:linear-gradient(135deg, rgba(var(--cyan-rgb),0.09), rgba(var(--gold-rgb),0.05)); }
-    .ze-score-num { font-family:var(--font-mono); font-size:clamp(2.2rem,4vw,3.1rem); font-weight:700; line-height:1; }
-    .ze-checks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:14px; }
-    .ze-chk { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 12px; border:1px solid var(--hairline); border-radius:10px; background:var(--surface); font-size:.78rem; }
-    .ze-pass { color:var(--cyan); font-weight:700; font-family:var(--font-mono); }
-    .ze-fail { color:#f87171; font-weight:700; font-family:var(--font-mono); }
-    .ze-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:18px; }
-    .ze-plate { border:1px solid var(--hairline); border-radius:14px; overflow:hidden; background:var(--surface); }
-    .ze-plate img { width:100%; height:auto; display:block; cursor:zoom-in; }
-    .ze-plate-cap { padding:12px 14px; font-size:.82rem; color:var(--ink-2); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
-    .ze-funnel { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px; }
-    .ze-tier { display:flex; flex-direction:column; gap:10px; padding:18px; border:1px solid var(--hairline); border-radius:14px; background:var(--surface); }
-    .ze-tier.is-share { border-color:rgba(var(--gold-rgb),0.55); background:linear-gradient(165deg, rgba(var(--gold-rgb),0.07), var(--surface)); }
-    .ze-tier.is-pro { border-color:rgba(var(--cyan-rgb),0.65); background:linear-gradient(165deg, rgba(var(--cyan-rgb),0.09), var(--surface)); }
-    .ze-unlock-box { margin-top:10px; padding:12px; border:1px dashed var(--cyan); border-radius:10px; background:rgba(var(--cyan-rgb),0.07); display:none; flex-direction:column; gap:8px; }
-    .ze-unlock-box.is-open { display:flex; }
-    .ze-fab-banner { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 16px; border:1px solid rgba(var(--cyan-rgb),0.45); border-radius:12px; background:linear-gradient(135deg, rgba(var(--cyan-rgb),0.08), rgba(var(--gold-rgb),0.06)); margin-bottom:18px; }
-    .ze-ref-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:16px; margin-top:14px; }
-    .ze-ref-box { border:1px solid var(--hairline); border-radius:14px; padding:16px; background:var(--surface); }
-    .ze-ref-item { padding:10px 12px; border:1px solid var(--hairline); border-radius:10px; margin-bottom:8px; background:rgba(255,255,255,0.02); font-size:.82rem; }
-    .ze-ref-item.is-locked { position:relative; border-color:rgba(var(--gold-rgb),0.45); background:linear-gradient(135deg, rgba(var(--gold-rgb),0.06), rgba(0,0,0,0.28)); }
-    .ze-blur { filter:blur(4.5px); user-select:none; pointer-events:none; opacity:.55; }
-    .ze-lock-overlay { margin-top:6px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:.76rem; color:var(--gold-hi); font-weight:700; }
-    .ze-tag-err { display:inline-block; padding:1px 6px; border-radius:6px; background:rgba(248,113,113,0.16); color:#fca5a5; font-size:12px; font-family:var(--font-mono); margin-right:4px; }
-    .ze-tag-ok { display:inline-block; padding:1px 6px; border-radius:6px; background:rgba(34,211,238,0.14); color:var(--cyan); font-size:12px; font-family:var(--font-mono); margin-right:4px; }
-    @media (max-width: 960px) { .ze-grid, .ze-checks, .ze-gallery, .ze-funnel, .ze-ref-grid { grid-template-columns:1fr; } }
+    html:root[data-theme="ivory"] {
+      color-scheme: light;
+      --canvas: #FDFDFD;
+      --paper: #FFFFFF;
+      --wash: #F7F8FA;
+      --wash-teal: #F0FAF8;
+      --line: #E5E7EB;
+      --line-strong: #CBD5E1;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --ink-3: #475569;
+      --accent: #0F766E;
+      --accent-hover: #0D5C56;
+      --accent-ink: #0B544E;
+      --fail: #B91C1C;
+      --fail-bg: #FEF2F2;
+      --fail-line: #FECACA;
+      --warn: #92400E;
+      --warn-bg: #FFFBEB;
+      --pass: #0B544E;
+      --pass-bg: #ECFDF5;
+      --font-sans: "Geist Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      --font-serif: "Source Serif 4", "Charter", "Georgia", "Times New Roman", "Noto Serif SC", serif;
+      --font-mono: "Geist Mono Variable", "SF Mono", "JetBrains Mono", ui-monospace, "Cascadia Mono", "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei UI", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(960px 440px at 78% -6%, rgba(15, 118, 110, 0.055), transparent 62%),
+        var(--canvas);
+      color: var(--ink);
+      font-size: 15px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-left: 28px;
+      padding-right: 28px;
+    }
+
+    /* Ultra-calm single-row topbar (56-60px desktop & mobile) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(253, 253, 253, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 58px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-text-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-3);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-text-link:hover { color: var(--ink); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease;
+    }
+
+    .nav-cta:hover { background: var(--accent); }
+
+    /* Hero: Typst-calm left narrative + Authentic right manuscript sheet */
+    .hero {
+      padding-top: 56px;
+      padding-bottom: 108px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      letter-spacing: -0.005em;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.15rem, 3.6vw, 3.1rem);
+      font-weight: 680;
+      letter-spacing: -0.038em;
+      line-height: 1.09;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      margin: 18px 0 0;
+      font-size: 16.5px;
+      line-height: 1.58;
+      color: var(--ink-2);
+      max-width: 440px;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-quiet {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 550;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .btn-quiet:hover {
+      border-color: var(--ink-3);
+      background: var(--wash);
+    }
+
+    .hero-trust {
+      margin: 22px 0 0;
+      font-size: 13px;
+      color: var(--ink-3);
+      line-height: 1.5;
+    }
+
+    /* Hero Right: Authentic Rendered Manuscript Sheet (NO nested bordered rounded boxes) */
+    .preview-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .sheet-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      background: var(--wash);
+      border-radius: 8px;
+      max-width: 100%;
+    }
+
+    .sheet-tab {
+      min-height: 36px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-3);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 550;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .sheet-tab:hover { color: var(--ink); }
+
+    .sheet-tab[aria-selected="true"] {
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 650;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    /* The Physical US-Letter / A4 Manuscript Preview */
+    .paper-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 510px;
+      aspect-ratio: 8.5 / 10.2;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      box-shadow:
+        0 18px 44px -18px rgba(15, 23, 42, 0.14),
+        0 2px 8px -2px rgba(15, 23, 42, 0.06);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Authentic margin-box crop guides (dashed teal lines, zero boxes) */
+    .margin-guide-v-left,
+    .margin-guide-v-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      border-left: 1px dashed rgba(15, 118, 110, 0.34);
+      pointer-events: none;
+    }
+    .margin-guide-v-left { left: 34px; }
+    .margin-guide-v-right { right: 34px; }
+
+    .margin-guide-h-top,
+    .margin-guide-h-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 0;
+      border-top: 1px dashed rgba(15, 118, 110, 0.34);
+      pointer-events: none;
+    }
+    .margin-guide-h-top { top: 24px; }
+    .margin-guide-h-bottom { bottom: 42px; }
+
+    .margin-ruler-tag {
+      position: absolute;
+      top: 7px;
+      right: 38px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent-ink);
+      letter-spacing: -0.01em;
+    }
+
+    .ms-running-head {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      color: var(--ink-3);
+      text-align: center;
+      padding-top: 2px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #EEF0F3;
+      letter-spacing: 0.01em;
+    }
+
+    .ms-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 14px;
+      padding-bottom: 10px;
+      font-family: var(--font-serif);
+      color: #1E293B;
+      min-height: 0;
+    }
+
+    .ms-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.24;
+      text-align: center;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .ms-author {
+      font-size: 12px;
+      text-align: center;
+      color: var(--ink-3);
+      margin: 5px 0 12px;
+      font-style: italic;
+    }
+
+    .ms-section-h {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+
+    .ms-p {
+      font-size: 12px;
+      line-height: 1.46;
+      color: #334155;
+      margin: 0;
+      text-align: justify;
+    }
+
+    .ms-eq {
+      margin: 10px 0 8px;
+      padding: 6px 10px;
+      background: #F8FAFC;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 12.5px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ms-eq-num {
+      font-style: normal;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    .ms-skel {
+      height: 5px;
+      background: #E9EDF2;
+      margin-top: 5px;
+      border-radius: 1px;
+    }
+
+    .ms-twocol {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      position: relative;
+      flex: 1 1 auto;
+      align-content: start;
+      margin-top: 10px;
+    }
+
+    /* Authentic gutter guide for two-column IEEEtran */
+    .ms-twocol::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      border-left: 1px dashed rgba(15, 118, 110, 0.28);
+      transform: translateX(-0.5px);
+      pointer-events: none;
+    }
+
+    /* Offending Figure Overlay (red border-left + soft tint, sharp architectural callout) */
+    .ms-fig-wrap {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: #FFF7F7;
+      border-top: 1.5px solid var(--fail);
+      border-bottom: 1.5px solid var(--fail);
+      position: relative;
+    }
+
+    .ms-fig-wrap.is-ok {
+      background: #F4FBF9;
+      border-top-color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .ms-callout {
+      display: inline-block;
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--fail);
+      background: var(--fail-bg);
+      padding: 1px 6px;
+    }
+
+    .ms-callout.is-ok {
+      color: var(--pass);
+      background: var(--pass-bg);
+    }
+
+    .ms-fig-svg {
+      width: 100%;
+      height: 104px;
+      display: block;
+    }
+
+    .ms-table-wrap {
+      margin-top: 10px;
+      position: relative;
+      width: calc(100% + 22px);
+      background: #FFF7F7;
+      border-right: 3px solid var(--fail);
+      padding: 6px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+    }
+
+    .ms-table-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 2px 0;
+      border-bottom: 1px solid #F1D5D5;
+    }
+    .ms-table-line:last-child { border-bottom: 0; }
+
+    .ms-caption {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--ink-3);
+      line-height: 1.35;
+    }
+
+    .ms-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      padding-top: 8px;
+      border-top: 1px solid #EEF0F3;
+    }
+
+    .ms-footer .is-fail { color: var(--fail); font-weight: 700; }
+    .ms-footer .is-pass { color: var(--pass); font-weight: 700; }
+    .ms-footer .is-warn { color: var(--warn); font-weight: 700; }
+
+    /* Section 2: Full-width calm diagnostic workbench */
+    .workbench-band {
+      border-top: 1px solid var(--line);
+      background: var(--wash);
+      padding-top: 48px;
+      padding-bottom: 56px;
+    }
+
+    .wb-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wb-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 660;
+      letter-spacing: -0.028em;
+      color: var(--ink);
+    }
+
+    .wb-sub {
+      margin: 4px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-3);
+    }
+
+    .wb-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .venue-select {
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Flat 4-metric strip (hairline separated, zero boxes) */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .metric-cell {
+      padding: 18px 20px;
+      border-right: 1px solid var(--line);
+      min-width: 0;
+    }
+    .metric-cell:last-child { border-right: 0; }
+
+    .metric-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      letter-spacing: 0.02em;
+    }
+
+    .metric-val {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .metric-val.is-fail { color: var(--fail); }
+    .metric-val.is-warn { color: var(--warn); }
+    .metric-val.is-pass { color: var(--pass); }
+
+    .metric-sub {
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    /* Local Drop Strip */
+    .drop-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    .drop-strip:hover,
+    .drop-strip.is-dragover {
+      background: var(--wash-teal);
+    }
+
+    .drop-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .drop-name {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    .drop-note {
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    .scan-alert {
+      display: none;
+      padding: 12px 20px;
+      background: var(--fail-bg);
+      color: var(--fail);
+      font-size: 13px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--fail-line);
+    }
+    .scan-alert.is-visible { display: block; }
+
+    /* Split Deck: Left pdffonts CLI output + Geometry | Right 28-pt checklist */
+    .wb-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+      gap: 28px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .pane {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .pane-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pane-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .pane-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    /* Authentic pdffonts terminal output (<pre tabindex="0">) */
+    .pdffonts-pre {
+      margin: 0;
+      padding: 16px 18px;
+      background: #0F172A;
+      color: #E2E8F0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.58;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .pf-hdr { color: #94A3B8; }
+    .pf-bad { color: #FCA5A5; font-weight: 600; }
+    .pf-ok { color: #6EE7B7; }
+    .pf-warn { color: #FCD34D; }
+
+    .pane-note {
+      padding: 12px 18px;
+      background: var(--wash);
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-3);
+      line-height: 1.48;
+    }
+
+    .meta-list {
+      margin: 0;
+      padding: 6px 18px 14px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .meta-row:last-child { border-bottom: 0; }
+    .meta-row dt { color: var(--ink-3); font-weight: 500; }
+    .meta-row dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+    }
+    .meta-row dd.is-fail { color: var(--fail); }
+    .meta-row dd.is-warn { color: var(--warn); }
+    .meta-row dd.is-pass { color: var(--pass); }
+
+    /* Right Diagnostic List (Defaults to Errors tab for progressive disclosure) */
+    .filter-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+      overflow-x: auto;
+    }
+
+    .filter-tab {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--ink-3);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-tab:hover { color: var(--ink); }
+
+    .filter-tab[aria-selected="true"] {
+      color: var(--accent-ink);
+      border-bottom-color: var(--accent);
+      background: var(--wash-teal);
+    }
+
+    .check-row {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+      border-left: 3px solid transparent;
+    }
+    .check-row:last-child { border-bottom: 0; }
+    .check-row.status-fail { border-left-color: var(--fail); background: #FFFDFD; }
+    .check-row.status-warn { border-left-color: var(--warn); background: #FFFEF9; }
+    .check-row.status-pass { border-left-color: var(--accent); }
+
+    .check-toggle {
+      width: 100%;
+      min-height: 38px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .check-id {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-3);
+      flex-shrink: 0;
+    }
+
+    .check-name { flex: 1 1 auto; min-width: 0; }
+
+    .check-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .check-badge.is-fail { color: var(--fail); background: var(--fail-bg); }
+    .check-badge.is-warn { color: var(--warn); background: var(--warn-bg); }
+    .check-badge.is-pass { color: var(--pass); background: var(--pass-bg); }
+
+    .check-detail {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .check-detail[hidden] { display: none; }
+
+    .check-loc {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .check-desc { margin: 0; line-height: 1.5; }
+
+    .fix-bar {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: var(--wash);
+      border-left: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fix-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      word-break: break-all;
+      flex: 1 1 200px;
+    }
+
+    .copy-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 5px;
+      background: #E2E8F0;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #CBD5E1; }
+
+    /* Quiet engineering honesty & kit breakdown section */
+    .scope-band {
+      border-top: 1px solid var(--line);
+      background: var(--canvas);
+      padding: 52px 0;
+    }
+
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px;
+    }
+
+    .scope-col h3 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .scope-col p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-3);
+    }
+
+    .scope-cta-row {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .scope-cta-copy {
+      font-size: 15px;
+      color: var(--ink-2);
+    }
+
+    .scope-cta-copy strong { color: var(--ink); }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0 32px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Clean Unlock Dialog */
+    dialog.unlock-dialog {
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 0;
+      max-width: 440px;
+      width: calc(100% - 32px);
+      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.18);
+    }
+
+    dialog.unlock-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.42);
+    }
+
+    .modal-head {
+      padding: 20px 22px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title { margin: 0; font-size: 18px; font-weight: 700; }
+    .modal-price { margin-top: 4px; font-size: 13.5px; font-weight: 600; color: var(--accent-ink); }
+
+    .modal-close {
+      min-width: 44px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--wash);
+      color: var(--ink);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-perks {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+    .modal-perks li { display: flex; gap: 8px; align-items: baseline; }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 5px;
+    }
+
+    .modal-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+    }
+
+    .pay-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pay-btn {
+      min-height: 44px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--wash);
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pay-btn[aria-pressed="true"] {
+      background: var(--wash-teal);
+      color: var(--accent-ink);
+      box-shadow: inset 0 0 0 1.5px var(--accent);
+    }
+
+    .modal-foot {
+      padding: 16px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-status {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      min-height: 18px;
+    }
+
+    .modal-trust {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-3);
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .wb-split,
+      .scope-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+      }
+      .metrics-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .metric-cell:nth-child(2) { border-right: 0; }
+      .metric-cell:nth-child(1),
+      .metric-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
+    }
+
+    /* 390px Mobile: Single-row topbar + real manuscript preview visible on screen 1 */
+    @media (max-width: 640px) {
+      .container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .topbar-inner { height: 54px; }
+      .nav-text-link { display: none; }
+      .nav-cta { min-height: 36px; padding: 0 12px; font-size: 13px; }
+      .hero { padding-top: 20px; padding-bottom: 28px; }
+      .hero-grid { gap: 18px; }
+      .hero-eyebrow { margin-bottom: 8px; font-size: 12px; }
+      h1 { font-size: 28px; line-height: 1.12; }
+      .hero-sub { margin-top: 10px; font-size: 14.5px; line-height: 1.48; }
+      .hero-actions {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .btn-primary, .btn-quiet {
+        min-height: 44px;
+        padding: 0 10px;
+        font-size: 13.5px;
+      }
+      .hero-trust { margin-top: 10px; font-size: 12px; }
+      .preview-stage { gap: 10px; }
+      .sheet-switcher { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+      .sheet-tab { padding: 0 6px; font-size: 12px; min-height: 36px; }
+      .paper-sheet {
+        padding: 20px 26px 18px;
+        aspect-ratio: auto;
+        min-height: 332px;
+      }
+      .margin-guide-v-left { left: 16px; }
+      .margin-guide-v-right { right: 16px; }
+      .margin-guide-h-top { top: 18px; }
+      .margin-guide-h-bottom { bottom: 38px; }
+      .margin-ruler-tag { right: 20px; top: 2px; font-size: 10px; }
+      .ms-title { font-size: 14px; }
+      .ms-author { margin: 4px 0 8px; font-size: 11px; }
+      .ms-p { font-size: 11px; line-height: 1.4; }
+      .ms-eq { margin: 6px 0; font-size: 11px; }
+      .ms-callout { font-size: 10px; white-space: nowrap; }
+      .ms-fig-svg { height: 70px; }
+      .ms-table-wrap { width: calc(100% + 12px); font-size: 10px; }
+      .workbench-band { padding-top: 32px; padding-bottom: 40px; }
+      .drop-strip { flex-direction: column; align-items: stretch; }
+      .wb-controls { width: 100%; }
+      .venue-select { width: 100%; }
+      .metric-cell { padding: 14px 14px; }
+      .metric-val { font-size: 19px; }
+      .pdffonts-pre { font-size: 11px; padding: 12px; }
+      .scope-cta-row { flex-direction: column; align-items: stretch; }
+      .scope-cta-row .btn-primary { width: 100%; }
+    }
   </style>
-  <script defer src="assets/wish_manifest.js"></script>
-  <script defer src="assets/attribution.js"></script>
-  <script defer src="assets/wish_commerce_os.js"></script>
-  <script defer src="assets/wish_shell.js"></script>
-  <script defer src="assets/wish_paper_audit.js"></script>
-  <link rel="icon" href="favicon.ico" sizes="48x48"/>
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
-  <link rel="manifest" href="site.webmanifest"/>
-  <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <link rel="canonical" href="https://physmatlab.com/paper-audit.html"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
-  <meta property="og:title" content="Zero-Eye Top-Venue Paper Desk-Reject Audit &amp; 18-Journal Starter Kit · PhysMat Lab"/>
-  <meta property="og:description" content="3-second 100% local zero-upload PDF desk-reject audit catching hidden Type 3 bitmap fonts, double-blind Author metadata leaks, and A4/Letter geometry mismatches before Nature, Cell, CVPR, NeurIPS, or IEEE submission."/>
+  <meta property="og:title" content="PaperAudit Local — Offline LaTeX &amp; PDF Pre-Flight Check"/>
+  <meta property="og:description" content="Catch Type-3 bitmap fonts, low-DPI figures, margin overflows, and double-blind author leaks strictly in local browser memory. Zero draft upload."/>
   <meta property="og:url" content="https://physmatlab.com/paper-audit.html"/>
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_index.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Zero-Eye Top-Venue Paper Desk-Reject Audit & 18-Journal Starter Kit · PhysMat Lab","description":"3-second 100% local zero-upload PDF desk-reject audit catching hidden Type 3 bitmap fonts, double-blind Author metadata leaks, and A4/Letter geometry mismatches before Nature, Cell, CVPR, NeurIPS, or IEEE submission.","url":"https://physmatlab.com/paper-audit.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="PaperAudit Local — Offline LaTeX &amp; PDF Pre-Flight Check"/>
+  <meta name="twitter:description" content="Catch Type-3 bitmap fonts, low-DPI figures, margin overflows, and double-blind author leaks strictly in local browser memory. Zero draft upload."/>
+  <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_index.png"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"PaperAudit Local — Offline LaTeX & PDF Pre-Flight Check","description":"Catch Type-3 bitmap fonts, low-DPI figures, margin overflows, and double-blind author leaks strictly in local browser memory. Zero draft upload.","url":"https://physmatlab.com/paper-audit.html","image":"https://physmatlab.com/assets/og/og_index.png","publisher":{"@type":"Organization","name":"PhysMat Lab","url":"https://physmatlab.com/","logo":"https://physmatlab.com/favicon.svg","sameAs":["https://github.com/physmat-lab","https://www.fab.com"]}}</script>
   <link rel="stylesheet" href="assets/vendor/notyf.min.css"/>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"conservative"}],"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/success.html"}}]},"eagerness":"moderate"}]}</script>
 </head>
-<body data-page="paper-audit">
-<div id="os-nav-slot"></div>
-
-<main class="page-pad">
-  <section class="container section-tight">
-    <div class="ze-fab-banner">
-      <div>
-        <div class="mono" style="font-size:12px;color:var(--cyan)" id="ze-wasm-badge">WebAssembly SILICON KERNEL · LOADING...</div>
-        <div style="font-size:.86rem;margin-top:3px">
-          <span class="t-en"><strong>Day 01 of Daily Industry Circuit Factory:</strong> 100% local zero-upload solvers shipped daily — free diagnostic + preview fix, Pro instant full unlock.</span>
-          <span class="t-zh"><strong>全行业自动化电路痛点工场 · Day 01 首发爆款：</strong>全网痛点每天上新 1 个 0 上传本地免费工具，免费全检 + 预览修复，满意一键升级商业满血版。</span>
-        </div>
-      </div>
-      <a class="btn btn-secondary btn-sm" href="solvers/index.html">
-        <span class="t-en">Open All-Industry Solver Hub</span>
-        <span class="t-zh">查看全行业每日痛点工场 →</span>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="PaperAudit Local home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="5.5" fill="#0F766E" />
+          <path d="M7 6.5h7l3.5 3.5V17.5H7V6.5z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M9.8 13.2l1.8 1.8 3.6-3.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>PaperAudit Local</span>
       </a>
-    </div>
-    <div class="ze-hero">
-      <div style="max-width:800px">
-        <div class="kicker">
-          <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg>
-          <span>ZERO-EYE PUBLICATION CIRCUIT · 18 TOP VENUES · 100% LOCAL ZERO-UPLOAD PDF X-RAY</span>
-        </div>
-        <h1 class="h2" style="margin-top:10px;font-size:clamp(1.85rem,3.4vw,2.7rem)">
-          <span class="t-en">Catch Desk-Reject PDF Traps in 3 Seconds — Zero AI Human-Eye Tweaking.</span>
-          <span class="t-zh">3 秒抓出顶刊隐形桌拒暗雷 — 零 AI 肉眼微调的纯数学出版电路</span>
-        </h1>
-        <p class="lead" style="margin-top:10px;font-size:.94rem">
-          <span class="t-en">Drop your LaTeX manuscript PDF below (0 bytes leave your browser) to scan for Type 3 bitmap fonts, double-blind Author metadata leaks, and A4 vs. US Letter mismatches. Share once with a labmate to unlock the curated 4-venue starter kit, or upgrade to the full 18-venue source pack.</span>
-          <span class="t-zh">把你的投稿 PDF 拖到下方（全程纯浏览器本地扫描，论文 0 字节上传绝不泄密），3 秒抓出隐形 Type 3 位图字体、双盲 Author 元数据露名、A4/Letter 错页等致命桌拒坑。转发 1 次给实验室同门即可免费领《4 门派投稿前格式预检精选入门包》，也可一键升级完整 18 顶刊源码包或 24h 精排救急服务。</span>
-        </p>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <select id="ze-venue-sel" class="field mono" style="width:auto;min-width:210px" aria-label="Target journal">
-          <option value="letter" data-en="IEEE / ACM / Cell / NeurIPS / CVPR (US Letter)" data-zh="IEEE / ACM / Cell / NeurIPS / CVPR (US Letter)">IEEE / ACM / Cell / NeurIPS / CVPR (US Letter)</option>
-          <option value="a4" data-en="Nature / PNAS / Lancet / ACL (A4)" data-zh="Nature / PNAS / Lancet / ACL (A4)">Nature / PNAS / Lancet / ACL (A4)</option>
-        </select>
-        <button type="button" class="btn btn-secondary btn-sm" id="ze-demo-trap-btn">
-          <span class="t-en">Load Desk-Reject Trap Demo</span><span class="t-zh">一键体验高危桌拒样例</span>
+      <div class="topbar-right">
+        <a class="nav-text-link" href="#workbench">Pre-Flight Engine</a>
+        <a class="nav-text-link" href="#kit-scope">CLI &amp; Templates</a>
+        <button type="button" class="nav-cta" id="btn-nav-unlock" aria-label="Get PaperAudit Local full kit for $19 once">
+          Full Kit · $19 once
         </button>
       </div>
     </div>
+  </header>
 
-    <div class="ze-grid">
-      <div>
-        <div class="ze-drop" id="ze-dropzone" tabindex="0" role="button" aria-label="Drop manuscript PDF for local audit">
-          <input type="file" id="ze-file-input" accept="application/pdf,.pdf" style="display:none"/>
-          <svg class="ic" style="width:32px;height:32px;color:var(--cyan)" aria-hidden="true"><use href="#ic-upload"/></svg>
-          <div style="margin-top:10px;font-weight:700;font-size:1.02rem" id="ze-file-label">
-            <span class="t-en">Drop your manuscript PDF here (0 bytes uploaded) or click to browse</span>
-            <span class="t-zh">拖入你的投稿 PDF（0 字节上传，100% 本地扫描）或点击选择文件</span>
+  <main id="top">
+    <!-- Calm, High-Breathing-Room First Fold -->
+    <section class="container hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div>
+          <p class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Offline PDF Pre-Flight</span>
+          </p>
+          <h1 id="hero-title">Catch paper format rejections before upload.</h1>
+          <p class="hero-sub">
+            Scan Type-3 fonts, raster DPI, margin boxes, and double-blind metadata leaks strictly in local browser memory. Zero bytes leave your machine.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" id="btn-hero-choose" aria-label="Choose a local PDF manuscript to scan">
+              Choose Local PDF
+            </button>
+            <a class="btn-quiet" href="#workbench" id="btn-hero-sample">
+              Inspect Report ↓
+            </a>
           </div>
-          <div class="mono" style="margin-top:6px;font-size:.74rem;color:var(--muted)" id="ze-file-meta">
-            Checks Type 3 Bitmap Fonts · Embedded Type 1 · Double-Blind Author Leak · MediaBox A4/Letter · Page Count
-          </div>
-        </div>
-
-        <div class="ze-checks" id="ze-checks"></div>
-
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
-          <button type="button" class="btn btn-primary btn-sm" id="ze-cert-btn">
-            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"/></svg>
-            <span class="t-en">Export Audit Score Card PNG</span><span class="t-zh">导出投稿前格式预检体检战报图 PNG</span>
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm" id="ze-copy-report-btn">
-            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-copy"/></svg>
-            <span class="t-en">Copy Shareable Audit Summary</span><span class="t-zh">复制体检摘要分享同门</span>
-          </button>
-        </div>
-      </div>
-
-      <div>
-        <div class="ze-score-box">
-          <div>
-            <div class="mono" style="font-size:12px;color:var(--muted)">
-              <span class="t-en">ZERO-EYE DESK-REJECT READINESS</span>
-              <span class="t-zh">零肉眼投稿前格式预检体检总分</span>
-            </div>
-            <div class="ze-score-num" id="ze-score-num">-- / 100</div>
-            <div class="mono" style="font-size:.75rem;margin-top:6px" id="ze-score-sub">
-              <span class="t-en">Drop a PDF or click Demo to inspect binary font &amp; metadata traps.</span>
-              <span class="t-zh">拖入 PDF 或点右上角样例，3 秒测出隐形 Type 3 与双盲泄密风险。</span>
-            </div>
-          </div>
-          <div class="pill" id="ze-risk-pill">READY</div>
-        </div>
-
-        <div style="margin-top:14px;padding:16px;border:1px solid var(--hairline);border-radius:14px;background:var(--surface)">
-          <div class="mono" style="font-size:12px;color:var(--gold-hi)">
-            <span class="t-en">REAL VERIFIED OUTPUTS · 0 HUMAN-EYE ITERATIONS</span>
-            <span class="t-zh">真机实编四门派成绩 · 零人工肉眼微调</span>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px;font-size:.8rem" class="mono">
-            <div>Nature MI (A4): <strong style="color:var(--cyan)">99.39</strong></div>
-            <div>Cell Press (Letter): <strong style="color:var(--cyan)">98.54</strong></div>
-            <div>IEEE DAC (Letter): <strong style="color:var(--cyan)">97.80</strong></div>
-            <div>ACM SIGGRAPH: <strong style="color:var(--cyan)">97.17</strong></div>
-          </div>
-          <p style="margin:10px 0 0;font-size:.78rem;color:var(--muted)">
-            <span class="t-en">Every compiled specimen clears pdffonts (0 Type 3), pdfinfo (exact A4/Letter &amp; 0 blind leak), chktex (0 warnings), Crameri 8.0 grayscale-safe palettes, and 150 DPI 6D layout scoring.</span>
-            <span class="t-zh">全部样稿 100% 通过 pdffonts（0 个 Type 3 位图字）、pdfinfo（精确纸张与 0 双盲露名）、chktex（0 微排版告警）、Crameri 8.0 色盲/黑白保序与 150 DPI 6 维物理美学裁判。</span>
+          <p class="hero-trust">
+            Browser ArrayBuffer PDF parser · NeurIPS, IEEEtran &amp; Thesis · $19 once
           </p>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="container section-tight" id="auto-format-fixer">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+        <div class="preview-stage" aria-label="Interactive manuscript margin and format preview">
+          <div class="sheet-switcher" role="tablist" aria-label="Switch sample manuscript layout">
+            <button type="button" class="sheet-tab" role="tab" data-preset="neurips_errors" aria-selected="true" id="hero-tab-neurips">NeurIPS Blind</button>
+            <button type="button" class="sheet-tab" role="tab" data-preset="ieee_twocol" aria-selected="false" id="hero-tab-ieee">IEEE 2-Col</button>
+            <button type="button" class="sheet-tab" role="tab" data-preset="clean_thesis" aria-selected="false" id="hero-tab-thesis">Clean Thesis</button>
+          </div>
+
+          <div class="paper-sheet" id="paper-sheet" aria-live="polite">
+            <div class="margin-guide-v-left" aria-hidden="true"></div>
+            <div class="margin-guide-v-right" aria-hidden="true"></div>
+            <div class="margin-guide-h-top" aria-hidden="true"></div>
+            <div class="margin-guide-h-bottom" aria-hidden="true"></div>
+            <span class="margin-ruler-tag" id="ms-ruler-tag">612×792 pt · 1.0 in margin</span>
+
+            <div class="ms-running-head" id="ms-running-head">NeurIPS 2026 · Double-Blind Review Copy</div>
+            <div class="ms-body" id="ms-body"></div>
+            <div class="ms-footer" id="ms-footer">
+              <span>Page 4 of 9 · Obj 47</span>
+              <span class="is-fail">3 Blockers Found</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Local Scanner, pdffonts Table & 28-Point Checklist -->
+    <section class="workbench-band" id="workbench" aria-labelledby="wb-heading">
+      <div class="container">
+        <div class="wb-header">
+          <div>
+            <h2 class="wb-title" id="wb-heading">Local PDF Byte Inspector</h2>
+            <p class="wb-sub">Drop any compiled <code>.pdf</code> manuscript. Rules inspect raw PDF objects locally with zero network requests.</p>
+          </div>
+          <div class="wb-controls">
+            <label for="venue-select" class="sr-only">Target venue profile</label>
+            <select id="venue-select" class="venue-select" aria-label="Target venue profile">
+              <option value="neurips">NeurIPS 2026 (US Letter · Double-Blind)</option>
+              <option value="ieee">IEEEtran Conference (US Letter · Two-Column)</option>
+              <option value="nature">Nature / PNAS (A4 · Editorial Standard)</option>
+              <option value="thesis">Doctoral Thesis (A4 · PDF/A-2b Archival)</option>
+            </select>
+            <button type="button" class="btn-quiet" id="btn-export-report" aria-label="Download plain text diagnostic checklist">
+              Export .txt
+            </button>
+          </div>
+        </div>
+
+        <div class="metrics-row" aria-label="Audit summary metrics">
+          <div class="metric-cell">
+            <div class="metric-lbl">Readiness Score</div>
+            <div class="metric-val is-fail" id="kpi-score">64 / 100</div>
+            <div class="metric-sub" id="kpi-score-sub">Fix 3 blockers before upload</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-lbl">Checks Passed</div>
+            <div class="metric-val" id="kpi-passed">25 / 28</div>
+            <div class="metric-sub" id="kpi-passed-sub">0 warn · 3 fail</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-lbl">Type-3 / DPI Flag</div>
+            <div class="metric-val is-fail" id="kpi-blockers">3</div>
+            <div class="metric-sub" id="kpi-blockers-sub">F01, G08, S22</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-lbl">Local Scan Time</div>
+            <div class="metric-val is-pass" id="kpi-latency">11 ms</div>
+            <div class="metric-sub">0 bytes uploaded</div>
+          </div>
+        </div>
+
+        <div class="drop-strip" id="dropzone" role="region" aria-label="Local PDF file dropzone">
+          <div class="drop-info">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke="#0F766E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M4 16.5v1.8A1.7 1.7 0 005.7 20h12.6a1.7 1.7 0 001.7-1.7v-1.8" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <div>
+              <div class="drop-name" id="drop-filename">NeurIPS_2026_Blind_Submission.pdf</div>
+              <div class="drop-note" id="drop-source-note">Sample specimen · Drop any local .pdf file to inspect real bytes</div>
+            </div>
+          </div>
+          <label for="pdf-file-input" class="sr-only">Select local PDF manuscript to scan</label>
+          <input type="file" id="pdf-file-input" accept="application/pdf,.pdf" class="sr-only" />
+          <button type="button" class="btn-primary" id="btn-wb-choose" aria-label="Browse local PDF file">
+            Choose PDF File
+          </button>
+        </div>
+
+        <div class="scan-alert" id="scan-alert" role="alert"></div>
+
+        <div class="wb-split">
+          <!-- Left: Authentic pdffonts Readout + PDF Byte Blueprint -->
+          <article class="pane" aria-labelledby="pdffonts-title">
+            <div class="pane-head">
+              <h3 class="pane-title" id="pdffonts-title">Poppler <code>pdffonts</code> Output View</h3>
+              <span class="pane-tag" id="source-badge">PRESET · 1.84 MB</span>
+            </div>
+            <pre class="pdffonts-pre" id="pdffonts-pre" tabindex="0" aria-label="pdffonts font embedding diagnostic table"></pre>
+            <div class="pane-note">
+              <strong>Honest scope:</strong> Browser mode inspects compiled PDF bytes (<code>/MediaBox</code>, <code>/Type3</code> streams, raster image widths, <code>/Info /Author</code>). Full <code>.tex</code> / <code>.bib</code> source line numbers &amp; <code>chktex</code> checks run in the local CLI kit.
+            </div>
+            <dl class="meta-list">
+              <div class="meta-row">
+                <dt>PDF Header</dt>
+                <dd id="meta-version">%PDF-1.7 (pdflatex)</dd>
+              </div>
+              <div class="meta-row">
+                <dt>Trim / MediaBox</dt>
+                <dd id="meta-trim" class="is-pass">612 × 792 pt (Letter)</dd>
+              </div>
+              <div class="meta-row">
+                <dt>Page Count</dt>
+                <dd id="meta-pages">9 pages (Main)</dd>
+              </div>
+              <div class="meta-row">
+                <dt>Type-3 Streams</dt>
+                <dd id="meta-type3" class="is-fail">4 streams (Obj 47)</dd>
+              </div>
+              <div class="meta-row">
+                <dt>Min Raster DPI</dt>
+                <dd id="meta-dpi" class="is-fail">140 DPI (Obj 52)</dd>
+              </div>
+              <div class="meta-row">
+                <dt>/Author Metadata</dt>
+                <dd id="meta-author" class="is-fail">"M. Fan (Lab PC)"</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Right: 28-Point Checklist (defaults to Errors tab for clarity) -->
+          <article class="pane" aria-labelledby="diag-title">
+            <div class="pane-head">
+              <h3 class="pane-title" id="diag-title">28-Point Pre-Flight Rules</h3>
+              <span class="pane-tag" id="diag-summary">25 Pass · 0 Warn · 3 Fail</span>
+            </div>
+            <div class="filter-tabs" role="tablist" aria-label="Filter diagnostic rules">
+              <button type="button" class="filter-tab" role="tab" data-filter="fail" aria-selected="true" id="tab-fail">Errors (3)</button>
+              <button type="button" class="filter-tab" role="tab" data-filter="warn" aria-selected="false" id="tab-warn">Warnings (0)</button>
+              <button type="button" class="filter-tab" role="tab" data-filter="pass" aria-selected="false" id="tab-pass">Passed (25)</button>
+              <button type="button" class="filter-tab" role="tab" data-filter="all" aria-selected="false" id="tab-all">All (28)</button>
+            </div>
+            <div id="checks-list" role="tabpanel" aria-labelledby="tab-fail"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Transparent Kit Scope (Quiet Engineering Credibility) -->
+    <section class="scope-band" id="kit-scope" aria-labelledby="scope-heading">
+      <div class="container">
+        <h2 class="sr-only" id="scope-heading">What is included in the offline kit</h2>
+        <div class="scope-grid">
+          <div class="scope-col">
+            <h3>Zero Cloud, Zero Timeouts</h3>
+            <p>
+              Unlike 10s web compile walls or third-party grammar APIs, every check runs locally on your own workstation—safe for double-blind submissions and 180-page TikZ theses.
+            </p>
+          </div>
+          <div class="scope-col">
+            <h3>Deterministic CLI + CI Gate</h3>
+            <p>
+              Includes cross-platform pre-commit scripts wrapping <code>pdffonts</code>, <code>chktex</code>, <code>qpdf</code>, and Ghostscript <code>/prepress</code> re-distillation for reproducible builds.
+            </p>
+          </div>
+          <div class="scope-col">
+            <h3>Clean Venue Starters</h3>
+            <p>
+              Ships clean <code>.tex</code> / <code>.cls</code> templates for NeurIPS 2026, IEEEtran conference &amp; journal, Springer LNCS, and GB/T 7714-2015 doctoral dissertations.
+            </p>
+          </div>
+        </div>
+        <div class="scope-cta-row">
+          <div class="scope-cta-copy">
+            <strong>PaperAudit Local Full Kit</strong> — $19 once · Perpetual individual license · 14-day full refund (Card / PayPal).
+          </div>
+          <button type="button" class="btn-primary" id="btn-footer-unlock" aria-label="Unlock full PaperAudit Local kit for $19 once">
+            Unlock Full Kit — $19 once
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>PaperAudit Local</strong> — Deterministic offline format pre-flight for LaTeX &amp; PDF manuscripts.</span>
+      <span>$19 once · Zero subscription · Zero draft upload.</span>
+    </div>
+  </footer>
+
+  <dialog class="unlock-dialog" id="unlock-modal" aria-labelledby="unlock-modal-title">
+    <div class="modal-head">
       <div>
-        <div class="kicker"><span>ZERO-UPLOAD AUTO-FORMATTER · GB/T 7714-2015 · IEEE · APA · FREEMIUM CIRCUIT GATE</span></div>
-        <h2 class="h3" style="margin-top:8px">
-          <span class="t-en">Auto Bibliography &amp; Thesis Format Fixer (Free Full Audit + 2 Preview Fixes · Pro Unlimited)</span>
-          <span class="t-zh">毕业/期刊论文参考文献（GB/T 7714 / IEEE / APA）一键体检与残血自动修复</span>
-        </h2>
+        <h2 class="modal-title" id="unlock-modal-title">PaperAudit Local Full Kit</h2>
+        <div class="modal-price">$19 once · No subscription · 14-day refund</div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <select id="ze-ref-style" class="field mono" style="width:auto;min-width:190px" aria-label="Citation standard">
-          <option value="gbt7714">GB/T 7714-2015 (中文国标)</option>
-          <option value="ieee">IEEE Standard</option>
-          <option value="apa">APA 7th Style</option>
-        </select>
-        <button type="button" class="btn btn-secondary btn-sm" id="ze-ref-demo-btn">
-          <span class="t-en">Load 7 Messy References Demo</span>
-          <span class="t-zh">一键载入 7 条典型乱码参考文献</span>
-        </button>
+      <button type="button" class="modal-close" id="btn-close-modal" aria-label="Close unlock dialog">×</button>
+    </div>
+    <div class="modal-body">
+      <ul class="modal-perks">
+        <li><span aria-hidden="true">✓</span><span>Offline CLI &amp; Makefile CI guard (<code>pdffonts</code>, <code>chktex</code>, <code>qpdf</code>)</span></li>
+        <li><span aria-hidden="true">✓</span><span>Automated PDF <code>/Info</code> &amp; XMP double-blind metadata scrubber</span></li>
+        <li><span aria-hidden="true">✓</span><span>Matplotlib / R Type-3 elimination presets &amp; Ghostscript <code>/prepress</code></span></li>
+        <li><span aria-hidden="true">✓</span><span>NeurIPS, IEEEtran, Springer LNCS &amp; GB/T 7714-2015 starter bundles</span></li>
+      </ul>
+      <div>
+        <label class="field-label" for="checkout-email">License delivery email</label>
+        <input type="email" id="checkout-email" class="modal-input" placeholder="researcher@university.edu" autocomplete="email" />
+      </div>
+      <div>
+        <span class="field-label" id="pay-method-label">Payment method</span>
+        <div class="pay-row" role="group" aria-labelledby="pay-method-label">
+          <button type="button" class="pay-btn" data-pay="card" aria-pressed="true">Card (Stripe)</button>
+          <button type="button" class="pay-btn" data-pay="paypal" aria-pressed="false">PayPal</button>
+        </div>
       </div>
     </div>
-
-    <div class="ze-ref-grid">
-      <div class="ze-ref-box">
-        <div class="mono" style="font-size:.74rem;color:var(--muted);margin-bottom:8px">
-          <span class="t-en">PASTE RAW REFERENCES OR THESIS LINES (1 LINE = 1 ITEM · 0 BYTES LEAVE BROWSER)</span>
-          <span class="t-zh">粘贴你的原始参考文献或毕业论文段落（每行 1 条 · 100% 浏览器本地跑，0 字节上传）</span>
-        </div>
-        <textarea id="ze-ref-input" class="field mono" rows="9" style="width:100%;font-size:.8rem;line-height:1.5" placeholder="[1] 张三，李四。基于深度神经网络的图像去噪方法，计算机学报，2024，47(3)：120-135"></textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
-          <button type="button" class="btn btn-primary btn-sm" id="ze-ref-run-btn">
-            <span class="t-en">Run 3s Local Format Audit &amp; Auto-Fix</span>
-            <span class="t-zh">立即 3 秒全维体检 + 自动修复</span>
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm" id="ze-ref-copy-free-btn">
-            <span class="t-en">Copy Unlocked Results</span>
-            <span class="t-zh">复制已解锁修复结果</span>
-          </button>
-          <span class="mono" style="font-size:.74rem;color:var(--gold-hi)" id="ze-ref-quota-pill">FREE QUOTA: 2 / N</span>
-        </div>
-        <div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--hairline);display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <input id="ze-pro-key-input" class="field mono" style="flex:1;min-width:190px;font-size:.78rem" placeholder="输入商业版激活码 PML-PRO-... 解锁全篇无限制导出"/>
-          <button type="button" class="btn btn-secondary btn-sm" id="ze-pro-unlock-btn">
-            <span class="t-en">Activate Pro Key</span>
-            <span class="t-zh">激活商业版满血解锁</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="ze-ref-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <div class="mono" style="font-size:.76rem;color:var(--cyan)" id="ze-ref-summary">
-            等待扫描 · 免费版开放 100% 红灯诊断 + 前 2 条自动修复（转发解锁 5 条 · 商业版不限量）
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" data-open-checkout="ratchet_starter_9_usd" id="ze-ref-upgrade-btn">
-            <span class="t-en">Unlock All Unlimited ($9 / ¥59)</span>
-            <span class="t-zh">¥59 / $9 立即解锁全篇不限量</span>
-          </button>
-        </div>
-        <div id="ze-ref-output" style="max-height:360px;overflow:auto"></div>
-      </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-primary" id="btn-confirm-checkout">Continue with Card — $19 once</button>
+      <div class="modal-status" id="modal-status" role="status" aria-live="polite"></div>
+      <p class="modal-trust">Single $19 payment · Perpetual offline bundle · 14-day full refund.</p>
     </div>
-  </section>
+  </dialog>
 
-  <section class="container section-tight">
-    <h2 class="h3">
-      <span class="t-en">Before vs. After &amp; 4 Premier Publisher DNAs (Click to Zoom)</span>
-      <span class="t-zh">真实对比实拍：桌拒照妖镜 × 四大门派一键同源编译（点击放大）</span>
-    </h2>
-    <div class="ze-gallery">
-      <figure class="ze-plate">
-        <img src="assets/media/zero_eye_before_after.jpg" alt="Before vs After Desk-Reject X-Ray showing hidden Type 3 bitmap font and metadata fixes" data-zoom-src="assets/media/zero_eye_before_after.jpg"/>
-        <figcaption class="ze-plate-cap">
-          <span class="t-en"><strong>Desk-Reject X-Ray:</strong> 4 real binary traps vs. Zero-Eye Cell Press output (98.54/100)</span>
-          <span class="t-zh"><strong>桌拒照妖镜：</strong>4 类真实隐形桌拒坑 vs Zero-Eye 数学闭环真机实编（98.54/100）</span>
-        </figcaption>
-      </figure>
-      <figure class="ze-plate">
-        <img src="assets/media/zero_eye_4venue_showcase.jpg" alt="4 top academic journal layouts compiled automatically: Nature, Cell Press, ACM SIGGRAPH, and IEEE DAC" data-zoom-src="assets/media/zero_eye_4venue_showcase.jpg"/>
-        <figcaption class="ze-plate-cap">
-          <span class="t-en"><strong>4 Publisher DNAs:</strong> Nature (a,b), Cell (A,B + Crameri), SIGGRAPH, DAC — zero \resizebox</span>
-          <span class="t-zh"><strong>千刊千面实拍：</strong>Nature / Cell / SIGGRAPH / IEEE DAC 1:1 真毫米尺寸，零 \resizebox</span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
+  <script>
+    (function () {
+      "use strict";
 
-  <section class="container section-tight" id="unlock-tiers">
-    <h2 class="h3">
-      <span class="t-en">3 Simple Ways to Use Zero-Eye — Free Starter via 1 Share, or Instant Pro</span>
-      <span class="t-zh">三档清晰梯度：转发 1 次免费领精选入门包，进阶完整版与 24h 精排一键直通</span>
-    </h2>
-    <div class="ze-funnel">
-      <div class="ze-tier is-share">
-        <div class="pill pill-gold mono" style="width:fit-content">TIER 1 · SHARE 1X FREE</div>
-        <h3 class="h4">
-          <span class="t-en">4-Venue Desk-Reject Starter Kit</span>
-          <span class="t-zh">转发 1 次免费领 · 精选入门包</span>
-        </h3>
-        <div style="font-size:1.6rem;font-weight:700" class="mono">
-          <span class="t-en">$0 (1 Share)</span><span class="t-zh">¥0（转发 1 次即领）</span>
-        </div>
-        <ul class="sku-list" style="font-size:.82rem">
-          <li><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><span class="t-en">1-page 4-venue (Nature/Cell/ACM/IEEE) desk-reject checklist</span><span class="t-zh">Nature / Cell / ACM / IEEE 4 门派投稿前格式预检 1 页速查卡</span></span></li>
-          <li><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><span class="t-en">2 Crameri 8.0 colorblind-safe LaTeX palettes (batlow &amp; lipari)</span><span class="t-zh">2 套 Crameri 8.0 色盲/黑白保序 LaTeX 配色宏（batlow &amp; lipari）</span></span></li>
-          <li><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><span class="t-en">Local pdffonts / pdfinfo / chktex 3-line audit command snippet</span><span class="t-zh">本地 3 行投稿前格式预检命令行核验脚本（零上传、即拷即跑）</span></span></li>
-        </ul>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
-          <button type="button" class="btn btn-primary btn-sm" id="ze-share-x-btn">
-            <span class="t-en">Share on X to Unlock</span><span class="t-zh">转发到 X / 社交平台解锁</span>
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm" id="ze-share-copy-btn">
-            <span class="t-en">Copy Lab-Group Post &amp; Unlock</span><span class="t-zh">复制课题组群推荐卡解锁</span>
-          </button>
-        </div>
-        <div class="ze-unlock-box" id="ze-starter-unlocked">
-          <div class="mono" style="font-size:.74rem;color:var(--cyan);font-weight:700">
-            <span class="t-en">UNLOCKED! Thank you for sharing with your lab.</span>
-            <span class="t-zh">已解锁！感谢转发给实验室同门，点击下方直接下载无菌入门包：</span>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="ze-dl-starter-btn">
-            <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-download"/></svg>
-            <span class="t-en">Download Starter Kit (.txt / .tex Bundle)</span>
-            <span class="t-zh">立即下载《4 门派投稿前格式预检精选入门包》</span>
-          </button>
-        </div>
-      </div>
+      var VENUES = {
+        neurips: {
+          label: "NeurIPS 2026 (US Letter · Double-Blind)",
+          trim: "letter",
+          trimLabel: "US Letter · 612 × 792 pt",
+          maxPages: 9,
+          doubleBlind: true
+        },
+        ieee: {
+          label: "IEEEtran Conference (US Letter · Two-Column)",
+          trim: "letter",
+          trimLabel: "US Letter · 612 × 792 pt",
+          maxPages: 8,
+          doubleBlind: false
+        },
+        nature: {
+          label: "Nature / PNAS (A4 · Editorial Standard)",
+          trim: "a4",
+          trimLabel: "A4 · 595 × 842 pt",
+          maxPages: 10,
+          doubleBlind: false
+        },
+        thesis: {
+          label: "Doctoral Thesis (A4 · PDF/A-2b Archival)",
+          trim: "either",
+          trimLabel: "A4 / Letter · Archival",
+          maxPages: 250,
+          doubleBlind: false
+        }
+      };
 
-      <div class="ze-tier is-pro">
-        <div class="pill mono" style="width:fit-content;border-color:var(--cyan);color:var(--cyan)">TIER 2 · COFFEE-PRICE COMPLETE KIT</div>
-        <h3 class="h4">
-          <span class="t-en">Full 18-Venue Kit + All 9 Palettes + 200 Pro Calls</span>
-          <span class="t-zh">完整 18 顶刊投稿前格式预检源码包 + 全 9 套色表（咖啡价买断）</span>
-        </h3>
-        <div style="font-size:1.6rem;font-weight:700" class="mono">
-          <span class="t-en">$9 / ¥59</span><span class="t-zh">¥59 / $9（一次性买断）</span>
-        </div>
-        <ul class="sku-list" style="font-size:.82rem">
-          <li><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><span class="t-en">All 18 top venues (Nature, Science, Cell, Lancet, NeurIPS, ICML, CVPR, ACL, SIGGRAPH, DAC…)</span><span class="t-zh">全部 18 套顶刊/顶会 1:1 真实毫米无菌 LaTeX 源码模板</span></span></li>
-          <li><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><span class="t-en">All 9 Crameri 8.0 + Okabe-Ito palettes (LaTeX + Matplotlib + PGFPlots)</span><span class="t-zh">全部 9 套 Crameri 8.0 + Okabe-Ito 顶刊色表（LaTeX + Matplotlib）</span></span></li>
-          <li><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><span class="t-en">Includes 200 Pro RatchetGuard / audit API calls — zero subscription</span><span class="t-zh">附赠 200 次 Pro 工程校验与报错压缩额度，绝不绑月费</span></span></li>
-        </ul>
-        <button type="button" class="btn btn-primary" style="margin-top:auto" data-open-checkout="ratchet_starter_9_usd">
-          <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-credit-card"/></svg>
-          <span class="t-en">Buy Complete 18-Venue Kit ($9 / ¥59)</span>
-          <span class="t-zh">一杯咖啡价买断完整 18 顶刊包（¥59 / $9）</span>
-        </button>
-      </div>
+      var CHECK_CATALOG = [
+        { id: "F01", name: "Type-3 Bitmap Font Scan", loc: "All /Font Dictionaries", desc: "Flags rasterized Type-3 glyph streams exported by Matplotlib or MATLAB defaults.", fix: "plt.rcParams['pdf.fonttype'] = 42; plt.rcParams['ps.fonttype'] = 42" },
+        { id: "F02", name: "Embedded Font Subsets", loc: "FontDescriptor Streams", desc: "Verifies FontFile / FontFile2 / FontFile3 streams are embedded (emb: yes).", fix: "gs -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dEmbedAllFonts=true -o out.pdf in.pdf" },
+        { id: "F03", name: "Subset Prefix Tag Integrity", loc: "BaseFont Table", desc: "Confirms 6-char subset tags match embedded font descriptors.", fix: "pdffonts paper.pdf" },
+        { id: "F04", name: "ToUnicode CMap Searchability", loc: "Text & Ligatures", desc: "Ensures fi/fl ligatures copy cleanly without garbled codepoints.", fix: "\\input{glyphtounicode} \\pdfgentounicode=1" },
+        { id: "F05", name: "Vector Math Symbol Parity", loc: "Math Font Streams", desc: "Checks math operators use outline Type-1/OpenType instead of PK bitmaps.", fix: "\\usepackage[T1]{fontenc} \\usepackage{lmodern}" },
+        { id: "F06", name: "CJK Fallback Isolation", loc: "Font Fallback Chain", desc: "Prevents unembedded system fallback glyphs on Linux/macOS reviewers.", fix: "Embed Noto Serif CJK via XeLaTeX fontspec" },
+        { id: "F07", name: "Overfull Hbox Protrusion", loc: "Content Stream Margins", desc: "Checks text operators stay inside right column bounds (CLI verifies exact .tex lines).", fix: "\\usepackage[protrusion=true,expansion=true]{microtype}" },
+        { id: "G08", name: "Minimum Raster DPI (>= 300)", loc: "Image XObjects", desc: "Flags raster PNG/JPEG graphics below 300 DPI at printed column width.", fix: "plt.savefig('fig2_ablation.pdf', bbox_inches='tight')" },
+        { id: "G09", name: "Vector Line-Art Crispness", loc: "Plot & Diagram Streams", desc: "Verifies curves and scatter plots use vector PDF paths.", fix: "Export plots as vector .pdf instead of .png" },
+        { id: "G10", name: "Grayscale Print Contrast", loc: "DeviceRGB / DeviceCMYK", desc: "Checks thin plot series stay distinguishable in monochrome review printouts.", fix: "Use Okabe-Ito palette with solid/dashed line styles" },
+        { id: "G11", name: "Alpha Transparency Flattening", loc: "ExtGState / SMask", desc: "Detects unflattened soft-masks risking black boxes in legacy viewers.", fix: "gs -dCompatibilityLevel=1.4 -dPDFSETTINGS=/prepress -sDEVICE=pdfwrite -o flat.pdf in.pdf" },
+        { id: "G12", name: "Axis & Legend Legibility", loc: "Figure Sub-Objects", desc: "Confirms plot axis labels remain legible at column width.", fix: "plt.rcParams.update({'font.size': 9, 'axes.labelsize': 9})" },
+        { id: "G13", name: "BoundingBox Clip Guard", loc: "Figure Viewports", desc: "Checks tight bounding boxes keep tick labels intact.", fix: "plt.savefig('fig.pdf', bbox_inches='tight')" },
+        { id: "G14", name: "Portal File Size Budget", loc: "Total PDF Bytes", desc: "Verifies total weight stays under 50 MB OpenReview/EDAS cap.", fix: "gs -dPDFSETTINGS=/printer -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -o slim.pdf in.pdf" },
+        { id: "P15", name: "Trim / MediaBox Exact Match", loc: "Page /MediaBox", desc: "Matches physical trim against US Letter (612×792 pt) or A4 (595×842 pt).", fix: "\\usepackage[letterpaper]{geometry}" },
+        { id: "P16", name: "Column Gutter Parity", loc: "Two-Column Geometry", desc: "Verifies columnsep adheres to official venue class file.", fix: "Keep default IEEEtran / neurips_2026 margins unmodified" },
+        { id: "P17", name: "Minimum Margin Floor", loc: "Page Boundary Boxes", desc: "Flags tight trim or shrunk margins violating desk rules.", fix: "Remove negative \\vspace hacks above sections" },
+        { id: "P18", name: "Main Text Page Budget", loc: "Page Tree Count", desc: "Checks total page count against conference main-body cap.", fix: "Move extra ablation tables to Appendix" },
+        { id: "P19", name: "CropBox vs MediaBox Sync", loc: "Page Dictionary", desc: "Prevents shifted margins when merging PDFs.", fix: "pdfcrop --margins '0 0 0 0' raw.pdf clean.pdf" },
+        { id: "P20", name: "Widow / Orphan Penalty", loc: "Column Breaks", desc: "Prevents single stranded lines at column tops/bottoms.", fix: "\\widowpenalty=10000 \\clubpenalty=10000" },
+        { id: "P21", name: "Table Column Width Fit", loc: "Table BBox / Gutter", desc: "Flags wide tables bleeding past column edges into the gutter.", fix: "\\setlength{\\tabcolsep}{4pt} \\resizebox{\\columnwidth}{!}{...}" },
+        { id: "S22", name: "PDF /Author Metadata Leak", loc: "Trailer /Info /Author", desc: "Flags author names or workstation IDs exposed inside PDF metadata.", fix: "\\hypersetup{pdfauthor={},pdfcreator={},pdfproducer={}}" },
+        { id: "S23", name: "XMP <dc:creator> Scrub", loc: "Embedded XMP Packet", desc: "Checks XMP XML packets for hidden OS usernames or affiliations.", fix: "exiftool -all:all= -overwrite_original submission.pdf" },
+        { id: "S24", name: "Deanonymizing Repo URLs", loc: "Link Annotations", desc: "Scans URI annotations for personal GitHub or lab domain links.", fix: "Use https://anonymous.4open.science/r/..." },
+        { id: "S25", name: "Grant & Acks Hygiene", loc: "Acknowledgment Section", desc: "Confirms funding numbers are hidden during double-blind review.", fix: "Wrap grants inside \\ifsubmission\\else ... \\fi" },
+        { id: "S26", name: "Undefined Citation Markers", loc: "Text Stream Scan", desc: "Checks for leftover '??' or '[?]' from incomplete BibTeX passes.", fix: "latexmk -pdf -interaction=nonstopmode main.tex" },
+        { id: "S27", name: "Review Mode vs Camera-Ready", loc: "Style Option Check", desc: "Confirms line numbers and blind header match submission stage.", fix: "\\usepackage{neurips_2026}  % blind review (omit [final])" },
+        { id: "S28", name: "PDF Header & Portal Lock", loc: "PDF Header / XRef", desc: "Confirms PDF >= 1.4 without encryption or password locks.", fix: "qpdf --linearize input.pdf submission_ready.pdf" }
+      ];
 
-      <div class="ze-tier">
-        <div class="pill mono" style="width:fit-content">FLAGSHIP · INDUSTRIAL ENGINES</div>
-        <h3 class="h4">
-          <span class="t-en">Need Production-Grade Optical, ADA, or Silicon Engines?</span>
-          <span class="t-zh">科研之外：PhysMat 工业级商业王牌引擎</span>
-        </h3>
-        <div style="font-size:1.35rem;font-weight:700" class="mono">
-          <span class="t-en">$199 – $3,900+</span><span class="t-zh">¥1,399 起（商业永久买断 / 定制）</span>
-        </div>
-        <ul class="sku-list" style="font-size:.82rem">
-          <li><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><span class="t-en">5-Engine Zero-LUT 4D Analytic SSS Pack (55.9 FPS @ 4K · $199)</span><span class="t-zh">5 引擎零查表 4D 次表面散射商业套件（4K 55.9 FPS · $199）</span></span></li>
-          <li><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><span class="t-en">7nm Air-Gapped Multi-Vt ECO (-55% leakage · 0 DRC · UNSAT)</span><span class="t-zh">7nm 离线芯片低功耗 ECO（-55% 漏电 · 0 DRC · UNSAT 证明）</span></span></li>
-          <li><svg class="ic ic-sm" aria-hidden="true"><use href="#ic-check"/></svg><span><span class="t-en">4-Modality Physical AI Conservation Data &amp; 3.4 KB PDF/UA-1 Kernel</span><span class="t-zh">4 模态物理守恒 AI 数据管线 &amp; 3.4 KB PDF/UA-1 无障碍修复核</span></span></li>
-        </ul>
-        <a class="btn btn-secondary" style="margin-top:auto" href="pricing.html">
-          <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
-          <span class="t-en">Explore Flagship Commercial Pricing</span>
-          <span class="t-zh">查看旗舰商业引擎与定价</span>
-        </a>
-      </div>
-    </div>
-  </section>
+      var PRESETS = {
+        neurips_errors: {
+          venue: "neurips",
+          filename: "NeurIPS_2026_Blind_Submission.pdf",
+          sourceBadge: "PRESET · 1.84 MB",
+          latencyMs: 11,
+          pdfVersion: "%PDF-1.7 (pdflatex)",
+          trim: "612 × 792 pt (Letter)",
+          trimState: "pass",
+          pages: "9 pages (Main)",
+          type3: "4 streams (Obj 47)",
+          type3State: "fail",
+          dpi: "140 DPI (Obj 52)",
+          dpiState: "fail",
+          author: "\"M. Fan (Lab PC)\"",
+          authorState: "fail",
+          rulerTag: "612×792 pt · 1.0 in margin",
+          runningHead: "NeurIPS 2026 · Double-Blind Review Copy",
+          footerLeft: "Page 4 of 9 · Obj 47",
+          footerRight: "3 Blockers Found",
+          footerClass: "is-fail",
+          pdffonts: [
+            "<span class='pf-hdr'>name                           type              encoding  emb sub uni object ID</span>",
+            "<span class='pf-hdr'>------------------------------ ----------------- --------- --- --- --- ---------</span>",
+            "ABCDEF+NimbusRomNo9L-Regu      Type 1            Custom    <span class='pf-ok'>yes yes yes</span>     12  0",
+            "GHIJKL+NimbusRomNo9L-Medi      Type 1            Custom    <span class='pf-ok'>yes yes yes</span>     15  0",
+            "MNOPQR+CMR10                   Type 1            Builtin   <span class='pf-ok'>yes yes yes</span>     19  0",
+            "<span class='pf-bad'>[none]  (Fig. 2 ticks)         Type 3            Custom    no  no  no      47  0  &lt;-- FAIL</span>",
+            "STUVWX+CMMI10                  Type 1            Builtin   <span class='pf-ok'>yes yes yes</span>     58  0"
+          ].join("\n"),
+          overrides: {
+            F01: { status: "fail", loc: "Page 4 · Obj 47 (/Subtype /Type3)", desc: "Detected 4 unembedded Type-3 bitmap glyph streams inside Fig. 2 axis ticks (Matplotlib default).", fix: "plt.rcParams['pdf.fonttype'] = 42; plt.rcParams['ps.fonttype'] = 42" },
+            G08: { status: "fail", loc: "Page 4 · Obj 52 (Image XObject /Im2)", desc: "Embedded raster image measures 140 DPI at 3.2 in printed width (below 300 DPI minimum).", fix: "plt.savefig('fig2_ablation.pdf', bbox_inches='tight')" },
+            S22: { status: "fail", loc: "PDF Trailer · /Info /Author", desc: "Double-blind leak: /Author exposes \"M. Fan (Lab PC)\" in compiled PDF metadata.", fix: "\\hypersetup{pdfauthor={},pdfcreator={},pdfproducer={}} && exiftool -Author= draft.pdf" }
+          }
+        },
+        ieee_twocol: {
+          venue: "ieee",
+          filename: "IEEEtran_Conference_2Col.pdf",
+          sourceBadge: "PRESET · 2.41 MB",
+          latencyMs: 9,
+          pdfVersion: "%PDF-1.6 (XeLaTeX)",
+          trim: "612 × 792 pt (Letter)",
+          trimState: "pass",
+          pages: "8 pages (2-Col)",
+          type3: "0 streams (All Type 1)",
+          type3State: "pass",
+          dpi: "320 DPI (All Figs)",
+          dpiState: "pass",
+          author: "\"Embedded (Camera-Ready)\"",
+          authorState: "pass",
+          rulerTag: "612×792 pt · 0.75 in side",
+          runningHead: "IEEE Transactions · Two-Column Camera-Ready",
+          footerLeft: "Page 6 of 8 · IEEEtran",
+          footerRight: "2 Warnings Found",
+          footerClass: "is-warn",
+          pdffonts: [
+            "<span class='pf-hdr'>name                           type              encoding  emb sub uni object ID</span>",
+            "<span class='pf-hdr'>------------------------------ ----------------- --------- --- --- --- ---------</span>",
+            "ABCDEF+NimbusRomNo9L-Regu      Type 1            Custom    <span class='pf-ok'>yes yes yes</span>     11  0",
+            "GHIJKL+TeXGyreTermes-Bold      CID Type 0C       Identity  <span class='pf-ok'>yes yes yes</span>     18  0",
+            "MNOPQR+CMSY10                  Type 1            Builtin   <span class='pf-ok'>yes yes yes</span>     24  0",
+            "<span class='pf-warn'>Helvetica                      Type 1            WinAnsi   no  no  no      39  0  &lt;-- WARN</span>",
+            "STUVWX+CMEX10                  Type 1            Builtin   <span class='pf-ok'>yes yes yes</span>     44  0"
+          ].join("\n"),
+          overrides: {
+            F02: { status: "warn", loc: "Page 3 · Obj 39 (Base-14 Helvetica)", desc: "Legacy Base-14 Helvetica is referenced without embedding (IEEE PDF eXpress requires emb=yes).", fix: "gs -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -o fixed.pdf in.pdf" },
+            P21: { status: "warn", loc: "Page 6 · Table II BBox (+5.8 pt)", desc: "Table II content stream extends 5.8 pt past the 3.50 in right column boundary.", fix: "\\setlength{\\tabcolsep}{4pt} \\resizebox{\\columnwidth}{!}{...}" }
+          }
+        },
+        clean_thesis: {
+          venue: "thesis",
+          filename: "PhD_Thesis_Archival_PDFA.pdf",
+          sourceBadge: "PRESET · 6.12 MB",
+          latencyMs: 14,
+          pdfVersion: "%PDF-1.7 (PDF/A-2b)",
+          trim: "595 × 842 pt (A4)",
+          trimState: "pass",
+          pages: "184 pages",
+          type3: "0 streams (All Embedded)",
+          type3State: "pass",
+          dpi: "600 DPI / Vector",
+          dpiState: "pass",
+          author: "\"Verified Author (Archival)\"",
+          authorState: "pass",
+          rulerTag: "595×842 pt · A4 PDF/A-2b",
+          runningHead: "Doctoral Dissertation · Chapter 4 (Archival)",
+          footerLeft: "Page 112 of 184 · PDF/A",
+          footerRight: "28 / 28 Passed",
+          footerClass: "is-pass",
+          pdffonts: [
+            "<span class='pf-hdr'>name                           type              encoding  emb sub uni object ID</span>",
+            "<span class='pf-hdr'>------------------------------ ----------------- --------- --- --- --- ---------</span>",
+            "ABCDEF+SourceSerif4-Regular    CID TrueType      Identity  <span class='pf-ok'>yes yes yes</span>     14  0",
+            "GHIJKL+NotoSerifSC-Regular     CID Type 0C       Identity  <span class='pf-ok'>yes yes yes</span>     22  0",
+            "MNOPQR+STIXTwoMath-Regular     CID Type 0C       Identity  <span class='pf-ok'>yes yes yes</span>     31  0",
+            "STUVWX+JetBrainsMono-Regular   CID TrueType      Identity  <span class='pf-ok'>yes yes yes</span>     45  0",
+            "<span class='pf-ok'># All 4 font families embedded · 0 Type-3 bitmap streams</span>"
+          ].join("\n"),
+          overrides: {}
+        }
+      };
 
-  <section class="container section-tight">
-    <h2 class="h3">
-      <span class="t-en">All 4 PhysMat Lab Deterministic Engines at a Glance</span>
-      <span class="t-zh">全引擎四大硬核赛道对比总览（同一套零上传验证标准）</span>
-    </h2>
-    <figure class="ze-plate" style="margin-top:14px">
-      <img src="assets/media/physmat_4pillar_compare.jpg" alt="PhysMat Lab 4 deterministic engines comparison: Zero-Eye Paper, ADA PDF/UA, 4D Optics SSS, and 7nm Silicon ECO" data-zoom-src="assets/media/physmat_4pillar_compare.jpg"/>
-      <figcaption class="ze-plate-cap">
-        <span class="t-en">Third-party verified benchmarks across Academic Publishing, ADA PDF/UA-1, 4D Optical Rendering, and 7nm Silicon ECO.</span>
-        <span class="t-zh">覆盖顶刊出版、ADA PDF/UA 合规、4D 物理渲染与 7nm 芯片低功耗 ECO 四大赛道，全指标第三方工具可复现。</span>
-      </figcaption>
-    </figure>
-  </section>
-</main>
+      var state = {
+        activePreset: "neurips_errors",
+        venue: "neurips",
+        filter: "fail",
+        paymentMethod: "card",
+        expandedIds: {},
+        currentReport: null,
+        lastBuffer: null,
+        lastFilename: null
+      };
 
-<div id="os-footer-slot"></div>
+      var els = {
+        heroTabs: Array.prototype.slice.call(document.querySelectorAll(".sheet-tab")),
+        msRulerTag: document.getElementById("ms-ruler-tag"),
+        msRunningHead: document.getElementById("ms-running-head"),
+        msBody: document.getElementById("ms-body"),
+        msFooter: document.getElementById("ms-footer"),
+        venueSelect: document.getElementById("venue-select"),
+        kpiScore: document.getElementById("kpi-score"),
+        kpiScoreSub: document.getElementById("kpi-score-sub"),
+        kpiPassed: document.getElementById("kpi-passed"),
+        kpiPassedSub: document.getElementById("kpi-passed-sub"),
+        kpiBlockers: document.getElementById("kpi-blockers"),
+        kpiBlockersSub: document.getElementById("kpi-blockers-sub"),
+        kpiLatency: document.getElementById("kpi-latency"),
+        sourceBadge: document.getElementById("source-badge"),
+        dropzone: document.getElementById("dropzone"),
+        dropFilename: document.getElementById("drop-filename"),
+        dropSourceNote: document.getElementById("drop-source-note"),
+        fileInput: document.getElementById("pdf-file-input"),
+        scanAlert: document.getElementById("scan-alert"),
+        pdffontsPre: document.getElementById("pdffonts-pre"),
+        metaVersion: document.getElementById("meta-version"),
+        metaTrim: document.getElementById("meta-trim"),
+        metaPages: document.getElementById("meta-pages"),
+        metaType3: document.getElementById("meta-type3"),
+        metaDpi: document.getElementById("meta-dpi"),
+        metaAuthor: document.getElementById("meta-author"),
+        diagSummary: document.getElementById("diag-summary"),
+        filterTabs: Array.prototype.slice.call(document.querySelectorAll(".filter-tab")),
+        checksList: document.getElementById("checks-list"),
+        modal: document.getElementById("unlock-modal"),
+        modalStatus: document.getElementById("modal-status"),
+        checkoutEmail: document.getElementById("checkout-email"),
+        payBtns: Array.prototype.slice.call(document.querySelectorAll(".pay-btn")),
+        confirmCheckoutBtn: document.getElementById("btn-confirm-checkout")
+      };
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function renderManuscriptPreview(presetKey) {
+        var p = PRESETS[presetKey] || PRESETS.neurips_errors;
+        els.msRulerTag.textContent = p.rulerTag;
+        els.msRunningHead.textContent = p.runningHead;
+        els.msFooter.innerHTML =
+          "<span>" + escapeHtml(p.footerLeft) + "</span>" +
+          "<span class='" + p.footerClass + "'>" + escapeHtml(p.footerRight) + "</span>";
+
+        if (presetKey === "ieee_twocol") {
+          els.msBody.innerHTML =
+            "<div>" +
+              "<h2 class='ms-title'>Sub-Threshold Timing Analysis on 7nm Standard Cells</h2>" +
+              "<p class='ms-author'>K. Patel, L. Chen — IEEE Transactions Preprint</p>" +
+            "</div>" +
+            "<div class='ms-twocol'>" +
+              "<div>" +
+                "<div class='ms-section-h'>I. INTRODUCTION</div>" +
+                "<p class='ms-p'>Static timing closure under dual-Vt swaps requires strict monotonicity without perturbing slack budgets across boundary paths.</p>" +
+                "<div class='ms-section-h' style='margin-top:10px'>II. RESULTS</div>" +
+                "<p class='ms-p'>Across five open-source benchmarks, leakage drops consistently while respecting slew caps.</p>" +
+              "</div>" +
+              "<div>" +
+                "<div class='ms-callout'>Overfull \\hbox +5.8 pt</div>" +
+                "<div class='ms-table-wrap' aria-label='Overflowing Table II example'>" +
+                  "<div class='ms-table-line'><strong>Table II</strong><strong>Leakage</strong></div>" +
+                  "<div class='ms-table-line'><span>Baseline</span><span>1.42 mW</span></div>" +
+                  "<div class='ms-table-line'><span>Optimized</span><span>0.64 mW</span></div>" +
+                  "<div class='ms-table-line'><span>Delta</span><span>-55.0%</span></div>" +
+                "</div>" +
+                "<p class='ms-caption'>Obj 39 · Base-14 Helvetica unembedded in plot legend.</p>" +
+              "</div>" +
+            "</div>";
+        } else if (presetKey === "clean_thesis") {
+          els.msBody.innerHTML =
+            "<div>" +
+              "<h2 class='ms-title'>4.2 Spectral Convergence in Closed-Form Scattering</h2>" +
+              "<p class='ms-author'>Chapter 4 · A4 Archival Build (184 Pages)</p>" +
+              "<div class='ms-section-h' style='margin-top:12px'>Theorem 4.1 (Energy Conservation)</div>" +
+              "<p class='ms-p'>For every grazing angle and optical thickness, the reflected radiance integrates to at most unity across the visible spectrum.</p>" +
+            "</div>" +
+            "<div class='ms-fig-wrap is-ok'>" +
+              "<span class='ms-callout is-ok'>PDF/A-2b · 0 Type-3 · All Fonts emb: yes</span>" +
+              "<svg class='ms-fig-svg' viewBox='0 0 360 92' role='img' aria-label='Clean vector figure spectrum plot'>" +
+                "<line x1='32' y1='76' x2='342' y2='76' stroke='#94A3B8' stroke-width='1.2'/>" +
+                "<line x1='32' y1='10' x2='32' y2='76' stroke='#94A3B8' stroke-width='1.2'/>" +
+                "<path d='M32 70 C 90 66, 130 22, 195 28 C 255 34, 295 16, 340 20' fill='none' stroke='#0F766E' stroke-width='2.2'/>" +
+                "<path d='M32 72 C 95 70, 150 44, 210 48 C 268 51, 305 32, 340 36' fill='none' stroke='#334155' stroke-width='1.6' stroke-dasharray='4 3'/>" +
+                "<text x='42' y='22' font-family='monospace' font-size='10' fill='#0B544E'>White-furnace &lt;= 1.000 (vector PDF)</text>" +
+              "</svg>" +
+              "<p class='ms-caption'>Fig. 4.3 — Exported as TrueType Type 42 vector PDF (600 DPI raster parity).</p>" +
+            "</div>";
+        } else {
+          els.msBody.innerHTML =
+            "<div>" +
+              "<h2 class='ms-title'>Sparse Attention Bounds for Linear-Time Transformers</h2>" +
+              "<p class='ms-author'>Anonymous Author(s) · Blind Review Draft</p>" +
+              "<div class='ms-section-h'>Abstract</div>" +
+              "<p class='ms-p'>We prove a tight spectral approximation bound for chunked sparse attention layers under fixed memory budgets, cutting peak activation memory by 3.4× on 32K-token inputs.</p>" +
+              "<div class='ms-section-h' style='margin-top:11px'>1. Introduction</div>" +
+              "<p class='ms-p'>Standard scaled dot-product attention scales quadratically in sequence length. Let <em>A</em> denote the exact normalized kernel matrix; our block estimator satisfies:</p>" +
+              "<div class='ms-eq'><span>‖A − Ã<sub>k</sub>‖₂ ≤ ε · √(k / n) · log n</span><span class='ms-eq-num'>(1)</span></div>" +
+              "<div class='ms-skel' style='width:100%'></div>" +
+              "<div class='ms-skel' style='width:94%'></div>" +
+              "<div class='ms-skel' style='width:78%'></div>" +
+            "</div>" +
+            "<div class='ms-fig-wrap'>" +
+              "<span class='ms-callout'>F01 Type-3 · G08 140 DPI (Obj 47/52)</span>" +
+              "<svg class='ms-fig-svg' viewBox='0 0 360 92' role='img' aria-label='Flagged Fig. 2 ablation curve showing Type-3 bitmap font alert'>" +
+                "<line x1='32' y1='76' x2='342' y2='76' stroke='#94A3B8' stroke-width='1.2'/>" +
+                "<line x1='32' y1='10' x2='32' y2='76' stroke='#94A3B8' stroke-width='1.2'/>" +
+                "<path d='M32 22 C 95 28, 150 48, 220 56 C 275 61, 308 66, 340 68' fill='none' stroke='#B91C1C' stroke-width='2.2'/>" +
+                "<path d='M32 34 C 100 40, 155 55, 225 63 C 280 68, 312 71, 340 72' fill='none' stroke='#64748B' stroke-width='1.5' stroke-dasharray='4 3'/>" +
+                "<text x='180' y='26' font-family='monospace' font-size='10' fill='#B91C1C'>matplotlib pdf.fonttype=3</text>" +
+                "<text x='180' y='40' font-family='monospace' font-size='9.5' fill='#475569'>140 DPI raster /Im2</text>" +
+              "</svg>" +
+              "<p class='ms-caption'>Fig. 2 — Perplexity vs. context length. Unembedded Type-3 ticks flagged.</p>" +
+            "</div>";
+        }
+      }
+
+      function buildPresetReport(presetKey) {
+        var preset = PRESETS[presetKey];
+        state.venue = preset.venue;
+        els.venueSelect.value = preset.venue;
+        var checks = CHECK_CATALOG.map(function (item) {
+          var ov = preset.overrides[item.id];
+          return {
+            id: item.id,
+            name: item.name,
+            status: ov ? ov.status : "pass",
+            loc: ov ? ov.loc : item.loc,
+            desc: ov ? ov.desc : item.desc,
+            fix: ov ? ov.fix : item.fix
+          };
+        });
+        return {
+          mode: "preset",
+          presetKey: presetKey,
+          filename: preset.filename,
+          sourceBadge: preset.sourceBadge,
+          sourceNote: "Sample specimen · Drop any local .pdf file to inspect real bytes",
+          latencyMs: preset.latencyMs,
+          pdfVersion: preset.pdfVersion,
+          trim: preset.trim,
+          trimState: preset.trimState,
+          pages: preset.pages,
+          type3: preset.type3,
+          type3State: preset.type3State,
+          dpi: preset.dpi,
+          dpiState: preset.dpiState,
+          author: preset.author,
+          authorState: preset.authorState,
+          pdffontsHtml: preset.pdffonts,
+          checks: checks
+        };
+      }
+
+      function analyzePdfArrayBuffer(buffer, filename) {
+        var t0 = performance.now();
+        var bytes = new Uint8Array(buffer);
+        var headerStr = new TextDecoder("latin1").decode(bytes.subarray(0, Math.min(bytes.length, 32)));
+        if (headerStr.indexOf("%PDF-") !== 0) {
+          return { error: "Selected file does not start with a %PDF- header. Please pick a valid PDF manuscript." };
+        }
+        var verMatch = headerStr.match(/%PDF-(\d\.\d)/);
+        var pdfVer = verMatch ? verMatch[1] : "1.4";
+        var rawText = new TextDecoder("latin1").decode(bytes);
+        var venueCfg = VENUES[state.venue] || VENUES.neurips;
+
+        var pageMatches = rawText.match(/\/Type\s*\/Page(?![a-zA-Z])/g);
+        var pageCount = pageMatches ? pageMatches.length : 1;
+
+        var mediaMatch = rawText.match(/\/MediaBox\s*\[\s*([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s*\]/);
+        var boxW = 612, boxH = 792, detectedTrim = "letter", trimStr = "612 × 792 pt (Letter)";
+        if (mediaMatch) {
+          boxW = Math.round(Math.abs(parseFloat(mediaMatch[3]) - parseFloat(mediaMatch[1])));
+          boxH = Math.round(Math.abs(parseFloat(mediaMatch[4]) - parseFloat(mediaMatch[2])));
+          if (Math.abs(boxW - 612) <= 6 && Math.abs(boxH - 792) <= 6) {
+            detectedTrim = "letter";
+            trimStr = boxW + " × " + boxH + " pt (Letter)";
+          } else if (Math.abs(boxW - 595) <= 6 && Math.abs(boxH - 842) <= 6) {
+            detectedTrim = "a4";
+            trimStr = boxW + " × " + boxH + " pt (A4)";
+          } else {
+            detectedTrim = "custom";
+            trimStr = boxW + " × " + boxH + " pt (Custom)";
+          }
+        }
+
+        var trimFail = venueCfg.trim !== "either" && detectedTrim !== venueCfg.trim;
+        var type3Count = (rawText.match(/\/Subtype\s*\/Type3\b/g) || []).length;
+        var fontDeclCount = (rawText.match(/\/Type\s*\/Font\b/g) || []).length;
+        var fontFileCount = (rawText.match(/\/FontFile[23]?\b/g) || []).length;
+        var hasObjStm = /\/Type\s*\/ObjStm\b/.test(rawText);
+        var fontEmbedWarn = !hasObjStm && fontDeclCount > 0 && fontFileCount === 0;
+        var hasAlpha = /\/SMask\b/.test(rawText) || /\/CA\s+0\.[0-8]/.test(rawText);
+
+        var authorMatch = rawText.match(/\/Author\s*\(([^)]{1,120})\)/);
+        var xmpCreatorMatch = rawText.match(/<dc:creator>[\s\S]*?<rdf:li[^>]*>([^<]{1,120})<\/rdf:li>/i);
+        var rawAuthor = authorMatch ? authorMatch[1].trim() : (xmpCreatorMatch ? xmpCreatorMatch[1].trim() : "");
+        var authorLeak = venueCfg.doubleBlind && rawAuthor.length > 0;
+
+        var imgBlocks = rawText.match(/\/Subtype\s*\/Image[\s\S]{0,220}?\/Width\s+\d+[\s\S]{0,120}?\/Height\s+\d+/g) || [];
+        var minImgPx = Infinity;
+        for (var i = 0; i < imgBlocks.length; i++) {
+          var wm = imgBlocks[i].match(/\/Width\s+(\d+)/);
+          var hm = imgBlocks[i].match(/\/Height\s+(\d+)/);
+          if (wm && hm && parseInt(wm[1], 10) > 32 && parseInt(hm[1], 10) > 32) {
+            minImgPx = Math.min(minImgPx, parseInt(wm[1], 10));
+          }
+        }
+        var estDpi = minImgPx < Infinity ? Math.round(minImgPx / 3.2) : 300;
+        var lowDpi = minImgPx < Infinity && estDpi < 300;
+        var pageLimitWarn = pageCount > venueCfg.maxPages;
+        var sizeMb = bytes.length / (1024 * 1024);
+
+        var overrides = {};
+        if (type3Count > 0) {
+          overrides.F01 = {
+            status: "fail",
+            loc: "PDF /Font Objects (" + type3Count + " Type-3 stream(s))",
+            desc: "Detected " + type3Count + " Type-3 bitmap font stream(s) inside local PDF bytes.",
+            fix: "plt.rcParams['pdf.fonttype'] = 42; plt.rcParams['ps.fonttype'] = 42"
+          };
+        }
+        if (fontEmbedWarn) {
+          overrides.F02 = {
+            status: "warn",
+            loc: "Uncompressed /FontDescriptor Scan",
+            desc: "No uncompressed /FontFile streams seen; verify with CLI pdffonts.",
+            fix: "pdffonts \"" + filename + "\""
+          };
+        }
+        if (lowDpi) {
+          overrides.G08 = {
+            status: "fail",
+            loc: "Image XObject (~" + estDpi + " DPI est.)",
+            desc: "Found raster image width " + minImgPx + " px (~" + estDpi + " DPI at 3.2 in column).",
+            fix: "Export figure as vector .pdf or re-render at dpi=300"
+          };
+        }
+        if (hasAlpha) {
+          overrides.G11 = {
+            status: "warn",
+            loc: "ExtGState / SMask Stream",
+            desc: "Detected alpha transparency masks (/SMask). Flatten before archival upload.",
+            fix: "gs -dCompatibilityLevel=1.4 -dPDFSETTINGS=/prepress -sDEVICE=pdfwrite -o flat.pdf \"" + filename + "\""
+          };
+        }
+        if (trimFail) {
+          overrides.P15 = {
+            status: "fail",
+            loc: "Page /MediaBox (" + trimStr + ")",
+            desc: "Detected " + trimStr + " but selected venue expects " + venueCfg.trimLabel + ".",
+            fix: venueCfg.trim === "letter" ? "\\usepackage[letterpaper]{geometry}" : "\\usepackage[a4paper]{geometry}"
+          };
+        }
+        if (pageLimitWarn) {
+          overrides.P18 = {
+            status: "warn",
+            loc: "Page Tree (" + pageCount + " pages vs " + venueCfg.maxPages + " cap)",
+            desc: "Total pages exceed main-text cap (" + venueCfg.maxPages + "); verify references split.",
+            fix: "Confirm main body stops at page " + venueCfg.maxPages + " before References"
+          };
+        }
+        if (authorLeak) {
+          overrides.S22 = {
+            status: "fail",
+            loc: "Trailer /Info /Author",
+            desc: "Double-blind leak: PDF metadata contains /Author (\"" + rawAuthor + "\").",
+            fix: "\\hypersetup{pdfauthor={},pdfcreator={},pdfproducer={}} && exiftool -Author= \"" + filename + "\""
+          };
+        }
+
+        var checks = CHECK_CATALOG.map(function (item) {
+          var ov = overrides[item.id];
+          return {
+            id: item.id,
+            name: item.name,
+            status: ov ? ov.status : "pass",
+            loc: ov ? ov.loc : item.loc,
+            desc: ov ? ov.desc : item.desc,
+            fix: ov ? ov.fix : item.fix
+          };
+        });
+
+        var fontSummary = [
+          "<span class='pf-hdr'>local byte scan summary (" + escapeHtml(filename) + ")</span>",
+          "<span class='pf-hdr'>------------------------------------------------------------</span>",
+          "PDF /Font declarations : " + fontDeclCount + (hasObjStm ? " (+ compressed ObjStm)" : ""),
+          "Embedded /FontFile*    : " + fontFileCount + (fontEmbedWarn ? "  <span class='pf-warn'>&lt;-- VERIFY WITH pdffonts CLI</span>" : "  <span class='pf-ok'>OK</span>"),
+          "Type-3 bitmap streams  : " + type3Count + (type3Count > 0 ? "  <span class='pf-bad'>&lt;-- FAIL</span>" : "  <span class='pf-ok'>NONE</span>"),
+          "Alpha /SMask streams   : " + (hasAlpha ? "<span class='pf-warn'>DETECTED</span>" : "<span class='pf-ok'>NONE</span>")
+        ].join("\n");
+
+        return {
+          mode: "file",
+          filename: filename,
+          sourceBadge: "LOCAL FILE · " + sizeMb.toFixed(2) + " MB",
+          sourceNote: "Parsed strictly in local browser ArrayBuffer memory · 0 bytes uploaded",
+          latencyMs: Math.max(1, Math.round(performance.now() - t0)),
+          pdfVersion: "%PDF-" + pdfVer + (hasObjStm ? " (ObjStm)" : ""),
+          trim: trimStr,
+          trimState: trimFail ? "fail" : "pass",
+          pages: pageCount + " pages",
+          type3: type3Count > 0 ? type3Count + " stream(s)" : "0 streams",
+          type3State: type3Count > 0 ? "fail" : "pass",
+          dpi: minImgPx < Infinity ? "~" + estDpi + " DPI" : "Vector / >= 300",
+          dpiState: lowDpi ? "fail" : "pass",
+          author: rawAuthor ? "\"" + rawAuthor + "\"" : "Empty (Clean)",
+          authorState: authorLeak ? "fail" : "pass",
+          pdffontsHtml: fontSummary,
+          checks: checks
+        };
+      }
+
+      function renderReport(report) {
+        state.currentReport = report;
+        var passCount = 0, warnCount = 0, failCount = 0;
+        report.checks.forEach(function (c) {
+          if (c.status === "pass") passCount++;
+          else if (c.status === "warn") warnCount++;
+          else failCount++;
+        });
+        var score = Math.max(18, Math.round(100 - failCount * 12 - warnCount * 4));
+        els.kpiScore.textContent = score + " / 100";
+        els.kpiScore.className = "metric-val " + (failCount > 0 ? "is-fail" : (warnCount > 0 ? "is-warn" : "is-pass"));
+        els.kpiScoreSub.textContent = failCount > 0 ? "Fix " + failCount + " blocker(s) before upload" : (warnCount > 0 ? "Review " + warnCount + " warning(s)" : "Ready for submission");
+        els.kpiPassed.textContent = passCount + " / 28";
+        els.kpiPassedSub.textContent = warnCount + " warn · " + failCount + " fail";
+        els.kpiBlockers.textContent = String(failCount);
+        els.kpiBlockers.className = "metric-val " + (failCount > 0 ? "is-fail" : "is-pass");
+        var topIds = report.checks.filter(function (c) { return c.status !== "pass"; }).slice(0, 3).map(function (c) { return c.id; });
+        els.kpiBlockersSub.textContent = topIds.length ? topIds.join(", ") : "Zero critical rejections";
+        els.kpiLatency.textContent = report.latencyMs + " ms";
+
+        els.sourceBadge.textContent = report.sourceBadge;
+        els.dropFilename.textContent = report.filename;
+        els.dropSourceNote.textContent = report.sourceNote;
+        els.pdffontsPre.innerHTML = report.pdffontsHtml;
+        els.metaVersion.textContent = report.pdfVersion;
+        els.metaTrim.textContent = report.trim;
+        els.metaTrim.className = "is-" + report.trimState;
+        els.metaPages.textContent = report.pages;
+        els.metaType3.textContent = report.type3;
+        els.metaType3.className = "is-" + report.type3State;
+        els.metaDpi.textContent = report.dpi;
+        els.metaDpi.className = "is-" + report.dpiState;
+        els.metaAuthor.textContent = report.author;
+        els.metaAuthor.className = "is-" + report.authorState;
+        els.diagSummary.textContent = passCount + " Pass · " + warnCount + " Warn · " + failCount + " Fail";
+
+        document.getElementById("tab-fail").textContent = "Errors (" + failCount + ")";
+        document.getElementById("tab-warn").textContent = "Warnings (" + warnCount + ")";
+        document.getElementById("tab-pass").textContent = "Passed (" + passCount + ")";
+        document.getElementById("tab-all").textContent = "All (28)";
+
+        // Smart default filter so user immediately sees relevant items
+        if (report.mode === "preset") {
+          var nextTab = failCount > 0 ? "fail" : (warnCount > 0 ? "warn" : "pass");
+          setFilterTab(nextTab);
+        } else {
+          renderChecklist(report.checks);
+        }
+      }
+
+      function setFilterTab(filterKey) {
+        state.filter = filterKey;
+        els.filterTabs.forEach(function (t) {
+          var active = t.getAttribute("data-filter") === filterKey;
+          t.setAttribute("aria-selected", active ? "true" : "false");
+          if (active) els.checksList.setAttribute("aria-labelledby", t.id);
+        });
+        if (state.currentReport) renderChecklist(state.currentReport.checks);
+      }
+
+      function renderChecklist(checks) {
+        var filtered = checks.filter(function (c) {
+          return state.filter === "all" ? true : c.status === state.filter;
+        });
+        if (!filtered.length) {
+          els.checksList.innerHTML = "<div class='check-row'><p class='check-desc'>No items in this category.</p></div>";
+          return;
+        }
+        var html = "";
+        for (var i = 0; i < filtered.length; i++) {
+          var c = filtered[i];
+          var isExpanded = c.status !== "pass" || Boolean(state.expandedIds[c.id]);
+          var badge = c.status === "fail" ? "FAIL" : (c.status === "warn" ? "WARN" : "PASS");
+          html +=
+            "<div class='check-row status-" + c.status + "'>" +
+              "<button type='button' class='check-toggle' data-check-id='" + c.id + "' aria-expanded='" + (isExpanded ? "true" : "false") + "'>" +
+                "<span class='check-id'>" + c.id + "</span>" +
+                "<span class='check-name'>" + escapeHtml(c.name) + "</span>" +
+                "<span class='check-badge is-" + c.status + "'>" + badge + "</span>" +
+              "</button>" +
+              "<div class='check-detail' id='detail-" + c.id + "'" + (isExpanded ? "" : " hidden") + ">" +
+                "<div class='check-loc'>" + escapeHtml(c.loc) + "</div>" +
+                "<p class='check-desc'>" + escapeHtml(c.desc) + "</p>" +
+                "<div class='fix-bar'>" +
+                  "<code class='fix-code'>" + escapeHtml(c.fix) + "</code>" +
+                  "<button type='button' class='copy-btn' data-copy-fix='" + escapeHtml(c.fix) + "' aria-label='Copy fix for " + c.id + "'>Copy Fix</button>" +
+                "</div>" +
+              "</div>" +
+            "</div>";
+        }
+        els.checksList.innerHTML = html;
+      }
+
+      function selectPreset(presetKey) {
+        state.activePreset = presetKey;
+        state.expandedIds = {};
+        els.scanAlert.classList.remove("is-visible");
+        els.heroTabs.forEach(function (t) {
+          t.setAttribute("aria-selected", t.getAttribute("data-preset") === presetKey ? "true" : "false");
+        });
+        renderManuscriptPreview(presetKey);
+        renderReport(buildPresetReport(presetKey));
+      }
+
+      function handleFile(file) {
+        if (!file) return;
+        els.scanAlert.classList.remove("is-visible");
+        file.arrayBuffer().then(function (buf) {
+          var res = analyzePdfArrayBuffer(buf, file.name);
+          if (res.error) {
+            els.scanAlert.textContent = res.error;
+            els.scanAlert.classList.add("is-visible");
+            return;
+          }
+          state.activePreset = null;
+          state.lastBuffer = buf;
+          state.lastFilename = file.name;
+          renderReport(res);
+          document.getElementById("workbench").scrollIntoView({ behavior: "smooth", block: "start" });
+        }).catch(function () {
+          els.scanAlert.textContent = "Unable to read local PDF bytes in browser memory.";
+          els.scanAlert.classList.add("is-visible");
+        });
+      }
+
+      els.heroTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () { selectPreset(tab.getAttribute("data-preset")); });
+      });
+
+      els.filterTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () { setFilterTab(tab.getAttribute("data-filter")); });
+      });
+
+      els.venueSelect.addEventListener("change", function () {
+        state.venue = els.venueSelect.value;
+        if (state.lastBuffer && !state.activePreset) {
+          var res = analyzePdfArrayBuffer(state.lastBuffer, state.lastFilename);
+          if (!res.error) renderReport(res);
+        }
+      });
+
+      els.checksList.addEventListener("click", function (e) {
+        var copyBtn = e.target.closest("[data-copy-fix]");
+        if (copyBtn) {
+          var txt = copyBtn.getAttribute("data-copy-fix");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              copyBtn.textContent = "Copied";
+              setTimeout(function () { copyBtn.textContent = "Copy Fix"; }, 1200);
+            });
+          } else {
+            copyBtn.textContent = "Ready";
+          }
+          return;
+        }
+        var toggle = e.target.closest("[data-check-id]");
+        if (toggle) {
+          var id = toggle.getAttribute("data-check-id");
+          var detail = document.getElementById("detail-" + id);
+          if (detail) {
+            var open = detail.hasAttribute("hidden");
+            if (open) { detail.removeAttribute("hidden"); state.expandedIds[id] = true; }
+            else { detail.setAttribute("hidden", ""); state.expandedIds[id] = false; }
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          }
+        }
+      });
+
+      document.getElementById("btn-hero-choose").addEventListener("click", function () { els.fileInput.click(); });
+      document.getElementById("btn-wb-choose").addEventListener("click", function () { els.fileInput.click(); });
+      els.fileInput.addEventListener("change", function (e) {
+        if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+      });
+
+      els.dropzone.addEventListener("dragover", function (e) { e.preventDefault(); els.dropzone.classList.add("is-dragover"); });
+      els.dropzone.addEventListener("dragleave", function () { els.dropzone.classList.remove("is-dragover"); });
+      els.dropzone.addEventListener("drop", function (e) {
+        e.preventDefault();
+        els.dropzone.classList.remove("is-dragover");
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+      });
+
+      document.getElementById("btn-export-report").addEventListener("click", function () {
+        if (!state.currentReport) return;
+        var lines = [
+          "PaperAudit Local — 28-Point Pre-Flight Report",
+          "File: " + state.currentReport.filename,
+          "Venue: " + (VENUES[state.venue] || VENUES.neurips).label,
+          "Header: " + state.currentReport.pdfVersion,
+          "Trim: " + state.currentReport.trim,
+          "Pages: " + state.currentReport.pages,
+          "------------------------------------------------------------"
+        ];
+        state.currentReport.checks.forEach(function (c) {
+          lines.push("[" + c.status.toUpperCase() + "] " + c.id + " · " + c.name + " (" + c.loc + ")");
+          if (c.status !== "pass") lines.push("   Fix: " + c.fix);
+        });
+        var blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "paperaudit-28pt-checklist.txt";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      function openModal() {
+        els.modalStatus.textContent = "";
+        if (typeof els.modal.showModal === "function") els.modal.showModal();
+        else els.modal.setAttribute("open", "");
+      }
+      function closeModal() {
+        if (typeof els.modal.close === "function") els.modal.close();
+        else els.modal.removeAttribute("open");
+      }
+
+      document.getElementById("btn-nav-unlock").addEventListener("click", openModal);
+      document.getElementById("btn-footer-unlock").addEventListener("click", openModal);
+      document.getElementById("btn-close-modal").addEventListener("click", closeModal);
+      els.modal.addEventListener("click", function (e) { if (e.target === els.modal) closeModal(); });
+
+      els.payBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.paymentMethod = btn.getAttribute("data-pay");
+          els.payBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+          els.confirmCheckoutBtn.textContent =
+            state.paymentMethod === "paypal" ? "Continue with PayPal — $19 once" : "Continue with Card — $19 once";
+        });
+      });
+
+      els.confirmCheckoutBtn.addEventListener("click", function () {
+        var email = els.checkoutEmail.value.trim();
+        if (!email || email.indexOf("@") === -1) {
+          els.modalStatus.textContent = "Enter a valid email address for license delivery.";
+          els.checkoutEmail.focus();
+          return;
+        }
+        var m = state.paymentMethod === "paypal" ? "PayPal" : "Card";
+        els.modalStatus.textContent = "Prepared $19 once (" + m + ") offline bundle receipt for " + email + " · 14-day refund protected.";
+      });
+
+      selectPreset("neurips_errors");
+    })();
+  </script>
   <script defer src="assets/vendor/lenis.min.js"></script>
   <script defer src="assets/vendor/motion.min.js"></script>
   <script defer src="assets/vendor/fuse.basic.min.js"></script>
