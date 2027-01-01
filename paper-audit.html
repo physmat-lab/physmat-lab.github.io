@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="ivory">
+<html lang="en" data-theme="ivory" data-theme-lock="ivory">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,6 +11,9 @@
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_home.png" />
   <link rel="preload" as="style" href="assets/wish_design_compiled.css" />
   <link rel="stylesheet" href="/assets/wish_design_compiled.css" />
+  <script defer src="assets/wish_manifest.js"></script>
+  <script defer src="assets/wish_commerce_os.js"></script>
+  <script defer src="assets/wish_shell.js"></script>
   <style>
     html:root[data-theme="ivory"] {
       color-scheme: light;
@@ -1358,7 +1361,10 @@
       <div class="topbar-right">
         <a class="nav-text-link" href="#workbench">Pre-Flight Engine</a>
         <a class="nav-text-link" href="#kit-scope">CLI &amp; Templates</a>
-        <button type="button" class="nav-cta" id="btn-nav-unlock" aria-label="Get PaperAudit Local full kit for $19 once">
+        <button type="button" class="nav-cta" id="btn-nav-starter" data-open-checkout="ratchet_starter_9_usd" aria-label="Get Starter Batch Pack for $9 once">
+          Starter · $9 once
+        </button>
+        <button type="button" class="nav-cta" id="btn-nav-unlock" data-open-checkout="render_pack_usd" aria-label="Get PaperAudit Local full kit for $19 once">
           Full Kit · $19 once
         </button>
       </div>
@@ -1387,7 +1393,7 @@
             </a>
           </div>
           <p class="hero-trust">
-            Zero bytes leave your machine · IEEE PDF eXpress ready · $19&nbsp;once
+            Zero bytes leave your machine · IEEE PDF eXpress ready · $9 starter / $19&nbsp;full kit once
           </p>
           <div class="hero-fix-strip" aria-label="Copy-pasteable Type-3 font remediation command">
             <div class="hero-fix-top">
@@ -1579,11 +1585,16 @@
         </div>
         <div class="scope-cta-row">
           <div class="scope-cta-copy">
-            <strong>PaperAudit Local Full Kit</strong> — $19 once · Perpetual individual license · 14-day full refund (Card / PayPal).
+            <strong>PaperAudit Local</strong> — Start at $9 once (200 Pro batch audits) or $19 once Full Kit · 14-day full refund (Creem Card / Afdian / Base USDC).
           </div>
-          <button type="button" class="btn-primary" id="btn-footer-unlock" aria-label="Unlock full PaperAudit Local kit for $19 once">
-            Unlock Full Kit — $19 once
-          </button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn-quiet" id="btn-footer-starter" data-open-checkout="ratchet_starter_9_usd" aria-label="Unlock Starter Batch Pack for $9 once">
+              Starter Pack — $9 once
+            </button>
+            <button type="button" class="btn-primary" id="btn-footer-unlock" data-open-checkout="render_pack_usd" aria-label="Unlock full PaperAudit Local kit for $19 once">
+              Unlock Full Kit — $19 once
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -2358,8 +2369,6 @@
         else els.modal.removeAttribute("open");
       }
 
-      document.getElementById("btn-nav-unlock").addEventListener("click", openModal);
-      document.getElementById("btn-footer-unlock").addEventListener("click", openModal);
       document.getElementById("btn-close-modal").addEventListener("click", closeModal);
       els.modal.addEventListener("click", function (e) { if (e.target === els.modal) closeModal(); });
 
@@ -2368,19 +2377,25 @@
           state.paymentMethod = btn.getAttribute("data-pay");
           els.payBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
           els.confirmCheckoutBtn.textContent =
-            state.paymentMethod === "paypal" ? "Continue with PayPal — $19 once" : "Continue with Card — $19 once";
+            state.paymentMethod === "paypal" ? "Checkout via Creem / USDC — $9 Starter" : "Instant Checkout via Creem — $19 once";
         });
       });
 
       els.confirmCheckoutBtn.addEventListener("click", function () {
         var email = els.checkoutEmail.value.trim();
-        if (!email || email.indexOf("@") === -1) {
-          els.modalStatus.textContent = "Enter a valid email address for license delivery.";
-          els.checkoutEmail.focus();
+        var targetSku = state.paymentMethod === "paypal" ? "ratchet_starter_9_usd" : "render_pack_usd";
+        if (window.WishCommerceOS && typeof window.WishCommerceOS.launchCheckout === "function") {
+          els.modalStatus.textContent = "Redirecting to live Creem checkout…";
+          closeModal();
+          window.WishCommerceOS.launchCheckout(targetSku, "USD", email);
           return;
         }
-        var m = state.paymentMethod === "paypal" ? "PayPal" : "Card";
-        els.modalStatus.textContent = "Prepared $19 once (" + m + ") offline bundle receipt for " + email + " · 14-day refund protected.";
+        if (typeof window.WishOpenCheckout === "function") {
+          closeModal();
+          window.WishOpenCheckout(targetSku);
+          return;
+        }
+        window.open("https://www.creem.io/product/prod_4GXBFfJ33qAP6Dsi6jTsuZ", "_blank", "noopener,noreferrer");
       });
 
       var HERO_FIX_SNIPPETS = {

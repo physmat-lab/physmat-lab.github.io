@@ -1,0 +1,48 @@
+{
+  "schema": "KOVA_BRANDED_HOUSE_PRICING_SSOT_V1",
+  "master_brand": "Kova",
+  "product": "Kova Paper",
+  "sibling_suite": [
+    "Kova PDF",
+    "Kova Cut",
+    "Kova Paper"
+  ],
+  "industrial_engines": [
+    "@cantoo/pdf-lib@2.11.1",
+    "pdfjs-dist@4.10.38",
+    "Vienot-1999 CVD matrices",
+    "WebCrypto SHA-256"
+  ],
+  "currency": "USD",
+  "business_model": "freemium_saas_subscription_with_signed_license_entitlement",
+  "tiers": [
+    {
+      "id": "academic_starter",
+      "name": "Academic Starter",
+      "price_usd": 0,
+      "billing": "forever",
+      "daily_audits_limit": 5,
+      "upload_bytes": 0
+    },
+    {
+      "id": "pro_annual",
+      "name": "Kova Paper Pro",
+      "price_usd": 29,
+      "monthly_equiv_usd": 2.42,
+      "billing": "annual",
+      "daily_audits_limit": "unlimited"
+    },
+    {
+      "id": "lab_team_annual",
+      "name": "Lab Team & Kova Pass",
+      "price_usd": 79,
+      "monthly_equiv_usd": 6.58,
+      "billing": "annual_per_seat",
+      "suite_included": [
+        "Kova PDF",
+        "Kova Cut",
+        "Kova Paper"
+      ]
+    }
+  ]
+}

@@ -73,8 +73,13 @@
   }
 
   function applyPrefs() {
-    var t = localStorage.getItem("wish_theme_vnext") || "obsidian";
-    document.documentElement.setAttribute("data-theme", t === "ivory" ? "ivory" : "obsidian");
+    var lockTheme = document.documentElement.getAttribute("data-theme-lock");
+    if (lockTheme === "ivory" || lockTheme === "obsidian") {
+      document.documentElement.setAttribute("data-theme", lockTheme);
+    } else {
+      var t = localStorage.getItem("wish_theme_vnext") || "obsidian";
+      document.documentElement.setAttribute("data-theme", t === "ivory" ? "ivory" : "obsidian");
+    }
     var qL = new URLSearchParams(location.search).get("lang"), sL = localStorage.getItem("wish_lang_vnext");
     var navLang = ((navigator.language || (navigator.languages && navigator.languages[0]) || "") + "").toLowerCase();
     var autoLang = navLang.indexOf("zh") === 0 ? "zh" : "en";

@@ -1,0 +1,44 @@
+{
+  "schema": "KOVA_BRANDED_HOUSE_PRICING_SSOT_V1",
+  "master_brand": "Kova",
+  "product": "Kova Cut",
+  "sibling_suite": [
+    "Kova PDF",
+    "Kova Cut",
+    "Kova Paper"
+  ],
+  "industrial_engines": [
+    "CutSheetCore (2D MaxRects + Rip/Crosscut)",
+    "NestQuoteCore (DXF Parser + Common-Line Nest)",
+    "LinearCutCore (1D FFD/BFD + Kerf Conservation)"
+  ],
+  "currency": "USD",
+  "business_model": "freemium_saas_subscription_with_signed_license_entitlement",
+  "tiers": [
+    {
+      "id": "starter_free",
+      "name": "Starter Local",
+      "price_usd": 0,
+      "billing": "forever",
+      "daily_projects_limit": 5,
+      "upload_bytes": 0
+    },
+    {
+      "id": "pro_annual",
+      "name": "Kova Cut Pro",
+      "price_usd": 39,
+      "monthly_equiv_usd": 3.25,
+      "billing": "annual",
+      "daily_projects_limit": "unlimited",
+      "signed_license": true
+    },
+    {
+      "id": "team_annual",
+      "name": "Shop Team & Kova Pass",
+      "price_usd": 79,
+      "monthly_equiv_usd": 6.58,
+      "billing": "annual_per_seat",
+      "suite_access": true
+    }
+  ]
+}
