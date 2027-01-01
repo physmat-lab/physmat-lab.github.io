@@ -1,23 +1,23 @@
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
-const BOM_KEY = "kova_cut_last_bom_v1";
-const PENDING_DXF_STORAGE_SLOT = "kova_cut_pending_dxf_v1";
+const BOM_SLOT = "kova_cut_last_bom_v1";
+const PENDING_DXF_SLOT = "kova_cut_pending_dxf_v1";
+const PENDING_CAD_SLOT = "kova_cut_pending_cad_v1";
 
 const BRAND_MARK_SVG = `<svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#181d25" stroke="rgba(255,255,255,0.14)" stroke-width="2"/><polygon points="10,10 35,10 10,35" fill="#f3f5f8"/><polygon points="41,10 54,10 54,23 45,32 45,19 32,19" fill="#f3f5f8"/><polygon points="10,41 19,32 19,45 32,45 23,54 10,54" fill="#f3f5f8"/><polygon points="29,54 54,29 54,54" fill="#f3f5f8"/><polygon points="22,22 42,22 42,30 30,42 22,42" fill="#2e7bb8"/><polygon points="42,34 42,42 34,42" fill="#e8732a"/></svg>`;
 
 const ICONS = {
-  "cutlist-2d": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 11h11M14 4v16M14 14h7"/></svg>`,
+  "cutlist-2d": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 11h11M14 4v16M14 14h7"/></svg>`,
   "laser-dxf-nest": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M5.6 5.6l2.8 2.8M18.4 5.6l-2.8 2.8"/><path d="M4 17h16v3H4z"/><circle cx="12" cy="12" r="2.2"/><path d="M12 14.2V17"/></svg>`,
+  "bend-dfm": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v11a4 4 0 0 0 4 4h11"/><path d="M9 4v10.5a1.5 1.5 0 0 0 1.5 1.5H20"/><path d="M7 11.5v3a2.5 2.5 0 0 0 2.5 2.5H13" stroke-dasharray="2 2"/></svg>`,
   "linear-1d": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="4.5" rx="1"/><path d="M9 6v4.5M16 6v4.5"/><rect x="2.5" y="13.5" width="19" height="4.5" rx="1"/><path d="M12 13.5V18"/></svg>`,
-  "kerf-yield": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2m4 0h2M8 16h2m4 0h2"/></svg>`,
+  "kerf-yield": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h8M8 12h2m4 0h2M8 16h2m4 0h2"/></svg>`,
   "dxf-inspect": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-4.8-4.8M8 10.5h5M10.5 8v5"/></svg>`,
   "shop-quote": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>`,
 };
 
 const PALETTE = ["#dce9f7", "#e4f0e8", "#f6ebd9", "#e7eaf0", "#dfeff0", "#f4e5e2"];
 const STROKE_PALETTE = ["#245a91", "#236b48", "#8f5b15", "#475569", "#1d6a6e", "#9e3c28"];
-const DARK_FILLS = ["rgba(46,123,184,0.34)", "rgba(56,161,116,0.28)", "rgba(232,115,42,0.28)", "rgba(148,163,184,0.24)", "rgba(56,178,172,0.26)", "rgba(217,119,87,0.26)"];
-const DARK_STROKES = ["#6cb5f0", "#5fd0a0", "#f2965a", "#9fb0c5", "#65cfcc", "#ef8f72"];
 
 const SHORT_MAT_LABELS = {
   mild_steel: "Mild Steel A36",
@@ -63,13 +63,13 @@ function downloadText(content, filename, mime = "text/plain;charset=utf-8") {
 
 function saveBomSnapshot(source, lines, meta) {
   try {
-    localStorage.setItem(BOM_KEY, JSON.stringify({ source, lines, meta, savedAt: new Date().toISOString() }));
+    localStorage.setItem(BOM_SLOT, JSON.stringify({ source, lines, meta, savedAt: new Date().toISOString() }));
   } catch (_) {}
 }
 
 function loadBomSnapshot() {
   try {
-    const raw = localStorage.getItem(BOM_KEY);
+    const raw = localStorage.getItem(BOM_SLOT);
     return raw ? JSON.parse(raw) : null;
   } catch (_) {
     return null;
@@ -106,13 +106,16 @@ function renderToolBannerArt(toolId) {
   if (toolId === "dxf-inspect") {
     return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="10" y="7" width="64" height="38" rx="4" fill="#fff" stroke="#bcc2cc" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="34" cy="26" r="11" fill="#ecf3fa" stroke="#185894" stroke-width="1.5"/><circle cx="34" cy="26" r="4" fill="#fff" stroke="#185894" stroke-width="1.2"/><circle cx="58" cy="18" r="2.5" fill="#e8732a"/><circle cx="58" cy="34" r="2.5" fill="#e8732a"/><path d="M23 26h22M34 15v22" stroke="#185894" stroke-width="0.9" stroke-dasharray="2 2"/></svg>`;
   }
+  if (toolId === "bend-dfm") {
+    return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><path d="M16 8v26a8 8 0 0 0 8 8h44v-7H26a3 3 0 0 1-3-3V8h-7z" fill="#dce9f7" stroke="#185894" stroke-width="1.4"/><path d="M19.5 8v24a6.5 6.5 0 0 0 6.5 6.5h42" stroke="#e8732a" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="52" cy="38.5" r="2.2" fill="#fff" stroke="#0d6b3f" stroke-width="1.2"/></svg>`;
+  }
   return `<svg class="tool-art-svg" width="76" height="46" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="14" y="6" width="56" height="40" rx="4" fill="#fff" stroke="#aeb3bc" stroke-width="1.4"/><path d="M22 15h40M22 23h26M54 23h8M22 30h22M54 30h8" stroke="#525b68" stroke-width="1.4" stroke-linecap="round"/><path d="M22 38h40" stroke="#185894" stroke-width="2" stroke-linecap="round"/></svg>`;
 }
 
 const TOOLS = [
   {
-    id: "cutlist-2d", meta: "2D · CSV", nav: "2D Cutlist", name: "2D Panel Cutlist",
-    short: "Pack plywood & MDF sheets with kerf, grain & rip order.",
+    id: "cutlist-2d", code: "01", meta: "2D · CSV", nav: "2D Cutlist", name: "2D Panel Cutlist",
+    short: "Pack plywood & MDF sheets with kerf, grain & rip sequence.",
     steps: [
       ["1. Set Stock Sheet & Blade Kerf", "Define sheet dimensions, edge trim, saw blade kerf mm, and optional edge-banding deduction mode (finished vs net cut sizes)."],
       ["2. Edit Parts & Grain Direction", "Load a cabinet preset or type your own panel sizes, quantities, edge codes (TBLR), and grain-lock checkboxes directly inside browser memory."],
@@ -120,7 +123,7 @@ const TOOLS = [
     ],
   },
   {
-    id: "laser-dxf-nest", meta: "DXF · QUOTE", nav: "DXF Laser", name: "DXF Laser Nest & Quote",
+    id: "laser-dxf-nest", code: "02", meta: "DXF · QUOTE", nav: "DXF Laser", name: "DXF Laser Nest & Quote",
     short: "Parse local DXFs, nest sheets, count pierces & export .dxf.",
     steps: [
       ["1. Drop ASCII DXF Parts Locally", "Select one or more .dxf files from disk or load our flange, gusset, lid, and motor-mount samples with zero bytes leaving your machine."],
@@ -129,7 +132,16 @@ const TOOLS = [
     ],
   },
   {
-    id: "linear-1d", meta: "1D · BAR", nav: "1D Bar", name: "1D Bar & Pipe Cut",
+    id: "bend-dfm", code: "03", meta: "STEP · SVG · DFM", nav: "Bend DFM", name: "Sheet-Metal Bend & DFM",
+    short: "Parse .STEP/.SVG contours, K-factor flat blanks & DFM.",
+    steps: [
+      ["1. Drop ISO .STEP (AP203/AP214) or .SVG", "Parse CARTESIAN_POINT 3D bounding envelopes, inferred sheet thickness, and contour holes strictly inside local browser RAM."],
+      ["2. Tune Alloy, K-Factor & Bend Geometry", "Compute exact Bend Allowance (BA), Bend Deduction (BD), outside setback, flat-pattern blank length, and press-brake V-die sizing."],
+      ["3. Audit DFM Rules & Export Report", "Verify minimum hole diameter, hole-to-bend clearance, and minimum flange height against shop limits, then export JSON or CSV."],
+    ],
+  },
+  {
+    id: "linear-1d", code: "04", meta: "1D · BAR", nav: "1D Bar", name: "1D Bar & Pipe Cut",
     short: "Optimize steel tubes, extrusions & lumber with end trims.",
     steps: [
       ["1. Define Stock Bar Length & End Trim", "Enter raw bar length (e.g., 6000 mm RHS tube or 2440 mm hardwood), saw kerf, both-end squaring trim, and unit bar price."],
@@ -138,7 +150,7 @@ const TOOLS = [
     ],
   },
   {
-    id: "kerf-yield", meta: "KERF · COST", nav: "Kerf Cost", name: "Kerf & Yield Cost",
+    id: "kerf-yield", code: "05", meta: "KERF · COST", nav: "Kerf Cost", name: "Kerf & Yield Cost",
     short: "Compare saw kerfs, dust loss, scrap weight & part cost.",
     steps: [
       ["1. Pick a Base Cutlist & Material Density", "Select stock dimensions, thickness mm, panel density kg/m³, and sheet price to ground every metric in real physics."],
@@ -147,7 +159,7 @@ const TOOLS = [
     ],
   },
   {
-    id: "dxf-inspect", meta: "ENTITY · QA", nav: "DXF QA", name: "DXF Entity Inspector",
+    id: "dxf-inspect", code: "06", meta: "ENTITY · QA", nav: "DXF QA", name: "DXF Entity Inspector",
     short: "Check contours, pierces, bounding boxes & cut meters.",
     steps: [
       ["1. Load Any ASCII DXF Drawing", "Drag a vendor .dxf file into browser RAM or choose a sample geometry to audit it before quoting or sending to production."],
@@ -156,10 +168,10 @@ const TOOLS = [
     ],
   },
   {
-    id: "shop-quote", meta: "BOM · JSON", nav: "Shop BOM", name: "Shop BOM & Quote Sheet",
+    id: "shop-quote", code: "07", meta: "BOM · JSON", nav: "Shop BOM", name: "Shop BOM & Quote Sheet",
     short: "Roll material runs, labor & markup into quote JSON/CSV.",
     steps: [
-      ["1. Pull Active Material Runs", "Import the latest snapshot saved by 2D Cutlist, DXF Laser Nest, or 1D Bar Cut, or load a combined cabinet + laser demo job instantly."],
+      ["1. Pull Active Material Runs", "Import the latest snapshot saved by 2D Cutlist, DXF Laser Nest, Bend DFM, or 1D Bar Cut, or load a combined demo job instantly."],
       ["2. Add Labor, Setup, Rush & Tax", "Adjust shop labor hours, hourly rate, setup charge, rush fee %, target margin markup %, and local sales tax rate interactively."],
       ["3. Download Customer-Ready BOM Files", "Generate itemized Quote JSON and CSV sheets with full cost breakdowns ready to paste into your ERP, invoice, or email."],
     ],
@@ -191,7 +203,7 @@ const laserState = {
 
 /* Absorb any DXF dropped on homepage dropzone before redirect */
 try {
-  const pendingRaw = sessionStorage.getItem(PENDING_DXF_STORAGE_SLOT);
+  const pendingRaw = sessionStorage.getItem(PENDING_DXF_SLOT);
   if (pendingRaw && INITIAL_ROUTE === "laser-dxf-nest") {
     const items = JSON.parse(pendingRaw);
     if (Array.isArray(items) && items.length) {
@@ -200,7 +212,7 @@ try {
         if (parsed.ok) laserState.parts.unshift({ name: parsed.name, qty: 2, raw: it.raw, parsed });
       });
     }
-    sessionStorage.removeItem(PENDING_DXF_STORAGE_SLOT);
+    sessionStorage.removeItem(PENDING_DXF_SLOT);
   }
 } catch (_) {}
 
@@ -216,6 +228,39 @@ const inspectState = {
   name: window.NestQuoteCore.SAMPLE_DXFS[0].name,
   parsed: window.NestQuoteCore.parseDxf(window.NestQuoteCore.SAMPLE_DXFS[0].dxf, window.NestQuoteCore.SAMPLE_DXFS[0].name),
 };
+
+const bendSample0 = window.BendDfmCore.SAMPLES[0];
+const bendState = {
+  sampleId: bendSample0.id,
+  fileName: bendSample0.name,
+  raw: bendSample0.raw,
+  parsed: window.BendDfmCore.parseCadFile(bendSample0.raw, bendSample0.name),
+  params: structuredClone(bendSample0.preset),
+  result: null,
+};
+
+/* Absorb any .STEP / .SVG dropped on homepage dropzone before redirect */
+try {
+  const pendingCadRaw = sessionStorage.getItem(PENDING_CAD_SLOT);
+  if (pendingCadRaw && INITIAL_ROUTE === "bend-dfm") {
+    const item = JSON.parse(pendingCadRaw);
+    if (item && item.raw) {
+      const parsed = window.BendDfmCore.parseCadFile(item.raw, item.name);
+      bendState.sampleId = "uploaded";
+      bendState.fileName = item.name;
+      bendState.raw = item.raw;
+      bendState.parsed = parsed;
+      if (parsed.ok) {
+        if (parsed.inferredThicknessMm > 0) bendState.params.thicknessMm = parsed.inferredThicknessMm;
+        if (parsed.suggestedFlangeAMm > 0) bendState.params.flangeAMm = parsed.suggestedFlangeAMm;
+        if (parsed.suggestedFlangeBMm > 0) bendState.params.flangeBMm = parsed.suggestedFlangeBMm;
+        if (parsed.suggestedWidthMm > 0) bendState.params.partWidthMm = parsed.suggestedWidthMm;
+        if (parsed.minHoleDiaMm) bendState.params.holeDiaMm = parsed.minHoleDiaMm;
+      }
+    }
+    sessionStorage.removeItem(PENDING_CAD_SLOT);
+  }
+} catch (_) {}
 
 const kerfState = {
   presetKey: "kitchen_cabinet",
@@ -303,150 +348,68 @@ function renderFooter() {
   `;
 }
 
-/* Dark-mode precision blueprint miniature SVGs for Hero floating HUD (computed from real engines!) */
-function buildMiniCutlistSvgDark(res) {
-  const sh = res.sheets[0];
-  if (!sh) return "";
-  const vb = `0 0 ${sh.width} ${sh.height}`;
-  const rects = sh.placed.map((p) => {
-    const c = DARK_FILLS[p.groupIndex % DARK_FILLS.length];
-    const s = DARK_STROKES[p.groupIndex % DARK_STROKES.length];
-    const lbl = p.w > 300 && p.h > 180
-      ? `<text x="${p.x + p.w / 2}" y="${p.y + p.h / 2}" text-anchor="middle" dominant-baseline="middle" fill="#e6f0fb" font-family="Geist Mono,monospace" font-weight="700" font-size="78">${esc(p.partId)}</text>`
-      : "";
-    return `<g><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${c}" stroke="${s}" stroke-width="8"/>${lbl}</g>`;
-  }).join("");
-  const rems = (sh.remnants || []).map((r) => `
-    <g>
-      <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="rgba(232,115,42,0.13)" stroke="#e8732a" stroke-width="7" stroke-dasharray="30 18"/>
-      ${r.w > 420 && r.h > 180 ? `<text x="${r.x + r.w / 2}" y="${r.y + r.h / 2}" text-anchor="middle" dominant-baseline="middle" fill="#f29d63" font-family="Geist Mono,monospace" font-size="62">DROP ${r.w}×${r.h}</text>` : ""}
-    </g>
-  `).join("");
-  return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" aria-label="Live 2D panel cut diagram"><rect x="0" y="0" width="${sh.width}" height="${sh.height}" fill="#0c1017" stroke="#53657d" stroke-width="10"/>${rems}${rects}<rect x="${sh.trim}" y="${sh.trim}" width="${sh.width - sh.trim * 2}" height="${sh.height - sh.trim * 2}" fill="none" stroke="#6cb5f0" stroke-width="4" stroke-dasharray="24 18" opacity="0.5"/></svg>`;
-}
-
-function buildMiniLaserSvgDark(res) {
-  const sh = res.sheets[0];
-  if (!sh) return "";
-  const vb = `0 0 ${sh.widthMm} ${sh.heightMm}`;
-  const paths = sh.placed.map((pl) => {
-    const tx = (x, y) => (pl.rotated ? [pl.x + y, pl.y + (pl.h - x)] : [pl.x + x, pl.y + y]);
-    const segs = pl.segments.map((s) => {
-      const a = tx(s[0], s[1]);
-      const b = tx(s[2], s[3]);
-      return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#6cb5f0" stroke-width="5.5"/>`;
-    }).join("");
-    const circs = pl.circles.map((c) => {
-      const p = tx(c.cx, c.cy);
-      return `<circle cx="${p[0]}" cy="${p[1]}" r="${c.r}" fill="#0c1017" stroke="#f2965a" stroke-width="5"/>`;
-    }).join("");
-    return `<rect x="${pl.x}" y="${pl.y}" width="${pl.w}" height="${pl.h}" fill="rgba(46,123,184,0.18)" stroke="none"/>${segs}${circs}`;
-  }).join("");
-  return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" aria-label="Live DXF laser nest diagram"><rect x="0" y="0" width="${sh.widthMm}" height="${sh.heightMm}" fill="#0c1017" stroke="#53657d" stroke-width="8"/>${paths}</svg>`;
-}
-
-function buildMiniLinearSvgDark(res) {
-  const bars = res.bars.slice(0, 3);
-  const w = 1000;
-  const stockLen = res.stockSpec.lengthMm || 6000;
-  const sc = (mm) => (mm / stockLen) * (w - 16);
-  const rows = bars.map((bar, bi) => {
-    const y = 10 + bi * 44;
-    const cuts = bar.placements.map((p) => {
-      const c = DARK_FILLS[p.groupIndex % DARK_FILLS.length];
-      const s = DARK_STROKES[p.groupIndex % DARK_STROKES.length];
-      return `<rect x="${8 + sc(p.startMm)}" y="${y}" width="${Math.max(4, sc(p.lenMm))}" height="28" fill="${c}" stroke="${s}" stroke-width="1.8"/>`;
-    }).join("");
-    const rem = bar.remnantMm > 1 ? `<rect x="${8 + sc(bar.remnantStartMm)}" y="${y}" width="${Math.max(2, sc(bar.remnantMm))}" height="28" fill="rgba(232,115,42,0.14)" stroke="#e8732a" stroke-width="1.4" stroke-dasharray="6 4"/>` : "";
-    return `<rect x="8" y="${y}" width="${w - 16}" height="28" fill="#121822" stroke="#48576b" stroke-width="1.2"/>${cuts}${rem}`;
-  }).join("");
-  return `<svg viewBox="0 0 ${w} ${Math.max(138, bars.length * 44 + 14)}" preserveAspectRatio="xMidYMid meet" aria-label="Live 1D bar cutting diagram">${rows}</svg>`;
-}
-
+/* Unobstructed Industrial Full-Bleed Homepage (Zero Floating Right HUD Clutter) */
 function renderHome() {
   const cutRes = window.CutSheetCore.packCutList(cutState.sheet, cutState.parts);
-  const laserRes = window.NestQuoteCore.nestAndQuote(
-    laserState.sheet,
-    laserState.parts.map((p) => Object.assign({}, p.parsed, { qty: p.qty })),
-    laserState.quote
-  );
   const linRes = window.LinearCutCore.packLinear(linState.stock, linState.cuts);
-
-  window.__KOVA_HOME_DEMOS__ = { cutRes, laserRes, linRes };
 
   return `
     ${renderTopbar("home")}
     <section class="hero-workshop-dark">
-      <img class="hero-bg-photo" src="./assets/hero_laser_dark.jpg" alt="Precision CNC fiber laser cutting nested stainless steel sheet with birch joinery on dark fixture table" loading="eager" decoding="sync"/>
+      <img class="hero-bg-photo" src="./assets/hero_laser_dark.jpg" alt="Precision CNC fiber laser cutting nested stainless steel sheet with brushed bent brackets and Baltic birch joinery" loading="eager" decoding="sync"/>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-copy">
-          <h1>Precision cutlists &amp; DXF nesting. Local.</h1>
-          <p class="lead">Optimize plywood sheets, nest laser DXFs with exact pierce counts, and pack 1D steel tubing in milliseconds—straight from browser RAM.</p>
-          <div class="hero-launch-bar" id="hero-dropzone">
-            <div class="hero-launch-top">
-              <div class="hero-launch-hint">
-                <span class="hero-launch-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                </span>
-                <div>
-                  <strong>Instant local workbench — drop .DXF or launch</strong>
-                  <span>Runs MaxRects 2D, common-line laser nest &amp; FFD/BFD 1D locally</span>
-                </div>
-              </div>
-              <input type="file" id="hero-dxf-input" accept=".dxf" multiple style="display:none"/>
-              <button class="hero-dxf-pick" id="btn-hero-dxf-pick" type="button">Load .DXF</button>
-            </div>
-            <div class="hero-actions">
-              <a class="btn-hero-primary" href="${routeHref("cutlist-2d")}">Open 2D Cutlist</a>
-              <a class="btn-hero-dxf" href="${routeHref("laser-dxf-nest")}">Nest .DXF Files</a>
-              <a class="btn-hero-ghost" href="${routeHref("linear-1d")}">1D Bar Cut</a>
-            </div>
-          </div>
-          <p class="hero-spec-line">0 B CAD uploaded · 0.000 mm kerf conservation · DXF R12 &amp; CSV export</p>
-        </div>
+          <h1>Precision cutlists, DXF nesting &amp; bend DFM.</h1>
+          <p class="lead">Nest plywood sheets, quote laser DXFs with exact pierces, and verify STEP/SVG sheet-metal bends directly in browser RAM.</p>
 
-        <aside class="hero-hud" aria-label="Interactive live cutting diagram preview">
-          <div class="hud-head">
-            <span class="hud-title" id="hero-stage-title">2D Panel Nesting</span>
-            <div class="hud-tabs" id="hero-stage-tabs" role="group" aria-label="Switch live engine diagram">
-              <button class="hud-tab active" data-demo="cut" type="button" aria-pressed="true">2D</button>
-              <button class="hud-tab" data-demo="laser" type="button" aria-pressed="false">DXF</button>
-              <button class="hud-tab" data-demo="linear" type="button" aria-pressed="false">1D</button>
+          <div class="hero-dropzone" id="hero-dropzone">
+            <div class="hero-dropzone-row">
+              <div class="hero-dropzone-copy">
+                <strong>Drop .DXF, .SVG, or .STEP files</strong>
+                <span>Local parse in browser RAM · 0 B uploaded</span>
+              </div>
+              <input type="file" id="hero-file-input" accept=".dxf,.svg,.step,.stp" multiple style="display:none"/>
+              <button class="btn-hero-primary" id="btn-hero-file-pick" type="button">Choose Files</button>
             </div>
+            <nav class="hero-inline-links" aria-label="Direct CAD & Cutlist Workbenches">
+              <a href="${routeHref("cutlist-2d")}"><span class="link-desk">Open 2D Panel Cutlist</span><span class="link-mob">2D Cutlist</span> →</a>
+              <span class="hero-link-sep" aria-hidden="true">·</span>
+              <a href="${routeHref("linear-1d")}">1D Bar Cut →</a>
+              <span class="hero-link-sep" aria-hidden="true">·</span>
+              <a href="${routeHref("bend-dfm")}"><span class="link-desk">Bend &amp; STEP DFM</span><span class="link-mob">Bend DFM</span> →</a>
+            </nav>
           </div>
-          <div class="hud-svg-box" id="hero-stage-svg">${buildMiniCutlistSvgDark(cutRes)}</div>
-          <div class="hud-readout" id="hero-stage-note"><strong>${cutRes.overallUtilizationPct}% yield</strong> · ${cutRes.sheetSpec.kerf} mm kerf · Saved ${cutRes.sheetsSaved} ${cutRes.sheetsSaved === 1 ? "sheet" : "sheets"} ($${cutRes.estimatedSavings.toFixed(0)})</div>
-          <div class="hud-foot">
-            <span class="hud-sub" id="hero-stage-sub">${cutRes.sheetsUsed} sheets · ${cutRes.placedPartsCount} parts packed</span>
-            <a class="hud-cta" id="hero-stage-cta" href="${routeHref("cutlist-2d")}">Open workbench →</a>
-          </div>
-        </aside>
+
+          <p class="hero-yield-strip">Sample: <strong>${cutRes.overallUtilizationPct}% yield</strong> · ${cutRes.sheetsUsed} sheets · $${cutRes.estimatedSavings.toFixed(0)} saved · 0 B uploaded</p>
+        </div>
       </div>
 
-      <div class="hero-spec-rail">
-        <div class="hero-spec-rail-inner">
-          <div class="spec-item"><span class="spec-dot" aria-hidden="true"></span><span>Exact kerf &amp; edge-trim math</span></div>
-          <div class="spec-item"><span class="spec-dot" aria-hidden="true"></span><span>MaxRects 2D + FFD/BFD 1D</span></div>
-          <div class="spec-item"><span class="spec-dot" aria-hidden="true"></span><span>Instant nested .DXF &amp; shop CSV</span></div>
-          <div class="spec-item"><span class="spec-dot" aria-hidden="true"></span><span>Works offline · Air-gapped RAM</span></div>
+      <div class="hero-standards-rail" aria-label="Machined engineering standards and verifiable proof">
+        <div class="hero-standards-inner">
+          <div class="std-cell">ISO 2768-mK</div>
+          <div class="std-cell">ASME Y14.5</div>
+          <div class="std-cell">DXF R12 &amp; STEP AP214</div>
+          <div class="std-cell">${linRes.conservationErrorMm.toFixed(3)} mm kerf drift</div>
+          <div class="std-cell">${cutRes.overallUtilizationPct}% sample yield</div>
+          <div class="std-cell">0 B uploaded</div>
         </div>
       </div>
     </section>
 
     <main class="wrap">
       <div class="section-head">
-        <h2>Manufacturing &amp; CAD modules</h2>
-        <p>Six deterministic browser engines — open any module directly with sample shop data.</p>
+        <h2>Manufacturing &amp; CAD engines</h2>
+        <p>Seven deterministic browser modules — launch directly with sample shop data.</p>
       </div>
-      <div class="tool-grid">
-        ${TOOLS.map((t) => `
-          <a class="tool-card" href="${routeHref(t.id)}">
-            <div class="tool-card-top">
-              <span class="tool-icon" aria-hidden="true">${ICONS[t.id]}</span>
-              <span class="tool-meta">${t.meta}</span>
+      <div class="engine-index-grid">
+        ${TOOLS.map((t, idx) => `
+          <a class="engine-cell ${idx < 3 ? "engine-cell-lead" : "engine-cell-sub"}" href="${routeHref(t.id)}">
+            <div class="engine-cell-top">
+              <span class="engine-icon" aria-hidden="true">${ICONS[t.id]}</span>
+              <span class="engine-code">${t.code} · ${t.meta}</span>
             </div>
-            <div class="tool-card-body">
+            <div class="engine-cell-body">
               <h3>${t.name}</h3>
               <p>${t.short}</p>
             </div>
@@ -459,14 +422,14 @@ function renderHome() {
           <img src="./assets/hero_workshop_dark.jpg" alt="Laser-cut stainless steel gears, mounting gussets, and CNC birch joinery on dark steel welding table" loading="eager" decoding="sync"/>
           <div class="proof-photo-caption">
             <strong>Built for steel fab, cabinet shops &amp; CNC cells</strong>
-            <span>From laser-cut 304 stainless gussets and spur gears to 18 mm birch carcasses — exported straight to layered .DXF and cut-sequence CSV.</span>
+            <span>From laser-cut 304 stainless brackets and STEP/SVG bend flat patterns to 18 mm birch carcasses — exported straight to layered .DXF and shop CSV.</span>
           </div>
         </div>
 
         <div class="proof-compare-col">
           <div class="proof-compare-head">
             <h2>Local browser RAM vs cloud nesting</h2>
-            <p>Desktop-grade nesting without dongles or uploading client CAD files.</p>
+            <p>Desktop-grade nesting &amp; bend DFM without dongles or uploading client CAD files.</p>
           </div>
           <div class="compare-wrap">
             <table class="compare-table">
@@ -492,8 +455,8 @@ function renderHome() {
                   <td>1 locked Windows PC</td>
                 </tr>
                 <tr>
-                  <td>2D + DXF + 1D suite</td>
-                  <td class="col-ours">All 6 modules</td>
+                  <td>2D + DXF + STEP Bend + 1D</td>
+                  <td class="col-ours">All 7 modules</td>
                   <td>Separate $49–$199/mo</td>
                   <td>$450–$1,800/seat</td>
                 </tr>
@@ -1127,6 +1090,242 @@ function renderShopQuote(tool) {
   return renderToolChrome(tool, topActions, inner);
 }
 
+/* Tool 7 (Wave 3): Sheet-Metal Bend K-Factor & STEP/SVG DFM Engine */
+function buildBendDfmSvg(res) {
+  const inp = res.inputs;
+  const W = 760;
+  const H = 370;
+
+  /* Top section (y: 12..190): Cross-section profile of bent sheet + neutral axis */
+  const tVis = Math.max(12, Math.min(24, inp.thicknessMm * 4.2));
+  const rInVis = Math.max(12, Math.min(34, (inp.insideRadiusMm / Math.max(0.4, inp.thicknessMm)) * tVis));
+  const rOutVis = rInVis + tVis;
+  const rNeutVis = rInVis + inp.kFactor * tVis;
+
+  const legAVis = Math.max(85, Math.min(235, 95 + (inp.flangeAMm / Math.max(inp.flangeAMm, inp.flangeBMm, 1)) * 135));
+  const legBVis = Math.max(62, Math.min(115, 58 + (inp.flangeBMm / Math.max(inp.flangeAMm, inp.flangeBMm, 1)) * 56));
+
+  /* Place bend arc center C so bottom horizontal leg runs right along y=166 */
+  const cx = 178;
+  const cy = 166 - rOutVis;
+  const rad = (inp.bendAngleDeg * Math.PI) / 180;
+  const ux = Math.cos(rad);
+  const uy = Math.sin(rad);
+
+  /* Outer & inner bend points: horizontal leg goes to +x from (cx, cy+rOutVis), angled leg goes along (-sin(rad), -cos(rad))?
+     Let's define horizontal leg along +X (angle 90 deg from C -> bottom = (cx, cy + rOut)).
+     Rotating by bendAngleDeg CCW around C sweeps from angle +PI/2 to +PI/2 + rad! */
+  const theta0 = Math.PI / 2;
+  const theta1 = theta0 + rad;
+  const pOut0 = [cx, cy + rOutVis];
+  const pIn0 = [cx, cy + rInVis];
+  const pNeut0 = [cx, cy + rNeutVis];
+  const pOutEndA = [cx + legAVis, cy + rOutVis];
+  const pInEndA = [cx + legAVis, cy + rInVis];
+  const pNeutEndA = [cx + legAVis, cy + rNeutVis];
+
+  const pOut1 = [cx + rOutVis * Math.cos(theta1), cy + rOutVis * Math.sin(theta1)];
+  const pIn1 = [cx + rInVis * Math.cos(theta1), cy + rInVis * Math.sin(theta1)];
+  const pNeut1 = [cx + rNeutVis * Math.cos(theta1), cy + rNeutVis * Math.sin(theta1)];
+
+  /* Tangent direction along flange B pointing away from arc */
+  const txB = -Math.sin(theta1);
+  const tyB = Math.cos(theta1);
+  const pOutEndB = [pOut1[0] + txB * legBVis, pOut1[1] + tyB * legBVis];
+  const pInEndB = [pIn1[0] + txB * legBVis, pIn1[1] + tyB * legBVis];
+  const pNeutEndB = [pNeut1[0] + txB * legBVis, pNeut1[1] + tyB * legBVis];
+
+  const largeArc = inp.bendAngleDeg > 180 ? 1 : 0;
+  const sheetPath = [
+    `M ${pOutEndA[0].toFixed(1)} ${pOutEndA[1].toFixed(1)}`,
+    `L ${pOut0[0].toFixed(1)} ${pOut0[1].toFixed(1)}`,
+    `A ${rOutVis.toFixed(1)} ${rOutVis.toFixed(1)} 0 ${largeArc} 1 ${pOut1[0].toFixed(1)} ${pOut1[1].toFixed(1)}`,
+    `L ${pOutEndB[0].toFixed(1)} ${pOutEndB[1].toFixed(1)}`,
+    `L ${pInEndB[0].toFixed(1)} ${pInEndB[1].toFixed(1)}`,
+    `L ${pIn1[0].toFixed(1)} ${pIn1[1].toFixed(1)}`,
+    `A ${rInVis.toFixed(1)} ${rInVis.toFixed(1)} 0 ${largeArc} 0 ${pIn0[0].toFixed(1)} ${pIn0[1].toFixed(1)}`,
+    `L ${pInEndA[0].toFixed(1)} ${pInEndA[1].toFixed(1)}`,
+    "Z",
+  ].join(" ");
+
+  const neutralPath = [
+    `M ${pNeutEndA[0].toFixed(1)} ${pNeutEndA[1].toFixed(1)}`,
+    `L ${pNeut0[0].toFixed(1)} ${pNeut0[1].toFixed(1)}`,
+    `A ${rNeutVis.toFixed(1)} ${rNeutVis.toFixed(1)} 0 ${largeArc} 1 ${pNeut1[0].toFixed(1)} ${pNeut1[1].toFixed(1)}`,
+    `L ${pNeutEndB[0].toFixed(1)} ${pNeutEndB[1].toFixed(1)}`,
+  ].join(" ");
+
+  /* Bottom section (y: 215..354): Flat-pattern unfolded blank + BA zone + DFM hole check */
+  const flatX = 46;
+  const flatY = 250;
+  const flatW = 668;
+  const flatH = 74;
+  const scaleMm = flatW / Math.max(10, res.flatLengthMm);
+  const legAFlatMm = Math.max(8, inp.flangeAMm - res.outsideSetbackMm);
+  const baPx = Math.max(18, Math.min(flatW * 0.28, res.bendAllowanceMm * scaleMm));
+  const bendStartX = flatX + Math.max(60, Math.min(flatW - baPx - 70, legAFlatMm * scaleMm));
+  const bendCtrX = bendStartX + baPx / 2;
+
+  const holePass = res.checks[0].pass && res.checks[1].pass;
+  const holeColor = holePass ? "#0d6b3f" : "#c2410c";
+  const holeFill = holePass ? "#eaf6f0" : "#fff1e6";
+  const holeR = Math.max(5.5, Math.min(18, (inp.holeDiaMm / 2) * scaleMm * 1.15));
+  const holeDistPx = Math.max(holeR + 8, Math.min(bendStartX - flatX - holeR - 14, inp.holeToBendMm * scaleMm));
+  const holeCx = bendStartX - holeDistPx;
+  const holeCy = flatY + flatH / 2;
+
+  const dfmColor = res.dfmStatus === "PASS" ? "#0d6b3f" : "#b45309";
+  const dfmText = res.dfmStatus === "PASS" ? "DFM PASS (4/4)" : `DFM REVIEW (${res.passedChecks}/${res.totalChecks})`;
+
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-label="Sheet-metal bend cross-section and unfolded flat-pattern blank diagram">
+    <rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>
+    <line x1="20" y1="196" x2="${W - 20}" y2="196" stroke="#e2e5eb" stroke-width="1" stroke-dasharray="5 4"/>
+
+    <!-- Section 1: Bend Cross-Section -->
+    <text x="24" y="24" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11" font-weight="700">1. BEND CROSS-SECTION (${esc(res.material.shortName)} · t=${inp.thicknessMm} mm · R=${inp.insideRadiusMm} mm · ${inp.bendAngleDeg}°)</text>
+    <path d="${sheetPath}" fill="#dce9f7" stroke="#185894" stroke-width="2"/>
+    <path d="${neutralPath}" fill="none" stroke="#e8732a" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <circle cx="${cx}" cy="${cy}" r="2.6" fill="#185894"/>
+    <line x1="${cx}" y1="${cy}" x2="${pIn1[0].toFixed(1)}" y2="${pIn1[1].toFixed(1)}" stroke="#525b68" stroke-width="1" stroke-dasharray="3 3"/>
+
+    <!-- Cross-section callouts -->
+    <rect x="476" y="42" width="256" height="128" rx="6" fill="#f7f8fa" stroke="#d5dae2" stroke-width="1"/>
+    <text x="492" y="64" fill="#111317" font-family="Geist Mono,monospace" font-size="11" font-weight="700">NEUTRAL AXIS &amp; BRAKE SPEC</text>
+    <text x="492" y="86" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11">K-Factor:     ${inp.kFactor.toFixed(2)} (R_n = ${res.neutralRadiusMm.toFixed(2)} mm)</text>
+    <text x="492" y="104" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11">Bend Allow:   BA = ${res.bendAllowanceMm.toFixed(3)} mm</text>
+    <text x="492" y="122" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11">Bend Deduct:  BD = ${res.bendDeductionMm.toFixed(3)} mm</text>
+    <text x="492" y="140" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11">V-Die / Ton:  V${Math.round(res.vDieMm)} · ${res.estPressTons.toFixed(1)} t (${inp.partWidthMm} mm W)</text>
+    <text x="492" y="158" fill="${dfmColor}" font-family="Geist Mono,monospace" font-size="11" font-weight="700">Status:       ${dfmText}</text>
+
+    <text x="${(cx + legAVis * 0.5).toFixed(1)}" y="185" text-anchor="middle" fill="#185894" font-family="Geist Mono,monospace" font-size="11" font-weight="700">Flange A = ${inp.flangeAMm} mm</text>
+    <text x="${Math.max(76, pOutEndB[0] - 12).toFixed(1)}" y="${Math.max(48, pOutEndB[1] + 18).toFixed(1)}" text-anchor="end" fill="#185894" font-family="Geist Mono,monospace" font-size="11" font-weight="700">B = ${inp.flangeBMm} mm</text>
+
+    <!-- Section 2: Unfolded Flat-Pattern Blank -->
+    <text x="24" y="220" fill="#3d4552" font-family="Geist Mono,monospace" font-size="11" font-weight="700">2. UNFOLDED FLAT-PATTERN BLANK (L_flat = ${res.flatLengthMm.toFixed(2)} mm × W = ${res.blankWidthMm} mm · ${inp.bendCount} bend${inp.bendCount > 1 ? "s" : ""})</text>
+    <rect x="${flatX}" y="${flatY}" width="${flatW}" height="${flatH}" fill="#f8fafc" stroke="#185894" stroke-width="2"/>
+    <rect x="${bendStartX.toFixed(1)}" y="${flatY + 1}" width="${baPx.toFixed(1)}" height="${flatH - 2}" fill="rgba(232,115,42,0.16)" stroke="#e8732a" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="${bendCtrX.toFixed(1)}" y1="${flatY - 8}" x2="${bendCtrX.toFixed(1)}" y2="${flatY + flatH + 8}" stroke="#e8732a" stroke-width="1.6" stroke-dasharray="6 3"/>
+
+    <!-- Sample hole & clearance indicator -->
+    <circle cx="${holeCx.toFixed(1)}" cy="${holeCy.toFixed(1)}" r="${holeR.toFixed(1)}" fill="${holeFill}" stroke="${holeColor}" stroke-width="2"/>
+    <line x1="${(holeCx + holeR).toFixed(1)}" y1="${holeCy.toFixed(1)}" x2="${bendStartX.toFixed(1)}" y2="${holeCy.toFixed(1)}" stroke="${holeColor}" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="${Math.max(flatX + 64, holeCx).toFixed(1)}" y="${(flatY - 9).toFixed(1)}" text-anchor="middle" fill="${holeColor}" font-family="Geist Mono,monospace" font-size="10.5" font-weight="700">Ø${inp.holeDiaMm} mm · clr ${inp.holeToBendMm} mm</text>
+
+    <!-- Flat blank total dimension line -->
+    <line x1="${flatX}" y1="344" x2="${flatX + flatW}" y2="344" stroke="#111317" stroke-width="1.2"/>
+    <line x1="${flatX}" y1="338" x2="${flatX}" y2="350" stroke="#111317" stroke-width="1.2"/>
+    <line x1="${flatX + flatW}" y1="338" x2="${flatX + flatW}" y2="350" stroke="#111317" stroke-width="1.2"/>
+    <rect x="${(flatX + flatW / 2 - 96).toFixed(1)}" y="334" width="192" height="19" fill="#ffffff"/>
+    <text x="${(flatX + flatW / 2).toFixed(1)}" y="348" text-anchor="middle" fill="#111317" font-family="Geist Mono,monospace" font-size="11.5" font-weight="700">FLAT BLANK: ${res.flatLengthMm.toFixed(2)} mm</text>
+    <text x="${bendCtrX.toFixed(1)}" y="${(flatY + flatH / 2 + 4).toFixed(1)}" text-anchor="middle" fill="#9a3412" font-family="Geist Mono,monospace" font-size="10" font-weight="700">BA ${res.bendAllowanceMm.toFixed(1)}</text>
+  </svg>`;
+}
+
+function renderBendDfm(tool) {
+  const res = window.BendDfmCore.computeBendDfm(bendState.params);
+  bendState.result = res;
+  const parsed = bendState.parsed;
+  const mats = Object.values(window.BendDfmCore.MATERIALS);
+  const samples = window.BendDfmCore.SAMPLES;
+
+  const topActions = `
+    <input type="file" id="bend-file-input" accept=".step,.stp,.svg" style="display:none"/>
+    <button class="btn-secondary" id="btn-bend-upload" type="button">Open .STEP / .SVG</button>
+    <button class="btn-secondary" id="btn-bend-csv" type="button">Export CSV</button>
+    <button class="btn-primary" id="btn-bend-json" type="button">Export JSON</button>
+    <button class="btn-secondary" id="btn-bend-send-quote" type="button">Send to Quote</button>
+  `;
+
+  const parsedBadge = parsed && parsed.ok
+    ? (parsed.format === "STEP"
+      ? `${parsed.schema} · 3D BBox ${parsed.bboxMm.x}×${parsed.bboxMm.y}×${parsed.bboxMm.z} mm · t=${parsed.inferredThicknessMm} mm · ${parsed.entityCount} entities (${parsed.pointCount} pts)`
+      : `${parsed.schema} · 2D Envelope ${parsed.bboxMm.x}×${parsed.bboxMm.y} mm · ${parsed.entityCount} contours · cut ${(parsed.cutLengthMm / 1000).toFixed(2)} m`)
+    : (parsed?.error || "Manual bend specification");
+
+  const inner = `
+    <div class="wb-split">
+      <div class="wb-left" id="bend-dropzone">
+        <div class="tool-banner">
+          <div class="tool-banner-left">
+            ${renderToolBannerArt("bend-dfm")}
+            <div class="tool-banner-copy">
+              <strong>${esc(bendState.fileName)}</strong>
+              <span>${esc(parsedBadge)}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="preset-strip">
+          <span class="preset-strip-label">Samples:</span>
+          ${samples.map((s, idx) => `<button class="btn-xs ${bendState.sampleId === s.id ? "active" : ""}" data-bend-sample="${idx}" type="button">${esc(s.label)}</button>`).join("")}
+        </div>
+
+        <div class="form-grid cols-3">
+          <div class="field"><label for="bd-mat">Alloy</label>
+            <select id="bd-mat">
+              ${mats.map((m) => `<option value="${m.id}" ${bendState.params.materialId === m.id ? "selected" : ""}>${esc(m.shortName)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="field"><label for="bd-thick">Thickness (mm)</label><input type="number" id="bd-thick" step="0.1" min="0.4" max="25" value="${bendState.params.thicknessMm}"></div>
+          <div class="field"><label for="bd-rad">Inside R (mm)</label><input type="number" id="bd-rad" step="0.1" min="0.2" max="60" value="${bendState.params.insideRadiusMm}"></div>
+          <div class="field"><label for="bd-ang">Bend Angle (°)</label><input type="number" id="bd-ang" step="1" min="5" max="175" value="${bendState.params.bendAngleDeg}"></div>
+          <div class="field"><label for="bd-k">K-Factor</label><input type="number" id="bd-k" step="0.01" min="0.15" max="0.65" value="${bendState.params.kFactor}"></div>
+          <div class="field"><label for="bd-cnt">Bends (qty)</label><input type="number" id="bd-cnt" step="1" min="1" max="6" value="${bendState.params.bendCount}"></div>
+          <div class="field"><label for="bd-fa">Flange A (mm)</label><input type="number" id="bd-fa" step="1" min="5" max="3000" value="${bendState.params.flangeAMm}"></div>
+          <div class="field"><label for="bd-fb">Flange B (mm)</label><input type="number" id="bd-fb" step="1" min="5" max="3000" value="${bendState.params.flangeBMm}"></div>
+          <div class="field"><label for="bd-w">Bend Width (mm)</label><input type="number" id="bd-w" step="1" min="5" max="3000" value="${bendState.params.partWidthMm}"></div>
+          <div class="field"><label for="bd-hdia">Min Hole Ø (mm)</label><input type="number" id="bd-hdia" step="0.1" min="0.5" max="500" value="${bendState.params.holeDiaMm}"></div>
+          <div class="field"><label for="bd-hdist">Hole-to-Bend (mm)</label><input type="number" id="bd-hdist" step="0.5" min="0" max="500" value="${bendState.params.holeToBendMm}"></div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0">
+            <thead>
+              <tr><th>DFM Rule</th><th>Standard</th><th>Actual</th><th>Min</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              ${res.checks.map((c) => `
+                <tr>
+                  <td><strong>${esc(c.rule)}</strong></td>
+                  <td style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-2)">${esc(c.standard)}</td>
+                  <td style="font-family:var(--font-mono)">${c.actualMm.toFixed(1)} mm</td>
+                  <td style="font-family:var(--font-mono)">${c.limitMm.toFixed(1)} mm</td>
+                  <td><span class="dfm-badge ${c.pass ? "pass" : "fail"}">${c.pass ? "PASS" : "FAIL"}</span></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+        <div class="notice-bar ${res.dfmStatus === "PASS" ? "ok" : "warn"}">${esc(res.checks.find((c) => !c.pass)?.advice || `${res.material.name}: All 4 sheet-metal bend & laser hole DFM checks pass. ${res.material.note}`)}</div>
+        <div id="bend-toast"></div>
+      </div>
+
+      <div class="wb-right">
+        <div class="kpi-strip">
+          <div class="kpi-box accent"><small>Flat Blank Length</small><strong>${res.flatLengthMm.toFixed(2)} mm</strong><span>× ${res.blankWidthMm} mm · ${res.partWeightKg.toFixed(3)} kg</span></div>
+          <div class="kpi-box"><small>Bend Deduction (BD)</small><strong>${res.bendDeductionMm.toFixed(3)} mm</strong><span>OSSB ${res.outsideSetbackMm.toFixed(2)} mm</span></div>
+          <div class="kpi-box"><small>Bend Allowance (BA)</small><strong>${res.bendAllowanceMm.toFixed(3)} mm</strong><span>K = ${res.inputs.kFactor.toFixed(2)} · R_n ${res.neutralRadiusMm.toFixed(2)} mm</span></div>
+          <div class="kpi-box ${res.dfmStatus === "PASS" ? "ok" : ""}"><small>DFM Gate</small><strong>${res.passedChecks}/${res.totalChecks} ${res.dfmStatus}</strong><span>V${Math.round(res.vDieMm)} die · ${res.estPressTons.toFixed(1)} t brake</span></div>
+        </div>
+
+        <div class="sheet-svg-frame">
+          <div class="sheet-svg-head">
+            <span>${esc(bendState.fileName)} · ISO 2768-mK</span>
+            <span>Orange dashed = K-factor neutral axis</span>
+          </div>
+          ${buildBendDfmSvg(res)}
+          <div class="sheet-pills">
+            <span class="cut-chip">${esc(parsed?.format || "CAD")} · ${parsed?.entityCount || 0} entities</span>
+            <span class="cut-chip">BA = (π/180)·${res.inputs.bendAngleDeg}°·(${res.inputs.insideRadiusMm}+${res.inputs.kFactor}×${res.inputs.thicknessMm})</span>
+            ${parsed?.minHoleDiaMm ? `<span class="remnant-chip">Detected min hole Ø ${parsed.minHoleDiaMm} mm</span>` : ""}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  return renderToolChrome(tool, topActions, inner);
+}
+
 /* Pricing page */
 function renderPricing() {
   return `
@@ -1134,7 +1333,7 @@ function renderPricing() {
     <main class="wrap">
       <div class="tool-hero">
         <h1>Simple local-first pricing</h1>
-        <p>Start free in browser RAM with zero account wall. Upgrade when your shop needs unlimited DXFs and signed offline keys.</p>
+        <p>Start free in browser RAM with zero account wall. Upgrade when your shop needs unlimited DXF/STEP runs and signed offline keys.</p>
       </div>
       <div class="pricing-grid">
         <div class="price-card">
@@ -1144,8 +1343,8 @@ function renderPricing() {
           </div>
           <ul class="check-list">
             <li>5 projects / day in local RAM</li>
-            <li>All 6 cutting, nesting &amp; quote tools</li>
-            <li>CSV &amp; basic DXF exports</li>
+            <li>All 7 cutting, nesting &amp; bend DFM tools</li>
+            <li>CSV, JSON &amp; basic DXF exports</li>
             <li>0 bytes CAD uploaded</li>
           </ul>
           <a class="btn-secondary" href="${routeHref("cutlist-2d")}">Launch Free Workbench</a>
@@ -1156,10 +1355,10 @@ function renderPricing() {
             <div class="price-num">$39<small>/ yr ($3.25/mo)</small></div>
           </div>
           <ul class="check-list">
-            <li>Unlimited DXF nesting &amp; batch runs</li>
+            <li>Unlimited DXF/STEP/SVG batch runs</li>
             <li>Signed offline KOVA-PRO-* key</li>
             <li>Layered STOCK+CUT nested .dxf export</li>
-            <li>Saved material libraries &amp; kerf presets</li>
+            <li>Saved material K-factor &amp; kerf presets</li>
           </ul>
           <a class="btn-primary" href="#license-activate">Activate Pro Key</a>
         </div>
@@ -1198,7 +1397,7 @@ function renderSecurity() {
     <main class="wrap">
       <div class="tool-hero">
         <h1>Verifiable zero-upload CAD security</h1>
-        <p>Client DXF contours, cabinet BOMs, and metal quotes execute strictly inside your browser JavaScript runtime.</p>
+        <p>Client DXF, STEP, and SVG geometry, cabinet BOMs, and metal quotes execute strictly inside your browser JavaScript runtime.</p>
       </div>
       <section class="workbench-stage">
         <div class="tool-banner">
@@ -1206,7 +1405,7 @@ function renderSecurity() {
             ${renderToolBannerArt("dxf-inspect")}
             <div class="tool-banner-copy">
               <strong>Live self-audit in browser RAM</strong>
-              <span>Runs CutSheetCore 2D packing, NestQuoteCore DXF parsing/nesting, and LinearCutCore 1D conservation simultaneously and verifies 0 outbound upload bytes.</span>
+              <span>Runs CutSheetCore 2D packing, NestQuoteCore DXF nesting, BendDfmCore STEP/SVG bend DFM, and LinearCutCore 1D conservation with 0 outbound upload bytes.</span>
             </div>
           </div>
           <div class="tool-banner-actions">
@@ -1237,10 +1436,20 @@ function wireCommon() {
 
 function wireHome() {
   const dz = document.getElementById("hero-dropzone");
-  const fi = document.getElementById("hero-dxf-input");
-  const loadHeroDxfs = (fileList) => {
-    const arr = Array.from(fileList || []).filter((f) => /\.dxf$/i.test(f.name) || f.size > 0);
+  const fi = document.getElementById("hero-file-input");
+  const routeDroppedFiles = (fileList) => {
+    const arr = Array.from(fileList || []).filter((f) => f && f.size >= 0);
     if (!arr.length) return;
+    const cadFile = arr.find((f) => /\.(step|stp|svg)$/i.test(f.name));
+    if (cadFile) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try { sessionStorage.setItem(PENDING_CAD_SLOT, JSON.stringify({ name: cadFile.name, raw: String(reader.result || "") })); } catch (_) {}
+        location.href = routeHref("bend-dfm");
+      };
+      reader.readAsText(cadFile);
+      return;
+    }
     const collected = [];
     let remaining = arr.length;
     arr.forEach((f) => {
@@ -1248,66 +1457,18 @@ function wireHome() {
       reader.onload = () => {
         collected.push({ name: f.name, raw: String(reader.result || "") });
         if (--remaining === 0) {
-          try { sessionStorage.setItem(PENDING_DXF_STORAGE_SLOT, JSON.stringify(collected)); } catch (_) {}
+          try { sessionStorage.setItem(PENDING_DXF_SLOT, JSON.stringify(collected)); } catch (_) {}
           location.href = routeHref("laser-dxf-nest");
         }
       };
       reader.readAsText(f);
     });
   };
-  document.getElementById("btn-hero-dxf-pick")?.addEventListener("click", () => fi?.click());
-  fi?.addEventListener("change", (e) => { if (e.target.files?.length) loadHeroDxfs(e.target.files); });
+  document.getElementById("btn-hero-file-pick")?.addEventListener("click", () => fi?.click());
+  fi?.addEventListener("change", (e) => { if (e.target.files?.length) routeDroppedFiles(e.target.files); });
   dz?.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
   dz?.addEventListener("dragleave", () => dz.classList.remove("dragover"));
-  dz?.addEventListener("drop", (e) => { e.preventDefault(); dz.classList.remove("dragover"); if (e.dataTransfer?.files?.length) loadHeroDxfs(e.dataTransfer.files); });
-
-  const tabs = document.getElementById("hero-stage-tabs");
-  if (!tabs) return;
-  const { cutRes, laserRes, linRes } = window.__KOVA_HOME_DEMOS__;
-  const demos = {
-    cut: {
-      title: "2D Panel Nesting",
-      svg: buildMiniCutlistSvgDark(cutRes),
-      note: `<strong>${cutRes.overallUtilizationPct}% yield</strong> · ${cutRes.sheetSpec.kerf} mm kerf · Saved ${cutRes.sheetsSaved} ${cutRes.sheetsSaved === 1 ? "sheet" : "sheets"} ($${cutRes.estimatedSavings.toFixed(0)})`,
-      sub: `${cutRes.sheetsUsed} sheets · ${cutRes.placedPartsCount} parts packed`,
-      href: routeHref("cutlist-2d"),
-      cta: "Open workbench →",
-    },
-    laser: {
-      title: "DXF Laser Nesting",
-      svg: buildMiniLaserSvgDark(laserRes),
-      note: `<strong>$${laserRes.costs.clientQuoteTotal.toFixed(2)} quote</strong> · ${laserRes.netPierces} pierces · ${laserRes.overallUtilPct}% yield`,
-      sub: `${(laserRes.commonLineSavedMm / 1000).toFixed(2)} m common-line saved`,
-      href: routeHref("laser-dxf-nest"),
-      cta: "Open DXF nest →",
-    },
-    linear: {
-      title: "1D Bar & Tube Cut",
-      svg: buildMiniLinearSvgDark(linRes),
-      note: `<strong>${linRes.overallUtilizationPct}% yield</strong> · ${linRes.barsUsed} × 6 m bars · ${linRes.conservationErrorMm.toFixed(3)} mm drift`,
-      sub: `${linRes.totalKerfLossMm.toFixed(1)} mm kerf · ${linRes.totalSawCuts} saw cuts`,
-      href: routeHref("linear-1d"),
-      cta: "Open 1D cutter →",
-    },
-  };
-  tabs.querySelectorAll(".hud-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      tabs.querySelectorAll(".hud-tab").forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-pressed", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-pressed", "true");
-      const d = demos[btn.dataset.demo] || demos.cut;
-      document.getElementById("hero-stage-title").textContent = d.title;
-      document.getElementById("hero-stage-svg").innerHTML = d.svg;
-      document.getElementById("hero-stage-note").innerHTML = d.note;
-      document.getElementById("hero-stage-sub").textContent = d.sub;
-      const cta = document.getElementById("hero-stage-cta");
-      cta.href = d.href;
-      cta.textContent = d.cta;
-    });
-  });
+  dz?.addEventListener("drop", (e) => { e.preventDefault(); dz.classList.remove("dragover"); if (e.dataTransfer?.files?.length) routeDroppedFiles(e.dataTransfer.files); });
 }
 
 function wireCutlist2D() {
@@ -1599,12 +1760,109 @@ function wirePricing() {
   });
 }
 
+function wireBendDfm() {
+  const rerender = () => mount();
+  const loadCadFile = (file) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const text = String(reader.result || "");
+      const parsed = window.BendDfmCore.parseCadFile(text, file.name);
+      bendState.sampleId = "uploaded";
+      bendState.fileName = file.name;
+      bendState.raw = text;
+      bendState.parsed = parsed;
+      if (parsed.ok) {
+        if (parsed.inferredThicknessMm > 0) bendState.params.thicknessMm = parsed.inferredThicknessMm;
+        if (parsed.suggestedFlangeAMm > 0) bendState.params.flangeAMm = parsed.suggestedFlangeAMm;
+        if (parsed.suggestedFlangeBMm > 0) bendState.params.flangeBMm = parsed.suggestedFlangeBMm;
+        if (parsed.suggestedWidthMm > 0) bendState.params.partWidthMm = parsed.suggestedWidthMm;
+        if (parsed.minHoleDiaMm) bendState.params.holeDiaMm = parsed.minHoleDiaMm;
+      }
+      rerender();
+    };
+    reader.readAsText(file);
+  };
+
+  const dz = document.getElementById("bend-dropzone");
+  const fi = document.getElementById("bend-file-input");
+  document.getElementById("btn-bend-upload")?.addEventListener("click", () => fi?.click());
+  fi?.addEventListener("change", (e) => { if (e.target.files?.[0]) loadCadFile(e.target.files[0]); });
+  dz?.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+  dz?.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+  dz?.addEventListener("drop", (e) => { e.preventDefault(); dz.classList.remove("dragover"); if (e.dataTransfer?.files?.[0]) loadCadFile(e.dataTransfer.files[0]); });
+
+  document.querySelectorAll("[data-bend-sample]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const s = window.BendDfmCore.SAMPLES[Number(btn.dataset.bendSample)];
+      if (!s) return;
+      bendState.sampleId = s.id;
+      bendState.fileName = s.name;
+      bendState.raw = s.raw;
+      bendState.parsed = window.BendDfmCore.parseCadFile(s.raw, s.name);
+      bendState.params = structuredClone(s.preset);
+      rerender();
+    });
+  });
+
+  document.getElementById("bd-mat")?.addEventListener("change", (e) => {
+    const id = e.target.value;
+    bendState.params.materialId = id;
+    const mat = window.BendDfmCore.MATERIALS[id];
+    if (mat) bendState.params.kFactor = mat.defaultK;
+    rerender();
+  });
+
+  const bindNum = (id, key) => document.getElementById(id)?.addEventListener("change", (e) => {
+    bendState.params[key] = Number(e.target.value) || 0;
+    rerender();
+  });
+  bindNum("bd-thick", "thicknessMm");
+  bindNum("bd-rad", "insideRadiusMm");
+  bindNum("bd-ang", "bendAngleDeg");
+  bindNum("bd-k", "kFactor");
+  bindNum("bd-cnt", "bendCount");
+  bindNum("bd-fa", "flangeAMm");
+  bindNum("bd-fb", "flangeBMm");
+  bindNum("bd-w", "partWidthMm");
+  bindNum("bd-hdia", "holeDiaMm");
+  bindNum("bd-hdist", "holeToBendMm");
+
+  document.getElementById("btn-bend-json")?.addEventListener("click", () => {
+    const report = {
+      schema: "KOVA_CUT_BEND_DFM_V1",
+      file: bendState.fileName,
+      cad_parse: bendState.parsed,
+      bend_dfm: bendState.result,
+      uploadBytes: 0,
+    };
+    downloadText(JSON.stringify(report, null, 2), `${bendState.fileName.replace(/\.(step|stp|svg)$/i, "")}-bend-dfm.json`, "application/json");
+  });
+
+  document.getElementById("btn-bend-csv")?.addEventListener("click", () => {
+    const csv = window.BendDfmCore.buildBendDfmCsv(bendState.result, bendState.parsed);
+    downloadText(csv, `${bendState.fileName.replace(/\.(step|stp|svg)$/i, "")}-bend-dfm.csv`, "text/csv;charset=utf-8");
+  });
+
+  document.getElementById("btn-bend-send-quote")?.addEventListener("click", () => {
+    const r = bendState.result;
+    const estCost = Math.max(4.5, Number((r.partWeightKg * 6.5 + r.inputs.bendCount * 2.25).toFixed(2)));
+    saveBomSnapshot("Sheet-Metal Bend & DFM", [
+      { category: "Bent Sheet", desc: `${r.material.shortName} ${r.inputs.thicknessMm} mm (${r.flatLengthMm.toFixed(1)}×${r.blankWidthMm} mm flat, ${r.inputs.bendCount} bend)`, qty: 10, unitCost: estCost },
+    ], { dfmStatus: r.dfmStatus });
+    const toast = document.getElementById("bend-toast");
+    if (toast) toast.innerHTML = `<div class="notice-bar ok">Saved to Quote Sheet. <a href="${routeHref("shop-quote")}" style="text-decoration:underline;font-weight:700">Open Shop BOM →</a></div>`;
+  });
+}
+
 function wireSecurity() {
   document.getElementById("btn-run-sec-audit")?.addEventListener("click", () => {
     const t0 = performance.now();
     const cRes = window.CutSheetCore.packCutList(window.CutSheetCore.PRESETS.kitchen_cabinet.sheet, window.CutSheetCore.PRESETS.kitchen_cabinet.parts);
     const dxfItems = window.NestQuoteCore.SAMPLE_DXFS.map((s) => Object.assign({}, window.NestQuoteCore.parseDxf(s.dxf, s.name), { qty: s.qty }));
     const lRes = window.NestQuoteCore.nestAndQuote(laserState.sheet, dxfItems, laserState.quote);
+    const bSample = window.BendDfmCore.SAMPLES[0];
+    const bParsed = window.BendDfmCore.parseCadFile(bSample.raw, bSample.name);
+    const bRes = window.BendDfmCore.computeBendDfm(bSample.preset);
     const linRes = window.LinearCutCore.packLinear(window.LinearCutCore.PRESETS.steel_tubing.stock, window.LinearCutCore.PRESETS.steel_tubing.cuts);
     const out = document.getElementById("sec-audit-out");
     out.style.display = "block";
@@ -1614,6 +1872,7 @@ function wireSecurity() {
       elapsed_ms: Math.round(performance.now() - t0),
       cutlist_2d: { sheetsUsed: cRes.sheetsUsed, utilizationPct: cRes.overallUtilizationPct },
       laser_dxf_nest: { sheetsUsed: lRes.sheetsUsed, pierces: lRes.netPierces, quoteUsd: lRes.costs.clientQuoteTotal },
+      bend_dfm: { schema: bParsed.schema, flatLengthMm: bRes.flatLengthMm, bendDeductionMm: bRes.bendDeductionMm, dfmStatus: bRes.dfmStatus },
       linear_1d: { barsUsed: linRes.barsUsed, utilizationPct: linRes.overallUtilizationPct, conservationErrorMm: linRes.conservationErrorMm },
     }, null, 2);
   });
@@ -1630,6 +1889,7 @@ function mount() {
   if (route === "security") { root.innerHTML = renderSecurity(); wireCommon(); wireSecurity(); return; }
   if (route === "cutlist-2d") { root.innerHTML = renderCutlist2D(tool); wireCommon(); wireCutlist2D(); return; }
   if (route === "laser-dxf-nest") { root.innerHTML = renderLaserNest(tool); wireCommon(); wireLaserNest(); return; }
+  if (route === "bend-dfm") { root.innerHTML = renderBendDfm(tool); wireCommon(); wireBendDfm(); return; }
   if (route === "linear-1d") { root.innerHTML = renderLinear1D(tool); wireCommon(); wireLinear1D(); return; }
   if (route === "kerf-yield") { root.innerHTML = renderKerfYield(tool); wireCommon(); wireKerfYield(); return; }
   if (route === "dxf-inspect") { root.innerHTML = renderDxfInspect(tool); wireCommon(); wireDxfInspect(); return; }

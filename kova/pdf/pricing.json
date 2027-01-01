@@ -7,10 +7,14 @@
     "Kova Cut",
     "Kova Paper"
   ],
+  "tool_count": 17,
   "industrial_engines": [
     "@cantoo/pdf-lib@2.11.1 (AES-256)",
     "pdfjs-dist@4.10.38 (Mozilla)",
-    "docx@9.24.0 (OOXML)"
+    "docx@9.24.0 (OOXML)",
+    "local_xlsx_store_zip",
+    "lcs_clause_diff",
+    "canvas_ocr_layer"
   ],
   "currency": "USD",
   "business_model": "freemium_saas_subscription_with_signed_license_entitlement",

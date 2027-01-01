@@ -100,18 +100,18 @@ export const SAMPLE_BIBTEX = `@inproceedings{vaswani2017attention,
   author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki},
   booktitle = {Advances in Neural Information Processing Systems},
   year = {2017},
-  doi = {10.48550/arXiv.1706.03762}
+  doi = {http://dx.doi.org/10.48550/arXiv.1706.03762}
 }
 
 @article{smith2024bayesian,
-  title = {Bayesian inference for Transformer models on ImageNet benchmarks},
+  title = {Bayesian inference for Transformer models on ImageNet with GPU kernels},
   author = {Smith, Jordan and Patel, Maya},
   journal = {Journal of Machine Learning Practice},
   year = {2024}
 }
 
 @misc{chen2022preprint,
-  title = {Fast Graph Kernels with BERT Embeddings},
+  title = {Fast Graph Kernels with BERT Embeddings at NeurIPS},
   author = {Chen, Wei and Liu, Lin},
   eprint = {2204.01984},
   archivePrefix = {arXiv},
@@ -136,13 +136,13 @@ export const SAMPLE_LATEX = `\\documentclass{article}
 
 \\begin{document}
 
-\\section{Introduction}\\label{sec:intro}
+\\section{Bayesian GPU Scaling for NeurIPS Benchmarks}\\label{sec:intro}
 We evaluate our solver across five benchmarks as shown in Table~\\ref{tab:missing_ref} and Figure~\\ref{fig:curve}.
-The full artifact repository is archived at \\url{https://example.org/repositories/research-lab/long-project-name/benchmark-suite/release-candidate-2026-final-archive/results.csv} for verification.
+Baseline protocol follows http://dx.doi.org/10.1145/3613904 and the artifact repository is archived at \\url{https://example.org/repositories/research-lab/long-project-name/benchmark-suite/release-candidate-2026-final-archive/results.csv} for verification.
 
 \\begin{figure}[t]
   \\includegraphics[width=0.95\\linewidth]{/Users/researcher/Desktop/paper_figs/convergence_curve.pdf}
-  \\caption{Training loss decay across 100k iterations.}
+  \\caption{Training loss decay across 100k iterations on GPU clusters.}
   \\label{fig:curve}
 \\end{figure}
 
@@ -500,11 +500,76 @@ export async function runVenuePreflight(pdfBytes, venueKey = "neurips") {
 
 /** ENGINE 2: Deterministic BibTeX & DOI Auditor (brace-aware state machine) */
 const PROPER_NOUNS = [
-  "Bayesian", "Transformer", "Transformers", "BERT", "GPT", "ImageNet", "NeurIPS",
-  "ICML", "ICLR", "CVPR", "IEEE", "ACM", "Python", "PyTorch", "TensorFlow", "CUDA",
-  "Gaussian", "Markov", "Monte Carlo", "Laplace", "Fourier", "Navier", "Stokes",
-  "Euler", "Hilbert", "Boolean", "Euclidean", "Riemannian", "ResNet", "GitHub",
+  "Bayesian", "GPU", "GPUs", "Transformer", "Transformers", "BERT", "GPT", "LLM", "LLMs",
+  "ImageNet", "NeurIPS", "ICML", "ICLR", "CVPR", "IEEE", "ACM", "Python", "PyTorch",
+  "TensorFlow", "CUDA", "LaTeX", "BibTeX", "Gaussian", "Markov", "Monte Carlo",
+  "Laplace", "Fourier", "Navier", "Stokes", "Euler", "Hilbert", "Boolean",
+  "Euclidean", "Riemannian", "ResNet", "GitHub",
 ];
+
+/** Deterministic Unified Diff Generator (LCS hunk builder for patch -p1 / git apply) */
+export function buildUnifiedDiff(origText, fixedText, origName = "original", fixedName = "fixed", contextLines = 3) {
+  const aStr = String(origText ?? "").replace(/\r\n/g, "\n");
+  const bStr = String(fixedText ?? "").replace(/\r\n/g, "\n");
+  if (aStr === bStr) return "";
+  const a = aStr.length ? aStr.replace(/\n$/, "").split("\n") : [];
+  const b = bStr.length ? bStr.replace(/\n$/, "").split("\n") : [];
+
+  const ops = [];
+  if (a.length * b.length <= 400000) {
+    const m = a.length, n = b.length;
+    const dp = Array.from({ length: m + 1 }, () => new Uint32Array(n + 1));
+    for (let i = m - 1; i >= 0; i--) {
+      for (let j = n - 1; j >= 0; j--) {
+        dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    let i = 0, j = 0;
+    while (i < m && j < n) {
+      if (a[i] === b[j]) { ops.push({ t: " ", l: a[i], ai: i + 1, bi: j + 1 }); i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) { ops.push({ t: "-", l: a[i], ai: i + 1, bi: j + 1 }); i++; }
+      else { ops.push({ t: "+", l: b[j], ai: i + 1, bi: j + 1 }); j++; }
+    }
+    while (i < m) { ops.push({ t: "-", l: a[i], ai: i + 1, bi: j + 1 }); i++; }
+    while (j < n) { ops.push({ t: "+", l: b[j], ai: i + 1, bi: j + 1 }); j++; }
+  } else {
+    const maxLen = Math.max(a.length, b.length);
+    for (let k = 0; k < maxLen; k++) {
+      if (k < a.length && k < b.length && a[k] === b[k]) ops.push({ t: " ", l: a[k], ai: k + 1, bi: k + 1 });
+      else {
+        if (k < a.length) ops.push({ t: "-", l: a[k], ai: k + 1, bi: k + 1 });
+        if (k < b.length) ops.push({ t: "+", l: b[k], ai: k + 1, bi: k + 1 });
+      }
+    }
+  }
+
+  const changedIdx = [];
+  ops.forEach((op, idx) => { if (op.t !== " ") changedIdx.push(idx); });
+  if (!changedIdx.length) return "";
+
+  const hunks = [];
+  let hs = Math.max(0, changedIdx[0] - contextLines);
+  let he = Math.min(ops.length - 1, changedIdx[0] + contextLines);
+  for (let c = 1; c < changedIdx.length; c++) {
+    const nextStart = Math.max(0, changedIdx[c] - contextLines);
+    const nextEnd = Math.min(ops.length - 1, changedIdx[c] + contextLines);
+    if (nextStart <= he + 1) he = nextEnd;
+    else { hunks.push([hs, he]); hs = nextStart; he = nextEnd; }
+  }
+  hunks.push([hs, he]);
+
+  const out = [`--- a/${origName}`, `+++ b/${fixedName}`];
+  for (const [s, e] of hunks) {
+    const slice = ops.slice(s, e + 1);
+    const aStart = slice.find((x) => x.t !== "+")?.ai ?? 1;
+    const bStart = slice.find((x) => x.t !== "-")?.bi ?? 1;
+    const aCount = slice.filter((x) => x.t !== "+").length;
+    const bCount = slice.filter((x) => x.t !== "-").length;
+    out.push(`@@ -${aStart},${aCount} +${bStart},${bCount} @@`);
+    for (const op of slice) out.push(`${op.t}${op.l}`);
+  }
+  return out.join("\n") + "\n";
+}
 
 function splitBibEntries(raw) {
   const entries = [];
@@ -672,6 +737,30 @@ export function auditBibtex(rawBib) {
       });
     }
 
+    if (fields.doi && /^https?:\/\/(?:dx\.)?doi\.org\//i.test(fields.doi)) {
+      const canonicalDoi = fields.doi.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "").trim();
+      stats.warnings++;
+      issues.push({
+        key,
+        severity: "warn",
+        rule: "non-canonical-doi",
+        msg: `Legacy DOI URL '${fields.doi}' normalized to canonical DOI '${canonicalDoi}'.`,
+      });
+      fields.doi = canonicalDoi;
+    }
+    if (fields.url && /^http:\/\/(?:dx\.)?doi\.org\//i.test(fields.url)) {
+      const canonicalUrl = fields.url.replace(/^http:\/\/(?:dx\.)?doi\.org\//i, "https://doi.org/");
+      stats.warnings++;
+      issues.push({
+        key,
+        severity: "warn",
+        rule: "legacy-dx-doi-url",
+        msg: `Legacy http://dx.doi.org link upgraded to canonical '${canonicalUrl}'.`,
+      });
+      fields.url = canonicalUrl;
+      if (!fields.doi) fields.doi = canonicalUrl.replace(/^https:\/\/doi\.org\//i, "");
+    }
+
     if (fields.title) {
       const prot = protectTitleAcronyms(fields.title);
       if (prot.changes.length > 0) {
@@ -691,11 +780,15 @@ export function auditBibtex(rawBib) {
     cleanedBlocks.push(`@${entry.type}{${key},\n${fieldLines.join(",\n")}\n}`);
   }
 
+  const cleanedBib = cleanedBlocks.join("\n\n") + (cleanedBlocks.length ? "\n" : "");
+  const unifiedDiff = buildUnifiedDiff(rawBib || "", cleanedBib, "references.bib", "references_cleaned.bib");
+
   return {
     schema: "KOVA_BIBTEX_AUDIT_V1",
     stats,
     issues,
-    cleanedBib: cleanedBlocks.join("\n\n") + (cleanedBlocks.length ? "\n" : ""),
+    cleanedBib,
+    unifiedDiff,
   };
 }
 
@@ -775,19 +868,62 @@ export async function runBlindAnonymize(pdfBytes, options = { strip: true }) {
   };
 }
 
-/** ENGINE 4: LaTeX Manuscript Lint (deterministic structural checks) */
+/** ENGINE 4: LaTeX Manuscript Lint + Auto-Fix Unified Diff Patch Engine */
 export function lintLatex(rawTex) {
-  const lines = String(rawTex || "").split(/\r?\n/);
+  const source = String(rawTex || "");
+  const lines = source.split(/\r?\n/);
   const findings = [];
   const labels = new Map();
   const refs = [];
   let inFloat = null;
   let floatStart = 0;
   let floatHasCentering = false;
+  const floatsMissingCentering = new Set();
+  let needsBooktabs = false;
+  let needsXurl = false;
+  const hasPdfOutput = lines.slice(0, 6).some((l) => /\\pdfoutput\s*=\s*1/.test(l.replace(/%.*$/, "")));
+  const hasBooktabsPkg = /\\usepackage(?:\[[^\]]*\])?\{[^}]*booktabs[^}]*\}/.test(source);
+  const hasXurlPkg = /\\usepackage(?:\[[^\]]*\])?\{[^}]*xurl[^}]*\}/.test(source);
+
+  if (!hasPdfOutput && lines.some((l) => /\\documentclass/.test(l))) {
+    findings.push({
+      line: 1,
+      severity: "warn",
+      rule: "missing-pdfoutput",
+      msg: "Missing \\pdfoutput=1 in first 5 lines (required by arXiv pdflatex auto-detector).",
+      fix: "Prepend \\pdfoutput=1 at line 1 before \\documentclass.",
+    });
+  }
 
   lines.forEach((line, idx) => {
     const ln = idx + 1;
     const trimmed = line.replace(/%.*$/, "");
+
+    // Legacy http://dx.doi.org URLs
+    if (/http:\/\/(?:dx\.)?doi\.org\//i.test(trimmed)) {
+      findings.push({
+        line: ln,
+        severity: "warn",
+        rule: "legacy-dx-doi",
+        msg: "Legacy http://dx.doi.org link — upgrade to canonical https://doi.org/.",
+        fix: "Replace http://dx.doi.org/ with https://doi.org/.",
+      });
+    }
+
+    // Unprotected proper nouns inside \title / \section / \subsection
+    const headingMatch = trimmed.match(/\\(?:title|section|subsection)\*?\{([^}]+)\}/);
+    if (headingMatch) {
+      const prot = protectTitleAcronyms(headingMatch[1]);
+      if (prot.changes.length > 0) {
+        findings.push({
+          line: ln,
+          severity: "info",
+          rule: "heading-case-protection",
+          msg: `Unprotected proper nouns in heading: ${prot.changes.join(", ")}. Auto-braced in patch.`,
+          fix: `Wrap ${prot.changes.map((t) => `{${t}}`).join(", ")} inside braces.`,
+        });
+      }
+    }
 
     // Overfull \hbox risk
     if (trimmed.length > 130 && !/\\caption|\\begin|\\end/.test(trimmed)) {
@@ -802,6 +938,7 @@ export function lintLatex(rawTex) {
     const urlMatches = trimmed.match(/\\url\{([^}]+)\}/g) || [];
     for (const u of urlMatches) {
       if (u.length > 56) {
+        needsXurl = true;
         findings.push({
           line: ln,
           severity: "warn",
@@ -825,6 +962,7 @@ export function lintLatex(rawTex) {
 
     // Non-booktabs tables
     if (/\\begin\{tabular\}\{[^}]*\|[^}]*\}/.test(trimmed)) {
+      needsBooktabs = true;
       findings.push({
         line: ln,
         severity: "warn",
@@ -834,12 +972,13 @@ export function lintLatex(rawTex) {
       });
     }
     if (/\\hline\b/.test(trimmed)) {
+      needsBooktabs = true;
       findings.push({
         line: ln,
         severity: "info",
         rule: "booktabs-hline",
         msg: "Found \\hline — prefer \\toprule / \\midrule / \\bottomrule for publication typography.",
-        fix: `sed -i 's/\\\\hline/\\\\midrule/g' main.tex`,
+        fix: `Replace \\hline with \\toprule / \\midrule / \\bottomrule.`,
       });
     }
 
@@ -855,6 +994,7 @@ export function lintLatex(rawTex) {
     }
     if (inFloat && new RegExp(`\\\\end\\{${inFloat}\\*?\\}`).test(trimmed)) {
       if (!floatHasCentering) {
+        floatsMissingCentering.add(floatStart);
         findings.push({
           line: floatStart,
           severity: "warn",
@@ -901,6 +1041,103 @@ export function lintLatex(rawTex) {
     }
   }
 
+  // Deterministic Auto-Fix Pass -> builds fixedTex + genuine unified .diff patch
+  const fixedLines = [];
+  let autoFixCount = 0;
+  if (!hasPdfOutput && lines.some((l) => /\\documentclass/.test(l))) {
+    fixedLines.push("\\pdfoutput=1");
+    autoFixCount++;
+  }
+
+  let inTabular = false;
+  let tabHlineTotal = 0;
+  let tabHlineSeen = 0;
+
+  for (let i = 0; i < lines.length; i++) {
+    const ln = i + 1;
+    let cur = lines[i];
+
+    if (/\\begin\{tabular\}/.test(cur)) {
+      inTabular = true;
+      tabHlineSeen = 0;
+      tabHlineTotal = 0;
+      for (let k = i; k < lines.length; k++) {
+        if (/\\hline\b/.test(lines[k])) tabHlineTotal++;
+        if (/\\end\{tabular\}/.test(lines[k])) break;
+      }
+      if (/\\begin\{tabular\}\{[^}]*\|[^}]*\}/.test(cur)) {
+        cur = cur.replace(/(\\begin\{tabular\}\{)([^}]+)(\})/, (_, a, spec, b) => `${a}${spec.replace(/\|/g, "")}${b}`);
+        autoFixCount++;
+      }
+    } else if (inTabular && /\\end\{tabular\}/.test(cur)) {
+      inTabular = false;
+    }
+
+    if (inTabular && /\\hline\b/.test(cur)) {
+      tabHlineSeen++;
+      const rep = tabHlineSeen === 1 ? "\\toprule" : (tabHlineSeen === tabHlineTotal ? "\\bottomrule" : "\\midrule");
+      cur = cur.replace(/\\hline\b/g, rep);
+      autoFixCount++;
+    }
+
+    if (/http:\/\/(?:dx\.)?doi\.org\//i.test(cur)) {
+      cur = cur.replace(/http:\/\/(?:dx\.)?doi\.org\//gi, "https://doi.org/");
+      autoFixCount++;
+    }
+
+    // Rewrite absolute filesystem paths to portable relative paths
+    const posixPathRe = /(?:\/Users\/|\/home\/)[^\s{}]+?\/([A-Za-z0-9_.-]+\.[A-Za-z0-9]+)/g;
+    if (posixPathRe.test(cur)) {
+      cur = cur.replace(posixPathRe, (_, fname) => {
+        autoFixCount++;
+        return /\.(?:csv|tsv|txt|json)$/i.test(fname) ? `./data/${fname}` : `./figures/${fname}`;
+      });
+    }
+    const winPathRe = /[A-Za-z]:\\[^\s{}]+?\\([A-Za-z0-9_.-]+\.[A-Za-z0-9]+)/g;
+    if (winPathRe.test(cur)) {
+      cur = cur.replace(winPathRe, (_, fname) => {
+        autoFixCount++;
+        return /\.(?:csv|tsv|txt|json)$/i.test(fname) ? `./data/${fname}` : `./figures/${fname}`;
+      });
+    }
+
+    // Protect proper nouns inside \title / \section / \subsection
+    if (/\\(?:title|section|subsection)\*?\{[^}]+\}/.test(cur)) {
+      cur = cur.replace(/(\\(?:title|section|subsection)\*?\{)([^}]+)(\})/, (_, a, body, b) => {
+        const prot = protectTitleAcronyms(body);
+        if (prot.changes.length > 0) {
+          autoFixCount += prot.changes.length;
+          return `${a}${prot.title}${b}`;
+        }
+        return `${a}${body}${b}`;
+      });
+    }
+
+    fixedLines.push(cur);
+
+    // Inject missing packages cleanly right after \documentclass
+    if (/\\documentclass/.test(cur)) {
+      if (needsBooktabs && !hasBooktabsPkg) {
+        fixedLines.push("\\usepackage{booktabs}");
+        autoFixCount++;
+      }
+      if (needsXurl && !hasXurlPkg) {
+        fixedLines.push("\\usepackage{xurl}");
+        autoFixCount++;
+      }
+    }
+
+    // Insert \centering into uncentered floats
+    if (floatsMissingCentering.has(ln)) {
+      const indent = (cur.match(/^(\s*)/)?.[1] || "") + "  ";
+      fixedLines.push(`${indent}\\centering`);
+      autoFixCount++;
+    }
+  }
+
+  const fixedTex = fixedLines.join("\n") + (source.endsWith("\n") && !fixedLines[fixedLines.length - 1]?.endsWith("\n") ? "" : "");
+  const unifiedDiff = buildUnifiedDiff(source, fixedTex, "main.tex", "main_fixed.tex");
+
   findings.sort((a, b) => a.line - b.line);
   const fixCmds = Array.from(new Set(findings.map((f) => `Line ${f.line} [${f.rule}]: ${f.fix}`)));
 
@@ -913,6 +1150,9 @@ export function lintLatex(rawTex) {
     warnings: findings.filter((f) => f.severity === "warn").length,
     findings,
     fixCommands: fixCmds.join("\n"),
+    fixedTex,
+    unifiedDiff,
+    autoFixCount,
   };
 }
 
@@ -1119,4 +1359,384 @@ export async function buildSubmissionManifest({ venueKey, manuscriptTitle, check
   const enc = new TextEncoder().encode(JSON.stringify(payload));
   payload.manifest_sha256 = await sha256Hex(enc);
   return payload;
+}
+
+/** ENGINE 7: Genuine POSIX ustar .tar Binary Builder + arXiv / IEEE eXpress Preflight */
+const ARXIV_CAP_BYTES = 50 * 1024 * 1024; // 50 MB hard arXiv package limit
+const ARXIV_JUNK_RE = /(?:^|\/)(?:\.DS_Store|Thumbs\.db|\.git(?:\/|$)|.*\.aux$|.*\.log$|.*\.out$|.*\.toc$|.*\.lof$|.*\.lot$|.*\.fls$|.*\.fdb_latexmk$|.*\.synctex(?:\.gz)?$|.*\.nav$|.*\.snm$|.*\.blg$)/i;
+
+function writeTarAscii(buf, offset, maxLen, str) {
+  const bytes = new TextEncoder().encode(String(str || ""));
+  const n = Math.min(bytes.length, maxLen);
+  for (let i = 0; i < n; i++) buf[offset + i] = bytes[i];
+}
+
+function writeTarOctal(buf, offset, width, value) {
+  const oct = Math.max(0, Math.floor(Number(value) || 0)).toString(8);
+  const padded = oct.padStart(width - 1, "0").slice(-(width - 1));
+  writeTarAscii(buf, offset, width - 1, padded);
+  buf[offset + width - 1] = 0;
+}
+
+export function buildPosixUstarTar(files, mtimeSec = 1767225600) {
+  const encoder = new TextEncoder();
+  const blocks = [];
+
+  for (const f of files) {
+    const cleanPath = String(f.name || "file.txt")
+      .replace(/\\/g, "/")
+      .replace(/^\/+/, "")
+      .replace(/^\.\//, "")
+      .replace(/\/+/g, "/");
+    const data = f.bytes instanceof Uint8Array
+      ? f.bytes
+      : (typeof f.bytes === "string" ? encoder.encode(f.bytes) : new Uint8Array(f.bytes || 0));
+
+    let namePart = cleanPath;
+    let prefixPart = "";
+    if (encoder.encode(cleanPath).length > 100) {
+      const slash = cleanPath.lastIndexOf("/");
+      if (slash > 0 && cleanPath.length - slash - 1 <= 100) {
+        prefixPart = cleanPath.slice(0, slash).slice(0, 155);
+        namePart = cleanPath.slice(slash + 1);
+      } else {
+        namePart = cleanPath.slice(-99);
+      }
+    }
+
+    const header = new Uint8Array(512);
+    writeTarAscii(header, 0, 100, namePart);
+    writeTarOctal(header, 100, 8, f.mode ?? 0o644);
+    writeTarOctal(header, 108, 8, 0);
+    writeTarOctal(header, 116, 8, 0);
+    writeTarOctal(header, 124, 12, data.length);
+    writeTarOctal(header, 136, 12, f.mtime ?? mtimeSec);
+    // Checksum field must be 8 ASCII spaces (0x20) during sum computation
+    for (let i = 148; i < 156; i++) header[i] = 0x20;
+    header[156] = 0x30; // '0' regular file
+    writeTarAscii(header, 257, 6, "ustar");
+    header[262] = 0x00;
+    writeTarAscii(header, 263, 2, "00");
+    writeTarAscii(header, 265, 32, "author");
+    writeTarAscii(header, 297, 32, "arxiv");
+    writeTarOctal(header, 329, 8, 0);
+    writeTarOctal(header, 337, 8, 0);
+    if (prefixPart) writeTarAscii(header, 345, 155, prefixPart);
+
+    let sum = 0;
+    for (let i = 0; i < 512; i++) sum += header[i];
+    const chk = sum.toString(8).padStart(6, "0");
+    writeTarAscii(header, 148, 6, chk);
+    header[154] = 0x00;
+    header[155] = 0x20;
+
+    blocks.push(header);
+
+    const paddedLen = Math.ceil(data.length / 512) * 512;
+    if (paddedLen > 0) {
+      const payload = new Uint8Array(paddedLen);
+      payload.set(data, 0);
+      blocks.push(payload);
+    }
+  }
+
+  // POSIX mandatory 1024-byte zero EOF trailer (two 512-byte zero blocks)
+  blocks.push(new Uint8Array(1024));
+
+  const totalBytes = blocks.reduce((acc, b) => acc + b.length, 0);
+  const out = new Uint8Array(totalBytes);
+  let cursor = 0;
+  for (const b of blocks) {
+    out.set(b, cursor);
+    cursor += b.length;
+  }
+  return { bytes: out, totalBytes, blockCount: totalBytes / 512, fileCount: files.length };
+}
+
+export function verifyPosixUstarTar(tarBytes) {
+  const raw = tarBytes instanceof Uint8Array ? tarBytes : new Uint8Array(tarBytes);
+  if (raw.length < 1024 || raw.length % 512 !== 0) {
+    return { valid: false, reason: "Not 512-byte block aligned", entries: [] };
+  }
+  const dec = new TextDecoder();
+  const entries = [];
+  let offset = 0;
+  while (offset + 512 <= raw.length) {
+    const hdr = raw.subarray(offset, offset + 512);
+    let allZero = true;
+    for (let i = 0; i < 512; i++) { if (hdr[i] !== 0) { allZero = false; break; } }
+    if (allZero) break;
+
+    const magic = dec.decode(hdr.subarray(257, 262));
+    if (magic !== "ustar") return { valid: false, reason: `Bad magic '${magic}' at offset ${offset}`, entries };
+
+    const storedChk = parseInt(dec.decode(hdr.subarray(148, 154)).replace(/\0.*/, "").trim(), 8);
+    let computed = 0;
+    for (let i = 0; i < 512; i++) computed += (i >= 148 && i < 156) ? 0x20 : hdr[i];
+    if (storedChk !== computed) {
+      return { valid: false, reason: `Checksum mismatch at offset ${offset}: ${storedChk} != ${computed}`, entries };
+    }
+
+    const name = dec.decode(hdr.subarray(0, 100)).replace(/\0.*$/, "");
+    const prefix = dec.decode(hdr.subarray(345, 500)).replace(/\0.*$/, "");
+    const size = parseInt(dec.decode(hdr.subarray(124, 136)).replace(/\0.*/, "").trim(), 8) || 0;
+    entries.push({ name: prefix ? `${prefix}/${name}` : name, size, checksumOctal: storedChk.toString(8) });
+    offset += 512 + Math.ceil(size / 512) * 512;
+  }
+  return { valid: entries.length > 0, entries, totalBytes: raw.length, blockCount: raw.length / 512 };
+}
+
+export async function generateSampleArxivBundle() {
+  const enc = new TextEncoder();
+  const fig = await generateSampleFigurePng("high_dpi");
+  const mainTex = `\\documentclass[10pt]{article}
+\\usepackage{graphicx}
+\\usepackage{booktabs}
+\\usepackage{hyperref}
+
+\\title{Spectral Collocation Preconditioning for {Bayesian} {GPU} Solvers}
+\\author{Anonymous Authors}
+
+\\begin{document}
+\\maketitle
+
+\\section{Introduction}\\label{sec:intro}
+Recent attention architectures~\\cite{vaswani2017attention} and {Bayesian} scaling laws~\\cite{smith2024bayesian} rely on stable quadrature.
+As shown in Figure~\\ref{fig:convergence} and Section~\\ref{sec:method}, local preconditioning reduces iteration count by 2.4x.
+
+\\section{Method}\\label{sec:method}
+\\begin{figure}[t]
+  \\centering
+  \\includegraphics[width=0.92\\linewidth]{/Users/researcher/Desktop/paper_figs/fig1.png}
+  \\caption{Convergence curves verified at 300+ DPI and colorblind-safe contrast.}
+  \\label{fig:convergence}
+\\end{figure}
+
+\\bibliographystyle{plain}
+\\bibliography{refs}
+\\end{document}
+`;
+
+  const refsBib = `@inproceedings{vaswani2017attention,
+  title = {Attention Is All You Need},
+  author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year = {2017},
+  doi = {10.48550/arXiv.1706.03762}
+}
+
+@article{smith2024bayesian,
+  title = {{Bayesian} inference for {Transformer} models on {ImageNet} with {GPU} kernels},
+  author = {Smith, Jordan and Patel, Maya},
+  journal = {Journal of Machine Learning Practice},
+  year = {2024},
+  doi = {10.1109/TPAMI.2024.00123}
+}
+`;
+
+  return [
+    { name: "main.tex", bytes: enc.encode(mainTex) },
+    { name: "refs.bib", bytes: enc.encode(refsBib) },
+    { name: "fig1.png", bytes: fig.bytes },
+    { name: ".DS_Store", bytes: new Uint8Array([0, 0, 0, 1, 66, 117, 100, 49, 0, 0, 16, 0, 0, 0, 8, 0]) },
+  ];
+}
+
+export async function runArxivTarballPreflight(rawFiles = []) {
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  const checks = [];
+  const excludedFiles = [];
+  const normalized = [];
+
+  for (const f of rawFiles) {
+    const cleanName = String(f.name || "").replace(/\\/g, "/").replace(/^\/+/, "").replace(/^\.\//, "");
+    const bytes = f.bytes instanceof Uint8Array ? f.bytes : new Uint8Array(f.bytes || 0);
+    if (ARXIV_JUNK_RE.test(cleanName)) {
+      excludedFiles.push({ name: cleanName, size: bytes.length, reason: "Build / OS junk stripped automatically" });
+      continue;
+    }
+    normalized.push({ name: cleanName, bytes });
+  }
+
+  const fileMap = new Map(normalized.map((f) => [f.name.toLowerCase(), f]));
+  const baseNameMap = new Map(normalized.map((f) => [f.name.split("/").pop().toLowerCase(), f.name]));
+  const texFiles = normalized.filter((f) => /\.tex$/i.test(f.name));
+  const bibFiles = normalized.filter((f) => /\.bib$/i.test(f.name));
+  const bblFiles = normalized.filter((f) => /\.bbl$/i.test(f.name));
+
+  let mainTexFile = texFiles.find((f) => /\\documentclass/.test(dec.decode(f.bytes))) || texFiles[0] || null;
+  let pdfOutputAdded = false;
+  let absPathsFound = [];
+  let absPathsAutoFixed = 0;
+  const missingGraphics = [];
+  const foundGraphics = [];
+  const allLabels = new Set();
+  const allRefs = [];
+  const allCites = [];
+  const bibKeys = new Set();
+  let epsWithPdflatex = false;
+
+  // Collect BibTeX keys
+  for (const bf of bibFiles) {
+    const txt = dec.decode(bf.bytes);
+    for (const m of txt.matchAll(/@[a-zA-Z]+\s*\{\s*([^,\s]+)\s*,/g)) bibKeys.add(m[1].trim());
+  }
+  for (const bbl of bblFiles) {
+    const txt = dec.decode(bbl.bytes);
+    for (const m of txt.matchAll(/\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}/g)) bibKeys.add(m[1].trim());
+  }
+
+  // Inspect & auto-sanitize each .tex file
+  const packedFiles = normalized.map((f) => {
+    if (!/\.tex$/i.test(f.name)) return f;
+    let txt = dec.decode(f.bytes);
+    const isMain = mainTexFile && f.name === mainTexFile.name;
+
+    // 1. \pdfoutput=1 in top 5 lines
+    if (isMain) {
+      const top5 = txt.split(/\r?\n/).slice(0, 5).join("\n");
+      if (!/\\pdfoutput\s*=\s*1/.test(top5)) {
+        txt = `\\pdfoutput=1\n${txt}`;
+        pdfOutputAdded = true;
+      }
+    }
+
+    // 2. Absolute paths check & auto-rewrite when matching asset exists
+    const absMatches = [...txt.matchAll(/(?:\/Users\/|\/home\/|[A-Za-z]:\\)[^\s{}"]+/g)];
+    for (const m of absMatches) {
+      const rawPath = m[0];
+      absPathsFound.push(rawPath);
+      const base = rawPath.split(/[\\/]/).pop();
+      const matched = baseNameMap.get(base.toLowerCase());
+      if (matched) {
+        txt = txt.split(rawPath).join(matched);
+        absPathsAutoFixed++;
+      }
+    }
+
+    // 3. Check \includegraphics assets (after path rewrite)
+    for (const m of txt.matchAll(/\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}/g)) {
+      const target = m[1].trim().replace(/^\.\//, "");
+      if (/\.eps$/i.test(target)) epsWithPdflatex = true;
+      const candidates = [target, `${target}.pdf`, `${target}.png`, `${target}.jpg`, `${target}.jpeg`, `${target}.eps`];
+      const hit = candidates.find((c) => fileMap.has(c.toLowerCase()) || baseNameMap.has(c.split("/").pop().toLowerCase()));
+      if (hit) foundGraphics.push(target);
+      else missingGraphics.push(target);
+    }
+
+    // 4. Labels, refs & cites
+    for (const m of txt.matchAll(/\\label\{([^}]+)\}/g)) allLabels.add(m[1].trim());
+    for (const m of txt.matchAll(/\\(?:eq|auto|c|C)?ref\{([^}]+)\}/g)) {
+      m[1].split(",").forEach((r) => { if (r.trim()) allRefs.push(r.trim()); });
+    }
+    for (const m of txt.matchAll(/\\cite[a-zA-Z*]*(?:\[[^\]]*\])*\{([^}]+)\}/g)) {
+      m[1].split(",").forEach((c) => { if (c.trim()) allCites.push(c.trim()); });
+    }
+
+    return { name: f.name, bytes: enc.encode(txt) };
+  });
+
+  const danglingRefs = Array.from(new Set(allRefs.filter((r) => !allLabels.has(r))));
+  const missingCites = Array.from(new Set(allCites.filter((c) => !bibKeys.has(c))));
+
+  // Build genuine POSIX ustar .tar binary in browser RAM
+  const tarBuilt = buildPosixUstarTar(packedFiles);
+  const tarVerify = verifyPosixUstarTar(tarBuilt.bytes);
+  const tarSha256 = await sha256Hex(tarBuilt.bytes);
+  const rawTotalBytes = packedFiles.reduce((acc, f) => acc + f.bytes.length, 0);
+  const sizeMb = +(tarBuilt.totalBytes / (1024 * 1024)).toFixed(3);
+
+  checks.push({
+    id: "main_tex",
+    label: "Root LaTeX entry point",
+    status: mainTexFile ? "pass" : "fail",
+    expected: "1 file with \\documentclass",
+    measured: mainTexFile ? mainTexFile.name : "No .tex entry point found",
+  });
+  checks.push({
+    id: "pdfoutput",
+    label: "arXiv \\pdfoutput=1 directive",
+    status: !mainTexFile ? "fail" : (pdfOutputAdded ? "warn" : "pass"),
+    expected: "\\pdfoutput=1 in lines 1-5",
+    measured: pdfOutputAdded ? "Missing in source → auto-prepended in .tar" : "Present in source",
+  });
+  checks.push({
+    id: "size_cap",
+    label: "arXiv 50 MB package cap",
+    status: tarBuilt.totalBytes <= ARXIV_CAP_BYTES ? "pass" : "fail",
+    expected: "<= 50.00 MB",
+    measured: `${sizeMb.toFixed(3)} MB (${tarBuilt.totalBytes.toLocaleString()} B)`,
+  });
+  checks.push({
+    id: "abs_paths",
+    label: "Forbidden absolute file paths",
+    status: absPathsFound.length === 0 ? "pass" : (absPathsAutoFixed === absPathsFound.length ? "warn" : "fail"),
+    expected: "0 /Users/ or C:\\ paths",
+    measured: absPathsFound.length === 0
+      ? "0 found"
+      : `${absPathsFound.length} found (${absPathsAutoFixed} auto-rewritten to relative in .tar)`,
+  });
+  checks.push({
+    id: "graphics_assets",
+    label: "\\includegraphics asset completeness",
+    status: missingGraphics.length === 0 ? "pass" : "fail",
+    expected: "All referenced figures bundled",
+    measured: missingGraphics.length === 0
+      ? `${foundGraphics.length}/${foundGraphics.length} bundled`
+      : `Missing: ${missingGraphics.join(", ")}`,
+  });
+  checks.push({
+    id: "cross_refs",
+    label: "\\ref / \\cite cross-reference integrity",
+    status: danglingRefs.length === 0 && missingCites.length === 0 ? "pass" : "fail",
+    expected: "0 dangling refs or missing cite keys",
+    measured: `Refs: ${allRefs.length - danglingRefs.length}/${allRefs.length} · Cites: ${allCites.length - missingCites.length}/${allCites.length}`,
+  });
+  checks.push({
+    id: "junk_excluded",
+    label: "Build & OS artifact exclusion",
+    status: "pass",
+    expected: "Exclude .aux/.log/.DS_Store",
+    measured: excludedFiles.length > 0 ? `Stripped ${excludedFiles.length} junk file(s) (${excludedFiles.map((x) => x.name).join(", ")})` : "Bundle already clean",
+  });
+  checks.push({
+    id: "ieee_express_compat",
+    label: "IEEE eXpress & pdflatex compatibility",
+    status: epsWithPdflatex ? "warn" : "pass",
+    expected: "Vector PDF/PNG compatible with pdflatex",
+    measured: epsWithPdflatex ? "EPS figure detected with \\pdfoutput=1 (convert to PDF)" : "Clean pdflatex-safe figure types",
+  });
+  checks.push({
+    id: "ustar_binary",
+    label: "POSIX ustar .tar binary verification",
+    status: tarVerify.valid ? "pass" : "fail",
+    expected: "512-byte ustar blocks + checksums + 1024 B EOF",
+    measured: tarVerify.valid ? `VERIFIED (${tarVerify.blockCount} blocks · ${tarVerify.entries.length} entries)` : tarVerify.reason,
+  });
+
+  const passed = checks.filter((c) => c.status === "pass").length;
+  const warned = checks.filter((c) => c.status === "warn").length;
+  const failed = checks.filter((c) => c.status === "fail").length;
+
+  return {
+    schema: "KOVA_ARXIV_PACK_V1",
+    uploadedBytes: 0,
+    mainTex: mainTexFile?.name || null,
+    rawTotalBytes,
+    tarTotalBytes: tarBuilt.totalBytes,
+    tarBlockCount: tarBuilt.blockCount,
+    tarSha256,
+    tarVerify,
+    tarBytes: tarBuilt.bytes,
+    packedFiles: packedFiles.map((f) => ({ name: f.name, size: f.bytes.length })),
+    excludedFiles,
+    missingGraphics,
+    danglingRefs,
+    missingCites,
+    hasBbl: bblFiles.length > 0,
+    hasBib: bibFiles.length > 0,
+    summary: { passed, warned, failed, verdict: failed === 0 ? "ARXIV_READY" : "NEEDS_FIX" },
+    checks,
+  };
 }

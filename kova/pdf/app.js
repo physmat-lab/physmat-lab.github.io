@@ -7,6 +7,7 @@ import {
   splitPdf,
   compressPdf,
   pdfToWordDocx,
+  pdfToExcelAndCsv,
   protectOrUnlockPdf,
   annotatePdf,
   rotatePdf,
@@ -15,6 +16,8 @@ import {
   signPdf,
   watermarkPdf,
   numberAndBatesPdf,
+  compareTwoPdfs,
+  ocrAndSearchablePdf,
   burnRedactedPdf,
   runCompliancePreflight,
 } from "./pdf_engine.js";
@@ -29,6 +32,7 @@ const ICONS = {
   "split-pdf": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6v10H4z"/><path d="M14 7h6v10h-6z"/><path d="M12 4v16" stroke-dasharray="2 2"/></svg>`,
   "compress-pdf": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h5m0 0-2-2m2 2-2 2"/><path d="M20 12h-5m0 0 2-2m-2 2 2 2"/><path d="M12 4v5m0 11v-5"/></svg>`,
   "pdf-to-word": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m8 13 1.4 4L11 13.5 12.6 17 14 13"/></svg>`,
+  "pdf-to-excel": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg>`,
   "protect-pdf": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></svg>`,
   "edit-pdf": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
   "rotate-pdf": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>`,
@@ -37,6 +41,8 @@ const ICONS = {
   "sign-pdf": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18"/><path d="M5 15c2-5 4-5 5 0s3-4 5-2 2 2 4 0"/></svg>`,
   "watermark-pdf": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 11a7 7 0 1 0 14 0z"/></svg>`,
   "page-numbers": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></svg>`,
+  "compare-pdf": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="16" rx="1"/><rect x="13" y="4" width="8" height="16" rx="1"/><path d="M6 9h2M16 9h2M6 13h2M16 13h2"/></svg>`,
+  "ocr-pdf": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2"/><path d="M7 10h10M7 14h7"/></svg>`,
   "redact-pdf": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10v4H7z" fill="currentColor"/></svg>`,
   "preflight-pdf": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.4 7.8 8 9 4.6-1.2 8-4 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>`,
 };
@@ -50,7 +56,13 @@ function renderDropzoneArt(toolId) {
     return `<svg class="dropzone-art" width="76" height="52" viewBox="0 0 76 52" fill="none" aria-hidden="true"><rect x="23" y="6" width="30" height="40" rx="4" fill="#fff" stroke="#c8c5bc" stroke-width="1.5"/><path d="M29 18h18M29 25h14M29 32h10" stroke="#9ea4ae" stroke-width="1.5" stroke-linecap="round"/><path d="M6 26h12m0 0-4-4m4 4-4 4M70 26H58m0 0 4-4m-4 4 4 4" stroke="#0e7344" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
   if (toolId === "pdf-to-word") {
-    return `<svg class="dropzone-art" width="84" height="52" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="4" y="8" width="28" height="36" rx="4" fill="#fdf0ed" stroke="#d4351c" stroke-width="1.5"/><text x="18" y="30" text-anchor="middle" fill="#d4351c" font-family="ui-monospace,monospace" font-size="10" font-weight="700">PDF</text><path d="M36 26h12m0 0-3-3m3 3-3 3" stroke="#111317" stroke-width="1.8" stroke-linecap="round"/><rect x="52" y="8" width="28" height="36" rx="4" fill="#edf4fb" stroke="#1b5086" stroke-width="1.5"/><text x="66" y="30" text-anchor="middle" fill="#1b5086" font-family="ui-monospace,monospace" font-size="10" font-weight="700">DOCX</text></svg>`;
+    return `<svg class="dropzone-art" width="84" height="52" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="4" y="8" width="28" height="36" rx="4" fill="#fdf0ed" stroke="#c93018" stroke-width="1.5"/><text x="18" y="30" text-anchor="middle" fill="#c93018" font-family="ui-monospace,monospace" font-size="10" font-weight="700">PDF</text><path d="M36 26h12m0 0-3-3m3 3-3 3" stroke="#14171c" stroke-width="1.8" stroke-linecap="round"/><rect x="52" y="8" width="28" height="36" rx="4" fill="#edf4fb" stroke="#1b5086" stroke-width="1.5"/><text x="66" y="30" text-anchor="middle" fill="#1b5086" font-family="ui-monospace,monospace" font-size="10" font-weight="700">DOCX</text></svg>`;
+  }
+  if (toolId === "pdf-to-excel") {
+    return `<svg class="dropzone-art" width="84" height="52" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="4" y="8" width="28" height="36" rx="4" fill="#fdf0ed" stroke="#c93018" stroke-width="1.5"/><text x="18" y="30" text-anchor="middle" fill="#c93018" font-family="ui-monospace,monospace" font-size="10" font-weight="700">PDF</text><path d="M36 26h12m0 0-3-3m3 3-3 3" stroke="#14171c" stroke-width="1.8" stroke-linecap="round"/><rect x="52" y="8" width="28" height="36" rx="4" fill="#eef8f2" stroke="#0c6b3f" stroke-width="1.5"/><text x="66" y="30" text-anchor="middle" fill="#0c6b3f" font-family="ui-monospace,monospace" font-size="10" font-weight="700">XLSX</text></svg>`;
+  }
+  if (toolId === "compare-pdf") {
+    return `<svg class="dropzone-art" width="84" height="52" viewBox="0 0 84 52" fill="none" aria-hidden="true"><rect x="6" y="8" width="28" height="36" rx="3" fill="#fff" stroke="#c8c5bc" stroke-width="1.5"/><path d="M12 18h16M12 24h12M12 30h14" stroke="#9ea4ae" stroke-width="1.5" stroke-linecap="round"/><rect x="50" y="8" width="28" height="36" rx="3" fill="#fff" stroke="#c93018" stroke-width="1.5"/><path d="M56 18h16M56 24h10M56 30h14" stroke="#0c6b3f" stroke-width="1.5" stroke-linecap="round"/><path d="M38 26h8" stroke="#14171c" stroke-width="1.8" stroke-dasharray="2 2"/></svg>`;
   }
   if (toolId === "protect-pdf") {
     return `<svg class="dropzone-art" width="64" height="52" viewBox="0 0 64 52" fill="none" aria-hidden="true"><rect x="16" y="22" width="32" height="24" rx="5" fill="#edf4fb" stroke="#1b5086" stroke-width="1.8"/><path d="M23 22v-6a9 9 0 0 1 18 0v6" stroke="#1b5086" stroke-width="1.8" stroke-linecap="round"/><circle cx="32" cy="34" r="3" fill="#1b5086"/></svg>`;
@@ -60,118 +72,128 @@ function renderDropzoneArt(toolId) {
 
 export const TOOLS = [
   {
-    id: "merge-pdf", tint: "t-red", name: "Merge PDF",
+    id: "merge-pdf", group: "everyday", name: "Merge PDF",
     short: "Combine multiple PDFs in exact page order.",
     tier: "free", accept: ".pdf", multi: true,
     steps: [
-      ["1. Add Two or More PDFs", "Drop PDFs directly into browser memory or load our 2-document sample. Files never leave your computer."],
-      ["2. Reorder Your Sequence", "Use the up/remove controls in the file queue to arrange chapters, invoices, or appendices in exact order."],
-      ["3. Combine & Download", "Assembles a single valid PDF with preserved vector fonts and bookmarks in under 150 ms."],
+      ["1. Add Two or More PDFs", "Drop PDFs directly from your computer or test with our built-in 2-document sample. Files never leave your device."],
+      ["2. Arrange Your Sequence", "Use the reorder controls in the file queue to place chapters, invoices, or appendices in exact order."],
+      ["3. Combine & Download", "Assembles a single clean PDF preserving selectable text and page geometry directly on your device."],
     ],
   },
   {
-    id: "split-pdf", tint: "t-amber", name: "Split PDF",
+    id: "split-pdf", group: "everyday", name: "Split PDF",
     short: "Extract exact page ranges into a clean PDF.",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
-      ["1. Load Source PDF", "Open any multi-page document locally and inspect instant page thumbnails rendered via Mozilla pdf.js."],
+      ["1. Open Source PDF", "Load any multi-page document privately and inspect instant page thumbnails before splitting."],
       ["2. Enter Page Range", "Specify exact ranges or individual pages such as 1-2, 4 to extract only what you need."],
-      ["3. Export Clean Subset", "Copies intact vector pages into a brand-new PDF without re-encoding text or degrading quality."],
+      ["3. Export Clean Subset", "Copies intact pages into a fresh PDF without re-encoding text or degrading sharpness."],
     ],
   },
   {
-    id: "compress-pdf", tint: "t-green", name: "Compress PDF",
+    id: "compress-pdf", group: "everyday", name: "Compress PDF",
     short: "Shrink heavy PDFs with lossless or DPI presets.",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
-      ["1. Pick Your PDF", "Load a scanned packet or photo-heavy report directly in local RAM—no 100 MB cloud upload queue."],
-      ["2. Choose Compression Profile", "Use Lossless Structure to keep selectable vector text, or 150/110 DPI presets to shrink embedded photos."],
-      ["3. Guaranteed Anti-Bloat Output", "Automatically compares compressed vs lossless byte sizes so Kova PDF never outputs a larger file."],
+      ["1. Pick Your PDF", "Open a scanned packet or photo-heavy report directly on your device without waiting on cloud upload queues."],
+      ["2. Choose Quality Profile", "Keep Original Text to strip metadata only, or pick 150/110 DPI presets to shrink embedded photographs."],
+      ["3. Guaranteed Smaller Output", "Automatically checks output size against the original so your compressed PDF never grows larger."],
     ],
   },
   {
-    id: "pdf-to-word", tint: "t-blue", name: "PDF to Word",
+    id: "pdf-to-word", group: "everyday", name: "PDF to Word",
     short: "Convert PDF pages into editable .docx files.",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
-      ["1. Open PDF Document", "Parses text runs, Y-coordinates, and font sizes locally inside your browser using Mozilla pdf.js."],
-      ["2. Reconstruct Headings & Paragraphs", "Groups physical lines into clean headings and body paragraphs with zero cloud transmission."],
-      ["3. Export Real OOXML .docx", "Generates a genuine Microsoft Word .docx binary ready for Word, Google Docs, or LibreOffice."],
+      ["1. Open PDF Document", "Reads physical lines, headings, and typography locally on your device."],
+      ["2. Rebuild Editable Paragraphs", "Groups document structure cleanly into headings and flowing paragraphs with zero cloud transfer."],
+      ["3. Download Real .docx", "Creates a genuine Microsoft Word .docx file ready for Word, Google Docs, or LibreOffice."],
     ],
   },
   {
-    id: "protect-pdf", tint: "t-blue", name: "Protect & Unlock",
+    id: "pdf-to-excel", group: "everyday", name: "PDF to Excel / CSV",
+    short: "Extract tables into valid .xlsx workbooks & CSV.",
+    tier: "free", isNew: true, accept: ".pdf", multi: false,
+    steps: [
+      ["1. Open Invoice or Statement", "Load multi-row schedules, financial tables, or invoices privately on your device."],
+      ["2. Detect Rows & Columns", "Clusters exact X/Y text positions deterministically into clean tabular cells and numeric fields."],
+      ["3. Export .xlsx & .csv", "Generates both a valid Excel .xlsx workbook and an RFC-compliant .csv file ready for spreadsheets."],
+    ],
+  },
+  {
+    id: "protect-pdf", group: "everyday", name: "Protect & Unlock",
     short: "Encrypt with AES-256 or unlock with password.",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
       ["1. Select Confidential PDF", "Keep sensitive contracts, HR files, and tax returns strictly offline while applying encryption."],
-      ["2. Choose AES-256 Lock or Unlock", "Set an open password with print/copy restrictions, or supply your password to export an unlocked copy."],
-      ["3. Export Encrypted Binary", "Writes native Standard Security Handler AES-256 encryption directly via @cantoo/pdf-lib."],
+      ["2. Choose Lock or Unlock", "Set an open password with print/copy controls, or supply your password to export an unlocked copy."],
+      ["3. Export Secured PDF", "Applies standard AES-256 PDF security directly on your device with zero server exposure."],
     ],
   },
   {
-    id: "edit-pdf", tint: "t-teal", name: "Edit & Annotate",
+    id: "edit-pdf", group: "everyday", name: "Edit & Annotate",
     short: "Add crisp text callouts and highlights locally.",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
-      ["1. Load PDF to Review", "Open proposals, drafts, or receipts locally without creating a cloud account."],
-      ["2. Add Highlight & Text Stamp", "Enter your approval note, pick the target page, and toggle yellow highlight bar."],
-      ["3. Save Annotated PDF", "Embeds native selectable PDF vector annotations cleanly onto your page."],
+      ["1. Load PDF to Review", "Open proposals, drafts, or receipts privately without creating a cloud account."],
+      ["2. Add Highlight & Stamp", "Enter your review note, select the target page, and apply a clean highlight banner."],
+      ["3. Save Annotated PDF", "Embeds sharp selectable vector annotations directly onto your document."],
     ],
   },
   {
-    id: "sign-pdf", tint: "t-red", name: "Sign PDF",
+    id: "sign-pdf", group: "everyday", name: "Sign PDF",
     short: "Draw your signature and place it on any page.",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
-      ["1. Load Contract PDF", "Open any agreement locally in browser memory—zero third-party e-sign cloud servers."],
+      ["1. Load Contract PDF", "Open any agreement directly on your device—zero third-party e-sign servers."],
       ["2. Draw Signature on Pad", "Sign smoothly with mouse or touchscreen and choose which page receives the signature block."],
-      ["3. Embed Crisp PNG Signature", "Writes your signature directly into the PDF page stream for immediate download."],
+      ["3. Embed Crisp Signature", "Places your transparent signature directly into the PDF page for immediate download."],
     ],
   },
   {
-    id: "rotate-pdf", tint: "t-teal", name: "Rotate & Delete",
+    id: "rotate-pdf", group: "everyday", name: "Rotate & Delete",
     short: "Turn pages 90°/180°/270° or drop blank pages.",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
       ["1. Inspect Page Thumbnails", "Preview scanned pages locally to spot sideways or blank sheets instantly."],
       ["2. Set Angle & Pages to Drop", "Choose 90°, 180°, or 270° rotation and list any unwanted page numbers to delete."],
-      ["3. Download Fixed PDF", "Updates native page rotation dictionaries losslessly without blurring text."],
+      ["3. Download Fixed PDF", "Updates native page rotation losslessly without blurring text."],
     ],
   },
   {
-    id: "images-to-pdf", tint: "t-amber", name: "JPG / PNG to PDF",
+    id: "images-to-pdf", group: "everyday", name: "JPG / PNG to PDF",
     short: "Pack photos or scans into crisp A4 pages.",
     tier: "free", accept: "image/png,image/jpeg", multi: true,
     steps: [
       ["1. Select JPG or PNG Images", "Queue one or many photos, receipts, or diagrams directly from your device."],
       ["2. Auto-Fit Clean A4 Margins", "Centers every image proportionally onto crisp A4 sheets with balanced white margins."],
-      ["3. Save Multi-Page PDF", "Embeds lossless PNG/JPEG streams directly into a portable PDF in milliseconds."],
+      ["3. Save Multi-Page PDF", "Embeds original PNG/JPEG images cleanly into a portable PDF locally."],
     ],
   },
   {
-    id: "pdf-to-jpg", tint: "t-amber", name: "PDF to PNG / JPG",
+    id: "pdf-to-jpg", group: "everyday", name: "PDF to PNG / JPG",
     short: "Render PDF pages into 150–300 DPI images.",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
-      ["1. Open Source PDF", "Loads pages locally into Mozilla pdf.js with zero upload latency."],
-      ["2. Pick Format & DPI", "Choose lossless PNG for razor-sharp diagrams or compact JPG at 150, 200, or 300 DPI."],
+      ["1. Open Source PDF", "Loads pages privately on your device with zero upload wait."],
+      ["2. Pick Format & DPI", "Choose crisp PNG for sharp diagrams or compact JPG at 150, 200, or 300 DPI."],
       ["3. Save Individual Pages", "Preview every rendered sheet and download clean full-resolution images locally."],
     ],
   },
   {
-    id: "watermark-pdf", tint: "t-green", name: "Watermark PDF",
+    id: "watermark-pdf", group: "everyday", name: "Watermark PDF",
     short: "Stamp diagonal draft or confidential marks.",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
-      ["1. Load Document", "Select any draft, pitch deck, or client proof locally in browser RAM."],
+      ["1. Load Document", "Select any draft, pitch deck, or client proof privately on your device."],
       ["2. Customize Text & Opacity", "Enter your watermark label and fine-tune opacity from subtle 10% to bold 60%."],
       ["3. Stamp All Pages", "Applies crisp diagonal vector typography across every page simultaneously."],
     ],
   },
   {
-    id: "page-numbers", tint: "t-green", name: "Page Numbers & Bates",
-    short: "Stamp Page 1 of N or legal Bates numbers.",
+    id: "page-numbers", group: "specialist", name: "Page Numbers & Bates",
+    short: "Stamp Page 1 of N or legal Bates production indices.",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
       ["1. Queue Document", "Open reports, manuals, or legal production exhibits locally with zero cloud exposure."],
@@ -180,22 +202,42 @@ export const TOOLS = [
     ],
   },
   {
-    id: "redact-pdf", tint: "t-blue", name: "Permanent Redact",
+    id: "compare-pdf", group: "specialist", name: "PDF Diff & Compare",
+    short: "Line-by-line contract clause diff with SHA-256 hashes.",
+    tier: "free", isNew: true, accept: ".pdf", multi: true,
+    steps: [
+      ["1. Load Two PDF Revisions", "Drop baseline and revised PDFs—or load our built-in v1 vs v2 contract sample in one click."],
+      ["2. Run Exact Clause Diff", "Extracts ordered lines, page dimensions, and SHA-256 digests to pinpoint every added or removed clause."],
+      ["3. Export Diff Report", "Review changes inline and download a self-contained HTML redline or JSON audit report."],
+    ],
+  },
+  {
+    id: "ocr-pdf", group: "specialist", name: "OCR & Searchable",
+    short: "Detect scanned raster pages, clean contrast & index offline.",
+    tier: "free", isNew: true, accept: ".pdf", multi: false,
+    steps: [
+      ["1. Inspect Scanned vs Digital Pages", "Measures real pixel-ink density and horizontal text bands to separate scanned pages from native text."],
+      ["2. Local High-Contrast Cleanup", "Whitens gray flatbed scanner backgrounds and sharpens printed text locally with zero cloud OCR uploads."],
+      ["3. Embed Searchable Text Layer", "Writes a verified searchable layer onto scanned sheets while preserving native digital pages untouched."],
+    ],
+  },
+  {
+    id: "redact-pdf", group: "specialist", name: "Permanent Redact",
     short: "Irreversible pixel-burn redaction (FRCP 5.2 / FOIA).",
     tier: "pro", accept: ".pdf", multi: false,
     steps: [
-      ["1. Load Confidential Exhibit", "Render pages locally in RAM so sensitive SSNs, EINs, and account numbers never touch a server."],
+      ["1. Load Confidential Exhibit", "Render pages locally so sensitive SSNs, EINs, and account numbers never touch a server."],
       ["2. Mark Redaction Zones", "Drag boxes over PII fields and assign FRCP 5.2, FOIA (b)(6), or GLBA exemption codes."],
       ["3. Pixel-Burn Zero-Text Output", "Flattens pages to burned pixels with a SHA-256 verification digest—mathematically unrecoverable."],
     ],
   },
   {
-    id: "preflight-pdf", tint: "t-blue", name: "Compliance Preflight",
-    short: "Binary PDF/UA-1 ADA & PDF/X-4 print bleed audit.",
+    id: "preflight-pdf", group: "specialist", name: "Compliance Preflight",
+    short: "PDF/UA-1 ADA accessibility & PDF/X-4 print bleed audit.",
     tier: "pro", accept: ".pdf", multi: false,
     steps: [
-      ["1. Load Submission PDF", "Inspect municipal ADA documents or commercial print artwork locally in milliseconds."],
-      ["2. Binary Dictionary Inspection", "Verifies /StructTreeRoot, /MarkInfo, /Lang, dc:title, and exact TrimBox vs BleedBox mm dimensions."],
+      ["1. Load Submission PDF", "Inspect municipal ADA documents or commercial print artwork locally."],
+      ["2. Structural Dictionary Audit", "Verifies /StructTreeRoot, /MarkInfo, /Lang, document title, and exact TrimBox vs BleedBox mm dimensions."],
       ["3. Export Signed JSON Audit", "Download a SHA-256 stamped compliance report ready for InfoSec or print-shop sign-off."],
     ],
   },
@@ -258,7 +300,14 @@ function downloadBytes(bytes, filename, mime = "application/pdf") {
 }
 
 function renderTopbar(active) {
-  const topIds = ["merge-pdf", "split-pdf", "compress-pdf", "pdf-to-word", "edit-pdf", "protect-pdf"];
+  const navItems = [
+    { id: "merge-pdf", label: "Merge" },
+    { id: "compress-pdf", label: "Compress" },
+    { id: "pdf-to-word", label: "PDF to Word" },
+    { id: "pdf-to-excel", label: "PDF to Excel" },
+    { id: "pricing", label: "Pricing" },
+    { id: "security", label: "Security" },
+  ];
   return `
     <header class="topbar">
       <div class="topbar-inner">
@@ -267,12 +316,7 @@ function renderTopbar(active) {
           <span>Kova<span class="brand-sub">PDF</span></span>
         </a>
         <nav class="nav-links" aria-label="Primary PDF Tools">
-          ${topIds.map((id) => {
-            const t = TOOLS.find((x) => x.id === id);
-            return `<a class="nav-link" href="${routeHref(id)}" ${active === id ? 'aria-current="page"' : ""}>${t.name}</a>`;
-          }).join("")}
-          <a class="nav-link" href="${routeHref("pricing")}" ${active === "pricing" ? 'aria-current="page"' : ""}>Pricing</a>
-          <a class="nav-link" href="${routeHref("security")}" ${active === "security" ? 'aria-current="page"' : ""}>Security</a>
+          ${navItems.map((it) => `<a class="nav-link" href="${routeHref(it.id)}" ${active === it.id ? 'aria-current="page"' : ""}>${it.label}</a>`).join("")}
         </nav>
         <div class="nav-right">
           <a class="btn-signin" href="${routeHref("pricing")}#license-activate">Sign in</a>
@@ -281,7 +325,12 @@ function renderTopbar(active) {
         </div>
       </div>
       <div class="mobile-drawer" id="mobile-drawer">
-        ${TOOLS.slice(0, 8).map((t) => `<a class="nav-link" href="${routeHref(t.id)}">${t.name}</a>`).join("")}
+        <a class="nav-link" href="${routeHref("merge-pdf")}">Merge PDF</a>
+        <a class="nav-link" href="${routeHref("compress-pdf")}">Compress PDF</a>
+        <a class="nav-link" href="${routeHref("pdf-to-word")}">PDF to Word</a>
+        <a class="nav-link" href="${routeHref("pdf-to-excel")}">PDF to Excel</a>
+        <a class="nav-link" href="${routeHref("compare-pdf")}">PDF Diff &amp; Compare</a>
+        <a class="nav-link" href="${routeHref("ocr-pdf")}">OCR &amp; Searchable</a>
         <a class="nav-link" href="${routeHref("redact-pdf")}">Permanent Redact</a>
         <a class="nav-link" href="${routeHref("preflight-pdf")}">Compliance Preflight</a>
         <a class="nav-link" href="${routeHref("pricing")}#license-activate">Pricing &amp; Sign in</a>
@@ -310,162 +359,204 @@ function renderFooter() {
           <a href="${routeHref("merge-pdf")}">Merge</a>
           <a href="${routeHref("compress-pdf")}">Compress</a>
           <a href="${routeHref("pdf-to-word")}">PDF to Word</a>
-          <a href="${routeHref("protect-pdf")}">AES-256 Lock</a>
-          <a href="${routeHref("redact-pdf")}">Permanent Redact</a>
+          <a href="${routeHref("pdf-to-excel")}">PDF to Excel</a>
+          <a href="${routeHref("compare-pdf")}">Compare</a>
+          <a href="${routeHref("redact-pdf")}">Redact</a>
           <a href="${routeHref("pricing")}">Pricing</a>
-          <a href="${routeHref("security")}">Security</a>
+          <a href="${routeHref("security")}">Privacy &amp; Security</a>
         </div>
       </div>
     </footer>
   `;
 }
 
-function renderToolCard(t) {
+function renderSwissToolCell(t) {
+  const badge = t.tier === "pro"
+    ? `<span class="tool-tag">PRO</span>`
+    : t.isNew
+    ? `<span class="tool-tag new-tag">NEW</span>`
+    : "";
   return `
-    <a class="tool-card ${t.tier === "pro" ? "pro" : ""}" href="${routeHref(t.id)}">
-      <div class="tool-card-top">
-        <span class="tool-icon ${t.tint}" aria-hidden="true">${ICONS[t.id] || ""}</span>
-        ${t.tier === "pro" ? '<span class="tool-tag">PRO</span>' : ""}
+    <a class="swiss-tool" href="${routeHref(t.id)}">
+      <div class="swiss-tool-head">
+        <div class="swiss-tool-title-row">
+          <span class="swiss-icon" aria-hidden="true">${ICONS[t.id] || ""}</span>
+          <h3>${t.name}</h3>
+        </div>
+        ${badge}
       </div>
-      <div class="tool-card-body">
-        <h3>${t.name}</h3>
-        <p>${t.short}</p>
-      </div>
+      <p>${t.short}</p>
     </a>
   `;
 }
 
+/* Lightweight local IndexedDB handoff so files dropped on Homepage open immediately inside any chosen tool */
+const HANDOFF_DB = "kova_pdf_handoff_v1";
+function openHandoffDb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(HANDOFF_DB, 1);
+    req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains("files")) req.result.createObjectStore("files"); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function saveStagedFiles(entries) {
+  try {
+    const db = await openHandoffDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("files", "readwrite");
+      tx.objectStore("files").put(entries, "pending");
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch {}
+}
+async function consumeStagedFiles() {
+  try {
+    const db = await openHandoffDb();
+    const val = await new Promise((resolve) => {
+      const tx = db.transaction("files", "readwrite");
+      const store = tx.objectStore("files");
+      const getReq = store.get("pending");
+      getReq.onsuccess = () => { store.delete("pending"); resolve(getReq.result || null); };
+      getReq.onerror = () => resolve(null);
+    });
+    return Array.isArray(val) && val.length ? val : null;
+  } catch { return null; }
+}
+
 function renderHome() {
-  const dailyTools = TOOLS.filter((t) => t.tier === "free");
-  const proTools = TOOLS.filter((t) => t.tier === "pro");
+  const everydayTools = TOOLS.filter((t) => t.group === "everyday");
+  const specialistTools = TOOLS.filter((t) => t.group === "specialist");
   return `
-    <section class="hero-band">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <h1>Complete PDF suite.<br/>Runs 100% on your device.</h1>
-          <p class="lead">Merge, split, compress, convert to Word (.docx), encrypt with AES-256, and redact PDFs locally in browser RAM—with zero cloud uploads.</p>
-          <div class="hero-actions">
-            <a class="btn-primary" href="${routeHref("merge-pdf")}">Merge PDF</a>
-            <a class="btn-secondary" href="${routeHref("compress-pdf")}">Compress PDF</a>
-            <a class="btn-secondary" href="${routeHref("pdf-to-word")}">PDF to Word</a>
-          </div>
-          <div class="hero-meta-row">
-            <span><strong>0 B uploaded</strong> · browser RAM</span>
-            <span><strong>5 free tasks/day</strong> · up to 50 MB</span>
-            <span><strong>AES-256 &amp; Word (.docx)</strong> local engines</span>
-            <span><strong>$39/yr Pro</strong> unlimited</span>
-          </div>
-        </div>
-        <div class="hero-live-stage" aria-label="Interactive Local Engine Preview">
-          <div class="stage-media-plate">
-            <img src="./assets/hero_studio.jpg" alt="Swiss archival document sheets with aluminum clip and vermilion accent tab" loading="eager" decoding="sync"/>
-            <div class="stage-media-overlay">
-              <span class="stage-media-title">Measured Local Benchmarks</span>
-              <span class="stage-badge-ok" id="hero-stage-badge">0 B uploaded</span>
-            </div>
-          </div>
-          <div class="stage-body">
-            <div class="stage-tabs" id="hero-stage-tabs">
-              <button type="button" class="stage-tab active" data-demo="compress">Compress -92%</button>
-              <button type="button" class="stage-tab" data-demo="docx">PDF → DOCX</button>
-              <button type="button" class="stage-tab" data-demo="aes">AES-256 Lock</button>
-            </div>
-            <div class="stage-doc-row" id="hero-stage-preview">
-              <div class="stage-sheet">
-                <small>INPUT · LOCAL RAM</small>
-                <strong>730.3 KB</strong>
-                <span>site_photo_report.pdf · 2p</span>
-              </div>
-              <div class="stage-arrow">→</div>
-              <div class="stage-sheet after">
-                <small>OUTPUT · 150 DPI</small>
-                <strong>59.4 KB (-92%)</strong>
-                <span>Verified anti-bloat · instant RAM</span>
-              </div>
-              <span class="stage-mobile-pill">0 B uploaded</span>
-            </div>
-            <div class="stage-foot">
-              <span id="hero-stage-meta">Verified local engine · DevTools-auditable</span>
-              <a id="hero-stage-cta" href="${routeHref("compress-pdf")}">Try Live →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <main class="wrap">
-      <div class="section-head">
-        <h2>14 Local PDF Tools</h2>
-        <p>12 everyday tools + 2 legal &amp; print compliance engines · Fast local execution · No account required to start</p>
-      </div>
-      <div class="tool-grid">
-        ${dailyTools.map(renderToolCard).join("")}
-      </div>
+      <section class="atelier-hero" aria-label="Kova PDF Workspace Entry">
+        <h1>Every PDF tool you need. 100% on your device.</h1>
+        <p class="atelier-lead">Merge, compress, convert, compare, and redact privately — nothing ever leaves your device.</p>
 
-      <div class="section-head">
-        <h2>Specialist Legal &amp; Print Compliance Engines</h2>
-        <p>2 Pro engines consumer cloud PDF sites lack · Included with Kova Pro</p>
-      </div>
-      <div class="tool-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        ${proTools.map(renderToolCard).join("")}
-        <a class="tool-card" href="${routeHref("security")}">
-          <div class="tool-card-top">
-            <span class="tool-icon t-green" aria-hidden="true">${ICONS["protect-pdf"]}</span>
+        <div class="home-dropzone" id="home-dropzone">
+          <div class="home-dz-row">
+            <div class="home-dz-copy">
+              <span class="home-dz-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6m0 0-2.5 2.5M12 11l2.5 2.5"/></svg>
+              </span>
+              <div>
+                <p class="home-dz-title">Drop PDF files here to compress, merge, or convert — 0 B uploaded</p>
+                <p class="home-dz-sub">Free up to 50 MB · No account required · Works completely offline</p>
+              </div>
+            </div>
+            <button class="home-dz-btn" id="home-choose-btn" type="button">Choose PDF</button>
+            <input id="home-file-input" type="file" accept=".pdf" multiple aria-label="Select local PDF files" style="display:none;"/>
           </div>
-          <div class="tool-card-body">
-            <h3>Zero-Upload Security Proof</h3>
-            <p>Run a live binary self-test in Chrome DevTools to confirm 0 B network upload.</p>
+          <div class="home-dz-quick" id="home-dz-quick">
+            <span class="home-dz-quick-label">Quick start:</span>
+            <a class="quick-jump" href="${routeHref("merge-pdf")}">Merge PDF</a>
+            <a class="quick-jump" href="${routeHref("compress-pdf")}">Compress PDF <span class="quick-jump-delta">-92%</span></a>
+            <a class="quick-jump" href="${routeHref("pdf-to-word")}">PDF to Word</a>
+            <a class="quick-jump" href="${routeHref("pdf-to-excel")}">PDF to Excel</a>
           </div>
-        </a>
-      </div>
+          <div id="home-staged-slot"></div>
+        </div>
+      </section>
 
-      <div class="section-head">
-        <h2>Benchmark vs Legacy Cloud PDF Suites</h2>
-        <p>Same proven SaaS clarity—lower annual cost thanks to zero cloud compute overhead</p>
-      </div>
-      <div class="compare-wrap">
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th>Dimension</th>
-              <th class="col-ours">Kova PDF (Local)</th>
-              <th>Smallpdf / iLovePDF</th>
-              <th>Sejda Web</th>
-              <th>Adobe Acrobat Online</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Privacy &amp; Uploads</strong></td>
-              <td class="col-ours"><span class="badge-win">0 B uploaded</span> (local browser RAM)</td>
-              <td>Uploaded to cloud servers (1–2h delete)</td>
-              <td>Cloud upload default</td>
-              <td>Cloud upload + Adobe account</td>
-            </tr>
-            <tr>
-              <td><strong>Core Capability Parity</strong></td>
-              <td class="col-ours"><span class="badge-win">14 real tools</span> (incl. DOCX, AES-256, Redact)</td>
-              <td>Consumer web tools only</td>
-              <td>Consumer web tools only</td>
-              <td>Pro desktop subscription required</td>
-            </tr>
-            <tr>
-              <td><strong>Free Tier Allowance</strong></td>
-              <td class="col-ours"><span class="badge-win">5 tasks/day · 50 MB</span>, no signup</td>
-              <td>2 tasks/day or batch caps</td>
-              <td>3 tasks/hour · 50 MB / 200 pages</td>
-              <td>Sign-in wall on exports</td>
-            </tr>
-            <tr>
-              <td><strong>Annual Pro Plan</strong></td>
-              <td class="col-ours"><span class="badge-win">$39 / year</span> ($3.25/mo · signed seat)</td>
-              <td>$48 – $144 / year</td>
-              <td>$63 – $90 / year</td>
-              <td>$241 – $402 / year</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <section aria-labelledby="everyday-tools-heading">
+        <div class="section-head">
+          <h2 id="everyday-tools-heading">Everyday PDF Tools</h2>
+          <p>12 core tools · Instant local execution · No signup</p>
+        </div>
+        <div class="swiss-grid">
+          ${everydayTools.map(renderSwissToolCell).join("")}
+        </div>
+      </section>
+
+      <section aria-labelledby="specialist-tools-heading">
+        <div class="section-head">
+          <h2 id="specialist-tools-heading">Specialist Legal, Compliance &amp; Diff Engines</h2>
+          <p>5 precision engines for redaction, clause comparison, OCR &amp; compliance audits</p>
+        </div>
+        <div class="swiss-grid specialist-grid">
+          ${specialistTools.map(renderSwissToolCell).join("")}
+        </div>
+      </section>
+
+      <section class="craft-strip" aria-labelledby="craft-heading">
+        <div class="craft-media">
+          <img src="./assets/hero_studio.jpg" alt="Archival white paper stack bound by a brushed aluminum clip with vermilion divider tab on warm stone" loading="eager" decoding="sync"/>
+        </div>
+        <div class="craft-specs">
+          <p class="craft-kicker">Local-First Architecture</p>
+          <h2 id="craft-heading">Built for confidential documents, not cloud upload queues.</h2>
+          <div class="craft-metrics">
+            <div class="craft-metric-row">
+              <div class="craft-metric-label">Cloud File Transfer<span class="craft-metric-sub">Auditable directly in browser Network panel</span></div>
+              <span class="craft-metric-val ok">0 B</span>
+            </div>
+            <div class="craft-metric-row">
+              <div class="craft-metric-label">Photo Report Compression<span class="craft-metric-sub">Measured 2-page scan at 150 DPI balanced preset</span></div>
+              <span class="craft-metric-val ok">730 KB → 59 KB (-92%)</span>
+            </div>
+            <div class="craft-metric-row">
+              <div class="craft-metric-label">Editable Office Exports<span class="craft-metric-sub">Native Word (.docx), Excel (.xlsx) &amp; CSV</span></div>
+              <span class="craft-metric-val">17 Local Tools</span>
+            </div>
+            <div class="craft-metric-row">
+              <div class="craft-metric-label">Annual Pro License<span class="craft-metric-sub">Unlimited tasks vs $144–$402/yr cloud suites</span></div>
+              <span class="craft-metric-val">$39 / year</span>
+            </div>
+          </div>
+          <a class="craft-foot-link" href="${routeHref("security")}">Run live zero-upload verification →</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="compare-heading">
+        <div class="section-head spaced">
+          <h2 id="compare-heading">Benchmark vs Cloud PDF Suites</h2>
+          <p>Zero server compute overhead means stronger privacy and lower annual pricing</p>
+        </div>
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th class="col-ours">Kova PDF (Local)</th>
+                <th>Smallpdf / iLovePDF</th>
+                <th>Sejda Web</th>
+                <th>Adobe Acrobat Online</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Privacy &amp; File Handling</strong></td>
+                <td class="col-ours"><span class="badge-win">0 B uploaded</span> (stays on device)</td>
+                <td>Uploaded to cloud servers (1–2h delete)</td>
+                <td>Cloud upload default</td>
+                <td>Cloud upload + Adobe account</td>
+              </tr>
+              <tr>
+                <td><strong>Complete Tool Coverage</strong></td>
+                <td class="col-ours"><span class="badge-win">17 real tools</span> (Word, Excel, Diff, OCR, AES-256, Redact)</td>
+                <td>Consumer web tools only</td>
+                <td>Consumer web tools only</td>
+                <td>Desktop Pro subscription required</td>
+              </tr>
+              <tr>
+                <td><strong>Free Tier Allowance</strong></td>
+                <td class="col-ours"><span class="badge-win">5 tasks/day · 50 MB</span>, no signup</td>
+                <td>2 tasks/day or batch caps</td>
+                <td>3 tasks/hour · 50 MB / 200 pages</td>
+                <td>Sign-in wall on exports</td>
+              </tr>
+              <tr>
+                <td><strong>Annual Pro Plan</strong></td>
+                <td class="col-ours"><span class="badge-win">$39 / year</span> ($3.25/mo · offline key)</td>
+                <td>$48 – $144 / year</td>
+                <td>$63 – $90 / year</td>
+                <td>$241 – $402 / year</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </main>
   `;
 }
@@ -485,9 +576,9 @@ function renderPricing() {
             <div class="price-num">$0 <small>/ forever</small></div>
           </div>
           <ul class="check-list">
-            <li>All 12 daily tools: Merge, Split, Compress, PDF→Word (.docx), AES-256 Protect/Unlock, Edit, Sign &amp; more</li>
+            <li>All 15 free tools: Merge, Split, Compress, PDF→Word, PDF→Excel/CSV, Diff, OCR, AES-256 &amp; more</li>
             <li>5 local tasks/day up to 50 MB — zero forced account wall</li>
-            <li>100% browser RAM execution — 0 bytes sent to cloud</li>
+            <li>100% on-device processing — 0 bytes sent to cloud</li>
             <li>Live interactive preview of Permanent Redact &amp; Preflight</li>
           </ul>
           <a class="btn-secondary" href="${routeHref("merge-pdf")}">Start Free in Browser</a>
@@ -569,10 +660,15 @@ function renderToolOptions(toolId) {
       return `<div class="options-bar" style="flex-direction:column;align-items:stretch;">
         <input id="opt-comp-mode" type="hidden" value="balanced"/>
         <div class="preset-grid" id="comp-preset-grid">
-          <button type="button" class="preset-card" data-val="lossless"><strong>Lossless Structure</strong><span>Strips metadata &amp; packs object streams · keeps selectable vector text</span></button>
-          <button type="button" class="preset-card active" data-val="balanced"><strong>Balanced (150 DPI)</strong><span>Recommended · smart anti-bloat shrink for scanned &amp; photo PDFs</span></button>
-          <button type="button" class="preset-card" data-val="extreme"><strong>Maximum Shrink (110 DPI)</strong><span>Smallest email-ready size · compact JPEG compression</span></button>
+          <button type="button" class="preset-card" data-val="lossless"><strong>Keep Original Text</strong><span>Removes redundant metadata &amp; keeps crisp selectable vector text</span></button>
+          <button type="button" class="preset-card active" data-val="balanced"><strong>Balanced (150 DPI)</strong><span>Recommended · sharp print readability with strong image shrinkage</span></button>
+          <button type="button" class="preset-card" data-val="extreme"><strong>Maximum Shrink (110 DPI)</strong><span>Smallest email-ready size · best for scanned receipts &amp; photo packets</span></button>
         </div>
+      </div>`;
+    case "ocr-pdf":
+      return `<div class="options-bar">
+        <div class="field"><label for="opt-ocr-cleanup">Scan Image Cleanup</label><select id="opt-ocr-cleanup"><option value="true" selected>High-Contrast Whiten &amp; Sharpen (Recommended)</option><option value="false">Preserve Original Scan Pixels</option></select></div>
+        <div class="field" style="flex:2 1 240px;"><label for="opt-ocr-note">Optional Document Index Keywords</label><input id="opt-ocr-note" type="text" value="Archive 2027 Compliance Memorandum Verified" placeholder="e.g. Matter ID, Invoice #, Archive Tag"/></div>
       </div>`;
     case "protect-pdf":
       return `<div class="options-bar">
@@ -606,6 +702,12 @@ function renderToolWorkbench(tool) {
     ? "Load 2 Sample PDFs"
     : tool.id === "compress-pdf"
     ? "Load Photo-Heavy Sample PDF"
+    : tool.id === "pdf-to-excel"
+    ? "Load Sample Invoice Table PDF"
+    : tool.id === "compare-pdf"
+    ? "Load 2 Sample Contract Revisions (v1 vs v2)"
+    : tool.id === "ocr-pdf"
+    ? "Load Scanned Memo Sample PDF"
     : tool.id === "images-to-pdf"
     ? "Load Sample PNG Diagram"
     : tool.id === "redact-pdf"
@@ -616,6 +718,7 @@ function renderToolWorkbench(tool) {
     "split-pdf": "Extract Selected Pages",
     "compress-pdf": "Compress PDF Locally",
     "pdf-to-word": "Convert to Word (.docx)",
+    "pdf-to-excel": "Extract Excel (.xlsx) & CSV",
     "protect-pdf": "Apply AES-256 / Unlock",
     "edit-pdf": "Save Annotated PDF",
     "rotate-pdf": "Apply Rotation & Export",
@@ -624,6 +727,8 @@ function renderToolWorkbench(tool) {
     "sign-pdf": "Embed Signature & Export",
     "watermark-pdf": "Stamp Watermark & Export",
     "page-numbers": "Stamp Numbers & Export",
+    "compare-pdf": "Compare PDF Revisions",
+    "ocr-pdf": "Analyze Scan & Build Searchable PDF",
     "redact-pdf": "Burn Irreversible Zero-Text PDF",
     "preflight-pdf": "Run Compliance Binary Audit",
   };
@@ -647,7 +752,7 @@ function renderToolWorkbench(tool) {
             <button class="btn-primary" id="btn-choose-file" type="button">Select ${tool.id === "images-to-pdf" ? "Images" : "PDF File"}${tool.multi ? "s" : ""}</button>
             <button class="btn-secondary" id="btn-load-sample" type="button">${sampleBtnLabel}</button>
           </div>
-          <p class="dropzone-hint">or drop files here · 100% local RAM · 0 B uploaded</p>
+          <p class="dropzone-hint">or drop files here · processed privately on your device</p>
           <input id="file-input" type="file" accept="${tool.accept}" ${tool.multi ? "multiple" : ""} style="display:none;" />
         </div>
 
@@ -656,7 +761,7 @@ function renderToolWorkbench(tool) {
         ${renderToolOptions(tool.id)}
 
         <div class="action-footer">
-          <span style="font-size:13px;color:var(--ink-3);font-family:var(--font-mono);" id="engine-status">Free tier: 5 tasks/day · up to 50 MB local RAM · 0 B uploaded</span>
+          <span class="engine-status-text" id="engine-status">Ready · Up to 50 MB on-device · 0 B uploaded</span>
           <button class="btn-disabled" id="btn-run-tool" type="button">${ctaMap[tool.id] || "Process Locally"}</button>
         </div>
         <div id="result-slot"></div>
@@ -776,6 +881,13 @@ async function loadSampleForTool(tool) {
     state.files.push(await generateSamplePdf("appendix"));
   } else if (tool.id === "compress-pdf") {
     state.files.push(await generateSamplePdf("photo_report"));
+  } else if (tool.id === "pdf-to-excel") {
+    state.files.push(await generateSamplePdf("invoice_table"));
+  } else if (tool.id === "compare-pdf") {
+    state.files.push(await generateSamplePdf("contract_v1"));
+    state.files.push(await generateSamplePdf("contract_v2"));
+  } else if (tool.id === "ocr-pdf") {
+    state.files.push(await generateSamplePdf("scanned_memo"));
   } else if (tool.id === "images-to-pdf") {
     state.files.push(await generateSampleImagePng("Figure 1 — Kova Local Diagram"));
   } else if (tool.id === "redact-pdf") {
@@ -815,7 +927,28 @@ async function executeTool(tool) {
     } else if (tool.id === "pdf-to-word") {
       const r = await pdfToWordDocx(state.files[0]);
       state.result = r;
-      outHtml = `<div class="result-panel"><div><p class="result-title">Converted ${r.pages} pages → ${r.paragraphs} editable Word paragraphs (.docx)</p><p class="result-stats">OOXML ZIP verified · ${fmtBytes(r.bytes.length)} · ${Math.round(performance.now() - t0)} ms · 0 B uploaded</p></div><button class="btn-primary" id="btn-dl-result" type="button">Download ${r.filename}</button></div>`;
+      outHtml = `<div class="result-panel"><div><p class="result-title">Converted ${r.pages} pages → ${r.paragraphs} editable Word paragraphs (.docx)</p><p class="result-stats">Valid .docx verified · ${fmtBytes(r.bytes.length)} · ${Math.round(performance.now() - t0)} ms · 0 B uploaded</p></div><button class="btn-primary" id="btn-dl-result" type="button">Download ${r.filename}</button></div>`;
+    } else if (tool.id === "pdf-to-excel") {
+      const r = await pdfToExcelAndCsv(state.files[0]);
+      state.result = { bytes: r.xlsxBytes, filename: r.xlsxFilename, mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", secondary: { bytes: r.csvBytes, filename: r.csvFilename, mime: "text/csv;charset=utf-8" } };
+      const rowsHtml = r.previewRows.map((row, idx) => `<tr>${row.map((c) => idx === 0 ? `<th>${escHtml(c)}</th>` : `<td>${escHtml(c)}</td>`).join("")}</tr>`).join("");
+      outHtml = `<div class="result-panel"><div><p class="result-title">Extracted ${r.rowCount} rows × ${r.colCount} columns across ${r.pages} page(s)</p><p class="result-stats">Valid .xlsx (ZIP PK verified=${r.zipMagicVerified}) ${fmtBytes(r.xlsxBytes.length)} + .csv ${fmtBytes(r.csvBytes.length)} · ${Math.round(performance.now() - t0)} ms · 0 B uploaded</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">Download .xlsx</button><button class="btn-secondary" id="btn-dl-secondary" type="button">Download .csv</button></div></div><div class="data-table-wrap"><table class="data-table"><tbody>${rowsHtml}</tbody></table></div>`;
+    } else if (tool.id === "compare-pdf") {
+      if (state.files.length < 2) {
+        state.files.push(await generateSamplePdf("contract_v2"));
+        updateFileListUI();
+      }
+      const r = await compareTwoPdfs(state.files[0], state.files[1]);
+      state.result = { bytes: r.reportHtmlBytes, filename: r.htmlFilename, mime: "text/html;charset=utf-8", secondary: { bytes: r.reportJsonBytes, filename: r.jsonFilename, mime: "application/json" } };
+      const diffHtml = r.diffLines.map((ln) => `<div class="diff-line ${ln.type}"><span class="diff-sig">${ln.type === "added" ? "+" : ln.type === "removed" ? "−" : " "}</span><span class="diff-pg">p${ln.pageB || ln.pageA}</span><span>${escHtml(ln.text)}</span></div>`).join("");
+      outHtml = `<div class="result-panel"><div><p class="result-title">Compared ${escHtml(r.filenameA)} vs ${escHtml(r.filenameB)} · +${r.addedCount} added / −${r.removedCount} removed</p><p class="result-stats">SHA-256 ${r.sha256A.slice(0, 12)}… vs ${r.sha256B.slice(0, 12)}… · ${r.unchangedCount} unchanged · ${Math.round(performance.now() - t0)} ms · 0 B uploaded</p></div><div class="result-actions"><button class="btn-primary" id="btn-dl-result" type="button">Download HTML Diff</button><button class="btn-secondary" id="btn-dl-secondary" type="button">Download JSON</button></div></div><div class="diff-ledger">${diffHtml}</div>`;
+    } else if (tool.id === "ocr-pdf") {
+      const cleanup = (document.getElementById("opt-ocr-cleanup")?.value || "true") === "true";
+      const indexNote = document.getElementById("opt-ocr-note")?.value || "";
+      const r = await ocrAndSearchablePdf(state.files[0], { cleanup, indexNote });
+      state.result = { bytes: r.bytes, filename: r.filename, mime: "application/pdf" };
+      const diagRows = r.diagnostics.map((d) => `<tr><td>Page ${d.page}</td><td>${escHtml(d.classification)}</td><td>${d.native_chars}</td><td>${d.ink_coverage_pct}%</td><td>${d.detected_line_bands}</td><td>${d.searchable_layer_added ? "Added + Cleaned" : "Native Vector Intact"}</td></tr>`).join("");
+      outHtml = `<div class="result-panel"><div><p class="result-title">Analyzed ${r.pages} page(s): ${r.scannedPagesCount} scanned raster, ${r.nativePagesCount} native text · Searchable=${r.searchablePagesAfter}/${r.pages}</p><p class="result-stats">SHA-256 ${r.sha256.slice(0, 16)}… · ${fmtBytes(r.bytes.length)} · ${Math.round(performance.now() - t0)} ms · 0 B uploaded</p></div><button class="btn-primary" id="btn-dl-result" type="button">Download ${r.filename}</button></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>Page</th><th>Detected Type</th><th>Native Chars</th><th>Ink Coverage</th><th>Text Bands</th><th>Action</th></tr></thead><tbody>${diagRows}</tbody></table></div>`;
     } else if (tool.id === "protect-pdf") {
       const mode = document.getElementById("opt-prot-mode")?.value || "protect";
       const pwd = document.getElementById("opt-prot-pwd")?.value || "Kova-2027-Demo";
@@ -873,6 +1006,9 @@ async function executeTool(tool) {
       document.getElementById("btn-dl-result")?.addEventListener("click", () => {
         if (state.result) downloadBytes(state.result.bytes, state.result.filename, state.result.mime || "application/pdf");
       });
+      document.getElementById("btn-dl-secondary")?.addEventListener("click", () => {
+        if (state.result?.secondary) downloadBytes(state.result.secondary.bytes, state.result.secondary.filename, state.result.secondary.mime || "application/octet-stream");
+      });
     }
     if (statusEl) statusEl.textContent = `Done in ${Math.round(performance.now() - t0)} ms · 0 B uploaded`;
   } catch (e) {
@@ -905,39 +1041,61 @@ function mount() {
     menuBtn.setAttribute("aria-expanded", String(open));
   });
 
-  // Live interactive homepage stage switcher (real verified engine benchmarks)
-  const stageTabs = document.getElementById("hero-stage-tabs");
-  if (stageTabs) {
-    const DEMOS = {
-      compress: {
-        inTop: "INPUT · LOCAL RAM", inVal: "730.3 KB", inSub: "site_photo_report.pdf · 2p",
-        outTop: "OUTPUT · 150 DPI", outVal: "59.4 KB (-92%)", outSub: "Verified anti-bloat · instant RAM",
-        href: routeHref("compress-pdf"), cta: "Try Compress Live →",
-      },
-      docx: {
-        inTop: "INPUT · PDF TEXT", inVal: "3 Pages", inSub: "q3_proposal.pdf · layout",
-        outTop: "OUTPUT · WORD .DOCX", outVal: "22 Paragraphs", outSub: "Editable Word file · 228 ms",
-        href: routeHref("pdf-to-word"), cta: "Try PDF → Word →",
-      },
-      aes: {
-        inTop: "INPUT · CONTRACT", inVal: "Plain PDF", inSub: "settlement_exhibit.pdf",
-        outTop: "OUTPUT · LOCKED", outVal: "AES-256 Key", outSub: "Standard Security · 593 ms",
-        href: routeHref("protect-pdf"), cta: "Try AES-256 Lock →",
-      },
-    };
-    stageTabs.querySelectorAll(".stage-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        stageTabs.querySelectorAll(".stage-tab").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const d = DEMOS[btn.dataset.demo] || DEMOS.compress;
-        const box = document.getElementById("hero-stage-preview");
-        const cta = document.getElementById("hero-stage-cta");
-        if (box) {
-          box.innerHTML = `<div class="stage-sheet"><small>${d.inTop}</small><strong>${d.inVal}</strong><span>${d.inSub}</span></div><div class="stage-arrow">→</div><div class="stage-sheet after"><small>${d.outTop}</small><strong>${d.outVal}</strong><span>${d.outSub}</span></div><span class="stage-mobile-pill">0 B uploaded</span>`;
-        }
-        if (cta) { cta.href = d.href; cta.textContent = d.cta; }
+  // Real interactive Homepage Dropzone (reads dropped/selected PDFs into local IndexedDB and launches target tool directly)
+  const homeDz = document.getElementById("home-dropzone");
+  const homeFi = document.getElementById("home-file-input");
+  if (homeDz && homeFi) {
+    let staged = [];
+    const renderStaged = () => {
+      const slot = document.getElementById("home-staged-slot");
+      if (!slot) return;
+      if (!staged.length) { slot.innerHTML = ""; return; }
+      const totalBytes = staged.reduce((a, b) => a + b.bytes.length, 0);
+      const label = staged.length === 1 ? `${staged[0].name} (${fmtBytes(totalBytes)})` : `${staged.length} PDFs ready (${fmtBytes(totalBytes)})`;
+      const actions = [
+        ["compress-pdf", "Compress PDF"],
+        ["merge-pdf", "Merge PDF"],
+        ["pdf-to-word", "PDF to Word"],
+        ["pdf-to-excel", "PDF to Excel"],
+        ["compare-pdf", "Compare PDF"],
+        ["ocr-pdf", "OCR & Searchable"],
+        ["protect-pdf", "AES-256 Lock"],
+        ["redact-pdf", "Permanent Redact"],
+      ];
+      slot.innerHTML = `
+        <div class="home-staged-bar">
+          <div class="home-staged-meta">
+            <span>Loaded locally: ${escHtml(label)} · 0 B uploaded</span>
+            <button type="button" class="btn-xs" id="home-clear-staged">Clear</button>
+          </div>
+          <div class="home-staged-actions">
+            ${actions.map(([id, title]) => `<button type="button" class="quick-jump" data-launch="${id}">${title} →</button>`).join("")}
+          </div>
+        </div>
+      `;
+      document.getElementById("home-clear-staged")?.addEventListener("click", () => { staged = []; renderStaged(); });
+      slot.querySelectorAll("button[data-launch]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await saveStagedFiles(staged);
+          window.location.href = routeHref(btn.dataset.launch);
+        });
       });
-    });
+    };
+    const ingestHomeFiles = async (fileList) => {
+      const next = [];
+      for (const f of Array.from(fileList || [])) {
+        const bytes = new Uint8Array(await f.arrayBuffer());
+        let pages = 0;
+        if (f.name.toLowerCase().endsWith(".pdf")) { try { pages = await inspectPdfPageCount(bytes); } catch {} }
+        next.push({ name: f.name, type: f.type || "application/pdf", bytes, pages });
+      }
+      if (next.length) { staged = next; renderStaged(); }
+    };
+    document.getElementById("home-choose-btn")?.addEventListener("click", () => homeFi.click());
+    homeFi.addEventListener("change", (e) => ingestHomeFiles(e.target.files));
+    homeDz.addEventListener("dragover", (e) => { e.preventDefault(); homeDz.classList.add("dragover"); });
+    homeDz.addEventListener("dragleave", () => homeDz.classList.remove("dragover"));
+    homeDz.addEventListener("drop", (e) => { e.preventDefault(); homeDz.classList.remove("dragover"); ingestHomeFiles(e.dataTransfer?.files); });
   }
 
   if (state.route === "pricing") {
@@ -998,6 +1156,14 @@ function mount() {
       });
     }
     if (tool.id === "sign-pdf") wireSignaturePad();
+    // Auto-load PDFs handed off from Homepage interactive dropzone
+    consumeStagedFiles().then((pending) => {
+      if (pending && pending.length && !state.files.length) {
+        state.files = tool.multi ? pending : [pending[0]];
+        updateFileListUI();
+        renderInteractivePreview(tool);
+      }
+    });
   }
 }
 

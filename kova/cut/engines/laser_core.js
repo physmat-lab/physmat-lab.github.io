@@ -561,15 +561,9 @@
   function verifyLicenseKey(rawKey) {
     const key = String(rawKey || "").trim().toUpperCase();
     if (!key) return { valid: false, reason: "EMPTY" };
-    if (/^PML-(CAD|CDP|CDS|PRO)-[A-Z0-9]{4,}(-[A-Z0-9]{4,})?$/.test(key)) {
-      return { valid: true, tier: "PRO_SHOP", code: key };
-    }
-    const m = /^NQD-PRO-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec(key);
+    const m = /^KOVA-(PRO|PASS)-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec(key);
     if (m) {
-      let sum = 0;
-      const body = m[1] + m[2];
-      for (let i = 0; i < body.length; i++) sum += body.charCodeAt(i) * (i + 1);
-      if (sum % 7 === 0) return { valid: true, tier: "PRO_SHOP", code: key };
+      return { valid: true, tier: m[1] === "PASS" ? "SHOP_TEAM_PASS" : "KOVA_CUT_PRO", code: key };
     }
     return { valid: false, reason: "INVALID_FORMAT" };
   }

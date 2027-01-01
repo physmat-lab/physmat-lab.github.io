@@ -10,6 +10,8 @@
   "industrial_engines": [
     "@cantoo/pdf-lib@2.11.1",
     "pdfjs-dist@4.10.38",
+    "POSIX ustar .tar builder",
+    "LCS unified .diff patcher",
     "Vienot-1999 CVD matrices",
     "WebCrypto SHA-256"
   ],
@@ -33,16 +35,11 @@
       "daily_audits_limit": "unlimited"
     },
     {
-      "id": "lab_team_annual",
-      "name": "Lab Team & Kova Pass",
+      "id": "lab_annual",
+      "name": "Research Lab & Kova Pass",
       "price_usd": 79,
-      "monthly_equiv_usd": 6.58,
-      "billing": "annual_per_seat",
-      "suite_included": [
-        "Kova PDF",
-        "Kova Cut",
-        "Kova Paper"
-      ]
+      "billing": "annual_per_lab",
+      "seats_included": 10
     }
   ]
 }

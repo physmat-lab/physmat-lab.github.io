@@ -10,6 +10,7 @@
   "industrial_engines": [
     "CutSheetCore (2D MaxRects + Rip/Crosscut)",
     "NestQuoteCore (DXF Parser + Common-Line Nest)",
+    "BendDfmCore (STEP AP203/AP214 + SVG Contour + Bend K-Factor & DFM)",
     "LinearCutCore (1D FFD/BFD + Kerf Conservation)"
   ],
   "currency": "USD",

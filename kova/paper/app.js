@@ -4,6 +4,7 @@ import {
   SAMPLE_LATEX,
   generateSamplePaperPdf,
   generateSampleFigurePng,
+  generateSampleArxivBundle,
   runVenuePreflight,
   auditBibtex,
   runBlindAnonymize,
@@ -11,6 +12,7 @@ import {
   analyzeFigureAndColorblind,
   getChecklistForVenue,
   buildSubmissionManifest,
+  runArxivTarballPreflight,
   sha256Hex,
 } from "./paper_engine.js";
 
@@ -22,40 +24,54 @@ const BRAND_MARK_SVG = `<svg width="26" height="26" viewBox="0 0 64 64" fill="no
 const TOOLS = [
   {
     id: "venue-preflight",
+    num: "01",
     name: "Venue Format Preflight",
-    short: "Margins, paper size, page cap, and font checks.",
+    short: "Measure US Letter vs A4 geometry, NeurIPS 1.50 in margins, page caps, and Type-3 bitmap fonts.",
     desc: "Verify US Letter vs A4, NeurIPS 1.5 in margins, IEEE two-column rules, page limits, and Type-3 bitmap font risks.",
-    spec: "NeurIPS · IEEE · ACM",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8v8H8z" stroke-dasharray="2 2"/><path d="m9.5 12 1.8 1.8 3.4-3.6"/></svg>`,
-    dropArt: `<svg class="dropzone-art" width="84" height="54" viewBox="0 0 84 54" fill="none" aria-hidden="true"><rect x="20" y="5" width="44" height="44" rx="4" fill="#fff" stroke="#bab6aa" stroke-width="1.5"/><rect x="29" y="12" width="26" height="30" rx="2" fill="#ecf4f1" stroke="#1a4d3e" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M8 27h12M64 27h12" stroke="#1a4d3e" stroke-width="1.8" stroke-linecap="round"/><path d="M10 23v8M74 23v8" stroke="#1a4d3e" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+    spec: "US Letter · 1.5 in",
+    dropArt: `<svg class="dropzone-art" width="84" height="54" viewBox="0 0 84 54" fill="none" aria-hidden="true"><rect x="20" y="5" width="44" height="44" rx="2" fill="#fffefb" stroke="#afa898" stroke-width="1.5"/><rect x="29" y="12" width="26" height="30" rx="1" fill="#ebf3ef" stroke="#1a4d3e" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M8 27h12M64 27h12" stroke="#1a4d3e" stroke-width="1.8" stroke-linecap="round"/><path d="M10 23v8M74 23v8" stroke="#1a4d3e" stroke-width="1.6" stroke-linecap="round"/></svg>`,
     steps: [
       "Choose your target venue rule set (NeurIPS 1.5 in margins, IEEE 0.75 in two-column, ACM, or Nature).",
-      "Drop your compiled PDF or load the built-in multi-page NeurIPS violation specimen into browser RAM.",
+      "Drop your compiled PDF or load the built-in multi-page NeurIPS violation specimen locally.",
       "Review measured page geometry, font embedding risks, and export the structured JSON preflight receipt.",
     ],
   },
   {
     id: "bibtex-audit",
+    num: "02",
     name: "BibTeX & DOI Auditor",
-    short: "Deduplicate keys, catch missing DOIs & case leaks.",
-    desc: "Deterministic brace-aware parser catches duplicate keys, missing years or venues, unclosed braces, and unprotected acronyms.",
-    spec: "Deterministic BibTeX parser",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>`,
-    dropArt: `<svg class="dropzone-art" width="86" height="54" viewBox="0 0 86 54" fill="none" aria-hidden="true"><rect x="6" y="8" width="32" height="38" rx="4" fill="#fff" stroke="#bab6aa" stroke-width="1.5"/><text x="22" y="31" text-anchor="middle" fill="#1a4d3e" font-family="ui-monospace,monospace" font-size="11" font-weight="700">.BIB</text><path d="M42 27h10m0 0-3-3m3 3-3 3" stroke="#121417" stroke-width="1.8" stroke-linecap="round"/><rect x="56" y="8" width="24" height="38" rx="4" fill="#ecf4f1" stroke="#1a4d3e" stroke-width="1.5"/><path d="m63 27 3.5 3.5L73 23" stroke="#1a4d3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    short: "Deduplicate citation keys, canonicalize DOIs, brace acronyms, and export a unified .diff patch.",
+    desc: "Deterministic brace-aware parser catches duplicate keys, missing years or venues, legacy dx.doi.org links, unclosed braces, and unprotected acronyms, with one-click .diff patch export.",
+    spec: "BibTeX · .diff patch",
+    dropArt: `<svg class="dropzone-art" width="86" height="54" viewBox="0 0 86 54" fill="none" aria-hidden="true"><rect x="6" y="8" width="32" height="38" rx="2" fill="#fffefb" stroke="#afa898" stroke-width="1.5"/><text x="22" y="31" text-anchor="middle" fill="#1a4d3e" font-family="ui-monospace,monospace" font-size="11" font-weight="700">.BIB</text><path d="M42 27h10m0 0-3-3m3 3-3 3" stroke="#161816" stroke-width="1.8" stroke-linecap="round"/><rect x="56" y="8" width="24" height="38" rx="2" fill="#ebf3ef" stroke="#1a4d3e" stroke-width="1.5"/><path d="m63 27 3.5 3.5L73 23" stroke="#1a4d3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     steps: [
       "Paste raw BibTeX entries, upload a .bib file, or click Load Sample to inspect real citation pitfalls.",
-      "Audit every entry for duplicate keys, unclosed braces, missing year/venue/DOI, and stale arXiv preprints.",
-      "Download the normalized, deduplicated .bib file with proper nouns automatically protected in { } braces.",
+      "Audit every entry for duplicate keys, unclosed braces, missing year/venue/DOI, and unprotected proper nouns.",
+      "Download either the cleaned .bib file or the deterministic unified .diff patch for git apply.",
+    ],
+  },
+  {
+    id: "arxiv-pack",
+    num: "03",
+    name: "arXiv Tarball & IEEE eXpress Preflight",
+    short: "Verify \\pdfoutput=1, 50 MB cap, relative paths, figure assets, and build a POSIX ustar .tar archive.",
+    desc: "Inspect multi-file LaTeX bundles against arXiv and IEEE eXpress submission rules, strip build junk, auto-prepend \\pdfoutput=1, and export a verified POSIX ustar .tar archive.",
+    spec: "POSIX ustar .tar",
+    dropArt: `<svg class="dropzone-art" width="88" height="54" viewBox="0 0 88 54" fill="none" aria-hidden="true"><rect x="8" y="8" width="30" height="38" rx="2" fill="#fffefb" stroke="#afa898" stroke-width="1.5"/><text x="23" y="31" text-anchor="middle" fill="#161816" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">.TEX</text><path d="M41 27h8m0 0-3-3m3 3-3 3" stroke="#1a4d3e" stroke-width="1.8" stroke-linecap="round"/><rect x="52" y="8" width="28" height="38" rx="2" fill="#ebf3ef" stroke="#1a4d3e" stroke-width="1.5"/><text x="66" y="31" text-anchor="middle" fill="#1a4d3e" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">.TAR</text></svg>`,
+    steps: [
+      "Select or drop your .tex, .bib/.bbl, and figure files, or load the built-in multi-file paper bundle.",
+      "Verify \\pdfoutput=1, 50 MB cap, forbidden absolute paths, \\includegraphics assets, and \\ref/\\cite coverage.",
+      "Download the deterministic, checksum-verified POSIX ustar arxiv_submission_ready.tar directly from RAM.",
     ],
   },
   {
     id: "blind-anonymize",
+    num: "04",
     name: "Double-Blind Anonymizer",
-    short: "Scan identity leaks & strip PDF metadata.",
+    short: "Detect Author metadata, GitHub handles, grants, and ORCIDs, then strip Info fields locally.",
     desc: "Detect author metadata, GitHub handles, grant IDs, ORCIDs, and institutional emails, then export a clean stripped PDF with SHA-256 proof.",
-    spec: "Zero-leak strip",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.4 7.8 8 9 4.6-1.2 8-4 8-9V7z"/><path d="M9.5 12h5"/></svg>`,
-    dropArt: `<svg class="dropzone-art" width="84" height="54" viewBox="0 0 84 54" fill="none" aria-hidden="true"><rect x="12" y="7" width="30" height="40" rx="4" fill="#fff" stroke="#bab6aa" stroke-width="1.5"/><path d="M18 17h18M18 24h14M18 31h16" stroke="#9ea4ae" stroke-width="1.6" stroke-linecap="round"/><rect x="44" y="16" width="28" height="26" rx="6" fill="#ecf4f1" stroke="#1a4d3e" stroke-width="1.6"/><path d="m52 29 4 4 8-8" stroke="#1a4d3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    spec: "PDF Info · XMP scrub",
+    dropArt: `<svg class="dropzone-art" width="84" height="54" viewBox="0 0 84 54" fill="none" aria-hidden="true"><rect x="12" y="7" width="30" height="40" rx="2" fill="#fffefb" stroke="#afa898" stroke-width="1.5"/><path d="M18 17h18M18 24h14M18 31h16" stroke="#8a908b" stroke-width="1.6" stroke-linecap="round"/><rect x="44" y="16" width="28" height="26" rx="2" fill="#ebf3ef" stroke="#1a4d3e" stroke-width="1.6"/><path d="m52 29 4 4 8-8" stroke="#1a4d3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     steps: [
       "Load your submission PDF locally so no unpublished draft or reviewer-sensitive content leaves your device.",
       "Inspect both hidden XMP/Info metadata fields and body text leaks (GitHub URLs, grant IDs, emails, ORCIDs).",
@@ -64,26 +80,26 @@ const TOOLS = [
   },
   {
     id: "latex-lint",
+    num: "05",
     name: "LaTeX Manuscript Lint",
-    short: "Catch dangling refs, paths & table rules.",
-    desc: "Scan .tex sources for overfull \\hbox risks, unused \\label / dangling \\ref, non-booktabs tables, missing \\centering, and absolute paths.",
-    spec: "Source hygiene",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13 5-2 14"/></svg>`,
-    dropArt: `<svg class="dropzone-art" width="84" height="54" viewBox="0 0 84 54" fill="none" aria-hidden="true"><rect x="10" y="8" width="64" height="38" rx="6" fill="#14181d"/><text x="20" y="31" fill="#7fd1b0" font-family="ui-monospace,monospace" font-size="11" font-weight="700">\\ref{}</text><path d="M56 21l7 6-7 6" stroke="#d9dfe6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    short: "Catch dangling refs, hardcoded paths, and non-booktabs tables with one-click .diff auto-fix.",
+    desc: "Scan .tex sources for overfull \\hbox risks, unused \\label / dangling \\ref, non-booktabs tables, missing \\centering, and absolute paths, and export a ready-to-apply .diff patch.",
+    spec: "Booktabs · .diff patch",
+    dropArt: `<svg class="dropzone-art" width="84" height="54" viewBox="0 0 84 54" fill="none" aria-hidden="true"><rect x="10" y="8" width="64" height="38" rx="3" fill="#151917"/><text x="20" y="31" fill="#8de0b6" font-family="ui-monospace,monospace" font-size="11" font-weight="700">\\ref{}</text><path d="M56 21l7 6-7 6" stroke="#d9dfe6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     steps: [
       "Paste your main .tex source file or upload a manuscript snippet directly into the offline code editor.",
       "Run deterministic checks for cross-reference integrity, booktabs compliance, float centering, and long URLs.",
-      "Copy the exact line-numbered fix commands straight into your local TeX editor or Overleaf project.",
+      "Download the unified .diff auto-fix patch or the clean repaired .tex manuscript directly.",
     ],
   },
   {
     id: "figure-check",
+    num: "06",
     name: "Figure DPI & Colorblind Check",
-    short: "Verify 300+ DPI & Deuteranopia / Protanopia.",
+    short: "Measure effective print DPI at column width and simulate Deuteranopia and Protanopia.",
     desc: "Inspect PNG/JPEG print resolution and render real Viénot 1999 colorblind simulation matrices side-by-side on local canvas.",
-    spec: "300 DPI + CVD",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-4 4-3-3-6 6"/></svg>`,
-    dropArt: `<svg class="dropzone-art" width="90" height="54" viewBox="0 0 90 54" fill="none" aria-hidden="true"><rect x="6" y="10" width="24" height="34" rx="4" fill="#fff" stroke="#bab6aa" stroke-width="1.4"/><circle cx="18" cy="24" r="6" fill="#1e8e3e" opacity="0.8"/><rect x="33" y="10" width="24" height="34" rx="4" fill="#fff" stroke="#bab6aa" stroke-width="1.4"/><circle cx="45" cy="24" r="6" fill="#a88c28" opacity="0.8"/><rect x="60" y="10" width="24" height="34" rx="4" fill="#fff" stroke="#bab6aa" stroke-width="1.4"/><circle cx="72" cy="24" r="6" fill="#8b7d42" opacity="0.8"/></svg>`,
+    spec: "Viénot 1999 · 300 DPI",
+    dropArt: `<svg class="dropzone-art" width="90" height="54" viewBox="0 0 90 54" fill="none" aria-hidden="true"><rect x="6" y="10" width="24" height="34" rx="2" fill="#fffefb" stroke="#afa898" stroke-width="1.4"/><circle cx="18" cy="24" r="6" fill="#1e8e3e" opacity="0.8"/><rect x="33" y="10" width="24" height="34" rx="2" fill="#fffefb" stroke="#afa898" stroke-width="1.4"/><circle cx="45" cy="24" r="6" fill="#a88c28" opacity="0.8"/><rect x="60" y="10" width="24" height="34" rx="2" fill="#fffefb" stroke="#afa898" stroke-width="1.4"/><circle cx="72" cy="24" r="6" fill="#8b7d42" opacity="0.8"/></svg>`,
     steps: [
       "Upload any PNG or JPEG publication figure (or load our built-in 1800×1200 red/green benchmark plot).",
       "Set the intended print width in inches to verify whether effective resolution meets the >= 300 DPI threshold.",
@@ -92,12 +108,12 @@ const TOOLS = [
   },
   {
     id: "citation-pack",
+    num: "07",
     name: "Submission Checklist & Manifest",
-    short: "Generate SHA-256 package receipt JSON.",
+    short: "Compile venue-specific hard gates into a signed SHA-256 pre-submission receipt.",
     desc: "Compile venue-specific hard requirements (NeurIPS, IEEE, ACM, Nature) into a signed SHA-256 pre-submission manifest.",
-    spec: "SHA-256 JSON",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>`,
-    dropArt: `<svg class="dropzone-art" width="84" height="54" viewBox="0 0 84 54" fill="none" aria-hidden="true"><rect x="18" y="6" width="48" height="42" rx="5" fill="#fff" stroke="#bab6aa" stroke-width="1.5"/><path d="M27 18h18M27 26h30M27 34h24" stroke="#9ea4ae" stroke-width="1.6" stroke-linecap="round"/><circle cx="58" cy="39" r="9" fill="#1a4d3e"/><path d="m54 39 2.8 2.8L62 36" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    spec: "SHA-256 · JSON",
+    dropArt: `<svg class="dropzone-art" width="84" height="54" viewBox="0 0 84 54" fill="none" aria-hidden="true"><rect x="18" y="6" width="48" height="42" rx="2" fill="#fffefb" stroke="#afa898" stroke-width="1.5"/><path d="M27 18h18M27 26h30M27 34h24" stroke="#8a908b" stroke-width="1.6" stroke-linecap="round"/><circle cx="58" cy="39" r="9" fill="#1a4d3e"/><path d="m54 39 2.8 2.8L62 36" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     steps: [
       "Select the target conference or journal and enter your working manuscript title.",
       "Optionally attach the final PDF to bind its local SHA-256 digest without uploading a single byte.",
@@ -106,47 +122,17 @@ const TOOLS = [
   },
 ];
 
-const HERO_PREVIEWS = {
-  neurips: {
-    tab: "NeurIPS 2026 (1.5 in)",
-    file: "spectral_pde_v4.pdf",
-    statusCls: "fail",
-    statusLabel: "3 FIXES NEEDED",
-    href: "venue-preflight",
-    checks: [
-      { cls: "fail", sym: "!", label: "Paper size (expected US Letter)", val: "A4 8.27×11.69 in" },
-      { cls: "fail", sym: "!", label: "Left / right margins (>= 1.50 in)", val: "0.72 / 0.84 in" },
-      { cls: "fail", sym: "!", label: "Main page cap (<= 9 pages)", val: "10 pages" },
-      { cls: "ok", sym: "✓", label: "Type-3 bitmap font scan", val: "0 found" },
-    ],
-  },
-  ieee: {
-    tab: "IEEE TPAMI",
-    file: "tpami_camera_ready.pdf",
-    statusCls: "pass",
-    statusLabel: "COMPLIANT",
-    href: "venue-preflight",
-    checks: [
-      { cls: "ok", sym: "✓", label: "Paper size (US Letter)", val: "8.50×11.00 in" },
-      { cls: "ok", sym: "✓", label: "Two-column side margins", val: "0.86 / 0.82 in" },
-      { cls: "ok", sym: "✓", label: "Page count (<= 12 pages)", val: "2 pages" },
-      { cls: "ok", sym: "✓", label: "Type-3 font risk", val: "0 found" },
-    ],
-  },
-  blind: {
-    tab: "Double-Blind Scrub",
-    file: "submission_blind_check.pdf",
-    statusCls: "warn",
-    statusLabel: "4 LEAKS FOUND",
-    href: "blind-anonymize",
-    checks: [
-      { cls: "fail", sym: "!", label: "PDF Author metadata field", val: "Dr. Elena Vance" },
-      { cls: "fail", sym: "!", label: "GitHub URL in page 1 text", val: "evance-lab/..." },
-      { cls: "warn", sym: "!", label: "Funding ID detected", val: "NSF-2410982" },
-      { cls: "ok", sym: "✓", label: "Upload footprint", val: "0 B uploaded" },
-    ],
-  },
-};
+function formatDiffHtml(diffText) {
+  if (!diffText) return `<span class="diff-line-ctx">(no changes required — source already clean)</span>`;
+  return diffText.replace(/\n$/, "").split("\n").map((line) => {
+    const cls = line.startsWith("@@")
+      ? "diff-line-hunk"
+      : (line.startsWith("+") && !line.startsWith("+++")
+        ? "diff-line-add"
+        : (line.startsWith("-") && !line.startsWith("---") ? "diff-line-del" : "diff-line-ctx"));
+    return `<span class="${cls}">${esc(line)}</span>`;
+  }).join("");
+}
 
 function esc(str) {
   return String(str ?? "")
@@ -187,10 +173,10 @@ function downloadBlob(blob, filename) {
 
 function renderHeader() {
   const nav = [
-    ["tools", "Tools", `${linkTo("home")}#tools`],
+    ["tools", "Index", `${linkTo("home")}#tools`],
     ["venue-preflight", "Preflight", linkTo("venue-preflight")],
     ["bibtex-audit", "BibTeX", linkTo("bibtex-audit")],
-    ["blind-anonymize", "Anonymize", linkTo("blind-anonymize")],
+    ["arxiv-pack", "arXiv Pack", linkTo("arxiv-pack")],
     ["pricing", "Pricing", linkTo("pricing")],
     ["security", "Security", linkTo("security")],
   ];
@@ -212,7 +198,7 @@ function renderHeader() {
     </div>
   </header>
   <div class="mobile-drawer" id="mobileDrawer">
-    ${TOOLS.map((t) => `<a href="${linkTo(t.id)}">${esc(t.name)}</a>`).join("")}
+    ${TOOLS.map((t) => `<a href="${linkTo(t.id)}">${esc(t.num)} · ${esc(t.name)}</a>`).join("")}
     <a href="${linkTo("pricing")}">Pricing ($0 / $29 / $79)</a>
     <a href="${linkTo("pricing")}#license-activate">Sign in &amp; Activate Key</a>
     <a href="${linkTo("security")}">Zero-Upload Security</a>
@@ -243,113 +229,93 @@ function renderFooter() {
   </footer>`;
 }
 
-function renderHeroStage(activeKey = "neurips") {
-  const data = HERO_PREVIEWS[activeKey] || HERO_PREVIEWS.neurips;
-  return `
-    <div class="stage-media-plate">
-      <img src="./assets/hero_manuscript.jpg" alt="Forest green scholarly notebook, archival cotton paper with geometric plot curve, brass ruler and fountain pen" loading="eager" decoding="sync"/>
-      <div class="stage-media-overlay">
-        <span class="stage-title">Live Venue Preflight</span>
-        <span class="stage-badge-ok">0 B manuscript uploaded</span>
-      </div>
-    </div>
-    <div class="stage-mobile-summary" aria-label="Live preflight findings summary">
-      <div class="stage-mob-line">
-        <span class="chk-dot fail">!</span>
-        <span class="stage-mob-text">A4 vs US Letter · Margins 0.72 in &lt; 1.50 in · <strong>3 fixes found</strong></span>
-      </div>
-      <div class="stage-mob-foot">
-        <span>NeurIPS 2026 rules</span>
-        <a href="${linkTo("venue-preflight")}">Open audit →</a>
-      </div>
-    </div>
-    <div class="stage-tabs" role="tablist">
-      ${Object.entries(HERO_PREVIEWS).map(([k, v]) => `
-        <button type="button" class="stage-tab ${k === activeKey ? "active" : ""}" data-preview="${k}" role="tab" aria-selected="${k === activeKey}">${esc(v.tab)}</button>
-      `).join("")}
-    </div>
-    <div class="stage-body">
-      <div class="stage-head">
-        <span class="stage-filename">${esc(data.file)}</span>
-        <span class="stage-status ${data.statusCls}">${esc(data.statusLabel)}</span>
-      </div>
-      <ul class="stage-checks">
-        ${data.checks.map((c) => `
-          <li>
-            <span class="chk-dot ${c.cls}">${c.sym}</span>
-            <span>${esc(c.label)}</span>
-            <span class="stage-val">${esc(c.val)}</span>
-          </li>
-        `).join("")}
-      </ul>
-      <div class="stage-footer">
-        <span>Measured against real PDF geometry</span>
-        <a href="${linkTo(data.href)}">Open full audit →</a>
-      </div>
-    </div>`;
-}
-
 function renderHome() {
   return `
-  <section class="hero-band">
+  <section class="hero-spread">
     <div class="hero-inner">
-      <div class="hero-copy">
-        <div class="hero-kicker">Local Academic Editorial Desk</div>
-        <h1>Pre-flight every manuscript before you submit.</h1>
-        <p class="lead">Audit conference margins, clean BibTeX &amp; DOIs, strip double-blind metadata leaks, lint LaTeX source, and test figures for 300+ DPI and colorblind clarity — entirely inside browser RAM.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="${linkTo("venue-preflight")}">Audit a Manuscript PDF</a>
-          <a class="btn btn-outline" href="${linkTo("bibtex-audit")}">Clean BibTeX File</a>
+      <div class="hero-editorial">
+        <div class="editorial-rule" aria-hidden="true"></div>
+        <div class="editorial-kicker">Offline Manuscript Desk</div>
+        <h1>Verify every manuscript before submission.</h1>
+        <p class="lead">Check NeurIPS and IEEE margins, audit BibTeX DOIs, scrub double-blind metadata, lint LaTeX source, verify print figures, and pack arXiv tarballs locally on your device.</p>
+        <div class="hero-dropdesk" id="heroDropzone">
+          <div class="dropdesk-head">
+            <span><strong>Drop a manuscript PDF</strong> for instant local NeurIPS preflight</span>
+            <label class="dropdesk-browse">Browse PDF<input id="heroPdfInput" type="file" accept="application/pdf,.pdf" hidden/></label>
+          </div>
+          <div class="dropdesk-actions">
+            <button class="btn btn-primary" type="button" id="heroRunNeuripsBtn">Run NeurIPS Preflight</button>
+            <a class="btn btn-outline" href="${linkTo("bibtex-audit")}">Audit BibTeX</a>
+            <a class="btn btn-outline" href="${linkTo("arxiv-pack")}">Pack arXiv Tarball</a>
+          </div>
+          <div id="heroDeskOutput" class="dropdesk-output" aria-live="polite"></div>
         </div>
-        <div class="hero-meta-row">
-          <span><strong>0 bytes</strong> uploaded</span>
-          <span><strong>NeurIPS · IEEE · ACM · Nature rules</strong></span>
-          <span><strong>Measured against real PDF geometry</strong></span>
+        <div class="hero-spec-strip" aria-label="Supported standards">
+          <span>NeurIPS · IEEE · ACM · Nature</span>
+          <span><strong>0 B uploaded</strong> · Runs locally</span>
         </div>
       </div>
-      <aside class="hero-live-stage" id="heroLiveStage" aria-label="Interactive venue preflight preview">
-        ${renderHeroStage("neurips")}
-      </aside>
+      <figure class="editorial-plate">
+        <div class="plate-frame">
+          <img src="./assets/hero_manuscript.jpg" alt="Forest green clothbound monograph, archival cotton paper with geometric plot curve, brass scale ruler and fountain pen on stone desk" loading="eager" decoding="sync"/>
+        </div>
+        <figcaption class="plate-caption">
+          <span class="plate-caption-text">Measured locally: US Letter 8.5×11 in · NeurIPS 1.50 in margins · Type-3 font scan</span>
+          <span class="plate-num">PLATE I</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
   <main class="wrap" id="tools">
     <div class="section-head">
       <div>
-        <h2>Six manuscript readiness tools</h2>
-        <p>Deterministic, offline-capable checks built for pre-submission rigor and unpublished research privacy.</p>
+        <div class="section-kicker">Table of Instruments · 01–07</div>
+        <h2>Seven pre-submission instruments</h2>
+        <p>Deterministic editorial checks built for academic rigor and unpublished manuscript confidentiality.</p>
       </div>
     </div>
-    <div class="tool-grid">
+    <div class="toc-grid">
       ${TOOLS.map((t) => `
-        <a class="tool-card" href="${linkTo(t.id)}">
-          <div class="tool-icon">${t.icon}</div>
-          <div class="tool-card-copy">
+        <a class="toc-entry" href="${linkTo(t.id)}">
+          <span class="toc-num">${esc(t.num)}</span>
+          <div class="toc-body">
             <h3>${esc(t.name)}</h3>
             <p>${esc(t.short)}</p>
-          </div>
-          <div class="tool-card-foot">
-            <span class="tool-spec">${esc(t.spec)}</span>
-            <span>Open →</span>
+            <div class="toc-foot">
+              <span class="toc-spec">${esc(t.spec)}</span>
+              <span class="toc-open">Open →</span>
+            </div>
           </div>
         </a>
       `).join("")}
+      <a class="toc-colophon" href="${linkTo("security")}">
+        <span class="toc-num" aria-hidden="true">§</span>
+        <div class="toc-body">
+          <h3>Zero-Upload Local Posture</h3>
+          <p>Unpublished papers, reviewer drafts, and figure sources remain strictly on your device with zero server transfer.</p>
+          <div class="toc-foot">
+            <span class="toc-spec">0 B uploaded · Inspectable</span>
+            <span class="toc-open">Security →</span>
+          </div>
+        </div>
+      </a>
     </div>
-    <section class="proof-strip" aria-label="Technical guarantees">
+    <section class="proof-strip" aria-label="Editorial guarantees">
       <div class="proof-item">
-        <strong>Zero cloud storage</strong>
-        <span>Unpublished drafts stay in local RAM. Verify live inside Chrome DevTools Network tab.</span>
+        <strong>Strict draft confidentiality</strong>
+        <span>Unpublished manuscripts stay on your workstation with zero cloud upload or third-party storage.</span>
       </div>
       <div class="proof-item">
-        <strong>Exact venue geometry</strong>
-        <span>Measures real PDF bounding boxes in inches against NeurIPS 1.5 in and IEEE 0.75 in rules.</span>
+        <strong>Measured page geometry</strong>
+        <span>Checks physical paper dimensions, margin clearances in inches, and font embedding against venue specifications.</span>
       </div>
       <div class="proof-item">
-        <strong>Colorblind science</strong>
-        <span>Applies Viénot 1999 linear RGB simulation matrices on local canvas for figure accessibility.</span>
+        <strong>Patch &amp; tarball exports</strong>
+        <span>Generates ready-to-apply unified .diff fixes and verified POSIX ustar tarballs for arXiv submission.</span>
       </div>
       <div class="proof-item">
-        <strong>Reproducible receipts</strong>
-        <span>Exports SHA-256 hashes and structured JSON reports for lab archives and co-author sign-off.</span>
+        <strong>Accessible figure proofing</strong>
+        <span>Verifies 300+ DPI print density and renders Deuteranopia and Protanopia views side by side.</span>
       </div>
     </section>
   </main>`;
@@ -529,10 +495,37 @@ function renderToolPage(tool) {
         <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
           <button class="btn btn-primary" type="button" id="runBibAuditBtn">Run BibTeX Audit</button>
           <button class="btn btn-outline" type="button" id="downloadCleanBibBtn" disabled>Download Clean .bib</button>
+          <button class="btn btn-outline" type="button" id="downloadBibDiffBtn" disabled>Download Fix .diff Patch</button>
         </div>
       </div>
       <div id="toolStatus"></div>
       <div id="toolResult"></div>`
+    );
+  }
+
+  if (tool.id === "arxiv-pack") {
+    return renderToolShell(
+      tool,
+      `<div class="dropzone" id="arxivDropzone">
+        ${tool.dropArt}
+        <h2>Drop your LaTeX source bundle</h2>
+        <p>Select multiple files (.tex, .bib, .bbl, .png, .pdf, .sty) · Builds a POSIX ustar .tar locally · 0 B uploaded</p>
+        <div class="dropzone-actions">
+          <label class="btn btn-primary">Select Bundle Files<input id="arxivFileInput" type="file" multiple accept=".tex,.bib,.bbl,.sty,.cls,.png,.jpg,.jpeg,.pdf,.eps,.txt" hidden/></label>
+          <button class="btn btn-outline" type="button" id="loadArxivSampleBtn">Load Sample Bundle (main.tex + refs.bib + fig1.png)</button>
+        </div>
+      </div>
+      <div id="toolStatus"></div>
+      <div id="toolResult"></div>`,
+      `<div class="panel">
+        <h3>Enforced arXiv &amp; IEEE rules</h3>
+        <ul class="step-list">
+          <li><span class="step-num">1</span><span>Ensures <code>\\pdfoutput=1</code> in lines 1–5 (auto-prepended in clean .tar).</span></li>
+          <li><span class="step-num">2</span><span>Enforces 50 MB package cap and strips <code>.aux</code>, <code>.log</code>, <code>.DS_Store</code> junk.</span></li>
+          <li><span class="step-num">3</span><span>Detects forbidden absolute paths, missing <code>\\includegraphics</code>, and dangling <code>\\ref</code>/<code>\\cite</code>.</span></li>
+          <li><span class="step-num">4</span><span>Packs deterministic 512-byte POSIX <code>ustar</code> headers with verified octal checksums + 1024 B EOF trailer.</span></li>
+        </ul>
+      </div>`
     );
   }
 
@@ -573,6 +566,8 @@ function renderToolPage(tool) {
         <textarea class="field-textarea" id="texInput" spellcheck="false" placeholder="\\documentclass{article}..."></textarea>
         <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
           <button class="btn btn-primary" type="button" id="runTexLintBtn">Run LaTeX Lint</button>
+          <button class="btn btn-outline" type="button" id="downloadTexDiffBtn" disabled>Download Fix .diff Patch</button>
+          <button class="btn btn-outline" type="button" id="downloadFixedTexBtn" disabled>Download Fixed .tex</button>
           <button class="btn btn-outline" type="button" id="copyFixCmdBtn" disabled>Copy Fix Commands</button>
         </div>
       </div>
@@ -672,12 +667,45 @@ function wireDropzone(el, onFile) {
 }
 
 function bindHome() {
-  const stage = document.getElementById("heroLiveStage");
-  if (!stage) return;
-  stage.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-preview]");
-    if (!btn) return;
-    stage.innerHTML = renderHeroStage(btn.dataset.preview);
+  const drop = document.getElementById("heroDropzone");
+  const fileIn = document.getElementById("heroPdfInput");
+  const runBtn = document.getElementById("heroRunNeuripsBtn");
+  const out = document.getElementById("heroDeskOutput");
+  if (!drop || !out) return;
+
+  async function runQuickPreflight(bytes, name) {
+    out.innerHTML = `<div class="desk-slip-head"><span>Measuring ${esc(name)} locally…</span><span>0 B uploaded</span></div>`;
+    try {
+      const report = await runVenuePreflight(bytes, "neurips");
+      const verdictCls = report.summary.failed === 0 ? "pill-ok" : "pill-bad";
+      const topChecks = report.checks.slice(0, 4);
+      out.innerHTML = `
+        <div class="desk-slip-head">
+          <strong>${esc(name)}</strong>
+          <span class="pill ${verdictCls}">${esc(report.summary.verdict)} · ${report.summary.passed} pass / ${report.summary.failed} fail</span>
+        </div>
+        <ul class="desk-slip-rows">
+          ${topChecks.map((c) => `<li><span>${esc(c.label)}</span><code>${esc(c.measured)}</code></li>`).join("")}
+        </ul>
+        <div class="desk-slip-foot">
+          <span>NeurIPS 2026 rules · 0 B uploaded</span>
+          <a href="${linkTo("venue-preflight")}">Open full preflight →</a>
+        </div>`;
+    } catch (err) {
+      out.innerHTML = `<div class="toast-bar error">Could not inspect PDF: ${esc(err.message)}</div>`;
+    }
+  }
+
+  wireDropzone(drop, async (f) => {
+    runQuickPreflight(new Uint8Array(await f.arrayBuffer()), f.name);
+  });
+  fileIn?.addEventListener("change", async (e) => {
+    const f = e.target.files?.[0];
+    if (f) runQuickPreflight(new Uint8Array(await f.arrayBuffer()), f.name);
+  });
+  runBtn?.addEventListener("click", async () => {
+    const sample = await generateSamplePaperPdf("neurips_violation");
+    runQuickPreflight(sample.bytes, sample.name);
   });
 }
 
@@ -761,18 +789,25 @@ function bindVenuePreflight() {
 function bindBibtexAudit() {
   const input = document.getElementById("bibInput");
   const dlBtn = document.getElementById("downloadCleanBibBtn");
+  const diffBtn = document.getElementById("downloadBibDiffBtn");
   let lastClean = "";
+  let lastDiff = "";
 
   function run() {
     const res = auditBibtex(input.value);
     lastClean = res.cleanedBib;
+    lastDiff = res.unifiedDiff || "";
     dlBtn.disabled = !lastClean;
+    if (diffBtn) diffBtn.disabled = !lastDiff;
     setStatus(`Parsed ${res.stats.entries} entries locally (${res.stats.errors} errors, ${res.stats.warnings} warnings, ${res.stats.protectedTerms} proper nouns auto-protected).`);
     document.getElementById("toolResult").innerHTML = `
       <div class="result-box">
         <div class="result-head">
           <strong>BibTeX Audit Report</strong>
-          <span class="pill ${res.stats.errors === 0 ? "pill-ok" : "pill-bad"}">${res.stats.duplicates} duplicates · ${res.stats.errors} errors</span>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="pill ${res.stats.errors === 0 ? "pill-ok" : "pill-bad"}">${res.stats.duplicates} duplicates · ${res.stats.errors} errors</span>
+            ${lastDiff ? `<button class="btn btn-primary btn-sm" id="resDlBibDiffBtn" type="button">Download Fix .diff Patch</button>` : ""}
+          </div>
         </div>
         <div class="result-body">
           <div class="metric-row">
@@ -794,10 +829,15 @@ function bindBibtexAudit() {
               `).join("")}
             </tbody>
           </table>
+          <h3 style="margin:16px 0 8px;font-size:13.5px;">Unified Auto-Fix Patch (.diff)</h3>
+          <pre class="code-out">${formatDiffHtml(lastDiff)}</pre>
           <h3 style="margin:16px 0 8px;font-size:13.5px;">Cleaned .bib preview</h3>
           <pre class="code-out">${esc(res.cleanedBib || "(empty)")}</pre>
         </div>
       </div>`;
+    document.getElementById("resDlBibDiffBtn")?.addEventListener("click", () => {
+      if (lastDiff) downloadBlob(new Blob([lastDiff], { type: "text/x-diff;charset=utf-8" }), "references_autofix.diff");
+    });
   }
 
   document.getElementById("loadBibSampleBtn").addEventListener("click", () => {
@@ -814,6 +854,99 @@ function bindBibtexAudit() {
   document.getElementById("runBibAuditBtn").addEventListener("click", run);
   dlBtn.addEventListener("click", () => {
     if (lastClean) downloadBlob(new Blob([lastClean], { type: "text/plain;charset=utf-8" }), "references_cleaned.bib");
+  });
+  diffBtn?.addEventListener("click", () => {
+    if (lastDiff) downloadBlob(new Blob([lastDiff], { type: "text/x-diff;charset=utf-8" }), "references_autofix.diff");
+  });
+}
+
+function bindArxivPack() {
+  const drop = document.getElementById("arxivDropzone");
+  const fileIn = document.getElementById("arxivFileInput");
+  const sampleBtn = document.getElementById("loadArxivSampleBtn");
+
+  async function execute(files) {
+    try {
+      setStatus(`Auditing ${files.length} bundle files and building POSIX ustar .tar in RAM…`);
+      const res = await runArxivTarballPreflight(files);
+      const pillCls = res.summary.failed === 0 ? "pill-ok" : "pill-bad";
+      setStatus(`Packed ${res.packedFiles.length} clean files into ${res.tarTotalBytes.toLocaleString()} B POSIX ustar archive (0 B uploaded).`);
+      document.getElementById("toolResult").innerHTML = `
+        <div class="result-box">
+          <div class="result-head">
+            <strong>arXiv &amp; IEEE eXpress Tarball Preflight</strong>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span class="pill ${pillCls}">${esc(res.summary.verdict)} (${res.summary.passed} pass / ${res.summary.warned} auto-fixed / ${res.summary.failed} fail)</span>
+              <button class="btn btn-primary btn-sm" id="downloadArxivTarBtn" type="button">Download Clean .tar</button>
+            </div>
+          </div>
+          <div class="result-body">
+            <div class="metric-row">
+              <div class="metric-cell"><span>Packed files</span><strong>${res.packedFiles.length}</strong></div>
+              <div class="metric-cell"><span>Tarball size</span><strong>${(res.tarTotalBytes / 1024).toFixed(1)} KB</strong></div>
+              <div class="metric-cell"><span>POSIX blocks</span><strong>${res.tarBlockCount} × 512 B</strong></div>
+              <div class="metric-cell"><span>Uploaded</span><strong>0 B</strong></div>
+            </div>
+            <table class="audit-table">
+              <thead><tr><th>Rule</th><th>Status</th><th>Measured</th><th>Requirement</th></tr></thead>
+              <tbody>
+                ${res.checks.map((c) => `
+                  <tr>
+                    <td>${esc(c.label)}</td>
+                    <td><span class="pill ${c.status === "pass" ? "pill-ok" : c.status === "warn" ? "pill-warn" : "pill-bad"}">${c.status.toUpperCase()}</span></td>
+                    <td><code>${esc(c.measured)}</code></td>
+                    <td>${esc(c.expected)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+            <h3 style="margin:16px 0 8px;font-size:13.5px;">Verified POSIX ustar archive entries (arxiv_submission_ready.tar)</h3>
+            <table class="audit-table">
+              <thead><tr><th>Archive Path</th><th>Payload Size</th><th>Header Checksum (Octal)</th></tr></thead>
+              <tbody>
+                ${res.tarVerify.entries.map((e) => `
+                  <tr>
+                    <td><code>${esc(e.name)}</code></td>
+                    <td><code>${e.size.toLocaleString()} B</code></td>
+                    <td><code>0${esc(e.checksumOctal)}</code></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+            <div style="margin-top:12px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);">TAR SHA-256: ${esc(res.tarSha256)}</div>
+          </div>
+        </div>`;
+      document.getElementById("downloadArxivTarBtn").addEventListener("click", () => {
+        downloadBlob(new Blob([res.tarBytes], { type: "application/x-tar" }), "arxiv_submission_ready.tar");
+      });
+    } catch (err) {
+      setStatus(`arXiv preflight failed: ${err.message}`, true);
+    }
+  }
+
+  async function readFileList(fileList) {
+    const arr = Array.from(fileList || []);
+    if (!arr.length) return;
+    const bundle = [];
+    for (const f of arr) {
+      bundle.push({ name: f.webkitRelativePath || f.name, bytes: new Uint8Array(await f.arrayBuffer()) });
+    }
+    execute(bundle);
+  }
+
+  fileIn?.addEventListener("change", (e) => readFileList(e.target.files));
+  if (drop) {
+    ["dragenter", "dragover"].forEach((ev) => {
+      drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("dragover"); });
+    });
+    ["dragleave", "drop"].forEach((ev) => {
+      drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("dragover"); });
+    });
+    drop.addEventListener("drop", (e) => readFileList(e.dataTransfer?.files));
+  }
+  sampleBtn?.addEventListener("click", async () => {
+    const bundle = await generateSampleArxivBundle();
+    execute(bundle);
   });
 }
 
@@ -875,18 +1008,30 @@ function bindBlindAnonymize() {
 function bindLatexLint() {
   const input = document.getElementById("texInput");
   const copyBtn = document.getElementById("copyFixCmdBtn");
+  const diffBtn = document.getElementById("downloadTexDiffBtn");
+  const fixedBtn = document.getElementById("downloadFixedTexBtn");
   let lastFixes = "";
+  let lastDiff = "";
+  let lastFixedTex = "";
 
   function run() {
     const res = lintLatex(input.value);
     lastFixes = res.fixCommands;
+    lastDiff = res.unifiedDiff || "";
+    lastFixedTex = res.fixedTex || "";
     copyBtn.disabled = !lastFixes;
-    setStatus(`Scanned ${res.lineCount} lines (${res.errors} errors, ${res.warnings} warnings, ${res.labelCount} labels, ${res.refCount} refs).`);
+    if (diffBtn) diffBtn.disabled = !lastDiff;
+    if (fixedBtn) fixedBtn.disabled = !lastFixedTex;
+    setStatus(`Scanned ${res.lineCount} lines (${res.errors} errors, ${res.warnings} warnings, ${res.autoFixCount} deterministic auto-fixes staged in .diff patch).`);
     document.getElementById("toolResult").innerHTML = `
       <div class="result-box">
         <div class="result-head">
-          <strong>LaTeX Lint Findings</strong>
-          <span class="pill ${res.errors === 0 ? "pill-warn" : "pill-bad"}">${res.findings.length} items</span>
+          <strong>LaTeX Lint &amp; Auto-Fix Patch</strong>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="pill ${res.errors === 0 ? "pill-warn" : "pill-bad"}">${res.findings.length} items · ${res.autoFixCount} auto-fixed</span>
+            ${lastDiff ? `<button class="btn btn-primary btn-sm" id="resDlTexDiffBtn" type="button">Download Fix .diff Patch</button>` : ""}
+            ${lastFixedTex ? `<button class="btn btn-outline btn-sm" id="resDlFixedTexBtn" type="button">Download Fixed .tex</button>` : ""}
+          </div>
         </div>
         <div class="result-body">
           <table class="audit-table">
@@ -902,10 +1047,18 @@ function bindLatexLint() {
               `).join("")}
             </tbody>
           </table>
+          <h3 style="margin:16px 0 8px;font-size:13.5px;">Unified Auto-Fix Patch (.diff)</h3>
+          <pre class="code-out">${formatDiffHtml(lastDiff)}</pre>
           <h3 style="margin:16px 0 8px;font-size:13.5px;">Copyable fix checklist</h3>
           <pre class="code-out">${esc(res.fixCommands || "No fixes needed.")}</pre>
         </div>
       </div>`;
+    document.getElementById("resDlTexDiffBtn")?.addEventListener("click", () => {
+      if (lastDiff) downloadBlob(new Blob([lastDiff], { type: "text/x-diff;charset=utf-8" }), "manuscript_autofix.diff");
+    });
+    document.getElementById("resDlFixedTexBtn")?.addEventListener("click", () => {
+      if (lastFixedTex) downloadBlob(new Blob([lastFixedTex], { type: "text/plain;charset=utf-8" }), "main_fixed.tex");
+    });
   }
 
   document.getElementById("loadTexSampleBtn").addEventListener("click", () => {
@@ -920,6 +1073,12 @@ function bindLatexLint() {
     }
   });
   document.getElementById("runTexLintBtn").addEventListener("click", run);
+  diffBtn?.addEventListener("click", () => {
+    if (lastDiff) downloadBlob(new Blob([lastDiff], { type: "text/x-diff;charset=utf-8" }), "manuscript_autofix.diff");
+  });
+  fixedBtn?.addEventListener("click", () => {
+    if (lastFixedTex) downloadBlob(new Blob([lastFixedTex], { type: "text/plain;charset=utf-8" }), "main_fixed.tex");
+  });
   copyBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(lastFixes);
@@ -1102,6 +1261,7 @@ function mount() {
   else if (ROUTE === "pricing") bindPricing();
   else if (ROUTE === "venue-preflight") bindVenuePreflight();
   else if (ROUTE === "bibtex-audit") bindBibtexAudit();
+  else if (ROUTE === "arxiv-pack") bindArxivPack();
   else if (ROUTE === "blind-anonymize") bindBlindAnonymize();
   else if (ROUTE === "latex-lint") bindLatexLint();
   else if (ROUTE === "figure-check") bindFigureCheck();
