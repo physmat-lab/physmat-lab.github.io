@@ -9,7 +9,7 @@ import {
   PRESET_NAMES_ZH,
   BEND_SAMPLE_ZH,
   DFM_RULE_ZH,
-} from "./i18n.js";
+} from "./i18n.js?v=a98321d0";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -1359,7 +1359,20 @@ function renderBendDfm(tool) {
 }
 
 /* Pricing page */
+const KOVA_CUT_CHECKOUT = {
+  proCreem: "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
+  teamCreem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  cnAfdian: "https://ifdian.net/item/14705ee804f011f2be95525400c8052f",
+};
+
 function renderPricing() {
+  const zh = isZh();
+  const proPrimary = zh ? KOVA_CUT_CHECKOUT.cnAfdian : KOVA_CUT_CHECKOUT.proCreem;
+  const proAlt = zh ? KOVA_CUT_CHECKOUT.proCreem : KOVA_CUT_CHECKOUT.cnAfdian;
+  const proAltLabel = zh ? "国际卡 / Apple Pay 结账 →" : "CN WeChat / Alipay →";
+  const teamAltHtml = zh
+    ? `<a class="btn-link-alt" href="${KOVA_CUT_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" data-checkout-role="team_alt" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;">国内微信 / 支付宝通道 →</a>`
+    : `<a class="btn-link-alt" href="${KOVA_CUT_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" data-checkout-role="team_alt" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;">CN WeChat / Alipay →</a>`;
   return `
     ${renderTopbar("pricing")}
     <main class="wrap">
@@ -1392,7 +1405,10 @@ function renderPricing() {
             <li>${t("tier_pro_f3")}</li>
             <li>${t("tier_pro_f4")}</li>
           </ul>
-          <a class="btn-primary" href="#license-activate">${t("tier_pro_cta")}</a>
+          <div>
+            <a class="btn-primary" href="${proPrimary}" target="_blank" rel="noopener" data-checkout-role="pro_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("tier_pro_cta")}</a>
+            <a class="btn-link-alt" href="${proAlt}" target="_blank" rel="noopener" data-checkout-role="pro_alt" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;">${proAltLabel}</a>
+          </div>
         </div>
         <div class="price-card">
           <div>
@@ -1405,7 +1421,10 @@ function renderPricing() {
             <li>${t("tier_team_f3")}</li>
             <li>${t("tier_team_f4")}</li>
           </ul>
-          <a class="btn-secondary" href="#license-activate">${t("tier_team_cta")}</a>
+          <div>
+            <a class="btn-secondary" href="${KOVA_CUT_CHECKOUT.teamCreem}" target="_blank" rel="noopener" data-checkout-role="team_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("tier_team_cta")}</a>
+            ${teamAltHtml}
+          </div>
         </div>
       </div>
 
@@ -1783,15 +1802,29 @@ function wireShopQuote() {
 }
 
 function wirePricing() {
+  const out = document.getElementById("lic-result");
+  try {
+    const raw = localStorage.getItem("kova_cut_license_v1");
+    if (raw && out) {
+      const saved = JSON.parse(raw);
+      if (saved?.code && saved?.tier) {
+        out.innerHTML = `<div class="notice-bar ok">${t("lic_ok")} (${esc(saved.tier)} · ${esc(saved.code)})</div>`;
+      }
+    }
+  } catch (_) {}
   document.getElementById("btn-lic-check")?.addEventListener("click", () => {
     const val = document.getElementById("lic-input")?.value || "";
     const res = verifyKovaLicenseKey(val);
-    const out = document.getElementById("lic-result");
     if (!out) return;
     if (res.valid) {
+      try { localStorage.setItem("kova_cut_license_v1", JSON.stringify({ tier: res.tier, code: res.code, activatedAt: new Date().toISOString() })); } catch (_) {}
       out.innerHTML = `<div class="notice-bar ok">${t("lic_ok")} (${esc(res.tier)} · ${esc(res.code)}).</div>`;
     } else {
-      out.innerHTML = `<div class="notice-bar warn">${t("lic_bad")}</div>`;
+      const zh = isZh();
+      const buyHtml = zh
+        ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_CUT_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">还没有激活码？微信/支付宝立即开通 Pro →</a><a href="${KOVA_CUT_CHECKOUT.proCreem}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">国际卡 / Apple Pay 结账 →</a></div>`
+        : `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_CUT_CHECKOUT.proCreem}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Need a key? Buy Pro (Card / Apple Pay) →</a><a href="${KOVA_CUT_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">CN WeChat / Alipay →</a></div>`;
+      out.innerHTML = `<div class="notice-bar warn"><div>${t("lic_bad")}</div>${buyHtml}</div>`;
     }
   });
 }

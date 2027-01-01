@@ -16,7 +16,7 @@ import {
   sha256Hex,
 } from "./paper_engine.js";
 
-import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js";
+import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=27d440f5";
 
 const BASE = document.documentElement.dataset.base || ".";
 const ROUTE = document.documentElement.dataset.route || "home";
@@ -331,7 +331,18 @@ function renderHome() {
   </main>`;
 }
 
+const KOVA_PAPER_CHECKOUT = {
+  proCreem: "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v",
+  teamCreem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  cnAfdian: "https://ifdian.net/item/f045903a04f211f2b55952540083324c",
+};
+
 function renderPricing() {
+  const zh = isZh();
+  const proPrimary = zh ? KOVA_PAPER_CHECKOUT.cnAfdian : KOVA_PAPER_CHECKOUT.proCreem;
+  const proAlt = zh ? KOVA_PAPER_CHECKOUT.proCreem : KOVA_PAPER_CHECKOUT.cnAfdian;
+  const proAltLabel = zh ? "国际卡 / Apple Pay 结账 →" : "CN WeChat / Alipay →";
+  const teamAltLabel = zh ? "国内微信 / 支付宝通道 →" : "CN WeChat / Alipay →";
   return `
   <main class="wrap">
     <div class="tool-page-head">
@@ -366,7 +377,10 @@ function renderPricing() {
           <li>${t("p_2_f4")}</li>
           <li>${t("p_2_f5")}</li>
         </ul>
-        <a class="btn btn-primary" href="#license-activate">${t("p_cta_2")}</a>
+        <div>
+          <a class="btn btn-primary" href="${proPrimary}" target="_blank" rel="noopener" data-checkout-role="pro_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("p_cta_2")}</a>
+          <a class="btn-link-alt" href="${proAlt}" target="_blank" rel="noopener" data-checkout-role="pro_alt" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;">${proAltLabel}</a>
+        </div>
       </div>
       <div class="price-card">
         <div class="price-tier">${t("p_tier_3")}</div>
@@ -380,7 +394,10 @@ function renderPricing() {
           <li>${t("p_3_f4")}</li>
           <li>${t("p_3_f5")}</li>
         </ul>
-        <a class="btn btn-dark" href="#license-activate">${t("p_cta_3")}</a>
+        <div>
+          <a class="btn btn-dark" href="${KOVA_PAPER_CHECKOUT.teamCreem}" target="_blank" rel="noopener" data-checkout-role="team_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("p_cta_3")}</a>
+          <a class="btn-link-alt" href="${KOVA_PAPER_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" data-checkout-role="team_alt" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;">${teamAltLabel}</a>
+        </div>
       </div>
     </div>
 
@@ -1243,7 +1260,11 @@ function bindPricing() {
       try { localStorage.setItem("kova_paper_license_v1", JSON.stringify({ tier: res.tier, code: res.code, activatedAt: new Date().toISOString() })); } catch {}
       out.innerHTML = `<div class="toast-bar">${t("lic_activated")}<strong>${esc(res.tier)}</strong> (${esc(res.code)}) · ${t("lic_zero")}</div>`;
     } else {
-      out.innerHTML = `<div class="toast-bar error">${t("lic_bad")}</div>`;
+      const zh = isZh();
+      const buyHtml = zh
+        ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PAPER_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">还没有激活码？微信/支付宝立即开通 Pro →</a><a href="${KOVA_PAPER_CHECKOUT.proCreem}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">国际卡 / Apple Pay 结账 →</a></div>`
+        : `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PAPER_CHECKOUT.proCreem}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Need a key? Buy Pro (Card / Apple Pay) →</a><a href="${KOVA_PAPER_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">CN WeChat / Alipay →</a></div>`;
+      out.innerHTML = `<div class="toast-bar error"><div>${t("lic_bad")}</div>${buyHtml}</div>`;
     }
   });
 }

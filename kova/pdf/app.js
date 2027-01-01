@@ -22,7 +22,7 @@ import {
   runCompliancePreflight,
 } from "./pdf_engine.js";
 
-import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js";
+import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=4508db78";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -569,7 +569,18 @@ function renderHome() {
   `;
 }
 
+const KOVA_PDF_CHECKOUT = {
+  proCreem: "https://www.creem.io/product/prod_6i7oLA66jeyrBILpkCfT7b",
+  teamCreem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  cnAfdian: "https://ifdian.net/item/643102e804f011f29492525400c8052f",
+};
+
 function renderPricing() {
+  const zh = isZh();
+  const proPrimary = zh ? KOVA_PDF_CHECKOUT.cnAfdian : KOVA_PDF_CHECKOUT.proCreem;
+  const proAlt = zh ? KOVA_PDF_CHECKOUT.proCreem : KOVA_PDF_CHECKOUT.cnAfdian;
+  const proAltLabel = zh ? "国际卡 / Apple Pay 结账 →" : "CN WeChat / Alipay →";
+  const teamAltLabel = zh ? "国内微信 / 支付宝通道 →" : "CN WeChat / Alipay →";
   return `
     <main class="wrap">
       <div class="tool-hero">
@@ -603,7 +614,10 @@ function renderPricing() {
             <li>${t("tier_pro_f3")}</li>
             <li>${t("tier_pro_f4")}</li>
           </ul>
-          <a class="btn-primary" href="#license-activate">${t("tier_pro_cta")}</a>
+          <div>
+            <a class="btn-primary" href="${proPrimary}" target="_blank" rel="noopener" data-checkout-role="pro_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("tier_pro_cta")}</a>
+            <a class="btn-link-alt" href="${proAlt}" target="_blank" rel="noopener" data-checkout-role="pro_alt" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;">${proAltLabel}</a>
+          </div>
         </div>
         <div class="price-card">
           <div>
@@ -617,7 +631,10 @@ function renderPricing() {
             <li>${t("tier_team_f3")}</li>
             <li>${t("tier_team_f4")}</li>
           </ul>
-          <a class="btn-secondary" href="#license-activate">${t("tier_team_cta")}</a>
+          <div>
+            <a class="btn-secondary" href="${KOVA_PDF_CHECKOUT.teamCreem}" target="_blank" rel="noopener" data-checkout-role="team_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("tier_team_cta")}</a>
+            <a class="btn-link-alt" href="${KOVA_PDF_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" data-checkout-role="team_alt" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;">${teamAltLabel}</a>
+          </div>
         </div>
       </div>
 
@@ -1139,7 +1156,11 @@ function mount() {
         try { localStorage.setItem("kova_pdf_license_v1", JSON.stringify({ tier: res.tier, code: res.code, activatedAt: new Date().toISOString() })); } catch {}
         licOut.innerHTML = `<div class="notice-bar ok">${t("lic_activated_prefix")}<strong>${escHtml(res.tier)}</strong> (${escHtml(res.code)}) · ${t("lic_zero_sent")}</div>`;
       } else {
-        licOut.innerHTML = `<div class="notice-bar warn">${t("lic_invalid")}</div>`;
+        const zh = isZh();
+        const buyHtml = zh
+          ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PDF_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">还没有激活码？微信/支付宝立即开通 Pro →</a><a href="${KOVA_PDF_CHECKOUT.proCreem}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">国际卡 / Apple Pay 结账 →</a></div>`
+          : `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PDF_CHECKOUT.proCreem}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Need a key? Buy Pro (Card / Apple Pay) →</a><a href="${KOVA_PDF_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">CN WeChat / Alipay →</a></div>`;
+        licOut.innerHTML = `<div class="notice-bar warn"><div>${t("lic_invalid")}</div>${buyHtml}</div>`;
       }
     });
   }
