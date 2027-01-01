@@ -157,14 +157,14 @@
 
     /* Hero: Typst-calm left narrative + Authentic right manuscript sheet */
     .hero {
-      padding-top: 56px;
-      padding-bottom: 108px;
+      padding-top: 48px;
+      padding-bottom: 84px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: 56px;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 48px;
       align-items: center;
     }
 
@@ -172,7 +172,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       font-size: 13px;
       font-weight: 600;
       color: var(--accent-ink);
@@ -189,7 +189,7 @@
 
     h1 {
       margin: 0;
-      font-size: clamp(2.15rem, 3.6vw, 3.1rem);
+      font-size: clamp(2.1rem, 3.4vw, 3.0rem);
       font-weight: 680;
       letter-spacing: -0.038em;
       line-height: 1.09;
@@ -198,15 +198,15 @@
     }
 
     .hero-sub {
-      margin: 18px 0 0;
-      font-size: 16.5px;
-      line-height: 1.58;
+      margin: 16px 0 0;
+      font-size: 16px;
+      line-height: 1.56;
       color: var(--ink-2);
-      max-width: 440px;
+      max-width: 472px;
     }
 
     .hero-actions {
-      margin-top: 28px;
+      margin-top: 24px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -260,10 +260,95 @@
     }
 
     .hero-trust {
-      margin: 22px 0 0;
+      margin: 18px 0 0;
       font-size: 13px;
       color: var(--ink-3);
       line-height: 1.5;
+      text-wrap: balance;
+    }
+
+    .hero-fix-strip {
+      margin-top: 22px;
+      padding: 10px 12px;
+      background: var(--wash);
+      border-left: 2.5px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      max-width: 472px;
+    }
+
+    .hero-fix-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .hero-fix-modes {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-fix-tab {
+      padding: 2px 0;
+      border: 0;
+      border-bottom: 1.5px solid transparent;
+      background: transparent;
+      color: var(--ink-3);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .hero-fix-tab[aria-pressed="true"] {
+      color: var(--accent-ink);
+      border-bottom-color: var(--accent);
+    }
+
+    .hero-fix-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-fix-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink);
+      line-height: 1.4;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .hero-fix-code::-webkit-scrollbar { display: none; }
+
+    .hero-copy-btn {
+      flex-shrink: 0;
+      min-height: 28px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 4px;
+      background: #E2E8F0;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hero-copy-btn:hover { background: #CBD5E1; }
+
+    .hero-toolchain {
+      margin: 12px 0 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      line-height: 1.55;
+      max-width: 472px;
     }
 
     /* Hero Right: Authentic Rendered Manuscript Sheet (NO nested bordered rounded boxes) */
@@ -313,22 +398,22 @@
     .paper-sheet {
       position: relative;
       width: 100%;
-      max-width: 510px;
-      aspect-ratio: 8.5 / 10.2;
+      max-width: 526px;
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 4px;
       box-shadow:
         0 18px 44px -18px rgba(15, 23, 42, 0.14),
         0 2px 8px -2px rgba(15, 23, 42, 0.06);
-      padding: 28px 34px 24px;
+      padding: 36px 50px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 10px;
       overflow: hidden;
     }
 
-    /* Authentic margin-box crop guides (dashed teal lines, zero boxes) */
+    /* Authentic margin-box crop guides (dashed teal lines with 6-10px optical buffer) */
     .margin-guide-v-left,
     .margin-guide-v-right {
       position: absolute;
@@ -338,8 +423,8 @@
       border-left: 1px dashed rgba(15, 118, 110, 0.34);
       pointer-events: none;
     }
-    .margin-guide-v-left { left: 34px; }
-    .margin-guide-v-right { right: 34px; }
+    .margin-guide-v-left { left: 40px; }
+    .margin-guide-v-right { right: 40px; }
 
     .margin-guide-h-top,
     .margin-guide-h-bottom {
@@ -350,18 +435,19 @@
       border-top: 1px dashed rgba(15, 118, 110, 0.34);
       pointer-events: none;
     }
-    .margin-guide-h-top { top: 24px; }
-    .margin-guide-h-bottom { bottom: 42px; }
+    .margin-guide-h-top { top: 28px; }
+    .margin-guide-h-bottom { bottom: 44px; }
 
     .margin-ruler-tag {
       position: absolute;
-      top: 7px;
-      right: 38px;
+      top: 8px;
+      right: 48px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 500;
       color: var(--accent-ink);
       letter-spacing: -0.01em;
+      white-space: nowrap;
     }
 
     .ms-running-head {
@@ -369,8 +455,8 @@
       font-size: 11px;
       color: var(--ink-3);
       text-align: center;
-      padding-top: 2px;
-      padding-bottom: 10px;
+      padding-top: 0;
+      padding-bottom: 8px;
       border-bottom: 1px solid #EEF0F3;
       letter-spacing: 0.01em;
     }
@@ -380,71 +466,123 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding-top: 14px;
-      padding-bottom: 10px;
+      gap: 10px;
+      padding-top: 4px;
+      padding-bottom: 2px;
       font-family: var(--font-serif);
       color: #1E293B;
       min-height: 0;
     }
 
     .ms-title {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
       line-height: 1.24;
       text-align: center;
       color: var(--ink);
       margin: 0;
+      text-wrap: balance;
     }
 
     .ms-author {
-      font-size: 12px;
+      font-size: 11.5px;
       text-align: center;
       color: var(--ink-3);
-      margin: 5px 0 12px;
+      margin: 4px 0 8px;
       font-style: italic;
+    }
+
+    .ms-author-flag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 0 5px;
+      font-style: normal;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--fail);
+      background: var(--fail-bg);
+      vertical-align: middle;
     }
 
     .ms-section-h {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--ink);
-      margin: 0 0 4px;
+      margin: 0 0 3px;
     }
 
     .ms-p {
-      font-size: 12px;
-      line-height: 1.46;
+      font-size: 11.5px;
+      line-height: 1.44;
       color: #334155;
       margin: 0;
-      text-align: justify;
+      text-align: left;
     }
 
     .ms-eq {
-      margin: 10px 0 8px;
-      padding: 6px 10px;
+      margin: 8px 0 7px;
+      padding: 7px 12px;
       background: #F8FAFC;
       font-family: var(--font-serif);
-      font-style: italic;
       font-size: 12.5px;
       color: var(--ink);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ms-math {
+      letter-spacing: 0.015em;
+      font-variant-numeric: lining-nums;
+      white-space: nowrap;
+    }
+
+    .ms-math sub {
+      font-size: 0.76em;
+      vertical-align: -0.22em;
+      line-height: 0;
+      margin-left: 0.05em;
+    }
+
+    .ms-math-op {
+      display: inline-block;
+      margin: 0 0.22em;
+      font-style: normal;
+    }
+
+    .ms-math-norm {
+      font-style: normal;
+      font-weight: 400;
+      margin: 0 0.08em;
     }
 
     .ms-eq-num {
       font-style: normal;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--ink-3);
+      flex-shrink: 0;
     }
 
-    .ms-skel {
-      height: 5px;
-      background: #E9EDF2;
-      margin-top: 5px;
-      border-radius: 1px;
+    .ms-pdffonts-mini {
+      padding: 6px 8px;
+      background: #0F172A;
+      color: #CBD5E1;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.48;
+      overflow-x: auto;
+      white-space: pre;
+      scrollbar-width: none;
     }
+    .ms-pdffonts-mini::-webkit-scrollbar { display: none; }
+    .ms-pdffonts-mini .mp-hdr { color: #94A3B8; }
+    .ms-pdffonts-mini .mp-ok { color: #6EE7B7; }
+    .ms-pdffonts-mini .mp-bad { color: #FCA5A5; font-weight: 600; }
+    .ms-pdffonts-mini .mp-warn { color: #FCD34D; font-weight: 600; }
 
     .ms-twocol {
       display: grid;
@@ -471,8 +609,8 @@
 
     /* Offending Figure Overlay (red border-left + soft tint, sharp architectural callout) */
     .ms-fig-wrap {
-      margin-top: 10px;
-      padding: 8px 10px;
+      margin-top: 2px;
+      padding: 7px 9px;
       background: #FFF7F7;
       border-top: 1.5px solid var(--fail);
       border-bottom: 1.5px solid var(--fail);
@@ -487,9 +625,9 @@
 
     .ms-callout {
       display: inline-block;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--fail);
       background: var(--fail-bg);
@@ -503,19 +641,19 @@
 
     .ms-fig-svg {
       width: 100%;
-      height: 104px;
+      height: 80px;
       display: block;
     }
 
     .ms-table-wrap {
-      margin-top: 10px;
+      margin-top: 8px;
       position: relative;
-      width: calc(100% + 22px);
+      width: calc(100% + 12px);
       background: #FFF7F7;
       border-right: 3px solid var(--fail);
       padding: 6px 8px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--ink);
     }
 
@@ -529,20 +667,21 @@
     .ms-table-line:last-child { border-bottom: 0; }
 
     .ms-caption {
-      margin-top: 4px;
-      font-size: 11px;
+      margin-top: 3px;
+      font-size: 10.5px;
       color: var(--ink-3);
-      line-height: 1.35;
+      line-height: 1.32;
     }
 
     .ms-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--ink-3);
-      padding-top: 8px;
+      padding-top: 7px;
       border-top: 1px solid #EEF0F3;
     }
 
@@ -1117,22 +1256,22 @@
       .metric-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
     }
 
-    /* 390px Mobile: Single-row topbar + real manuscript preview visible on screen 1 */
+    /* 390px Mobile: Single-row topbar + full manuscript preview, plot, pdffonts & footer inside 844px fold */
     @media (max-width: 640px) {
       .container {
         padding-left: 16px;
         padding-right: 16px;
       }
-      .topbar-inner { height: 54px; }
+      .topbar-inner { height: 48px; }
       .nav-text-link { display: none; }
-      .nav-cta { min-height: 36px; padding: 0 12px; font-size: 13px; }
-      .hero { padding-top: 20px; padding-bottom: 28px; }
-      .hero-grid { gap: 18px; }
-      .hero-eyebrow { margin-bottom: 8px; font-size: 12px; }
-      h1 { font-size: 28px; line-height: 1.12; }
-      .hero-sub { margin-top: 10px; font-size: 14.5px; line-height: 1.48; }
+      .nav-cta { min-height: 36px; padding: 0 12px; font-size: 12.5px; }
+      .hero { padding-top: 10px; padding-bottom: 24px; }
+      .hero-grid { gap: 10px; }
+      .hero-eyebrow { margin-bottom: 4px; font-size: 11px; }
+      h1 { font-size: 24px; line-height: 1.1; }
+      .hero-sub { margin-top: 6px; font-size: 12.5px; line-height: 1.38; }
       .hero-actions {
-        margin-top: 14px;
+        margin-top: 9px;
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 8px;
@@ -1140,29 +1279,43 @@
       .btn-primary, .btn-quiet {
         min-height: 44px;
         padding: 0 10px;
-        font-size: 13.5px;
+        font-size: 13px;
       }
-      .hero-trust { margin-top: 10px; font-size: 12px; }
-      .preview-stage { gap: 10px; }
+      .hero-trust { margin-top: 6px; font-size: 11px; line-height: 1.35; }
+      .hero-fix-strip { margin-top: 7px; padding: 5px 9px; }
+      .hero-fix-top { margin-bottom: 2px; }
+      .hero-fix-modes { gap: 12px; }
+      .hero-fix-tab { font-size: 10.5px; }
+      .hero-fix-code { font-size: 10px; }
+      .hero-copy-btn { min-height: 24px; padding: 0 8px; font-size: 10.5px; }
+      .hero-toolchain { display: none; }
+      .preview-stage { gap: 6px; }
       .sheet-switcher { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
-      .sheet-tab { padding: 0 6px; font-size: 12px; min-height: 36px; }
+      .sheet-tab { padding: 0 6px; font-size: 11px; min-height: 34px; }
       .paper-sheet {
-        padding: 20px 26px 18px;
-        aspect-ratio: auto;
-        min-height: 332px;
+        padding: 18px 20px 10px;
+        gap: 4px;
       }
-      .margin-guide-v-left { left: 16px; }
-      .margin-guide-v-right { right: 16px; }
-      .margin-guide-h-top { top: 18px; }
-      .margin-guide-h-bottom { bottom: 38px; }
-      .margin-ruler-tag { right: 20px; top: 2px; font-size: 10px; }
-      .ms-title { font-size: 14px; }
-      .ms-author { margin: 4px 0 8px; font-size: 11px; }
-      .ms-p { font-size: 11px; line-height: 1.4; }
-      .ms-eq { margin: 6px 0; font-size: 11px; }
-      .ms-callout { font-size: 10px; white-space: nowrap; }
-      .ms-fig-svg { height: 70px; }
-      .ms-table-wrap { width: calc(100% + 12px); font-size: 10px; }
+      .margin-guide-v-left { left: 12px; }
+      .margin-guide-v-right { right: 12px; }
+      .margin-guide-h-top { top: 15px; }
+      .margin-guide-h-bottom { bottom: 26px; }
+      .margin-ruler-tag { right: 19px; top: 2px; font-size: 9px; }
+      .ms-running-head { font-size: 9.5px; padding-bottom: 3px; }
+      .ms-body { gap: 4px; padding-top: 1px; padding-bottom: 0; }
+      .ms-title { font-size: 12.5px; line-height: 1.18; }
+      .ms-author { margin: 1px 0 3px; font-size: 9.5px; }
+      .ms-author-flag { font-size: 9px; padding: 0 4px; }
+      .ms-section-h { font-size: 10px; margin-bottom: 1px; }
+      .ms-p { font-size: 10px; line-height: 1.3; }
+      .ms-eq { margin: 3px 0 1px; padding: 3px 8px; font-size: 10px; }
+      .ms-fig-wrap { padding: 4px 6px; margin-top: 1px; }
+      .ms-callout { font-size: 9px; padding: 0 5px; white-space: nowrap; }
+      .ms-fig-svg { height: 42px; }
+      .ms-caption { font-size: 9px; margin-top: 1px; }
+      .ms-pdffonts-mini { font-size: 9px; padding: 3px 6px; line-height: 1.3; }
+      .ms-footer { font-size: 9px; padding-top: 4px; }
+      .ms-table-wrap { width: calc(100% + 6px); font-size: 9.5px; }
       .workbench-band { padding-top: 32px; padding-bottom: 40px; }
       .drop-strip { flex-direction: column; align-items: stretch; }
       .wb-controls { width: 100%; }
@@ -1219,11 +1372,11 @@
         <div>
           <p class="hero-eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Offline PDF Pre-Flight</span>
+            <span>Offline TeX &amp; PDF Pre-Flight</span>
           </p>
           <h1 id="hero-title">Catch paper format rejections before upload.</h1>
           <p class="hero-sub">
-            Scan Type-3 fonts, raster DPI, margin boxes, and double-blind metadata leaks strictly in local browser memory. Zero bytes leave your machine.
+            Audit Type-3 fonts, DPI, margins, and metadata leaks locally—plus CLI checks for TeX Live, XeLaTeX/ctexbook, BibTeX/Biber, and <code>chktex</code>.
           </p>
           <div class="hero-actions">
             <button type="button" class="btn-primary" id="btn-hero-choose" aria-label="Choose a local PDF manuscript to scan">
@@ -1234,7 +1387,22 @@
             </a>
           </div>
           <p class="hero-trust">
-            Browser ArrayBuffer PDF parser · NeurIPS, IEEEtran &amp; Thesis · $19 once
+            Zero bytes leave your machine · IEEE PDF eXpress ready · $19&nbsp;once
+          </p>
+          <div class="hero-fix-strip" aria-label="Copy-pasteable Type-3 font remediation command">
+            <div class="hero-fix-top">
+              <div class="hero-fix-modes" role="group" aria-label="Switch remediation snippet">
+                <button type="button" class="hero-fix-tab" data-hero-fix="mpl" aria-pressed="true">Matplotlib Type 42</button>
+                <button type="button" class="hero-fix-tab" data-hero-fix="gs" aria-pressed="false">Ghostscript /prepress</button>
+              </div>
+              <button type="button" class="hero-copy-btn" id="btn-hero-copy-fix" aria-label="Copy remediation command">Copy Fix</button>
+            </div>
+            <div class="hero-fix-row">
+              <code class="hero-fix-code" id="hero-fix-code">plt.rcParams['pdf.fonttype'] = 42</code>
+            </div>
+          </div>
+          <p class="hero-toolchain">
+            CLI: pdffonts · chktex · BibTeX/Biber · ctexbook · .log&nbsp;\hbox
           </p>
         </div>
 
@@ -1250,12 +1418,12 @@
             <div class="margin-guide-v-right" aria-hidden="true"></div>
             <div class="margin-guide-h-top" aria-hidden="true"></div>
             <div class="margin-guide-h-bottom" aria-hidden="true"></div>
-            <span class="margin-ruler-tag" id="ms-ruler-tag">612×792 pt · 1.0 in margin</span>
+            <span class="margin-ruler-tag" id="ms-ruler-tag">612×792 pt · 1.5 in L/R · 1.0 in T/B</span>
 
             <div class="ms-running-head" id="ms-running-head">NeurIPS 2026 · Double-Blind Review Copy</div>
             <div class="ms-body" id="ms-body"></div>
             <div class="ms-footer" id="ms-footer">
-              <span>Page 4 of 9 · Obj 47</span>
+              <span>Page 4 of 9 · Obj 47/52</span>
               <span class="is-fail">3 Blockers Found</span>
             </div>
           </div>
@@ -1399,13 +1567,13 @@
           <div class="scope-col">
             <h3>Deterministic CLI + CI Gate</h3>
             <p>
-              Includes cross-platform pre-commit scripts wrapping <code>pdffonts</code>, <code>chktex</code>, <code>qpdf</code>, and Ghostscript <code>/prepress</code> re-distillation for reproducible builds.
+              Cross-platform pre-commit scripts wrapping <code>pdffonts</code>, <code>chktex</code>, <code>BibTeX/Biber</code>, <code>.log</code> Overfull <code>\hbox</code> scans, <code>qpdf</code>, and Ghostscript <code>/prepress</code> for IEEE PDF eXpress.
             </p>
           </div>
           <div class="scope-col">
             <h3>Clean Venue Starters</h3>
             <p>
-              Ships clean <code>.tex</code> / <code>.cls</code> templates for NeurIPS 2026, IEEEtran conference &amp; journal, Springer LNCS, and GB/T 7714-2015 doctoral dissertations.
+              Ships clean TeX Live / XeLaTeX starters for NeurIPS 2026 (5.5 in body), IEEEtran conference &amp; journal, Springer LNCS, and <code>ctexbook</code> GB/T 7714-2015 theses.
             </p>
           </div>
         </div>
@@ -1544,9 +1712,9 @@
           dpiState: "fail",
           author: "\"M. Fan (Lab PC)\"",
           authorState: "fail",
-          rulerTag: "612×792 pt · 1.0 in margin",
+          rulerTag: "612×792 pt · 1.5 in L/R · 1.0 in T/B",
           runningHead: "NeurIPS 2026 · Double-Blind Review Copy",
-          footerLeft: "Page 4 of 9 · Obj 47",
+          footerLeft: "Page 4 of 9 · Obj 47/52",
           footerRight: "3 Blockers Found",
           footerClass: "is-fail",
           pdffonts: [
@@ -1701,8 +1869,8 @@
               "<div>" +
                 "<div class='ms-section-h'>I. INTRODUCTION</div>" +
                 "<p class='ms-p'>Static timing closure under dual-Vt swaps requires strict monotonicity without perturbing slack budgets across boundary paths.</p>" +
-                "<div class='ms-section-h' style='margin-top:10px'>II. RESULTS</div>" +
-                "<p class='ms-p'>Across five open-source benchmarks, leakage drops consistently while respecting slew caps.</p>" +
+                "<div class='ms-section-h' style='margin-top:8px'>II. RESULTS</div>" +
+                "<p class='ms-p'>Across five open benchmarks, leakage drops while respecting slew caps.</p>" +
               "</div>" +
               "<div>" +
                 "<div class='ms-callout'>Overfull \\hbox +5.8 pt</div>" +
@@ -1712,53 +1880,66 @@
                   "<div class='ms-table-line'><span>Optimized</span><span>0.64 mW</span></div>" +
                   "<div class='ms-table-line'><span>Delta</span><span>-55.0%</span></div>" +
                 "</div>" +
-                "<p class='ms-caption'>Obj 39 · Base-14 Helvetica unembedded in plot legend.</p>" +
+                "<p class='ms-caption'>Obj 39 · Base-14 Helvetica unembedded in legend.</p>" +
               "</div>" +
+            "</div>" +
+            "<div class='ms-pdffonts-mini' aria-label='pdffonts excerpt for IEEE preset'>" +
+              "<span class='mp-hdr'>pdffonts IEEEtran.pdf  (IEEE PDF eXpress gate)</span>\n" +
+              "NimbusRomNo9L-Regu   Type 1   <span class='mp-ok'>emb: yes</span>  obj 11\n" +
+              "<span class='mp-warn'>Helvetica (Base-14)  Type 1   emb: no   obj 39 WARN</span>" +
             "</div>";
         } else if (presetKey === "clean_thesis") {
           els.msBody.innerHTML =
             "<div>" +
               "<h2 class='ms-title'>4.2 Spectral Convergence in Closed-Form Scattering</h2>" +
-              "<p class='ms-author'>Chapter 4 · A4 Archival Build (184 Pages)</p>" +
-              "<div class='ms-section-h' style='margin-top:12px'>Theorem 4.1 (Energy Conservation)</div>" +
-              "<p class='ms-p'>For every grazing angle and optical thickness, the reflected radiance integrates to at most unity across the visible spectrum.</p>" +
+              "<p class='ms-author'>Chapter 4 · ctexbook / A4 Archival Build (184 pp.)</p>" +
+              "<div class='ms-section-h' style='margin-top:6px'>Theorem 4.1 (Energy Conservation)</div>" +
+              "<p class='ms-p'>For every grazing angle and optical thickness, reflected radiance integrates to at most unity across the visible spectrum under XeLaTeX/PDF/A-2b.</p>" +
             "</div>" +
             "<div class='ms-fig-wrap is-ok'>" +
               "<span class='ms-callout is-ok'>PDF/A-2b · 0 Type-3 · All Fonts emb: yes</span>" +
-              "<svg class='ms-fig-svg' viewBox='0 0 360 92' role='img' aria-label='Clean vector figure spectrum plot'>" +
-                "<line x1='32' y1='76' x2='342' y2='76' stroke='#94A3B8' stroke-width='1.2'/>" +
-                "<line x1='32' y1='10' x2='32' y2='76' stroke='#94A3B8' stroke-width='1.2'/>" +
-                "<path d='M32 70 C 90 66, 130 22, 195 28 C 255 34, 295 16, 340 20' fill='none' stroke='#0F766E' stroke-width='2.2'/>" +
-                "<path d='M32 72 C 95 70, 150 44, 210 48 C 268 51, 305 32, 340 36' fill='none' stroke='#334155' stroke-width='1.6' stroke-dasharray='4 3'/>" +
-                "<text x='42' y='22' font-family='monospace' font-size='10' fill='#0B544E'>White-furnace &lt;= 1.000 (vector PDF)</text>" +
+              "<svg class='ms-fig-svg' viewBox='0 0 360 80' role='img' aria-label='Clean vector figure spectrum plot'>" +
+                "<line x1='32' y1='68' x2='342' y2='68' stroke='#94A3B8' stroke-width='1.2'/>" +
+                "<line x1='32' y1='8' x2='32' y2='68' stroke='#94A3B8' stroke-width='1.2'/>" +
+                "<path d='M32 62 C 90 58, 130 18, 195 24 C 255 30, 295 14, 340 18' fill='none' stroke='#0F766E' stroke-width='2.2'/>" +
+                "<path d='M32 64 C 95 62, 150 38, 210 42 C 268 45, 305 28, 340 32' fill='none' stroke='#334155' stroke-width='1.6' stroke-dasharray='4 3'/>" +
+                "<text x='42' y='20' font-family='monospace' font-size='10' fill='#0B544E'>White-furnace &lt;= 1.000 (vector PDF)</text>" +
               "</svg>" +
-              "<p class='ms-caption'>Fig. 4.3 — Exported as TrueType Type 42 vector PDF (600 DPI raster parity).</p>" +
+              "<p class='ms-caption'>Fig. 4.3 — Exported as TrueType Type 42 vector PDF (600 DPI parity).</p>" +
+            "</div>" +
+            "<div class='ms-pdffonts-mini' aria-label='pdffonts excerpt for thesis preset'>" +
+              "<span class='mp-hdr'>pdffonts PhD_Thesis.pdf  (GB/T 7714-2015)</span>\n" +
+              "SourceSerif4-Reg     CID TT   <span class='mp-ok'>emb: yes</span>  obj 14\n" +
+              "NotoSerifSC-Reg      CID 0C   <span class='mp-ok'>emb: yes</span>  obj 22" +
             "</div>";
         } else {
           els.msBody.innerHTML =
             "<div>" +
               "<h2 class='ms-title'>Sparse Attention Bounds for Linear-Time Transformers</h2>" +
-              "<p class='ms-author'>Anonymous Author(s) · Blind Review Draft</p>" +
+              "<p class='ms-author'>Anonymous Author(s)<span class='ms-author-flag'>S22 /Info /Author leak</span></p>" +
               "<div class='ms-section-h'>Abstract</div>" +
-              "<p class='ms-p'>We prove a tight spectral approximation bound for chunked sparse attention layers under fixed memory budgets, cutting peak activation memory by 3.4× on 32K-token inputs.</p>" +
-              "<div class='ms-section-h' style='margin-top:11px'>1. Introduction</div>" +
-              "<p class='ms-p'>Standard scaled dot-product attention scales quadratically in sequence length. Let <em>A</em> denote the exact normalized kernel matrix; our block estimator satisfies:</p>" +
-              "<div class='ms-eq'><span>‖A − Ã<sub>k</sub>‖₂ ≤ ε · √(k / n) · log n</span><span class='ms-eq-num'>(1)</span></div>" +
-              "<div class='ms-skel' style='width:100%'></div>" +
-              "<div class='ms-skel' style='width:94%'></div>" +
-              "<div class='ms-skel' style='width:78%'></div>" +
+              "<p class='ms-p'>We prove a tight spectral bound for chunked sparse attention under fixed memory, cutting peak activation RAM by 3.4× at 32K tokens.</p>" +
+              "<div class='ms-section-h' style='margin-top:6px'>1. Introduction</div>" +
+              "<p class='ms-p'>Standard attention scales quadratically with length. For exact kernel matrix <em>A</em> and rank-<em>k</em> estimator <em>Ã</em>:</p>" +
+              "<div class='ms-eq'><span class='ms-math'><span class='ms-math-norm'>‖</span><i>A</i><span class='ms-math-op'>−</span><i>Ã</i><sub><i>k</i></sub><span class='ms-math-norm'>‖</span><sub>2</sub><span class='ms-math-op'>≤</span><i>ε</i><span class='ms-math-op'>·</span>√(<i>k</i> / <i>n</i>)<span class='ms-math-op'>·</span>log <i>n</i></span><span class='ms-eq-num'>(1)</span></div>" +
+              "<p class='ms-p'>Fig. 2 plots perplexity versus context length across three sparsification ratios using the default Matplotlib PDF backend.</p>" +
             "</div>" +
             "<div class='ms-fig-wrap'>" +
               "<span class='ms-callout'>F01 Type-3 · G08 140 DPI (Obj 47/52)</span>" +
-              "<svg class='ms-fig-svg' viewBox='0 0 360 92' role='img' aria-label='Flagged Fig. 2 ablation curve showing Type-3 bitmap font alert'>" +
-                "<line x1='32' y1='76' x2='342' y2='76' stroke='#94A3B8' stroke-width='1.2'/>" +
-                "<line x1='32' y1='10' x2='32' y2='76' stroke='#94A3B8' stroke-width='1.2'/>" +
-                "<path d='M32 22 C 95 28, 150 48, 220 56 C 275 61, 308 66, 340 68' fill='none' stroke='#B91C1C' stroke-width='2.2'/>" +
-                "<path d='M32 34 C 100 40, 155 55, 225 63 C 280 68, 312 71, 340 72' fill='none' stroke='#64748B' stroke-width='1.5' stroke-dasharray='4 3'/>" +
-                "<text x='180' y='26' font-family='monospace' font-size='10' fill='#B91C1C'>matplotlib pdf.fonttype=3</text>" +
-                "<text x='180' y='40' font-family='monospace' font-size='9.5' fill='#475569'>140 DPI raster /Im2</text>" +
+              "<svg class='ms-fig-svg' viewBox='0 0 360 80' role='img' aria-label='Flagged Fig. 2 ablation curve showing Type-3 bitmap font alert'>" +
+                "<line x1='32' y1='68' x2='342' y2='68' stroke='#94A3B8' stroke-width='1.2'/>" +
+                "<line x1='32' y1='8' x2='32' y2='68' stroke='#94A3B8' stroke-width='1.2'/>" +
+                "<path d='M32 18 C 95 24, 150 42, 220 49 C 275 54, 308 58, 340 60' fill='none' stroke='#B91C1C' stroke-width='2.2'/>" +
+                "<path d='M32 29 C 100 35, 155 48, 225 56 C 280 60, 312 63, 340 64' fill='none' stroke='#64748B' stroke-width='1.5' stroke-dasharray='4 3'/>" +
+                "<text x='184' y='22' font-family='monospace' font-size='10' fill='#B91C1C'>matplotlib pdf.fonttype=3</text>" +
+                "<text x='184' y='35' font-family='monospace' font-size='9.5' fill='#475569'>140 DPI raster /Im2</text>" +
               "</svg>" +
-              "<p class='ms-caption'>Fig. 2 — Perplexity vs. context length. Unembedded Type-3 ticks flagged.</p>" +
+              "<p class='ms-caption'>Fig. 2 — Unembedded Type-3 ticks &amp; 140 DPI raster flagged.</p>" +
+            "</div>" +
+            "<div class='ms-pdffonts-mini' aria-label='pdffonts excerpt for NeurIPS preset'>" +
+              "<span class='mp-hdr'>pdffonts submission.pdf  (5.5 in body)</span>\n" +
+              "NimbusRomNo9L-Regu   Type 1   <span class='mp-ok'>emb: yes</span>  obj 12\n" +
+              "<span class='mp-bad'>[none] Fig.2 ticks   Type 3   emb: no   obj 47 FAIL</span>" +
             "</div>";
         }
       }
@@ -2200,6 +2381,37 @@
         }
         var m = state.paymentMethod === "paypal" ? "PayPal" : "Card";
         els.modalStatus.textContent = "Prepared $19 once (" + m + ") offline bundle receipt for " + email + " · 14-day refund protected.";
+      });
+
+      var HERO_FIX_SNIPPETS = {
+        mpl: "plt.rcParams['pdf.fonttype'] = 42",
+        gs: "gs -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -o out.pdf in.pdf"
+      };
+      var heroFixTabs = Array.prototype.slice.call(document.querySelectorAll(".hero-fix-tab"));
+      var heroFixCode = document.getElementById("hero-fix-code");
+      var heroCopyBtn = document.getElementById("btn-hero-copy-fix");
+      var currentHeroFix = HERO_FIX_SNIPPETS.mpl;
+
+      heroFixTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var key = tab.getAttribute("data-hero-fix");
+          currentHeroFix = HERO_FIX_SNIPPETS[key] || HERO_FIX_SNIPPETS.mpl;
+          heroFixCode.textContent = currentHeroFix;
+          heroFixTabs.forEach(function (t) {
+            t.setAttribute("aria-pressed", t === tab ? "true" : "false");
+          });
+        });
+      });
+
+      heroCopyBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentHeroFix).then(function () {
+            heroCopyBtn.textContent = "Copied";
+            setTimeout(function () { heroCopyBtn.textContent = "Copy Fix"; }, 1200);
+          });
+        } else {
+          heroCopyBtn.textContent = "Ready";
+        }
       });
 
       selectPreset("neurips_errors");

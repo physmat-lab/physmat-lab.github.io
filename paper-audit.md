@@ -9,17 +9,29 @@ CLI & Templates
 
 Full Kit · $19 once
 
-Offline PDF Pre-Flight
+Offline TeX & PDF Pre-Flight
 
 Catch paper format rejections before upload.
 
-Scan Type-3 fonts, raster DPI, margin boxes, and double-blind metadata leaks strictly in local browser memory. Zero bytes leave your machine.
+Audit Type-3 fonts, DPI, margins, and metadata leaks locally—plus CLI checks for TeX Live, XeLaTeX/ctexbook, BibTeX/Biber, and
+
+chktex
 
 Choose Local PDF
 
 Inspect Report ↓
 
-Browser ArrayBuffer PDF parser · NeurIPS, IEEEtran & Thesis · $19 once
+Zero bytes leave your machine · IEEE PDF eXpress ready · $19&nbsp;once
+
+Matplotlib Type 42
+
+Ghostscript /prepress
+
+Copy Fix
+
+plt.rcParams['pdf.fonttype'] = 42
+
+CLI: pdffonts · chktex · BibTeX/Biber · ctexbook · .log&nbsp;\hbox
 
 NeurIPS Blind
 
@@ -27,11 +39,11 @@ IEEE 2-Col
 
 Clean Thesis
 
-612×792 pt · 1.0 in margin
+612×792 pt · 1.5 in L/R · 1.0 in T/B
 
 NeurIPS 2026 · Double-Blind Review Copy
 
-Page 4 of 9 · Obj 47
+Page 4 of 9 · Obj 47/52
 
 3 Blockers Found
 
@@ -161,11 +173,21 @@ Unlike 10s web compile walls or third-party grammar APIs, every check runs local
 
 Deterministic CLI + CI Gate
 
-Includes cross-platform pre-commit scripts wrapping
+Cross-platform pre-commit scripts wrapping
 
 pdffonts
 
 chktex
+
+BibTeX/Biber
+
+.log
+
+Overfull
+
+\hbox
+
+scans,
 
 qpdf
 
@@ -173,17 +195,15 @@ qpdf
 
 /prepress
 
-re-distillation for reproducible builds.
+for IEEE PDF eXpress.
 
 Clean Venue Starters
 
-Ships clean
+Ships clean TeX Live / XeLaTeX starters for NeurIPS 2026 (5.5 in body), IEEEtran conference & journal, Springer LNCS, and
 
-.tex
+ctexbook
 
-.cls
-
-templates for NeurIPS 2026, IEEEtran conference & journal, Springer LNCS, and GB/T 7714-2015 doctoral dissertations.
+GB/T 7714-2015 theses.
 
 PaperAudit Local Full Kit
 
