@@ -2,8 +2,9 @@
 <html lang="en" data-lang="en" data-theme="obsidian">
 <head>
   <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
   <title>Higher-Ed &amp; Courseware ADA Title II PDF/UA-1 Auto-Remediation (veraPDF 1.30.4) · PhysMat Lab</title>
+  <link rel="canonical" href="https://physmatlab.com/pdf-ada.html"/>
   <meta name="description" content="Zero-upload FERPA-safe browser PDF/UA-1 &amp; DOJ ADA Title II (WCAG 2.1 AA) audit for university syllabi, Canvas/Brightspace/Moodle PDFs, and online courseware — plus 20s cloud remediation verified by official veraPDF 1.30.4."/>
   <meta name="theme-color" content="#08090A"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
@@ -12,6 +13,13 @@
   <link rel="stylesheet" href="assets/wish_tokens.css"/>
   <link rel="stylesheet" href="assets/wish_design_compiled.css"/>
   <style>
+    html, body { overflow-x: clip; min-height: 100dvh; }
+    input, select, textarea, #ada-voucher-inp { font-size: max(16px, 1rem) !important; }
+    .btn, .seg-btn, .ada-buy-link, #ada-lang-toggle, #ada-preview-btn, #ada-full-btn { min-height: 44px; }
+    .ada-tier-actions { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+    .ada-alt-pay { font-size: .74rem; color: var(--muted); text-align: center; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    .ada-alt-pay:hover { color: var(--ink); }
+    .ada-tiers-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .ada-hero { display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap; margin-bottom:22px; }
     .ada-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(320px,0.95fr); gap:18px; align-items:start; }
     .ada-grid > div { min-width:0; max-width:100%; }
@@ -42,6 +50,18 @@
     @media (max-width: 1024px) { .ada-tiers, .ada-edu-proofs { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (max-width: 900px) { .ada-grid, .ada-rule-list, .ada-compare, .ada-tiers, .ada-edu-proofs { grid-template-columns:1fr; } }
   </style>
+  <script>
+    (function () {
+      var qL = new URLSearchParams(location.search).get("lang");
+      var sL = null;
+      try { sL = localStorage.getItem("wish_lang_vnext"); } catch (e) {}
+      var navLang = String(navigator.language || (navigator.languages && navigator.languages[0]) || "").toLowerCase();
+      var autoLang = navLang.indexOf("zh") >= 0 ? "zh" : "en";
+      var finalLang = (qL === "en" || qL === "zh") ? qL : ((sL === "en" || sL === "zh") ? sL : autoLang);
+      document.documentElement.setAttribute("data-lang", finalLang);
+      document.documentElement.setAttribute("lang", finalLang === "zh" ? "zh-CN" : "en");
+    })();
+  </script>
   <script defer src="assets/wish_manifest.js"></script>
   <script defer src="assets/attribution.js"></script>
   <script defer src="assets/wish_commerce_os.js"></script>
@@ -53,7 +73,6 @@
   <meta property="og:image" content="https://physmatlab.com/assets/og/og_trust.png"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:image" content="https://physmatlab.com/assets/og/og_trust.png"/>
-  <link rel="canonical" href="https://physmatlab.com/pdf-ada.html"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="PhysMat Lab"/>
   <meta property="og:title" content="Higher-Ed &amp; Courseware ADA Title II PDF/UA-1 Auto-Remediation (veraPDF 1.30.4) · PhysMat Lab"/>
@@ -75,7 +94,8 @@
       <div style="max-width:780px">
         <div class="kicker">
           <svg class="ic ic-sm" aria-hidden="true"><use href="#ic-shield-check"/></svg>
-          <span>HIGHER-ED &amp; COURSEWARE ADA TITLE II · PHASE 1 (APR 2026 IN FORCE) · PHASE 2 (APR 26, 2027) · VERAPDF 1.30.4</span>
+          <span class="t-en">HIGHER-ED &amp; COURSEWARE ADA TITLE II · PHASE 1 (APR 2026 IN FORCE) · PHASE 2 (APR 26, 2027) · VERAPDF 1.30.4</span>
+          <span class="t-zh">高校与课程 PDF ADA Title II 合规 · 第一阶段（2026 年 4 月已生效）· 第二阶段（2027 年 4 月 26 日）· VERAPDF 1.30.4</span>
         </div>
         <h1 class="h2" style="margin-top:10px;font-size:clamp(1.85rem,3.4vw,2.75rem)">
           <span class="t-en">Turn 5-Day University &amp; Course PDF Remediation into 20 Seconds — Verified by veraPDF.</span>
@@ -86,12 +106,15 @@
           <span class="t-zh">面向公立大学 Canvas / Blackboard / Brightspace 课程大纲、讲义与在线教育出版积压 PDF。下方支持浏览器 2 秒 0 字节上传 FERPA 友好预检与免费第 1 页真修（附官方 veraPDF 1.30.4 证书），院系合规包直落高校 P-Card 免审批微采购阈值内。</span>
         </p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <button type="button" class="seg-btn is-active" id="ada-edu-demo-btn">
           <span class="t-en">Try University Syllabus PDF</span><span class="t-zh">一键载入高校课程大纲样例</span>
         </button>
         <button type="button" class="seg-btn" id="ada-demo-btn">
           <span class="t-en">Try Municipal PDF</span><span class="t-zh">载入市政文档样例</span>
+        </button>
+        <button type="button" class="seg-btn" id="ada-lang-toggle" aria-label="Switch language between Chinese and English">
+          <span>中文 / EN</span>
         </button>
         <span class="pill mono" id="ada-cloud-badge">CLOUD VERAPDF: CHECKING…</span>
       </div>
@@ -107,7 +130,8 @@
             <span class="t-zh">拖入任意 PDF（体检阶段 0 字节上传，绝对隐私）或点击选择文件</span>
           </div>
           <div class="mono" style="margin-top:6px;font-size:.74rem;color:var(--muted)" id="ada-file-meta">
-            ISO 14289-1 (PDF/UA-1) · WCAG 2.1 AA · Instant local binary scan · Up to 20 MB for cloud remediation
+            <span class="t-en">ISO 14289-1 (PDF/UA-1) · WCAG 2.1 AA · Instant local binary scan · Up to 20 MB for cloud remediation</span>
+            <span class="t-zh">ISO 14289-1 (PDF/UA-1) · WCAG 2.1 AA · 浏览器本地秒级二进制扫描 · 云端修复最高支持 20 MB</span>
           </div>
         </div>
 
@@ -151,7 +175,8 @@
             </div>
             <div class="ada-score-num" id="ada-score-num">-- / 100</div>
             <div class="mono" style="font-size:.75rem;margin-top:6px" id="ada-score-sub">
-              Load a PDF or click Demo to run instant WASM audit.
+              <span class="t-en">Load a PDF or click Demo to run instant WASM audit.</span>
+              <span class="t-zh">拖入 PDF 或点击上方样例，立即运行本地 WASM 零上传体检。</span>
             </div>
           </div>
           <div class="pill" id="ada-risk-pill">READY</div>
@@ -164,7 +189,10 @@
               <span class="t-zh">传统人工外包市价对标</span>
             </div>
             <div style="font-size:1.55rem;font-weight:700;margin-top:6px;text-decoration:line-through;opacity:.75" id="ada-mkt-price">$140</div>
-            <div class="mono" style="font-size:.74rem;color:var(--muted);margin-top:4px" id="ada-mkt-eta">Turnaround: 72 hours (3–5 business days)</div>
+            <div class="mono" style="font-size:.74rem;color:var(--muted);margin-top:4px" id="ada-mkt-eta">
+              <span class="t-en">Turnaround: 72 hours (3–5 business days)</span>
+              <span class="t-zh">交付周期：72 小时（3–5 个工作日）</span>
+            </div>
             <div style="font-size:.74rem;color:var(--muted);margin-top:6px">
               <span class="t-en">Industry avg $5–$25/page · manual quote &amp; queue wait</span>
               <span class="t-zh">行业均价 $5–$25/页 · 需发邮件询价排队</span>
@@ -176,7 +204,10 @@
               <span class="t-zh">我方 20 秒云端全自动交付</span>
             </div>
             <div style="font-size:1.55rem;font-weight:700;margin-top:6px;color:var(--cyan)" id="ada-our-price">$49</div>
-            <div class="mono" style="font-size:.74rem;margin-top:4px" id="ada-our-eta">Turnaround: ~32 seconds (24/7 Cloud)</div>
+            <div class="mono" style="font-size:.74rem;margin-top:4px" id="ada-our-eta">
+              <span class="t-en">Turnaround: ~32 seconds (24/7 Cloud)</span>
+              <span class="t-zh">交付周期：约 32 秒（7×24 云端全自动）</span>
+            </div>
             <div style="font-size:.74rem;color:var(--muted);margin-top:6px">
               <span class="t-en">~50% off agency rate · instant veraPDF machine report</span>
               <span class="t-zh">约同行半价不内卷 · 自动附官方 veraPDF 验真证书</span>
@@ -190,13 +221,14 @@
             <span class="t-zh">已付款？输入订单凭证码，立刻整本全自动云端修复</span>
           </div>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-            <input type="text" id="ada-voucher-inp" class="inp" style="flex:1;min-width:190px;padding:9px 12px;border-radius:8px;border:1px solid var(--hairline-hi);background:var(--bg);color:var(--ink);font-family:var(--font-mono);font-size:.82rem" placeholder="Voucher / Order Code (e.g. CRD-... or LIC-...)"/>
+            <input type="text" id="ada-voucher-inp" class="inp" style="flex:1;min-width:190px;padding:10px 12px;border-radius:8px;border:1px solid var(--hairline-hi);background:var(--bg);color:var(--ink);font-family:var(--font-mono)" placeholder="Voucher / Order Code (e.g. CRD-... or LIC-...)" data-ph-en="Voucher / Order Code (e.g. CRD-... or LIC-...)" data-ph-zh="输入凭证码 / 订单号（如 CRD-... 或 LIC-...）"/>
             <button type="button" class="btn btn-primary" id="ada-full-btn">
               <span class="t-en">Run Full PDF Fix</span><span class="t-zh">解锁整本修复</span>
             </button>
           </div>
           <div class="mono" style="font-size:12px;color:var(--muted);margin-top:8px" id="ada-status-msg">
-            Zero local install · Cloud servers auto-delete files immediately after processing.
+            <span class="t-en">Zero local install · Cloud servers auto-delete files immediately after processing.</span>
+            <span class="t-zh">无需本地安装 · 云端处理完立即自动销毁原文件，零留存风险。</span>
           </div>
         </div>
       </div>
@@ -210,22 +242,22 @@
     </div>
     <div class="ada-edu-proofs">
       <div class="ada-proof-tile">
-        <b>University of Florida (4p Registrar PDF)</b>
+        <b><span class="t-en">University of Florida (4p Registrar PDF)</span><span class="t-zh">佛罗里达大学（4 页教务处 PDF）</span></b>
         <div class="ada-proof-delta">116 → 0 checks</div>
         <div class="mono" style="font-size:12px;color:var(--muted)">106/106 PASS · 100% PDF/UA-1 · Summer2026DTE.pdf</div>
       </div>
       <div class="ada-proof-tile">
-        <b>Georgia Tech (2p Registrar Form)</b>
+        <b><span class="t-en">Georgia Tech (2p Registrar Form)</span><span class="t-zh">佐治亚理工（2 页教务表单）</span></b>
         <div class="ada-proof-delta">343 → 9 checks</div>
         <div class="mono" style="font-size:12px;color:var(--muted)">97.4% auto-cleared (103/106 PASS · 3 manual form items)</div>
       </div>
       <div class="ada-proof-tile">
-        <b>US IRS Form W-9 (6p Federal)</b>
+        <b><span class="t-en">US IRS Form W-9 (6p Federal)</span><span class="t-zh">美国国税局 W-9（6 页联邦表单）</span></b>
         <div class="ada-proof-delta">446 → 0 checks</div>
         <div class="mono" style="font-size:12px;color:var(--muted)">106/106 PASS · 21.0s automated remediation</div>
       </div>
       <div class="ada-proof-tile">
-        <b>US SEC Form 10-K (19p Filing)</b>
+        <b><span class="t-en">US SEC Form 10-K (19p Filing)</span><span class="t-zh">美国证监会 10-K（19 页年报）</span></b>
         <div class="ada-proof-delta">227 → 0 checks</div>
         <div class="mono" style="font-size:12px;color:var(--muted)">106/106 PASS · 22.8s · Legacy /CIDSet fixed</div>
       </div>
@@ -233,40 +265,98 @@
   </section>
 
   <section class="container section-tight">
-    <h2 class="h3">
-      <span class="t-en">Higher-Ed &amp; Courseware Volume Packs (P-Card Friendly · ~50% Below Manual Agencies)</span>
-      <span class="t-zh">高校院系与课程方阶梯合规包（P-Card 免审批友好 · 约同行半价 · 即付即用）</span>
-    </h2>
+    <div class="ada-tiers-head">
+      <h2 class="h3">
+        <span class="t-en">Higher-Ed &amp; Courseware Volume Packs (P-Card Friendly · ~50% Below Manual Agencies)</span>
+        <span class="t-zh">高校院系与课程方阶梯合规包（P-Card 免审批友好 · 约同行半价 · 即付即用）</span>
+      </h2>
+      <div class="seg" id="ada-pay-rail" role="group" aria-label="Payment channel switch">
+        <button type="button" class="seg-btn is-active" id="ada-rail-creem" data-rail="creem">USD · Creem</button>
+        <button type="button" class="seg-btn" id="ada-rail-afdian" data-rail="afdian">CNY · 爱发电</button>
+      </div>
+    </div>
     <div class="ada-tiers" id="ada-tiers">
       <div class="ada-tier" data-tier="1">
-        <div class="mono" style="font-size:12px;color:var(--muted)">SYLLABUS / URGENT · UP TO 8 PAGES</div>
-        <div style="font-size:1.8rem;font-weight:700">$19 <span style="font-size:.78rem;color:var(--muted);font-weight:400">one-time (~$2.38/pg)</span></div>
-        <div style="font-size:.82rem;color:var(--muted)">Instant single syllabus or lecture handout fix. Replaces $48–$120 rush fees. Full PDF/UA-1 StructTree, XMP pdfuaid, Lang, DisplayDocTitle + veraPDF JSON cert.</div>
-        <button type="button" class="btn btn-primary ada-buy-btn" data-sku="pdf_ada_urgent_19" style="margin-top:auto">Buy $19 Syllabus Pack</button>
+        <div class="mono" style="font-size:12px;color:var(--muted)">
+          <span class="t-en">SYLLABUS / URGENT · UP TO 8 PAGES</span>
+          <span class="t-zh">单份大纲 / 加急件 · 8 页以内</span>
+        </div>
+        <div style="font-size:1.8rem;font-weight:700">$19 <span style="font-size:.78rem;color:var(--muted);font-weight:400"><span class="t-en">one-time (~$2.38/pg)</span><span class="t-zh">单次（约 $2.38/页）</span></span></div>
+        <div style="font-size:.82rem;color:var(--muted)">
+          <span class="t-en">Instant single syllabus or lecture handout fix. Replaces $48–$120 rush fees. Full PDF/UA-1 StructTree, XMP pdfuaid, Lang, DisplayDocTitle + veraPDF JSON cert.</span>
+          <span class="t-zh">单份课程大纲或讲义秒修，替代 $48–$120 加急外包费。完整补齐 PDF/UA-1 结构树、XMP 声明、Lang/标题标记与 veraPDF 官方证书。</span>
+        </div>
+        <div class="ada-tier-actions">
+          <a class="btn btn-primary ada-buy-link" data-sku="pdf_ada_urgent_19" href="https://www.creem.io/product/prod_5X3cIhYgdpsLjj0JaTP8mH" target="_blank" rel="noopener noreferrer">
+            <span class="t-en">Buy $19 Syllabus Pack</span><span class="t-zh">立即购买 $19 单份合规包</span>
+          </a>
+          <a class="ada-alt-pay" href="https://ifdian.net/item/643102e804f011f29492525400c8052f" target="_blank" rel="noopener noreferrer">
+            <span class="t-en">CNY / Alipay &amp; WeChat via Afdian →</span><span class="t-zh">微信 / 支付宝通道：前往爱发电开通 →</span>
+          </a>
+        </div>
       </div>
       <div class="ada-tier is-rec" data-tier="2">
-        <div class="mono" style="font-size:12px;color:var(--cyan)">FACULTY / COURSE PRO · 25 PAGES / MO</div>
-        <div style="font-size:1.8rem;font-weight:700">$49 <span style="font-size:.78rem;color:var(--muted);font-weight:400">/mo (~$1.96/pg)</span></div>
-        <div style="font-size:.82rem;color:var(--muted)">Built for instructional designers, Canvas/Brightspace courses &amp; online academies clearing ongoing semester uploads. Replaces $175–$375/mo agencies.</div>
-        <button type="button" class="btn btn-primary ada-buy-btn" data-sku="pdf_ada_pro_49" style="margin-top:auto">Start $49/mo Course Pro</button>
+        <div class="mono" style="font-size:12px;color:var(--cyan)">
+          <span class="t-en">FACULTY / COURSE PRO · 25 PAGES / MO</span>
+          <span class="t-zh">教研室 / 课程专业版 · 每月 25 页</span>
+        </div>
+        <div style="font-size:1.8rem;font-weight:700">$49 <span style="font-size:.78rem;color:var(--muted);font-weight:400"><span class="t-en">/mo (~$1.96/pg)</span><span class="t-zh">/月（约 $1.96/页）</span></span></div>
+        <div style="font-size:.82rem;color:var(--muted)">
+          <span class="t-en">Built for instructional designers, Canvas/Brightspace courses &amp; online academies clearing ongoing semester uploads. Replaces $175–$375/mo agencies.</span>
+          <span class="t-zh">专为教学设计团队、Canvas/Brightspace 课程与在线学院打造，随传随修当学期讲义，替代 $175–$375/月外包服务。</span>
+        </div>
+        <div class="ada-tier-actions">
+          <a class="btn btn-primary ada-buy-link" data-sku="pdf_ada_pro_49" href="https://www.creem.io/product/prod_5X3cIhYgdpsLjj0JaTP8mH" target="_blank" rel="noopener noreferrer">
+            <span class="t-en">Start $49/mo Course Pro</span><span class="t-zh">开通 $49/月 课程专业版</span>
+          </a>
+          <a class="ada-alt-pay" href="https://ifdian.net/item/643102e804f011f29492525400c8052f" target="_blank" rel="noopener noreferrer">
+            <span class="t-en">CNY / Alipay &amp; WeChat via Afdian →</span><span class="t-zh">微信 / 支付宝通道：前往爱发电开通 →</span>
+          </a>
+        </div>
       </div>
       <div class="ada-tier" data-tier="3">
-        <div class="mono" style="font-size:12px;color:var(--gold)">DEPARTMENT / P-CARD · 120 PAGES</div>
-        <div style="font-size:1.8rem;font-weight:700">$199 <span style="font-size:.78rem;color:var(--muted);font-weight:400">one-time (~$1.66/pg)</span></div>
-        <div style="font-size:.82rem;color:var(--muted)">Priced below standard $250–$500 university P-Card micro-purchase thresholds. Clear an entire department's Canvas or municipal backlog in one afternoon.</div>
-        <button type="button" class="btn btn-primary ada-buy-btn" data-sku="pdf_ada_agency_199" style="margin-top:auto">Buy $199 Department Pack</button>
+        <div class="mono" style="font-size:12px;color:var(--gold)">
+          <span class="t-en">DEPARTMENT / P-CARD · 120 PAGES</span>
+          <span class="t-zh">院系整批 / P-Card 包 · 120 页</span>
+        </div>
+        <div style="font-size:1.8rem;font-weight:700">$199 <span style="font-size:.78rem;color:var(--muted);font-weight:400"><span class="t-en">one-time (~$1.66/pg)</span><span class="t-zh">单次（约 $1.66/页）</span></span></div>
+        <div style="font-size:.82rem;color:var(--muted)">
+          <span class="t-en">Priced below standard $250–$500 university P-Card micro-purchase thresholds. Clear an entire department's Canvas or municipal backlog in one afternoon.</span>
+          <span class="t-zh">定价精准落于美国高校 $250–$500 P-Card 免招标微采购红线内，一个下午清空全院 Canvas 或市政历史积压 PDF。</span>
+        </div>
+        <div class="ada-tier-actions">
+          <a class="btn btn-primary ada-buy-link" data-sku="pdf_ada_agency_199" href="https://www.creem.io/product/prod_5X3cIhYgdpsLjj0JaTP8mH" target="_blank" rel="noopener noreferrer">
+            <span class="t-en">Buy $199 Department Pack</span><span class="t-zh">购买 $199 院系 120 页包</span>
+          </a>
+          <a class="ada-alt-pay" href="https://ifdian.net/item/643102e804f011f29492525400c8052f" target="_blank" rel="noopener noreferrer">
+            <span class="t-en">CNY / Alipay &amp; WeChat via Afdian →</span><span class="t-zh">微信 / 支付宝通道：前往爱发电开通 →</span>
+          </a>
+        </div>
       </div>
       <div class="ada-tier" data-tier="4">
-        <div class="mono" style="font-size:12px;color:var(--muted)">CAMPUS / PUBLISHER · 1,000 PAGES</div>
-        <div style="font-size:1.8rem;font-weight:700">$1,500 <span style="font-size:.78rem;color:var(--muted);font-weight:400">one-time (~$1.50/pg)</span></div>
-        <div style="font-size:.82rem;color:var(--muted)">Dedicated batch REST API + 1,000-page courseware/library archive remediation + official veraPDF certificates. Formal PO / Invoice available.</div>
-        <button type="button" class="btn btn-ghost ada-buy-btn" data-sku="pdf_ada_enterprise_1500" style="margin-top:auto">Buy $1,500 Campus Pack</button>
+        <div class="mono" style="font-size:12px;color:var(--muted)">
+          <span class="t-en">CAMPUS / PUBLISHER · 1,000 PAGES</span>
+          <span class="t-zh">全校 / 出版机构 · 1,000 页</span>
+        </div>
+        <div style="font-size:1.8rem;font-weight:700">$1,500 <span style="font-size:.78rem;color:var(--muted);font-weight:400"><span class="t-en">one-time (~$1.50/pg)</span><span class="t-zh">单次（约 $1.50/页）</span></span></div>
+        <div style="font-size:.82rem;color:var(--muted)">
+          <span class="t-en">Dedicated batch REST API + 1,000-page courseware/library archive remediation + official veraPDF certificates. Formal PO / Invoice available.</span>
+          <span class="t-zh">含批量 REST API + 1,000 页教材/图书馆档案全自动整改 + 官方 veraPDF 证书，支持高校正式 PO 采购单与对公发票。</span>
+        </div>
+        <div class="ada-tier-actions">
+          <a class="btn btn-ghost ada-buy-link" data-sku="pdf_ada_enterprise_1500" href="https://www.creem.io/product/prod_5X3cIhYgdpsLjj0JaTP8mH" target="_blank" rel="noopener noreferrer">
+            <span class="t-en">Buy $1,500 Campus Pack</span><span class="t-zh">购买 $1,500 全校 1,000 页包</span>
+          </a>
+          <a class="ada-alt-pay" href="https://ifdian.net/item/643102e804f011f29492525400c8052f" target="_blank" rel="noopener noreferrer">
+            <span class="t-en">CNY / Alipay &amp; WeChat via Afdian →</span><span class="t-zh">微信 / 支付宝通道：前往爱发电开通 →</span>
+          </a>
+        </div>
       </div>
     </div>
 
     <div class="ada-pcard-bar">
       <div style="max-width:760px;font-size:.82rem;color:var(--ink-2)">
-        <strong style="color:var(--ink)">Institutional P-Card, Unified Credits &amp; PO Invoice Transparency:</strong>
+        <strong style="color:var(--ink)"><span class="t-en">Institutional P-Card, Unified Credits &amp; PO Invoice Transparency:</span><span class="t-zh">高校 P-Card 采购、统一凭证与 PO 对公发票说明：</span></strong>
         <span class="t-en"> Card checkouts settle via PhysMat Lab's unified Creem Compute Credits rail and issue an immediate full-document Voucher Code on receipt (zero account friction). Need a formal university PO Invoice, Net-15 quote, or free 24-hour blind veraPDF benchmark on 1 real syllabus/form PDF before purchasing?</span>
         <span class="t-zh"> 信用卡结账通过 PhysMat Lab 统一 Creem Compute Credits 通道实时签发整本凭证码（零账号摩擦）；如需美国高校正式 PO 发票、Net-15 报价，或希望先拿 1 份真实课件 PDF 免费盲测 24 小时出 veraPDF 证书，请直接点击右侧。</span>
       </div>
@@ -285,6 +375,64 @@
 </main>
 
 <div id="os-footer-slot"></div>
+<script>
+  (function () {
+    var CREEM_URL = "https://www.creem.io/product/prod_5X3cIhYgdpsLjj0JaTP8mH";
+    var AFDIAN_URL = "https://ifdian.net/item/643102e804f011f29492525400c8052f";
+    function syncPlaceholders(lang) {
+      var en = lang !== "zh";
+      document.querySelectorAll("[data-ph-en],[data-ph-zh]").forEach(function (el) {
+        var v = en ? el.getAttribute("data-ph-en") : el.getAttribute("data-ph-zh");
+        if (v) el.setAttribute("placeholder", v);
+      });
+    }
+    function setPayRail(rail) {
+      var isAfdian = rail === "afdian";
+      var btnC = document.getElementById("ada-rail-creem");
+      var btnA = document.getElementById("ada-rail-afdian");
+      if (btnC) btnC.classList.toggle("is-active", !isAfdian);
+      if (btnA) btnA.classList.toggle("is-active", isAfdian);
+      document.querySelectorAll(".ada-buy-link").forEach(function (a) {
+        a.setAttribute("href", isAfdian ? AFDIAN_URL : CREEM_URL);
+      });
+      document.querySelectorAll(".ada-alt-pay").forEach(function (a) {
+        a.setAttribute("href", isAfdian ? CREEM_URL : AFDIAN_URL);
+        var enSpan = a.querySelector(".t-en");
+        var zhSpan = a.querySelector(".t-zh");
+        if (enSpan) enSpan.textContent = isAfdian ? "USD / International Card via Creem →" : "CNY / Alipay & WeChat via Afdian →";
+        if (zhSpan) zhSpan.textContent = isAfdian ? "国际信用卡通道：前往 Creem 美元直结 →" : "微信 / 支付宝通道：前往爱发电开通 →";
+      });
+    }
+    function applyLang(lang) {
+      var finalLang = lang === "zh" ? "zh" : "en";
+      document.documentElement.setAttribute("data-lang", finalLang);
+      document.documentElement.setAttribute("lang", finalLang === "zh" ? "zh-CN" : "en");
+      syncPlaceholders(finalLang);
+      setPayRail(finalLang === "zh" ? "afdian" : "creem");
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      var qL = new URLSearchParams(location.search).get("lang");
+      var sL = null;
+      try { sL = localStorage.getItem("wish_lang_vnext"); } catch (e) {}
+      var navLang = String(navigator.language || (navigator.languages && navigator.languages[0]) || "").toLowerCase();
+      var initLang = (qL === "en" || qL === "zh") ? qL : ((sL === "en" || sL === "zh") ? sL : (navLang.indexOf("zh") >= 0 ? "zh" : "en"));
+      applyLang(initLang);
+      var toggle = document.getElementById("ada-lang-toggle");
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          var next = document.documentElement.getAttribute("data-lang") === "zh" ? "en" : "zh";
+          try { localStorage.setItem("wish_lang_vnext", next); } catch (e) {}
+          applyLang(next);
+          window.dispatchEvent(new CustomEvent("wish-lang-change", { detail: { lang: next } }));
+        });
+      }
+      var btnC = document.getElementById("ada-rail-creem");
+      var btnA = document.getElementById("ada-rail-afdian");
+      if (btnC) btnC.addEventListener("click", function () { setPayRail("creem"); });
+      if (btnA) btnA.addEventListener("click", function () { setPayRail("afdian"); });
+    });
+  })();
+</script>
   <script defer src="assets/vendor/lenis.min.js"></script>
   <script defer src="assets/vendor/motion.min.js"></script>
   <script defer src="assets/vendor/fuse.basic.min.js"></script>

@@ -41,5 +41,11 @@
       "billing": "annual_per_lab",
       "seats_included": 10
     }
-  ]
+  ],
+  "checkout_urls": {
+    "pro_creem": "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v",
+    "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    "cn_afdian": "https://ifdian.net/item/f045903a04f211f2b55952540083324c"
+  },
+  "canonical_url": "https://physmatlab.com/kova/paper/pricing/"
 }

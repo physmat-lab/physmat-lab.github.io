@@ -1,8 +1,24 @@
+import {
+  t,
+  isZh,
+  toggleLang,
+  applyDocumentMeta,
+  localizeTool,
+  renderLangSwitchHtml,
+  SHORT_MAT_ZH,
+  PRESET_NAMES_ZH,
+  BEND_SAMPLE_ZH,
+  DFM_RULE_ZH,
+} from "./i18n.js";
+
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
 const BOM_SLOT = "kova_cut_last_bom_v1";
 const PENDING_DXF_SLOT = "kova_cut_pending_dxf_v1";
 const PENDING_CAD_SLOT = "kova_cut_pending_cad_v1";
+const IOS_CAD_ACCEPT = ".dxf,.svg,.step,.stp,image/svg+xml,application/dxf,application/step,text/plain,application/octet-stream,*/*";
+const IOS_DXF_ACCEPT = ".dxf,application/dxf,text/plain,application/octet-stream,*/*";
+const IOS_BEND_ACCEPT = ".step,.stp,.svg,image/svg+xml,application/step,text/plain,application/octet-stream,*/*";
 
 const BRAND_MARK_SVG = `<svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#181d25" stroke="rgba(255,255,255,0.14)" stroke-width="2"/><polygon points="10,10 35,10 10,35" fill="#f3f5f8"/><polygon points="41,10 54,10 54,23 45,32 45,19 32,19" fill="#f3f5f8"/><polygon points="10,41 19,32 19,45 32,45 23,54 10,54" fill="#f3f5f8"/><polygon points="29,54 54,29 54,54" fill="#f3f5f8"/><polygon points="22,22 42,22 42,30 30,42 22,42" fill="#2e7bb8"/><polygon points="42,34 42,42 34,42" fill="#e8732a"/></svg>`;
 
@@ -40,6 +56,7 @@ function suiteHref(rel) {
 }
 
 function shortMatLabel(m) {
+  if (isZh() && SHORT_MAT_ZH[m.id]) return SHORT_MAT_ZH[m.id];
   if (SHORT_MAT_LABELS[m.id]) return SHORT_MAT_LABELS[m.id];
   return String(m.name || m.id)
     .replace("Mild Steel (A36 / S235)", "Mild Steel A36")
@@ -47,6 +64,10 @@ function shortMatLabel(m) {
     .replace("Stainless Steel 304", "Stainless 304")
     .replace("Aluminum 6061-T6", "Aluminum 6061")
     .replace("Aluminum 5052-H32", "Aluminum 5052");
+}
+
+function localizedPresetName(k, fallback) {
+  return (isZh() && PRESET_NAMES_ZH[k]) ? PRESET_NAMES_ZH[k] : fallback;
 }
 
 function downloadText(content, filename, mime = "text/plain;charset=utf-8") {
@@ -300,6 +321,7 @@ function ensureInitialQuoteLines() {
 }
 
 function renderTopbar(active) {
+  const locTools = TOOLS.map(localizeTool);
   return `
     <header class="topbar">
       <div class="topbar-inner">
@@ -308,22 +330,23 @@ function renderTopbar(active) {
           <span>Kova<span class="brand-sub">Cut</span></span>
         </a>
         <nav class="nav-links" aria-label="Primary CAD & Cutlist Tools">
-          ${TOOLS.slice(0, 4).map((t) => `<a class="nav-link" href="${routeHref(t.id)}" ${active === t.id ? 'aria-current="page"' : ""}>${t.nav}</a>`).join("")}
-          <a class="nav-link" href="${routeHref("pricing")}" ${active === "pricing" ? 'aria-current="page"' : ""}>Pricing</a>
-          <a class="nav-link" href="${routeHref("security")}" ${active === "security" ? 'aria-current="page"' : ""}>Security</a>
+          ${locTools.slice(0, 4).map((tl) => `<a class="nav-link" href="${routeHref(tl.id)}" ${active === tl.id ? 'aria-current="page"' : ""}>${tl.nav}</a>`).join("")}
+          <a class="nav-link" href="${routeHref("pricing")}" ${active === "pricing" ? 'aria-current="page"' : ""}>${t("nav_pricing")}</a>
+          <a class="nav-link" href="${routeHref("security")}" ${active === "security" ? 'aria-current="page"' : ""}>${t("nav_security")}</a>
         </nav>
         <div class="nav-right">
-          <a class="nav-suite-link" href="${suiteHref("index.html")}">Kova Suite</a>
-          <a class="btn-signin" href="${routeHref("pricing")}#license-activate">Sign in</a>
-          <a class="btn-nav-pro" href="${routeHref("pricing")}">Pro · $39/yr</a>
-          <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false">Tools</button>
+          ${renderLangSwitchHtml()}
+          <a class="nav-suite-link" href="${suiteHref("index.html")}">${t("nav_suite")}</a>
+          <a class="btn-signin" href="${routeHref("pricing")}#license-activate">${t("nav_signin")}</a>
+          <a class="btn-nav-pro" href="${routeHref("pricing")}">${t("nav_pro")}</a>
+          <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false">${t("nav_tools_btn")}</button>
         </div>
       </div>
       <div class="mobile-drawer" id="mobile-drawer">
-        ${TOOLS.map((t) => `<a class="nav-link" href="${routeHref(t.id)}">${t.name}</a>`).join("")}
-        <a class="nav-link" href="${routeHref("pricing")}">Pricing</a>
-        <a class="nav-link" href="${routeHref("security")}">Security</a>
-        <a class="nav-link" href="${suiteHref("index.html")}">Kova Suite</a>
+        ${locTools.map((tl) => `<a class="nav-link" href="${routeHref(tl.id)}">${tl.name}</a>`).join("")}
+        <a class="nav-link" href="${routeHref("pricing")}">${t("nav_pricing")}</a>
+        <a class="nav-link" href="${routeHref("security")}">${t("nav_security")}</a>
+        <a class="nav-link" href="${suiteHref("index.html")}">${t("nav_suite")}</a>
       </div>
     </header>
   `;
@@ -333,9 +356,9 @@ function renderFooter() {
   return `
     <footer class="site-footer">
       <div class="footer-inner">
-        <div><strong>Kova Cut</strong> · Local browser RAM fabrication engines · Zero CAD uploads.</div>
+        <div><strong>Kova Cut</strong> · ${t("footer_tagline")}</div>
         <div class="footer-links" aria-label="Kova Suite Navigation">
-          <a href="${suiteHref("index.html")}">Kova Suite</a>
+          <a href="${suiteHref("index.html")}">${t("nav_suite")}</a>
           <span class="family-sep">·</span>
           <a href="${suiteHref("pdf/index.html")}">Kova PDF</a>
           <span class="family-sep">·</span>
@@ -348,70 +371,78 @@ function renderFooter() {
   `;
 }
 
-/* Unobstructed Industrial Full-Bleed Homepage (Zero Floating Right HUD Clutter) */
+/* Unobstructed Darkroom Fiber-Laser Homepage (7614/7615: Zero Card Shell, Real Industrial Proof) */
 function renderHome() {
   const cutRes = window.CutSheetCore.packCutList(cutState.sheet, cutState.parts);
   const linRes = window.LinearCutCore.packLinear(linState.stock, linState.cuts);
+  const locTools = TOOLS.map(localizeTool);
 
   return `
     ${renderTopbar("home")}
     <section class="hero-workshop-dark">
-      <img class="hero-bg-photo" src="./assets/hero_laser_dark.jpg" alt="Precision CNC fiber laser cutting nested stainless steel sheet with brushed bent brackets and Baltic birch joinery" loading="eager" decoding="sync"/>
+      <img class="hero-bg-photo" src="./assets/hero_laser_dark.jpg" alt="Precision CNC fiber laser cutting nested stainless steel sheet on dark steel bed" loading="eager" decoding="sync"/>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-copy">
-          <h1>Precision cutlists, DXF nesting &amp; bend DFM.</h1>
-          <p class="lead">Nest plywood sheets, quote laser DXFs with exact pierces, and verify STEP/SVG sheet-metal bends directly in browser RAM.</p>
+          <p class="hero-kicker">${t("hero_kicker")}</p>
+          <h1>${t("hero_h1")}</h1>
+          <p class="lead">${t("hero_lead")}</p>
 
           <div class="hero-dropzone" id="hero-dropzone">
-            <div class="hero-dropzone-row">
-              <div class="hero-dropzone-copy">
-                <strong>Drop .DXF, .SVG, or .STEP files</strong>
-                <span>Local parse in browser RAM · 0 B uploaded</span>
-              </div>
-              <input type="file" id="hero-file-input" accept=".dxf,.svg,.step,.stp" multiple style="display:none"/>
-              <button class="btn-hero-primary" id="btn-hero-file-pick" type="button">Choose Files</button>
+            <div class="hero-cta-row">
+              <input type="file" id="hero-file-input" accept="${IOS_CAD_ACCEPT}" multiple style="display:none"/>
+              <button class="btn-hero-primary" id="btn-hero-file-pick" type="button"><span class="link-desk">${t("hero_cta")}</span><span class="link-mob">${t("hero_cta_mob")}</span></button>
             </div>
+            <p class="hero-drop-caption">${t("hero_drop_hint")}</p>
             <nav class="hero-inline-links" aria-label="Direct CAD & Cutlist Workbenches">
-              <a href="${routeHref("cutlist-2d")}"><span class="link-desk">Open 2D Panel Cutlist</span><span class="link-mob">2D Cutlist</span> →</a>
+              <a href="${routeHref("cutlist-2d")}"><span class="link-desk">${t("hero_link_2d_desk")}</span><span class="link-mob">${t("hero_link_2d_mob")}</span> →</a>
               <span class="hero-link-sep" aria-hidden="true">·</span>
-              <a href="${routeHref("linear-1d")}">1D Bar Cut →</a>
+              <a href="${routeHref("linear-1d")}">${t("hero_link_1d")} →</a>
               <span class="hero-link-sep" aria-hidden="true">·</span>
-              <a href="${routeHref("bend-dfm")}"><span class="link-desk">Bend &amp; STEP DFM</span><span class="link-mob">Bend DFM</span> →</a>
+              <a href="${routeHref("bend-dfm")}"><span class="link-desk">${t("hero_link_bend_desk")}</span><span class="link-mob">${t("hero_link_bend_mob")}</span> →</a>
             </nav>
           </div>
-
-          <p class="hero-yield-strip">Sample: <strong>${cutRes.overallUtilizationPct}% yield</strong> · ${cutRes.sheetsUsed} sheets · $${cutRes.estimatedSavings.toFixed(0)} saved · 0 B uploaded</p>
         </div>
       </div>
 
       <div class="hero-standards-rail" aria-label="Machined engineering standards and verifiable proof">
         <div class="hero-standards-inner">
-          <div class="std-cell">ISO 2768-mK</div>
-          <div class="std-cell">ASME Y14.5</div>
-          <div class="std-cell">DXF R12 &amp; STEP AP214</div>
-          <div class="std-cell">${linRes.conservationErrorMm.toFixed(3)} mm kerf drift</div>
-          <div class="std-cell">${cutRes.overallUtilizationPct}% sample yield</div>
-          <div class="std-cell">0 B uploaded</div>
+          <div class="std-cell">
+            <span class="std-val">${t("spec_1_k")}</span>
+            <span class="std-lbl">${t("spec_1_v")}</span>
+          </div>
+          <div class="std-cell">
+            <span class="std-val">${t("spec_2_k")}</span>
+            <span class="std-lbl">${t("spec_2_v")}</span>
+          </div>
+          <div class="std-cell">
+            <span class="std-val">±${linRes.conservationErrorMm.toFixed(3)} mm</span>
+            <span class="std-lbl">${t("spec_3_v")}</span>
+          </div>
+          <div class="std-cell">
+            <span class="std-val">${cutRes.overallUtilizationPct}% · 0 B</span>
+            <span class="std-lbl">${t("spec_4_v")}</span>
+          </div>
         </div>
+        <div class="hero-mob-spec">${t("mob_spec_bar")}</div>
       </div>
     </section>
 
     <main class="wrap">
       <div class="section-head">
-        <h2>Manufacturing &amp; CAD engines</h2>
-        <p>Seven deterministic browser modules — launch directly with sample shop data.</p>
+        <h2>${t("sec_engines_h2")}</h2>
+        <p>${t("sec_engines_p")}</p>
       </div>
       <div class="engine-index-grid">
-        ${TOOLS.map((t, idx) => `
-          <a class="engine-cell ${idx < 3 ? "engine-cell-lead" : "engine-cell-sub"}" href="${routeHref(t.id)}">
+        ${locTools.map((tl, idx) => `
+          <a class="engine-cell ${idx < 3 ? "engine-cell-lead" : "engine-cell-sub"}" href="${routeHref(tl.id)}">
             <div class="engine-cell-top">
-              <span class="engine-icon" aria-hidden="true">${ICONS[t.id]}</span>
-              <span class="engine-code">${t.code} · ${t.meta}</span>
+              <span class="engine-icon" aria-hidden="true">${ICONS[tl.id]}</span>
+              <span class="engine-code">${tl.code} · ${tl.meta}</span>
             </div>
             <div class="engine-cell-body">
-              <h3>${t.name}</h3>
-              <p>${t.short}</p>
+              <h3>${tl.name}</h3>
+              <p>${tl.short}</p>
             </div>
           </a>
         `).join("")}
@@ -421,50 +452,50 @@ function renderHome() {
         <div class="proof-photo-card">
           <img src="./assets/hero_workshop_dark.jpg" alt="Laser-cut stainless steel gears, mounting gussets, and CNC birch joinery on dark steel welding table" loading="eager" decoding="sync"/>
           <div class="proof-photo-caption">
-            <strong>Built for steel fab, cabinet shops &amp; CNC cells</strong>
-            <span>From laser-cut 304 stainless brackets and STEP/SVG bend flat patterns to 18 mm birch carcasses — exported straight to layered .DXF and shop CSV.</span>
+            <strong>${t("proof_photo_h")}</strong>
+            <span>${t("proof_photo_p")}</span>
           </div>
         </div>
 
         <div class="proof-compare-col">
           <div class="proof-compare-head">
-            <h2>Local browser RAM vs cloud nesting</h2>
-            <p>Desktop-grade nesting &amp; bend DFM without dongles or uploading client CAD files.</p>
+            <h2>${t("proof_cmp_h2")}</h2>
+            <p>${t("proof_cmp_p")}</p>
           </div>
           <div class="compare-wrap">
             <table class="compare-table">
               <thead>
                 <tr>
-                  <th>Workflow metric</th>
-                  <th class="col-ours">Kova Cut (Local)</th>
-                  <th>Cloud SaaS</th>
-                  <th>Desktop Dongle</th>
+                  <th>${t("cmp_th_metric")}</th>
+                  <th class="col-ours">${t("cmp_th_ours")}</th>
+                  <th>${t("cmp_th_cloud")}</th>
+                  <th>${t("cmp_th_dongle")}</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Client CAD privacy</td>
-                  <td class="col-ours"><span class="badge-win">Air-gapped RAM</span></td>
-                  <td>Uploaded to cloud</td>
-                  <td>Local only</td>
+                  <td>${t("cmp_r1_k")}</td>
+                  <td class="col-ours"><span class="badge-win">${t("cmp_r1_o")}</span></td>
+                  <td>${t("cmp_r1_c")}</td>
+                  <td>${t("cmp_r1_d")}</td>
                 </tr>
                 <tr>
-                  <td>Shop-floor access</td>
-                  <td class="col-ours">Any tablet or PC</td>
-                  <td>Login + queue</td>
-                  <td>1 locked Windows PC</td>
+                  <td>${t("cmp_r2_k")}</td>
+                  <td class="col-ours">${t("cmp_r2_o")}</td>
+                  <td>${t("cmp_r2_c")}</td>
+                  <td>${t("cmp_r2_d")}</td>
                 </tr>
                 <tr>
-                  <td>2D + DXF + STEP Bend + 1D</td>
-                  <td class="col-ours">All 7 modules</td>
-                  <td>Separate $49–$199/mo</td>
-                  <td>$450–$1,800/seat</td>
+                  <td>${t("cmp_r3_k")}</td>
+                  <td class="col-ours">${t("cmp_r3_o")}</td>
+                  <td>${t("cmp_r3_c")}</td>
+                  <td>${t("cmp_r3_d")}</td>
                 </tr>
                 <tr>
-                  <td>Pro annual price</td>
-                  <td class="col-ours"><span class="badge-win">$39 / yr</span> ($3.25/mo)</td>
-                  <td>$240–$960 / yr</td>
-                  <td>$180+ / yr renewal</td>
+                  <td>${t("cmp_r4_k")}</td>
+                  <td class="col-ours"><span class="badge-win">${t("cmp_r4_o_b")}</span> ${t("cmp_r4_o_s")}</td>
+                  <td>${t("cmp_r4_c")}</td>
+                  <td>${t("cmp_r4_d")}</td>
                 </tr>
               </tbody>
             </table>
@@ -477,18 +508,19 @@ function renderHome() {
 }
 
 function renderToolChrome(tool, topActionsHtml, innerHtml) {
+  const lt = localizeTool(tool);
   return `
-    ${renderTopbar(tool.id)}
+    ${renderTopbar(lt.id)}
     <main class="wrap">
       <div class="tool-top-bar">
         <div class="tool-top-left">
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="${routeHref("home")}">Kova Cut</a>
             <span>/</span>
-            <span>${tool.name}</span>
+            <span>${lt.name}</span>
           </nav>
-          <h1>${tool.name}</h1>
-          <p>${tool.short}</p>
+          <h1>${lt.name}</h1>
+          <p>${lt.short}</p>
         </div>
         ${topActionsHtml ? `<div class="tool-top-actions">${topActionsHtml}</div>` : ""}
       </div>
@@ -496,7 +528,7 @@ function renderToolChrome(tool, topActionsHtml, innerHtml) {
         ${innerHtml}
       </section>
       <div class="tool-guide-strip">
-        ${tool.steps.map(([h, p]) => `<div class="tool-guide-item"><h3>${h}</h3><p>${p}</p></div>`).join("")}
+        ${lt.steps.map(([h, p]) => `<div class="tool-guide-item"><h3>${h}</h3><p>${p}</p></div>`).join("")}
       </div>
     </main>
     ${renderFooter()}
@@ -545,35 +577,35 @@ function renderCutlist2D(tool) {
   const sh = res.sheets[cutState.activeSheetIdx];
 
   const topActions = `
-    <button class="btn-primary" id="btn-cut-csv" type="button">Download CSV</button>
-    <button class="btn-secondary" id="btn-cut-send-quote" type="button">Send to Quote</button>
+    <button class="btn-primary" id="btn-cut-csv" type="button">${t("download_csv")}</button>
+    <button class="btn-secondary" id="btn-cut-send-quote" type="button">${t("send_to_quote")}</button>
   `;
 
   const inner = `
     <div class="wb-split">
       <div class="wb-left">
         <div class="preset-strip">
-          <span class="preset-strip-label">Presets:</span>
-          ${Object.keys(presets).map((k) => `<button class="btn-xs ${cutState.presetKey === k ? "active" : ""}" data-cut-preset="${k}" type="button">${esc(presets[k].name.split(" (")[0])}</button>`).join("")}
+          <span class="preset-strip-label">${t("presets_lbl")}</span>
+          ${Object.keys(presets).map((k) => `<button class="btn-xs ${cutState.presetKey === k ? "active" : ""}" data-cut-preset="${k}" type="button">${esc(localizedPresetName(k, presets[k].name.split(" (")[0]))}</button>`).join("")}
         </div>
 
         <div class="form-grid">
-          <div class="field"><label for="cs-w">Sheet W (mm)</label><input type="number" id="cs-w" value="${cutState.sheet.width}" min="200" max="6000"></div>
-          <div class="field"><label for="cs-h">Sheet H (mm)</label><input type="number" id="cs-h" value="${cutState.sheet.height}" min="200" max="6000"></div>
-          <div class="field"><label for="cs-kerf">Kerf (mm)</label><input type="number" id="cs-kerf" step="0.1" value="${cutState.sheet.kerf}" min="0" max="20"></div>
-          <div class="field"><label for="cs-trim">Trim (mm)</label><input type="number" id="cs-trim" value="${cutState.sheet.trim}" min="0" max="100"></div>
-          <div class="field"><label for="cs-price">Sheet ($)</label><input type="number" id="cs-price" value="${cutState.sheet.sheetPrice}" min="0"></div>
-          <div class="field"><label for="cs-eb">Edge Band (mm)</label><input type="number" id="cs-eb" step="0.5" value="${cutState.sheet.edgeBandMm}" min="0" max="5"></div>
-          <div class="field"><label for="cs-strat">Cut Strategy</label>
+          <div class="field"><label for="cs-w">${t("sheet_w")}</label><input type="number" id="cs-w" value="${cutState.sheet.width}" min="200" max="6000"></div>
+          <div class="field"><label for="cs-h">${t("sheet_h")}</label><input type="number" id="cs-h" value="${cutState.sheet.height}" min="200" max="6000"></div>
+          <div class="field"><label for="cs-kerf">${t("kerf_mm")}</label><input type="number" id="cs-kerf" step="0.1" value="${cutState.sheet.kerf}" min="0" max="20"></div>
+          <div class="field"><label for="cs-trim">${t("trim_mm")}</label><input type="number" id="cs-trim" value="${cutState.sheet.trim}" min="0" max="100"></div>
+          <div class="field"><label for="cs-price">${t("sheet_price")}</label><input type="number" id="cs-price" value="${cutState.sheet.sheetPrice}" min="0"></div>
+          <div class="field"><label for="cs-eb">${t("edge_band")}</label><input type="number" id="cs-eb" step="0.5" value="${cutState.sheet.edgeBandMm}" min="0" max="5"></div>
+          <div class="field"><label for="cs-strat">${t("cut_strat")}</label>
             <select id="cs-strat">
-              <option value="rip_first" ${cutState.sheet.strategy === "rip_first" ? "selected" : ""}>Rip-first (Y)</option>
-              <option value="crosscut_first" ${cutState.sheet.strategy === "crosscut_first" ? "selected" : ""}>Crosscut (X)</option>
+              <option value="rip_first" ${cutState.sheet.strategy === "rip_first" ? "selected" : ""}>${t("strat_rip")}</option>
+              <option value="crosscut_first" ${cutState.sheet.strategy === "crosscut_first" ? "selected" : ""}>${t("strat_cross")}</option>
             </select>
           </div>
-          <div class="field"><label for="cs-mode">Size Mode</label>
+          <div class="field"><label for="cs-mode">${t("size_mode")}</label>
             <select id="cs-mode">
-              <option value="finished" ${cutState.sheet.sizeMode === "finished" ? "selected" : ""}>Finished (-EB)</option>
-              <option value="net" ${cutState.sheet.sizeMode === "net" ? "selected" : ""}>Net cut</option>
+              <option value="finished" ${cutState.sheet.sizeMode === "finished" ? "selected" : ""}>${t("mode_fin")}</option>
+              <option value="net" ${cutState.sheet.sizeMode === "net" ? "selected" : ""}>${t("mode_net")}</option>
             </select>
           </div>
         </div>
@@ -581,7 +613,7 @@ function renderCutlist2D(tool) {
         <div class="data-table-wrap">
           <table class="data-table">
             <thead>
-              <tr><th>ID</th><th>Label</th><th>W (mm)</th><th>H (mm)</th><th>Qty</th><th>Edges</th><th>Grain</th><th></th></tr>
+              <tr><th>${t("th_id")}</th><th>${t("th_label")}</th><th>${t("th_w")}</th><th>${t("th_h")}</th><th>${t("th_qty")}</th><th>${t("th_edges")}</th><th>${t("th_grain")}</th><th></th></tr>
             </thead>
             <tbody>
               ${cutState.parts.map((p, idx) => `
@@ -602,30 +634,30 @@ function renderCutlist2D(tool) {
 
         <div class="table-toolbar">
           <div class="table-toolbar-left">
-            <button class="btn-xs" id="btn-cut-add" type="button">+ Add Part</button>
-            <button class="btn-xs ${cutState.showCutSeq ? "active" : ""}" id="btn-cut-seq-toggle" type="button">Cut sequence overlay</button>
+            <button class="btn-xs" id="btn-cut-add" type="button">${t("add_part")}</button>
+            <button class="btn-xs ${cutState.showCutSeq ? "active" : ""}" id="btn-cut-seq-toggle" type="button">${t("cut_seq_overlay")}</button>
           </div>
           <div class="table-toolbar-right">
-            ${res.sheets.map((s, idx) => `<button class="btn-xs ${idx === cutState.activeSheetIdx ? "active" : ""}" data-sheet-tab="${idx}" type="button">Sheet ${s.index} (${s.utilizationPct}%)</button>`).join("")}
+            ${res.sheets.map((s, idx) => `<button class="btn-xs ${idx === cutState.activeSheetIdx ? "active" : ""}" data-sheet-tab="${idx}" type="button">${t("sheet_tab")} ${s.index} (${s.utilizationPct}%)</button>`).join("")}
           </div>
         </div>
-        ${res.oversizedParts.length ? `<div class="notice-bar warn">${res.oversizedParts.length} oversized part(s) exceed usable sheet dimensions (${res.sheetSpec.width - res.sheetSpec.trim * 2} × ${res.sheetSpec.height - res.sheetSpec.trim * 2} mm).</div>` : ""}
+        ${res.oversizedParts.length ? `<div class="notice-bar warn">${res.oversizedParts.length} ${t("oversized_msg")} (${res.sheetSpec.width - res.sheetSpec.trim * 2} × ${res.sheetSpec.height - res.sheetSpec.trim * 2} mm).</div>` : ""}
         <div id="cut-toast"></div>
       </div>
 
       <div class="wb-right">
         <div class="kpi-strip">
-          <div class="kpi-box accent"><small>Overall Yield</small><strong>${res.overallUtilizationPct}%</strong><span>${res.wastePct}% waste incl. trim/kerf</span></div>
-          <div class="kpi-box"><small>Sheets Used</small><strong>${res.sheetsUsed}</strong><span>${res.placedPartsCount}/${res.totalPartsRequested} parts placed</span></div>
-          <div class="kpi-box ok"><small>Est. Savings</small><strong>$${res.estimatedSavings.toFixed(2)}</strong><span>vs ${res.manualBaselineSheets} naive sheets</span></div>
-          <div class="kpi-box"><small>Material Cost</small><strong>$${res.totalMaterialCost.toFixed(2)}</strong><span>${res.totalCutLengthMeters} m cut · ${res.totalEdgeBandingMeters} m band</span></div>
+          <div class="kpi-box accent"><small>${t("kpi_overall_yield")}</small><strong>${res.overallUtilizationPct}%</strong><span>${res.wastePct}% ${t("waste_incl")}</span></div>
+          <div class="kpi-box"><small>${t("kpi_sheets_used")}</small><strong>${res.sheetsUsed}</strong><span>${res.placedPartsCount}/${res.totalPartsRequested} ${t("parts_placed")}</span></div>
+          <div class="kpi-box ok"><small>${t("kpi_est_savings")}</small><strong>$${res.estimatedSavings.toFixed(2)}</strong><span>${t("vs_naive")} ${res.manualBaselineSheets} ${t("naive_sheets")}</span></div>
+          <div class="kpi-box"><small>${t("kpi_mat_cost")}</small><strong>$${res.totalMaterialCost.toFixed(2)}</strong><span>${res.totalCutLengthMeters} ${t("cut_m")} · ${res.totalEdgeBandingMeters} ${t("band_m")}</span></div>
         </div>
 
         ${sh ? `
           <div class="sheet-svg-frame">
             <div class="sheet-svg-head">
-              <span>Sheet ${sh.index}/${res.sheetsUsed} · ${sh.width} × ${sh.height} mm · ${sh.materialSku}</span>
-              <span>Kerf ${sh.kerf} mm · Trim ${sh.trim} mm · ${sh.utilizationPct}% yield</span>
+              <span>${t("sheet_tab")} ${sh.index}/${res.sheetsUsed} · ${sh.width} × ${sh.height} mm · ${sh.materialSku}</span>
+              <span>Kerf ${sh.kerf} mm · Trim ${sh.trim} mm · ${sh.utilizationPct}%</span>
             </div>
             ${buildFullCutlistSvg(sh, cutState.showCutSeq)}
             <div class="sheet-pills">
@@ -633,7 +665,7 @@ function renderCutlist2D(tool) {
               ${(sh.remnants || []).map((r) => `<span class="remnant-chip">DROP ${esc(r.tag)}: ${r.w}×${r.h} mm (${r.areaM2} m²)</span>`).join("")}
             </div>
           </div>
-        ` : `<div class="notice-bar warn">Add at least one valid part to generate a cut diagram.</div>`}
+        ` : `<div class="notice-bar warn">${t("add_valid_part")}</div>`}
       </div>
     </div>
   `;
@@ -670,44 +702,44 @@ function renderLaserNest(tool) {
   const sh = res.sheets[laserState.activeSheetIdx];
 
   const topActions = `
-    <input type="file" id="laser-file-input" accept=".dxf" multiple style="display:none"/>
-    <button class="btn-secondary" id="btn-laser-upload" type="button">Add .DXF Files</button>
-    <button class="btn-primary" id="btn-laser-export-dxf" type="button">Export Nested .DXF</button>
-    <button class="btn-secondary" id="btn-laser-send-quote" type="button">Send to Quote</button>
+    <input type="file" id="laser-file-input" accept="${IOS_DXF_ACCEPT}" multiple style="display:none"/>
+    <button class="btn-secondary" id="btn-laser-upload" type="button">${t("add_dxf_files")}</button>
+    <button class="btn-primary" id="btn-laser-export-dxf" type="button">${t("export_nested_dxf")}</button>
+    <button class="btn-secondary" id="btn-laser-send-quote" type="button">${t("send_to_quote")}</button>
   `;
 
   const inner = `
     <div class="wb-split">
       <div class="wb-left" id="laser-dropzone">
         <div class="form-grid cols-3">
-          <div class="field field-wide"><label for="lz-mat">Material</label>
+          <div class="field field-wide"><label for="lz-mat">${t("material_lbl")}</label>
             <select id="lz-mat">
               ${Object.values(mats).map((m) => `<option value="${m.id}" ${laserState.quote.materialId === m.id ? "selected" : ""}>${esc(shortMatLabel(m))}</option>`).join("")}
             </select>
           </div>
-          <div class="field"><label for="lz-thick">Thick (mm)</label><input type="number" id="lz-thick" step="0.5" min="0.5" max="25" value="${laserState.quote.thicknessMm}"></div>
-          <div class="field"><label for="lz-sw">Sheet W (mm)</label><input type="number" id="lz-sw" min="200" max="6000" value="${laserState.sheet.widthMm}"></div>
-          <div class="field"><label for="lz-sh">Sheet H (mm)</label><input type="number" id="lz-sh" min="200" max="4000" value="${laserState.sheet.heightMm}"></div>
-          <div class="field"><label for="lz-gap">Part Gap (mm)</label><input type="number" id="lz-gap" min="0" max="50" value="${laserState.sheet.spacingMm}"></div>
-          <div class="field"><label for="lz-rate">Rate ($/hr)</label><input type="number" id="lz-rate" min="20" value="${laserState.quote.machineRateHr}"></div>
-          <div class="field"><label for="lz-setup">Setup ($)</label><input type="number" id="lz-setup" min="0" value="${laserState.quote.setupFee}"></div>
-          <div class="field"><label for="lz-margin">Margin (%)</label><input type="number" id="lz-margin" min="0" max="80" value="${laserState.quote.marginPct}"></div>
+          <div class="field"><label for="lz-thick">${t("thick_mm")}</label><input type="number" id="lz-thick" step="0.5" min="0.5" max="25" value="${laserState.quote.thicknessMm}"></div>
+          <div class="field"><label for="lz-sw">${t("sheet_w")}</label><input type="number" id="lz-sw" min="200" max="6000" value="${laserState.sheet.widthMm}"></div>
+          <div class="field"><label for="lz-sh">${t("sheet_h")}</label><input type="number" id="lz-sh" min="200" max="4000" value="${laserState.sheet.heightMm}"></div>
+          <div class="field"><label for="lz-gap">${t("part_gap")}</label><input type="number" id="lz-gap" min="0" max="50" value="${laserState.sheet.spacingMm}"></div>
+          <div class="field"><label for="lz-rate">${t("rate_hr")}</label><input type="number" id="lz-rate" min="20" value="${laserState.quote.machineRateHr}"></div>
+          <div class="field"><label for="lz-setup">${t("setup_usd")}</label><input type="number" id="lz-setup" min="0" value="${laserState.quote.setupFee}"></div>
+          <div class="field"><label for="lz-margin">${t("margin_pct")}</label><input type="number" id="lz-margin" min="0" max="80" value="${laserState.quote.marginPct}"></div>
         </div>
 
         <div class="table-toolbar">
           <div class="table-toolbar-left">
-            <button class="btn-xs ${laserState.sheet.commonLine ? "active" : ""}" id="btn-lz-cl" type="button">Common-line cut: ${laserState.sheet.commonLine ? "ON" : "OFF"}</button>
-            <button class="btn-xs" id="btn-lz-reset" type="button">Reset Sample DXFs</button>
+            <button class="btn-xs ${laserState.sheet.commonLine ? "active" : ""}" id="btn-lz-cl" type="button">${t("common_line")}${laserState.sheet.commonLine ? t("on") : t("off")}</button>
+            <button class="btn-xs" id="btn-lz-reset" type="button">${t("reset_samples")}</button>
           </div>
           <div class="table-toolbar-right">
-            ${res.sheets.map((s, idx) => `<button class="btn-xs ${idx === laserState.activeSheetIdx ? "active" : ""}" data-lz-sheet="${idx}" type="button">Sheet ${s.index} (${s.utilizationPct}%)</button>`).join("")}
+            ${res.sheets.map((s, idx) => `<button class="btn-xs ${idx === laserState.activeSheetIdx ? "active" : ""}" data-lz-sheet="${idx}" type="button">${t("sheet_tab")} ${s.index} (${s.utilizationPct}%)</button>`).join("")}
           </div>
         </div>
 
         <div class="data-table-wrap">
           <table class="data-table">
             <thead>
-              <tr><th>DXF File</th><th>BBox (mm)</th><th>Cut</th><th>Pierces</th><th>Qty</th><th></th></tr>
+              <tr><th>${t("th_dxf_file")}</th><th>${t("th_bbox")}</th><th>${t("th_cut")}</th><th>${t("th_pierces")}</th><th>${t("th_qty")}</th><th></th></tr>
             </thead>
             <tbody>
               ${laserState.parts.map((p, idx) => `
@@ -724,27 +756,27 @@ function renderLaserNest(tool) {
           </table>
         </div>
 
-        <div class="notice-bar">Material $${res.costs.material.toFixed(2)} · Laser (${res.effectiveSpeedMmMin} mm/min) $${res.costs.laserTime.toFixed(2)} · Setup $${res.costs.setup.toFixed(2)} · Base $${res.costs.baseTotal.toFixed(2)} · Margin ${res.costs.marginPct}%</div>
+        <div class="notice-bar">${t("ios_cad_hint")} · Material $${res.costs.material.toFixed(2)} · Laser $${res.costs.laserTime.toFixed(2)} · Setup $${res.costs.setup.toFixed(2)} · Margin ${res.costs.marginPct}%</div>
         <div id="laser-toast"></div>
       </div>
 
       <div class="wb-right">
         <div class="kpi-strip">
-          <div class="kpi-box accent"><small>Client Quote Total</small><strong>$${res.costs.clientQuoteTotal.toFixed(2)}</strong><span>$${res.costs.unitAvgPrice.toFixed(2)} avg / part</span></div>
-          <div class="kpi-box"><small>Total Pierces</small><strong>${res.netPierces} pierces</strong><span>${(res.netCutLengthMm / 1000).toFixed(2)} m net cut</span></div>
-          <div class="kpi-box ok"><small>Common-Line Saved</small><strong>${(res.commonLineSavedMm / 1000).toFixed(2)} m</strong><span>${res.totalMachineMinutes.toFixed(2)} min run time</span></div>
-          <div class="kpi-box"><small>Sheet Yield</small><strong>${res.overallUtilPct}%</strong><span>${res.sheetsUsed} sheet(s) · ${res.billableWeightKg} kg</span></div>
+          <div class="kpi-box accent"><small>${t("kpi_client_quote")}</small><strong>$${res.costs.clientQuoteTotal.toFixed(2)}</strong><span>$${res.costs.unitAvgPrice.toFixed(2)} ${t("avg_per_part")}</span></div>
+          <div class="kpi-box"><small>${t("kpi_total_pierces")}</small><strong>${res.netPierces} ${t("pierces_unit")}</strong><span>${(res.netCutLengthMm / 1000).toFixed(2)} ${t("net_cut")}</span></div>
+          <div class="kpi-box ok"><small>${t("kpi_cl_saved")}</small><strong>${(res.commonLineSavedMm / 1000).toFixed(2)} m</strong><span>${res.totalMachineMinutes.toFixed(2)} ${t("run_time")}</span></div>
+          <div class="kpi-box"><small>${t("kpi_sheet_yield")}</small><strong>${res.overallUtilPct}%</strong><span>${res.sheetsUsed} ${t("sheets_unit")} · ${res.billableWeightKg} kg</span></div>
         </div>
 
         ${sh ? `
           <div class="sheet-svg-frame">
             <div class="sheet-svg-head">
-              <span>Sheet ${sh.index}/${res.sheetsUsed} · ${sh.widthMm} × ${sh.heightMm} mm · ${esc(res.material)} ${res.thicknessMm} mm</span>
-              <span>${sh.placed.length} parts · ${sh.utilizationPct}% yield</span>
+              <span>${t("sheet_tab")} ${sh.index}/${res.sheetsUsed} · ${sh.widthMm} × ${sh.heightMm} mm · ${esc(res.material)} ${res.thicknessMm} mm</span>
+              <span>${sh.placed.length} · ${sh.utilizationPct}%</span>
             </div>
             ${buildFullLaserSvg(sh)}
           </div>
-        ` : `<div class="notice-bar warn">Add a valid DXF part with quantity &gt; 0 to run laser nesting.</div>`}
+        ` : `<div class="notice-bar warn">${t("add_valid_dxf")}</div>`}
       </div>
     </div>
   `;
@@ -787,30 +819,30 @@ function renderLinear1D(tool) {
   linState.result = res;
 
   const topActions = `
-    <button class="btn-primary" id="btn-lin-csv" type="button">Download CSV</button>
-    <button class="btn-secondary" id="btn-lin-send-quote" type="button">Send to Quote</button>
+    <button class="btn-primary" id="btn-lin-csv" type="button">${t("download_csv")}</button>
+    <button class="btn-secondary" id="btn-lin-send-quote" type="button">${t("send_to_quote")}</button>
   `;
 
   const inner = `
     <div class="wb-split">
       <div class="wb-left">
         <div class="preset-strip">
-          <span class="preset-strip-label">Presets:</span>
-          ${Object.keys(presets).map((k) => `<button class="btn-xs ${linState.presetKey === k ? "active" : ""}" data-lin-preset="${k}" type="button">${esc(presets[k].name)}</button>`).join("")}
+          <span class="preset-strip-label">${t("presets_lbl")}</span>
+          ${Object.keys(presets).map((k) => `<button class="btn-xs ${linState.presetKey === k ? "active" : ""}" data-lin-preset="${k}" type="button">${esc(localizedPresetName(k, presets[k].name))}</button>`).join("")}
         </div>
 
         <div class="form-grid cols-3">
-          <div class="field"><label for="ln-mat">Material</label><input type="text" id="ln-mat" value="${esc(linState.stock.material)}"></div>
-          <div class="field"><label for="ln-len">Bar Len (mm)</label><input type="number" id="ln-len" min="200" max="20000" value="${linState.stock.lengthMm}"></div>
-          <div class="field"><label for="ln-kerf">Kerf (mm)</label><input type="number" id="ln-kerf" step="0.1" min="0" max="20" value="${linState.stock.kerfMm}"></div>
-          <div class="field"><label for="ln-trim">End Trim (mm)</label><input type="number" id="ln-trim" min="0" max="150" value="${linState.stock.endTrimMm}"></div>
-          <div class="field"><label for="ln-price">Price / Bar ($)</label><input type="number" id="ln-price" min="0" value="${linState.stock.pricePerBar}"></div>
-          <div class="field"><label for="ln-wt">Weight (kg/m)</label><input type="number" id="ln-wt" step="0.01" min="0" value="${linState.stock.weightKgPerM}"></div>
+          <div class="field"><label for="ln-mat">${t("material_lbl")}</label><input type="text" id="ln-mat" value="${esc(linState.stock.material)}"></div>
+          <div class="field"><label for="ln-len">${t("bar_len")}</label><input type="number" id="ln-len" min="200" max="20000" value="${linState.stock.lengthMm}"></div>
+          <div class="field"><label for="ln-kerf">${t("kerf_mm")}</label><input type="number" id="ln-kerf" step="0.1" min="0" max="20" value="${linState.stock.kerfMm}"></div>
+          <div class="field"><label for="ln-trim">${t("end_trim")}</label><input type="number" id="ln-trim" min="0" max="150" value="${linState.stock.endTrimMm}"></div>
+          <div class="field"><label for="ln-price">${t("price_bar")}</label><input type="number" id="ln-price" min="0" value="${linState.stock.pricePerBar}"></div>
+          <div class="field"><label for="ln-wt">${t("weight_kgm")}</label><input type="number" id="ln-wt" step="0.01" min="0" value="${linState.stock.weightKgPerM}"></div>
         </div>
 
         <div class="data-table-wrap">
           <table class="data-table">
-            <thead><tr><th>ID</th><th>Label</th><th>Length (mm)</th><th>Qty</th><th></th></tr></thead>
+            <thead><tr><th>${t("th_id")}</th><th>${t("th_label")}</th><th>${t("th_len")}</th><th>${t("th_qty")}</th><th></th></tr></thead>
             <tbody>
               ${linState.cuts.map((c, idx) => `
                 <tr data-lrow="${idx}">
@@ -826,24 +858,24 @@ function renderLinear1D(tool) {
         </div>
 
         <div class="table-toolbar">
-          <div class="table-toolbar-left"><button class="btn-xs" id="btn-lin-add" type="button">+ Add Cut Piece</button></div>
-          <div class="table-toolbar-right"><span style="font-family:var(--font-mono);font-size:11.8px;color:var(--ink-3)">${res.algorithm} · ${res.totalSawCuts} cuts · drift ${res.conservationErrorMm.toFixed(3)} mm</span></div>
+          <div class="table-toolbar-left"><button class="btn-xs" id="btn-lin-add" type="button">${t("add_cut_piece")}</button></div>
+          <div class="table-toolbar-right"><span style="font-family:var(--font-mono);font-size:11.8px;color:var(--ink-3)">${res.algorithm} · ${res.totalSawCuts} cuts · ±${res.conservationErrorMm.toFixed(3)} mm</span></div>
         </div>
         <div id="lin-toast"></div>
       </div>
 
       <div class="wb-right">
         <div class="kpi-strip">
-          <div class="kpi-box accent"><small>Linear Yield</small><strong>${res.overallUtilizationPct}%</strong><span>${res.wastePct}% kerf + trim + drop</span></div>
-          <div class="kpi-box"><small>Stock Bars</small><strong>${res.barsUsed}</strong><span>${res.placedPartsCount}/${res.totalPartsRequested} cuts placed</span></div>
-          <div class="kpi-box ok"><small>Kerf Dust Loss</small><strong>${res.totalKerfLossMm.toFixed(1)} mm</strong><span>${res.totalTrimLossMm.toFixed(1)} mm end trim</span></div>
-          <div class="kpi-box"><small>Total Cost</small><strong>$${res.totalCost.toFixed(2)}</strong><span>${res.totalWeightKg} kg stock (${res.scrapWeightKg} kg drop)</span></div>
+          <div class="kpi-box accent"><small>${t("kpi_lin_yield")}</small><strong>${res.overallUtilizationPct}%</strong><span>${res.wastePct}% ${t("kerf_trim_drop")}</span></div>
+          <div class="kpi-box"><small>${t("kpi_stock_bars")}</small><strong>${res.barsUsed}</strong><span>${res.placedPartsCount}/${res.totalPartsRequested} ${t("cuts_placed")}</span></div>
+          <div class="kpi-box ok"><small>${t("kpi_kerf_dust")}</small><strong>${res.totalKerfLossMm.toFixed(1)} mm</strong><span>${res.totalTrimLossMm.toFixed(1)} mm ${t("end_trim_loss")}</span></div>
+          <div class="kpi-box"><small>${t("kpi_total_cost")}</small><strong>$${res.totalCost.toFixed(2)}</strong><span>${res.totalWeightKg} ${t("stock_kg")} (${res.scrapWeightKg} ${t("drop_kg")})</span></div>
         </div>
 
         <div class="sheet-svg-frame">
           <div class="sheet-svg-head">
             <span>${esc(res.stockSpec.material)} · ${res.barsUsed} × ${res.stockSpec.lengthMm} mm</span>
-            <span>Conservation drift: ${res.conservationErrorMm.toFixed(3)} mm</span>
+            <span>${t("cons_drift")}${res.conservationErrorMm.toFixed(3)} mm</span>
           </div>
           ${buildLinearSvg(res)}
           <div class="sheet-pills">
@@ -877,38 +909,38 @@ function renderKerfYield(tool) {
   window.__KOVA_KERF_RUNS__ = runs;
   const base = runs[1];
 
-  const topActions = `<button class="btn-primary" id="btn-ky-csv" type="button">Export Cost CSV</button>`;
+  const topActions = `<button class="btn-primary" id="btn-ky-csv" type="button">${t("export_cost_csv")}</button>`;
 
   const inner = `
     <div class="form-grid">
-      <div class="field field-wide"><label for="ky-preset">Cutlist Preset</label>
+      <div class="field field-wide"><label for="ky-preset">${t("cutlist_preset")}</label>
         <select id="ky-preset">
-          ${Object.keys(presets).map((k) => `<option value="${k}" ${kerfState.presetKey === k ? "selected" : ""}>${esc(presets[k].name.split(" (")[0])}</option>`).join("")}
+          ${Object.keys(presets).map((k) => `<option value="${k}" ${kerfState.presetKey === k ? "selected" : ""}>${esc(localizedPresetName(k, presets[k].name.split(" (")[0]))}</option>`).join("")}
         </select>
       </div>
-      <div class="field"><label for="ky-dens">Density (kg/m³)</label><input type="number" id="ky-dens" value="${kerfState.densityKgM3}" min="100" max="9000"></div>
-      <div class="field"><label for="ky-eb">Edge Band ($/m)</label><input type="number" id="ky-eb" step="0.05" value="${kerfState.edgePricePerM}" min="0"></div>
-      <div class="field"><label for="ky-ka">Blade A (mm)</label><input type="number" id="ky-ka" step="0.1" value="${kerfState.kerfA}" min="0"></div>
-      <div class="field"><label for="ky-kb">Blade B (mm)</label><input type="number" id="ky-kb" step="0.1" value="${kerfState.kerfB}" min="0"></div>
-      <div class="field"><label for="ky-kc">Blade C (mm)</label><input type="number" id="ky-kc" step="0.1" value="${kerfState.kerfC}" min="0"></div>
+      <div class="field"><label for="ky-dens">${t("density_lbl")}</label><input type="number" id="ky-dens" value="${kerfState.densityKgM3}" min="100" max="9000"></div>
+      <div class="field"><label for="ky-eb">${t("edge_price_m")}</label><input type="number" id="ky-eb" step="0.05" value="${kerfState.edgePricePerM}" min="0"></div>
+      <div class="field"><label for="ky-ka">${t("blade_a")}</label><input type="number" id="ky-ka" step="0.1" value="${kerfState.kerfA}" min="0"></div>
+      <div class="field"><label for="ky-kb">${t("blade_b")}</label><input type="number" id="ky-kb" step="0.1" value="${kerfState.kerfB}" min="0"></div>
+      <div class="field"><label for="ky-kc">${t("blade_c")}</label><input type="number" id="ky-kc" step="0.1" value="${kerfState.kerfC}" min="0"></div>
     </div>
 
     <div class="kpi-strip">
-      <div class="kpi-box accent"><small>Baseline (${base.kerf} mm)</small><strong>${base.res.sheetsUsed} sheets</strong><span>${base.res.overallUtilizationPct}% yield</span></div>
-      <div class="kpi-box"><small>Per-Part Amortized</small><strong>$${base.perPart.toFixed(2)}</strong><span>${base.res.placedPartsCount} finished parts</span></div>
-      <div class="kpi-box"><small>Scrap Weight</small><strong>${base.scrapWeightKg.toFixed(1)} kg</strong><span>${base.kerfDustKg.toFixed(2)} kg pure saw dust</span></div>
-      <div class="kpi-box ok"><small>Edge Band Cost</small><strong>$${base.edgeCost.toFixed(2)}</strong><span>${base.res.totalEdgeBandingMeters} m required</span></div>
+      <div class="kpi-box accent"><small>${t("kpi_baseline")} (${base.kerf} mm)</small><strong>${base.res.sheetsUsed} ${t("sheets_unit")}</strong><span>${base.res.overallUtilizationPct}%</span></div>
+      <div class="kpi-box"><small>${t("kpi_per_part")}</small><strong>$${base.perPart.toFixed(2)}</strong><span>${base.res.placedPartsCount} ${t("finished_parts")}</span></div>
+      <div class="kpi-box"><small>${t("kpi_scrap_wt")}</small><strong>${base.scrapWeightKg.toFixed(1)} kg</strong><span>${base.kerfDustKg.toFixed(2)} kg ${t("pure_sawdust")}</span></div>
+      <div class="kpi-box ok"><small>${t("kpi_edge_cost")}</small><strong>$${base.edgeCost.toFixed(2)}</strong><span>${base.res.totalEdgeBandingMeters} m ${t("edge_req")}</span></div>
     </div>
 
     <div class="compare-wrap">
       <table class="compare-table">
         <thead>
-          <tr><th>Kerf Blade</th><th>Sheets Used</th><th>Yield %</th><th>Saw Dust (kg)</th><th>Scrap (kg)</th><th>Sheet + Edge ($)</th><th>Cost / Part ($)</th></tr>
+          <tr><th>${t("th_kerf_blade")}</th><th>${t("th_sheets_used")}</th><th>${t("th_yield_pct")}</th><th>${t("th_sawdust")}</th><th>${t("th_scrap")}</th><th>${t("th_sheet_edge")}</th><th>${t("th_cost_part")}</th></tr>
         </thead>
         <tbody>
           ${runs.map((x, idx) => `
             <tr>
-              <td class="${idx === 1 ? "col-ours" : ""}"><strong>${x.kerf.toFixed(1)} mm</strong>${idx === 1 ? " (baseline)" : ""}</td>
+              <td class="${idx === 1 ? "col-ours" : ""}"><strong>${x.kerf.toFixed(1)} mm</strong>${idx === 1 ? t("baseline_tag") : ""}</td>
               <td class="${idx === 1 ? "col-ours" : ""}">${x.res.sheetsUsed}</td>
               <td class="${idx === 1 ? "col-ours" : ""}">${x.res.overallUtilizationPct}%</td>
               <td class="${idx === 1 ? "col-ours" : ""}">${x.kerfDustKg.toFixed(2)} kg</td>
@@ -958,9 +990,9 @@ function renderDxfInspect(tool) {
   const samples = window.NestQuoteCore.SAMPLE_DXFS;
 
   const topActions = `
-    <input type="file" id="insp-file-input" accept=".dxf" style="display:none"/>
-    <button class="btn-secondary" id="btn-insp-upload" type="button">Open Local .DXF</button>
-    <button class="btn-primary" id="btn-insp-json" type="button">Download JSON</button>
+    <input type="file" id="insp-file-input" accept="${IOS_DXF_ACCEPT}" style="display:none"/>
+    <button class="btn-secondary" id="btn-insp-upload" type="button">${t("open_local_dxf")}</button>
+    <button class="btn-primary" id="btn-insp-json" type="button">${t("download_json")}</button>
   `;
 
   const inner = `
@@ -970,28 +1002,28 @@ function renderDxfInspect(tool) {
           <div class="tool-banner-left">
             ${renderToolBannerArt("dxf-inspect")}
             <div class="tool-banner-copy">
-              <strong>Drop any ASCII .DXF file into RAM</strong>
-              <span>Audits closed contours, pierces, entity mix &amp; bounding envelope locally.</span>
+              <strong>${t("insp_banner_h")}</strong>
+              <span>${t("insp_banner_p")}</span>
             </div>
           </div>
         </div>
 
         <div class="preset-strip">
-          <span class="preset-strip-label">Samples:</span>
+          <span class="preset-strip-label">${t("samples_lbl")}</span>
           ${samples.map((s, idx) => `<button class="btn-xs ${inspectState.name === s.name ? "active" : ""}" data-insp-sample="${idx}" type="button">${esc(s.name)}</button>`).join("")}
         </div>
 
         ${p && p.ok ? `
           <div class="data-table-wrap">
             <table class="data-table" style="min-width:0">
-              <thead><tr><th>Geometry Audit Metric</th><th>Measured Value</th></tr></thead>
+              <thead><tr><th>${t("th_geom_metric")}</th><th>${t("th_measured_val")}</th></tr></thead>
               <tbody>
-                <tr><td>Source file</td><td style="font-family:var(--font-mono)"><strong>${esc(p.name)}</strong></td></tr>
-                <tr><td>Outer bounding box</td><td style="font-family:var(--font-mono)">${p.widthMm} × ${p.heightMm} mm (${(p.bboxAreaMm2 / 100).toFixed(1)} cm²)</td></tr>
-                <tr><td>Exact cut length</td><td style="font-family:var(--font-mono)">${p.cutLengthMm} mm (${(p.cutLengthMm / 1000).toFixed(3)} m)</td></tr>
-                <tr><td>Pierce count</td><td style="font-family:var(--font-mono)">${p.pierceCount} pierces</td></tr>
-                <tr><td>Polylines (closed / open)</td><td style="font-family:var(--font-mono)">${bd.closedPolys} closed · ${bd.openPolys} open</td></tr>
-                <tr><td>Entity breakdown</td><td style="font-family:var(--font-mono)">LINE ${bd.LINE} · POLY ${bd.LWPOLYLINE} · CIRCLE ${bd.CIRCLE} · ARC ${bd.ARC}</td></tr>
+                <tr><td>${t("m_src_file")}</td><td style="font-family:var(--font-mono)"><strong>${esc(p.name)}</strong></td></tr>
+                <tr><td>${t("m_bbox")}</td><td style="font-family:var(--font-mono)">${p.widthMm} × ${p.heightMm} mm (${(p.bboxAreaMm2 / 100).toFixed(1)} cm²)</td></tr>
+                <tr><td>${t("m_cut_len")}</td><td style="font-family:var(--font-mono)">${p.cutLengthMm} mm (${(p.cutLengthMm / 1000).toFixed(3)} m)</td></tr>
+                <tr><td>${t("m_pierces")}</td><td style="font-family:var(--font-mono)">${p.pierceCount} ${t("pierces_unit")}</td></tr>
+                <tr><td>${t("m_polys")}</td><td style="font-family:var(--font-mono)">${bd.closedPolys} ${t("closed_lbl")} · ${bd.openPolys} ${t("open_lbl")}</td></tr>
+                <tr><td>${t("m_entities")}</td><td style="font-family:var(--font-mono)">LINE ${bd.LINE} · POLY ${bd.LWPOLYLINE} · CIRCLE ${bd.CIRCLE} · ARC ${bd.ARC}</td></tr>
               </tbody>
             </table>
           </div>
@@ -1001,19 +1033,19 @@ function renderDxfInspect(tool) {
       <div class="wb-right">
         ${p && p.ok ? `
           <div class="kpi-strip">
-            <div class="kpi-box accent"><small>Bounding Box</small><strong>${p.widthMm} × ${p.heightMm}</strong><span>${(p.bboxAreaMm2 / 100).toFixed(1)} cm² envelope</span></div>
-            <div class="kpi-box"><small>Pierces</small><strong>${p.pierceCount} pierces</strong><span>${bd.closedPolys} closed · ${bd.openPolys} open</span></div>
-            <div class="kpi-box ok"><small>Cut Path</small><strong>${(p.cutLengthMm / 1000).toFixed(3)} m</strong><span>${p.cutLengthMm} mm exact</span></div>
-            <div class="kpi-box"><small>Entities</small><strong>${p.entityCount}</strong><span>L:${bd.LINE} P:${bd.LWPOLYLINE} C:${bd.CIRCLE} A:${bd.ARC}</span></div>
+            <div class="kpi-box accent"><small>${t("kpi_bbox")}</small><strong>${p.widthMm} × ${p.heightMm}</strong><span>${(p.bboxAreaMm2 / 100).toFixed(1)} cm² ${t("envelope_lbl")}</span></div>
+            <div class="kpi-box"><small>${t("kpi_pierces")}</small><strong>${p.pierceCount} ${t("pierces_unit")}</strong><span>${bd.closedPolys} ${t("closed_lbl")} · ${bd.openPolys} ${t("open_lbl")}</span></div>
+            <div class="kpi-box ok"><small>${t("kpi_cut_path")}</small><strong>${(p.cutLengthMm / 1000).toFixed(3)} m</strong><span>${p.cutLengthMm} mm ${t("exact_lbl")}</span></div>
+            <div class="kpi-box"><small>${t("kpi_entities")}</small><strong>${p.entityCount}</strong><span>L:${bd.LINE} P:${bd.LWPOLYLINE} C:${bd.CIRCLE} A:${bd.ARC}</span></div>
           </div>
           <div class="sheet-svg-frame">
             <div class="sheet-svg-head">
               <span>${esc(p.name)} · origin (0, 0)</span>
-              <span>Amber = bbox · Blue = cuts · Green = holes</span>
+              <span>${t("insp_legend")}</span>
             </div>
             ${buildInspectSvg(p)}
           </div>
-        ` : `<div class="notice-bar warn">Load a valid ASCII .dxf file to preview wireframe geometry.</div>`}
+        ` : `<div class="notice-bar warn">${t("load_valid_dxf")}</div>`}
       </div>
     </div>
   `;
@@ -1040,26 +1072,26 @@ function renderShopQuote(tool) {
   const saved = loadBomSnapshot();
 
   const topActions = `
-    ${saved ? `<button class="btn-secondary" id="btn-sq-import" type="button">Import Latest Run</button>` : ""}
-    <button class="btn-secondary" id="btn-sq-csv" type="button">Export CSV</button>
-    <button class="btn-primary" id="btn-sq-json" type="button">Export JSON</button>
+    ${saved ? `<button class="btn-secondary" id="btn-sq-import" type="button">${t("import_latest")}</button>` : ""}
+    <button class="btn-secondary" id="btn-sq-csv" type="button">${t("export_csv")}</button>
+    <button class="btn-primary" id="btn-sq-json" type="button">${t("export_json")}</button>
   `;
 
   const inner = `
     <div class="form-grid">
-      <div class="field field-wide"><label for="sq-title">Job Reference</label><input type="text" id="sq-title" value="${esc(quoteState.jobTitle)}"></div>
-      <div class="field field-wide"><label for="sq-client">Client Name</label><input type="text" id="sq-client" value="${esc(quoteState.clientName)}"></div>
-      <div class="field"><label for="sq-hrs">Labor Hours</label><input type="number" id="sq-hrs" step="0.5" min="0" value="${quoteState.laborHrs}"></div>
-      <div class="field"><label for="sq-rate">Rate ($/hr)</label><input type="number" id="sq-rate" min="0" value="${quoteState.laborRate}"></div>
-      <div class="field"><label for="sq-setup">Setup ($)</label><input type="number" id="sq-setup" min="0" value="${quoteState.setupFee}"></div>
-      <div class="field"><label for="sq-rush">Rush (%)</label><input type="number" id="sq-rush" min="0" max="100" value="${quoteState.rushPct}"></div>
-      <div class="field"><label for="sq-markup">Markup (%)</label><input type="number" id="sq-markup" min="0" max="200" value="${quoteState.markupPct}"></div>
-      <div class="field"><label for="sq-tax">Tax (%)</label><input type="number" id="sq-tax" step="0.25" min="0" max="30" value="${quoteState.taxPct}"></div>
+      <div class="field field-wide"><label for="sq-title">${t("job_ref")}</label><input type="text" id="sq-title" value="${esc(quoteState.jobTitle)}"></div>
+      <div class="field field-wide"><label for="sq-client">${t("client_name")}</label><input type="text" id="sq-client" value="${esc(quoteState.clientName)}"></div>
+      <div class="field"><label for="sq-hrs">${t("labor_hrs")}</label><input type="number" id="sq-hrs" step="0.5" min="0" value="${quoteState.laborHrs}"></div>
+      <div class="field"><label for="sq-rate">${t("rate_hr")}</label><input type="number" id="sq-rate" min="0" value="${quoteState.laborRate}"></div>
+      <div class="field"><label for="sq-setup">${t("setup_usd")}</label><input type="number" id="sq-setup" min="0" value="${quoteState.setupFee}"></div>
+      <div class="field"><label for="sq-rush">${t("rush_pct")}</label><input type="number" id="sq-rush" min="0" max="100" value="${quoteState.rushPct}"></div>
+      <div class="field"><label for="sq-markup">${t("margin_pct")}</label><input type="number" id="sq-markup" min="0" max="200" value="${quoteState.markupPct}"></div>
+      <div class="field"><label for="sq-tax">${t("tax_pct")}</label><input type="number" id="sq-tax" step="0.25" min="0" max="30" value="${quoteState.taxPct}"></div>
     </div>
 
     <div class="data-table-wrap">
       <table class="data-table">
-        <thead><tr><th>Category</th><th>Line Item Description</th><th>Qty</th><th>Unit Cost ($)</th><th>Line Total ($)</th><th></th></tr></thead>
+        <thead><tr><th>${t("th_cat")}</th><th>${t("th_desc")}</th><th>${t("th_qty")}</th><th>${t("th_unit_cost")}</th><th>${t("th_line_total")}</th><th></th></tr></thead>
         <tbody>
           ${quoteState.lines.map((l, idx) => `
             <tr data-qrow="${idx}">
@@ -1076,15 +1108,15 @@ function renderShopQuote(tool) {
     </div>
 
     <div class="table-toolbar">
-      <div class="table-toolbar-left"><button class="btn-xs" id="btn-sq-add" type="button">+ Add Line Item</button></div>
+      <div class="table-toolbar-left"><button class="btn-xs" id="btn-sq-add" type="button">${t("add_line_item")}</button></div>
       <div class="table-toolbar-right"><span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-3)">Materials $${tot.matSub.toFixed(2)} + Labor $${tot.laborSub.toFixed(2)} + Setup $${tot.setupSub.toFixed(2)}</span></div>
     </div>
 
     <div class="kpi-strip">
-      <div class="kpi-box"><small>Base Shop Cost</small><strong>$${tot.baseCost.toFixed(2)}</strong><span>+${tot.rushFee.toFixed(2)} rush fee</span></div>
-      <div class="kpi-box"><small>Markup (${quoteState.markupPct}%)</small><strong>$${tot.markupAmt.toFixed(2)}</strong><span>Pre-tax $${tot.preTax.toFixed(2)}</span></div>
-      <div class="kpi-box"><small>Sales Tax (${quoteState.taxPct}%)</small><strong>$${tot.taxAmt.toFixed(2)}</strong><span>Estimated local tax</span></div>
-      <div class="kpi-box ok"><small>Client Grand Total</small><strong>$${tot.grandTotal.toFixed(2)}</strong><span>Ready for JSON / CSV export</span></div>
+      <div class="kpi-box"><small>${t("kpi_base_cost")}</small><strong>$${tot.baseCost.toFixed(2)}</strong><span>+$${tot.rushFee.toFixed(2)} ${t("rush_fee_lbl")}</span></div>
+      <div class="kpi-box"><small>${t("kpi_markup")} (${quoteState.markupPct}%)</small><strong>$${tot.markupAmt.toFixed(2)}</strong><span>${t("pre_tax_lbl")} $${tot.preTax.toFixed(2)}</span></div>
+      <div class="kpi-box"><small>${t("kpi_tax")} (${quoteState.taxPct}%)</small><strong>$${tot.taxAmt.toFixed(2)}</strong><span>${t("est_tax_lbl")}</span></div>
+      <div class="kpi-box ok"><small>${t("kpi_grand_total")}</small><strong>$${tot.grandTotal.toFixed(2)}</strong><span>${t("ready_export_lbl")}</span></div>
     </div>
   `;
   return renderToolChrome(tool, topActions, inner);
@@ -1229,11 +1261,11 @@ function renderBendDfm(tool) {
   const samples = window.BendDfmCore.SAMPLES;
 
   const topActions = `
-    <input type="file" id="bend-file-input" accept=".step,.stp,.svg" style="display:none"/>
-    <button class="btn-secondary" id="btn-bend-upload" type="button">Open .STEP / .SVG</button>
-    <button class="btn-secondary" id="btn-bend-csv" type="button">Export CSV</button>
-    <button class="btn-primary" id="btn-bend-json" type="button">Export JSON</button>
-    <button class="btn-secondary" id="btn-bend-send-quote" type="button">Send to Quote</button>
+    <input type="file" id="bend-file-input" accept="${IOS_BEND_ACCEPT}" style="display:none"/>
+    <button class="btn-secondary" id="btn-bend-upload" type="button">${t("open_step_svg")}</button>
+    <button class="btn-secondary" id="btn-bend-csv" type="button">${t("export_csv")}</button>
+    <button class="btn-primary" id="btn-bend-json" type="button">${t("export_json")}</button>
+    <button class="btn-secondary" id="btn-bend-send-quote" type="button">${t("send_to_quote")}</button>
   `;
 
   const parsedBadge = parsed && parsed.ok
@@ -1250,43 +1282,43 @@ function renderBendDfm(tool) {
             ${renderToolBannerArt("bend-dfm")}
             <div class="tool-banner-copy">
               <strong>${esc(bendState.fileName)}</strong>
-              <span>${esc(parsedBadge)}</span>
+              <span>${esc(parsedBadge)} · ${t("ios_cad_hint")}</span>
             </div>
           </div>
         </div>
 
         <div class="preset-strip">
-          <span class="preset-strip-label">Samples:</span>
-          ${samples.map((s, idx) => `<button class="btn-xs ${bendState.sampleId === s.id ? "active" : ""}" data-bend-sample="${idx}" type="button">${esc(s.label)}</button>`).join("")}
+          <span class="preset-strip-label">${t("samples_lbl")}</span>
+          ${samples.map((s, idx) => `<button class="btn-xs ${bendState.sampleId === s.id ? "active" : ""}" data-bend-sample="${idx}" type="button">${esc((isZh() && BEND_SAMPLE_ZH[s.id]) || s.label)}</button>`).join("")}
         </div>
 
         <div class="form-grid cols-3">
-          <div class="field"><label for="bd-mat">Alloy</label>
+          <div class="field"><label for="bd-mat">${t("alloy_lbl")}</label>
             <select id="bd-mat">
-              ${mats.map((m) => `<option value="${m.id}" ${bendState.params.materialId === m.id ? "selected" : ""}>${esc(m.shortName)}</option>`).join("")}
+              ${mats.map((m) => `<option value="${m.id}" ${bendState.params.materialId === m.id ? "selected" : ""}>${esc((isZh() && SHORT_MAT_ZH[m.id]) || m.shortName)}</option>`).join("")}
             </select>
           </div>
-          <div class="field"><label for="bd-thick">Thickness (mm)</label><input type="number" id="bd-thick" step="0.1" min="0.4" max="25" value="${bendState.params.thicknessMm}"></div>
-          <div class="field"><label for="bd-rad">Inside R (mm)</label><input type="number" id="bd-rad" step="0.1" min="0.2" max="60" value="${bendState.params.insideRadiusMm}"></div>
-          <div class="field"><label for="bd-ang">Bend Angle (°)</label><input type="number" id="bd-ang" step="1" min="5" max="175" value="${bendState.params.bendAngleDeg}"></div>
-          <div class="field"><label for="bd-k">K-Factor</label><input type="number" id="bd-k" step="0.01" min="0.15" max="0.65" value="${bendState.params.kFactor}"></div>
-          <div class="field"><label for="bd-cnt">Bends (qty)</label><input type="number" id="bd-cnt" step="1" min="1" max="6" value="${bendState.params.bendCount}"></div>
-          <div class="field"><label for="bd-fa">Flange A (mm)</label><input type="number" id="bd-fa" step="1" min="5" max="3000" value="${bendState.params.flangeAMm}"></div>
-          <div class="field"><label for="bd-fb">Flange B (mm)</label><input type="number" id="bd-fb" step="1" min="5" max="3000" value="${bendState.params.flangeBMm}"></div>
-          <div class="field"><label for="bd-w">Bend Width (mm)</label><input type="number" id="bd-w" step="1" min="5" max="3000" value="${bendState.params.partWidthMm}"></div>
-          <div class="field"><label for="bd-hdia">Min Hole Ø (mm)</label><input type="number" id="bd-hdia" step="0.1" min="0.5" max="500" value="${bendState.params.holeDiaMm}"></div>
-          <div class="field"><label for="bd-hdist">Hole-to-Bend (mm)</label><input type="number" id="bd-hdist" step="0.5" min="0" max="500" value="${bendState.params.holeToBendMm}"></div>
+          <div class="field"><label for="bd-thick">${t("thickness_lbl")}</label><input type="number" id="bd-thick" step="0.1" min="0.4" max="25" value="${bendState.params.thicknessMm}"></div>
+          <div class="field"><label for="bd-rad">${t("inside_r_lbl")}</label><input type="number" id="bd-rad" step="0.1" min="0.2" max="60" value="${bendState.params.insideRadiusMm}"></div>
+          <div class="field"><label for="bd-ang">${t("bend_ang_lbl")}</label><input type="number" id="bd-ang" step="1" min="5" max="175" value="${bendState.params.bendAngleDeg}"></div>
+          <div class="field"><label for="bd-k">${t("k_factor_lbl")}</label><input type="number" id="bd-k" step="0.01" min="0.15" max="0.65" value="${bendState.params.kFactor}"></div>
+          <div class="field"><label for="bd-cnt">${t("bends_qty_lbl")}</label><input type="number" id="bd-cnt" step="1" min="1" max="6" value="${bendState.params.bendCount}"></div>
+          <div class="field"><label for="bd-fa">${t("flange_a_lbl")}</label><input type="number" id="bd-fa" step="1" min="5" max="3000" value="${bendState.params.flangeAMm}"></div>
+          <div class="field"><label for="bd-fb">${t("flange_b_lbl")}</label><input type="number" id="bd-fb" step="1" min="5" max="3000" value="${bendState.params.flangeBMm}"></div>
+          <div class="field"><label for="bd-w">${t("bend_w_lbl")}</label><input type="number" id="bd-w" step="1" min="5" max="3000" value="${bendState.params.partWidthMm}"></div>
+          <div class="field"><label for="bd-hdia">${t("min_hole_lbl")}</label><input type="number" id="bd-hdia" step="0.1" min="0.5" max="500" value="${bendState.params.holeDiaMm}"></div>
+          <div class="field"><label for="bd-hdist">${t("hole_bend_lbl")}</label><input type="number" id="bd-hdist" step="0.5" min="0" max="500" value="${bendState.params.holeToBendMm}"></div>
         </div>
 
         <div class="data-table-wrap">
           <table class="data-table" style="min-width:0">
             <thead>
-              <tr><th>DFM Rule</th><th>Standard</th><th>Actual</th><th>Min</th><th>Status</th></tr>
+              <tr><th>${t("th_dfm_rule")}</th><th>${t("th_standard")}</th><th>${t("th_actual")}</th><th>${t("th_min_lim")}</th><th>${t("th_status")}</th></tr>
             </thead>
             <tbody>
               ${res.checks.map((c) => `
                 <tr>
-                  <td><strong>${esc(c.rule)}</strong></td>
+                  <td><strong>${esc((isZh() && DFM_RULE_ZH[c.rule]) || c.rule)}</strong></td>
                   <td style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-2)">${esc(c.standard)}</td>
                   <td style="font-family:var(--font-mono)">${c.actualMm.toFixed(1)} mm</td>
                   <td style="font-family:var(--font-mono)">${c.limitMm.toFixed(1)} mm</td>
@@ -1296,28 +1328,28 @@ function renderBendDfm(tool) {
             </tbody>
           </table>
         </div>
-        <div class="notice-bar ${res.dfmStatus === "PASS" ? "ok" : "warn"}">${esc(res.checks.find((c) => !c.pass)?.advice || `${res.material.name}: All 4 sheet-metal bend & laser hole DFM checks pass. ${res.material.note}`)}</div>
+        <div class="notice-bar ${res.dfmStatus === "PASS" ? "ok" : "warn"}">${esc(res.checks.find((c) => !c.pass)?.advice || `${res.material.shortName}: ${t("bend_all_pass")}`)}</div>
         <div id="bend-toast"></div>
       </div>
 
       <div class="wb-right">
         <div class="kpi-strip">
-          <div class="kpi-box accent"><small>Flat Blank Length</small><strong>${res.flatLengthMm.toFixed(2)} mm</strong><span>× ${res.blankWidthMm} mm · ${res.partWeightKg.toFixed(3)} kg</span></div>
-          <div class="kpi-box"><small>Bend Deduction (BD)</small><strong>${res.bendDeductionMm.toFixed(3)} mm</strong><span>OSSB ${res.outsideSetbackMm.toFixed(2)} mm</span></div>
-          <div class="kpi-box"><small>Bend Allowance (BA)</small><strong>${res.bendAllowanceMm.toFixed(3)} mm</strong><span>K = ${res.inputs.kFactor.toFixed(2)} · R_n ${res.neutralRadiusMm.toFixed(2)} mm</span></div>
-          <div class="kpi-box ${res.dfmStatus === "PASS" ? "ok" : ""}"><small>DFM Gate</small><strong>${res.passedChecks}/${res.totalChecks} ${res.dfmStatus}</strong><span>V${Math.round(res.vDieMm)} die · ${res.estPressTons.toFixed(1)} t brake</span></div>
+          <div class="kpi-box accent"><small>${t("kpi_flat_len")}</small><strong>${res.flatLengthMm.toFixed(2)} mm</strong><span>× ${res.blankWidthMm} mm · ${res.partWeightKg.toFixed(3)} kg</span></div>
+          <div class="kpi-box"><small>${t("kpi_bd")}</small><strong>${res.bendDeductionMm.toFixed(3)} mm</strong><span>OSSB ${res.outsideSetbackMm.toFixed(2)} mm</span></div>
+          <div class="kpi-box"><small>${t("kpi_ba")}</small><strong>${res.bendAllowanceMm.toFixed(3)} mm</strong><span>K = ${res.inputs.kFactor.toFixed(2)} · R_n ${res.neutralRadiusMm.toFixed(2)} mm</span></div>
+          <div class="kpi-box ${res.dfmStatus === "PASS" ? "ok" : ""}"><small>${t("kpi_dfm_gate")}</small><strong>${res.passedChecks}/${res.totalChecks} ${res.dfmStatus}</strong><span>V${Math.round(res.vDieMm)} die · ${res.estPressTons.toFixed(1)} t</span></div>
         </div>
 
         <div class="sheet-svg-frame">
           <div class="sheet-svg-head">
             <span>${esc(bendState.fileName)} · ISO 2768-mK</span>
-            <span>Orange dashed = K-factor neutral axis</span>
+            <span>${t("bend_legend")}</span>
           </div>
           ${buildBendDfmSvg(res)}
           <div class="sheet-pills">
             <span class="cut-chip">${esc(parsed?.format || "CAD")} · ${parsed?.entityCount || 0} entities</span>
             <span class="cut-chip">BA = (π/180)·${res.inputs.bendAngleDeg}°·(${res.inputs.insideRadiusMm}+${res.inputs.kFactor}×${res.inputs.thicknessMm})</span>
-            ${parsed?.minHoleDiaMm ? `<span class="remnant-chip">Detected min hole Ø ${parsed.minHoleDiaMm} mm</span>` : ""}
+            ${parsed?.minHoleDiaMm ? `<span class="remnant-chip">Ø ${parsed.minHoleDiaMm} mm</span>` : ""}
           </div>
         </div>
       </div>
@@ -1332,57 +1364,57 @@ function renderPricing() {
     ${renderTopbar("pricing")}
     <main class="wrap">
       <div class="tool-hero">
-        <h1>Simple local-first pricing</h1>
-        <p>Start free in browser RAM with zero account wall. Upgrade when your shop needs unlimited DXF/STEP runs and signed offline keys.</p>
+        <h1>${t("pricing_h1")}</h1>
+        <p>${t("pricing_lead")}</p>
       </div>
       <div class="pricing-grid">
         <div class="price-card">
           <div>
-            <strong>Starter Local</strong>
-            <div class="price-num">$0<small>forever · 5 projects/day</small></div>
+            <strong>${t("tier_free_name")}</strong>
+            <div class="price-num">$0<small>${t("tier_free_unit")}</small></div>
           </div>
           <ul class="check-list">
-            <li>5 projects / day in local RAM</li>
-            <li>All 7 cutting, nesting &amp; bend DFM tools</li>
-            <li>CSV, JSON &amp; basic DXF exports</li>
-            <li>0 bytes CAD uploaded</li>
+            <li>${t("tier_free_f1")}</li>
+            <li>${t("tier_free_f2")}</li>
+            <li>${t("tier_free_f3")}</li>
+            <li>${t("tier_free_f4")}</li>
           </ul>
-          <a class="btn-secondary" href="${routeHref("cutlist-2d")}">Launch Free Workbench</a>
+          <a class="btn-secondary" href="${routeHref("cutlist-2d")}">${t("tier_free_cta")}</a>
         </div>
         <div class="price-card featured">
           <div>
-            <strong>Kova Cut Pro</strong>
-            <div class="price-num">$39<small>/ yr ($3.25/mo)</small></div>
+            <strong>${t("tier_pro_name")}</strong>
+            <div class="price-num">$39<small>${t("tier_pro_unit")}</small></div>
           </div>
           <ul class="check-list">
-            <li>Unlimited DXF/STEP/SVG batch runs</li>
-            <li>Signed offline KOVA-PRO-* key</li>
-            <li>Layered STOCK+CUT nested .dxf export</li>
-            <li>Saved material K-factor &amp; kerf presets</li>
+            <li>${t("tier_pro_f1")}</li>
+            <li>${t("tier_pro_f2")}</li>
+            <li>${t("tier_pro_f3")}</li>
+            <li>${t("tier_pro_f4")}</li>
           </ul>
-          <a class="btn-primary" href="#license-activate">Activate Pro Key</a>
+          <a class="btn-primary" href="#license-activate">${t("tier_pro_cta")}</a>
         </div>
         <div class="price-card">
           <div>
-            <strong>Shop Team &amp; Kova Pass</strong>
-            <div class="price-num">$79<small>/ seat / yr</small></div>
+            <strong>${t("tier_team_name")}</strong>
+            <div class="price-num">$79<small>${t("tier_team_unit")}</small></div>
           </div>
           <ul class="check-list">
-            <li>Includes Kova PDF + Kova Cut + Kova Paper</li>
-            <li>Signed team KOVA-PASS-* seats</li>
-            <li>Air-gapped workstation deployment</li>
-            <li>Priority CAD geometry support</li>
+            <li>${t("tier_team_f1")}</li>
+            <li>${t("tier_team_f2")}</li>
+            <li>${t("tier_team_f3")}</li>
+            <li>${t("tier_team_f4")}</li>
           </ul>
-          <a class="btn-secondary" href="#license-activate">Verify Team Seat</a>
+          <a class="btn-secondary" href="#license-activate">${t("tier_team_cta")}</a>
         </div>
       </div>
 
       <section class="license-box" id="license-activate">
         <div class="field" style="flex:1 1 320px">
-          <label for="lic-input">Verify signed offline license key (KOVA-PRO-* / KOVA-PASS-*)</label>
-          <input type="text" id="lic-input" placeholder="e.g. KOVA-PRO-8842-AB19"/>
+          <label for="lic-input">${t("lic_label")}</label>
+          <input type="text" id="lic-input" placeholder="${t("lic_placeholder")}"/>
         </div>
-        <button class="btn-primary" id="btn-lic-check" type="button">Verify Key Locally</button>
+        <button class="btn-primary" id="btn-lic-check" type="button">${t("lic_btn")}</button>
         <div id="lic-result" style="width:100%"></div>
       </section>
     </main>
@@ -1396,27 +1428,27 @@ function renderSecurity() {
     ${renderTopbar("security")}
     <main class="wrap">
       <div class="tool-hero">
-        <h1>Verifiable zero-upload CAD security</h1>
-        <p>Client DXF, STEP, and SVG geometry, cabinet BOMs, and metal quotes execute strictly inside your browser JavaScript runtime.</p>
+        <h1>${t("sec_h1")}</h1>
+        <p>${t("sec_lead")}</p>
       </div>
       <section class="workbench-stage">
         <div class="tool-banner">
           <div class="tool-banner-left">
             ${renderToolBannerArt("dxf-inspect")}
             <div class="tool-banner-copy">
-              <strong>Live self-audit in browser RAM</strong>
-              <span>Runs CutSheetCore 2D packing, NestQuoteCore DXF nesting, BendDfmCore STEP/SVG bend DFM, and LinearCutCore 1D conservation with 0 outbound upload bytes.</span>
+              <strong>${t("sec_banner_h")}</strong>
+              <span>${t("sec_banner_p")}</span>
             </div>
           </div>
           <div class="tool-banner-actions">
-            <button class="btn-primary" id="btn-run-sec-audit" type="button">Run Live Engine Audit</button>
+            <button class="btn-primary" id="btn-run-sec-audit" type="button">${t("sec_btn")}</button>
           </div>
         </div>
         <div class="kpi-strip">
-          <div class="kpi-box ok"><small>Network CAD Upload</small><strong>0 B</strong><span>No fetch() or XHR endpoints</span></div>
-          <div class="kpi-box"><small>Dependencies</small><strong>0</strong><span>Pure deterministic UMD cores</span></div>
-          <div class="kpi-box"><small>Offline Capable</small><strong>100%</strong><span>Runs after initial page load</span></div>
-          <div class="kpi-box"><small>Local Storage</small><strong>Optional</strong><span>Only BOM handoff snapshot</span></div>
+          <div class="kpi-box ok"><small>${t("sec_k1")}</small><strong>0 B</strong><span>${t("sec_k1_s")}</span></div>
+          <div class="kpi-box"><small>${t("sec_k2")}</small><strong>0</strong><span>${t("sec_k2_s")}</span></div>
+          <div class="kpi-box"><small>${t("sec_k3")}</small><strong>100%</strong><span>${t("sec_k3_s")}</span></div>
+          <div class="kpi-box"><small>${t("sec_k4")}</small><strong>${t("sec_k4_v")}</strong><span>${t("sec_k4_s")}</span></div>
         </div>
         <pre class="code-out" id="sec-audit-out" style="display:none"></pre>
       </section>
@@ -1431,6 +1463,10 @@ function wireCommon() {
   menuBtn?.addEventListener("click", () => {
     const open = drawer.classList.toggle("open");
     menuBtn.setAttribute("aria-expanded", String(open));
+  });
+  document.getElementById("kova-lang-toggle")?.addEventListener("click", () => {
+    toggleLang();
+    mount();
   });
 }
 
@@ -1541,7 +1577,7 @@ function wireCutlist2D() {
       { category: "Edge Band", desc: `${r.sheetSpec.edgeBandMm} mm edge banding`, qty: Number(r.totalEdgeBandingMeters.toFixed(1)), unitCost: 1.85 },
     ], { sheetsUsed: r.sheetsUsed });
     const toast = document.getElementById("cut-toast");
-    if (toast) toast.innerHTML = `<div class="notice-bar ok">Saved to Quote Sheet. <a href="${routeHref("shop-quote")}" style="text-decoration:underline;font-weight:700">Open Shop BOM →</a></div>`;
+    if (toast) toast.innerHTML = `<div class="notice-bar ok">${t("saved_to_quote")} <a href="${routeHref("shop-quote")}" style="text-decoration:underline;font-weight:700">${t("open_shop_bom")}</a></div>`;
   });
 }
 
@@ -1600,7 +1636,7 @@ function wireLaserNest() {
       { category: "Laser Run", desc: `${r.totalMachineMinutes.toFixed(2)} min · ${r.netPierces} pierces`, qty: 1, unitCost: r.costs.laserTime },
     ], { totalPierces: r.netPierces });
     const toast = document.getElementById("laser-toast");
-    if (toast) toast.innerHTML = `<div class="notice-bar ok">Saved to Quote Sheet. <a href="${routeHref("shop-quote")}" style="text-decoration:underline;font-weight:700">Open Shop BOM →</a></div>`;
+    if (toast) toast.innerHTML = `<div class="notice-bar ok">${t("saved_to_quote")} <a href="${routeHref("shop-quote")}" style="text-decoration:underline;font-weight:700">${t("open_shop_bom")}</a></div>`;
   });
 }
 
@@ -1646,7 +1682,7 @@ function wireLinear1D() {
       { category: "1D Stock", desc: `${r.stockSpec.material} (${r.barsUsed} × ${r.stockSpec.lengthMm} mm bars)`, qty: r.barsUsed, unitCost: r.stockSpec.pricePerBar },
     ], { barsUsed: r.barsUsed });
     const toast = document.getElementById("lin-toast");
-    if (toast) toast.innerHTML = `<div class="notice-bar ok">Saved to Quote Sheet. <a href="${routeHref("shop-quote")}" style="text-decoration:underline;font-weight:700">Open Shop BOM →</a></div>`;
+    if (toast) toast.innerHTML = `<div class="notice-bar ok">${t("saved_to_quote")} <a href="${routeHref("shop-quote")}" style="text-decoration:underline;font-weight:700">${t("open_shop_bom")}</a></div>`;
   });
 }
 
@@ -1753,9 +1789,9 @@ function wirePricing() {
     const out = document.getElementById("lic-result");
     if (!out) return;
     if (res.valid) {
-      out.innerHTML = `<div class="notice-bar ok">Valid offline license detected (${esc(res.tier)} · ${esc(res.code)}).</div>`;
+      out.innerHTML = `<div class="notice-bar ok">${t("lic_ok")} (${esc(res.tier)} · ${esc(res.code)}).</div>`;
     } else {
-      out.innerHTML = `<div class="notice-bar warn">Key format not recognized (${esc(res.reason || "INVALID_FORMAT")}). Expected KOVA-PRO-XXXX-XXXX or KOVA-PASS-XXXX-XXXX.</div>`;
+      out.innerHTML = `<div class="notice-bar warn">${t("lic_bad")}</div>`;
     }
   });
 }
@@ -1850,7 +1886,7 @@ function wireBendDfm() {
       { category: "Bent Sheet", desc: `${r.material.shortName} ${r.inputs.thicknessMm} mm (${r.flatLengthMm.toFixed(1)}×${r.blankWidthMm} mm flat, ${r.inputs.bendCount} bend)`, qty: 10, unitCost: estCost },
     ], { dfmStatus: r.dfmStatus });
     const toast = document.getElementById("bend-toast");
-    if (toast) toast.innerHTML = `<div class="notice-bar ok">Saved to Quote Sheet. <a href="${routeHref("shop-quote")}" style="text-decoration:underline;font-weight:700">Open Shop BOM →</a></div>`;
+    if (toast) toast.innerHTML = `<div class="notice-bar ok">${t("saved_to_quote")} <a href="${routeHref("shop-quote")}" style="text-decoration:underline;font-weight:700">${t("open_shop_bom")}</a></div>`;
   });
 }
 
@@ -1882,6 +1918,7 @@ function mount() {
   const root = document.getElementById("app");
   if (!root) return;
   const route = INITIAL_ROUTE;
+  applyDocumentMeta(route);
   const tool = TOOLS.find((t) => t.id === route);
 
   if (route === "home") { root.innerHTML = renderHome(); wireCommon(); wireHome(); return; }

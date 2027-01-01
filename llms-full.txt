@@ -4434,6 +4434,10 @@ Leak Radar
 > Summary: Third-party certified post-synthesis resynth & Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area & -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WebAssembly sandbox.
 LOADING 4.3 KB ZERO-IMPORT WebAssembly…
 
+正在加载 4.3 KB 零依赖 WebAssembly…
+
+中文 / EN
+
 Cut Post-Route Area 21%.
 
 Halve 7nm Leakage.
@@ -4572,6 +4576,8 @@ AI-EDA JSON 输出
 
 Copy ECO Tcl
 
+复制 ECO 脚本
+
 .tcl
 
 Download Audit Card (.html)
@@ -4582,15 +4588,27 @@ Initializing WebAssembly kernel...
 
 Instance
 
+实例名
+
 Original
+
+原单元
 
 Optimized
 
+优化后
+
 Load
+
+负载
 
 Strategy
 
+策略
+
 Leakage Gain
+
+漏电收益
 
 ENGINEERED FOR THREE HIGH-ROI SILICON WORKFLOWS
 
@@ -4693,24 +4711,6 @@ attributes, automatic Liberty unit normalization (
 fF/pF
 
 pW/nW/uW
-
-), auto-footprint discovery, and 1-click self-contained HTML Executive PPA Audit Cards with Formality/EQY verification snippets.
-
-专为 OpenROAD、OpenLane、Tiny Tapeout 与高校 IC 实验室打磨：原生解析 Yosys
-
-(* src = ... *)
-
-属性、自动归一化全球工艺库
-
-fF/pF
-
-pW/nW
-
-物理单位、自动推断 Footprint，并一键产出离线一页式 PPA 审计卡与等价验证脚本。
-
-45nm Nangate45 OpenROAD post-route: -21.58% die area, -20.96% wirelength, -26.17% comb power, 0 DRC, Kepler-Formal UNSAT
-
-45nm Nangate45 OpenROAD 全布线后：Die 面积 -21.58%、绕线总长 -20.96%、组合功耗 -26.17%、0 DRC、Kepler-Formal UNSAT
 # VeriSeal Proof-of-Kill · Catch Fake AI Tests in 6 Seconds & 1 ms Offline Verifier
 > Canonical URL: https://physmatlab.com/veriseal.html
 > Summary: Stop AI coding agents from faking green CI with mocks, tautologies & Quine hash cheats. One mutation axiom, zero static rules, caught a real test blind spot in Flask's itsdangerous in 7.29s, plus optional RFC 6962 + Bitcoin OTS offline receipts.
@@ -4954,6 +4954,8 @@ Zero External Deps
 > Summary: Zero-upload FERPA-safe browser PDF/UA-1 & DOJ ADA Title II (WCAG 2.1 AA) audit for university syllabi, Canvas/Brightspace/Moodle PDFs, and online courseware — plus 20s cloud remediation verified by official veraPDF 1.30.4.
 HIGHER-ED & COURSEWARE ADA TITLE II · PHASE 1 (APR 2026 IN FORCE) · PHASE 2 (APR 26, 2027) · VERAPDF 1.30.4
 
+高校与课程 PDF ADA Title II 合规 · 第一阶段（2026 年 4 月已生效）· 第二阶段（2027 年 4 月 26 日）· VERAPDF 1.30.4
+
 Turn 5-Day University & Course PDF Remediation into 20 Seconds — Verified by veraPDF.
 
 把高校与在线课程 5 天人工 PDF 合规整改压成 20 秒全自动交付（官方 veraPDF 验真）
@@ -4970,6 +4972,8 @@ Try Municipal PDF
 
 载入市政文档样例
 
+中文 / EN
+
 CLOUD VERAPDF: CHECKING…
 
 Drop any PDF here (0 bytes uploaded during audit) or click to browse
@@ -4977,6 +4981,8 @@ Drop any PDF here (0 bytes uploaded during audit) or click to browse
 拖入任意 PDF（体检阶段 0 字节上传，绝对隐私）或点击选择文件
 
 ISO 14289-1 (PDF/UA-1) · WCAG 2.1 AA · Instant local binary scan · Up to 20 MB for cloud remediation
+
+ISO 14289-1 (PDF/UA-1) · WCAG 2.1 AA · 浏览器本地秒级二进制扫描 · 云端修复最高支持 20 MB
 
 WASM WCAG 2.1 AA CONTRAST CHECK:
 
@@ -5008,6 +5014,8 @@ LOCAL PDF/UA-1 READINESS SCORE
 
 Load a PDF or click Demo to run instant WASM audit.
 
+拖入 PDF 或点击上方样例，立即运行本地 WASM 零上传体检。
+
 READY
 
 MANUAL AGENCY BENCHMARK
@@ -5017,6 +5025,8 @@ MANUAL AGENCY BENCHMARK
 $140
 
 Turnaround: 72 hours (3–5 business days)
+
+交付周期：72 小时（3–5 个工作日）
 
 Industry avg $5–$25/page · manual quote & queue wait
 
@@ -5029,6 +5039,8 @@ OUR CLOUD AUTO-REMEDIATION
 $49
 
 Turnaround: ~32 seconds (24/7 Cloud)
+
+交付周期：约 32 秒（7×24 云端全自动）
 
 ~50% off agency rate · instant veraPDF machine report
 
@@ -5044,11 +5056,15 @@ Run Full PDF Fix
 
 Zero local install · Cloud servers auto-delete files immediately after processing.
 
+无需本地安装 · 云端处理完立即自动销毁原文件，零留存风险。
+
 INDEPENDENTLY VERIFIED ON REAL US PUBLIC UNIVERSITY & FEDERAL PDFS (OFFICIAL VERAPDF 1.30.4 · PDF/UA-1)
 
 真实美国公立大学与联邦官网 PDF 端到端实测战绩（官方 veraPDF 1.30.4 · ISO 14289-1）
 
 University of Florida (4p Registrar PDF)
+
+佛罗里达大学（4 页教务处 PDF）
 
 116 → 0 checks
 
@@ -5056,17 +5072,23 @@ University of Florida (4p Registrar PDF)
 
 Georgia Tech (2p Registrar Form)
 
+佐治亚理工（2 页教务表单）
+
 343 → 9 checks
 
 97.4% auto-cleared (103/106 PASS · 3 manual form items)
 
 US IRS Form W-9 (6p Federal)
 
+美国国税局 W-9（6 页联邦表单）
+
 446 → 0 checks
 
 106/106 PASS · 21.0s automated remediation
 
 US SEC Form 10-K (19p Filing)
+
+美国证监会 10-K（19 页年报）
 
 227 → 0 checks
 
@@ -5076,47 +5098,101 @@ Higher-Ed & Courseware Volume Packs (P-Card Friendly · ~50% Below Manual Agenci
 
 高校院系与课程方阶梯合规包（P-Card 免审批友好 · 约同行半价 · 即付即用）
 
+USD · Creem
+
+CNY · 爱发电
+
 SYLLABUS / URGENT · UP TO 8 PAGES
+
+单份大纲 / 加急件 · 8 页以内
 
 $19
 
 one-time (~$2.38/pg)
 
+单次（约 $2.38/页）
+
 Instant single syllabus or lecture handout fix. Replaces $48–$120 rush fees. Full PDF/UA-1 StructTree, XMP pdfuaid, Lang, DisplayDocTitle + veraPDF JSON cert.
+
+单份课程大纲或讲义秒修，替代 $48–$120 加急外包费。完整补齐 PDF/UA-1 结构树、XMP 声明、Lang/标题标记与 veraPDF 官方证书。
 
 Buy $19 Syllabus Pack
 
+立即购买 $19 单份合规包
+
+CNY / Alipay & WeChat via Afdian →
+
+微信 / 支付宝通道：前往爱发电开通 →
+
 FACULTY / COURSE PRO · 25 PAGES / MO
+
+教研室 / 课程专业版 · 每月 25 页
 
 $49
 
 /mo (~$1.96/pg)
 
+/月（约 $1.96/页）
+
 Built for instructional designers, Canvas/Brightspace courses & online academies clearing ongoing semester uploads. Replaces $175–$375/mo agencies.
+
+专为教学设计团队、Canvas/Brightspace 课程与在线学院打造，随传随修当学期讲义，替代 $175–$375/月外包服务。
 
 Start $49/mo Course Pro
 
+开通 $49/月 课程专业版
+
+CNY / Alipay & WeChat via Afdian →
+
+微信 / 支付宝通道：前往爱发电开通 →
+
 DEPARTMENT / P-CARD · 120 PAGES
+
+院系整批 / P-Card 包 · 120 页
 
 $199
 
 one-time (~$1.66/pg)
 
+单次（约 $1.66/页）
+
 Priced below standard $250–$500 university P-Card micro-purchase thresholds. Clear an entire department's Canvas or municipal backlog in one afternoon.
+
+定价精准落于美国高校 $250–$500 P-Card 免招标微采购红线内，一个下午清空全院 Canvas 或市政历史积压 PDF。
 
 Buy $199 Department Pack
 
+购买 $199 院系 120 页包
+
+CNY / Alipay & WeChat via Afdian →
+
+微信 / 支付宝通道：前往爱发电开通 →
+
 CAMPUS / PUBLISHER · 1,000 PAGES
+
+全校 / 出版机构 · 1,000 页
 
 $1,500
 
 one-time (~$1.50/pg)
 
+单次（约 $1.50/页）
+
 Dedicated batch REST API + 1,000-page courseware/library archive remediation + official veraPDF certificates. Formal PO / Invoice available.
+
+含批量 REST API + 1,000 页教材/图书馆档案全自动整改 + 官方 veraPDF 证书，支持高校正式 PO 采购单与对公发票。
 
 Buy $1,500 Campus Pack
 
+购买 $1,500 全校 1,000 页包
+
+CNY / Alipay & WeChat via Afdian →
+
+微信 / 支付宝通道：前往爱发电开通 →
+
 Institutional P-Card, Unified Credits & PO Invoice Transparency:
+
+高校 P-Card 采购、统一凭证与 PO 对公发票说明：
 
 Card checkouts settle via PhysMat Lab's unified Creem Compute Credits rail and issue an immediate full-document Voucher Code on receipt (zero account friction). Need a formal university PO Invoice, Net-15 quote, or free 24-hour blind veraPDF benchmark on 1 real syllabus/form PDF before purchasing?
 

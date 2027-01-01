@@ -41,5 +41,11 @@
       "billing": "annual_per_seat",
       "suite_access": true
     }
-  ]
+  ],
+  "checkout_urls": {
+    "pro_creem": "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
+    "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    "cn_afdian": "https://ifdian.net/item/14705ee804f011f2be95525400c8052f"
+  },
+  "canonical_url": "https://physmatlab.com/kova/cut/pricing/"
 }

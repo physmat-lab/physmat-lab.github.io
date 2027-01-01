@@ -13,18 +13,18 @@
     <rect width="310" height="86" rx="14" fill="#fafaf8" stroke="#e6e5e0" stroke-width="2"/>
     <rect x="18" y="18" width="14" height="50" rx="4" fill="#d4351c"/>
     <text x="48" y="44" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#111317">Kova PDF</text>
-    <text x="48" y="68" font-family="monospace" font-size="15" fill="#474e59">14 Tools · AES-256 · OOXML</text>
+    <text x="48" y="68" font-family="monospace" font-size="15" fill="#474e59">17 Tools · AES-256 · OOXML</text>
   </g>
   <g transform="translate(424,468)">
     <rect width="310" height="86" rx="14" fill="#fafaf8" stroke="#e6e5e0" stroke-width="2"/>
-    <rect x="18" y="18" width="14" height="50" rx="4" fill="#16528e"/>
+    <rect x="18" y="18" width="14" height="50" rx="4" fill="#c95012"/>
     <text x="48" y="44" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#111317">Kova Cut</text>
-    <text x="48" y="68" font-family="monospace" font-size="15" fill="#474e59">6 Engines · 2D/DXF/1D</text>
+    <text x="48" y="68" font-family="monospace" font-size="15" fill="#474e59">7 Engines · 2D/DXF/STEP</text>
   </g>
   <g transform="translate(764,468)">
     <rect width="352" height="86" rx="14" fill="#fafaf8" stroke="#e6e5e0" stroke-width="2"/>
     <rect x="18" y="18" width="14" height="50" rx="4" fill="#1a4d3e"/>
     <text x="48" y="44" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#111317">Kova Paper</text>
-    <text x="48" y="68" font-family="monospace" font-size="15" fill="#474e59">6 Engines · NeurIPS/IEEE</text>
+    <text x="48" y="68" font-family="monospace" font-size="15" fill="#474e59">7 Engines · NeurIPS/arXiv</text>
   </g>
 </svg>

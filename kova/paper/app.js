@@ -16,8 +16,15 @@ import {
   sha256Hex,
 } from "./paper_engine.js";
 
+import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js";
+
 const BASE = document.documentElement.dataset.base || ".";
 const ROUTE = document.documentElement.dataset.route || "home";
+const IOS_PDF_ACCEPT = "application/pdf,.pdf,*/*";
+const IOS_BIB_ACCEPT = ".bib,.txt,text/plain,application/octet-stream,*/*";
+const IOS_TEX_ACCEPT = ".tex,.txt,text/plain,application/x-tex,application/octet-stream,*/*";
+const IOS_ARXIV_ACCEPT = ".tex,.bib,.bbl,.sty,.cls,.png,.jpg,.jpeg,.pdf,.eps,.txt,text/plain,application/x-tex,application/pdf,image/*,application/octet-stream,*/*";
+const IOS_IMG_ACCEPT = "image/png,image/jpeg,.png,.jpg,.jpeg,image/*";
 
 const BRAND_MARK_SVG = `<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" fill="#14171c"/><rect x="24" y="8" width="32" height="12" fill="#14171c"/><rect x="8" y="24" width="12" height="20" fill="#14171c"/><rect x="8" y="48" width="12" height="8" fill="#14171c"/><rect x="24" y="48" width="16" height="8" fill="#14171c"/><rect x="44" y="24" width="12" height="12" fill="#14171c"/><path d="M24 25 C40 25 53 36.5 53 56 H42 C42 42.5 34.5 35.5 24 35.5 Z" fill="#1a4d3e"/></svg>`;
 
@@ -173,13 +180,14 @@ function downloadBlob(blob, filename) {
 
 function renderHeader() {
   const nav = [
-    ["tools", "Index", `${linkTo("home")}#tools`],
-    ["venue-preflight", "Preflight", linkTo("venue-preflight")],
-    ["bibtex-audit", "BibTeX", linkTo("bibtex-audit")],
-    ["arxiv-pack", "arXiv Pack", linkTo("arxiv-pack")],
-    ["pricing", "Pricing", linkTo("pricing")],
-    ["security", "Security", linkTo("security")],
+    ["tools", t("nav_index"), `${linkTo("home")}#tools`],
+    ["venue-preflight", t("nav_preflight"), linkTo("venue-preflight")],
+    ["bibtex-audit", t("nav_bibtex"), linkTo("bibtex-audit")],
+    ["arxiv-pack", t("nav_arxiv"), linkTo("arxiv-pack")],
+    ["pricing", t("nav_pricing"), linkTo("pricing")],
+    ["security", t("nav_security"), linkTo("security")],
   ];
+  const locTools = TOOLS.map(localizeTool);
   return `
   <header class="topbar">
     <div class="topbar-inner">
@@ -191,17 +199,18 @@ function renderHeader() {
         ${nav.map(([id, label, href]) => `<a class="nav-link" href="${href}" ${ROUTE === id ? 'aria-current="page"' : ""}>${label}</a>`).join("")}
       </nav>
       <div class="nav-right">
-        <a class="btn-signin" href="${linkTo("pricing")}#license-activate">Sign in</a>
-        <a class="btn-nav-pro" href="${linkTo("pricing")}">Go Pro — $29/yr</a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">Menu</button>
+        ${renderLangSwitchHtml()}
+        <a class="btn-signin" href="${linkTo("pricing")}#license-activate">${t("nav_signin")}</a>
+        <a class="btn-nav-pro" href="${linkTo("pricing")}">${t("nav_pro")}</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false">${t("nav_menu_btn")}</button>
       </div>
     </div>
   </header>
   <div class="mobile-drawer" id="mobileDrawer">
-    ${TOOLS.map((t) => `<a href="${linkTo(t.id)}">${esc(t.num)} · ${esc(t.name)}</a>`).join("")}
-    <a href="${linkTo("pricing")}">Pricing ($0 / $29 / $79)</a>
-    <a href="${linkTo("pricing")}#license-activate">Sign in &amp; Activate Key</a>
-    <a href="${linkTo("security")}">Zero-Upload Security</a>
+    ${locTools.map((tl) => `<a href="${linkTo(tl.id)}">${esc(tl.num)} · ${esc(tl.name)}</a>`).join("")}
+    <a href="${linkTo("pricing")}">${t("drawer_pricing")}</a>
+    <a href="${linkTo("pricing")}#license-activate">${t("drawer_signin")}</a>
+    <a href="${linkTo("security")}">${t("drawer_sec")}</a>
   </div>`;
 }
 
@@ -210,7 +219,7 @@ function renderFooter() {
   <footer class="site-foot">
     <div class="foot-inner">
       <div class="foot-family">
-        <a href="${suiteHref("index.html")}">Kova Suite</a>
+        <a href="${suiteHref("index.html")}">${t("footer_suite")}</a>
         <span>·</span>
         <a href="${suiteHref("pdf/index.html")}">Kova PDF</a>
         <span>·</span>
@@ -219,40 +228,41 @@ function renderFooter() {
         <span class="fam-current">Kova Paper</span>
       </div>
       <div class="foot-links">
-        <a href="${linkTo("pricing")}">Pricing</a>
-        <a href="${linkTo("security")}">Local Security</a>
+        <a href="${linkTo("pricing")}">${t("footer_pricing")}</a>
+        <a href="${linkTo("security")}">${t("footer_sec")}</a>
         <a href="${BASE}/pricing.json">pricing.json</a>
         <a href="${BASE}/llms.txt">llms.txt</a>
-        <span>100% browser RAM · 0 B uploaded</span>
+        <span>${t("footer_ram")}</span>
       </div>
     </div>
   </footer>`;
 }
 
 function renderHome() {
+  const locTools = TOOLS.map(localizeTool);
   return `
   <section class="hero-spread">
     <div class="hero-inner">
       <div class="hero-editorial">
         <div class="editorial-rule" aria-hidden="true"></div>
-        <div class="editorial-kicker">Offline Manuscript Desk</div>
-        <h1>Verify every manuscript before submission.</h1>
-        <p class="lead">Check NeurIPS and IEEE margins, audit BibTeX DOIs, scrub double-blind metadata, lint LaTeX source, verify print figures, and pack arXiv tarballs locally on your device.</p>
+        <div class="editorial-kicker">${t("hero_kicker")}</div>
+        <h1>${t("hero_h1")}</h1>
+        <p class="lead">${t("hero_lead")}</p>
         <div class="hero-dropdesk" id="heroDropzone">
           <div class="dropdesk-head">
-            <span><strong>Drop a manuscript PDF</strong> for instant local NeurIPS preflight</span>
-            <label class="dropdesk-browse">Browse PDF<input id="heroPdfInput" type="file" accept="application/pdf,.pdf" hidden/></label>
+            <span>${t("dropdesk_head")}</span>
+            <label class="dropdesk-browse">${t("dropdesk_browse")}<input id="heroPdfInput" type="file" accept="${IOS_PDF_ACCEPT}" hidden/></label>
           </div>
           <div class="dropdesk-actions">
-            <button class="btn btn-primary" type="button" id="heroRunNeuripsBtn">Run NeurIPS Preflight</button>
-            <a class="btn btn-outline" href="${linkTo("bibtex-audit")}">Audit BibTeX</a>
-            <a class="btn btn-outline" href="${linkTo("arxiv-pack")}">Pack arXiv Tarball</a>
+            <button class="btn btn-primary" type="button" id="heroRunNeuripsBtn">${t("hero_btn_neurips")}</button>
+            <a class="btn btn-outline" href="${linkTo("bibtex-audit")}">${t("hero_btn_bib")}</a>
+            <a class="btn btn-outline" href="${linkTo("arxiv-pack")}">${t("hero_btn_arxiv")}</a>
           </div>
           <div id="heroDeskOutput" class="dropdesk-output" aria-live="polite"></div>
         </div>
         <div class="hero-spec-strip" aria-label="Supported standards">
-          <span>NeurIPS · IEEE · ACM · Nature</span>
-          <span><strong>0 B uploaded</strong> · Runs locally</span>
+          <span>${t("hero_spec_1")}</span>
+          <span>${t("hero_spec_2")}</span>
         </div>
       </div>
       <figure class="editorial-plate">
@@ -260,8 +270,8 @@ function renderHome() {
           <img src="./assets/hero_manuscript.jpg" alt="Forest green clothbound monograph, archival cotton paper with geometric plot curve, brass scale ruler and fountain pen on stone desk" loading="eager" decoding="sync"/>
         </div>
         <figcaption class="plate-caption">
-          <span class="plate-caption-text">Measured locally: US Letter 8.5×11 in · NeurIPS 1.50 in margins · Type-3 font scan</span>
-          <span class="plate-num">PLATE I</span>
+          <span class="plate-caption-text">${t("plate_cap")}</span>
+          <span class="plate-num">${t("plate_num")}</span>
         </figcaption>
       </figure>
     </div>
@@ -269,21 +279,21 @@ function renderHome() {
   <main class="wrap" id="tools">
     <div class="section-head">
       <div>
-        <div class="section-kicker">Table of Instruments · 01–07</div>
-        <h2>Seven pre-submission instruments</h2>
-        <p>Deterministic editorial checks built for academic rigor and unpublished manuscript confidentiality.</p>
+        <div class="section-kicker">${t("sec_kicker")}</div>
+        <h2>${t("sec_h2")}</h2>
+        <p>${t("sec_p")}</p>
       </div>
     </div>
     <div class="toc-grid">
-      ${TOOLS.map((t) => `
-        <a class="toc-entry" href="${linkTo(t.id)}">
-          <span class="toc-num">${esc(t.num)}</span>
+      ${locTools.map((tl) => `
+        <a class="toc-entry" href="${linkTo(tl.id)}">
+          <span class="toc-num">${esc(tl.num)}</span>
           <div class="toc-body">
-            <h3>${esc(t.name)}</h3>
-            <p>${esc(t.short)}</p>
+            <h3>${esc(tl.name)}</h3>
+            <p>${esc(tl.short)}</p>
             <div class="toc-foot">
-              <span class="toc-spec">${esc(t.spec)}</span>
-              <span class="toc-open">Open →</span>
+              <span class="toc-spec">${esc(tl.spec)}</span>
+              <span class="toc-open">${t("toc_open")}</span>
             </div>
           </div>
         </a>
@@ -291,31 +301,31 @@ function renderHome() {
       <a class="toc-colophon" href="${linkTo("security")}">
         <span class="toc-num" aria-hidden="true">§</span>
         <div class="toc-body">
-          <h3>Zero-Upload Local Posture</h3>
-          <p>Unpublished papers, reviewer drafts, and figure sources remain strictly on your device with zero server transfer.</p>
+          <h3>${t("colophon_h3")}</h3>
+          <p>${t("colophon_p")}</p>
           <div class="toc-foot">
-            <span class="toc-spec">0 B uploaded · Inspectable</span>
-            <span class="toc-open">Security →</span>
+            <span class="toc-spec">${t("colophon_spec")}</span>
+            <span class="toc-open">${t("colophon_link")}</span>
           </div>
         </div>
       </a>
     </div>
     <section class="proof-strip" aria-label="Editorial guarantees">
       <div class="proof-item">
-        <strong>Strict draft confidentiality</strong>
-        <span>Unpublished manuscripts stay on your workstation with zero cloud upload or third-party storage.</span>
+        <strong>${t("proof_1_h")}</strong>
+        <span>${t("proof_1_p")}</span>
       </div>
       <div class="proof-item">
-        <strong>Measured page geometry</strong>
-        <span>Checks physical paper dimensions, margin clearances in inches, and font embedding against venue specifications.</span>
+        <strong>${t("proof_2_h")}</strong>
+        <span>${t("proof_2_p")}</span>
       </div>
       <div class="proof-item">
-        <strong>Patch &amp; tarball exports</strong>
-        <span>Generates ready-to-apply unified .diff fixes and verified POSIX ustar tarballs for arXiv submission.</span>
+        <strong>${t("proof_3_h")}</strong>
+        <span>${t("proof_3_p")}</span>
       </div>
       <div class="proof-item">
-        <strong>Accessible figure proofing</strong>
-        <span>Verifies 300+ DPI print density and renders Deuteranopia and Protanopia views side by side.</span>
+        <strong>${t("proof_4_h")}</strong>
+        <span>${t("proof_4_p")}</span>
       </div>
     </section>
   </main>`;
@@ -325,66 +335,66 @@ function renderPricing() {
   return `
   <main class="wrap">
     <div class="tool-page-head">
-      <div class="crumb"><a href="${linkTo("home")}">Kova Paper</a> / Pricing</div>
-      <h1>Simple pricing for researchers and labs</h1>
-      <p>Because processing runs locally in your browser rather than on metered GPU servers, Kova Paper stays fast, private, and affordable.</p>
+      <div class="crumb"><a href="${linkTo("home")}">Kova Paper</a> / ${t("nav_pricing")}</div>
+      <h1>${t("pricing_h1")}</h1>
+      <p>${t("pricing_lead")}</p>
     </div>
     <div class="pricing-grid">
       <div class="price-card">
-        <div class="price-tier">Free Tier</div>
-        <h2>Academic Starter</h2>
-        <div class="price-num">$0 <small>/ forever</small></div>
-        <p class="price-desc">Essential submission hygiene for single papers and coursework.</p>
+        <div class="price-tier">${t("p_tier_1")}</div>
+        <h2>${t("p_name_1")}</h2>
+        <div class="price-num">$0 <small>${t("p_unit_1")}</small></div>
+        <p class="price-desc">${t("p_desc_1")}</p>
         <ul class="price-list">
-          <li>5 manuscript audits per day</li>
-          <li>0 B upload — 100% browser RAM</li>
-          <li>NeurIPS, IEEE, ACM &amp; Nature rules</li>
-          <li>BibTeX audit &amp; LaTeX lint</li>
-          <li>Figure DPI &amp; colorblind preview</li>
+          <li>${t("p_1_f1")}</li>
+          <li>${t("p_1_f2")}</li>
+          <li>${t("p_1_f3")}</li>
+          <li>${t("p_1_f4")}</li>
+          <li>${t("p_1_f5")}</li>
         </ul>
-        <a class="btn btn-outline" href="${linkTo("venue-preflight")}">Start Free Now</a>
+        <a class="btn btn-outline" href="${linkTo("venue-preflight")}">${t("p_cta_1")}</a>
       </div>
       <div class="price-card featured">
-        <div class="price-tier">Most Popular</div>
-        <h2>Kova Paper Pro</h2>
-        <div class="price-num">$29 <small>/ year</small></div>
-        <p class="price-desc">Individual PhD researcher and postdoc license for frequent conference submissions.</p>
+        <div class="price-tier">${t("p_tier_2")}</div>
+        <h2>${t("p_name_2")}</h2>
+        <div class="price-num">$29 <small>${t("p_unit_2")}</small></div>
+        <p class="price-desc">${t("p_desc_2")}</p>
         <ul class="price-list">
-          <li>Unlimited manuscripts &amp; audits</li>
-          <li>Batch BibTeX &amp; multi-figure checks</li>
-          <li>Double-blind metadata scrub receipts</li>
-          <li>Signed offline Pro license key</li>
-          <li>Priority venue template updates</li>
+          <li>${t("p_2_f1")}</li>
+          <li>${t("p_2_f2")}</li>
+          <li>${t("p_2_f3")}</li>
+          <li>${t("p_2_f4")}</li>
+          <li>${t("p_2_f5")}</li>
         </ul>
-        <a class="btn btn-primary" href="#license-activate">Activate Pro Key — $29/yr</a>
+        <a class="btn btn-primary" href="#license-activate">${t("p_cta_2")}</a>
       </div>
       <div class="price-card">
-        <div class="price-tier">Lab &amp; Suite</div>
-        <h2>Lab Team &amp; Kova Pass</h2>
-        <div class="price-num">$79 <small>/ seat / year</small></div>
-        <p class="price-desc">Cross-suite seat license for research groups, PIs, and academic labs.</p>
+        <div class="price-tier">${t("p_tier_3")}</div>
+        <h2>${t("p_name_3")}</h2>
+        <div class="price-num">$79 <small>${t("p_unit_3")}</small></div>
+        <p class="price-desc">${t("p_desc_3")}</p>
         <ul class="price-list">
-          <li>Includes Kova PDF + Kova Cut + Kova Paper per seat</li>
-          <li>Volume seat invoice billing &amp; procurement receipt</li>
-          <li>Archival SHA-256 submission manifests</li>
-          <li>Signed offline workstation keys</li>
-          <li>Zero-telemetry institutional posture</li>
+          <li>${t("p_3_f1")}</li>
+          <li>${t("p_3_f2")}</li>
+          <li>${t("p_3_f3")}</li>
+          <li>${t("p_3_f4")}</li>
+          <li>${t("p_3_f5")}</li>
         </ul>
-        <a class="btn btn-dark" href="#license-activate">Activate Team Seat</a>
+        <a class="btn btn-dark" href="#license-activate">${t("p_cta_3")}</a>
       </div>
     </div>
 
     <section class="license-box" id="license-activate" aria-labelledby="licHeading">
       <div class="license-box-head">
-        <h2 id="licHeading">Activate Kova Pro or Kova Pass</h2>
-        <p>Verify your offline signed license key locally inside browser storage — zero account server required.</p>
+        <h2 id="licHeading">${t("lic_h2")}</h2>
+        <p>${t("lic_p")}</p>
       </div>
       <div class="license-box-row">
         <div class="license-field">
-          <label class="field-label" for="lic-input">Signed offline license key (KOVA-PRO-* / KOVA-PASS-*)</label>
-          <input class="field-input" id="lic-input" type="text" placeholder="e.g. KOVA-PRO-8842-AB19 or KOVA-PASS-7710-EF24" autocomplete="off" spellcheck="false"/>
+          <label class="field-label" for="lic-input">${t("lic_lbl")}</label>
+          <input class="field-input" id="lic-input" type="text" placeholder="${t("lic_ph")}" autocomplete="off" spellcheck="false"/>
         </div>
-        <button class="btn btn-primary" id="btn-lic-check" type="button">Activate Key Locally</button>
+        <button class="btn btn-primary" id="btn-lic-check" type="button">${t("lic_btn")}</button>
       </div>
       <div id="lic-result"></div>
     </section>
@@ -395,32 +405,33 @@ function renderSecurity() {
   return `
   <main class="wrap">
     <div class="tool-page-head">
-      <div class="crumb"><a href="${linkTo("home")}">Kova Paper</a> / Security</div>
-      <h1>Verifiable zero-upload architecture</h1>
-      <p>Peer-review rules strictly prohibit leaking unpublished manuscripts to third-party servers. Kova Paper executes real binary parsers directly in your browser tab.</p>
+      <div class="crumb"><a href="${linkTo("home")}">Kova Paper</a> / ${t("nav_security")}</div>
+      <h1>${t("sec_h1")}</h1>
+      <p>${t("sec_lead")}</p>
     </div>
     <div class="sec-grid">
       <div class="sec-card">
-        <h3>1. Open-source binary foundations</h3>
-        <p>PDF parsing, coordinate geometry, and metadata stripping are executed by real binary <code>@cantoo/pdf-lib@2.11.1</code> and Mozilla <code>pdf.js@4.10.38</code> (<code>pdf-lib 2.11 + pdf.js 4.10</code>) alongside a deterministic state-machine BibTeX parser loaded strictly from same-origin <code>./vendor/</code> files.</p>
+        <h3>${t("sec_c1_h")}</h3>
+        <p>${t("sec_c1_p")}</p>
       </div>
       <div class="sec-card">
-        <h3>2. Inspect live in DevTools</h3>
-        <p>Open Chrome DevTools → Network tab before dropping your manuscript PDF or .tex file. Confirm zero outbound POST requests leave your machine while margins, fonts, and metadata are analyzed.</p>
+        <h3>${t("sec_c2_h")}</h3>
+        <p>${t("sec_c2_p")}</p>
       </div>
       <div class="sec-card">
-        <h3>3. Cryptographic provenance</h3>
-        <p>Double-Blind Anonymizer and Submission Manifest use native WebCrypto <code>crypto.subtle.digest("SHA-256")</code> to generate verifiable before/after digests completely offline.</p>
+        <h3>${t("sec_c3_h")}</h3>
+        <p>${t("sec_c3_p")}</p>
       </div>
       <div class="sec-card">
-        <h3>4. Transient RAM lifecycle</h3>
-        <p>Closing or refreshing the tab immediately releases every manuscript ArrayBuffer, canvas bitmap, and generated Blob URL from memory. Nothing is saved to localStorage or remote buckets.</p>
+        <h3>${t("sec_c4_h")}</h3>
+        <p>${t("sec_c4_p")}</p>
       </div>
     </div>
   </main>`;
 }
 
-function renderToolShell(tool, mainHtml, asideHtml) {
+function renderToolShell(rawTool, mainHtml, asideHtml) {
+  const tool = localizeTool(rawTool);
   return `
   <main class="wrap">
     <div class="tool-page-head">
@@ -433,41 +444,42 @@ function renderToolShell(tool, mainHtml, asideHtml) {
       <aside>
         ${asideHtml || ""}
         <div class="panel">
-          <h3>How it works (3 steps)</h3>
+          <h3>${t("aside_steps_h")}</h3>
           <ol class="step-list">
             ${tool.steps.map((s, i) => `<li><span class="step-num">${i + 1}</span><span>${esc(s)}</span></li>`).join("")}
           </ol>
         </div>
         <div class="panel">
-          <h3>Privacy guarantee</h3>
-          <p style="margin:0;font-size:13px;color:var(--ink-2);line-height:1.5;">All parsing, coordinate checks, and exports run locally in browser RAM. <strong>0 bytes</strong> of your manuscript are ever uploaded.</p>
+          <h3>${t("aside_priv_h")}</h3>
+          <p style="margin:0;font-size:13px;color:var(--ink-2);line-height:1.5;">${t("aside_priv_p")}</p>
         </div>
       </aside>
     </div>
   </main>`;
 }
 
-function renderToolPage(tool) {
+function renderToolPage(rawTool) {
+  const tool = localizeTool(rawTool);
   if (tool.id === "venue-preflight") {
     return renderToolShell(
       tool,
       `<div class="dropzone" id="pdfDropzone">
         ${tool.dropArt}
-        <h2>Drop your manuscript PDF</h2>
-        <p>Runs locally with pdf-lib 2.11 + pdf.js 4.10 · 0 B uploaded</p>
+        <h2>${t("vp_drop_h")}</h2>
+        <p>${t("vp_drop_p")}</p>
         <div class="dropzone-actions">
-          <label class="btn btn-primary">Select PDF<input id="pdfFileInput" type="file" accept="application/pdf,.pdf" hidden/></label>
-          <button class="btn btn-outline" type="button" id="loadBadSampleBtn">Load NeurIPS Violation Sample</button>
-          <button class="btn btn-outline" type="button" id="loadGoodSampleBtn">Load IEEE Clean Sample</button>
+          <label class="btn btn-primary">${t("vp_sel_pdf")}<input id="pdfFileInput" type="file" accept="${IOS_PDF_ACCEPT}" hidden/></label>
+          <button class="btn btn-outline" type="button" id="loadBadSampleBtn">${t("vp_bad_btn")}</button>
+          <button class="btn btn-outline" type="button" id="loadGoodSampleBtn">${t("vp_good_btn")}</button>
         </div>
       </div>
       <div id="toolStatus"></div>
       <div id="toolResult"></div>`,
       `<div class="panel">
-        <h3>Target venue standard</h3>
-        <label class="field-label" for="venueSelect">Conference / Journal</label>
+        <h3>${t("vp_venue_h")}</h3>
+        <label class="field-label" for="venueSelect">${t("vp_venue_lbl")}</label>
         <select class="field-select" id="venueSelect">
-          ${Object.values(VENUE_SPECS).map((v) => `<option value="${v.id}">${esc(v.label)} (${esc(v.paper)}, ${v.minLeftIn} in margins)</option>`).join("")}
+          ${Object.values(VENUE_SPECS).map((v) => `<option value="${v.id}">${esc(v.label)} (${esc(v.paper)}, ${v.minLeftIn} in ${t("vp_margins")})</option>`).join("")}
         </select>
         <p id="venueNote" style="margin:10px 0 0;font-size:12.5px;color:var(--ink-3);">${esc(VENUE_SPECS.neurips.note)}</p>
       </div>`
@@ -482,20 +494,20 @@ function renderToolPage(tool) {
           <div style="display:flex;align-items:center;gap:12px;">
             ${tool.dropArt}
             <div>
-              <h2 style="margin:0;">BibTeX source input</h2>
-              <p style="margin:2px 0 0;">Upload a .bib file or paste entries below.</p>
+              <h2 style="margin:0;">${t("bib_h")}</h2>
+              <p style="margin:2px 0 0;">${t("bib_p")}</p>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <label class="btn btn-outline btn-sm">Upload .bib<input id="bibFileInput" type="file" accept=".bib,text/plain" hidden/></label>
-            <button class="btn btn-outline btn-sm" type="button" id="loadBibSampleBtn">Load Sample</button>
+            <label class="btn btn-outline btn-sm">${t("bib_upload")}<input id="bibFileInput" type="file" accept="${IOS_BIB_ACCEPT}" hidden/></label>
+            <button class="btn btn-outline btn-sm" type="button" id="loadBibSampleBtn">${t("bib_sample")}</button>
           </div>
         </div>
         <textarea class="field-textarea" id="bibInput" spellcheck="false" placeholder="@inproceedings{key, ...}"></textarea>
         <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn btn-primary" type="button" id="runBibAuditBtn">Run BibTeX Audit</button>
-          <button class="btn btn-outline" type="button" id="downloadCleanBibBtn" disabled>Download Clean .bib</button>
-          <button class="btn btn-outline" type="button" id="downloadBibDiffBtn" disabled>Download Fix .diff Patch</button>
+          <button class="btn btn-primary" type="button" id="runBibAuditBtn">${t("bib_run")}</button>
+          <button class="btn btn-outline" type="button" id="downloadCleanBibBtn" disabled>${t("bib_dl_clean")}</button>
+          <button class="btn btn-outline" type="button" id="downloadBibDiffBtn" disabled>${t("bib_dl_diff")}</button>
         </div>
       </div>
       <div id="toolStatus"></div>
@@ -508,22 +520,22 @@ function renderToolPage(tool) {
       tool,
       `<div class="dropzone" id="arxivDropzone">
         ${tool.dropArt}
-        <h2>Drop your LaTeX source bundle</h2>
-        <p>Select multiple files (.tex, .bib, .bbl, .png, .pdf, .sty) · Builds a POSIX ustar .tar locally · 0 B uploaded</p>
+        <h2>${t("arxiv_h")}</h2>
+        <p>${t("arxiv_p")}</p>
         <div class="dropzone-actions">
-          <label class="btn btn-primary">Select Bundle Files<input id="arxivFileInput" type="file" multiple accept=".tex,.bib,.bbl,.sty,.cls,.png,.jpg,.jpeg,.pdf,.eps,.txt" hidden/></label>
-          <button class="btn btn-outline" type="button" id="loadArxivSampleBtn">Load Sample Bundle (main.tex + refs.bib + fig1.png)</button>
+          <label class="btn btn-primary">${t("arxiv_sel")}<input id="arxivFileInput" type="file" multiple accept="${IOS_ARXIV_ACCEPT}" hidden/></label>
+          <button class="btn btn-outline" type="button" id="loadArxivSampleBtn">${t("arxiv_sample")}</button>
         </div>
       </div>
       <div id="toolStatus"></div>
       <div id="toolResult"></div>`,
       `<div class="panel">
-        <h3>Enforced arXiv &amp; IEEE rules</h3>
+        <h3>${t("arxiv_rules_h")}</h3>
         <ul class="step-list">
-          <li><span class="step-num">1</span><span>Ensures <code>\\pdfoutput=1</code> in lines 1–5 (auto-prepended in clean .tar).</span></li>
-          <li><span class="step-num">2</span><span>Enforces 50 MB package cap and strips <code>.aux</code>, <code>.log</code>, <code>.DS_Store</code> junk.</span></li>
-          <li><span class="step-num">3</span><span>Detects forbidden absolute paths, missing <code>\\includegraphics</code>, and dangling <code>\\ref</code>/<code>\\cite</code>.</span></li>
-          <li><span class="step-num">4</span><span>Packs deterministic 512-byte POSIX <code>ustar</code> headers with verified octal checksums + 1024 B EOF trailer.</span></li>
+          <li><span class="step-num">1</span><span>${t("arxiv_r1")}</span></li>
+          <li><span class="step-num">2</span><span>${t("arxiv_r2")}</span></li>
+          <li><span class="step-num">3</span><span>${t("arxiv_r3")}</span></li>
+          <li><span class="step-num">4</span><span>${t("arxiv_r4")}</span></li>
         </ul>
       </div>`
     );
@@ -534,11 +546,11 @@ function renderToolPage(tool) {
       tool,
       `<div class="dropzone" id="blindDropzone">
         ${tool.dropArt}
-        <h2>Drop a PDF to scan &amp; strip metadata</h2>
-        <p>Detects Author/Title/Subject fields plus GitHub, grant ID, ORCID &amp; email leaks.</p>
+        <h2>${t("blind_h")}</h2>
+        <p>${t("blind_p")}</p>
         <div class="dropzone-actions">
-          <label class="btn btn-primary">Select PDF<input id="blindFileInput" type="file" accept="application/pdf,.pdf" hidden/></label>
-          <button class="btn btn-outline" type="button" id="loadBlindSampleBtn">Load Leaky Draft Sample</button>
+          <label class="btn btn-primary">${t("vp_sel_pdf")}<input id="blindFileInput" type="file" accept="${IOS_PDF_ACCEPT}" hidden/></label>
+          <button class="btn btn-outline" type="button" id="loadBlindSampleBtn">${t("blind_sample")}</button>
         </div>
       </div>
       <div id="toolStatus"></div>
@@ -554,21 +566,21 @@ function renderToolPage(tool) {
           <div style="display:flex;align-items:center;gap:12px;">
             ${tool.dropArt}
             <div>
-              <h2 style="margin:0;">LaTeX (.tex) source editor</h2>
-              <p style="margin:2px 0 0;">Offline deterministic structural scan.</p>
+              <h2 style="margin:0;">${t("tex_h")}</h2>
+              <p style="margin:2px 0 0;">${t("tex_p")}</p>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <label class="btn btn-outline btn-sm">Upload .tex<input id="texFileInput" type="file" accept=".tex,text/plain" hidden/></label>
-            <button class="btn btn-outline btn-sm" type="button" id="loadTexSampleBtn">Load Sample</button>
+            <label class="btn btn-outline btn-sm">${t("tex_upload")}<input id="texFileInput" type="file" accept="${IOS_TEX_ACCEPT}" hidden/></label>
+            <button class="btn btn-outline btn-sm" type="button" id="loadTexSampleBtn">${t("bib_sample")}</button>
           </div>
         </div>
         <textarea class="field-textarea" id="texInput" spellcheck="false" placeholder="\\documentclass{article}..."></textarea>
         <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn btn-primary" type="button" id="runTexLintBtn">Run LaTeX Lint</button>
-          <button class="btn btn-outline" type="button" id="downloadTexDiffBtn" disabled>Download Fix .diff Patch</button>
-          <button class="btn btn-outline" type="button" id="downloadFixedTexBtn" disabled>Download Fixed .tex</button>
-          <button class="btn btn-outline" type="button" id="copyFixCmdBtn" disabled>Copy Fix Commands</button>
+          <button class="btn btn-primary" type="button" id="runTexLintBtn">${t("tex_run")}</button>
+          <button class="btn btn-outline" type="button" id="downloadTexDiffBtn" disabled>${t("bib_dl_diff")}</button>
+          <button class="btn btn-outline" type="button" id="downloadFixedTexBtn" disabled>${t("tex_dl_fixed")}</button>
+          <button class="btn btn-outline" type="button" id="copyFixCmdBtn" disabled>${t("tex_copy")}</button>
         </div>
       </div>
       <div id="toolStatus"></div>
@@ -581,21 +593,21 @@ function renderToolPage(tool) {
       tool,
       `<div class="dropzone" id="figDropzone">
         ${tool.dropArt}
-        <h2>Drop a PNG or JPEG figure</h2>
-        <p>Computes effective print DPI and renders real Viénot 1999 colorblind views.</p>
+        <h2>${t("fig_h")}</h2>
+        <p>${t("fig_p")}</p>
         <div class="dropzone-actions">
-          <label class="btn btn-primary">Select Image<input id="figFileInput" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" hidden/></label>
-          <button class="btn btn-outline" type="button" id="loadHighFigBtn">Load 300+ DPI Plot Sample</button>
-          <button class="btn btn-outline" type="button" id="loadLowFigBtn">Load Low-DPI Warning Sample</button>
+          <label class="btn btn-primary">${t("fig_sel")}<input id="figFileInput" type="file" accept="${IOS_IMG_ACCEPT}" hidden/></label>
+          <button class="btn btn-outline" type="button" id="loadHighFigBtn">${t("fig_high")}</button>
+          <button class="btn btn-outline" type="button" id="loadLowFigBtn">${t("fig_low")}</button>
         </div>
       </div>
       <div id="toolStatus"></div>
       <div id="toolResult"></div>`,
       `<div class="panel">
-        <h3>Print width target</h3>
-        <label class="field-label" for="figWidthIn">Intended column/figure width (inches)</label>
+        <h3>${t("fig_w_h")}</h3>
+        <label class="field-label" for="figWidthIn">${t("fig_w_lbl")}</label>
         <input class="field-input" id="figWidthIn" type="number" min="1" max="12" step="0.25" value="5.5"/>
-        <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink-3);">NeurIPS full text width is 5.5 in; IEEE single column is 3.5 in.</p>
+        <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink-3);">${t("fig_w_note")}</p>
       </div>`
     );
   }
@@ -607,33 +619,33 @@ function renderToolPage(tool) {
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
         ${tool.dropArt}
         <div>
-          <h3 style="margin:0;">Submission package details</h3>
-          <p style="margin:2px 0 0;font-size:13px;color:var(--ink-2);">Build a SHA-256 receipt bound to your exact manuscript file.</p>
+          <h3 style="margin:0;">${t("pack_h")}</h3>
+          <p style="margin:2px 0 0;font-size:13px;color:var(--ink-2);">${t("pack_p")}</p>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="pack-grid-2">
         <div>
-          <label class="field-label" for="packVenue">Target venue</label>
+          <label class="field-label" for="packVenue">${t("pack_venue_lbl")}</label>
           <select class="field-select" id="packVenue">
             ${Object.values(VENUE_SPECS).map((v) => `<option value="${v.id}">${esc(v.label)}</option>`).join("")}
           </select>
         </div>
         <div>
-          <label class="field-label" for="packTitle">Manuscript title</label>
+          <label class="field-label" for="packTitle">${t("pack_title_lbl")}</label>
           <input class="field-input" id="packTitle" type="text" value="Scalable Spectral Solvers for Stiff Systems"/>
         </div>
       </div>
       <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <label class="btn btn-outline btn-sm">Attach PDF for SHA-256<input id="packPdfInput" type="file" accept="application/pdf,.pdf" hidden/></label>
-        <span id="packShaLabel" style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);">No PDF attached yet</span>
+        <label class="btn btn-outline btn-sm">${t("pack_attach")}<input id="packPdfInput" type="file" accept="${IOS_PDF_ACCEPT}" hidden/></label>
+        <span id="packShaLabel" style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);">${t("pack_no_pdf")}</span>
       </div>
     </div>
     <div class="panel">
-      <h3>Hard submission checklist</h3>
+      <h3>${t("pack_chk_h")}</h3>
       <ul class="checklist-ul" id="packChecklist"></ul>
       <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn btn-primary" type="button" id="genManifestBtn">Generate SHA-256 Manifest JSON</button>
-        <button class="btn btn-outline" type="button" id="downloadManifestBtn" disabled>Download Receipt JSON</button>
+        <button class="btn btn-primary" type="button" id="genManifestBtn">${t("pack_gen")}</button>
+        <button class="btn btn-outline" type="button" id="downloadManifestBtn" disabled>${t("pack_dl")}</button>
       </div>
     </div>
     <div id="toolResult"></div>`
@@ -1220,7 +1232,7 @@ function bindPricing() {
     if (raw && out) {
       const saved = JSON.parse(raw);
       if (saved?.code && saved?.tier) {
-        out.innerHTML = `<div class="toast-bar">Active local license: <strong>${esc(saved.tier)}</strong> (${esc(saved.code)}) · verified offline.</div>`;
+        out.innerHTML = `<div class="toast-bar">${t("lic_active")}<strong>${esc(saved.tier)}</strong> (${esc(saved.code)}) · ${t("lic_verified")}</div>`;
       }
     }
   } catch {}
@@ -1229,24 +1241,30 @@ function bindPricing() {
     if (!out) return;
     if (res.valid) {
       try { localStorage.setItem("kova_paper_license_v1", JSON.stringify({ tier: res.tier, code: res.code, activatedAt: new Date().toISOString() })); } catch {}
-      out.innerHTML = `<div class="toast-bar">License activated locally: <strong>${esc(res.tier)}</strong> (${esc(res.code)}) · 0 B sent to server.</div>`;
+      out.innerHTML = `<div class="toast-bar">${t("lic_activated")}<strong>${esc(res.tier)}</strong> (${esc(res.code)}) · ${t("lic_zero")}</div>`;
     } else {
-      out.innerHTML = `<div class="toast-bar error">Key format not recognized. ${esc(res.reason)}.</div>`;
+      out.innerHTML = `<div class="toast-bar error">${t("lic_bad")}</div>`;
     }
   });
 }
 
 function mount() {
   const app = document.getElementById("app");
+  applyDocumentMeta(ROUTE);
   let bodyHtml = "";
   if (ROUTE === "home") bodyHtml = renderHome();
   else if (ROUTE === "pricing") bodyHtml = renderPricing();
   else if (ROUTE === "security") bodyHtml = renderSecurity();
   else {
-    const tool = TOOLS.find((t) => t.id === ROUTE) || TOOLS[0];
+    const tool = TOOLS.find((tl) => tl.id === ROUTE) || TOOLS[0];
     bodyHtml = renderToolPage(tool);
   }
   app.innerHTML = renderHeader() + bodyHtml + renderFooter();
+
+  document.getElementById("kova-lang-toggle")?.addEventListener("click", () => {
+    toggleLang();
+    mount();
+  });
 
   const menuBtn = document.getElementById("mobileMenuBtn");
   const drawer = document.getElementById("mobileDrawer");

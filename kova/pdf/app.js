@@ -22,8 +22,12 @@ import {
   runCompliancePreflight,
 } from "./pdf_engine.js";
 
+import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js";
+
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
+const IOS_PDF_ACCEPT = "application/pdf,.pdf,*/*";
+const IOS_IMG_ACCEPT = "image/png,image/jpeg,.png,.jpg,.jpeg,image/*";
 
 const BRAND_MARK_SVG = `<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true"><polygon points="32,6 41,11.6 41,22.4 55,22.4 32,36.4 9,22.4" fill="#14171c"/><polygon points="44.6,8.4 57,20 44.6,20" fill="#d4351c"/><polygon points="9,30.8 32,44.4 55,30.8 55,36.4 32,50 9,36.4" fill="#14171c"/><polygon points="9,40.8 32,54.4 55,40.8 55,46.4 32,60 9,46.4" fill="#14171c"/></svg>`;
 
@@ -301,13 +305,14 @@ function downloadBytes(bytes, filename, mime = "application/pdf") {
 
 function renderTopbar(active) {
   const navItems = [
-    { id: "merge-pdf", label: "Merge" },
-    { id: "compress-pdf", label: "Compress" },
-    { id: "pdf-to-word", label: "PDF to Word" },
-    { id: "pdf-to-excel", label: "PDF to Excel" },
-    { id: "pricing", label: "Pricing" },
-    { id: "security", label: "Security" },
+    { id: "merge-pdf", label: t("nav_merge") },
+    { id: "compress-pdf", label: t("nav_compress") },
+    { id: "pdf-to-word", label: t("nav_word") },
+    { id: "pdf-to-excel", label: t("nav_excel") },
+    { id: "pricing", label: t("nav_pricing") },
+    { id: "security", label: t("nav_security") },
   ];
+  const lName = (id) => localizeTool(TOOLS.find((x) => x.id === id) || { id, name: id }).name;
   return `
     <header class="topbar">
       <div class="topbar-inner">
@@ -319,22 +324,23 @@ function renderTopbar(active) {
           ${navItems.map((it) => `<a class="nav-link" href="${routeHref(it.id)}" ${active === it.id ? 'aria-current="page"' : ""}>${it.label}</a>`).join("")}
         </nav>
         <div class="nav-right">
-          <a class="btn-signin" href="${routeHref("pricing")}#license-activate">Sign in</a>
-          <a class="btn-nav-pro" href="${routeHref("pricing")}">Pro · $39/yr</a>
-          <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false">Tools</button>
+          ${renderLangSwitchHtml()}
+          <a class="btn-signin" href="${routeHref("pricing")}#license-activate">${t("nav_signin")}</a>
+          <a class="btn-nav-pro" href="${routeHref("pricing")}">${t("nav_pro")}</a>
+          <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false">${t("nav_tools_btn")}</button>
         </div>
       </div>
       <div class="mobile-drawer" id="mobile-drawer">
-        <a class="nav-link" href="${routeHref("merge-pdf")}">Merge PDF</a>
-        <a class="nav-link" href="${routeHref("compress-pdf")}">Compress PDF</a>
-        <a class="nav-link" href="${routeHref("pdf-to-word")}">PDF to Word</a>
-        <a class="nav-link" href="${routeHref("pdf-to-excel")}">PDF to Excel</a>
-        <a class="nav-link" href="${routeHref("compare-pdf")}">PDF Diff &amp; Compare</a>
-        <a class="nav-link" href="${routeHref("ocr-pdf")}">OCR &amp; Searchable</a>
-        <a class="nav-link" href="${routeHref("redact-pdf")}">Permanent Redact</a>
-        <a class="nav-link" href="${routeHref("preflight-pdf")}">Compliance Preflight</a>
-        <a class="nav-link" href="${routeHref("pricing")}#license-activate">Pricing &amp; Sign in</a>
-        <a class="nav-link" href="${routeHref("security")}">Security</a>
+        <a class="nav-link" href="${routeHref("merge-pdf")}">${lName("merge-pdf")}</a>
+        <a class="nav-link" href="${routeHref("compress-pdf")}">${lName("compress-pdf")}</a>
+        <a class="nav-link" href="${routeHref("pdf-to-word")}">${lName("pdf-to-word")}</a>
+        <a class="nav-link" href="${routeHref("pdf-to-excel")}">${lName("pdf-to-excel")}</a>
+        <a class="nav-link" href="${routeHref("compare-pdf")}">${lName("compare-pdf")}</a>
+        <a class="nav-link" href="${routeHref("ocr-pdf")}">${lName("ocr-pdf")}</a>
+        <a class="nav-link" href="${routeHref("redact-pdf")}">${lName("redact-pdf")}</a>
+        <a class="nav-link" href="${routeHref("preflight-pdf")}">${lName("preflight-pdf")}</a>
+        <a class="nav-link" href="${routeHref("pricing")}#license-activate">${t("drawer_pricing_signin")}</a>
+        <a class="nav-link" href="${routeHref("security")}">${t("nav_security")}</a>
       </div>
     </header>
   `;
@@ -347,45 +353,46 @@ function renderFooter() {
         <div class="footer-family">
           <strong>Kova PDF</strong>
           <span class="family-sep">·</span>
-          <a href="${suiteHref("index.html")}">Kova Suite</a>
+          <a href="${suiteHref("index.html")}">${t("footer_suite")}</a>
           <span class="family-sep">·</span>
           <a href="${suiteHref("cut/index.html")}">Kova Cut</a>
           <span class="family-sep">·</span>
           <a href="${suiteHref("paper/index.html")}">Kova Paper</a>
           <span class="family-sep">·</span>
-          <span>0 bytes uploaded</span>
+          <span>${t("footer_zero")}</span>
         </div>
         <div class="footer-links">
-          <a href="${routeHref("merge-pdf")}">Merge</a>
-          <a href="${routeHref("compress-pdf")}">Compress</a>
-          <a href="${routeHref("pdf-to-word")}">PDF to Word</a>
-          <a href="${routeHref("pdf-to-excel")}">PDF to Excel</a>
-          <a href="${routeHref("compare-pdf")}">Compare</a>
-          <a href="${routeHref("redact-pdf")}">Redact</a>
-          <a href="${routeHref("pricing")}">Pricing</a>
-          <a href="${routeHref("security")}">Privacy &amp; Security</a>
+          <a href="${routeHref("merge-pdf")}">${t("nav_merge")}</a>
+          <a href="${routeHref("compress-pdf")}">${t("nav_compress")}</a>
+          <a href="${routeHref("pdf-to-word")}">${t("nav_word")}</a>
+          <a href="${routeHref("pdf-to-excel")}">${t("nav_excel")}</a>
+          <a href="${routeHref("compare-pdf")}">${t("footer_compare")}</a>
+          <a href="${routeHref("redact-pdf")}">${t("footer_redact")}</a>
+          <a href="${routeHref("pricing")}">${t("nav_pricing")}</a>
+          <a href="${routeHref("security")}">${t("footer_privacy")}</a>
         </div>
       </div>
     </footer>
   `;
 }
 
-function renderSwissToolCell(t) {
-  const badge = t.tier === "pro"
+function renderSwissToolCell(rawTool) {
+  const tl = localizeTool(rawTool);
+  const badge = tl.tier === "pro"
     ? `<span class="tool-tag">PRO</span>`
-    : t.isNew
+    : tl.isNew
     ? `<span class="tool-tag new-tag">NEW</span>`
     : "";
   return `
-    <a class="swiss-tool" href="${routeHref(t.id)}">
+    <a class="swiss-tool" href="${routeHref(tl.id)}">
       <div class="swiss-tool-head">
         <div class="swiss-tool-title-row">
-          <span class="swiss-icon" aria-hidden="true">${ICONS[t.id] || ""}</span>
-          <h3>${t.name}</h3>
+          <span class="swiss-icon" aria-hidden="true">${ICONS[tl.id] || ""}</span>
+          <h3>${tl.name}</h3>
         </div>
         ${badge}
       </div>
-      <p>${t.short}</p>
+      <p>${tl.short}</p>
     </a>
   `;
 }
@@ -426,13 +433,14 @@ async function consumeStagedFiles() {
 }
 
 function renderHome() {
-  const everydayTools = TOOLS.filter((t) => t.group === "everyday");
-  const specialistTools = TOOLS.filter((t) => t.group === "specialist");
+  const everydayTools = TOOLS.filter((tl) => tl.group === "everyday");
+  const specialistTools = TOOLS.filter((tl) => tl.group === "specialist");
+  const lName = (id) => localizeTool(TOOLS.find((x) => x.id === id) || { id, name: id }).name;
   return `
     <main class="wrap">
       <section class="atelier-hero" aria-label="Kova PDF Workspace Entry">
-        <h1>Every PDF tool you need. 100% on your device.</h1>
-        <p class="atelier-lead">Merge, compress, convert, compare, and redact privately — nothing ever leaves your device.</p>
+        <h1>${t("home_h1")}</h1>
+        <p class="atelier-lead">${t("home_lead")}</p>
 
         <div class="home-dropzone" id="home-dropzone">
           <div class="home-dz-row">
@@ -441,19 +449,19 @@ function renderHome() {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6m0 0-2.5 2.5M12 11l2.5 2.5"/></svg>
               </span>
               <div>
-                <p class="home-dz-title">Drop PDF files here to compress, merge, or convert — 0 B uploaded</p>
-                <p class="home-dz-sub">Free up to 50 MB · No account required · Works completely offline</p>
+                <p class="home-dz-title">${t("home_dz_title")}</p>
+                <p class="home-dz-sub">${t("home_dz_sub")}</p>
               </div>
             </div>
-            <button class="home-dz-btn" id="home-choose-btn" type="button">Choose PDF</button>
-            <input id="home-file-input" type="file" accept=".pdf" multiple aria-label="Select local PDF files" style="display:none;"/>
+            <button class="home-dz-btn" id="home-choose-btn" type="button">${t("home_choose_btn")}</button>
+            <input id="home-file-input" type="file" accept="${IOS_PDF_ACCEPT}" multiple aria-label="Select local PDF files" style="display:none;"/>
           </div>
           <div class="home-dz-quick" id="home-dz-quick">
-            <span class="home-dz-quick-label">Quick start:</span>
-            <a class="quick-jump" href="${routeHref("merge-pdf")}">Merge PDF</a>
-            <a class="quick-jump" href="${routeHref("compress-pdf")}">Compress PDF <span class="quick-jump-delta">-92%</span></a>
-            <a class="quick-jump" href="${routeHref("pdf-to-word")}">PDF to Word</a>
-            <a class="quick-jump" href="${routeHref("pdf-to-excel")}">PDF to Excel</a>
+            <span class="home-dz-quick-label">${t("home_quick_lbl")}</span>
+            <a class="quick-jump" href="${routeHref("merge-pdf")}">${lName("merge-pdf")}</a>
+            <a class="quick-jump" href="${routeHref("compress-pdf")}">${lName("compress-pdf")} <span class="quick-jump-delta">-92%</span></a>
+            <a class="quick-jump" href="${routeHref("pdf-to-word")}">${lName("pdf-to-word")}</a>
+            <a class="quick-jump" href="${routeHref("pdf-to-excel")}">${lName("pdf-to-excel")}</a>
           </div>
           <div id="home-staged-slot"></div>
         </div>
@@ -461,8 +469,8 @@ function renderHome() {
 
       <section aria-labelledby="everyday-tools-heading">
         <div class="section-head">
-          <h2 id="everyday-tools-heading">Everyday PDF Tools</h2>
-          <p>12 core tools · Instant local execution · No signup</p>
+          <h2 id="everyday-tools-heading">${t("sec_everyday_h2")}</h2>
+          <p>${t("sec_everyday_p")}</p>
         </div>
         <div class="swiss-grid">
           ${everydayTools.map(renderSwissToolCell).join("")}
@@ -471,8 +479,8 @@ function renderHome() {
 
       <section aria-labelledby="specialist-tools-heading">
         <div class="section-head">
-          <h2 id="specialist-tools-heading">Specialist Legal, Compliance &amp; Diff Engines</h2>
-          <p>5 precision engines for redaction, clause comparison, OCR &amp; compliance audits</p>
+          <h2 id="specialist-tools-heading">${t("sec_spec_h2")}</h2>
+          <p>${t("sec_spec_p")}</p>
         </div>
         <div class="swiss-grid specialist-grid">
           ${specialistTools.map(renderSwissToolCell).join("")}
@@ -484,41 +492,41 @@ function renderHome() {
           <img src="./assets/hero_studio.jpg" alt="Archival white paper stack bound by a brushed aluminum clip with vermilion divider tab on warm stone" loading="eager" decoding="sync"/>
         </div>
         <div class="craft-specs">
-          <p class="craft-kicker">Local-First Architecture</p>
-          <h2 id="craft-heading">Built for confidential documents, not cloud upload queues.</h2>
+          <p class="craft-kicker">${t("craft_kicker")}</p>
+          <h2 id="craft-heading">${t("craft_h2")}</h2>
           <div class="craft-metrics">
             <div class="craft-metric-row">
-              <div class="craft-metric-label">Cloud File Transfer<span class="craft-metric-sub">Auditable directly in browser Network panel</span></div>
+              <div class="craft-metric-label">${t("craft_m1_k")}<span class="craft-metric-sub">${t("craft_m1_s")}</span></div>
               <span class="craft-metric-val ok">0 B</span>
             </div>
             <div class="craft-metric-row">
-              <div class="craft-metric-label">Photo Report Compression<span class="craft-metric-sub">Measured 2-page scan at 150 DPI balanced preset</span></div>
+              <div class="craft-metric-label">${t("craft_m2_k")}<span class="craft-metric-sub">${t("craft_m2_s")}</span></div>
               <span class="craft-metric-val ok">730 KB → 59 KB (-92%)</span>
             </div>
             <div class="craft-metric-row">
-              <div class="craft-metric-label">Editable Office Exports<span class="craft-metric-sub">Native Word (.docx), Excel (.xlsx) &amp; CSV</span></div>
-              <span class="craft-metric-val">17 Local Tools</span>
+              <div class="craft-metric-label">${t("craft_m3_k")}<span class="craft-metric-sub">${t("craft_m3_s")}</span></div>
+              <span class="craft-metric-val">${t("craft_m3_v")}</span>
             </div>
             <div class="craft-metric-row">
-              <div class="craft-metric-label">Annual Pro License<span class="craft-metric-sub">Unlimited tasks vs $144–$402/yr cloud suites</span></div>
-              <span class="craft-metric-val">$39 / year</span>
+              <div class="craft-metric-label">${t("craft_m4_k")}<span class="craft-metric-sub">${t("craft_m4_s")}</span></div>
+              <span class="craft-metric-val">${t("craft_m4_v")}</span>
             </div>
           </div>
-          <a class="craft-foot-link" href="${routeHref("security")}">Run live zero-upload verification →</a>
+          <a class="craft-foot-link" href="${routeHref("security")}">${t("craft_link")}</a>
         </div>
       </section>
 
       <section aria-labelledby="compare-heading">
         <div class="section-head spaced">
-          <h2 id="compare-heading">Benchmark vs Cloud PDF Suites</h2>
-          <p>Zero server compute overhead means stronger privacy and lower annual pricing</p>
+          <h2 id="compare-heading">${t("cmp_h2")}</h2>
+          <p>${t("cmp_p")}</p>
         </div>
         <div class="compare-wrap">
           <table class="compare-table">
             <thead>
               <tr>
-                <th>Dimension</th>
-                <th class="col-ours">Kova PDF (Local)</th>
+                <th>${t("cmp_th_dim")}</th>
+                <th class="col-ours">${t("cmp_th_ours")}</th>
                 <th>Smallpdf / iLovePDF</th>
                 <th>Sejda Web</th>
                 <th>Adobe Acrobat Online</th>
@@ -526,32 +534,32 @@ function renderHome() {
             </thead>
             <tbody>
               <tr>
-                <td><strong>Privacy &amp; File Handling</strong></td>
-                <td class="col-ours"><span class="badge-win">0 B uploaded</span> (stays on device)</td>
-                <td>Uploaded to cloud servers (1–2h delete)</td>
-                <td>Cloud upload default</td>
-                <td>Cloud upload + Adobe account</td>
+                <td><strong>${t("cmp_r1_k")}</strong></td>
+                <td class="col-ours"><span class="badge-win">${t("cmp_r1_o_b")}</span> ${t("cmp_r1_o_s")}</td>
+                <td>${t("cmp_r1_c1")}</td>
+                <td>${t("cmp_r1_c2")}</td>
+                <td>${t("cmp_r1_c3")}</td>
               </tr>
               <tr>
-                <td><strong>Complete Tool Coverage</strong></td>
-                <td class="col-ours"><span class="badge-win">17 real tools</span> (Word, Excel, Diff, OCR, AES-256, Redact)</td>
-                <td>Consumer web tools only</td>
-                <td>Consumer web tools only</td>
-                <td>Desktop Pro subscription required</td>
+                <td><strong>${t("cmp_r2_k")}</strong></td>
+                <td class="col-ours"><span class="badge-win">${t("cmp_r2_o_b")}</span> ${t("cmp_r2_o_s")}</td>
+                <td>${t("cmp_r2_c1")}</td>
+                <td>${t("cmp_r2_c2")}</td>
+                <td>${t("cmp_r2_c3")}</td>
               </tr>
               <tr>
-                <td><strong>Free Tier Allowance</strong></td>
-                <td class="col-ours"><span class="badge-win">5 tasks/day · 50 MB</span>, no signup</td>
-                <td>2 tasks/day or batch caps</td>
-                <td>3 tasks/hour · 50 MB / 200 pages</td>
-                <td>Sign-in wall on exports</td>
+                <td><strong>${t("cmp_r3_k")}</strong></td>
+                <td class="col-ours"><span class="badge-win">${t("cmp_r3_o_b")}</span>${t("cmp_r3_o_s")}</td>
+                <td>${t("cmp_r3_c1")}</td>
+                <td>${t("cmp_r3_c2")}</td>
+                <td>${t("cmp_r3_c3")}</td>
               </tr>
               <tr>
-                <td><strong>Annual Pro Plan</strong></td>
-                <td class="col-ours"><span class="badge-win">$39 / year</span> ($3.25/mo · offline key)</td>
-                <td>$48 – $144 / year</td>
-                <td>$63 – $90 / year</td>
-                <td>$241 – $402 / year</td>
+                <td><strong>${t("cmp_r4_k")}</strong></td>
+                <td class="col-ours"><span class="badge-win">${t("cmp_r4_o_b")}</span> ${t("cmp_r4_o_s")}</td>
+                <td>${t("cmp_r4_c1")}</td>
+                <td>${t("cmp_r4_c2")}</td>
+                <td>${t("cmp_r4_c3")}</td>
               </tr>
             </tbody>
           </table>
@@ -565,65 +573,65 @@ function renderPricing() {
   return `
     <main class="wrap">
       <div class="tool-hero">
-        <h1>Simple plans. Built to last.</h1>
-        <p>Local processing removes cloud server bottlenecks, letting Kova PDF offer the same reliable subscription clarity at a fraction of legacy annual pricing.</p>
+        <h1>${t("pricing_h1")}</h1>
+        <p>${t("pricing_lead")}</p>
       </div>
       <div class="pricing-grid">
         <div class="price-card">
           <div>
-            <span class="tool-tag" style="background:var(--ok-soft);color:var(--ok);">FREE TIER</span>
-            <h2 style="margin:12px 0 6px;font-size:22px;">Starter Local</h2>
-            <div class="price-num">$0 <small>/ forever</small></div>
+            <span class="tool-tag" style="background:var(--ok-soft);color:var(--ok);">${t("tag_free")}</span>
+            <h2 style="margin:12px 0 6px;font-size:22px;">${t("tier_free_name")}</h2>
+            <div class="price-num">$0 <small>${t("tier_free_unit")}</small></div>
           </div>
           <ul class="check-list">
-            <li>All 15 free tools: Merge, Split, Compress, PDF→Word, PDF→Excel/CSV, Diff, OCR, AES-256 &amp; more</li>
-            <li>5 local tasks/day up to 50 MB — zero forced account wall</li>
-            <li>100% on-device processing — 0 bytes sent to cloud</li>
-            <li>Live interactive preview of Permanent Redact &amp; Preflight</li>
+            <li>${t("tier_free_f1")}</li>
+            <li>${t("tier_free_f2")}</li>
+            <li>${t("tier_free_f3")}</li>
+            <li>${t("tier_free_f4")}</li>
           </ul>
-          <a class="btn-secondary" href="${routeHref("merge-pdf")}">Start Free in Browser</a>
+          <a class="btn-secondary" href="${routeHref("merge-pdf")}">${t("tier_free_cta")}</a>
         </div>
         <div class="price-card featured">
           <div>
-            <span class="tool-tag">MOST POPULAR</span>
-            <h2 style="margin:12px 0 6px;font-size:22px;">Kova PDF Pro</h2>
-            <div class="price-num">$39 <small>/ year ($3.25/mo)</small></div>
+            <span class="tool-tag">${t("tag_pop")}</span>
+            <h2 style="margin:12px 0 6px;font-size:22px;">${t("tier_pro_name")}</h2>
+            <div class="price-num">$39 <small>${t("tier_pro_unit")}</small></div>
           </div>
           <ul class="check-list">
-            <li>Unlimited daily tasks, unlimited batch queues &amp; large PDFs</li>
-            <li>FRCP 5.2 / FOIA Permanent Pixel-Burn Redact + SHA-256 log</li>
-            <li>PDF/UA-1 ADA Title II &amp; PDF/X-4 Print Bleed Preflight</li>
-            <li>Signed offline seat license · $7/mo monthly option</li>
+            <li>${t("tier_pro_f1")}</li>
+            <li>${t("tier_pro_f2")}</li>
+            <li>${t("tier_pro_f3")}</li>
+            <li>${t("tier_pro_f4")}</li>
           </ul>
-          <a class="btn-primary" href="#license-activate">Activate Pro Key — $39/yr</a>
+          <a class="btn-primary" href="#license-activate">${t("tier_pro_cta")}</a>
         </div>
         <div class="price-card">
           <div>
-            <span class="tool-tag" style="background:var(--bg-subtle);color:var(--ink);">TEAM &amp; KOVA PASS</span>
-            <h2 style="margin:12px 0 6px;font-size:22px;">Team &amp; Kova Pass</h2>
-            <div class="price-num">$79 <small>/ seat / year</small></div>
+            <span class="tool-tag" style="background:var(--bg-subtle);color:var(--ink);">${t("tag_team")}</span>
+            <h2 style="margin:12px 0 6px;font-size:22px;">${t("tier_team_name")}</h2>
+            <div class="price-num">$79 <small>${t("tier_team_unit")}</small></div>
           </div>
           <ul class="check-list">
-            <li>Centralized seat billing &amp; signed air-gapped workstation keys</li>
-            <li>Exportable JSON/SHA-256 compliance logs for procurement</li>
-            <li>Kova Pass cross-suite access across Kova PDF, Kova Cut &amp; Kova Paper</li>
-            <li>Priority SLA &amp; volume seat pricing for law firms and schools</li>
+            <li>${t("tier_team_f1")}</li>
+            <li>${t("tier_team_f2")}</li>
+            <li>${t("tier_team_f3")}</li>
+            <li>${t("tier_team_f4")}</li>
           </ul>
-          <a class="btn-secondary" href="#license-activate">Activate Team Seat</a>
+          <a class="btn-secondary" href="#license-activate">${t("tier_team_cta")}</a>
         </div>
       </div>
 
       <section class="license-box" id="license-activate" aria-labelledby="lic-heading">
         <div class="license-box-head">
-          <h2 id="lic-heading">Activate Kova Pro or Kova Pass</h2>
-          <p>Verify your offline license key locally in browser storage — zero cloud account required.</p>
+          <h2 id="lic-heading">${t("lic_h2")}</h2>
+          <p>${t("lic_p")}</p>
         </div>
         <div class="license-box-row">
           <div class="field" style="flex:1 1 320px;">
-            <label for="lic-input">Signed offline license key (KOVA-PRO-* / KOVA-PASS-*)</label>
-            <input type="text" id="lic-input" placeholder="e.g. KOVA-PRO-8842-AB19 or KOVA-PASS-7710-EF24" autocomplete="off" spellcheck="false"/>
+            <label for="lic-input">${t("lic_lbl")}</label>
+            <input type="text" id="lic-input" placeholder="${t("lic_ph")}" autocomplete="off" spellcheck="false"/>
           </div>
-          <button class="btn-primary" id="btn-lic-check" type="button">Activate Key Locally</button>
+          <button class="btn-primary" id="btn-lic-check" type="button">${t("lic_btn")}</button>
         </div>
         <div id="lic-result" style="width:100%;"></div>
       </section>
@@ -635,16 +643,16 @@ function renderSecurity() {
   return `
     <main class="wrap">
       <div class="tool-hero">
-        <h1>Verifiable zero-upload security.</h1>
-        <p>Don't take a privacy policy on faith. Verify directly in your browser's Network inspector that Kova PDF executes real binaries with 0 outbound file bytes.</p>
+        <h1>${t("sec_h1")}</h1>
+        <p>${t("sec_lead")}</p>
       </div>
       <div class="workbench-stage">
-        <h2 style="margin:0 0 10px;font-size:19px;">Live Binary &amp; Network Verification</h2>
-        <p style="margin:0 0 14px;color:var(--ink-2);font-size:14.5px;">Click below to run a live Merge + AES-256 Encrypt + SHA-256 digest entirely in local RAM.</p>
-        <p style="margin:0 0 18px;color:var(--ink-3);font-size:13px;font-family:var(--font-mono);">Local engines loaded from same-origin ./vendor/: @cantoo/pdf-lib (AES-256) · Mozilla pdf.js · OOXML docx</p>
+        <h2 style="margin:0 0 10px;font-size:19px;">${t("sec_stage_h2")}</h2>
+        <p style="margin:0 0 14px;color:var(--ink-2);font-size:14.5px;">${t("sec_stage_p")}</p>
+        <p style="margin:0 0 18px;color:var(--ink-3);font-size:13px;font-family:var(--font-mono);">${t("sec_engines")}</p>
         <div class="hero-actions">
-          <button class="btn-primary" id="btn-run-sec-test" type="button">Run Live 0-Upload Binary Self-Test</button>
-          <a class="btn-secondary" href="${routeHref("protect-pdf")}">Test AES-256 Encryption</a>
+          <button class="btn-primary" id="btn-run-sec-test" type="button">${t("sec_btn_run")}</button>
+          <a class="btn-secondary" href="${routeHref("protect-pdf")}">${t("sec_btn_aes")}</a>
         </div>
         <div id="sec-test-out" class="code-out" style="display:none;"></div>
       </div>
@@ -655,89 +663,94 @@ function renderSecurity() {
 function renderToolOptions(toolId) {
   switch (toolId) {
     case "split-pdf":
-      return `<div class="options-bar"><div class="field"><label for="opt-range">Page Range (e.g. 1-2, 3)</label><input id="opt-range" type="text" value="1-2"/></div></div>`;
+      return `<div class="options-bar"><div class="field"><label for="opt-range">${t("opt_range")}</label><input id="opt-range" type="text" value="1-2"/></div></div>`;
     case "compress-pdf":
       return `<div class="options-bar" style="flex-direction:column;align-items:stretch;">
         <input id="opt-comp-mode" type="hidden" value="balanced"/>
         <div class="preset-grid" id="comp-preset-grid">
-          <button type="button" class="preset-card" data-val="lossless"><strong>Keep Original Text</strong><span>Removes redundant metadata &amp; keeps crisp selectable vector text</span></button>
-          <button type="button" class="preset-card active" data-val="balanced"><strong>Balanced (150 DPI)</strong><span>Recommended · sharp print readability with strong image shrinkage</span></button>
-          <button type="button" class="preset-card" data-val="extreme"><strong>Maximum Shrink (110 DPI)</strong><span>Smallest email-ready size · best for scanned receipts &amp; photo packets</span></button>
+          <button type="button" class="preset-card" data-val="lossless"><strong>${t("comp_lossless_h")}</strong><span>${t("comp_lossless_p")}</span></button>
+          <button type="button" class="preset-card active" data-val="balanced"><strong>${t("comp_bal_h")}</strong><span>${t("comp_bal_p")}</span></button>
+          <button type="button" class="preset-card" data-val="extreme"><strong>${t("comp_ext_h")}</strong><span>${t("comp_ext_p")}</span></button>
         </div>
       </div>`;
     case "ocr-pdf":
       return `<div class="options-bar">
-        <div class="field"><label for="opt-ocr-cleanup">Scan Image Cleanup</label><select id="opt-ocr-cleanup"><option value="true" selected>High-Contrast Whiten &amp; Sharpen (Recommended)</option><option value="false">Preserve Original Scan Pixels</option></select></div>
-        <div class="field" style="flex:2 1 240px;"><label for="opt-ocr-note">Optional Document Index Keywords</label><input id="opt-ocr-note" type="text" value="Archive 2027 Compliance Memorandum Verified" placeholder="e.g. Matter ID, Invoice #, Archive Tag"/></div>
+        <div class="field"><label for="opt-ocr-cleanup">${t("opt_ocr_cleanup")}</label><select id="opt-ocr-cleanup"><option value="true" selected>${t("opt_ocr_clean_yes")}</option><option value="false">${t("opt_ocr_clean_no")}</option></select></div>
+        <div class="field" style="flex:2 1 240px;"><label for="opt-ocr-note">${t("opt_ocr_note")}</label><input id="opt-ocr-note" type="text" value="Archive 2027 Compliance Memorandum Verified" placeholder="e.g. Matter ID, Invoice #, Archive Tag"/></div>
       </div>`;
     case "protect-pdf":
       return `<div class="options-bar">
-        <div class="field"><label for="opt-prot-mode">Operation</label><select id="opt-prot-mode"><option value="protect">Encrypt with AES-256 Password</option><option value="unlock">Unlock Password-Protected PDF</option></select></div>
-        <div class="field"><label for="opt-prot-pwd">Document Password</label><input id="opt-prot-pwd" type="password" value="Kova-2027-Demo" placeholder="Enter password"/></div>
+        <div class="field"><label for="opt-prot-mode">${t("opt_prot_mode")}</label><select id="opt-prot-mode"><option value="protect">${t("opt_prot_enc")}</option><option value="unlock">${t("opt_prot_dec")}</option></select></div>
+        <div class="field"><label for="opt-prot-pwd">${t("opt_prot_pwd")}</label><input id="opt-prot-pwd" type="password" value="Kova-2027-Demo" placeholder="${t("opt_prot_pwd_ph")}"/></div>
       </div>`;
     case "edit-pdf":
       return `<div class="options-bar">
-        <div class="field" style="flex:2 1 260px;"><label for="opt-edit-text">Annotation Text Stamp</label><input id="opt-edit-text" type="text" value="APPROVED — Verified locally via Kova PDF"/></div>
-        <div class="field"><label for="opt-edit-page">Target Page #</label><input id="opt-edit-page" type="number" min="1" value="1"/></div>
+        <div class="field" style="flex:2 1 260px;"><label for="opt-edit-text">${t("opt_edit_text")}</label><input id="opt-edit-text" type="text" value="APPROVED — Verified locally via Kova PDF"/></div>
+        <div class="field"><label for="opt-edit-page">${t("opt_target_page")}</label><input id="opt-edit-page" type="number" min="1" value="1"/></div>
       </div>`;
     case "rotate-pdf":
-      return `<div class="options-bar"><div class="field"><label for="opt-rot-deg">Rotation Angle</label><select id="opt-rot-deg"><option value="90">90° Clockwise</option><option value="180">180° Flip</option><option value="270">270° Counter-Clockwise</option></select></div><div class="field"><label for="opt-del-pages">Delete Pages (optional)</label><input id="opt-del-pages" type="text" placeholder="e.g. 2"/></div></div>`;
+      return `<div class="options-bar"><div class="field"><label for="opt-rot-deg">${t("opt_rot_deg")}</label><select id="opt-rot-deg"><option value="90">${t("opt_rot_90")}</option><option value="180">${t("opt_rot_180")}</option><option value="270">${t("opt_rot_270")}</option></select></div><div class="field"><label for="opt-del-pages">${t("opt_del_pages")}</label><input id="opt-del-pages" type="text" placeholder="${t("opt_del_ph")}"/></div></div>`;
     case "pdf-to-jpg":
-      return `<div class="options-bar"><div class="field"><label for="opt-img-fmt">Image Format</label><select id="opt-img-fmt"><option value="image/png">PNG (Lossless Sharp Text)</option><option value="image/jpeg">JPG (Compact Photo)</option></select></div><div class="field"><label for="opt-img-dpi">Resolution</label><select id="opt-img-dpi"><option value="1.5">150 DPI</option><option value="2.0" selected>200 DPI</option><option value="3.0">300 DPI</option></select></div></div>`;
+      return `<div class="options-bar"><div class="field"><label for="opt-img-fmt">${t("opt_img_fmt")}</label><select id="opt-img-fmt"><option value="image/png">${t("opt_img_png")}</option><option value="image/jpeg">${t("opt_img_jpg")}</option></select></div><div class="field"><label for="opt-img-dpi">${t("opt_img_dpi")}</label><select id="opt-img-dpi"><option value="1.5">150 DPI</option><option value="2.0" selected>200 DPI</option><option value="3.0">300 DPI</option></select></div></div>`;
     case "sign-pdf":
-      return `<div class="options-bar"><div class="field" style="flex:2 1 320px;"><label>Draw Signature Locally</label><canvas id="sig-pad" class="sig-pad" width="460" height="148"></canvas><div style="margin-top:6px;display:flex;gap:8px;"><button class="btn-xs" id="btn-sig-clear" type="button">Clear</button><button class="btn-xs" id="btn-sig-sample" type="button">Draw Sample</button></div></div><div class="field"><label for="opt-sig-page">Target Page #</label><input id="opt-sig-page" type="number" min="1" value="1"/></div></div>`;
+      return `<div class="options-bar"><div class="field" style="flex:2 1 320px;"><label>${t("opt_sig_draw")}</label><canvas id="sig-pad" class="sig-pad" width="460" height="148"></canvas><div style="margin-top:6px;display:flex;gap:8px;"><button class="btn-xs" id="btn-sig-clear" type="button">${t("btn_clear")}</button><button class="btn-xs" id="btn-sig-sample" type="button">${t("opt_sig_sample")}</button></div></div><div class="field"><label for="opt-sig-page">${t("opt_target_page")}</label><input id="opt-sig-page" type="number" min="1" value="1"/></div></div>`;
     case "watermark-pdf":
-      return `<div class="options-bar"><div class="field"><label for="opt-wm-text">Watermark Text</label><input id="opt-wm-text" type="text" value="CONFIDENTIAL — KOVA LOCAL"/></div><div class="field"><label for="opt-wm-op">Opacity (0.1 – 0.6)</label><input id="opt-wm-op" type="number" step="0.05" min="0.1" max="0.6" value="0.22"/></div></div>`;
+      return `<div class="options-bar"><div class="field"><label for="opt-wm-text">${t("opt_wm_text")}</label><input id="opt-wm-text" type="text" value="CONFIDENTIAL — KOVA LOCAL"/></div><div class="field"><label for="opt-wm-op">${t("opt_wm_op")}</label><input id="opt-wm-op" type="number" step="0.05" min="0.1" max="0.6" value="0.22"/></div></div>`;
     case "page-numbers":
-      return `<div class="options-bar"><div class="field"><label for="opt-num-mode">Format</label><select id="opt-num-mode"><option value="page_of">Page 1 of N</option><option value="bates">Legal Bates (DEF-000142)</option></select></div><div class="field"><label for="opt-bates-prefix">Bates Prefix</label><input id="opt-bates-prefix" type="text" value="DEF-"/></div><div class="field"><label for="opt-bates-start">Start #</label><input id="opt-bates-start" type="number" min="1" value="142"/></div></div>`;
+      return `<div class="options-bar"><div class="field"><label for="opt-num-mode">${t("opt_num_mode")}</label><select id="opt-num-mode"><option value="page_of">${t("opt_num_pageof")}</option><option value="bates">${t("opt_num_bates")}</option></select></div><div class="field"><label for="opt-bates-prefix">${t("opt_bates_pre")}</label><input id="opt-bates-prefix" type="text" value="DEF-"/></div><div class="field"><label for="opt-bates-start">${t("opt_bates_start")}</label><input id="opt-bates-start" type="number" min="1" value="142"/></div></div>`;
     case "redact-pdf":
-      return `<div class="options-bar"><div class="field"><label for="opt-red-reason">Exemption Code</label><select id="opt-red-reason"><option value="FRCP 5.2">FRCP 5.2 (PII / SSN / EIN)</option><option value="(b)(6)">FOIA (b)(6) Privacy</option><option value="GLBA NPI">GLBA Financial</option></select></div><div class="field"><label>Pixel-Burn Canvas</label><span style="font-size:13px;color:var(--ink-3);">Drag over text below to add boxes. Output removes the entire text layer permanently.</span></div></div>`;
+      return `<div class="options-bar"><div class="field"><label for="opt-red-reason">${t("opt_red_reason")}</label><select id="opt-red-reason"><option value="FRCP 5.2">FRCP 5.2 (PII / SSN / EIN)</option><option value="(b)(6)">FOIA (b)(6) Privacy</option><option value="GLBA NPI">GLBA Financial</option></select></div><div class="field"><label>${t("opt_red_canvas")}</label><span style="font-size:13px;color:var(--ink-3);">${t("opt_red_hint")}</span></div></div>`;
     default:
       return "";
   }
 }
 
-function renderToolWorkbench(tool) {
+function renderToolWorkbench(rawTool) {
+  const tool = localizeTool(rawTool);
   const sampleBtnLabel = tool.id === "merge-pdf"
-    ? "Load 2 Sample PDFs"
+    ? t("sample_merge")
     : tool.id === "compress-pdf"
-    ? "Load Photo-Heavy Sample PDF"
+    ? t("sample_compress")
     : tool.id === "pdf-to-excel"
-    ? "Load Sample Invoice Table PDF"
+    ? t("sample_excel")
     : tool.id === "compare-pdf"
-    ? "Load 2 Sample Contract Revisions (v1 vs v2)"
+    ? t("sample_compare")
     : tool.id === "ocr-pdf"
-    ? "Load Scanned Memo Sample PDF"
+    ? t("sample_ocr")
     : tool.id === "images-to-pdf"
-    ? "Load Sample PNG Diagram"
+    ? t("sample_img")
     : tool.id === "redact-pdf"
-    ? "Load Legal Exhibit Sample"
-    : "Load Built-In Sample PDF";
+    ? t("sample_redact")
+    : t("sample_default");
   const ctaMap = {
-    "merge-pdf": "Merge PDFs Locally",
-    "split-pdf": "Extract Selected Pages",
-    "compress-pdf": "Compress PDF Locally",
-    "pdf-to-word": "Convert to Word (.docx)",
-    "pdf-to-excel": "Extract Excel (.xlsx) & CSV",
-    "protect-pdf": "Apply AES-256 / Unlock",
-    "edit-pdf": "Save Annotated PDF",
-    "rotate-pdf": "Apply Rotation & Export",
-    "images-to-pdf": "Convert Images to PDF",
-    "pdf-to-jpg": "Render Pages to Images",
-    "sign-pdf": "Embed Signature & Export",
-    "watermark-pdf": "Stamp Watermark & Export",
-    "page-numbers": "Stamp Numbers & Export",
-    "compare-pdf": "Compare PDF Revisions",
-    "ocr-pdf": "Analyze Scan & Build Searchable PDF",
-    "redact-pdf": "Burn Irreversible Zero-Text PDF",
-    "preflight-pdf": "Run Compliance Binary Audit",
+    "merge-pdf": t("cta_merge"),
+    "split-pdf": t("cta_split"),
+    "compress-pdf": t("cta_compress"),
+    "pdf-to-word": t("cta_word"),
+    "pdf-to-excel": t("cta_excel"),
+    "protect-pdf": t("cta_protect"),
+    "edit-pdf": t("cta_edit"),
+    "rotate-pdf": t("cta_rotate"),
+    "images-to-pdf": t("cta_img2pdf"),
+    "pdf-to-jpg": t("cta_pdf2img"),
+    "sign-pdf": t("cta_sign"),
+    "watermark-pdf": t("cta_watermark"),
+    "page-numbers": t("cta_numbers"),
+    "compare-pdf": t("cta_compare"),
+    "ocr-pdf": t("cta_ocr"),
+    "redact-pdf": t("cta_redact"),
+    "preflight-pdf": t("cta_preflight"),
   };
   const stepsHtml = (tool.steps || []).map(([h, p]) => `<div class="tool-guide-item"><h3>${h}</h3><p>${p}</p></div>`).join("");
+  const chooseLabel = tool.id === "images-to-pdf"
+    ? t("choose_images")
+    : (isZh() ? t("choose_pdf_s") : `Select PDF File${tool.multi ? "s" : ""}`);
+  const safeAccept = tool.id === "images-to-pdf" ? IOS_IMG_ACCEPT : IOS_PDF_ACCEPT;
 
   return `
     <main class="wrap">
       <div class="breadcrumb">
-        <a href="${routeHref("home")}">Kova PDF Tools</a>
+        <a href="${routeHref("home")}">${t("crumb_root")}</a>
         <span>/</span>
         <strong>${tool.name}</strong>
       </div>
@@ -749,11 +762,11 @@ function renderToolWorkbench(tool) {
         <div class="dropzone" id="dropzone">
           ${renderDropzoneArt(tool.id)}
           <div class="dropzone-actions">
-            <button class="btn-primary" id="btn-choose-file" type="button">Select ${tool.id === "images-to-pdf" ? "Images" : "PDF File"}${tool.multi ? "s" : ""}</button>
+            <button class="btn-primary" id="btn-choose-file" type="button">${chooseLabel}</button>
             <button class="btn-secondary" id="btn-load-sample" type="button">${sampleBtnLabel}</button>
           </div>
-          <p class="dropzone-hint">or drop files here · processed privately on your device</p>
-          <input id="file-input" type="file" accept="${tool.accept}" ${tool.multi ? "multiple" : ""} style="display:none;" />
+          <p class="dropzone-hint">${t("dropzone_hint")}</p>
+          <input id="file-input" type="file" accept="${safeAccept}" ${tool.multi ? "multiple" : ""} style="display:none;" />
         </div>
 
         <div id="file-list-slot"></div>
@@ -761,7 +774,7 @@ function renderToolWorkbench(tool) {
         ${renderToolOptions(tool.id)}
 
         <div class="action-footer">
-          <span class="engine-status-text" id="engine-status">Ready · Up to 50 MB on-device · 0 B uploaded</span>
+          <span class="engine-status-text" id="engine-status">${t("status_ready")}</span>
           <button class="btn-disabled" id="btn-run-tool" type="button">${ctaMap[tool.id] || "Process Locally"}</button>
         </div>
         <div id="result-slot"></div>
@@ -783,11 +796,11 @@ function updateFileListUI() {
         <div class="file-row">
           <div class="file-meta">
             <span class="file-name">${f.name}</span>
-            <span class="file-sub">${fmtBytes(f.bytes.length)}${f.pages ? ` · ${f.pages} page${f.pages > 1 ? "s" : ""}` : ""} · local RAM</span>
+            <span class="file-sub">${fmtBytes(f.bytes.length)}${f.pages ? ` · ${f.pages} ${t("pages_unit")}` : ""} · ${t("local_ram_tag")}</span>
           </div>
           <div class="file-btns">
             ${i > 0 ? `<button class="btn-xs" data-act="up" data-idx="${i}" type="button">↑</button>` : ""}
-            <button class="btn-xs" data-act="rm" data-idx="${i}" type="button">Remove</button>
+            <button class="btn-xs" data-act="rm" data-idx="${i}" type="button">${t("btn_remove")}</button>
           </div>
         </div>
       `).join("")}
@@ -903,7 +916,7 @@ async function executeTool(tool) {
   const statusEl = document.getElementById("engine-status");
   const resultSlot = document.getElementById("result-slot");
   const t0 = performance.now();
-  if (statusEl) statusEl.textContent = "Processing locally in browser RAM...";
+  if (statusEl) statusEl.textContent = t("status_processing");
   try {
     if (!state.files.length) await loadSampleForTool(tool);
     let outHtml = "";
@@ -1010,7 +1023,7 @@ async function executeTool(tool) {
         if (state.result?.secondary) downloadBytes(state.result.secondary.bytes, state.result.secondary.filename, state.result.secondary.mime || "application/octet-stream");
       });
     }
-    if (statusEl) statusEl.textContent = `Done in ${Math.round(performance.now() - t0)} ms · 0 B uploaded`;
+    if (statusEl) statusEl.textContent = `${t("status_done_prefix")}${Math.round(performance.now() - t0)}${t("status_done_suffix")}`;
   } catch (e) {
     if (statusEl) statusEl.textContent = `Error: ${e?.message || e}`;
   }
@@ -1030,9 +1043,15 @@ async function addLocalFiles(fileList, tool) {
 
 function mount() {
   const app = document.getElementById("app");
-  const tool = TOOLS.find((t) => t.id === state.route);
+  applyDocumentMeta(state.route);
+  const tool = TOOLS.find((tl) => tl.id === state.route);
   const bodyHtml = state.route === "pricing" ? renderPricing() : state.route === "security" ? renderSecurity() : tool ? renderToolWorkbench(tool) : renderHome();
   app.innerHTML = `${renderTopbar(state.route)}${bodyHtml}${renderFooter()}`;
+
+  document.getElementById("kova-lang-toggle")?.addEventListener("click", () => {
+    toggleLang();
+    mount();
+  });
 
   const menuBtn = document.getElementById("mobile-menu-btn");
   const drawer = document.getElementById("mobile-drawer");
@@ -1051,22 +1070,23 @@ function mount() {
       if (!slot) return;
       if (!staged.length) { slot.innerHTML = ""; return; }
       const totalBytes = staged.reduce((a, b) => a + b.bytes.length, 0);
-      const label = staged.length === 1 ? `${staged[0].name} (${fmtBytes(totalBytes)})` : `${staged.length} PDFs ready (${fmtBytes(totalBytes)})`;
+      const label = staged.length === 1 ? `${staged[0].name} (${fmtBytes(totalBytes)})` : `${staged.length} ${t("pdfs_ready")} (${fmtBytes(totalBytes)})`;
+      const lName = (id) => localizeTool(TOOLS.find((x) => x.id === id) || { id, name: id }).name;
       const actions = [
-        ["compress-pdf", "Compress PDF"],
-        ["merge-pdf", "Merge PDF"],
-        ["pdf-to-word", "PDF to Word"],
-        ["pdf-to-excel", "PDF to Excel"],
-        ["compare-pdf", "Compare PDF"],
-        ["ocr-pdf", "OCR & Searchable"],
-        ["protect-pdf", "AES-256 Lock"],
-        ["redact-pdf", "Permanent Redact"],
+        ["compress-pdf", lName("compress-pdf")],
+        ["merge-pdf", lName("merge-pdf")],
+        ["pdf-to-word", lName("pdf-to-word")],
+        ["pdf-to-excel", lName("pdf-to-excel")],
+        ["compare-pdf", lName("compare-pdf")],
+        ["ocr-pdf", lName("ocr-pdf")],
+        ["protect-pdf", lName("protect-pdf")],
+        ["redact-pdf", lName("redact-pdf")],
       ];
       slot.innerHTML = `
         <div class="home-staged-bar">
           <div class="home-staged-meta">
-            <span>Loaded locally: ${escHtml(label)} · 0 B uploaded</span>
-            <button type="button" class="btn-xs" id="home-clear-staged">Clear</button>
+            <span>${t("loaded_locally")}${escHtml(label)} · 0 B</span>
+            <button type="button" class="btn-xs" id="home-clear-staged">${t("btn_clear")}</button>
           </div>
           <div class="home-staged-actions">
             ${actions.map(([id, title]) => `<button type="button" class="quick-jump" data-launch="${id}">${title} →</button>`).join("")}
@@ -1107,7 +1127,7 @@ function mount() {
         if (!raw || !licOut) return;
         const saved = JSON.parse(raw);
         if (saved?.code && saved?.tier) {
-          licOut.innerHTML = `<div class="notice-bar ok">Active local license: <strong>${escHtml(saved.tier)}</strong> (${escHtml(saved.code)}) · verified offline.</div>`;
+          licOut.innerHTML = `<div class="notice-bar ok">${t("lic_active_prefix")}<strong>${escHtml(saved.tier)}</strong> (${escHtml(saved.code)}) · ${t("lic_verified_offline")}</div>`;
         }
       } catch {}
     };
@@ -1117,9 +1137,9 @@ function mount() {
       if (!licOut) return;
       if (res.valid) {
         try { localStorage.setItem("kova_pdf_license_v1", JSON.stringify({ tier: res.tier, code: res.code, activatedAt: new Date().toISOString() })); } catch {}
-        licOut.innerHTML = `<div class="notice-bar ok">License activated locally: <strong>${escHtml(res.tier)}</strong> (${escHtml(res.code)}) · 0 B sent to server.</div>`;
+        licOut.innerHTML = `<div class="notice-bar ok">${t("lic_activated_prefix")}<strong>${escHtml(res.tier)}</strong> (${escHtml(res.code)}) · ${t("lic_zero_sent")}</div>`;
       } else {
-        licOut.innerHTML = `<div class="notice-bar warn">Key format not recognized. ${escHtml(res.reason)}.</div>`;
+        licOut.innerHTML = `<div class="notice-bar warn">${t("lic_invalid")}</div>`;
       }
     });
   }
@@ -1156,14 +1176,19 @@ function mount() {
       });
     }
     if (tool.id === "sign-pdf") wireSignaturePad();
-    // Auto-load PDFs handed off from Homepage interactive dropzone
-    consumeStagedFiles().then((pending) => {
-      if (pending && pending.length && !state.files.length) {
-        state.files = tool.multi ? pending : [pending[0]];
-        updateFileListUI();
-        renderInteractivePreview(tool);
-      }
-    });
+    if (state.files.length) {
+      updateFileListUI();
+      renderInteractivePreview(tool);
+    } else {
+      // Auto-load PDFs handed off from Homepage interactive dropzone
+      consumeStagedFiles().then((pending) => {
+        if (pending && pending.length && !state.files.length) {
+          state.files = tool.multi ? pending : [pending[0]];
+          updateFileListUI();
+          renderInteractivePreview(tool);
+        }
+      });
+    }
   }
 }
 

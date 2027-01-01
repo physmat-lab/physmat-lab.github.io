@@ -3,6 +3,10 @@
 > Summary: Third-party certified post-synthesis resynth & Multi-Vt ECO: -21.58% 45nm OpenROAD post-route die area & -26.17% comb power (Kepler-Formal UNSAT) and -55.02% 7nm ASAP7 comb leakage (-22.44% total power) in 4.88 ms via official OpenSTA SPEF+VCD. 369 KB offline binary + 4.3 KB zero-import WebAssembly sandbox.
 LOADING 4.3 KB ZERO-IMPORT WebAssembly…
 
+正在加载 4.3 KB 零依赖 WebAssembly…
+
+中文 / EN
+
 Cut Post-Route Area 21%.
 
 Halve 7nm Leakage.
@@ -141,6 +145,8 @@ AI-EDA JSON 输出
 
 Copy ECO Tcl
 
+复制 ECO 脚本
+
 .tcl
 
 Download Audit Card (.html)
@@ -151,15 +157,27 @@ Initializing WebAssembly kernel...
 
 Instance
 
+实例名
+
 Original
+
+原单元
 
 Optimized
 
+优化后
+
 Load
+
+负载
 
 Strategy
 
+策略
+
 Leakage Gain
+
+漏电收益
 
 ENGINEERED FOR THREE HIGH-ROI SILICON WORKFLOWS
 
@@ -262,21 +280,3 @@ attributes, automatic Liberty unit normalization (
 fF/pF
 
 pW/nW/uW
-
-), auto-footprint discovery, and 1-click self-contained HTML Executive PPA Audit Cards with Formality/EQY verification snippets.
-
-专为 OpenROAD、OpenLane、Tiny Tapeout 与高校 IC 实验室打磨：原生解析 Yosys
-
-(* src = ... *)
-
-属性、自动归一化全球工艺库
-
-fF/pF
-
-pW/nW
-
-物理单位、自动推断 Footprint，并一键产出离线一页式 PPA 审计卡与等价验证脚本。
-
-45nm Nangate45 OpenROAD post-route: -21.58% die area, -20.96% wirelength, -26.17% comb power, 0 DRC, Kepler-Formal UNSAT
-
-45nm Nangate45 OpenROAD 全布线后：Die 面积 -21.58%、绕线总长 -20.96%、组合功耗 -26.17%、0 DRC、Kepler-Formal UNSAT
