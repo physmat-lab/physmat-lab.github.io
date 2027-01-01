@@ -1185,28 +1185,223 @@ function sliderHtml(id, labelKey, min, max, step, val, fmt) {
 
 function renderEntryStage() {
   const zh = i18n.isZh();
-  const heroSrc = BASE === "." ? "./assets/hero.jpg?v=87cfc3e6" : `${BASE}/assets/hero.jpg?v=87cfc3e6`;
-  return `<main class="kc-entry-main">
-    <figure class="kc-entry-cinema-frame">
-      <img class="kc-entry-hero-img" src="${escHtml(heroSrc)}" alt="${escHtml(zh ? "暖钨丝暗房灯箱上的 35mm 柯达电影胶片条与电影定焦镜头" : "Cinema prime lens beside backlit 35mm warm tungsten film strip on darkroom table")}" width="1280" height="720" fetchpriority="high"/>
-    </figure>
-    <section class="kc-entry-footer-bar">
-      <div class="kc-entry-copy">
-        <div class="kc-entry-kicker">${escHtml(zh ? "电影级调色暗房 · ACES 2.0 · 33³ .cube & 达芬奇 .dctl" : "Cinema Grading Darkroom · ACES 2.0 · 33³ .cube & Resolve .dctl")}</div>
-        <h1 class="kc-entry-h1">${escHtml(zh ? "暖钨丝电影暗房与 3D LUT 实景校色" : "Film Halation, ACES 2.0 & 3D .cube LUT Darkroom")}</h1>
-        <p class="kc-entry-lead">${escHtml(zh ? "在浏览器本地内存完成 LogC3/S-Log3/IPP2 还原、三段色轮、物理红通道胶片光晕与 33³ .cube / .dctl 导出，0 字节上传。" : "Grade ARRI LogC3, S-Log3, and RED IPP2 stills locally with live RGB scopes, 3-way wheels, optical halation, and 33³ .cube / .dctl export.")}</p>
-        <div class="kc-entry-specs">
-          <span><strong>33×33×33</strong> .cube LUT</span>
-          <span><strong>6 Log</strong> ARRI · Sony · RED</span>
-          <span><strong>0 B</strong> ${escHtml(zh ? "样片零外传" : "Footage Uploaded")}</span>
+  const activeStock = STATE.entryStock || "kodak_2383";
+  const halOn = STATE.entryHalation !== false;
+  const splitPct = Math.max(8, Math.min(92, Number.isFinite(STATE.entrySplit) ? STATE.entrySplit : 54));
+  const stockMeta = {
+    kodak_2383: { label: "Kodak 2383", tag: "D65 Print" },
+    fuji_3513: { label: "Fuji 3513", tag: "Cool Cyan" },
+    cinestill_800t: { label: "CineStill 800T", tag: "Tungsten Halation" },
+  };
+  const curStock = stockMeta[activeStock] || stockMeta.kodak_2383;
+  return `<main class="kc-cinema-stage">
+    <section class="kc-cinema-deck" aria-label="${escHtml(zh ? "35mm 胶片实时分屏调色视口" : "Live 35mm film grading split viewport")}">
+      <div class="kc-viewport-wrap" id="kc-entry-viewport-wrap">
+        <canvas id="kc-entry-viewport" width="960" height="404" aria-label="${escHtml(zh ? "ARRI LogC3 与胶片印片实时分屏对比画布" : "Live before and after ARRI LogC3 to film print split canvas")}"></canvas>
+        <div class="kc-split-tag kc-split-before">BEFORE · ARRI LogC3</div>
+        <div class="kc-split-tag kc-split-after" id="kc-entry-after-tag">AFTER · ${escHtml(curStock.label)}${halOn ? " + Halation" : ""}</div>
+        <div class="kc-wipe-rail" id="kc-entry-wipe-rail" style="left:${splitPct}%">
+          <div class="kc-wipe-knob" id="kc-entry-wipe-slider" role="slider" tabindex="0" aria-label="${escHtml(zh ? "拖动调整调色前后分屏位置" : "Drag before and after split comparison divider")}" aria-valuemin="8" aria-valuemax="92" aria-valuenow="${Math.round(splitPct)}">
+            <span aria-hidden="true">◂▸</span>
+          </div>
         </div>
       </div>
-      <div class="kc-entry-actions">
-        <button type="button" class="kc-entry-btn-primary" id="btn-enter-darkroom">${escHtml(zh ? "进入调色暗房" : "Launch Grading Darkroom")}</button>
-        <button type="button" class="kc-entry-btn-secondary" id="btn-load-log-sample">${escHtml(zh ? "载入 LogC3 样片" : "Load LogC3 Sample")}</button>
+      <section class="kc-scope-bar" aria-label="${escHtml(zh ? "胶片型号与实时示波控制条" : "Film stock and live scope controls")}">
+        <menu class="kc-stock-pills" role="group" aria-label="${escHtml(zh ? "切换电影胶片型号" : "Select cinema film stock")}">
+          ${Object.entries(stockMeta).map(([id, m]) => `
+            <button type="button" class="kc-stock-btn${activeStock === id ? " is-active" : ""}" data-entry-stock="${id}" aria-pressed="${activeStock === id}">${escHtml(m.label)}</button>
+          `).join("")}
+          <button type="button" class="kc-stock-btn kc-hal-btn${halOn ? " is-active" : ""}" id="kc-entry-halation-btn" aria-pressed="${halOn}">${escHtml(zh ? (halOn ? "红通道光晕：开" : "红通道光晕：关") : (halOn ? "Halation: ON" : "Halation: OFF"))}</button>
+        </menu>
+        <aside class="kc-parade-box">
+          <canvas id="kc-entry-parade" width="228" height="54" aria-label="${escHtml(zh ? "实时 RGB Parade 示波器" : "Live RGB Parade scope")}"></canvas>
+          <aside class="kc-parade-meta" id="kc-entry-scope-meta">
+            <output class="mono-num">RGB Parade (IRE 0–100)</output>
+            <output class="mono-num" id="kc-entry-luma-readout">Luma 0.13 → 0.32</output>
+          </aside>
+        </aside>
+      </section>
+    </section>
+
+    <section class="kc-editorial-band">
+      <div class="kc-editorial-copy">
+        <h1 class="kc-cinema-h1">${escHtml(zh ? "35mm 胶片光晕与 33³ CUBE 调色标定" : "35mm Film Halation & 33³ CUBE Calibration")}</h1>
+        <p class="kc-cinema-lead">${escHtml(zh ? "拖曳上方分屏即时核对 ARRI LogC3 与胶片印片映射，实时追踪 RGB Parade 示波器并直出 LUT 与 DCTL。" : "Drag the split frame above to inspect ARRI LogC3 against print stocks, track RGB Parade scopes, and export 33³ CUBE or DCTL.")}</p>
+      </div>
+      <div class="kc-editorial-actions">
+        <button type="button" class="kc-entry-btn-primary" id="btn-enter-darkroom"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>${escHtml(zh ? "进入全屏调色室" : "Open Full Grading Suite")}</button>
+        <button type="button" class="kc-entry-btn-secondary" id="btn-export-entry-cube"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5l5 2.8v5.4l-5 2.8-5-2.8V5.3l5-2.8z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 8.2v5.3M8 8.2l5-2.9M8 8.2L3 5.3" stroke="currentColor" stroke-width="1.2"/></svg>${escHtml(zh ? "导出当前 33³ .cube" : "Export Active 33³ .cube")}</button>
+        <div class="kc-cinema-specs mono-num">
+          <span><strong>33³</strong> .cube / .dctl</span>
+          <span><strong>6 Log</strong> ARRI · Sony · RED</span>
+          <span><strong>60 fps</strong> ${escHtml(zh ? "示波器" : "Scopes")}</span>
+        </div>
       </div>
     </section>
   </main>`;
+}
+
+let ENTRY_COLOR_SRC = null;
+let ENTRY_COLOR_IMG = null;
+let ENTRY_COLOR_FROM_PHOTO = false;
+
+function buildLogC3SourceFromPhoto(img, W, H) {
+  const off = document.createElement("canvas");
+  off.width = W;
+  off.height = H;
+  const octx = off.getContext("2d", { willReadFrequently: true });
+  if (!octx) return null;
+  const iw = img.naturalWidth || W;
+  const ih = img.naturalHeight || H;
+  const scale = Math.max(W / iw, H / ih);
+  const dw = iw * scale;
+  const dh = ih * scale;
+  const dx = (W - dw) * 0.54;
+  const dy = (H - dh) * 0.62;
+  octx.drawImage(img, dx, dy, dw, dh);
+  const raw = octx.getImageData(0, 0, W, H).data;
+  const rgba = new Uint8ClampedArray(W * H * 4);
+  const toLogC = (v) => 0.247190 * Math.log10(5.555556 * Math.max(0, v) + 0.052272) + 0.385537;
+  const srgbToLin = (c) => {
+    const u = c / 255;
+    return u <= 0.04045 ? u / 12.92 : Math.pow((u + 0.055) / 1.055, 2.2);
+  };
+  for (let y = 0; y < H; y++) {
+    const ny = y / H;
+    for (let x = 0; x < W; x++) {
+      const nx = x / W;
+      const i = (y * W + x) * 4;
+      let lr = srgbToLin(raw[i]);
+      let lg = srgbToLin(raw[i + 1]);
+      let lb = srgbToLin(raw[i + 2]);
+      // Expand luminous filmstrip highlights into true HDR linear headroom so ACES2 + Halation bloom physically
+      const luma = 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
+      const hdrBoost = luma > 0.34 ? 1 + (luma - 0.34) * 3.1 : 1.0;
+      lr = 0.022 + lr * 0.92 * hdrBoost;
+      lg = 0.022 + lg * 0.90 * hdrBoost;
+      lb = 0.026 + lb * 0.92 * hdrBoost;
+      // Subtle cinema 6-patch color checker strip at bottom-left for DP calibration reference
+      if (ny > 0.87 && ny < 0.925 && nx > 0.035 && nx < 0.215) {
+        const patch = Math.floor(((nx - 0.035) / 0.18) * 6);
+        const swatches = [[0.24, 0.13, 0.09], [0.46, 0.29, 0.20], [0.12, 0.22, 0.36], [0.14, 0.28, 0.14], [0.42, 0.11, 0.12], [0.52, 0.42, 0.11]];
+        const sw = swatches[Math.max(0, Math.min(5, patch))];
+        lr = sw[0]; lg = sw[1]; lb = sw[2];
+      }
+      rgba[i] = Math.max(0, Math.min(255, Math.round(toLogC(lr) * 255)));
+      rgba[i + 1] = Math.max(0, Math.min(255, Math.round(toLogC(lg) * 255)));
+      rgba[i + 2] = Math.max(0, Math.min(255, Math.round(toLogC(lb) * 255)));
+      rgba[i + 3] = 255;
+    }
+  }
+  return { width: W, height: H, rgba };
+}
+
+function ensureEntryColorPhoto(W, H) {
+  if (ENTRY_COLOR_IMG) return;
+  const img = new Image();
+  img.decoding = "async";
+  img.onload = () => {
+    const built = buildLogC3SourceFromPhoto(img, W, H);
+    if (built) {
+      ENTRY_COLOR_SRC = built;
+      ENTRY_COLOR_FROM_PHOTO = true;
+      paintEntryCinemaStage();
+    }
+  };
+  try {
+    img.src = new URL("./assets/hero.jpg", import.meta.url).href;
+  } catch {
+    img.src = "./assets/hero.jpg";
+  }
+  ENTRY_COLOR_IMG = img;
+}
+
+function paintEntryCinemaStage() {
+  const cv = document.getElementById("kc-entry-viewport");
+  const scv = document.getElementById("kc-entry-parade");
+  if (!cv || !eng()) return;
+  const W = 640, H = 270;
+  ensureEntryColorPhoto(W, H);
+  if (!ENTRY_COLOR_SRC) {
+    if (ENTRY_COLOR_IMG && ENTRY_COLOR_IMG.complete && ENTRY_COLOR_IMG.naturalWidth > 0) {
+      ENTRY_COLOR_SRC = buildLogC3SourceFromPhoto(ENTRY_COLOR_IMG, W, H);
+      ENTRY_COLOR_FROM_PHOTO = true;
+    }
+  }
+  if (!ENTRY_COLOR_SRC) {
+    const rgba = new Uint8ClampedArray(W * H * 4);
+    for (let i = 0; i < rgba.length; i += 4) {
+      rgba[i] = 56; rgba[i + 1] = 52; rgba[i + 2] = 48; rgba[i + 3] = 255;
+    }
+    ENTRY_COLOR_SRC = { width: W, height: H, rgba };
+  }
+  const stockId = STATE.entryStock || "kodak_2383";
+  const preset = eng().FILM_STOCK_PRESETS[stockId] || eng().FILM_STOCK_PRESETS.kodak_2383;
+  const cfg = {
+    ...STATE,
+    ...preset,
+    inputSpace: "logc3",
+    exposureEv: (ENTRY_COLOR_FROM_PHOTO ? 0.12 : -0.25) + (preset.exposureEv || 0) * 0.45,
+    contrast: Math.max(1.18, preset.contrast || 1.18),
+    halationEnabled: STATE.entryHalation !== false,
+    threshold: 0.56,
+    strength: STATE.entryHalation !== false ? Math.max(0.95, preset.strength || 0.95) : 0,
+    radiusPct: 0.022,
+    grainAmount: Math.max(0.022, preset.grainAmount || 0.024),
+  };
+  const rendered = eng().applyHalationAndAces2(ENTRY_COLOR_SRC.rgba, W, H, cfg);
+  const splitPct = Math.max(8, Math.min(92, Number.isFinite(STATE.entrySplit) ? STATE.entrySplit : 54));
+  const composed = eng().composeSplitWipeRgba(ENTRY_COLOR_SRC.rgba, rendered.outRgba, W, H, splitPct, false);
+
+  if (cv.width !== W || cv.height !== H) {
+    cv.width = W;
+    cv.height = H;
+  }
+  const ctx = cv.getContext("2d");
+  const imgData = ctx.createImageData(W, H);
+  imgData.data.set(composed);
+  ctx.putImageData(imgData, 0, 0);
+
+  // Update live RGB Parade micro-scope
+  if (scv) {
+    const sc = eng().computeScopes(rendered.outRgba, W, H, 96, 48);
+    const pw = 228, ph = 54;
+    if (scv.width !== pw || scv.height !== ph) { scv.width = pw; scv.height = ph; }
+    const sctx = scv.getContext("2d");
+    sctx.fillStyle = "#0a0908";
+    sctx.fillRect(0, 0, pw, ph);
+    sctx.strokeStyle = "rgba(255,255,255,0.08)";
+    sctx.beginPath();
+    sctx.moveTo(0, ph * 0.5); sctx.lineTo(pw, ph * 0.5);
+    sctx.moveTo(pw / 3, 0); sctx.lineTo(pw / 3, ph);
+    sctx.moveTo((pw * 2) / 3, 0); sctx.lineTo((pw * 2) / 3, ph);
+    sctx.stroke();
+
+    const drawChan = (arr, xOff, segW, color) => {
+      sctx.fillStyle = color;
+      for (let c = 0; c < sc.cols; c++) {
+        const px = Math.floor(xOff + (c / sc.cols) * segW);
+        for (let r = 0; r < sc.rows; r++) {
+          const v = arr[r * sc.cols + c];
+          if (v > 0) {
+            const py = Math.floor((r / sc.rows) * ph);
+            sctx.globalAlpha = Math.min(0.95, 0.22 + v * 0.14);
+            sctx.fillRect(px, py, 1.5, 1.5);
+          }
+        }
+      }
+      sctx.globalAlpha = 1;
+    };
+    const seg = Math.floor((pw - 8) / 3);
+    drawChan(sc.paradeR || sc.wfR || sc.wfL, 2, seg, "#ef5d5d");
+    drawChan(sc.paradeG || sc.wfG || sc.wfL, seg + 4, seg, "#5ed086");
+    drawChan(sc.paradeB || sc.wfB || sc.wfL, seg * 2 + 6, seg, "#5da4f5");
+
+    const lumaEl = document.getElementById("kc-entry-luma-readout");
+    if (lumaEl && rendered.metrics) {
+      lumaEl.textContent = `Luma ${rendered.metrics.mean_luma_in.toFixed(2)} → ${rendered.metrics.mean_luma_out.toFixed(2)} · Clip ${sc.clipPct.toFixed(1)}%`;
+    }
+  }
 }
 
 function renderDarkroomWorkbench(route) {
@@ -1996,16 +2191,58 @@ function renderApp() {
         : `<strong>Verified · 0 Bytes Uploaded</strong><div class="mono-num" style="margin-top:4px;word-break:break-all;">SHA-256: ${hex} · ${elapsed}ms · outbound_upload_bytes=0</div>`;
     });
   } else if (isEntryState) {
+    paintEntryCinemaStage();
+    const wrap = document.getElementById("kc-entry-viewport-wrap");
+    const rail = document.getElementById("kc-entry-wipe-rail");
+    const knob = document.getElementById("kc-entry-wipe-slider");
+    const applySplit = (pct) => {
+      STATE.entrySplit = Math.max(8, Math.min(92, pct));
+      if (rail) rail.style.left = STATE.entrySplit + "%";
+      if (knob) knob.setAttribute("aria-valuenow", String(Math.round(STATE.entrySplit)));
+      paintEntryCinemaStage();
+    };
+    let dragging = false;
+    const updateFromClientX = (clientX) => {
+      if (!wrap) return;
+      const r = wrap.getBoundingClientRect();
+      if (r.width <= 0) return;
+      applySplit(((clientX - r.left) / r.width) * 100);
+    };
+    wrap?.addEventListener("pointerdown", (ev) => {
+      dragging = true;
+      wrap.setPointerCapture?.(ev.pointerId);
+      updateFromClientX(ev.clientX);
+    });
+    wrap?.addEventListener("pointermove", (ev) => {
+      if (dragging) updateFromClientX(ev.clientX);
+    });
+    wrap?.addEventListener("pointerup", () => { dragging = false; });
+    wrap?.addEventListener("pointercancel", () => { dragging = false; });
+    knob?.addEventListener("keydown", (ev) => {
+      const cur = Number.isFinite(STATE.entrySplit) ? STATE.entrySplit : 54;
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); applySplit(cur - 4); }
+      else if (ev.key === "ArrowRight") { ev.preventDefault(); applySplit(cur + 4); }
+    });
+    document.querySelectorAll("[data-entry-stock]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.entryStock = btn.getAttribute("data-entry-stock") || "kodak_2383";
+        STATE.presetId = STATE.entryStock;
+        renderApp();
+      });
+    });
+    document.getElementById("kc-entry-halation-btn")?.addEventListener("click", () => {
+      STATE.entryHalation = STATE.entryHalation === false;
+      renderApp();
+    });
     document.getElementById("btn-enter-darkroom")?.addEventListener("click", () => {
       STATE.workbenchOpen = true;
       renderApp();
     });
-    document.getElementById("btn-load-log-sample")?.addEventListener("click", () => {
-      STATE.stillMode = "log_cinema_frame";
-      STATE.inputSpace = "logc3";
-      STATE.workbenchOpen = true;
-      SOURCE_FRAME = null;
-      renderApp();
+    document.getElementById("btn-export-entry-cube")?.addEventListener("click", () => {
+      const stockId = STATE.entryStock || "kodak_2383";
+      const pr = eng().FILM_STOCK_PRESETS[stockId] || eng().FILM_STOCK_PRESETS.kodak_2383;
+      const cubeStr = eng().generateCubeLut3D({ ...STATE, ...pr, inputSpace: "logc3", halationEnabled: STATE.entryHalation !== false }, 33, `Kova_${stockId}`);
+      triggerSafeDownload(new Blob([cubeStr], { type: "text/plain;charset=utf-8" }), `kova_${stockId}_33.cube`);
     });
   } else {
     bindWorkbenchEvents();

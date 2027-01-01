@@ -16,12 +16,13 @@ const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
 function detectContext() {
   const parts = String(globalThis.location?.pathname || "").split("/").filter(Boolean);
   const kIdx = parts.lastIndexOf("kova");
-  const slug = kIdx >= 0 && parts[kIdx + 1] && !parts[kIdx + 1].endsWith(".html")
+  const inKova = kIdx >= 0;
+  const slug = inKova && parts[kIdx + 1] && !parts[kIdx + 1].endsWith(".html")
     ? normalizeSlug(parts[kIdx + 1])
     : "";
-  const depthAfterKova = kIdx >= 0 ? Math.max(0, parts.length - kIdx - 1 - (parts[parts.length - 1]?.includes(".") ? 1 : 0)) : 0;
-  const kovaBase = depthAfterKova === 0 ? "./" : "../".repeat(depthAfterKova);
-  return { slug: KOVA_WORKBENCH_REGISTRY[slug] ? slug : "", kovaBase };
+  const depthAfterKova = inKova ? Math.max(0, parts.length - kIdx - 1 - (parts[parts.length - 1]?.includes(".") ? 1 : 0)) : 0;
+  const kovaBase = !inKova ? "/kova/" : depthAfterKova === 0 ? "./" : "../".repeat(depthAfterKova);
+  return { slug: KOVA_WORKBENCH_REGISTRY[slug] ? slug : "", kovaBase, inKova };
 }
 
 async function deriveAesKey(passphrase, saltBytes) {
@@ -245,6 +246,25 @@ function createCommandPalette(ctx) {
         go: () => { globalThis.location.href = `${ctx.kovaBase}index.html`; },
       });
     }
+    const stationItems = [
+      { key: "home physmat 首页", label: zh ? "PhysMat 主官网首页" : "PhysMat Main Home", sub: "/", href: "/index.html" },
+      { key: "pricing 定价 价目", label: zh ? "全站统一定价 (Kova + 4 站)" : "Unified Pricing (Kova + 4 Stations)", sub: "/pricing.html", href: "/pricing.html" },
+      { key: "stations 生产站 总览", label: zh ? "四大生产站总览 (Faro·Vero·Takt·Pact)" : "Production Stations Hub (26 Modules)", sub: "/stations/", href: "/stations/index.html" },
+      { key: "faro shaders 着色器", label: zh ? "Faro 实时着色器库 (7 模块)" : "Faro 0 KB Shaders (7 Modules)", sub: "/stations/shaders/", href: "/stations/shaders/index.html" },
+      { key: "vero synthdata 数据集", label: zh ? "Vero 物理合成数据集 (6 套)" : "Vero Synthetic Datasets (6 Sets)", sub: "/stations/synthdata/", href: "/stations/synthdata/index.html" },
+      { key: "takt solvers 求解器", label: zh ? "Takt 离线工程求解器 (7 套)" : "Takt Offline Solvers (7 Engines)", sub: "/stations/solvers/", href: "/stations/solvers/index.html" },
+      { key: "pact agent mcp x402 cli", label: zh ? "Pact 开发者协议与 MCP (6 轨)" : "Pact Developer & Agent Rails (6)", sub: "/stations/agent-economy/", href: "/stations/agent-economy/index.html" },
+    ].filter((s) => !q || s.key.includes(q) || s.label.toLowerCase().includes(q));
+    if (stationItems.length) {
+      addSection(
+        zh ? "PhysMat 官网与四大生产站" : "PhysMat Flagship & Production Stations",
+        stationItems.map((s) => ({
+          label: s.label,
+          sub: s.sub,
+          go: () => { globalThis.location.href = s.href; },
+        }))
+      );
+    }
     addSection(zh ? "全部本地工作台" : "All Local Workbenches", allTools);
     listEl.innerHTML = html.join("");
     activeIdx = 0;
@@ -275,6 +295,7 @@ function createCommandPalette(ctx) {
 }
 
 function registerOfflinePwa(ctx) {
+  if (!ctx.inKova) return;
   if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
   const proto = String(globalThis.location?.protocol || "");
   if (proto !== "https:" && globalThis.location?.hostname !== "127.0.0.1" && globalThis.location?.hostname !== "localhost") return;

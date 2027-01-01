@@ -106,8 +106,8 @@ const DICT_EN = {
   nav_security: "Zero-Upload Proof",
   nav_menu: "Menu",
   eyebrow: "EU CRA 2027 HARDWARE CLEANROOM · CYCLONEDX 1.5 · SPDX 2.3 · ENISA 24H",
-  h1_console: "Firmware & Software Supply Chain Audit Workbench",
-  sub_console: "Inspect lockfiles, SBOMs, and binary firmware images (.bin/.elf) in browser RAM with WebCrypto SHA-256, OpenVEX triage, and one-click CRA 2027 compliance exports.",
+  h1_console: "EU CRA 2027 Firmware CycloneDX 1.5 & SPDX 2.3 Dependency Audit",
+  sub_console: "Local lockfile & firmware (.bin/.elf) SHA-256, CVE & license audit.",
   samples_label: "Industrial Audit Samples",
   sample_red_title: "Red-Alert CRA Sample",
   sample_red_meta: "GPL-3.0 + Critical CVEs",
@@ -177,8 +177,8 @@ const DICT_ZH = {
   nav_security: "零上传验真",
   nav_menu: "菜单",
   eyebrow: "欧盟 CRA 2027 固件离线净室 · CYCLONEDX 1.5 · SPDX 2.3 · ENISA 24H",
-  h1_console: "固件与软件供应链安全审计工作台",
-  sub_console: "在浏览器本地内存离线解析锁文件、SBOM 与固件二进制镜像 (.bin/.elf)，实算 WebCrypto SHA-256、研判 OpenVEX 并一键导出欧盟 CRA 2027 合规报告。",
+  h1_console: "欧盟 CRA 2027 固件 CycloneDX 1.5 与 SPDX 2.3 依赖合规审计",
+  sub_console: "本地解析依赖锁与固件镜像 (.bin/.elf)，实时核查 SHA-256、CVE 与许可证合规。",
   samples_label: "工业审计样例",
   sample_red_title: "红灯 CRA 违规样例",
   sample_red_meta: "GPL-3.0 传染 + 高危 CVE",
@@ -261,7 +261,7 @@ const ENG = window.KovaSbomEngine;
 const STATE = {
   route: INITIAL_ROUTE,
   tab: initialTabFromRoute(INITIAL_ROUTE),
-  workbenchOpen: INITIAL_ROUTE !== "home",
+  workbenchOpen: true,
   activeSample: "red_alert",
   mergeMode: false,
   scan: ENG.parseDependencyInput(ENG.SAMPLE_RED_ALERT_CRA, "plc-gateway-red-alert.json"),
@@ -1177,45 +1177,35 @@ function renderConsoleMain() {
   const scorecard = ENG.evaluateNtiaCraScorecard(STATE.scan);
   const filteredComps = getFilteredComponents();
 
-  if (!STATE.workbenchOpen) {
-    return `<main class="cra-entry-shell">
-      <div class="cra-entry-grid">
-        <div class="cra-entry-copy">
-          <span class="cra-entry-kicker">EU CRA 2027 · CYCLONEDX 1.5 · SPDX 2.3 · ENISA 24H</span>
-          <h1 class="cra-entry-h1">${escHtml(i18n.t("h1_console"))}</h1>
-          <p class="cra-entry-lead">${escHtml(i18n.t("sub_console"))}</p>
-          <div class="cra-entry-actions">
-            <button type="button" class="cra-btn-primary" id="btn-launch-audit">${escHtml(zh ? "运行离线合规审计" : "Run Offline Audit")}</button>
-            <button type="button" class="cra-btn-secondary" id="btn-browse-files">${escHtml(i18n.t("btn_browse"))}</button>
-            <button type="button" class="cra-btn-secondary" id="sample-red-alert" data-sample="red_alert">${escHtml(zh ? "加载红灯样例" : "Load Red-Alert Sample")}</button>
-            <input type="file" id="cra-file-input" aria-label="${escHtml(i18n.t("btn_browse"))}" multiple accept=".json,.lock,.txt,.mod,.sum,.xml,.bin,.elf,.fw,.img,.hex" style="display:none;"/>
-          </div>
-          <div class="cra-entry-meta">
-            <span>0 B OUTBOUND</span>
-            <span>FIPS 180-4 SHA-256</span>
-            <span>OPENVEX + CI GATE</span>
-          </div>
-          <ul class="cra-entry-points">
-            <li>• ${escHtml(zh ? "离线解析 package-lock / Cargo / go.mod 与 .bin/.elf 固件二进制摘要" : "Parse package-lock, Cargo.lock, go.mod, and raw .bin/.elf firmware digests locally")}</li>
-            <li>• ${escHtml(zh ? "直出标准 CycloneDX 1.5、SPDX 2.3 与欧盟 CRA Art. 14 24h 通报包" : "Emit schema-valid CycloneDX 1.5, SPDX 2.3, and EU CRA Art. 14 24h packs")}</li>
-          </ul>
-        </div>
-        <div class="cra-entry-visual" id="cra-dropzone">
-          <img src="${escHtml(BASE)}/assets/hero.jpg" alt="${escHtml(zh ? "Kova SBOM 离线固件安全审计净室" : "Kova SBOM air-gapped firmware compliance cleanroom")}" width="1200" height="750"/>
-          <div class="cra-entry-caption">
-            <span><strong>CRA ${scorecard.score}%</strong> · ${STATE.scan.components.length} PURL</span>
-            <span>${escHtml(zh ? "拖入锁文件或固件镜像即刻展开" : "Drop lockfile or firmware binary to inspect")}</span>
-          </div>
-        </div>
-      </div>
-    </main>`;
-  }
-
   const openCrit = STATE.scan.components.reduce((acc, c) => acc + (c.cves || []).filter((v) => v.severity === "CRITICAL" && v.vex_state !== "not_affected" && v.vex_state !== "fixed").length, 0);
   const openHigh = STATE.scan.components.reduce((acc, c) => acc + (c.cves || []).filter((v) => v.severity === "HIGH" && v.vex_state !== "not_affected" && v.vex_state !== "fixed").length, 0);
   const binCount = STATE.scan.components.filter((c) => c.hash_source === "BINARY_SHA256").length;
   const shaAllOk = STATE.scan.components.length > 0 && STATE.scan.components.every((c) => /^[0-9a-f]{64}$/i.test(c.sha256 || ""));
   const totalCveCount = STATE.scan.components.reduce((acc, c) => acc + (c.cves || []).length, 0);
+  const rootSha = (selectedComp && selectedComp.sha256) || (STATE.scan.components[0] && STATE.scan.components[0].sha256) || "";
+
+  const riskCounts = {
+    all: STATE.scan.components.length,
+    critical: STATE.scan.components.filter((c) => c.risk_level === "critical").length,
+    high: STATE.scan.components.filter((c) => c.risk_level === "high").length,
+    clean: STATE.scan.components.filter((c) => c.risk_level === "clean").length,
+  };
+
+  const heroMatrixRows = filteredComps.slice(0, 3).map((c) => {
+    const isSel = selectedComp && selectedComp.bom_ref === c.bom_ref;
+    const openCves = (c.cves || []).filter((v) => v.vex_state !== "not_affected" && v.vex_state !== "fixed");
+    return `<tr class="${isSel ? "selected" : ""}" data-select-ref="${escHtml(c.bom_ref)}">
+      <td>
+        <div class="cra-comp-name">
+          <span>${escHtml(c.name)}</span>
+          <span class="cra-depth-tag mono">D${escHtml(String(c.depth || 1))}</span>
+        </div>
+      </td>
+      <td><span class="cra-badge ${escHtml(c.license_family)}">${escHtml(c.license)}</span></td>
+      <td><span class="cra-badge ${escHtml(c.risk_level)}">${escHtml(c.risk_level.toUpperCase())}${openCves.length ? ` (${openCves.length})` : ""}</span></td>
+      <td class="mono" style="font-size:11.5px;color:var(--ink-secondary);">${escHtml((c.sha256 || "").slice(0, 8))}…</td>
+    </tr>`;
+  }).join("");
 
   let activeViewHtml = "";
   if (STATE.tab === "licenses") activeViewHtml = renderLicensesAndDiffView(licAudit);
@@ -1223,102 +1213,122 @@ function renderConsoleMain() {
   else if (STATE.tab === "enisa") activeViewHtml = renderEnisaAndCiView();
   else activeViewHtml = renderMatrixView(filteredComps, selectedComp);
 
-  return `<main class="cra-shell">
-    <section class="cra-cockpit-head">
-      <div>
-        <div class="cra-eyebrow">${escHtml(i18n.t("eyebrow"))}</div>
-        <h1>${escHtml(i18n.t("h1_console"))}</h1>
-        <p class="cra-cockpit-sub">${escHtml(i18n.t("sub_console"))}</p>
+  return `<main class="cra-shell cra-native-shell">
+    <section class="cra-fold-head">
+      <div class="cra-fold-copy">
+        <h1 class="cra-std-h1">${escHtml(i18n.t("h1_console"))}</h1>
+        <p class="cra-fold-sub">${escHtml(i18n.t("sub_console"))}</p>
       </div>
-      <div class="cra-head-actions">
-        <a class="cra-btn-secondary" href="${escHtml(routeHref("pricing", BASE))}">${escHtml(zh ? "专业版 $199/年" : "Pro $199/yr")}</a>
+      <div class="cra-fold-actions">
+        <button type="button" class="cra-btn-secondary${STATE.activeSample === "red_alert" ? " is-active" : ""}" id="sample-red-alert" data-sample="red_alert">${escHtml(zh ? "红灯样例" : "Red-Alert")}</button>
+        <button type="button" class="cra-btn-secondary${STATE.activeSample === "stm32" ? " is-active" : ""}" id="sample-stm32" data-sample="stm32">STM32</button>
+        <button type="button" class="cra-btn-secondary${STATE.activeSample === "node" ? " is-active" : ""}" id="sample-node" data-sample="node">Node</button>
+        <button type="button" class="cra-btn-primary" id="btn-hero-dl-cdx">CycloneDX</button>
+        <button type="button" class="cra-btn-secondary" id="btn-hero-dl-spdx">SPDX</button>
       </div>
     </section>
 
-    <section class="cra-intake-bar">
-      <div class="cra-panel cra-sample-box">
-        <div class="cra-panel-label">
-          <span>${escHtml(i18n.t("samples_label"))}</span>
-          <span class="mono" style="color:var(--ink-secondary);">${escHtml(STATE.scan.product_name)}@${escHtml(STATE.scan.product_version)}</span>
+    <section class="cra-app-window" aria-label="${escHtml(zh ? "固件供应链合规审计视窗" : "Firmware Supply Chain Audit Window")}">
+      <div class="cra-kpi-ribbon" aria-label="Supply Chain Security Telemetry">
+        <div class="cra-kpi-cell">
+          <span class="cra-kpi-lbl">${escHtml(zh ? "CRA 得分" : "CRA Score")}</span>
+          <strong class="cra-kpi-val mono ${scorecard.score >= 85 ? "clean" : (scorecard.score >= 60 ? "high" : "crit")}" id="kpi-cra-score">${STATE.scan.components.length} PURL · ${scorecard.score}%</strong>
         </div>
-        <div class="cra-sample-grid">
-          <button type="button" class="cra-sample-btn${STATE.activeSample === "red_alert" ? " active" : ""}" id="sample-red-alert" data-sample="red_alert">
-            <span class="cra-sample-title">${escHtml(i18n.t("sample_red_title"))}</span>
-            <span class="cra-sample-meta">${escHtml(i18n.t("sample_red_meta"))}</span>
-          </button>
-          <button type="button" class="cra-sample-btn${STATE.activeSample === "stm32" ? " active" : ""}" id="sample-stm32" data-sample="stm32">
-            <span class="cra-sample-title">${escHtml(i18n.t("sample_stm_title"))}</span>
-            <span class="cra-sample-meta">${escHtml(i18n.t("sample_stm_meta"))}</span>
-          </button>
-          <button type="button" class="cra-sample-btn${STATE.activeSample === "node" ? " active" : ""}" id="sample-node" data-sample="node">
-            <span class="cra-sample-title">${escHtml(i18n.t("sample_node_title"))}</span>
-            <span class="cra-sample-meta">${escHtml(i18n.t("sample_node_meta"))}</span>
-          </button>
+        <div class="cra-kpi-cell">
+          <span class="cra-kpi-lbl">OpenVEX CVE</span>
+          <strong class="cra-kpi-val mono ${openCrit > 0 ? "crit" : (openHigh > 0 ? "high" : "clean")}" id="kpi-open-cves">${openCrit} Crit · ${openHigh} High</strong>
+        </div>
+        <div class="cra-kpi-cell">
+          <span class="cra-kpi-lbl">${escHtml(zh ? "强传染许可" : "Copyleft")}</span>
+          <strong class="cra-kpi-val mono ${licAudit.summary.strong_copyleft > 0 ? "crit" : (licAudit.summary.unknown_noassertion > 0 ? "high" : "clean")}" id="kpi-copyleft">${licAudit.summary.strong_copyleft} GPL · ${licAudit.summary.unknown_noassertion} Unk</strong>
+        </div>
+        <div class="cra-kpi-cell">
+          <span class="cra-kpi-lbl">SHA-256</span>
+          <strong class="cra-kpi-val mono ${shaAllOk ? "clean" : "high"}" id="kpi-integrity">${escHtml(rootSha.slice(0, 10) || "VERIFIED")}…</strong>
         </div>
       </div>
 
-      <div class="cra-dropzone" id="cra-dropzone">
-        <div class="cra-drop-copy">
-          <p class="cra-drop-title">${escHtml(i18n.t("drop_title"))}</p>
-          <p class="cra-drop-sub">${escHtml(i18n.t("drop_sub"))}</p>
-          <div class="cra-file-chips">
-            ${(STATE.scan.source_files || []).map((f) => `<span class="cra-file-chip mono">${escHtml(f)}</span>`).join("")}
+      <div class="cra-hud-grid" aria-label="${escHtml(zh ? "依赖拓扑风险图与许可证合规矩阵" : "Interactive Dependency Risk Topology & License Matrix")}">
+        <div class="cra-hud-left">
+          <div class="cra-card-head">
+            <h2>${escHtml(zh ? "依赖风险拓扑" : "Dependency Risk Graph")}</h2>
+            <div class="cra-legend">
+              <span class="cra-legend-item"><span class="cra-dot" style="color:var(--sev-crit)"></span>${escHtml(i18n.t("risk_critical"))}</span>
+              <span class="cra-legend-item"><span class="cra-dot" style="color:var(--sev-high)"></span>${escHtml(i18n.t("risk_high"))}</span>
+              <span class="cra-legend-item"><span class="cra-dot" style="color:var(--sev-clean)"></span>${escHtml(i18n.t("risk_clean"))}</span>
+            </div>
+          </div>
+
+          <div class="cra-hud-svg-stage">
+            ${renderDepGraphSvg(STATE.scan, selectedComp && selectedComp.bom_ref)}
+          </div>
+
+          <div class="cra-dropzone cra-hero-dropzone" id="cra-dropzone">
+            <div class="cra-drop-copy">
+              <p class="cra-drop-title">${escHtml(zh ? "拖入 lockfile 或固件 .bin/.elf" : "Drop lockfile or firmware .bin/.elf")}</p>
+            </div>
+            <div class="cra-drop-actions">
+              <input type="file" id="cra-file-input" aria-label="${escHtml(i18n.t("btn_browse"))}" multiple accept=".json,.lock,.txt,.mod,.sum,.xml,.bin,.elf,.fw,.img,.hex" style="display:none;"/>
+              <button type="button" class="cra-btn-primary" id="btn-browse-files">${escHtml(i18n.t("btn_browse"))}</button>
+              <button type="button" class="cra-btn-secondary" id="btn-toggle-merge">${escHtml(STATE.mergeMode ? i18n.t("btn_append") : i18n.t("btn_replace"))}</button>
+            </div>
           </div>
         </div>
-        <div class="cra-drop-actions">
-          <input type="file" id="cra-file-input" aria-label="${escHtml(i18n.t("btn_browse"))}" multiple accept=".json,.lock,.txt,.mod,.sum,.xml,.bin,.elf,.fw,.img,.hex" style="display:none;"/>
-          <button type="button" class="cra-btn-primary" id="btn-browse-files">${escHtml(i18n.t("btn_browse"))}</button>
-          <button type="button" class="cra-btn-secondary" id="btn-toggle-merge">${escHtml(STATE.mergeMode ? i18n.t("btn_append") : i18n.t("btn_replace"))}</button>
+
+        <div class="cra-hud-right">
+          <div class="cra-card-head">
+            <h2>${escHtml(zh ? "关键风险组件" : "Top Risk Components")}</h2>
+            <div class="cra-risk-pills cra-hud-pills">
+              ${[
+                ["all", i18n.t("all_risks"), riskCounts.all],
+                ["critical", i18n.t("risk_critical"), riskCounts.critical],
+                ["high", i18n.t("risk_high"), riskCounts.high],
+              ].map(([k, lbl, cnt]) => `<button type="button" class="cra-pill-btn${STATE.riskFilter === k ? " active" : ""}" data-risk-pill="${k}">${escHtml(lbl)} (${cnt})</button>`).join("")}
+            </div>
+          </div>
+
+          <div class="cra-hud-table-scroll">
+            <table class="cra-table" id="hero-component-table">
+              <thead>
+                <tr>
+                  <th>${escHtml(i18n.t("col_comp"))}</th>
+                  <th>${escHtml(i18n.t("col_lic"))}</th>
+                  <th>${escHtml(i18n.t("col_risk"))}</th>
+                  <th>SHA-256</th>
+                </tr>
+              </thead>
+              <tbody>${heroMatrixRows}</tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="cra-kpi-strip" aria-label="Audit Telemetry">
-      <div class="cra-panel cra-kpi-card">
-        <div class="cra-kpi-top"><span>${escHtml(i18n.t("kpi_cra"))}</span><span class="mono">${scorecard.pass_count}/11</span></div>
-        <div class="cra-kpi-val mono ${scorecard.score >= 85 ? "clean" : (scorecard.score >= 60 ? "high" : "crit")}" id="kpi-cra-score">${scorecard.score}%</div>
-        <div class="cra-meter-track"><div class="cra-meter-fill" style="width:${scorecard.score}%;background:${scorecard.score >= 85 ? "var(--sev-clean)" : (scorecard.score >= 60 ? "var(--sev-high)" : "var(--sev-crit)")};"></div></div>
+    <section class="cra-deep-console" id="cra-deep-console">
+      <div class="cra-subtabs" role="tablist">
+        <button type="button" class="cra-subtab${STATE.tab === "matrix" ? " active" : ""}" data-switch-tab="matrix" role="tab" aria-selected="${STATE.tab === "matrix"}">
+          <span>${escHtml(i18n.t("nav_matrix"))}</span>
+          <span class="cra-tab-count mono">${STATE.scan.components.length}</span>
+        </button>
+        <button type="button" class="cra-subtab${STATE.tab === "licenses" ? " active" : ""}" data-switch-tab="licenses" role="tab" aria-selected="${STATE.tab === "licenses"}">
+          <span>${escHtml(i18n.t("nav_licenses"))}</span>
+          <span class="cra-tab-count mono">${licAudit.summary.strong_copyleft + licAudit.summary.unknown_noassertion}</span>
+        </button>
+        <button type="button" class="cra-subtab${STATE.tab === "cra" ? " active" : ""}" data-switch-tab="cra" role="tab" aria-selected="${STATE.tab === "cra"}">
+          <span>${escHtml(i18n.t("nav_cra"))}</span>
+          <span class="cra-tab-count mono">${scorecard.score}%</span>
+        </button>
+        <button type="button" class="cra-subtab${STATE.tab === "enisa" ? " active" : ""}" data-switch-tab="enisa" role="tab" aria-selected="${STATE.tab === "enisa"}">
+          <span>${escHtml(i18n.t("nav_enisa"))}</span>
+          <span class="cra-tab-count mono">24h</span>
+        </button>
       </div>
-      <div class="cra-panel cra-kpi-card">
-        <div class="cra-kpi-top"><span>${escHtml(i18n.t("kpi_cve"))}</span><span class="mono">OpenVEX</span></div>
-        <div class="cra-kpi-val mono ${openCrit > 0 ? "crit" : (openHigh > 0 ? "high" : "clean")}" id="kpi-open-cves">${openCrit} Crit · ${openHigh} High</div>
-        <div class="cra-kpi-foot">${escHtml(zh ? `共匹配 ${totalCveCount} 条离线漏洞规则` : `${totalCveCount} offline advisories matched`)}</div>
-      </div>
-      <div class="cra-panel cra-kpi-card">
-        <div class="cra-kpi-top"><span>${escHtml(i18n.t("kpi_lic"))}</span><span class="mono">Annex I</span></div>
-        <div class="cra-kpi-val mono ${licAudit.summary.strong_copyleft > 0 ? "crit" : (licAudit.summary.unknown_noassertion > 0 ? "high" : "clean")}" id="kpi-copyleft">${licAudit.summary.strong_copyleft} GPL · ${licAudit.summary.unknown_noassertion} Unk</div>
-        <div class="cra-kpi-foot">${escHtml(zh ? `宽松许可 ${licAudit.summary.permissive} 项` : `${licAudit.summary.permissive} permissive components`)}</div>
-      </div>
-      <div class="cra-panel cra-kpi-card">
-        <div class="cra-kpi-top"><span>${escHtml(i18n.t("kpi_sha"))}</span><span class="mono">FIPS 180-4</span></div>
-        <div class="cra-kpi-val mono ${shaAllOk ? "clean" : "high"}" id="kpi-integrity">${shaAllOk ? "100%" : "CHECK"}</div>
-        <div class="cra-kpi-foot mono">${STATE.scan.components.length} PURL · ${binCount} ${escHtml(zh ? "份二进制镜像" : "binary image")}</div>
+
+      <div class="cra-workspace-grid">
+        <div class="cra-main-col">${activeViewHtml}</div>
+        ${renderRightInspector(selectedComp)}
       </div>
     </section>
-
-    <div class="cra-subtabs" role="tablist">
-      <button type="button" class="cra-subtab${STATE.tab === "matrix" ? " active" : ""}" data-switch-tab="matrix" role="tab" aria-selected="${STATE.tab === "matrix"}">
-        <span>${escHtml(i18n.t("nav_matrix"))}</span>
-        <span class="cra-tab-count mono">${STATE.scan.components.length}</span>
-      </button>
-      <button type="button" class="cra-subtab${STATE.tab === "licenses" ? " active" : ""}" data-switch-tab="licenses" role="tab" aria-selected="${STATE.tab === "licenses"}">
-        <span>${escHtml(i18n.t("nav_licenses"))}</span>
-        <span class="cra-tab-count mono">${licAudit.summary.strong_copyleft + licAudit.summary.unknown_noassertion}</span>
-      </button>
-      <button type="button" class="cra-subtab${STATE.tab === "cra" ? " active" : ""}" data-switch-tab="cra" role="tab" aria-selected="${STATE.tab === "cra"}">
-        <span>${escHtml(i18n.t("nav_cra"))}</span>
-        <span class="cra-tab-count mono">${scorecard.score}%</span>
-      </button>
-      <button type="button" class="cra-subtab${STATE.tab === "enisa" ? " active" : ""}" data-switch-tab="enisa" role="tab" aria-selected="${STATE.tab === "enisa"}">
-        <span>${escHtml(i18n.t("nav_enisa"))}</span>
-        <span class="cra-tab-count mono">24h</span>
-      </button>
-    </div>
-
-    <div class="cra-workspace-grid">
-      <div class="cra-main-col">${activeViewHtml}</div>
-      ${renderRightInspector(selectedComp)}
-    </div>
   </main>`;
 }
 
@@ -1616,7 +1626,9 @@ function bindConsoleEvents() {
   };
 
   document.getElementById("btn-dl-cdx")?.addEventListener("click", exportCdx);
+  document.getElementById("btn-hero-dl-cdx")?.addEventListener("click", exportCdx);
   document.getElementById("btn-dl-spdx")?.addEventListener("click", exportSpdx);
+  document.getElementById("btn-hero-dl-spdx")?.addEventListener("click", exportSpdx);
   document.getElementById("btn-dl-enisa-json")?.addEventListener("click", exportEnisaJson);
   document.getElementById("btn-dl-enisa-md")?.addEventListener("click", exportEnisaMd);
   document.getElementById("btn-dl-ci-policy")?.addEventListener("click", exportPolicyJson);

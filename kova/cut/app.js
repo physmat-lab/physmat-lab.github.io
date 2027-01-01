@@ -9,7 +9,7 @@ import {
   PRESET_NAMES_ZH,
   BEND_SAMPLE_ZH,
   DFM_RULE_ZH,
-} from "./i18n.js?v=3a76731a";
+} from "./i18n.js?v=71e75ada";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -381,68 +381,145 @@ function renderFooter() {
   `;
 }
 
-/* Full-Bleed Darkroom Documentary Hero (Zero Clutter, Spark Composition, Swiss Hairline Directory Below Fold) */
+const HOME_MATERIAL_CATALOG = [
+  { id: "BIRCH-18", zh: "18mm 俄罗斯白桦胶合板", en: "Birch Plywood (Cabinet)", defaultThick: 18, basePrice: 74, defaultKerf: 3.2, bendFactor: 1.0 },
+  { id: "WOAK-18", zh: "18mm 白橡贴面实木板", en: "Rift White Oak Veneer", defaultThick: 18, basePrice: 128, defaultKerf: 3.2, bendFactor: 1.15 },
+  { id: "AL5052-2", zh: "5052-H32 工业铝合金", en: "5052-H32 Aluminum Sheet", defaultThick: 2.0, basePrice: 168, defaultKerf: 0.25, bendFactor: 1.25 },
+  { id: "SS304-15", zh: "304 拉丝不锈钢板", en: "304 Brushed Stainless", defaultThick: 1.5, basePrice: 246, defaultKerf: 0.2, bendFactor: 1.55 },
+  { id: "A36-3", zh: "A36 冷轧碳钢板", en: "A36 Cold-Rolled Steel", defaultThick: 3.0, basePrice: 142, defaultKerf: 0.3, bendFactor: 1.35 },
+];
+
+const homeQuoteState = {
+  materialId: "BIRCH-18",
+  thicknessMm: 18,
+  kerfMm: 3.2,
+  presetKey: "kitchen_cabinet",
+};
+
+function computeHomeQuoteSnapshot() {
+  const mat = HOME_MATERIAL_CATALOG.find((m) => m.id === homeQuoteState.materialId) || HOME_MATERIAL_CATALOG[0];
+  const preset = window.CutSheetCore.PRESETS[homeQuoteState.presetKey] || window.CutSheetCore.PRESETS.kitchen_cabinet;
+  const sheet = {
+    ...structuredClone(preset.sheet),
+    materialSku: mat.id,
+    thicknessMm: Number(homeQuoteState.thicknessMm) || mat.defaultThick,
+    kerf: Math.max(0.1, Number(homeQuoteState.kerfMm) || 3.2),
+    sheetPrice: Math.round(mat.basePrice * (0.75 + 0.25 * ((Number(homeQuoteState.thicknessMm) || mat.defaultThick) / mat.defaultThick))),
+  };
+  const parts = structuredClone(preset.parts);
+  const res = window.CutSheetCore.packCutList(sheet, parts);
+  const totalParts = parts.reduce((sum, p) => sum + (Number(p.qty) || 0), 0);
+  const totalCost = res.sheets.length * sheet.sheetPrice;
+  const unitCost = totalParts > 0 ? totalCost / totalParts : 0;
+  const bendSetup = mat.bendFactor > 1.05 ? Math.round(totalParts * 1.85 * mat.bendFactor) : 0;
+  return { mat, preset, sheet, parts, res, totalParts, totalCost: totalCost + bendSetup, unitCost: (totalCost + bendSetup) / Math.max(1, totalParts), bendSetup };
+}
+
+function renderHomeQuoteStageInner(snap) {
+  const zh = isZh();
+  const sh0 = snap.res.sheets[0];
+  const svgHtml = sh0 ? buildFullCutlistSvg(sh0, true) : "";
+  return `
+    <div class="cq-kpi-row">
+      <div class="cq-kpi">
+        <span class="cq-kpi-lbl">${zh ? "实测排样利用率" : "Nesting Yield"}</span>
+        <strong class="cq-kpi-val accent">${snap.res.overallUtilizationPct}%</strong>
+      </div>
+      <div class="cq-kpi">
+        <span class="cq-kpi-lbl">${zh ? "整板消耗" : "Sheets Req."}</span>
+        <strong class="cq-kpi-val">${snap.res.sheets.length} ${zh ? "张" : "sh"}</strong>
+      </div>
+      <div class="cq-kpi">
+        <span class="cq-kpi-lbl">${zh ? "单件均摊成本" : "Est. / Part"}</span>
+        <strong class="cq-kpi-val">$${snap.unitCost.toFixed(2)}</strong>
+      </div>
+      <div class="cq-kpi">
+        <span class="cq-kpi-lbl">${zh ? "整单估算报价" : "Batch Quote"}</span>
+        <strong class="cq-kpi-val ok">$${snap.totalCost.toFixed(0)}</strong>
+      </div>
+    </div>
+    <div class="cq-blueprint-frame">
+      <div class="cq-blueprint-bar">
+        <span class="cq-bp-tag">${esc(snap.sheet.materialSku)} · ${snap.sheet.width}×${snap.sheet.height}×${snap.sheet.thicknessMm} mm</span>
+        <span class="cq-bp-meta">${zh ? `锯缝 ${snap.sheet.kerf.toFixed(2)} mm · 共 ${snap.totalParts} 件` : `Kerf ${snap.sheet.kerf.toFixed(2)} mm · ${snap.totalParts} pcs`}</span>
+      </div>
+      <div class="cq-svg-host" role="img" aria-label="${zh ? "实时 2D 板材排样蓝图预览" : "Live 2D sheet nesting blueprint preview"}">
+        ${svgHtml}
+      </div>
+    </div>
+  `;
+}
+
+/* Industrial Live Drop & Quote Calculator Hero (Airy Header -> Deep Blueprint Window) */
 function renderHome() {
-  const cutRes = window.CutSheetCore.packCutList(cutState.sheet, cutState.parts);
+  const snap = computeHomeQuoteSnapshot();
   const linRes = window.LinearCutCore.packLinear(linState.stock, linState.cuts);
   const locTools = TOOLS.map(localizeTool);
+  const zh = isZh();
+  const presetKeys = Object.keys(window.CutSheetCore.PRESETS || {});
 
   return `
     ${renderTopbar("home")}
-    <section class="hero-workshop-dark">
-      <img class="hero-bg-photo" src="./assets/hero_workshop.jpg" alt="Brushed stainless steel CNC flanges, bent sheet-metal bracket, birch plywood joints, and Vernier caliper on anodized aluminum workbench" loading="eager" decoding="sync"/>
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <div class="hero-head-block">
-          <h1>${t("hero_h1")}</h1>
-          <p class="lead">${t("hero_lead")}</p>
-        </div>
-
-        <div class="hero-action-block">
-          <div class="hero-glass-drop" id="hero-dropzone">
+    <section class="cut-quote-hero" aria-label="${zh ? "实时套料报价与图纸入口" : "Live Nesting Quote Calculator & CAD Dropzone"}">
+      <div class="cq-shell">
+        <div class="cq-head-band">
+          <div class="cq-head-copy">
+            <h1>${t("hero_h1")}</h1>
+            <p class="cq-lead">${t("hero_lead")}</p>
+          </div>
+          <div class="cq-drop-tray" id="hero-dropzone">
             <input type="file" id="hero-file-input" aria-label="${t("hero_cta")}" accept="${IOS_CAD_ACCEPT}" multiple style="display:none"/>
-            <div class="hero-drop-meta">
-              <span class="hero-drop-ico" aria-hidden="true">${DROP_ICON_SVG}</span>
-              <div class="hero-drop-text">
-                <strong class="drop-copy-desk">${t("hero_drop_title_desk")}</strong>
-                <strong class="drop-copy-mob">${t("hero_drop_title_mob")}</strong>
-                <span class="drop-copy-desk">${t("hero_drop_sub_desk")}</span>
-                <span class="drop-copy-mob">${t("hero_drop_sub_mob")}</span>
+            <div class="cq-drop-copy">
+              <span class="cq-drop-ico" aria-hidden="true">${DROP_ICON_SVG}</span>
+              <div>
+                <strong>${zh ? "拖入 .DXF / .STEP 图纸" : "Drop .DXF / .STEP"}</strong>
+                <span>${zh ? "自动切入排样或 DFM" : "Laser nest or DFM"}</span>
               </div>
             </div>
-            <button class="btn-hero-primary" id="btn-hero-file-pick" type="button"><span class="link-desk">${t("hero_cta")}</span><span class="link-mob">${t("hero_cta_mob")}</span></button>
-          </div>
-
-          <nav class="hero-inline-links" aria-label="Direct CAD & Cutlist Workbenches">
-            <a href="${routeHref("cutlist-2d")}"><span class="link-desk">${t("hero_link_2d_desk")}</span><span class="link-mob">${t("hero_link_2d_mob")}</span><span class="link-arrow" aria-hidden="true">→</span></a>
-            <span class="hero-link-sep" aria-hidden="true">·</span>
-            <a href="${routeHref("linear-1d")}"><span>${t("hero_link_1d")}</span><span class="link-arrow" aria-hidden="true">→</span></a>
-            <span class="hero-link-sep" aria-hidden="true">·</span>
-            <a href="${routeHref("bend-dfm")}"><span class="link-desk">${t("hero_link_bend_desk")}</span><span class="link-mob">${t("hero_link_bend_mob")}</span><span class="link-arrow" aria-hidden="true">→</span></a>
-          </nav>
-        </div>
-      </div>
-
-      <div class="hero-standards-bar" aria-label="Shop engineering standards">
-        <div class="hero-standards-inner">
-          <div class="hs-group">
-            <span>ISO 2768-mK</span>
-            <span class="hs-dot" aria-hidden="true">·</span>
-            <span>ASTM A240</span>
-            <span class="hs-dot" aria-hidden="true">·</span>
-            <span>DXF R2018</span>
-          </div>
-          <span class="hs-dot hs-dot-mid" aria-hidden="true">·</span>
-          <div class="hs-group">
-            <span>STEP AP214</span>
-            <span class="hs-dot" aria-hidden="true">·</span>
-            <span>0 B CLOUD UPLOAD</span>
+            <button class="cq-btn-pick" id="btn-hero-file-pick" type="button">${t("hero_cta")}</button>
           </div>
         </div>
+
+        <section class="cq-app-window" aria-label="${zh ? "CNC 排样与报价工作视窗" : "CNC Nesting & Quote App Window"}">
+          <form class="cq-form cq-param-bar" id="home-quote-form" onsubmit="return false;">
+            <div class="cq-field">
+              <label for="home-q-material">${zh ? "板材材质" : "Material"}</label>
+              <select id="home-q-material">
+                ${HOME_MATERIAL_CATALOG.map((m) => `<option value="${m.id}" ${m.id === homeQuoteState.materialId ? "selected" : ""}>${esc(zh ? m.zh : m.en)} ($${m.basePrice})</option>`).join("")}
+              </select>
+            </div>
+            <div class="cq-field">
+              <label for="home-q-thick">${zh ? "板厚 (mm)" : "Thickness"}</label>
+              <select id="home-q-thick">
+                ${[1.5, 2.0, 3.0, 6.0, 12.0, 18.0].map((th) => `<option value="${th}" ${Number(homeQuoteState.thicknessMm) === th ? "selected" : ""}>${th} mm</option>`).join("")}
+              </select>
+            </div>
+            <div class="cq-field">
+              <label for="home-q-kerf">${zh ? "锯缝 (mm)" : "Kerf (mm)"}</label>
+              <input id="home-q-kerf" type="number" step="0.1" min="0.1" max="8" value="${homeQuoteState.kerfMm}"/>
+            </div>
+            <div class="cq-field">
+              <label for="home-q-preset">${zh ? "车间算例" : "Batch Preset"}</label>
+              <select id="home-q-preset">
+                ${presetKeys.map((k) => `<option value="${esc(k)}" ${k === homeQuoteState.presetKey ? "selected" : ""}>${esc(localizedPresetName(k, window.CutSheetCore.PRESETS[k].name))}</option>`).join("")}
+              </select>
+            </div>
+          </form>
+
+          <div class="cq-right">
+            <div id="home-quote-stage">${renderHomeQuoteStageInner(snap)}</div>
+            <div class="cq-stage-actions">
+              <button type="button" class="cq-btn-primary" id="btn-home-open-cutlist">${zh ? "带当前参数进 2D 开料 →" : "Open in 2D Cutlist →"}</button>
+              <a class="cq-btn-ghost" href="${routeHref("laser-dxf-nest")}">${zh ? "DXF 激光排料" : "Laser DXF"}</a>
+              <a class="cq-btn-ghost" href="${routeHref("bend-dfm")}">${zh ? "钣金折弯" : "Bend DFM"}</a>
+              <a class="cq-btn-ghost" href="${routeHref("shop-quote")}">${zh ? "BOM 报价" : "Shop BOM"}</a>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
-    <main class="wrap">
+    <main class="wrap cq-below-fold">
       <div class="section-head">
         <h2>${t("sec_engines_h2")}</h2>
         <p>${t("sec_engines_p")}</p>
@@ -463,7 +540,7 @@ function renderHome() {
           <span class="std-item-lbl">${t("spec_3_v")}</span>
         </div>
         <div class="std-item">
-          <span class="std-item-val">${cutRes.overallUtilizationPct}% yield</span>
+          <span class="std-item-val">${snap.res.overallUtilizationPct}% yield</span>
           <span class="std-item-lbl">${t("spec_4_v")}</span>
         </div>
         <div class="std-item">
@@ -476,15 +553,7 @@ function renderHome() {
         </div>
       </section>
 
-      <section class="proof-strip" aria-label="Shop-floor benchmark">
-        <div class="proof-photo-card">
-          <img src="./assets/hero_workshop.jpg" alt="Laser-cut stainless steel flanges, bent sheet-metal bracket, vernier caliper, and CNC birch joinery" loading="eager" decoding="sync"/>
-          <div class="proof-photo-caption">
-            <strong>${t("proof_photo_h")}</strong>
-            <span>${t("proof_photo_p")}</span>
-          </div>
-        </div>
-
+      <section class="proof-strip proof-strip-wide" aria-label="Shop-floor benchmark">
         <div class="proof-compare-col">
           <div class="proof-compare-head">
             <h2>${t("proof_cmp_h2")}</h2>
@@ -1539,6 +1608,52 @@ function wireCommon() {
 function wireHome() {
   const dz = document.getElementById("hero-dropzone");
   const fi = document.getElementById("hero-file-input");
+  const stageEl = document.getElementById("home-quote-stage");
+  const matSel = document.getElementById("home-q-material");
+  const thickSel = document.getElementById("home-q-thick");
+  const kerfIn = document.getElementById("home-q-kerf");
+  const presetSel = document.getElementById("home-q-preset");
+
+  const refreshStage = () => {
+    if (!stageEl) return;
+    const snap = computeHomeQuoteSnapshot();
+    stageEl.innerHTML = renderHomeQuoteStageInner(snap);
+  };
+
+  matSel?.addEventListener("change", () => {
+    homeQuoteState.materialId = matSel.value;
+    const mat = HOME_MATERIAL_CATALOG.find((m) => m.id === matSel.value);
+    if (mat) {
+      homeQuoteState.thicknessMm = mat.defaultThick;
+      homeQuoteState.kerfMm = mat.defaultKerf;
+      if (thickSel) thickSel.value = String(mat.defaultThick);
+      if (kerfIn) kerfIn.value = String(mat.defaultKerf);
+    }
+    refreshStage();
+  });
+  thickSel?.addEventListener("change", () => {
+    homeQuoteState.thicknessMm = parseFloat(thickSel.value) || 18;
+    refreshStage();
+  });
+  kerfIn?.addEventListener("input", () => {
+    const v = parseFloat(kerfIn.value);
+    if (Number.isFinite(v) && v >= 0.1 && v <= 10) {
+      homeQuoteState.kerfMm = v;
+      refreshStage();
+    }
+  });
+  presetSel?.addEventListener("change", () => {
+    homeQuoteState.presetKey = presetSel.value;
+    refreshStage();
+  });
+  document.getElementById("btn-home-open-cutlist")?.addEventListener("click", () => {
+    const snap = computeHomeQuoteSnapshot();
+    saveBomSnapshot("home_calculator", [
+      { cat: "Material", desc: `${snap.mat.en} (${snap.res.sheets.length} sheets · ${snap.res.overallUtilizationPct}% yield)`, unitCost: snap.sheet.sheetPrice, qty: snap.res.sheets.length },
+    ], { material: snap.sheet.materialSku, kerf: snap.sheet.kerf });
+    location.href = routeHref("cutlist-2d");
+  });
+
   const routeDroppedFiles = (fileList) => {
     const arr = Array.from(fileList || []).filter((f) => f && f.size >= 0);
     if (!arr.length) return;

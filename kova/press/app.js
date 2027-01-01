@@ -1492,41 +1492,97 @@ function renderFontDpiInspectorCard(art, pdf, zh, trimSummary, mediaSummary, fon
 
 function renderEntryStage() {
   const zh = i18n.isZh();
-  const h1 = zh ? "瑞士 D50 印前打样与 PDF/X-4 预检台" : "Swiss D50 Prepress Lightbox & PDF/X-4 Preflight";
+  const h1 = zh
+    ? "ISO 12647-2 / GWG PDF/X-4 四色分版打样与 300% 总墨量印前预检"
+    : "ISO 12647-2 / GWG PDF/X-4 CMYK Separation Proofing & 300% TAC Prepress Preflight";
   const lead = zh
-    ? "在浏览器本地内存完成 CMYK 四色分色、超 300% 总墨量热力图与 3 mm 出血校核，印刷稿 0 字节外发。"
-    : "Inspect CMYK separations, >300% TAC hotspots, and 3 mm /BleedBox geometry directly in browser RAM with 0 bytes uploaded.";
-  const ctaPrimary = zh ? "进入印前预检工作台" : "Launch Preflight Check";
-  const ctaImport = zh ? "导入本地 PDF / 样稿" : "Open Local PDF / Proof";
-  const capText = "ISO 3664 D50 · FOGRA39 · GWG 2022 · TAC <= 300% · 0 B UPLOAD";
-  return `<main class="kp-entry-stage">
-    <header class="kp-entry-head">
-      <div class="kp-cmyk-bar" aria-hidden="true">
-        <span class="kp-cmyk-chip" style="background:#0077B6"></span>
-        <span class="kp-cmyk-chip" style="background:#C2185B"></span>
-        <span class="kp-cmyk-chip" style="background:#D97706"></span>
-        <span class="kp-cmyk-chip" style="background:#181A1D"></span>
+    ? "核查 FOGRA39 CMYK 四色叠印密度、超 300% 总墨量热区与 3 mm 出血安全框。"
+    : "Inspect FOGRA39 CMYK plate ink densities, >300% TAC zones, and 3 mm bleed margins.";
+
+  const plates = [
+    { key: "C", on: state.showC !== false, pct: 74, color: "#0077B6", nameZh: "C 青版", nameEn: "C Cyan" },
+    { key: "M", on: state.showM !== false, pct: 86, color: "#C2185B", nameZh: "M 品红版", nameEn: "M Magenta" },
+    { key: "Y", on: state.showY !== false, pct: 72, color: "#D97706", nameZh: "Y 黄版", nameEn: "Y Yellow" },
+    { key: "K", on: state.showK !== false, pct: 84, color: "#181A1D", nameZh: "K 黑版", nameEn: "K Black" },
+  ];
+  const activeTac = plates.reduce((sum, p) => sum + (p.on ? p.pct : 0), 0);
+  const tacOver = activeTac > 300;
+  const bleedOn = state.entryShowBleed !== false;
+  const specSrc = BASE === "." ? "./assets/d50_press_specimen.jpg" : `${BASE}/assets/d50_press_specimen.jpg`;
+
+  // Visual plate separation tint overlay on the specimen proof sheet
+  const activeCount = plates.filter((p) => p.on).length;
+  let proofFilter = "none";
+  if (activeCount === 0) proofFilter = "grayscale(1) opacity(0.18)";
+  else if (activeCount === 1) {
+    if (plates[0].on) proofFilter = "sepia(1) hue-rotate(168deg) saturate(3.2) contrast(1.06)";
+    else if (plates[1].on) proofFilter = "sepia(1) hue-rotate(292deg) saturate(3.1) contrast(1.06)";
+    else if (plates[2].on) proofFilter = "sepia(1) hue-rotate(16deg) saturate(3.4) contrast(1.04)";
+    else proofFilter = "grayscale(1) contrast(1.28)";
+  } else if (activeCount < 4) {
+    const sat = plates[3].on ? 0.72 : 1.18;
+    const hue = !plates[0].on ? -22 : !plates[1].on ? 38 : !plates[2].on ? -45 : 0;
+    proofFilter = `saturate(${sat}) hue-rotate(${hue}deg)`;
+  }
+
+  return `<main class="kp-swiss-entry">
+    <section class="kp-swiss-header">
+      <div class="kp-swiss-header-inner">
+        <div class="kp-swiss-title-col">
+          <h1>${escHtml(h1)}</h1>
+          <p class="kp-entry-lead">${escHtml(lead)}</p>
+        </div>
+        <div class="kp-swiss-cta-col">
+          <button type="button" class="kp-btn-primary" id="kp-enter-workbench">${escHtml(zh ? "打开印前打样灯箱" : "Open Lightbox")}</button>
+          <button type="button" class="kp-btn-secondary" id="kp-entry-pick-file">${escHtml(zh ? "导入本地 PDF / 样稿" : "Open Local PDF")}</button>
+          <input type="file" id="kp-entry-file-input" aria-label="${escHtml(zh ? "导入本地 PDF 或印刷样稿" : "Open local PDF or press proof")}" accept=".pdf,application/pdf,image/png,image/jpeg,image/webp" style="display:none"/>
+        </div>
       </div>
-      <h1>${escHtml(h1)}</h1>
-      <p class="kp-entry-lead">${escHtml(lead)}</p>
-      <div class="kp-entry-actions">
-        <button type="button" class="kp-btn-primary" id="kp-enter-workbench">${escHtml(ctaPrimary)}</button>
-        <button type="button" class="kp-btn-secondary" id="kp-entry-pick-file">${escHtml(ctaImport)}</button>
-        <input type="file" id="kp-entry-file-input" aria-label="${escHtml(ctaImport)}" accept=".pdf,application/pdf,image/png,image/jpeg,image/webp" style="display:none"/>
-      </div>
-    </header>
-    <figure class="kp-entry-visual" id="kp-entry-dropzone">
-      <img src="${escHtml(`${BASE}/assets/hero.jpg`)}" alt="${escHtml(zh ? "瑞士 D50 印前看样放大镜与 CMYK 四色校准色标" : "Swiss linen tester prepress loupe on D50 proof sheet with CMYK color control bar")}" loading="eager" decoding="sync"/>
-      <figcaption class="kp-entry-caption">${escHtml(capText)}</figcaption>
-    </figure>
-    <div class="kp-entry-spec-strip" aria-label="Prepress standards">
-      <span>CMYK / Spot Separations</span>
-      <span>·</span>
-      <span>UCR / GCR Ink Limiter</span>
-      <span>·</span>
-      <span>/TrimBox &amp; /BleedBox</span>
-      <span>·</span>
-      <span>Offset N-Up Imposition</span>
+    </section>
+
+    <div class="kp-proof-stage-wrap">
+      <section class="kp-proof-window" aria-label="${escHtml(zh ? "D50 商业印前打样与四色分版控台" : "D50 Prepress Specimen & CMYK Plate Console")}">
+        <div class="kp-specimen-grid">
+          <figure class="kp-specimen-frame">
+            <img src="${escHtml(specSrc)}" style="filter:${proofFilter}" alt="${escHtml(zh ? "瑞士 D50 印前印刷打样样张、看样放大镜与 CMYK 四色密度色标" : "Swiss D50 commercial offset press proof specimen with linen tester loupe and CMYK color bar")}" width="1280" height="720" loading="eager" decoding="sync"/>
+            ${bleedOn ? `<div class="kp-bleed-overlay" aria-hidden="true">
+              <div class="kp-bleed-box"><span>/BleedBox +3.0 mm</span></div>
+              <div class="kp-trim-box"><span>/TrimBox 210 × 297 mm</span></div>
+            </div>` : ""}
+            <figcaption class="kp-specimen-cap mono-num">
+              <span>${plates.filter((p) => p.on).map((p) => p.key).join("+") || "NONE"} · TAC ${activeTac}%</span>
+              <span>${bleedOn ? "BLEED 3.0 mm" : "BLEED OFF"}</span>
+            </figcaption>
+          </figure>
+
+          <aside class="kp-plate-console" aria-label="${escHtml(zh ? "CMYK 四色分版叠印检测条" : "CMYK four-plate overprint inspection bar")}">
+            <div class="kp-console-head">
+              <span class="kp-console-title">${escHtml(zh ? "CMYK 四色分版叠印" : "CMYK Plate Separation")}</span>
+              <span class="kp-tac-badge mono-num${tacOver ? " is-over" : ""}">TAC ${activeTac}%</span>
+            </div>
+
+            <div class="kp-plate-bars" role="group" aria-label="${escHtml(zh ? "开关 C M Y K 四色印版通道" : "Toggle C M Y K ink separation plates")}">
+              ${plates.map((p) => `
+                <button type="button" class="kp-plate-row${p.on ? " is-on" : ""}" data-entry-plate="${p.key}" aria-pressed="${p.on}">
+                  <span class="kp-plate-swatch" style="background:${p.color}"></span>
+                  <span class="kp-plate-label">${escHtml(zh ? p.nameZh : p.nameEn)}</span>
+                  <span class="kp-plate-meter"><i style="width:${p.on ? p.pct : 0}%;background:${p.color}"></i></span>
+                  <span class="kp-plate-pct mono-num">${p.on ? p.pct + "%" : "OFF"}</span>
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="kp-bleed-controls">
+              <button type="button" class="kp-toggle-chip${bleedOn ? " is-on" : ""}" id="kp-entry-toggle-bleed" aria-pressed="${bleedOn}">${escHtml(zh ? (bleedOn ? "3 mm 出血框 · 开" : "3 mm 出血框 · 关") : (bleedOn ? "3 mm Bleed · ON" : "3 mm Bleed · OFF"))}</button>
+              <button type="button" class="kp-toggle-chip" id="kp-entry-reset-plates">${escHtml(zh ? "重置四色" : "Reset")}</button>
+            </div>
+
+            <div class="kp-entry-dropzone" id="kp-entry-dropzone">
+              <div class="kp-dz-title">${escHtml(zh ? "拖放 PDF / PNG / JPG 样稿预检" : "Drop PDF / PNG / JPG Proof")}</div>
+            </div>
+          </aside>
+        </div>
+      </section>
     </div>
   </main>`;
 }
@@ -2165,10 +2221,29 @@ function bindEvents() {
       state.workbenchExpanded = true;
       renderApp();
     });
+    document.querySelectorAll("[data-entry-plate]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-entry-plate");
+        if (key) {
+          state["show" + key] = state["show" + key] === false;
+          renderApp();
+        }
+      });
+    });
+    document.getElementById("kp-entry-toggle-bleed")?.addEventListener("click", () => {
+      state.entryShowBleed = state.entryShowBleed === false;
+      renderApp();
+    });
+    document.getElementById("kp-entry-reset-plates")?.addEventListener("click", () => {
+      state.showC = true; state.showM = true; state.showY = true; state.showK = true;
+      state.entryShowBleed = true;
+      renderApp();
+    });
     const entryFile = document.getElementById("kp-entry-file-input");
     const entryPick = document.getElementById("kp-entry-pick-file");
     const entryDz = document.getElementById("kp-entry-dropzone");
     entryPick?.addEventListener("click", () => entryFile?.click());
+    entryDz?.addEventListener("click", () => entryFile?.click());
     entryFile?.addEventListener("change", (ev) => {
       const f = ev.target.files && ev.target.files[0];
       ev.target.value = "";

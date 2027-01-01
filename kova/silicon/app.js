@@ -105,8 +105,8 @@ const DICT_EN = {
   nav_security: "Security",
   nav_menu: "Menu",
   kicker_home: "AIR-GAPPED IC BACKEND SIGNOFF · 0 BYTES UPLOADED",
-  h1_home: "Silicon STA Timing & Multi-Vt Leakage ECO Signoff",
-  lead_home: "Audit setup/hold slack histograms, solve zero-violation LVT→SVT→HVT leakage ECO under guardband & slew limits, inspect 2D die IR drop, and export PrimePower / OpenROAD .tcl scripts strictly inside browser RAM.",
+  h1_home: "ASAP7 7nm Multi-Vt STA Timing & Leakage ECO Convergence Engine",
+  lead_home: "Real-time Setup/Hold slack distribution, LVT-to-HVT leakage optimization under guardband & slew limits, and 13x13 Gauss-Seidel IR drop with PrimeTime / OpenROAD .tcl output.",
   h1_eco: "Multi-Vt Leakage ECO Solver",
   h1_slack: "Setup & Hold Slack Histogram Audit",
   h1_tcl: "EDA ECO .tcl & Formal LEC Generator",
@@ -193,8 +193,8 @@ const DICT_ZH = {
   nav_security: "离线安全",
   nav_menu: "菜单",
   kicker_home: "断网离线芯片后端签核台 · 全程 0 字节上传",
-  h1_home: "IC 后端 STA 时序审计与 Multi-Vt 漏电 ECO 签核台",
-  lead_home: "实时绘制门级 Setup/Hold Slack 分布直方图与功耗-时序帕累托前沿，在严格 Guardband 与 Slew 上限下完成零违例 LVT→SVT→HVT 漏电替换，分析 2D 电源网格 IR Drop 并一键导出 PrimePower / OpenROAD .tcl 脚本。",
+  h1_home: "ASAP7 7nm Multi-Vt 静态时序与漏电 ECO 收敛引擎",
+  lead_home: "基于 ASAP7 / Nangate45 / 车规 28nm 单元库实时求解 Setup/Hold Slack 分布、LVT→SVT→HVT 漏电降档与 Gauss-Seidel 13×13 静态 IR Drop，直接导出 PrimeTime / OpenROAD / Tempus .tcl。",
   h1_eco: "Multi-Vt 多阈值电压漏电 ECO 求解台",
   h1_slack: "Setup / Hold 时序裕量直方图审计",
   h1_tcl: "工业级 ECO .tcl 与形式等价校验（LEC）导出",
@@ -1224,30 +1224,225 @@ function renderWorkbenchMain() {
       </section>
     </div>`;
 
+function renderSiliconHeroSvg(eco, zh) {
+  const preBins = eco.histogram_before || [];
+  const postBins = eco.histogram_after || [];
+  const activeBins = deckState.showPreBaseline ? preBins : postBins;
+  const n = activeBins.length || 1;
+  let maxCount = 10;
+  for (let i = 0; i < n; i++) {
+    maxCount = Math.max(maxCount, preBins[i]?.count || 0, postBins[i]?.count || 0);
+  }
+  const yMax = Math.ceil(maxCount / 100) * 100 || maxCount;
+
+  const W = 840, H = 438;
+  const padL = 52, padR = 22, padT = 38, plotH = 236;
+  const plotW = W - padL - padR;
+  const slotW = plotW / n;
+  const barW = Math.max(28, slotW * 0.58);
+  const svgFont = "'JetBrains Mono', 'Segoe UI', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', sans-serif";
+
+  const parts = [];
+  parts.push(`<defs>
+    <linearGradient id="siBgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101723"/>
+      <stop offset="100%" stop-color="#080b10"/>
+    </linearGradient>
+    <linearGradient id="siBarGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="35%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="siBarGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="siBarRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fca5a5"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+  </defs>`);
+  parts.push(`<rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="url(#siBgGrad)"/>`);
+  parts.push(`<rect x="${padL}" y="${padT}" width="${(slotW * 2).toFixed(1)}" height="${plotH}" fill="rgba(248,113,113,0.07)"/>`);
+
+  // Horizontal grid lines + Y labels
+  for (let g = 0; g <= 4; g++) {
+    const y = (padT + (plotH * g) / 4).toFixed(1);
+    const val = Math.round(yMax * (1 - g / 4));
+    parts.push(`<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(186,206,238,0.08)" stroke-width="1"/>`);
+    parts.push(`<text x="${padL - 8}" y="${Number(y) + 3.5}" text-anchor="end" fill="#8E9EB5" font-size="11" font-family="${svgFont}">${val}</text>`);
+  }
+
+  // Title + legend inside SVG header band
+  parts.push(`<text x="${padL}" y="22" fill="#F1F5FA" font-size="12.5" font-weight="700" font-family="${svgFont}">${escHtml(zh ? "SETUP SLACK 分布 (ps)" : "SETUP SLACK (ps)")} · ${deckState.showPreBaseline ? "PRE-ECO" : "POST-ECO"}</text>`);
+  parts.push(`<rect x="530" y="13" width="9" height="9" rx="2" fill="#F87171"/><text x="544" y="21" fill="#B6C2D4" font-size="10.5" font-family="${svgFont}">&lt;0ps</text>`);
+  parts.push(`<rect x="590" y="13" width="9" height="9" rx="2" fill="#FBBF24"/><text x="604" y="21" fill="#B6C2D4" font-size="10.5" font-family="${svgFont}">${escHtml(zh ? "护栏区" : "Tight")}</text>`);
+  parts.push(`<rect x="662" y="13" width="9" height="9" rx="2" fill="#34D399"/><text x="676" y="21" fill="#B6C2D4" font-size="10.5" font-family="${svgFont}">${escHtml(zh ? "可降档" : "Safe")}</text>`);
+  parts.push(`<rect x="742" y="13" width="9" height="9" rx="2" fill="none" stroke="#94A3B8" stroke-dasharray="2 2"/><text x="756" y="21" fill="#B6C2D4" font-size="10.5" font-family="${svgFont}">Pre</text>`);
+
+  // Bars + pre-ECO outline
+  for (let i = 0; i < n; i++) {
+    const bin = activeBins[i];
+    const pre = preBins[i];
+    const cx = padL + i * slotW + slotW / 2;
+    const bx = cx - barW / 2;
+    if (!deckState.showPreBaseline && pre && pre.count > 0) {
+      const preH = Math.max(2, (pre.count / yMax) * plotH);
+      const preY = padT + plotH - preH;
+      const stroke = pre.violating ? "rgba(248,113,113,0.68)" : "rgba(182,194,212,0.34)";
+      parts.push(`<rect x="${(bx - 2).toFixed(1)}" y="${preY.toFixed(1)}" width="${(barW + 4).toFixed(1)}" height="${preH.toFixed(1)}" rx="4" fill="none" stroke="${stroke}" stroke-width="1.3" stroke-dasharray="4 3"/>`);
+    }
+    const bh = bin.count > 0 ? Math.max(4, (bin.count / yMax) * plotH) : 0;
+    const by = padT + plotH - bh;
+    const fill = bin.violating ? "url(#siBarRed)" : (bin.tight ? "url(#siBarGold)" : "url(#siBarGreen)");
+    if (bh > 0) {
+      parts.push(`<rect class="si-svg-bar" data-si-bin="${i}" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${fill}" fill-opacity="0.94"/>`);
+      parts.push(`<text x="${cx.toFixed(1)}" y="${(by - 6).toFixed(1)}" text-anchor="middle" fill="#F1F5FA" font-size="11.5" font-weight="600" font-family="${svgFont}">${bin.count}</text>`);
+    } else {
+      parts.push(`<rect class="si-svg-bar" data-si-bin="${i}" x="${bx.toFixed(1)}" y="${padT}" width="${barW.toFixed(1)}" height="${plotH}" fill="transparent"/>`);
+    }
+    parts.push(`<text x="${cx.toFixed(1)}" y="${padT + plotH + 17}" text-anchor="middle" fill="${bin.violating ? "#FCA5A5" : "#98A7BC"}" font-size="11" font-family="${svgFont}">${escHtml(bin.label)}</text>`);
+  }
+
+  // Zero-slack red line
+  const zeroX = (padL + slotW * 2).toFixed(1);
+  parts.push(`<line x1="${zeroX}" y1="${padT - 2}" x2="${zeroX}" y2="${padT + plotH}" stroke="#F87171" stroke-width="1.6"/>`);
+  parts.push(`<text x="${Number(zeroX) + 5}" y="${padT + 13}" fill="#F87171" font-size="10.5" font-weight="700" font-family="${svgFont}">0 ps</text>`);
+
+  // Guardband gold dashed line
+  const gb = eco.constraints.guardband_ps;
+  let gbSlot = 2;
+  if (gb <= 15) gbSlot = 2 + gb / 15;
+  else if (gb <= 35) gbSlot = 3 + (gb - 15) / 20;
+  else if (gb <= 70) gbSlot = 4 + (gb - 35) / 35;
+  else gbSlot = Math.min(7.4, 5 + (gb - 70) / 40);
+  const gbX = (padL + gbSlot * slotW).toFixed(1);
+  parts.push(`<line x1="${gbX}" y1="${padT - 2}" x2="${gbX}" y2="${padT + plotH}" stroke="#EAB308" stroke-width="1.6" stroke-dasharray="5 3"/>`);
+  parts.push(`<text x="${Math.min(W - padR - 64, Number(gbX) + 6).toFixed(1)}" y="${padT + 13}" fill="#FACC15" font-size="10.5" font-weight="700" font-family="${svgFont}">GB=${gb}ps</text>`);
+
+  // Divider into Multi-Vt cell distribution bar section
+  const vtTop = 312;
+  parts.push(`<line x1="${padL}" y1="${vtTop - 10}" x2="${W - padR}" y2="${vtTop - 10}" stroke="rgba(186,206,238,0.12)" stroke-width="1"/>`);
+  parts.push(`<text x="${padL}" y="${vtTop + 8}" fill="#F1F5FA" font-size="12" font-weight="700" font-family="${svgFont}">${escHtml(zh ? "MULTI-VT 降档迁移 (LVT → SVT → HVT)" : "MULTI-VT SHIFT (LVT → SVT → HVT)")}</text>`);
+  parts.push(`<text x="${W - padR}" y="${vtTop + 8}" text-anchor="end" fill="#34D399" font-size="12" font-weight="700" font-family="${svgFont}">${eco.leakage_before_mw.toFixed(2)} → ${eco.leakage_after_mw.toFixed(2)} mW (-${eco.leakage_reduction_pct.toFixed(1)}%)</text>`);
+
+  const total = Math.max(1, eco.total_cells);
+  const vtColors = { LVT: "#F87171", SVT: "#EAB308", HVT: "#34D399" };
+  const rows = [
+    { lbl: "PRE-ECO", dist: eco.vt_distribution_before, y: vtTop + 26 },
+    { lbl: "POST-ECO", dist: eco.vt_distribution_after, y: vtTop + 66 },
+  ];
+  const barX = padL + 68;
+  const barTotalW = plotW - 68;
+  for (const row of rows) {
+    parts.push(`<text x="${padL}" y="${row.y + 17}" fill="#B6C2D4" font-size="11" font-weight="600" font-family="${svgFont}">${row.lbl}</text>`);
+    let cx = barX;
+    for (const vt of ["LVT", "SVT", "HVT"]) {
+      const cnt = row.dist[vt] || 0;
+      const pct = Math.round((cnt / total) * 100);
+      const segW = (cnt / total) * barTotalW;
+      if (segW > 1) {
+        parts.push(`<rect x="${cx.toFixed(1)}" y="${row.y}" width="${Math.max(2, segW - 2).toFixed(1)}" height="26" rx="5" fill="${vtColors[vt]}"/>`);
+        if (segW >= 78) {
+          parts.push(`<text x="${(cx + segW / 2).toFixed(1)}" y="${row.y + 16.5}" text-anchor="middle" fill="#080B10" font-size="11" font-weight="700" font-family="${svgFont}">${vt} ${pct}% (${cnt})</text>`);
+        } else if (segW >= 36) {
+          parts.push(`<text x="${(cx + segW / 2).toFixed(1)}" y="${row.y + 16.5}" text-anchor="middle" fill="#080B10" font-size="10.5" font-weight="700" font-family="${svgFont}">${pct}%</text>`);
+        }
+        cx += segW;
+      }
+    }
+  }
+
+  return `<svg id="si-hero-telemetry-svg" class="si-eda-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escHtml(zh ? "ASAP7 7nm 时序 Slack 直方图与 Multi-Vt 漏电单元占比仪器视图" : "ASAP7 7nm STA Slack Histogram and Multi-Vt Cell Distribution Telemetry")}">${parts.join("")}</svg>`;
+}
+
   if (!deckState.workbenchOpen) {
-    const savedPct = deckState.eco ? Number(deckState.eco.leakage_saved_pct || 0).toFixed(1) : "38.4";
-    return `<main class="si-entry-shell">
-      <span class="si-entry-kicker">ASAP7 · MULTI-VT ECO · GAUSS-SEIDEL IR DROP · 0 B OUTBOUND</span>
-      <h1 class="si-entry-h1">${escHtml(heading)}</h1>
-      <p class="si-entry-lead">${escHtml(i18n.t("lead_home"))}</p>
-      <div class="si-entry-actions">
-        <button type="button" class="si-btn-primary" id="btn-si-launch">${escHtml(zh ? "运行 Multi-Vt ECO 签核台" : "Run Multi-Vt ECO Workbench")}</button>
-        <button type="button" class="si-btn-secondary" id="btn-si-entry-browse">${escHtml(zh ? "导入 .v / .sdc / .rpt" : "Load .v / .sdc / .rpt")}</button>
-        <button type="button" class="si-btn-secondary" id="btn-si-entry-sample" data-preset-id="finfet_7nm_ai">${escHtml(zh ? "加载 7nm 样例" : "Load 7nm Sample")}</button>
-        <input type="file" id="si-file-input" class="si-file-hidden" aria-label="${escHtml(i18n.t("drop_title"))}" accept=".v,.vg,.sdc,.rpt,.csv,.json,.txt"/>
-      </div>
-      <div class="si-entry-stage" id="si-dropzone">
-        <img src="${escHtml(BASE)}/assets/hero.jpg" alt="${escHtml(zh ? "Kova Silicon 离线晶圆光刻与时序签核台" : "Kova Silicon air-gapped wafer STA and Multi-Vt ECO signoff deck")}" width="1200" height="675"/>
-        <div class="si-entry-bar">
-          <span><strong>WNS 0.000 ns</strong> · -${escHtml(savedPct)}% Static Leakage</span>
-          <span>PrimeTime · OpenROAD · Tempus .tcl</span>
+    const eco = deckState.eco;
+    const ir = deckState.irDrop;
+    const savedPct = eco ? Number(eco.leakage_reduction_pct || 0).toFixed(1) : "59.4";
+    const wnsNs = eco ? (deckState.showPreBaseline ? eco.timing_signoff.wns_before_ns : eco.timing_signoff.wns_after_ns).toFixed(3) : "0.000";
+    const tnsNs = eco ? (deckState.showPreBaseline ? eco.timing_signoff.tns_before_ns : eco.timing_signoff.tns_after_ns).toFixed(3) : "0.000";
+    const activeLeakMw = eco ? (deckState.showPreBaseline ? eco.leakage_before_mw : eco.leakage_after_mw).toFixed(2) : "15.54";
+    const peakIrMv = ir ? Number(ir.max_ir_drop_mv || 0).toFixed(1) : "18.4";
+    const peakIrPct = ir ? Number(ir.max_ir_drop_pct || 0).toFixed(2) : "2.63";
+    const savedInt = Math.round(Number(savedPct));
+    const h1Text = zh
+      ? `ASAP7 7nm Multi-Vt 时序与漏电 ECO (-${savedInt}%)`
+      : `ASAP7 7nm Multi-Vt STA & Leakage ECO (-${savedInt}%)`;
+    const leadText = zh
+      ? "本地求解 Setup Slack、LVT→HVT 漏电降档与 IR Drop，直出 PrimeTime .tcl。"
+      : "Local Setup Slack, LVT→HVT leakage swap & IR Drop signoff with PrimeTime .tcl export.";
+
+    return `<main class="si-eda-deck">
+      <section class="si-eda-header">
+        <div class="si-eda-title-col">
+          <h1 class="si-eda-h1">${escHtml(h1Text)}</h1>
+          <p class="si-eda-lead">${escHtml(leadText)}</p>
         </div>
-      </div>
-      <div class="si-entry-specs">
-        <span>LVT → SVT → HVT Multi-Vt ECO</span>
-        <span>Gauss-Seidel 13×13 IR Drop</span>
-        <span>Yosys/ABC LEC Proof Bundle</span>
-      </div>
+        <div class="si-eda-meters" aria-label="${escHtml(zh ? "实时 STA 与 IR-Drop 仪器读数" : "Live STA and IR-Drop Instrument Telemetry")}">
+          <div class="si-meter-cell">
+            <span class="si-meter-k"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="#34D399" stroke-width="1.4"/><path d="M8 4.8V8l2.2 1.4" stroke="#34D399" stroke-width="1.4" stroke-linecap="round"/></svg>WNS / TNS</span>
+            <strong class="si-meter-v si-mono ${Number(wnsNs) < 0 ? "err" : "ok"}">${escHtml(wnsNs)} / ${escHtml(tnsNs)} ns</strong>
+            <span class="si-meter-s">${escHtml(Number(wnsNs) < 0 ? "VIOLATION" : "0 VIOLATIONS")}</span>
+          </div>
+          <div class="si-meter-cell">
+            <span class="si-meter-k"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9 2L4 9h4l-1 5 5-7H8l1-5z" stroke="#EAB308" stroke-width="1.35" stroke-linejoin="round"/></svg>${escHtml(zh ? "静态漏电" : "LEAKAGE")}</span>
+            <strong class="si-meter-v si-mono gold">${escHtml(activeLeakMw)} mW</strong>
+            <span class="si-meter-s">-${escHtml(savedPct)}% · ${eco ? eco.swaps.length : 0} ${escHtml(zh ? "替换" : "swaps")}</span>
+          </div>
+          <div class="si-meter-cell">
+            <span class="si-meter-k"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2" stroke="#22D3EE" stroke-width="1.35"/><path d="M2.5 6.5h11M2.5 10h11M6.5 2.5v11M10 2.5v11" stroke="#22D3EE" stroke-width="1.1"/></svg>PEAK IR-DROP</span>
+            <strong class="si-meter-v si-mono cyan">${escHtml(peakIrMv)} mV</strong>
+            <span class="si-meter-s">${escHtml(peakIrPct)}% VDD</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="si-eda-grid">
+        <div class="si-eda-scope-panel">
+          ${renderSiliconHeroSvg(eco, zh)}
+          <div class="si-eda-probe-strip">
+            <span id="si-svg-probe-tip" class="si-mono">${escHtml(zh ? `${deckState.design?.pdk || "ASAP7"} · ${eco.total_cells} 门级单元` : `${deckState.design?.pdk || "ASAP7"} · ${eco.total_cells} gates`)}</span>
+            <span class="si-mono" style="color:var(--si-gold);">GB ${deckState.guardbandPs} ps · ${escHtml(deckState.corner)}</span>
+          </div>
+        </div>
+
+        <aside class="si-eda-control-bay" aria-label="${escHtml(zh ? "ECO 仪器控制与网表导入" : "ECO Instrument Controls and Netlist Dropzone")}">
+          <div class="si-bay-block">
+            <div class="si-bay-label">${escHtml(zh ? "工艺节点 (PDK)" : "PROCESS NODE")}</div>
+            <div class="si-chip-row" role="group" aria-label="PDK Process Presets">
+              ${presets.map((p) => {
+                const active = deckState.design?.source_kind === "preset" && deckState.presetId === p.id;
+                return `<button type="button" class="si-chip-btn${active ? " active" : ""}" data-si-hero-preset="${escHtml(p.id)}">${escHtml(zh ? p.short_zh : p.short_en)}</button>`;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="si-bay-block">
+            <div class="si-bay-label">${escHtml(zh ? "时序护栏与视图" : "GUARDBAND & VIEW")}</div>
+            <div class="si-chip-row" role="group" aria-label="Guardband Quick Presets">
+              ${[10, 15, 30].map((gbVal) => `<button type="button" class="si-chip-btn si-mono${deckState.guardbandPs === gbVal ? " active" : ""}" data-si-hero-gb="${gbVal}">GB ${gbVal}ps</button>`).join("")}
+              <button type="button" class="si-chip-btn${!deckState.showPreBaseline ? " active" : ""}" data-si-hero-baseline="post">Post-ECO</button>
+              <button type="button" class="si-chip-btn${deckState.showPreBaseline ? " active" : ""}" data-si-hero-baseline="pre">Pre-ECO</button>
+            </div>
+          </div>
+
+          <div class="si-eda-dropzone" id="si-dropzone">
+            <input type="file" id="si-file-input" class="si-file-hidden" aria-label="${escHtml(zh ? "导入 .v / .sdc / .cpf / .rpt 文件" : "Import .v / .sdc / .cpf / .rpt files")}" accept=".v,.vg,.sdc,.cpf,.rpt,.csv,.json,.txt"/>
+            <div class="si-drop-head">
+              <strong>${escHtml(zh ? "导入 .v / .sdc / .rpt" : "Drop .v / .sdc / .rpt")}</strong>
+              <span class="si-mono">PrimeTime · OpenROAD</span>
+            </div>
+            <button type="button" class="si-btn-secondary" id="btn-si-entry-browse"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 10.5v-7m0 0L5.5 6M8 3.5L10.5 6M3 11.5v1.5h10v-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${escHtml(zh ? "选取文件" : "Browse")}</button>
+          </div>
+
+          <div class="si-eda-action-stack">
+            <button type="button" class="si-btn-primary" id="btn-si-launch">${escHtml(zh ? "展开完整 Multi-Vt 签核台" : "Open Full Multi-Vt Signoff")}</button>
+            <button type="button" class="si-btn-gold" id="btn-si-quick-tcl">${escHtml(zh ? "导出 PrimeTime .tcl" : "Export PrimeTime .tcl")}</button>
+          </div>
+          <div class="si-receipt-bar" id="si-download-receipt" aria-live="polite"></div>
+        </aside>
+      </section>
     </main>`;
   }
 
@@ -1531,14 +1726,56 @@ async function ingestLocalFile(file) {
 }
 
 function wireWorkbenchEvents() {
-  // Entry-state launcher & preset buttons
+  // Entry-state launcher, live SVG instrument controls & preset buttons
   document.getElementById("btn-si-launch")?.addEventListener("click", () => {
+    deckState.showPreBaseline = false;
+    recomputeAll();
     deckState.workbenchOpen = true;
     mountSiliconDeck();
+  });
+  document.getElementById("btn-si-quick-tcl")?.addEventListener("click", () => {
+    if (!deckState.eco) recomputeAll();
+    const tcl = eng.buildEcoTclScript(deckState.eco, deckState.edaFlavor);
+    triggerDiskExport("eco_swap.tcl", tcl, "text/plain;charset=utf-8");
   });
   document.getElementById("btn-si-entry-browse")?.addEventListener("click", () => {
     const f = document.getElementById("si-file-input");
     if (f) { f.value = ""; f.click(); }
+  });
+  document.querySelectorAll("[data-si-hero-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      initPreset(btn.getAttribute("data-si-hero-preset"));
+      mountSiliconDeck();
+    });
+  });
+  document.querySelectorAll("[data-si-hero-gb]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      deckState.guardbandPs = Number(btn.getAttribute("data-si-hero-gb")) || 15;
+      deckState.showPreBaseline = false;
+      recomputeAll();
+      mountSiliconDeck();
+    });
+  });
+  document.querySelectorAll("[data-si-hero-baseline]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      deckState.showPreBaseline = btn.getAttribute("data-si-hero-baseline") === "pre";
+      recomputeAll();
+      mountSiliconDeck();
+    });
+  });
+  document.querySelectorAll("#si-hero-telemetry-svg [data-si-bin]").forEach((bar) => {
+    bar.addEventListener("mouseenter", () => {
+      const idx = Number(bar.getAttribute("data-si-bin"));
+      const bins = deckState.showPreBaseline ? deckState.eco?.histogram_before : deckState.eco?.histogram_after;
+      const b = bins && bins[idx];
+      const tip = document.getElementById("si-svg-probe-tip");
+      if (b && tip) {
+        const pct = ((b.count / Math.max(1, deckState.eco.total_cells)) * 100).toFixed(1);
+        tip.textContent = i18n.isZh()
+          ? `探针区间 [${b.label} ps]：${b.count} 门单元（占比 ${pct}%）· ${deckState.showPreBaseline ? "Pre-ECO 基线" : "Post-ECO 签核"}`
+          : `Probe bin [${b.label} ps]: ${b.count} gates (${pct}%) · ${deckState.showPreBaseline ? "Pre-ECO" : "Post-ECO"}`;
+      }
+    });
   });
   document.querySelectorAll("[data-preset-id]").forEach((btn) => {
     btn.addEventListener("click", () => {

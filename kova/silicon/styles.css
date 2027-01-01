@@ -59,7 +59,9 @@ html, body {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--si-l0);
-  background-image: radial-gradient(920px 380px at 50% -120px, rgba(234, 179, 8, 0.10), transparent 72%);
+  background-image:
+    radial-gradient(1080px 420px at 36% -120px, rgba(234, 179, 8, 0.14), transparent 66%),
+    linear-gradient(180deg, #131924 0%, #0b0e14 48%, #07080a 100%);
   color: var(--si-ink);
   font-family: var(--si-font-sans);
   font-size: 14.5px;
@@ -1153,108 +1155,261 @@ main.si-die-deck {
 }
 
 /* ============================================================================
- * Two-State Symmetric Wafer Entry Stage (MF-G09-7665 + MF-G09-7689)
+ * Native EDA STA & Multi-Vt ECO Live Instrument Viewport (Synopsys / KiCad)
  * ============================================================================ */
-.si-entry-shell {
+.si-eda-deck {
   width: 100%;
-  max-width: 960px;
+  max-width: var(--si-max-w);
   margin: 0 auto;
-  padding: 34px 24px 54px;
-  min-height: calc(100dvh - 58px);
+  padding: 20px 24px 36px;
   display: flex;
   flex-direction: column;
+  gap: 16px;
+}
+
+.si-eda-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.26fr) minmax(380px, 1fr);
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 18px;
+  gap: 20px;
+  padding-bottom: 12px;
 }
 
-.si-entry-kicker {
-  font-family: var(--si-font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--si-gold);
+.si-eda-title-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
-.si-entry-h1 {
+.si-eda-h1 {
   margin: 0;
-  max-width: 24ch;
   font-family: var(--si-font-heading);
-  font-size: clamp(30px, 3.6vw, 46px);
-  line-height: 1.12;
+  font-size: clamp(28px, 2.4vw, 35px);
+  line-height: 1.15;
   font-weight: 700;
   color: var(--si-ink);
+  letter-spacing: -0.02em;
 }
 
-.si-entry-lead {
+.si-eda-lead {
   margin: 0;
-  max-width: 58ch;
-  font-size: 15px;
-  line-height: 1.62;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--si-ink-2);
 }
 
-.si-entry-actions {
+.si-eda-meters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.si-meter-cell {
+  background: linear-gradient(180deg, rgba(24, 30, 42, 0.86), rgba(15, 19, 27, 0.92));
+  border: 1px solid rgba(186, 206, 238, 0.12);
+  border-radius: 12px;
+  padding: 11px 13px;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  padding-top: 4px;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 24px -10px rgba(0, 0, 0, 0.45);
 }
 
-.si-entry-stage {
-  width: 100%;
-  max-width: 450px;
-  margin-top: 6px;
-  border: 1px solid var(--si-line-strong);
-  border-radius: var(--si-rad-lg);
-  overflow: hidden;
-  background: var(--si-l2);
+.si-meter-k {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--si-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: var(--si-ink-3);
 }
 
-.si-entry-stage img {
+.si-meter-v {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--si-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.si-meter-v.ok { color: var(--si-ok); }
+.si-meter-v.err { color: var(--si-err); }
+.si-meter-v.gold { color: var(--si-gold); }
+.si-meter-v.cyan { color: var(--si-steel); }
+
+.si-meter-s {
+  font-family: var(--si-font-mono);
+  font-size: 11px;
+  color: var(--si-ink-3);
+}
+
+.si-eda-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.66fr) minmax(290px, 0.78fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.si-eda-scope-panel {
+  background: linear-gradient(180deg, rgba(19, 24, 34, 0.92), rgba(10, 13, 19, 0.96));
+  border: 1px solid rgba(186, 206, 238, 0.13);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 26px 60px -18px rgba(0, 0, 0, 0.65);
+}
+
+.si-eda-svg {
   display: block;
   width: 100%;
-  height: 175px;
-  object-fit: cover;
+  height: auto;
+  min-height: 410px;
+  border-radius: 10px;
 }
 
-.si-entry-specs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-  font-family: var(--si-font-mono);
-  font-size: 12.5px;
-  color: var(--si-ink-2);
+.si-eda-svg .si-svg-bar {
+  cursor: pointer;
+  transition: fill-opacity 120ms ease;
 }
 
-.si-entry-bar {
-  padding: 10px 16px;
-  background: var(--si-l1);
+.si-eda-svg .si-svg-bar:hover {
+  fill-opacity: 1;
+  stroke: #FACC15;
+  stroke-width: 1.4;
+}
+
+.si-eda-probe-strip {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  font-family: var(--si-font-mono);
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 9px;
   font-size: 12px;
   color: var(--si-ink-2);
 }
 
-.si-entry-bar strong {
+.si-eda-control-bay {
+  background: linear-gradient(180deg, rgba(22, 28, 40, 0.86), rgba(13, 17, 24, 0.94));
+  border: 1px solid rgba(186, 206, 238, 0.12);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 22px 50px -16px rgba(0, 0, 0, 0.55);
+}
+
+.si-bay-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.si-bay-label {
+  font-family: var(--si-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--si-ink-3);
+}
+
+.si-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.si-chip-btn {
+  min-height: 33px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(186, 206, 238, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--si-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.si-chip-btn:hover {
+  border-color: var(--si-gold-border);
+  color: var(--si-ink);
+}
+
+.si-chip-btn.active {
+  background: var(--si-gold-soft);
+  border-color: var(--si-gold);
   color: var(--si-gold);
 }
 
+.si-eda-dropzone {
+  padding: 12px 14px;
+  border: 1px dashed rgba(186, 206, 238, 0.22);
+  border-radius: 11px;
+  background: rgba(8, 11, 16, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.si-eda-dropzone button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.si-eda-dropzone.dragover {
+  border-color: var(--si-gold);
+  background: var(--si-gold-soft);
+}
+
+.si-drop-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12.5px;
+  color: var(--si-ink);
+}
+
+.si-drop-head span {
+  font-size: 11px;
+  color: var(--si-ink-3);
+}
+
+.si-eda-action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.si-eda-action-stack button {
+  width: 100%;
+  min-height: 40px;
+}
+
+@media (max-width: 1040px) {
+  .si-eda-header,
+  .si-eda-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
-  .si-entry-shell { padding: 24px 14px 36px; min-height: auto; }
-  .si-entry-stage img { height: 210px; }
-  .si-entry-bar { flex-direction: column; align-items: flex-start; }
+  .si-eda-deck { padding: 16px 14px 28px; }
+  .si-eda-meters { grid-template-columns: 1fr; }
+  .si-eda-dropzone { flex-direction: column; align-items: stretch; }
 }
 
 /* ============================================================================
- * Print-Ready Signoff Report Layout (MF-G09-7679)
+ * Print-Ready Signoff Report Layout
  * ============================================================================ */
 @page {
   size: auto;
@@ -1273,7 +1428,7 @@ main.si-die-deck {
   .si-mobile-drawer,
   .si-ingest-bar,
   .si-mast-actions,
-  .si-entry-actions,
+  .si-eda-action-stack,
   .si-dock-actions,
   .si-export-btns,
   .si-pager-row,
@@ -1284,7 +1439,7 @@ main.si-die-deck {
   .si-canvas-card,
   .si-ir-card,
   .si-ledger-panel,
-  .si-entry-stage {
+  .si-eda-scope-panel {
     background: #FFFFFF !important;
     color: #111827 !important;
     border: 1px solid #CBD5E1 !important;

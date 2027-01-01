@@ -500,13 +500,11 @@ main.ttx-deck {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: var(--ttx-r-sm);
-  border: 1px solid var(--ttx-line-strong);
+  border-radius: 8px;
+  border: none;
   background:
-    radial-gradient(circle at 50% 42%, rgba(44, 52, 64, 0.36), rgba(8, 9, 10, 0.96) 76%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 28px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 28px),
-    #060708;
+    radial-gradient(circle at 50% 42%, rgba(44, 52, 64, 0.34), rgba(6, 7, 10, 0.98) 76%),
+    #050608;
   overflow: hidden;
   user-select: none;
 }
@@ -525,14 +523,16 @@ main.ttx-deck {
 .ttx-safe-action {
   position: absolute;
   inset: 5%;
-  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border: none;
+  outline: 1px dashed rgba(255, 255, 255, 0.14);
   pointer-events: none;
   z-index: 2;
 }
 .ttx-safe-title {
   position: absolute;
   inset: 10%;
-  border: 1px dashed rgba(216, 155, 72, 0.45);
+  border: none;
+  outline: 1px dashed rgba(216, 155, 72, 0.45);
   pointer-events: none;
   z-index: 2;
 }
@@ -1483,7 +1483,336 @@ tr.subtitle-row.qc-violation-row.is-active {
 }
 
 /* ============================================================================
- * Print-Ready Broadcast QC Delivery Sheet (MF-G09-7679)
+ * Native Darkroom Subtitle Timeline & CPS Audit Desk (5-Step Darkroom Luma Ladder)
+ * ============================================================================ */
+.ttx-native-deck {
+  padding-top: 22px;
+  gap: 20px;
+}
+
+.ttx-fold-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #1d222e 0%, #151923 100%);
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ttx-fold-copy {
+  flex: 1 1 440px;
+  min-width: 0;
+}
+
+.ttx-minimal-h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.18;
+  font-weight: 780;
+  letter-spacing: -0.022em;
+  color: #f8fafc;
+}
+
+.ttx-minimal-lead {
+  margin: 6px 0 0;
+  font-size: 13.8px;
+  line-height: 1.45;
+  color: #94a3b8;
+}
+
+.ttx-fold-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ttx-fold-actions button,
+.ttx-ingest-controls button,
+.ttx-transport button,
+.ttx-side-ops button {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease;
+}
+
+.ttx-fold-actions button:hover:not(:disabled),
+.ttx-ingest-controls button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.ttx-app-window {
+  background: #080a0f;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  box-shadow:
+    0 24px 60px -16px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.ttx-hero-ingest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: #11151f;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0;
+}
+
+.ttx-hero-dropzone {
+  position: relative;
+  flex: 0 1 320px;
+  min-height: 64px;
+  padding: 8px 14px;
+  border: none;
+  outline: 1px dashed rgba(216, 155, 72, 0.55);
+  outline-offset: -1px;
+  border-radius: 8px;
+  background: rgba(216, 155, 72, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: background-color 180ms ease, outline-color 180ms ease;
+}
+
+.ttx-hero-dropzone:hover,
+.ttx-hero-dropzone.drag-over {
+  background: rgba(216, 155, 72, 0.14);
+  outline-style: solid;
+}
+
+.ttx-hero-dropzone input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ttx-drop-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.ttx-drop-meta {
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.ttx-ingest-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ttx-filter-group {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.ttx-live-kpis {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: none;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.ttx-live-kpis .is-pass { color: #4DB8AD; }
+.ttx-live-kpis .is-warn { color: #E5A93C; }
+.ttx-live-kpis .is-err { color: #F06464; }
+
+.ttx-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  gap: 0;
+  align-items: stretch;
+  min-height: 440px;
+}
+
+.ttx-hero-table-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: #0a0d14;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
+.ttx-hero-table-scroll {
+  flex: 1 1 auto;
+  overflow: auto;
+  max-height: 460px;
+}
+
+.ttx-hero-table-pane .cue-inline-text {
+  border: none;
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 6px;
+  padding: 6px 8px;
+  box-shadow: none;
+  line-height: 1.42;
+  font-size: 13px;
+  transition: background-color 180ms ease;
+}
+
+.ttx-hero-table-pane .cue-inline-text:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ttx-hero-table-pane .cue-inline-text:focus {
+  border: none;
+  outline: 1.5px solid rgba(216, 155, 72, 0.72);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.cue-flag-more {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-family: var(--ttx-mono);
+  background: rgba(255, 255, 255, 0.07);
+  color: #94a3b8;
+}
+
+.cue-tc-cell {
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--ttx-ink-2);
+}
+
+.cue-tc-arrow {
+  margin: 0 4px;
+  color: var(--ttx-ink-3);
+}
+
+.cps-meter-cell {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 96px;
+}
+
+.cps-meter-track {
+  flex: 1 1 auto;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.cps-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.cps-meter-fill.is-pass { background: #4DB8AD; }
+.cps-meter-fill.is-warn { background: #E5A93C; }
+
+.cpl-chip {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.cpl-chip.is-ok {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ttx-ink-2);
+}
+
+.cpl-chip.is-warn {
+  background: rgba(229, 169, 60, 0.14);
+  color: #F6C56B;
+}
+
+.ttx-hero-side-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #07090d;
+  border: none;
+  box-shadow: none;
+}
+
+.ttx-hero-side-pane .ttx-panel-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+}
+
+.ttx-side-monitor-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 auto;
+}
+
+.ttx-cue-diag-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  border: none;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.ttx-cue-diag-strip strong {
+  color: #f1f5f9;
+  margin-left: 3px;
+}
+
+.ttx-side-ops {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ttx-deep-bay {
+  margin-top: 220px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-width: 1080px) {
+  .ttx-hero-split {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .ttx-minimal-h1 {
+    font-size: 23px;
+  }
+}
+
+/* ============================================================================
+ * Print-Ready Broadcast QC Delivery Sheet
  * ============================================================================ */
 @page {
   size: auto;

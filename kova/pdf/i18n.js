@@ -79,7 +79,7 @@ export function applyDocumentMeta(routeId) {
 export const TOOLS_ZH = {
   "merge-pdf": {
     name: "合并 PDF",
-    short: "按精确页序合并多份 PDF 文档。",
+    short: "多份 PDF 按序拼合",
     steps: [
       ["1. 添加两份及以上 PDF", "从本机或手机「文件」App 选取 PDF，或一键载入双文档内置示例，全程不离本机。"],
       ["2. 调整合并先后顺序", "使用文件队列中的上移/移除按钮，精准编排合同正文、发票与附件顺序。"],
@@ -88,7 +88,7 @@ export const TOOLS_ZH = {
   },
   "split-pdf": {
     name: "拆分 PDF",
-    short: "按精确页码范围提取独立 PDF。",
+    short: "按页码秒拆独立件",
     steps: [
       ["1. 打开源 PDF 文档", "本地载入多页文档并实时预览每页缩略图，零云端等待。"],
       ["2. 输入目标页码范围", "输入诸如 1-2, 4 等页码区间或单页编号，仅抽取所需页面。"],
@@ -97,7 +97,7 @@ export const TOOLS_ZH = {
   },
   "compress-pdf": {
     name: "压缩 PDF",
-    short: "无损瘦身或按 DPI 档位大幅压缩体积。",
+    short: "无损或 DPI 极限瘦身",
     steps: [
       ["1. 选取待压缩 PDF", "直接在设备上打开扫描件或图文报告，无需排队上传云端。"],
       ["2. 选择压缩画质档位", "“保留原始矢量文字”仅清除冗余元数据；150/110 DPI 档位可大幅压缩嵌入图片。"],
@@ -106,7 +106,7 @@ export const TOOLS_ZH = {
   },
   "pdf-to-word": {
     name: "PDF 转 Word",
-    short: "将 PDF 转为可编辑的 .docx 文档。",
+    short: "一键还原可编辑 Word",
     steps: [
       ["1. 本地解析 PDF 版面", "在浏览器内存中读取文本行、标题层级与物理排印坐标。"],
       ["2. 重建可编辑段落流", "离线将行块重组为流畅的标题与正文段落，零数据外传。"],
@@ -115,7 +115,7 @@ export const TOOLS_ZH = {
   },
   "pdf-to-excel": {
     name: "PDF 转 Excel / CSV",
-    short: "提取报表为标准 .xlsx 工作簿与 CSV。",
+    short: "精准抽取表格至 Excel",
     steps: [
       ["1. 打开账单或财务报表", "在本地安全读取多行明细表、发票或对账单。"],
       ["2. 精准聚类行列坐标", "根据文本 X/Y 物理坐标确定性还原表格单元格与数值字段。"],
@@ -124,7 +124,7 @@ export const TOOLS_ZH = {
   },
   "protect-pdf": {
     name: "加密与解密 PDF",
-    short: "使用 AES-256 加密或凭密码离线解锁。",
+    short: "AES-256 加密或解锁",
     steps: [
       ["1. 选取机密 PDF", "合同、薪酬单与税务文件全程留在本机，不经过任何第三方服务器。"],
       ["2. 选择加密或解锁模式", "设置打开密码并启用 AES-256 保护，或输入已有密码导出解锁副本。"],
@@ -142,7 +142,7 @@ export const TOOLS_ZH = {
   },
   "sign-pdf": {
     name: "手写签名 PDF",
-    short: "在本地画板手绘签名并嵌入指定页。",
+    short: "手绘透明签名落章",
     steps: [
       ["1. 载入待签协议 PDF", "全程本机运行，不依赖第三方电子签平台。"],
       ["2. 在画板手绘签名", "支持鼠标、触控板与手机/iPad 触屏流畅手写，并指定落款页码。"],
@@ -160,7 +160,7 @@ export const TOOLS_ZH = {
   },
   "images-to-pdf": {
     name: "JPG / PNG 转 PDF",
-    short: "将照片或扫描图排入标准 A4 页面。",
+    short: "照片扫描图排入 A4",
     steps: [
       ["1. 选取一张或多张图片", "直接从电脑或手机相册选取 JPG/PNG 票据、照片或工程图表。"],
       ["2. 自动适配 A4 留白", "按原始比例居中排布至标准 A4 画幅，四周保持整齐留白。"],
@@ -178,7 +178,7 @@ export const TOOLS_ZH = {
   },
   "watermark-pdf": {
     name: "添加 PDF 水印",
-    short: "批量加盖斜向草稿或机密矢量水印。",
+    short: "批量加盖矢量水印",
     steps: [
       ["1. 载入目标文档", "私密打开报价单、外发草稿或提案文件。"],
       ["2. 自定义水印字样与透明度", "输入水印文字并将透明度微调在 10% 至 60% 之间。"],
@@ -196,7 +196,7 @@ export const TOOLS_ZH = {
   },
   "compare-pdf": {
     name: "PDF 合同比对",
-    short: "逐行比对条款增删并附 SHA-256 哈希。",
+    short: "条款逐行红线比对",
     steps: [
       ["1. 载入新旧两版 PDF", "拖入基线版与修订版文档，或一键载入内置 v1/v2 合同示例。"],
       ["2. 执行精确条款 Diff", "提取有序文本行、页面尺寸与 SHA-256 指纹，精准标出每处增删。"],
@@ -205,7 +205,7 @@ export const TOOLS_ZH = {
   },
   "ocr-pdf": {
     name: "OCR 扫描件清理",
-    short: "检测扫描页、提亮锐化并离线写入可检索层。",
+    short: "扫描提亮写入文字层",
     steps: [
       ["1. 区分扫描页与原生文字页", "逐页测量油墨覆盖率与文本行带，精准分离扫描图页与数字矢量页。"],
       ["2. 本地高对比度漂白锐化", "自动去除平板扫描灰底并锐化印刷字体，完全离线无云端 OCR 上传。"],
@@ -214,7 +214,7 @@ export const TOOLS_ZH = {
   },
   "redact-pdf": {
     name: "永久密文涂黑",
-    short: "不可逆像素烧录脱敏（FRCP 5.2 / FOIA）。",
+    short: "不可逆像素烧录脱敏",
     steps: [
       ["1. 本地渲染机密证据页", "身份证号、税号与银行账号全程不触网。"],
       ["2. 框选敏感区域与豁免码", "在画布上拖框遮盖敏感信息，并标注 FRCP 5.2、FOIA (b)(6) 或 GLBA 依据。"],
@@ -251,10 +251,10 @@ const DICT_ZH = {
   footer_redact: "永久涂黑",
   footer_privacy: "隐私与安全",
 
-  home_h1: "全套 PDF 工具，本机即开即用。",
-  home_lead: "合并、压缩、转换、比对与永久涂黑，文件无需上传云端。",
-  home_dz_title: "将 PDF 文件拖放至此",
-  home_dz_sub: "免费支持 50 MB 以内 · 无需注册登录",
+  home_h1: "合并、拆分、脱敏与签章 PDF",
+  home_lead: "点选下方工具或拖入 PDF，全程本机内存极速完成，0 字节上传。",
+  home_dz_title: "拖放 PDF 至此即刻处理",
+  home_dz_sub: "单文件免费 50 MB · 免注册 · 0 B 上传",
   home_choose_btn: "选择 PDF 文件",
   home_quick_lbl: "快捷入口：",
   sec_everyday_h2: "常用 PDF 工具",
@@ -459,10 +459,10 @@ const DICT_EN = {
   footer_redact: "Redact",
   footer_privacy: "Privacy & Security",
 
-  home_h1: "Every PDF tool, right on your device.",
-  home_lead: "Merge, compress, convert, compare, and redact with zero cloud uploads.",
-  home_dz_title: "Drop PDF files here to begin",
-  home_dz_sub: "Free up to 50 MB · No account required",
+  home_h1: "Merge, split, redact, and sign PDF documents",
+  home_lead: "Pick a tool below or drop a PDF — instant local execution with 0 bytes uploaded.",
+  home_dz_title: "Drop PDF files here to start",
+  home_dz_sub: "Free up to 50 MB · No signup · 0 B uploaded",
   home_choose_btn: "Choose PDF",
   home_quick_lbl: "Quick start:",
   sec_everyday_h2: "Everyday PDF Tools",

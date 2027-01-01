@@ -22,7 +22,7 @@ import {
   runCompliancePreflight,
 } from "./pdf_engine.js?v=83a36971";
 
-import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=89cc0ef1";
+import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=a8952627";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -77,7 +77,7 @@ function renderDropzoneArt(toolId) {
 export const TOOLS = [
   {
     id: "merge-pdf", group: "everyday", name: "Merge PDF",
-    short: "Combine multiple PDFs in exact page order.",
+    short: "Combine PDFs in order",
     tier: "free", accept: ".pdf", multi: true,
     steps: [
       ["1. Add Two or More PDFs", "Drop PDFs from your computer or test with our built-in 2-document sample."],
@@ -87,7 +87,7 @@ export const TOOLS = [
   },
   {
     id: "split-pdf", group: "everyday", name: "Split PDF",
-    short: "Extract exact page ranges into a clean PDF.",
+    short: "Extract exact pages",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
       ["1. Open Source PDF", "Load any multi-page document and inspect instant page thumbnails before splitting."],
@@ -97,7 +97,7 @@ export const TOOLS = [
   },
   {
     id: "compress-pdf", group: "everyday", name: "Compress PDF",
-    short: "Shrink heavy PDFs with lossless or DPI presets.",
+    short: "Shrink size losslessly",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
       ["1. Pick Your PDF", "Open a scanned packet or photo-heavy report directly without waiting on server queues."],
@@ -107,7 +107,7 @@ export const TOOLS = [
   },
   {
     id: "pdf-to-word", group: "everyday", name: "PDF to Word",
-    short: "Convert PDF pages into editable .docx files.",
+    short: "Convert to editable .docx",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
       ["1. Open PDF Document", "Reads physical lines, headings, and typography directly in memory."],
@@ -117,7 +117,7 @@ export const TOOLS = [
   },
   {
     id: "pdf-to-excel", group: "everyday", name: "PDF to Excel / CSV",
-    short: "Extract tables into valid .xlsx workbooks & CSV.",
+    short: "Extract tables to .xlsx",
     tier: "free", isNew: true, accept: ".pdf", multi: false,
     steps: [
       ["1. Open Invoice or Statement", "Load multi-row schedules, financial tables, or invoices privately on your device."],
@@ -127,7 +127,7 @@ export const TOOLS = [
   },
   {
     id: "protect-pdf", group: "everyday", name: "Protect & Unlock",
-    short: "Encrypt with AES-256 or unlock with password.",
+    short: "AES-256 lock or unlock",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
       ["1. Select Confidential PDF", "Keep sensitive contracts, HR files, and tax returns strictly offline while applying encryption."],
@@ -147,7 +147,7 @@ export const TOOLS = [
   },
   {
     id: "sign-pdf", group: "everyday", name: "Sign PDF",
-    short: "Draw your signature and place it on any page.",
+    short: "Draw & place signature",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
       ["1. Load Contract PDF", "Open any agreement directly on your device—zero third-party e-sign servers."],
@@ -167,7 +167,7 @@ export const TOOLS = [
   },
   {
     id: "images-to-pdf", group: "everyday", name: "JPG / PNG to PDF",
-    short: "Pack photos or scans into crisp A4 pages.",
+    short: "Pack photos into A4",
     tier: "free", accept: "image/png,image/jpeg", multi: true,
     steps: [
       ["1. Select JPG or PNG Images", "Queue one or many photos, receipts, or diagrams directly from your device."],
@@ -187,7 +187,7 @@ export const TOOLS = [
   },
   {
     id: "watermark-pdf", group: "everyday", name: "Watermark PDF",
-    short: "Stamp diagonal draft or confidential marks.",
+    short: "Stamp diagonal marks",
     tier: "free", accept: ".pdf", multi: false,
     steps: [
       ["1. Load Document", "Select any draft, pitch deck, or client proof privately on your device."],
@@ -207,7 +207,7 @@ export const TOOLS = [
   },
   {
     id: "compare-pdf", group: "specialist", name: "PDF Diff & Compare",
-    short: "Line-by-line contract clause diff with SHA-256 hashes.",
+    short: "Line-by-line clause diff",
     tier: "free", isNew: true, accept: ".pdf", multi: true,
     steps: [
       ["1. Load Two PDF Revisions", "Drop baseline and revised PDFs—or load our built-in v1 vs v2 contract sample in one click."],
@@ -217,7 +217,7 @@ export const TOOLS = [
   },
   {
     id: "ocr-pdf", group: "specialist", name: "OCR & Searchable",
-    short: "Detect scanned raster pages, clean contrast & index offline.",
+    short: "Clean & index scans",
     tier: "free", isNew: true, accept: ".pdf", multi: false,
     steps: [
       ["1. Inspect Scanned vs Digital Pages", "Measures real pixel-ink density and horizontal text bands to separate scanned pages from native text."],
@@ -227,7 +227,7 @@ export const TOOLS = [
   },
   {
     id: "redact-pdf", group: "specialist", name: "Permanent Redact",
-    short: "Irreversible pixel-burn redaction (FRCP 5.2 / FOIA).",
+    short: "Irreversible pixel burn",
     tier: "pro", accept: ".pdf", multi: false,
     steps: [
       ["1. Load Confidential Exhibit", "Render pages locally so sensitive SSNs, EINs, and account numbers never touch a server."],
@@ -509,26 +509,51 @@ function renderHomeVisualStageSvg() {
   </svg>`;
 }
 
+const HOME_GRID_SPECS = [
+  { id: "merge-pdf", tone: "crimson" },
+  { id: "split-pdf", tone: "vermilion" },
+  { id: "compress-pdf", tone: "amber" },
+  { id: "pdf-to-word", tone: "cobalt" },
+  { id: "pdf-to-excel", tone: "emerald" },
+  { id: "ocr-pdf", tone: "teal" },
+  { id: "redact-pdf", tone: "charcoal" },
+  { id: "sign-pdf", tone: "indigo" },
+  { id: "watermark-pdf", tone: "rose" },
+  { id: "protect-pdf", tone: "pine" },
+  { id: "images-to-pdf", tone: "azure" },
+  { id: "compare-pdf", tone: "burgundy" },
+];
+
+function renderPdfActionTile(spec) {
+  const rawTool = TOOLS.find((x) => x.id === spec.id);
+  if (!rawTool) return "";
+  const tl = localizeTool(rawTool);
+  const badge = tl.tier === "pro" ? `<span class="pdf-tile-pro">Pro</span>` : "";
+  return `
+    <a class="pdf-tool-card tone-${spec.tone}" href="${routeHref(tl.id)}">
+      <div class="pdf-tile-top">
+        <span class="pdf-tile-icon" aria-hidden="true">${ICONS[tl.id] || ""}</span>
+        ${badge}
+      </div>
+      <h3>${tl.name}</h3>
+      <p>${tl.short}</p>
+    </a>
+  `;
+}
+
 function renderHome() {
-  const everydayTools = TOOLS.filter((tl) => tl.group === "everyday");
-  const specialistTools = TOOLS.filter((tl) => tl.group === "specialist");
-  const lName = (id) => localizeTool(TOOLS.find((x) => x.id === id) || { id, name: id }).name;
+  const featuredIds = new Set(HOME_GRID_SPECS.map((s) => s.id));
+  const extraTools = TOOLS.filter((tl) => !featuredIds.has(tl.id));
+  const zh = isZh();
   return `
     <main class="wrap">
-      <section class="atelier-hero" aria-label="Kova PDF Workspace Entry">
-        <div>
+      <section class="pdf-hub-hero" aria-label="Kova PDF Action Grid & File Dropzone">
+        <div class="pdf-hub-head">
           <h1>${t("home_h1")}</h1>
-          <p class="atelier-lead">${t("home_lead")}</p>
+          <p class="pdf-hub-lead">${t("home_lead")}</p>
         </div>
 
-        <div class="semantic-chip-strip" aria-label="Primary PDF workflows">
-          <a class="sem-pill red" href="${routeHref("merge-pdf")}">${lName("merge-pdf")}</a>
-          <a class="sem-pill blue" href="${routeHref("pdf-to-word")}">${lName("pdf-to-word")}</a>
-          <a class="sem-pill green" href="${routeHref("pdf-to-excel")}">${lName("pdf-to-excel")}</a>
-          <a class="sem-pill amber" href="${routeHref("compress-pdf")}">${lName("compress-pdf")}</a>
-        </div>
-
-        <div class="home-dropzone" id="home-dropzone">
+        <div class="home-dropzone pdf-hub-dropzone" id="home-dropzone">
           <div class="home-dz-row">
             <div class="home-dz-copy">
               <span class="home-dz-icon" aria-hidden="true">
@@ -540,59 +565,29 @@ function renderHome() {
               </div>
             </div>
             <button class="home-dz-btn" id="home-choose-btn" type="button">${t("home_choose_btn")}</button>
-            <input id="home-file-input" type="file" accept="${IOS_PDF_ACCEPT}" multiple aria-label="Select local PDF files" style="display:none;"/>
+            <input id="home-file-input" type="file" accept="${IOS_PDF_ACCEPT}" multiple aria-label="${zh ? "选择本地 PDF 文件" : "Select local PDF files"}" style="display:none;"/>
           </div>
           <div id="home-staged-slot"></div>
         </div>
 
-        <div class="atelier-visual-stage" aria-label="Local PDF Studio Visual Stage">
-          <div class="atelier-photo-tile">
-            <img src="./assets/hero_studio.jpg" alt="Archival white paper stack bound by a brushed aluminum clip with vermilion divider tab on warm stone" loading="eager" decoding="sync"/>
-          </div>
-          <div class="atelier-diagram-tile">
-            ${renderHomeVisualStageSvg()}
-          </div>
-        </div>
-
-        <div class="atelier-trust-row" aria-label="Core local guarantees">
-          <div class="atelier-trust-item">
-            <strong>${isZh() ? "0 字节云端上传" : "Zero Cloud Uploads"}</strong>
-            <span>${isZh() ? "所有文档均在本地浏览器内存直接处理，离开页面即释放。" : "Every document stays in local browser memory with zero remote storage."}</span>
-          </div>
-          <div class="atelier-trust-item">
-            <strong>${isZh() ? "原生可编辑 Office 导出" : "Editable Office Exports"}</strong>
-            <span>${isZh() ? "支持离线转换 Word、提取 Excel 表格、条款比对与像素烧录涂黑。" : "Convert to Word, extract Excel workbooks, compare clauses, and burn redactions."}</span>
-          </div>
-          <div class="atelier-trust-item">
-            <strong>${isZh() ? "免登录即开即用" : "Instant Offline Start"}</strong>
-            <span>${isZh() ? "每日免费额度无需注册账号，专业版支持断网离线密钥验证。" : "No account wall for daily local tasks, plus offline signed license keys."}</span>
-          </div>
+        <div class="pdf-action-grid" aria-label="${zh ? "核心 PDF 快捷工具网格" : "Primary PDF tool launcher grid"}">
+          ${HOME_GRID_SPECS.map(renderPdfActionTile).join("")}
         </div>
       </section>
 
-      <section aria-labelledby="everyday-tools-heading">
+      <section aria-labelledby="more-tools-heading">
         <div class="section-head">
-          <h2 id="everyday-tools-heading">${t("sec_everyday_h2")}</h2>
-          <p>${t("sec_everyday_p")}</p>
-        </div>
-        <div class="swiss-grid">
-          ${everydayTools.map(renderSwissToolCell).join("")}
-        </div>
-      </section>
-
-      <section aria-labelledby="specialist-tools-heading">
-        <div class="section-head">
-          <h2 id="specialist-tools-heading">${t("sec_spec_h2")}</h2>
-          <p>${t("sec_spec_p")}</p>
+          <h2 id="more-tools-heading">${zh ? "更多 PDF 页面与合规工具" : "More PDF Page & Compliance Tools"}</h2>
+          <p>${zh ? "页面旋转、页码与 Bates 编号、高清转图、矢量批注与 PDF/UA 预检" : "Rotate pages, Bates numbering, image export, vector annotations, and PDF/UA preflight"}</p>
         </div>
         <div class="swiss-grid specialist-grid">
-          ${specialistTools.map(renderSwissToolCell).join("")}
+          ${extraTools.map(renderSwissToolCell).join("")}
         </div>
       </section>
 
       <section class="craft-strip" aria-labelledby="craft-heading">
-        <div class="craft-media">
-          <img src="./assets/hero_studio.jpg" alt="Archival white paper stack bound by a brushed aluminum clip with vermilion divider tab on warm stone" loading="eager" decoding="sync"/>
+        <div class="craft-diagram-panel">
+          ${renderHomeVisualStageSvg()}
         </div>
         <div class="craft-specs">
           <p class="craft-kicker">${t("craft_kicker")}</p>

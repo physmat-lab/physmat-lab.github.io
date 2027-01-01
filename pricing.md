@@ -5,13 +5,15 @@ PhysMat
 
 4D Optics
 
+Kova 20
+
+Stations
+
 Silicon EDA
 
 Benchmarks
 
 Pricing
-
-Journal
 
 Tools
 
@@ -23,13 +25,15 @@ PhysMat
 
 4D Optics
 
+Kova 20
+
+Stations
+
 Silicon EDA
 
 Benchmarks
 
 Pricing
-
-Journal
 
 Labs & Docs
 
@@ -39,7 +43,7 @@ Free PBR Calibrator
 
 Enterprise & NDA
 
-Repro & API Docs
+Journal & Docs
 
 Get Pack $199
 
@@ -47,7 +51,15 @@ Licensing & Pricing · 0% Royalty
 
 Clear perpetual licensing.
 
-Free local proof · No-arbitrage 3-rail checkout · 14-day refund
+4D Optics buyouts · Kova 20 role suites & All-20 · 4 Stations unified SSOT pricing
+
+4D Optics 4-Tier
+
+Kova 4 Suites & All-20
+
+4 Stations (Faro·Vero·Takt·Pact)
+
+ROI & Full Catalog
 
 USD
 
@@ -61,11 +73,11 @@ USDC
 
 Base
 
-Free
+Optics
 
-Indie
+Kova ★
 
-Team ★
+Stations
 
 Enterprise
 
@@ -203,80 +215,68 @@ Zero-wallet 20-call QED Live Dev Key (72h TTL)
 
 Claim Key
 
-02 / 24H PRIORITY SLOT & QUOTE
+01B / KOVA 20 ROLE SUITES & 4 STATIONS SSOT
 
-$199
+4 SUITES · ALL-20 $749/YR · 46 SKUS
 
-Priority 24h Slot · 100% Credited
+KOVA 20 LOCAL WORKBENCHES · SINGLE-TRUTH ROLE SUITES
 
-slot_deposit_199_usd
+Kova 4 Role Suites & All-20 Complete Pass
 
-24-Hour Deterministic Sprint Slot ($199 · 100% Credited or Full Refund)
+Single-source workflow tiers: pick a focused role suite ($189 / $229 / $329 / $529) or unlock all 20 local workbenches at $749/yr (5-Seat $1,990/yr). High-ticket B2B stations stay strictly isolated.
 
-Reserves a priority 24h principal-engineering slot for time-locked evaluation & blind benchmark proof. 100% credited to balance or 100% refunded if pass criteria miss.
+3 Workbenches · Cut · Vector · Risk
 
-Lock 24h Slot ($199)
+Kova Workshop & Quant Suite
 
-DETERMINISTIC PRICING · 24H DELIVERY
+$189
 
-Transparent Algorithmic Pricing. Time-Locked Verification Build in 24 Hours.
+/yr
 
-Test 12 Live WASM Kernels
+5-Seat Team $449/yr
 
-Browser Proof
+DXF nesting, vector repair & deterministic drawdown guard ($347/yr sum · save $158/yr).
 
-Refundable $199 Slot
+Open Suite
 
-Settlement Unlock
+5-Seat
 
-Reserve a 24h engineering slot with a $199 refundable deposit (100% credited to balance, 100% refunded on SLA miss). Receive a blind benchmark report and 48h time-locked eval build.
+6 Workbenches · PDF · Paper · Bill · Menu · Diff · Clean
 
-Engineering Domain Weight
+Kova Docs & Business Suite
 
-w_d =
+$229
 
-1.20
+/yr
 
-Math / Quant / Optics Kernel
+5-Seat Team $549/yr
 
-1.00
+Zero-upload PDF, academic preflight, invoicing, diff & redaction ($544/yr sum · save $315/yr).
 
-SQL / Warehouse Query Rewrite
+Open Suite
 
-1.20
+5-Seat
 
-GPU / Physics / Bio-Chem Sim
+6 Workbenches · Astro · Sub · Audio · Color · Optics · Press
 
-1.45
+Kova Media & Optics Suite
 
-Silicon RTL / Multi-Vt ECO
+$329
 
-1.65
+/yr
 
-Scope Units (S)
+5-Seat Team $790/yr
 
-units
+Color grading, prepress, loudness, subtitles, astro PSF & optics ($774/yr sum · save $445/yr).
 
-1.29
+Open Suite
 
-1: Single Kernel
+5-Seat
 
-5: Multi-Module
+5 Workbenches · Invoice · Access · SBOM · CAN · Silicon
 
-Turnaround SLA (T)
+Kova Enterprise Compliance & Silicon Suite
 
-24h Express · 1.0×
+$529
 
-72h Standard · 0.8×
-
-Verification Gate (V)
-
-Bit-Exact / Tolerance Suite (1.0×)
-
-Formal Equivalence Proof (1.35×)
-
-Air-Gapped + Optional NDA (1.2×)
-
-Formula
-
-round_50(
+/yr

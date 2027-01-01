@@ -1596,30 +1596,45 @@ function renderFormulaDagMode() {
 function renderEntryOscilloscope() {
   const zh = i18n.isZh();
   const a = STATE.analysis;
-  const h1 = zh ? "车规 CAN-FD 总线示波器与 DBC 审计台" : "Automotive CAN-FD Bus Oscilloscope & DBC Decoder";
+  const h1 = zh
+    ? "CAN-FD / Classic CAN 物理层波形解码与 Vector DBC 矩阵校验"
+    : "CAN-FD / Classic CAN Physical Waveform Decoder & Vector DBC Bit-Matrix Audit";
   const lead = zh
-    ? "在浏览器本地内存离线解析 Vector .dbc、二进制 .blf (LOGG) 与 .asc/.trc/.csv 路试日志，支持 Intel/Motorola 位精确波形回放、8×8 Bit 矩阵与 CRC-8 故障审计，0 字节外传。"
-    : "Decode Vector .dbc libraries, binary .blf (LOGG) captures, and .asc/.trc/.csv logs in browser RAM with bit-exact waveforms, 8x8 Bit Matrices, and CRC-8 audits — 0 bytes uploaded.";
-  const ctaRun = zh ? "启动总线示波器工作台" : "Launch Bus Oscilloscope";
+    ? "原生解析 Vector .dbc (Intel @1 / Motorola @0)、二进制 .blf (LOGG) 与 .asc/.trc/.csv 路试抓包，叠加回放多通道物理波形、8×8/64B 位域矩阵与 SAE J1850 CRC-8 故障校验。"
+    : "Parse Vector .dbc (Intel @1 / Motorola @0), binary .blf (LOGG), and .asc/.trc/.csv bus captures with multi-channel physical waveforms, 8x8/64B bit matrices, and SAE J1850 CRC-8 checks.";
+  const ctaRun = zh ? "展开全功能示波器" : "Open Full Oscilloscope";
   const ctaImport = zh ? "导入 DBC / BLF / ASC" : "Import DBC / BLF / ASC";
-  return `<main class="osc-entry-main">
+  const presetLabels = {
+    ev_bms_thermal: zh ? "500k CAN 2.0B · EV BMS" : "500k CAN 2.0B · EV BMS",
+    adas_radar_fd: zh ? "500k/2M CAN-FD · ADAS" : "500k/2M CAN-FD · ADAS",
+    ice_hev_accel: zh ? "500k CAN 2.0B · HEV" : "500k CAN 2.0B · HEV",
+  };
+  return `<main class="osc-scope-deck">
     <header class="osc-entry-head">
-      <span class="osc-entry-kicker">CAN 2.0B / CAN-FD · VECTOR DBC · SAE J1850 CRC-8 · 0 B UPLOAD</span>
       <h1>${escHtml(h1)}</h1>
       <p class="osc-entry-lead">${escHtml(lead)}</p>
+      <div class="osc-entry-toolbar">
+        <div class="osc-chip-group" role="group" aria-label="${escHtml(zh ? "总线波特率与抓包切换" : "Bus Rate and Capture Preset")}">
+          ${E.PRESETS.map((p) => `<button type="button" class="osc-chip-btn mono-num${STATE.presetId === p.id ? " active" : ""}" data-can-hero-preset="${escHtml(p.id)}">${escHtml(presetLabels[p.id] || p.bus_rate_label)}</button>`).join("")}
+        </div>
+        <div class="osc-chip-group" role="group" aria-label="${escHtml(zh ? "示波通道排布" : "Oscilloscope Layout")}">
+          <button type="button" class="osc-chip-btn${STATE.scopeLayout === "overlay" ? " active" : ""}" data-can-hero-layout="overlay">${escHtml(i18n.t("mode_overlay"))}</button>
+          <button type="button" class="osc-chip-btn${STATE.scopeLayout === "stacked" ? " active" : ""}" data-can-hero-layout="stacked">${escHtml(i18n.t("mode_stacked"))}</button>
+        </div>
+      </div>
       <div class="osc-entry-actions">
         <button type="button" class="osc-entry-cta" id="can-enter-bench">${escHtml(ctaRun)}</button>
         <button type="button" class="osc-entry-import" id="can-entry-pick">${escHtml(ctaImport)}</button>
         <input type="file" id="can-entry-file" multiple aria-label="${escHtml(ctaImport)}" accept=".dbc,.asc,.trc,.csv,.blf,.log,.txt" style="display:none"/>
-      </div>
-      <div class="osc-entry-proto" aria-label="Supported bus protocols">
-        <span>${escHtml(STATE.busRateLabel)}</span>
-        <span>·</span>
-        <span>${escHtml(String(a.dbc_messages_loaded))} DBC Messages</span>
-        <span>·</span>
-        <span>${escHtml(String(a.decoded_frames_count))} Frames</span>
-        <span>·</span>
-        <span>BLF / ASC / TRC / CSV</span>
+        <div class="osc-entry-proto" aria-label="Active bus telemetry">
+          <span>${escHtml(STATE.busRateLabel)}</span>
+          <span>·</span>
+          <span>${escHtml(String(a.dbc_messages_loaded))} DBC Messages</span>
+          <span>·</span>
+          <span>${escHtml(String(a.decoded_frames_count))} Frames</span>
+          <span>·</span>
+          <span>${escHtml(zh ? "拖放 .dbc/.blf/.asc 到波形屏" : "Drop .dbc/.blf/.asc onto scope")}</span>
+        </div>
       </div>
     </header>
     <figure class="osc-entry-scope" id="can-entry-dropzone">
@@ -2200,6 +2215,18 @@ function renderApp() {
       renderApp();
     });
     pickBtn?.addEventListener("click", () => fileIn?.click());
+    document.querySelectorAll("[data-can-hero-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        loadPreset(btn.getAttribute("data-can-hero-preset"));
+        renderApp();
+      });
+    });
+    document.querySelectorAll("[data-can-hero-layout]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.scopeLayout = btn.getAttribute("data-can-hero-layout") === "stacked" ? "stacked" : "overlay";
+        renderApp();
+      });
+    });
     fileIn?.addEventListener("change", (ev) => {
       const files = ev.target.files;
       if (files && files.length) {

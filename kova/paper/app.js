@@ -27,7 +27,7 @@ import {
   versionHistoryTimeline,
 } from "./paper_engine.js?v=38dd101d";
 
-import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=964c7884";
+import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=8318c641";
 
 const BASE = document.documentElement.dataset.base || ".";
 const ROUTE = document.documentElement.dataset.route || "home";
@@ -274,43 +274,202 @@ function renderFooter() {
   </footer>`;
 }
 
+const HERO_SAMPLE_LATEX = `\\documentclass{article}
+\\usepackage{graphicx, hyperref}
+\\begin{document}
+
+\\section{Bayesian GPU Scaling for NeurIPS Benchmarks}\\label{sec:intro}
+We evaluate our solver in Table~\\ref{tab:missing_ref} and Fig.~\\ref{fig:curve}.
+Baseline protocol: http://dx.doi.org/10.1145/3613904
+
+\\begin{figure}[t]
+  \\includegraphics[width=0.92\\linewidth]{/Users/lab/figs/curve.pdf}
+  \\caption{Training loss across 100k steps.}\\label{fig:curve}
+\\end{figure}
+\\end{document}`;
+
+const homePaperState = {
+  venue: "neurips",
+  tab: "tex",
+  texSource: HERO_SAMPLE_LATEX,
+  bibSource: SAMPLE_BIBTEX,
+  pdfReport: null,
+  pdfName: "",
+};
+
+function renderVenueSpecSvg(venueKey) {
+  const isTwoCol = venueKey === "ieee" || venueKey === "acm";
+  const specLabel =
+    venueKey === "ieee" ? "IEEE · 0.75 in · 2-Column" :
+    venueKey === "acm" ? "ACM · 0.75 in · sigconf" :
+    venueKey === "arxiv" ? "arXiv · \\pdfoutput=1 · ustar" :
+    "NeurIPS · 1.50 in · 1-Column";
+  return `<div class="pp-spec-card">
+    <svg class="paper-margin-svg" viewBox="0 0 360 66" fill="none" role="img" aria-label="${esc(specLabel)}">
+      <rect x="2" y="3" width="46" height="60" rx="3" fill="#fffefb" stroke="#afa898" stroke-width="1.3"/>
+      <rect x="${isTwoCol ? 7 : 10}" y="10" width="${isTwoCol ? 16 : 30}" height="44" rx="1" fill="#e3f1eb" stroke="#146146" stroke-width="1" stroke-dasharray="2.5 2"/>
+      ${isTwoCol ? `<rect x="27" y="10" width="16" height="44" rx="1" fill="#e3f1eb" stroke="#146146" stroke-width="1" stroke-dasharray="2.5 2"/>` : ""}
+      <text x="60" y="24" fill="#161816" font-family="Geist Mono,monospace" font-size="12" font-weight="700">${esc(specLabel)}</text>
+      <text x="60" y="42" fill="#4b534e" font-family="Geist Mono,monospace" font-size="11">US Letter · Type-3 = 0 · Double-Blind</text>
+      <rect x="60" y="50" width="112" height="5" rx="2.5" fill="#d8e8e1"/>
+      <rect x="60" y="50" width="84" height="5" rx="2.5" fill="#146146"/>
+    </svg>
+    <div class="pp-spec-badges" aria-hidden="true">
+      <span class="pp-mini-chip"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#146146" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>US Letter</span>
+      <span class="pp-mini-chip"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="2.5" width="10" height="11" rx="1.5" stroke="#146146" stroke-width="1.5"/><path d="M5.5 6h5M5.5 9h3.5" stroke="#146146" stroke-width="1.4" stroke-linecap="round"/></svg>Type-3 = 0</span>
+      <span class="pp-mini-chip"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2.5l5 2v4c0 3-2.2 4.8-5 5.5-2.8-.7-5-2.5-5-5.5v-4l5-2z" stroke="#146146" stroke-width="1.4" stroke-linejoin="round"/></svg>0 B RAM</span>
+    </div>
+  </div>`;
+}
+
+function trimFindingMsg(msg) {
+  const s = String(msg || "");
+  return s.length > 52 ? s.slice(0, 50) + "…" : s;
+}
+
+function renderPaperRightPanelInner() {
+  const zh = isZh();
+  if (homePaperState.pdfReport) {
+    const rep = homePaperState.pdfReport;
+    const verdictCls = rep.summary.failed === 0 ? "pill-ok" : "pill-bad";
+    return `
+      <div class="pp-summary-row">
+        <strong>${esc(homePaperState.pdfName)}</strong>
+        <span class="pill ${verdictCls}">${esc(rep.summary.verdict)} · ${rep.summary.passed}/${rep.summary.passed + rep.summary.failed}</span>
+      </div>
+      ${renderVenueSpecSvg(homePaperState.venue)}
+      <div class="pp-table-wrap">
+        <table class="pp-audit-table">
+          <thead><tr><th>${zh ? "检查项" : "Check"}</th><th>${zh ? "实测" : "Measured"}</th><th>${zh ? "结果" : "Status"}</th></tr></thead>
+          <tbody>
+            ${rep.checks.slice(0, 4).map((c) => `
+              <tr>
+                <td>${esc(c.label)}</td>
+                <td class="pp-mono">${esc(c.measured)}</td>
+                <td><span class="pp-badge ${c.pass ? "ok" : "bad"}">${c.pass ? "PASS" : "FAIL"}</span></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  if (homePaperState.tab === "bib") {
+    const audit = auditBibtex(homePaperState.bibSource);
+    const rows = audit.issues.slice(0, 4);
+    return `
+      <div class="pp-summary-row">
+        <strong>${zh ? `BibTeX · ${audit.stats.entries} 条文献` : `BibTeX · ${audit.stats.entries} entries`}</strong>
+        <span class="pill ${audit.stats.errors === 0 ? "pill-ok" : "pill-bad"}">${audit.stats.errors} ${zh ? "错误" : "err"} · ${audit.stats.warnings} ${zh ? "警告" : "warn"}</span>
+      </div>
+      ${renderVenueSpecSvg(homePaperState.venue)}
+      <div class="pp-table-wrap">
+        <table class="pp-audit-table">
+          <thead><tr><th>${zh ? "引用键" : "Key"}</th><th>${zh ? "规则" : "Rule"}</th><th>${zh ? "诊断" : "Finding"}</th></tr></thead>
+          <tbody>
+            ${rows.length ? rows.map((it) => `
+              <tr>
+                <td class="pp-mono">${esc(it.key)}</td>
+                <td><span class="pp-badge ${it.severity === "error" ? "bad" : "warn"}">${esc(it.rule)}</span></td>
+                <td class="pp-msg-cell">${esc(trimFindingMsg(it.msg))}</td>
+              </tr>
+            `).join("") : `<tr><td colspan="3">${zh ? "全部 BibTeX 条目通过校验。" : "All BibTeX entries passed."}</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  const lint = lintLatex(homePaperState.texSource);
+  const rows = lint.findings.slice(0, 4);
+  return `
+    <div class="pp-summary-row">
+      <strong>${zh ? `LaTeX 体检 · ${lint.lineCount} 行 · ${lint.labelCount} 标签` : `LaTeX Preflight · ${lint.lineCount} lines`}</strong>
+      <span class="pill ${lint.errors === 0 ? "pill-ok" : "pill-bad"}">${lint.errors} ${zh ? "错误" : "err"} · ${lint.warnings} ${zh ? "警告" : "warn"}</span>
+    </div>
+    ${renderVenueSpecSvg(homePaperState.venue)}
+    <div class="pp-table-wrap">
+      <table class="pp-audit-table">
+        <thead><tr><th>${zh ? "行" : "L"}</th><th>${zh ? "规则" : "Rule"}</th><th>${zh ? "诊断摘要" : "Finding"}</th></tr></thead>
+        <tbody>
+          ${rows.length ? rows.map((f) => `
+            <tr>
+              <td class="pp-mono">L${f.line}</td>
+              <td><span class="pp-badge ${f.severity === "error" ? "bad" : "warn"}">${esc(f.rule)}</span></td>
+              <td class="pp-msg-cell">${esc(trimFindingMsg(f.msg))}</td>
+            </tr>
+          `).join("") : `<tr><td colspan="3">${zh ? "当前片段零结构违规。" : "Zero violations detected."}</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
 function renderHome() {
   const locTools = TOOLS.map(localizeTool);
+  const zh = isZh();
+  const venues = [
+    { id: "neurips", label: "NeurIPS" },
+    { id: "ieee", label: "IEEE" },
+    { id: "acm", label: "ACM" },
+    { id: "arxiv", label: "arXiv" },
+  ];
+  const activeCode = homePaperState.tab === "bib" ? homePaperState.bibSource : homePaperState.texSource;
+
   return `
-  <section class="hero-spread">
-    <div class="hero-inner">
-      <div class="hero-editorial">
-        <div class="editorial-rule" aria-hidden="true"></div>
-        <div class="editorial-kicker">${t("hero_kicker")}</div>
-        <h1>${t("hero_h1")}</h1>
-        <p class="lead">${t("hero_lead")}</p>
-        <div class="hero-dropdesk" id="heroDropzone">
-          <div class="dropdesk-head">
-            <span>${t("dropdesk_head")}</span>
-            <label class="dropdesk-browse">${t("dropdesk_browse")}<input id="heroPdfInput" type="file" accept="${IOS_PDF_ACCEPT}" aria-label="${t("dropdesk_browse")}" hidden/></label>
-          </div>
-          <div class="dropdesk-actions">
-            <button class="btn btn-primary" type="button" id="heroRunNeuripsBtn">${t("hero_btn_neurips")}</button>
-            <a class="btn btn-outline" href="${linkTo("live-studio")}">${t("hero_btn_studio")}</a>
-            <a class="btn btn-outline" href="${linkTo("bibtex-audit")}">${t("hero_btn_bib")}</a>
-            <a class="btn btn-outline" href="${linkTo("arxiv-pack")}">${t("hero_btn_arxiv")}</a>
-          </div>
-          <div id="heroDeskOutput" class="dropdesk-output" aria-live="polite"></div>
+  <section class="paper-workbench-hero" aria-label="${zh ? "双栏学术论文实时预检区" : "Dual-Pane Academic Manuscript Preflight"}">
+    <div class="pp-hero-inner">
+      <div class="pp-hero-top">
+        <div class="pp-title-col">
+          <h1>${t("hero_h1")}</h1>
+          <p class="pp-lead">${t("hero_lead")}</p>
         </div>
-        <div class="hero-spec-strip" aria-label="Supported standards">
-          <span>${t("hero_spec_1")}</span>
-          <span>${t("hero_spec_2")}</span>
+        <div class="pp-controls-col">
+          <div class="pp-venue-tabs" role="tablist" aria-label="${zh ? "目标学术会议规则" : "Target Venue Rules"}">
+            ${venues.map((v) => `<button type="button" role="tab" aria-selected="${homePaperState.venue === v.id}" class="pp-vtab${homePaperState.venue === v.id ? " is-active" : ""}" data-paper-venue="${v.id}">${v.label}</button>`).join("")}
+          </div>
+          <div class="pp-file-actions">
+            <button type="button" class="btn btn-primary" id="heroRunNeuripsBtn">${zh ? "载入 NeurIPS 违规样稿" : "Run NeurIPS Specimen"}</button>
+            <button type="button" class="btn btn-outline" id="paperHomeBrowseBtn">${zh ? "载入 .tex / .pdf" : "Load .tex / .pdf"}</button>
+            <input id="heroPdfInput" type="file" accept=".tex,.bib,.pdf,application/pdf,text/plain,*/*" aria-label="${zh ? "选择本地论文 .tex、.bib 或 .pdf 文件" : "Select local .tex, .bib, or .pdf file"}" hidden/>
+          </div>
         </div>
       </div>
-      <figure class="editorial-plate">
-        <div class="plate-frame">
-          <img src="./assets/hero_manuscript.jpg" alt="Forest green clothbound monograph, archival cotton paper with geometric plot curve, brass scale ruler and fountain pen on stone desk" loading="eager" decoding="sync"/>
+
+      <div class="pp-app-stage">
+        <div class="pp-stage-chrome" aria-hidden="true">
+          <div class="pp-stage-dots"><i></i><i></i><i></i></div>
+          <span class="pp-stage-caption">Kova Paper Desk · ${homePaperState.venue.toUpperCase()} Preflight · 0 B Uploaded</span>
+          <span class="pp-stage-status"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4" fill="#146146"/></svg>Live</span>
         </div>
-        <figcaption class="plate-caption">
-          <span class="plate-caption-text">${t("plate_cap")}</span>
-          <span class="plate-num">${t("plate_num")}</span>
-        </figcaption>
-      </figure>
+        <div class="pp-dual-panes" id="paperDualPanes">
+          <div class="pp-pane pp-pane-editor">
+            <div class="pp-pane-bar">
+              <div class="pp-src-tabs" role="tablist" aria-label="${zh ? "编辑源码类型" : "Source Buffer Type"}">
+                <button type="button" role="tab" aria-selected="${homePaperState.tab === "tex"}" class="pp-stab${homePaperState.tab === "tex" ? " is-active" : ""}" data-paper-tab="tex">main.tex</button>
+                <button type="button" role="tab" aria-selected="${homePaperState.tab === "bib"}" class="pp-stab${homePaperState.tab === "bib" ? " is-active" : ""}" data-paper-tab="bib">references.bib</button>
+              </div>
+              <span class="pp-pane-hint">${zh ? "实时编辑 · 拖入文件" : "Live edit · drop file"}</span>
+            </div>
+            <pre id="home-paper-editor" class="pp-code-surface" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="${zh ? "LaTeX 与 BibTeX 实时源码编辑区" : "Live LaTeX and BibTeX source editor"}">${esc(activeCode)}</pre>
+          </div>
+
+          <div class="pp-pane pp-pane-report">
+            <div class="pp-pane-bar">
+              <span class="pp-report-title">${zh ? "合规审稿与边距体检" : "Compliance & Margin Inspector"}</span>
+              <span class="pp-pane-hint">US Letter · 0 B</span>
+            </div>
+            <div id="heroDeskOutput" class="pp-report-body" aria-live="polite">
+              ${renderPaperRightPanelInner()}
+            </div>
+            <div class="pp-report-foot">
+              <a class="pp-foot-link" href="${linkTo("live-studio")}">${zh ? "打开双栏排版与 PDF 编译 →" : "Open Live Studio & PDF Build →"}</a>
+              <a class="pp-foot-link" href="${linkTo("arxiv-pack")}">${zh ? "arXiv POSIX 打包 →" : "Pack arXiv .tar →"}</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
   <main class="wrap" id="tools">
@@ -946,45 +1105,109 @@ function wireDropzone(el, onFile) {
 }
 
 function bindHome() {
-  const drop = document.getElementById("heroDropzone");
+  const panes = document.getElementById("paperDualPanes");
+  const editor = document.getElementById("home-paper-editor");
   const fileIn = document.getElementById("heroPdfInput");
+  const browseBtn = document.getElementById("paperHomeBrowseBtn");
   const runBtn = document.getElementById("heroRunNeuripsBtn");
   const out = document.getElementById("heroDeskOutput");
-  if (!drop || !out) return;
+  if (!out) return;
 
-  async function runQuickPreflight(bytes, name) {
-    out.innerHTML = `<div class="desk-slip-head"><span>Measuring ${esc(name)} locally…</span><span>0 B uploaded</span></div>`;
-    try {
-      const report = await runVenuePreflight(bytes, "neurips");
-      const verdictCls = report.summary.failed === 0 ? "pill-ok" : "pill-bad";
-      const topChecks = report.checks.slice(0, 4);
-      out.innerHTML = `
-        <div class="desk-slip-head">
-          <strong>${esc(name)}</strong>
-          <span class="pill ${verdictCls}">${esc(report.summary.verdict)} · ${report.summary.passed} pass / ${report.summary.failed} fail</span>
-        </div>
-        <ul class="desk-slip-rows">
-          ${topChecks.map((c) => `<li><span>${esc(c.label)}</span><code>${esc(c.measured)}</code></li>`).join("")}
-        </ul>
-        <div class="desk-slip-foot">
-          <span>NeurIPS 2026 rules · 0 B uploaded</span>
-          <a href="${linkTo("venue-preflight")}">Open full preflight →</a>
-        </div>`;
-    } catch (err) {
-      out.innerHTML = `<div class="toast-bar error">Could not inspect PDF: ${esc(err.message)}</div>`;
+  const refreshRight = () => {
+    out.innerHTML = renderPaperRightPanelInner();
+  };
+
+  async function inspectIncomingFile(f) {
+    if (!f) return;
+    const nameLow = (f.name || "").toLowerCase();
+    if (nameLow.endsWith(".pdf")) {
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      out.innerHTML = `<div class="pp-summary-row"><span>Measuring ${esc(f.name)}…</span></div>`;
+      try {
+        const venueKey = homePaperState.venue === "arxiv" ? "neurips" : homePaperState.venue;
+        homePaperState.pdfReport = await runVenuePreflight(bytes, venueKey);
+        homePaperState.pdfName = f.name;
+        refreshRight();
+      } catch (err) {
+        out.innerHTML = `<div class="toast-bar error">Could not inspect PDF: ${esc(err.message)}</div>`;
+      }
+      return;
     }
+    const text = await f.text();
+    homePaperState.pdfReport = null;
+    if (nameLow.endsWith(".bib")) {
+      homePaperState.tab = "bib";
+      homePaperState.bibSource = text;
+    } else {
+      homePaperState.tab = "tex";
+      homePaperState.texSource = text;
+    }
+    if (editor) editor.textContent = text;
+    document.querySelectorAll("[data-paper-tab]").forEach((b) => {
+      const active = b.dataset.paperTab === homePaperState.tab;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+    refreshRight();
   }
 
-  wireDropzone(drop, async (f) => {
-    runQuickPreflight(new Uint8Array(await f.arrayBuffer()), f.name);
+  document.querySelectorAll("[data-paper-venue]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      homePaperState.venue = btn.dataset.paperVenue || "neurips";
+      homePaperState.pdfReport = null;
+      document.querySelectorAll("[data-paper-venue]").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      refreshRight();
+    });
   });
-  fileIn?.addEventListener("change", async (e) => {
+
+  document.querySelectorAll("[data-paper-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      homePaperState.tab = btn.dataset.paperTab || "tex";
+      homePaperState.pdfReport = null;
+      if (editor) editor.textContent = homePaperState.tab === "bib" ? homePaperState.bibSource : homePaperState.texSource;
+      document.querySelectorAll("[data-paper-tab]").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      refreshRight();
+    });
+  });
+
+  editor?.addEventListener("input", () => {
+    homePaperState.pdfReport = null;
+    const val = editor.innerText || "";
+    if (homePaperState.tab === "bib") homePaperState.bibSource = val;
+    else homePaperState.texSource = val;
+    refreshRight();
+  });
+
+  browseBtn?.addEventListener("click", () => fileIn?.click());
+  fileIn?.addEventListener("change", (e) => {
     const f = e.target.files?.[0];
-    if (f) runQuickPreflight(new Uint8Array(await f.arrayBuffer()), f.name);
+    e.target.value = "";
+    if (f) inspectIncomingFile(f);
   });
+
+  if (panes) {
+    panes.addEventListener("dragover", (e) => { e.preventDefault(); });
+    panes.addEventListener("drop", (e) => {
+      e.preventDefault();
+      const f = e.dataTransfer?.files?.[0];
+      if (f) inspectIncomingFile(f);
+    });
+  }
+
   runBtn?.addEventListener("click", async () => {
     const sample = await generateSamplePaperPdf("neurips_violation");
-    runQuickPreflight(sample.bytes, sample.name);
+    const venueKey = homePaperState.venue === "arxiv" ? "neurips" : homePaperState.venue;
+    homePaperState.pdfReport = await runVenuePreflight(sample.bytes, venueKey);
+    homePaperState.pdfName = sample.name;
+    refreshRight();
   });
 }
 

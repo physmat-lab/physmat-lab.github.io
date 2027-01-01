@@ -344,7 +344,7 @@ function createInitialState() {
   const biSecondary = E.parseSubtitles(biSecRaw).cues;
 
   return {
-    workbenchOpen: INITIAL_ROUTE !== "home",
+    workbenchOpen: true,
     cues: parsed.cues,
     undoStack: [],
     profileId: "netflix_en",
@@ -1046,10 +1046,11 @@ function renderInspectorTabContent(audit) {
   </div>`;
 }
 
-function renderCueTableRows(audit) {
+function renderCueTableRows(audit, maxRows = 4) {
   const q = state.searchQuery.trim().toLowerCase();
   const rows = [];
-  for (let i = 0; i < state.cues.length; i++) {
+  const limit = (state.filterMode === "all" && !q && maxRows > 0) ? maxRows : state.cues.length;
+  for (let i = 0; i < state.cues.length && rows.length < limit; i++) {
     const c = state.cues[i];
     const m = audit.cueMetrics[i];
     if (state.filterMode === "violations" && m.violations.length === 0) continue;
@@ -1060,25 +1061,32 @@ function renderCueTableRows(audit) {
     const activeCls = i === state.selectedCueIdx ? " is-active" : "";
     const violCls = m.violations.length > 0 ? " qc-violation-row" : "";
     const cpsCls = m.cps > m.cpsLimit ? "is-warn" : "is-pass";
-    const flagsHtml = m.violations.length === 0
+    const cpsPct = Math.min(100, Math.round((m.cps / Math.max(1, m.cpsLimit * 1.4)) * 100));
+    const cplWarn = m.maxLineLen > m.cplLimit || m.lineCount > audit.profile.maxLines;
+    const primaryV = m.violations[0];
+    const flagsHtml = !primaryV
       ? `<span class="cue-flag-pill ok">PASS</span>`
-      : m.violations
-          .map((v) => `<span class="cue-flag-pill ${v.severity === "error" ? "err" : "warn"}">${escHtml(v.code.replace("TIMECODE_", "").replace("_DURATION", "").replace("LINE_LENGTH_", "CPL_"))}</span>`)
-          .join("");
+      : `<span class="cue-flag-pill ${primaryV.severity === "error" ? "err" : "warn"}">${escHtml(primaryV.code.replace("TIMECODE_", "").replace("_DURATION", "").replace("LINE_LENGTH_", "CPL_"))}</span>${m.violations.length > 1 ? `<span class="cue-flag-more">+${m.violations.length - 1}</span>` : ""}`;
 
     rows.push(`<tr class="subtitle-row${activeCls}${violCls}" data-cue-idx="${i}">
       <td class="cue-idx-cell">${c.index}</td>
-      <td><input type="text" class="cue-tc-input" data-tc-field="start" data-cue-idx="${i}" value="${escHtml(E.formatSrtTime(c.startMs))}" aria-label="Cue ${c.index} start"/></td>
-      <td><input type="text" class="cue-tc-input" data-tc-field="end" data-cue-idx="${i}" value="${escHtml(E.formatSrtTime(c.endMs))}" aria-label="Cue ${c.index} end"/></td>
-      <td class="mono-data" style="white-space:nowrap;color:var(--ttx-ink-2);">${(m.durationMs / 1000).toFixed(2)}s</td>
-      <td><div class="cue-inline-text" contenteditable="true" spellcheck="false" data-cue-text-idx="${i}">${escHtml(c.text)}</div></td>
-      <td><span class="cps-badge ${cpsCls}">${m.cps}</span></td>
-      <td class="mono-data" style="white-space:nowrap;color:${m.maxLineLen > m.cplLimit || m.lineCount > audit.profile.maxLines ? "var(--ttx-warn)" : "var(--ttx-ink-2)"};">${m.maxLineLen}c · ${m.lineCount}L</td>
-      <td><div class="cue-flags">${flagsHtml}</div></td>
-      <td class="cue-row-ops">
-        <button type="button" class="ttx-btn-ghost ttx-btn-sm" data-insert-after="${i}" title="Insert cue">+</button>
-        <button type="button" class="ttx-btn-ghost ttx-btn-sm" data-delete-cue="${i}" title="Delete cue">×</button>
+      <td class="cue-tc-cell mono-data">
+        <span class="cue-tc-line">${escHtml(E.formatSrtTime(c.startMs).slice(0, 8))}</span>
+        <span class="cue-tc-arrow" aria-hidden="true">→</span>
+        <span class="cue-tc-line">${escHtml(E.formatSrtTime(c.endMs).slice(0, 8))}</span>
       </td>
+      <td class="mono-data" style="white-space:nowrap;color:var(--ttx-ink-2);">${(m.durationMs / 1000).toFixed(1)}s</td>
+      <td><div class="cue-inline-text" contenteditable="true" spellcheck="false" data-cue-text-idx="${i}" aria-label="Cue ${c.index} text">${escHtml(c.text)}</div></td>
+      <td>
+        <div class="cps-meter-cell">
+          <span class="cps-badge ${cpsCls}">${m.cps}</span>
+          <span class="cps-meter-track" aria-hidden="true"><span class="cps-meter-fill ${cpsCls}" style="width:${cpsPct}%;"></span></span>
+        </div>
+      </td>
+      <td>
+        <span class="cpl-chip ${cplWarn ? "is-warn" : "is-ok"} mono-data">${m.maxLineLen}c</span>
+      </td>
+      <td><div class="cue-flags">${flagsHtml}</div></td>
     </tr>`);
   }
   return rows.join("");
@@ -1088,40 +1096,8 @@ function renderStudioWorkbench() {
   const zh = i18n.isZh();
   const audit = getAudit();
   const profiles = Object.values(E.QC_PROFILES);
-
-  if (INITIAL_ROUTE === "home" && !state.workbenchOpen) {
-    return `<main class="ttx-entry-shell" id="studio-dropzone">
-      <div class="ttx-entry-grid">
-        <div class="ttx-entry-monitor" id="ingest-ribbon">
-          <img src="${escHtml(BASE)}/assets/hero.jpg" alt="${escHtml(zh ? "Kova Sub 广播级字幕时间轴精编与质检监看室" : "Kova Sub broadcast subtitle timeline and Netflix/BBC QC edit bay")}" width="1280" height="720"/>
-          <div class="ttx-entry-tcbar">
-            <span><strong>00:00:01:04</strong> · 23.976 FPS · 90% TITLE SAFE</span>
-            <span>${audit.violationCount} QC Flags · ${state.cues.length} Cues Ready</span>
-          </div>
-        </div>
-        <div class="ttx-entry-copy">
-          <span class="ttx-entry-kicker">NETFLIX · BBC · YOUTUBE QC · 0 B UPLOADED</span>
-          <h1 class="ttx-entry-h1">${escHtml(zh ? "离线广播级字幕精编与时间轴质检台" : "Offline Broadcast Subtitle & Timeline QC Bay")}</h1>
-          <p class="ttx-entry-lead">${escHtml(zh ? "在浏览器本地完成 SRT/VTT/ASS 时间轴微调、CPS/CPL 自动修复、帧率漂移校准与双语对齐，未映影片全程零上传。" : "Audit CPS/CPL rules, auto-heal overlapping cues, conform 23.976/25 fps drift, and merge bilingual tracks locally in RAM.")}</p>
-          <div class="ttx-entry-actions">
-            <button type="button" class="ttx-btn-primary" id="btn-sub-launch">${escHtml(zh ? "启动字幕质检台" : "Run Subtitle QC Studio")}</button>
-            <button type="button" class="ttx-btn-ghost" id="btn-sub-entry-browse">${escHtml(i18n.t("drop_btn"))}</button>
-            <button type="button" class="ttx-btn-ghost" id="btn-sub-entry-sample" data-load-sample="netflix_faulty">${escHtml(i18n.t("sample_faulty"))}</button>
-            <input type="file" id="sub-file-input" aria-label="${escHtml(i18n.t("drop_btn"))}" accept=".srt,.vtt,.ass,.sbv,.ttml" hidden/>
-          </div>
-          <div class="ttx-entry-specs">
-            <span>SRT · VTT · ASS · TTML</span>
-            <span>1-CLICK AUTO-HEAL</span>
-            <span>LOCAL VIDEO SYNC</span>
-          </div>
-          <ul class="ttx-entry-points">
-            <li>• ${escHtml(zh ? "实时检测 Netflix/BBC CPS、CPL 与重叠帧，支持一键无损自动修复" : "Detect Netflix/BBC CPS, CPL & overlap faults with 1-click deterministic auto-heal")}</li>
-            <li>• ${escHtml(zh ? "支持 23.976/24/25/29.97 帧率漂移校准与双语轨道时间轴对齐合并" : "Conform 23.976/24/25/29.97 fps drift and merge bilingual tracks locally in RAM")}</li>
-          </ul>
-        </div>
-      </div>
-    </main>`;
-  }
+  const selCue = state.cues[state.selectedCueIdx] || state.cues[0] || null;
+  const selMet = audit.cueMetrics[state.selectedCueIdx] || audit.cueMetrics[0] || null;
 
   const healBanner = state.lastHealSummary
     ? `<div class="ttx-heal-banner" id="heal-diff-banner">
@@ -1130,93 +1106,158 @@ function renderStudioWorkbench() {
       </div>`
     : "";
 
-  return `<main class="ttx-deck" id="studio-dropzone">
-    <section class="ttx-ribbon" id="ingest-ribbon">
-      <div class="ttx-ingest-left">
-        <label class="ttx-drop-trigger" for="sub-file-input">
-          <span>${escHtml(i18n.t("drop_btn"))}</span>
-          <input type="file" id="sub-file-input" accept=".srt,.vtt,.ass,.sbv,.ttml" hidden/>
-        </label>
-        <span class="ttx-file-meta">
-          <span class="ttx-fmt-tag">${escHtml(state.detectedFormat.toUpperCase())}</span>
-          <span class="mono-data" id="active-file-name">${escHtml(state.fileName)}</span>
-          <span class="mono-data">(${state.cues.length} · ${escHtml(state.encoding.toUpperCase())})</span>
-        </span>
+  return `<main class="ttx-deck ttx-native-deck" id="studio-dropzone">
+    <section class="ttx-fold-head">
+      <div class="ttx-fold-copy">
+        <h1 class="ttx-minimal-h1">${escHtml(zh ? "Kova Sub — SRT/ASS 字幕与CPS校对" : "Kova Sub — SRT & CPS Editor")}</h1>
+        <p class="ttx-minimal-lead">${escHtml(zh ? "本地校对时间码重叠、行宽与 Netflix 20 CPS 读速。" : "Local overlap, line-wrap & 20 CPS subtitle QC.")}</p>
       </div>
-
-      <div class="ttx-sample-group">
-        <button type="button" class="ttx-btn-ghost ttx-btn-sm${state.activeSampleId === "netflix_faulty" ? " is-active" : ""}" data-load-sample="netflix_faulty">${escHtml(i18n.t("sample_faulty"))}</button>
-        <button type="button" class="ttx-btn-ghost ttx-btn-sm${state.activeSampleId === "bilingual_doc" ? " is-active" : ""}" data-load-sample="bilingual_doc">${escHtml(i18n.t("sample_bilingual"))}</button>
-        <button type="button" class="ttx-btn-ghost ttx-btn-sm${state.activeSampleId === "bbc_clean" ? " is-active" : ""}" data-load-sample="bbc_clean">${escHtml(i18n.t("sample_bbc"))}</button>
-      </div>
-
-      <div class="ttx-ribbon-right">
-        <select id="qc-standard-select" class="ttx-select" aria-label="QC Standard">
-          ${profiles.map((p) => `<option value="${p.id}"${state.profileId === p.id ? " selected" : ""}>${escHtml(zh ? p.labelZh : p.labelEn)}</option>`).join("")}
-        </select>
-        <button type="button" class="ttx-btn-primary" id="btn-heal-overlaps">${escHtml(i18n.t("btn_autofix"))}</button>
+      <div class="ttx-fold-actions">
+        <button type="button" class="ttx-btn-primary" id="btn-heal-overlaps">${escHtml(zh ? "一键修复重叠与 CPS" : "Auto-Fix CPS")}</button>
         <button type="button" class="ttx-btn-ghost" id="btn-undo"${state.undoStack.length === 0 ? " disabled style=\"opacity:0.45;cursor:not-allowed;\"" : ""}>${escHtml(i18n.t("btn_undo"))}</button>
+        <button type="button" class="ttx-btn-accent" id="btn-hero-export-srt">${escHtml(zh ? "导出 .srt" : "Export .srt")}</button>
+        <button type="button" class="ttx-btn-ghost" id="btn-hero-export-vtt">${escHtml(zh ? "导出 .vtt" : "Export .vtt")}</button>
       </div>
     </section>
 
-    <section class="ttx-stage-split">
-      <div class="ttx-panel">
-        <div class="ttx-panel-head">
-          <h1 class="ttx-panel-title">${escHtml(i18n.t("monitor_title"))}</h1>
-          <span class="ttx-panel-sub">${escHtml(i18n.t("monitor_sub"))}</span>
-        </div>
-        <div class="ttx-monitor-body">
-          <div class="ttx-viewport-16x9${state.videoUrl ? " has-video" : ""}${state.showGuides ? "" : " hide-guides"}" id="monitor-viewport">
-            <video id="local-video-player" playsinline preload="metadata"${state.videoUrl ? ` src="${escHtml(state.videoUrl)}"` : ""}></video>
-            <div class="ttx-safe-action"></div>
-            <div class="ttx-safe-title"><span class="ttx-safe-label">90% TITLE SAFE</span></div>
-            <div class="ttx-hud-bar">
-              <div class="ttx-hud-cue-badge" id="monitor-hud-cue">#1</div>
-              <div class="ttx-hud-tc" id="monitor-hud-tc">00:00:00:00</div>
-            </div>
-            <div class="subtitle-overlay" id="subtitle-overlay"></div>
-          </div>
+    ${healBanner}
 
-          <div class="ttx-transport">
-            <div class="ttx-transport-left">
-              <button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-prev-cue">${escHtml(i18n.t("btn_prev"))}</button>
-              <button type="button" class="ttx-btn-accent ttx-btn-sm" id="btn-play-toggle">${escHtml(state.isPlaying ? i18n.t("btn_pause") : i18n.t("btn_play"))}</button>
-              <button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-next-cue">${escHtml(i18n.t("btn_next"))}</button>
-            </div>
-            <div class="ttx-transport-right">
-              <button type="button" class="ttx-btn-ghost ttx-btn-sm${state.showGuides ? " is-active" : ""}" id="btn-toggle-guides">${escHtml(i18n.t("btn_guides"))}</button>
-              <label class="ttx-btn-ghost ttx-btn-sm" style="cursor:pointer;">
-                ${escHtml(i18n.t("btn_load_video"))}
-                <input type="file" id="video-file-input" accept="video/mp4,video/webm,video/quicktime,video/*" hidden/>
-              </label>
-              ${state.videoUrl ? `<button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-clear-video">${escHtml(i18n.t("btn_clear_video"))}</button>` : ""}
-            </div>
-          </div>
+    <section class="ttx-app-window" aria-label="${escHtml(zh ? "字幕时间轴与广播监视工作视窗" : "Subtitle Timeline & Broadcast Monitor Window")}">
+      <div class="ttx-hero-ingest">
+        <label class="ttx-hero-dropzone" id="ingest-ribbon" for="sub-file-input">
+          <input type="file" id="sub-file-input" accept=".srt,.vtt,.ass,.sbv,.ttml" aria-label="${escHtml(i18n.t("drop_btn"))}"/>
+          <span class="ttx-drop-title">${escHtml(zh ? "拖入 .srt / .ass / .vtt 字幕" : "Drop .srt / .ass / .vtt")}</span>
+          <span class="ttx-drop-meta mono-data"><span class="ttx-fmt-tag">${escHtml(state.detectedFormat.toUpperCase())}</span> ${state.cues.length} cues</span>
+        </label>
 
-          <div class="ttx-cue-telemetry">
-            <div class="ttx-tele-cell"><span class="ttx-tele-lbl">${escHtml(i18n.t("tele_cps"))}</span><span class="ttx-tele-val" id="tele-val-cps">0.0</span></div>
-            <div class="ttx-tele-cell"><span class="ttx-tele-lbl">${escHtml(i18n.t("tele_cpl"))}</span><span class="ttx-tele-val" id="tele-val-cpl">0</span></div>
-            <div class="ttx-tele-cell"><span class="ttx-tele-lbl">${escHtml(i18n.t("tele_lines"))}</span><span class="ttx-tele-val" id="tele-val-lines">0</span></div>
-            <div class="ttx-tele-cell"><span class="ttx-tele-lbl">${escHtml(i18n.t("tele_dur"))}</span><span class="ttx-tele-val" id="tele-val-dur">0.00s</span></div>
+        <div class="ttx-ingest-controls">
+          <div class="ttx-sample-group">
+            <button type="button" class="ttx-btn-ghost ttx-btn-sm${state.activeSampleId === "netflix_faulty" ? " is-active" : ""}" data-load-sample="netflix_faulty">${escHtml(zh ? "Netflix 故障" : "Netflix")}</button>
+            <button type="button" class="ttx-btn-ghost ttx-btn-sm${state.activeSampleId === "bilingual_doc" ? " is-active" : ""}" data-load-sample="bilingual_doc">${escHtml(zh ? "中英双语" : "Bilingual")}</button>
+            <button type="button" class="ttx-btn-ghost ttx-btn-sm${state.activeSampleId === "bbc_clean" ? " is-active" : ""}" data-load-sample="bbc_clean">${escHtml(zh ? "BBC 合规" : "BBC")}</button>
+          </div>
+          <div class="ttx-filter-group">
+            <button type="button" class="ttx-btn-ghost ttx-btn-sm${state.filterMode === "all" ? " is-active" : ""}" data-filter="all">${escHtml(i18n.t("grid_all"))} (${state.cues.length})</button>
+            <button type="button" class="ttx-btn-ghost ttx-btn-sm${state.filterMode === "violations" ? " is-active" : ""}" data-filter="violations">${escHtml(zh ? "违规" : "QC")} (${audit.failingCueCount})</button>
+          </div>
+          <div class="ttx-live-kpis mono-data">
+            <span class="${audit.passRatePct === 100 ? "is-pass" : "is-warn"}"><strong id="kpi-pass-rate">${audit.passRatePct}%</strong></span>
+            <span class="${audit.overlapCount > 0 ? "is-err" : "is-pass"}">OVL <strong id="kpi-overlap-count">${audit.overlapCount}</strong></span>
+            <span>CPS <strong id="kpi-peak-cps">${audit.peakCps}</strong></span>
           </div>
         </div>
       </div>
 
-      <div class="ttx-panel">
+      <div class="ttx-hero-split" aria-label="${escHtml(zh ? "字幕时间轴表格与广播安全框校对" : "Subtitle Timeline Cue Table & Broadcast Monitor")}">
+        <div class="ttx-hero-table-pane">
+          <div class="ttx-table-shell ttx-hero-table-scroll">
+            <table class="cue-table" id="cue-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>${escHtml(zh ? "时间码" : "TC")}</th>
+                  <th>${escHtml(i18n.t("col_dur"))}</th>
+                  <th>${escHtml(zh ? "字幕正文" : "Cue Text")}</th>
+                  <th>CPS</th>
+                  <th>CPL</th>
+                  <th>QC</th>
+                </tr>
+              </thead>
+              <tbody id="cue-table-body">
+                ${renderCueTableRows(audit, 3)}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="ttx-hero-side-pane" aria-label="${escHtml(i18n.t("monitor_title"))}">
+          <div class="ttx-panel-head">
+            <h2 class="ttx-panel-title">${escHtml(zh ? "16:9 参考监视器" : "16:9 Monitor")}</h2>
+            <span class="cps-badge ${audit.violationCount === 0 ? "is-pass" : audit.overlapCount > 0 ? "is-err" : "is-warn"}" id="qc-verdict-badge">${audit.violationCount === 0 ? "PASS" : `${audit.violationCount} QC`}</span>
+          </div>
+          <div class="ttx-side-monitor-body">
+            <div class="ttx-viewport-16x9${state.videoUrl ? " has-video" : ""}${state.showGuides ? "" : " hide-guides"}" id="monitor-viewport">
+              <video id="local-video-player" playsinline preload="metadata"${state.videoUrl ? ` src="${escHtml(state.videoUrl)}"` : ""}></video>
+              <div class="ttx-safe-action"></div>
+              <div class="ttx-safe-title"><span class="ttx-safe-label">90% TITLE SAFE</span></div>
+              <div class="ttx-hud-bar">
+                <div class="ttx-hud-cue-badge" id="monitor-hud-cue">#${selCue ? selCue.index : 1}</div>
+                <div class="ttx-hud-tc" id="monitor-hud-tc">00:00:00:00</div>
+              </div>
+              <div class="subtitle-overlay" id="subtitle-overlay"></div>
+            </div>
+
+            <div class="ttx-transport">
+              <div class="ttx-transport-left">
+                <button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-prev-cue">${escHtml(i18n.t("btn_prev"))}</button>
+                <button type="button" class="ttx-btn-accent ttx-btn-sm" id="btn-play-toggle">${escHtml(state.isPlaying ? i18n.t("btn_pause") : i18n.t("btn_play"))}</button>
+                <button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-next-cue">${escHtml(i18n.t("btn_next"))}</button>
+              </div>
+              <div class="ttx-transport-right">
+                <button type="button" class="ttx-btn-ghost ttx-btn-sm" data-quick-shift="-100">-100ms</button>
+                <button type="button" class="ttx-btn-ghost ttx-btn-sm" data-quick-shift="100">+100ms</button>
+              </div>
+            </div>
+
+            <div class="ttx-cue-diag-strip mono-data">
+              <span>CPS <strong id="tele-val-cps">${selMet ? selMet.cps : "0.0"}</strong></span>
+              <span>CPL <strong id="tele-val-cpl">${selMet ? selMet.maxLineLen : 0}</strong></span>
+              <span>L <strong id="tele-val-lines">${selMet ? selMet.lineCount : 0}</strong></span>
+              <span>DUR <strong id="tele-val-dur">${selMet ? (selMet.durationMs / 1000).toFixed(1) + "s" : "0.0s"}</strong></span>
+              <span hidden id="kpi-warn-count">${audit.violationCount - audit.overlapCount}</span>
+            </div>
+
+            <div class="ttx-side-ops">
+              <button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-add-cue">${escHtml(i18n.t("btn_add_cue"))}</button>
+              <button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-sort-cues">${escHtml(i18n.t("btn_sort"))}</button>
+              <button type="button" class="ttx-btn-ghost ttx-btn-sm${state.showGuides ? " is-active" : ""}" id="btn-toggle-guides">${escHtml(i18n.t("btn_guides"))}</button>
+            </div>
+            <div class="ttx-receipt${state.lastDownloadReceipt ? " visible" : ""}" id="download-receipt" aria-live="polite">${escHtml(state.lastDownloadReceipt)}</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="ttx-deep-bay" id="ttx-deep-bay">
+      <section class="ttx-timeline-bay">
+        <div class="ttx-timeline-head">
+          <div class="ttx-legend">
+            <strong style="color:var(--ttx-ink-1);">${escHtml(i18n.t("timeline_title"))}</strong>
+            <span class="ttx-swatch"><span class="ttx-swatch-box pass"></span>${escHtml(i18n.t("legend_pass"))}</span>
+            <span class="ttx-swatch"><span class="ttx-swatch-box warn"></span>${escHtml(i18n.t("legend_warn"))}</span>
+            <span class="ttx-swatch"><span class="ttx-swatch-box err"></span>${escHtml(i18n.t("legend_overlap"))}</span>
+          </div>
+          <div class="ttx-zoom-controls">
+            <span>${escHtml(i18n.t("zoom_lbl"))}</span>
+            <button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-zoom-out">−</button>
+            <input type="range" id="timeline-zoom" min="1" max="8" step="0.5" value="${state.timelineZoom}" aria-label="Timeline Zoom"/>
+            <button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-zoom-in">+</button>
+            <button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-zoom-fit">${escHtml(i18n.t("btn_fit"))}</button>
+            <span class="mono-data" id="zoom-readout">${state.timelineZoom.toFixed(1)}x</span>
+          </div>
+        </div>
+        <div class="ttx-timeline-scroll" id="timeline-scroller">
+          <canvas id="timelineCanvas" width="1200" height="116"></canvas>
+        </div>
+        <div class="ttx-timeline-tip" id="timeline-tooltip"></div>
+      </section>
+
+      <section class="ttx-panel ttx-advanced-tools">
         <div class="ttx-panel-head">
           <h2 class="ttx-panel-title">${escHtml(i18n.t("inspector_title"))}</h2>
-          <span class="cps-badge ${audit.violationCount === 0 ? "is-pass" : audit.overlapCount > 0 ? "is-err" : "is-warn"}" id="qc-verdict-badge">${audit.violationCount === 0 ? "PASS · 0 ERR" : `${audit.violationCount} QC ISSUES`}</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <select id="qc-standard-select" class="ttx-select" aria-label="QC Standard">
+              ${profiles.map((p) => `<option value="${p.id}"${state.profileId === p.id ? " selected" : ""}>${escHtml(zh ? p.labelZh : p.labelEn)}</option>`).join("")}
+            </select>
+            <input type="search" id="cue-search-input" aria-label="${escHtml(i18n.t("search_ph"))}" class="ttx-input" style="min-height:32px;padding:4px 10px;width:190px;" value="${escHtml(state.searchQuery)}" placeholder="${escHtml(i18n.t("search_ph"))}"/>
+            <label class="ttx-btn-ghost ttx-btn-sm" style="cursor:pointer;">
+              ${escHtml(i18n.t("btn_load_video"))}
+              <input type="file" id="video-file-input" accept="video/mp4,video/webm,video/quicktime,video/*" hidden/>
+            </label>
+            ${state.videoUrl ? `<button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-clear-video">${escHtml(i18n.t("btn_clear_video"))}</button>` : ""}
+          </div>
         </div>
         <div class="ttx-inspector-body">
-          <div class="ttx-kpi-strip">
-            <div class="ttx-kpi"><span class="ttx-kpi-val ${audit.passRatePct === 100 ? "pass" : "warn"}" id="kpi-pass-rate">${audit.passRatePct}%</span><span class="ttx-kpi-lbl">${escHtml(i18n.t("kpi_pass"))}</span></div>
-            <div class="ttx-kpi"><span class="ttx-kpi-val ${audit.overlapCount > 0 ? "err" : "pass"}" id="kpi-overlap-count">${audit.overlapCount}</span><span class="ttx-kpi-lbl">${escHtml(i18n.t("kpi_overlaps"))}</span></div>
-            <div class="ttx-kpi"><span class="ttx-kpi-val ${audit.violationCount - audit.overlapCount > 0 ? "warn" : "pass"}" id="kpi-warn-count">${audit.violationCount - audit.overlapCount}</span><span class="ttx-kpi-lbl">${escHtml(i18n.t("kpi_warnings"))}</span></div>
-            <div class="ttx-kpi"><span class="ttx-kpi-val" id="kpi-peak-cps">${audit.peakCps} / ${audit.maxCpl}</span><span class="ttx-kpi-lbl">${escHtml(i18n.t("kpi_peak"))}</span></div>
-          </div>
-
-          ${healBanner}
-
           <div class="ttx-tool-tabs" role="tablist">
             <button type="button" class="ttx-tool-tab${state.inspectorTab === "qc_shift" ? " is-active" : ""}" data-inspector-tab="qc_shift">${escHtml(i18n.t("tab_qc_shift"))}</button>
             <button type="button" class="ttx-tool-tab${state.inspectorTab === "fps" ? " is-active" : ""}" data-inspector-tab="fps">${escHtml(i18n.t("tab_fps"))}</button>
@@ -1236,69 +1277,9 @@ function renderStudioWorkbench() {
                 <button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-export-json">${escHtml(i18n.t("btn_dl_json"))}</button>
               </div>
             </div>
-            <div class="ttx-receipt${state.lastDownloadReceipt ? " visible" : ""}" id="download-receipt" aria-live="polite">${escHtml(state.lastDownloadReceipt)}</div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="ttx-timeline-bay">
-      <div class="ttx-timeline-head">
-        <div class="ttx-legend">
-          <strong style="color:var(--ttx-ink-1);">${escHtml(i18n.t("timeline_title"))}</strong>
-          <span class="ttx-swatch"><span class="ttx-swatch-box pass"></span>${escHtml(i18n.t("legend_pass"))}</span>
-          <span class="ttx-swatch"><span class="ttx-swatch-box warn"></span>${escHtml(i18n.t("legend_warn"))}</span>
-          <span class="ttx-swatch"><span class="ttx-swatch-box err"></span>${escHtml(i18n.t("legend_overlap"))}</span>
-        </div>
-        <div class="ttx-zoom-controls">
-          <span>${escHtml(i18n.t("zoom_lbl"))}</span>
-          <button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-zoom-out">−</button>
-          <input type="range" id="timeline-zoom" min="1" max="8" step="0.5" value="${state.timelineZoom}" aria-label="Timeline Zoom"/>
-          <button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-zoom-in">+</button>
-          <button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-zoom-fit">${escHtml(i18n.t("btn_fit"))}</button>
-          <span class="mono-data" id="zoom-readout">${state.timelineZoom.toFixed(1)}x</span>
-        </div>
-      </div>
-      <div class="ttx-timeline-scroll" id="timeline-scroller">
-        <canvas id="timelineCanvas" width="1200" height="116"></canvas>
-      </div>
-      <div class="ttx-timeline-tip" id="timeline-tooltip"></div>
-    </section>
-
-    <section class="ttx-grid-bay">
-      <div class="ttx-grid-bar">
-        <div class="ttx-filter-pills">
-          <button type="button" class="ttx-btn-ghost ttx-btn-sm${state.filterMode === "all" ? " is-active" : ""}" data-filter="all">${escHtml(i18n.t("grid_all"))} (${state.cues.length})</button>
-          <button type="button" class="ttx-btn-ghost ttx-btn-sm${state.filterMode === "violations" ? " is-active" : ""}" data-filter="violations">${escHtml(i18n.t("grid_violations"))} (${audit.failingCueCount})</button>
-          <button type="button" class="ttx-btn-ghost ttx-btn-sm${state.filterMode === "overlaps" ? " is-active" : ""}" data-filter="overlaps">${escHtml(i18n.t("grid_overlaps"))} (${audit.overlapCount})</button>
-          <button type="button" class="ttx-btn-ghost ttx-btn-sm${state.filterMode === "cps" ? " is-active" : ""}" data-filter="cps">${escHtml(i18n.t("grid_cps"))} (${audit.cpsViolationCount})</button>
-        </div>
-        <div class="ttx-grid-actions">
-          <input type="search" id="cue-search-input" aria-label="${escHtml(i18n.t("search_ph"))}" class="ttx-input" style="min-height:32px;padding:4px 10px;width:190px;" value="${escHtml(state.searchQuery)}" placeholder="${escHtml(i18n.t("search_ph"))}"/>
-          <button type="button" class="ttx-btn-ghost ttx-btn-sm" id="btn-sort-cues">${escHtml(i18n.t("btn_sort"))}</button>
-          <button type="button" class="ttx-btn-accent ttx-btn-sm" id="btn-add-cue">${escHtml(i18n.t("btn_add_cue"))}</button>
-        </div>
-      </div>
-      <div class="ttx-table-shell">
-        <table class="cue-table" id="cue-table">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>${escHtml(i18n.t("col_start"))}</th>
-              <th>${escHtml(i18n.t("col_end"))}</th>
-              <th>${escHtml(i18n.t("col_dur"))}</th>
-              <th>${escHtml(i18n.t("col_text"))}</th>
-              <th>${escHtml(i18n.t("col_cps"))}</th>
-              <th>${escHtml(i18n.t("col_cpl"))}</th>
-              <th>${escHtml(i18n.t("col_status"))}</th>
-              <th>${escHtml(i18n.t("col_ops"))}</th>
-            </tr>
-          </thead>
-          <tbody id="cue-table-body">
-            ${renderCueTableRows(audit)}
-          </tbody>
-        </table>
-      </div>
+      </section>
     </section>
   </main>`;
 }
@@ -1632,7 +1613,9 @@ function bindStudioEvents() {
 
   // Export Artifact Downloads
   document.getElementById("btn-export-srt")?.addEventListener("click", () => downloadSubtitleFormat("srt"));
+  document.getElementById("btn-hero-export-srt")?.addEventListener("click", () => downloadSubtitleFormat("srt"));
   document.getElementById("btn-export-vtt")?.addEventListener("click", () => downloadSubtitleFormat("vtt"));
+  document.getElementById("btn-hero-export-vtt")?.addEventListener("click", () => downloadSubtitleFormat("vtt"));
   document.getElementById("btn-export-ass")?.addEventListener("click", () => downloadSubtitleFormat("ass"));
   document.getElementById("btn-export-csv")?.addEventListener("click", () => downloadQcReport("csv"));
   document.getElementById("btn-export-json")?.addEventListener("click", () => downloadQcReport("json"));

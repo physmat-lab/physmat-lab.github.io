@@ -1212,28 +1212,440 @@ function bindDarkroomInteractions() {
   refreshDarkroomOutputs();
 }
 
+let _entryHeroImg = null;
+let _entryHeroReady = false;
+function getEntryHeroImage() {
+  if (_entryHeroImg) return _entryHeroImg;
+  const img = new Image();
+  img.decoding = "async";
+  img.onload = () => {
+    _entryHeroReady = true;
+    paintEntryOpticsSphere();
+  };
+  try {
+    img.src = new URL("./assets/hero.jpg", import.meta.url).href;
+  } catch {
+    img.src = "./assets/hero.jpg";
+  }
+  _entryHeroImg = img;
+  return img;
+}
+
+const ENTRY_SSS_MATERIALS = {
+  jade_hetian: {
+    id: "jade_hetian",
+    labelZh: "和田碧玉",
+    labelEn: "Hetian Jade",
+    swatch: "#4ec9a3",
+    basePreset: "jade_hetian",
+    filterCss: "contrast(1.06) saturate(1.12) brightness(1.02)",
+    tintRgb: [255, 118, 42],
+    rimRgb: [130, 240, 200],
+    washRgba: "rgba(38, 165, 130, 0.06)",
+    override: null,
+  },
+  human_skin: {
+    id: "human_skin",
+    labelZh: "人类皮肤",
+    labelEn: "Human Skin",
+    swatch: "#e5967e",
+    basePreset: "human_skin",
+    filterCss: "hue-rotate(-52deg) saturate(1.16) contrast(1.05) brightness(1.05)",
+    tintRgb: [255, 86, 56],
+    rimRgb: [255, 196, 168],
+    washRgba: "rgba(224, 110, 88, 0.14)",
+    override: null,
+  },
+  carrara_marble: {
+    id: "carrara_marble",
+    labelZh: "卡拉拉大理石",
+    labelEn: "Carrara Marble",
+    swatch: "#d8dee6",
+    basePreset: "jade_hetian",
+    filterCss: "saturate(0.24) contrast(1.15) brightness(1.14)",
+    tintRgb: [255, 198, 132],
+    rimRgb: [224, 238, 255],
+    washRgba: "rgba(205, 222, 244, 0.11)",
+    override: {
+      name: "Carrara Marble",
+      nameZh: "卡拉拉大理石",
+      albedo: [0.84, 0.82, 0.79],
+      mfp: [1.35, 1.05, 0.78],
+      ior: 1.486,
+      roughness: 0.24,
+      transmission: 0.36,
+      thin_film_nm: 0,
+      metallic: 0,
+    },
+  },
+};
+
+function getEntryOpticsMaterial() {
+  const eng = getEngine();
+  const key = darkroomState.entryMatKey || "jade_hetian";
+  const spec = ENTRY_SSS_MATERIALS[key] || ENTRY_SSS_MATERIALS.jade_hetian;
+  const base = eng ? eng.resolveMaterial({ preset: spec.basePreset }) : ensureMaterialState();
+  const mfpScale = Number.isFinite(darkroomState.entryMfpScale) ? darkroomState.entryMfpScale : 1.0;
+  const merged = spec.override ? { ...base, ...spec.override } : { ...base };
+  return {
+    ...merged,
+    mfp: merged.mfp.map((v) => Math.max(0.05, +(v * mfpScale).toFixed(3))),
+  };
+}
+
+function buildBurleyProfileSvg(mat, zh) {
+  const eng = getEngine();
+  const sss = eng ? eng.runSss4dPreview(mat) : null;
+  const rows = sss && Array.isArray(sss.radial_profile) ? sss.radial_profile : [];
+  const W = 480, H = 76;
+  const pathFor = (field, maxV) => {
+    if (!rows.length) return "";
+    return rows.map((r, idx) => {
+      const x = 14 + (idx / Math.max(1, rows.length - 1)) * (W - 28);
+      const norm = Math.min(1, Math.log1p(r[field] * 18) / Math.log1p(maxV * 18));
+      const y = H - 14 - norm * (H - 24);
+      return `${idx === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+  };
+  const peak = rows.reduce((m, r) => Math.max(m, r.rd_r, r.rd_g, r.rd_b), 0.1);
+  return `<svg class="od-entry-profile-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${escHtml(zh ? "Christensen-Burley 三通道散射扩散剖面" : "Christensen-Burley RGB subsurface diffusion profile")}">
+    <line x1="14" y1="${H - 14}" x2="${W - 14}" y2="${H - 14}" stroke="rgba(160,190,220,0.22)" stroke-width="1"/>
+    <path d="${pathFor("rd_r", peak)}" fill="none" stroke="#f07167" stroke-width="2.2"/>
+    <path d="${pathFor("rd_g", peak)}" fill="none" stroke="#52d1a0" stroke-width="2.2"/>
+    <path d="${pathFor("rd_b", peak)}" fill="none" stroke="#5aa9ff" stroke-width="2.2"/>
+    <text x="${W - 14}" y="16" text-anchor="end" fill="#9fb5cc" font-size="11" font-family="ui-monospace, monospace">Burley R_d(r) · MFP [${mat.mfp.map((v) => v.toFixed(2)).join(", ")}] mm</text>
+  </svg>`;
+}
+
 function buildOpticalEntryStage() {
   const zh = i18n.isZh();
-  const heroSrc = BASE === "." ? "./assets/hero.jpg?v=92bdfa4b" : `${BASE}/assets/hero.jpg?v=92bdfa4b`;
-  return `<main class="od-entry-main">
-    <figure class="od-entry-stage">
-      <img class="od-entry-hero-img" src="${escHtml(heroSrc)}" alt="${escHtml(zh ? "光学实验面包板上的翡翠次表面散射球体与蜂蜡圆柱" : "Translucent jade subsurface scattering sphere and beeswax cylinder on optical breadboard")}" width="1280" height="720" fetchpriority="high"/>
-    </figure>
-    <section class="od-entry-copy">
-      <div class="od-entry-kicker">${escHtml(zh ? "光学材质校准腔 · 380–780 nm 光谱守恒 · 五引擎导出" : "Optical Calibration Chamber · 380–780 nm Spectral PBR · 5-Engine Export")}</div>
-      <h1 class="od-entry-h1">${escHtml(zh ? "物理次表面散射与光学暗房" : "Analytic Subsurface Scattering & PBR Optical Lab")}</h1>
-      <p class="od-entry-lead">${escHtml(zh ? "免查找表实时验算 Christensen-Burley 扩散剖面、复折射率菲涅尔与白炉能量守恒，一键生成 UE5 HLSL / Unity / OSL / MaterialX。" : "Evaluate Christensen-Burley diffusion, complex Fresnel curves, and white-furnace energy conservation locally with UE5 HLSL, Unity, OSL, and MaterialX export.")}</p>
-      <div class="od-entry-actions">
-        <button type="button" class="od-entry-btn-primary" id="od-btn-enter-lab">${escHtml(zh ? "开启光学暗房" : "Open Optical Darkroom")}</button>
-        <button type="button" class="od-entry-btn-secondary" id="od-btn-load-jade">${escHtml(zh ? "载入翡翠 SSS 预设" : "Load Jade SSS Preset")}</button>
+  const activeKey = darkroomState.entryMatKey || "jade_hetian";
+  const az = Math.round(darkroomState.light.azimuthDeg);
+  const azPct = Math.max(0, Math.min(100, ((az + 180) / 360) * 100));
+  const mfpScale = Number.isFinite(darkroomState.entryMfpScale) ? darkroomState.entryMfpScale : 1.0;
+  const mfpPct = Math.max(0, Math.min(100, ((mfpScale - 0.25) / 2.25) * 100));
+  const mat = getEntryOpticsMaterial();
+  const eng = getEngine();
+  const spectral = eng ? eng.computeSpectralEnergy(mat, 0.72) : null;
+  const sumRta = spectral ? spectral.summary.sum_RTA.toFixed(3) : "1.000";
+
+  return `<main class="od-solver-stage">
+    <section class="od-solver-left">
+      <h1 class="od-solver-h1">${escHtml(zh ? "0 KB LUT 四维次表面散射求解器" : "0 KB LUT Analytic 4D SSS Solver")}</h1>
+      <p class="od-solver-lead">${escHtml(zh ? "拖拽光学台面光源或调节平均自由程，实时校验 Albedo + F0 ≤ 1.0 并直出 ACES / UE5 / Blender 着色器。" : "Drag the optical light or mean free path to inspect transmission, verify Albedo + F0 <= 1.0, and export UE5 / Blender shaders.")}</p>
+
+      <div class="od-mat-row" role="group" aria-label="${escHtml(zh ? "选择次表面散射材质预设" : "Select subsurface scattering material")}">
+        ${Object.values(ENTRY_SSS_MATERIALS).map((m) => `
+          <button type="button" class="od-mat-chip${activeKey === m.id ? " is-active" : ""}" data-entry-mat="${m.id}" aria-pressed="${activeKey === m.id}"><span class="od-mat-dot" style="background:${m.swatch}" aria-hidden="true"></span>${escHtml(zh ? m.labelZh : m.labelEn)}</button>
+        `).join("")}
       </div>
-      <div class="od-entry-specs">
-        <span><strong>380–780 nm</strong> R+T+A = 1</span>
-        <span><strong>5</strong> HLSL · OSL · MTLX</span>
-        <span><strong>0 B</strong> ${escHtml(zh ? "本地内存直算" : "Cloud Upload")}</span>
+
+      <div class="od-dial-stack">
+        <div class="od-dial-item">
+          <div class="od-dial-head">
+            <span class="od-dial-lbl"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3" stroke="#2dd4bf" stroke-width="1.4"/><path d="M8 1.8v1.8M8 12.4v1.8M1.8 8h1.8M12.4 8h1.8M3.6 3.6l1.3 1.3M11.1 11.1l1.3 1.3M12.4 3.6l-1.3 1.3M4.9 11.1l-1.3 1.3" stroke="#2dd4bf" stroke-width="1.2" stroke-linecap="round"/></svg>${escHtml(zh ? "主光源方位角 (Azimuth)" : "Key Light Azimuth")}</span>
+            <strong class="mono-num" id="od-entry-az-val">${az}°</strong>
+          </div>
+          <div class="od-track" id="od-entry-az-track" role="slider" tabindex="0" aria-label="${escHtml(zh ? "调节主光源入射方位角" : "Adjust key light azimuth angle")}" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="${az}">
+            <div class="od-track-fill" id="od-entry-az-fill" style="width:${azPct.toFixed(1)}%"></div>
+            <span class="od-track-thumb" id="od-entry-az-thumb" style="left:${azPct.toFixed(1)}%"></span>
+          </div>
+        </div>
+
+        <div class="od-dial-item">
+          <div class="od-dial-head">
+            <span class="od-dial-lbl"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 12c2.5-6 4.5-8 12-8M2 12c3.5-2.8 6.5-3.8 12-4" stroke="#2dd4bf" stroke-width="1.4" stroke-linecap="round"/><circle cx="6.2" cy="7.2" r="1.4" fill="#f07167"/></svg>${escHtml(zh ? "散射平均自由程 (MFP)" : "Scattering MFP Scale")}</span>
+            <strong class="mono-num" id="od-entry-mfp-val">${mfpScale.toFixed(2)}×</strong>
+          </div>
+          <div class="od-track" id="od-entry-mfp-track" role="slider" tabindex="0" aria-label="${escHtml(zh ? "调节散射平均自由程倍率" : "Adjust subsurface scattering mean free path scale")}" aria-valuemin="25" aria-valuemax="250" aria-valuenow="${Math.round(mfpScale * 100)}">
+            <div class="od-track-fill" id="od-entry-mfp-fill" style="width:${mfpPct.toFixed(1)}%"></div>
+            <span class="od-track-thumb" id="od-entry-mfp-thumb" style="left:${mfpPct.toFixed(1)}%"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="od-entry-profile-box" id="od-entry-profile-box">${buildBurleyProfileSvg(mat, zh)}</div>
+
+      <div class="od-entry-actions">
+        <button type="button" class="od-entry-btn-primary" id="od-btn-enter-lab"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><polygon points="8,2 14,5.5 14,10.5 8,14 2,10.5 2,5.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>${escHtml(zh ? "进入五引擎着色实验室" : "Open 5-Engine Shader Lab")}</button>
+        <button type="button" class="od-entry-btn-secondary" id="od-btn-export-hlsl"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 4.5L2.5 8l3 3.5M10.5 4.5l3 3.5-3 3.5M9 3.5l-2 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${escHtml(zh ? "导出 UE5 HLSL 代码" : "Export UE5 HLSL Code")}</button>
+      </div>
+    </section>
+
+    <section class="od-solver-viewport" aria-label="${escHtml(zh ? "四维次表面散射实时光学暗房视口" : "Live 4D analytic subsurface scattering optical viewport")}">
+      <div class="od-viewport-stage">
+        <canvas id="od-entry-sphere-canvas" width="760" height="520" aria-label="${escHtml(zh ? "可拖拽光源的物理次表面玉石与蜡柱实时视口" : "Interactive physical subsurface jade and wax optical bench viewport")}"></canvas>
+        <div class="od-vp-overlay-top" aria-hidden="true">
+          <span class="od-vp-badge mono-num"><i class="od-vp-live-dot"></i>4D BURLEY SSS · 0 KB LUT</span>
+          <span class="od-vp-badge mono-num" id="od-vp-mat-tag">${escHtml(zh ? (ENTRY_SSS_MATERIALS[activeKey]?.labelZh || "和田碧玉") : (ENTRY_SSS_MATERIALS[activeKey]?.labelEn || "Hetian Jade"))} · IOR ${mat.ior.toFixed(3)}</span>
+        </div>
+      </div>
+      <div class="od-viewport-hud mono-num">
+        <span id="od-hud-rta">R+T+A = ${sumRta} · PASS</span>
+        <span id="od-hud-ior">IOR ${mat.ior.toFixed(3)} · ${escHtml(zh ? "拖拽画布旋转光源" : "Drag viewport to orbit light")}</span>
       </div>
     </section>
   </main>`;
+}
+
+function paintEntryOpticsSphere() {
+  const cv = document.getElementById("od-entry-sphere-canvas");
+  const eng = getEngine();
+  if (!cv || !eng) return;
+
+  const mat = getEntryOpticsMaterial();
+  const activeKey = darkroomState.entryMatKey || "jade_hetian";
+  const spec = ENTRY_SSS_MATERIALS[activeKey] || ENTRY_SSS_MATERIALS.jade_hetian;
+  const azDeg = Number.isFinite(darkroomState.light.azimuthDeg) ? darkroomState.light.azimuthDeg : 36;
+  const elDeg = Number.isFinite(darkroomState.light.elevationDeg) ? darkroomState.light.elevationDeg : 34;
+  const mfpScale = Number.isFinite(darkroomState.entryMfpScale) ? darkroomState.entryMfpScale : 1.0;
+
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const rect = cv.getBoundingClientRect();
+  const cssW = Math.max(420, Math.round(rect.width || 720));
+  const cssH = Math.max(340, Math.round(rect.height || 500));
+  if (cv.width !== Math.round(cssW * dpr) || cv.height !== Math.round(cssH * dpr)) {
+    cv.width = Math.round(cssW * dpr);
+    cv.height = Math.round(cssH * dpr);
+  }
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
+
+  ctx.save();
+  ctx.scale(dpr, dpr);
+
+  // 1. Deep optical bench darkroom backdrop
+  const bgGrad = ctx.createRadialGradient(cssW * 0.56, cssH * 0.45, 24, cssW * 0.5, cssH * 0.5, Math.max(cssW, cssH) * 0.8);
+  bgGrad.addColorStop(0, "#151c24");
+  bgGrad.addColorStop(0.55, "#0a0d11");
+  bgGrad.addColorStop(1, "#050608");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, cssW, cssH);
+
+  // 2. Real museum-grade physical subsurface optical photograph (jade sphere + beeswax cylinder on optical table)
+  const img = getEntryHeroImage();
+  let sphereCx = cssW * 0.55;
+  let sphereCy = cssH * 0.51;
+  let sphereR = Math.min(cssW, cssH) * 0.23;
+  let waxCx = cssW * 0.82;
+  let waxCy = cssH * 0.53;
+
+  if (img && img.complete && img.naturalWidth > 0) {
+    const iw = img.naturalWidth;
+    const ih = img.naturalHeight;
+    // Frame slightly right-biased so jade sphere & wax cylinder sit in golden focus
+    const scale = Math.max(cssW / iw, cssH / ih);
+    const drawW = iw * scale;
+    const drawH = ih * scale;
+    const dx = cssW - drawW * 0.94 < 0 ? Math.max(cssW - drawW, (cssW - drawW) * 0.72) : (cssW - drawW) * 0.5;
+    const dy = (cssH - drawH) * 0.52;
+
+    ctx.save();
+    ctx.filter = spec.filterCss || "none";
+    ctx.drawImage(img, dx, dy, drawW, drawH);
+    ctx.restore();
+
+    // Subtle material subsurface color wash
+    if (spec.washRgba) {
+      ctx.save();
+      ctx.globalCompositeOperation = "soft-light";
+      ctx.fillStyle = spec.washRgba;
+      ctx.fillRect(0, 0, cssW, cssH);
+      ctx.restore();
+    }
+
+    // Track exact physical coordinates of jade sphere and wax cylinder in framed image
+    sphereCx = dx + drawW * 0.562;
+    sphereCy = dy + drawH * 0.496;
+    sphereR = drawH * 0.252;
+    waxCx = dx + drawW * 0.818;
+    waxCy = dy + drawH * 0.525;
+  }
+
+  // 3. Real-time directional light vector from Azimuth / Elevation
+  const azRad = (azDeg * Math.PI) / 180;
+  const elRad = (elDeg * Math.PI) / 180;
+  const lx = Math.cos(elRad) * Math.sin(azRad);
+  const ly = -Math.sin(elRad);
+  const lz = Math.cos(elRad) * Math.cos(azRad);
+  const mfpNorm = Math.max(0.25, Math.min(2.5, mfpScale));
+  const [tr, tg, tb] = spec.tintRgb || [255, 118, 42];
+  const [rr, rg, rb] = spec.rimRgb || [130, 240, 200];
+
+  // Directional darkroom shadow veil opposite to key light
+  ctx.save();
+  const shadowX = sphereCx - lx * cssW * 0.42;
+  const shadowY = sphereCy - ly * cssH * 0.32;
+  const veil = ctx.createRadialGradient(sphereCx + lx * sphereR * 0.9, sphereCy + ly * sphereR * 0.7, sphereR * 0.35, shadowX, shadowY, cssW * 0.95);
+  veil.addColorStop(0, "rgba(0,0,0,0)");
+  veil.addColorStop(0.6, "rgba(4,7,10,0.16)");
+  veil.addColorStop(1, "rgba(3,5,8,0.52)");
+  ctx.fillStyle = veil;
+  ctx.fillRect(0, 0, cssW, cssH);
+  ctx.restore();
+
+  // 4. Physical Subsurface Scattering (SSS) internal transmission bloom modulated by MFP & light angle
+  const sssIntensity = Math.min(0.85, 0.26 + mfpNorm * 0.22);
+  const sssOffsetX = sphereCx + lx * sphereR * 0.42;
+  const sssOffsetY = sphereCy + Math.max(-0.25, ly * 0.35 + 0.24) * sphereR;
+
+  ctx.save();
+  ctx.globalCompositeOperation = "screen";
+  const sssGrad = ctx.createRadialGradient(
+    sssOffsetX,
+    sssOffsetY,
+    sphereR * 0.08,
+    sphereCx + lx * sphereR * 0.16,
+    sphereCy + sphereR * 0.18,
+    sphereR * (0.92 + mfpNorm * 0.28)
+  );
+  sssGrad.addColorStop(0, `rgba(${tr}, ${tg}, ${tb}, ${(sssIntensity * 0.62).toFixed(3)})`);
+  sssGrad.addColorStop(0.42, `rgba(${tr}, ${Math.round(tg * 0.72)}, ${Math.round(tb * 0.55)}, ${(sssIntensity * 0.28).toFixed(3)})`);
+  sssGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = sssGrad;
+  ctx.beginPath();
+  ctx.arc(sphereCx, sphereCy, sphereR * (1.05 + mfpNorm * 0.24), 0, Math.PI * 2);
+  ctx.fill();
+
+  // Secondary subsurface warm glow on beeswax cylinder
+  const waxGlow = ctx.createRadialGradient(
+    waxCx - lx * sphereR * 0.32,
+    waxCy,
+    sphereR * 0.06,
+    waxCx,
+    waxCy,
+    sphereR * (0.85 + mfpNorm * 0.18)
+  );
+  waxGlow.addColorStop(0, `rgba(${tr}, ${Math.min(255, tg + 46)}, ${tb}, ${(sssIntensity * 0.34).toFixed(3)})`);
+  waxGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = waxGlow;
+  ctx.fillRect(waxCx - sphereR * 1.2, waxCy - sphereR * 1.2, sphereR * 2.4, sphereR * 2.4);
+
+  // Fresnel grazing rim highlight & directional specular glint
+  const specX = sphereCx + lx * sphereR * 0.52;
+  const specY = sphereCy + ly * sphereR * 0.52;
+  const fresnelGrad = ctx.createRadialGradient(specX, specY, 2, specX, specY, sphereR * 0.68);
+  fresnelGrad.addColorStop(0, `rgba(255, 252, 245, ${(0.24 + Math.max(0, lz) * 0.18).toFixed(3)})`);
+  fresnelGrad.addColorStop(0.35, `rgba(${rr}, ${rg}, ${rb}, ${(0.12 + mfpNorm * 0.04).toFixed(3)})`);
+  fresnelGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = fresnelGrad;
+  ctx.beginPath();
+  ctx.arc(sphereCx, sphereCy, sphereR * 0.98, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Optical bench caustic reflection glint below sphere
+  const floorGlint = ctx.createRadialGradient(
+    sphereCx + lx * sphereR * 0.65,
+    sphereCy + sphereR * 1.06,
+    4,
+    sphereCx + lx * sphereR * 0.65,
+    sphereCy + sphereR * 1.06,
+    sphereR * 0.95
+  );
+  floorGlint.addColorStop(0, `rgba(${tr}, ${Math.min(255, tg + 35)}, ${Math.min(255, tb + 25)}, ${(0.18 + mfpNorm * 0.07).toFixed(3)})`);
+  floorGlint.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = floorGlint;
+  ctx.fillRect(0, sphereCy + sphereR * 0.62, cssW, cssH - (sphereCy + sphereR * 0.62));
+  ctx.restore();
+
+  // 5. Cinematic top/bottom tonal framing gradient for depth contrast
+  const frameGrad = ctx.createLinearGradient(0, 0, 0, cssH);
+  frameGrad.addColorStop(0, "rgba(8, 12, 16, 0.42)");
+  frameGrad.addColorStop(0.22, "rgba(8, 12, 16, 0.0)");
+  frameGrad.addColorStop(0.80, "rgba(6, 9, 12, 0.0)");
+  frameGrad.addColorStop(1, "rgba(5, 8, 11, 0.56)");
+  ctx.fillStyle = frameGrad;
+  ctx.fillRect(0, 0, cssW, cssH);
+
+  // 6. Precision Marmoset / V-Ray optical goniometer orbit reticle + live light vector node
+  const orbitR = sphereR * 1.18;
+  ctx.save();
+  ctx.strokeStyle = "rgba(220, 238, 250, 0.16)";
+  ctx.lineWidth = 1;
+  ctx.setLineDash([3, 5]);
+  ctx.beginPath();
+  ctx.arc(sphereCx, sphereCy, orbitR, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Subtle cross ticks on reticle
+  for (let a = 0; a < 4; a++) {
+    const ang = (a * Math.PI) / 2;
+    ctx.beginPath();
+    ctx.moveTo(sphereCx + Math.cos(ang) * (orbitR - 5), sphereCy + Math.sin(ang) * (orbitR - 5));
+    ctx.lineTo(sphereCx + Math.cos(ang) * (orbitR + 5), sphereCy + Math.sin(ang) * (orbitR + 5));
+    ctx.strokeStyle = "rgba(220, 238, 250, 0.28)";
+    ctx.stroke();
+  }
+
+  // Live draggable light vector beam & orbital marker
+  const nodeX = sphereCx + lx * orbitR;
+  const nodeY = sphereCy + ly * orbitR;
+  ctx.beginPath();
+  ctx.moveTo(sphereCx + lx * sphereR * 0.94, sphereCy + ly * sphereR * 0.94);
+  ctx.lineTo(nodeX, nodeY);
+  ctx.strokeStyle = "rgba(45, 212, 191, 0.65)";
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+
+  const nodeGlow = ctx.createRadialGradient(nodeX, nodeY, 1, nodeX, nodeY, 14);
+  nodeGlow.addColorStop(0, "rgba(255, 240, 200, 0.95)");
+  nodeGlow.addColorStop(0.4, "rgba(45, 212, 191, 0.45)");
+  nodeGlow.addColorStop(1, "rgba(45, 212, 191, 0)");
+  ctx.fillStyle = nodeGlow;
+  ctx.beginPath();
+  ctx.arc(nodeX, nodeY, 14, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#fff8e8";
+  ctx.strokeStyle = "#14b8a6";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.arc(nodeX, nodeY, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Bottom-left mini RGB MFP transmission bar telemetry inside viewport
+  const barBaseX = 18;
+  const barBaseY = cssH - 22;
+  const channels = [
+    { label: "R", val: mat.mfp[0], col: "#f07167" },
+    { label: "G", val: mat.mfp[1], col: "#34d399" },
+    { label: "B", val: mat.mfp[2], col: "#60a5fa" },
+  ];
+  ctx.fillStyle = "rgba(8, 13, 19, 0.68)";
+  ctx.strokeStyle = "rgba(238, 244, 250, 0.14)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.roundRect(barBaseX - 8, barBaseY - 46, 146, 54, 8);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.font = "600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+  channels.forEach((ch, idx) => {
+    const y = barBaseY - 32 + idx * 14;
+    ctx.fillStyle = "#b8c9dc";
+    ctx.fillText(ch.label, barBaseX, y + 3);
+    ctx.fillStyle = "rgba(255,255,255,0.10)";
+    ctx.fillRect(barBaseX + 14, y - 3, 76, 5);
+    const w = Math.max(6, Math.min(76, (ch.val / 10) * 76));
+    ctx.fillStyle = ch.col;
+    ctx.fillRect(barBaseX + 14, y - 3, w, 5);
+    ctx.fillStyle = "#eef4fa";
+    ctx.fillText(`${ch.val.toFixed(1)}`, barBaseX + 96, y + 3);
+  });
+  ctx.restore();
+  ctx.restore();
+
+  const spectral = eng.computeSpectralEnergy(mat, Math.max(0.25, Math.cos((elDeg * Math.PI) / 180) * 0.92));
+  const rtaEl = document.getElementById("od-hud-rta");
+  if (rtaEl && spectral) rtaEl.textContent = `R+T+A = ${spectral.summary.sum_RTA.toFixed(3)} · ${spectral.summary.conserved ? "PASS" : "WARN"}`;
+  const iorEl = document.getElementById("od-hud-ior");
+  if (iorEl) iorEl.textContent = `IOR ${mat.ior.toFixed(3)} · Az ${Math.round(azDeg)}° · El ${Math.round(elDeg)}°`;
+  const tagEl = document.getElementById("od-vp-mat-tag");
+  if (tagEl) tagEl.textContent = `${i18n.isZh() ? spec.labelZh : spec.labelEn} · IOR ${mat.ior.toFixed(3)}`;
+  const profEl = document.getElementById("od-entry-profile-box");
+  if (profEl) profEl.innerHTML = buildBurleyProfileSvg(mat, i18n.isZh());
 }
 
 function mountOpticalDarkroom() {
@@ -1284,15 +1696,108 @@ function mountOpticalDarkroom() {
       box.classList.add("visible");
     });
   } else if (isEntryState) {
+    paintEntryOpticsSphere();
+
+    // Direct canvas light-orbit drag
+    const cv = document.getElementById("od-entry-sphere-canvas");
+    let sphereDrag = false;
+    const syncAzUi = () => {
+      const az = Math.round(darkroomState.light.azimuthDeg);
+      const pct = Math.max(0, Math.min(100, ((az + 180) / 360) * 100));
+      const vEl = document.getElementById("od-entry-az-val");
+      const fEl = document.getElementById("od-entry-az-fill");
+      const tEl = document.getElementById("od-entry-az-thumb");
+      const tr = document.getElementById("od-entry-az-track");
+      if (vEl) vEl.textContent = `${az}°`;
+      if (fEl) fEl.style.width = `${pct.toFixed(1)}%`;
+      if (tEl) tEl.style.left = `${pct.toFixed(1)}%`;
+      if (tr) tr.setAttribute("aria-valuenow", String(az));
+    };
+    const syncMfpUi = () => {
+      const s = Number.isFinite(darkroomState.entryMfpScale) ? darkroomState.entryMfpScale : 1.0;
+      const pct = Math.max(0, Math.min(100, ((s - 0.25) / 2.25) * 100));
+      const vEl = document.getElementById("od-entry-mfp-val");
+      const fEl = document.getElementById("od-entry-mfp-fill");
+      const tEl = document.getElementById("od-entry-mfp-thumb");
+      const tr = document.getElementById("od-entry-mfp-track");
+      if (vEl) vEl.textContent = `${s.toFixed(2)}×`;
+      if (fEl) fEl.style.width = `${pct.toFixed(1)}%`;
+      if (tEl) tEl.style.left = `${pct.toFixed(1)}%`;
+      if (tr) tr.setAttribute("aria-valuenow", String(Math.round(s * 100)));
+    };
+    const orbitFromPointer = (ev) => {
+      if (!cv) return;
+      const r = cv.getBoundingClientRect();
+      const nx = Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(1, r.width)));
+      const ny = Math.max(0, Math.min(1, (ev.clientY - r.top) / Math.max(1, r.height)));
+      darkroomState.light.azimuthDeg = Math.round((nx - 0.5) * 320);
+      darkroomState.light.elevationDeg = Math.round(75 - ny * 115);
+      syncAzUi();
+      paintEntryOpticsSphere();
+    };
+    cv?.addEventListener("pointerdown", (ev) => { sphereDrag = true; cv.setPointerCapture?.(ev.pointerId); orbitFromPointer(ev); });
+    cv?.addEventListener("pointermove", (ev) => { if (sphereDrag) orbitFromPointer(ev); });
+    cv?.addEventListener("pointerup", () => { sphereDrag = false; });
+    cv?.addEventListener("pointercancel", () => { sphereDrag = false; });
+
+    // Custom role="slider" binding helper (zero native <input> controls)
+    const bindTrack = (trackId, onRatio, stepKey) => {
+      const tr = document.getElementById(trackId);
+      if (!tr) return;
+      let drag = false;
+      const applyEv = (ev) => {
+        const r = tr.getBoundingClientRect();
+        onRatio(Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(1, r.width))));
+      };
+      tr.addEventListener("pointerdown", (ev) => { drag = true; tr.setPointerCapture?.(ev.pointerId); applyEv(ev); });
+      tr.addEventListener("pointermove", (ev) => { if (drag) applyEv(ev); });
+      tr.addEventListener("pointerup", () => { drag = false; });
+      tr.addEventListener("pointercancel", () => { drag = false; });
+      tr.addEventListener("keydown", (ev) => {
+        if (ev.key === "ArrowLeft") { ev.preventDefault(); stepKey(-1); }
+        else if (ev.key === "ArrowRight") { ev.preventDefault(); stepKey(1); }
+      });
+    };
+    bindTrack("od-entry-az-track", (ratio) => {
+      darkroomState.light.azimuthDeg = Math.round(-180 + ratio * 360);
+      syncAzUi();
+      paintEntryOpticsSphere();
+    }, (dir) => {
+      darkroomState.light.azimuthDeg = Math.max(-180, Math.min(180, darkroomState.light.azimuthDeg + dir * 15));
+      syncAzUi();
+      paintEntryOpticsSphere();
+    });
+    bindTrack("od-entry-mfp-track", (ratio) => {
+      darkroomState.entryMfpScale = +(0.25 + ratio * 2.25).toFixed(2);
+      syncMfpUi();
+      paintEntryOpticsSphere();
+    }, (dir) => {
+      const cur = Number.isFinite(darkroomState.entryMfpScale) ? darkroomState.entryMfpScale : 1.0;
+      darkroomState.entryMfpScale = Math.max(0.25, Math.min(2.5, +(cur + dir * 0.15).toFixed(2)));
+      syncMfpUi();
+      paintEntryOpticsSphere();
+    });
+
+    document.querySelectorAll("[data-entry-mat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        darkroomState.entryMatKey = btn.getAttribute("data-entry-mat") || "jade_hetian";
+        darkroomState.material = getEntryOpticsMaterial();
+        mountOpticalDarkroom();
+      });
+    });
+
     document.getElementById("od-btn-enter-lab")?.addEventListener("click", () => {
+      darkroomState.material = getEntryOpticsMaterial();
       darkroomState.workbenchOpen = true;
       mountOpticalDarkroom();
     });
-    document.getElementById("od-btn-load-jade")?.addEventListener("click", () => {
+    document.getElementById("od-btn-export-hlsl")?.addEventListener("click", () => {
       const eng = getEngine();
-      if (eng) darkroomState.material = eng.resolveMaterial({ preset: "jade_hetian" });
-      darkroomState.workbenchOpen = true;
-      mountOpticalDarkroom();
+      const mat = getEntryOpticsMaterial();
+      if (eng) {
+        const shaders = eng.runHlslOslExport(mat);
+        triggerOpticalDownload(`kova_optics_${mat.preset || "sss"}_ue5.hlsl`, shaders.ue5_hlsl, "text/plain;charset=utf-8");
+      }
     });
   } else {
     bindDarkroomInteractions();

@@ -54,7 +54,9 @@ html, body {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--kr-bg);
-  background-image: radial-gradient(1080px 380px at 50% -120px, rgba(15, 76, 58, 0.06), transparent 72%);
+  background-image:
+    radial-gradient(1100px 420px at 50% -120px, rgba(15, 76, 58, 0.08), transparent 68%),
+    linear-gradient(180deg, #fffaf3 0%, #fbf1e6 46%, #f0e1cf 100%);
   color: var(--kr-ink);
   font-family: var(--kr-font-sans);
   font-size: 14.5px;
@@ -1304,104 +1306,182 @@ button, input, select { font-family: inherit; color: inherit; }
   }
 }
 
-/* ── Two-State Editorial Financial Paper Entry (Left Full-Bleed Monograph) ─ */
-.kr-entry-shell {
+/* ── Native Trading Terminal Live Drawdown SVG HUD (TradingView / TradeZella) ─ */
+.kr-quant-terminal {
+  flex: 1;
   width: 100%;
   max-width: var(--kr-max);
   margin: 0 auto;
-  padding: 26px 24px 48px;
-  min-height: calc(100dvh - 58px);
+  padding: 18px 26px 24px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 20px;
+  gap: 16px;
 }
 
-.kr-entry-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--kr-line-strong);
-}
-
-.kr-entry-copy {
-  max-width: 720px;
+.kr-inst-top {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
+  padding-bottom: 10px;
 }
 
-.kr-entry-kicker {
-  font-family: var(--kr-font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--kr-gold);
+.kr-inst-head-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.kr-entry-h1 {
+.kr-inst-copy {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.kr-inst-h1 {
   margin: 0;
   font-family: var(--kr-font-heading);
-  font-size: clamp(30px, 3.3vw, 44px);
-  line-height: 1.12;
+  font-size: clamp(30px, 2.55vw, 37px);
+  line-height: 1.14;
   font-weight: 700;
   color: var(--kr-ink);
+  letter-spacing: -0.02em;
 }
 
-.kr-entry-lead {
+.kr-inst-lead {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.48;
   color: var(--kr-ink-2);
 }
 
-.kr-entry-actions {
+.kr-inst-toolbar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.kr-chip-cluster {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(20, 38, 30, 0.05);
+}
+
+.kr-chip-btn {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--kr-ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.kr-chip-btn:hover {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--kr-ink);
+}
+
+.kr-chip-btn.active {
+  background: var(--kr-gold);
+  border-color: var(--kr-gold);
+  color: var(--kr-cta-ink);
+  box-shadow: 0 4px 10px -4px rgba(15, 76, 58, 0.55);
+}
+
+.kr-inst-chart-frame {
+  width: 100%;
+  border: 1px solid rgba(15, 76, 58, 0.28);
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #112d24 0%, #071713 100%);
+  padding: 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 28px 60px -22px rgba(7, 23, 19, 0.44),
+    0 10px 24px -12px rgba(7, 23, 19, 0.24);
+}
+
+.kr-inst-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 390px;
+}
+
+.kr-inst-svg .kr-svg-pt {
+  cursor: pointer;
+}
+
+.kr-inst-svg .kr-svg-pt:hover {
+  r: 6;
+}
+
+.kr-inst-bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 10px 16px;
+  background: rgba(253, 246, 238, 0.84);
+  border: 1px solid rgba(20, 38, 30, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px -12px rgba(20, 38, 30, 0.12);
+}
+
+.kr-inst-probe {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--kr-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--kr-ink-2);
+  flex: 1 1 280px;
+}
+
+.kr-inst-drop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
 }
 
-.kr-entry-stage {
-  width: 100%;
-  border: 1px solid rgba(15, 76, 58, 0.34);
-  border-radius: var(--kr-r-lg);
-  overflow: hidden;
-  background: #0C211B;
-}
-
-.kr-entry-stage img {
-  display: block;
-  width: 100%;
-  height: 460px;
-  object-fit: cover;
-}
-
-.kr-entry-tape {
-  padding: 12px 18px;
-  background: #0C211B;
-  color: #E6F4EE;
-  display: flex;
+.kr-inst-drop-actions button {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  font-family: var(--kr-font-mono);
-  font-size: 12.5px;
+  gap: 7px;
 }
 
-.kr-entry-tape .kr-em { color: #34D399; font-weight: 700; }
-.kr-entry-tape .kr-vm { color: #F87171; font-weight: 700; }
+.kr-inst-drop-actions.dragover {
+  outline: 2px dashed var(--kr-gold);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.kr-drop-badge {
+  font-family: var(--kr-font-mono);
+  font-size: 11.5px;
+  color: var(--kr-ink-3);
+}
 
 @media (max-width: 720px) {
-  .kr-entry-shell { padding: 18px 14px 32px; min-height: auto; }
-  .kr-entry-stage img { height: 240px; }
+  .kr-quant-terminal { padding: 16px 14px 28px; }
+  .kr-inst-bottom-bar { flex-direction: column; align-items: stretch; }
 }
 
-/* ── Print-Ready Institutional Risk Audit Dossier (MF-G09-7679) ─────────── */
+/* ── Print-Ready Institutional Risk Audit Dossier ─────────── */
 @page {
   size: auto;
   margin: 14mm;
@@ -1418,13 +1498,13 @@ button, input, select { font-family: inherit; color: inherit; }
   .kr-mobile-drawer,
   .kr-footer,
   .kr-export-bar,
-  .kr-entry-actions,
+  .kr-inst-drop-actions,
   button,
   input[type="file"] {
     display: none !important;
   }
   .kr-card,
-  .kr-entry-stage {
+  .kr-inst-chart-frame {
     background: #FFFFFF !important;
     color: #14261E !important;
     border: 1px solid #CBD5E1 !important;

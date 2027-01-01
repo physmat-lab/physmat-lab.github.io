@@ -1072,31 +1072,52 @@ function renderPricingCardsHtml() {
 
 function renderEntryBlueprintView() {
   const zh = i18n.isZh();
-  const h1 = zh ? "CNC / 激光矢量蓝图精修台" : "CNC & Laser Blueprint Vector Repair";
+  const h1 = zh
+    ? "CNC / 激光 SVG 与 R12 DXF 10 µm 断线闭合与共线去重 (ISO 2768)"
+    : "CNC & Laser SVG / ASCII R12 DXF 10 µm Gap Closure & Collinear Dedup (ISO 2768)";
   const lead = zh
-    ? "在浏览器本地内存中闭合开放断口、清除双层重叠割线并执行 RDP 节点降噪，直接导出上机 SVG 与 R12 DXF。"
-    : "Heal open contour gaps, strip collinear double-burns, and simplify noisy paths via RDP in local RAM with 0 bytes uploaded.";
-  const ctaRun = zh ? "启动矢量修复工作台" : "Launch Vector Repair";
-  const ctaImport = zh ? "导入 SVG / DXF 图纸" : "Import SVG / DXF";
+    ? "面向激光切割与 CNC 刀路预处理：按容差聚类闭合开放微缝、归并正反向共线重刀、执行拓扑保形 RDP 节点简化，直接导出标准毫米 SVG 与 R12 ASCII DXF。"
+    : "Pre-CAM geometry repair for laser & CNC toolpaths: close degree-1 open contour gaps, merge collinear double-burn overlaps, simplify vertices via RDP, and export clean mm SVG or R12 DXF.";
+  const ctaRepair = zh ? "立即执行几何修复" : "Run Geometry Repair";
+  const ctaExpand = zh ? "展开完整 CAD 检视器" : "Open Full CAD Inspector";
+  const ctaImport = zh ? "导入 SVG / DXF" : "Import SVG / DXF";
   const chip = renderStatusChipText();
-  return `<main class="kv-entry-main">
+  return `<main class="kv-cad-deck">
     <div class="kv-entry-copy">
-      <span class="kv-entry-kicker">SVG · ASCII R12 DXF · 0.01 MM PRECISION</span>
       <h1>${escHtml(h1)}</h1>
       <p class="kv-entry-lead">${escHtml(lead)}</p>
+
+      <div class="kv-cad-controls">
+        <div class="kv-tol-box">
+          <div class="kv-tol-head">
+            <label for="kv-entry-tol">${escHtml(zh ? "断口闭合容差" : "Gap Join Tolerance")}</label>
+            <span id="kv-entry-tol-val" class="kv-num">${studio.params.joinTolMm.toFixed(2)} mm</span>
+          </div>
+          <input type="range" id="kv-entry-tol" aria-label="${escHtml(zh ? "断口闭合容差 (mm)" : "Gap Join Tolerance (mm)")}" min="0.05" max="2.0" step="0.05" value="${studio.params.joinTolMm}"/>
+        </div>
+
+        <div class="kv-toggle-row" role="group" aria-label="${escHtml(zh ? "几何修复开关" : "Geometry Repair Switches")}">
+          <button type="button" class="kv-chip-btn${studio.params.enableJoin ? " active" : ""}" id="kv-hero-toggle-join" aria-pressed="${studio.params.enableJoin ? "true" : "false"}">${escHtml(zh ? "断线闭合" : "Close Gaps")}: ${studio.params.enableJoin ? "ON" : "OFF"}</button>
+          <button type="button" class="kv-chip-btn${studio.params.enableDedupe ? " active" : ""}" id="kv-hero-toggle-dedup" aria-pressed="${studio.params.enableDedupe ? "true" : "false"}">${escHtml(zh ? "共线去重" : "Dedup Lines")}: ${studio.params.enableDedupe ? "ON" : "OFF"}</button>
+        </div>
+
+        <div class="kv-toggle-row" role="group" aria-label="${escHtml(zh ? "蓝图视口模式" : "Blueprint Viewport Mode")}">
+          <button type="button" class="kv-chip-btn${studio.viewMode === "raw" ? " active" : ""}" data-kv-hero-view="raw">${escHtml(zh ? "原始缺陷" : "Raw Defects")}</button>
+          <button type="button" class="kv-chip-btn${studio.viewMode === "overlay" ? " active" : ""}" data-kv-hero-view="overlay">${escHtml(zh ? "修复叠加" : "Repair Overlay")}</button>
+          <button type="button" class="kv-chip-btn${studio.viewMode === "clean" ? " active" : ""}" data-kv-hero-view="clean">${escHtml(zh ? "干净刀路" : "Clean Toolpath")}</button>
+        </div>
+      </div>
+
       <div class="kv-entry-actions">
-        <button type="button" class="kv-entry-cta" id="kv-enter-workbench">${escHtml(ctaRun)}</button>
+        <button type="button" class="kv-entry-cta" id="kv-hero-repair-now">${escHtml(ctaRepair)}</button>
+        <button type="button" class="kv-entry-import" id="kv-enter-workbench">${escHtml(ctaExpand)}</button>
         <button type="button" class="kv-entry-import" id="kv-entry-pick-file">${escHtml(ctaImport)}</button>
         <input type="file" id="kv-entry-file-input" class="kv-file-hidden" aria-label="${escHtml(ctaImport)}" accept=".svg,.dxf,image/svg+xml,application/dxf,text/plain"/>
       </div>
       <div class="kv-entry-specs" aria-label="Geometry specifications">
-        <span>Open-Gap Healer</span>
+        <span>SVG · ASCII R12 DXF</span>
         <span>·</span>
-        <span>Collinear Dedup</span>
-        <span>·</span>
-        <span>RDP Simplify</span>
-        <span>·</span>
-        <span>0 B Cloud Upload</span>
+        <span>${escHtml(zh ? "支持直接拖放图纸到右侧蓝图画布" : "Drop .svg / .dxf directly onto blueprint canvas")}</span>
       </div>
     </div>
     <figure class="kv-entry-viewport" id="kv-entry-dropzone">
@@ -1868,6 +1889,40 @@ function renderApp() {
       studio.workbenchExpanded = true;
       studio.camera.initialized = false;
       renderApp();
+    });
+    document.getElementById("kv-hero-repair-now")?.addEventListener("click", () => {
+      runGeometryRepair(true);
+      renderApp();
+    });
+    document.getElementById("kv-hero-toggle-join")?.addEventListener("click", () => {
+      studio.params.enableJoin = !studio.params.enableJoin;
+      if (studio.hasRepaired) runGeometryRepair(false);
+      else runInspectionOnly();
+      renderApp();
+    });
+    document.getElementById("kv-hero-toggle-dedup")?.addEventListener("click", () => {
+      studio.params.enableDedupe = !studio.params.enableDedupe;
+      if (studio.hasRepaired) runGeometryRepair(false);
+      else runInspectionOnly();
+      renderApp();
+    });
+    document.querySelectorAll("[data-kv-hero-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const vm = btn.getAttribute("data-kv-hero-view") || "raw";
+        if (vm !== "raw" && !studio.hasRepaired) runGeometryRepair(false);
+        studio.viewMode = vm;
+        renderApp();
+      });
+    });
+    const heroTol = document.getElementById("kv-entry-tol");
+    heroTol?.addEventListener("input", () => {
+      studio.params.joinTolMm = Number(heroTol.value) || 0.5;
+      const valEl = document.getElementById("kv-entry-tol-val");
+      if (valEl) valEl.textContent = `${studio.params.joinTolMm.toFixed(2)} mm`;
+      runGeometryRepair(true);
+      renderCadCanvas();
+      const hud = document.querySelector(".kv-entry-hud");
+      if (hud) hud.textContent = `${studio.filename} · ${renderStatusChipText().txt}`;
     });
     pickBtn?.addEventListener("click", () => fileInput?.click());
     const ingestEntryFile = (file) => {

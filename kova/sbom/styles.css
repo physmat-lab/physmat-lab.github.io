@@ -1510,7 +1510,7 @@ button, input, select {
 }
 
 /* ============================================================================
- * Two-State Clean Entry Stage (MF-G09-7665 <=8 controls, <=2 panels, balanced r_vis)
+ * Clean Entry Stage
  * ============================================================================ */
 .cra-entry-shell {
   width: 100%;
@@ -1637,7 +1637,218 @@ button, input, select {
 }
 
 /* ============================================================================
- * Print-Ready Compliance Dossier Layout (MF-G09-7679)
+ * Native Firmware SBOM Security Telemetry HUD (5-Step Darkroom Glass Window)
+ * ============================================================================ */
+.cra-native-shell {
+  padding-top: 26px;
+  gap: 22px;
+}
+
+.cra-fold-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 6px 4px 10px;
+}
+
+.cra-fold-copy {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.cra-std-h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #f8fafc;
+}
+
+.cra-fold-sub {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: #94a3b8;
+  max-width: 68ch;
+}
+
+.cra-fold-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cra-fold-actions button,
+.cra-hud-pills button,
+.cra-drop-actions button {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease;
+}
+
+.cra-fold-actions button:hover,
+.cra-hud-pills button:hover,
+.cra-drop-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.cra-fold-actions .cra-btn-secondary.is-active {
+  border-color: var(--sev-clean);
+  color: var(--sev-clean);
+  background: rgba(52, 211, 153, 0.12);
+}
+
+.cra-app-window {
+  background: #141c2b;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  box-shadow:
+    0 28px 64px -16px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.cra-kpi-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #1b2436;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.cra-kpi-cell {
+  padding: 12px 18px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cra-kpi-cell:last-child { border-right: none; }
+
+.cra-kpi-lbl {
+  font-size: 11.5px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.cra-kpi-cell .cra-kpi-val {
+  font-size: 14.5px;
+  font-weight: 760;
+  margin: 0;
+}
+
+.cra-hud-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(360px, 0.76fr);
+  gap: 0;
+  align-items: stretch;
+  min-height: 460px;
+}
+
+.cra-hud-left,
+.cra-hud-right {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.cra-hud-left {
+  background: #121a28;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cra-hud-right {
+  background: #162031;
+}
+
+.cra-hud-svg-stage {
+  flex: 1 1 auto;
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d131f;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.cra-hud-svg-stage svg.cra-dep-diagram {
+  width: 100%;
+  height: auto;
+  min-height: 310px;
+  display: block;
+}
+
+.cra-hero-dropzone {
+  padding: 10px 14px;
+  min-height: 54px;
+  border: none;
+  outline: 1px dashed rgba(148, 163, 184, 0.34);
+  outline-offset: -1px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: none;
+}
+
+.cra-hero-dropzone:hover,
+.cra-hero-dropzone.drag-over {
+  background: rgba(52, 211, 153, 0.08);
+  outline-color: var(--sev-clean);
+}
+
+.cra-hud-pills {
+  margin: 0;
+  gap: 5px;
+}
+
+.cra-hud-table-scroll {
+  flex: 1 1 auto;
+  overflow: auto;
+  max-height: 390px;
+}
+
+.cra-hud-right .cra-table tbody tr {
+  transition: background-color 180ms ease;
+}
+
+.cra-hud-right .cra-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cra-deep-console {
+  margin-top: 200px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-width: 1080px) {
+  .cra-kpi-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cra-hud-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .cra-hud-left { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+  .cra-std-h1 {
+    font-size: 26px;
+  }
+}
+
+/* ============================================================================
+ * Print-Ready Compliance Dossier Layout
  * ============================================================================ */
 @page {
   size: auto;

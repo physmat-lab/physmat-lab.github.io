@@ -5,13 +5,15 @@ PhysMat
 
 4D Optics
 
+Kova 20
+
+Stations
+
 Silicon EDA
 
 Benchmarks
 
 Pricing
-
-Journal
 
 Tools
 
@@ -23,13 +25,15 @@ PhysMat
 
 4D Optics
 
+Kova 20
+
+Stations
+
 Silicon EDA
 
 Benchmarks
 
 Pricing
-
-Journal
 
 Labs & Docs
 
@@ -39,7 +43,7 @@ Free PBR Calibrator
 
 Enterprise & NDA
 
-Repro & API Docs
+Journal & Docs
 
 Get Pack $199
 
@@ -157,6 +161,54 @@ Verify Benchmarks First
 
 OpenROAD · ProfileGPU · Local
 
+46
+
+46-Product Industrial Stack · 5 Families
+
+Stations ›
+
+Unified Pricing ›
+
+Kova
+
+20
+
+Local Browser Tools
+
+PDF · DXF · Papers · Color · Audit
+
+Faro
+
+07
+
+0 KB Analytic Shaders
+
+UE5 · Unity · Blender · DCTL
+
+Vero
+
+06
+
+Physics Synthetic Data
+
+VLA · Radar · AOI · Optics · RLVR
+
+Takt
+
+07
+
+Offline CAE Solvers
+
+7nm ECO · PCB · DFM · Thermal
+
+Pact
+
+06
+
+MCP · x402 · CI · CLI
+
+5 MCP · 16 API · 4 CI · IDE
+
 01
 
 NATIVE 4K60 MASTERS
@@ -228,55 +280,3 @@ EXACTSYNTH 7NM · -55.02% LEAKAGE · KEPLER SAT UNSAT
 9.39×
 
 4-Modality Array
-
-6.29M px
-
-4D Analytic SSS
-
-0 KB LUT · 55.9 FPS @ 4K · 5 engines
-
-ExactSynth
-
-OpenROAD -21.58% area · 7nm -55.02% leak (4.88 ms)
-
-03
-
-PAPERS & THIRD-PARTY SIGNOFF
-
-Third-party verified.
-
-Papers and proofs included.
-
-PML-TR-2026-01
-
-Zero-VRAM 4D Analytic SSS Technical Report (2-Col A4)
-
-122-Frame RTX 4090 ProfileGPU · 9.39x PBRT-v4 · White-Furnace <= 1.000
-
-PDF ›
-
-Article
-
-PML-CERT-EDA-2026
-
-ExactSynth 45nm & 7nm Third-Party Signoff Certificate
-
-OpenROAD -21.58% Area (0 DRC) · OpenSTA -55.02% Leak · Kepler SAT UNSAT
-
-PDF ›
-
-Article
-
-PML-DOSSIER-2026
-
-ADA 2027 veraPDF & 4-Modality Physical AI Datasheet
-
-veraPDF 1.30.4 446->0 (22s) · 6.29M px 0 Violations · 7,983+ BTC Rounds
-
-PDF ›
-
-Article
-
-Citation (BibTeX · PML-TR-2026-01)
-
-Copy BibTeX ›

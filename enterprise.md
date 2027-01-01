@@ -5,13 +5,15 @@ PhysMat
 
 4D Optics
 
+Kova 20
+
+Stations
+
 Silicon EDA
 
 Benchmarks
 
 Pricing
-
-Journal
 
 Tools
 
@@ -23,13 +25,15 @@ PhysMat
 
 4D Optics
 
+Kova 20
+
+Stations
+
 Silicon EDA
 
 Benchmarks
 
 Pricing
-
-Journal
 
 Labs & Docs
 
@@ -39,7 +43,7 @@ Free PBR Calibrator
 
 Enterprise & NDA
 
-Repro & API Docs
+Journal & Docs
 
 Get Pack $199
 
@@ -276,7 +280,3 @@ Reserve 48h Blind Netlist Slot ($199 Creditable)
 TRACK 02 · PHYSICAL AI DATA
 
 SELECTED
-
-72-Hour Hybrid PoC & Custom 4-Modality Pipeline
-
-$3,900+

@@ -1172,7 +1172,7 @@ main.eu-shell {
   .eu-btn, .eu-btn-primary, .eu-lang-btn, .eu-burger { min-height: 44px; }
 }
 
-/* ---------- Two-State European Stone Entry Spread (MF-G09-7665 / 7689) ---------- */
+/* ---------- European Stone Entry Layout ---------- */
 .eu-entry-shell {
   width: 100%;
   max-width: var(--eu-max);
@@ -1258,6 +1258,369 @@ main.eu-shell {
 @media (max-width: 960px) {
   .eu-entry-shell { grid-template-columns: 1fr; min-height: auto; padding: 18px 16px 26px; gap: 20px; }
   .eu-entry-media img { height: 260px; }
+}
+
+/* ============================================================================
+ * Native Dual-Pane EU EN 16931 Desk (Deep Forest Fiscal Header -> Crisp Paper Window)
+ * ============================================================================ */
+.eu-native-shell {
+  max-width: none;
+  padding: 0 0 56px;
+}
+
+.eu-fold-head {
+  width: 100%;
+  background: linear-gradient(155deg, #0b261d 0%, #11382b 100%);
+  color: #f8fafc;
+  padding: 36px 28px 72px;
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.eu-fold-head-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.eu-fold-copy {
+  flex: 1 1 680px;
+  min-width: 0;
+}
+
+.eu-fiscal-h1 {
+  margin: 0;
+  font-size: 31px;
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.024em;
+  color: #ffffff;
+}
+
+.eu-fiscal-sub {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.48;
+  color: #a7f3d0;
+  max-width: 68ch;
+}
+
+.eu-fold-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.eu-head-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #ecfdf5 !important;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+}
+
+.eu-head-btn:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  transform: translateY(-1px);
+}
+
+.eu-head-btn.sample-active {
+  background: rgba(52, 211, 153, 0.22) !important;
+  border-color: #34d399 !important;
+  color: #ffffff !important;
+}
+
+.eu-head-primary {
+  background: #10b981 !important;
+  border-color: #10b981 !important;
+  color: #052e16 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.55);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eu-head-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -6px rgba(16, 185, 129, 0.65);
+}
+
+.eu-sample-strip {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.eu-window-wrap {
+  max-width: 1320px;
+  margin: -38px auto 0;
+  padding: 0 28px;
+}
+
+.eu-app-window {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  box-shadow:
+    0 24px 56px -16px rgba(11, 38, 29, 0.24),
+    0 6px 18px -6px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.eu-dual-verify {
+  display: grid;
+  grid-template-columns: minmax(380px, 47%) minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  min-height: 430px;
+}
+
+.eu-verify-pane {
+  background: #ffffff;
+  border: none;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.eu-verify-right {
+  background: #f9fbfa;
+  border-left: 1px solid #e5ebe8;
+}
+
+.eu-hero-drop {
+  margin: 16px 18px 0;
+  padding: 12px 16px;
+  min-height: 66px;
+  border: none;
+  outline: 1.5px dashed rgba(14, 107, 94, 0.52);
+  outline-offset: -1px;
+  background: #f2faf7;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 180ms ease, outline-color 180ms ease;
+}
+
+.eu-hero-drop:hover {
+  background: #e6f6f0;
+  outline-style: solid;
+}
+
+.eu-drop-cta {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.eu-ledger-block {
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 auto;
+}
+
+.eu-ledger-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.eu-ledger-head h2,
+.eu-rate-toolbar h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 780;
+  color: var(--eu-ink);
+}
+
+.eu-compact-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.8px;
+}
+
+.eu-compact-ledger th {
+  text-align: left;
+  padding: 8px 10px;
+  background: #f4f7f6;
+  border-bottom: 1px solid #e2e8e5;
+  color: var(--eu-ink-2);
+  font-size: 11.5px;
+  font-weight: 750;
+}
+
+.eu-compact-ledger td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #edf2f0;
+  vertical-align: middle;
+  color: var(--eu-ink);
+}
+
+.eu-cell-sub {
+  font-size: 11px;
+  color: var(--eu-ink-3);
+  margin-top: 2px;
+}
+
+.eu-ledger-total-row td {
+  background: #f2f7f5;
+  border-top: 1.5px solid #cbd5d1;
+  border-bottom: none;
+  font-size: 13.5px;
+}
+
+.eu-rate-header {
+  padding: 16px 18px 12px;
+  background: #f4f8f6;
+  border-bottom: 1px solid #e5ebe8;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eu-rate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.eu-rate-pct {
+  margin-left: 10px;
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--eu-ink-2);
+}
+
+.eu-rate-track {
+  height: 6px;
+  width: 100%;
+  background: #dde7e3;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.eu-rate-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.eu-rate-fill.is-pass { background: var(--eu-blue); }
+.eu-rate-fill.is-fail { background: #B42318; }
+
+.eu-rate-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.eu-rule-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 12px 18px 18px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  max-height: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eu-check-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: none;
+  border-bottom: 1px solid #e8efec;
+  background: #ffffff;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+}
+
+.eu-check-item:hover {
+  background: #eef8f4;
+  transform: translateX(2px);
+}
+
+.eu-check-item.sev-fail {
+  background: #fef2f2;
+}
+
+.eu-check-item.is-selected {
+  outline: 1.5px solid var(--eu-blue);
+}
+
+.eu-check-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.eu-check-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.eu-check-code {
+  font-weight: 760;
+  font-size: 12px;
+  color: var(--eu-ink);
+}
+
+.eu-check-title {
+  font-size: 12.8px;
+  font-weight: 620;
+  color: var(--eu-ink);
+}
+
+.eu-deep-workbench {
+  max-width: 1320px;
+  margin: 220px auto 0;
+  padding: 26px 28px 0;
+  border-top: 1px solid var(--eu-border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.eu-deep-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+  .eu-fold-head { padding: 22px 16px 52px; }
+  .eu-window-wrap { padding: 0 14px; }
+  .eu-dual-verify {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .eu-verify-right { border-left: none; border-top: 1px solid #e5ebe8; }
+  .eu-fiscal-h1 {
+    font-size: 26px;
+  }
 }
 
 @page {

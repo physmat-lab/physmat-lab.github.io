@@ -114,8 +114,8 @@ const DICT_EN = {
   nav_security: "Security",
   nav_menu: "Menu",
 
-  hero_title: "Offline Privacy Cleanroom & PII Redaction Data Grid",
-  hero_sub: "Drop local CSV, TSV, JSON, NDJSON, or binary Excel (.xlsx) files. Detect validated PII in browser RAM, tune per-column redaction policies, and export clean files with dual SHA-256 audit certificates.",
+  hero_title: "Drop CSV, JSON or Excel files to strip emails, phones, IBANs and IDs",
+  hero_sub: "Toggle PII rules to redact cards, IBANs, SSNs & emails locally with SHA-256 receipts.",
 
   kpi_detected: "PII Entities Detected",
   kpi_neutralized: "Neutralized by Policy",
@@ -240,8 +240,8 @@ const DICT_ZH = {
   nav_security: "安全验真",
   nav_menu: "菜单",
 
-  hero_title: "离线数据隐私净室与 PII 感知脱敏电子表格台",
-  hero_sub: "本地拖入 CSV、TSV、JSON、NDJSON 或二进制 Excel (.xlsx) 文件。在浏览器内存自动校验识别敏感实体，逐列切换脱敏策略，一键导出干净表格与双 SHA-256 合规审计证书。",
+  hero_title: "Clean CSV / JSON / Excel：拖入即刻剥离邮箱、手机与证件字段",
+  hero_sub: "本地校验卡号、IBAN、身份证与邮箱，勾选规则实时脱敏并导出干净文件。",
 
   kpi_detected: "检出敏感实体",
   kpi_neutralized: "策略已清除",
@@ -368,9 +368,27 @@ const i18n = createI18nBus({ dictEn: DICT_EN, dictZh: DICT_ZH, routeMetaZh: ROUT
 
 /* ========================== APPLICATION STATE ========================== */
 
+const PII_RULE_CHIPS = Object.freeze([
+  { id: "EMAIL", en: "Email", zh: "邮箱" },
+  { id: "PHONE", en: "Phone", zh: "手机号" },
+  { id: "SSN_ID", en: "ID / SSN", zh: "身份证 / SSN" },
+  { id: "IBAN", en: "IBAN", zh: "IBAN" },
+  { id: "CARD_LUHN", en: "Card", zh: "银行卡" },
+  { id: "PERSON_ADDR", en: "Name / Addr", zh: "姓名地址" },
+]);
+
 const state = {
   route: CFG.initialRoute,
-  workbenchOpen: CFG.initialRoute !== "home",
+  workbenchOpen: true,
+  piiRuleFlags: {
+    EMAIL: true,
+    PHONE: true,
+    SSN_ID: true,
+    IBAN: true,
+    CARD_LUHN: true,
+    PERSON_ADDR: true,
+  },
+  heroOutputMode: "clean", // "clean" | "diff"
   datasetId: "finance_ledger",
   fileName: ENG.SAMPLE_DATASETS.finance_ledger.fileName,
   format: "CSV",
@@ -734,6 +752,62 @@ function renderAuditDock() {
   </section>`;
 }
 
+function applyPiiRuleFlagsToColumns() {
+  if (!state.analysis) return;
+  const basePol = ENG.buildPresetPolicies(state.analysis, state.preset || "gdpr");
+  for (const col of state.analysis.columns) {
+    const controlledTypes = Object.keys(col.piiCounts || {}).filter(
+      (k) => col.piiCounts[k] > 0 && Object.prototype.hasOwnProperty.call(state.piiRuleFlags, k)
+    );
+    if (!controlledTypes.length) continue;
+    const anyOn = controlledTypes.some((t) => state.piiRuleFlags[t] !== false);
+    if (anyOn) {
+      const target = basePol[col.name] && basePol[col.name] !== "keep" ? basePol[col.name] : "mask";
+      state.columnPolicies[col.name] = target;
+    } else {
+      state.columnPolicies[col.name] = "keep";
+    }
+  }
+  recomputeGrid();
+}
+
+function renderHeroOutputTableHtml() {
+  const a = state.analysis;
+  const ap = state.applied;
+  const cols = a.columns.filter((col) => {
+    const pol = state.columnPolicies[col.name] || "keep";
+    return !(state.heroOutputMode === "clean" && pol === "drop");
+  }).slice(0, 4);
+  const maxRows = Math.min(state.rows.length, 4);
+  const thead = cols.map((col) => {
+    const pol = state.columnPolicies[col.name] || "keep";
+    return `<th><span class="cr-out-col">${escHtml(col.name)}</span><span class="cr-out-pol pol-${escHtml(pol)}">${escHtml(pol)}</span></th>`;
+  }).join("");
+  const tbody = [];
+  for (let r = 0; r < maxRows; r++) {
+    const rawRow = state.rows[r] || [];
+    const tds = cols.map((col) => {
+      const cIdx = col.index;
+      const orig = rawRow[cIdx] !== undefined ? String(rawRow[cIdx]) : "";
+      const prev = ap.fullGridPreview[r] && ap.fullGridPreview[r][cIdx];
+      const pol = state.columnPolicies[col.name] || "keep";
+      if (pol === "drop") {
+        return `<td class="cr-out-dropped">${escHtml(i18n.t("col_dropped_tag"))}</td>`;
+      }
+      const cleanVal = prev ? prev.value : orig;
+      if (state.heroOutputMode === "diff" && prev && prev.changed) {
+        return `<td title="${escHtml(orig)} → ${escHtml(cleanVal)}"><span class="cr-diff-old">${escHtml(orig)}</span><span class="cr-diff-new">${escHtml(cleanVal)}</span></td>`;
+      }
+      return `<td title="${escHtml(cleanVal)}"><span class="${prev && prev.changed ? "cr-cell-clean" : ""}">${escHtml(cleanVal)}</span></td>`;
+    }).join("");
+    tbody.push(`<tr><td class="cr-row-num-td">${r + 1}</td>${tds}</tr>`);
+  }
+  return `<table class="cr-live-output-table" id="cr-hero-output-table">
+    <thead><tr><th class="cr-row-num-th">#</th>${thead}</tr></thead>
+    <tbody>${tbody.join("")}</tbody>
+  </table>`;
+}
+
 function renderGridWorkbench(includePricingStrip) {
   const zh = i18n.isZh();
   const a = state.analysis;
@@ -844,81 +918,78 @@ function renderGridWorkbench(includePricingStrip) {
 
   const residualSafe = ap.residualPiiInProtectedCols === 0;
 
-  if (state.route === "home" && !state.workbenchOpen) {
-    return `<main class="cr-entry-shell">
-      <div class="cr-entry-grid">
-        <div class="cr-entry-copy">
-          <span class="cr-entry-kicker">GDPR · HIPAA 18 · PIPL · ZERO-UPLOAD PII CLEANROOM</span>
-          <h1 class="cr-entry-h1">${escHtml(i18n.t("hero_title"))}</h1>
-          <p class="cr-entry-lead">${escHtml(i18n.t("hero_sub"))}</p>
-          <div class="cr-entry-actions">
-            <button type="button" class="cr-btn-primary" id="btn-clean-launch">${escHtml(zh ? "运行离线脱敏台" : "Run PII Cleanroom")}</button>
-            <button type="button" class="cr-btn-secondary" id="btn-clean-entry-browse">${escHtml(zh ? "选择 CSV / JSON / XLSX" : "Browse CSV / JSON / XLSX")}</button>
-            <button type="button" class="cr-btn-secondary" id="btn-clean-entry-sample" data-load-sample="finance_ledger">${escHtml(zh ? "载入高危金融样例" : "Load Finance Sample")}</button>
-            <input type="file" id="cr-file-input" accept=".csv,.tsv,.json,.ndjson,.xlsx" aria-label="${escHtml(i18n.t("drop_title"))}" style="display:none;"/>
-          </div>
-          <div class="cr-entry-specs">
-            <span>LUHN · IBAN · GB11643 · SSN</span>
-            <span>SALTED SHA-256 JOIN-SAFE</span>
-            <span>0 B UPLOADED</span>
-          </div>
-          <ul class="cr-entry-points">
-            <li>• ${escHtml(zh ? "数学校验识别银行卡、IBAN、身份证与手机号，逐列保留/掩码/假名/删除" : "Validate Luhn cards, Mod-97 IBANs, SSNs & national IDs with per-column policies")}</li>
-            <li>• ${escHtml(zh ? "导出防篡改双 SHA-256 合规审计证书，零明文 PII 离开浏览器内存" : "Export dual SHA-256 GDPR/HIPAA/PIPL audit receipts with zero plaintext leaks")}</li>
-          </ul>
-        </div>
-        <div class="cr-entry-visual" id="cr-drop-well">
-          <img src="${escHtml(CFG.base)}/assets/hero.jpg" alt="${escHtml(zh ? "Kova Clean 离线医疗与金融数据隐私脱敏净室" : "Kova Clean air-gapped clinical and financial PII redaction cleanroom")}" width="1200" height="750"/>
-          <div class="cr-entry-caption">
-            <span><strong>${a.totalPiiHits} PII Detected</strong> · ${ap.totalNeutralized} Scrubbed</span>
-            <span>${escHtml(zh ? "拖入 CSV/JSON/XLSX 即刻离线脱敏" : "Drop CSV/JSON/XLSX to scrub in RAM")}</span>
-          </div>
-        </div>
-      </div>
-    </main>`;
-  }
+  return `<main class="cr-main cr-native-main">
+    <section class="cr-fold-head cr-fold-centered">
+      <h1 class="cr-direct-h1">${escHtml(i18n.t("hero_title"))}</h1>
+      <p class="cr-direct-sub">${escHtml(i18n.t("hero_sub"))}</p>
+    </section>
 
-  return `<main class="cr-main">
-    <section class="cr-status-strip">
-      <div class="cr-status-copy">
-        <h1>${escHtml(i18n.t("hero_title"))}</h1>
-        <p>${escHtml(i18n.t("hero_sub"))}</p>
+    <section class="cr-rule-chip-bar" aria-label="${escHtml(zh ? "PII 脱敏规则开关" : "PII Redaction Rules")}">
+      <div class="cr-rule-chips-wrap">
+        ${PII_RULE_CHIPS.map((ch) => {
+          const on = state.piiRuleFlags[ch.id] !== false;
+          return `<button type="button" role="switch" class="cr-rule-chip${on ? " is-on" : ""}" data-pii-toggle="${ch.id}" aria-pressed="${on ? "true" : "false"}">
+            <span class="cr-rule-dot" aria-hidden="true"></span>
+            <span>${escHtml(zh ? ch.zh : ch.en)}</span>
+          </button>`;
+        }).join("")}
       </div>
-      <div class="cr-kpi-ledger" aria-label="Live Privacy Telemetry">
-        <div class="cr-kpi-cell risk">
-          <span class="cr-kpi-num" id="kpi-detected">${a.totalPiiHits}</span>
-          <span class="cr-kpi-lbl">${escHtml(i18n.t("kpi_detected"))}</span>
+      <div class="cr-rule-right-pack">
+        <div class="cr-rule-telemetry" id="cr-hero-telemetry">
+          <span class="cr-tele-risk">${escHtml(zh ? "检出" : "Hit")} <strong id="kpi-detected">${a.totalPiiHits}</strong></span>
+          <span class="cr-tele-safe">${escHtml(zh ? "脱敏" : "Clean")} <strong id="kpi-neutralized">${ap.totalNeutralized}</strong></span>
+          <span class="${residualSafe ? "cr-tele-safe" : "cr-tele-risk"}">${escHtml(zh ? "残余" : "Left")} <strong id="kpi-residual">${ap.residualPiiInProtectedCols}</strong></span>
         </div>
-        <div class="cr-kpi-cell safe">
-          <span class="cr-kpi-num" id="kpi-neutralized">${ap.totalNeutralized}</span>
-          <span class="cr-kpi-lbl">${escHtml(i18n.t("kpi_neutralized"))}</span>
+        <button type="button" class="cr-btn-secondary${state.datasetId === "finance_ledger" ? " is-active" : ""}" data-load-sample="finance_ledger">${escHtml(zh ? "金融" : "Finance")}</button>
+        <button type="button" class="cr-btn-secondary${state.datasetId === "hospital_hipaa" ? " is-active" : ""}" data-load-sample="hospital_hipaa">${escHtml(zh ? "医疗" : "HIPAA")}</button>
+      </div>
+    </section>
+
+    <section class="cr-app-window" aria-label="${escHtml(zh ? "隐私净室双栏实时脱敏视窗" : "Privacy Cleanroom Dual-Pane Scrub Window")}">
+      <div class="cr-dual-scrubber" aria-label="${escHtml(zh ? "原始脏数据与实时脱敏对照" : "Raw CSV Input and Live Scrubbed Preview")}">
+        <div class="cr-scrub-pane cr-pane-raw">
+          <label class="cr-hero-dropzone" id="cr-drop-well" for="cr-file-input">
+            <input type="file" id="cr-file-input" accept=".csv,.tsv,.json,.ndjson,.xlsx" aria-label="${escHtml(i18n.t("drop_title"))}"/>
+            <div class="cr-drop-left">
+              <span class="cr-drop-title">${escHtml(zh ? "拖入 CSV / JSON / Excel (.xlsx)" : "Drop CSV, JSON or Excel (.xlsx)")}</span>
+              <span class="cr-drop-formats">${escHtml(state.fileName)} · ${state.rows.length}×${state.headers.length}</span>
+            </div>
+            <span class="cr-drop-pill">${escHtml(zh ? "选文件" : "Browse")}</span>
+          </label>
+          ${state.parseError ? `<div class="notice-bar warn">${escHtml(state.parseError)}</div>` : ""}
+          <div class="cr-raw-head">
+            <span>${escHtml(zh ? "原始脏数据（实时可编辑）" : "Raw CSV Input (Live Edit)")}</span>
+            <span class="mono-data">${escHtml(state.format)}</span>
+          </div>
+          <textarea id="cr-live-raw-csv" class="cr-live-textarea" spellcheck="false" aria-label="${escHtml(zh ? "原始 CSV 脏数据输入" : "Raw CSV dirty data input")}">${escHtml(state.rawText)}</textarea>
         </div>
-        <div class="cr-kpi-cell ${residualSafe ? "safe" : "risk"}">
-          <span class="cr-kpi-num" id="kpi-residual">${ap.residualPiiInProtectedCols}</span>
-          <span class="cr-kpi-lbl">${escHtml(i18n.t("kpi_residual"))}</span>
-        </div>
-        <div class="cr-kpi-cell">
-          <span class="cr-kpi-num" id="kpi-dropped">${ap.droppedColumns.length}</span>
-          <span class="cr-kpi-lbl">${escHtml(i18n.t("kpi_dropped"))}</span>
+
+        <div class="cr-scrub-pane cr-pane-clean">
+          <div class="cr-clean-head">
+            <div>
+              <h2>${escHtml(zh ? "实时脱敏输出" : "Redacted Output")}</h2>
+              <span class="cr-clean-sub">${escHtml(`${state.preset.toUpperCase()} · ${ap.headers.length} cols`)}</span>
+            </div>
+            <div class="cr-clean-tools">
+              <button type="button" class="cr-seg-btn${state.heroOutputMode === "clean" ? " active" : ""}" data-hero-out-mode="clean">${escHtml(zh ? "打码" : "Clean")}</button>
+              <button type="button" class="cr-seg-btn${state.heroOutputMode === "diff" ? " active" : ""}" data-hero-out-mode="diff">${escHtml(zh ? "对比" : "Diff")}</button>
+              <button type="button" class="cr-btn-secondary" id="btn-hero-dl-cert">${escHtml(zh ? "凭证" : "Receipt")}</button>
+              <button type="button" class="cr-btn-primary" id="btn-hero-dl-csv">${escHtml(zh ? "导出 CSV" : "Export CSV")}</button>
+            </div>
+          </div>
+          <div class="cr-dl-receipt${state.lastDownloadMsg ? "" : " hidden"}" id="cr-dl-receipt" role="status" aria-live="polite">
+            <span>${escHtml(state.lastDownloadMsg)}</span>
+          </div>
+          <div class="cr-clean-table-scroll" id="cr-hero-output-host">
+            ${renderHeroOutputTableHtml()}
+          </div>
         </div>
       </div>
     </section>
 
+    <div class="cr-advanced-section" id="cr-advanced-section">
     <div class="cr-workbench-frame">
       <aside class="cr-policy-dock" aria-label="Privacy Policy Controls">
-        <section class="cr-dock-card">
-          <div class="cr-dock-head">
-            <h2>${escHtml(i18n.t("dock_ingest"))}</h2>
-            <span class="cr-dock-badge">${escHtml(i18n.t("dock_ingest_badge"))}</span>
-          </div>
-          <div class="cr-drop-well" id="cr-drop-well">
-            <input type="file" id="cr-file-input" accept=".csv,.tsv,.json,.ndjson,.xlsx" aria-label="${escHtml(i18n.t("drop_title"))}"/>
-            <span class="cr-drop-title">${escHtml(i18n.t("drop_title"))}</span>
-            <span class="cr-drop-formats">${escHtml(i18n.t("drop_formats"))}</span>
-          </div>
-          ${state.parseError ? `<div class="notice-bar warn">${escHtml(state.parseError)}</div>` : ""}
-        </section>
-
         <section class="cr-dock-card">
           <div class="cr-dock-head">
             <h2>${escHtml(i18n.t("dock_samples"))}</h2>
@@ -1034,6 +1105,7 @@ function renderGridWorkbench(includePricingStrip) {
 
         ${renderAuditDock()}
       </section>
+    </div>
     </div>
 
     ${includePricingStrip ? renderCompactPricingSection() : ""}
@@ -1569,11 +1641,57 @@ function wireEvents() {
     });
   });
 
+  // Hero PII rule toggle chips (real live engine recomputation)
+  document.querySelectorAll("[data-pii-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-pii-toggle");
+      state.piiRuleFlags[key] = state.piiRuleFlags[key] === false;
+      applyPiiRuleFlagsToColumns();
+      renderApp();
+    });
+  });
+
+  // Hero output mode toggle (Sanitized / Diff)
+  document.querySelectorAll("[data-hero-out-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.heroOutputMode = btn.getAttribute("data-hero-out-mode") || "clean";
+      renderApp();
+    });
+  });
+
+  // Live raw CSV textarea editor (recomputes right output table in-place without losing focus)
+  let rawEditTimer = null;
+  document.getElementById("cr-live-raw-csv")?.addEventListener("input", (ev) => {
+    const val = ev.target.value;
+    clearTimeout(rawEditTimer);
+    rawEditTimer = setTimeout(() => {
+      try {
+        const parsed = ENG.parseTabularText(val, state.fileName || "pasted.csv");
+        if (parsed.headers.length && parsed.rows.length) {
+          state.rawText = val;
+          state.headers = parsed.headers;
+          state.rows = parsed.rows;
+          state.parseError = "";
+          state.analysis = ENG.analyzeDataset(state.headers, state.rows);
+          applyPiiRuleFlagsToColumns();
+          const outHost = document.getElementById("cr-hero-output-host");
+          if (outHost) outHost.innerHTML = renderHeroOutputTableHtml();
+          const setNum = (id, v) => { const n = document.getElementById(id); if (n) n.textContent = String(v); };
+          setNum("kpi-detected", state.analysis.totalPiiHits);
+          setNum("kpi-neutralized", state.applied.totalNeutralized);
+          setNum("kpi-residual", state.applied.residualPiiInProtectedCols);
+        }
+      } catch {}
+    }, 180);
+  });
+
   // Real File Downloads (CSV / JSON / Compliance Audit Certificate)
-  document.getElementById("btn-dl-csv")?.addEventListener("click", () => {
+  const dlCsvHandler = () => {
     triggerRealDownload(state.applied.csvOutput, `kova_clean_${baseCleanSlug()}_sanitized.csv`, "text/csv");
     renderApp();
-  });
+  };
+  document.getElementById("btn-dl-csv")?.addEventListener("click", dlCsvHandler);
+  document.getElementById("btn-hero-dl-csv")?.addEventListener("click", dlCsvHandler);
   document.getElementById("btn-dl-json")?.addEventListener("click", () => {
     triggerRealDownload(state.applied.jsonOutput, `kova_clean_${baseCleanSlug()}_sanitized.json`, "application/json");
     renderApp();
@@ -1587,6 +1705,7 @@ function wireEvents() {
     renderApp();
   };
   document.getElementById("btn-dl-cert")?.addEventListener("click", dlCertHandler);
+  document.getElementById("btn-hero-dl-cert")?.addEventListener("click", dlCertHandler);
   document.getElementById("btn-dl-cert-dock")?.addEventListener("click", dlCertHandler);
 
   // Nested JSON workbench events

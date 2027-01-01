@@ -1528,64 +1528,89 @@ h1, h2 {
 }
 
 /* ============================================================================
- * Two-State Automotive Developer Entry (MF-G09-7665 & developer_engineering IQR)
+ * Native Automotive Bus Oscilloscope HUD (Vector CANalyzer)
  * ============================================================================ */
-.osc-entry-main {
+.osc-scope-deck {
   flex: 1 0 auto;
   width: 100%;
-  max-width: 1120px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 56px 28px 44px;
+  padding: 26px 28px 36px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 24px;
+  gap: 18px;
 }
 .osc-entry-head {
-  max-width: 900px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
-}
-.osc-entry-kicker {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  color: var(--amber-bright);
+  gap: 12px;
 }
 .osc-entry-head h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(32px, 3.2vw, 44px);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  font-size: clamp(26px, 2.2vw, 32px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   font-weight: 700;
   color: var(--ink-primary);
 }
 .osc-entry-lead {
   margin: 0;
-  max-width: 720px;
-  font-size: 16px;
-  line-height: 1.58;
+  max-width: 80ch;
+  font-size: 14.5px;
+  line-height: 1.56;
   color: var(--ink-secondary);
+}
+.osc-entry-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  width: 100%;
+}
+.osc-chip-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.osc-chip-btn {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--hairline-strong);
+  background: var(--l2-panel);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.osc-chip-btn:hover {
+  border-color: var(--amber);
+  color: var(--ink-primary);
+}
+.osc-chip-btn.active {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  color: var(--amber-bright);
 }
 .osc-entry-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 6px;
+  gap: 12px 16px;
+  margin-top: 2px;
 }
 .osc-entry-cta {
-  min-height: 44px;
-  padding: 0 24px;
+  min-height: 40px;
+  padding: 0 20px;
   border: none;
   border-radius: var(--r-sm);
   background: var(--amber);
   color: #07131E;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -1593,13 +1618,13 @@ h1, h2 {
   background: var(--amber-bright);
 }
 .osc-entry-import {
-  min-height: 44px;
-  padding: 0 20px;
+  min-height: 40px;
+  padding: 0 18px;
   border: 1px solid var(--hairline-strong);
   border-radius: var(--r-sm);
   background: var(--l2-panel);
   color: var(--ink-primary);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 620;
   cursor: pointer;
 }
@@ -1610,15 +1635,15 @@ h1, h2 {
 .osc-entry-proto {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 20px;
+  gap: 8px 14px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--ink-muted);
 }
 .osc-entry-scope {
-  margin: 8px 0 0;
-  width: min(760px, 100%);
-  height: 156px;
+  margin: 0;
+  width: 100%;
+  height: 342px;
   border-radius: var(--r-md);
   border: 1px solid var(--amber-border);
   background: #0F1A2A;
@@ -1647,11 +1672,11 @@ h1, h2 {
 }
 
 @media (max-width: 640px) {
-  .osc-entry-main {
-    padding: 24px 16px 32px;
+  .osc-scope-deck {
+    padding: 18px 16px 28px;
   }
   .osc-entry-scope {
-    height: 160px;
+    height: 220px;
   }
 }
 
@@ -1673,10 +1698,10 @@ h1, h2 {
     color: #0F172A !important;
     font-size: 10.5pt !important;
   }
-  body::before, .osc-chrome, .osc-mobile-drawer, .site-footer, .osc-entry-actions, .commercial-ribbon, .btn-primary, .btn-secondary {
+  body::before, .osc-chrome, .osc-mobile-drawer, .site-footer, .osc-entry-actions, .osc-entry-toolbar, .commercial-ribbon, .btn-primary, .btn-secondary {
     display: none !important;
   }
-  .osc-deck, .osc-entry-main {
+  .osc-deck, .osc-scope-deck {
     max-width: none !important;
     padding: 0 !important;
   }

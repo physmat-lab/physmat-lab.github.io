@@ -5,13 +5,15 @@ PhysMat
 
 4D Optics
 
+Kova 20
+
+Stations
+
 Silicon EDA
 
 Benchmarks
 
 Pricing
-
-Journal
 
 Tools
 
@@ -23,13 +25,15 @@ PhysMat
 
 4D Optics
 
+Kova 20
+
+Stations
+
 Silicon EDA
 
 Benchmarks
 
 Pricing
-
-Journal
 
 Labs & Docs
 
@@ -39,7 +43,7 @@ Free PBR Calibrator
 
 Enterprise & NDA
 
-Repro & API Docs
+Journal & Docs
 
 Get Pack $199
 
@@ -276,7 +280,3 @@ Equal-RMSE Target
 #3
 
 Blender Cycles Random-Walk SSS (256 spp)
-
-0 KB
-
-Offline Raymarch

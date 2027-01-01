@@ -1868,27 +1868,168 @@ function bindVaultDrawerEvents() {
   });
 }
 
+function renderQuickPreviewInner(calc) {
+  const d = calc.doc;
+  const zh = i18n.isZh();
+  const docType = Engine.normalizeDocType(d.doc_type);
+  const badgeMap = {
+    INVOICE: zh ? "正式发票" : "INVOICE",
+    ESTIMATE: zh ? "工程报价单" : "ESTIMATE",
+    RECEIPT: zh ? "已付收据" : "PAID RECEIPT",
+  };
+  const badgeCls = docType === "RECEIPT" ? "is-paid" : docType === "ESTIMATE" ? "is-est" : "is-inv";
+  const rowsHtml = calc.lines.slice(0, 3).map((ln, idx) => `
+    <tr>
+      <td>${escHtml(d.items[idx]?.desc || (zh ? `项目 ${idx + 1}` : `Item ${idx + 1}`))}</td>
+      <td class="mono-num num">${escHtml(String(d.items[idx]?.qty ?? 1))}</td>
+      <td class="mono-num num">${escHtml(Engine.fmtMoney(Engine.toCents(d.items[idx]?.unit_price || 0), d.currency))}</td>
+      <td class="mono-num num strong">${escHtml(ln.line_total_formatted)}</td>
+    </tr>
+  `).join("");
+
+  return `
+    <div class="kb-qpaper-bar"></div>
+    <div class="kb-qpaper-head">
+      <div>
+        <div class="kb-qpaper-brand">${escHtml(d.contractor || "Kova Field Services")}</div>
+        <div class="kb-qpaper-sub">${escHtml(d.contractor_address || (zh ? "现场施工与维护服务" : "Licensed Trade & Field Services"))}</div>
+      </div>
+      <div class="kb-qpaper-right">
+        <span class="kb-qpaper-badge ${badgeCls}">${escHtml(badgeMap[docType] || docType)}</span>
+        <div class="kb-qpaper-num mono-num">#${escHtml(d.doc_number || "INV-2027-01")}</div>
+      </div>
+    </div>
+    <div class="kb-qpaper-meta">
+      <div><span>${escHtml(zh ? "客户" : "Bill To")}:</span> <strong>${escHtml(d.client || (zh ? "待填写客户" : "Client Name"))}</strong></div>
+      <div><span>${escHtml(zh ? "开具日期" : "Issued")}:</span> <span class="mono-num">${escHtml(d.issue_date || "")}</span></div>
+    </div>
+    <table class="kb-qpaper-table">
+      <thead>
+        <tr>
+          <th>${escHtml(zh ? "服务 / 材料明细" : "Description")}</th>
+          <th class="num">${escHtml(zh ? "数量" : "Qty")}</th>
+          <th class="num">${escHtml(zh ? "单价" : "Rate")}</th>
+          <th class="num">${escHtml(zh ? "金额" : "Amount")}</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="kb-qpaper-totals">
+      <div class="kb-qpaper-tot-row"><span>${escHtml(zh ? "税前小计" : "Subtotal")}</span><span class="mono-num">${escHtml(calc.formatted.subtotal)}</span></div>
+      <div class="kb-qpaper-tot-row"><span>${escHtml(zh ? `税额 (${Number(d.tax_rate_pct || 0)}%)` : `Tax (${Number(d.tax_rate_pct || 0)}%)`)}</span><span class="mono-num">${escHtml(calc.formatted.tax)}</span></div>
+      <div class="kb-qpaper-tot-row grand"><span>${escHtml(zh ? "应付总额" : "Total Due")}</span><span class="mono-num">${escHtml(calc.formatted.grand_total)}</span></div>
+    </div>
+    <div class="kb-qpaper-foot">
+      <svg class="kb-qpaper-sig" viewBox="0 0 180 34" fill="none" aria-hidden="true">
+        <path d="M8 24 C22 8, 34 28, 48 16 C60 6, 68 26, 86 15 C102 6, 118 22, 138 14 C150 10, 162 18, 172 15" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+        <line x1="6" y1="30" x2="174" y2="30" stroke="#cbd5e1" stroke-width="1"/>
+      </svg>
+      <span>${escHtml(zh ? "PDF 1.4 · 整数分精算" : "Exact-cent PDF 1.4")}</span>
+    </div>
+  `;
+}
+
 function renderEntryHero() {
   const zh = i18n.isZh();
-  const heroSrc = BASE === "." ? "./assets/hero.jpg?v=6bcfb65a" : `${BASE}/assets/hero.jpg?v=6bcfb65a`;
-  return `<main class="kb-entry-main">
-    <section class="kb-entry-copy">
-      <div class="kb-entry-kicker">${escHtml(zh ? "现场工匠 · 零登录整数分报价与 PDF 1.4 发票" : "Field Trades · Zero-Login Integer-Cent Quote & PDF Studio")}</div>
-      <h1 class="kb-entry-h1">${escHtml(zh ? "10 秒出齐工地报价单与手签发票" : "Field Quotes & Signed PDF Invoices in 10 Seconds")}</h1>
-      <p class="kb-entry-lead">${escHtml(zh ? "电工、木工、管道与焊工预设即开即用，支持毛利反算、手写电子签名与无网 PDF 1.4 直接下载，全程 0 字节上传。" : "Electrician, carpenter, plumber, and welder presets with margin back-solving, handwritten e-signatures, and offline PDF 1.4 export.")}</p>
-      <div class="kb-entry-actions">
-        <button type="button" class="kb-entry-btn-primary" id="btn-enter-workbench">${escHtml(zh ? "生成报价单与发票" : "Generate Quote & Invoice")}</button>
-        <button type="button" class="kb-entry-btn-secondary" id="btn-enter-sample">${escHtml(zh ? "加载电工示例" : "Load Electrician Sample")}</button>
+  if (!Array.isArray(state.doc.items) || state.doc.items.length < 2) {
+    state.doc = Engine.cloneTradePreset("electrician", state.doc.doc_type || "INVOICE");
+  }
+  const calc = Engine.calculateJobLedger(state.doc);
+  const d = state.doc;
+  const docType = Engine.normalizeDocType(d.doc_type);
+  const presets = [
+    { key: "electrician", zh: "电工", en: "Electrician" },
+    { key: "carpenter", zh: "木工", en: "Carpenter" },
+    { key: "plumber", zh: "管道", en: "Plumber" },
+    { key: "welder", zh: "焊工", en: "Welder" },
+  ];
+  const visibleItems = d.items.slice(0, 2);
+
+  return `<main class="kb-calc-main">
+    <section class="kb-calc-top">
+      <div class="kb-calc-head">
+        <h1 class="kb-calc-h1">${escHtml(zh ? "Kova Bill — 工地报价单与手签 PDF 发票" : "Kova Bill — Field Invoice")}</h1>
+        <p class="kb-calc-lead">${escHtml(zh ? "填客户、工时与税率，实时核算总额并导出 PDF 1.4 发票。" : "Edit client, labor, and tax below to export a signed PDF 1.4.")}</p>
       </div>
-      <div class="kb-entry-metrics">
-        <span><strong>PDF 1.4</strong> ${escHtml(zh ? "纯本机直出" : "Native Client Export")}</span>
-        <span><strong>0 B</strong> ${escHtml(zh ? "客户信息外传" : "Uploaded to Cloud")}</span>
-        <span><strong>$79/yr</strong> ${escHtml(zh ? "比竞品省 57%" : "57% Less Than Incumbents")}</span>
+      <div class="kb-calc-presets" role="group" aria-label="${escHtml(zh ? "快捷工种预设" : "Trade presets")}">
+        ${presets.map((p) => `<button type="button" class="kb-preset-chip" data-quick-preset="${p.key}">${escHtml(zh ? p.zh : p.en)}</button>`).join("")}
       </div>
     </section>
-    <figure class="kb-entry-visual">
-      <img class="kb-entry-hero-img" src="${escHtml(heroSrc)}" alt="${escHtml(zh ? "胡桃木工坊台面上的黄铜游标卡尺、卷尺、木工铅笔与皮质工匠手套" : "Brass vernier caliper, tape measure, carpenter pencil, and leather work gloves on walnut workbench")}" width="1280" height="720" fetchpriority="high"/>
-    </figure>
+
+    <section class="kb-stage-window" aria-label="${escHtml(zh ? "工地发票实时核算与纸面预览舞台" : "Live Invoice Calculator & Paper Preview Stage")}">
+      <div class="kb-calc-grid">
+        <div class="kb-calc-editor" aria-label="${escHtml(zh ? "实时发票与报价单编辑区" : "Live invoice line-item calculator")}">
+          <div class="kb-qrow-3">
+            <div class="kb-field">
+              <label for="kb-q-client">${escHtml(zh ? "客户名称" : "Client Name")}</label>
+              <input type="text" id="kb-q-client" value="${escHtml(d.client || "")}" placeholder="${escHtml(zh ? "输入客户或甲方单位" : "Client or property name")}"/>
+            </div>
+            <div class="kb-field">
+              <label for="kb-q-doctype">${escHtml(zh ? "单据类型" : "Document Type")}</label>
+              <select id="kb-q-doctype">
+                <option value="INVOICE" ${docType === "INVOICE" ? "selected" : ""}>${escHtml(zh ? "正式发票" : "Invoice")}</option>
+                <option value="ESTIMATE" ${docType === "ESTIMATE" ? "selected" : ""}>${escHtml(zh ? "工程报价单" : "Estimate")}</option>
+                <option value="RECEIPT" ${docType === "RECEIPT" ? "selected" : ""}>${escHtml(zh ? "付讫收据" : "Paid Receipt")}</option>
+              </select>
+            </div>
+            <div class="kb-field">
+              <label for="kb-q-tax">${escHtml(zh ? "税率 (%)" : "Tax (%)")}</label>
+              <input type="number" id="kb-q-tax" class="mono-num" step="0.25" min="0" max="30" value="${escHtml(String(d.tax_rate_pct ?? 8.25))}"/>
+            </div>
+          </div>
+
+          <div class="kb-qitems-box">
+            <div class="kb-qitems-hdr">
+              <span>${escHtml(zh ? "项目 / 工时说明" : "Line Item")}</span>
+              <span>${escHtml(zh ? "数量" : "Qty")}</span>
+              <span>${escHtml(zh ? "单价" : "Rate")}</span>
+            </div>
+            ${visibleItems.map((it, idx) => `
+              <div class="kb-qitem-row">
+                <input type="text" id="kb-q-desc-${idx}" aria-label="${escHtml(zh ? `第 ${idx + 1} 项名称` : `Item ${idx + 1} description`)}" data-qitem-field="desc" data-qidx="${idx}" value="${escHtml(it.desc || "")}"/>
+                <input type="number" id="kb-q-qty-${idx}" class="mono-num" aria-label="${escHtml(zh ? `第 ${idx + 1} 项数量` : `Item ${idx + 1} quantity`)}" step="0.5" min="0" data-qitem-field="qty" data-qidx="${idx}" value="${escHtml(String(it.qty ?? 1))}"/>
+                <input type="number" id="kb-q-rate-${idx}" class="mono-num" aria-label="${escHtml(zh ? `第 ${idx + 1} 项单价` : `Item ${idx + 1} unit price`)}" step="1" min="0" data-qitem-field="unit_price" data-qidx="${idx}" value="${escHtml(String(it.unit_price ?? 0))}"/>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="kb-calc-actions">
+            <button type="button" class="kb-entry-btn-primary" id="kb-q-download-pdf">${escHtml(zh ? "导出 PDF 1.4 发票" : "Export PDF 1.4")}</button>
+            <button type="button" class="kb-entry-btn-secondary" id="btn-enter-workbench">${escHtml(zh ? "手签与更多明细 →" : "Sign & Full Editor →")}</button>
+          </div>
+
+          <div class="kb-calc-summary-strip" id="kb-q-live-summary">
+            <span>${escHtml(zh ? "当前总额" : "Total")}: <strong class="mono-num">${escHtml(calc.formatted.grand_total)}</strong></span>
+            <span>${escHtml(zh ? `共 ${d.items.length} 条明细` : `${d.items.length} line items`)}</span>
+          </div>
+        </div>
+
+        <aside class="kb-calc-preview" aria-label="${escHtml(zh ? "实时单据纸面预览" : "Live paper invoice preview")}">
+          <div class="kb-qpaper-sheet" id="kb-q-preview-host">
+            ${renderQuickPreviewInner(calc)}
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="kb-calc-specs" aria-label="${escHtml(zh ? "单据与计费核心规格" : "Billing & PDF specifications")}">
+      <div class="kb-spec-card">
+        <strong>PDF 1.4</strong>
+        <span>${escHtml(zh ? "直接输出可打印矢量标准发票、报价单与付讫收据" : "Native printable vector Invoice, Estimate, and Paid Receipt")}</span>
+      </div>
+      <div class="kb-spec-card">
+        <strong>${escHtml(zh ? "整数分精算" : "Integer-Cent Math")}</strong>
+        <span>${escHtml(zh ? "人工、材料、折扣与税额全程精确至分，零浮点误差" : "Exact cent-level labor, material, discount, and tax totals")}</span>
+      </div>
+      <div class="kb-spec-card">
+        <strong>${escHtml(zh ? "四大工种模板" : "4 Trade Presets")}</strong>
+        <span>${escHtml(zh ? "内置电工、木工、管道与焊工单价库，支持手写电子签字" : "Electrician, carpenter, plumber & welder rate books with e-sign")}</span>
+      </div>
+      <div class="kb-spec-card">
+        <strong>$79 / yr</strong>
+        <span>${escHtml(zh ? "对比同类工地开票应用年省 57%，离线授权码长期有效" : "57% less than legacy trade billing apps · offline signed key")}</span>
+      </div>
+    </section>
   </main>`;
 }
 
@@ -1989,14 +2130,56 @@ function renderDesk() {
 
   bindGlobalChromeEvents();
   if (isEntryState) {
+    const syncQuickPreview = () => {
+      persistDraftAndProfile();
+      const calc = Engine.calculateJobLedger(state.doc);
+      const host = document.getElementById("kb-q-preview-host");
+      if (host) host.innerHTML = renderQuickPreviewInner(calc);
+      const sum = document.getElementById("kb-q-live-summary");
+      const zh = i18n.isZh();
+      if (sum) {
+        sum.innerHTML = `<span>${escHtml(zh ? "当前总额" : "Live Total")}: <strong class="mono-num">${escHtml(calc.formatted.grand_total)}</strong></span><span>${escHtml(zh ? `共 ${state.doc.items.length} 条明细 · 整数分无浮点误差` : `${state.doc.items.length} line items · exact integer-cent math`)}</span>`;
+      }
+    };
+    document.getElementById("kb-q-client")?.addEventListener("input", (ev) => {
+      state.doc.client = ev.target.value;
+      syncQuickPreview();
+    });
+    document.getElementById("kb-q-doctype")?.addEventListener("change", (ev) => {
+      state.doc.doc_type = ev.target.value;
+      syncQuickPreview();
+    });
+    document.getElementById("kb-q-tax")?.addEventListener("input", (ev) => {
+      const v = parseFloat(ev.target.value);
+      state.doc.tax_rate_pct = Number.isFinite(v) && v >= 0 ? v : 0;
+      syncQuickPreview();
+    });
+    document.querySelectorAll("[data-qitem-field]").forEach((el) => {
+      el.addEventListener("input", (ev) => {
+        const idx = Number(el.getAttribute("data-qidx"));
+        const field = el.getAttribute("data-qitem-field");
+        if (!state.doc.items[idx]) return;
+        if (field === "desc") state.doc.items[idx].desc = ev.target.value;
+        else {
+          const num = parseFloat(ev.target.value);
+          state.doc.items[idx][field] = Number.isFinite(num) && num >= 0 ? num : 0;
+        }
+        syncQuickPreview();
+      });
+    });
+    document.querySelectorAll("[data-quick-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-quick-preset");
+        state.doc = Engine.cloneTradePreset(key, state.doc.doc_type || "INVOICE");
+        persistDraftAndProfile();
+        renderDesk();
+      });
+    });
+    document.getElementById("kb-q-download-pdf")?.addEventListener("click", () => {
+      handleDownloadPdf();
+    });
     document.getElementById("btn-enter-workbench")?.addEventListener("click", () => {
       state.workbenchOpen = true;
-      renderDesk();
-    });
-    document.getElementById("btn-enter-sample")?.addEventListener("click", () => {
-      state.doc = Engine.cloneTradePreset("electrician", state.doc.doc_type || "INVOICE");
-      state.workbenchOpen = true;
-      persistDraftAndProfile();
       renderDesk();
     });
     return;

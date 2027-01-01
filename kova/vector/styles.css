@@ -1458,62 +1458,110 @@ h1, h2 {
 }
 
 /* ============================================================================
- * Two-State Blueprint Entry Split (MF-G09-7665 & MF-G09-7689: Asymmetric CAD Split)
+ * Native CAD Blueprint Live Repair HUD (KiCad / Onshape)
  * ============================================================================ */
-.kv-entry-main {
+.kv-cad-deck {
   flex: 1 0 auto;
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 28px 28px 40px;
+  padding: 24px 28px 36px;
   display: grid;
-  grid-template-columns: minmax(320px, 0.36fr) minmax(0, 0.64fr);
+  grid-template-columns: minmax(350px, 0.40fr) minmax(0, 0.60fr);
   align-items: center;
-  gap: 32px;
+  gap: 28px;
 }
 .kv-entry-copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
-}
-.kv-entry-kicker {
-  font-family: var(--font-num);
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  color: var(--kv-laser-orange);
+  gap: 14px;
 }
 .kv-entry-copy h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(32px, 3vw, 44px);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-size: clamp(26px, 2.25vw, 33px);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
   font-weight: 700;
   color: var(--kv-ink);
 }
 .kv-entry-lead {
   margin: 0;
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.56;
   color: var(--kv-ink-2);
+}
+.kv-cad-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--kv-radius-md);
+  border: 1px solid var(--kv-hairline-strong);
+  background: var(--kv-l1);
+}
+.kv-tol-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.kv-tol-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--kv-ink-2);
+}
+.kv-tol-head span {
+  color: var(--kv-cyan-hover);
+  font-weight: 700;
+}
+.kv-tol-box input[type="range"] {
+  width: 100%;
+  accent-color: var(--kv-cyan);
+  cursor: pointer;
+}
+.kv-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kv-chip-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: var(--kv-radius-xs);
+  border: 1px solid var(--kv-hairline-strong);
+  background: var(--kv-l2);
+  color: var(--kv-ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.kv-chip-btn:hover {
+  border-color: var(--kv-cyan);
+  color: var(--kv-ink);
+}
+.kv-chip-btn.active {
+  background: var(--kv-cyan-soft);
+  border-color: var(--kv-cyan);
+  color: var(--kv-cyan-hover);
 }
 .kv-entry-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 6px;
+  gap: 10px;
 }
 .kv-entry-cta {
-  min-height: 44px;
-  padding: 0 22px;
+  min-height: 40px;
+  padding: 0 18px;
   border: none;
   border-radius: var(--kv-radius-sm);
   background: var(--kv-cyan);
   color: #07121A;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -1521,13 +1569,13 @@ h1, h2 {
   background: var(--kv-cyan-hover);
 }
 .kv-entry-import {
-  min-height: 44px;
-  padding: 0 18px;
+  min-height: 40px;
+  padding: 0 15px;
   border: 1px solid var(--kv-hairline-strong);
   border-radius: var(--kv-radius-sm);
   background: var(--kv-l2);
   color: var(--kv-ink);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 620;
   cursor: pointer;
 }
@@ -1538,17 +1586,16 @@ h1, h2 {
 .kv-entry-specs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
+  gap: 6px 12px;
   font-family: var(--font-num);
   font-size: 12px;
   color: var(--kv-ink-3);
-  margin-top: 4px;
 }
 .kv-entry-viewport {
   margin: 0;
   position: relative;
   width: 100%;
-  height: clamp(360px, 68vh, 640px);
+  height: clamp(380px, 68vh, 620px);
   border-radius: var(--kv-radius-md);
   border: 1px solid var(--kv-cyan-border);
   background: var(--kv-viewport);
@@ -1577,7 +1624,7 @@ h1, h2 {
 }
 
 @media (max-width: 980px) {
-  .kv-entry-main {
+  .kv-cad-deck {
     grid-template-columns: 1fr;
     padding: 20px 16px 32px;
     gap: 20px;
@@ -1605,10 +1652,10 @@ h1, h2 {
     color: #11161E !important;
     font-size: 10.5pt !important;
   }
-  body::before, .kv-chrome, .kv-mobile-drawer, .site-footer, .kv-entry-actions, .kv-action-stack, .kv-export-dock {
+  body::before, .kv-chrome, .kv-mobile-drawer, .site-footer, .kv-entry-actions, .kv-cad-controls, .kv-action-stack, .kv-export-dock {
     display: none !important;
   }
-  .kv-main, .kv-entry-main {
+  .kv-main, .kv-cad-deck {
     max-width: none !important;
     padding: 0 !important;
   }

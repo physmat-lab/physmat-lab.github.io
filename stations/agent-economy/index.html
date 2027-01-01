@@ -3,11 +3,14 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="theme-color" content="#0a1712"/>
   <title>Pact Developer Tools — MCP, Actions, IDE &amp; CLI</title>
   <meta name="description" content="Developer integrations exposing verified physics, compliance, and manufacturing routines via MCP servers, OpenAPI/x402 endpoints, GitHub Actions, IDE plugins, workflow nodes, and CLI."/>
+  <link rel="canonical" href="https://physmatlab.com/stations/agent-economy/"/>
   <link rel="icon" type="image/svg+xml" href="/kova/favicon.svg"/>
   <link rel="apple-touch-icon" href="https://physmatlab.com/apple-touch-icon.png"/>
   <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://physmatlab.com/stations/agent-economy/"/>
   <meta property="og:title" content="Pact Developer Tools — MCP, Actions, IDE &amp; CLI"/>
   <meta property="og:description" content="Developer integrations exposing verified physics, compliance, and manufacturing routines via MCP servers, OpenAPI/x402 endpoints, GitHub Actions, IDE plugins, workflow nodes, and CLI."/>
   <meta property="og:image" content="https://physmatlab.com/stations/og/og_pact_mcp.png"/>
@@ -23,94 +26,146 @@
   :root{
     --font-sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",sans-serif;
     --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",monospace;
-    --bg:#fafaf8;--surface:#ffffff;--ink:#111317;--muted:#525b68;--line:#e4e2dc;--accent:#111317;
+    --font-serif:Georgia,"Iowan Old Style","Noto Serif SC","PingFang SC","Microsoft YaHei UI",serif;
+    --font-geo:"Plus Jakarta Sans","DM Sans","Geist",-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",sans-serif;
+    --font-display:"Space Grotesk","Geist",-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei UI",sans-serif;
+    --font-heading:var(--font-sans);
+    --bg:#ebe5d9;--surface:#f7f3eb;--ink:#1b1f26;--muted:#525a66;--line:#d7cebe;--accent:#c2491d;--accent-ink:#ffffff;
+    --header-bg:rgba(235,229,217,.92);--hero-bg:#dfd7c7;--hero-ink:#1b1f26;--hero-muted:#47505c;--btn-ghost-line:rgba(27,31,38,.26);
+    --card-hover:#1b1f26;--card-shadow:0 1px 2px rgba(17,19,23,.05);
+  }
+  /* Theme 0: Stations Hub — Warm Architectural Stone Atelier */
+  body.theme-hub{
+    --bg:#f5f4f0;--surface:#fcfbf9;--ink:#181b20;--muted:#545c68;--line:#e4e2dc;--accent:#c2491d;--accent-ink:#ffffff;
+    --header-bg:rgba(245,244,240,.94);--hero-bg:#efede8;--hero-ink:#181b20;--hero-muted:#4a525e;--btn-ghost-line:rgba(24,27,32,.24);
+    --font-heading:var(--font-sans);--card-hover:#c2491d;
+  }
+  /* Theme 1: Faro Shaders — Deep Marine Optical Darkroom */
+  body.theme-shaders{
+    --bg:#0d131a;--surface:#131c27;--ink:#eef4fa;--muted:#99adc2;--line:#223244;--accent:#e0a43b;--accent-ink:#0c131c;
+    --header-bg:rgba(13,19,26,.94);--hero-bg:#0f161f;--hero-ink:#f2f6fb;--hero-muted:#b2c4d6;--btn-ghost-line:rgba(147,197,253,.32);
+    --font-heading:var(--font-display);--card-hover:#38bdf8;--card-shadow:0 10px 28px rgba(3,9,17,.36);
+  }
+  /* Theme 2: Vero Datasets — Precision Slate-Blue Calibration Bench */
+  body.theme-synthdata{
+    --bg:#edf1f5;--surface:#f8fafc;--ink:#122030;--muted:#4d5f73;--line:#d2dbe4;--accent:#1d4ed8;--accent-ink:#ffffff;
+    --header-bg:rgba(237,241,245,.94);--hero-bg:#e7ecf2;--hero-ink:#122030;--hero-muted:#405266;--btn-ghost-line:rgba(18,32,48,.24);
+    --font-heading:var(--font-sans);--card-hover:#1d4ed8;
+  }
+  /* Theme 3: Takt Solvers — Swiss Ivory Architectural Drafting Paper */
+  body.theme-solvers{
+    --bg:#f6f3ed;--surface:#fcfbf8;--ink:#1a1917;--muted:#59544b;--line:#e3ddd2;--accent:#c53028;--accent-ink:#ffffff;
+    --header-bg:rgba(246,243,237,.94);--hero-bg:#f1ede5;--hero-ink:#1a1917;--hero-muted:#4c473e;--btn-ghost-line:rgba(26,25,23,.24);
+    --font-heading:var(--font-serif);--card-hover:#c53028;
+  }
+  /* Theme 4: Pact Developer Tools — Emerald Terminal Darkroom */
+  body.theme-agent{
+    --bg:#0b120f;--surface:#111d18;--ink:#eaf5ef;--muted:#93b0a3;--line:#1e352b;--accent:#10b981;--accent-ink:#07130d;
+    --header-bg:rgba(11,18,15,.94);--hero-bg:#0e1713;--hero-ink:#edf8f2;--hero-muted:#a2bfb2;--btn-ghost-line:rgba(52,211,153,.32);
+    --font-heading:var(--font-mono);--card-hover:#34d399;--card-shadow:0 10px 28px rgba(2,12,8,.42);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
-  header{position:sticky;top:0;z-index:30;background:rgba(250,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav{max-width:1160px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:720;font-size:16.5px;letter-spacing:-0.025em;white-space:nowrap}
-  .nav-links{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:500;color:var(--muted)}
+  header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:720;font-size:16px;letter-spacing:-0.02em;white-space:nowrap}
+  .brand-dot{width:8px;height:8px;border-radius:999px;background:var(--accent);display:inline-block}
+  .nav-links{display:flex;align-items:center;gap:18px;font-size:13.5px;font-weight:500;color:var(--muted)}
   .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
-  .nav-links a[aria-current="page"]{font-weight:620}
-  .lang-btn{border:none;background:transparent;color:var(--muted);padding:6px 4px;font-size:13px;font-weight:560;cursor:pointer;min-height:36px;white-space:nowrap}
+  .nav-links a[aria-current="page"]{font-weight:650;color:var(--accent)}
+  .nav-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .cmdk-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:5px 10px;border-radius:7px;font-family:var(--font-mono);font-size:12px;cursor:pointer;min-height:32px;white-space:nowrap}
+  .cmdk-btn:hover{border-color:var(--accent);color:var(--ink)}
+  .lang-btn{border:1px solid transparent;background:transparent;color:var(--muted);padding:6px 8px;font-size:13px;font-weight:560;cursor:pointer;min-height:36px;white-space:nowrap}
   .lang-btn:hover{color:var(--ink)}
-  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);min-height:440px;display:flex;align-items:center;background:#101216;color:#f5f6f8}
-  .hero.light-hero{background:#f3f1ec;color:#111317}
-  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% center;opacity:.92}
-  .hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,18,.94) 0%,rgba(12,14,18,.78) 44%,rgba(12,14,18,.12) 100%)}
-  .hero.light-hero .hero-scrim{background:linear-gradient(90deg,rgba(245,244,240,.96) 0%,rgba(245,244,240,.82) 45%,rgba(245,244,240,.08) 100%)}
-  .hero-inner{position:relative;z-index:2;max-width:1160px;width:100%;margin:0 auto;padding:56px 24px}
-  .hero-copy{max-width:580px}
-  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.72;margin:0 0 12px}
-  .hero h1{margin:0 0 14px;font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-0.035em}
-  .hero p{margin:0 0 24px;font-size:16.5px;line-height:1.58;opacity:.88}
+  /* Diverse Hero Compositions */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--hero-bg);color:var(--hero-ink)}
+  .hero-fullbleed{min-height:450px;display:flex;align-items:center}
+  .hero-fullbleed .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% center;opacity:.88}
+  .hero-fullbleed .hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,22,34,.95) 0%,rgba(11,22,34,.80) 46%,rgba(11,22,34,.18) 100%)}
+  .hero-inner{position:relative;z-index:2;max-width:1180px;width:100%;margin:0 auto;padding:52px 24px}
+  .hero-split .hero-inner{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:32px;align-items:center;padding:42px 24px}
+  .hero-center .hero-inner{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center;gap:24px;padding:44px 24px 40px}
+  .hero-center .hero-copy{max-width:740px}
+  .hero-center .hero-actions{justify-content:center}
+  .hero-media-frame{width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:var(--card-shadow);aspect-ratio:16/10;min-height:360px}
+  .hero-center .hero-media-frame{max-width:960px;aspect-ratio:21/9;min-height:340px}
+  .hero-media-frame img{display:block;width:100%;height:100%;object-fit:cover}
+  .hero-copy{max-width:600px}
+  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;font-weight:600}
+  .hero h1{margin:0 0 14px;font-family:var(--font-heading);font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-0.025em;font-weight:700}
+  .hero p{margin:0 0 22px;font-size:16px;line-height:1.6;color:var(--hero-muted)}
   .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-  .btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:8px;background:#d9531e;color:#fff;font-size:14.5px;font-weight:620;min-height:44px}
-  .hero.light-hero .btn-primary{background:#111317;color:#fff}
-  .btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.32);color:#fff;font-size:14.5px;font-weight:560;min-height:44px}
-  .hero.light-hero .btn-ghost{border-color:rgba(17,19,23,.25);color:#111317}
-  main{max-width:1160px;margin:0 auto;padding:48px 24px 72px}
+  .btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:640;min-height:42px}
+  .btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:8px;border:1px solid var(--btn-ghost-line);color:var(--hero-ink);font-size:14px;font-weight:560;min-height:42px}
+  main{max-width:1180px;margin:0 auto;padding:44px 24px 72px}
   .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:24px;flex-wrap:wrap}
-  .section-head h2{margin:0;font-size:21px;letter-spacing:-0.025em}
+  .section-head h2{margin:0;font-family:var(--font-heading);font-size:22px;letter-spacing:-0.02em}
   .section-head span{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
   .ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
-  .card:hover{border-color:#111317}
+  .ledger-3col{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .16s,transform .16s;box-shadow:var(--card-shadow)}
+  .card:hover{border-color:var(--card-hover)}
   .card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
-  .card h3{margin:2px 0 0;font-size:19px;letter-spacing:-0.02em}
-  .card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.58}
+  .card h3{margin:2px 0 0;font-family:var(--font-heading);font-size:18.5px;letter-spacing:-0.015em;color:var(--ink)}
+  .card p{margin:0;font-size:14px;color:var(--muted);line-height:1.58}
   .card-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:600;flex-wrap:wrap}
-  .card-foot a.open{color:#c93d12}
+  .card-foot .price{font-family:var(--font-mono);font-size:13px;color:var(--ink)}
+  .card-foot a.open{color:var(--accent)}
   .specs-strip{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-  .specs-strip strong{display:block;font-size:14.5px;margin-bottom:4px}
+  .specs-strip strong{display:block;font-size:14.5px;margin-bottom:4px;color:var(--ink)}
   .specs-strip span{font-size:13.5px;color:var(--muted)}
   footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:13px;color:var(--muted)}
-  @media (max-width:860px){.nav-links{display:none}.ledger,.specs-strip{grid-template-columns:1fr}.hero{min-height:400px}.hero-inner{padding:40px 16px}main{padding:32px 16px 56px}}
+  @media (max-width:960px){.ledger-3col{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-split .hero-inner{grid-template-columns:1fr;gap:22px}}
+  @media (max-width:860px){.nav-links{display:none}.ledger,.ledger-3col,.specs-strip{grid-template-columns:1fr}.hero-fullbleed{min-height:390px}.hero-inner{padding:36px 16px}main{padding:30px 16px 56px}}
 </style>
 </head>
-<body>
+<body class="theme-agent">
   <header><div class="nav">
-    <a class="brand" href="../index.html"><span data-en="PhysMat Engineering" data-zh="PhysMat 工程组件库">PhysMat Engineering</span></a>
-    <nav class="nav-links" aria-label="Engineering Components">
-      <a href="../index.html"  data-en="Overview" data-zh="总览">Overview</a><a href="../../kova/index.html"  data-en="Kova Tools" data-zh="Kova 工具">Kova Tools</a><a href="../shaders/index.html"  data-en="Faro Shaders" data-zh="Faro 着色器">Faro Shaders</a><a href="../synthdata/index.html"  data-en="Vero Datasets" data-zh="Vero 数据集">Vero Datasets</a><a href="../solvers/index.html"  data-en="Takt Solvers" data-zh="Takt 求解器">Takt Solvers</a><a href="../agent-economy/index.html" aria-current="page" data-en="Pact Developer" data-zh="Pact 开发者">Pact Developer</a>
+    <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span><span data-en="PhysMat Stations" data-zh="PhysMat 四大生产站">PhysMat Stations</span></a>
+    <nav class="nav-links" aria-label="Production Stations">
+      <a href="/index.html"  data-en="PhysMat" data-zh="主官网">PhysMat</a><a href="../index.html"  data-en="Stations" data-zh="生产站总览">Stations</a><a href="/kova/index.html"  data-en="Kova 20" data-zh="Kova 20">Kova 20</a><a href="../shaders/index.html"  data-en="Faro" data-zh="Faro 着色器">Faro</a><a href="../synthdata/index.html"  data-en="Vero" data-zh="Vero 数据集">Vero</a><a href="../solvers/index.html"  data-en="Takt" data-zh="Takt 求解器">Takt</a><a href="../agent-economy/index.html" aria-current="page" data-en="Pact" data-zh="Pact 协议">Pact</a><a href="/pricing.html"  data-en="Pricing" data-zh="统一定价">Pricing</a>
     </nav>
-    <button class="lang-btn" id="lang-toggle" type="button">EN / 中文</button>
+    <div class="nav-tools">
+      <button class="cmdk-btn" id="cmdk-trigger" type="button" title="Command Palette (Ctrl+K)">⌘K</button>
+      <button class="lang-btn" id="lang-toggle" type="button">EN / 中文</button>
+    </div>
   </div></header>
-  <section class="hero light-hero">
-    <img class="hero-bg" src="../assets/station4_agent_economy_hero.jpg" alt="Pact Developer Tools — MCP, Actions, IDE &amp; CLI"/>
-    <div class="hero-scrim"></div>
-    <div class="hero-inner"><div class="hero-copy">
-      <p class="eyebrow" data-en="PACT DEVELOPER TOOLS · MCP · ACTIONS · CLI" data-zh="PACT 开发者工具与协议接口">PACT DEVELOPER TOOLS · MCP · ACTIONS · CLI</p>
-      <h1 data-en="Developer tools &amp;amp; protocol integrations.&lt;br/&gt;From CLI to MCP." data-zh="开发者工具与协议接口。&lt;br/&gt;覆盖 MCP、CI、IDE 与命令行。">Developer tools &amp; protocol integrations.<br/>From CLI to MCP.</h1>
-      <p data-en="Give AI agents and engineering pipelines exact math and compliance checks—available through local stdio MCP, HTTP 402 APIs, GitHub Actions, IDE plugins, and the `kova` CLI." data-zh="为 AI 编程助手与工程流水线提供精确的数学与合规计算接口，覆盖本地 MCP、HTTP 402 API、GitHub Actions、IDE 插件与 `kova` 命令行。">Give AI agents and engineering pipelines exact math and compliance checks—available through local stdio MCP, HTTP 402 APIs, GitHub Actions, IDE plugins, and the `kova` CLI.</p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="/mcp.html" data-en="Connect MCP &amp; APIs →" data-zh="接入 MCP 与接口 →">Connect MCP &amp; APIs →</a>
-        <a class="btn-ghost" href="../../kova/index.html" data-en="All Kova Browser Tools →" data-zh="浏览 Kova 全部工具 →">All Kova Browser Tools →</a>
+  <section class="hero hero-split">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow" data-en="PACT DEVELOPER TOOLS · EMERALD TERMINAL · MCP · X402 · CLI" data-zh="PACT 开发者工具与协议 · 终端翠绿暗房 · MCP · X402 · CLI">PACT DEVELOPER TOOLS · EMERALD TERMINAL · MCP · X402 · CLI</p>
+        <h1 data-en="Developer tools &amp;amp; protocol integrations.&lt;br/&gt;From CLI to MCP." data-zh="开发者工具与协议接口。&lt;br/&gt;覆盖 MCP、CI、IDE 与命令行。">Developer tools &amp; protocol integrations.<br/>From CLI to MCP.</h1>
+        <p data-en="Give AI agents and engineering pipelines exact math and compliance checks—available through local stdio MCP, HTTP 402 APIs, GitHub Actions, IDE plugins, and the `kova` CLI." data-zh="为 AI 编程助手与工程流水线提供精确的数学与合规计算接口，覆盖本地 MCP、HTTP 402 API、GitHub Actions、IDE 插件与 `kova` 命令行。">Give AI agents and engineering pipelines exact math and compliance checks—available through local stdio MCP, HTTP 402 APIs, GitHub Actions, IDE plugins, and the `kova` CLI.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="/mcp.html" data-en="Connect MCP &amp; APIs →" data-zh="接入 MCP 与接口 →">Connect MCP &amp; APIs →</a>
+          <a class="btn-ghost" href="/pricing.html#sec-four-stations" data-en="Unified Pricing →" data-zh="查看全站统一定价 →">Unified Pricing →</a>
+        </div>
       </div>
-    </div></div>
+      <div class="hero-media-frame"><img src="../assets/station4_agent_economy_hero.jpg" alt="Pact Developer Tools — MCP, Actions, IDE &amp; CLI"/></div>
+    </div>
   </section>
   <main>
     <div class="section-head">
       <h2 data-en="Developer Integrations &amp; Protocol Interfaces" data-zh="开发者工具与协议接口清单">Developer Integrations &amp; Protocol Interfaces</h2>
       <span data-en="5 MCP SERVERS · 16 API ENDPOINTS · 4 CI ACTIONS" data-zh="5 个 MCP 服务 · 16 个接口端点 · 4 个 CI 动作">5 MCP SERVERS · 16 API ENDPOINTS · 4 CI ACTIONS</span>
     </div>
-    <div class="ledger">
+    <div class="ledger ">
       <article class="card">
         <div class="card-meta"><span>Pact · MCP</span><span>5/5 SERVERS · 16/16 OPS</span></div>
         <h3 data-en="Pact MCP — 5 Focused Stdio MCP Servers" data-zh="Pact MCP — 5 个垂直领域零依赖 MCP 服务">Pact MCP — 5 Focused Stdio MCP Servers</h3>
         <p data-en="JSON-RPC 2.0 stdio MCP servers for PDF/ADA, CAD/CNC, EU EN 16931/SBOM, engineering checks, and code/paper audits (Cursor &amp; Claude Code ready)." data-zh="面向 PDF 合规、CAD 制造、欧盟发票/SBOM、工程计算与论文代码审查的 5 个标准 MCP 服务（共 16 个工具），即插即连 Cursor 与 Claude Code。">JSON-RPC 2.0 stdio MCP servers for PDF/ADA, CAD/CNC, EU EN 16931/SBOM, engineering checks, and code/paper audits (Cursor &amp; Claude Code ready).</p>
         <div class="card-foot">
-          <span data-en="$0 Local Stdio · Hosted Pro" data-zh="$0 本地 Stdio · 托管专业版">$0 Local Stdio · Hosted Pro</span>
+          <span class="price" data-en="$0 Local · $79/yr Hosted · $249 Team" data-zh="$0 本地 · $79/年 托管 · $249 团队">$0 Local · $79/yr Hosted · $249 Team</span>
           <a class="open" href="./verification_receipt_mcp.json"  data-en="View MCP Test Receipt →" data-zh="查看 MCP 实测回执 →">View MCP Test Receipt →</a>
         </div>
       </article><article class="card">
         <div class="card-meta"><span>Pact · x402</span><span>16 OPENAPI 3.1 ENDPOINTS</span></div>
         <h3 data-en="Pact x402 — Pay-Per-Call HTTP 402 APIs" data-zh="Pact x402 — 按次计费 HTTP 402 计算接口">Pact x402 — Pay-Per-Call HTTP 402 APIs</h3>
-        <p data-en="All 16 local verification routines exposed via HTTP 402 + Coinbase x402 ($0.02–$0.20 USDC/call on Base) with a complete OpenAPI 3.1 specification." data-zh="将全部 16 个精确计算与校验接口封装为 HTTP 402 按次调用端点（$0.02–$0.20 USDC/次），提供完整 OpenAPI 3.1 规范。">All 16 local verification routines exposed via HTTP 402 + Coinbase x402 ($0.02–$0.20 USDC/call on Base) with a complete OpenAPI 3.1 specification.</p>
+        <p data-en="All 16 local verification routines exposed via HTTP 402 + Coinbase x402 ($0.10–$0.30 USDC/call on Base) with a complete OpenAPI 3.1 specification." data-zh="将全部 16 个精确计算与校验接口封装为 HTTP 402 按次调用端点（$0.10–$0.30 USDC/次），提供完整 OpenAPI 3.1 规范。">All 16 local verification routines exposed via HTTP 402 + Coinbase x402 ($0.10–$0.30 USDC/call on Base) with a complete OpenAPI 3.1 specification.</p>
         <div class="card-foot">
-          <span data-en="$0.02 – $0.20 USDC / call" data-zh="$0.02 – $0.20 USDC / 次">$0.02 – $0.20 USDC / call</span>
+          <span class="price" data-en="$0.10–$0.30 USDC / call" data-zh="$0.10–$0.30 USDC / 次">$0.10–$0.30 USDC / call</span>
           <a class="open" href="./x402_projection/openapi_3_1.json"  data-en="Inspect OpenAPI 3.1 →" data-zh="查看 OpenAPI 3.1 规范 →">Inspect OpenAPI 3.1 →</a>
         </div>
       </article><article class="card">
@@ -118,7 +173,7 @@
         <h3 data-en="Pact CI — 4 GitHub Actions Compliance Checks" data-zh="Pact CI — 4 个 GitHub Actions 流水线检查">Pact CI — 4 GitHub Actions Compliance Checks</h3>
         <p data-en="Zero-dependency Actions catching EU CRA SBOM gaps, PDF/UA-1 issues, EN 16931 invoice errors, and PII/secret leaks before merge." data-zh="零依赖 CI 流水线检查，在合并 PR 前自动发现 EU CRA SBOM 漏项、PDF 无障碍问题、欧盟发票错账与敏感信息泄漏。">Zero-dependency Actions catching EU CRA SBOM gaps, PDF/UA-1 issues, EN 16931 invoice errors, and PII/secret leaks before merge.</p>
         <div class="card-foot">
-          <span data-en="$0 Public · $19/mo Private" data-zh="$0 开源仓 · $19/月 私有仓">$0 Public · $19/mo Private</span>
+          <span class="price" data-en="$0 Public · $49/yr Private · $179 Org" data-zh="$0 开源仓 · $49/年 私有仓 · $179 团队">$0 Public · $49/yr Private · $179 Org</span>
           <a class="open" href="./verification_receipt_rails.json"  data-en="View CI Test Receipt →" data-zh="查看 CI 实测回执 →">View CI Test Receipt →</a>
         </div>
       </article><article class="card">
@@ -126,15 +181,15 @@
         <h3 data-en="Pact IDE — Local-First Editor Extensions" data-zh="Pact IDE — VS Code 与 JetBrains 本地检查插件">Pact IDE — Local-First Editor Extensions</h3>
         <p data-en="Sub-millisecond offline diagnostics highlighting LaTeX/BibTeX issues, CRA SBOM gaps, and CSV PII leaks right inside your editor." data-zh="在编辑器内毫秒级离线标出 LaTeX/BibTeX 错误、SBOM 合规漏项与 CSV 敏感信息，代码与数据不离本机。">Sub-millisecond offline diagnostics highlighting LaTeX/BibTeX issues, CRA SBOM gaps, and CSV PII leaks right inside your editor.</p>
         <div class="card-foot">
-          <span data-en="$0 Core · $39/yr Pro" data-zh="$0 基础版 · $39/年 专业版">$0 Core · $39/yr Pro</span>
-          <a class="open" href="https://www.creem.io/payment/prod_49Bk4edJPuqXsyBOW3hNAt" target="_blank" rel="noopener" data-en="Get Developer Pass →" data-zh="获取开发者授权 →">Get Developer Pass →</a>
+          <span class="price" data-en="$0 Core · $79/yr Pro · $199 Team" data-zh="$0 基础版 · $79/年 专业版 · $199 团队">$0 Core · $79/yr Pro · $199 Team</span>
+          <a class="open" href="https://www.creem.io/product/prod_13SJREJAhR1w0W10VQ8pOM" target="_blank" rel="noopener" data-en="Get Developer Pass →" data-zh="获取开发者授权 →">Get Developer Pass →</a>
         </div>
       </article><article class="card">
         <div class="card-meta"><span>Pact · Automation</span><span>N8N · APIFY · ZAPIER</span></div>
         <h3 data-en="Pact Flow — Workflow &amp; Automation Nodes" data-zh="Pact Flow — n8n / Apify / Zapier 自动化节点">Pact Flow — Workflow &amp; Automation Nodes</h3>
         <p data-en="Lightweight n8n community node, Apify Actor template, and Zapier CLI action bringing exact compliance and engineering checks into automated workflows." data-zh="轻量级 n8n 社区节点、Apify Actor 与 Zapier 动作包，将离线校验与计算能力直接接入现有自动化流程。">Lightweight n8n community node, Apify Actor template, and Zapier CLI action bringing exact compliance and engineering checks into automated workflows.</p>
         <div class="card-foot">
-          <span data-en="Pay-Per-Event / $29/mo" data-zh="按次计费 / $29/月">Pay-Per-Event / $29/mo</span>
+          <span class="price" data-en="$59/yr Pro · $199 Team" data-zh="$59/年 专业版 · $199 团队">$59/yr Pro · $199 Team</span>
           <a class="open" href="/mcp.html"  data-en="Open MCP Gateway →" data-zh="查看线上 MCP 网关 →">Open MCP Gateway →</a>
         </div>
       </article><article class="card">
@@ -142,8 +197,8 @@
         <h3 data-en="Pact CLI — Unified `kova` Offline Command-Line Tool" data-zh="Pact CLI — 统一离线命令行工具 `kova`">Pact CLI — Unified `kova` Offline Command-Line Tool</h3>
         <p data-en="Single zero-dependency CLI (`kova sbom / einvoice / pii / cut / pcb / license`) with offline signed enterprise keys and Homebrew support." data-zh="零依赖统一命令行工具（支持 SBOM、电子发票、脱敏、下料、PCB 阻抗与离线授权），适合 CI 与断网批处理。">Single zero-dependency CLI (`kova sbom / einvoice / pii / cut / pcb / license`) with offline signed enterprise keys and Homebrew support.</p>
         <div class="card-foot">
-          <span data-en="$0 Free · $39–$499 Offline Key" data-zh="$0 免费装机 · $39–$499 离线授权">$0 Free · $39–$499 Offline Key</span>
-          <a class="open" href="/kova/pdf/pricing/index.html"  data-en="View Keys &amp; Pricing →" data-zh="查看离线授权定价 →">View Keys &amp; Pricing →</a>
+          <span class="price" data-en="$0 Free · $129–$499 Offline Key" data-zh="$0 免费装机 · $129–$499 离线授权">$0 Free · $129–$499 Offline Key</span>
+          <a class="open" href="/pricing.html#sec-four-stations"  data-en="View Keys &amp; Pricing →" data-zh="查看离线授权定价 →">View Keys &amp; Pricing →</a>
         </div>
       </article>
     </div>
@@ -151,7 +206,7 @@
       <div><strong data-en="Real Stdio Integration Tests" data-zh="真实子进程协议实测通过">Real Stdio Integration Tests</strong><span data-en="All 5 MCP servers are tested end-to-end over real stdio JSON-RPC 2.0 child processes (16/16 operations in 462 ms)." data-zh="全部 5 个 MCP 服务均通过真实子进程 stdio JSON-RPC 2.0 端到端测试（16/16 工具 462 ms）。">All 5 MCP servers are tested end-to-end over real stdio JSON-RPC 2.0 child processes (16/16 operations in 462 ms).</span></div><div><strong data-en="Single Schema, Every Surface" data-zh="统一契约多端同步">Single Schema, Every Surface</strong><span data-en="OpenAPI 3.1 definitions, MCP tool schemas, CI actions, and CLI subcommands share the same underlying validation code." data-zh="OpenAPI 3.1 规范、MCP 工具定义、CI 检查与命令行共享同一套底层实现，参数口径一致。">OpenAPI 3.1 definitions, MCP tool schemas, CI actions, and CLI subcommands share the same underlying validation code.</span></div><div><strong data-en="Flexible Billing &amp; Offline Keys" data-zh="支持按次调用与离线企业密钥">Flexible Billing &amp; Offline Keys</strong><span data-en="Run locally via stdio/CLI for free, pay per call via HTTP 402 Base USDC, or activate air-gapped team licenses." data-zh="本地 stdio 与 CLI 免费试用，云端支持按次微支付，企业内网提供离线签章授权密钥。">Run locally via stdio/CLI for free, pay per call via HTTP 402 Base USDC, or activate air-gapped team licenses.</span></div>
     </section>
   </main>
-  <footer data-en="PhysMat Engineering — Shaders, Synthetic Datasets, Offline Solvers & Developer APIs · Local-first execution." data-zh="PhysMat 工程组件库 — 实时着色器、合成数据集、离线求解器与开发者接口 · 支持离线本地运行。">PhysMat Engineering — Shaders, Synthetic Datasets, Offline Solvers &amp; Developer APIs · Local-first execution.</footer>
+  <footer data-en="PhysMat Engineering — Kova 20 & Four Production Stations (Faro · Vero · Takt · Pact) · Press Ctrl+K to jump anywhere." data-zh="PhysMat 工程组件库 — Kova 20 与四大生产站（Faro · Vero · Takt · Pact）· 按 Ctrl+K 全局跳转。">PhysMat Engineering — Kova 20 &amp; Four Production Stations (Faro · Vero · Takt · Pact) · Press Ctrl+K to jump anywhere.</footer>
   <script>
   (function(){
     var KEY="kova_lang";
@@ -174,6 +229,9 @@
     apply();
     var btn=document.getElementById("lang-toggle");
     if(btn) btn.addEventListener("click",function(){lang=lang==="zh"?"en":"zh";try{localStorage.setItem(KEY,lang);}catch(e){}apply();});
+    var ck=document.getElementById("cmdk-trigger");
+    if(ck) ck.addEventListener("click",function(){if(window.KovaEcosystem&&window.KovaEcosystem.openPalette)window.KovaEcosystem.openPalette();});
   })();
   </script>
+  <script type="module" src="/kova/_shared/kova_ecosystem_pwa_palette.js"></script>
 </body></html>

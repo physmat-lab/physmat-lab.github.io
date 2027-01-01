@@ -99,8 +99,8 @@ const DICT_EN = {
   nav_security: "Security",
   nav_menu: "Menu",
   zero_pill: "RAM ONLY · 0 B UPLOAD",
-  desk_h1: "Offline Legal Contract Redline Workbench",
-  desk_sub: "Compare Original (v1) vs Revised (v2) drafts strictly in browser memory with moved-clause tracking, risk radar, and SHA-256 provenance.",
+  desk_h1: "Still checking two contract drafts for hidden liability edits by eye?",
+  desk_sub: "Drop two .docx/.pdf drafts for local word-level redlines, risk alerts, and SHA-256 hashes.",
   btn_swap: "Swap v1 / v2",
   btn_edit: "Paste / Edit Text",
   slot_v1_kicker: "Original Draft (v1)",
@@ -180,8 +180,8 @@ const DICT_ZH = {
   nav_security: "安全验真",
   nav_menu: "菜单",
   zero_pill: "仅限本机内存 · 0 字节外传",
-  desk_h1: "律所级离线合同红线审阅工作台",
-  desk_sub: "在浏览器本地内存中完成原稿（v1）与对方回稿（v2）逐字红线比对、段落移动追踪、高危条款雷达与双稿 SHA-256 存证。",
+  desk_h1: "还在肉眼核对两版合同改了哪些赔偿与违约条款？",
+  desk_sub: "拖入两版 .docx / .pdf 合同，本地逐字标红增删变动、高危赔偿条款与 SHA-256 存证。",
   btn_swap: "对调 v1 / v2",
   btn_edit: "手动粘贴 / 编辑",
   slot_v1_kicker: "原稿版本（Original v1）",
@@ -278,6 +278,7 @@ const initSample = getSample("saas_msa");
 
 const STATE = {
   workspaceActive: INITIAL_ROUTE !== "home",
+  heroEditMode: false,
   sampleId: "saas_msa",
   customLoaded: false,
   titleA: initSample[initLangKey].title_a,
@@ -397,31 +398,141 @@ function renderTypeBadge(ch) {
 
 function renderEntryMain() {
   const zh = i18n.isZh();
-  return `<main class="kd-entry-shell">
-    <section class="kd-entry-top">
-      <div class="kd-entry-copy">
-        <div class="kd-entry-kicker">${escHtml(zh ? "档案精装 · 离线法务红线审阅" : "Archival Legal Redline Desk")}</div>
+  const res = STATE.result;
+  if (!res) return `<main class="kd-workspace-canvas"></main>`;
+
+  const sampleButtons = ENGINE.LEGAL_SAMPLES.map((s) => {
+    const active = !STATE.customLoaded && STATE.sampleId === s.id;
+    return `<button type="button" class="kd-preset-btn${active ? " active" : ""}" data-hero-sample="${escHtml(s.id)}">
+      <span class="kd-preset-code kd-mono">${escHtml(s.code)}</span>
+      <span>${escHtml(zh ? s.label_zh : s.label_en)}</span>
+    </button>`;
+  }).join("");
+
+  const totalChars = Math.max(1, res.stats.delChars + res.stats.insChars);
+  const delPct = Math.round((res.stats.delChars / totalChars) * 100);
+  const insPct = 100 - delPct;
+
+  const changedFirst = res.rows.filter((r) => r.status !== "unchanged");
+  const heroRows = (changedFirst.length >= 2 ? changedFirst : res.rows).slice(0, 2);
+
+  const renderCompactRisk = (risks) => {
+    if (!risks || !risks.length) return "";
+    const first = renderRiskBadges([risks[0]]);
+    const more = risks.length > 1 ? `<span class="kd-risk-more">+${risks.length - 1}</span>` : "";
+    return first + more;
+  };
+
+  const leftRowsHtml = heroRows.map((r) => {
+    const empty = !r.leftHtml;
+    const mvPill = r.status === "moved_from" && r.movedInfo ? `<span class="kd-moved-pill">→ ¶${r.movedInfo.toIdx}</span>` : "";
+    return `<article class="kd-clause-block clause status-${escHtml(r.status)}${empty ? " is-empty" : ""}">
+      <div class="kd-para-num kd-mono">${r.indexA != null ? `¶${r.indexA}` : "·"}</div>
+      <div class="kd-para-body">
+        ${(mvPill || (r.risks && r.risks.length)) && !empty ? `<div class="kd-para-flags">${mvPill}${renderCompactRisk(r.risks)}</div>` : ""}
+        <div class="kd-clause-text">${empty ? `<span class="kd-muted-note">${escHtml(i18n.t("empty_slot_lbl"))}</span>` : r.leftHtml}</div>
+      </div>
+    </article>`;
+  }).join("");
+
+  const rightRowsHtml = heroRows.map((r) => {
+    const empty = !r.rightHtml;
+    const mvPill = r.status === "moved_to" && r.movedInfo ? `<span class="kd-moved-pill">← ¶${r.movedInfo.fromIdx}</span>` : "";
+    return `<article class="kd-clause-block clause status-${escHtml(r.status)}${empty ? " is-empty" : ""}">
+      <div class="kd-para-num kd-mono">${r.indexB != null ? `¶${r.indexB}` : "·"}</div>
+      <div class="kd-para-body">
+        ${(mvPill || (r.risks && r.risks.length)) && !empty ? `<div class="kd-para-flags">${mvPill}${renderCompactRisk(r.risks)}</div>` : ""}
+        <div class="kd-clause-text">${empty ? `<span class="kd-muted-note">${escHtml(i18n.t("empty_slot_lbl"))}</span>` : r.rightHtml}</div>
+      </div>
+    </article>`;
+  }).join("");
+
+  return `<main class="kd-hero-workbench">
+    <section class="kd-hero-header">
+      <div class="kd-hero-title-wrap">
         <h1>${escHtml(i18n.t("desk_h1"))}</h1>
-        <p>${escHtml(i18n.t("desk_sub"))}</p>
+        <p class="kd-hero-sub">${escHtml(i18n.t("desk_sub"))}</p>
+      </div>
+      <div class="kd-hero-presets" role="group" aria-label="${escHtml(zh ? "合同示例与文件载入" : "Contract samples and file loader")}">
+        ${sampleButtons}
+        <button type="button" class="kd-util-btn" id="kd-hero-load-a">${escHtml(zh ? "载入 v1" : "Load v1")}</button>
+        <button type="button" class="kd-util-btn" id="kd-hero-load-b">${escHtml(zh ? "载入 v2" : "Load v2")}</button>
+        <input class="kd-hidden-file" type="file" id="kd-hero-file-a" aria-label="${escHtml(zh ? "载入原稿 v1 合同文件" : "Load original v1 contract file")}" accept=".docx,.pdf,.txt,.md,.html,.htm,.json"/>
+        <input class="kd-hidden-file" type="file" id="kd-hero-file-b" aria-label="${escHtml(zh ? "载入修订稿 v2 合同文件" : "Load revised v2 contract file")}" accept=".docx,.pdf,.txt,.md,.html,.htm,.json"/>
       </div>
     </section>
 
-    <section class="kd-entry-bar" id="kd-entry-drop" aria-label="${escHtml(zh ? "本地合同导入与红线比对入口" : "Local Contract Intake and Redline Launch")}">
-      <div class="kd-entry-meta">
-        <strong>${escHtml(zh ? "纯浏览器内存运行 · 0 字节外传" : "100% Browser RAM · 0 Bytes Uploaded")}</strong>
-        <span> · ${escHtml(i18n.t("slot_accept_hint"))}</span>
+    <section class="kd-app-window" aria-label="${escHtml(zh ? "合同红线双栏审阅视窗" : "Contract Redline Dual-Pane App Window")}">
+      <div class="kd-hero-telemetry" aria-label="${escHtml(zh ? "红线变动统计与操作栏" : "Live redline telemetry and actions")}">
+        <div class="kd-tele-metrics">
+          <span class="kd-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="kd-tele-pill risk"><strong>${res.stats.highRiskCount}</strong> ${escHtml(zh ? "高危" : "Risk")}</span>
+          <span class="kd-tele-pill del"><strong>-${res.stats.delChars}</strong></span>
+          <span class="kd-tele-pill ins"><strong>+${res.stats.insChars}</strong></span>
+          <span class="kd-tele-pill move"><strong>${res.stats.movedCount}</strong> ${escHtml(zh ? "移动" : "Mov")}</span>
+          <svg class="kd-diff-meter-svg" viewBox="0 0 120 10" aria-label="${escHtml(zh ? "增删比例条" : "Deletion to insertion ratio")}">
+            <rect x="0" y="2" width="120" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
+            <rect x="0" y="2" width="${Math.max(4, Math.round(1.2 * delPct))}" height="6" rx="3" fill="#f87171"/>
+            <rect x="${Math.max(4, Math.round(1.2 * delPct))}" y="2" width="${Math.max(4, Math.round(1.2 * insPct))}" height="6" rx="3" fill="#60a5fa"/>
+          </svg>
+        </div>
+        <div class="kd-tele-actions">
+          <button type="button" class="kd-win-btn" id="kd-hero-toggle-edit">${escHtml(STATE.heroEditMode ? (zh ? "应用标红" : "Apply Redline") : (zh ? "编辑双稿" : "Edit Drafts"))}</button>
+          <button type="button" class="kd-win-btn-primary" id="kd-hero-export-html">${escHtml(zh ? "导出红线" : "Export Redline")}</button>
+          <button type="button" class="kd-win-btn" id="kd-btn-open-workbench">${escHtml(zh ? `全部 ${res.rows.length} 条 →` : `All ${res.rows.length} Clauses →`)}</button>
+        </div>
       </div>
-      <div class="kd-entry-actions">
-        <button type="button" class="kd-btn-primary" id="kd-btn-run-sample">${escHtml(zh ? "运行合同红线比对示例" : "Run Sample Contract Redline")}</button>
-        <button type="button" class="kd-btn-secondary" id="kd-btn-open-workbench">${escHtml(zh ? "展开红线审阅工作台" : "Open Redline Workbench")}</button>
-        <label class="kd-file-trigger" for="kd-entry-file-a">${escHtml(zh ? "载入本地合同" : "Load Local Contract")}</label>
-        <input class="kd-hidden-file" type="file" id="kd-entry-file-a" aria-label="${escHtml(zh ? "载入本地原始合同文件" : "Load local original contract file")}" accept=".docx,.pdf,.txt,.md,.html,.htm,.json"/>
+
+      <div class="kd-hero-dual-panes" aria-label="${escHtml(zh ? "左右双栏合同红线对比区" : "Side-by-side contract redline panes")}">
+        <div class="kd-hero-pane" id="kd-hero-pane-a">
+          <div class="kd-pane-hdr">
+            <span class="kd-pane-hdr-name"><code class="kd-pane-code">v1</code> ${escHtml(STATE.titleA)}</span>
+            <span class="kd-mono kd-hdr-stat del">${res.paragraphsA} ¶</span>
+          </div>
+          ${STATE.heroEditMode
+            ? `<pre class="kd-hero-editable" id="kd-hero-edit-a" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="${escHtml(zh ? "编辑原稿 v1 正文" : "Edit original v1 contract text")}">${escHtml(STATE.docA)}</pre>`
+            : `<div class="kd-hero-pane-body">${leftRowsHtml}</div>`
+          }
+        </div>
+
+        <div class="kd-hero-pane kd-hero-pane-right" id="kd-hero-pane-b">
+          <div class="kd-pane-hdr">
+            <span class="kd-pane-hdr-name"><code class="kd-pane-code">v2</code> ${escHtml(STATE.titleB)}</span>
+            <span class="kd-mono kd-hdr-stat ins">${res.stats.similarityPct}% ${escHtml(zh ? "相似" : "match")}</span>
+          </div>
+          ${STATE.heroEditMode
+            ? `<pre class="kd-hero-editable" id="kd-hero-edit-b" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="${escHtml(zh ? "编辑修订稿 v2 正文" : "Edit revised v2 contract text")}">${escHtml(STATE.docB)}</pre>`
+            : `<div class="kd-hero-pane-body">${rightRowsHtml}</div>`
+          }
+        </div>
       </div>
     </section>
 
-    <figure class="kd-entry-stage" style="margin:0;">
-      <img src="./assets/hero.jpg" alt="${escHtml(zh ? "档案精装法律合同红线批注与审阅台实景" : "Archival legal contract manuscripts with crimson redline review marks on desk")}" loading="eager" decoding="sync"/>
-    </figure>
+    <section class="kd-provenance-strip" id="kd-provenance-strip">
+      <div class="kd-prov-head">
+        <h2 class="kd-prov-title">
+          <span>${escHtml(i18n.t("prov_title"))}</span>
+          <span class="kd-badge kd-badge-move kd-mono">${escHtml(i18n.t("prov_verified"))}</span>
+        </h2>
+        <button type="button" class="kd-util-btn" id="kd-hero-copy-prov">${escHtml(i18n.t("prov_copy"))}</button>
+      </div>
+      <div class="kd-prov-grid">
+        <div class="kd-hash-box">
+          <div class="kd-hash-lbl">${escHtml(i18n.t("prov_v1"))}</div>
+          <div class="kd-hash-val kd-mono">${escHtml(res.hashes.doc_a_sha256)}</div>
+        </div>
+        <div class="kd-hash-box">
+          <div class="kd-hash-lbl">${escHtml(i18n.t("prov_v2"))}</div>
+          <div class="kd-hash-val kd-mono">${escHtml(res.hashes.doc_b_sha256)}</div>
+        </div>
+        <div class="kd-hash-box">
+          <div class="kd-hash-lbl">${escHtml(i18n.t("prov_bundle"))}</div>
+          <div class="kd-hash-val kd-mono">${escHtml(res.hashes.bundle_sha256)}</div>
+        </div>
+      </div>
+    </section>
+
+    ${renderLicensingSection(false)}
   </main>`;
 }
 
@@ -1302,17 +1413,82 @@ function renderApp() {
   } else if (INITIAL_ROUTE === "security") {
     document.getElementById("kd-btn-sec-audit")?.addEventListener("click", runSecuritySelfAudit);
   } else if (!STATE.workspaceActive) {
-    const launch = () => {
-      STATE.workspaceActive = true;
-      recomputeAndRender();
-    };
-    document.getElementById("kd-btn-run-sample")?.addEventListener("click", launch);
-    document.getElementById("kd-btn-open-workbench")?.addEventListener("click", launch);
-    document.getElementById("kd-entry-file-a")?.addEventListener("change", async (ev) => {
+    document.querySelectorAll("[data-hero-sample]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const s = getSample(btn.getAttribute("data-hero-sample"));
+        const lk = i18n.isZh() ? "zh" : "en";
+        STATE.sampleId = s.id;
+        STATE.customLoaded = false;
+        STATE.heroEditMode = false;
+        STATE.titleA = s[lk].title_a;
+        STATE.titleB = s[lk].title_b;
+        STATE.docA = s[lk].doc_a;
+        STATE.docB = s[lk].doc_b;
+        await recomputeAndRender();
+      });
+    });
+    document.getElementById("kd-hero-load-a")?.addEventListener("click", () => {
+      document.getElementById("kd-hero-file-a")?.click();
+    });
+    document.getElementById("kd-hero-load-b")?.addEventListener("click", () => {
+      document.getElementById("kd-hero-file-b")?.click();
+    });
+    document.getElementById("kd-hero-file-a")?.addEventListener("change", async (ev) => {
       const f = ev.target.files && ev.target.files[0];
       if (!f) return;
-      STATE.workspaceActive = true;
+      STATE.heroEditMode = false;
       await handleFileLoad("a", f);
+    });
+    document.getElementById("kd-hero-file-b")?.addEventListener("change", async (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      STATE.heroEditMode = false;
+      await handleFileLoad("b", f);
+    });
+    ["a", "b"].forEach((slot) => {
+      const pane = document.getElementById(`kd-hero-pane-${slot}`);
+      if (!pane) return;
+      pane.addEventListener("dragover", (e) => { e.preventDefault(); pane.classList.add("is-dragover"); });
+      pane.addEventListener("dragleave", () => pane.classList.remove("is-dragover"));
+      pane.addEventListener("drop", async (e) => {
+        e.preventDefault();
+        pane.classList.remove("is-dragover");
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) {
+          STATE.heroEditMode = false;
+          await handleFileLoad(slot, f);
+        }
+      });
+    });
+    document.getElementById("kd-hero-toggle-edit")?.addEventListener("click", async () => {
+      if (STATE.heroEditMode) {
+        const ea = document.getElementById("kd-hero-edit-a");
+        const eb = document.getElementById("kd-hero-edit-b");
+        if (ea) STATE.docA = ea.innerText || "";
+        if (eb) STATE.docB = eb.innerText || "";
+        STATE.customLoaded = true;
+        STATE.heroEditMode = false;
+        await recomputeAndRender();
+      } else {
+        STATE.heroEditMode = true;
+        renderApp();
+      }
+    });
+    document.getElementById("kd-hero-export-html")?.addEventListener("click", () => {
+      if (!STATE.result) return;
+      const html = ENGINE.buildStandaloneRedlineHtml(STATE.result, STATE.titleA, STATE.titleB, i18n.isZh() ? "zh" : "en");
+      triggerVerifiedDownload(html, "text/html;charset=utf-8", "kova_diff_redline_report.html", STATE.result.hashes.bundle_sha256);
+    });
+    document.getElementById("kd-btn-open-workbench")?.addEventListener("click", () => {
+      STATE.workspaceActive = true;
+      recomputeAndRender();
+    });
+    document.getElementById("kd-hero-copy-prov")?.addEventListener("click", async () => {
+      if (!STATE.result) return;
+      const h = STATE.result.hashes;
+      const txt = `v1: ${h.doc_a_sha256}\nv2: ${h.doc_b_sha256}\nbundle: ${h.bundle_sha256}`;
+      try { await navigator.clipboard.writeText(txt); } catch (_) {}
+      showToast(i18n.t("prov_copied"), h.bundle_sha256.slice(0, 24) + "…");
     });
   } else {
     bindWorkbenchEvents();

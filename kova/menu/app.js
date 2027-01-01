@@ -1291,25 +1291,101 @@ function renderDeskBody() {
 
 function renderEntryStage() {
   const zh = isZh();
-  const heroSrc = BASE === "." ? `./${CFG.heroImage}` : `${BASE}/${CFG.heroImage}`;
-  return `<main class="km-entry-main">
-    <header class="km-entry-header">
-      <div class="km-entry-kicker">${escHtml(zh ? "独立餐厅 · 0% 抽成扫码菜单与后厨合规" : "Independent Hospitality · 0% Commission QR Menu Press")}</div>
-      <h1 class="km-entry-h1">${escHtml(zh ? "把餐单留给风味，把利润留给餐厅" : "Editorial Print Menus & Direct Table Ordering")}</h1>
-      <p class="km-entry-lead">${escHtml(zh ? "双屏编排菜品、欧盟/FDA 14 项过敏原过滤、Table 01–20 矢量桌贴与 WhatsApp 零抽成点单，全程浏览器本机运行。" : "Compose dual-screen menus, EU/FDA 14-allergen filters, vector Table 01–20 QR cards, and zero-commission WhatsApp ordering locally.")}</p>
-      <div class="km-entry-actions">
-        <button type="button" class="km-entry-cta" id="km-btn-enter-studio">${escHtml(zh ? "进入菜单工坊" : "Open Menu Studio")}</button>
-        <button type="button" class="km-entry-cta-alt" id="km-btn-load-sample">${escHtml(zh ? "载入意式餐馆示例" : "Load Bistro Sample")}</button>
+  const gallerySrc = BASE === "." ? "./assets/bistro_dining_gallery.jpg" : `${BASE}/assets/bistro_dining_gallery.jpg`;
+  const restDisplay = pickLang(STATE.menu.restaurant_name, STATE.menu.restaurant_name_zh);
+  const filtered = Engine.filterGuestMenu(STATE.menu, {
+    excludedAllergens: Array.from(STATE.guestExcludedAllergens),
+    requiredDietary: Array.from(STATE.guestRequiredDietary),
+  });
+  const summary = Engine.buildMenuSummary(STATE.menu);
+  const previewDishes = filtered.visible.slice(0, 2);
+  const savedCents = Math.round(summary.grand_total_cents * 0.30);
+  const savedFmt = Engine.formatCents(savedCents, STATE.menu.currency_symbol);
+  const quickAllergens = [
+    { id: "nuts", zh: "不含坚果", en: "Nut-Free" },
+    { id: "gluten", zh: "无麸质", en: "Gluten-Free" },
+    { id: "milk", zh: "无乳制品", en: "Dairy-Free" },
+  ];
+  const veganOn = STATE.guestRequiredDietary.has("vegan");
+
+  return `<main class="km-gallery-stage">
+    <div class="km-gallery-showcase">
+      <figure class="km-gallery-photo-frame">
+        <img class="km-gallery-photo" src="${escHtml(gallerySrc)}" alt="${escHtml(zh ? "温暖石灰华餐桌上的现磨浓缩咖啡、亚麻餐巾与黄铜桌牌" : "Warm travertine cafe table with fresh espresso, linen napkin, and brass table card holder")}" width="1280" height="720" fetchpriority="high"/>
+        <figcaption class="km-photo-seal" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="9.5" y="2" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="9.5" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.4"/><path d="M9.5 10h2v2h-2zM12 12h2v2h-2z" fill="currentColor"/></svg>
+          <span>${escHtml(zh ? "Table 04 · 0% 抽成扫码桌贴" : "Table 04 · 0% Fee QR Card")}</span>
+        </figcaption>
+      </figure>
+
+      <div class="km-float-phone" aria-label="${escHtml(zh ? "可交互顾客手机扫码点餐预览" : "Interactive guest mobile QR menu preview")}">
+        <div class="km-fp-notch" aria-hidden="true"></div>
+        <div class="km-fp-top">
+          <span class="km-fp-title">${escHtml(restDisplay)}</span>
+          <span class="km-fp-badge">0% FEE</span>
+        </div>
+        <div class="km-fp-filters" role="group" aria-label="${escHtml(zh ? "顾客过敏原实时筛选" : "Live guest allergen filters")}">
+          ${quickAllergens.map((a) => {
+            const on = STATE.guestExcludedAllergens.has(a.id);
+            return `<button type="button" class="km-fp-pill${on ? " is-on" : ""}" data-entry-allergen="${a.id}" aria-pressed="${on}">${on ? "✓ " : ""}${escHtml(zh ? a.zh : a.en)}</button>`;
+          }).join("")}
+          <button type="button" class="km-fp-pill${veganOn ? " is-diet" : ""}" data-entry-diet="vegan" aria-pressed="${veganOn}">${veganOn ? "✓ " : ""}${escHtml(zh ? "纯素" : "Vegan")}</button>
+        </div>
+        <div class="km-fp-status">${escHtml(filtered.hidden_count > 0 ? (zh ? `已滤除 ${filtered.hidden_count} 道敏感菜品` : `Hiding ${filtered.hidden_count} dish(es)`) : (zh ? `${filtered.visible_count} 道菜品安全可见` : `${filtered.visible_count} safe dishes`))}</div>
+
+        <div class="km-fp-dishes">
+          ${previewDishes.length === 0
+            ? `<div class="km-fp-empty">${escHtml(zh ? "当前筛选暂无菜品" : "No matching dishes")}</div>`
+            : previewDishes.map((it) => {
+                const dName = pickLang(it.name, it.name_zh);
+                return `<div class="km-fp-dish">
+                  <div class="km-fp-dish-info">
+                    <div class="km-fp-dish-name">${escHtml(dName)}</div>
+                    <div class="km-fp-dish-sub">${escHtml(Engine.formatCents(it.unit_cents, STATE.menu.currency_symbol))}${it.allergens.length ? " · " + it.allergens.slice(0, 2).map((aid) => allergenName(aid)).join(" / ") : ""}</div>
+                  </div>
+                  <div class="km-fp-qty">
+                    <button type="button" class="km-fp-step" data-entry-delta="-1" data-dish-id="${escHtml(it.id)}" aria-label="${escHtml((zh ? "减少一份 " : "Remove one ") + dName)}" ${it.qty <= 0 ? "disabled" : ""}>−</button>
+                    <span class="km-fp-num">${it.qty}</span>
+                    <button type="button" class="km-fp-step" data-entry-delta="1" data-dish-id="${escHtml(it.id)}" aria-label="${escHtml((zh ? "加购一份 " : "Add one ") + dName)}">+</button>
+                  </div>
+                </div>`;
+              }).join("")}
+        </div>
+
+        <div class="km-fp-cart">
+          <div>
+            <div class="km-fp-total">${escHtml(summary.grand_total_formatted)} <span>(${summary.total_units})</span></div>
+            <div class="km-fp-save">${escHtml(zh ? `立省 30%：${savedFmt}` : `Saved 30%: ${savedFmt}`)}</div>
+          </div>
+          <button type="button" class="km-fp-go" id="km-fp-open-studio">${escHtml(zh ? "WhatsApp 接单" : "Order Live")}</button>
+        </div>
       </div>
-    </header>
-    <figure class="km-entry-stage-figure">
-      <img class="km-entry-hero-img" src="${escHtml(heroSrc)}" alt="${escHtml(zh ? "暖石灰华桌面上的手冲意式咖啡、亚麻餐巾与黄铜桌牌" : "Espresso cup, linen napkin, and brass table card holder on warm travertine stone")}" width="1280" height="720" fetchpriority="high"/>
-    </figure>
-    <div class="km-entry-specs">
-      <span><strong>0%</strong> ${escHtml(zh ? "订单抽成" : "Order Commission")}</span>
-      <span><strong>14</strong> ${escHtml(zh ? "欧盟/FDA 法定过敏原" : "EU / FDA Allergens")}</span>
-      <span><strong>0 B</strong> ${escHtml(zh ? "配方与售价外发" : "Uploaded to Cloud")}</span>
     </div>
+
+    <section class="km-gallery-copy">
+      <h1 class="km-gallery-h1">${zh ? "告别 30% 抽成：<br/>EU 14 过敏原扫码点餐" : "0% Commission QR Menu &amp; WhatsApp Orders"}</h1>
+      <p class="km-gallery-lead">${escHtml(zh ? "点按左侧手机体验过敏原即时滤除与 3 秒直单，同步输出 Table 01–20 矢量桌贴。" : "Test EU/FDA 14-allergen filtering on the live handset and export printable Table 01–20 vector QR cards.")}</p>
+
+      <div class="km-gallery-actions">
+        <button type="button" class="km-entry-cta" id="km-btn-enter-studio">${escHtml(zh ? "编排我的餐厅菜单" : "Customize My Menu")}</button>
+        <button type="button" class="km-entry-cta-alt" id="km-btn-load-sample">${escHtml(zh ? "切换意式餐馆样本" : "Switch Bistro Sample")}</button>
+      </div>
+
+      <dl class="km-gallery-metrics">
+        <div class="km-metric-cell">
+          <dt><svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M6 12L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>0%</dt>
+          <dd>${escHtml(zh ? "零抽成归店" : "Zero commission")}</dd>
+        </div>
+        <div class="km-metric-cell">
+          <dt><svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2.5L15 5v4.2c0 3.4-2.5 5.6-6 6.5-3.5-.9-6-3.1-6-6.5V5l6-2.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 9.2l1.8 1.8 3.5-3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>EU 14</dt>
+          <dd>${escHtml(zh ? "过敏原滤除" : "Allergen shield")}</dd>
+        </div>
+        <div class="km-metric-cell">
+          <dt><svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="3" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="10.5" y="3" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="10.5" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.4"/><path d="M11 11h4v4h-4z" stroke="currentColor" stroke-width="1.4"/></svg>T01–20</dt>
+          <dd>${escHtml(zh ? "矢量印刷桌贴" : "Vector QR cards")}</dd>
+        </div>
+      </dl>
+    </section>
   </main>`;
 }
 
@@ -1926,13 +2002,47 @@ function renderApp() {
     });
 
     if (isEntryState) {
+      document.querySelectorAll("[data-entry-allergen]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-entry-allergen");
+          if (STATE.guestExcludedAllergens.has(id)) STATE.guestExcludedAllergens.delete(id);
+          else STATE.guestExcludedAllergens.add(id);
+          renderApp();
+        });
+      });
+      document.querySelectorAll("[data-entry-diet]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-entry-diet");
+          if (STATE.guestRequiredDietary.has(id)) STATE.guestRequiredDietary.delete(id);
+          else STATE.guestRequiredDietary.add(id);
+          renderApp();
+        });
+      });
+      document.querySelectorAll("[data-entry-delta]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const dishId = btn.getAttribute("data-dish-id");
+          const delta = Number(btn.getAttribute("data-entry-delta")) || 0;
+          const item = STATE.menu.items.find((x) => x.id === dishId);
+          if (item) {
+            item.qty = Math.max(0, Math.min(20, (item.qty || 0) + delta));
+            persistMenu();
+            renderApp();
+          }
+        });
+      });
+      document.getElementById("km-fp-open-studio")?.addEventListener("click", () => {
+        STATE.workbenchOpen = true;
+        STATE.showWaMessagePreview = true;
+        renderApp();
+      });
       document.getElementById("km-btn-enter-studio")?.addEventListener("click", () => {
         STATE.workbenchOpen = true;
         renderApp();
       });
       document.getElementById("km-btn-load-sample")?.addEventListener("click", () => {
         STATE.menu = Engine.normalizeMenuSpec(Engine.cloneTemplate("italian_bistro"));
-        STATE.workbenchOpen = true;
+        STATE.guestExcludedAllergens.clear();
+        STATE.guestRequiredDietary.clear();
         persistMenu();
         renderApp();
       });

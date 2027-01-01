@@ -47,7 +47,9 @@ html, body {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--od-canvas);
-  background-image: radial-gradient(960px 420px at 30% -80px, rgba(20, 184, 166, 0.14), transparent 72%);
+  background-image:
+    radial-gradient(1100px 440px at 35% -100px, rgba(20, 184, 166, 0.22), transparent 68%),
+    linear-gradient(180deg, #101822 0%, #090c10 48%, #060709 100%);
   color: var(--od-ink);
   font-family: var(--font-sans);
   font-size: 15px;
@@ -1078,69 +1080,166 @@ main.od-shell {
 /* ============================================================================
  * Two-State Optical Chamber Entry (Right-Offset Copy · Left Framed Stage)
  * ============================================================================ */
-.od-entry-main {
+.od-solver-stage {
   flex: 1;
   width: 100%;
-  max-width: 1400px;
+  max-width: 1380px;
   margin: 0 auto;
-  padding: 28px 28px 52px;
+  padding: 24px 32px 36px;
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.78fr);
+  grid-template-columns: minmax(360px, 0.84fr) minmax(0, 1.28fr);
   align-items: center;
-  gap: 36px;
+  gap: 38px;
 }
 
-.od-entry-stage {
-  margin: 0;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--od-line-strong);
-  background: var(--od-recess);
-}
-
-.od-entry-hero-img {
-  width: 100%;
-  height: clamp(320px, 66vh, 600px);
-  object-fit: cover;
-  object-position: 54% 52%;
-  display: block;
-}
-
-.od-entry-copy {
+.od-solver-left {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 15px;
 }
 
-.od-entry-kicker {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--od-accent-strong);
-}
-
-.od-entry-h1 {
+.od-solver-h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(28px, 2.7vw, 38px);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.01em;
+  font-size: clamp(34px, 3.3vw, 46px);
+  font-weight: 720;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   color: var(--od-ink);
 }
 
-.od-entry-lead {
+.od-solver-lead {
   margin: 0;
-  font-size: 15px;
+  max-width: 440px;
+  font-size: 14.5px;
   line-height: 1.56;
   color: var(--od-ink-2);
 }
 
+.od-mat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.od-mat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 9px;
+  border: 1px solid rgba(238, 244, 250, 0.14);
+  background: rgba(16, 22, 31, 0.82);
+  color: var(--od-ink-2);
+  font-size: 13px;
+  font-weight: 660;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.od-mat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+  flex: none;
+}
+.od-mat-chip:hover {
+  border-color: var(--od-accent);
+  color: var(--od-ink);
+}
+.od-mat-chip.is-active {
+  border-color: var(--od-accent);
+  background: rgba(20, 184, 166, 0.16);
+  color: var(--od-accent-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.od-dial-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 14px 16px;
+  border-radius: 13px;
+  border: 1px solid rgba(238, 244, 250, 0.10);
+  background: linear-gradient(180deg, rgba(22, 30, 42, 0.78), rgba(11, 16, 24, 0.88));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.od-dial-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.od-dial-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--od-ink-2);
+}
+.od-dial-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.od-entry-btn-primary,
+.od-entry-btn-secondary {
+  gap: 8px;
+}
+.od-dial-head strong {
+  color: var(--od-accent-strong);
+}
+
+.od-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(130, 165, 205, 0.18);
+  cursor: ew-resize;
+  touch-action: none;
+}
+.od-track:focus-visible {
+  outline: 2px solid var(--od-accent-strong);
+  outline-offset: 4px;
+}
+.od-track-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--od-accent);
+  pointer-events: none;
+}
+.od-track-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--od-accent-strong);
+  border: 2px solid #0c131d;
+  box-shadow: 0 0 10px rgba(72, 202, 228, 0.55);
+  pointer-events: none;
+}
+
+.od-entry-profile-box {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--od-line);
+  background: #0a1019;
+  padding: 6px 10px;
+}
+.od-entry-profile-svg {
+  width: 100%;
+  height: 68px;
+  display: block;
+}
+
 .od-entry-actions {
-  margin-top: 6px;
+  margin-top: 2px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -1161,7 +1260,6 @@ main.od-shell {
   cursor: pointer;
   transition: background 0.15s ease, transform 0.15s ease;
 }
-
 .od-entry-btn-primary:hover {
   background: var(--od-accent-strong);
   transform: translateY(-1px);
@@ -1182,33 +1280,97 @@ main.od-shell {
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
-
 .od-entry-btn-secondary:hover {
   border-color: var(--od-accent);
   background: var(--od-accent-soft);
 }
 
-.od-entry-specs {
-  margin-top: 6px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--od-ink-3);
+.od-solver-viewport {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(238, 244, 250, 0.16);
+  background: #07090c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 32px 76px -18px rgba(0, 0, 0, 0.78),
+    0 12px 28px -8px rgba(0, 0, 0, 0.52);
 }
 
-.od-entry-specs strong {
-  color: var(--od-accent-strong);
+.od-viewport-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.od-vp-overlay-top {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.od-vp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: rgba(7, 11, 16, 0.66);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(238, 244, 250, 0.14);
+  color: #dbe8f5;
+  font-size: 11px;
+  font-weight: 620;
+  letter-spacing: 0.03em;
+}
+
+.od-vp-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  box-shadow: 0 0 8px #2dd4bf;
+}
+
+#od-entry-sphere-canvas {
+  width: 100%;
+  height: clamp(390px, 60vh, 520px);
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+#od-entry-sphere-canvas:active {
+  cursor: grabbing;
+}
+
+.od-viewport-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 11px 18px;
+  border-top: 1px solid rgba(238, 244, 250, 0.10);
+  background: linear-gradient(180deg, rgba(13, 18, 25, 0.96), rgba(8, 11, 16, 0.98));
+  font-size: 12px;
+  color: var(--od-ink-2);
+}
+#od-hud-rta {
+  color: #52d1a0;
+  font-weight: 700;
 }
 
 @media (max-width: 960px) {
-  .od-entry-main {
+  .od-solver-stage {
     grid-template-columns: 1fr;
-    padding: 18px 14px 36px;
+    padding: 16px 14px 36px;
     gap: 20px;
   }
-  .od-entry-hero-img { height: 270px; }
+  #od-entry-sphere-canvas { height: 340px; }
 }
 
 @page {

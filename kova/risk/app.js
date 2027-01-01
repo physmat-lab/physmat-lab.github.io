@@ -100,8 +100,8 @@ const DICT_EN = {
   nav_pricing: "Pricing",
   nav_security: "Security",
   nav_menu: "Menu",
-  term_h1: "Prop-Firm Trailing Drawdown & Monte Carlo Risk Terminal",
-  term_sub: "Broker CSV ledger audit, Intraday HWM vs EOD liquidation floor, 1,000-path seeded Monte Carlo, and live circuit-breakers in local RAM.",
+  term_h1: "Why do winning trades still trigger Apex & Topstep trailing drawdown liquidation?",
+  term_sub: "Replay intraday unrealized HWM vs EOD liquidation floors trade-by-trade with 1,000 seeded Monte Carlo paths to quantify real survival cushion and ruin probability.",
   lbl_firm: "Prop Firm",
   lbl_size: "Account",
   lbl_mode: "Trailing Mode",
@@ -178,8 +178,8 @@ const DICT_ZH = {
   nav_pricing: "定价方案",
   nav_security: "安全验真",
   nav_menu: "菜单",
-  term_h1: "量化自营盘追踪回撤与蒙特卡洛压力测试台",
-  term_sub: "支持多券商 CSV 实盘成交导入、日内高水位与收盘双轨回撤仿真、1,000 路径蒙特卡洛爆仓模拟及实时仓位熔断推演。",
+  term_h1: "为什么账面盈利单仍会触发 Apex / Topstep 自营盘追踪回撤强平？",
+  term_sub: "按日内浮盈高水位 (HWM) 与收盘结算 (EOD) 双轨逐笔重放资金曲线，同步运行 1,000 路径蒙特卡洛测算强平安全垫、实盘破产概率与分数 Kelly 仓位上限。",
   lbl_firm: "自营盘模板",
   lbl_size: "账户本金",
   lbl_mode: "追踪模式",
@@ -1292,30 +1292,203 @@ function renderTerminalMain(analysis) {
   const rescued = analysis.intervention_active && (delta.pass_prob_delta_pct > 0 || delta.ruin_prob_delta_pct < 0);
   const diag = buildDiagInfo(analysis);
 
+function renderRiskHeroSvg(analysis, zh) {
+  const pt = analysis.primary_track;
+  const curve = pt.curve || [];
+  const r = analysis.rules;
+  const mc = analysis.mc || { pass_prob_pct: 0, ruin_prob_pct: 0 };
+  const targetEq = r.start_balance + r.profit_target;
+
+  const W = 1160, H = 408;
+  const padL = 64, padR = 326, padT = 36, splitY = 296, uwTop = 316, uwBot = 382;
+  const plotW = W - padL - padR;
+  const plotH = splitY - padT;
+
+  const vals = [r.start_balance, targetEq, r.start_balance - r.max_trailing_dd];
+  curve.forEach((p) => { vals.push(p.equity, p.floor); });
+  const minV = Math.min(...vals);
+  const maxV = Math.max(...vals);
+  const margin = Math.max(300, (maxV - minV) * 0.10);
+  const yMin = minV - margin;
+  const yMax = maxV + margin;
+  const n = Math.max(1, curve.length - 1);
+
+  const sx = (idx) => padL + (idx / n) * plotW;
+  const sy = (v) => padT + (1 - (v - yMin) / Math.max(1, yMax - yMin)) * plotH;
+
+  const svgFont = "'JetBrains Mono', 'Segoe UI', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', sans-serif";
+  const parts = [];
+  parts.push(`<defs>
+    <linearGradient id="krBgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#112D24"/>
+      <stop offset="100%" stop-color="#071713"/>
+    </linearGradient>
+    <linearGradient id="krCushionOk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(52,211,153,0.30)"/>
+      <stop offset="100%" stop-color="rgba(52,211,153,0.04)"/>
+    </linearGradient>
+    <linearGradient id="krCushionWarn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(248,113,113,0.28)"/>
+      <stop offset="100%" stop-color="rgba(248,113,113,0.05)"/>
+    </linearGradient>
+  </defs>`);
+  parts.push(`<rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="url(#krBgGrad)"/>`);
+
+  // Chart header & legend (non-overlapping right-aligned legend)
+  const modeShort = r.trailing_mode === "intraday_hwm" ? "INTRADAY HWM" : "EOD FLOOR";
+  parts.push(`<text x="${padL}" y="22" fill="#E6F4EE" font-size="12" font-weight="700" font-family="${svgFont}">${escHtml(zh ? "资金净值 & 追踪回撤水位" : "EQUITY & TRAILING FLOOR")} · ${escHtml(r.firm_id.toUpperCase())} (${modeShort})</text>`);
+  parts.push(`<line x1="636" y1="18" x2="654" y2="18" stroke="#34D399" stroke-width="2.6"/><text x="660" y="22" fill="#B8D8CA" font-size="11" font-family="${svgFont}">${escHtml(zh ? "资金净值" : "Equity")}</text>`);
+  parts.push(`<line x1="726" y1="18" x2="744" y2="18" stroke="#F87171" stroke-width="2.2" stroke-dasharray="5 3"/><text x="750" y="22" fill="#FCA5A5" font-size="11" font-family="${svgFont}">${escHtml(zh ? "强平红线" : "Floor")}</text>`);
+
+  // Grid lines & Y axis
+  for (let i = 0; i <= 4; i++) {
+    const val = yMin + (i / 4) * (yMax - yMin);
+    const y = sy(val).toFixed(1);
+    parts.push(`<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(230,244,238,0.08)" stroke-width="1"/>`);
+    parts.push(`<text x="${padL - 8}" y="${Number(y) + 3.5}" text-anchor="end" fill="#8DB5A4" font-size="11" font-family="${svgFont}">$${(val / 1000).toFixed(1)}k</text>`);
+  }
+
+  // Target profit dashed emerald line
+  const yTgt = sy(targetEq).toFixed(1);
+  parts.push(`<line x1="${padL}" y1="${yTgt}" x2="${W - padR}" y2="${yTgt}" stroke="rgba(52,211,153,0.62)" stroke-width="1.4" stroke-dasharray="5 4"/>`);
+  parts.push(`<text x="${W - padR - 4}" y="${Number(yTgt) - 6}" text-anchor="end" fill="#34D399" font-size="10.5" font-weight="600" font-family="${svgFont}">TARGET $${(targetEq / 1000).toFixed(1)}k</text>`);
+
+  // Cushion area polygon between equity and trailing floor
+  if (curve.length > 1) {
+    const eqPts = curve.map((p, i) => `${sx(i).toFixed(1)},${sy(p.equity).toFixed(1)}`);
+    const flPts = curve.map((p, i) => `${sx(i).toFixed(1)},${sy(p.floor).toFixed(1)}`);
+    const polyPts = [...eqPts, ...flPts.slice().reverse()].join(" ");
+    parts.push(`<polygon points="${polyPts}" fill="${pt.survived ? "url(#krCushionOk)" : "url(#krCushionWarn)"}"/>`);
+    // Trailing floor red line
+    parts.push(`<polyline points="${flPts.join(" ")}" fill="none" stroke="#F87171" stroke-width="2.4" stroke-dasharray="6 3"/>`);
+    // Primary equity line
+    parts.push(`<polyline points="${eqPts.join(" ")}" fill="none" stroke="${pt.survived ? "#34D399" : "#F8FAFC"}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>`);
+  }
+
+  // Breach markers + interactive trade nodes
+  curve.forEach((p, idx) => {
+    const cx = sx(idx).toFixed(1);
+    const cy = sy(p.equity).toFixed(1);
+    if (p.breached) {
+      parts.push(`<circle cx="${cx}" cy="${cy}" r="9.5" fill="rgba(248,113,113,0.28)" stroke="#F87171" stroke-width="1.8"/>`);
+      parts.push(`<text x="${cx}" y="${(Number(cy) - 13).toFixed(1)}" text-anchor="middle" fill="#FCA5A5" font-size="9.5" font-weight="700" font-family="${svgFont}">BREACH</text>`);
+    }
+    parts.push(`<circle class="kr-svg-pt" data-kr-pt="${idx}" cx="${cx}" cy="${cy}" r="${p.breached ? 4.5 : 3.4}" fill="${p.breached ? "#F87171" : "#34D399"}" stroke="#0A1E18" stroke-width="1.3"/>`);
+  });
+
+  // Underwater drawdown bars
+  parts.push(`<line x1="${padL}" y1="${uwTop}" x2="${W - padR}" y2="${uwTop}" stroke="rgba(230,244,238,0.14)" stroke-width="1"/>`);
+  parts.push(`<text x="${padL - 8}" y="${uwTop + 14}" text-anchor="end" fill="#8DB5A4" font-size="10.5" font-family="${svgFont}">DD</text>`);
+  const maxUw = Math.max(r.max_trailing_dd, ...curve.map((p) => Math.abs(p.underwater_usd || 0)));
+  const uwH = uwBot - uwTop;
+  const barW = Math.max(8, Math.min(28, (plotW / Math.max(10, curve.length)) * 0.64));
+  curve.forEach((p, idx) => {
+    if (idx === 0) return;
+    const mag = Math.abs(p.underwater_usd || 0);
+    if (mag <= 0) return;
+    const bh = Math.min(uwH, (mag / Math.max(1, maxUw)) * uwH);
+    const bx = (sx(idx) - barW / 2).toFixed(1);
+    parts.push(`<rect x="${bx}" y="${uwTop + 1}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${mag >= r.max_trailing_dd * 0.85 ? "rgba(248,113,113,0.90)" : "rgba(248,113,113,0.46)"}"/>`);
+  });
+
+  // Right panel: Embedded 1,000-Path Risk of Ruin Gauge (x: 856..1142)
+  const gx0 = 856;
+  parts.push(`<rect x="${gx0 + 12}" y="14" width="276" height="${H - 28}" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(230,244,238,0.09)" stroke-width="1"/>`);
+  parts.push(`<text x="1006" y="40" text-anchor="middle" fill="#E6F4EE" font-size="11.5" font-weight="700" font-family="${svgFont}">${escHtml(zh ? "1,000 路径强平概率" : "1,000-PATH RUIN GAUGE")}</text>`);
+
+  const ruinPct = Math.max(0, Math.min(100, Number(mc.ruin_prob_pct ?? 0)));
+  const passPct = Math.max(0, Math.min(100, Number(mc.pass_prob_pct ?? 0)));
+  const gCx = 1006, gCy = 164, gR = 86;
+  // Semi-circle background track
+  parts.push(`<path d="M ${gCx - gR} ${gCy} A ${gR} ${gR} 0 0 1 ${gCx + gR} ${gCy}" fill="none" stroke="rgba(230,244,238,0.12)" stroke-width="17" stroke-linecap="round"/>`);
+  // Green safe segment (0..35%)
+  const arcPt = (pct) => {
+    const rad = Math.PI * (1 - pct / 100);
+    return { x: gCx + gR * Math.cos(rad), y: gCy - gR * Math.sin(rad) };
+  };
+  const p35 = arcPt(35), p65 = arcPt(65);
+  parts.push(`<path d="M ${gCx - gR} ${gCy} A ${gR} ${gR} 0 0 1 ${p35.x.toFixed(1)} ${p35.y.toFixed(1)}" fill="none" stroke="#10B981" stroke-width="15" stroke-linecap="butt"/>`);
+  parts.push(`<path d="M ${p35.x.toFixed(1)} ${p35.y.toFixed(1)} A ${gR} ${gR} 0 0 1 ${p65.x.toFixed(1)} ${p65.y.toFixed(1)}" fill="none" stroke="#F59E0B" stroke-width="15" stroke-linecap="butt"/>`);
+  parts.push(`<path d="M ${p65.x.toFixed(1)} ${p65.y.toFixed(1)} A ${gR} ${gR} 0 0 1 ${gCx + gR} ${gCy}" fill="none" stroke="#EF4444" stroke-width="15" stroke-linecap="butt"/>`);
+
+  // Needle pointing to ruinPct
+  const nRad = Math.PI * (1 - ruinPct / 100);
+  const nx = gCx + (gR - 14) * Math.cos(nRad);
+  const ny = gCy - (gR - 14) * Math.sin(nRad);
+  parts.push(`<line x1="${gCx}" y1="${gCy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#FFFDF9" stroke-width="3.2" stroke-linecap="round"/>`);
+  parts.push(`<circle cx="${gCx}" cy="${gCy}" r="6.5" fill="#FFFDF9"/>`);
+
+  parts.push(`<text x="${gCx}" y="206" text-anchor="middle" fill="${ruinPct >= 45 ? "#F87171" : "#34D399"}" font-size="32" font-weight="700" font-family="${svgFont}">${ruinPct.toFixed(1)}%</text>`);
+  parts.push(`<text x="${gCx}" y="226" text-anchor="middle" fill="#8DB5A4" font-size="11" font-family="${svgFont}">${escHtml(zh ? "强平破产概率" : "RUIN PROBABILITY")}</text>`);
+
+  // Metric rows inside right SVG subpanel
+  const kpis = [
+    { k: zh ? "考核通过率" : "PASS PROB", v: `${passPct.toFixed(1)}%`, c: "#34D399", y: 266 },
+    { k: zh ? "当前安全垫" : "CUSHION", v: fmtUsd(pt.current_cushion_usd), c: pt.current_cushion_usd < r.max_trailing_dd * 0.35 ? "#F87171" : "#E6F4EE", y: 300 },
+    { k: zh ? "最大回撤" : "MAX DD", v: fmtUsd(-Math.abs(pt.max_drawdown_usd || 0)), c: "#FCA5A5", y: 334 },
+    { k: "0.25× KELLY", v: fmtUsd(analysis.metrics?.quarter_kelly_usd || 0), c: "#FBBF24", y: 368 },
+  ];
+  for (const k of kpis) {
+    parts.push(`<line x1="884" y1="${k.y - 20}" x2="1128" y2="${k.y - 20}" stroke="rgba(230,244,238,0.07)" stroke-width="1"/>`);
+    parts.push(`<text x="886" y="${k.y}" fill="#8DB5A4" font-size="11.5" font-family="${svgFont}">${escHtml(k.k)}</text>`);
+    parts.push(`<text x="1126" y="${k.y}" text-anchor="end" fill="${k.c}" font-size="13.5" font-weight="700" font-family="${svgFont}">${escHtml(k.v)}</text>`);
+  }
+
+  return `<svg id="kr-hero-equity-svg" class="kr-inst-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escHtml(zh ? "自营盘资金曲线、追踪回撤水位红线与1000路径破产概率仪表" : "Prop-firm equity curve, trailing drawdown floor, and 1,000-path risk of ruin gauge")}">${parts.join("")}</svg>`;
+}
+
   if (INITIAL_ROUTE === "home" && !state.workbenchOpen) {
-    const passPct = Number(analysis.mc?.pass_prob_pct ?? 0).toFixed(1);
-    const ruinPct = Number(analysis.mc?.ruin_prob_pct ?? 0).toFixed(1);
-    return `<main class="kr-entry-shell">
-      <div class="kr-entry-head">
-        <div class="kr-entry-copy">
-          <span class="kr-entry-kicker">APEX · TOPSTEP · FTMO · 1,000-PATH MONTE CARLO · 0 B UPLOADED</span>
-          <h1 class="kr-entry-h1">${escHtml(i18n.t("term_h1"))}</h1>
-          <p class="kr-entry-lead">${escHtml(i18n.t("term_sub"))}</p>
+    const heroFirms = [
+      { id: "apex", label: "Apex Trailing" },
+      { id: "topstep", label: "Topstep EOD" },
+      { id: "ftmo", label: "FTMO" },
+      { id: "fundednext", label: "FundedNext" },
+    ];
+    const heroSizes = [50000, 100000, 200000];
+    const heroSamples = [
+      { id: "red_breach_heavy", zh: "高危回撤击穿", en: "Intraday Breach" },
+      { id: "green_ftmo_trend", zh: "稳健达标账本", en: "Trend Pass" },
+      { id: "trap_high_wr_tail", zh: "高胜率尾险", en: "Tail-Risk Trap" },
+    ];
+
+    return `<main class="kr-quant-terminal">
+      <section class="kr-inst-top">
+        <div class="kr-inst-head-row">
+          <div class="kr-inst-copy">
+            <h1 class="kr-inst-h1">${escHtml(zh ? "Apex / Topstep 追踪回撤强平终端" : "Apex & Topstep Trailing Drawdown Terminal")}</h1>
+            <p class="kr-inst-lead">${escHtml(zh ? "HWM / EOD 逐笔重放与 1,000 路径蒙特卡洛强平安全垫实测。" : "Intraday HWM vs EOD replay with 1,000-path Monte Carlo ruin telemetry.")}</p>
+          </div>
+          <div class="kr-inst-toolbar" role="toolbar" aria-label="${escHtml(zh ? "自营盘规则与账本切换" : "Prop-firm rule and ledger switcher")}">
+            <div class="kr-chip-cluster" role="group" aria-label="Prop Firm">
+              ${heroFirms.map((f) => `<button type="button" class="kr-chip-btn${state.firmId === f.id ? " active" : ""}" data-kr-hero-firm="${f.id}">${escHtml(f.label)}</button>`).join("")}
+            </div>
+            <div class="kr-chip-cluster" role="group" aria-label="Account Balance">
+              ${heroSizes.map((sz) => `<button type="button" class="kr-chip-btn kr-num${state.startBalance === sz ? " active" : ""}" data-kr-hero-size="${sz}">$${sz / 1000}K</button>`).join("")}
+            </div>
+            <div class="kr-chip-cluster" role="group" aria-label="Sample Ledger">
+              ${heroSamples.map((s) => `<button type="button" class="kr-chip-btn${state.sampleId === s.id ? " active" : ""}" data-kr-hero-sample="${s.id}">${escHtml(zh ? s.zh : s.en)}</button>`).join("")}
+            </div>
+          </div>
         </div>
-        <div class="kr-entry-actions">
-          <button type="button" class="kr-btn-primary" id="btn-risk-launch">${escHtml(zh ? "运行蒙特卡洛风控台" : "Run Risk Stress Terminal")}</button>
-          <button type="button" class="kr-btn-secondary" id="btn-risk-entry-csv">${escHtml(i18n.t("drop_btn"))}</button>
-          <button type="button" class="kr-btn-secondary" id="btn-risk-entry-sample" data-sample-id="red_breach_heavy">${escHtml(zh ? "载入高危回撤样例" : "Load Breach Sample")}</button>
+      </section>
+
+      <section class="kr-inst-chart-frame">
+        ${renderRiskHeroSvg(analysis, zh)}
+      </section>
+
+      <section class="kr-inst-bottom-bar">
+        <div class="kr-inst-probe" id="kr-hero-probe-tip">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2.5L15 5v4.2c0 3.4-2.5 5.6-6 6.5-3.5-.9-6-3.1-6-6.5V5l6-2.5z" stroke="#0F4C3A" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 9.2l1.8 1.8 3.5-3.6" stroke="#0F4C3A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>${escHtml(zh
+            ? `${r.firm_name || r.firm_id.toUpperCase()} $${(r.start_balance / 1000).toFixed(0)}K · 强平回撤 ${fmtUsd(r.max_trailing_dd)}`
+            : `${r.firm_name || r.firm_id.toUpperCase()} $${(r.start_balance / 1000).toFixed(0)}K · Max DD ${fmtUsd(r.max_trailing_dd)}`)}</span>
+        </div>
+        <div class="kr-inst-drop-actions" id="kr-csv-dropzone">
           <input id="kr-csv-file" class="kr-file-input-hidden" aria-label="${escHtml(i18n.t("drop_btn"))}" type="file" accept=".csv,.txt"/>
+          <button type="button" class="kr-btn-secondary" id="btn-risk-entry-csv"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 10.5v-7m0 0L5.5 6M8 3.5L10.5 6M3 11.5v1.5h10v-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${escHtml(zh ? "导入 CSV 账本" : "Import CSV")}</button>
+          <button type="button" class="kr-btn-primary" id="btn-risk-launch"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 11.5L6.2 7.8l2.5 2.4 4.8-5.7M10.5 4.5h3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${escHtml(zh ? "展开压力测试与熔断器" : "Open Stress & Breaker Suite")}</button>
         </div>
-      </div>
-      <div class="kr-entry-stage" id="kr-csv-dropzone">
-        <img src="${escHtml(BASE)}/assets/hero.jpg" alt="${escHtml(zh ? "Kova Risk 量化自营盘回撤与蒙特卡洛压力测试台" : "Kova Risk institutional prop-firm drawdown and Monte Carlo stress terminal")}" width="1360" height="680"/>
-        <div class="kr-entry-tape">
-          <span>PASS PROB <span class="kr-em">${escHtml(passPct)}%</span> · RUIN RISK <span class="kr-vm">${escHtml(ruinPct)}%</span></span>
-          <span>INTRADAY HWM vs EOD FLOOR · SIERRA CHART / NT8 HARD-LOCK</span>
-        </div>
-      </div>
+      </section>
     </main>`;
   }
 
@@ -1725,6 +1898,35 @@ function renderApp() {
   });
   document.getElementById("btn-risk-entry-csv")?.addEventListener("click", () => {
     document.getElementById("kr-csv-file")?.click();
+  });
+  document.querySelectorAll("[data-kr-hero-firm]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyFirmPreset(btn.getAttribute("data-kr-hero-firm"), state.startBalance);
+      renderApp();
+    });
+  });
+  document.querySelectorAll("[data-kr-hero-size]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyFirmPreset(state.firmId, Number(btn.getAttribute("data-kr-hero-size")));
+      renderApp();
+    });
+  });
+  document.querySelectorAll("[data-kr-hero-sample]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      loadSample(btn.getAttribute("data-kr-hero-sample"));
+    });
+  });
+  document.querySelectorAll("#kr-hero-equity-svg [data-kr-pt]").forEach((ptEl) => {
+    ptEl.addEventListener("mouseenter", () => {
+      const idx = Number(ptEl.getAttribute("data-kr-pt"));
+      const cur = state.lastAnalysis?.primary_track?.curve?.[idx];
+      const tip = document.getElementById("kr-hero-probe-tip");
+      if (cur && tip) {
+        tip.textContent = i18n.isZh()
+          ? `第 #${idx} 笔 (${cur.id} · ${cur.symbol})：净值 ${fmtUsd(cur.equity)} · 强平底线 ${fmtUsd(cur.floor)} · 安全垫 ${fmtUsd(cur.cushion)} · 本笔盈亏 ${fmtUsd(cur.realized_pnl, true)}`
+          : `Trade #${idx} (${cur.id} · ${cur.symbol}): Equity ${fmtUsd(cur.equity)} · Floor ${fmtUsd(cur.floor)} · Cushion ${fmtUsd(cur.cushion)} · PnL ${fmtUsd(cur.realized_pnl, true)}`;
+      }
+    });
   });
 
   document.querySelectorAll("[data-sample-id]").forEach((btn) => {

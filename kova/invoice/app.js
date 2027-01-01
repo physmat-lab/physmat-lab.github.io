@@ -106,8 +106,8 @@ const DICT_EN = {
   nav_security: "Security",
   nav_menu: "Menu",
   offline_badge: "100% Local RAM · 0 B Uploaded",
-  desk_h1: "EU EN 16931 & Factur-X Compliance Desk",
-  desk_sub: "Validate CII / UBL 2.1 XML & hybrid Factur-X PDF/A-3 files or build compliant European e-invoices strictly offline.",
+  desk_h1: "EU EN 16931, Factur-X 1.07 & XRechnung 3.0 E-Invoice Validation",
+  desk_sub: "Validate CII, Peppol UBL 2.1 & Factur-X PDF/A-3 totals, IBAN Mod-97, and EU VAT offline.",
   xr_h1: "German XRechnung 3.0 Compliance Audit",
   xr_sub: "Verify KoSIT XRechnung 3.0 public-sector & B2B rules including Leitweg-ID (BR-DE-1), electronic contact (BT-43), and integer-cent VAT totals.",
   builder_h1: "Factur-X / CII / UBL 2.1 E-Invoice Builder",
@@ -167,8 +167,8 @@ const DICT_ZH = {
   nav_security: "安全验真",
   nav_menu: "菜单",
   offline_badge: "纯浏览器内存运行 · 0 字节上传",
-  desk_h1: "欧盟 EN 16931 / Factur-X 电子发票合规台",
-  desk_sub: "离线验签 UN/CEFACT CII、Peppol UBL 2.1 与混合 Factur-X PDF/A-3，或结构化签发严格合规的欧洲电子发票。",
+  desk_h1: "欧盟 EN 16931 / Factur-X 1.07 与 XRechnung 电子发票验签",
+  desk_sub: "本地核查 CII / UBL 2.1 与 Factur-X 税额守恒、SEPA IBAN 与欧盟税号。",
   xr_h1: "德国 XRechnung 3.0 公共采购与 B2B 审校台",
   xr_sub: "专项核查 KoSIT XRechnung 3.0 强制条款，涵盖 Leitweg-ID 路由码 (BR-DE-1)、电子联系邮箱 (BT-43) 与整数分增值税守恒。",
   builder_h1: "Factur-X / CII / UBL 2.1 标准电子发票生成器",
@@ -237,7 +237,7 @@ function deepClone(obj) {
 
 // Application reactive state
 const state = {
-  workspaceActive: INITIAL_ROUTE !== "home",
+  workspaceActive: true,
   mode: INITIAL_ROUTE === "facturx-xml-builder" ? "build" : "validate",
   rightTab: "visual",
   ruleFilter: "all",
@@ -1028,16 +1028,139 @@ function renderWorkbenchMain() {
   const subtitle = isXrRoute ? i18n.t("xr_sub") : (isBuildRoute ? i18n.t("builder_sub") : i18n.t("desk_sub"));
 
   const { rec, xml, sourceName } = getActiveInvoiceAndRec();
+  const inv = rec.invoice;
+  const cur = inv.currency || "EUR";
   const selRule = rec.rules.find((r) => r.id === state.selectedRuleId) || null;
   const activeProfile = state.mode === "build" ? state.builderInvoice.profile : rec.invoice.profile;
+  const passPct = rec.total_rules > 0 ? Math.round((rec.passed_rules / rec.total_rules) * 100) : 100;
 
-  return `<main class="eu-shell">
-    <section class="eu-desk-header">
-      <div class="eu-desk-title-wrap">
-        <h1>${escHtml(heading)}</h1>
-        <p>${escHtml(subtitle)}</p>
+  const filteredRules = rec.rules.filter((r) => {
+    if (state.ruleFilter === "fail") return r.severity === "FAIL";
+    if (state.ruleFilter === "warn") return r.severity === "WARN";
+    if (state.ruleFilter === "pass") return r.severity === "PASS";
+    return true;
+  });
+  const sevOrder = { FAIL: 0, WARN: 1, PASS: 2 };
+  const sortedRules = filteredRules.slice().sort((a, b) => sevOrder[a.severity] - sevOrder[b.severity]);
+
+  return `<main class="eu-shell eu-native-shell">
+    <section class="eu-fold-head">
+      <div class="eu-fold-head-inner">
+        <div class="eu-fold-copy">
+          <h1 class="eu-fiscal-h1">${escHtml(heading)}</h1>
+          <p class="eu-fiscal-sub">${escHtml(subtitle)}</p>
+        </div>
+        <div class="eu-fold-actions">
+          <div class="eu-sample-strip" role="group" aria-label="${escHtml(i18n.t("samples_lbl"))}">
+            <button type="button" class="eu-btn eu-head-btn${state.activeSampleId === "xrechnung_valid" ? " sample-active" : ""}" data-sample-id="xrechnung_valid">${escHtml(zh ? "XRechnung" : "XRechnung")}</button>
+            <button type="button" class="eu-btn eu-head-btn${state.activeSampleId === "peppol_valid" ? " sample-active" : ""}" data-sample-id="peppol_valid">Peppol</button>
+            <button type="button" class="eu-btn eu-head-btn sample-err${state.activeSampleId === "defective_3err" ? " sample-active" : ""}" data-sample-id="defective_3err">${escHtml(zh ? "缺陷样单" : "3 Errors")}</button>
+          </div>
+          <button type="button" class="eu-btn-primary eu-head-primary" id="btn-hero-dl-cii">${escHtml(zh ? "导出 XML" : "Export XML")}</button>
+          <button type="button" class="eu-btn eu-head-btn" id="btn-hero-dl-pdf">PDF/A-3</button>
+        </div>
       </div>
-      <div class="eu-desk-controls">
+    </section>
+
+    <div class="eu-window-wrap">
+      <section class="eu-app-window" aria-label="${escHtml(zh ? "欧盟电子发票双栏实录与 EN 16931 条款验签" : "Dual-Pane E-Invoice Ledger & EN 16931 Rule Verification")}">
+        <div class="eu-dual-verify">
+          <div class="eu-verify-pane eu-verify-left">
+            <label class="eu-dropzone eu-hero-drop" id="einvoice-dropzone" for="einvoice-file-input">
+              <div class="eu-drop-copy">
+                <div class="eu-drop-title">${escHtml(zh ? "拖入 .xml 或 Factur-X PDF/A-3b 单据" : "Drop .xml or Factur-X PDF/A-3b invoice")}</div>
+                <div class="eu-drop-sub mono-num">${escHtml(sourceName)} · ${escHtml(rec.syntax)}</div>
+              </div>
+              <span class="eu-btn-primary eu-drop-cta">${escHtml(i18n.t("drop_btn"))}</span>
+              <input class="eu-drop-input" type="file" id="einvoice-file-input" aria-label="${escHtml(i18n.t("drop_btn"))}" accept=".xml,.pdf,application/xml,text/xml,application/pdf" multiple/>
+            </label>
+            ${state.parseError ? `<div class="notice-bar err" role="alert">${escHtml(state.parseError)}</div>` : ""}
+
+            <div class="eu-ledger-block">
+              <div class="eu-ledger-head">
+                <h2>${escHtml(zh ? "税号、IBAN 与总额核验" : "VAT, IBAN & Totals")}</h2>
+                <span class="eu-pill info mono-num">${escHtml(inv.invoice_number || "—")} · ${escHtml(cur)}</span>
+              </div>
+
+              <table class="eu-compact-ledger" aria-label="${escHtml(zh ? "税号与 IBAN 核验实录表" : "VAT ID and IBAN Verification Record")}">
+                <thead>
+                  <tr>
+                    <th>${escHtml(zh ? "业务项" : "Field")}</th>
+                    <th>${escHtml(zh ? "单据实录值" : "Value")}</th>
+                    <th>${escHtml(zh ? "核验" : "Status")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>${escHtml(zh ? "卖方 VAT (BT-31)" : "Seller VAT")}</strong></td>
+                    <td class="mono-num">${escHtml(inv.seller.vat_id || "—")}</td>
+                    <td><span class="eu-pill ${rec.seller_vat_check.valid ? "pass" : "fail"} mono-num">${rec.seller_vat_check.valid ? "OK" : "ERR"}</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>${escHtml(zh ? "收款 IBAN (BT-84)" : "SEPA IBAN")}</strong></td>
+                    <td class="mono-num">${escHtml(rec.iban_check.formatted || inv.seller.iban || "—")}</td>
+                    <td><span class="eu-pill ${rec.iban_check.valid ? "pass" : "fail"} mono-num">${rec.iban_check.valid ? "MOD-97" : "FAIL"}</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>${escHtml(zh ? "净额 / 税额" : "Net / VAT")}</strong></td>
+                    <td class="mono-num">${escHtml(rec.totals_eur.bt109)} + ${escHtml(rec.totals_eur.bt110)}</td>
+                    <td><span class="eu-pill ${rec.totals_cents.conservation_drift_cents === 0 ? "pass" : "fail"} mono-num">${rec.totals_cents.conservation_drift_cents === 0 ? "BR-CO" : "DRIFT"}</span></td>
+                  </tr>
+                  <tr class="eu-ledger-total-row">
+                    <td><strong>${escHtml(zh ? "含税总额 (BT-112)" : "Total (BT-112)")}</strong></td>
+                    <td class="mono-num"><strong>${escHtml(rec.totals_eur.bt112)} ${escHtml(cur)}</strong></td>
+                    <td class="mono-num"><strong>${escHtml(rec.totals_eur.bt115)} ${escHtml(cur)}</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="eu-verify-pane eu-verify-right">
+            <div class="eu-rate-header ${rec.en16931_pass ? "is-pass" : "is-fail"}">
+              <div class="eu-rate-top">
+                <div>
+                  <span class="eu-stamp${rec.en16931_pass ? "" : " fail"}" id="hero-verdict-stamp">${rec.en16931_pass ? `EN 16931 PASS · ${rec.passed_rules}/${rec.total_rules}` : `EN 16931 FAIL · ${rec.failed_rules}`}</span>
+                  <span class="eu-rate-pct mono-num">${passPct}%</span>
+                </div>
+                <button type="button" class="eu-btn" id="btn-hero-open-builder">${escHtml(zh ? "生成器修复" : "Fix in Builder")}</button>
+              </div>
+              <div class="eu-rate-track" aria-hidden="true">
+                <div class="eu-rate-fill ${rec.en16931_pass ? "is-pass" : "is-fail"}" style="width:${passPct}%;"></div>
+              </div>
+              <div class="eu-rate-toolbar">
+                <h2>${escHtml(zh ? "EN 16931 核心条款核查" : "EN 16931 Core Rules")}</h2>
+                <div class="eu-filter-row">
+                  <button type="button" class="eu-fbtn${state.ruleFilter === "all" ? " active" : ""}" data-rule-filter="all">${escHtml(i18n.t("filter_all"))} (${rec.total_rules})</button>
+                  <button type="button" class="eu-fbtn${state.ruleFilter === "fail" ? " active" : ""}" data-rule-filter="fail">${escHtml(i18n.t("filter_fail"))} (${rec.failed_rules})</button>
+                  <button type="button" class="eu-fbtn${state.ruleFilter === "pass" ? " active" : ""}" data-rule-filter="pass">${escHtml(i18n.t("filter_pass"))} (${rec.passed_rules})</button>
+                </div>
+              </div>
+            </div>
+
+            <ol class="eu-rule-checklist" id="hero-rule-checklist">
+              ${sortedRules.slice(0, 3).map((r) => {
+                const sevCls = r.severity === "PASS" ? "pass" : (r.severity === "WARN" ? "warn" : "fail");
+                const selCls = state.selectedRuleId === r.id ? " is-selected" : "";
+                return `<li class="eu-check-item sev-${sevCls}${selCls}" data-rule-id="${escHtml(r.id)}" data-field-id="${escHtml(r.field_id)}" data-xpath="${escHtml(r.xpath)}" tabindex="0">
+                  <div class="eu-check-main">
+                    <div class="eu-check-head">
+                      <span class="mono-num eu-check-code">${escHtml(r.id)}</span>
+                      <span class="rule-bt-tag">${escHtml(r.bt)}</span>
+                      <span class="eu-check-title">${escHtml(zh ? r.title_zh : r.title_en)}</span>
+                    </div>
+                  </div>
+                  <span class="eu-pill ${sevCls} mono-num">${escHtml(r.severity)}</span>
+                </li>`;
+              }).join("")}
+            </ol>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="eu-deep-workbench" id="eu-deep-workbench">
+      <div class="eu-deep-controls">
         <div class="eu-mode-switch" role="tablist" aria-label="Workbench Mode">
           <button type="button" role="tab" id="tab-mode-validate" class="eu-mode-tab${state.mode === "validate" ? " active" : ""}" aria-selected="${state.mode === "validate"}">${escHtml(i18n.t("mode_validate"))}</button>
           <button type="button" role="tab" id="tab-mode-build" class="eu-mode-tab${state.mode === "build" ? " active" : ""}" aria-selected="${state.mode === "build"}">${escHtml(i18n.t("mode_build"))}</button>
@@ -1048,77 +1171,48 @@ function renderWorkbenchMain() {
             ${Object.values(E.PROFILE_SPECS).map((p) => `<option value="${escHtml(p.id)}" ${activeProfile === p.id ? "selected" : ""}>${escHtml(zh ? p.label_zh : p.label_en)}</option>`).join("")}
           </select>
         </div>
+        <button type="button" class="eu-btn" id="btn-test-hybrid-pdf">${escHtml(i18n.t("sample_pdf_test"))}</button>
       </div>
-    </section>
 
-    ${renderQuickIbanVatBar()}
+      ${renderQuickIbanVatBar()}
+      ${state.mode === "validate" ? renderBatchQueueCard() : ""}
+      <div id="verdict-deck-host">${renderVerdictDeckHtml(rec, sourceName)}</div>
 
-    ${state.mode === "validate" ? `<section class="eu-ingest-band">
-      <label class="eu-dropzone" id="einvoice-dropzone" for="einvoice-file-input">
-        <div class="eu-drop-copy">
-          <div class="eu-drop-title">${escHtml(i18n.t("drop_title"))}</div>
-          <div class="eu-drop-sub">${escHtml(i18n.t("drop_sub"))}</div>
-        </div>
-        <span class="eu-btn-primary">${escHtml(i18n.t("drop_btn"))}</span>
-        <input class="eu-drop-input" type="file" id="einvoice-file-input" aria-label="${escHtml(i18n.t("drop_btn"))}" accept=".xml,.pdf,application/xml,text/xml,application/pdf" multiple/>
-      </label>
-      <div class="eu-samples-box">
-        <div class="eu-samples-lbl">${escHtml(i18n.t("samples_lbl"))}</div>
-        <div class="eu-samples-row">
-          <button type="button" class="eu-btn${state.activeSampleId === "xrechnung_valid" ? " sample-active" : ""}" data-sample-id="xrechnung_valid">${escHtml(i18n.t("sample_xr"))}</button>
-          <button type="button" class="eu-btn${state.activeSampleId === "peppol_valid" ? " sample-active" : ""}" data-sample-id="peppol_valid">${escHtml(i18n.t("sample_peppol"))}</button>
-          <button type="button" class="eu-btn sample-err${state.activeSampleId === "defective_3err" ? " sample-active" : ""}" data-sample-id="defective_3err">${escHtml(i18n.t("sample_err"))}</button>
-          <button type="button" class="eu-btn" id="btn-test-hybrid-pdf">${escHtml(i18n.t("sample_pdf_test"))}</button>
-        </div>
-      </div>
-    </section>` : ""}
-
-    ${state.parseError ? `<div class="notice-bar err" role="alert">${escHtml(state.parseError)}</div>` : ""}
-    ${state.mode === "validate" ? renderBatchQueueCard() : ""}
-    <div id="verdict-deck-host">${renderVerdictDeckHtml(rec, sourceName)}</div>
-
-    <section class="split-einvoice" id="split-einvoice">
-      <div class="eu-pane">
-        ${state.mode === "validate" ? `
-          <div class="eu-pane-head">
-            <h2>${escHtml(i18n.t("rules_head"))}</h2>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <div class="eu-filter-row">
-                <button type="button" class="eu-fbtn${state.ruleFilter === "all" ? " active" : ""}" data-rule-filter="all">${escHtml(i18n.t("filter_all"))} (${rec.total_rules})</button>
-                <button type="button" class="eu-fbtn${state.ruleFilter === "fail" ? " active" : ""}" data-rule-filter="fail">${escHtml(i18n.t("filter_fail"))} (${rec.failed_rules})</button>
-                <button type="button" class="eu-fbtn${state.ruleFilter === "warn" ? " active" : ""}" data-rule-filter="warn">${escHtml(i18n.t("filter_warn"))} (${rec.warn_rules})</button>
-                <button type="button" class="eu-fbtn${state.ruleFilter === "pass" ? " active" : ""}" data-rule-filter="pass">${escHtml(i18n.t("filter_pass"))} (${rec.passed_rules})</button>
-              </div>
+      <section class="split-einvoice" id="split-einvoice">
+        <div class="eu-pane">
+          ${state.mode === "validate" ? `
+            <div class="eu-pane-head">
+              <h2>${escHtml(i18n.t("rules_head"))}</h2>
               <button type="button" class="eu-btn" id="btn-open-in-builder">${escHtml(i18n.t("open_in_builder"))}</button>
             </div>
-          </div>
-          <div class="eu-pane-body" style="padding:0;" id="rules-list-host">${renderRuleDiagnosticsHtml(rec)}</div>
-        ` : `
-          <div class="eu-pane-head">
-            <h2>${escHtml(i18n.t("builder_form_head"))}</h2>
-            <span class="eu-pill ${rec.en16931_pass ? "pass" : "fail"} mono-num" id="builder-live-pill">${rec.en16931_pass ? `PASS ${rec.passed_rules}/${rec.total_rules}` : `FAIL (${rec.failed_rules})`}</span>
-          </div>
-          <div class="eu-pane-body">${renderBuilderFormHtml()}</div>
-        `}
-      </div>
+            <div class="eu-pane-body" style="padding:0;" id="rules-list-host">${renderRuleDiagnosticsHtml(rec)}</div>
+          ` : `
+            <div class="eu-pane-head">
+              <h2>${escHtml(i18n.t("builder_form_head"))}</h2>
+              <span class="eu-pill ${rec.en16931_pass ? "pass" : "fail"} mono-num" id="builder-live-pill">${rec.en16931_pass ? `PASS ${rec.passed_rules}/${rec.total_rules}` : `FAIL (${rec.failed_rules})`}</span>
+            </div>
+            <div class="eu-pane-body">${renderBuilderFormHtml()}</div>
+          `}
+        </div>
 
-      <div class="eu-pane">
-        <div class="eu-pane-head">
-          <div class="eu-stage-tabs" role="tablist">
-            <button type="button" class="eu-stage-tab${state.rightTab === "visual" ? " active" : ""}" data-right-tab="visual">${escHtml(i18n.t("tab_visual"))}</button>
-            <button type="button" class="eu-stage-tab${state.rightTab === "xml" ? " active" : ""}" data-right-tab="xml">${escHtml(i18n.t("tab_xml"))}</button>
-            ${state.mode === "build" ? `<button type="button" class="eu-stage-tab${state.rightTab === "rules" ? " active" : ""}" data-right-tab="rules">${escHtml(zh ? "实时规则审校" : "Live Rules")} (${rec.passed_rules}/${rec.total_rules})</button>` : ""}
+        <div class="eu-pane">
+          <div class="eu-pane-head">
+            <div class="eu-stage-tabs" role="tablist">
+              <button type="button" class="eu-stage-tab${state.rightTab === "visual" ? " active" : ""}" data-right-tab="visual">${escHtml(i18n.t("tab_visual"))}</button>
+              <button type="button" class="eu-stage-tab${state.rightTab === "xml" ? " active" : ""}" data-right-tab="xml">${escHtml(i18n.t("tab_xml"))}</button>
+              ${state.mode === "build" ? `<button type="button" class="eu-stage-tab${state.rightTab === "rules" ? " active" : ""}" data-right-tab="rules">${escHtml(zh ? "实时规则审校" : "Live Rules")} (${rec.passed_rules}/${rec.total_rules})</button>` : ""}
+            </div>
+            <button type="button" class="eu-btn" id="btn-copy-xml">${escHtml(i18n.t("copy_xml"))}</button>
           </div>
-          <button type="button" class="eu-btn" id="btn-copy-xml">${escHtml(i18n.t("copy_xml"))}</button>
+          <div class="eu-pane-body" id="right-stage-host">
+            ${state.rightTab === "xml"
+              ? renderXmlPreviewHtml(xml, selRule ? selRule.xpath : "")
+              : (state.rightTab === "rules" && state.mode === "build"
+                ? renderRuleDiagnosticsHtml(rec)
+                : renderVisualInvoiceSheet(rec, selRule ? selRule.field_id : ""))}
+          </div>
         </div>
-        <div class="eu-pane-body" id="right-stage-host">
-          ${state.rightTab === "xml"
-            ? renderXmlPreviewHtml(xml, selRule ? selRule.xpath : "")
-            : (state.rightTab === "rules" && state.mode === "build"
-              ? renderRuleDiagnosticsHtml(rec)
-              : renderVisualInvoiceSheet(rec, selRule ? selRule.field_id : ""))}
-        </div>
-      </div>
+      </section>
     </section>
   </main>`;
 }
@@ -1497,7 +1591,7 @@ function bindWorkbenchEvents() {
     });
   });
 
-  document.getElementById("btn-open-in-builder")?.addEventListener("click", () => {
+  const openBuilderHandler = () => {
     if (state.auditRec && state.auditRec.invoice) {
       const cloned = deepClone(state.auditRec.invoice);
       delete cloned.declared_totals;
@@ -1509,6 +1603,21 @@ function bindWorkbenchEvents() {
     }
     state.mode = "build";
     renderApp();
+    document.getElementById("eu-deep-workbench")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  document.getElementById("btn-open-in-builder")?.addEventListener("click", openBuilderHandler);
+  document.getElementById("btn-hero-open-builder")?.addEventListener("click", openBuilderHandler);
+  document.getElementById("btn-hero-dl-cii")?.addEventListener("click", () => {
+    document.getElementById("btn-dl-cii")?.click();
+  });
+  document.getElementById("btn-hero-dl-pdf")?.addEventListener("click", () => {
+    document.getElementById("btn-dl-pdf")?.click();
+  });
+  document.querySelectorAll("#hero-rule-checklist .eu-check-item").forEach((li) => {
+    li.addEventListener("click", () => {
+      state.selectedRuleId = li.getAttribute("data-rule-id") || "";
+      renderApp();
+    });
   });
 
   document.querySelectorAll("[data-right-tab]").forEach((btn) => {

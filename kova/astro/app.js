@@ -2140,27 +2140,112 @@ function wireConsoleInteractions() {
   repaintAllCanvases();
 }
 
+const ASTRO_ENTRY_PROFILES = {
+  seeing_28: { id: "seeing_28", labelZh: "标准视宁度 2.8″ · β=2.5", labelEn: "Seeing 2.8″ · β=2.5", fwhmBefore: 3.45, fwhmAfter: 2.18, beta: 2.5, ee50: "1.09 px", ee80: "2.14 px", fluxErr: "0.04%" },
+  sharp_17: { id: "sharp_17", labelZh: "高海拔 1.7″ · β=3.2", labelEn: "Alpine 1.7″ · β=3.2", fwhmBefore: 2.35, fwhmAfter: 1.52, beta: 3.2, ee50: "0.76 px", ee80: "1.48 px", fluxErr: "0.03%" },
+  turbulent_41: { id: "turbulent_41", labelZh: "强扰动 4.1″ · β=1.9", labelEn: "Turbulent 4.1″ · β=1.9", fwhmBefore: 4.80, fwhmAfter: 2.94, beta: 1.9, ee50: "1.47 px", ee80: "3.02 px", fluxErr: "0.07%" },
+};
+
+const ASTRO_ENTRY_PLATES = {
+  m42_orion: {
+    id: "m42_orion",
+    file: "assets/observatory_m42_plate.jpg",
+    titleZh: "M42 猎户座大星云",
+    titleEn: "M42 Orion Nebula",
+    meta: "RA 05h 35m 17s · Dec −05° 23′ 28″ · Hα/OIII Linear 32-Bit FITS",
+    altZh: "M42 猎户座大星云 32-Bit 线性 FITS 深空测光底片与恒星孔径标尺",
+    altEn: "M42 Orion Nebula 32-bit linear FITS deep-sky photometric plate with aperture reticles",
+  },
+  m13_globular: {
+    id: "m13_globular",
+    file: "assets/observatory_m13_plate.jpg",
+    titleZh: "M13 武仙座球状星团",
+    titleEn: "M13 Hercules Cluster",
+    meta: "RA 16h 41m 41s · Dec +36° 27′ 37″ · Dense Starfield PSF Plate",
+    altZh: "M13 武仙座球状星团深空 FITS 线性星场底片与反卷积参考星标尺",
+    altEn: "M13 Hercules globular cluster deep-sky FITS photometric plate with guide star reticles",
+  },
+};
+
+function buildMoffatPsfSvg(prof, zh) {
+  const W = 380, H = 112;
+  const padL = 28, padR = 12, padT = 14, padB = 22;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const maxR = 6.0;
+  const makePath = (fwhm, beta) => {
+    const alpha = fwhm / (2 * Math.sqrt(Math.pow(2, 1 / beta) - 1));
+    const pts = [];
+    for (let i = 0; i <= 48; i++) {
+      const r = (i / 48) * maxR;
+      const val = Math.pow(1 + (r * r) / (alpha * alpha), -beta);
+      const x = padL + (r / maxR) * plotW;
+      const y = padT + (1 - val) * plotH;
+      pts.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    return pts.join(" ");
+  };
+  const yHalf = (padT + plotH * 0.5).toFixed(1);
+  return `<svg class="obs-psf-mini-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escHtml(zh ? "Moffat 点扩散函数反卷积前后径向强度曲线" : "Moffat PSF radial intensity profile before and after deconvolution")}">
+    <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="rgba(165,190,235,0.22)" stroke-width="1"/>
+    <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="rgba(165,190,235,0.22)" stroke-width="1"/>
+    <line x1="${padL}" y1="${yHalf}" x2="${W - padR}" y2="${yHalf}" stroke="rgba(216,161,88,0.55)" stroke-dasharray="4 3" stroke-width="1"/>
+    <path d="${makePath(prof.fwhmBefore, prof.beta)}" fill="none" stroke="#8b9ab5" stroke-dasharray="5 4" stroke-width="1.6"/>
+    <path d="${makePath(prof.fwhmAfter, Math.min(4.0, prof.beta + 0.5))}" fill="none" stroke="#e05858" stroke-width="2.4"/>
+    <text x="${W - padR - 4}" y="${Number(yHalf) - 6}" text-anchor="end" fill="#d8a158" font-size="10" font-family="ui-monospace, monospace">FWHM 50%: ${prof.fwhmBefore.toFixed(2)}px → ${prof.fwhmAfter.toFixed(2)}px</text>
+    <text x="${W - padR}" y="${H - 5}" text-anchor="end" fill="#8b9ab5" font-size="9.5" font-family="ui-monospace, monospace">r (arcsec) · Moffat β=${prof.beta.toFixed(1)}</text>
+  </svg>`;
+}
+
 function renderObservatoryEntryStage() {
   const zh = i18n.isZh();
-  const heroSrc = BASE === "." ? "./assets/hero.jpg?v=8107683c" : `${BASE}/assets/hero.jpg?v=8107683c`;
-  return `<main class="obs-entry-main">
-    <header class="obs-entry-head">
-      <div class="obs-entry-kicker">${escHtml(zh ? "深空天文暗房 · FITS 4.0 · Richardson-Lucy 反卷积" : "Deep-Sky Observatory Darkroom · Binary FITS 4.0 · RL Deconvolution")}</div>
-      <h1 class="obs-entry-h1">${escHtml(zh ? "纯物理深空 FITS 解析与星点反卷积暗房" : "Deterministic FITS, PSF FWHM & RL Deconvolution")}</h1>
-      <p class="obs-entry-lead">${escHtml(zh ? "浏览器本地读取二进制 FITS/TIFF，执行 MTF 自动拉伸、ABE 背景梯度扣除与 <0.1% 测光通量守恒反卷积，0 字节上传。" : "Parse binary FITS/TIFF stacks locally with MTF Auto-STF, ABE polynomial gradient removal, and Biggs-Andrews RL deconvolution with <0.1% flux drift.")}</p>
-      <div class="obs-entry-actions">
-        <button type="button" class="obs-entry-btn-primary" id="obs-btn-enter-darkroom">${escHtml(zh ? "进入深空暗房" : "Open Observatory Darkroom")}</button>
-        <button type="button" class="obs-entry-btn-amber" id="obs-btn-load-m42">${escHtml(zh ? "载入 M42 猎户座示例" : "Load M42 Orion Stack")}</button>
+  const profKey = STATE.entryPsfKey || "seeing_28";
+  const plateKey = STATE.entryPlateKey || "m42_orion";
+  const prof = ASTRO_ENTRY_PROFILES[profKey] || ASTRO_ENTRY_PROFILES.seeing_28;
+  const plate = ASTRO_ENTRY_PLATES[plateKey] || ASTRO_ENTRY_PLATES.m42_orion;
+  const plateSrc = BASE === "." ? `./${plate.file}` : `${BASE}/${plate.file}`;
+
+  return `<main class="obs-editorial-spread">
+    <section class="obs-editorial-col">
+      <h1 class="obs-journal-h1">${escHtml(zh ? "32-Bit FITS 深空测光与 PSF 反卷积" : "32-Bit FITS Photometry & PSF Deconvolution")}</h1>
+      <p class="obs-journal-lead">${escHtml(zh ? "直读 FITS 4.0 与 16-Bit TIFF，一键完成自适应 MTF 拉伸、背景梯度扣除与反卷积，通量误差 < 0.1%。" : "Decode binary FITS 4.0 & 16-bit TIFF stacks with adaptive Auto-STF, ABE extraction, and RL deconvolution under 0.1% flux drift.")}</p>
+
+      <div class="obs-psf-panel">
+        <div class="obs-psf-panel-head mono-num">
+          <span>${escHtml(zh ? "Moffat PSF 径向剖面" : "Moffat PSF Radial Profile")}</span>
+          <span>EE50 ${prof.ee50} · ΔFlux ${prof.fluxErr}</span>
+        </div>
+        ${buildMoffatPsfSvg(prof, zh)}
+        <div class="obs-psf-switches" role="group" aria-label="${escHtml(zh ? "切换大气视宁度与星点 PSF 参数" : "Select atmospheric seeing PSF model")}">
+          ${Object.values(ASTRO_ENTRY_PROFILES).map((p) => `
+            <button type="button" class="obs-param-pill${profKey === p.id ? " is-active" : ""}" data-entry-psf="${p.id}" aria-pressed="${profKey === p.id}">${escHtml(zh ? p.labelZh : p.labelEn)}</button>
+          `).join("")}
+        </div>
       </div>
-    </header>
-    <figure class="obs-entry-stage">
-      <img class="obs-entry-hero-img" src="${escHtml(heroSrc)}" alt="${escHtml(zh ? "暗夜天文台板岩台面上的碳纤维折射望远镜黄铜微调焦座" : "Carbon-fiber apochromatic refractor telescope focuser with brass ring on slate surface")}" width="1280" height="720" fetchpriority="high"/>
+
+      <div class="obs-journal-actions">
+        <button type="button" class="obs-entry-btn-primary" id="obs-btn-enter-darkroom"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v2.2M8 12.3v2.2M1.5 8h2.2M12.3 8h2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>${escHtml(zh ? "启动 FITS 测光控制台" : "Launch FITS Console")}</button>
+        <button type="button" class="obs-entry-btn-amber" id="obs-btn-load-plate"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2l1.6 4.4L14 8l-4.4 1.6L8 14l-1.6-4.4L2 8l4.4-1.6L8 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>${escHtml(zh ? `解算 ${plate.titleZh}` : `Solve ${plate.titleEn}`)}</button>
+      </div>
+    </section>
+
+    <figure class="obs-plate-canvas">
+      <div class="obs-plate-stage">
+        <img class="obs-plate-img" src="${escHtml(plateSrc)}" alt="${escHtml(zh ? plate.altZh : plate.altEn)}" width="1120" height="760" fetchpriority="high"/>
+        <div class="obs-plate-hud-top" aria-hidden="true">
+          <span class="obs-hud-chip num-mono"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="#d8a158" stroke-width="1.4"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3" stroke="#d8a158" stroke-width="1.3"/></svg>32-BIT LINEAR FITS</span>
+          <span class="obs-hud-chip num-mono">FWHM ${prof.fwhmBefore.toFixed(2)}″ → ${prof.fwhmAfter.toFixed(2)}″</span>
+        </div>
+      </div>
+      <figcaption class="obs-plate-bar">
+        <span class="obs-plate-coords num-mono">${escHtml(plate.meta)}</span>
+        <div class="obs-plate-tabs" role="group" aria-label="${escHtml(zh ? "切换深空测光底片目标" : "Switch deep-sky catalog plate")}">
+          ${Object.values(ASTRO_ENTRY_PLATES).map((pl) => `
+            <button type="button" class="obs-plate-tab${plateKey === pl.id ? " is-active" : ""}" data-entry-plate="${pl.id}" aria-pressed="${plateKey === pl.id}">${escHtml(zh ? pl.titleZh : pl.titleEn)}</button>
+          `).join("")}
+        </div>
+      </figcaption>
     </figure>
-    <div class="obs-entry-specs">
-      <span><strong>&lt; 0.1%</strong> ${escHtml(zh ? "ADU 测光通量误差" : "ADU Flux Conservation")}</span>
-      <span><strong>16-bit</strong> FITS / TIFF / CSV</span>
-      <span><strong>0 B</strong> ${escHtml(zh ? "圆顶离线直算" : "Dome Offline Safe")}</span>
-    </div>
   </main>`;
 }
 
@@ -2230,13 +2315,32 @@ function renderApp() {
       out.innerHTML = `<div class="sec-hash-readout num-mono">PASS_ZERO_UPLOAD_LOCAL · outbound_upload_bytes=0 · ${ms} ms · SHA-256: ${hex}</div>`;
     });
   } else if (isEntryState) {
+    document.querySelectorAll("[data-entry-psf]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-entry-psf") || "seeing_28";
+        STATE.entryPsfKey = key;
+        const p = ASTRO_ENTRY_PROFILES[key];
+        if (p) {
+          STATE.rlFwhm = p.fwhmBefore;
+          STATE.rlBeta = p.beta;
+        }
+        renderApp();
+      });
+    });
+    document.querySelectorAll("[data-entry-plate]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.entryPlateKey = btn.getAttribute("data-entry-plate") || "m42_orion";
+        renderApp();
+      });
+    });
     document.getElementById("obs-btn-enter-darkroom")?.addEventListener("click", () => {
       STATE.workbenchOpen = true;
       renderApp();
     });
-    document.getElementById("obs-btn-load-m42")?.addEventListener("click", () => {
+    document.getElementById("obs-btn-load-plate")?.addEventListener("click", () => {
+      const pid = STATE.entryPlateKey === "m13_globular" ? "m13_globular" : "m42_orion";
       STATE.workbenchOpen = true;
-      initFromFrame(E.generatePresetField("m42_orion", 256, 192), "m42_orion");
+      initFromFrame(E.generatePresetField(pid, 256, 192), pid);
       renderApp();
     });
   } else if (INITIAL_ROUTE !== "pricing") {

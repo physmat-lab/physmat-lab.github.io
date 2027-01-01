@@ -238,8 +238,8 @@ const DICT_ZH = {
 
   // Homepage Hero (Darkroom Documentary Calm)
   hero_kicker: "ISO 2768-mK · ASME Y14.5 · 本地几何内核",
-  hero_h1: "板材开料、DXF 与折弯 DFM。",
-  hero_lead: "在浏览器本地内存中完成板材排料、激光穿孔报价与 STEP/SVG 折弯校核。",
+  hero_h1: "拖入 DXF 或输入板件尺寸，按 ISO 2768-mK 秒出排样利用率与折弯报价",
+  hero_lead: "切换材质、板厚与锯缝，实时重绘 2D 排样蓝图与整单报价。",
   hero_drop_title_desk: "拖放 DXF、STEP 或 SVG — 0 B 上传",
   hero_drop_sub_desk: ".dxf, .step, .stp, .svg · 浏览器本地内存计算",
   hero_drop_title_mob: "选择 DXF、STEP 或 SVG",
@@ -536,8 +536,8 @@ const DICT_EN = {
   footer_tagline: "Local browser RAM fabrication engines · Zero CAD uploads.",
 
   hero_kicker: "ISO 2768-mK · ASME Y14.5 · Local CAD Geometry",
-  hero_h1: "Cutlists, DXF & bend DFM.",
-  hero_lead: "Nest plywood sheets, quote laser DXFs, and verify sheet-metal bends in browser RAM.",
+  hero_h1: "Drop DXF parts or sheet dimensions for ISO 2768-mK nesting & bend quotes",
+  hero_lead: "Adjust material, thickness, and kerf for instant 2D nesting yield and batch pricing.",
   hero_drop_title_desk: "Drop DXF, STEP, or SVG — 0 B uploaded",
   hero_drop_sub_desk: ".dxf, .step, .stp, .svg · Local browser RAM",
   hero_drop_title_mob: "Select DXF, STEP, or SVG",

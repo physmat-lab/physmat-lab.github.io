@@ -1441,6 +1441,301 @@ h1, h2, .section-head h2, .tool-hero h1 {
 }
 
 /* ============================================================================
+ * Live Drop & Quote Calculator Hero (Airy Industrial Paper -> Deep Blueprint Window)
+ * ============================================================================ */
+.cut-quote-hero {
+  width: 100%;
+  background: #f8fafc;
+  border-bottom: none;
+  padding: 28px 28px 56px;
+}
+.cq-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.cq-head-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.cq-head-copy {
+  flex: 1 1 640px;
+  min-width: 0;
+}
+.cq-head-copy h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -0.024em;
+  font-weight: 800;
+  color: #0f172a;
+}
+.cq-lead {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.48;
+  color: #475569;
+}
+.cq-drop-tray {
+  flex: 0 1 380px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #f1f5f9;
+  color: #0f172a;
+  border: none;
+  outline: 1.5px dashed rgba(234, 88, 12, 0.55);
+  outline-offset: -1px;
+  border-radius: 10px;
+  transition: background-color 180ms ease, outline-color 180ms ease;
+}
+.cq-drop-tray:hover,
+.cq-drop-tray.dragover {
+  outline-style: solid;
+  outline-color: var(--accent);
+  background: #fff7ed;
+}
+.cq-drop-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.cq-drop-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  background: rgba(234, 88, 12, 0.14);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.cq-drop-copy strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 750;
+  color: #0f172a;
+}
+.cq-drop-copy span {
+  display: block;
+  font-size: 11.5px;
+  color: #64748b;
+}
+.cq-btn-pick {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+}
+.cq-btn-pick:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -4px rgba(234, 88, 12, 0.5);
+}
+
+.cq-app-window {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  box-shadow:
+    0 28px 64px -16px rgba(15, 23, 42, 0.42),
+    0 8px 24px -8px rgba(15, 23, 42, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+  color: #e2e8f0;
+}
+.cq-param-bar {
+  display: grid;
+  grid-template-columns: 1.45fr 0.72fr 0.68fr 1.15fr;
+  gap: 14px;
+  padding: 14px 20px;
+  background: #162136;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+}
+.cq-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cq-field label {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: #94a3b8;
+}
+.cq-field select,
+.cq-field input {
+  width: 100%;
+  min-height: 36px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.65);
+  color: #f8fafc;
+  font-size: 13px;
+  font-family: var(--font-sans);
+}
+.cq-field select option {
+  background: #0f172a;
+  color: #f8fafc;
+}
+.cq-field input {
+  font-family: var(--font-mono);
+}
+.cq-field select:focus,
+.cq-field input:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.cq-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 20px 18px;
+  background: #0f172a;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.cq-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.cq-kpi {
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0;
+}
+.cq-kpi:last-child { border-right: none; }
+.cq-kpi-lbl {
+  display: block;
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+.cq-kpi-val {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 760;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+.cq-kpi-val.accent { color: #fb923c; }
+.cq-kpi-val.ok { color: #4ade80; }
+
+.cq-blueprint-frame {
+  background: #131d33;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.cq-blueprint-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.cq-bp-tag { font-weight: 700; color: #f8fafc; }
+.cq-bp-meta { color: #94a3b8; }
+.cq-svg-host {
+  padding: 14px 18px;
+  background: #f8fafc;
+}
+.cq-svg-host svg {
+  width: 100%;
+  max-height: 270px;
+  height: auto;
+  display: block;
+}
+.cq-stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cq-btn-primary {
+  min-height: 38px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+}
+.cq-btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -4px rgba(234, 88, 12, 0.55);
+}
+.cq-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease;
+}
+.cq-btn-ghost:hover {
+  border-color: rgba(251, 146, 60, 0.65);
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.cq-below-fold {
+  margin-top: 120px;
+}
+.proof-strip-wide {
+  grid-template-columns: 1fr !important;
+}
+
+@media (max-width: 960px) {
+  .cut-quote-hero { padding: 18px 16px 26px; }
+  .cq-param-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cq-head-copy h1 { font-size: 26px; }
+  .cq-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ============================================================================
  * Print Deliverable Geometry & Cut Sheet Specification (MF-G09-7679)
  * ============================================================================ */
 @page {

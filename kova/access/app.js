@@ -111,8 +111,8 @@ const DICT_EN = {
   nav_pricing: "Pricing",
   nav_security: "Zero-Upload Verify",
   nav_menu: "Menu",
-  h1_home: "PDF/UA & WCAG 2.2 Document Accessibility Workbench",
-  sub_home: "Inspect real binary PDF structure trees and HTML pages, repair missing tags, Alt text, table headers, and contrast ratios live, and export signed-hash VPAT certificates offline.",
+  h1_home: "ISO 14289 PDF/UA-1 & WCAG 2.2 AA Tag-Tree Audit",
+  sub_home: "Audit binary PDF tag trees, /Alt text, /TH headers & WCAG 2.2 contrast locally.",
   drop_title: "Drop a local .pdf or .html file",
   drop_hint: "Binary ArrayBuffer PDF scan & HTML5 DOM check — never leaves your device.",
   btn_choose_file: "Choose PDF / HTML",
@@ -186,8 +186,8 @@ const DICT_ZH = {
   nav_pricing: "许可定价",
   nav_security: "零上传验真",
   nav_menu: "菜单",
-  h1_home: "PDF/UA 与 WCAG 2.2 文档无障碍合规审校工作台",
-  sub_home: "纯本机二进制扫描 PDF 结构树与 HTML 页面，交互式修复缺失语言码、文档标题、图片 Alt、表格 TH 表头与文字对比度，一键导出带 SHA-256 指纹的 VPAT 审计证书。",
+  h1_home: "ISO 14289 PDF/UA 与 WCAG 2.2 AA 标签树结构审计",
+  sub_home: "本地解析 PDF 逻辑标签树、/Alt 文本、/TH 表头与 WCAG 2.2 对比度并导出 VPAT。",
   drop_title: "拖放本地 .pdf 或 .html 文件到此",
   drop_hint: "PDF 走二进制 ArrayBuffer 真解析，HTML 走原生 DOM 扫描，文件绝不离开本机。",
   btn_choose_file: "选择 PDF / HTML 文件",
@@ -298,7 +298,7 @@ function defaultTabForRoute(route) {
 }
 
 const state = {
-  workspaceActive: INITIAL_ROUTE !== "home",
+  workspaceActive: true,
   specimens: [],
   activeSpecimenId: "university_syllabus_red",
   doc: null,
@@ -565,18 +565,18 @@ function renderHeaderChrome(activeRoute) {
   ];
 
   return `<a class="skip-nav" href="#audit-main">${escHtml(i18n.t("skip_main"))}</a>
-  <div class="civic-ribbon">
-    <div class="civic-ribbon-inner">
-      <div class="civic-ribbon-left">
-        <a class="suite-back-link" href="${escHtml(parentSuiteHref)}">← Kova</a>
-        <span class="zero-upload-pill"><span class="zero-upload-dot" aria-hidden="true"></span>${escHtml(i18n.t("zero_pill"))}</span>
-      </div>
-      <div class="civic-ribbon-right">
-        <span class="ribbon-std-tag">${escHtml(i18n.t("std_tag"))}</span>
+  <header class="a11y-mast">
+    <div class="civic-ribbon">
+      <div class="civic-ribbon-inner">
+        <div class="civic-ribbon-left">
+          <a class="suite-back-link" href="${escHtml(parentSuiteHref)}">← Kova</a>
+          <span class="zero-upload-pill"><span class="zero-upload-dot" aria-hidden="true"></span>${escHtml(i18n.t("zero_pill"))}</span>
+        </div>
+        <div class="civic-ribbon-right">
+          <span class="ribbon-std-tag">${escHtml(i18n.t("std_tag"))}</span>
+        </div>
       </div>
     </div>
-  </div>
-  <header class="a11y-mast">
     <div class="a11y-mast-inner">
       <a class="mast-identity" href="${escHtml(routeHref("home", BASE))}">
         <span class="mast-seal">${BRAND_SEAL_SVG}</span>
@@ -1134,6 +1134,40 @@ function renderWorkbenchMain() {
   const ev = eng.evaluateDocumentModel(doc);
   const verdictCls = ev.ada_title_ii_ready ? "pass" : ev.fail_count === 0 ? "warn" : "fail";
   const verdictLbl = ev.ada_title_ii_ready ? i18n.t("score_ready") : ev.fail_count === 0 ? i18n.t("score_warn") : i18n.t("score_fail");
+  const m = doc.meta || {};
+  const metaStatus = m.has_struct_tree && m.marked_true && m.lang && m.title && m.display_doc_title ? "PASS" : "FAIL";
+
+  const weakestContrast = (ev.contrast_results || []).slice().sort((a, b) => a.wcag_ratio - b.wcag_ratio)[0] || null;
+  const mhFilters = [
+    { key: "ALL", label: `${i18n.t("filter_all")} (${ev.checks.length})` },
+    { key: "FAIL", label: `FAIL (${ev.fail_count})` },
+    { key: "PASS", label: `PASS (${ev.pass_count})` },
+  ];
+  const mhVisible = state.mhFilter === "ALL"
+    ? ev.checks
+    : ev.checks.filter((c) => c.status === state.mhFilter);
+
+  const heroTreeItemsHtml = (doc.nodes || []).slice(0, 4).map((n) => {
+    const st = nodeStatusFlag(n, ev);
+    const roleCls = st === "FAIL" ? "role-err" : st === "WARN" ? "role-warn" : "role-ok";
+    let label = zh ? (n.text_zh || n.caption_zh || n.text || n.caption || n.figure_id || n.role) : (n.text || n.caption || n.figure_id || n.role);
+    if (n.role === "Figure") {
+      label = n.decorative && n.artifact_tagged
+        ? (zh ? "[装饰图]" : "[Artifact]")
+        : n.alt
+          ? `alt="${n.alt}"`
+          : (zh ? "缺失 /Alt" : "Missing /Alt");
+    } else if (n.role === "Table") {
+      label = `${label} · ${n.has_th ? "/TH OK" : (zh ? "缺 /TH" : "No /TH")}`;
+    }
+    const selected = state.selectedNodeId === n.id;
+    return `<div role="treeitem" tabindex="0" class="a11y-tree-row a11y-tree-child${selected ? " is-selected" : ""}" data-node-select="${escHtml(n.id)}" aria-selected="${selected ? "true" : "false"}">
+      <span class="a11y-tree-branch" aria-hidden="true">├─</span>
+      <span class="tag-role-badge ${roleCls}">&lt;${escHtml(n.role)}&gt;</span>
+      <span class="a11y-tree-label">${escHtml(label)}</span>
+      <span class="status-chip ${st}">${st}</span>
+    </div>`;
+  }).join("");
 
   let stageHtml = "";
   if (state.activeTab === "reader") stageHtml = renderScreenReaderTab(doc, ev, zh);
@@ -1141,72 +1175,104 @@ function renderWorkbenchMain() {
   else if (state.activeTab === "alt") stageHtml = renderAltMatrixTab(doc, ev, zh);
   else stageHtml = renderInspectorTab(doc, ev, zh);
 
-  return `<main id="audit-main" class="audit-shell">
-    <section class="audit-header-band">
-      <div class="audit-title-group">
-        <div class="audit-kicker">PDF/UA-1 · WCAG 2.2 · ADA Title II (2026)</div>
-        <h1>${escHtml(i18n.t("h1_home"))}</h1>
-        <p class="audit-subtitle">${escHtml(i18n.t("sub_home"))}</p>
-      </div>
-      <div class="audit-quick-links">
-        <a class="btn-civic-secondary" href="${escHtml(routeHref("pricing", BASE))}">${escHtml(zh ? "专业版许可 $199/年" : "Pro License $199/yr")}</a>
+  return `<main id="audit-main" class="audit-shell a11y-native-shell">
+    <section class="a11y-fold-head">
+      <div class="a11y-fold-head-inner">
+        <div class="a11y-fold-title">
+          <h1 class="a11y-std-h1">${escHtml(i18n.t("h1_home"))}</h1>
+          <p class="a11y-std-lead">${escHtml(i18n.t("sub_home"))}</p>
+        </div>
+        <div class="a11y-fold-actions">
+          <button type="button" class="btn-civic-secondary a11y-head-btn" id="btn-hero-pick-file">${escHtml(i18n.t("btn_choose_file"))}</button>
+          <input type="file" id="a11y-file-input" aria-label="${escHtml(i18n.t("btn_choose_file"))}" class="sr-only-input" accept=".pdf,.html,.htm,application/pdf,text/html"/>
+          <button type="button" class="btn-civic-fix a11y-head-fix" id="btn-hero-quick-fix">${escHtml(zh ? "一键修复元数据" : "Quick-Fix")}</button>
+          <button type="button" class="btn-civic-primary a11y-head-primary" id="btn-hero-export-vpat">${escHtml(zh ? "导出 VPAT" : "Export VPAT")}</button>
+        </div>
       </div>
     </section>
 
-    <section class="intake-strip" aria-label="Document Intake and Live Compliance Score">
-      <div class="intake-card">
-        <div class="file-drop-area" id="a11y-dropzone">
-          <div class="file-drop-title">${escHtml(i18n.t("drop_title"))}</div>
-          <div class="file-drop-hint">${escHtml(i18n.t("drop_hint"))}</div>
-          <div class="file-drop-actions">
-            <label for="a11y-file-input" class="btn-civic-primary">${escHtml(i18n.t("btn_choose_file"))}</label>
-            <input type="file" id="a11y-file-input" aria-label="${escHtml(i18n.t("btn_choose_file"))}" class="sr-only-input" accept=".pdf,.html,.htm,application/pdf,text/html"/>
-            <button type="button" class="btn-civic-secondary" id="btn-reset-specimen">${escHtml(i18n.t("btn_reparse"))}</button>
+    <div class="a11y-window-wrap">
+      <section class="a11y-app-window" aria-label="${escHtml(zh ? "PDF/UA 双栏结构与 Matterhorn 合规审计" : "Dual-Pane PDF/UA Tag Tree & Matterhorn Compliance Audit")}">
+        <div class="a11y-dual-audit">
+          <div class="a11y-pane a11y-tree-pane" id="a11y-tree-pane-drop">
+            <div class="a11y-pane-head">
+              <div class="a11y-pane-title-row">
+                <h2>${escHtml(zh ? "PDF 逻辑标签树" : "PDF Logical Tag Tree")}</h2>
+                <span class="a11y-pane-meta">${escHtml(doc.fileName)} · ${(doc.nodes || []).length} ${escHtml(zh ? "节点" : "tags")}</span>
+              </div>
+              <div class="a11y-specimen-bar" role="group" aria-label="${escHtml(i18n.t("specimens_legend"))}">
+                ${state.specimens.map((sp) => `<button type="button" class="a11y-spec-chip${state.activeSpecimenId === sp.id ? " is-active" : ""}" data-specimen="${escHtml(sp.id)}" aria-pressed="${state.activeSpecimenId === sp.id ? "true" : "false"}">
+                  <span>${escHtml(zh ? sp.label_zh.replace(/（.*?）/g, "") : sp.label_en.replace(/\(.*?\)/g, ""))}</span>
+                </button>`).join("")}
+              </div>
+            </div>
+            <div class="a11y-tree-scroll" role="tree" aria-label="${escHtml(i18n.t("rail_tree_h2"))}">
+              <div role="treeitem" tabindex="0" class="a11y-tree-row a11y-tree-root${state.selectedNodeId === "__meta__" ? " is-selected" : ""}" data-node-select="__meta__" aria-selected="${state.selectedNodeId === "__meta__" ? "true" : "false"}">
+                <span class="tag-role-badge ${metaStatus === "PASS" ? "role-ok" : "role-err"}">&lt;Document&gt;</span>
+                <span class="a11y-tree-label">/Lang=${escHtml(m.lang || (zh ? "缺失" : "unset"))} · /Marked=${m.marked_true ? "true" : "false"}</span>
+                <span class="status-chip ${metaStatus}">${metaStatus}</span>
+              </div>
+              ${heroTreeItemsHtml}
+            </div>
           </div>
-        </div>
-        <div class="file-meta-line" id="active-file-meta">
-          ${escHtml(doc.fileName)} · ${(doc.raw_bytes_length || 0).toLocaleString()} B · SHA-256 ${escHtml((doc.sha256 || "").slice(0, 16))}...
-        </div>
-      </div>
 
-      <div class="intake-card">
-        <fieldset class="specimen-fieldset">
-          <legend>${escHtml(i18n.t("specimens_legend"))}</legend>
-          <div class="specimen-list">
-            ${state.specimens.map((sp) => `<button type="button" class="specimen-btn" data-specimen="${escHtml(sp.id)}" aria-pressed="${state.activeSpecimenId === sp.id ? "true" : "false"}">
-              <span class="specimen-meta">
-                <span>${escHtml(zh ? sp.label_zh : sp.label_en)}</span>
-                <span class="specimen-sub">${escHtml(zh ? sp.sector_zh : sp.sector_en)}</span>
-              </span>
-              <span class="status-chip ${sp.badge}">${sp.badge}</span>
-            </button>`).join("")}
-          </div>
-        </fieldset>
-      </div>
+          <div class="a11y-pane a11y-matterhorn-pane">
+            <div class="a11y-mh-summary-bar" id="live-score-card">
+              <div class="a11y-score-compact">
+                ${renderScoreDialSvg(ev.score, ev.fail_count)}
+                <div class="a11y-score-numbers">
+                  <div class="a11y-score-line">
+                    <span class="score-verdict-badge ${verdictCls}" id="score-verdict-badge">${escHtml(verdictLbl)}</span>
+                    <strong id="score-numeric-summary">${ev.score}/100</strong>
+                  </div>
+                  <div class="score-counts-row">
+                    <span class="cnt-fail">FAIL ${ev.fail_count}</span>
+                    <span class="cnt-warn">WARN ${ev.warn_count}</span>
+                    <span class="cnt-pass">PASS ${ev.pass_count}</span>
+                  </div>
+                </div>
+              </div>
+              ${weakestContrast ? `<div class="a11y-contrast-readout" id="a11y-contrast-readout">
+                <span class="a11y-contrast-swatch" style="color:${escHtml(weakestContrast.fg_hex)};background:${escHtml(weakestContrast.bg_hex)};">Aa</span>
+                <div class="a11y-contrast-meta">
+                  <strong>WCAG ${weakestContrast.wcag_ratio}:1 · Lc ${weakestContrast.apca_lc}</strong>
+                </div>
+                <button type="button" class="btn-civic-sm" id="btn-jump-contrast-lab">${escHtml(zh ? "修对比度" : "Fix Color")}</button>
+              </div>` : ""}
+            </div>
 
-      <div class="intake-card" id="live-score-card">
-        <div class="score-card-body">
-          ${renderScoreDialSvg(ev.score, ev.fail_count)}
-          <div class="score-stats">
-            <span class="score-verdict-badge ${verdictCls}" id="score-verdict-badge">${escHtml(verdictLbl)}</span>
-            <div style="font-size:13px;font-weight:700;color:var(--ink-strong);" id="score-numeric-summary">${ev.score}/100 · ${escHtml(doc.sourceType.toUpperCase())}</div>
-            <div class="score-counts-row">
-              <span class="cnt-fail">FAIL: ${ev.fail_count}</span>
-              <span class="cnt-warn">WARN: ${ev.warn_count}</span>
-              <span class="cnt-pass">PASS: ${ev.pass_count}</span>
+            <div class="a11y-mh-toolbar">
+              <h2>${escHtml(zh ? "Matterhorn 1.1 关键条款" : "Matterhorn 1.1 Checkpoints")}</h2>
+              <div class="a11y-mh-filter-row" role="group" aria-label="Filter Matterhorn checkpoints">
+                ${mhFilters.map((f) => `<button type="button" class="filter-pill-btn" data-mh-filter="${f.key}" aria-pressed="${state.mhFilter === f.key ? "true" : "false"}">${escHtml(f.label)}</button>`).join("")}
+              </div>
+            </div>
+
+            <div class="a11y-mh-table-wrap">
+              <table class="a11y-mh-table" aria-label="${escHtml(i18n.t("rail_mh_h2"))}">
+                <thead>
+                  <tr>
+                    <th>${escHtml(zh ? "条款" : "Check")}</th>
+                    <th>${escHtml(zh ? "判定" : "Status")}</th>
+                    <th>${escHtml(zh ? "合规核查" : "Checkpoint")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${mhVisible.slice(0, 4).map((c) => `<tr class="a11y-mh-row status-${c.status}" data-mh-jump="${escHtml(JSON.stringify(c.target))}" tabindex="0">
+                    <td class="a11y-mh-code">${escHtml(c.code)}</td>
+                    <td><span class="status-chip ${c.status}">${c.status}</span></td>
+                    <td><div class="a11y-mh-title">${escHtml(zh ? c.title_zh : c.title_en)}</div></td>
+                  </tr>`).join("")}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
-        <div style="font-size:12px;color:var(--ink-muted);">
-          ${escHtml(zh ? "修复任意缺项后，合规分与 Matterhorn 条款判定实时重算。" : "Fix any defect below to watch the compliance score and Matterhorn matrix update live.")}
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <section class="bench-tri-grid" aria-label="Accessibility Remediation Workspace">
-      ${renderTagTreeRail(doc, ev, zh)}
-
-      <section class="rail-panel remediation-stage" aria-label="Interactive Remediation Inspector">
+    <section class="a11y-deep-lab" id="a11y-deep-lab" aria-label="${escHtml(zh ? "节点修复、读屏流与对比度深度实验室" : "Node Remediation, Screen Reader & Contrast Lab")}">
+      <div class="a11y-deep-bar">
         <div class="stage-tabs" role="tablist">
           ${[
             { id: "inspector", label: i18n.t("tab_inspector") },
@@ -1215,10 +1281,12 @@ function renderWorkbenchMain() {
             { id: "alt", label: i18n.t("tab_alt") },
           ].map((tb) => `<button type="button" role="tab" class="stage-tab-btn" data-stage-tab="${tb.id}" aria-selected="${state.activeTab === tb.id ? "true" : "false"}">${escHtml(tb.label)}</button>`).join("")}
         </div>
-        <div class="stage-body" id="stage-body-panel">${stageHtml}</div>
-      </section>
-
-      ${renderMatterhornRail(ev, zh)}
+        <div class="a11y-deep-actions">
+          <button type="button" class="btn-civic-secondary" id="btn-reset-specimen">${escHtml(i18n.t("btn_reparse"))}</button>
+          <a class="btn-civic-secondary" href="${escHtml(routeHref("pricing", BASE))}">${escHtml(zh ? "专业版许可 $199/年" : "Pro License $199/yr")}</a>
+        </div>
+      </div>
+      <div class="stage-body rail-panel" id="stage-body-panel">${stageHtml}</div>
     </section>
 
     <section class="certificate-dock" id="export-dock" aria-label="${escHtml(i18n.t("export_h2"))}">
@@ -1361,14 +1429,15 @@ function bindWorkbenchEvents() {
 
   // File input & Drag-and-drop
   const fileInput = document.getElementById("a11y-file-input");
+  document.getElementById("btn-hero-pick-file")?.addEventListener("click", () => fileInput?.click());
   fileInput?.addEventListener("change", (ev) => {
     const f = ev.target.files && ev.target.files[0];
     ev.target.value = "";
     if (f) handleUploadedFile(f);
   });
 
-  const dropzone = document.getElementById("a11y-dropzone");
-  if (dropzone) {
+  const dropTargets = [document.getElementById("a11y-dropzone"), document.getElementById("a11y-tree-pane-drop")].filter(Boolean);
+  for (const dropzone of dropTargets) {
     dropzone.addEventListener("dragover", (ev) => {
       ev.preventDefault();
       dropzone.classList.add("drag-over");
@@ -1381,6 +1450,12 @@ function bindWorkbenchEvents() {
       if (f) handleUploadedFile(f);
     });
   }
+
+  document.getElementById("btn-jump-contrast-lab")?.addEventListener("click", () => {
+    state.activeTab = "contrast";
+    renderApp();
+    document.getElementById("a11y-deep-lab")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   document.getElementById("btn-reset-specimen")?.addEventListener("click", () => {
     loadSpecimen(state.activeSpecimenId || "university_syllabus_red");
@@ -1398,13 +1473,17 @@ function bindWorkbenchEvents() {
   // Logical tag tree selection + keyboard navigation
   const treeBtns = Array.from(document.querySelectorAll("[data-node-select]"));
   treeBtns.forEach((btn, idx) => {
-    btn.addEventListener("click", () => {
+    const activateNode = () => {
       state.selectedNodeId = btn.getAttribute("data-node-select");
       if (state.activeTab !== "inspector") state.activeTab = "inspector";
       renderApp();
-    });
+    };
+    btn.addEventListener("click", activateNode);
     btn.addEventListener("keydown", (ev) => {
-      if (ev.key === "ArrowDown" && idx + 1 < treeBtns.length) {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        activateNode();
+      } else if (ev.key === "ArrowDown" && idx + 1 < treeBtns.length) {
         ev.preventDefault();
         treeBtns[idx + 1].focus();
       } else if (ev.key === "ArrowUp" && idx - 1 >= 0) {
@@ -1415,7 +1494,7 @@ function bindWorkbenchEvents() {
   });
 
   // Quick-fix safe document metadata
-  document.getElementById("btn-quick-meta-fix")?.addEventListener("click", () => {
+  const applyQuickMetaFix = () => {
     const m = doc.meta;
     m.has_struct_tree = true;
     m.has_mark_info = true;
@@ -1431,7 +1510,9 @@ function bindWorkbenchEvents() {
     m.has_tounicode = true;
     recordEdit("Applied baseline PDF/UA Catalog metadata (/Lang, /Title, /DisplayDocTitle, /Marked, /Tabs /S)", "已一键补齐基础 PDF/UA 元数据（/Lang、/Title、/DisplayDocTitle、/Marked、/Tabs /S）");
     renderApp();
-  });
+  };
+  document.getElementById("btn-quick-meta-fix")?.addEventListener("click", applyQuickMetaFix);
+  document.getElementById("btn-hero-quick-fix")?.addEventListener("click", applyQuickMetaFix);
 
   // Stage tabs
   document.querySelectorAll("[data-stage-tab]").forEach((btn) => {
@@ -1449,11 +1530,11 @@ function bindWorkbenchEvents() {
     });
   });
 
-  // Matterhorn jump-to-fix
-  document.querySelectorAll("[data-mh-jump]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+  // Matterhorn jump-to-fix (supports clickable rows + keyboard Enter)
+  document.querySelectorAll("[data-mh-jump]").forEach((el) => {
+    const jumpFn = () => {
       try {
-        const tgt = JSON.parse(btn.getAttribute("data-mh-jump"));
+        const tgt = JSON.parse(el.getAttribute("data-mh-jump"));
         if (tgt.kind === "meta") {
           state.activeTab = "inspector";
           state.selectedNodeId = "__meta__";
@@ -1468,7 +1549,15 @@ function bindWorkbenchEvents() {
           }
         }
         renderApp();
+        document.getElementById("a11y-deep-lab")?.scrollIntoView({ behavior: "smooth", block: "start" });
       } catch {}
+    };
+    el.addEventListener("click", jumpFn);
+    el.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        jumpFn();
+      }
     });
   });
 
@@ -1677,11 +1766,13 @@ function bindWorkbenchEvents() {
     const html = eng.buildRemediatedHtml(doc, ev);
     triggerVerifiedDownload(`${stem}_accessible_remediated.html`, html, "text/html;charset=utf-8");
   });
-  document.getElementById("btn-dl-vpat-html")?.addEventListener("click", () => {
+  const exportVpatHtml = () => {
     const ev = eng.evaluateDocumentModel(doc);
     const html = eng.buildVpatCertificateHtml(doc, ev, state.changelog, i18n.getLang());
     triggerVerifiedDownload(`${stem}_vpat_certificate.html`, html, "text/html;charset=utf-8");
-  });
+  };
+  document.getElementById("btn-dl-vpat-html")?.addEventListener("click", exportVpatHtml);
+  document.getElementById("btn-hero-export-vpat")?.addEventListener("click", exportVpatHtml);
   document.getElementById("btn-dl-vpat-json")?.addEventListener("click", () => {
     const ev = eng.evaluateDocumentModel(doc);
     const payload = eng.buildVpatCertificateJson(doc, ev, state.changelog);

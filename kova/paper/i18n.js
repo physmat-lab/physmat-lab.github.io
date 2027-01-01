@@ -180,8 +180,8 @@ const DICT_ZH = {
   footer_ram: "100% 浏览器内存 · 0 B 上传",
 
   hero_kicker: "离线学术手稿工作台",
-  hero_h1: "投稿前，离线把关每一处学术细节。",
-  hero_lead: "核查 NeurIPS 与 IEEE 页边距、审计 BibTeX DOI、剥离双盲元数据、检查 LaTeX 源码、校验插图分辨率并构建 arXiv 压缩包。",
+  hero_h1: "NeurIPS / IEEE / arXiv 论文预检",
+  hero_lead: "左栏编修 LaTeX 或 BibTeX，右栏即时核验边距、悬空引用、DOI 与双盲匿名风险。",
   dropdesk_head: "<strong>拖放论文 PDF</strong> 即刻运行 NeurIPS 格式预检",
   dropdesk_browse: "选取 PDF",
   hero_btn_neurips: "运行 NeurIPS 预检",
@@ -366,8 +366,8 @@ const DICT_EN = {
   footer_ram: "100% browser RAM · 0 B uploaded",
 
   hero_kicker: "Offline Manuscript Desk",
-  hero_h1: "Verify every manuscript before submission.",
-  hero_lead: "Check NeurIPS and IEEE margins, audit BibTeX DOIs, scrub double-blind metadata, lint LaTeX source, verify print figures, and pack arXiv tarballs.",
+  hero_h1: "NeurIPS, IEEE & arXiv LaTeX Preflight",
+  hero_lead: "Edit LaTeX or BibTeX on the left to audit margins, dangling refs, DOIs, and double-blind leaks locally.",
   dropdesk_head: "<strong>Drop a manuscript PDF</strong> for instant NeurIPS preflight",
   dropdesk_browse: "Browse PDF",
   hero_btn_neurips: "Run NeurIPS Preflight",

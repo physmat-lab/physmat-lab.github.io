@@ -1270,79 +1270,222 @@ main.ka-stage {
 }
 
 /* ============================================================================
- * Two-State Studio Entry Stage (MF-G09-7665 & MF-G09-7689: Centered Framed Console)
+ * Native Broadcast Loudness Bridge & Live Waveform Rack (FabFilter / VisLM)
  * ============================================================================ */
-.ka-entry-wrap {
+.ka-meter-rack {
   flex: 1 0 auto;
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--max-w);
   margin: 0 auto;
-  padding: 26px 24px 36px;
+  padding: 20px 24px 32px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 18px;
+  gap: 14px;
 }
-.ka-entry-head {
-  max-width: 880px;
+
+.ka-rack-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(360px, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.ka-rack-title {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 10px;
+  gap: 6px;
 }
-.ka-entry-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-.ka-vu-dots {
-  display: inline-flex;
-  gap: 4px;
-}
-.ka-vu-dots i {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  display: inline-block;
-}
-.ka-entry-head h1 {
+
+.ka-rack-h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(32px, 3.2vw, 44px);
-  line-height: 1.08;
+  font-size: clamp(27px, 2.3vw, 34px);
+  line-height: 1.16;
   letter-spacing: -0.015em;
   font-weight: 700;
   color: var(--ink);
 }
-.ka-entry-lead {
+
+.ka-rack-lead {
   margin: 0;
-  max-width: 600px;
-  font-size: 15px;
-  line-height: 1.52;
+  font-size: 14px;
+  line-height: 1.54;
+  color: var(--ink-2);
+  max-width: 68ch;
+}
+
+.ka-rack-readouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ka-lcd-cell {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ka-lcd-k {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+
+.ka-lcd-v {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ka-lcd-v.ok { color: var(--ok); }
+.ka-lcd-v.warn { color: var(--warn); }
+.ka-lcd-v.err { color: var(--err); }
+
+.ka-lcd-s {
+  font-family: var(--font-mono);
+  font-size: 11px;
   color: var(--ink-2);
 }
-.ka-entry-actions {
+
+.ka-rack-scope {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.ka-rack-scope.dragover,
+.ka-drop-strip.dragover {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+}
+
+.ka-rack-wave-pane,
+.ka-rack-bridge-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ka-pane-bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 4px;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--ink-2);
 }
+
+.ka-pane-bar .ok { color: var(--ok); }
+.ka-pane-bar .warn { color: var(--warn); }
+
+.ka-hero-wave-cv {
+  width: 100%;
+  height: 326px;
+  display: block;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+  background: #07080A;
+}
+
+.ka-hero-meter-cv {
+  width: 100%;
+  height: 326px;
+  display: block;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+  background: #07080A;
+}
+
+.ka-rack-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.ka-target-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ka-transport-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.ka-sample-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ka-chip-btn {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-elevated);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ka-chip-btn:hover {
+  border-color: var(--accent-border);
+  color: var(--ink);
+}
+
+.ka-chip-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ka-drop-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bg-subtle);
+}
+
+.ka-drop-hint {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
 .ka-entry-cta {
-  min-height: 44px;
-  padding: 0 24px;
+  min-height: 38px;
+  padding: 0 18px;
   border: none;
   border-radius: var(--radius-xs);
   background: var(--accent);
   color: var(--cta-ink);
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -1350,13 +1493,13 @@ main.ka-stage {
   background: var(--accent-hover);
 }
 .ka-entry-import {
-  min-height: 44px;
-  padding: 0 20px;
+  min-height: 38px;
+  padding: 0 14px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-xs);
   background: var(--surface);
   color: var(--ink);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 620;
   cursor: pointer;
 }
@@ -1364,61 +1507,17 @@ main.ka-stage {
   border-color: var(--ok);
   background: var(--surface-elevated);
 }
-.ka-entry-stage {
-  margin: 0;
-  position: relative;
-  width: min(1100px, calc(100vw - 48px));
-  height: clamp(320px, 56vh, 490px);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  overflow: hidden;
+
+@media (max-width: 1024px) {
+  .ka-rack-top { grid-template-columns: 1fr; }
 }
-.ka-entry-stage.dragover {
-  border-color: var(--accent);
-  outline: 2px solid var(--accent);
-}
-.ka-entry-stage img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 62% 38%;
-  display: block;
-}
-.ka-entry-vu-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 52px;
-  padding: 8px 16px;
-  background: linear-gradient(180deg, rgba(32, 35, 40, 0.25) 0%, rgba(24, 27, 32, 0.92) 45%);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.ka-entry-vu-canvas {
-  width: 340px;
-  max-width: 55%;
-  height: 28px;
-  display: block;
-}
-.ka-entry-vu-meta {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-.ka-entry-specs {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink-3);
+
+@media (max-width: 720px) {
+  .ka-meter-rack { padding: 16px 14px 26px; }
+  .ka-rack-readouts { grid-template-columns: 1fr; }
+  .ka-rack-scope { grid-template-columns: 1fr; }
+  .ka-hero-wave-cv { height: 220px; }
+  .ka-hero-meter-cv { height: 180px; }
 }
 
 /* ============================================================================
@@ -1439,14 +1538,14 @@ main.ka-stage {
     color: #14161A !important;
     font-size: 10.5pt !important;
   }
-  .ka-rack-header, .ka-mobile-drawer, .site-footer, .ka-entry-actions, .ka-export-actions, .btn-primary, .btn-secondary {
+  .ka-rack-header, .ka-mobile-drawer, .site-footer, .ka-rack-controls, .ka-export-actions, .btn-primary, .btn-secondary {
     display: none !important;
   }
-  main.ka-stage, .ka-entry-wrap {
+  main.ka-stage, .ka-meter-rack {
     max-width: none !important;
     padding: 0 !important;
   }
-  .ka-panel, .ka-matrix-wrap, .ka-plan-card, .ka-entry-stage, canvas {
+  .ka-panel, .ka-matrix-wrap, .ka-plan-card, .ka-rack-scope, canvas {
     break-inside: avoid;
     page-break-inside: avoid;
   }
