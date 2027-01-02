@@ -8,9 +8,10 @@ import {
   renderCheckoutCta,
   renderLicenseActivatorHtml,
   bindLicenseActivator,
+  attachKovaAutoQuotaGate,
   routeHref,
   renderKovaFooter,
-} from "./runtime_core.js?v=4306269d";
+} from "./runtime_core.js?v=3f062f33";
 
 const E = window.KovaPressEngine;
 const BASE = document.documentElement.dataset.base || ".";
@@ -2133,6 +2134,7 @@ function bindEvents() {
 
   if (state.route === "pricing") {
     bindLicenseActivator({
+      appId: "kova_press",
       storageKey: "kova_press_license_v1",
       productName: "Kova Press",
       creemUrl: CHECKOUT.pro_creem,
@@ -2508,5 +2510,16 @@ window.addEventListener("resize", () => {
 });
 
 loadSample(state.sampleId);
+attachKovaAutoQuotaGate({
+  appId: "kova_press",
+  productName: "Kova Press",
+  dailyLimit: 5,
+  proCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_press_yearly?src=kova_press&utm_source=kova_app",
+  afdianCheckoutUrl: "https://ifdian.net/item/62adf70a04f011f293a7525400c8052f",
+  teamCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_media_optics_individual_yearly?src=kova_press&utm_source=kova_app",
+  priceUsd: 179,
+  getLang: () => i18n.getLang(),
+});
+
 i18n.applyDocumentMeta(INITIAL_ROUTE);
 renderApp();

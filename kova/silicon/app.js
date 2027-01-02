@@ -8,8 +8,9 @@ import {
   renderCheckoutCta,
   renderLicenseActivatorHtml,
   bindLicenseActivator,
+  attachKovaAutoQuotaGate,
   routeHref,
-} from "./runtime_core.js?v=4306269d";
+} from "./runtime_core.js?v=3f062f33";
 
 const BASE = document.documentElement.dataset.base || ".";
 const ACTIVE_ROUTE = document.documentElement.dataset.route || "home";
@@ -2015,6 +2016,7 @@ function mountSiliconDeck() {
 
   if (ACTIVE_ROUTE === "pricing") {
     bindLicenseActivator({
+      appId: "kova_silicon",
       storageKey: "kova_silicon_license_v1",
       productName: "Kova Silicon",
       creemUrl: CHECKOUT.pro_creem,
@@ -2050,5 +2052,16 @@ window.addEventListener("resize", () => {
 });
 
 initPreset("finfet_7nm_ai");
+attachKovaAutoQuotaGate({
+  appId: "kova_silicon",
+  productName: "Kova Silicon",
+  dailyLimit: 5,
+  proCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_silicon_yearly?src=kova_silicon&utm_source=kova_app",
+  afdianCheckoutUrl: "https://ifdian.net/item/ad5dfb9c04f011f298a252540083324c",
+  teamCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_enterprise_compliance_silicon_individual_yearly?src=kova_silicon&utm_source=kova_app",
+  priceUsd: 299,
+  getLang: () => i18n.getLang(),
+});
+
 i18n.applyDocumentMeta(ACTIVE_ROUTE);
 mountSiliconDeck();

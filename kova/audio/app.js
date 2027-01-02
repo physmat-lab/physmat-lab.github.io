@@ -8,9 +8,10 @@ import {
   renderCheckoutCta,
   renderLicenseActivatorHtml,
   bindLicenseActivator,
+  attachKovaAutoQuotaGate,
   routeHref,
   renderKovaFooter,
-} from "./runtime_core.js?v=4306269d";
+} from "./runtime_core.js?v=3f062f33";
 
 const STUDIO_CFG = {
   slug: "kova_audio",
@@ -1787,6 +1788,7 @@ function mountStudioApp() {
 
   if (ROUTE === "pricing") {
     bindLicenseActivator({
+      appId: "kova_audio",
       storageKey: STUDIO_CFG.slug + "_license_v1",
       productName: STUDIO_CFG.name,
       creemUrl: STUDIO_CFG.checkout.pro_creem,
@@ -1878,6 +1880,17 @@ function mountStudioApp() {
 
 window.addEventListener("resize", () => {
   if (ROUTE !== "pricing" && ROUTE !== "security") drawAllCanvases();
+});
+
+attachKovaAutoQuotaGate({
+  appId: "kova_audio",
+  productName: STUDIO_CFG.name,
+  dailyLimit: 5,
+  proCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_audio_yearly?src=kova_audio&utm_source=kova_app",
+  afdianCheckoutUrl: "https://ifdian.net/a/physmatlab",
+  teamCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_media_optics_individual_yearly?src=kova_audio&utm_source=kova_app",
+  priceUsd: 119,
+  getLang: () => i18n.getLang(),
 });
 
 i18n.applyDocumentMeta(ROUTE);

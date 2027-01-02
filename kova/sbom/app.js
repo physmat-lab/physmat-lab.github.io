@@ -8,8 +8,9 @@ import {
   renderCheckoutCta,
   renderLicenseActivatorHtml,
   bindLicenseActivator,
+  attachKovaAutoQuotaGate,
   routeHref,
-} from "./runtime_core.js?v=4306269d";
+} from "./runtime_core.js?v=3f062f33";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -1669,6 +1670,7 @@ function renderApp() {
 
   if (STATE.route === "pricing") {
     bindLicenseActivator({
+      appId: "kova_sbom",
       storageKey: "kova_sbom_license_v1",
       productName: "Kova SBOM",
       creemUrl: CHECKOUT.pro_creem,
@@ -1695,6 +1697,17 @@ function renderApp() {
     bindConsoleEvents();
   }
 }
+
+attachKovaAutoQuotaGate({
+  appId: "kova_sbom",
+  productName: "Kova SBOM",
+  dailyLimit: 5,
+  proCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_sbom_yearly?src=kova_sbom&utm_source=kova_app",
+  afdianCheckoutUrl: "https://ifdian.net/item/af77d9b604f011f298c852540083324c",
+  teamCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_enterprise_compliance_silicon_individual_yearly?src=kova_sbom&utm_source=kova_app",
+  priceUsd: 199,
+  getLang: () => i18n.getLang(),
+});
 
 i18n.applyDocumentMeta(INITIAL_ROUTE);
 renderApp();

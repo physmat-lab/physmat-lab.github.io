@@ -9,10 +9,11 @@ import {
   renderCheckoutCta,
   renderLicenseActivatorHtml,
   bindLicenseActivator,
+  attachKovaAutoQuotaGate,
   safeGetJson,
   safeSetJson,
   routeHref,
-} from "./runtime_core.js?v=4306269d";
+} from "./runtime_core.js?v=3f062f33";
 
 const BILL_BRAND = {
   slug: "kova_bill",
@@ -2083,6 +2084,7 @@ function bindGlobalChromeEvents() {
 
   if (state.view === "pricing") {
     bindLicenseActivator({
+      appId: "kova_bill",
       storageKey: BILL_BRAND.slug + "_license_v1",
       productName: BILL_BRAND.name,
       creemUrl: BILL_BRAND.checkout.pro_creem,
@@ -2191,6 +2193,17 @@ function renderDesk() {
   if (state.view === "studio") bindStudioEvents();
   if (state.view === "margin") bindMarginEvents();
 }
+
+attachKovaAutoQuotaGate({
+  appId: "kova_bill",
+  productName: BILL_BRAND.name,
+  dailyLimit: 5,
+  proCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_bill_yearly?src=kova_bill&utm_source=kova_app",
+  afdianCheckoutUrl: "https://ifdian.net/a/physmatlab",
+  teamCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_docs_business_individual_yearly?src=kova_bill&utm_source=kova_app",
+  priceUsd: 79,
+  getLang: () => i18n.getLang(),
+});
 
 i18n.applyDocumentMeta(INITIAL_ROUTE);
 renderDesk();

@@ -8,9 +8,10 @@ import {
   renderCheckoutCta,
   renderLicenseActivatorHtml,
   bindLicenseActivator,
+  attachKovaAutoQuotaGate,
   routeHref,
   renderKovaFooter,
-} from "./runtime_core.js?v=4306269d";
+} from "./runtime_core.js?v=3f062f33";
 
 const SUITE_CFG = {
   slug: "kova_color",
@@ -2167,6 +2168,7 @@ function renderApp() {
 
   if (INITIAL_ROUTE === "pricing") {
     bindLicenseActivator({
+      appId: "kova_color",
       storageKey: SUITE_CFG.slug + "_license_v1",
       productName: SUITE_CFG.productName,
       creemUrl: SUITE_CFG.checkout.pro_creem,
@@ -2252,6 +2254,17 @@ function renderApp() {
     bindWorkbenchEvents();
   }
 }
+
+attachKovaAutoQuotaGate({
+  appId: "kova_color",
+  productName: SUITE_CFG.productName,
+  dailyLimit: 5,
+  proCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_color_yearly?src=kova_color&utm_source=kova_app",
+  afdianCheckoutUrl: "https://ifdian.net/item/609010f204f011f2acdf52540083324c",
+  teamCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_media_optics_individual_yearly?src=kova_color&utm_source=kova_app",
+  priceUsd: 119,
+  getLang: () => i18n.getLang(),
+});
 
 i18n.applyDocumentMeta(INITIAL_ROUTE);
 renderApp();

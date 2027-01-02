@@ -381,129 +381,475 @@ export function renderCheckoutCta(config = {}) {
 
 export const LICENSE_VERIFY_ENDPOINT = "https://api.physmatlab.com/v1/license/verify";
 export const BACKEND_ISSUED_KEY_RX = /^(KVA|KST|LIC|PML|CSP|NQD|TB1|TMW|LRZ)-[A-Z0-9-]{6,}$/;
+export const LEGACY_KOVA_KEY_RX = /^KOVA-(PRO|PASS|TEAM|LAB)-([A-Z0-9]{4})-([A-Z0-9]{4})$/;
+
+export const KOVA_ED25519_PUBKEY_HEX = "bc227ca2ad9e6d955812e01a7383dcf69caf93cf963ce1ecaabcae5843921f94";
+
+export const KOVA_ROLE_SUITE_MEMBERS = Object.freeze({
+  kova_docs_business: Object.freeze(["kova_pdf", "kova_paper", "kova_bill", "kova_menu", "kova_diff", "kova_clean"]),
+  kova_media_optics: Object.freeze(["kova_color", "kova_press", "kova_astro", "kova_optics", "kova_sub", "kova_audio"]),
+  kova_workshop_quant: Object.freeze(["kova_cut", "kova_risk", "kova_vector"]),
+  kova_enterprise_compliance_silicon: Object.freeze(["kova_invoice", "kova_sbom", "kova_access", "kova_silicon", "kova_can"]),
+});
+
+const _verifiedCertMemo = new Map();
+
+function normalizeKovaAppId(rawAppId) {
+  const s = String(rawAppId ?? "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
+  if (!s || s === "kova_app" || s === "kova") return "";
+  return s.startsWith("kova_") ? s : `kova_${s}`;
+}
+
+export function isScopeAuthorizedForApp(scope, appId) {
+  if (!Array.isArray(scope) || scope.length === 0) return false;
+  const list = scope.map((s) => String(s ?? "").trim().toLowerCase()).filter(Boolean);
+  if (list.includes("kova_all20")) return true;
+  const target = normalizeKovaAppId(appId);
+  if (!target) return false;
+  if (list.includes(target)) return true;
+  for (const item of list) {
+    const members = KOVA_ROLE_SUITE_MEMBERS[item];
+    if (Array.isArray(members) && members.includes(target)) return true;
+  }
+  return false;
+}
+
+function computeScopeLevel(scope) {
+  const list = Array.isArray(scope) ? scope.map((s) => String(s ?? "").trim().toLowerCase()).filter(Boolean) : [];
+  if (list.includes("kova_all20")) return "all20";
+  if (list.some((s) => s.startsWith("kova_") && Object.prototype.hasOwnProperty.call(KOVA_ROLE_SUITE_MEMBERS, s))) {
+    return "suite";
+  }
+  return "single";
+}
+
+function hexToBytes(hex) {
+  const clean = String(hex ?? "").trim();
+  if (!/^[0-9a-fA-F]{64}$/.test(clean)) return null;
+  const out = new Uint8Array(32);
+  for (let i = 0; i < 32; i++) {
+    out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+  }
+  return out;
+}
+
+function decodeBase64Url(b64u) {
+  if (typeof b64u !== "string" || !b64u || !/^[A-Za-z0-9_-]+={0,2}$/.test(b64u)) {
+    throw new Error("INVALID_BASE64URL");
+  }
+  const padLen = (4 - (b64u.length % 4)) % 4;
+  const b64 = b64u.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat(padLen);
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+function parseUnverifiedKva1Payload(rawCert) {
+  const clean = String(rawCert ?? "").trim();
+  if (!clean.startsWith("KVA1.") || clean.length > 4096) return null;
+  const parts = clean.split(".");
+  if (parts.length !== 3 || parts[0] !== "KVA1" || !parts[1] || !parts[2]) return null;
+  try {
+    const payloadBytes = decodeBase64Url(parts[1]);
+    const sigBytes = decodeBase64Url(parts[2]);
+    if (sigBytes.length !== 64) return null;
+    const payload = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(payloadBytes));
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) return null;
+    return { cleanCert: clean, payloadBytes, sigBytes, payload };
+  } catch {
+    return null;
+  }
+}
 
 /**
- * Deterministic Offline License Key Verifier (0 outbound bytes, XSS-immune).
- * Accepts offline format KOVA-(PRO|PASS|TEAM|LAB)-XXXX-XXXX and backend-issued prefixes
- * ^(KVA|KST|LIC|PML|CSP|NQD|TB1|TMW|LRZ)-[A-Z0-9-]{6,}$.
+ * Cryptographic Ed25519 offline certificate verifier (0 external dependencies).
+ * Accepts KVA1.<base64url(canonical_json_payload)>.<base64url(64B_ed25519_sig)>.
  */
-export function verifyKovaLicenseKey(raw, options = {}) {
-  const { productName = "Kova Pro", prefix = "KOVA" } = options || {};
+export async function verifySignedKovaCert(rawCert, options = {}) {
+  const {
+    appId = "",
+    pubkeyHex = KOVA_ED25519_PUBKEY_HEX,
+    nowMs = Date.now(),
+  } = options || {};
+
+  const cleanCert = String(rawCert ?? "").trim();
+  if (!cleanCert) {
+    return { valid: false, code: "", reasonCode: "EMPTY_KEY", reason: "License certificate is empty." };
+  }
+  if (cleanCert.length > 4096 || /[<>'"`&]/.test(cleanCert)) {
+    return { valid: false, code: "", reasonCode: "INVALID_CHARS", reason: "License certificate contains disallowed characters." };
+  }
+  const parts = cleanCert.split(".");
+  if (parts.length !== 3 || parts[0] !== "KVA1" || !parts[1] || !parts[2]) {
+    return { valid: false, code: "", reasonCode: "FORMAT_MISMATCH", reason: "Expected KVA1.<payload>.<sig> certificate." };
+  }
+
+  const parsed = parseUnverifiedKva1Payload(cleanCert);
+  if (!parsed) {
+    return { valid: false, code: "", reasonCode: "INVALID_CERT_ENCODING", reason: "Malformed KVA1 certificate encoding or signature length." };
+  }
+  const { payloadBytes, sigBytes, payload } = parsed;
+
+  let nonZero = 0;
+  for (let i = 0; i < sigBytes.length; i++) {
+    if (sigBytes[i] !== 0) nonZero++;
+  }
+  if (nonZero < 16) {
+    return { valid: false, code: "", reasonCode: "INVALID_SIGNATURE", reason: "Degenerate Ed25519 signature." };
+  }
+
+  const pubBytes = hexToBytes(pubkeyHex);
+  if (!pubBytes) {
+    return { valid: false, code: "", reasonCode: "INVALID_PUBKEY", reason: "Invalid Ed25519 public key." };
+  }
+
+  const subtle = typeof globalThis !== "undefined" ? globalThis.crypto?.subtle : null;
+  if (!subtle || typeof subtle.importKey !== "function" || typeof subtle.verify !== "function") {
+    return { valid: false, code: "", reasonCode: "CRYPTO_UNAVAILABLE", reason: "WebCrypto Ed25519 is unavailable." };
+  }
+
+  let sigOk = false;
+  try {
+    const key = await subtle.importKey("raw", pubBytes, { name: "Ed25519" }, false, ["verify"]);
+    sigOk = await subtle.verify("Ed25519", key, sigBytes, payloadBytes);
+  } catch {
+    sigOk = false;
+  }
+  if (!sigOk) {
+    return { valid: false, code: "", reasonCode: "INVALID_SIGNATURE", reason: "Ed25519 signature verification failed." };
+  }
+
+  if (payload.exp !== undefined && payload.exp !== null) {
+    const expNum = Number(payload.exp);
+    if (!Number.isFinite(expNum) || expNum < 0) {
+      return { valid: false, code: "", reasonCode: "INVALID_CERT_PAYLOAD", reason: "Invalid expiry timestamp." };
+    }
+    if (expNum > 0 && expNum * 1000 <= nowMs) {
+      return { valid: false, code: "", reasonCode: "LICENSE_EXPIRED", reason: "License certificate has expired." };
+    }
+  }
+
+  const scope = Array.isArray(payload.scope)
+    ? payload.scope.map((s) => String(s ?? "").trim()).filter(Boolean)
+    : [];
+  if (!isScopeAuthorizedForApp(scope, appId)) {
+    return {
+      valid: false,
+      code: "",
+      reasonCode: "SCOPE_MISMATCH",
+      reason: `Certificate scope [${scope.join(", ")}] does not authorize ${appId || "this app"}.`,
+    };
+  }
+
+  const code = String(payload.code || "").trim();
+  if (!code) {
+    return { valid: false, code: "", reasonCode: "INVALID_CERT_PAYLOAD", reason: "Certificate payload missing license code." };
+  }
+
+  const expVal = Number(payload.exp || 0);
+  const scopeLevel = computeScopeLevel(scope);
+  _verifiedCertMemo.set(`${cleanCert}|${String(pubkeyHex).toLowerCase()}`, true);
+
+  return {
+    valid: true,
+    code,
+    tier: String(payload.tier || "Kova Pro"),
+    scope,
+    scopeLevel,
+    expiresAtUtc: expVal > 0 ? new Date(expVal * 1000).toISOString() : null,
+    kind: String(payload.kind || "paid"),
+    signedCert: cleanCert,
+    format: "ed25519_cert",
+  };
+}
+
+/**
+ * Legacy synchronous license regex helper — STRICTLY HARDENED.
+ * Rejects empty, XSS, and deprecated regex-only KOVA-PRO-... keys with valid: false.
+ * Always use verifySignedKovaCert() or verifyKovaLicenseOnline() for real entitlement checks.
+ */
+export function verifyKovaLicenseKey(raw) {
   const trimmed = String(raw ?? "").trim();
   if (!trimmed) {
     return { valid: false, code: "", reasonCode: "EMPTY_KEY", reason: "License key is empty." };
   }
-  if (trimmed.length > 64 || /[<>'"`&]/.test(trimmed)) {
+  if (trimmed.length > 4096 || /[<>'"`&]/.test(trimmed)) {
     return { valid: false, code: "", reasonCode: "INVALID_CHARS", reason: "License key contains disallowed characters." };
   }
-  const upper = trimmed.toUpperCase();
-  const safePrefix = String(prefix || "KOVA").replace(/[^A-Z0-9]/gi, "").toUpperCase() || "KOVA";
-  const rx = new RegExp(`^${safePrefix}-(PRO|PASS|TEAM|LAB)-([A-Z0-9]{4})-([A-Z0-9]{4})$`);
-  const m = upper.match(rx);
-  if (m) {
-    const tierMap = {
-      PRO: productName,
-      PASS: "Kova Pass (All-Access Suite)",
-      TEAM: `${productName} Team`,
-      LAB: `${productName} Lab`,
-    };
-    return { valid: true, tier: tierMap[m[1]] || productName, tierCode: m[1], code: upper, format: "offline_kova" };
-  }
-  const bm = upper.match(BACKEND_ISSUED_KEY_RX);
-  if (bm) {
-    const isSuite = bm[1] === "KST" || bm[1] === "PML" || bm[1] === "LIC";
+  if (trimmed.startsWith("KVA1.")) {
     return {
-      valid: true,
-      tier: isSuite ? "Kova Suite / Commercial License" : productName,
-      tierCode: bm[1],
-      code: upper,
-      format: "backend_issued",
+      valid: false,
+      code: "",
+      reasonCode: "CRYPTO_VERIFY_REQUIRED",
+      reason: "Signed KVA1 certificate requires async Ed25519 verification.",
     };
   }
   return {
     valid: false,
     code: "",
-    reasonCode: "FORMAT_MISMATCH",
-    reason: `Expected ${safePrefix}-PRO-XXXX-XXXX or KVA-/PML-/LIC- license key`,
+    reasonCode: "ONLINE_VERIFICATION_REQUIRED",
+    reason: "Order keys require online verification; offline activation requires a signed KVA1. certificate.",
   };
 }
 
 /**
  * Explicit user-triggered license verification:
- * Calls GET https://api.physmatlab.com/v1/license/verify?code=... first,
- * and gracefully degrades to local format verification if offline or endpoint unreachable.
- * Only called on explicit Activate click — NEVER on page load or file processing.
+ * - KVA1.* certificates: strictly verified offline via Ed25519 WebCrypto + expiry + SKU scope;
+ *   when online, opportunistically checks /v1/license/verify for revocation (403 REVOKED blocks,
+ *   while offline network failure or 404 still honors a valid Ed25519 signed gift/offline cert).
+ * - Bare order keys (KVA-/KST-/LIC-/PML-... or legacy KOVA-...): NEVER accepted locally!
+ *   Must pass GET /v1/license/verify?code=...&app=<appId> with allowed_apps covering appId.
  */
 export async function verifyKovaLicenseOnline(raw, options = {}) {
-  const localRes = verifyKovaLicenseKey(raw, options);
-  if (!localRes.valid) return localRes;
+  const {
+    appId = "",
+    productName = "Kova Pro",
+    pubkeyHex = KOVA_ED25519_PUBKEY_HEX,
+    timeoutMs = 4500,
+    nowMs = Date.now(),
+    fetchImpl = typeof fetch === "function" ? fetch : null,
+  } = options || {};
 
-  const { timeoutMs = 4500, fetchImpl = typeof fetch === "function" ? fetch : null } = options || {};
-  if (!fetchImpl) {
-    return { ...localRes, verifiedVia: "offline_fallback" };
+  const trimmed = String(raw ?? "").trim();
+  if (!trimmed) {
+    return { valid: false, code: "", reasonCode: "EMPTY_KEY", reason: "License key is empty." };
   }
+  if (trimmed.length > 4096 || /[<>'"`&]/.test(trimmed)) {
+    return { valid: false, code: "", reasonCode: "INVALID_CHARS", reason: "License key contains disallowed characters." };
+  }
+
+  const normAppId = normalizeKovaAppId(appId);
+
+  if (trimmed.startsWith("KVA1.")) {
+    const certRes = await verifySignedKovaCert(trimmed, { appId: normAppId || appId, pubkeyHex, nowMs });
+    if (!certRes.valid) return certRes;
+
+    if (!fetchImpl) {
+      return { ...certRes, verifiedVia: "offline_cert" };
+    }
+    const ac = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = ac ? setTimeout(() => { try { ac.abort(); } catch {} }, timeoutMs) : null;
+    try {
+      const qs = new URLSearchParams({ code: certRes.code });
+      if (normAppId) qs.set("app", normAppId);
+      const resp = await fetchImpl(`${LICENSE_VERIFY_ENDPOINT}?${qs.toString()}`, {
+        method: "GET",
+        headers: { Accept: "application/json" },
+        signal: ac ? ac.signal : undefined,
+      });
+      const data = await resp.json().catch(() => null);
+      if (resp.status === 403) {
+        const r = String(data?.reason || data?.error || "").toLowerCase();
+        if (r === "scope_mismatch") {
+          return { valid: false, code: "", reasonCode: "SCOPE_MISMATCH", reason: "License scope mismatch." };
+        }
+        return { valid: false, code: "", reasonCode: "LICENSE_REVOKED", reason: "License has been revoked or refunded." };
+      }
+      if (resp.ok && data) {
+        if (data.valid === false || data.ok === false) {
+          const r = String(data.reason || data.status || "").toLowerCase();
+          if (r === "revoked" || String(data.status || "").toUpperCase() === "REVOKED") {
+            return { valid: false, code: "", reasonCode: "LICENSE_REVOKED", reason: "License has been revoked or refunded." };
+          }
+          if (r === "expired" || String(data.status || "").toUpperCase() === "EXPIRED") {
+            return { valid: false, code: "", reasonCode: "LICENSE_EXPIRED", reason: "License has expired." };
+          }
+          return { valid: false, code: "", reasonCode: "REMOTE_REJECTED", reason: String(data.reason || data.error || "License rejected.") };
+        }
+        if (data.valid === true || data.ok === true) {
+          if (Array.isArray(data.allowed_apps) && !isScopeAuthorizedForApp(data.allowed_apps, normAppId || appId)) {
+            return { valid: false, code: "", reasonCode: "SCOPE_MISMATCH", reason: "License scope does not cover this app." };
+          }
+          return { ...certRes, verifiedVia: "online" };
+        }
+      }
+      return { ...certRes, verifiedVia: "offline_cert" };
+    } catch {
+      return { ...certRes, verifiedVia: "offline_cert" };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  if (trimmed.length > 128) {
+    return { valid: false, code: "", reasonCode: "FORMAT_MISMATCH", reason: "Unrecognized license key length." };
+  }
+  const upper = trimmed.toUpperCase();
+  if (!BACKEND_ISSUED_KEY_RX.test(upper) && !LEGACY_KOVA_KEY_RX.test(upper)) {
+    return {
+      valid: false,
+      code: "",
+      reasonCode: "FORMAT_MISMATCH",
+      reason: "Expected KVA1. offline certificate or KVA-/KST-/LIC-/PML- order key.",
+    };
+  }
+
+  if (!fetchImpl) {
+    return {
+      valid: false,
+      code: "",
+      reasonCode: "OFFLINE_REQUIRES_SIGNED_CERT",
+      reason: "Online verification required for order keys; paste a signed KVA1. certificate when offline.",
+    };
+  }
+
   const ac = typeof AbortController === "function" ? new AbortController() : null;
   const timer = ac ? setTimeout(() => { try { ac.abort(); } catch {} }, timeoutMs) : null;
   try {
-    const url = `${LICENSE_VERIFY_ENDPOINT}?code=${encodeURIComponent(localRes.code)}`;
-    const resp = await fetchImpl(url, {
+    const qs = new URLSearchParams({ code: upper });
+    if (normAppId) qs.set("app", normAppId);
+    const resp = await fetchImpl(`${LICENSE_VERIFY_ENDPOINT}?${qs.toString()}`, {
       method: "GET",
       headers: { Accept: "application/json" },
       signal: ac ? ac.signal : undefined,
     });
     const data = await resp.json().catch(() => null);
-    if (resp.status === 403 || (data && (data.revoked === true || data.error === "license_revoked_refunded" || String(data.status || "").toUpperCase() === "REVOKED"))) {
-      return {
-        valid: false,
-        code: "",
-        reasonCode: "LICENSE_REVOKED",
-        reason: "License has been revoked or refunded.",
-      };
+
+    if (resp.status === 404) {
+      return { valid: false, code: "", reasonCode: "NOT_FOUND", reason: "License key not found." };
     }
-    if (resp.ok && data) {
-      if (data.ok === false || data.valid === false) {
+    if (resp.status === 403) {
+      const r = String(data?.reason || data?.error || "").toLowerCase();
+      if (r === "scope_mismatch") {
+        return { valid: false, code: "", reasonCode: "SCOPE_MISMATCH", reason: "License does not authorize this application." };
+      }
+      return { valid: false, code: "", reasonCode: "LICENSE_REVOKED", reason: "License has been revoked or refunded." };
+    }
+    if (resp.status === 200 && data) {
+      if (data.valid === false || data.ok === false) {
         return {
           valid: false,
           code: "",
           reasonCode: "REMOTE_REJECTED",
+          remoteReason: String(data.reason || data.status || ""),
           reason: String(data.reason || data.error || "License key rejected by server."),
         };
       }
-      if (data.ok === true || data.valid === true) {
+      if (data.valid === true || data.ok === true) {
+        const allowedApps = Array.isArray(data.allowed_apps)
+          ? data.allowed_apps.map((x) => String(x ?? "").trim()).filter(Boolean)
+          : (Array.isArray(data.scope) ? data.scope.map((x) => String(x ?? "").trim()).filter(Boolean) : []);
+        if (!isScopeAuthorizedForApp(allowedApps, normAppId || appId)) {
+          return {
+            valid: false,
+            code: "",
+            reasonCode: "SCOPE_MISMATCH",
+            reason: "License allowed_apps does not authorize this application.",
+          };
+        }
+        const expiresAtUtc = data.expires_at_utc || null;
+        if (expiresAtUtc) {
+          const expMs = Date.parse(expiresAtUtc);
+          if (Number.isFinite(expMs) && expMs <= nowMs) {
+            return { valid: false, code: "", reasonCode: "LICENSE_EXPIRED", reason: "License has expired." };
+          }
+        }
+        const signedCert = typeof data.signed_cert === "string" ? data.signed_cert.trim() : "";
+        if (signedCert) {
+          const certCheck = await verifySignedKovaCert(signedCert, { appId: normAppId || appId, pubkeyHex, nowMs });
+          if (!certCheck.valid) return certCheck;
+        }
         return {
-          ...localRes,
-          tier: String(data.tier || localRes.tier),
+          valid: true,
+          code: String(data.code || upper),
+          tier: String(data.tier || productName),
+          scope: allowedApps,
+          scopeLevel: String(data.scope_level || computeScopeLevel(allowedApps)),
+          expiresAtUtc,
+          signedCert,
           verifiedVia: "online",
         };
       }
     }
-    return { ...localRes, verifiedVia: "offline_fallback" };
+    if (resp.status >= 500) {
+      return {
+        valid: false,
+        code: "",
+        reasonCode: "OFFLINE_REQUIRES_SIGNED_CERT",
+        reason: "License verification server unavailable; paste a signed KVA1. certificate when offline.",
+      };
+    }
+    return {
+      valid: false,
+      code: "",
+      reasonCode: "REMOTE_REJECTED",
+      reason: String(data?.reason || data?.error || `Verification failed (HTTP ${resp.status}).`),
+    };
   } catch {
-    return { ...localRes, verifiedVia: "offline_fallback" };
+    return {
+      valid: false,
+      code: "",
+      reasonCode: "OFFLINE_REQUIRES_SIGNED_CERT",
+      reason: "Network unreachable; connect once to verify order key or paste a signed KVA1. offline certificate.",
+    };
   } finally {
     if (timer) clearTimeout(timer);
   }
+}
+
+export function buildLicenseStorageRecord(res) {
+  return {
+    tier: String(res.tier || "Kova Pro"),
+    code: String(res.code || ""),
+    scope: Array.isArray(res.scope) ? res.scope : [],
+    scopeLevel: String(res.scopeLevel || computeScopeLevel(res.scope)),
+    expiresAtUtc: res.expiresAtUtc || null,
+    signedCert: typeof res.signedCert === "string" ? res.signedCert : "",
+    verifiedVia: res.verifiedVia || (res.signedCert ? "offline_cert" : "online"),
+    activatedAt: new Date().toISOString(),
+  };
+}
+
+function isOnlineRecordStructurallyUnlocked(obj, appId, nowMs) {
+  if (!obj || typeof obj !== "object") return false;
+  if (typeof obj.code !== "string" || !obj.code.trim() || typeof obj.tier !== "string" || !obj.tier.trim()) return false;
+  if (obj.verifiedVia !== "online") return false;
+  if (!Array.isArray(obj.scope) || !isScopeAuthorizedForApp(obj.scope, appId)) return false;
+  if (obj.expiresAtUtc) {
+    const expMs = Date.parse(obj.expiresAtUtc);
+    if (!Number.isFinite(expMs) || expMs <= nowMs) return false;
+  }
+  return true;
+}
+
+export async function verifySavedKovaRecord(obj, options = {}) {
+  const {
+    appId = "",
+    pubkeyHex = KOVA_ED25519_PUBKEY_HEX,
+    nowMs = Date.now(),
+  } = options || {};
+  if (!obj || typeof obj !== "object" || typeof obj.code !== "string" || typeof obj.tier !== "string") return false;
+  if (obj.expiresAtUtc) {
+    const expMs = Date.parse(obj.expiresAtUtc);
+    if (!Number.isFinite(expMs) || expMs <= nowMs) return false;
+  }
+  if (typeof obj.signedCert === "string" && obj.signedCert.trim().startsWith("KVA1.")) {
+    const certRes = await verifySignedKovaCert(obj.signedCert, { appId, pubkeyHex, nowMs });
+    return certRes.valid;
+  }
+  return isOnlineRecordStructurallyUnlocked(obj, appId, nowMs);
 }
 
 /**
  * Renders the Offline License Activator section HTML.
  */
 export function renderLicenseActivatorHtml(opts = {}) {
-  const { lang = "en", productName = "Kova Pro" } = opts || {};
+  const { lang = "en" } = opts || {};
   const zh = String(lang).toLowerCase().startsWith("zh");
   const title = zh ? "已有授权码？立即激活 Pro" : "Already have a license key? Activate Pro";
   const lead = zh
-    ? `支持 KOVA-PRO-XXXX-XXXX 或 KVA-/PML-/LIC- 订单激活码；点击激活时在线核验（离线时自动降级本地签章核验并保存），工具处理文件全程 0 字节外发。`
-    : `Supports KOVA-PRO-XXXX-XXXX and KVA-/PML-/LIC- keys. Clicking Verify checks online with automatic offline fallback; file processing stays 100% local (0 B uploaded).`;
-  const lbl = zh ? "授权激活码" : "License Key";
-  const ph = "KVA-... or KOVA-PRO-XXXX-XXXX";
+    ? `支持 KVA-/PML-/LIC- 订单激活码（在线验真）或 KVA1. Ed25519 签章离线签证（纯断网可用），工具处理文件全程 0 字节外发。`
+    : `Supports KVA-/PML-/LIC- order keys (verified online) and signed KVA1. Ed25519 offline certificates. File processing stays 100% local (0 B uploaded).`;
+  const lbl = zh ? "授权激活码 / 离线签证" : "License Key or KVA1. Certificate";
+  const ph = "KVA-... or KVA1.<signed-cert>";
   const btn = zh ? "激活并保存" : "Activate Key";
 
   return `<section class="license-box" id="license-activate" aria-labelledby="lic-heading">`
     + `<div class="license-box-head"><h2 id="lic-heading">${escHtml(title)}</h2><p>${escHtml(lead)}</p></div>`
     + `<div class="license-box-row">`
     + `<div class="field"><label for="lic-input">${escHtml(lbl)}</label>`
-    + `<input type="text" id="lic-input" class="mono-data" placeholder="${escHtml(ph)}" autocomplete="off" spellcheck="false" maxlength="64"/></div>`
+    + `<input type="text" id="lic-input" class="mono-data" placeholder="${escHtml(ph)}" autocomplete="off" spellcheck="false" maxlength="2048"/></div>`
     + `<button class="btn-primary" id="btn-lic-check" type="button">${escHtml(btn)}</button>`
     + `</div>`
     + `<div id="lic-result" aria-live="polite"></div>`
@@ -520,15 +866,31 @@ export function buildInvalidLicenseFeedbackHtml({ lang = "en", reasonCode = "FOR
   const zh = String(lang).toLowerCase().startsWith("zh");
   const msg = zh
     ? (reasonCode === "EMPTY_KEY"
-      ? "请输入 KVA-... 或 KOVA-PRO-XXXX-XXXX 格式授权码，或通过下方直达通道立即获取："
+      ? "请输入 KVA-... 订单码或 KVA1. 签章离线签证，或通过下方直达通道立即获取："
       : reasonCode === "LICENSE_REVOKED" || reasonCode === "REMOTE_REJECTED"
-        ? "该授权码已失效或已退款吊销，请核对订单或重新开通："
-        : "授权码格式无效（支持 KVA-/PML-/LIC- 或 KOVA-PRO-XXXX-XXXX），请核对或通过下方官方通道购买：")
+        ? "该授权码已失效、过期或已退款吊销，请核对订单或重新开通："
+        : reasonCode === "NOT_FOUND"
+          ? "未查询到该授权订单码，请核对输入或通过下方官方通道购买："
+          : reasonCode === "SCOPE_MISMATCH"
+            ? "该授权签证未覆盖当前工具应用（请核对套装或单品作用域）："
+            : reasonCode === "LICENSE_EXPIRED"
+              ? "该授权签证已过期，请续期或重新开通："
+              : reasonCode === "OFFLINE_REQUIRES_SIGNED_CERT"
+                ? "当前处于离线或无法连接校验服务器，普通订单码需联网激活一次，或直接粘贴 KVA1. 离线签章签证："
+                : "授权码或 Ed25519 签章校验未通过，请核对输入或通过下方官方通道购买：")
     : (reasonCode === "EMPTY_KEY"
-      ? "Enter a KVA-... or KOVA-PRO-XXXX-XXXX license key, or purchase instantly via official checkout:"
+      ? "Enter a KVA-... order key or KVA1. signed offline certificate, or purchase via official checkout:"
       : reasonCode === "LICENSE_REVOKED" || reasonCode === "REMOTE_REJECTED"
-        ? "This license key is revoked or invalid. Purchase an active license below:"
-        : "Invalid key format (expected KVA-/PML-/LIC- or KOVA-PRO-XXXX-XXXX). Purchase a real license via official checkout:");
+        ? "This license key is revoked, expired, or invalid. Purchase an active license below:"
+        : reasonCode === "NOT_FOUND"
+          ? "License key was not found. Please check your key or purchase via official checkout:"
+          : reasonCode === "SCOPE_MISMATCH"
+            ? "This license does not cover the current application. Check your suite scope or upgrade below:"
+            : reasonCode === "LICENSE_EXPIRED"
+              ? "This license certificate has expired. Renew or purchase below:"
+              : reasonCode === "OFFLINE_REQUIRES_SIGNED_CERT"
+                ? "Offline mode: order keys require one-time online activation, or paste a signed KVA1. offline certificate:"
+                : "Invalid license key or Ed25519 signature check failed. Purchase a real license via official checkout:");
   const links = zh
     ? `<a href="${escHtml(afdianUrl)}" target="_blank" rel="noopener noreferrer" data-checkout-channel="afdian" style="font-weight:700;text-decoration:underline;">立即开通（微信 / 支付宝 · 爱发电）→</a>`
       + `<a href="${escHtml(creemUrl)}" target="_blank" rel="noopener noreferrer" data-checkout-channel="creem" style="font-weight:600;text-decoration:underline;">国际卡 / Apple Pay（Creem）→</a>`
@@ -542,12 +904,14 @@ export function buildInvalidLicenseFeedbackHtml({ lang = "en", reasonCode = "FOR
 }
 
 /**
- * Binds License Activator DOM state machine with online verify + offline fallback & 0-XSS guarantee.
+ * Binds License Activator DOM state machine with Ed25519 offline cert verification + strict online check & 0-XSS guarantee.
  */
 export function bindLicenseActivator(opts = {}) {
   const {
+    appId = "",
     storageKey = "kova_license_v1",
     productName = "Kova Pro",
+    pubkeyHex = KOVA_ED25519_PUBKEY_HEX,
     creemUrl = "",
     afdianUrl = "",
     getLang = () => "en",
@@ -558,41 +922,56 @@ export function bindLicenseActivator(opts = {}) {
     onActivated = null,
   } = opts || {};
 
-  if (typeof document === "undefined") return { renderSaved: () => {}, verify: async () => null };
+  const resolvedAppId = normalizeKovaAppId(appId || String(storageKey || "").replace(/_license_v1$/i, ""));
+
+  if (typeof document === "undefined") return { renderSaved: async () => {}, verify: async () => null };
   const inputEl = document.getElementById(inputId);
   const btnEl = document.getElementById(buttonId);
   const outEl = document.getElementById(outputId);
 
-  const renderSaved = () => {
+  const renderSaved = async () => {
     if (!outEl) return;
-    const saved = safeGetJson(storageKey, null, {
-      storage,
-      validator: (obj) => typeof obj.code === "string" && typeof obj.tier === "string" && verifyKovaLicenseKey(obj.code, { productName }).valid,
-    });
-    if (!saved) return;
+    const candidateKeys = [storageKey, "kova_suite_license_v1"];
+    let validSaved = null;
+    for (const k of candidateKeys) {
+      const candidate = safeGetJson(k, null, { storage, purgeCorrupt: true });
+      if (!candidate) continue;
+      if (await verifySavedKovaRecord(candidate, { appId: resolvedAppId, pubkeyHex })) {
+        validSaved = candidate;
+        break;
+      }
+      if (k === storageKey) {
+        try { (storage || globalThis.localStorage)?.removeItem(k); } catch {}
+      }
+    }
+    if (!validSaved) return;
     const zh = String(getLang()).toLowerCase().startsWith("zh");
     const prefix = zh ? "已激活本机授权：" : "Active local license: ";
     const suffix = zh ? "本地已解锁无限制处理" : "Unlocked locally · 0 B file upload";
-    outEl.innerHTML = `<div class="notice-bar ok" data-license-state="active">${escHtml(prefix)}<strong>${escHtml(saved.tier)}</strong> (${escHtml(saved.code)}) · ${escHtml(suffix)}</div>`;
+    outEl.innerHTML = `<div class="notice-bar ok" data-license-state="active">${escHtml(prefix)}<strong>${escHtml(validSaved.tier)}</strong> (${escHtml(validSaved.code)}) · ${escHtml(suffix)}</div>`;
   };
 
   const runVerify = async () => {
     if (!outEl) return null;
     if (btnEl) btnEl.disabled = true;
     try {
-      const res = await verifyKovaLicenseOnline(inputEl ? inputEl.value : "", { productName });
+      const res = await verifyKovaLicenseOnline(inputEl ? inputEl.value : "", {
+        appId: resolvedAppId,
+        productName,
+        pubkeyHex,
+      });
       const lang = getLang();
       const zh = String(lang).toLowerCase().startsWith("zh");
       if (res.valid) {
-        const record = { tier: res.tier, code: res.code, verifiedVia: res.verifiedVia || "offline", activatedAt: new Date().toISOString() };
+        const record = buildLicenseStorageRecord(res);
         safeSetJson(storageKey, record, storage);
-        if (res.tierCode === "PASS" || res.format === "backend_issued") {
+        if (res.scopeLevel === "all20" || res.scopeLevel === "suite") {
           safeSetJson("kova_suite_license_v1", record, storage);
         }
         const prefix = zh ? "已成功激活并写入本机授权：" : "Activated locally: ";
         const suffix = res.verifiedVia === "online"
           ? (zh ? "云端验真通过" : "Verified online")
-          : (zh ? "离线格式签章核验通过" : "Offline check passed");
+          : (zh ? "Ed25519 离线签章核验通过" : "Ed25519 offline cert verified");
         outEl.innerHTML = `<div class="notice-bar ok" data-license-state="active">${escHtml(prefix)}<strong>${escHtml(res.tier)}</strong> (${escHtml(res.code)}) · ${escHtml(suffix)}</div>`;
         if (typeof onActivated === "function") {
           try { onActivated(record); } catch {}
@@ -606,7 +985,7 @@ export function bindLicenseActivator(opts = {}) {
     }
   };
 
-  renderSaved();
+  void renderSaved();
   if (btnEl) btnEl.addEventListener("click", () => { void runVerify(); });
   if (inputEl) {
     inputEl.addEventListener("keydown", (ev) => {
@@ -621,12 +1000,13 @@ export function bindLicenseActivator(opts = {}) {
 
 /**
  * Local Free-Tier Daily Quota Guard (daily_tasks_limit: 5) + High-Conversion Paywall Modal.
- * Zero outbound network requests during free task execution; activates Pro/Team locally via license key.
+ * Zero outbound network requests during free task execution; activates Pro/Team locally via verified license.
  */
 export function createKovaQuotaGuard(opts = {}) {
   const {
     appId = "kova_app",
     productName = "Kova Pro",
+    pubkeyHex = KOVA_ED25519_PUBKEY_HEX,
     dailyLimit = 5,
     proCheckoutUrl = "",
     afdianCheckoutUrl = "https://ifdian.net/a/physmatlab",
@@ -638,11 +1018,12 @@ export function createKovaQuotaGuard(opts = {}) {
     onUnlocked = null,
   } = opts || {};
 
-  const safeId = String(appId || "kova_app").replace(/[^a-z0-9_]/gi, "_").toLowerCase();
+  const safeId = normalizeKovaAppId(appId) || String(appId || "kova_app").replace(/[^a-z0-9_]/gi, "_").toLowerCase();
   const quotaKey = `kova_daily_quota_v1_${safeId}`;
   const appLicKey = `${safeId}_license_v1`;
   const MODAL_ID = "kova-quota-paywall-modal";
   const STYLE_ID = "kova-quota-paywall-style";
+  const normalizedPub = String(pubkeyHex || KOVA_ED25519_PUBKEY_HEX).toLowerCase();
 
   const todayKey = () => {
     const d = new Date();
@@ -652,17 +1033,63 @@ export function createKovaQuotaGuard(opts = {}) {
     return `${y}-${m}-${day}`;
   };
 
+  const isRecordValidSync = (obj, nowMs) => {
+    if (!obj || typeof obj !== "object" || typeof obj.code !== "string" || typeof obj.tier !== "string") return false;
+    if (obj.expiresAtUtc) {
+      const expMs = Date.parse(obj.expiresAtUtc);
+      if (!Number.isFinite(expMs) || expMs <= nowMs) return false;
+    }
+    if (typeof obj.signedCert === "string" && obj.signedCert.trim().startsWith("KVA1.")) {
+      const clean = obj.signedCert.trim();
+      const memoKey = `${clean}|${normalizedPub}`;
+      if (_verifiedCertMemo.get(memoKey) !== true) return false;
+      const parsed = parseUnverifiedKva1Payload(clean);
+      if (!parsed) return false;
+      const p = parsed.payload;
+      if (p.exp !== undefined && p.exp !== null && Number(p.exp) > 0 && Number(p.exp) * 1000 <= nowMs) return false;
+      return isScopeAuthorizedForApp(p.scope, safeId);
+    }
+    return isOnlineRecordStructurallyUnlocked(obj, safeId, nowMs);
+  };
+
+  const refreshStoredCertsAsync = async () => {
+    const nowMs = Date.now();
+    const keys = [appLicKey, "kova_suite_license_v1", "kova_license_v1"];
+    let anyValid = false;
+    for (const k of keys) {
+      const saved = safeGetJson(k, null, { storage, purgeCorrupt: false });
+      if (!saved) continue;
+      if (typeof saved.signedCert === "string" && saved.signedCert.trim().startsWith("KVA1.")) {
+        const res = await verifySignedKovaCert(saved.signedCert, { appId: safeId, pubkeyHex, nowMs });
+        if (res.valid) {
+          anyValid = true;
+        } else if (k === appLicKey || res.reasonCode === "INVALID_SIGNATURE" || res.reasonCode === "LICENSE_EXPIRED") {
+          try { (storage || globalThis.localStorage)?.removeItem(k); } catch {}
+        }
+      } else if (isOnlineRecordStructurallyUnlocked(saved, safeId, nowMs)) {
+        anyValid = true;
+      } else if (k === appLicKey) {
+        try { (storage || globalThis.localStorage)?.removeItem(k); } catch {}
+      }
+    }
+    return anyValid;
+  };
+
+  void refreshStoredCertsAsync();
+
   const isLicensed = () => {
+    const nowMs = Date.now();
     const keys = [appLicKey, "kova_suite_license_v1", "kova_license_v1"];
     for (const k of keys) {
-      const saved = safeGetJson(k, null, {
-        storage,
-        purgeCorrupt: false,
-        validator: (o) => o && typeof o.code === "string" && verifyKovaLicenseKey(o.code, { productName }).valid,
-      });
-      if (saved) return true;
+      const saved = safeGetJson(k, null, { storage, purgeCorrupt: false });
+      if (saved && isRecordValidSync(saved, nowMs)) return true;
     }
     return false;
+  };
+
+  const isUnlocked = async () => {
+    await refreshStoredCertsAsync();
+    return isLicensed();
   };
 
   const readUsage = () => {
@@ -756,9 +1183,9 @@ export function createKovaQuotaGuard(opts = {}) {
             : ""}
         </div>
         <div class="kqg-lic">
-          <div style="font-size:12.5px;font-weight:600;color:#334155;">${escHtml(zh ? "已有激活码？输入立即解锁无限额度" : "Already purchased? Enter license key to unlock")}</div>
+          <div style="font-size:12.5px;font-weight:600;color:#334155;">${escHtml(zh ? "已有激活码？输入立即解锁无限额度" : "Already purchased? Enter license key or KVA1. cert to unlock")}</div>
           <div class="kqg-lic-row">
-            <input type="text" class="kqg-in" id="kqg-lic-input" placeholder="KVA-... / KOVA-PRO-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="64"/>
+            <input type="text" class="kqg-in" id="kqg-lic-input" placeholder="KVA-... or KVA1.<signed-cert>" autocomplete="off" spellcheck="false" maxlength="2048"/>
             <button type="button" class="kqg-btn-pri" id="kqg-lic-btn" style="min-height:40px;padding:0 14px;">${escHtml(zh ? "激活" : "Activate")}</button>
           </div>
           <div class="kqg-msg" id="kqg-lic-msg" aria-live="polite"></div>
@@ -785,11 +1212,15 @@ export function createKovaQuotaGuard(opts = {}) {
       if (!licBtn || !licMsg) return;
       licBtn.disabled = true;
       try {
-        const res = await verifyKovaLicenseOnline(licIn ? licIn.value : "", { productName });
+        const res = await verifyKovaLicenseOnline(licIn ? licIn.value : "", {
+          appId: safeId,
+          productName,
+          pubkeyHex,
+        });
         if (res.valid) {
-          const rec = { tier: res.tier, code: res.code, verifiedVia: res.verifiedVia || "offline", activatedAt: new Date().toISOString() };
+          const rec = buildLicenseStorageRecord(res);
           safeSetJson(appLicKey, rec, storage);
-          if (res.tierCode === "PASS" || res.format === "backend_issued") {
+          if (res.scopeLevel === "all20" || res.scopeLevel === "suite") {
             safeSetJson("kova_suite_license_v1", rec, storage);
           }
           licMsg.style.color = "#15803d";
@@ -800,7 +1231,17 @@ export function createKovaQuotaGuard(opts = {}) {
           setTimeout(closeUpgradeModal, 600);
         } else {
           licMsg.style.color = "#b91c1c";
-          licMsg.textContent = zh ? "授权码无效或已吊销，请核对或点击上方按钮购买。" : "Invalid or revoked key. Please check or purchase above.";
+          licMsg.textContent = zh
+            ? (res.reasonCode === "SCOPE_MISMATCH"
+              ? "该授权未包含当前工具作用域，请核对套装或购买对应版本。"
+              : res.reasonCode === "OFFLINE_REQUIRES_SIGNED_CERT"
+                ? "离线状态请粘贴 KVA1. 签章签证，或联网核验订单码。"
+                : "授权码无效、已过期或已吊销，请核对或点击上方按钮购买。")
+            : (res.reasonCode === "SCOPE_MISMATCH"
+              ? "This license scope does not cover the current app."
+              : res.reasonCode === "OFFLINE_REQUIRES_SIGNED_CERT"
+                ? "Offline mode requires a signed KVA1. certificate, or go online to verify an order key."
+                : "Invalid, expired, or revoked key. Please check or purchase above.");
         }
       } finally {
         licBtn.disabled = false;
@@ -838,11 +1279,73 @@ export function createKovaQuotaGuard(opts = {}) {
 
   return {
     isLicensed,
+    isUnlocked,
     getStatus,
     consume,
     openUpgradeModal,
     closeUpgradeModal,
   };
+}
+
+const QUOTA_GATE_EXCLUDE_RX = /(?:^|[-_])(lang|drawer|lic|sec-verify|sec-probe|privacy-check|menu|reset|clear|sample|toggle|tab|filter|preset|theme|reseed|close|cancel|back|nav|switch|choose|upload|browse|load|pick|enter|open|launch|zoom|prev|next|undo|redo|swap|page|sort|play|stop|pause|ab|night-red|copy-prov|copy-share|jump|hold-bypass|plates-all|only-pii|set-baseline|upload-baseline|hero-load)(?:$|[-_])/i;
+const QUOTA_GATE_ACTION_RX = /(?:^|[-_])(dl|exp|export|generate|gen|run|compile|build|pack|audit|redact|convert|merge|split|sign|render|stamp|repair|master|eco|rl|autofit|apply|fix|print|hybrid|quick-tcl|quick-png|quick-meta|mark-paid|save-archive|normalize-energy|copy-xml|copy-shader|hero-dl|hero-export)(?:$|[-_])/i;
+
+/**
+ * Installs automatic capture-phase quota enforcement on Wave 2-4 Kova workbenches.
+ * Deduplicated via document.__kovaAutoQuotaGateAppId so app.js + shared PWA palette never double-count.
+ */
+export function attachKovaAutoQuotaGate(opts = {}) {
+  const guard = createKovaQuotaGuard(opts);
+  if (typeof document === "undefined") return guard;
+  const tag = normalizeKovaAppId(opts.appId) || "kova_app";
+  if (document.__kovaAutoQuotaGateAppId) return document.__kovaAutoQuotaGateGuard || guard;
+  document.__kovaAutoQuotaGateAppId = tag;
+  document.__kovaAutoQuotaGateGuard = guard;
+
+  document.addEventListener("click", (ev) => {
+    const target = ev.target && typeof ev.target.closest === "function"
+      ? ev.target.closest("button, a, [data-run-tool]")
+      : null;
+    if (!target) return;
+    if (target.closest("#kova-quota-paywall-modal, .kck-backdrop, #kova-z3-interactive-lab, #license-activate, header, nav, footer, .mobile-drawer")) return;
+    if (target.hasAttribute("data-kova-lang-toggle") || target.hasAttribute("data-checkout-channel") || target.hasAttribute("data-checkout-role")) return;
+
+    const id = String(target.id || "");
+    const act = String(target.dataset?.action || "");
+    if (QUOTA_GATE_EXCLUDE_RX.test(id)) return;
+
+    const isAnchorNav = target.tagName === "A" && !target.hasAttribute("download") && !target.hasAttribute("data-run-tool") && !QUOTA_GATE_ACTION_RX.test(id);
+    if (isAnchorNav) return;
+
+    const isPrimaryBtn = target.tagName === "BUTTON" && /\bbtn-primary\b/.test(String(target.className || ""));
+    const isAction = target.hasAttribute("data-run-tool")
+      || id === "run-btn"
+      || id === "btn-run-engine"
+      || id === "btn-run-tool"
+      || QUOTA_GATE_ACTION_RX.test(id)
+      || /(export|download|generate|run|compile|repair|apply|fix|master)/i.test(act)
+      || isPrimaryBtn;
+
+    if (!isAction) return;
+    const res = guard.consume();
+    if (!res.allowed) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+    }
+  }, true);
+
+  document.addEventListener("submit", (ev) => {
+    const form = ev.target;
+    if (!form || typeof form.closest !== "function") return;
+    if (form.closest("#kova-quota-paywall-modal, .kck-backdrop, #kova-z3-interactive-lab, #license-activate")) return;
+    const res = guard.consume();
+    if (!res.allowed) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+    }
+  }, true);
+
+  return guard;
 }
 
 /**

@@ -24,8 +24,9 @@ import {
 
 import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=a8952627";
 import {
-  verifyKovaLicenseKey,
   verifyKovaLicenseOnline,
+  verifySavedKovaRecord,
+  buildLicenseStorageRecord,
   createKovaQuotaGuard,
 } from "../_shared/kova_runtime_core.js";
 
@@ -1466,38 +1467,45 @@ function mount() {
   if (state.route === "pricing") {
     const licInput = document.getElementById("lic-input");
     const licOut = document.getElementById("lic-result");
-    const renderSaved = () => {
-      try {
-        const raw = localStorage.getItem("kova_pdf_license_v1");
-        if (!raw || !licOut) return;
-        const saved = JSON.parse(raw);
-        if (saved?.code && saved?.tier && verifyKovaLicenseKey(saved.code, { productName: "Kova PDF Pro" }).valid) {
-          licOut.innerHTML = `<div class="notice-bar ok">${t("lic_active_prefix")}<strong>${escHtml(saved.tier)}</strong> (${escHtml(saved.code)}) · ${t("lic_verified_offline")}</div>`;
+    const renderSaved = async () => {
+      if (!licOut) return;
+      for (const k of ["kova_pdf_license_v1", "kova_suite_license_v1"]) {
+        try {
+          const raw = localStorage.getItem(k);
+          if (!raw) continue;
+          const saved = JSON.parse(raw);
+          if (await verifySavedKovaRecord(saved, { appId: "kova_pdf" })) {
+            licOut.innerHTML = `<div class="notice-bar ok" data-license-state="active">${t("lic_active_prefix")}<strong>${escHtml(saved.tier)}</strong> (${escHtml(saved.code)}) · ${t("lic_verified_offline")}</div>`;
+            return;
+          }
+          if (k === "kova_pdf_license_v1") localStorage.removeItem(k);
+        } catch {
+          if (k === "kova_pdf_license_v1") try { localStorage.removeItem(k); } catch {}
         }
-      } catch {}
+      }
     };
-    renderSaved();
+    void renderSaved();
     document.getElementById("btn-lic-check")?.addEventListener("click", async () => {
       const btn = document.getElementById("btn-lic-check");
       if (btn) btn.disabled = true;
       try {
-        const res = await verifyKovaLicenseOnline(licInput?.value || "", { productName: "Kova PDF Pro" });
+        const res = await verifyKovaLicenseOnline(licInput?.value || "", { appId: "kova_pdf", productName: "Kova PDF Pro" });
         if (!licOut) return;
         if (res.valid) {
-          const rec = { tier: res.tier, code: res.code, verifiedVia: res.verifiedVia || "offline", activatedAt: new Date().toISOString() };
+          const rec = buildLicenseStorageRecord(res);
           try {
             localStorage.setItem("kova_pdf_license_v1", JSON.stringify(rec));
-            if (res.tierCode === "PASS" || res.format === "backend_issued") {
+            if (res.scopeLevel === "all20" || res.scopeLevel === "suite") {
               localStorage.setItem("kova_suite_license_v1", JSON.stringify(rec));
             }
           } catch {}
-          licOut.innerHTML = `<div class="notice-bar ok">${t("lic_activated_prefix")}<strong>${escHtml(res.tier)}</strong> (${escHtml(res.code)}) · ${res.verifiedVia === "online" ? (isZh() ? "云端验真通过" : "Verified online") : t("lic_zero_sent")}</div>`;
+          licOut.innerHTML = `<div class="notice-bar ok" data-license-state="active">${t("lic_activated_prefix")}<strong>${escHtml(res.tier)}</strong> (${escHtml(res.code)}) · ${res.verifiedVia === "online" ? (isZh() ? "云端验真通过" : "Verified online") : t("lic_zero_sent")}</div>`;
         } else {
           const zh = isZh();
           const buyHtml = zh
             ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PDF_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">还没有激活码？微信/支付宝立即开通 Pro →</a><a href="${KOVA_PDF_CHECKOUT.proCreem}" data-checkout-fallback="${KOVA_PDF_CHECKOUT.proCreemFallback}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">国际卡 / Apple Pay 结账 →</a></div>`
             : `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PDF_CHECKOUT.proCreem}" data-checkout-fallback="${KOVA_PDF_CHECKOUT.proCreemFallback}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Need a key? Buy Pro (Card / Apple Pay) →</a><a href="${KOVA_PDF_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">CN WeChat / Alipay →</a></div>`;
-          licOut.innerHTML = `<div class="notice-bar warn"><div>${t("lic_invalid")}</div>${buyHtml}</div>`;
+          licOut.innerHTML = `<div class="notice-bar warn" data-license-state="invalid"><div>${t("lic_invalid")}</div>${buyHtml}</div>`;
         }
       } finally {
         if (btn) btn.disabled = false;

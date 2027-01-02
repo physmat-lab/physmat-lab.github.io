@@ -10,10 +10,11 @@ import {
   normalizeSlug,
 } from "./kova_handoff_bus.js?v=1d5afb8a";
 import {
+  attachKovaAutoQuotaGate,
   createKovaQuotaGuard,
   verifyKovaLicenseKey,
   verifyKovaLicenseOnline,
-} from "./kova_runtime_core.js?v=993ed6ae";
+} from "./kova_runtime_core.js?v=3f062f33";
 
 const AFDIAN_BY_SLUG = Object.freeze({
   pdf: "https://ifdian.net/item/643102e804f011f29492525400c8052f",
@@ -332,14 +333,14 @@ function registerOfflinePwa(ctx) {
   } catch {}
 }
 
-function buildQuotaGuardForSlug(rawSlug) {
+function buildQuotaGuardOptsForSlug(rawSlug) {
   const slug = normalizeSlug(rawSlug);
   const info = KOVA_WORKBENCH_REGISTRY[slug];
   if (!slug || !info) return null;
   const appId = `kova_${slug}`;
   const isWave1 = slug === "pdf" || slug === "cut" || slug === "paper";
   const teamSlug = isWave1 ? `${appId}_upper_yearly` : `${info.suite}_individual_yearly`;
-  return createKovaQuotaGuard({
+  return {
     appId,
     productName: `${info.name} Pro`,
     dailyLimit: 5,
@@ -348,31 +349,19 @@ function buildQuotaGuardForSlug(rawSlug) {
     teamCheckoutUrl: `https://api.physmatlab.com/v1/pay/${teamSlug}?src=${appId}&utm_source=kova_app`,
     priceUsd: Number(info.usd || 99),
     promoCode: "EARLY50",
-  });
+  };
+}
+
+function buildQuotaGuardForSlug(rawSlug) {
+  const opts = buildQuotaGuardOptsForSlug(rawSlug);
+  return opts ? createKovaQuotaGuard(opts) : null;
 }
 
 function attachSharedExportQuotaGate(slug) {
   if (!slug || slug === "pdf" || slug === "cut" || slug === "paper") return;
-  const guard = buildQuotaGuardForSlug(slug);
-  if (!guard) return;
-  document.addEventListener("click", (ev) => {
-    const target = ev.target && typeof ev.target.closest === "function" ? ev.target.closest("button, a") : null;
-    if (!target) return;
-    if (target.closest("#kova-quota-paywall-modal, .kck-backdrop, #kova-z3-interactive-lab, #license-activate")) return;
-    const id = String(target.id || "").toLowerCase();
-    const act = String(target.dataset?.action || "").toLowerCase();
-    if (!id && !act) return;
-    if (/(lang|drawer|lic|sec|menu|reset|clear|sample|toggle|tab|filter|preset|theme|reseed|close|cancel|back|nav|switch|choose|upload|browse|load)/.test(id)) return;
-    const isAction = /^(btn-)?(export|dl|download|generate|run|compile|build|pack|audit|redact|verify|convert|merge|split|sign|render|stamp)/.test(id)
-      || /^btn-(export|dl|download|gen|run|compile|apply)/.test(id)
-      || /(export|download|generate|run|compile)/.test(act);
-    if (!isAction) return;
-    const res = guard.consume();
-    if (!res.allowed) {
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
-    }
-  }, true);
+  const opts = buildQuotaGuardOptsForSlug(slug);
+  if (!opts) return;
+  attachKovaAutoQuotaGate(opts);
 }
 
 if (typeof document !== "undefined") {

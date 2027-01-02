@@ -11,8 +11,9 @@ import {
   renderCheckoutCta,
   renderLicenseActivatorHtml,
   bindLicenseActivator,
+  attachKovaAutoQuotaGate,
   routeHref,
-} from "./runtime_core.js?v=4306269d";
+} from "./runtime_core.js?v=3f062f33";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -2301,6 +2302,7 @@ function renderApp() {
 
   if (INITIAL_ROUTE === "pricing" || INITIAL_ROUTE === "home") {
     bindLicenseActivator({
+      appId: "kova_astro",
       storageKey: "kova_astro_license_v1",
       productName: "Kova Astro",
       creemUrl: CHECKOUT.pro_creem,
@@ -2433,6 +2435,17 @@ window.__KOVA_ASTRO_CONSOLE__ = {
     lastReceipt: STATE.lastReceipt,
   }),
 };
+
+attachKovaAutoQuotaGate({
+  appId: "kova_astro",
+  productName: "Kova Astro",
+  dailyLimit: 5,
+  proCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_astro_yearly?src=kova_astro&utm_source=kova_app",
+  afdianCheckoutUrl: "https://ifdian.net/item/f47853be04f111f2aa6d525400c8052f",
+  teamCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_media_optics_individual_yearly?src=kova_astro&utm_source=kova_app",
+  priceUsd: 89,
+  getLang: () => i18n.getLang(),
+});
 
 i18n.applyDocumentMeta(INITIAL_ROUTE);
 renderApp();

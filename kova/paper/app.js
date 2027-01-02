@@ -29,8 +29,9 @@ import {
 
 import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=8318c641";
 import {
-  verifyKovaLicenseKey,
   verifyKovaLicenseOnline,
+  verifySavedKovaRecord,
+  buildLicenseStorageRecord,
   createKovaQuotaGuard,
 } from "../_shared/kova_runtime_core.js";
 
@@ -2353,36 +2354,45 @@ function bindCitationPack() {
 function bindPricing() {
   const input = document.getElementById("lic-input");
   const out = document.getElementById("lic-result");
-  try {
-    const raw = localStorage.getItem("kova_paper_license_v1");
-    if (raw && out) {
-      const saved = JSON.parse(raw);
-      if (saved?.code && saved?.tier && verifyKovaLicenseKey(saved.code, { productName: "Kova Paper Pro" }).valid) {
-        out.innerHTML = `<div class="toast-bar">${t("lic_active")}<strong>${esc(saved.tier)}</strong> (${esc(saved.code)}) · ${t("lic_verified")}</div>`;
+  const renderSaved = async () => {
+    if (!out) return;
+    for (const k of ["kova_paper_license_v1", "kova_suite_license_v1"]) {
+      try {
+        const raw = localStorage.getItem(k);
+        if (!raw) continue;
+        const saved = JSON.parse(raw);
+        if (await verifySavedKovaRecord(saved, { appId: "kova_paper" })) {
+          out.innerHTML = `<div class="toast-bar" data-license-state="active">${t("lic_active")}<strong>${esc(saved.tier)}</strong> (${esc(saved.code)}) · ${t("lic_verified")}</div>`;
+          return;
+        }
+        if (k === "kova_paper_license_v1") localStorage.removeItem(k);
+      } catch {
+        if (k === "kova_paper_license_v1") try { localStorage.removeItem(k); } catch {}
       }
     }
-  } catch {}
+  };
+  void renderSaved();
   document.getElementById("btn-lic-check")?.addEventListener("click", async () => {
     const btn = document.getElementById("btn-lic-check");
     if (btn) btn.disabled = true;
     try {
-      const res = await verifyKovaLicenseOnline(input?.value || "", { productName: "Kova Paper Pro" });
+      const res = await verifyKovaLicenseOnline(input?.value || "", { appId: "kova_paper", productName: "Kova Paper Pro" });
       if (!out) return;
       if (res.valid) {
-        const rec = { tier: res.tier, code: res.code, verifiedVia: res.verifiedVia || "offline", activatedAt: new Date().toISOString() };
+        const rec = buildLicenseStorageRecord(res);
         try {
           localStorage.setItem("kova_paper_license_v1", JSON.stringify(rec));
-          if (res.tierCode === "PASS" || res.format === "backend_issued") {
+          if (res.scopeLevel === "all20" || res.scopeLevel === "suite") {
             localStorage.setItem("kova_suite_license_v1", JSON.stringify(rec));
           }
         } catch {}
-        out.innerHTML = `<div class="toast-bar">${t("lic_activated")}<strong>${esc(res.tier)}</strong> (${esc(res.code)}) · ${res.verifiedVia === "online" ? (isZh() ? "云端验真通过" : "Verified online") : t("lic_zero")}</div>`;
+        out.innerHTML = `<div class="toast-bar" data-license-state="active">${t("lic_activated")}<strong>${esc(res.tier)}</strong> (${esc(res.code)}) · ${res.verifiedVia === "online" ? (isZh() ? "云端验真通过" : "Verified online") : t("lic_zero")}</div>`;
       } else {
         const zh = isZh();
         const buyHtml = zh
           ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PAPER_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">还没有激活码？微信/支付宝立即开通 Pro →</a><a href="${KOVA_PAPER_CHECKOUT.proCreem}" data-checkout-fallback="${KOVA_PAPER_CHECKOUT.proCreemFallback}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">国际卡 / Apple Pay 结账 →</a></div>`
           : `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PAPER_CHECKOUT.proCreem}" data-checkout-fallback="${KOVA_PAPER_CHECKOUT.proCreemFallback}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Need a key? Buy Pro (Card / Apple Pay) →</a><a href="${KOVA_PAPER_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">CN WeChat / Alipay →</a></div>`;
-        out.innerHTML = `<div class="toast-bar error"><div>${t("lic_bad")}</div>${buyHtml}</div>`;
+        out.innerHTML = `<div class="toast-bar error" data-license-state="invalid"><div>${t("lic_bad")}</div>${buyHtml}</div>`;
       }
     } finally {
       if (btn) btn.disabled = false;

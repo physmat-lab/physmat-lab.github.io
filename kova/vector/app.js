@@ -8,9 +8,10 @@ import {
   renderCheckoutCta,
   renderLicenseActivatorHtml,
   bindLicenseActivator,
+  attachKovaAutoQuotaGate,
   routeHref,
   renderSuiteNav,
-} from "./runtime_core.js?v=4306269d";
+} from "./runtime_core.js?v=3f062f33";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -1877,6 +1878,7 @@ function renderApp() {
 
   if (INITIAL_ROUTE === "pricing") {
     bindLicenseActivator({
+      appId: "kova_vector",
       storageKey: "kova_vector_license_v1",
       productName: "Kova Vector",
       creemUrl: CHECKOUT.pro_creem,
@@ -1983,6 +1985,17 @@ function renderApp() {
     });
   }
 }
+
+attachKovaAutoQuotaGate({
+  appId: "kova_vector",
+  productName: "Kova Vector",
+  dailyLimit: 5,
+  proCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_vector_yearly?src=kova_vector&utm_source=kova_app",
+  afdianCheckoutUrl: "https://ifdian.net/item/14705ee804f011f2be95525400c8052f",
+  teamCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_workshop_quant_individual_yearly?src=kova_vector&utm_source=kova_app",
+  priceUsd: 119,
+  getLang: () => i18n.getLang(),
+});
 
 i18n.applyDocumentMeta(INITIAL_ROUTE);
 renderApp();

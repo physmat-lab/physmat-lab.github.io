@@ -8,8 +8,9 @@ import {
   renderCheckoutCta,
   renderLicenseActivatorHtml,
   bindLicenseActivator,
+  attachKovaAutoQuotaGate,
   routeHref,
-} from "./runtime_core.js?v=3eb341ad";
+} from "./runtime_core.js?v=92fc6d8a";
 
 const E = window.KovaRiskEngine;
 const BASE = document.documentElement.dataset.base || ".";
@@ -1861,6 +1862,7 @@ function renderApp() {
 
   if (INITIAL_ROUTE === "pricing") {
     bindLicenseActivator({
+      appId: "kova_risk",
       storageKey: "kova_risk_license_v1",
       productName: "Kova Risk",
       creemUrl: CHECKOUT.pro_creem,
@@ -2168,6 +2170,17 @@ window.addEventListener("resize", () => {
       drawMonteCarloCanvas(state.lastAnalysis);
     }
   }, 120);
+});
+
+attachKovaAutoQuotaGate({
+  appId: "kova_risk",
+  productName: "Kova Risk",
+  dailyLimit: 5,
+  proCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_risk_yearly?src=kova_risk&utm_source=kova_app",
+  afdianCheckoutUrl: "https://ifdian.net/item/8010c5c804f211f2b47f52540083324c",
+  teamCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_workshop_quant_individual_yearly?src=kova_risk&utm_source=kova_app",
+  priceUsd: 129,
+  getLang: () => i18n.getLang(),
 });
 
 i18n.applyDocumentMeta(INITIAL_ROUTE);

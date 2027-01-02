@@ -8,8 +8,9 @@ import {
   renderCheckoutCta,
   renderLicenseActivatorHtml,
   bindLicenseActivator,
+  attachKovaAutoQuotaGate,
   routeHref,
-} from "./runtime_core.js?v=432d117c";
+} from "./runtime_core.js?v=9a1cb177";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -1410,6 +1411,7 @@ function renderApp() {
 
   if (INITIAL_ROUTE === "pricing") {
     bindLicenseActivator({
+      appId: "kova_diff",
       storageKey: "kova_diff_license_v1",
       productName: "Kova Diff",
       creemUrl: CHECKOUT.pro_creem,
@@ -1520,6 +1522,17 @@ window.addEventListener("keydown", (ev) => {
 
 window.addEventListener("resize", () => {
   if (STATE.viewMode === "sbs") requestAnimationFrame(equalizeSideBySideRows);
+});
+
+attachKovaAutoQuotaGate({
+  appId: "kova_diff",
+  productName: "Kova Diff",
+  dailyLimit: 5,
+  proCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_diff_yearly?src=kova_diff&utm_source=kova_app",
+  afdianCheckoutUrl: "https://ifdian.net/item/643102e804f011f29492525400c8052f",
+  teamCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_docs_business_individual_yearly?src=kova_diff&utm_source=kova_app",
+  priceUsd: 129,
+  getLang: () => i18n.getLang(),
 });
 
 i18n.applyDocumentMeta(INITIAL_ROUTE);

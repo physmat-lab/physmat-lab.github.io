@@ -8,8 +8,9 @@ import {
   renderCheckoutCta,
   renderLicenseActivatorHtml,
   bindLicenseActivator,
+  attachKovaAutoQuotaGate,
   routeHref,
-} from "./runtime_core.js?v=4306269d";
+} from "./runtime_core.js?v=3f062f33";
 
 const OPTICS_CFG = {
   slug: "kova_optics",
@@ -1678,6 +1679,7 @@ function mountOpticalDarkroom() {
 
   if (ACTIVE_ROUTE === "pricing") {
     bindLicenseActivator({
+      appId: "kova_optics",
       storageKey: OPTICS_CFG.slug + "_license_v1",
       productName: OPTICS_CFG.brandName,
       creemUrl: OPTICS_CFG.checkout.pro_creem,
@@ -1807,6 +1809,17 @@ function mountOpticalDarkroom() {
     bindDarkroomInteractions();
   }
 }
+
+attachKovaAutoQuotaGate({
+  appId: "kova_optics",
+  productName: OPTICS_CFG.brandName,
+  dailyLimit: 5,
+  proCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_optics_yearly?src=kova_optics&utm_source=kova_app",
+  afdianCheckoutUrl: "https://ifdian.net/a/physmatlab?tab=shop&sku=dh_optical_suite_pro",
+  teamCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_media_optics_individual_yearly?src=kova_optics&utm_source=kova_app",
+  priceUsd: 169,
+  getLang: () => i18n.getLang(),
+});
 
 i18n.applyDocumentMeta(ACTIVE_ROUTE);
 mountOpticalDarkroom();

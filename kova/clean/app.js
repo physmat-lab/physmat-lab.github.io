@@ -9,9 +9,10 @@ import {
   renderCheckoutCta,
   renderLicenseActivatorHtml,
   bindLicenseActivator,
+  attachKovaAutoQuotaGate,
   routeHref,
   renderKovaFooter,
-} from "./runtime_core.js?v=4306269d";
+} from "./runtime_core.js?v=3f062f33";
 
 const CFG = {
   productSlug: "kova_clean",
@@ -1781,6 +1782,7 @@ function wireEvents() {
   // Pricing license activator
   if (state.route === "pricing") {
     bindLicenseActivator({
+      appId: "kova_clean",
       storageKey: CFG.productSlug + "_license_v1",
       productName: CFG.productName,
       creemUrl: CFG.checkout.pro_creem,
@@ -1815,5 +1817,16 @@ function wireEvents() {
 /* ========================== BOOTSTRAP ========================== */
 
 loadSampleDataset("finance_ledger");
+attachKovaAutoQuotaGate({
+  appId: "kova_clean",
+  productName: CFG.productName,
+  dailyLimit: 5,
+  proCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_clean_yearly?src=kova_clean&utm_source=kova_app",
+  afdianCheckoutUrl: "https://ifdian.net/a/physmatlab",
+  teamCheckoutUrl: "https://api.physmatlab.com/v1/pay/kova_docs_business_individual_yearly?src=kova_clean&utm_source=kova_app",
+  priceUsd: 149,
+  getLang: () => i18n.getLang(),
+});
+
 i18n.applyDocumentMeta(state.route);
 renderApp();
