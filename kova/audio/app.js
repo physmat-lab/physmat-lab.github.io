@@ -11,7 +11,7 @@ import {
   attachKovaAutoQuotaGate,
   routeHref,
   renderKovaFooter,
-} from "./runtime_core.js?v=3f062f33";
+} from "./runtime_core.js?v=c60ec77e";
 
 const STUDIO_CFG = {
   slug: "kova_audio",
@@ -1881,6 +1881,7 @@ function mountStudioApp() {
 window.addEventListener("resize", () => {
   if (ROUTE !== "pricing" && ROUTE !== "security") drawAllCanvases();
 });
+
 
 attachKovaAutoQuotaGate({
   appId: "kova_audio",

@@ -10,7 +10,7 @@ import {
   bindLicenseActivator,
   attachKovaAutoQuotaGate,
   routeHref,
-} from "./runtime_core.js?v=92fc6d8a";
+} from "./runtime_core.js?v=a3901842";
 
 const E = window.KovaRiskEngine;
 const BASE = document.documentElement.dataset.base || ".";
@@ -2171,6 +2171,7 @@ window.addEventListener("resize", () => {
     }
   }, 120);
 });
+
 
 attachKovaAutoQuotaGate({
   appId: "kova_risk",

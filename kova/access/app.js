@@ -12,7 +12,7 @@ import {
   routeHref,
   suiteHref,
   KOVA_SUITE_DEFAULT_MEMBERS,
-} from "./runtime_core.js?v=318ea80a";
+} from "./runtime_core.js?v=d91dbde6";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -1854,6 +1854,7 @@ function renderApp() {
     bindWorkbenchEvents();
   }
 }
+
 
 attachKovaAutoQuotaGate({
   appId: "kova_access",

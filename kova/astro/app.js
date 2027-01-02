@@ -13,7 +13,7 @@ import {
   bindLicenseActivator,
   attachKovaAutoQuotaGate,
   routeHref,
-} from "./runtime_core.js?v=3f062f33";
+} from "./runtime_core.js?v=c60ec77e";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -2435,6 +2435,7 @@ window.__KOVA_ASTRO_CONSOLE__ = {
     lastReceipt: STATE.lastReceipt,
   }),
 };
+
 
 attachKovaAutoQuotaGate({
   appId: "kova_astro",

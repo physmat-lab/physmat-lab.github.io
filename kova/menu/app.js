@@ -15,7 +15,7 @@ import {
   routeHref,
   suiteHref,
   KOVA_SUITE_DEFAULT_MEMBERS,
-} from "./runtime_core.js?v=3f062f33";
+} from "./runtime_core.js?v=c60ec77e";
 
 const Engine = window.KovaMenuEngine;
 const BASE = document.documentElement.dataset.base || ".";
@@ -2120,6 +2120,7 @@ function renderApp() {
     });
   }
 }
+
 
 attachKovaAutoQuotaGate({
   appId: "kova_menu",

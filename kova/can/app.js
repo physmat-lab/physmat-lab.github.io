@@ -11,7 +11,7 @@ import {
   attachKovaAutoQuotaGate,
   routeHref,
   renderKovaFooter,
-} from "./runtime_core.js?v=cb2f4aa9";
+} from "./runtime_core.js?v=80fe4186";
 
 const E = window.KovaCanEngine;
 const BASE = document.documentElement.dataset.base || ".";
@@ -2267,6 +2267,7 @@ if (typeof window !== "undefined") {
     redrawScope: drawScopeCanvas,
   };
 }
+
 
 attachKovaAutoQuotaGate({
   appId: "kova_can",

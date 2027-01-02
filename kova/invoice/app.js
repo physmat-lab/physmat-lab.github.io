@@ -13,7 +13,7 @@ import {
   bindLicenseActivator,
   attachKovaAutoQuotaGate,
   routeHref,
-} from "./runtime_core.js?v=9a1cb177";
+} from "./runtime_core.js?v=ccf8315c";
 
 const E = globalThis.KovaInvoiceEngine;
 const BASE = document.documentElement.dataset.base || ".";
@@ -1834,6 +1834,7 @@ function renderApp() {
     bindWorkbenchEvents();
   }
 }
+
 
 attachKovaAutoQuotaGate({
   appId: "kova_invoice",

@@ -10,7 +10,7 @@ import {
   bindLicenseActivator,
   attachKovaAutoQuotaGate,
   routeHref,
-} from "./runtime_core.js?v=3f062f33";
+} from "./runtime_core.js?v=c60ec77e";
 
 const OPTICS_CFG = {
   slug: "kova_optics",
@@ -1809,6 +1809,7 @@ function mountOpticalDarkroom() {
     bindDarkroomInteractions();
   }
 }
+
 
 attachKovaAutoQuotaGate({
   appId: "kova_optics",

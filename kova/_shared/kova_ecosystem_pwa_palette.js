@@ -14,7 +14,7 @@ import {
   createKovaQuotaGuard,
   verifyKovaLicenseKey,
   verifyKovaLicenseOnline,
-} from "./kova_runtime_core.js?v=3f062f33";
+} from "./kova_runtime_core.js?v=c60ec77e";
 
 const AFDIAN_BY_SLUG = Object.freeze({
   pdf: "https://ifdian.net/item/643102e804f011f29492525400c8052f",

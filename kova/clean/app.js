@@ -12,7 +12,7 @@ import {
   attachKovaAutoQuotaGate,
   routeHref,
   renderKovaFooter,
-} from "./runtime_core.js?v=3f062f33";
+} from "./runtime_core.js?v=c60ec77e";
 
 const CFG = {
   productSlug: "kova_clean",
@@ -1817,6 +1817,7 @@ function wireEvents() {
 /* ========================== BOOTSTRAP ========================== */
 
 loadSampleDataset("finance_ledger");
+
 attachKovaAutoQuotaGate({
   appId: "kova_clean",
   productName: CFG.productName,

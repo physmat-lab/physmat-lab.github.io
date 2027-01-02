@@ -13,7 +13,7 @@ import {
   safeGetJson,
   safeSetJson,
   routeHref,
-} from "./runtime_core.js?v=3f062f33";
+} from "./runtime_core.js?v=c60ec77e";
 
 const BILL_BRAND = {
   slug: "kova_bill",
@@ -2193,6 +2193,7 @@ function renderDesk() {
   if (state.view === "studio") bindStudioEvents();
   if (state.view === "margin") bindMarginEvents();
 }
+
 
 attachKovaAutoQuotaGate({
   appId: "kova_bill",

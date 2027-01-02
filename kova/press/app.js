@@ -11,7 +11,7 @@ import {
   attachKovaAutoQuotaGate,
   routeHref,
   renderKovaFooter,
-} from "./runtime_core.js?v=3f062f33";
+} from "./runtime_core.js?v=c60ec77e";
 
 const E = window.KovaPressEngine;
 const BASE = document.documentElement.dataset.base || ".";
@@ -2510,6 +2510,7 @@ window.addEventListener("resize", () => {
 });
 
 loadSample(state.sampleId);
+
 attachKovaAutoQuotaGate({
   appId: "kova_press",
   productName: "Kova Press",

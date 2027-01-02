@@ -1495,3 +1495,64 @@ export function downloadBytes(bytes, filename, mime = "application/octet-stream"
 export function downloadText(content, filename, mime = "text/plain;charset=utf-8", revokeDelayMs = DOWNLOAD_REVOKE_DELAY_MS) {
   return downloadBlob(new Blob([content], { type: mime }), filename, revokeDelayMs);
 }
+
+/**
+ * Zero-network-call T1 UTM attribution pass-through.
+ * Captures incoming utm_source/utm_medium/utm_campaign/ref into sessionStorage on load,
+ * and propagates them onto /v1/pay/ checkout links on click so D1 attributes every T1 channel.
+ */
+const KOVA_UTM_STORE_KEY = "kova_utm_attrib_v1";
+
+export function readCapturedKovaUtm() {
+  if (typeof window === "undefined") return null;
+  try {
+    const params = new URLSearchParams(window.location.search || "");
+    const fresh = {};
+    for (const k of ["utm_source", "utm_medium", "utm_campaign", "ref"]) {
+      const v = String(params.get(k) || "").trim().replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 64);
+      if (v) fresh[k] = v;
+    }
+    if (Object.keys(fresh).length > 0) {
+      try { window.sessionStorage?.setItem(KOVA_UTM_STORE_KEY, JSON.stringify(fresh)); } catch {}
+      return fresh;
+    }
+    const raw = window.sessionStorage?.getItem(KOVA_UTM_STORE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+export function applyKovaUtmToCheckoutHref(rawHref) {
+  const attrib = readCapturedKovaUtm();
+  if (!attrib || !rawHref) return rawHref;
+  try {
+    const u = new URL(rawHref, typeof window !== "undefined" ? window.location.origin : "https://physmatlab.com");
+    if (!/\/v1\/pay\//i.test(u.pathname)) return rawHref;
+    const curSrc = String(u.searchParams.get("utm_source") || "").trim().toLowerCase();
+    if (attrib.utm_source && (!curSrc || curSrc === "kova_app" || curSrc === "direct")) {
+      u.searchParams.set("utm_source", attrib.utm_source);
+    }
+    if (attrib.utm_medium && !u.searchParams.get("utm_medium")) u.searchParams.set("utm_medium", attrib.utm_medium);
+    if (attrib.utm_campaign && !u.searchParams.get("utm_campaign")) u.searchParams.set("utm_campaign", attrib.utm_campaign);
+    if (attrib.ref && !u.searchParams.get("ref")) u.searchParams.set("ref", attrib.ref);
+    return u.toString();
+  } catch {
+    return rawHref;
+  }
+}
+
+if (typeof window !== "undefined" && typeof document !== "undefined" && !window.__KOVA_UTM_WIRED__) {
+  window.__KOVA_UTM_WIRED__ = true;
+  readCapturedKovaUtm();
+  document.addEventListener("click", (ev) => {
+    const a = ev.target && typeof ev.target.closest === "function" ? ev.target.closest("a[href]") : null;
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    if (!/\/v1\/pay\//i.test(href)) return;
+    const updated = applyKovaUtmToCheckoutHref(href);
+    if (updated && updated !== href) a.setAttribute("href", updated);
+  }, true);
+}

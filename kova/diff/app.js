@@ -10,7 +10,7 @@ import {
   bindLicenseActivator,
   attachKovaAutoQuotaGate,
   routeHref,
-} from "./runtime_core.js?v=9a1cb177";
+} from "./runtime_core.js?v=ccf8315c";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -1523,6 +1523,7 @@ window.addEventListener("keydown", (ev) => {
 window.addEventListener("resize", () => {
   if (STATE.viewMode === "sbs") requestAnimationFrame(equalizeSideBySideRows);
 });
+
 
 attachKovaAutoQuotaGate({
   appId: "kova_diff",

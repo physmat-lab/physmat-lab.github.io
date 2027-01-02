@@ -10,7 +10,7 @@ import {
   bindLicenseActivator,
   attachKovaAutoQuotaGate,
   routeHref,
-} from "./runtime_core.js?v=3f062f33";
+} from "./runtime_core.js?v=c60ec77e";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -1697,6 +1697,7 @@ function renderApp() {
     bindConsoleEvents();
   }
 }
+
 
 attachKovaAutoQuotaGate({
   appId: "kova_sbom",

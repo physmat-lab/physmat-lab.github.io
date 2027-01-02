@@ -11,7 +11,7 @@ import {
   attachKovaAutoQuotaGate,
   routeHref,
   renderKovaFooter,
-} from "./runtime_core.js?v=3f062f33";
+} from "./runtime_core.js?v=c60ec77e";
 
 const SUITE_CFG = {
   slug: "kova_color",
@@ -2254,6 +2254,7 @@ function renderApp() {
     bindWorkbenchEvents();
   }
 }
+
 
 attachKovaAutoQuotaGate({
   appId: "kova_color",
