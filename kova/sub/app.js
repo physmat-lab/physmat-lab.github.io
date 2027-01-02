@@ -9,15 +9,17 @@ import {
   renderLicenseActivatorHtml,
   bindLicenseActivator,
   routeHref,
-} from "./runtime_core.js?v=c898982f";
+} from "./runtime_core.js?v=4306269d";
 
 const E = window.KovaSubEngine;
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
 
 const CHECKOUT = Object.freeze({
-  pro_creem: "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v",
-  team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  pro_creem: "https://api.physmatlab.com/v1/pay/kova_sub_yearly?src=kova_sub&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_6qoz475jBRXEzsiIbWliRq",
+  team_creem: "https://api.physmatlab.com/v1/pay/kova_media_optics_individual_yearly?src=kova_sub&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_5APn682hKxo88WfvwLT6bP",
   cn_afdian: "https://ifdian.net/item/ac285e5c04f011f2b858525400c8052f",
 });
 
@@ -67,7 +69,7 @@ const TIERS = Object.freeze([
   },
   {
     id: "team_annual",
-    price_usd: 199,
+    price_usd: 329,
     name_en: "Studio Team & Kova Pass",
     name_zh: "译制团队与 Kova 全家桶",
     unit_en: "/ seat / year",
@@ -1303,6 +1305,7 @@ function renderPricingView() {
         lang,
         tierRole: isTeam ? "team" : "pro",
         creemUrl: isTeam ? CHECKOUT.team_creem : CHECKOUT.pro_creem,
+        creemFallbackUrl: isTeam  ? CHECKOUT.team_creem_fallback : CHECKOUT.pro_creem_fallback,
         afdianUrl: CHECKOUT.cn_afdian,
         primaryClass: isFeatured ? "btn-primary" : "btn-secondary",
         labelEn: isTeam ? "Buy Team & Kova Pass (Card)" : "Buy Pro (Card / Apple Pay)",

@@ -23,6 +23,11 @@ import {
 } from "./pdf_engine.js?v=83a36971";
 
 import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=a8952627";
+import {
+  verifyKovaLicenseKey,
+  verifyKovaLicenseOnline,
+  createKovaQuotaGuard,
+} from "../_shared/kova_runtime_core.js";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -281,16 +286,6 @@ function escHtml(s) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-}
-
-function verifyKovaLicenseKey(raw) {
-  const code = String(raw || "").trim().toUpperCase();
-  const m = code.match(/^KOVA-(PRO|PASS)-([A-Z0-9]{4})-([A-Z0-9]{4})$/);
-  if (!m) {
-    return { valid: false, reason: "Expected KOVA-PRO-XXXX-XXXX or KOVA-PASS-XXXX-XXXX" };
-  }
-  const tier = m[1] === "PASS" ? "Team & Kova Pass" : "Kova PDF Pro";
-  return { valid: true, tier, code };
 }
 
 function downloadBytes(bytes, filename, mime = "application/pdf") {
@@ -668,10 +663,24 @@ function renderHome() {
 }
 
 const KOVA_PDF_CHECKOUT = {
-  proCreem: "https://www.creem.io/product/prod_6i7oLA66jeyrBILpkCfT7b",
-  teamCreem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  proCreem: "https://api.physmatlab.com/v1/pay/kova_pdf_yearly?src=kova_pdf&utm_source=kova_app",
+  proCreemFallback: "https://www.creem.io/product/prod_7JRFFjyIPwTGMBRknkiaCl",
+  teamCreem: "https://api.physmatlab.com/v1/pay/kova_pdf_upper_yearly?src=kova_pdf&utm_source=kova_app",
+  teamCreemFallback: "https://www.creem.io/product/prod_2mOGPIfKZlDN0Ejz8JEGub",
   cnAfdian: "https://ifdian.net/item/643102e804f011f29492525400c8052f",
 };
+
+const kovaPdfQuotaGuard = createKovaQuotaGuard({
+  appId: "kova_pdf",
+  productName: "Kova PDF Pro",
+  dailyLimit: 5,
+  proCheckoutUrl: KOVA_PDF_CHECKOUT.proCreem,
+  afdianCheckoutUrl: KOVA_PDF_CHECKOUT.cnAfdian,
+  teamCheckoutUrl: KOVA_PDF_CHECKOUT.teamCreem,
+  priceUsd: 49,
+  promoCode: "EARLY50",
+  getLang: () => (isZh() ? "zh" : "en"),
+});
 
 function renderPricing() {
   const zh = isZh();
@@ -713,8 +722,8 @@ function renderPricing() {
             <li>${t("tier_pro_f4")}</li>
           </ul>
           <div>
-            <a class="btn-primary" href="${proPrimary}" target="_blank" rel="noopener" data-checkout-role="pro_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("tier_pro_cta")}</a>
-            <a class="btn-link-alt" href="${proAlt}" target="_blank" rel="noopener" data-checkout-role="pro_alt" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;">${proAltLabel}</a>
+            <a class="btn-primary" href="${proPrimary}"${zh ? "" : ` data-checkout-fallback="${KOVA_PDF_CHECKOUT.proCreemFallback}"`} target="_blank" rel="noopener" data-checkout-role="pro_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("tier_pro_cta")}</a>
+            <a class="btn-link-alt" href="${proAlt}"${zh ? ` data-checkout-fallback="${KOVA_PDF_CHECKOUT.proCreemFallback}"` : ""} target="_blank" rel="noopener" data-checkout-role="pro_alt" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;">${proAltLabel}</a>
           </div>
         </div>
         <div class="price-card">
@@ -730,7 +739,7 @@ function renderPricing() {
             <li>${t("tier_team_f4")}</li>
           </ul>
           <div>
-            <a class="btn-secondary" href="${KOVA_PDF_CHECKOUT.teamCreem}" target="_blank" rel="noopener" data-checkout-role="team_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("tier_team_cta")}</a>
+            <a class="btn-secondary" href="${KOVA_PDF_CHECKOUT.teamCreem}" data-checkout-fallback="${KOVA_PDF_CHECKOUT.teamCreemFallback}" target="_blank" rel="noopener" data-checkout-role="team_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("tier_team_cta")}</a>
             <a class="btn-link-alt" href="${KOVA_PDF_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" data-checkout-role="team_alt" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;">${teamAltLabel}</a>
           </div>
         </div>
@@ -1067,6 +1076,8 @@ async function loadSampleForTool(tool, opts = {}) {
 
 async function executeTool(tool) {
   if (state.busy) return;
+  const qCheck = kovaPdfQuotaGuard.consume();
+  if (!qCheck.allowed) return;
   state.busy = true;
   const runBtn = document.getElementById("btn-run-tool");
   const statusEl = document.getElementById("engine-status");
@@ -1460,24 +1471,36 @@ function mount() {
         const raw = localStorage.getItem("kova_pdf_license_v1");
         if (!raw || !licOut) return;
         const saved = JSON.parse(raw);
-        if (saved?.code && saved?.tier) {
+        if (saved?.code && saved?.tier && verifyKovaLicenseKey(saved.code, { productName: "Kova PDF Pro" }).valid) {
           licOut.innerHTML = `<div class="notice-bar ok">${t("lic_active_prefix")}<strong>${escHtml(saved.tier)}</strong> (${escHtml(saved.code)}) · ${t("lic_verified_offline")}</div>`;
         }
       } catch {}
     };
     renderSaved();
-    document.getElementById("btn-lic-check")?.addEventListener("click", () => {
-      const res = verifyKovaLicenseKey(licInput?.value || "");
-      if (!licOut) return;
-      if (res.valid) {
-        try { localStorage.setItem("kova_pdf_license_v1", JSON.stringify({ tier: res.tier, code: res.code, activatedAt: new Date().toISOString() })); } catch {}
-        licOut.innerHTML = `<div class="notice-bar ok">${t("lic_activated_prefix")}<strong>${escHtml(res.tier)}</strong> (${escHtml(res.code)}) · ${t("lic_zero_sent")}</div>`;
-      } else {
-        const zh = isZh();
-        const buyHtml = zh
-          ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PDF_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">还没有激活码？微信/支付宝立即开通 Pro →</a><a href="${KOVA_PDF_CHECKOUT.proCreem}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">国际卡 / Apple Pay 结账 →</a></div>`
-          : `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PDF_CHECKOUT.proCreem}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Need a key? Buy Pro (Card / Apple Pay) →</a><a href="${KOVA_PDF_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">CN WeChat / Alipay →</a></div>`;
-        licOut.innerHTML = `<div class="notice-bar warn"><div>${t("lic_invalid")}</div>${buyHtml}</div>`;
+    document.getElementById("btn-lic-check")?.addEventListener("click", async () => {
+      const btn = document.getElementById("btn-lic-check");
+      if (btn) btn.disabled = true;
+      try {
+        const res = await verifyKovaLicenseOnline(licInput?.value || "", { productName: "Kova PDF Pro" });
+        if (!licOut) return;
+        if (res.valid) {
+          const rec = { tier: res.tier, code: res.code, verifiedVia: res.verifiedVia || "offline", activatedAt: new Date().toISOString() };
+          try {
+            localStorage.setItem("kova_pdf_license_v1", JSON.stringify(rec));
+            if (res.tierCode === "PASS" || res.format === "backend_issued") {
+              localStorage.setItem("kova_suite_license_v1", JSON.stringify(rec));
+            }
+          } catch {}
+          licOut.innerHTML = `<div class="notice-bar ok">${t("lic_activated_prefix")}<strong>${escHtml(res.tier)}</strong> (${escHtml(res.code)}) · ${res.verifiedVia === "online" ? (isZh() ? "云端验真通过" : "Verified online") : t("lic_zero_sent")}</div>`;
+        } else {
+          const zh = isZh();
+          const buyHtml = zh
+            ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PDF_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">还没有激活码？微信/支付宝立即开通 Pro →</a><a href="${KOVA_PDF_CHECKOUT.proCreem}" data-checkout-fallback="${KOVA_PDF_CHECKOUT.proCreemFallback}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">国际卡 / Apple Pay 结账 →</a></div>`
+            : `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PDF_CHECKOUT.proCreem}" data-checkout-fallback="${KOVA_PDF_CHECKOUT.proCreemFallback}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Need a key? Buy Pro (Card / Apple Pay) →</a><a href="${KOVA_PDF_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">CN WeChat / Alipay →</a></div>`;
+          licOut.innerHTML = `<div class="notice-bar warn"><div>${t("lic_invalid")}</div>${buyHtml}</div>`;
+        }
+      } finally {
+        if (btn) btn.disabled = false;
       }
     });
   }

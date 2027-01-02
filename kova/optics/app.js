@@ -9,15 +9,17 @@ import {
   renderLicenseActivatorHtml,
   bindLicenseActivator,
   routeHref,
-} from "./runtime_core.js?v=c898982f";
+} from "./runtime_core.js?v=4306269d";
 
 const OPTICS_CFG = {
   slug: "kova_optics",
   brandName: "Kova Optics",
   brandSvg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" fill=\"none\"><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#111215\"/><line x1=\"6\" y1=\"36\" x2=\"23\" y2=\"31\" stroke=\"#f7f8f8\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><polygon points=\"32,12 50,48 14,48\" stroke=\"#f7f8f8\" stroke-width=\"2.8\" fill=\"#1d1f24\"/><path d=\"M23 31 L39 29\" stroke=\"#d8ba84\" stroke-width=\"2.4\"/><line x1=\"39\" y1=\"29\" x2=\"58\" y2=\"24\" stroke=\"#d8ba84\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"39\" y1=\"29\" x2=\"58\" y2=\"32\" stroke=\"#5ebcb6\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"39\" y1=\"29\" x2=\"58\" y2=\"40\" stroke=\"#f7f8f8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>",
   checkout: {
-    pro_creem: "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
-    team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    pro_creem: "https://api.physmatlab.com/v1/pay/kova_optics_yearly?src=kova_optics&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_5P3XUCZlkVbJJEDGbB4iRy",
+    team_creem: "https://api.physmatlab.com/v1/pay/kova_media_optics_individual_yearly?src=kova_optics&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_5APn682hKxo88WfvwLT6bP",
     cn_afdian: "https://ifdian.net/item/ad5dfb9c04f011f298a252540083324c",
   },
   tiers: [
@@ -72,7 +74,7 @@ const OPTICS_CFG = {
       name_zh: "影视工作室与 Kova 通行证",
       kicker_en: "Studio Pipeline",
       kicker_zh: "工作室管线授权",
-      price_usd: 349,
+      price_usd: 329,
       unit_en: "/ seat / year",
       unit_zh: "/ 席位 / 年",
       features_en: [
@@ -737,6 +739,7 @@ function buildPricingChamber() {
         lang,
         tierRole: isTeam ? "team" : "pro",
         creemUrl: isTeam ? OPTICS_CFG.checkout.team_creem : OPTICS_CFG.checkout.pro_creem,
+        creemFallbackUrl: isTeam  ? OPTICS_CFG.checkout.team_creem_fallback : OPTICS_CFG.checkout.pro_creem_fallback,
         afdianUrl: OPTICS_CFG.checkout.cn_afdian,
         primaryClass: isFeat ? "btn-primary" : "btn-secondary",
         labelEn: isTeam ? "Buy Studio & Kova Pass (Card)" : "Buy Pro (Card / Apple Pay)",

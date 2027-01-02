@@ -14,7 +14,7 @@ import {
   routeHref,
   suiteHref,
   KOVA_SUITE_DEFAULT_MEMBERS,
-} from "./runtime_core.js?v=c898982f";
+} from "./runtime_core.js?v=4306269d";
 
 const Engine = window.KovaMenuEngine;
 const BASE = document.documentElement.dataset.base || ".";
@@ -27,8 +27,10 @@ const CFG = {
   heroImage: "assets/hero.jpg?v=c9553a2a",
   brandSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#fffdf9" stroke="#1c1815" stroke-width="3"/><rect x="11" y="11" width="15" height="15" rx="2.5" stroke="#1c1815" stroke-width="3.2"/><rect x="16" y="16" width="5" height="5" fill="#b84414"/><rect x="38" y="11" width="15" height="15" rx="2.5" stroke="#1c1815" stroke-width="3.2"/><rect x="11" y="38" width="15" height="15" rx="2.5" stroke="#1c1815" stroke-width="3.2"/><rect x="38" y="35" width="6" height="6" fill="#1c6b43"/><path d="M38 46h15v7h-8v-4l-7 4z" fill="#b84414"/></svg>`,
   checkout: {
-    pro_creem: "https://www.creem.io/product/prod_6ZtvsXY62AdaN0ROcU11Cp",
-    team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    pro_creem: "https://api.physmatlab.com/v1/pay/kova_menu_yearly?src=kova_menu&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_61kaVFK2dD7PbRtwpxNGT5",
+    team_creem: "https://api.physmatlab.com/v1/pay/kova_docs_business_individual_yearly?src=kova_menu&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_1jz5UNKUgP74hv95NLVCse",
     cn_afdian: "https://ifdian.net/item/ac285e5c04f011f2b858525400c8052f",
   },
   tiers: [
@@ -83,7 +85,7 @@ const CFG = {
       name_zh: "连锁多店与 Kova 全家桶",
       tag_en: "Restaurant Group",
       tag_zh: "多店餐饮集团",
-      price_usd: 179,
+      price_usd: 229,
       unit_en: "/ seat / year",
       unit_zh: "/ 席位 / 年",
       features_en: [
@@ -1200,6 +1202,7 @@ function renderPricingCardsHtml() {
             lang,
             tierRole: isTeam ? "team" : "pro",
             creemUrl: isTeam ? CFG.checkout.team_creem : CFG.checkout.pro_creem,
+        creemFallbackUrl: isTeam  ? CFG.checkout.team_creem_fallback : CFG.checkout.pro_creem_fallback,
             afdianUrl: CFG.checkout.cn_afdian,
             primaryClass: isFeatured ? "btn-primary" : "btn-secondary",
             labelEn: isTeam ? "Buy Multi-Location & Kova Pass ($179/yr)" : "Buy Kova Menu Pro ($89/yr)",

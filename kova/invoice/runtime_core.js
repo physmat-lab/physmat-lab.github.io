@@ -347,6 +347,7 @@ export function renderCheckoutCta(config = {}) {
     lang = "en",
     tierRole = "pro",
     creemUrl = "",
+    creemFallbackUrl = "",
     afdianUrl = "",
     primaryClass = "btn-primary",
     labelEn = "Buy Pro (Card / Apple Pay)",
@@ -358,6 +359,7 @@ export function renderCheckoutCta(config = {}) {
   if (!isSafeHttpUrl(creemUrl) || !isSafeHttpUrl(afdianUrl)) {
     throw new Error(`INVALID_CHECKOUT_URL: both creemUrl and afdianUrl must be valid https:// URLs (role=${tierRole})`);
   }
+  const fbAttr = isSafeHttpUrl(creemFallbackUrl) ? ` data-checkout-fallback="${escHtml(creemFallbackUrl)}"` : "";
 
   const zh = String(lang).toLowerCase().startsWith("zh");
   const primaryUrl = zh ? afdianUrl : creemUrl;
@@ -372,14 +374,18 @@ export function renderCheckoutCta(config = {}) {
   }
 
   return `<div class="checkout-stack" data-checkout-tier="${escHtml(tierRole)}">`
-    + `<a class="${escHtml(primaryClass)}" href="${escHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer" data-checkout-role="${escHtml(tierRole)}_primary" data-checkout-channel="${primaryChannel}">${escHtml(primaryLabel)}</a>`
-    + `<a class="btn-link-alt" href="${escHtml(altUrl)}" target="_blank" rel="noopener noreferrer" data-checkout-role="${escHtml(tierRole)}_alt" data-checkout-channel="${altChannel}">${escHtml(altLabel)}</a>`
+    + `<a class="${escHtml(primaryClass)}" href="${escHtml(primaryUrl)}"${zh ? "" : fbAttr} target="_blank" rel="noopener noreferrer" data-checkout-role="${escHtml(tierRole)}_primary" data-checkout-channel="${primaryChannel}">${escHtml(primaryLabel)}</a>`
+    + `<a class="btn-link-alt" href="${escHtml(altUrl)}"${zh ? fbAttr : ""} target="_blank" rel="noopener noreferrer" data-checkout-role="${escHtml(tierRole)}_alt" data-checkout-channel="${altChannel}">${escHtml(altLabel)}</a>`
     + `</div>`;
 }
 
+export const LICENSE_VERIFY_ENDPOINT = "https://api.physmatlab.com/v1/license/verify";
+export const BACKEND_ISSUED_KEY_RX = /^(KVA|KST|LIC|PML|CSP|NQD|TB1|TMW|LRZ)-[A-Z0-9-]{6,}$/;
+
 /**
  * Deterministic Offline License Key Verifier (0 outbound bytes, XSS-immune).
- * Default format: KOVA-(PRO|PASS|TEAM|LAB)-XXXX-XXXX
+ * Accepts offline format KOVA-(PRO|PASS|TEAM|LAB)-XXXX-XXXX and backend-issued prefixes
+ * ^(KVA|KST|LIC|PML|CSP|NQD|TB1|TMW|LRZ)-[A-Z0-9-]{6,}$.
  */
 export function verifyKovaLicenseKey(raw, options = {}) {
   const { productName = "Kova Pro", prefix = "KOVA" } = options || {};
@@ -394,21 +400,89 @@ export function verifyKovaLicenseKey(raw, options = {}) {
   const safePrefix = String(prefix || "KOVA").replace(/[^A-Z0-9]/gi, "").toUpperCase() || "KOVA";
   const rx = new RegExp(`^${safePrefix}-(PRO|PASS|TEAM|LAB)-([A-Z0-9]{4})-([A-Z0-9]{4})$`);
   const m = upper.match(rx);
-  if (!m) {
+  if (m) {
+    const tierMap = {
+      PRO: productName,
+      PASS: "Kova Pass (All-Access Suite)",
+      TEAM: `${productName} Team`,
+      LAB: `${productName} Lab`,
+    };
+    return { valid: true, tier: tierMap[m[1]] || productName, tierCode: m[1], code: upper, format: "offline_kova" };
+  }
+  const bm = upper.match(BACKEND_ISSUED_KEY_RX);
+  if (bm) {
+    const isSuite = bm[1] === "KST" || bm[1] === "PML" || bm[1] === "LIC";
     return {
-      valid: false,
-      code: "",
-      reasonCode: "FORMAT_MISMATCH",
-      reason: `Expected ${safePrefix}-PRO-XXXX-XXXX or ${safePrefix}-PASS-XXXX-XXXX`,
+      valid: true,
+      tier: isSuite ? "Kova Suite / Commercial License" : productName,
+      tierCode: bm[1],
+      code: upper,
+      format: "backend_issued",
     };
   }
-  const tierMap = {
-    PRO: productName,
-    PASS: "Kova Pass (All-Access Suite)",
-    TEAM: `${productName} Team`,
-    LAB: `${productName} Lab`,
+  return {
+    valid: false,
+    code: "",
+    reasonCode: "FORMAT_MISMATCH",
+    reason: `Expected ${safePrefix}-PRO-XXXX-XXXX or KVA-/PML-/LIC- license key`,
   };
-  return { valid: true, tier: tierMap[m[1]] || productName, tierCode: m[1], code: upper };
+}
+
+/**
+ * Explicit user-triggered license verification:
+ * Calls GET https://api.physmatlab.com/v1/license/verify?code=... first,
+ * and gracefully degrades to local format verification if offline or endpoint unreachable.
+ * Only called on explicit Activate click — NEVER on page load or file processing.
+ */
+export async function verifyKovaLicenseOnline(raw, options = {}) {
+  const localRes = verifyKovaLicenseKey(raw, options);
+  if (!localRes.valid) return localRes;
+
+  const { timeoutMs = 4500, fetchImpl = typeof fetch === "function" ? fetch : null } = options || {};
+  if (!fetchImpl) {
+    return { ...localRes, verifiedVia: "offline_fallback" };
+  }
+  const ac = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = ac ? setTimeout(() => { try { ac.abort(); } catch {} }, timeoutMs) : null;
+  try {
+    const url = `${LICENSE_VERIFY_ENDPOINT}?code=${encodeURIComponent(localRes.code)}`;
+    const resp = await fetchImpl(url, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      signal: ac ? ac.signal : undefined,
+    });
+    const data = await resp.json().catch(() => null);
+    if (resp.status === 403 || (data && (data.revoked === true || data.error === "license_revoked_refunded" || String(data.status || "").toUpperCase() === "REVOKED"))) {
+      return {
+        valid: false,
+        code: "",
+        reasonCode: "LICENSE_REVOKED",
+        reason: "License has been revoked or refunded.",
+      };
+    }
+    if (resp.ok && data) {
+      if (data.ok === false || data.valid === false) {
+        return {
+          valid: false,
+          code: "",
+          reasonCode: "REMOTE_REJECTED",
+          reason: String(data.reason || data.error || "License key rejected by server."),
+        };
+      }
+      if (data.ok === true || data.valid === true) {
+        return {
+          ...localRes,
+          tier: String(data.tier || localRes.tier),
+          verifiedVia: "online",
+        };
+      }
+    }
+    return { ...localRes, verifiedVia: "offline_fallback" };
+  } catch {
+    return { ...localRes, verifiedVia: "offline_fallback" };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 /**
@@ -417,19 +491,19 @@ export function verifyKovaLicenseKey(raw, options = {}) {
 export function renderLicenseActivatorHtml(opts = {}) {
   const { lang = "en", productName = "Kova Pro" } = opts || {};
   const zh = String(lang).toLowerCase().startsWith("zh");
-  const title = zh ? "已有离线授权码？在此本机验证" : "Already have a license key? Verify offline";
+  const title = zh ? "已有授权码？立即激活 Pro" : "Already have a license key? Activate Pro";
   const lead = zh
-    ? `授权码仅保存在当前浏览器本地存储，核验过程 0 字节联网外发。尚未购买 ${productName}？直接点击上方卡片一键前往结账页。`
-    : `Keys are verified offline and stored locally in this browser with 0 bytes sent to any server. Need ${productName}? Use the direct checkout buttons above.`;
-  const lbl = zh ? "离线授权码" : "Offline License Key";
-  const ph = "KOVA-PRO-XXXX-XXXX";
-  const btn = zh ? "本机核验并保存" : "Verify Locally";
+    ? `支持 KOVA-PRO-XXXX-XXXX 或 KVA-/PML-/LIC- 订单激活码；点击激活时在线核验（离线时自动降级本地签章核验并保存），工具处理文件全程 0 字节外发。`
+    : `Supports KOVA-PRO-XXXX-XXXX and KVA-/PML-/LIC- keys. Clicking Verify checks online with automatic offline fallback; file processing stays 100% local (0 B uploaded).`;
+  const lbl = zh ? "授权激活码" : "License Key";
+  const ph = "KVA-... or KOVA-PRO-XXXX-XXXX";
+  const btn = zh ? "激活并保存" : "Activate Key";
 
   return `<section class="license-box" id="license-activate" aria-labelledby="lic-heading">`
     + `<div class="license-box-head"><h2 id="lic-heading">${escHtml(title)}</h2><p>${escHtml(lead)}</p></div>`
     + `<div class="license-box-row">`
     + `<div class="field"><label for="lic-input">${escHtml(lbl)}</label>`
-    + `<input type="text" id="lic-input" aria-label="${escHtml(lbl)}" class="mono-data" placeholder="${escHtml(ph)}" autocomplete="off" spellcheck="false" maxlength="48"/></div>`
+    + `<input type="text" id="lic-input" aria-label="${escHtml(lbl)}" class="mono-data" placeholder="${escHtml(ph)}" autocomplete="off" spellcheck="false" maxlength="64"/></div>`
     + `<button class="btn-primary" id="btn-lic-check" type="button">${escHtml(btn)}</button>`
     + `</div>`
     + `<div id="lic-result" aria-live="polite"></div>`
@@ -446,11 +520,15 @@ export function buildInvalidLicenseFeedbackHtml({ lang = "en", reasonCode = "FOR
   const zh = String(lang).toLowerCase().startsWith("zh");
   const msg = zh
     ? (reasonCode === "EMPTY_KEY"
-      ? "请输入 KOVA-PRO-XXXX-XXXX 格式授权码，或通过下方直达通道立即获取："
-      : "授权码格式无效（示例：KOVA-PRO-XXXX-XXXX），请核对或通过下方官方通道购买：")
+      ? "请输入 KVA-... 或 KOVA-PRO-XXXX-XXXX 格式授权码，或通过下方直达通道立即获取："
+      : reasonCode === "LICENSE_REVOKED" || reasonCode === "REMOTE_REJECTED"
+        ? "该授权码已失效或已退款吊销，请核对订单或重新开通："
+        : "授权码格式无效（支持 KVA-/PML-/LIC- 或 KOVA-PRO-XXXX-XXXX），请核对或通过下方官方通道购买：")
     : (reasonCode === "EMPTY_KEY"
-      ? "Enter a KOVA-PRO-XXXX-XXXX license key, or purchase instantly via official checkout:"
-      : "Invalid key format (expected KOVA-PRO-XXXX-XXXX). Purchase a real license via official checkout:");
+      ? "Enter a KVA-... or KOVA-PRO-XXXX-XXXX license key, or purchase instantly via official checkout:"
+      : reasonCode === "LICENSE_REVOKED" || reasonCode === "REMOTE_REJECTED"
+        ? "This license key is revoked or invalid. Purchase an active license below:"
+        : "Invalid key format (expected KVA-/PML-/LIC- or KOVA-PRO-XXXX-XXXX). Purchase a real license via official checkout:");
   const links = zh
     ? `<a href="${escHtml(afdianUrl)}" target="_blank" rel="noopener noreferrer" data-checkout-channel="afdian" style="font-weight:700;text-decoration:underline;">立即开通（微信 / 支付宝 · 爱发电）→</a>`
       + `<a href="${escHtml(creemUrl)}" target="_blank" rel="noopener noreferrer" data-checkout-channel="creem" style="font-weight:600;text-decoration:underline;">国际卡 / Apple Pay（Creem）→</a>`
@@ -464,7 +542,7 @@ export function buildInvalidLicenseFeedbackHtml({ lang = "en", reasonCode = "FOR
 }
 
 /**
- * Binds Offline License Activator DOM state machine with corrupt-storage tolerance & 0-XSS guarantee.
+ * Binds License Activator DOM state machine with online verify + offline fallback & 0-XSS guarantee.
  */
 export function bindLicenseActivator(opts = {}) {
   const {
@@ -477,9 +555,10 @@ export function bindLicenseActivator(opts = {}) {
     buttonId = "btn-lic-check",
     outputId = "lic-result",
     storage = null,
+    onActivated = null,
   } = opts || {};
 
-  if (typeof document === "undefined") return { renderSaved: () => {}, verify: () => null };
+  if (typeof document === "undefined") return { renderSaved: () => {}, verify: async () => null };
   const inputEl = document.getElementById(inputId);
   const btnEl = document.getElementById(buttonId);
   const outEl = document.getElementById(outputId);
@@ -493,37 +572,277 @@ export function bindLicenseActivator(opts = {}) {
     if (!saved) return;
     const zh = String(getLang()).toLowerCase().startsWith("zh");
     const prefix = zh ? "已激活本机授权：" : "Active local license: ";
-    const suffix = zh ? "0 字节联网外发" : "Verified offline · 0 B sent";
+    const suffix = zh ? "本地已解锁无限制处理" : "Unlocked locally · 0 B file upload";
     outEl.innerHTML = `<div class="notice-bar ok" data-license-state="active">${escHtml(prefix)}<strong>${escHtml(saved.tier)}</strong> (${escHtml(saved.code)}) · ${escHtml(suffix)}</div>`;
   };
 
-  const runVerify = () => {
+  const runVerify = async () => {
     if (!outEl) return null;
-    const res = verifyKovaLicenseKey(inputEl ? inputEl.value : "", { productName });
-    const lang = getLang();
-    const zh = String(lang).toLowerCase().startsWith("zh");
-    if (res.valid) {
-      safeSetJson(storageKey, { tier: res.tier, code: res.code, activatedAt: new Date().toISOString() }, storage);
-      const prefix = zh ? "已成功写入本机授权：" : "Activated locally: ";
-      const suffix = zh ? "离线验真通过" : "Offline check passed";
-      outEl.innerHTML = `<div class="notice-bar ok" data-license-state="active">${escHtml(prefix)}<strong>${escHtml(res.tier)}</strong> (${escHtml(res.code)}) · ${escHtml(suffix)}</div>`;
-    } else {
-      outEl.innerHTML = buildInvalidLicenseFeedbackHtml({ lang, reasonCode: res.reasonCode, creemUrl, afdianUrl });
+    if (btnEl) btnEl.disabled = true;
+    try {
+      const res = await verifyKovaLicenseOnline(inputEl ? inputEl.value : "", { productName });
+      const lang = getLang();
+      const zh = String(lang).toLowerCase().startsWith("zh");
+      if (res.valid) {
+        const record = { tier: res.tier, code: res.code, verifiedVia: res.verifiedVia || "offline", activatedAt: new Date().toISOString() };
+        safeSetJson(storageKey, record, storage);
+        if (res.tierCode === "PASS" || res.format === "backend_issued") {
+          safeSetJson("kova_suite_license_v1", record, storage);
+        }
+        const prefix = zh ? "已成功激活并写入本机授权：" : "Activated locally: ";
+        const suffix = res.verifiedVia === "online"
+          ? (zh ? "云端验真通过" : "Verified online")
+          : (zh ? "离线格式签章核验通过" : "Offline check passed");
+        outEl.innerHTML = `<div class="notice-bar ok" data-license-state="active">${escHtml(prefix)}<strong>${escHtml(res.tier)}</strong> (${escHtml(res.code)}) · ${escHtml(suffix)}</div>`;
+        if (typeof onActivated === "function") {
+          try { onActivated(record); } catch {}
+        }
+      } else {
+        outEl.innerHTML = buildInvalidLicenseFeedbackHtml({ lang, reasonCode: res.reasonCode, creemUrl, afdianUrl });
+      }
+      return res;
+    } finally {
+      if (btnEl) btnEl.disabled = false;
     }
-    return res;
   };
 
   renderSaved();
-  if (btnEl) btnEl.addEventListener("click", runVerify);
+  if (btnEl) btnEl.addEventListener("click", () => { void runVerify(); });
   if (inputEl) {
     inputEl.addEventListener("keydown", (ev) => {
       if (ev.key === "Enter") {
         ev.preventDefault();
-        runVerify();
+        void runVerify();
       }
     });
   }
   return { renderSaved, verify: runVerify };
+}
+
+/**
+ * Local Free-Tier Daily Quota Guard (daily_tasks_limit: 5) + High-Conversion Paywall Modal.
+ * Zero outbound network requests during free task execution; activates Pro/Team locally via license key.
+ */
+export function createKovaQuotaGuard(opts = {}) {
+  const {
+    appId = "kova_app",
+    productName = "Kova Pro",
+    dailyLimit = 5,
+    proCheckoutUrl = "",
+    afdianCheckoutUrl = "https://ifdian.net/a/physmatlab",
+    teamCheckoutUrl = "",
+    priceUsd = 49,
+    promoCode = "EARLY50",
+    getLang = () => detectLang(),
+    storage = null,
+    onUnlocked = null,
+  } = opts || {};
+
+  const safeId = String(appId || "kova_app").replace(/[^a-z0-9_]/gi, "_").toLowerCase();
+  const quotaKey = `kova_daily_quota_v1_${safeId}`;
+  const appLicKey = `${safeId}_license_v1`;
+  const MODAL_ID = "kova-quota-paywall-modal";
+  const STYLE_ID = "kova-quota-paywall-style";
+
+  const todayKey = () => {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  };
+
+  const isLicensed = () => {
+    const keys = [appLicKey, "kova_suite_license_v1", "kova_license_v1"];
+    for (const k of keys) {
+      const saved = safeGetJson(k, null, {
+        storage,
+        purgeCorrupt: false,
+        validator: (o) => o && typeof o.code === "string" && verifyKovaLicenseKey(o.code, { productName }).valid,
+      });
+      if (saved) return true;
+    }
+    return false;
+  };
+
+  const readUsage = () => {
+    const today = todayKey();
+    const rec = safeGetJson(quotaKey, null, {
+      storage,
+      validator: (o) => o && typeof o.date === "string" && Number.isFinite(Number(o.count)),
+    });
+    if (!rec || rec.date !== today) return { date: today, count: 0 };
+    return { date: today, count: Math.max(0, Math.floor(Number(rec.count) || 0)) };
+  };
+
+  const getStatus = () => {
+    const licensed = isLicensed();
+    const usage = readUsage();
+    const limit = Math.max(1, Number(dailyLimit) || 5);
+    return {
+      licensed,
+      date: usage.date,
+      used: usage.count,
+      limit,
+      remaining: licensed ? Infinity : Math.max(0, limit - usage.count),
+    };
+  };
+
+  const closeUpgradeModal = () => {
+    if (typeof document === "undefined") return;
+    const el = document.getElementById(MODAL_ID);
+    if (el) el.remove();
+  };
+
+  const openUpgradeModal = () => {
+    if (typeof document === "undefined") return;
+    closeUpgradeModal();
+    if (!document.getElementById(STYLE_ID)) {
+      const st = document.createElement("style");
+      st.id = STYLE_ID;
+      st.textContent = [
+        `#${MODAL_ID}{position:fixed;inset:0;z-index:2147483200;background:rgba(15,18,24,.64);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,'Segoe UI','PingFang SC','HarmonyOS Sans SC','Noto Sans SC','Microsoft YaHei UI',sans-serif}`,
+        `#${MODAL_ID} .kqg-card{width:min(480px,100%);background:#ffffff;color:#111317;border:1px solid #d9dde4;border-radius:14px;padding:24px;box-shadow:0 24px 64px rgba(0,0,0,.32);position:relative}`,
+        `#${MODAL_ID} .kqg-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:8px;border:1px solid #e2e5ec;background:#f8f9fb;color:#475569;font-size:18px;line-height:1;cursor:pointer}`,
+        `#${MODAL_ID} .kqg-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:700;margin-bottom:10px}`,
+        `#${MODAL_ID} h3{margin:0 0 8px;font-size:20px;line-height:1.3;letter-spacing:-.02em;color:#111317}`,
+        `#${MODAL_ID} .kqg-desc{margin:0 0 14px;font-size:14px;line-height:1.55;color:#475569}`,
+        `#${MODAL_ID} .kqg-promo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px dashed #94a3b8;margin-bottom:16px;font-size:13px}`,
+        `#${MODAL_ID} .kqg-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:#0f172a;background:#e2e8f0;padding:3px 8px;border-radius:6px}`,
+        `#${MODAL_ID} .kqg-actions{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}`,
+        `#${MODAL_ID} .kqg-btn-pri{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:9px;background:#111317;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;border:none;cursor:pointer}`,
+        `#${MODAL_ID} .kqg-btn-sec{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:9px;background:#f1f5f9;color:#111317;font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid #cbd5e1;cursor:pointer}`,
+        `#${MODAL_ID} .kqg-lic{border-top:1px solid #e2e8f0;padding-top:14px}`,
+        `#${MODAL_ID} .kqg-lic-row{display:flex;gap:8px;margin-top:8px}`,
+        `#${MODAL_ID} .kqg-in{flex:1;min-width:0;height:40px;padding:0 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}`,
+        `#${MODAL_ID} .kqg-msg{margin-top:8px;font-size:12.5px;line-height:1.45}`,
+      ].join("");
+      document.head.appendChild(st);
+    }
+
+    const zh = String(getLang()).toLowerCase().startsWith("zh");
+    const limit = Math.max(1, Number(dailyLimit) || 5);
+    const fullUsd = Math.max(1, Number(priceUsd) || 49);
+    const promoUsd = Math.max(1, Math.round(fullUsd * 0.5));
+    const safeProUrl = isSafeHttpUrl(proCheckoutUrl) ? proCheckoutUrl : "https://physmatlab.com/pricing.html";
+    const safeAfdUrl = isSafeHttpUrl(afdianCheckoutUrl) ? afdianCheckoutUrl : "https://ifdian.net/a/physmatlab";
+    const safeTeamUrl = isSafeHttpUrl(teamCheckoutUrl) ? teamCheckoutUrl : safeProUrl;
+
+    const modal = document.createElement("div");
+    modal.id = MODAL_ID;
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "kqg-title");
+    modal.innerHTML = `
+      <div class="kqg-card">
+        <button type="button" class="kqg-close" id="kqg-close-btn" aria-label="${zh ? "关闭弹窗" : "Close"}">×</button>
+        <div class="kqg-badge">${zh ? "7 天免费试用 · 早鸟首单 5 折" : "7-Day Free Trial · 50% Off First Term"}</div>
+        <h3 id="kqg-title">${escHtml(zh ? `今日 ${limit} 次免费额度已用完` : `Daily limit of ${limit} free tasks reached`)}</h3>
+        <p class="kqg-desc">${escHtml(zh
+          ? `升级 ${productName} 解锁每日无限次纯本地高速处理（全程 0 字节文件上传）。`
+          : `Upgrade to ${productName} for unlimited local processing with 0 bytes uploaded.`)}</p>
+        <div class="kqg-promo">
+          <span>${escHtml(zh ? `原价 $${fullUsd}/年 · 首单仅 $${promoUsd}/年` : `Reg. $${fullUsd}/yr · First term $${promoUsd}/yr`)}</span>
+          <span class="kqg-code">${escHtml(promoCode)}</span>
+        </div>
+        <div class="kqg-actions">
+          ${zh
+            ? `<a class="kqg-btn-pri" href="${escHtml(safeAfdUrl)}" target="_blank" rel="noopener noreferrer" data-checkout-channel="afdian">微信 / 支付宝立即开通 Pro（7 天试用 + 5 折码 ${escHtml(promoCode)}）→</a>`
+              + `<a class="kqg-btn-sec" href="${escHtml(safeProUrl)}" target="_blank" rel="noopener noreferrer" data-checkout-channel="creem">国际卡 / Apple Pay 结账（$${fullUsd}/yr）→</a>`
+            : `<a class="kqg-btn-pri" href="${escHtml(safeProUrl)}" target="_blank" rel="noopener noreferrer" data-checkout-channel="creem">Unlock Unlimited Pro — 7-Day Trial ($${fullUsd}/yr, 50% off: ${escHtml(promoCode)}) →</a>`
+              + `<a class="kqg-btn-sec" href="${escHtml(safeAfdUrl)}" target="_blank" rel="noopener noreferrer" data-checkout-channel="afdian">CN WeChat / Alipay Checkout →</a>`}
+          ${isSafeHttpUrl(teamCheckoutUrl)
+            ? `<a class="kqg-btn-sec" href="${escHtml(safeTeamUrl)}" target="_blank" rel="noopener noreferrer" data-checkout-channel="creem">${escHtml(zh ? "或开通套装 / 团队版 →" : "Or Upgrade to Suite / Team Pass →")}</a>`
+            : ""}
+        </div>
+        <div class="kqg-lic">
+          <div style="font-size:12.5px;font-weight:600;color:#334155;">${escHtml(zh ? "已有激活码？输入立即解锁无限额度" : "Already purchased? Enter license key to unlock")}</div>
+          <div class="kqg-lic-row">
+            <input type="text" class="kqg-in" id="kqg-lic-input" placeholder="KVA-... / KOVA-PRO-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="64"/>
+            <button type="button" class="kqg-btn-pri" id="kqg-lic-btn" style="min-height:40px;padding:0 14px;">${escHtml(zh ? "激活" : "Activate")}</button>
+          </div>
+          <div class="kqg-msg" id="kqg-lic-msg" aria-live="polite"></div>
+        </div>
+      </div>
+    `;
+    modal.addEventListener("click", (ev) => {
+      if (ev.target === modal) closeUpgradeModal();
+    });
+    document.body.appendChild(modal);
+    document.getElementById("kqg-close-btn")?.addEventListener("click", closeUpgradeModal);
+    const onEsc = (ev) => {
+      if (ev.key === "Escape") {
+        closeUpgradeModal();
+        document.removeEventListener("keydown", onEsc);
+      }
+    };
+    document.addEventListener("keydown", onEsc);
+
+    const licBtn = document.getElementById("kqg-lic-btn");
+    const licIn = document.getElementById("kqg-lic-input");
+    const licMsg = document.getElementById("kqg-lic-msg");
+    const activateFromModal = async () => {
+      if (!licBtn || !licMsg) return;
+      licBtn.disabled = true;
+      try {
+        const res = await verifyKovaLicenseOnline(licIn ? licIn.value : "", { productName });
+        if (res.valid) {
+          const rec = { tier: res.tier, code: res.code, verifiedVia: res.verifiedVia || "offline", activatedAt: new Date().toISOString() };
+          safeSetJson(appLicKey, rec, storage);
+          if (res.tierCode === "PASS" || res.format === "backend_issued") {
+            safeSetJson("kova_suite_license_v1", rec, storage);
+          }
+          licMsg.style.color = "#15803d";
+          licMsg.textContent = zh ? `已激活 ${res.tier}，可立即继续无限处理！` : `Unlocked ${res.tier}! You can continue right now.`;
+          if (typeof onUnlocked === "function") {
+            try { onUnlocked(rec); } catch {}
+          }
+          setTimeout(closeUpgradeModal, 600);
+        } else {
+          licMsg.style.color = "#b91c1c";
+          licMsg.textContent = zh ? "授权码无效或已吊销，请核对或点击上方按钮购买。" : "Invalid or revoked key. Please check or purchase above.";
+        }
+      } finally {
+        licBtn.disabled = false;
+      }
+    };
+    licBtn?.addEventListener("click", () => { void activateFromModal(); });
+    licIn?.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        void activateFromModal();
+      }
+    });
+  };
+
+  const consume = () => {
+    if (isLicensed()) {
+      return { allowed: true, licensed: true, used: 0, limit: dailyLimit, remaining: Infinity };
+    }
+    const usage = readUsage();
+    const limit = Math.max(1, Number(dailyLimit) || 5);
+    if (usage.count >= limit) {
+      openUpgradeModal();
+      return { allowed: false, licensed: false, used: usage.count, limit, remaining: 0 };
+    }
+    const nextCount = usage.count + 1;
+    safeSetJson(quotaKey, { date: usage.date, count: nextCount }, storage);
+    return {
+      allowed: true,
+      licensed: false,
+      used: nextCount,
+      limit,
+      remaining: Math.max(0, limit - nextCount),
+    };
+  };
+
+  return {
+    isLicensed,
+    getStatus,
+    consume,
+    openUpgradeModal,
+    closeUpgradeModal,
+  };
 }
 
 /**

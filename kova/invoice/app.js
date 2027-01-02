@@ -12,7 +12,7 @@ import {
   renderLicenseActivatorHtml,
   bindLicenseActivator,
   routeHref,
-} from "./runtime_core.js?v=9909ba4f";
+} from "./runtime_core.js?v=432d117c";
 
 const E = globalThis.KovaInvoiceEngine;
 const BASE = document.documentElement.dataset.base || ".";
@@ -20,8 +20,10 @@ const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
 const KOVA_DIR_HREF = BASE === "." ? "../" : "../../";
 
 const CHECKOUT = {
-  pro_creem: "https://www.creem.io/product/prod_6i7oLA66jeyrBILpkCfT7b",
-  team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  pro_creem: "https://api.physmatlab.com/v1/pay/kova_invoice_yearly?src=kova_invoice&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_12qthZb0kyjpeOAHqYrp1r",
+  team_creem: "https://api.physmatlab.com/v1/pay/kova_enterprise_compliance_silicon_individual_yearly?src=kova_invoice&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_WY3t9KKz2BCc3ooPZSXH7",
   cn_afdian: "https://ifdian.net/item/f4c8a33c04f111f297f0525400c8052f",
 };
 
@@ -73,7 +75,7 @@ const TIERS = [
   },
   {
     id: "team_annual",
-    price_usd: 299,
+    price_usd: 529,
     name_en: "Accounting Team & Kova Pass",
     name_zh: "财税团队与 Kova 全家桶",
     tag_en: "CPA & ERP Teams",
@@ -1294,6 +1296,7 @@ function renderPricingRoute() {
         lang,
         tierRole: idx >= 2 ? "team" : "pro",
         creemUrl: idx >= 2 ? CHECKOUT.team_creem : CHECKOUT.pro_creem,
+        creemFallbackUrl: idx >= 2  ? CHECKOUT.team_creem_fallback : CHECKOUT.pro_creem_fallback,
         afdianUrl: CHECKOUT.cn_afdian,
         primaryClass: isFeatured ? "btn-primary" : "btn-secondary",
         labelEn: idx >= 2 ? "Buy Team & Kova Pass (Card)" : "Buy Pro (Card / Apple Pay)",

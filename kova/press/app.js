@@ -10,7 +10,7 @@ import {
   bindLicenseActivator,
   routeHref,
   renderKovaFooter,
-} from "./runtime_core.js?v=c898982f";
+} from "./runtime_core.js?v=4306269d";
 
 const E = window.KovaPressEngine;
 const BASE = document.documentElement.dataset.base || ".";
@@ -20,8 +20,10 @@ const HUB_HREF = BASE === "." ? "../" : "../../";
 const BRAND_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#ffffff"/><circle cx="32" cy="32" r="18" stroke="#14171c" stroke-width="2.6"/><line x1="32" y1="6" x2="32" y2="58" stroke="#14171c" stroke-width="2.2"/><line x1="6" y1="32" x2="58" y2="32" stroke="#14171c" stroke-width="2.2"/><rect x="19" y="19" width="10" height="10" rx="1.5" fill="#0086c9"/><rect x="35" y="19" width="10" height="10" rx="1.5" fill="#c61f6e"/><rect x="19" y="35" width="10" height="10" rx="1.5" fill="#c78d00"/><rect x="35" y="35" width="10" height="10" rx="1.5" fill="#14171c"/><circle cx="32" cy="32" r="3.2" fill="#c42b1c"/></svg>`;
 
 const CHECKOUT = {
-  pro_creem: "https://www.creem.io/product/prod_6i7oLA66jeyrBILpkCfT7b",
-  team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  pro_creem: "https://api.physmatlab.com/v1/pay/kova_press_yearly?src=kova_press&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_gB7UC3uPCOBlMybWWxVKy",
+  team_creem: "https://api.physmatlab.com/v1/pay/kova_media_optics_individual_yearly?src=kova_press&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_5APn682hKxo88WfvwLT6bP",
   cn_afdian: "https://ifdian.net/item/62adf70a04f011f293a7525400c8052f",
 };
 
@@ -77,7 +79,7 @@ const TIERS = [
     name_zh: "印厂团队与 Kova 全家桶",
     tag_en: "Prepress Floor",
     tag_zh: "印前车间多席位",
-    price_usd: 349,
+    price_usd: 329,
     unit_en: "/ seat / year",
     unit_zh: "/ 席位 / 年",
     features_en: [
@@ -1968,6 +1970,7 @@ function renderTierCardsHtml(includeFreeToLightbox) {
         lang,
         tierRole: isTeam ? "team" : "pro",
         creemUrl: isTeam ? CHECKOUT.team_creem : CHECKOUT.pro_creem,
+        creemFallbackUrl: isTeam  ? CHECKOUT.team_creem_fallback : CHECKOUT.pro_creem_fallback,
         afdianUrl: CHECKOUT.cn_afdian,
         primaryClass: tier.featured ? "btn-primary" : "btn-secondary",
         labelEn: isTeam ? "Buy Team & Kova Pass (Card)" : "Buy Pro (Card / Apple Pay)",

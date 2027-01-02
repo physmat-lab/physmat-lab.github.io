@@ -10,7 +10,7 @@ import {
   bindLicenseActivator,
   routeHref,
   renderKovaFooter,
-} from "./runtime_core.js?v=c898982f";
+} from "./runtime_core.js?v=4306269d";
 
 const STUDIO_CFG = {
   slug: "kova_audio",
@@ -20,8 +20,10 @@ const STUDIO_CFG = {
   heroPhoto: "assets/hero.jpg?v=3c9c0643",
   brandSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#111215"/><circle cx="32" cy="32" r="23" stroke="#2a2d35" stroke-width="2.5" fill="#17181c"/><rect x="17" y="28" width="4" height="16" rx="1.5" fill="#5ebcb6"/><rect x="24" y="21" width="4" height="23" rx="1.5" fill="#f7f8f8"/><rect x="31" y="15" width="4" height="29" rx="1.5" fill="#d88a48"/><rect x="38" y="23" width="4" height="21" rx="1.5" fill="#f7f8f8"/><rect x="45" y="30" width="4" height="14" rx="1.5" fill="#5ebcb6"/><line x1="14" y1="20" x2="50" y2="20" stroke="#d88a48" stroke-width="1.8" stroke-dasharray="3 2"/></svg>`,
   checkout: {
-    pro_creem: "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v",
-    team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    pro_creem: "https://api.physmatlab.com/v1/pay/kova_audio_yearly?src=kova_audio&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_3X5VFLMl3n8K1pxAQpAds9",
+    team_creem: "https://api.physmatlab.com/v1/pay/kova_media_optics_individual_yearly?src=kova_audio&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_5APn682hKxo88WfvwLT6bP",
     cn_afdian: "https://ifdian.net/item/ac285e5c04f011f2b858525400c8052f",
   },
   tiers: [
@@ -70,7 +72,7 @@ const STUDIO_CFG = {
       id: "team_annual",
       name_en: "Audio Team & Kova Pass",
       name_zh: "音频团队与 Kova 全家桶",
-      price_usd: 229,
+      price_usd: 329,
       unit_en: "/ seat / year",
       unit_zh: "/ 席位 / 年",
       tag_en: "Studio Suite",
@@ -1502,6 +1504,7 @@ function renderPricingView() {
         lang,
         tierRole: isTeam ? "team" : "pro",
         creemUrl: isTeam ? STUDIO_CFG.checkout.team_creem : STUDIO_CFG.checkout.pro_creem,
+        creemFallbackUrl: isTeam  ? STUDIO_CFG.checkout.team_creem_fallback : STUDIO_CFG.checkout.pro_creem_fallback,
         afdianUrl: STUDIO_CFG.checkout.cn_afdian,
         primaryClass: isFeatured ? "btn-primary" : "btn-secondary",
         labelEn: isTeam ? "Buy Team & Kova Pass (Card)" : "Buy Pro (Card / Apple Pay)",

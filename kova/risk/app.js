@@ -9,7 +9,7 @@ import {
   renderLicenseActivatorHtml,
   bindLicenseActivator,
   routeHref,
-} from "./runtime_core.js?v=77ace355";
+} from "./runtime_core.js?v=3eb341ad";
 
 const E = window.KovaRiskEngine;
 const BASE = document.documentElement.dataset.base || ".";
@@ -17,8 +17,10 @@ const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
 const BACK_KOVA_HREF = BASE === "." ? "../" : "../../";
 
 const CHECKOUT = {
-  pro_creem: "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
-  team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  pro_creem: "https://api.physmatlab.com/v1/pay/kova_risk_yearly?src=kova_risk&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_2ik9lEsC8YysVpTyxGZ2PL",
+  team_creem: "https://api.physmatlab.com/v1/pay/kova_workshop_quant_individual_yearly?src=kova_risk&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_328FMKvVGXvgoz0b1eLwrE",
   cn_afdian: "https://ifdian.net/item/8010c5c804f211f2b47f52540083324c",
 };
 
@@ -68,7 +70,7 @@ const TIERS = [
   },
   {
     id: "team_annual",
-    price_usd: 299,
+    price_usd: 189,
     name_en: "Prop Desk Team & Kova Pass",
     name_zh: "交易室团队与 Kova 通行证",
     unit_en: "/ seat / year",
@@ -1265,6 +1267,7 @@ function renderPricingCardsHtml() {
             lang,
             tierRole: isTeam ? "team" : "pro",
             creemUrl: isTeam ? CHECKOUT.team_creem : CHECKOUT.pro_creem,
+        creemFallbackUrl: isTeam  ? CHECKOUT.team_creem_fallback : CHECKOUT.pro_creem_fallback,
             afdianUrl: CHECKOUT.cn_afdian,
             primaryClass: isFeatured ? "btn-primary" : "btn-secondary",
             labelEn: isTeam ? "Buy Team & Kova Pass (Card)" : "Buy Pro (Card / Apple Pay)",

@@ -11,7 +11,7 @@ import {
   bindLicenseActivator,
   routeHref,
   renderKovaFooter,
-} from "./runtime_core.js?v=c898982f";
+} from "./runtime_core.js?v=4306269d";
 
 const CFG = {
   productSlug: "kova_clean",
@@ -29,8 +29,10 @@ const CFG = {
     '<path d="M14 53h36" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/>' +
     "</svg>",
   checkout: {
-    pro_creem: "https://www.creem.io/product/prod_6i7oLA66jeyrBILpkCfT7b",
-    team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    pro_creem: "https://api.physmatlab.com/v1/pay/kova_clean_yearly?src=kova_clean&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_NSUd8rFAKwNzQyRghgQ1M",
+    team_creem: "https://api.physmatlab.com/v1/pay/kova_docs_business_individual_yearly?src=kova_clean&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_1jz5UNKUgP74hv95NLVCse",
     cn_afdian: "https://ifdian.net/item/643102e804f011f29492525400c8052f",
   },
   tiers: [
@@ -79,7 +81,7 @@ const CFG = {
       id: "team_annual",
       name_en: "Data Team & Kova Pass",
       name_zh: "数据团队与 Kova 全家桶",
-      price_usd: 299,
+      price_usd: 229,
       unit_en: "/ seat / year",
       unit_zh: "/ 席位 / 年",
       tag_en: "Air-Gapped Suite",
@@ -1401,6 +1403,7 @@ function renderTierCard(tier, idx, lang, zh) {
         lang,
         tierRole: isTeam ? "team" : "pro",
         creemUrl: isTeam ? CFG.checkout.team_creem : CFG.checkout.pro_creem,
+        creemFallbackUrl: isTeam  ? CFG.checkout.team_creem_fallback : CFG.checkout.pro_creem_fallback,
         afdianUrl: CFG.checkout.cn_afdian,
         primaryClass: tier.featured ? "btn-primary" : "btn-secondary",
         labelEn: isTeam ? "Buy Team & Kova Pass (Card)" : "Buy Pro (Card / Apple Pay)",

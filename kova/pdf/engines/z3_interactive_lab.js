@@ -4,7 +4,7 @@ import * as CoreMod from "./kova_pdf_verified_redaction_core.js?v=77c7f8e3";
 
 const SAMPLE_PAYLOAD = {"text":"CONFIDENTIAL NDA · Signer: Alice Chen (alice.chen@acme-corp.example) · SSN 123-45-6789 · Mobile 13812345678 · Key tok_demo_redaction_9876543210","batchFiles":1,"payloadMb":4,"wantAuditCert":false};
 const COPY = { zh: {"title":"涉密合同 PDF 涂黑为什么能被 1 秒复制还原？不可逆底层流销毁原理与自检","summary":"普通 PDF 涂黑只是盖了一层黑色矩形，底层文字流仍在。一键载入含测试身份证/邮箱/API 密钥的合同样本，本地验真 0 字节外传与彻底脱敏。","cta":"一键载入测试涉密合同样本并运行脱敏体检"}, en: {"title":"Why Drawing Black Rectangles Over PDF Text Fails FOIA & FRCP Discovery","summary":"Standard highlight/rectangle redaction leaves the underlying PDF text stream intact. Load the sample NDA payload to verify irreversible span purge and metadata scrubbing locally.","cta":"Load Sample NDA Payload & Run Zero-Upload Audit"} };
-const CHECKOUT = {"pro_creem":"https://www.creem.io/product/prod_6i7oLA66jeyrBILpkCfT7b","team_creem":"https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt","cn_afdian":"https://ifdian.net/item/643102e804f011f29492525400c8052f","canonical_dead":"https://pdf.kova.physmatlab.com","canonical_live":"https://physmatlab.com/kova/pdf"};
+const CHECKOUT = {"pro_creem":"https://api.physmatlab.com/v1/pay/kova_pdf_yearly?src=kova_pdf&utm_source=kova_app","pro_creem_fallback":"https://www.creem.io/product/prod_7JRFFjyIPwTGMBRknkiaCl","team_creem":"https://api.physmatlab.com/v1/pay/kova_pdf_upper_yearly?src=kova_pdf&utm_source=kova_app","team_creem_fallback":"https://www.creem.io/product/prod_2mOGPIfKZlDN0Ejz8JEGub","cn_afdian":"https://ifdian.net/item/643102e804f011f29492525400c8052f","canonical_dead":"https://pdf.kova.physmatlab.com","canonical_live":"https://physmatlab.com/kova/pdf"};
 const SITE_KEY = "kova_pdf";
 
 function getSyncedLang() {

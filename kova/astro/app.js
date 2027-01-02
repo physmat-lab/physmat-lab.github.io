@@ -12,7 +12,7 @@ import {
   renderLicenseActivatorHtml,
   bindLicenseActivator,
   routeHref,
-} from "./runtime_core.js?v=c898982f";
+} from "./runtime_core.js?v=4306269d";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -21,8 +21,10 @@ const E = window.KovaAstroEngine;
 const BRAND_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#0C0E13"/><circle cx="32" cy="32" r="22" stroke="#E04E4E" stroke-width="1.8" stroke-dasharray="4 4"/><circle cx="32" cy="32" r="11" stroke="#D8A158" stroke-width="2"/><line x1="8" y1="32" x2="21" y2="32" stroke="#F2F4F7" stroke-width="1.8"/><line x1="43" y1="32" x2="56" y2="32" stroke="#F2F4F7" stroke-width="1.8"/><line x1="32" y1="8" x2="32" y2="21" stroke="#F2F4F7" stroke-width="1.8"/><line x1="32" y1="43" x2="32" y2="56" stroke="#F2F4F7" stroke-width="1.8"/><polygon points="32,17 35.5,28.5 47,32 35.5,35.5 32,47 28.5,35.5 17,32 28.5,28.5" fill="#E04E4E"/><circle cx="32" cy="32" r="3.6" fill="#F2F4F7"/></svg>`;
 
 const CHECKOUT = {
-  pro_creem: "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
-  team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  pro_creem: "https://api.physmatlab.com/v1/pay/kova_astro_yearly?src=kova_astro&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_372xogAZLpLE94S2lNzf4k",
+  team_creem: "https://api.physmatlab.com/v1/pay/kova_media_optics_individual_yearly?src=kova_astro&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_5APn682hKxo88WfvwLT6bP",
   cn_afdian: "https://ifdian.net/item/f47853be04f111f2aa6d525400c8052f",
 };
 
@@ -74,7 +76,7 @@ const TIERS = [
   },
   {
     id: "team_annual",
-    price_usd: 179,
+    price_usd: 329,
     name_en: "Observatory & Kova Pass",
     name_zh: "天文台与 Kova 全家桶",
     tag_en: "Club & Observatory",
@@ -1321,6 +1323,7 @@ function renderPricingBand(asStandalonePage) {
         lang,
         tierRole: isTeam ? "team" : "pro",
         creemUrl: isTeam ? CHECKOUT.team_creem : CHECKOUT.pro_creem,
+        creemFallbackUrl: isTeam  ? CHECKOUT.team_creem_fallback : CHECKOUT.pro_creem_fallback,
         afdianUrl: CHECKOUT.cn_afdian,
         primaryClass: isFeatured ? "btn-obsidian-silver btn-full" : "btn-obs-ghost btn-full",
         labelEn: isTeam ? i18n.t("cta_team_en") : i18n.t("cta_pro_en"),

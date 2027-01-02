@@ -11,14 +11,16 @@ import {
   routeHref,
   suiteHref,
   KOVA_SUITE_DEFAULT_MEMBERS,
-} from "./runtime_core.js?v=d2c1fc6a";
+} from "./runtime_core.js?v=b06d18e4";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
 
 const CHECKOUT = Object.freeze({
-  pro_creem: "https://www.creem.io/product/prod_6i7oLA66jeyrBILpkCfT7b",
-  team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  pro_creem: "https://api.physmatlab.com/v1/pay/kova_access_yearly?src=kova_access&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_4JZtZ4TOI016ToF6hiBnGj",
+  team_creem: "https://api.physmatlab.com/v1/pay/kova_enterprise_compliance_silicon_individual_yearly?src=kova_access&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_WY3t9KKz2BCc3ooPZSXH7",
   cn_afdian: "https://ifdian.net/item/643102e804f011f29492525400c8052f",
 });
 
@@ -74,7 +76,7 @@ const TIERS = Object.freeze([
     name_zh: "合规团队与 Kova 全家桶",
     tag_en: "Organization License",
     tag_zh: "团队与部门授权",
-    price_usd: 399,
+    price_usd: 529,
     unit_en: "/ seat / year",
     unit_zh: "/ 席位 / 年",
     features_en: [
@@ -1068,6 +1070,7 @@ function renderLicensingSection(isStandalonePricing) {
           lang,
           tierRole: isTeam ? "team" : "pro",
           creemUrl: isTeam ? CHECKOUT.team_creem : CHECKOUT.pro_creem,
+        creemFallbackUrl: isTeam  ? CHECKOUT.team_creem_fallback : CHECKOUT.pro_creem_fallback,
           afdianUrl: CHECKOUT.cn_afdian,
           primaryClass: tier.featured ? "btn-civic-primary" : "btn-civic-secondary",
           labelEn: isTeam ? "Buy Team & Kova Pass (Card)" : "Buy Pro License (Card / Apple Pay)",

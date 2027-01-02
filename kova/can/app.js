@@ -10,7 +10,7 @@ import {
   bindLicenseActivator,
   routeHref,
   renderKovaFooter,
-} from "./runtime_core.js?v=2d4961d4";
+} from "./runtime_core.js?v=c19bd9af";
 
 const E = window.KovaCanEngine;
 const BASE = document.documentElement.dataset.base || ".";
@@ -31,8 +31,10 @@ const CFG = {
   productName: "Kova CAN",
   brandSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#0C0D10"/><rect x="1.5" y="1.5" width="61" height="61" rx="10.5" stroke="#262932" stroke-width="1.5"/><line x1="8" y1="32" x2="56" y2="32" stroke="#3B4252" stroke-width="1.4" stroke-dasharray="3 3"/><polyline points="8,30 17,30 17,15 31,15 31,30 43,30 43,15 56,15" stroke="#E5A93C" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><polyline points="8,34 17,34 17,49 31,49 31,34 43,34 43,49 56,49" stroke="#2EC4B6" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="17" cy="32" r="2.8" fill="#F7F8F8"/><circle cx="31" cy="32" r="2.8" fill="#E5A93C"/><circle cx="43" cy="32" r="2.8" fill="#2EC4B6"/></svg>`,
   checkout: {
-    pro_creem: "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
-    team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    pro_creem: "https://api.physmatlab.com/v1/pay/kova_can_yearly?src=kova_can&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_2FQ9g2AvCpS6j0ogQkrnU0",
+    team_creem: "https://api.physmatlab.com/v1/pay/kova_enterprise_compliance_silicon_individual_yearly?src=kova_can&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_WY3t9KKz2BCc3ooPZSXH7",
     cn_afdian: "https://ifdian.net/item/805c44e404f211f29733525400c8052f",
   },
   tiers: [
@@ -87,7 +89,7 @@ const CFG = {
       name_zh: "整车测试团队与 Kova 全家桶",
       tag_en: "OEM / Tier-1 Team",
       tag_zh: "主机厂与 Tier-1 团队授权",
-      price_usd: 399,
+      price_usd: 529,
       unit_en: "/ seat / year",
       unit_zh: "/ 席位 / 年",
       features_en: [
@@ -1701,6 +1703,7 @@ function renderPricingRoute() {
         lang,
         tierRole: isTeam ? "team" : "pro",
         creemUrl: isTeam ? CFG.checkout.team_creem : CFG.checkout.pro_creem,
+        creemFallbackUrl: isTeam  ? CFG.checkout.team_creem_fallback : CFG.checkout.pro_creem_fallback,
         afdianUrl: CFG.checkout.cn_afdian,
         primaryClass: isFeatured ? "btn-primary" : "btn-secondary",
         labelEn: isTeam ? "Buy Team & Kova Pass (Card)" : "Buy Pro (Card / Apple Pay)",

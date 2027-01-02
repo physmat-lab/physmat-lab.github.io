@@ -9,15 +9,17 @@ import {
   renderLicenseActivatorHtml,
   bindLicenseActivator,
   routeHref,
-} from "./runtime_core.js?v=c898982f";
+} from "./runtime_core.js?v=4306269d";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
 const DIR_BACK_HREF = BASE === "." ? "../" : "../../";
 
 const CHECKOUT = {
-  pro_creem: "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
-  team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  pro_creem: "https://api.physmatlab.com/v1/pay/kova_sbom_yearly?src=kova_sbom&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_5JEl9iY2AdWd36sbcssZhr",
+  team_creem: "https://api.physmatlab.com/v1/pay/kova_enterprise_compliance_silicon_individual_yearly?src=kova_sbom&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_WY3t9KKz2BCc3ooPZSXH7",
   cn_afdian: "https://ifdian.net/item/af77d9b604f111f298c852540083324c",
 };
 
@@ -70,7 +72,7 @@ const PRICING_TIERS = [
   },
   {
     id: "team_annual",
-    price_usd: 499,
+    price_usd: 529,
     featured: false,
     tag_en: "Hardware OEM Fleet",
     tag_zh: "硬件研发团队",
@@ -1348,6 +1350,7 @@ function renderPricingMain() {
         lang,
         tierRole: isTeam ? "team" : "pro",
         creemUrl: isTeam ? CHECKOUT.team_creem : CHECKOUT.pro_creem,
+        creemFallbackUrl: isTeam  ? CHECKOUT.team_creem_fallback : CHECKOUT.pro_creem_fallback,
         afdianUrl: CHECKOUT.cn_afdian,
         primaryClass: tier.featured ? "btn-primary" : "btn-secondary",
         labelEn: isTeam ? "Buy OEM Team & Kova Pass (Card)" : "Buy Kova SBOM Pro (Card / Apple Pay)",

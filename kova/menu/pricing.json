@@ -18,8 +18,10 @@
   "currency": "USD",
   "business_model": "freemium_saas_subscription_with_signed_license_entitlement",
   "checkout_channels": {
-    "pro_creem": "https://www.creem.io/product/prod_6ZtvsXY62AdaN0ROcU11Cp",
-    "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    "pro_creem": "https://api.physmatlab.com/v1/pay/kova_menu_yearly?src=kova_menu&utm_source=kova_app",
+    "pro_creem_fallback": "https://www.creem.io/product/prod_61kaVFK2dD7PbRtwpxNGT5",
+    "team_creem": "https://api.physmatlab.com/v1/pay/kova_docs_business_individual_yearly?src=kova_menu&utm_source=kova_app",
+    "team_creem_fallback": "https://www.creem.io/product/prod_1jz5UNKUgP74hv95NLVCse",
     "cn_afdian": "https://ifdian.net/item/ac285e5c04f011f2b858525400c8052f"
   },
   "tiers": [
@@ -40,9 +42,11 @@
     {
       "id": "team_annual",
       "name": "Multi-Location & Kova Pass",
-      "price_usd": 179,
+      "price_usd": 229,
       "billing": "annual_per_seat",
-      "upload_bytes": 0
+      "upload_bytes": 0,
+      "suite_id": "kova_docs_business",
+      "suite_members": 6
     }
   ],
   "tiered_suite_reference": {

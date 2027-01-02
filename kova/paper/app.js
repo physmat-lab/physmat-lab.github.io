@@ -28,6 +28,11 @@ import {
 } from "./paper_engine.js?v=38dd101d";
 
 import { t, isZh, toggleLang, applyDocumentMeta, localizeTool, renderLangSwitchHtml } from "./i18n.js?v=8318c641";
+import {
+  verifyKovaLicenseKey,
+  verifyKovaLicenseOnline,
+  createKovaQuotaGuard,
+} from "../_shared/kova_runtime_core.js";
 
 const BASE = document.documentElement.dataset.base || ".";
 const ROUTE = document.documentElement.dataset.route || "home";
@@ -181,16 +186,6 @@ function linkTo(id) {
 
 function suiteHref(rel) {
   return BASE === "." ? `../${rel}` : `../../${rel}`;
-}
-
-function verifyKovaLicenseKey(raw) {
-  const code = String(raw || "").trim().toUpperCase();
-  const m = code.match(/^KOVA-(PRO|PASS)-([A-Z0-9]{4})-([A-Z0-9]{4})$/);
-  if (!m) {
-    return { valid: false, reason: "Expected KOVA-PRO-XXXX-XXXX or KOVA-PASS-XXXX-XXXX" };
-  }
-  const tier = m[1] === "PASS" ? "Lab Team & Kova Pass" : "Kova Paper Pro";
-  return { valid: true, tier, code };
 }
 
 function downloadBlob(blob, filename) {
@@ -528,10 +523,24 @@ function renderHome() {
 }
 
 const KOVA_PAPER_CHECKOUT = {
-  proCreem: "https://www.creem.io/product/prod_5Z2NltuoB7UaShzF8zcI7v",
-  teamCreem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  proCreem: "https://api.physmatlab.com/v1/pay/kova_paper_yearly?src=kova_paper&utm_source=kova_app",
+  proCreemFallback: "https://www.creem.io/product/prod_6mbCKzGnR2r7cRxA40EFxq",
+  teamCreem: "https://api.physmatlab.com/v1/pay/kova_paper_upper_yearly?src=kova_paper&utm_source=kova_app",
+  teamCreemFallback: "https://www.creem.io/product/prod_23HJbCwxWtHLKmo3LIWI5C",
   cnAfdian: "https://ifdian.net/item/f045903a04f211f2b55952540083324c",
 };
+
+const kovaPaperQuotaGuard = createKovaQuotaGuard({
+  appId: "kova_paper",
+  productName: "Kova Paper Pro",
+  dailyLimit: 5,
+  proCheckoutUrl: KOVA_PAPER_CHECKOUT.proCreem,
+  afdianCheckoutUrl: KOVA_PAPER_CHECKOUT.cnAfdian,
+  teamCheckoutUrl: KOVA_PAPER_CHECKOUT.teamCreem,
+  priceUsd: 49,
+  promoCode: "EARLY50",
+  getLang: () => (isZh() ? "zh" : "en"),
+});
 
 function renderPricing() {
   const zh = isZh();
@@ -574,8 +583,8 @@ function renderPricing() {
           <li>${t("p_2_f5")}</li>
         </ul>
         <div>
-          <a class="btn btn-primary" href="${proPrimary}" target="_blank" rel="noopener" data-checkout-role="pro_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("p_cta_2")}</a>
-          <a class="btn-link-alt" href="${proAlt}" target="_blank" rel="noopener" data-checkout-role="pro_alt" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;">${proAltLabel}</a>
+          <a class="btn btn-primary" href="${proPrimary}"${zh ? "" : ` data-checkout-fallback="${KOVA_PAPER_CHECKOUT.proCreemFallback}"`} target="_blank" rel="noopener" data-checkout-role="pro_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("p_cta_2")}</a>
+          <a class="btn-link-alt" href="${proAlt}"${zh ? ` data-checkout-fallback="${KOVA_PAPER_CHECKOUT.proCreemFallback}"` : ""} target="_blank" rel="noopener" data-checkout-role="pro_alt" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;">${proAltLabel}</a>
         </div>
       </div>
       <div class="price-card">
@@ -591,7 +600,7 @@ function renderPricing() {
           <li>${t("p_3_f5")}</li>
         </ul>
         <div>
-          <a class="btn btn-dark" href="${KOVA_PAPER_CHECKOUT.teamCreem}" target="_blank" rel="noopener" data-checkout-role="team_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("p_cta_3")}</a>
+          <a class="btn btn-dark" href="${KOVA_PAPER_CHECKOUT.teamCreem}" data-checkout-fallback="${KOVA_PAPER_CHECKOUT.teamCreemFallback}" target="_blank" rel="noopener" data-checkout-role="team_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("p_cta_3")}</a>
           <a class="btn-link-alt" href="${KOVA_PAPER_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" data-checkout-role="team_alt" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;">${teamAltLabel}</a>
         </div>
       </div>
@@ -1218,6 +1227,7 @@ function bindVenuePreflight() {
   const venueNote = document.getElementById("venueNote");
 
   async function execute(bytes, name) {
+    if (!kovaPaperQuotaGuard.consume().allowed) return;
     try {
       currentBytes = bytes;
       currentName = name;
@@ -1296,6 +1306,7 @@ function bindBibtexAudit() {
   let lastDiff = "";
 
   function run() {
+    if (!kovaPaperQuotaGuard.consume().allowed) return;
     const res = auditBibtex(input.value);
     lastClean = res.cleanedBib;
     lastDiff = res.unifiedDiff || "";
@@ -1368,6 +1379,7 @@ function bindArxivPack() {
   const sampleBtn = document.getElementById("loadArxivSampleBtn");
 
   async function execute(files) {
+    if (!kovaPaperQuotaGuard.consume().allowed) return;
     try {
       setStatus(`Auditing ${files.length} bundle files and building POSIX ustar .tar in RAM…`);
       const res = await runArxivTarballPreflight(files);
@@ -1454,6 +1466,7 @@ function bindArxivPack() {
 
 function bindBlindAnonymize() {
   async function execute(bytes, name) {
+    if (!kovaPaperQuotaGuard.consume().allowed) return;
     try {
       setStatus(`Scanning metadata and body text of ${name} locally…`);
       const res = await runBlindAnonymize(bytes, { strip: true });
@@ -1517,6 +1530,7 @@ function bindLatexLint() {
   let lastFixedTex = "";
 
   function run() {
+    if (!kovaPaperQuotaGuard.consume().allowed) return;
     const res = lintLatex(input.value);
     lastFixes = res.fixCommands;
     lastDiff = res.unifiedDiff || "";
@@ -2130,7 +2144,10 @@ function bindLiveStudio() {
     setStatus(`Dropped ${f.name} locally (0 B uploaded).`);
   });
 
-  compileBtn?.addEventListener("click", () => compileBinaryPdf({ switchToCanvas: false }));
+  compileBtn?.addEventListener("click", () => {
+    if (!kovaPaperQuotaGuard.consume().allowed) return;
+    compileBinaryPdf({ switchToCanvas: false });
+  });
   document.getElementById("viewTypesetBtn")?.addEventListener("click", () => setPreviewMode("typeset"));
   document.getElementById("viewCanvasBtn")?.addEventListener("click", async () => {
     if (!compiledPdfBytes) {
@@ -2214,6 +2231,7 @@ function bindFigureCheck() {
   let currentName = "";
 
   async function execute(bytes, name) {
+    if (!kovaPaperQuotaGuard.consume().allowed) return;
     try {
       currentBytes = bytes;
       currentName = name;
@@ -2305,6 +2323,7 @@ function bindCitationPack() {
   });
 
   document.getElementById("genManifestBtn").addEventListener("click", async () => {
+    if (!kovaPaperQuotaGuard.consume().allowed) return;
     const checkedIds = Array.from(listEl.querySelectorAll("input:checked")).map((i) => i.dataset.chk);
     const manifest = await buildSubmissionManifest({
       venueKey: venueEl.value,
@@ -2338,23 +2357,35 @@ function bindPricing() {
     const raw = localStorage.getItem("kova_paper_license_v1");
     if (raw && out) {
       const saved = JSON.parse(raw);
-      if (saved?.code && saved?.tier) {
+      if (saved?.code && saved?.tier && verifyKovaLicenseKey(saved.code, { productName: "Kova Paper Pro" }).valid) {
         out.innerHTML = `<div class="toast-bar">${t("lic_active")}<strong>${esc(saved.tier)}</strong> (${esc(saved.code)}) · ${t("lic_verified")}</div>`;
       }
     }
   } catch {}
-  document.getElementById("btn-lic-check")?.addEventListener("click", () => {
-    const res = verifyKovaLicenseKey(input?.value || "");
-    if (!out) return;
-    if (res.valid) {
-      try { localStorage.setItem("kova_paper_license_v1", JSON.stringify({ tier: res.tier, code: res.code, activatedAt: new Date().toISOString() })); } catch {}
-      out.innerHTML = `<div class="toast-bar">${t("lic_activated")}<strong>${esc(res.tier)}</strong> (${esc(res.code)}) · ${t("lic_zero")}</div>`;
-    } else {
-      const zh = isZh();
-      const buyHtml = zh
-        ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PAPER_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">还没有激活码？微信/支付宝立即开通 Pro →</a><a href="${KOVA_PAPER_CHECKOUT.proCreem}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">国际卡 / Apple Pay 结账 →</a></div>`
-        : `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PAPER_CHECKOUT.proCreem}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Need a key? Buy Pro (Card / Apple Pay) →</a><a href="${KOVA_PAPER_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">CN WeChat / Alipay →</a></div>`;
-      out.innerHTML = `<div class="toast-bar error"><div>${t("lic_bad")}</div>${buyHtml}</div>`;
+  document.getElementById("btn-lic-check")?.addEventListener("click", async () => {
+    const btn = document.getElementById("btn-lic-check");
+    if (btn) btn.disabled = true;
+    try {
+      const res = await verifyKovaLicenseOnline(input?.value || "", { productName: "Kova Paper Pro" });
+      if (!out) return;
+      if (res.valid) {
+        const rec = { tier: res.tier, code: res.code, verifiedVia: res.verifiedVia || "offline", activatedAt: new Date().toISOString() };
+        try {
+          localStorage.setItem("kova_paper_license_v1", JSON.stringify(rec));
+          if (res.tierCode === "PASS" || res.format === "backend_issued") {
+            localStorage.setItem("kova_suite_license_v1", JSON.stringify(rec));
+          }
+        } catch {}
+        out.innerHTML = `<div class="toast-bar">${t("lic_activated")}<strong>${esc(res.tier)}</strong> (${esc(res.code)}) · ${res.verifiedVia === "online" ? (isZh() ? "云端验真通过" : "Verified online") : t("lic_zero")}</div>`;
+      } else {
+        const zh = isZh();
+        const buyHtml = zh
+          ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PAPER_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">还没有激活码？微信/支付宝立即开通 Pro →</a><a href="${KOVA_PAPER_CHECKOUT.proCreem}" data-checkout-fallback="${KOVA_PAPER_CHECKOUT.proCreemFallback}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">国际卡 / Apple Pay 结账 →</a></div>`
+          : `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_PAPER_CHECKOUT.proCreem}" data-checkout-fallback="${KOVA_PAPER_CHECKOUT.proCreemFallback}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Need a key? Buy Pro (Card / Apple Pay) →</a><a href="${KOVA_PAPER_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">CN WeChat / Alipay →</a></div>`;
+        out.innerHTML = `<div class="toast-bar error"><div>${t("lic_bad")}</div>${buyHtml}</div>`;
+      }
+    } finally {
+      if (btn) btn.disabled = false;
     }
   });
 }

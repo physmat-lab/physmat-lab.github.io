@@ -9,6 +9,34 @@ import {
   getDownstreamTargets,
   normalizeSlug,
 } from "./kova_handoff_bus.js?v=1d5afb8a";
+import {
+  createKovaQuotaGuard,
+  verifyKovaLicenseKey,
+  verifyKovaLicenseOnline,
+} from "./kova_runtime_core.js?v=993ed6ae";
+
+const AFDIAN_BY_SLUG = Object.freeze({
+  pdf: "https://ifdian.net/item/643102e804f011f29492525400c8052f",
+  cut: "https://ifdian.net/item/14705ee804f011f2be95525400c8052f",
+  paper: "https://ifdian.net/item/f045903a04f211f2b55952540083324c",
+  color: "https://ifdian.net/item/609010f204f011f2acdf52540083324c",
+  press: "https://ifdian.net/item/62adf70a04f011f293a7525400c8052f",
+  invoice: "https://ifdian.net/item/f4c8a33c04f111f297f0525400c8052f",
+  sbom: "https://ifdian.net/item/af77d9b604f011f298c852540083324c",
+  bill: "https://ifdian.net/item/14705ee804f011f2be95525400c8052f",
+  access: "https://ifdian.net/item/643102e804f011f29492525400c8052f",
+  astro: "https://ifdian.net/item/f47853be04f111f2aa6d525400c8052f",
+  optics: "https://ifdian.net/item/ad5dfb9c04f011f298a252540083324c",
+  silicon: "https://ifdian.net/item/ac285e5c04f011f2b858525400c8052f",
+  can: "https://ifdian.net/item/805c44e404f211f29733525400c8052f",
+  menu: "https://ifdian.net/item/ac285e5c04f011f2b858525400c8052f",
+  risk: "https://ifdian.net/item/8010c5c804f211f2b47f52540083324c",
+  sub: "https://ifdian.net/item/ac285e5c04f011f2b858525400c8052f",
+  diff: "https://ifdian.net/item/643102e804f011f29492525400c8052f",
+  clean: "https://ifdian.net/item/643102e804f011f29492525400c8052f",
+  audio: "https://ifdian.net/item/ac285e5c04f011f2b858525400c8052f",
+  vector: "https://ifdian.net/item/14705ee804f011f2be95525400c8052f",
+});
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
@@ -304,6 +332,49 @@ function registerOfflinePwa(ctx) {
   } catch {}
 }
 
+function buildQuotaGuardForSlug(rawSlug) {
+  const slug = normalizeSlug(rawSlug);
+  const info = KOVA_WORKBENCH_REGISTRY[slug];
+  if (!slug || !info) return null;
+  const appId = `kova_${slug}`;
+  const isWave1 = slug === "pdf" || slug === "cut" || slug === "paper";
+  const teamSlug = isWave1 ? `${appId}_upper_yearly` : `${info.suite}_individual_yearly`;
+  return createKovaQuotaGuard({
+    appId,
+    productName: `${info.name} Pro`,
+    dailyLimit: 5,
+    proCheckoutUrl: `https://api.physmatlab.com/v1/pay/${appId}_yearly?src=${appId}&utm_source=kova_app`,
+    afdianCheckoutUrl: AFDIAN_BY_SLUG[slug] || "https://ifdian.net/a/physmatlab",
+    teamCheckoutUrl: `https://api.physmatlab.com/v1/pay/${teamSlug}?src=${appId}&utm_source=kova_app`,
+    priceUsd: Number(info.usd || 99),
+    promoCode: "EARLY50",
+  });
+}
+
+function attachSharedExportQuotaGate(slug) {
+  if (!slug || slug === "pdf" || slug === "cut" || slug === "paper") return;
+  const guard = buildQuotaGuardForSlug(slug);
+  if (!guard) return;
+  document.addEventListener("click", (ev) => {
+    const target = ev.target && typeof ev.target.closest === "function" ? ev.target.closest("button, a") : null;
+    if (!target) return;
+    if (target.closest("#kova-quota-paywall-modal, .kck-backdrop, #kova-z3-interactive-lab, #license-activate")) return;
+    const id = String(target.id || "").toLowerCase();
+    const act = String(target.dataset?.action || "").toLowerCase();
+    if (!id && !act) return;
+    if (/(lang|drawer|lic|sec|menu|reset|clear|sample|toggle|tab|filter|preset|theme|reseed|close|cancel|back|nav|switch|choose|upload|browse|load)/.test(id)) return;
+    const isAction = /^(btn-)?(export|dl|download|generate|run|compile|build|pack|audit|redact|verify|convert|merge|split|sign|render|stamp)/.test(id)
+      || /^btn-(export|dl|download|gen|run|compile|apply)/.test(id)
+      || /(export|download|generate|run|compile)/.test(act);
+    if (!isAction) return;
+    const res = guard.consume();
+    if (!res.allowed) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+    }
+  }, true);
+}
+
 if (typeof document !== "undefined") {
   const ctx = detectContext();
   if (ctx.slug) KovaSuiteEntitlements.recordWorkbenchVisit(ctx.slug);
@@ -315,6 +386,8 @@ if (typeof document !== "undefined") {
     }
   });
   registerOfflinePwa(ctx);
+  attachSharedExportQuotaGate(ctx.slug);
+  const activeGuard = ctx.slug ? buildQuotaGuardForSlug(ctx.slug) : null;
   globalThis.KovaEcosystem = {
     openPalette: palette.open,
     closePalette: palette.close,
@@ -322,5 +395,10 @@ if (typeof document !== "undefined") {
     importEncryptedKovaVault,
     suites: KOVA_WORKFLOW_SUITES,
     readVault: () => KovaSharedVault.read(),
+    createQuotaGuard: createKovaQuotaGuard,
+    getQuotaGuard: (slug) => buildQuotaGuardForSlug(slug || ctx.slug),
+    quotaGuard: activeGuard,
+    verifyLicense: verifyKovaLicenseOnline,
+    verifyLicenseFormat: verifyKovaLicenseKey,
   };
 }

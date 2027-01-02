@@ -9,7 +9,7 @@ import {
   renderLicenseActivatorHtml,
   bindLicenseActivator,
   routeHref,
-} from "./runtime_core.js?v=c898982f";
+} from "./runtime_core.js?v=4306269d";
 
 const BASE = document.documentElement.dataset.base || ".";
 const ACTIVE_ROUTE = document.documentElement.dataset.route || "home";
@@ -18,8 +18,10 @@ const HUB_BACK_HREF = BASE === "." ? "../" : "../../";
 const BRAND_MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="12" fill="#0C0E12"/><rect x="1.5" y="1.5" width="61" height="61" rx="10.5" stroke="#262C38" stroke-width="2"/><path d="M22 7v8M32 7v8M42 7v8M22 49v8M32 49v8M42 49v8M7 22h8M7 32h8M7 42h8M49 22h8M49 32h8M49 42h8" stroke="#6C7687" stroke-width="2.6" stroke-linecap="round"/><rect x="16" y="16" width="32" height="32" rx="5" fill="#141820" stroke="#D8A85A" stroke-width="2.4"/><rect x="21" y="34" width="5.5" height="9" rx="1.2" fill="#E55353"/><rect x="29.2" y="27" width="5.5" height="16" rx="1.2" fill="#D8A85A"/><rect x="37.5" y="21" width="5.5" height="22" rx="1.2" fill="#2EC486"/></svg>`;
 
 const CHECKOUT = Object.freeze({
-  pro_creem: "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
-  team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  pro_creem: "https://api.physmatlab.com/v1/pay/kova_silicon_yearly?src=kova_silicon&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_4VuLrVdAoxqbZWuYe0GIWu",
+  team_creem: "https://api.physmatlab.com/v1/pay/kova_enterprise_compliance_silicon_individual_yearly?src=kova_silicon&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_WY3t9KKz2BCc3ooPZSXH7",
   cn_afdian: "https://ifdian.net/item/ac285e5c04f011f2b858525400c8052f",
 });
 
@@ -72,7 +74,7 @@ const PRICING_TIERS = Object.freeze([
   },
   {
     id: "team_annual",
-    price_usd: 699,
+    price_usd: 529,
     featured: false,
     name_en: "SoC Team & Kova Pass",
     name_zh: "SoC 团队与全套通行证",
@@ -1631,6 +1633,7 @@ function renderPricingMain() {
           lang,
           tierRole: isTeam ? "team" : "pro",
           creemUrl: isTeam ? CHECKOUT.team_creem : CHECKOUT.pro_creem,
+        creemFallbackUrl: isTeam  ? CHECKOUT.team_creem_fallback : CHECKOUT.pro_creem_fallback,
           afdianUrl: CHECKOUT.cn_afdian,
           primaryClass: tier.featured ? "btn-primary" : "btn-secondary",
           labelEn: isTeam ? "Buy Team & Kova Pass (Card)" : "Buy Pro (Card / Apple Pay)",

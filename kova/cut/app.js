@@ -10,6 +10,11 @@ import {
   BEND_SAMPLE_ZH,
   DFM_RULE_ZH,
 } from "./i18n.js?v=71e75ada";
+import {
+  verifyKovaLicenseKey,
+  verifyKovaLicenseOnline,
+  createKovaQuotaGuard,
+} from "../_shared/kova_runtime_core.js";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -102,20 +107,6 @@ function loadBomSnapshot() {
   } catch (_) {
     return null;
   }
-}
-
-function verifyKovaLicenseKey(rawKey) {
-  const key = String(rawKey || "").trim().toUpperCase();
-  if (!key) return { valid: false, reason: "EMPTY" };
-  const m = /^KOVA-(PRO|PASS)-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec(key);
-  if (m) {
-    return {
-      valid: true,
-      tier: m[1] === "PASS" ? "SHOP_TEAM_PASS" : "KOVA_CUT_PRO",
-      code: key,
-    };
-  }
-  return { valid: false, reason: "INVALID_FORMAT" };
 }
 
 function renderToolBannerArt(toolId) {
@@ -1467,10 +1458,24 @@ function renderBendDfm(tool) {
 
 /* Pricing page */
 const KOVA_CUT_CHECKOUT = {
-  proCreem: "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
-  teamCreem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  proCreem: "https://api.physmatlab.com/v1/pay/kova_cut_yearly?src=kova_cut&utm_source=kova_app",
+  proCreemFallback: "https://www.creem.io/product/prod_3E0MZUBlYXBafMi2dLGidR",
+  teamCreem: "https://api.physmatlab.com/v1/pay/kova_cut_upper_yearly?src=kova_cut&utm_source=kova_app",
+  teamCreemFallback: "https://www.creem.io/product/prod_4PNpCuZrnGKRwYvc7jIHMV",
   cnAfdian: "https://ifdian.net/item/14705ee804f011f2be95525400c8052f",
 };
+
+const kovaCutQuotaGuard = createKovaQuotaGuard({
+  appId: "kova_cut",
+  productName: "Kova Cut Pro",
+  dailyLimit: 5,
+  proCheckoutUrl: KOVA_CUT_CHECKOUT.proCreem,
+  afdianCheckoutUrl: KOVA_CUT_CHECKOUT.cnAfdian,
+  teamCheckoutUrl: KOVA_CUT_CHECKOUT.teamCreem,
+  priceUsd: 99,
+  promoCode: "EARLY50",
+  getLang: () => (isZh() ? "zh" : "en"),
+});
 
 function renderPricing() {
   const zh = isZh();
@@ -1513,8 +1518,8 @@ function renderPricing() {
             <li>${t("tier_pro_f4")}</li>
           </ul>
           <div>
-            <a class="btn-primary" href="${proPrimary}" target="_blank" rel="noopener" data-checkout-role="pro_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("tier_pro_cta")}</a>
-            <a class="btn-link-alt" href="${proAlt}" target="_blank" rel="noopener" data-checkout-role="pro_alt" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;">${proAltLabel}</a>
+            <a class="btn-primary" href="${proPrimary}"${zh ? "" : ` data-checkout-fallback="${KOVA_CUT_CHECKOUT.proCreemFallback}"`} target="_blank" rel="noopener" data-checkout-role="pro_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("tier_pro_cta")}</a>
+            <a class="btn-link-alt" href="${proAlt}"${zh ? ` data-checkout-fallback="${KOVA_CUT_CHECKOUT.proCreemFallback}"` : ""} target="_blank" rel="noopener" data-checkout-role="pro_alt" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;">${proAltLabel}</a>
           </div>
         </div>
         <div class="price-card">
@@ -1529,7 +1534,7 @@ function renderPricing() {
             <li>${t("tier_team_f4")}</li>
           </ul>
           <div>
-            <a class="btn-secondary" href="${KOVA_CUT_CHECKOUT.teamCreem}" target="_blank" rel="noopener" data-checkout-role="team_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("tier_team_cta")}</a>
+            <a class="btn-secondary" href="${KOVA_CUT_CHECKOUT.teamCreem}" data-checkout-fallback="${KOVA_CUT_CHECKOUT.teamCreemFallback}" target="_blank" rel="noopener" data-checkout-role="team_primary" style="width:100%;justify-content:center;display:inline-flex;">${t("tier_team_cta")}</a>
             ${teamAltHtml}
           </div>
         </div>
@@ -1748,10 +1753,12 @@ function wireCutlist2D() {
     });
   });
   document.getElementById("btn-cut-csv")?.addEventListener("click", () => {
+    if (!kovaCutQuotaGuard.consume().allowed) return;
     const csv = window.CutSheetCore.buildCutCsv(cutState.result);
     downloadText(csv, `kova-cut-${cutState.sheet.materialSku.toLowerCase()}.csv`, "text/csv;charset=utf-8");
   });
   document.getElementById("btn-cut-send-quote")?.addEventListener("click", () => {
+    if (!kovaCutQuotaGuard.consume().allowed) return;
     const r = cutState.result;
     saveBomSnapshot("2D Panel Cutlist", [
       { category: "2D Sheet", desc: `${r.sheetSpec.materialSku} (${r.sheetsUsed} sheets, ${r.overallUtilizationPct}% yield)`, qty: r.sheetsUsed, unitCost: r.sheetSpec.sheetPrice },
@@ -1807,10 +1814,12 @@ function wireLaserNest() {
   document.querySelectorAll("[data-lz-qty]").forEach((el) => el.addEventListener("change", () => { laserState.parts[Number(el.dataset.lzQty)].qty = Number(el.value) || 0; rerender(); }));
   document.querySelectorAll("[data-lz-del]").forEach((btn) => btn.addEventListener("click", () => { laserState.parts.splice(Number(btn.dataset.lzDel), 1); rerender(); }));
   document.getElementById("btn-laser-export-dxf")?.addEventListener("click", () => {
+    if (!kovaCutQuotaGuard.consume().allowed) return;
     const dxf = window.NestQuoteCore.exportNestedDxf(laserState.result);
     downloadText(dxf, `kova-cut-nested-${laserState.quote.materialId}.dxf`, "application/dxf");
   });
   document.getElementById("btn-laser-send-quote")?.addEventListener("click", () => {
+    if (!kovaCutQuotaGuard.consume().allowed) return;
     const r = laserState.result;
     saveBomSnapshot("DXF Laser Nest & Quote", [
       { category: "Laser Material", desc: `${r.material} ${r.thicknessMm} mm (${r.billableWeightKg} kg)`, qty: 1, unitCost: r.costs.material },
@@ -1855,9 +1864,11 @@ function wireLinear1D() {
     rerender();
   });
   document.getElementById("btn-lin-csv")?.addEventListener("click", () => {
+    if (!kovaCutQuotaGuard.consume().allowed) return;
     downloadText(window.LinearCutCore.buildLinearCsv(linState.result), "kova-cut-linear-1d.csv", "text/csv;charset=utf-8");
   });
   document.getElementById("btn-lin-send-quote")?.addEventListener("click", () => {
+    if (!kovaCutQuotaGuard.consume().allowed) return;
     const r = linState.result;
     saveBomSnapshot("1D Bar & Pipe Cut", [
       { category: "1D Stock", desc: `${r.stockSpec.material} (${r.barsUsed} × ${r.stockSpec.lengthMm} mm bars)`, qty: r.barsUsed, unitCost: r.stockSpec.pricePerBar },
@@ -1881,6 +1892,7 @@ function wireKerfYield() {
   document.getElementById("ky-kb")?.addEventListener("change", (e) => { kerfState.kerfB = clampNum(e.target.value, 0, 25, 3.2); rerender(); });
   document.getElementById("ky-kc")?.addEventListener("change", (e) => { kerfState.kerfC = clampNum(e.target.value, 0, 25, 4.8); rerender(); });
   document.getElementById("btn-ky-csv")?.addEventListener("click", () => {
+    if (!kovaCutQuotaGuard.consume().allowed) return;
     const runs = window.__KOVA_KERF_RUNS__ || [];
     const rows = ["Kerf_mm,SheetsUsed,YieldPct,SawDustKg,ScrapKg,MaterialCost,EdgeBandCost,TotalCost,CostPerPart"];
     runs.forEach((x) => rows.push([x.kerf, x.res.sheetsUsed, x.res.overallUtilizationPct, x.kerfDustKg.toFixed(3), x.scrapWeightKg.toFixed(2), x.res.totalMaterialCost.toFixed(2), x.edgeCost.toFixed(2), x.combinedCost.toFixed(2), x.perPart.toFixed(2)].join(",")));
@@ -1916,6 +1928,7 @@ function wireDxfInspect() {
     });
   });
   document.getElementById("btn-insp-json")?.addEventListener("click", () => {
+    if (!kovaCutQuotaGuard.consume().allowed) return;
     const p = inspectState.parsed || { ok: false, error: "NO_FILE_LOADED" };
     const safeName = String(p.name || inspectState.name || "dxf-inspect").replace(/[^a-zA-Z0-9._-]/g, "_");
     const report = {
@@ -1972,8 +1985,12 @@ function wireShopQuote() {
     if (saved?.lines?.length) { quoteState.lines = quoteState.lines.concat(saved.lines); rerender(); }
   });
   const buildQuoteObj = () => ({ schema: "KOVA_CUT_SHOP_QUOTE_V1", jobTitle: quoteState.jobTitle, clientName: quoteState.clientName, generatedAt: new Date().toISOString(), lines: quoteState.lines, settings: { laborHrs: quoteState.laborHrs, laborRate: quoteState.laborRate, setupFee: quoteState.setupFee, rushPct: quoteState.rushPct, markupPct: quoteState.markupPct, taxPct: quoteState.taxPct }, totals: computeShopQuoteTotals() });
-  document.getElementById("btn-sq-json")?.addEventListener("click", () => downloadText(JSON.stringify(buildQuoteObj(), null, 2), "kova-cut-shop-quote.json", "application/json"));
+  document.getElementById("btn-sq-json")?.addEventListener("click", () => {
+    if (!kovaCutQuotaGuard.consume().allowed) return;
+    downloadText(JSON.stringify(buildQuoteObj(), null, 2), "kova-cut-shop-quote.json", "application/json");
+  });
   document.getElementById("btn-sq-csv")?.addEventListener("click", () => {
+    if (!kovaCutQuotaGuard.consume().allowed) return;
     const q = buildQuoteObj();
     const rows = ["Category,Description,Qty,UnitCost_USD,LineTotal_USD"];
     q.lines.forEach((l) => rows.push([`"${String(l.category).replace(/"/g, '""')}"`, `"${String(l.desc).replace(/"/g, '""')}"`, l.qty, Number(l.unitCost).toFixed(2), ((Number(l.qty) || 0) * (Number(l.unitCost) || 0)).toFixed(2)].join(",")));
@@ -1992,24 +2009,36 @@ function wirePricing() {
     const raw = localStorage.getItem("kova_cut_license_v1");
     if (raw && out) {
       const saved = JSON.parse(raw);
-      if (saved?.code && saved?.tier) {
+      if (saved?.code && saved?.tier && verifyKovaLicenseKey(saved.code, { productName: "Kova Cut Pro" }).valid) {
         out.innerHTML = `<div class="notice-bar ok">${t("lic_ok")} (${esc(saved.tier)} · ${esc(saved.code)})</div>`;
       }
     }
   } catch (_) {}
-  document.getElementById("btn-lic-check")?.addEventListener("click", () => {
-    const val = document.getElementById("lic-input")?.value || "";
-    const res = verifyKovaLicenseKey(val);
-    if (!out) return;
-    if (res.valid) {
-      try { localStorage.setItem("kova_cut_license_v1", JSON.stringify({ tier: res.tier, code: res.code, activatedAt: new Date().toISOString() })); } catch (_) {}
-      out.innerHTML = `<div class="notice-bar ok">${t("lic_ok")} (${esc(res.tier)} · ${esc(res.code)}).</div>`;
-    } else {
-      const zh = isZh();
-      const buyHtml = zh
-        ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_CUT_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">还没有激活码？微信/支付宝立即开通 Pro →</a><a href="${KOVA_CUT_CHECKOUT.proCreem}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">国际卡 / Apple Pay 结账 →</a></div>`
-        : `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_CUT_CHECKOUT.proCreem}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Need a key? Buy Pro (Card / Apple Pay) →</a><a href="${KOVA_CUT_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">CN WeChat / Alipay →</a></div>`;
-      out.innerHTML = `<div class="notice-bar warn"><div>${t("lic_bad")}</div>${buyHtml}</div>`;
+  document.getElementById("btn-lic-check")?.addEventListener("click", async () => {
+    const btn = document.getElementById("btn-lic-check");
+    if (btn) btn.disabled = true;
+    try {
+      const val = document.getElementById("lic-input")?.value || "";
+      const res = await verifyKovaLicenseOnline(val, { productName: "Kova Cut Pro" });
+      if (!out) return;
+      if (res.valid) {
+        const rec = { tier: res.tier, code: res.code, verifiedVia: res.verifiedVia || "offline", activatedAt: new Date().toISOString() };
+        try {
+          localStorage.setItem("kova_cut_license_v1", JSON.stringify(rec));
+          if (res.tierCode === "PASS" || res.format === "backend_issued") {
+            localStorage.setItem("kova_suite_license_v1", JSON.stringify(rec));
+          }
+        } catch (_) {}
+        out.innerHTML = `<div class="notice-bar ok">${t("lic_ok")} (${esc(res.tier)} · ${esc(res.code)} · ${res.verifiedVia === "online" ? (isZh() ? "云端验真" : "Online verified") : (isZh() ? "离线核验" : "Offline verified")}).</div>`;
+      } else {
+        const zh = isZh();
+        const buyHtml = zh
+          ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_CUT_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">还没有激活码？微信/支付宝立即开通 Pro →</a><a href="${KOVA_CUT_CHECKOUT.proCreem}" data-checkout-fallback="${KOVA_CUT_CHECKOUT.proCreemFallback}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">国际卡 / Apple Pay 结账 →</a></div>`
+          : `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;"><a href="${KOVA_CUT_CHECKOUT.proCreem}" data-checkout-fallback="${KOVA_CUT_CHECKOUT.proCreemFallback}" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;">Need a key? Buy Pro (Card / Apple Pay) →</a><a href="${KOVA_CUT_CHECKOUT.cnAfdian}" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">CN WeChat / Alipay →</a></div>`;
+        out.innerHTML = `<div class="notice-bar warn"><div>${t("lic_bad")}</div>${buyHtml}</div>`;
+      }
+    } finally {
+      if (btn) btn.disabled = false;
     }
   });
 }
@@ -2082,6 +2111,7 @@ function wireBendDfm() {
   bindNum("bd-hdist", "holeToBendMm");
 
   document.getElementById("btn-bend-json")?.addEventListener("click", () => {
+    if (!kovaCutQuotaGuard.consume().allowed) return;
     const report = {
       schema: "KOVA_CUT_BEND_DFM_V1",
       file: bendState.fileName,
@@ -2093,11 +2123,13 @@ function wireBendDfm() {
   });
 
   document.getElementById("btn-bend-csv")?.addEventListener("click", () => {
+    if (!kovaCutQuotaGuard.consume().allowed) return;
     const csv = window.BendDfmCore.buildBendDfmCsv(bendState.result, bendState.parsed);
     downloadText(csv, `${bendState.fileName.replace(/\.(step|stp|svg)$/i, "")}-bend-dfm.csv`, "text/csv;charset=utf-8");
   });
 
   document.getElementById("btn-bend-send-quote")?.addEventListener("click", () => {
+    if (!kovaCutQuotaGuard.consume().allowed) return;
     const r = bendState.result;
     const estCost = Math.max(4.5, Number((r.partWeightKg * 6.5 + r.inputs.bendCount * 2.25).toFixed(2)));
     saveBomSnapshot("Sheet-Metal Bend & DFM", [

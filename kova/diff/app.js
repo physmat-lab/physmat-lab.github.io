@@ -9,7 +9,7 @@ import {
   renderLicenseActivatorHtml,
   bindLicenseActivator,
   routeHref,
-} from "./runtime_core.js?v=9909ba4f";
+} from "./runtime_core.js?v=432d117c";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -18,8 +18,10 @@ const ENGINE = window.KovaDiffEngine;
 const BRAND_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#fbfaf6"/><rect x="8" y="10" width="21" height="44" rx="2" stroke="#131a22" stroke-width="2.4" fill="#ffffff"/><rect x="35" y="10" width="21" height="44" rx="2" stroke="#13315c" stroke-width="2.4" fill="#eaf1fa"/><line x1="12" y1="20" x2="25" y2="20" stroke="#a61b1b" stroke-width="2.8" stroke-linecap="round"/><line x1="12" y1="29" x2="23" y2="29" stroke="#596575" stroke-width="2.2" stroke-linecap="round"/><line x1="12" y1="38" x2="22" y2="38" stroke="#596575" stroke-width="2.2" stroke-linecap="round"/><line x1="39" y1="20" x2="52" y2="20" stroke="#0b4da2" stroke-width="2.8" stroke-linecap="round"/><line x1="39" y1="29" x2="50" y2="29" stroke="#13315c" stroke-width="2.2" stroke-linecap="round"/><line x1="39" y1="38" x2="51" y2="38" stroke="#0e6640" stroke-width="2.8" stroke-linecap="round"/><polygon points="32,26 36,32 32,38 28,32" fill="#a61b1b"/></svg>`;
 
 const CHECKOUT = Object.freeze({
-  pro_creem: "https://www.creem.io/product/prod_6i7oLA66jeyrBILpkCfT7b",
-  team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  pro_creem: "https://api.physmatlab.com/v1/pay/kova_diff_yearly?src=kova_diff&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_17pHCYmm2w3w1W3HwzeKS4",
+  team_creem: "https://api.physmatlab.com/v1/pay/kova_docs_business_individual_yearly?src=kova_diff&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_1jz5UNKUgP74hv95NLVCse",
   cn_afdian: "https://ifdian.net/item/643102e804f011f29492525400c8052f",
 });
 
@@ -68,7 +70,7 @@ const TIERS = [
   },
   {
     id: "team_annual",
-    price_usd: 249,
+    price_usd: 229,
     featured: false,
     name_en: "Legal Team & Kova Pass",
     name_zh: "法务团队与 Kova 全家桶",
@@ -882,6 +884,7 @@ function renderLicensingSection(isStandalonePricingPage) {
           lang,
           tierRole: isTeam ? "team" : "pro",
           creemUrl: isTeam ? CHECKOUT.team_creem : CHECKOUT.pro_creem,
+        creemFallbackUrl: isTeam  ? CHECKOUT.team_creem_fallback : CHECKOUT.pro_creem_fallback,
           afdianUrl: CHECKOUT.cn_afdian,
           primaryClass: tier.featured ? "btn-primary" : "btn-secondary",
           labelEn: isTeam ? "Buy Team & Kova Pass (Card)" : "Buy Pro (Card / Apple Pay)",

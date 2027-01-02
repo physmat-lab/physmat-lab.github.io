@@ -12,14 +12,16 @@ import {
   safeGetJson,
   safeSetJson,
   routeHref,
-} from "./runtime_core.js?v=c898982f";
+} from "./runtime_core.js?v=4306269d";
 
 const BILL_BRAND = {
   slug: "kova_bill",
   name: "Kova Bill",
   checkout: {
-    pro_creem: "https://www.creem.io/product/prod_3evuFbyBXV0pSkW0LKFfRr",
-    team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    pro_creem: "https://api.physmatlab.com/v1/pay/kova_bill_yearly?src=kova_bill&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_1jpCQM3xcdsWALXd0J6rbp",
+    team_creem: "https://api.physmatlab.com/v1/pay/kova_docs_business_individual_yearly?src=kova_bill&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_1jz5UNKUgP74hv95NLVCse",
     cn_afdian: "https://ifdian.net/item/14705ee804f011f2be95525400c8052f",
   },
   logoSvg:
@@ -1117,7 +1119,7 @@ function renderPricingView() {
       isTeam: true,
       name: zh ? "工程车队 & Kova 全家桶" : "Crew Team & Kova Pass",
       tag: zh ? "多施工车队通行证" : "Multi-Truck Crew",
-      price: 159,
+      price: 229,
       unit: zh ? "/ 席位 / 年" : "/ seat / year",
       feats: zh
         ? ["支持多台工程车平板全离线部署", "包含 Kova 全系列本地旗舰工具", "统一报价→发票→收据 JSON 归档", "提供商业公司票据与优先更新"]
@@ -1139,6 +1141,7 @@ function renderPricingView() {
                 lang,
                 tierRole: tier.isTeam ? "team" : "pro",
                 creemUrl: tier.isTeam ? BILL_BRAND.checkout.team_creem : BILL_BRAND.checkout.pro_creem,
+        creemFallbackUrl: tier.isTeam  ? BILL_BRAND.checkout.team_creem_fallback : BILL_BRAND.checkout.pro_creem_fallback,
                 afdianUrl: BILL_BRAND.checkout.cn_afdian,
                 primaryClass: tier.featured ? "btn-primary" : "btn-secondary",
                 labelEn: tier.isTeam ? "Buy Team & Kova Pass (Card)" : "Buy Pro (Card / Apple Pay)",

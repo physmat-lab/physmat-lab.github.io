@@ -18,8 +18,10 @@
   "currency": "USD",
   "business_model": "freemium_saas_subscription_with_signed_license_entitlement",
   "checkout_channels": {
-    "pro_creem": "https://www.creem.io/product/prod_6i7oLA66jeyrBILpkCfT7b",
-    "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    "pro_creem": "https://api.physmatlab.com/v1/pay/kova_access_yearly?src=kova_access&utm_source=kova_app",
+    "pro_creem_fallback": "https://www.creem.io/product/prod_4JZtZ4TOI016ToF6hiBnGj",
+    "team_creem": "https://api.physmatlab.com/v1/pay/kova_enterprise_compliance_silicon_individual_yearly?src=kova_access&utm_source=kova_app",
+    "team_creem_fallback": "https://www.creem.io/product/prod_WY3t9KKz2BCc3ooPZSXH7",
     "cn_afdian": "https://ifdian.net/item/643102e804f011f29492525400c8052f"
   },
   "tiers": [
@@ -40,9 +42,11 @@
     {
       "id": "team_annual",
       "name": "Compliance Team & Kova Pass",
-      "price_usd": 399,
+      "price_usd": 529,
       "billing": "annual_per_seat",
-      "upload_bytes": 0
+      "upload_bytes": 0,
+      "suite_id": "kova_enterprise_compliance_silicon",
+      "suite_members": 5
     }
   ],
   "tiered_suite_reference": {

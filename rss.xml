@@ -1,2 +1,412 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<rss version='2.0'><channel><title>PhysMat Lab</title><link>https://physmatlab.com</link><description>0 KB LUT Optics · GPU Roofline · White-Box LLM Probes · Deterministic AI Dev Tools</description><lastBuildDate>Wed, 23 Dec 2026 14:48:23 +0000</lastBuildDate></channel></rss>
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>PhysMat Lab — 46 Deterministic Products &amp; Engineering Releases</title>
+    <link>https://physmatlab.com/</link>
+    <atom:link href="https://physmatlab.com/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Official release and catalog feed for all 46 PhysMat Lab deterministic software products across Kova, Faro, Vero, Takt, and Pact.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 01 Jan 2027 16:00:00 GMT</lastBuildDate>
+    <ttl>360</ttl>
+    <item>
+      <title>PhysMat Lab — Five-Family Deterministic Software &amp; Engineering Catalog</title>
+      <link>https://physmatlab.com/</link>
+      <guid isPermaLink="false">physmatlab:hub:root</guid>
+      <category>Catalog</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>46 deterministic software products across Kova (20 local-first web workbenches), Faro (7 analytic 0 KB shaders), Vero (6 physics-conserving datasets), Takt (7 air-gapped industrial solvers), and Pact (6 AI agent verification rails). Every product includes a $0 local core and transparent incumbent pricing.</description>
+    </item>
+    <item>
+      <title>Kova Suite — 20 Local-First Browser RAM/WASM Workbenches</title>
+      <link>https://physmatlab.com/kova/</link>
+      <guid isPermaLink="false">physmatlab:hub:kova</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Zero-upload browser-local engineering, PDF, CAD nesting, prepress, EU EN 16931 e-invoice, CRA SBOM, PII redaction, and scientific workbenches with $0 evaluation tiers.</description>
+    </item>
+    <item>
+      <title>PhysMat Engineering Stations — Faro, Vero, Takt &amp; Pact (26 Products)</title>
+      <link>https://physmatlab.com/stations/</link>
+      <guid isPermaLink="false">physmatlab:hub:stations</guid>
+      <category>Stations</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Four deterministic industrial production stations: 0 KB real-time optical shaders (Faro), physics-conserving synthetic corpora (Vero), air-gapped industrial solvers (Takt), and deterministic MCP/x402/CI/IDE/CLI verification rails (Pact).</description>
+    </item>
+    <item>
+      <title>Transparent Pricing &amp; All 46 Objective Competitor Comparisons</title>
+      <link>https://physmatlab.com/compare/</link>
+      <guid isPermaLink="false">physmatlab:hub:compare</guid>
+      <category>Comparisons</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Every product publishes verified incumbent median benchmarks, calibrated 0.37x-0.51x challenger pricing, a $0 evaluation core, and an explicit capability boundary. Pricing overview: https://physmatlab.com/pricing.html</description>
+    </item>
+    <item>
+      <title>Kova PDF — $49 / yr (vs Smallpdf &amp; iLovePDF)</title>
+      <link>https://physmatlab.com/kova/pdf/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_pdf</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova PDF (Kova) — $49 / yr vs $120 / yr incumbent median (0.41x). Free core: Up to 5 local PDF tasks/day (&lt;=50 MB per file) in browser RAM with full accuracy. Strength: 100% browser RAM &amp; WebAssembly execution with zero cloud upload or queue wait Boundary: Bounded by local device browser memory (recommended &lt;=500 MB per file) and does not provide cloud multi-user real-time commenting or hosted legal e-signature audit trails. Comparison: https://physmatlab.com/compare/kova-pdf-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Cut — $99 / yr (vs CutList Plus &amp; AlmaCAM Nest&amp;Cut)</title>
+      <link>https://physmatlab.com/kova/cut/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_cut</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Cut (Kova) — $99 / yr vs $245 / yr incumbent median (0.40x). Free core: Up to 5 local sheet-nesting runs/day for single-job DXF and cutlist verification. Strength: Zero-upload 2D guillotine &amp; polygon sheet nesting directly in local browser Boundary: Focused on 2D sheet/panel nesting and linear stock optimization; does not generate 5-axis CNC milling toolpaths, turret punch G-code post-processors, or ERP inventory sync. Comparison: https://physmatlab.com/compare/kova-cut-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Paper — $49 / yr (vs Overleaf &amp; Typst Pro)</title>
+      <link>https://physmatlab.com/kova/paper/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_paper</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Paper (Kova) — $49 / yr vs $130 / yr incumbent median (0.38x). Free core: Up to 5 local manuscript &amp; PDF preflight audits/day across IEEE, ACM, and arXiv rules. Strength: Instant local detection of Type 3 font traps, margin violations, and broken BibTeX links Boundary: Built for deterministic submission preflight and manuscript auditing rather than cloud real-time collaborative LaTeX editing or hosted full TeX Live cloud compilation. Comparison: https://physmatlab.com/compare/kova-paper-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Color — $119 / yr (vs Dehancer &amp; FilmConvert)</title>
+      <link>https://physmatlab.com/kova/color/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_color</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Color (Kova) — $119 / yr vs $269 / yr incumbent median (0.44x). Free core: Interactive local WebGL2 halation, film-response, and 3D LUT inspector. Strength: 0 KB analytic optical halation and ACES 2.0 tone-mapping math with zero LUT bloat Boundary: Targets deterministic optical transforms, ACES pipelines, and DaVinci DCTL workflows; does not provide full NLE timeline editing, AI rotoscoping, or proprietary camera RAW debayer SDKs. Comparison: https://physmatlab.com/compare/kova-color-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Press — $179 / yr (vs Enfocus PitStop Pro &amp; callas pdfToolbox)</title>
+      <link>https://physmatlab.com/kova/press/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_press</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Press (Kova) — $179 / yr vs $420 / yr incumbent median (0.43x). Free core: Single-file local PDF/X preflight report covering TAC ink limit, bleed, spot colors, and DPI. Strength: Browser-local GWG 2022 and PDF/X-4 preflight without Adobe Acrobat plugin lock-in Boundary: Focuses on deterministic prepress verification and PDF/X diagnostics; does not replace interactive page-object vector editing or automated print-server RIP hotfolder orchestration. Comparison: https://physmatlab.com/compare/kova-press-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Invoice — $149 / yr (vs Qvalia &amp; Storecove)</title>
+      <link>https://physmatlab.com/kova/invoice/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_invoice</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Invoice (Kova) — $149 / yr vs $325 / yr incumbent median (0.46x). Free core: Local browser CEN EN 16931, Factur-X / ZUGFeRD, and XRechnung XML validation. Strength: Air-gapped EU e-invoice schema, Schematron, and integer-cent VAT arithmetic verification Boundary: Validates and generates compliant EN 16931 / Factur-X / XRechnung payloads offline, but does not operate as a registered Peppol Access Point (AP) relay or live government clearance gateway. Comparison: https://physmatlab.com/compare/kova-invoice-alternative/</description>
+    </item>
+    <item>
+      <title>Kova SBOM — $199 / yr (vs FOSSA &amp; Anchore)</title>
+      <link>https://physmatlab.com/kova/sbom/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_sbom</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova SBOM (Kova) — $199 / yr vs $490 / yr incumbent median (0.41x). Free core: Local CycloneDX 1.6 / SPDX 2.3 SBOM schema and EU CRA mandatory field audit. Strength: Zero-upload deterministic audit of CycloneDX/SPDX dependency graphs and license conflicts Boundary: Performs deterministic manifest, dependency-graph, and compliance-field auditing; does not perform deep proprietary binary firmware reverse-engineering or managed SaaS CVE ticketing. Comparison: https://physmatlab.com/compare/kova-sbom-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Bill — $79 / yr (vs Invoice Simple &amp; Wave Pro)</title>
+      <link>https://physmatlab.com/kova/bill/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_bill</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Bill (Kova) — $79 / yr vs $186 / yr incumbent median (0.42x). Free core: Local contractor quote &amp; invoice builder with integer-cent math and instant PDF export. Strength: Exact integer-cent arithmetic prevents tax and discount floating-point rounding drift Boundary: Designed for fast deterministic invoicing and job estimates; does not include automated bank-feed reconciliation, double-entry payroll tax filing, or merchant credit-card acquiring. Comparison: https://physmatlab.com/compare/kova-bill-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Access — $199 / yr (vs axesPDF &amp; CommonLook)</title>
+      <link>https://physmatlab.com/kova/access/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_access</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Access (Kova) — $199 / yr vs $450 / yr incumbent median (0.44x). Free core: Local browser PDF/UA-1, WCAG 2.1 AA, and ADA Title II structure-tree diagnostics. Strength: Deterministic offline PDF structure-tree, reading-order, table-header, and contrast checks Boundary: Automates deterministic tag inspection, structural diagnostics, and remediable pattern checks; complex scanned legacy PDFs with hand-drawn diagrams still require manual alt-text authoring and OCR review. Comparison: https://physmatlab.com/compare/kova-access-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Astro — $89 / yr (vs PixInsight &amp; RC Astro)</title>
+      <link>https://physmatlab.com/kova/astro/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_astro</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Astro (Kova) — $89 / yr vs $203 / yr incumbent median (0.44x). Free core: Local FITS/16-bit Moffat PSF star-profile analysis and deconvolution preview. Strength: Flux-conserving analytic Moffat/Gaussian PSF deconvolution — zero AI-hallucinated stars Boundary: Specializes in deterministic PSF measurement, optical aberration diagnostics, and flux-conserving deconvolution; does not replace multi-night mosaic stacking or automated observatory mount control. Comparison: https://physmatlab.com/compare/kova-astro-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Optics — $169 / yr (vs Marmoset Toolbag &amp; Substance 3D)</title>
+      <link>https://physmatlab.com/kova/optics/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_optics</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Optics (Kova) — $169 / yr vs $392 / yr incumbent median (0.43x). Free core: Interactive WebGL2 PBR energy-conservation and subsurface material calibrator. Strength: Verifies albedo energy conservation, Fresnel curves, and GGX roughness live in WebGL2 Boundary: Built for physically based material calibration, shader inspection, and reflectance verification; does not perform 3D mesh sculpting, UV unwrapping, or multi-UDIM texture baking. Comparison: https://physmatlab.com/compare/kova-optics-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Silicon — $299 / yr (vs Open-PDK / Commercial VLSI EDA Seat)</title>
+      <link>https://physmatlab.com/kova/silicon/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_silicon</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Silicon (Kova) — $299 / yr vs $720 / yr incumbent median (0.41x). Free core: Local ASAP7 / open-PDK static timing and multi-Vt leakage-slack workbench. Strength: Sub-second deterministic gate sizing, multi-Vt swap, and timing-slack sensitivity analysis Boundary: Designed for fast open-PDK/ASAP7 pre-signoff exploration and early architectural sizing; does not replace foundry-certified golden sign-off STA/LVS/DRC tools required for commercial tape-out. Comparison: https://physmatlab.com/compare/kova-silicon-alternative/</description>
+    </item>
+    <item>
+      <title>Kova CAN — $199 / yr (vs PEAK PCAN-Explorer &amp; PerfectXL)</title>
+      <link>https://physmatlab.com/kova/can/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_can</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova CAN (Kova) — $199 / yr vs $480 / yr incumbent median (0.41x). Free core: Local CAN DBC/BLF/ASC parser and Excel formula DAG dependency auditor. Strength: Detects CAN DBC bitfield collisions, multiplexer overlaps, and signed-scaling bugs offline Boundary: Handles offline CAN log/DBC decoding, signal-collision checking, and spreadsheet DAG auditing; does not interface directly with live physical USB-CAN hardware adapters for real-time bus injection. Comparison: https://physmatlab.com/compare/kova-can-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Menu — $89 / yr (vs Take.app Business &amp; QR Menu SaaS)</title>
+      <link>https://physmatlab.com/kova/menu/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_menu</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Menu (Kova) — $89 / yr vs $228 / yr incumbent median (0.39x). Free core: Local static HTML/PDF QR menu builder with allergen tags and multi-language export. Strength: Generates self-contained print &amp; mobile QR menus with zero per-order commission Boundary: Generates static digital/print menus and QR assets; does not process live kitchen POS printing, table-side credit card checkout, or real-time delivery driver dispatch. Comparison: https://physmatlab.com/compare/kova-menu-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Risk — $129 / yr (vs TradeZella &amp; Edgewonk)</title>
+      <link>https://physmatlab.com/kova/risk/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_risk</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Risk (Kova) — $129 / yr vs $294 / yr incumbent median (0.44x). Free core: Local trade-log import with deterministic prop-firm drawdown and risk-of-ruin audit. Strength: Audits trailing/EOD prop-firm drawdown rules, Kelly sizing, and Black-Scholes Greeks locally Boundary: Provides offline risk analytics, drawdown auditing, and execution statistics; does not auto-connect to brokerage APIs for live trade syncing or automated order execution. Comparison: https://physmatlab.com/compare/kova-risk-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Sub — $99 / yr (vs OOONA Tools &amp; Kapwing Pro)</title>
+      <link>https://physmatlab.com/kova/sub/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_sub</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Sub (Kova) — $99 / yr vs $264 / yr incumbent median (0.38x). Free core: Local SRT/VTT/ASS timing, CPS reading-speed, overlap, and line-length QC editor. Strength: Validates subtitle reading speed (CPS), minimum shot gaps, and overlaps offline in milliseconds Boundary: Focuses on deterministic subtitle timing, formatting, and broadcast QC compliance; does not run cloud speech-to-text ASR transcription or cloud video transcoding/burn-in renders. Comparison: https://physmatlab.com/compare/kova-sub-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Diff — $129 / yr (vs Litera Compare &amp; Draftable Legal)</title>
+      <link>https://physmatlab.com/kova/diff/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_diff</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Diff (Kova) — $129 / yr vs $300 / yr incumbent median (0.43x). Free core: Local browser clause-level contract redline diff for DOCX, PDF, and TXT. Strength: Deterministic clause-level redlining running strictly inside local browser RAM Boundary: Best suited for clean text-layer PDF, DOCX, and Markdown agreements; scanned image-only contracts with handwritten margin notes require OCR preprocessing first. Comparison: https://physmatlab.com/compare/kova-diff-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Clean — $149 / yr (vs Private AI &amp; Cloud PII Masking)</title>
+      <link>https://physmatlab.com/kova/clean/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_clean</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Clean (Kova) — $149 / yr vs $360 / yr incumbent median (0.41x). Free core: Local regex + checksum PII/PHI detector and deterministic pseudonymizer for CSV/JSON/Logs. Strength: Detects and masks SSN, IBAN, Luhn cards, emails, and IPs locally before LLM prompting Boundary: Uses deterministic checksum, pattern, and dictionary rules for predictable masking; unstructured narrative prose with ambiguous person nicknames still benefits from manual human spot-review. Comparison: https://physmatlab.com/compare/kova-clean-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Audio — $119 / yr (vs Adobe Media Encoder &amp; Telestream Switch)</title>
+      <link>https://physmatlab.com/kova/audio/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_audio</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Audio (Kova) — $119 / yr vs $276 / yr incumbent median (0.43x). Free core: Local ITU-R BS.1770-4 / EBU R128 loudness (LUFS) and True Peak (dBTP) meter. Strength: Measures integrated LUFS, LRA, and 4x oversampled True Peak clipping offline in browser WASM Boundary: Focused on broadcast loudness metering, True Peak compliance, and deterministic normalization verification; does not perform multi-track DAW mixing, AI stem separation, or Dolby Atmos mastering. Comparison: https://physmatlab.com/compare/kova-audio-alternative/</description>
+    </item>
+    <item>
+      <title>Kova Vector — $119 / yr (vs Astute Graphics &amp; Adobe Illustrator)</title>
+      <link>https://physmatlab.com/kova/vector/</link>
+      <guid isPermaLink="false">physmatlab:product:kova_vector</guid>
+      <category>Kova</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Kova Vector (Kova) — $119 / yr vs $273 / yr incumbent median (0.44x). Free core: Local SVG/DXF contour healing, duplicate-edge removal, and path simplification workbench. Strength: Deterministically closes open CNC/laser contours and removes overlapping double-burn segments Boundary: Built for technical vector cleanup, CNC/laser contour repair, and SVG optimization; does not replace freehand artistic illustration, variable-width brushes, or CMYK print layout suites. Comparison: https://physmatlab.com/compare/kova-vector-alternative/</description>
+    </item>
+    <item>
+      <title>Faro SSS — $199 one-time (vs 64MB LUT Suites &amp; Substance / V-Ray)</title>
+      <link>https://physmatlab.com/stations/shaders/</link>
+      <guid isPermaLink="false">physmatlab:product:faro_sss</guid>
+      <category>Faro</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Faro SSS (Faro) — $199 one-time vs $392 one-time incumbent median (0.51x). Free core: Live WebGL2 4D analytic SSS workbench and 200% PBRT-v4 reference plates. Strength: 0 KB closed-form analytic 4D subsurface scattering — eliminates 64 MB LUT VRAM &amp; bandwidth stalls Boundary: Models real-time single-surface analytic dipole/diffusion profiles for interactive 3D; does not replace multi-bounce heterogeneous volumetric random-walk path tracing in offline VFX renderers. Comparison: https://physmatlab.com/compare/faro-sss-alternative/</description>
+    </item>
+    <item>
+      <title>Faro Film — $99 one-time (vs Belcour LUT &amp; Iridescence Shader Packs)</title>
+      <link>https://physmatlab.com/stations/shaders/thin_film_iridescence/</link>
+      <guid isPermaLink="false">physmatlab:product:faro_film</guid>
+      <category>Faro</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Faro Film (Faro) — $99 one-time vs $240 one-time incumbent median (0.41x). Free core: Interactive WebGL2 Airy-summation thin-film thickness and IOR inspector. Strength: 0 KB analytic spectral Airy interference math for car paint, bubbles, and optical AR coatings Boundary: Evaluates smooth single-layer analytic thin-film interference; multi-stack dielectric Bragg mirrors with 10+ alternating physical layers require full transfer-matrix optical simulation. Comparison: https://physmatlab.com/compare/faro-film-alternative/</description>
+    </item>
+    <item>
+      <title>Faro Aniso — $99 one-time (vs Heavy Texture PBR Metal &amp; Cloth Suites)</title>
+      <link>https://physmatlab.com/stations/shaders/anisotropic_brushed_velvet/</link>
+      <guid isPermaLink="false">physmatlab:product:faro_aniso</guid>
+      <category>Faro</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Faro Aniso (Faro) — $99 one-time vs $240 one-time incumbent median (0.41x). Free core: Interactive WebGL2 anisotropic GGX brushed metal and Charlie sheen velvet inspector. Strength: 0 KB analytic anisotropic microfacet &amp; microfiber velvet reflectance with strict energy conservation Boundary: Provides analytical microfacet/sheen BRDF evaluation; woven macro-scale yarn geometry, loose pilling fibers, and custom printed fabric patterns still require standard albedo/normal maps. Comparison: https://physmatlab.com/compare/faro-aniso-alternative/</description>
+    </item>
+    <item>
+      <title>Faro Strand — $79 one-time (vs Poiyomi Pro &amp; Proprietary Hair Shaders)</title>
+      <link>https://physmatlab.com/stations/shaders/analytic_hair_fur_marschner/</link>
+      <guid isPermaLink="false">physmatlab:product:faro_strand</guid>
+      <category>Faro</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Faro Strand (Faro) — $79 one-time vs $180 one-time incumbent median (0.44x). Free core: Interactive WebGL2 Marschner R/TT/TRT hair-lobe and melanin absorption workbench. Strength: 0 KB closed-form Marschner dual-highlight hair &amp; fur shading with melanin absorption curves Boundary: Handles real-time analytic strand shading (R/TT/TRT lobes); does not include physics-driven strand dynamics simulation, grooming brush tools, or curve-card generation workflows. Comparison: https://physmatlab.com/compare/faro-strand-alternative/</description>
+    </item>
+    <item>
+      <title>Faro Prism — $89 one-time (vs Offline Raytracer Glass &amp; Caustics Packs)</title>
+      <link>https://physmatlab.com/stations/shaders/dispersion_caustics_glass/</link>
+      <guid isPermaLink="false">physmatlab:product:faro_prism</guid>
+      <category>Faro</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Faro Prism (Faro) — $89 one-time vs $220 one-time incumbent median (0.41x). Free core: Interactive WebGL2 Cauchy/Abbe spectral dispersion and refractive caustics workbench. Strength: 0 KB analytic Cauchy/Abbe spectral dispersion running at real-time frame rates Boundary: Optimized for real-time interactive refractive dispersion and plausible caustics; exact multi-bounce photon-mapped SDS caustics inside complex optical assemblies require offline spectral path tracing. Comparison: https://physmatlab.com/compare/faro-prism-alternative/</description>
+    </item>
+    <item>
+      <title>Faro Sky — $109 one-time (vs 3D LUT Volumetric Sky &amp; Fog Plugins)</title>
+      <link>https://physmatlab.com/stations/shaders/volumetric_atmosphere_fog/</link>
+      <guid isPermaLink="false">physmatlab:product:faro_sky</guid>
+      <category>Faro</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Faro Sky (Faro) — $109 one-time vs $260 one-time incumbent median (0.42x). Free core: Interactive WebGL2 Rayleigh/Mie atmospheric scattering and aerial haze inspector. Strength: 0 KB analytic Rayleigh + Mie scattering with smooth continuous twilight transitions Boundary: Covers analytic planetary atmosphere, aerial perspective, and horizon fog; hero 3D cumulonimbus cloud sculpting with localized lightning shadows requires dedicated volumetric cloud raymarchers. Comparison: https://physmatlab.com/compare/faro-sky-alternative/</description>
+    </item>
+    <item>
+      <title>Faro Lens — $149 one-time (vs Dehancer &amp; FilmConvert Halation Plugins)</title>
+      <link>https://physmatlab.com/stations/shaders/cinema_lens_halation_vignette/</link>
+      <guid isPermaLink="false">physmatlab:product:faro_lens</guid>
+      <category>Faro</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Faro Lens (Faro) — $149 one-time vs $344 one-time incumbent median (0.43x). Free core: Interactive WebGL2 film-base halation, cos^4 vignette, and lens aberration preview. Strength: 0 KB physically modeled red-channel halation and natural cos^4 optical falloff Boundary: Models deterministic optical lens and film-base halation/vignette phenomena; does not include proprietary 35mm film-stock chemical scan profiles for dozens of historical print stocks. Comparison: https://physmatlab.com/compare/faro-lens-alternative/</description>
+    </item>
+    <item>
+      <title>Vero Sense — $9,900 / pipeline (vs Physical Multi-Modal Field Capture ($25k-$50k+))</title>
+      <link>https://physmatlab.com/stations/synthdata/</link>
+      <guid isPermaLink="false">physmatlab:product:vero_sense</guid>
+      <category>Vero</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Vero Sense (Vero) — $9,900 / pipeline vs $25,000 / pipeline incumbent median (0.40x). Free core: CC-BY-NC 24-scene browser &amp; Parquet evaluation magnet with independent physics verifier. Strength: Pixel-aligned 4-modality ground truth (RGB, LWIR thermal, Stokes polarization, metric depth) Boundary: Accelerates multi-modal pretraining and corner-case coverage, but does not replace final regulatory field testing on target production camera hardware and real atmospheric ranges. Comparison: https://physmatlab.com/compare/vero-sense-alternative/</description>
+    </item>
+    <item>
+      <title>Vero Touch — $11,900 / pipeline (vs Teleop Tactile Capture Farms ($30k-$100k+))</title>
+      <link>https://physmatlab.com/stations/synthdata/robotics_tactile_vla/</link>
+      <guid isPermaLink="false">physmatlab:product:vero_touch</guid>
+      <category>Vero</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Vero Touch (Vero) — $11,900 / pipeline vs $30,000 / pipeline incumbent median (0.40x). Free core: CC-BY-NC 24-scene tactile-array contact-force sample with Hertzian verifier. Strength: Deterministic Hertzian normal/shear contact stress fields aligned with VLA trajectories Boundary: Models continuum elastic/viscoelastic contact mechanics for policy pretraining; cannot eliminate sim-to-real fine-tuning on physical elastomer hysteresis and cable friction of your specific robot hand. Comparison: https://physmatlab.com/compare/vero-touch-alternative/</description>
+    </item>
+    <item>
+      <title>Vero Radar — $7,500 / pipeline (vs Closed-Track AV Weather Capture)</title>
+      <link>https://physmatlab.com/stations/synthdata/adverse_weather_lidar_4dradar/</link>
+      <guid isPermaLink="false">physmatlab:product:vero_radar</guid>
+      <category>Vero</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Vero Radar (Vero) — $7,500 / pipeline vs $18,000 / pipeline incumbent median (0.42x). Free core: CC-BY-NC 24-scene rain/fog/snow LiDAR + 4D mmWave radar sample with verifier. Strength: Physics-grounded Marshall-Palmer rain attenuation, Mie fog backscatter &amp; 4D Doppler clutter Boundary: Provides reproducible adverse-weather perception corner cases; OEM safety homologation (ISO 26262 / SOTIF) still requires physical proving-ground validation with actual radar radome mounting effects. Comparison: https://physmatlab.com/compare/vero-radar-alternative/</description>
+    </item>
+    <item>
+      <title>Vero Defect — $8,900 / pipeline (vs Manual Factory Defect Labeling)</title>
+      <link>https://physmatlab.com/stations/synthdata/industrial_aoi_micro_defects/</link>
+      <guid isPermaLink="false">physmatlab:product:vero_defect</guid>
+      <category>Vero</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Vero Defect (Vero) — $8,900 / pipeline vs $22,000 / pipeline incumbent median (0.41x). Free core: CC-BY-NC 24-scene PCB/metal/wafer micro-defect RLE sample with pixel-exact masks. Strength: Generates rare sub-millimeter scratches, solder bridges, and hairline cracks with exact RLE masks Boundary: Solves rare-defect class imbalance and cold-start AOI training; line-specific illumination artifacts and novel unplanned process failure modes still require periodic real-line capture sampling. Comparison: https://physmatlab.com/compare/vero-defect-alternative/</description>
+    </item>
+    <item>
+      <title>Vero Optic — $11,500 / pipeline (vs HIPAA-Gated Clinical Endoscopy Datasets)</title>
+      <link>https://physmatlab.com/stations/synthdata/medical_optical_endoscopy/</link>
+      <guid isPermaLink="false">physmatlab:product:vero_optic</guid>
+      <category>Vero</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Vero Optic (Vero) — $11,500 / pipeline vs $28,000 / pipeline incumbent median (0.41x). Free core: CC-BY-NC 24-scene optical tissue endoscopy sample with metric depth &amp; specular masks. Strength: Zero-PHI, HIPAA/GDPR-free optical tissue subsurface reflectance and monocular depth ground truth Boundary: Intended strictly for algorithm pretraining, glare-removal research, and benchtop validation — never a substitute for IRB-approved clinical patient trials or FDA/CE clinical validation studies. Comparison: https://physmatlab.com/compare/vero-optic-alternative/</description>
+    </item>
+    <item>
+      <title>Vero Proof — $14,900 / pipeline (vs Human-Annotated RLHF Corpora ($15-$50/sample))</title>
+      <link>https://physmatlab.com/stations/synthdata/rlvr_verified_reasoning_corpus/</link>
+      <guid isPermaLink="false">physmatlab:product:vero_proof</guid>
+      <category>Vero</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Vero Proof (Vero) — $14,900 / pipeline vs $35,000 / pipeline incumbent median (0.43x). Free core: CC-BY-NC 100-sample machine-verified reasoning corpus and verifier harness. Strength: 100% machine-checked reasoning chains (math, physics conservation, engineering specs, code) Boundary: Covers verifiable formal, mathematical, engineering, and rule-checked domains (RLVR); subjective creative writing tone, cultural nuance, and open-ended preference alignment still require human preference labeling. Comparison: https://physmatlab.com/compare/vero-proof-alternative/</description>
+    </item>
+    <item>
+      <title>Takt Synth — $7,900 / yr (site) (vs Synopsys PrimeClosure &amp; Cadence Tempus ECO)</title>
+      <link>https://physmatlab.com/stations/solvers/</link>
+      <guid isPermaLink="false">physmatlab:product:takt_synth</guid>
+      <category>Takt</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Takt Synth (Takt) — $7,900 / yr (site) vs $20,000 / yr (site) incumbent median (0.40x). Free core: Local browser &amp; CLI ASAP7/open-PDK timing and leakage ECO benchmark harness. Strength: Deterministic air-gapped multi-Vt and gate-sizing ECO optimization with sub-second convergence Boundary: Targets fast pre-signoff RTL-to-GDS exploration, open-PDK flows, and iterative leakage/timing ECO evaluation; final commercial foundry tape-out sign-off still requires foundry-qualified golden STA decks. Comparison: https://physmatlab.com/compare/takt-synth-alternative/</description>
+    </item>
+    <item>
+      <title>Takt SI — $299 / yr (vs Polar Si9000 &amp; Siemens HyperLynx)</title>
+      <link>https://physmatlab.com/stations/solvers/pcb_si_impedance_crosstalk/</link>
+      <guid isPermaLink="false">physmatlab:product:takt_si</guid>
+      <category>Takt</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Takt SI (Takt) — $299 / yr vs $680 / yr incumbent median (0.44x). Free core: Local single-stackup microstrip/stripline impedance and crosstalk calculator. Strength: Offline IPC-2141A / Hammerstad-Jensen controlled impedance and NEXT/FEXT crosstalk sweeps Boundary: Provides fast 2D quasi-TEM cross-sectional impedance and coupled-line crosstalk analysis; full 3D electromagnetic via-stub resonances, irregular split-plane power integrity, and package BGA S-parameters require 3D full-wave EM solvers. Comparison: https://physmatlab.com/compare/takt-si-alternative/</description>
+    </item>
+    <item>
+      <title>Takt Form — $279 / yr (vs AutoForm &amp; Sheet-Metal DFM Modules)</title>
+      <link>https://physmatlab.com/stations/solvers/sheet_metal_springback_dfm/</link>
+      <guid isPermaLink="false">physmatlab:product:takt_form</guid>
+      <category>Takt</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Takt Form (Takt) — $279 / yr vs $650 / yr incumbent median (0.43x). Free core: Local single-bend K-factor, bend deduction, and elastic springback DFM workbench. Strength: Deterministic elastic-plastic bend allowance, springback angle compensation, and flange DFM checks Boundary: Optimized for straight-line air/bottom bending, V-die springback prediction, and flat-pattern DFM; deep-drawn compound 3D automotive stamping dies with wrinkling/thinning require nonlinear explicit 3D FEA. Comparison: https://physmatlab.com/compare/takt-form-alternative/</description>
+    </item>
+    <item>
+      <title>Takt Therm — $349 / yr (vs FloTHERM &amp; Ansys Icepak)</title>
+      <link>https://physmatlab.com/stations/solvers/thermal_heatsink_coldplate/</link>
+      <guid isPermaLink="false">physmatlab:product:takt_therm</guid>
+      <category>Takt</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Takt Therm (Takt) — $349 / yr vs $850 / yr incumbent median (0.41x). Free core: Local single-case finned heatsink and liquid cold-plate junction-temperature solver. Strength: Rapid offline thermal-resistance network, Nusselt convection, and pressure-drop sweeps Boundary: Uses analytical convection correlations and compact thermal-resistance networks for fast architectural sizing; complex turbulent 3D chassis airflow recirculation with mixed radiation requires full 3D Navier-Stokes CFD. Comparison: https://physmatlab.com/compare/takt-therm-alternative/</description>
+    </item>
+    <item>
+      <title>Takt Ray — $399 / yr (vs Zemax OpticStudio &amp; OSLO)</title>
+      <link>https://physmatlab.com/stations/solvers/optical_lens_raytrace_psf/</link>
+      <guid isPermaLink="false">physmatlab:product:takt_ray</guid>
+      <category>Takt</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Takt Ray (Takt) — $399 / yr vs $900 / yr incumbent median (0.44x). Free core: Local sequential spherical/aspheric raytrace, spot diagram, and MTF workbench. Strength: Air-gapped deterministic sequential raytracing, Seidel aberrations, and diffraction MTF sweeps Boundary: Covers deterministic sequential imaging optics and lens prescription optimization; non-sequential stray-light ghosting, illumination lightpipes, and complex polarized thin-film stacks require full non-sequential optical suites. Comparison: https://physmatlab.com/compare/takt-ray-alternative/</description>
+    </item>
+    <item>
+      <title>Takt Opt — $499 / yr (vs Gurobi &amp; IBM CPLEX (Packing / VRP / OPF))</title>
+      <link>https://physmatlab.com/stations/solvers/combinatorial_3d_pack_vrp_opf/</link>
+      <guid isPermaLink="false">physmatlab:product:takt_opt</guid>
+      <category>Takt</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Takt Opt (Takt) — $499 / yr vs $1,200 / yr incumbent median (0.42x). Free core: Local single-instance 3D container packing, CVRP routing, and DC-OPF workbench. Strength: Deterministic offline solver for 3D pallet/container packing, CVRP, and DC Optimal Power Flow Boundary: Specialized for 3D bin-packing, CVRP, and linearized DC-OPF structures; general-purpose massive mixed-integer nonlinear programs (MINLP) with millions of arbitrary constraints still belong in Gurobi or CPLEX. Comparison: https://physmatlab.com/compare/takt-opt-alternative/</description>
+    </item>
+    <item>
+      <title>Takt Cell — $449 / yr (vs COMSOL Battery &amp; GT-AutoLion)</title>
+      <link>https://physmatlab.com/stations/solvers/battery_ecm_thermal_bms/</link>
+      <guid isPermaLink="false">physmatlab:product:takt_cell</guid>
+      <category>Takt</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Takt Cell (Takt) — $449 / yr vs $1,100 / yr incumbent median (0.41x). Free core: Local 2RC equivalent-circuit cell discharge, EKF SoC tracking, and lumped thermal workbench. Strength: Offline 2RC ECM discharge, Extended Kalman Filter SoC estimation, and Arrhenius aging sweeps Boundary: Models cell/pack lumped electro-thermal dynamics and 2RC ECM/BMS algorithms; electrochemical porous-electrode lithium-plating microstructure and nail-penetration thermal runaway propagation require P2D/3D multiphysics FEA. Comparison: https://physmatlab.com/compare/takt-cell-alternative/</description>
+    </item>
+    <item>
+      <title>Pact MCP — $79 / mo (hosted) (vs Hosted Enterprise Agent Compliance APIs)</title>
+      <link>https://physmatlab.com/stations/agent-economy/</link>
+      <guid isPermaLink="false">physmatlab:product:pact_mcp</guid>
+      <category>Pact</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Pact MCP (Pact) — $79 / mo (hosted) vs $199 / mo (hosted) incumbent median (0.40x). Free core: Free local stdio MCP vertical verifiers for traceback, code hygiene, PDF, SBOM, and physics. Strength: Deterministic Model Context Protocol (MCP) oracles blocking LLM math &amp; schema hallucinations in ms Boundary: Provides deterministic tool verification and structured oracle outputs for MCP-compatible hosts (Claude, Cursor, Windsurf); does not host custom LLM weights or replace subjective human architectural review. Comparison: https://physmatlab.com/compare/pact-mcp-alternative/</description>
+    </item>
+    <item>
+      <title>Pact x402 — $0.10 / call (Base USDC) (vs Monthly SaaS Compliance API Subscriptions)</title>
+      <link>https://physmatlab.com/agent.html</link>
+      <guid isPermaLink="false">physmatlab:product:pact_x402</guid>
+      <category>Pact</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Pact x402 (Pact) — $0.10 / call (Base USDC) vs $0.25 / call (Base USDC) incumbent median (0.40x). Free core: Public OpenAPI 3.1 / x402 discovery manifest and free sandbox dry-run verification. Strength: Autonomous HTTP 402 pay-per-call verification settled in Base USDC ($0.10/call vs $0.25 median) Boundary: Requires an HTTP 402 / Base USDC wallet signer for metered production calls; organizations needing traditional net-30 fiat corporate invoicing should use Pact MCP or Pact CLI plans instead. Comparison: https://physmatlab.com/compare/pact-x402-alternative/</description>
+    </item>
+    <item>
+      <title>Pact CI — $49 / mo (private repo) (vs Snyk &amp; FOSSA Private-Repo CI)</title>
+      <link>https://physmatlab.com/stations/agent-economy/</link>
+      <guid isPermaLink="false">physmatlab:product:pact_ci</guid>
+      <category>Pact</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Pact CI (Pact) — $49 / mo (private repo) vs $125 / mo (private repo) incumbent median (0.39x). Free core: 100% free for public open-source GitHub repositories with zero telemetry. Strength: Drop-in GitHub Actions verifying EU CRA SBOMs, PDF/UA docs, EN 16931 schemas &amp; code hygiene Boundary: Enforces deterministic build-time policy, schema, and artifact checks inside CI pipelines; does not provide continuous runtime cloud container EDR monitoring or managed vulnerability disclosure triage. Comparison: https://physmatlab.com/compare/pact-ci-alternative/</description>
+    </item>
+    <item>
+      <title>Pact IDE — $79 / yr (vs Cloud-Only IDE Linter Subscriptions)</title>
+      <link>https://physmatlab.com/stations/agent-economy/</link>
+      <guid isPermaLink="false">physmatlab:product:pact_ide</guid>
+      <category>Pact</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Pact IDE (Pact) — $79 / yr vs $180 / yr incumbent median (0.44x). Free core: Free single-file local diagnostics inside VS Code and JetBrains IDEs. Strength: Offline inline diagnostics for compliance schemas, engineering constants, and code hygiene Boundary: Focused on deterministic local static and schema diagnostics; does not perform whole-repository AI code generation or cloud-hosted multi-repo security posture dashboards. Comparison: https://physmatlab.com/compare/pact-ide-alternative/</description>
+    </item>
+    <item>
+      <title>Pact Flow — $59 / mo (vs Apify &amp; Zapier Commercial Verification Actors)</title>
+      <link>https://physmatlab.com/stations/agent-economy/</link>
+      <guid isPermaLink="false">physmatlab:product:pact_flow</guid>
+      <category>Pact</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Pact Flow (Pact) — $59 / mo vs $149 / mo incumbent median (0.40x). Free core: Community n8n, Zapier, and Apify single-event deterministic verification nodes. Strength: Replaces brittle LLM validation prompts and browser farms in n8n/Zapier/Apify workflows Boundary: Provides deterministic transformation and verification connector nodes for automation platforms; does not bypass anti-bot protected web scraping targets or replace general-purpose iPaaS orchestrators. Comparison: https://physmatlab.com/compare/pact-flow-alternative/</description>
+    </item>
+    <item>
+      <title>Pact CLI — $129 / yr (offline key) (vs License-Server Locked Enterprise CLIs)</title>
+      <link>https://physmatlab.com/stations/agent-economy/</link>
+      <guid isPermaLink="false">physmatlab:product:pact_cli</guid>
+      <category>Pact</category>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>Pact CLI (Pact) — $129 / yr (offline key) vs $299 / yr (offline key) incumbent median (0.43x). Free core: Free single-file local CLI verification (kova-cli) with zero account or telemetry. Strength: Single cross-platform offline CLI unifying PDF, SBOM, EN 16931, DXF, and physics verification Boundary: Designed for headless terminal, batch scripts, and air-gapped pipelines; users needing visual interactive canvases or point-and-click editing should use the companion Kova browser workbenches. Comparison: https://physmatlab.com/compare/pact-cli-alternative/</description>
+    </item>
+  </channel>
+</rss>

@@ -45,8 +45,10 @@
     }
   ],
   "checkout_urls": {
-    "pro_creem": "https://www.creem.io/product/prod_6i7oLA66jeyrBILpkCfT7b",
-    "team_creem": "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+    "pro_creem": "https://api.physmatlab.com/v1/pay/kova_pdf_yearly?src=kova_pdf&utm_source=kova_app",
+    "pro_creem_fallback": "https://www.creem.io/product/prod_7JRFFjyIPwTGMBRknkiaCl",
+    "team_creem": "https://api.physmatlab.com/v1/pay/kova_pdf_upper_yearly?src=kova_pdf&utm_source=kova_app",
+    "team_creem_fallback": "https://www.creem.io/product/prod_2mOGPIfKZlDN0Ejz8JEGub",
     "cn_afdian": "https://ifdian.net/item/643102e804f011f29492525400c8052f"
   },
   "canonical_url": "https://physmatlab.com/kova/pdf/pricing/",

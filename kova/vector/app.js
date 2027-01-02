@@ -10,7 +10,7 @@ import {
   bindLicenseActivator,
   routeHref,
   renderSuiteNav,
-} from "./runtime_core.js?v=c898982f";
+} from "./runtime_core.js?v=4306269d";
 
 const BASE = document.documentElement.dataset.base || ".";
 const INITIAL_ROUTE = document.documentElement.dataset.route || "home";
@@ -29,8 +29,10 @@ const BRAND_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" f
 </svg>`;
 
 const CHECKOUT = {
-  pro_creem: "https://www.creem.io/product/prod_7QWD5Nph82T0w4ScaPHmbJ",
-  team_creem: "https://www.creem.io/product/prod_49Bk4edJPuqXsyBOW3hNAt",
+  pro_creem: "https://api.physmatlab.com/v1/pay/kova_vector_yearly?src=kova_vector&utm_source=kova_app",
+  pro_creem_fallback: "https://www.creem.io/product/prod_2utGgPAhlOtd338pUifgEX",
+  team_creem: "https://api.physmatlab.com/v1/pay/kova_workshop_quant_individual_yearly?src=kova_vector&utm_source=kova_app",
+  team_creem_fallback: "https://www.creem.io/product/prod_328FMKvVGXvgoz0b1eLwrE",
   cn_afdian: "https://ifdian.net/item/14705ee804f011f2be95525400c8052f",
 };
 
@@ -78,7 +80,7 @@ const TIERS = [
   },
   {
     id: "team_annual",
-    price_usd: 249,
+    price_usd: 189,
     name_en: "Fab Shop Team & Kova Pass",
     name_zh: "加工厂团队与 Kova 全家桶",
     unit_en: "per seat / year",
@@ -1065,6 +1067,7 @@ function renderPricingCardsHtml() {
           lang,
           tierRole: isTeam ? "team" : "pro",
           creemUrl: isTeam ? CHECKOUT.team_creem : CHECKOUT.pro_creem,
+        creemFallbackUrl: isTeam  ? CHECKOUT.team_creem_fallback : CHECKOUT.pro_creem_fallback,
           afdianUrl: CHECKOUT.cn_afdian,
           primaryClass: isFeatured ? "btn-primary" : "btn-secondary",
           labelEn: isTeam ? "Buy Team & Kova Pass (Card)" : "Buy Pro (Card / Apple Pay)",

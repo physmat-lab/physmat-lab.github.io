@@ -223,6 +223,8 @@ KOVA 20 LOCAL WORKBENCHES · SINGLE-TRUTH ROLE SUITES
 
 Kova 4 Role Suites & All-20 Complete Pass
 
+Code EARLY50: 50% off first billing · 7-day free trial
+
 Single-source workflow tiers: pick a focused role suite ($189 / $229 / $329 / $529) or unlock all 20 local workbenches at $749/yr (5-Seat $1,990/yr). High-ticket B2B stations stay strictly isolated.
 
 3 Workbenches · Cut · Vector · Risk
@@ -237,9 +239,13 @@ $189
 
 DXF nesting, vector repair & deterministic drawdown guard ($347/yr sum · save $158/yr).
 
-Open Suite
+Buy Suite · $189/yr
 
-5-Seat
+5-Seat $449
+
+Preview
+
+Invoice
 
 6 Workbenches · PDF · Paper · Bill · Menu · Diff · Clean
 
@@ -253,9 +259,13 @@ $229
 
 Zero-upload PDF, academic preflight, invoicing, diff & redaction ($544/yr sum · save $315/yr).
 
-Open Suite
+Buy Suite · $229/yr
 
-5-Seat
+5-Seat $549
+
+Preview
+
+Invoice
 
 6 Workbenches · Astro · Sub · Audio · Color · Optics · Press
 
@@ -269,14 +279,4 @@ $329
 
 Color grading, prepress, loudness, subtitles, astro PSF & optics ($774/yr sum · save $445/yr).
 
-Open Suite
-
-5-Seat
-
-5 Workbenches · Invoice · Access · SBOM · CAN · Silicon
-
-Kova Enterprise Compliance & Silicon Suite
-
-$529
-
-/yr
+Buy Suite · $329/yr
